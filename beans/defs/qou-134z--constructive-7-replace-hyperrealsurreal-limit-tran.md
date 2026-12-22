@@ -1,6 +1,5 @@
 ---
 # qou-134z
-$schema: bean/1.0.0
 title: 'Constructive 7: replace hyperreal/surreal limit transfer with h-adic inverse limits'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: low
 tags:
     - constructive
 created_at: 2026-11-27T14:50:14Z
-updated_at: 2026-12-15T12:15:48Z
+updated_at: 2026-12-22T09:47:10Z
 parent: qou-dk7p
 ---
 
@@ -22,3 +21,6 @@ Done (#9538, merged 2026-11-27): `QOU/Core/CutLimit.lean` (limits as located cut
 Checked against origin/main 129211883: not completed, not superseded; stays todo.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — parked (owner card R3)
+Infrastructure or clean-up with no current consumer. Restart when a result needs it.

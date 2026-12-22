@@ -1,6 +1,5 @@
 ---
 # qou-u2al
-$schema: bean/1.0.0
 title: PROVE(lean) queue (P2.RES)
 status: todo
 type: feature
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:22:24Z
-updated_at: 2026-12-15T12:15:48Z
+updated_at: 2026-12-22T09:47:10Z
 parent: qou-frzo
 ---
 
@@ -19,3 +18,6 @@ Groups the machine-generated 'PROVE(lean) queue' beans for P2.RES (owner decisio
 Checked against origin/main 129211883: not completed, not superseded; stays todo.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — parked (owner card R3)
+Infrastructure or clean-up with no current consumer. Restart when a result needs it.

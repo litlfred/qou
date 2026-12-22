@@ -1,6 +1,5 @@
 ---
 # qou-qbf0
-$schema: bean/1.0.0
 title: 'LEAD (unsupported so far): is C1 a q-deformation of the polylog connection on P1 minus {0,1,inf}? The map is MISSING'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T10:55:00Z
-updated_at: 2026-12-15T12:15:43Z
+updated_at: 2026-12-22T09:46:50Z
 parent: qou-frzo
 ---
 
@@ -174,3 +173,6 @@ Checked against origin/main 129211883: not completed, not superseded; stays todo
 The progress notes citing PR #8195 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — parked (owner card R1, option A)
+Research-scale (local q-difference classification at the ramified pole) with no consumer waiting. Restart: when a result needs the C1-to-spectral-curve bridge, or when the x = q^-2 probe (qou-qbe9x) shows the third site changes the slope inventory.

@@ -1,6 +1,5 @@
 ---
 # qou-yh67
-$schema: bean/1.0.0
 title: 'GAP: derive boost-enhancement A≈2.05 (c=√A≈1.4305) from substrate — distinct angle: NZ ½ potential normalization κ_shape/κ_pot=2 + precision-ceiling prune'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:51:10Z
-updated_at: 2026-12-15T15:50:00Z
+updated_at: 2026-12-22T09:47:18Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -116,3 +115,5 @@ Not a Q_beta-ladder object, so the D re-check does not touch it. Card R4 propose
 
 ## R3-B routing 2026-12-15
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
+
+## 2026-12-22 — parked (owner card R4, option B).

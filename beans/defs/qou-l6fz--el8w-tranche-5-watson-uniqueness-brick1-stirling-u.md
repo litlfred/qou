@@ -1,6 +1,5 @@
 ---
 # qou-l6fz
-$schema: bean/1.0.0
 title: 'el8w tranche 5 (Watson uniqueness): brick1 Stirling UPPER bound n!<=e*sqrt(2pi n)(n/e)^n from factorial_isEquivalent_stirling; brick2 Gevrey1 remainder=>exp(-1/(sigma r)) decay; brick3 sector Phragmen-Lindelof uniqueness. Multi-session; NOT axiomatizable (anti-laundering). Mathlib lacks the upper Stirling bound.'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-13T00:31:38Z
-updated_at: 2026-12-20T11:18:52Z
+updated_at: 2026-12-22T09:47:10Z
 parent: qou-frzo
 ---
 
@@ -42,3 +41,6 @@ Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/proje
 
 
 2026-12-20 (drum thread, triage vs origin/main d50adb012f7): from qou-ahsy: the divergent (Gevrey-1) Nevanlinna-Sokal statement is not on main; watson_uniqueness_sector takes the half-plane factorisation as hypothesis. Next: one archimedean lemma in QOU/Transcendental/MathlibExt/ carrying a Gevrey-1 sector bound through Phi_t to what watson_uniqueness_rhp needs.
+
+## 2026-12-22 — parked (owner card R3)
+Infrastructure or clean-up with no current consumer. Restart when a result needs it.

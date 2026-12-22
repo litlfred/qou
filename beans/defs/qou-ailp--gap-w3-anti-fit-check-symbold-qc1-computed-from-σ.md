@@ -1,6 +1,5 @@
 ---
 # qou-ailp
-$schema: bean/1.0.0
 title: 'GAP W3: anti-fit check symbol(D_q)=C1 computed from Σ independently (kernel_eq_symbol, no target-matching)'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T01:47:27Z
-updated_at: 2026-12-15T12:15:41Z
+updated_at: 2026-12-22T09:46:49Z
 parent: qou-frzo
 ---
 
@@ -52,3 +51,6 @@ Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/m
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 — parked (owner card R1, option A)
+Research-scale (local q-difference classification at the ramified pole) with no consumer waiting. Restart: when a result needs the C1-to-spectral-curve bridge, or when the x = q^-2 probe (qou-qbe9x) shows the third site changes the slope inventory.

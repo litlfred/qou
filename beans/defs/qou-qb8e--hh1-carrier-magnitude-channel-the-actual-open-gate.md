@@ -1,14 +1,13 @@
 ---
 # qou-qb8e
-$schema: bean/1.0.0
 title: 'HH^1 carrier: the MAGNITUDE channel — the actual open gate for c_3'
-status: todo
+status: scrapped
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T10:15:00Z
-updated_at: 2026-12-15T15:49:59Z
+updated_at: 2026-12-22T09:47:16Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -540,3 +539,6 @@ Convention-D re-check (qou-3qla, merged PR #14606): this bean's target, the magn
 
 ## R3-B routing 2026-12-15
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
+
+## 2026-12-22 — scrapped as answered (owner card R4, option B)
+Its target, the magnitude of the C-frame c_3 bar-odd channel, has no D-frame counterpart: the D row is rational with c_3 = 1/2 exactly and a convergent ladder. See docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md.

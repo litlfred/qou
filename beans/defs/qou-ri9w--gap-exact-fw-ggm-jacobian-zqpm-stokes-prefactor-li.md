@@ -1,6 +1,5 @@
 ---
 # qou-ri9w
-$schema: bean/1.0.0
 title: 'GAP: exact FW->GGM Jacobian + Z[q^pm] Stokes prefactor linking 5₂ I_{0,0} to median-Borel resummation of Phi_{5₂}'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T19:03:18Z
-updated_at: 2026-12-15T12:15:44Z
+updated_at: 2026-12-22T09:47:13Z
 parent: qou-frzo
 ---
 
@@ -74,3 +73,5 @@ Grouped under theme R2 (knot-side Stokes, DT and Habiro); cards in /mnt/project-
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 — parked (owner card R2, option A)

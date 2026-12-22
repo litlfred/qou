@@ -1,6 +1,5 @@
 ---
 # qou-gfsr
-$schema: bean/1.0.0
 title: 'Constructive 5: dilog/Stokes/Borel asymptotics as Habiro-ring and formal-series statements'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-27T14:50:13Z
-updated_at: 2026-12-15T12:21:49Z
+updated_at: 2026-12-22T09:47:12Z
 parent: qou-dk7p
 ---
 
@@ -25,3 +24,6 @@ Grouped under theme R2 (knot-side Stokes, DT and Habiro); cards in /mnt/project-
 
 ## 2026-12-15 — not taken by the hyperbolic library thread
 That thread (issue #14395, P1–P5: Poincaré polyhedron theorem for ideal gluings, unconditional Vol(4₁), Vol(5₂)) declined: these are volume-conjecture analysis, not hyperbolic geometry. They stay in the resurgence lane. Cross-reference: its P5 supplies the volume target V(K) these asymptotics converge to.
+
+## 2026-12-22 — parked in this lane (owner card R2, option A)
+The hand-off was declined by the hyperbolic library thread (2026-12-15: volume-conjecture analysis, not geometry), so it stays here, parked.

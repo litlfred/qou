@@ -1,6 +1,5 @@
 ---
 # qou-u7hx
-$schema: bean/1.0.0
 title: 'R2-core opt 3: B2 sibling convergence — contribute normalization lemma if needed'
 status: todo
 type: task
@@ -8,8 +7,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T11:48:24Z
-updated_at: 2026-12-15T12:15:50Z
-parent: qou-frzo
+updated_at: 2026-12-22T09:47:09Z
+parent: b9cj
 ---
 
 ## Progress Note (2026-11-16, PR #8204)
@@ -29,3 +28,6 @@ The progress notes citing PR #8204 refer to batch PRs closed unmerged; their Lea
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): see below.
 Object is the alpha_EM R2-core loop measure, not the Q_beta ladder. R3 card proposes re-parenting it.
 Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — re-homed (owner card R3)
+Moved from qou-frzo to b9cj beside qou-5el3 (R2-core opt 1): its object is the alpha_EM loop measure, not resurgence.

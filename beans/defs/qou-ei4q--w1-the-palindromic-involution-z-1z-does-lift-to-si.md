@@ -1,6 +1,5 @@
 ---
 # qou-ei4q
-$schema: bean/1.0.0
 title: 'W1: the palindromic involution z -> 1/z DOES lift to Sigma, and it is the elliptic involution'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T04:35:46Z
-updated_at: 2026-12-15T12:15:42Z
+updated_at: 2026-12-22T09:46:49Z
 parent: qou-frzo
 ---
 
@@ -85,3 +84,6 @@ Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/m
 
 ## 2026-12-19 — Stab(B) finiteness formalised (thread "Prove antipode axiom independence")
 New `QOU/MassTheory/BranchStabiliserFiniteOrder.lean`, sorry-free, over any field: three fixed finite points force a scalar (`isScalar_of_three_fixed`); a Möbius map preserving a finite set with 3 finite points has finite order (`exists_pow_eq_id_of_mapsTo`); for q > 1, z ↦ qz preserves no such set (`no_finite_invariant_set_of_one_lt`). Uses Mathlib's GL(2,K) action on OnePoint K (6 Mathlib oleans built lean-direct). Commit a411e9fd85d on local branch claude/w1-branch-stabiliser-2026-12-19; push waits on the owner's branch card. Still prose only: the covering-space step and the "order ≤ 6" bound. Bean stays open: W1 (qou-d8de) is open.
+
+## 2026-12-22 — parked (owner card R1, option A)
+Research-scale (local q-difference classification at the ramified pole) with no consumer waiting. Restart: when a result needs the C1-to-spectral-curve bridge, or when the x = q^-2 probe (qou-qbe9x) shows the third site changes the slope inventory.

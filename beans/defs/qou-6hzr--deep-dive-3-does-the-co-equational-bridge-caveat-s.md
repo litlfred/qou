@@ -1,15 +1,14 @@
 ---
 # qou-6hzr
-$schema: bean/1.0.0
 title: 'Deep-dive 3: does the co-equational bridge caveat sink the c_k ↔ alien-derivative reframing (G4)?'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - alien-habiro
     - reorg-2026-10-04
 created_at: 2026-07-18T17:08:37Z
-updated_at: 2026-12-15T12:15:50Z
+updated_at: 2026-12-22T09:47:08Z
 parent: qou-frzo
 ---
 
@@ -32,3 +31,6 @@ The progress notes citing PR #8191 refer to batch PRs closed unmerged; their Lea
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): see below.
 D re-check answers this bean's question for the D frame: the D-frame c_k are rungs of a rational function (DFrameCkLadderExact) and carry no alien-derivative data. Proposed for scrapping on the R3 card; left todo until the owner answers.
 Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — scrapped as answered (owner card R3; owner chose A, then 'Build transseries')
+Under convention D the scored Q_beta row is a rational function (DFrameCkLadderExact, scored_ratio_in_hbar), so its c_k are rungs of a convergent expansion and every alien operator annihilates it (Sauzin arXiv:1405.0356v1 Lemma 4.2, Remark 27.2). The c_k carry no alien-derivative data. See docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md.

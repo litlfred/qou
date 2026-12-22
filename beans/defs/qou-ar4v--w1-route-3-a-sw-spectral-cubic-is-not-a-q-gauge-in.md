@@ -1,6 +1,5 @@
 ---
 # qou-ar4v
-$schema: bean/1.0.0
 title: 'W1 route 3: a SW spectral cubic is not a q-gauge invariant, so Sigma cannot be a q-difference module''s spectral curve'
 status: completed
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T10:59:36Z
-updated_at: 2026-12-20T11:18:51Z
+updated_at: 2026-12-22T09:46:49Z
 parent: qou-frzo
 ---
 
@@ -80,3 +79,6 @@ Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/m
 
 
 2026-12-20 (drum thread, triage vs origin/main d50adb012f7): done. The finding landed in PR #7208 (merged 2026-09-12): lean/QOU/MassTheory/QGaugeSpectralRigidity.lean, computations/probes/w1_route3_qgauge_spectral_rigidity_probe.py, docs/audits/2026-09-12-w1-route3-spectral-curve-not-a-q-gauge-invariant.md. Remaining route-3 readings noted on parent qou-frzo.
+
+## 2026-12-22 — parked (owner card R1, option A)
+Research-scale (local q-difference classification at the ramified pole) with no consumer waiting. Restart: when a result needs the C1-to-spectral-curve bridge, or when the x = q^-2 probe (qou-qbe9x) shows the third site changes the slope inventory.

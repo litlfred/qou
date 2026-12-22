@@ -1,6 +1,5 @@
 ---
 # qou-jwbq
-$schema: bean/1.0.0
 title: 'Door-i: analytic summation functor (RSZ ch.5 transcendental q-Borel/q-Laplace) — the ONLY surviving C1<->GGM bridge class (slope-changing); investigate + probe'
 status: completed
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-20T03:44:42Z
-updated_at: 2026-12-20T11:18:52Z
+updated_at: 2026-12-22T09:46:51Z
 parent: qou-frzo
 ---
 
@@ -44,3 +43,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 
 2026-12-20 (drum thread, triage vs origin/main d50adb012f7): done, bridge ruled out. docs/audits/2026-07-20-qlift-doorI-analytic-summation.md; formalised sorry-free as newtonSlopes_c1_ne_ggm (lean/QOU/MassTheory/ThetaSlopeArithmetic.lean:303), cited by c1-ggm-bar-parity-faces and qdifference-kernel-prolongation-symbol.
+
+## 2026-12-22 — parked (owner card R1, option A)
+Research-scale (local q-difference classification at the ramified pole) with no consumer waiting. Restart: when a result needs the C1-to-spectral-curve bridge, or when the x = q^-2 probe (qou-qbe9x) shows the third site changes the slope inventory.

@@ -1,14 +1,13 @@
 ---
 # qou-vnik
-$schema: bean/1.0.0
 title: 'W7: z-geometric C1<->SW Newton-polygon yes/no (GGM 1908.07065)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T15:53:20Z
-updated_at: 2026-12-15T12:15:44Z
+updated_at: 2026-12-22T09:46:48Z
 parent: qou-frzo
 ---
 
@@ -29,3 +28,6 @@ The progress notes citing PR #8201 refer to batch PRs closed unmerged; their Lea
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): see below.
 The module-level Newton-polygon answer is on main: QOU/MassTheory/ThetaSlopeArithmetic.lean (ggm_anisoclinic, pullback_cannot_reach_ggm): C1 slopes {1/2,1/2} and GGM {-1,+1} are inequivalent and no ramified pullback reaches GGM. Whether the z-geometric version asks anything more is put on the R1 card.
 Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — completed (owner card R1, option A)
+Answered on main: folio/quantum-observable-universe/lean/QOU/MassTheory/ThetaSlopeArithmetic.lean (ggm_anisoclinic, pullback_cannot_reach_ggm). C1 has Newton slopes {1/2,1/2}, GGM eq. 49 has {-1,+1}; they are inequivalent q-difference modules and no ramified pullback x -> x^(1/l) maps one to the other (slopes scale uniformly, RSZ Thm 2.2.1(iv)). Reopen if the z-geometric reading asks more than the module question.

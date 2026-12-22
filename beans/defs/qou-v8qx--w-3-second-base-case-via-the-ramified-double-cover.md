@@ -1,6 +1,5 @@
 ---
 # qou-v8qx
-$schema: bean/1.0.0
 title: w_3 second base case via the ramified double cover (adjoin q^1/2, x^1/2) — the one route nothing excludes
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T07:00:39Z
-updated_at: 2026-12-15T12:15:43Z
+updated_at: 2026-12-22T09:46:50Z
 parent: qou-frzo
 ---
 
@@ -82,3 +81,6 @@ Checked against origin/main 129211883: not completed, not superseded; stays todo
 The progress notes citing PR #8199, #8531 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — parked (owner card R1, option A)
+Research-scale (local q-difference classification at the ramified pole) with no consumer waiting. Restart: when a result needs the C1-to-spectral-curve bridge, or when the x = q^-2 probe (qou-qbe9x) shows the third site changes the slope inventory.

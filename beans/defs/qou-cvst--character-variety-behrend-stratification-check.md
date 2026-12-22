@@ -1,6 +1,5 @@
 ---
 # qou-cvst
-$schema: bean/1.0.0
 title: Does the 4_1 character variety carry the odd-odd Behrend stratum the parity obstruction demands?
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T11:00:00Z
-updated_at: 2026-12-15T12:15:46Z
+updated_at: 2026-12-22T09:47:14Z
 parent: qou-frzo
 ---
 
@@ -47,3 +46,5 @@ Checked against origin/main 129211883: not completed, not superseded; stays todo
 The progress notes citing PR #8194 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R2 (knot-side Stokes, DT and Habiro); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — parked (owner card R2, option A)

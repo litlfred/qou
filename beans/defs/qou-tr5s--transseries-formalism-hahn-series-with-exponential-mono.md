@@ -1,14 +1,13 @@
 ---
 # qou-tr5s
-$schema: bean/1.0.0
 title: 'Transseries formalism: Hahn series with exponential monomials, for formal error tracking and the polylog/dilog asymptotics'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T20:05:00Z
-updated_at: 2026-12-15T12:15:48Z
+updated_at: 2026-12-22T09:47:11Z
 parent: qou-dk7p
 ---
 
@@ -75,3 +74,6 @@ Remaining: stage 2 (formal d/dh on `Trans`, non-vacuity of the `AlienBridgeEquat
 Checked against origin/main 129211883: not completed, not superseded; stays todo.
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
 Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — claimed (owner card R3 plus owner's words 'Build transseries', relayed by the coordinator)
+Start the Lean transseries library: Hahn series with exponential monomials, ring-first.

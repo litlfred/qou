@@ -1,6 +1,5 @@
 ---
 # qou-vr3q
-$schema: bean/1.0.0
 title: 'Deep-dive 1: G3 monodromy/Stokes-constant keystone — derive A_ω (odd-face Q_β/Φ_b) as GGM 3d-index integer count'
 status: todo
 type: task
@@ -10,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-18T17:08:37Z
-updated_at: 2026-12-15T15:49:58Z
+updated_at: 2026-12-22T09:47:16Z
 parent: qou-avtq
 ---
 
@@ -132,3 +131,5 @@ Knot-side result (5_2/4_1 GGM Stokes data) stands under D; its odd-face Q_beta u
 
 ## R3-B routing 2026-12-15
 Re-checked on main; not answered. Routed (ranked) per /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/keystone-handoff.md.
+
+## 2026-12-22 — joined the knot-side work (owner card R4, option B). Parked with the other knot-side beans of card R2 until that work needs it.

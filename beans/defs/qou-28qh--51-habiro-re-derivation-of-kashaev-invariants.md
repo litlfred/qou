@@ -1,14 +1,13 @@
 ---
 # qou-28qh
-$schema: bean/1.0.0
 title: 5.1 Habiro re-derivation of Kashaev invariants
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-12-15T12:15:47Z
+updated_at: 2026-12-22T09:47:12Z
 parent: qou-dk7p
 ---
 
@@ -52,3 +51,5 @@ Checked against origin/main 129211883: not completed, not superseded; stays todo
 Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): see below.
 P1-P5 and P6.1/P6.3 are on main (#9592, #9664, #9684, #10938). Open: twist knots at every colour (P6.2b) and Habiro's general theorem (P6.2c).
 Grouped under theme R2 (knot-side Stokes, DT and Habiro); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
+
+## 2026-12-22 — claimed (owner card R2, option A): step P6.2b, twist knots at every colour via Masbaum 2003 Theorem 5.1, as Lean shown to the owner before a math PR.
