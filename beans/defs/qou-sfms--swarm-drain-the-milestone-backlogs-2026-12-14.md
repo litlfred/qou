@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T21:47:44Z
+updated_at: 2026-12-22T21:52:00Z
 parent: qou-swrm
 ---
 
@@ -651,3 +651,7 @@ Batches 1 to 3 are merged. Next: the schemas/ declaration (qou-pjfi).
 ## 2026-12-22T21:47Z thread "Drain the exposition backlog lane"
 
 PR #17585 merged 2026-12-22 21:44Z. On main at 286c7ee896 the voice audit finds 0 declaration names (L2), 1 "Lean" (L1, `mass-endomorphism/binding-period-involution-statistic-proof.md:8`) and 3 "we" (L3: `lifting-and-descent/categorical-jet-prolongation-proof.md:5`, `mass-endomorphism/rogers-dilogarithm-real-line-proof.md:11`, `appendix-mass-binding-algorithms/fivetwo-saddle-integral-proof.md:8`), all from other PRs merged today. They go into the next exposition PR; then issue #17303 can close. PR #17660 (small slips) is with the steward at fb145db1a9.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+B1 lane: qou-jv2n completed on evidence; qou-tgq7 and qou-gd5s proved in Lean, same card as qou-8wbk and qou-vlow (issue #17669). PR #17630 updated to head 15b92c4b79.

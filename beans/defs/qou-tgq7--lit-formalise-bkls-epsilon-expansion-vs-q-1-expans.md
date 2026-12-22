@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:38Z
-updated_at: 2026-12-22T21:44:18Z
+updated_at: 2026-12-22T21:52:00Z
 parent: qou-i6e2
 ---
 
@@ -15,3 +15,7 @@ Owner (2026-11-25): 'bean up to lean formalize and add'; desired = author reques
 RESUME STATE 2026-11-25T16:30Z: generic Lean already proved in QOU/FluidDynamics/DECNavierStokes.lean (PR #9434, branch claude/qns-literature-formalization-2026-11-25, lean-direct exit 0). NEXT: paper-faithful statement + round-trip verdict + content block (.ts/.md, uses def:q-navier-stokes). BLOCKERS: none. ROUTE: restore oleans per AGENTS.md Step 0, lean -DautoImplicit=false -s 65536.
 
 _2026-12-22T21:44:18Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PROVED in Lean, issue #17669: QOU/Transcendental/FluidDynamics/HydrodynamicScaling.lean. nsResidual_dil = the paper's scaling identity (BKLS section 3, eq. 4): residual(v^eps,P^eps) = eps^3 residual(v,P) at fixed viscosity. nsResidual_qstep: at q = 1+eps with viscosity nu_q the residual is eps^3 times the EULER residual up to (eps^4/2)|Laplacian v|. The conclusion is already in the paper in def:qns-unit-layers (algebraic layer: Euler-type limit). Complete when merged.

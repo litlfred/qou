@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:36Z
-updated_at: 2026-12-22T21:44:33Z
+updated_at: 2026-12-22T21:52:00Z
 parent: qou-i6e2
 ---
 
@@ -22,3 +22,7 @@ RESUME STATE 2026-11-25T16:30Z: not started. Route (coordinator, owner question 
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T21:44:33Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PROVED in Lean, issue #17669: QOU/Transcendental/FluidDynamics/HorizonViscosity.lean, horizon_regular_iff_viscosity_eq (BKLS section 4, linear): with (r h')' = 0, h(r_c) = 0 and Brown-York stress r_c h'(r_c) = (eta/r_c - 1) sigma, sigma /= 0, h is bounded up to r = 0 iff eta = r_c. The three hypotheses are derived on paper, not in Lean; the Einstein component R_ij = -(r h')'/2 was checked symbolically. The QOU side was already done (ViscosityRegularityRoutes) and the owner ruled 2026-11-30 that the paper stays unchanged. Complete when merged.
