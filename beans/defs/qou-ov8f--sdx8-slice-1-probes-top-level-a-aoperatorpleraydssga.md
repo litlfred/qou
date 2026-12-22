@@ -103,3 +103,8 @@ Done: colour_cubic_branch_locus (exact double root modulo the discriminant), gro
 
 ## 2026-12-22 18:3xZ drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR) takes the remainder
 The 3D-binding thread did batches 1–3 (PRs #17427, #17459 and #17508, each stacked on the one before) and has stopped work on this item. Batch 4 covers the 36 files still counted on 17508's head (215dd891f64). It is on branch claude/sdx8-ov8f-batch4, stacked on 17508.
+Batch 4 is done: PR #17553 (issue #17552), stacked on #17508. The last 36 files are at zero for rootfind, fit and identify:
+- 3 changed: exact roots in bring_reeb, a certified cubic in collision_open_issues, and a measured-inverse label in allpairs.
+- 33 excluded, each with a reason.
+
+No value moved. I reran the three changed probes against #17508's head, and both their output and their witnesses are identical. The audit check is green and the strangler is clean. The item is finished once #17427, #17459, #17508 and #17553 merge.
