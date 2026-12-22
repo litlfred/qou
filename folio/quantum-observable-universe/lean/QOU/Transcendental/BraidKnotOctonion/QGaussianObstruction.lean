@@ -1,8 +1,9 @@
 import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.EventuallyPowLt
 import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.ExistsCrossingMeasure
-import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.NoFockVacuum
 import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.NotIntegrableExp
 import MathlibExt.CrossingMomentHankel
+import MathlibExt.CrossingMomentAlgebra
+import Mathlib.Analysis.InnerProductSpace.LinearMap
 
 /-!
 # The Bożejko–Speicher `q`-Gaussian for `q > 1`
@@ -45,9 +46,14 @@ theorem q_gaussian_obstruction {q : ℝ} (hq : 1 < q) :
   have hdet : ∀ n : ℕ, LinearMap.det (hankel q n) =
       ∏ k ∈ Finset.range (n - 1), qInt q (k + 1) ^ (n - (k + 1)) := fun n => by
     rw [det_hankel, prod_qFact]
-  refine ⟨fun 𝕜 V _ _ _ a c h1 h2 Ω h3 => no_fock_vacuum hq a c h1 h2 Ω h3,
+  refine ⟨fun 𝕜 V _ _ _ a c h1 h2 Ω h3 => ?_,
     eventually_pow_lt_crossingMoment hq, fun n => ⟨hdet n, ?_⟩,
     exists_probability_crossingMoment hq, fun μ hμ t ht => not_integrable_exp hq hμ ht⟩
+  · let B : V →+ V →ₗ[𝕜] 𝕜 :=
+      { toFun := fun x => innerₛₗ 𝕜 x, map_zero' := map_zero _, map_add' := map_add _ }
+    have hB : ∀ x, RCLike.reLm (B x x) = ‖x‖ ^ 2 := fun x => inner_self_eq_norm_sq (𝕜 := 𝕜) x
+    exact no_fock_vacuum RCLike.reLm B (fun x => hB x ▸ sq_nonneg _)
+      (fun x h => norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (hB x ▸ h))) hq a c h1 h2 Ω h3
   rw [hdet n]
   refine Finset.prod_pos fun k _ => pow_pos ?_ _
   exact Finset.sum_pos (fun i _ => pow_pos (by linarith) i) ⟨0, by simp⟩

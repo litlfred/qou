@@ -7,6 +7,9 @@ import Leitner2005.RingTheory.FormalGroup.StrongMultiplicativity
 import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
+import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
+import Leitner2005.RingTheory.GroebnerShirshov.OrderedBasis
+import Leitner2005.RingTheory.GroebnerShirshov.PBW
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.ChangeOfBasis
 import Leitner2005.Thesis.DistCommutativeModel
@@ -46,6 +49,8 @@ General results:
   into the commutative product plus `ε π_<` (Prop. 3.2.3);
 * `Leitner2005.RingTheory.GroebnerShirshov.LiePBW` (`GroebnerShirshov`, imports `UGB`): Jacobi
   implies Gröbner–Shirshov, and PBW for a finite basis (Prop. 3.2.1, Cor. 3.2.2);
+* `Leitner2005.RingTheory.GroebnerShirshov.PBW` (`GroebnerShirshov.PBW`): Jacobi if and only if
+  Gröbner–Shirshov, and PBW, for any ordered basis (Prop. 3.2.1, Cor. 3.2.2);
 * `Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms` (`GroebnerShirshov`, imports `UGB`):
   over a field, `A = I ⊕ O(I)` and the leading-monomial criterion for a Gröbner basis
   (Props. 3.1.5, 3.1.6).

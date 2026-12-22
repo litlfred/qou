@@ -1,6 +1,9 @@
 import MathlibExt.CrossingMoments
 import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Algebra.Algebra.Basic
+import Mathlib.Algebra.Order.Ring.Basic
 import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Abel
 
 /-!
@@ -72,5 +75,22 @@ theorem form_antisymmetric_sq {V : Type*} [AddCommGroup V] [Module R V] (B : V �
     zero_add, if_true]
   simp
   ring
+
+/-- **No `q`-Fock space for `q > 1`.**  Let `K` be an ordered commutative ring,
+`R` a commutative `K`-algebra with a `K`-linear "real part" to `K`, and `B` a
+form whose real part is positive definite.  Two modes with the `q`-commutation
+relations, creators adjoint to annihilators, have no nonzero vacuum. -/
+theorem no_fock_vacuum {K V : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Algebra K R] [AddCommGroup V] [Module R V] (re : R →ₗ[K] K) (B : V →+ V →ₗ[R] R)
+    (hpos : ∀ x, 0 ≤ re (B x x)) (hdef : ∀ x, re (B x x) = 0 → x = 0)
+    {q : K} (hq : 1 < q) (a c : Fin 2 → V →ₗ[R] V) (hadj : ∀ i x y, B (c i x) y = B x (a i y))
+    (hcomm : ∀ i j x, a i (c j x) - algebraMap K R q • c j (a i x) = if i = j then x else 0)
+    (Ω : V) (hΩ : ∀ i, a i Ω = 0) : Ω = 0 := by
+  have h := congrArg re (form_antisymmetric_sq B (algebraMap K R q) a c hadj hcomm Ω hΩ)
+  have e : 2 * (1 - algebraMap K R q) * B Ω Ω = (2 * (1 - q)) • B Ω Ω := by
+    rw [Algebra.smul_def, map_mul, map_sub, map_one, map_ofNat]
+  rw [e, map_smul, smul_eq_mul] at h
+  refine hdef Ω (le_antisymm ?_ (hpos Ω))
+  nlinarith [hpos (c 0 (c 1 Ω) - c 1 (c 0 Ω)), hpos Ω]
 
 end MathlibExt.CrossingMoments
