@@ -4030,6 +4030,7 @@ import QOU.Transcendental.Bridges.Exponential.CosRootOfUnity
 import QOU.Transcendental.Bridges.Exponential.Exp
 import QOU.Transcendental.Bridges.Exponential.Theta
 import QOU.Transcendental.Bridges.Exponential.Trig
+import QOU.Transcendental.Bridges.Exponential.Trig.SinEqValue
 import QOU.Transcendental.Bridges.Gamma.GammaAtlas
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Transcendental.Bridges.Gamma.GammaRat
