@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1651",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
+  "decides": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
+  "statement": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Erratum E5.3 with Lean pair",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L64",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L64",
+      "quote": "Erratum E5.3 with Lean pair"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuPELNyoysefmMNf4JC7hhy2"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2VNLW4Vx9AZg9ggbFbaD1Z"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-skf0"
+    },
+    {
+      "kind": "file",
+      "ref": "`FothLeitner2003/LeavesErratum.lean`; errata-list E5.2, E5.3; bean qou-skf0"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 64"
+    }
+  ],
+  "summary": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
+  "createdAt": "2026-12-19",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L64",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

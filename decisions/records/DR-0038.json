@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L255",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L255",
+      "ref": "docs/coordination/owner-rulings.md#L445",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L445",
       "quote": "we should explore it through the groupner basis gamma gamma production viewpoint. We should be able to see when we can add another electron and track what happens within the knot convolution operators as it binds … model the physics so a photon can excite an electron and a particle interaction. Also model the interaction where an electron gets bound"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 255"
+      "note": "from owner-rulings.md line 445"
     }
   ],
   "summary": "Magic shells are to be studied through the γγ / Gröbner–Shirshov view",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L255",
+  "targetLabel": "docs/coordination/owner-rulings.md#L445",
   "tags": {
     "roles": [
       "adjudicator",

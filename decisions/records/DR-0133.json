@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L202",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L202",
+      "ref": "docs/coordination/owner-rulings.md#L392",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L392",
       "quote": "critical analysis. then formalize and lean prove all assertions and incorporate to paper (assuming no critical/non-resolvable issues) … Test whether an existing rule already forces it"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 202"
+      "note": "from owner-rulings.md line 392"
     }
   ],
   "summary": "Critique, then formalise and incorporate the external photon-depth / holography discussion, unless a critical issue blocks it",
   "createdAt": "2026-11-25",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L202",
+  "targetLabel": "docs/coordination/owner-rulings.md#L392",
   "tags": {
     "roles": [
       "adjudicator",

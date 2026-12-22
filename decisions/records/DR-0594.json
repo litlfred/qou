@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L131",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L131",
+      "ref": "docs/coordination/owner-rulings.md#L321",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L321",
       "quote": "Keep U-1, derive the braid first"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 131"
+      "note": "from owner-rulings.md line 321"
     }
   ],
   "summary": "U-1 stays; derive which braid fixes the electron unit before any swap",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L131",
+  "targetLabel": "docs/coordination/owner-rulings.md#L321",
   "tags": {
     "roles": [
       "adjudicator",
