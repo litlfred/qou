@@ -52,6 +52,7 @@ import BraidKnotOctonion.HeckeSemisimpleReal
 import BraidKnotOctonion.HeckeWedderburnAnyChar
 import BraidKnotOctonion.HeckeWedderburnDataGeneral
 import BraidKnotOctonion.HeckeWedderburnGeneral
+import BraidKnotOctonion.SeminormalIrreducibles
 import BraidKnotOctonion.HomflySkeinReference
 import BraidKnotOctonion.HookLengthFormula
 import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
