@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T19:08:39Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-22T11:00:00Z
 parent: qou-ddmn
 ---
 
@@ -33,3 +33,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: GAP: Frobenius manifolds (Dubrovin) are the literature for the metric-from-pairing step and are uncited. Status todo; last recorded section before today: "2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+- 2026-12-22 triage: re-measured on main, and there are still no hits for 'Frobenius manifold' or 'Dubrovin' in folio content. The motivating bean qou-dygk was scrapped as a duplicate of qou-h0ou, so this citation gap now belongs with qou-h0ou. Adding the citation is a content change and needs an owner card naming the block.
