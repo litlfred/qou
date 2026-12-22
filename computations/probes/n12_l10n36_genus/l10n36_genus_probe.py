@@ -165,6 +165,7 @@ def main():
            "computedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(), "commitSha": sha,
            "word": WORD, "assertions": assertions, "data": W,
            "allPassed": all(a["passed"] for a in assertions)}
+    out.setdefault("scriptFile", os.path.basename(__file__))
     with open(os.path.join(HERE, "l10n36-genus.witness.json"), "w") as f:
         json.dump(q0_stamped(out, "independent", 'exact link topology (snappy/spherogram/sympy); reads no q0'), f, indent=1, default=str)
     print("allPassed", out["allPassed"])
