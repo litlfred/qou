@@ -1,5 +1,7 @@
-import MathlibExt.CrossingMomentMeasure
-import MathlibExt.CrossingMomentGrowth
+import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.EventuallyPowLt
+import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.ExistsCrossingMeasure
+import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.NoFockVacuum
+import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.NotIntegrableExp
 import MathlibExt.CrossingMomentHankel
 
 /-!
@@ -7,8 +9,11 @@ import MathlibExt.CrossingMomentHankel
 
 The combinatorics (crossings of matchings, `q`-Hermite polynomials, Hankel
 determinants) is over any commutative ring in `MathlibExt/CrossingMoments.lean`
-and `MathlibExt/CrossingMomentHankel.lean`.  Here it is put together for a real
+and `MathlibExt/CrossingMomentHankel.lean`, and the rest of the algebra is in
+`MathlibExt/CrossingMomentAlgebra.lean`.  Here it is put together for a real
 number `q > 1`.
+
+Archimedean step: T2 q_gaussian_obstruction
 -/
 
 namespace BraidKnotOctonion.QGaussian
