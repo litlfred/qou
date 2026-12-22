@@ -373,3 +373,7 @@ Lane C progress (thread "Drain the exposition backlog lane"): 20 beans closed as
 - Closed with evidence: completed qou-6t49, qou-2srd (all children done), qou-k6is, qou-ccst, qou-gl32, qou-qs5m, qou-nq50; scrapped as superseded by the 2026-12-18 three-volume ruling: qou-vwu9, qou-akee, qou-ywsk, qou-dlet, qou-65xt.
 - In progress: qou-nq51, qou-nq54 (complete when PR #17162 merges; owner tapped "Merge PR 17162").
 - Remaining D1 items are research or derivation; next step is an owner card on which cluster to probe first.
+
+## 2026-12-22 drain lane D3 (part 2) progress
+
+All 209 items in D3-10v9-part2.tsv swept on main 11ee557d6c2. 8 closed with quoted evidence (qou-0w42, qou-g7f6, qou-nmpr, qou-2pnv, qou-04ub, qou-l2ob and two earlier). 1 precision fix prepared (qou-hgm6, mpmath patch in /mnt/project-files/drain-d3-2026-12-22/). 3 released with notes. 7 are claimed by other threads and were skipped. Three content items (parameter-locality block, idt1 supersede, qou-na7x Lean port) are on one owner card in thread "Prove the 3D binding network conjectures". The rest are open research items, last touched within the past week, with nothing to close mechanically.
