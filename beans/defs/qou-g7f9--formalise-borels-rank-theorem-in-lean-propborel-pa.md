@@ -61,3 +61,9 @@ Issue #17599. M1 and M2: PR #17600. M3a: PR #17601. Owner tapped "Open it, merge
 - `QOU/Transcendental/MathlibExt/BorelRankStatement.lean`: `BorelRankTheorem F`, the statement only. Nothing proves it; `provedIn borel1974` stays.
 - Cited, not proved: the primitive part of H_n(GL(R);ℚ) is Quillen's K_n(R) ⊗ ℚ (Milnor-Moore).
 - Next: M3c, derive `BorelRankTheorem F` from Borel's list of stable generators (5, 9, 13, ... per real place; 3, 5, 7, ... per complex place), taken as a hypothesis.
+
+**2026-12-22, M3c written on the same branch** (`claude/rational-k-groups-2026-12-22`, no PR until the owner answers a card).
+
+- `MathlibExt/BorelStableGenerators.lean`: `hasBorelRanks_iff_hasStableGenerators`. For any commutative ring O and any r1, r2, the primitive part of H_m(GL(O);ℚ) has a basis indexed by Borel's generators of degree m for all m ≥ 2 if and only if the ranks are Borel's. Either side is a hypothesis for 𝓞 F.
+- Build, axioms, lint, KG check and all 14 ratchets clean.
+- Left: M3d, Borel's computation of the stable cohomology itself (reduction theory, Borel-Serre, van Est). None of it is in Mathlib, and it is a multi-year formalisation.
