@@ -2,13 +2,13 @@
 # qou-9c5t
 $schema: bean/1.0.0
 title: 'qou-tower: sparse normal-form vectors, generator actions, word sweep, mod-p sweep'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:56:05Z
-updated_at: 2026-12-22T21:30:15Z
+updated_at: 2026-12-22T22:39:52Z
 parent: qou-2swo
 ---
 
@@ -30,3 +30,6 @@ Remaining items: adapter from gs_basis::TemperleyLiebBasis, Bratteli path basis,
 
 ## 2026-12-22 PR open
 PR 17664 (issue 11112); owner tap 21:24Z, merge when checks pass.
+
+## 2026-12-22 done
+PR #17664 is on main (issue #11112 closed). All listed items are done: the Temperley-Lieb adapter, the Bratteli path basis and the preregistered mod-p sweep against the exact gate. Not part of this bean's list: a GPU version, and F4 for quotients whose basis is unknown.
