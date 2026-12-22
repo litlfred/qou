@@ -2,7 +2,7 @@
 # qou-r2uk
 $schema: bean/1.0.0
 title: Formalise existence of the HOMFLYPT polynomial and freeness of Sk(S³) on the unknot in Lean (prop:skein-generation, provedIn lickorish1997)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -26,3 +26,5 @@ Lean proves that Sk(S³) over Q(a,q) is free of rank one on the unknot (spanning
 ## 2026-12-22, backlog lane 2 (evening)
 
 qou-ynv6 was a duplicate and is scrapped; the work continues here. Its acceptance test, kept here: the statement in the form the block uses, no empirical values, no new axioms, lean.ref pointing at it, and the block's caveat updated.
+
+- 2026-12-22 claimed by thread "Build knot-theory Lean layer" (round 5, knot-layer cited).

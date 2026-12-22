@@ -2,7 +2,7 @@
 # qou-1js9
 $schema: bean/1.0.0
 title: Formalise alexander1923 in Lean (prop:alexander-theorem, provedIn)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -33,3 +33,5 @@ Lean proves the statement alexander1923 gives at the locator above, in the form 
 ## 2026-12-22, backlog lane 2 (evening)
 
 qou-twvk was a duplicate and is scrapped; the work continues here. Its acceptance test, kept here: a Lean proof that every PL link is isotopic to a closed braid, on a geometric link carrier; lean.ref of prop:alexander-theorem points at the theorem.
+
+- 2026-12-22 claimed by thread "Build knot-theory Lean layer" (round 5, knot-layer cited).

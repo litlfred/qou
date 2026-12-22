@@ -2,7 +2,7 @@
 # qou-37dd
 $schema: bean/1.0.0
 title: Formalise birman1974 in Lean (prop:markov-theorem, provedIn)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -33,3 +33,5 @@ Lean proves the statement birman1974 gives at the locator above, in the form the
 ## 2026-12-22, backlog lane 2 (evening)
 
 qou-b44n was a duplicate and is scrapped; the work continues here. Its acceptance test, kept here: a Lean proof that braids with isotopic closures are Markov equivalent, on a geometric link carrier; lean.ref points at it. The easy direction is already proved in LinkCarrier.lean.
+
+- 2026-12-22 claimed by thread "Build knot-theory Lean layer" (round 5, knot-layer cited).

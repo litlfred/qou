@@ -2,7 +2,7 @@
 # qou-t0no
 $schema: bean/1.0.0
 title: 'Formalise in Lean the Seifert genus of torus knots and twist knots (cited seifert1935 in thm:embeddability-closure)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -29,3 +29,5 @@ Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 not
 ## Fill-lean 2026-12-11 (qou PR #13693, branch claude/fill-lean-E-2026-12-11)
 
 RESEARCH: no Seifert surfaces/genus/Alexander polynomial in Mathlib or the repo; lower bound 2g >= deg Delta is topological. Multi-week.
+
+- 2026-12-22 claimed by thread "Build knot-theory Lean layer" (round 5, knot-layer cited).
