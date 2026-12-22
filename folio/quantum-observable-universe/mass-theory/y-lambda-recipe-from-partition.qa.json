@@ -19,8 +19,26 @@
         "reviewed_sha": "cda3c58ecd3237219727f6b3035a693e41b418cb",
         "evidence": "y_lambda_recipe states: Markov trace = sum of S_lambda/(1+q^2)^n chi^lambda, normaliser (1+q^2)^n, vanishing beyond two rows, for q not a root of unity; the text proves the same by the Schur polynomial at (1, Q). The level computation in step 2 and the n = 2 example are elementary and in the text only.",
         "notes": "Author's own reading, not an independent review."
+      },
+      {
+        "field_hash": {
+          "md": "5933c8f15904",
+          "ts": "0a96846ed191",
+          "lean": "03ac5295953f",
+          "lean_statement": "1125b9ea5d35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T22:26:25.399Z",
+        "reviewed_sha": "b1b5f18f78d2d2a6f00d04bd3df38194010fabab",
+        "evidence": "Reread after merging main: the proof keeps main's scope paragraph with the Wenzl citation and this branch's derivation of the weights in Q; each step matches its Lean declaration.",
+        "notes": "Merge of main into claude/finished-proofs-batch."
       }
     ]
   },
-  "updated_at": "2026-12-22T18:10:24.630Z"
+  "updated_at": "2026-12-22T22:26:25.399Z"
 }
