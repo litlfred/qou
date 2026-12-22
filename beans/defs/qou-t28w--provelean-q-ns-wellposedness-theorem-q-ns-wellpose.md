@@ -12,7 +12,7 @@ tags:
     - cited-sorry
     - paper-qou
 created_at: 2026-08-01T23:31:05Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2026-12-22T16:22:00Z
 parent: qou-gdcu
 ---
 
@@ -77,3 +77,7 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-15 — Lean honesty re-check (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 On main `q_ns_wellposedness` (`QOU/Transcendental/FluidDynamics/q_ns_wellposedness.lean`) takes `[ctx : QNsWellposednessContext]` as a hypothesis; `canonical_q_ns_wellposedness` evaluates it in a degenerate zero-flow context only to show the hypothesis is satisfiable, not as a proof of the conjecture. Nothing to change for honesty; the open conjecture stays open, so the bean stays todo.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Partial progress from qou-1gpn: existence, uniqueness, smoothness and the energy inequality are proved without hypotheses on the solution for the incompressible flow at finite rank (`global_solution`). The infinite-rank statement at fixed q > 1 stays open, and nothing here is uniform as q -> 1.

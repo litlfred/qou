@@ -2,14 +2,14 @@
 # qou-rc4t
 $schema: bean/1.0.0
 title: 'Constructive: real-closed (Tarski) route for finite-N comparisons'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:25:00Z
-updated_at: 2026-12-22T16:21:10Z
+updated_at: 2026-12-22T16:22:00Z
 parent: qou-dk7p
 ---
 
@@ -51,3 +51,7 @@ Still open: Bernstein completeness proof; locatedness without the bounds hypothe
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T16:21:10Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED: the scope (finite N only) is met, and the two items listed as open on 2026-11-27 are proved on main. `exists_bernstein_certificate` (QOU/Core/TarskiSignBernstein.lean): over any Archimedean ordered field, a polynomial with f >= δ > 0 on [0,1] has a positive Bernstein certificate, so the certificate search always terminates. `gonshorCut_located'` (QOU/Core/TarskiSignUnbounded.lean): locatedness without the bounds hypothesis. Recompiled from source at main b8421f26e5, standard axioms at most. Floors of <4_1>_N are on main for N = 3..24, and the exposition block prop:tarski-sign-decision-depth exists. The limit N -> infinity was out of scope from the start; larger N is a mechanical run of the generator.
