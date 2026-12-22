@@ -482,3 +482,7 @@ Closed with evidence: qou-wv8g (all 12 salvage modules on main), qou-ng5n (17 re
 
 ## 2026-12-22 16:05Z stale-claim sweep (lattice-stiffness thread)
 287 in-progress beans quiet >48 h, outside the round-5 lane files and not named by any open PR, reset to todo with a note (owner rule 2026-11-29). Held: 20 in lane files, 19 named by open PRs, handoff/swarm/sprint beans and prn1. Freed ids by area: /mnt/project-files/milestone-drain-2026-12-22/round5/freed-2026-12-22-stale-claims.tsv
+
+## 2026-12-22T15:58:54Z, lane 3 of 3 (R5-N2)
+
+qou-tx5g, qou-n0wz, qou-vfmg and qou-dm62 are proved in Lean on a local branch; one owner card is posted. PR #17325 waits for its merge card. Filed qou-1tp7 (chi-minus-six chain, steps 4 and 5).
