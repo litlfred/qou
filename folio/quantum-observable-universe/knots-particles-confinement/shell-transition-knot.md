@@ -52,4 +52,4 @@ $$
 $$
 With $t = 3$ the levels $N = 3, 4, 5, 6$ give $20 + 8$, $40 + 10$, $70 + 12$ and $112 + 14$, so the first seven closures are $\{2, 8, 20, 28, 50, 82, 126\}$. No other threshold gives this list: a smaller $t$ changes one of the closures $2$, $8$, $20$, and a larger one leaves $C_3 = 40$ in place of $28$. The level assignments are in [Table 2](#tbl:shell-transition-knot-table2-data) and the state counts $2(N+1)$ in [Table 3](#tbl:shell-transition-knot-table3-data).
 
-The closed form, the list at $t = 3$, its uniqueness and the range of the criterion are proved in Lean (`QOU.Conjectures.three_mul_shellClosure`, `shellClosure_eq_stabilityPairs_iff`, `spinOrbit_criterion_iff`).
+The closed form, the list at $t = 3$, its uniqueness and the range of the criterion are proved.

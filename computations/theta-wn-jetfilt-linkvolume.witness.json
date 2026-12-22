@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-03T23:42:12.647696+00:00",
-  "commitSha": "8ceb0af0dfc1ddb520b2ce5f721bd18f3a51fa39",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T16:58:53.407936+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "aDn_times_volume_does_not_close_magnitude",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 185,
+  "durationMs": 5,
   "computation": "theta-wn-jetfilt-linkvolume",
   "scriptFile": "theta_wn_jetfilt_linkvolume.py",
-  "scriptHash": "1b07282503b8",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "5496e8ec14cd",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "clarabel": "0.11.1"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/theta_wn_jetfilt_linkvolume.py"
+    ],
+    "reproduce": "python3 -u computations/theta_wn_jetfilt_linkvolume.py"
   },
   "description": "Closure option 1 refined: jet-filtration × hyperbolic link-volume. The volume is the correct isospin carrier (³H>³He), but a_D^(n)·Vol does not close the magnitude — ⁴He magic shell wants 2·A multiplicity ≠ a_D^(4); deuteron Hopf Vol=0 is a structural wall. Narrows w_n(K) to (multiplicity)×Vol_n(K). No fit.",
   "data": {

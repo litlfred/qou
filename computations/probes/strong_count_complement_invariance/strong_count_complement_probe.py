@@ -6,6 +6,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
@@ -57,7 +58,8 @@ def main():
                                    "pairs": h2_pairs},
         "N_negative_control_face_eq1": {"fails_as_expected": n_fail > 0, "n_noninvariant": n_fail},
     }
-    (HERE / "strong-count-complement.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "strong-count-complement.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+        reason="reads no value of q0: integer simplicial cell counts on FCC lattice placements only"), indent=1) + "\n")
     print(json.dumps({k: (v if k == "A_range" else {kk: vv for kk, vv in v.items() if kk != "pairs"})
                       for k, v in out.items()}, indent=1))
     print("differing types:", Counter(t for p in h2_pairs for t in p["differ"]))

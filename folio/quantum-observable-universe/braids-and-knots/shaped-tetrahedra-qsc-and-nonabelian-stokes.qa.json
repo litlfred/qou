@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a3f34775b8d",
+          "ts": "be70e1569d9f",
+          "lean": "69650f254095",
+          "lean_statement": "17e8a85f9ad5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:38:49.307Z",
+        "reviewed_sha": "3327593f2942cc4d7d155694f900f90b143dc432",
+        "notes": "t = 0 specialisation now names the independent slots W_{qt}, W_t of the cleared relation, which is exactly how the Lean IsQSchwarzChristoffelStep takes them (Wt, Wqt free). (RT-3 pass 21, 2026-12-22)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:38:49.307Z"
+}

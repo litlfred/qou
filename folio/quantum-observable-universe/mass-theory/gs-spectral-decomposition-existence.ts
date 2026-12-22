@@ -31,6 +31,7 @@ export default conjecture({
     "audit-flag-13a",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Residue at a root of unity defined as Habiro evaluation, with membership in the Habiro ring as the stated hypothesis; reality claimed only for bar-invariant elements. Owner card tap 17:28:04Z 2026-12-15, option \"Habiro evaluation\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     {
       kind: "caveat",
       date: "2026-11-24",

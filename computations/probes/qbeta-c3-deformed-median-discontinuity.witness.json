@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T11:10:00.624243+00:00",
-  "commitSha": "f2cee621a2b241599a35bfc3de9d88db3a622c88",
+  "computedAt": "2026-12-22T15:59:42.834015+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "onray_reproduces_committed_resummation",
-      "computed": "0.0000000000003220136695625280813004252342267448438880603318616990537764359010826865",
+      "computed": "0.000000000000322013669562528081300425234226744843888060331861699053776436",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.02",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "qbeta-c3-deformed-median-discontinuity",
   "scriptFile": "qbeta_c3_deformed_median_discontinuity_probe.py",
-  "scriptHash": "3a0125079f27",
-  "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+  "scriptHash": "d2f75f61842b",
+  "scriptCommitSha": "e41241384a435c80d161c14047de2cee632f92b5",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

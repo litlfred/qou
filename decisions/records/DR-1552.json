@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1429",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1429",
+      "ref": "docs/coordination/owner-rulings.md#L1444",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1444",
       "quote": "Retire to the recycle bin"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1429"
+      "note": "from owner-rulings.md line 1444"
     }
   ],
   "summary": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1429",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1444",
   "tags": {
     "roles": [
       "adjudicator",

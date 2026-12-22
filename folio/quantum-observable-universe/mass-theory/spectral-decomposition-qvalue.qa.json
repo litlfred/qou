@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a8ac54a4bb20",
+          "ts": "9a962394eee6",
+          "lean": "5d7383f2a283",
+          "lean_statement": "f882d97318fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:03:18.357Z",
+        "reviewed_sha": "1343235eb60ed9c732020a4a6cba2104af5f1cab",
+        "notes": "Commentary term only: log_q is the base-q logarithm (RT-3 pass 22, owner card 2026-12-22). Formal statement and Lean unchanged."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:03:18.357Z"
+}

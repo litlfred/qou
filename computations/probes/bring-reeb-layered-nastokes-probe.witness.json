@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath-105dps",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-28T13:07:54.251723+00:00",
-  "commitSha": "b745052dfe52bd67c1fd897e24fbb04c95b913b3",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:30:57.531989+00:00",
+  "commitSha": "893b683db6ff1d616fe1501437533969290aaf2e",
   "assertions": [
     {
       "name": "proton_pin_identity_residual_zero_to_90dps",
@@ -54,27 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 164,
+  "durationMs": 2980,
   "computation": "bring-reeb-layered-nastokes-probe",
   "scriptFile": "bring_reeb_layered_nastokes_probe.py",
-  "scriptHash": "b445d2cfa85c",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "4c173b69ef65",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 105,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

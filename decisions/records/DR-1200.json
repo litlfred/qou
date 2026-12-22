@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1220",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1220",
+      "ref": "docs/coordination/owner-rulings.md#L1226",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1226",
       "quote": "Conditional, Higgs Open"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1220"
+      "note": "from owner-rulings.md line 1226"
     }
   ],
   "summary": "In the rebuilt dictionary, W = σ₀⁴ and Z = σ₀⁶ are Conditional on `conj:electroweak-higgs-torus-link-triplet`, and the Higgs boson σ₀⁸ stays Open (the 2026-12-04 ruling stands)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1220",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1226",
   "tags": {
     "roles": [
       "adjudicator",

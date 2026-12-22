@@ -51,8 +51,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L94",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L94",
+      "ref": "docs/coordination/owner-rulings.md#L98",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L98",
       "quote": "Accept + re-check retirements"
     }
   ],
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 94"
+      "note": "from owner-rulings.md line 98"
     }
   ],
   "summary": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L94",
+  "targetLabel": "docs/coordination/owner-rulings.md#L98",
   "tags": {
     "roles": [
       "adjudicator",

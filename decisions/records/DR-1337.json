@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L149",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L149",
+      "ref": "docs/coordination/owner-rulings.md#L153",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L153",
       "quote": "Draft PR and score MIN + O1"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 149"
+      "note": "from owner-rulings.md line 153"
     }
   ],
   "summary": "Bulk terms: open a draft probe PR (probe, results, this ledger row; no paper content) and score the placement-allowed min cell cap together with the j = 1 octahedral weight",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L149",
+  "targetLabel": "docs/coordination/owner-rulings.md#L153",
   "tags": {
     "roles": [
       "adjudicator",

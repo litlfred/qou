@@ -60,7 +60,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import cos, fabs, log, mp, mpf, nstr, pi, polylog, polyroots, re
+from mpmath import cos, fabs, log, mp, mpf, nstr, pi, polylog, re
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -68,6 +68,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 def L(t):
@@ -80,7 +81,7 @@ def main() -> int:
     TOL = mpf(10) ** -30
     gates, l1 = [], pi ** 2 / 6
 
-    w3, w2, w1 = sorted(re(r) for r in polyroots([1, -2, -1, 1], maxsteps=300, extraprec=300))
+    w3, w2, w1 = sorted(re(r) for r in certified_poly_roots([1, -2, -1, 1]))
     al, be, ga = 1 / (2 * cos(2 * pi / 7)), 1 / (2 * cos(pi / 7)), 2 * cos(3 * pi / 7)
 
     # ---- G1: Kirillov's cubic is ours under x -> -x -------------------------

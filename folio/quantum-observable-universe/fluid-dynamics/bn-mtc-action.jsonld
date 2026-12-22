@@ -26,7 +26,7 @@
     "anyons",
     "fractional-statistics"
   ],
-  "leanRef": "qou:QOU.bnAction",
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff",
   "text": "bn-mtc-action.md",
   "leanSource": "bn-mtc-action.lean",
   "provenance": "authored"

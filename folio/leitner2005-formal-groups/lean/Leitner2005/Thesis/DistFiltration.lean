@@ -4,7 +4,7 @@ import Mathlib.RingTheory.MvPowerSeries.Order
 /-!
 # The degree filtration of `Dist(G)` is multiplicative
 
-For a formal group law `G` the product of `Dist(G)` (`QOU.FormalGroups.conv`) is
+For a formal group law `G` the product of `Dist(G)` (`FormalGroups.conv`) is
 `δ_d · δ_e = Σ_K c^K_{d,e} δ_K` with `c^K_{d,e}` the coefficient of `X^d Y^e` in
 `F(X, Y)^K = ∏_j F_j(X, Y)^{K_j}`. Since every `F_j` has no constant term, `F^K` has order at
 least `|K|`, so `c^K_{d,e} = 0` once `|K| > |d| + |e|` (`conv_single_single_eq_zero`). Hence the
@@ -22,7 +22,7 @@ over a general commutative ring, no characteristic assumption.
 
 namespace Leitner2005.Thesis.DistFiltration
 
-open MvPowerSeries QOU.FormalGroups
+open MvPowerSeries FormalGroups
 noncomputable section
 
 variable {R : Type*} [CommRing R]

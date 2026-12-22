@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L813",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L813",
+      "ref": "docs/coordination/owner-rulings.md#L817",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L817",
       "quote": "As link gets longer and more stretched by internal forces, then resistance increases, binding ergu increases. Asymmetric knots and links are more tosion higher energy resistance … Adopt as principle; test both charts (Recommended) … Record, keep 5a9z open"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 813"
+      "note": "from owner-rulings.md line 817"
     }
   ],
   "summary": "Stretch principle adopted; cluster bound recorded, qou-5a9z kept open",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L813",
+  "targetLabel": "docs/coordination/owner-rulings.md#L817",
   "tags": {
     "roles": [
       "adjudicator",

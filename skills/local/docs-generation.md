@@ -41,7 +41,6 @@ content-object schemas through to per-paper PDF/HTML viewers.
 | **Lean source browser** | lean_ci.yml (fallback) | `lean/docs/` | lean_ci.yml |
 | **Dependency graph** | `generate_dependency_graph.py` | `dependency-graph.svg` | publish.yml / lean_ci.yml |
 | **Axiom report** | lean_ci.yml / blueprint.yml | `axiom-report.txt` | lean_ci.yml |
-| **Proof objects** | `extract_proof_objects.py` | `proof-objects.json` | all workflows |
 
 ## Paper document generation
 
@@ -179,11 +178,7 @@ with viewer links. Generated from `folio/folio.ts`.
 
 Visual SVG showing proof dependencies between formalized blocks.
 
-```bash
-python3 .github/scripts/generate_dependency_graph.py \
-  --manifest proof-objects.json \
-  --output dependency-graph.svg
-```
+The legacy generator read `proof-objects.json`, which was retired to the Recycle Bin on 2026-12-22 (fsh-guts `retired-legacy-indexes/`); the generator script is no longer in the repo.
 
 ## Unified Docker image
 
