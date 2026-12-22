@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:56:06Z
-updated_at: 2026-12-22T16:06:47Z
+updated_at: 2026-12-22T16:29:32Z
 parent: qou-2swo
 ---
 
@@ -23,3 +23,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
 Remaining items: per-kind payloads, resolving the lean field, typed frame buffers.
+
+2026-12-22: typed payloads, frame buffers and Lean-name resolution of scenes are in PR #17398 (issue #17397).

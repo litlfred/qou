@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T19:42:44Z
-updated_at: 2026-12-22T16:06:47Z
+updated_at: 2026-12-22T16:29:32Z
 parent: qou-9nnz
 ---
 
@@ -85,3 +85,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
 PRs #16166, #16172 and #16174 merged. Two computed float tolerances are left on main: aoperator_a5_crosscheck and q-beta-predicted (retired producer).
+
+## 2026-12-22 re-measured (session_01Qmmkt8g4fxNdSNvS5gDFek)
+PRs 16166, 16172, 16174 are merged. Two computed float tolerances are left on main, both known exceptions: aoperator_a5_crosscheck (a float64 cross-check by design; owner decides whether it stays) and q-beta-predicted (its producer is retired).

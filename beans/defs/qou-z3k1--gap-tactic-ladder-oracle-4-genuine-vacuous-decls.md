@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-08T00:05:00Z
-updated_at: 2026-12-22T16:06:47Z
+updated_at: 2026-12-22T16:29:32Z
 parent: qou-6qbv
 ---
 
@@ -318,3 +318,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
 The 2026-12-19 fix for items 4 and 5 (commit 8b47cab3e1) is NOT on main and its patch file is gone from project files; `strangelet_double_beta` is still `:= rfl`. Redoing it, then an owner card (Lean).
+
+## 2026-12-22 items 4 and 5 redone (session_01Qmmkt8g4fxNdSNvS5gDFek)
+The 2026-12-19 patch was lost, so both were rewritten; both files compile. Patch: /mnt/project-files/milestone-drain-2026-12-22/round5/patches/. PR waits on the owner's card. Items 1 and 2-bis stay open.

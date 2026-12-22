@@ -2,14 +2,14 @@
 # qou-tnz1
 $schema: bean/1.0.0
 title: 'Bridges sub-KG: one naming bridge per Mathlib function (exp, log, π, Γ, ζ, Li_s, θ, Φ_b)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - transcendental
     - strangler
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T16:06:47Z
+updated_at: 2026-12-22T16:29:32Z
 parent: qou-tnz0
 ---
 
@@ -26,3 +26,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed (thread "Clear stalled milestone items, part 2", https://claude.ai/code/session_01Qmmkt8g4fxNdSNvS5gDFek)
 The quantum-dilogarithm bridge is on main (Bridges/Periods/QuantumDilog). Re-checking the Lean before closing.
+
+## 2026-12-22 completed (session_01Qmmkt8g4fxNdSNvS5gDFek)
+Re-checked on main: `HasSumNegLogQPochhammer` and its cone compile; `hasSum_neg_log_qPochhammer` prints only propext, Classical.choice, Quot.sound. The named bridges (exp, log, π, Γ, ζ, Li_s, θ, Φ_b) are under QOU/Transcendental/Bridges. Real-b Φ_b stays out of scope, as noted above.
