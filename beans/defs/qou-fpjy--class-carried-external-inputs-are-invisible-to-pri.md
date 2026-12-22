@@ -11,7 +11,7 @@ tags:
     - honesty
     - reorg-2026-10-04
 created_at: 2026-08-16T12:55:03Z
-updated_at: 2026-12-22T18:34:24Z
+updated_at: 2026-12-22T19:01:27Z
 parent: qou-6qbv
 ---
 
@@ -105,3 +105,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-22 — claimed (thread "Register the missing library papers")
 Owner thread: cmsg_01H9cBvdoT3vcjHkS7QAyTqgYAQ53sgx7qrGc3Qgf1Hcvm. Set by the thread "Clear the stabilization platform chores" at the coordinator's request, because that thread cannot write to the bean store. Its log is round5/README.md.
+
+## 2026-12-22
+The work is in PR #17526 (thread "Register the missing library papers").

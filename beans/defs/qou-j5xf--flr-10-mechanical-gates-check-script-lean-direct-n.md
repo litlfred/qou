@@ -2,11 +2,11 @@
 # qou-j5xf
 $schema: bean/1.0.0
 title: 'FLR 10: mechanical gates check:* script (lean-direct, no sorryAx, fresh verdicts, provenance)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:33:22Z
-updated_at: 2026-12-22T18:34:24Z
+updated_at: 2026-12-22T19:01:27Z
 parent: qou-d61a
 ---
 
@@ -17,3 +17,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-22 — claimed (thread "Register the missing library papers")
 Owner thread: cmsg_01H9cBvdoT3vcjHkS7QAyTqgYAQ53sgx7qrGc3Qgf1Hcvm. Set by the thread "Clear the stabilization platform chores" at the coordinator's request, because that thread cannot write to the bean store. Its log is round5/README.md.
+
+## 2026-12-22 — claim released (no owner)
+The thread "Register the missing library papers" released this: the work belongs in the folio-assistant-sci repository, which that thread cannot reach. Set by "Clear the stabilization platform chores" at the coordinator's request.
