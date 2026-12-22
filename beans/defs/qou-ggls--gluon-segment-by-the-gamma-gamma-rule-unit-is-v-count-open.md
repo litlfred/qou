@@ -2,11 +2,11 @@
 # qou-ggls
 $schema: bean/1.0.0
 title: 'Gluon segment by the gamma-gamma rule: the unit is V = s0 s1^-1, the count is not fixed; whole-word reading 3 admits only V^1'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-15T12:00:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-22T11:37:30Z
 parent: qou-10v9
 ---
 
@@ -52,3 +52,5 @@ Branch `claude/gg-gluon-7876-reconcile-2026-11-21`, cut from #7876 and merged wi
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-10v9`: old parent `qou-99qc` is not an epic/milestone/feature; re-pointed to its nearest legal ancestor. No change to this bean's scope or status.
+
+_2026-12-22T11:37:30Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
