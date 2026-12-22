@@ -31,8 +31,8 @@ Milestones in order of reach:
 ## 2026-12-22T17:59:51Z — claimed
 Session https://claude.ai/code/session_01Qmmkt9PdEQ9PEGgumienYD, project thread "Prove Borel's rank theorem in Lean". Doing M1 and M2 now; M3 is scoped here before any work on it. Owner is asked on a card before a PR opens and before it merges.
 
-## 2026-12-22T18:15:55Z — M1 and M2 done on branch claude/project-thread-9aspad (commit 3272b70ed0), no PR yet
-- MathlibExt/BorelRankPlaces.lean: `borelRankOfPlaces F n` from Mathlib's place counts; even/odd values; two consecutive values add to [F:Q]; the rank of (O_F)^x modulo torsion plus one equals the value at n = 1 (Dirichlet, from Mathlib).
+## 2026-12-22T18:15:55Z — M1 and M2 done on branch claude/project-thread-9aspad (two commits), no PR yet
+- QOU/Transcendental/MathlibExt/BorelRankPlaces.lean (moved there because it is stated over a number field): `borelRankOfPlaces F n` from Mathlib's place counts; even/odd values; two consecutive values add to [F:Q]; the rank of (O_F)^x modulo torsion plus one equals the value at n = 1 (Dirichlet, from Mathlib).
 - `borel_partial_resolution_table` now speaks about the four fields themselves and includes their unit ranks 0, 1, 0, 3. Axioms: propext, Classical.choice, Quot.sound.
 - Borel's theorem is still cited. Owner's card decides the PR.
 
