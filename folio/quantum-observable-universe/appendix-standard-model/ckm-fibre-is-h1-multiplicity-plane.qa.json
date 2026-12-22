@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "af6baebcd990",
+          "ts": "98bd0ee89a0d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-nuclear-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T10:21:14.542Z",
+        "reviewed_sha": "267467d962721ae3b34cee5ec96607727c595ef5",
+        "severity": "minor",
+        "evidence": "Independent review (not an author). Read the statement, proof and Lean at 267467d96. Item 1 = reflection_normal_form (hyps sigma^2=1, sigma J=-J sigma; concl sigma=(a,b;b,-a), a^2+b^2=1), item 2 = hodgeJ_centraliser (X=(x11,-x21;x21,x11)=p+rJ), item 3 angle-moving intertwiner Q=1+sigma sigma0 with QJ=JQ, Q sigma0=sigma Q, det=2(1+ac+bd) = reflection_intertwiner, opposite case = hodgeJ_intertwines_opposite, item 4 2E_s=E_1 P_s = two_vacuumE_eq_cup_weight (cupWeight s = diag(2s,2) = (1+s)+(s-1)diag(1,-1)). Hand-checked each matrix identity. Both modules build with lean-direct-cone (ok=3; ok=1), no sorry or axiom. The narrative explains why each step holds, not a Lean transcript.",
+        "notes": "Minor, non-blocking: (1) item 3's existence of P->M carrying J_P to J uses that J_P v = lambda v is impossible over R; this is not formalised (only uniqueness via hodgeJ_centraliser and the intertwiner are). (2) item 4's identity sigma(p+rJ)sigma = p-rJ is not named in Lean (follows from hodgeJ_sq_and_reflection_anticomm). (3) The .ts lean.ref names only reflection_intertwiner while the Formalisation paragraph cites five theorems. (4) The H^1 character and c commuting with S5 are cited inputs, as the block says."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T10:21:14.542Z"
+}
