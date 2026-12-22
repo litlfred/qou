@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-10-04T15:10:19Z
-updated_at: 2026-12-20T11:23:52Z
+updated_at: 2026-12-22T20:53:27Z
 parent: qou-2002
 ---
 
@@ -31,3 +31,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-20 — still waiting on the owner (accuracy lane triage, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 No dataset ruling (AME-2020 vs CODATA-2022 for Q_beta) in docs/coordination/owner-rulings.md as of main d50adb012f. Default stays AME-2020. The separation is 0.207σ, so nothing downstream is gated on it. Related hygiene fix for the N=3 probe's naming: PR #16098 (qou-cgbd).
+
+2026-12-22: owner card posted in thread 'Clear stalled milestone items, part 2': CODATA 2022 or AME 2020 for the neutron decay energy (also decides the m_n default of qou-cgbd).

@@ -7,7 +7,7 @@ type: task
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:21Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:53:27Z
 parent: qou-ddmn
 ---
 
@@ -30,3 +30,5 @@ Superseded-basis risk: 'C-equivariance of gamma-gamma production' was extracted 
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 (session 01Qmmkt8g4fxNdSNvS5gDFek), re-measured: the Vol(mirror) lemma is on main (mirror_volume_eq, merged 2026-12-20). Open: mirror versus C antiparticle, density bar-parity, C-equivariance of gamma-gamma production (current photon ruling).

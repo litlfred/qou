@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T11:27:01Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:53:27Z
 parent: qou-mub3
 ---
 
@@ -24,3 +24,5 @@ Category: math/content. Verdict: open; math or content, owned elsewhere or too l
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 (session 01Qmmkt8g4fxNdSNvS5gDFek), re-measured on main: brane-tower-q-laplacian-decay is rewritten as a resolvent bound; no '1.25 MeV' for hbar_q is found in the paper's .md files; PR 17338 renamed the q - q^-1 uses to h. The third item (pair read as triple in borromean-quark) was not located: the page now says that pairwise linking numbers vanish and only the triple number is nonzero. Left open for an author check of that page.
