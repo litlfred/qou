@@ -132,6 +132,11 @@
    "pr": "branch claude/schur-weyl-isotypic-2026-12-07 (owner 2026-12-07, bean qou-gl34)",
    "reason": "Hand-reviewed 2026-12-07 under the ring-first rule: this is only the field instantiation layer. The decomposition itself is stated over any CommRing in MathlibExt/SplitIsotypic.lean, with the Wedderburn split as a hypothesis. The split H_n(q) = prod End(S_lambda) fails over a ring: over Z[q,q^-1] the n = 2 idempotent (T + q^-1)/(q + q^-1) needs [2]_q to be a unit, and at a root of unity H_n(q) is not semisimple. heckeWedderburnF is proved only over fields."
   },
+  "BraidKnotOctonion/QuantumSl2FiniteDimBraiding.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-saiv; stack of qou-kd9k)",
+   "reason": "Hand-reviewed 2026-12-22, instantiation layer of the U_q(sl2) stack excepted under qou-kd9k. The hexagons, Yang-Baxter and the braid action are proved over any commutative ring for weight modules (QuantumSl2WeightRMatrix, QuantumSl2WeightBraidAction); this file only shows that finite-dimensional type-1 modules over a field are weight modules. The ring statement fails over Z[q,q^-1]: in V_0 + V_2 with weight vectors v and w_2, w_0, w_-2, the submodule spanned by v + w_2, (q^2-1)w_2, [2]w_2, w_0, w_-2 is stable but does not contain w_2, because (q^2-1, q+q^-1) is a proper ideal."
+  },
   "BraidKnotOctonion/QuantumWeylColourSwap.lean": {
    "field-class": 1,
    "field-tactic": 3,
@@ -562,6 +567,11 @@
    "field-class": 1,
    "pr": "branch claude/sl2-spin-labels (spin labels, generic q)",
    "reason": "Hand-reviewed 2026-12-15 (qou-kd9k, owner tap 'A: both, build U_q layer'): one section binder [Field 𝕜], q not a root of unity. The classification of simple finite-dimensional U_q(sl2)-modules (Kassel Ch. VI) needs a field: nonvanishing of q-q^{-1}, of the quantum integers [n] and of [n]! is cancelled, and simplicity and dimension are vector-space notions. Every commutation identity (k e^j = q^{2j} e^j k, (q-q^{-1}) e f^{l+1} x = [l+1] f^l A_l x, e^r f^r = [r]! P_r) is proved over a commutative ring in the same file."
+  },
+  "MathlibExt/UqSl2CompleteReducibility.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq; stack of qou-kd9k)",
+   "reason": "Hand-reviewed 2026-12-22, same stack as MathlibExt/UqSl2Classification.lean (qou-kd9k): one section binder. The ring statement fails even when every quantum integer is a unit: for R = Q(q)[t] and the trivial module R, the stable submodule tR has no complement. The Casimir, its centrality, the restriction to stable submodules and the highest-weight span are proved over any commutative ring in the same file."
   },
   "MathlibExt/ZetaTwoCusps.lean": {
    "field-class": 2,

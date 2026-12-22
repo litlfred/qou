@@ -16,6 +16,11 @@ weight `−qⁿ`) is a weight module (`exists_wtRep`). The results of `QuantumSl
   group on `n + 2` strands to `GL(M^{⊗(n+2)})`, for every such `M` and every `n`
   [kassel1995, Ch. X.6 and XVII]. Different factors are the case `M = M₁ ⊕ ⋯ ⊕ M_r` (`rOp_dsum`).
 
+The field is used only here, to produce the weight decomposition that the ring theorems take as
+their hypothesis. Over `ℤ[q, q⁻¹]` it can fail: in `V_0 ⊕ V_2`, with weight vectors `v` and
+`w₂, w₀, w₋₂`, the submodule spanned by `v + w₂`, `(q² − 1) w₂`, `[2] w₂`, `w₀`, `w₋₂` is stable but does
+not contain `w₂`, so it is not the sum of its weight spaces.
+
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII–VIII, X.6, XVII
 -/
 
@@ -81,7 +86,6 @@ open Polynomial in
 theorem exists_wtRep (h2 : (2 : 𝕜) ≠ 0) (hs : Generic s) (hsi : s * si = 1)
     (ρ : RepIn (s ^ 2) (si ^ 2) (Module.End 𝕜 W)) (h1 : IsTypeOne ρ) :
     ∃ ρ' : WtRep hsi (Module.End 𝕜 W), ρ'.toRepIn = ρ := by
-  classical
   have hq := hs.sq hsi
   set σ := ρ.toQRep hsi
   set d := Module.finrank 𝕜 W
