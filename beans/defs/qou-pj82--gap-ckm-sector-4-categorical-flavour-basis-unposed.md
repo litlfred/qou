@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-ew
 created_at: 2026-07-31T20:15:07Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:36:44Z
 parent: qou-20sx
 blocked_by:
     - qou-y7vg
@@ -47,3 +47,6 @@ Taking S4 after S3. Finding from PR 14057 (colour-invariant H1 classes vanish): 
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:36:44Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Re-checked: both blockers of this item are now completed (b1k4: qpj9, x4qm; pj82: y7vg, x4qm), so nothing in the tracker blocks it any more. That does not supply a proof route: b1k4 still has no carrier for the top, and pj82 still has no flavour basis without the named choice of a point stabiliser (PR 14089). Open question, stays todo.

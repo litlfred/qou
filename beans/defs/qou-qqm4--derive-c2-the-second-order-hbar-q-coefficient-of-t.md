@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-22T16:35:03Z
+updated_at: 2026-12-22T16:45:18Z
 parent: qou-v2om
 ---
 
@@ -2066,3 +2066,6 @@ Status check on main: the "PR waits on an owner card" note is out of date. PR #1
 
 ## 2026-12-22T16:35:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 The all-A cycle-count statement is proved in Lean for any number of nucleons, without enumeration: GammaGammaBondShadowAllNuclei.lean (numCycles_mul_threeCycle, shadow_sum_eq_zero), commit 009d1d8949, not pushed yet because the branch is on an owner card. Copy at /mnt/project-files/milestone-drain-2026-12-22/f5-lean/. Reason: a strand whose nucleon differs from the other two shares no cycle with them after Y (a b), so c and its inverse both merge two cycles. Still open: the leading non-zero order at A = 2, and the q = 1 Markov trace identification (cited).
+
+## 2026-12-22T16:45:18Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Pushed: commit 81793316f7 on claude/project-thread-khtbm3 now has the all-A Lean proof. It is on the owner card with the other four results.
