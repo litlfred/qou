@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T14:46:15Z
-updated_at: 2026-12-22T11:05:05Z
+updated_at: 2026-12-22T16:15:07Z
 parent: qou-mub3
 ---
 
@@ -172,3 +172,7 @@ Was in-progress with no bean update since 2026-09-03 and no main commit naming i
 
 Re-measured with `scripts/run-validate.ts` on fff922e50f (main 7411057e3e plus PR #17149): 64 unknown-field warnings, a different set from the 37. By field: `proofs` 32, `tracking` 28, `citations` 2, `lean` 1, `interprets` 1. No `authorNotes`, `chapter` or `md` warning is left, so both owner questions of the original triage are moot as warnings.
 Two are real losses: `bar-involution-cosymmetry-folding` and `bar-involution-cosymmetry-folding-rostov-remark` write `citations:` where the schema has `cites:`, so their references never render. Fix queued for this lane's next branch, after #17149 merges. The other 62 fields sit on kinds that do not carry them (`proofs` or `tracking` on remarks and definitions).
+
+## 2026-12-22T16:15Z thread "Drain the exposition backlog lane"
+
+Fixed in PR 17376: both files now use `cites`, and their block nodes list the citations. Close when it merges.
