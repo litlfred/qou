@@ -4,6 +4,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "note",
+      date: "2026-12-22",
+      body: "Irreducibility and completeness in part (i) are now proved in Lean (bean qou-jyax, owner card 2026-12-22): `QOU.SchurWeyl.seminormal_irreducibles` (`BraidKnotOctonion/SeminormalIrreducibles.lean`). Over a commutative ring with $q$ and every $q^{2k} - 1$ ($k \\neq 0$) invertible and the blocks separated by a unit difference of central Murphy power sums, it proves three things. Each $\\rho_\\lambda$ maps onto $\\mathrm{End}(V_\\lambda)$. For $\\lambda \\neq \\lambda'$ no linear isomorphism conjugates $\\rho_\\lambda$ into $\\rho_{\\lambda'}$. And $x \\mapsto (\\rho_\\lambda(x))_\\lambda$ is an algebra isomorphism $H_{n+1}(q) \\cong \\prod_\\lambda \\mathrm{End}(V_\\lambda)$. Over a field of characteristic zero with $q$ not a root of unity the separation hypothesis is `contentPowSum_separates`. Axioms propext, Classical.choice, Quot.sound only. Ram Thm 3.23 stays the citation of record.",
+    },
+    {
+      kind: "note",
       date: "2026-12-15",
       body: "The representation half of (i) is now one theorem (bean qou-kaz0): `QOU.BraidKnot.SeminormalGeneral.hoefsmit_seminormal_form_rep` gives, for every shape and every $n$, an algebra map $H_n(q) \\to \\mathrm{End}_R(R^{\\mathrm{SYT}})$ on the presentation `QOU.SchurWeyl.Hecke`, acting on basis vectors by Hoefsmit's formula, over any commutative ring with $q$ and every $q^{2k} - 1$, $k \\neq 0$, invertible (`HeckeTemperleyLieb/SeminormalHeckeRep.lean`; axioms propext, Classical.choice, Quot.sound only). Irreducibility and completeness stay cited (qou-jyax).",
     },
