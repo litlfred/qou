@@ -9,7 +9,7 @@ tags:
     - conjecture
     - mass-theory
 created_at: 2026-12-07T23:39:39Z
-updated_at: 2026-12-22T16:40:06Z
+updated_at: 2026-12-22T17:06:40Z
 parent: b9cj
 ---
 
@@ -24,3 +24,6 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-22: claimed by thread "Complete the mass theory results, I–P"
 (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p) Re-measured on main 9bb6519967. The conjecture says two things. The centre-projection half is `prop:cell-depth-truncation` items 1-3. The level-wise Phi_q equality together with stabilisation is false (item 5, Lean `no_stable_phi_tower`). So the block has nothing left to settle: a card will ask the owner to retire it to fsh-guts. Alongside, this thread is formalising items 1-4 of `prop:cell-depth-truncation` on the real Hecke algebra, since its Lean covers only abstract weighted strata.
+
+## 2026-12-22: Lean done, owner card open
+Items 1-4 of `prop:cell-depth-truncation` are proved on H_n(q) itself in `QOU/MassTheory/Backing/CellDepthTruncationHecke.lean` (branch claude/project-thread-e5cdx0, commit b40d1c4cac, no PR yet). It is sorry-free with standard axioms, uses no Kazhdan-Lusztig theory, and adds no strangler finding. Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqgSD43cghUTvNrbNS5Qx3F7E asks whether to retire this conjecture to fsh-guts (recommended), also retire conj:mass-formula-regime-switching, add the proof only, or change nothing.

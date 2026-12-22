@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T16:56:20Z
+updated_at: 2026-12-22T17:06:40Z
 parent: qou-swrm
 ---
 
@@ -528,3 +528,5 @@ qou-07pq: weight multiplicities, simplicity and uniqueness for sl(n+1) proved lo
 
 ## 2026-12-22 — R5-F4, thread "Complete the surreals appendix results"
 28 of 29 surreals-appendix result-completeness items closed on main evidence (0 findings, all linked Lean compiles, standard axioms only). qou-x40x stays open with new qou-dl5p: the 4_1 Habiro-tail action pi^2/5 is proved with no hypotheses on branch claude/project-thread-dj3ne9, and two wrong numbers in its remarks are corrected; both wait for an owner card. qou-si8d, qou-sdbm, qou-d61q (conjectures) and qou-g7f9 (Lean of a cited result) stay open.
+
+2026-12-22: lane R5-F3 (mass-theory i-p), thread "Complete the mass theory results, I-P": all 31 beans checked and closed, epic qou-hitc closed; took qou-1p1l (owner card open).
