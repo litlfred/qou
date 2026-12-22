@@ -86,7 +86,8 @@ theorem chainsMap_eq_lmapDomain {H : Type u} [Group H] (g : H →* G) (A : Rep k
   induction y using Finsupp.induction_linear with
   | zero => exact (map_zero _).trans (map_zero _).symm
   | add x y hx hy => exact (map_add _ _ _).trans ((congrArg₂ _ hx hy).trans (map_add _ _ _).symm)
-  | single p a => exact (chainsMap_f_single g (𝟙 ((Action.res _ g).obj A)) n p a).trans (mapDomain_single).symm
+  | single p a =>
+    exact (chainsMap_f_single g (𝟙 ((Action.res _ g).obj A)) n p a).trans (mapDomain_single).symm
 
 /-- If a chain `y` on `H` becomes a cycle on `K`, its class there maps to the class of the image. -/
 theorem exists_corestrict_eq_of_push {H K : Type u} [Group H] [Group K] {κ' : H →* G} {κ : K →* G}

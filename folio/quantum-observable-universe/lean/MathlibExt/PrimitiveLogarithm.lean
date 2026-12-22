@@ -14,9 +14,9 @@ by an integer `D` that is divisible by the denominators that occur.
 
 For a comonoid `C` and a monoid `A` the morphisms `C ⟶ A` form a ring under convolution.
 
-* `CategoryTheory.isPrimitiveHom_convLog`: if `C` is cocommutative, `H` is a bimonoid and
-  `f : C ⟶ H` is a comonoid map, then `D · log f` takes primitive values, provided the terms of
-  degree above `M` vanish and `1, …, M` divide `D`.
+* `CategoryTheory.isPrimitiveHom_comp_convLog`: if `C` is cocommutative, `H` is a bimonoid and
+  `f : C ⟶ H` is a comonoid map, then `D · log f` takes primitive values on every `x : X ⟶ C` on
+  which the terms of degree above `M` vanish, provided `1, …, M` divide `D`.
 * `CategoryTheory.IsPrimitiveHom.comp_convLog`: on primitive maps `D · log f` is `D · f`.
 * `CategoryTheory.convLog_id_comp_self`: for `f = id` the logarithm `E` satisfies `E ∘ E = D • E`,
   so `E / D` is a projection onto the primitives as soon as `D` is invertible.
@@ -199,29 +199,42 @@ instance : IsMonHom Δ[H] where
   mul_hom := by rw [BimonObj.mul_comul, tensorObj.mul_def]
 
 /-- **The logarithm of a comonoid map is primitive.** Let `C` be a cocommutative comonoid, `H` a
-bimonoid and `f : C ⟶ H` a comonoid map. If the terms of degree above `M` vanish and `D` is
-divisible by `1, …, M`, then `D · log f` is primitive. -/
-theorem isPrimitiveHom_convLog [IsCommComonObj C] {D M : ℕ}
-    (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) (f : C ⟶ H) [IsComonHom f]
-    (hf : ∀ i j, M < i + j →
-      Δ[C] ≫ (((Conv.of f - 1) ^ i).hom ⊗ₘ ((Conv.of f - 1) ^ j).hom) = 0) :
-    IsPrimitiveHom η[H] (convLog D M f) := by
+bimonoid and `f : C ⟶ H` a comonoid map. Let `x : X ⟶ C` be a map on which the terms of degree
+above `M` vanish, and let `D` be divisible by `1, …, M`. Then `D · log f` is primitive on `x`.
+
+For a comonoid that is only locally conilpotent, `M` may depend on `x`. -/
+theorem isPrimitiveHom_comp_convLog [IsCommComonObj C] {D M : ℕ}
+    (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) (f : C ⟶ H) [IsComonHom f] {X : 𝒞} (x : X ⟶ C)
+    (hx : ∀ i j, M < i + j →
+      x ≫ Δ[C] ≫ (((Conv.of f - 1) ^ i).hom ⊗ₘ ((Conv.of f - 1) ^ j).hom) = 0) :
+    IsPrimitiveHom η[H] (x ≫ convLog D M f) := by
   let F : Conv C H := Conv.of f
   let L : Conv C H →+* Conv C (H ⊗ H) := Conv.postcomp (inclL H)
   let R : Conv C H →+* Conv C (H ⊗ H) := Conv.postcomp (inclR H)
   let P : Conv C H →+* Conv C (H ⊗ H) := Conv.postcomp Δ[H]
+  let θ : Conv C (H ⊗ H) →+ (X ⟶ H ⊗ H) := Preadditive.leftComp (H ⊗ H) x
   have hLR : ∀ x y : Conv C H, L x * R y = Conv.of (Δ[C] ≫ (x.hom ⊗ₘ y.hom)) :=
     fun x y => conv_inclL_mul_inclR x.hom y.hom
   have hRL : ∀ x y : Conv C H, R y * L x = Conv.of (Δ[C] ≫ (x.hom ⊗ₘ y.hom)) :=
     fun x y => conv_inclR_mul_inclL x.hom y.hom
   have hP : P F = L F * R F := (IsComonHom.hom_comul f).trans (hLR F F).symm
-  have key := truncLog_mul hD (a := L (F - 1)) (b := R (F - 1))
+  have key := map_truncLog_mul θ hD (a := L (F - 1)) (b := R (F - 1))
     ((hLR _ _).trans (hRL _ _).symm) (fun i j hij => by
-      rw [← map_pow, ← map_pow, hLR]; exact hf i j hij)
+      rw [← map_pow, ← map_pow, hLR]; exact hx i j hij)
   have e : P (F - 1) = L (F - 1) + R (F - 1) + L (F - 1) * R (F - 1) := by
     simp only [map_sub, map_one, hP]; noncomm_ring
   rw [← e, ← map_truncLog, ← map_truncLog, ← map_truncLog] at key
+  simp only [IsPrimitiveHom, Category.assoc]
   exact key
+
+/-- The case where the terms of degree above `M` vanish on all of `C`. -/
+theorem isPrimitiveHom_convLog [IsCommComonObj C] {D M : ℕ}
+    (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) (f : C ⟶ H) [IsComonHom f]
+    (hf : ∀ i j, M < i + j →
+      Δ[C] ≫ (((Conv.of f - 1) ^ i).hom ⊗ₘ ((Conv.of f - 1) ^ j).hom) = 0) :
+    IsPrimitiveHom η[H] (convLog D M f) := by
+  simpa using isPrimitiveHom_comp_convLog hD f (𝟙 C) fun i j hij => by
+    rw [Category.id_comp, hf i j hij]
 
 /-- The nilpotent case: if the `(N + 1)`-st convolution power of `f - 1` vanishes, then
 `D · log f` is primitive for any `D` divisible by `1, …, 2 N`. -/
@@ -248,7 +261,8 @@ theorem IsPrimitiveHom.comp_counit (hu : IsPoint u) (hx : IsPrimitiveHom u x) :
     rw [whisker_exchange_assoc, leftUnitor_naturality_assoc, hu.counit, Category.comp_id,
       ← rightUnitor_inv_naturality_assoc, unitors_equal, Iso.inv_hom_id, Category.comp_id]
   have h2 : (λ_ C).inv ≫ u ▷ C ≫ ε[C] ▷ C ≫ (λ_ C).hom ≫ ε[C] = ε[C] := by
-    rw [← comp_whiskerRight_assoc, hu.counit, id_whiskerRight, Category.id_comp, Iso.inv_hom_id_assoc]
+    rw [← comp_whiskerRight_assoc, hu.counit, id_whiskerRight, Category.id_comp,
+      Iso.inv_hom_id_assoc]
   simp only [Preadditive.add_comp, Category.assoc, h1, h2] at h
   rw [counit_comul_assoc, Iso.inv_hom_id_assoc] at h
   exact left_eq_add.1 h

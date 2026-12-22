@@ -12,6 +12,8 @@ import Mathlib.Tactic.Linarith
 
 * `TruncLog.truncLog_mul`: if `a` and `b` commute and all `a ^ i * b ^ j` with `i + j > M` vanish,
   the truncated logarithm of `(1 + a) (1 + b)` is the sum of those of `1 + a` and `1 + b`.
+* `TruncLog.map_truncLog_mul`: the same after an additive map that kills those monomials. This is
+  the form needed for coalgebras that are only locally conilpotent.
 
 The proof is an identity in `ℤ[Y][X]`: the derivative in `X` of the defect has no term of total
 degree below `M`, and the defect vanishes at `X = 0`.
@@ -96,7 +98,8 @@ theorem coeff_defect {D M : ℕ} (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) (
   have hR : ∀ i j, i + j < M → (((1 + X) * derivative (defect D M)).coeff i).coeff j = 0 := by
     intro i j h
     have c : (D : ℤ[X][X]) = C (C (D : ℤ)) := by simp
-    rw [hder, neg_pow (X : ℤ[X][X]), neg_pow (X + C X + X * C X : ℤ[X][X]), ← mul_sub, ← mul_assoc, c,
+    rw [hder, neg_pow (X : ℤ[X][X]), neg_pow (X + C X + X * C X : ℤ[X][X]), ← mul_sub, ← mul_assoc,
+      c,
       show ((-1 : ℤ[X][X]) ^ M) = C (C ((-1) ^ M)) by simp, ← C_mul, ← C_mul, coeff_C_mul,
       coeff_C_mul, coeff_sub, coeff_sub, hhom _ _ _ h, coeff_X_pow, if_neg (by omega)]
     simp
@@ -130,11 +133,12 @@ theorem coeff_defect {D M : ℕ} (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) (
     exact (mul_eq_zero.1 h0).resolve_right (by positivity)
 
 /-- `D · log((1 + a)(1 + b)) = D · log(1 + a) + D · log(1 + b)` for commuting `a` and `b`, cut
-after degree `M`, when all monomials `a ^ i * b ^ j` of degree above `M` vanish. No division is
-needed. -/
-theorem truncLog_mul {D M : ℕ} (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) {a b : R} (hab : Commute a b)
-    (h : ∀ i j, M < i + j → a ^ i * b ^ j = 0) :
-    truncLog D M (a + b + a * b) = truncLog D M a + truncLog D M b := by
+after degree `M`, after applying any additive map `θ` that kills all monomials `a ^ i * b ^ j` of
+degree above `M`. No division is needed. -/
+theorem map_truncLog_mul {T : Type*} [AddCommGroup T] (θ : R →+ T) {D M : ℕ}
+    (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) {a b : R} (hab : Commute a b)
+    (h : ∀ i j, M < i + j → θ (a ^ i * b ^ j) = 0) :
+    θ (truncLog D M (a + b + a * b)) = θ (truncLog D M a) + θ (truncLog D M b) := by
   let f : ℤ[X] →+* R := eval₂RingHom' (Int.castRingHom R) b fun n => (Int.cast_commute n b)
   have hf : ∀ p : ℤ[X], f p = p.sum fun j c => (c : R) * b ^ j := fun p => eval₂_eq_sum
   have hc : ∀ p : ℤ[X], Commute (f p) a := fun p => by
@@ -144,17 +148,26 @@ theorem truncLog_mul {D M : ℕ} (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) {
   let g : ℤ[X][X] →+* R := eval₂RingHom' f a hc
   have gX : g X = a := eval₂_X _ _
   have gC : g (C X) = b := (eval₂_C _ _).trans (eval₂_X _ _)
-  have h0 : g (defect D M) = 0 := by
-    change eval₂ f a (defect D M) = 0
-    rw [eval₂_eq_sum, Polynomial.sum]
+  have h0 : θ (g (defect D M)) = 0 := by
+    change θ (eval₂ f a (defect D M)) = 0
+    rw [eval₂_eq_sum, Polynomial.sum, map_sum]
     refine Finset.sum_eq_zero fun i _ => ?_
-    rw [hf, Polynomial.sum, Finset.sum_mul]
+    rw [hf, Polynomial.sum, Finset.sum_mul, map_sum]
     refine Finset.sum_eq_zero fun j _ => ?_
     by_cases hij : i + j ≤ M
     · rw [coeff_defect hD i j hij]; simp
-    · rw [mul_assoc, ← (hab.pow_pow i j).eq, h i j (by omega), mul_zero]
-  rw [defect, map_sub, map_sub, map_truncLog, map_truncLog, map_truncLog, map_add, map_add,
-    map_mul, gX, gC, sub_sub, sub_eq_zero] at h0
+    · rw [mul_assoc, ← (hab.pow_pow i j).eq, ← zsmul_eq_mul, map_zsmul, h i j (by omega),
+        smul_zero]
+  have h1 : g (defect D M) = truncLog D M (a + b + a * b) - truncLog D M a - truncLog D M b := by
+    rw [defect, map_sub, map_sub, map_truncLog, map_truncLog, map_truncLog, map_add, map_add,
+      map_mul, gX, gC]
+  rw [h1, sub_sub, map_sub, map_add, sub_eq_zero] at h0
   exact h0
+
+/-- The case where the monomials of degree above `M` vanish themselves. -/
+theorem truncLog_mul {D M : ℕ} (hD : ∀ k, 1 ≤ k → k ≤ M → k ∣ D) {a b : R} (hab : Commute a b)
+    (h : ∀ i j, M < i + j → a ^ i * b ^ j = 0) :
+    truncLog D M (a + b + a * b) = truncLog D M a + truncLog D M b :=
+  map_truncLog_mul (AddMonoidHom.id R) hD hab h
 
 end TruncLog
