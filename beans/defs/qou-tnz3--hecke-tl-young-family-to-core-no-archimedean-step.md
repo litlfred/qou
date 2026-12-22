@@ -21,3 +21,5 @@ Rules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other t
 ## 2026-12-20 — slice MarkovConventionSeparation (PR #16103)
 Kernel bounds, convention D and the C/D separation moved to QOU/Core/MarkovConventionKernel.lean, ring-first over an ordered comm ring; Transcendental keeps convention C (√q) only. Module debt 9 -> 2. Session https://claude.ai/code/session_01Qmmkt6YsGenE59W7DeRwEr
 - 2026-12-20: KZHolonomy/BraidRep.lean checked: its "algebraic" rows (gen_braid, gen_comm, isUnit_genImage) are about genImage, which is defined from the analytic fundamental solution; moving them needs the braid relations abstracted over any family of units satisfying the KZ flatness consequences (QOU.Core.KZHolonomyBraidRep), not a mechanical move. Left for a dedicated slice.
+
+- 2026-12-22: KZTwoStrandHecke split into a 9-step chain (debt 8 -> 0), branch claude/tnz3-slice-1797954898, strangler clean; PR waits on an owner card (thread 'Prove Bragg spacing for crystals').
