@@ -2,15 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1843",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Open and merge the Lean proofs of Propositions 6.2.5, 6.2.9, 6.2.13, 6.3.1, 6.3.2 and 6.3.3 of the Leitner thesis edition, with the corrected wording of 6.2.9, 6.3.3 and the proof…",
-  "decides": "Open and merge the Lean proofs of Propositions 6.2.5, 6.2.9, 6.2.13, 6.3.1, 6.3.2 and 6.3.3 of the Leitner thesis edition, with the corrected wording of 6.2.9, 6.3.3 and the proof…",
-  "statement": "Open and merge the Lean proofs of Propositions 6.2.5, 6.2.9, 6.2.13, 6.3.1, 6.3.2 and 6.3.3 of the Leitner thesis edition, with the corrected wording of 6.2.9, 6.3.3 and the proof of 6.2.13.",
+  "kind": "change-set",
+  "title": "Open a pull request for three newly proved cited results",
+  "decides": "Open a pull request for three newly proved cited results?",
+  "statement": "Open a pull request with the Lean proofs of the tensor-power braid action and the two-variable hook telescope, the corrected Lean reference of the division theorem, and the matching notes and proof text.",
   "topics": [
-    "lean",
-    "merge",
     "decision-cards",
-    "swarm"
+    "lean"
   ],
   "participants": [
     {
@@ -20,23 +18,38 @@
       "role": "decider"
     },
     {
-      "id": "agent:ledger-keeper",
-      "name": "Ledger-keeping agent",
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
       "kind": "agent",
-      "role": "triager"
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open it",
+      "chosen": true
+    },
+    {
+      "label": "Open it, Lean only",
+      "chosen": false
+    },
+    {
+      "label": "Do not open it yet",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
-      "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1661",
-      "url": "https://github.com/litlfred/qou/blob/5eb45d646/docs/coordination/owner-rulings.md#L1661",
-      "quote": "Open it, merge when checks pass"
-    },
-    {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWhDC46QG7vvnJmyVpdeSBe"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XZ1UPCrA25tea1Xgkv1An"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#17098",
+      "url": "https://github.com/litlfred/qou/issues/17098"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -47,24 +60,16 @@
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
-    },
-    {
-      "at": "2026-12-11",
-      "transition": "backfill",
-      "by": "agent:decision-log-backfill",
-      "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1661"
     }
   ],
-  "summary": "Open and merge the Lean proofs of Propositions 6.2.5, 6.2.9, 6.2.13, 6.3.1, 6.3.2 and 6.3.3 of the Leitner thesis edition, with the corrected wording of 6.2.9, 6.3.3 and the proof…",
+  "summary": "Open a pull request for three newly proved cited results",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1661",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "reviewer"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -78,8 +83,8 @@
       },
       {
         "provider": "agent",
-        "id": "ledger-keeper",
-        "displayName": "Ledger-keeping agent"
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
       }
     ],
     "references": [],

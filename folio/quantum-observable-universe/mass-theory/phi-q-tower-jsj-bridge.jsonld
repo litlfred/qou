@@ -36,7 +36,7 @@
     "mass",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.PhiQJSJ.bridge",
+  "leanRef": "qou:QOU.PhiQJSJ.bridge",
   "text": "phi-q-tower-jsj-bridge.md",
   "leanSource": "phi-q-tower-jsj-bridge.lean",
   "provenance": "authored"

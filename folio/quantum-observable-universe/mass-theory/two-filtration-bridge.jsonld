@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-cellular-depth-filtration"
   ],
   "cites": [
-    "references/bloch2000"
+    "references/bloch2000",
+    "references/neumann2004"
   ],
   "tags": [
     "tier:S",

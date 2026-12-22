@@ -9,8 +9,12 @@ import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCounterexample
 import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
+import Leitner2005.RingTheory.GroebnerShirshov.OrderedNormalForm
+import Leitner2005.RingTheory.GroebnerShirshov.OrderedBasis
+import Leitner2005.RingTheory.GroebnerShirshov.PBW
 import Leitner2005.Thesis.Basic
 import Leitner2005.Thesis.BiderivationRigidity
+import Leitner2005.Thesis.ChangeOfBasis
 import Leitner2005.Thesis.DistAffineTorsion
 import Leitner2005.Thesis.DistCommutativeModel
 import Leitner2005.Thesis.DistCommutator
@@ -31,6 +35,7 @@ import Leitner2005.Thesis.FormalGroups
 import Leitner2005.Thesis.Items
 import Leitner2005.Thesis.Multiplicative
 import Leitner2005.Thesis.Pending
+import Leitner2005.Thesis.Transport
 
 /-!
 # `Leitner2005` — Deformation theory of non-commutative formal groups in positive characteristic
@@ -56,6 +61,8 @@ General results:
   polynomial ring with given values on the variables, and digits without carries;
 * `Leitner2005.RingTheory.GroebnerShirshov.LiePBW` (`GroebnerShirshov`, imports `UGB`): Jacobi
   implies Gröbner–Shirshov, and PBW for a finite basis (Prop. 3.2.1, Cor. 3.2.2);
+* `Leitner2005.RingTheory.GroebnerShirshov.PBW` (`GroebnerShirshov.PBW`): Jacobi if and only if
+  Gröbner–Shirshov, and PBW, for any ordered basis (Prop. 3.2.1, Cor. 3.2.2);
 * `Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms` (`GroebnerShirshov`, imports `UGB`):
   over a field, `A = I ⊕ O(I)` and the leading-monomial criterion for a Gröbner basis
   (Props. 3.1.5, 3.1.6).
@@ -67,10 +74,13 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.Multiplicative` (imports `QOU`): the multiplicative law `x + y + xy` (Ex. 4.1.9);
 * `Thesis.DistFiltration` (imports `QOU`): `Dist(G)` is a filtered algebra; Rem. 4.2.10;
   (5.1.1.1.2);
+* `Thesis.ChangeOfBasis` (imports `QOU`): the change-of-basis algorithm of Prop. 5.1.3 ends and
+  returns the coordinates in the multiplicative basis;
 * `Thesis.DistMultBasis` (imports `QOU`): the multiplicative basis of `Dist(G)` (Prop. 5.1.3);
 * `Thesis.DistProduct` (imports `QOU`): `δ_I δ_J = δ_{I+J}` for products of one-dimensional laws
   (Lemma 6.2.11);
-* `Thesis.Pending`: Prop. 2.2.5, statement formalized, proof pending (`sorry`);
+* `Thesis.Transport`: transport of a deformation along `1 - λφ`, and Prop. 2.2.5;
+* `Thesis.Pending`: statements whose proofs are pending (none at present);
 * `Thesis.DistPresentation`, `Thesis.FormalGroups` (import `QOU`): the presentation of `Dist(G)`
   (Prop. 5.2.2) and the integration theorem (Prop. 6.2.13);
 * `Thesis.DistCommutativeModel` (imports `QOU`): the commutative model `C_x` for 1-geometric
