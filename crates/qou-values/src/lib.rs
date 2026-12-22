@@ -268,7 +268,8 @@ mod tests {
                 // rulings (covariant unit, reading R2) that master_atlas_jacobian_80dps.py and
                 // this crate follow; those rows are asserted against master-atlas-80dps above.
                 "Q_beta" | "m_n" | "Delta_pn" => None,
-                "alpha_em_inv" => Some(("alpha_em_inv_form_b", "1e-9")),
+                // Canonical form is Form C (owner card 2026-12-15, bean qou-aemx).
+                "alpha_em_inv" => Some(("alpha_em_inv_form_c", "1e-9")),
                 "m_e" => Some(("m_e_MeV", "1e-12")),
                 "m_K/m_pi" => Some(("m_k_over_m_pi", "1e-10")),
                 _ => None,

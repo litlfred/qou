@@ -29,7 +29,7 @@
     "magnitude-open",
     "binding"
   ],
-  "leanRef": "qou:QOU.MassTheory.BindingSaturationCapA4.exchangeDet_pow_two_le_four",
+  "leanRef": "qou:QOU.MassTheory.exchangeDet_pow_two_le_four",
   "text": "delta-lambda-value-vs-magnitude.md",
   "provenance": "authored"
 }

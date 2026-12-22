@@ -1,0 +1,43 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1c5f6d5a37f3",
+          "ts": "c660607a871d",
+          "lean": "09eeda570cad",
+          "lean_statement": "6780e4b3f901"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:41:35.725Z",
+        "reviewed_sha": "1435be447ddf5e7980eb9b9e798cc82588d4bedc",
+        "evidence": "Mathematics correct: Jackson formula J(z^m)=z^{m+1}/[m+1]_q matches (1-q)z sum_k q^k (q^k z)^m; J_0 is only applied to outputs of J (zero constant term) since a_k=1, so J_w is well defined; J_{0^{n-1}1}=Li^q_n by induction; K[[z]] a domain (lowest-term argument); bar is coefficientwise field automorphism, order 2, ring involution (commutative); Baer-* via annihilator {0}=0A or A=1A; idempotents 0/1; (a)-(c) hold. Lean compiles (verify-lean-direct EXIT 0), axioms propext/Quot.sound only, hypotheses do not restate conclusions. Problems: (1) md:9 (c) says 'p = 1 by (b)' but (b) is stated for A^(n), not K[[z]]; fix: 'then p = 1 by the idempotent argument of (b), which needs only that K[[z]] has no zero divisors, so pr = r != 0'. (2) md:13 'What the Lean covers' understates prose-only parts: the Lean has no star structure, so the Baer-* step (annihilators equal 0A and 1A with 0,1 self-adjoint), inheritance by *-subalgebras and the bar-involution facts are prose-only; fix last sentence to: 'That K[[z]] has no zero divisors, that G^(0) = K, that the bar involution is a ring involution, and that the two annihilators are 0*A and 1*A with 0 and 1 self-adjoint projections are argued in the prose only; the Lean carries no *-structure.' (3) cosmetic, lean:12 'The two facts:' precedes three bullets (say 'The facts:'); lean:38 unused NoZeroDivisors linter warning (add 'omit [NoZeroDivisors R] in').",
+        "notes": "Independent review of prop:jackson-depth-baer-star and def:jackson-depth-filtration at head 1435be447ddf5e7980eb9b9e798cc82588d4bedc. No mathematical error; warn for the two coverage/citation wording fixes."
+      },
+      {
+        "field_hash": {
+          "md": "656552b2f145",
+          "ts": "c660607a871d",
+          "lean": "69c1cdb72986",
+          "lean_statement": "6780e4b3f901"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:44:43Z",
+        "reviewed_sha": "c77dd04411e36492f833411c09234e1fb47af71f",
+        "notes": "Re-review at head. Both earlier wording fixes landed: (c) now argues p = 1 directly from no zero divisors of K[[z]]; coverage paragraph now lists the domain property, G^(0)=K, the bar involution and the Baer-* identification (0A, 1A, self-adjoint 0 and 1) as prose-only and says the Lean carries no *-structure. Mathematics of (a)-(c) and of def:jackson-depth-filtration correct. Lean statements match the paragraph; hypotheses do not restate conclusions. verify-lean-direct EXIT 0; axioms propext (and Quot.sound for the annihilator lemmas). Cosmetic only: lean:38 unused-section-variable linter warning on rightAnn_eq_univ (add 'omit [NoZeroDivisors R] in')."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:44:43Z"
+}

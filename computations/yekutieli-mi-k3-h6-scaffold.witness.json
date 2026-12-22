@@ -1,7 +1,7 @@
 {
-  "commitSha": "28488bb4f7c533dea5ff310ea41d0cc4c50c6bd8",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "compute": "yekutieli_mi_k3_structural_h6_scaffold",
-  "computedAt": "2026-11-21T02:51:12.378852+00:00",
+  "computedAt": "2026-12-22T17:01:01.598148+00:00",
   "description": "Path B scaffold step 1: extract the structural h\u2076 coefficient of the Borromean Markov trace closed form, and solve for the C_6 required to close each anchor's Higgs residual with the augmented formula m_H = m_anchor \u00b7 (P/P) \u00b7 (6/5) \u00b7 (1 - h\u2074\u00b72G - h\u2076\u00b7C_6). Confirms PR #1167's negative finding that no single C_6 closes both anchors, and identifies the research-grade ~1 month CBH expansion needed for full closure.",
   "durationMs": 0,
   "engine": "sympy",
@@ -16,9 +16,9 @@
     "from_Z_anchor": 58.06235754578311,
     "single_coefficient_works": false
   },
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "scriptFile": "yekutieli_mi_k3_h6_scaffold.py",
-  "scriptHash": "228bd831cf35",
+  "scriptHash": "27ae429bdfff",
   "status": "exploratory",
   "structural_candidates_tested": [
     {
