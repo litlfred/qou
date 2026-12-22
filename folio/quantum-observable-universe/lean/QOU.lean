@@ -2710,6 +2710,7 @@ import QOU.Observations.PalindromicityOrbitalType
 import QOU.Observations.QBirchSwinnertonDyer
 import QOU.Observations.QCltMarkovFourthMoment
 import QOU.Observations.QCltMarkovSecondMoment
+import QOU.Observations.QCltMarkovTopWindowCumulant
 import QOU.Observations.QCltTouchardRiordanMarkovTower
 import QOU.Observations.RitzCombinationGroupoid
 import QOU.Observations.RydbergContentLadder
