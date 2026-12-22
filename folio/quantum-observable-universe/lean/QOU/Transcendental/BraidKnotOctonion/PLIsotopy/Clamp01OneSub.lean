@@ -1,4 +1,5 @@
 import BraidKnotOctonion.PLMaps
+import BraidKnotOctonion.Topology.PL.AlexanderTrack
 import QOU.Transcendental.BraidKnotOctonion.PLMapsTopology
 import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
 import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel
@@ -29,9 +30,6 @@ namespace QOU.MathlibExt.PL
 open Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- The clamp of `ℝ` onto the unit interval. -/
-noncomputable abbrev clamp01 (t : ℝ) : unitInterval := projIcc 0 1 zero_le_one t
 
 lemma clamp01_one_sub (t : ℝ) : clamp01 (1 - t) = unitInterval.symm (clamp01 t) := by
   apply Subtype.ext

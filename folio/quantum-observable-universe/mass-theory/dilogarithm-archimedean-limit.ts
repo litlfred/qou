@@ -1,21 +1,23 @@
-import { conjecture } from "../../schema/builders";
+import { theorem } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:dilogarithm-archimedean-limit",
+export default theorem({
+  label: "thm:dilogarithm-archimedean-limit",
+  renamedFrom: ["conj:dilogarithm-archimedean-limit"],
   title:
-    "$(1{-}q)\\,\\log\\Phi_n(x; q) \\to \\mathrm{Li}_2(x)$ under $\\tau_{\\mathrm{arch}}$",
+    "The rescaled logarithm of the $q$-Pochhammer partial product tends to $\\mathrm{Li}_2$",
   lean: {
-    ref: "qou:QPochhammer.ArchimedeanLimit",
-    validation: "not_checked",
+    ref: "qou:QOU.Archimedean.dilogarithm_limit",
+    validation: "leanok",
   },
-  uses: [
-    "def:q-pochhammer-partial-product",
-    "conj:quantum-dilogarithm",
-    "def:archimedean-realization-functor",
-    "rem:kashaev-as-archimedean-realization",
-  ],
+  uses: ["def:q-pochhammer-partial-product"],
+  proofs: ["prf:dilogarithm-archimedean-limit"],
   cites: ["faddeev1994", "kashaev1997", "zagier1986"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Restated from conj:dilogarithm-archimedean-limit, which is now proved. Lean: QOU.Archimedean.dilogarithm_limit combines archimedeanLimit_uniform (part 1), offResonanceArchimedeanLimit (part 2) and regLog_limit (part 3), standard axioms only. For x > 1 no limit exists without the distance condition (no_uniformFaddeevLimit_of_one_lt). The notes below describe the old conjecture and its open parts, which are closed.",
+    },
     {
       kind: "status",
       date: "2026-12-07",
@@ -39,6 +41,5 @@ export default conjecture({
     "bloch-wigner",
     "archimedean",
     "saddle-point",
-    "open-problem",
   ],
 });

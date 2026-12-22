@@ -23,6 +23,22 @@
           "id": "agent:independent-review-a2229c52",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fe122f689d54",
+          "ts": "1c817c9550c7"
+        },
+        "result": "pass",
+        "evidence": "both matrices recomputed from the stored exact rationals; the Lean takes the entries as definitions and proves the relation, as the text now says.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-substantive": [
@@ -39,6 +55,22 @@
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "fe122f689d54",
+          "ts": "1c817c9550c7"
+        },
+        "result": "pass",
+        "evidence": "both matrices recomputed from the stored exact rationals; the Lean takes the entries as definitions and proves the relation, as the text now says.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 02a4d463af.",
+        "reviewed_at": "2026-12-22T21:25:57.000Z",
+        "reviewed_sha": "5a9a8f285af35fc6a5ef671c01c3896ced01c6c0",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-afc671f0",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
       }

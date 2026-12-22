@@ -35,4 +35,18 @@ theorem prod_one_sub_pow_eq {K : Type*} [CommRing K] [IsDomain K] {n : ℕ} (hn 
     nsmul_eq_mul, mul_one] at h4
   exact h4
 
+/-- The same product over the `n`-th roots of unity other than `1`, as a multiset. -/
+theorem prod_one_sub_nthRoots_erase_one {K : Type*} [CommRing K] [IsDomain K] [DecidableEq K]
+    {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPrimitiveRoot ζ n) :
+    (((nthRoots n (1 : K)).erase 1).map fun a => 1 - a).prod = (n : K) := by
+  have hroots : nthRoots n (1 : K) = (Multiset.range n).map (ζ ^ ·) := by
+    simpa using hζ.nthRoots_eq (α := 1) (a := 1) (one_pow n)
+  have hval : (Multiset.range n).erase 0 = (Ico 1 n).val := by
+    have : (range n).erase 0 = Ico 1 n := by ext j; simp [mem_Ico]; omega
+    rw [← this]; rfl
+  have herase : (nthRoots n (1 : K)).erase 1 = (Ico 1 n).val.map (ζ ^ ·) := by
+    rw [hroots, ← hval, Multiset.map_erase_of_mem _ _ (Multiset.mem_range.mpr hn), pow_zero]
+  rw [herase, Multiset.map_map, ← prod_one_sub_pow_eq hn hζ, Finset.prod_eq_multiset_prod]
+  rfl
+
 end RootsOfUnityProduct
