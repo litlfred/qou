@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kandula2010",
+  "type": "article-journal",
+  "title": "Extreme Ultraviolet Frequency Comb Metrology",
+  "author": [
+    {
+      "family": "Kandula",
+      "given": "Dominik Z."
+    },
+    {
+      "family": "Gohle",
+      "given": "Christoph"
+    },
+    {
+      "family": "Pinkert",
+      "given": "Tjeerd J."
+    },
+    {
+      "family": "Ubachs",
+      "given": "Wim"
+    },
+    {
+      "family": "Eikema",
+      "given": "Kjeld S. E."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "105",
+  "page": "063001",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.105.063001",
+  "URL": "https://doi.org/10.1103/PhysRevLett.105.063001",
+  "note": "Moved from references.bib, which held it without a source file; details carried over as written, not re-checked."
+}

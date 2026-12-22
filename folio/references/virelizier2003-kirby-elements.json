@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "virelizier2003-kirby-elements",
+  "type": "article",
+  "title": "Kirby elements and quantum invariants",
+  "author": [
+    {
+      "family": "Virelizier",
+      "given": "Alexis"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "number": "arXiv:math/0312337",
+  "URL": "https://arxiv.org/abs/math/0312337",
+  "note": "arXiv:math/0312337. ACCESS: arXiv PDF v2 (17 Dec 2003) opened 2026-12-22; title, author, year from it; licence not checked; nothing placed in library/. Page 8: the antipode of the coend Hopf algebra of a ribbon category satisfies S_A^2 = theta_A, attributed there to Lyubashenko, Tangles and Hopf algebras in braided categories (1995)."
+}

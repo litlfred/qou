@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hylleraas1929",
+  "type": "article-journal",
+  "title": "Neue Berechnung der Energie des Heliums im Grundzustande, sowie des tiefsten Terms von Ortho-Helium",
+  "author": [
+    {
+      "family": "Hylleraas",
+      "given": "Egil A."
+    }
+  ],
+  "container-title": "Zeitschrift für Physik",
+  "volume": "54",
+  "page": "347-366",
+  "issued": {
+    "date-parts": [
+      [
+        1929
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01375457",
+  "URL": "https://doi.org/10.1007/BF01375457",
+  "note": "Moved from references.bib, which held it without a source file; details carried over as written, not re-checked."
+}
