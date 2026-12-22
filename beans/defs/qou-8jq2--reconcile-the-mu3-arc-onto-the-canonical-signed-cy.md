@@ -86,3 +86,6 @@ A=3 words can be re-expressed Brunnian-ly, which would collapse the question ent
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8162, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## Closed 2026-12-22
+Evidence: PR #17562 merged (signed tr_M, convention D; r* = 2.458). Follow-ups in a separate bean.
