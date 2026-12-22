@@ -6956,6 +6956,7 @@ import QOU.Transcendental.MathlibExt.SmoothForms
 import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic
 import QOU.Transcendental.MathlibExt.CutoffExistence
 import QOU.Transcendental.MathlibExt.InvariantFormsComparison
+import QOU.Transcendental.MathlibExt.HomogeneousForms
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite
