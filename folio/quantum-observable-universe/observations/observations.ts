@@ -197,6 +197,7 @@ export default chapter({
         "beta-transfer-matrix-per-quark-scale",
         "fcc-gamow-teller-halflife-selection",
         "inner-gamma-w-radiative-box-beta-shift-conjecture",
+        "substrate-parameter-locality",
       ],
     }),
     section({

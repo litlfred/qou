@@ -12,7 +12,7 @@ export default conjecture({
     "def:q-hodge-star",
     "def:categorical-instanton",
     "ex:categorical-reeb-brings",
-    "conj:categorical-dq-squared-curvature",
+    "prop:categorical-dq-squared-curvature",
     "prop:podles-spinor-curvature-trace",
   ],
   cites: ["lichnerowicz1963", "mesland-rennie2024"],

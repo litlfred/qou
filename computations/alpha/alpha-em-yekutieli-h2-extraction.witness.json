@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:05:37.439589+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:19.549088+00:00",
+  "commitSha": "7dd5bcf4e76b7f17959377c7ed7b0d24fe364bd6",
   "assertions": [
     {
       "name": "framework_ansatz_residual_pinned",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "alpha-em-yekutieli-h2-extraction",
   "scriptFile": "alpha_em_yekutieli_h2_extraction.py",
-  "scriptHash": "5421a134a10e",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "810f49a44ad0",
+  "scriptCommitSha": "68eec2f9201f5ad623f9fbceceaf4fdf582fdf21",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -46,19 +46,19 @@
   "data": {
     "inputs": {
       "q0": "1.10997858275138080759166909561",
-      "CODATA_alpha_inv": "137.035999084"
+      "CODATA_alpha_inv": "137.035999177"
     },
     "bare_ansatz": {
       "formula": "q · [9]_q · [10]_q",
       "value": "136.823208854",
-      "residual_ppm": -1552.8053346550205
+      "residual_ppm": -1552.8060122549916
     },
     "canonical_exact": {
       "formula": "q · tr_M(T(2,9), Wenzl-H₂) · tr_M(T(3,5), Wenzl-H₃)",
       "trM_T29": "1.46820318352",
       "trM_T35": "0.906560428957",
       "value": "1.47739804103",
-      "residual_ppm": -989218.9056094261
+      "residual_ppm": -989218.9056167427
     },
     "yekutieli_h2_status": {
       "T29": "vanishes (single generator, [σ₁,σ₁]=0)",

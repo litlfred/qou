@@ -94,14 +94,28 @@ jobs:
       # after the PDF builds (main-flat.tex). Without it every run since the
       # flattening step landed failed with exit 127 after a clean build.
       # python3-pypdf: the per-chapter split (split-pdf-by-chapter.py).
+      # The download gets three tries of 6 minutes (a good run takes under 3 for
+      # the whole step), because the package mirror can stall without an error:
+      # on 2026-12-22 one stall held this job, and the builds queued behind it,
+      # for the rest of its 90 minutes. Only the download is cut short; cutting
+      # an install would leave dpkg half configured.
       - name: Install TeX
+        timeout-minutes: 30
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends \
-            latexmk texlive-latex-extra texlive-science texlive-fonts-recommended \
-            texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber \
-            texlive-plain-generic texlive-lang-greek texlive-lang-cyrillic lmodern cm-super latexdiff \
-            texlive-extra-utils python3-pypdf
+          pkgs=(latexmk texlive-latex-extra texlive-science texlive-fonts-recommended
+            texlive-fonts-extra texlive-pictures texlive-bibtex-extra biber
+            texlive-plain-generic texlive-lang-greek texlive-lang-cyrillic lmodern cm-super latexdiff
+            texlive-extra-utils python3-pypdf)
+          net=(-q -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30)
+          for try in 1 2 3; do
+            if sudo timeout -k 10 120 apt-get "${net[@]}" update &&
+               sudo timeout -k 10 360 apt-get "${net[@]}" install -y --no-install-recommends --download-only "${pkgs[@]}"; then
+              break
+            fi
+            [ "$try" -lt 3 ] || { echo "::error::the TeX packages did not download in 3 tries"; exit 1; }
+            echo "::warning::TeX package download failed or stalled (try $try of 3); trying again"
+          done
+          sudo apt-get install -y -q --no-install-recommends "${pkgs[@]}"
 
       - name: Platform checkout (at .folio-assistant-pin)
         run: bash scripts/setup-folio-assistant.sh
