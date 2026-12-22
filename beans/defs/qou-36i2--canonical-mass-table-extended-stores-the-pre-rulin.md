@@ -2,7 +2,7 @@
 # qou-36i2
 $schema: bean/1.0.0
 title: canonical-mass-table-extended stores the PRE-RULING grouped word in braid_word_canonical, and qou-mass prefers it BY DESIGN
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - needs-owner
     - compute-accuracy
 created_at: 2026-09-07T06:18:30Z
-updated_at: 2026-11-27T14:18:15Z
+updated_at: 2026-12-22T10:44:23Z
 parent: qou-9nnz
 ---
 
@@ -240,3 +240,7 @@ gate change and also waits.
 
 ## 2026-12-19 — status-lag triage (qou-y48h), stays open
 The "CLOSED end to end" heading covers the shipped-API defect only. The 2026-09-14 section leaves the bean open on purpose: the '(proton)' label on the grouped test vector waits on the owner, and the ordering detector is wired into no gate. Not a status lag. Status unchanged (todo).
+
+## 2026-12-22 — claimed, re-measured, on an owner card (thread "Drain the stability backlog chores", lane D4)
+
+`witness_braid_word_ordering_audit.py` on main `11ee557d6c` still flags the same 3 (the `σ_1^7 σ_2^4 (proton)` test vector, its mirror, and `markov-trace-axiomatic-multi-atom /atoms/proton/word`), and `scripts/` and `.github/` still do not reference it. Card "Fix three stale stability probes" (rec. A: drop the "(proton)" label, wire the detector into precision-gates as warn-only).

@@ -2,13 +2,13 @@
 # qou-g94g
 $schema: bean/1.0.0
 title: 'per_irrep_pole_atom_crystal: pole_u off by exactly one at the first atom'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T10:15:38Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T10:44:23Z
 parent: qou-trd0
 ---
 
@@ -127,3 +127,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math. Verdict: open; math (derivation, Lean or physics model), on a theme card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22 — claimed, re-measured, on an owner card (thread "Drain the stability backlog chores", lane D4)
+
+On main `11ee557d6c` the probe still asserts `18Z+21N+1` and measures p, d, t, ³He, ⁴He = 18, 38, 58, 54, 74 (`16Z+20N+2`); Li-5/Li-6 still have no table. The paper now states `12Z+20N+14` in `mass-theory/per-nucleon-shift-additive-linearity.md` for the current word, so the probe tests neither law. Card "Fix three stale stability probes" (rec. A: move the probe to fsh-guts with a pointer to the paper's law).

@@ -9,7 +9,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-15T15:15:16Z
-updated_at: 2026-12-22T10:25:19Z
+updated_at: 2026-12-22T10:44:23Z
 ---
 
 Two probes read the deuteron LP dual from computations/deuteron-real-sdp.witness.json and crash on main:
@@ -48,3 +48,5 @@ What is left is not a crash:
 - The qbk2 probe's re-run verdict contradicts its own data. It says *"[5,1] IS one of the active channels (y_star=0.000>0)"* and *"inactive blocks (including the LARGEST, [3, 2, 1] dim 16)"*, while the new witness lists `inactive_blocks = [[5, 1]]`. Under the current LP, the probe's claim that the qbk2 correction sits on an active `[5,1]` channel no longer holds.
 
 Re-reading what each probe tests under convention D is a content question. It goes to the owner on a card (thread "Drain the stability backlog chores"); the probes and witnesses are not changed here.
+
+2026-12-22: on owner card "Fix three stale stability probes" in thread "Drain the stability backlog chores".
