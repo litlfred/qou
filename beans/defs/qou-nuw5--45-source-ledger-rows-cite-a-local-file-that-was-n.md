@@ -2,7 +2,7 @@
 # qou-nuw5
 $schema: bean/1.0.0
 title: 45 source-ledger rows cite a local file that was never committed (43 'verified-clean') — re-fetch or downgrade
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -19,3 +19,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22: claimed
+Thread "Work the backlog, lane 1 of 3 (evening)". arXiv is reachable from this container, so the arXiv papers among the 40 `uploads/` rows can be re-verified.
