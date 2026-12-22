@@ -924,7 +924,6 @@ theorem c1ChiClosedForm_fundamental_annulus_order_two {P T : ℝ} {t₂ : ℂ}
       (∀ z : ℂ, P ^ 2 ≤ ‖z‖ → ‖z‖ ≤ P ^ 4 →
         (qThetaC P (-z / α) * qThetaC P (z / (starRingEnd ℂ) α) = 0 ↔
           z = α ∨ z = -(starRingEnd ℂ) α)) := by
-  classical
   intro α
   have hP0 : 0 < P := lt_trans zero_lt_one hP1
   have hq1 : 1 < P ^ 4 := one_lt_pow₀ hP1 (by norm_num)

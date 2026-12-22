@@ -277,6 +277,8 @@ def main() -> int:
             "chirality_dual_sum": fmt(float(chir)),
             "a_K_via_lp_dual_quotient": fmt(aK) if aK is not None else None,
             "a_K_closed": fmt(aKc, strip_zeros=True) if aKc is not None else "nan",
+            # float64-intentional: ppm compares the f64-dual quotient a_K to the closed form;
+            # it inherits the f64 duals above (exact decimals in the `*_str` companions).
             "quotient_vs_closed_ppm": fmt(ppm) if ppm is not None else None,
             # Kept as plain floats for the print/summary path below; not
             # serialised (stripped before the witness is built).

@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoNinthPower.ZzArgLtPiDivFour
 import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoShapeBounds.FiveTwoShapeNormSqGtOne
 
 /-!
 # `FiveTwoNinthPower`, step 5 of 15: `pi_div_six_lt_zz_arg`

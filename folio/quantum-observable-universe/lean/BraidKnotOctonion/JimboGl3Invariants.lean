@@ -22,7 +22,9 @@ No condition beyond `q` being a unit: the 26 coordinates other than `w(e₁₂�
 time, each from a single annihilation equation whose coefficient on the new coordinate is a signed
 power of `q`.
 
-Not here: the `n`-strand statement of `rem:colour-singlet-flavour-generator-scope`.
+The `n`-strand statement of `rem:colour-singlet-flavour-generator-scope` (the braiding on
+`V^{⊗(n+1)}` commutes with the `n`-fold coproducts, so the Hecke action preserves the invariants)
+is `JimboCoproductCommute.jimbo_braiding_commutes_with_coproducts`, for every `n` and `d`.
 
 -- Ref: [jimbo1986] A q-analogue of U(gl(N+1)), Hecke algebra, and the Yang–Baxter equation
 -- Ref: [leitner2026] bean qou-o6n0

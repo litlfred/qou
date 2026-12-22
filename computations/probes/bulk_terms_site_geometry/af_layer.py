@@ -18,6 +18,7 @@ import mpmath as mp  # noqa: E402
 import sitesum as S  # noqa: E402
 from tetrahedral_3d_simplicial_binding import compute_k2_slot1_invariants  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (qou-rlqb)
 from _precision import set_compute_dps  # noqa: E402
 
 # Every quantity below is a closed form in q0 and the k=2 slot invariants; the repo working precision only evaluates it.
@@ -27,7 +28,7 @@ d = mp.mpf(3) / 2 * C["lam"]
 pref = C["aq"] * C["hbar_c"] * C["lam_p"] ** 2 / 4 / d ** 3      # MeV per unit g_a g_b
 # Dirac: only pp in-layer bonds bind; per nucleon at N = Z: half the nucleons are protons, 2 bonds each, each bond shared.
 afm_dirac = pref * 1 * 1 * mp.mpf(1)                               # (1/2 protons) * 2 bonds = 1 pp bond per nucleon
-g_p, g_n = mp.mpf("2.79284734463"), mp.mpf("-1.91304276")          # comparison bound only
+g_p, g_n = mp.mpf(_codata_value("proton mag. mom. to nuclear magneton ratio")), mp.mpf(_codata_value("neutron mag. mom. to nuclear magneton ratio"))          # comparison bound only
 afm_measured = pref * (g_p * g_p + g_n * g_n) / 2 * 1              # 1 like bond per nucleon, half pp half nn
 q0 = C["q0"]
 slot = compute_k2_slot1_invariants(q0, work_dps=mp.mp.dps)

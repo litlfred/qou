@@ -8,7 +8,7 @@ import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
 
 set_compute_dps()
 
@@ -72,4 +72,4 @@ out["P2_shift_q0"] = mp.nstr(mp.mpf(out["ln_k0_q0"]) - ref, 8)
 out["P2_held_shift_over_0.03"] = bool(abs(mp.mpf(out["ln_k0_q0"]) - ref) > mp.mpf('0.03'))
 out["P3_held_trk_off_over_1pct"] = bool(abs(mp.mpf(out["trk_q0"]) - 1) > mp.mpf('0.01'))
 print(out)
-atomic_write_json(Path(__file__).with_name("q-continuum.witness.json"), out)
+atomic_write_json(Path(__file__).with_name("q-continuum.witness.json"), q0_stamped(out, "proton"))

@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-btest-weinberg-unification-scale-free",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:btest-weinberg-unification-scale-free",
+  "kind": "proposition",
+  "title": "Two-stage B-test: the Weinberg ratio without the unification scale or the unified coupling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-btest-weinberg-unification-scale-free"
+  ],
+  "cites": [
+    "references/giveon-hall-sarid1991",
+    "references/giunti-kim-lee1991",
+    "references/langacker-polonsky1993",
+    "references/deshpande-keith-pal1993",
+    "references/lindner-weiser1996",
+    "references/bertolini-diluzio-malinsky2009",
+    "references/chang-mohapatra-parida1984",
+    "references/mohapatra-senjanovic1980",
+    "references/georgi-quinn-weinberg1974"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "weinberg-angle",
+    "renormalization-group",
+    "left-right-symmetry"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BTestWeinbergRG.btest_weinberg_package",
+  "text": "btest-weinberg-unification-scale-free.md",
+  "provenance": "authored"
+}

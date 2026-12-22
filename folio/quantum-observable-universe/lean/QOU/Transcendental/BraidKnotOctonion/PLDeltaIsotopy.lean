@@ -3,6 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy
+import QOU.Transcendental.BraidKnotOctonion.PLAmbientIsotopy.AmbientIsotopicOfRelabel
 import QOU.Transcendental.BraidKnotOctonion.PLPush
 import QOU.Transcendental.BraidKnotOctonion.PLPush.PushSmulOfGaugeEqOne
 import Mathlib.Topology.Order.Compact

@@ -32,6 +32,7 @@ import json, os, subprocess, tempfile
 from fractions import Fraction
 from itertools import permutations
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 N = 5
 CLASSES = {  # representative (as image tuple, 0-based), class size
@@ -124,4 +125,4 @@ out = dict(fixed_points=fixc, chi_H1=chi, sgn_std=sstd, inner_chi_chi=str(cc), i
 out["pass"] = Q1 and Q2 and Q3 and Q4
 print("PASS" if out["pass"] else "FAIL", {k: out[k] for k in ("Q1", "Q2", "Q3", "Q4")})
 with open(os.path.join(os.path.dirname(__file__), "bring-h1-s5-module.witness.json"), "w") as fh:
-    json.dump(out, fh, indent=1)
+    json.dump(q0_stamped(out, "independent", 'exact algebra on the Bring curve (sympy/flint); reads no q0'), fh, indent=1)

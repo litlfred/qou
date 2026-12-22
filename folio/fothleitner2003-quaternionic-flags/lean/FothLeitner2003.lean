@@ -6,3 +6,4 @@ import FothLeitner2003.RankCorrected
 import FothLeitner2003.Cited
 import FothLeitner2003.HP1
 import FothLeitner2003.KappaMultiplicative
+import FothLeitner2003.LeavesErratum

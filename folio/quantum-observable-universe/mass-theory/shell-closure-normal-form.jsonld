@@ -30,6 +30,7 @@
     "nuclear-structure",
     "groebner-basis"
   ],
+  "leanRef": "qou:QOU.SchurWeyl.HeckeGS.normalWords_basis_card",
   "text": "shell-closure-normal-form.md",
   "leanSource": "shell-closure-normal-form.lean",
   "provenance": "authored"

@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T04:49:19.635116+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:54:23.733548+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "net_constraint_makes_positive_sector_infeasible",
@@ -46,26 +46,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 32,
+  "durationMs": 14,
   "computation": "positive-sector-operator-selection",
   "scriptFile": "positive_sector_operator_selection_probe.py",
-  "scriptHash": "5e90b61f9845",
-  "scriptCommitSha": "ad181513ae9f159cf11dae16edf0a7019a78b745",
+  "scriptHash": "bf9660a0f348",
+  "scriptCommitSha": "33c1350e1d5991a3c692c185fd7ed261cd624512",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

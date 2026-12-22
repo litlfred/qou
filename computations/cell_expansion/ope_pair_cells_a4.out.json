@@ -1,0 +1,72 @@
+{
+ "bare_dipole_hbar_q_smooth": {
+  "pn": 0.6100565223560497,
+  "pp_nn": 0.0,
+  "singlet_unbound": true,
+  "many_body_remainder": {
+   "3H": 7.2616831552879,
+   "3He": 6.497928275287901,
+   "4He": 25.855436310575804
+  }
+ },
+ "bare_dipole_hbar_q_coester_core": {
+  "pn": 1.2720573575980707,
+  "pp_nn": 0.0,
+  "singlet_unbound": true,
+  "many_body_remainder": {
+   "3H": 5.937681484803859,
+   "3He": 5.173926604803858,
+   "4He": 23.20743296960772
+  }
+ },
+ "bare_dipole_q9_smooth": {
+  "pn": 1.3573021712315747,
+  "pp_nn": 0.0,
+  "singlet_unbound": true,
+  "many_body_remainder": {
+   "3H": 5.767191857536851,
+   "3He": 5.00343697753685,
+   "4He": 22.866453715073703
+  }
+ },
+ "bare_dipole_q9_coester_core": {
+  "pn": 2.2971080348022124,
+  "pp_nn": 0.0,
+  "singlet_unbound": true,
+  "many_body_remainder": {
+   "3H": 3.887580130395575,
+   "3He": 3.1238252503955755,
+   "4He": 19.10723026079115
+  }
+ },
+ "reeb_unimodular_dipole_hbar_q_smooth": {
+  "pn": 1.2291572250331513,
+  "pp_nn": 0.0,
+  "singlet_unbound": true,
+  "many_body_remainder": {
+   "3H": 6.023481749933698,
+   "3He": 5.259726869933697,
+   "4He": 23.379033499867397
+  }
+ },
+ "reeb_unimodular_dipole_hbar_q_coester_core": {
+  "pn": 2.182994688043101,
+  "pp_nn": 0.0,
+  "singlet_unbound": true,
+  "many_body_remainder": {
+   "3H": 4.115806823913798,
+   "3He": 3.352051943913798,
+   "4He": 19.563683647827595
+  }
+ },
+ "reeb_unimodular_dipole_q9_smooth": {
+  "pn": 2.2959107305479822,
+  "pp_nn": 0.0,
+  "singlet_unbound": true,
+  "many_body_remainder": {
+   "3H": 3.8899747389040353,
+   "3He": 3.1262198589040358,
+   "4He": 19.112019477808072
+  }
+ }
+}

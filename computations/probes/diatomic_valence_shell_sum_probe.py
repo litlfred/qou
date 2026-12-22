@@ -4,6 +4,7 @@ import json
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 set_compute_dps()
 q = q_at()
@@ -25,5 +26,5 @@ for n in range(1, 6):
 p1 = all(mpf(r['reldev']) < mpf(3) / 100 for r in rows)
 p2 = all(mpf(r['ratio_dev']) < mpf(1) / 10 for r in rows[1:])
 out = {'rows': rows, 'P1': p1, 'P2': p2}
-print(json.dumps(out, indent=1))
-json.dump(out, open('docs/audits/diatomic/2026-12-12-valence-module-shell-sum-output.json', 'w'), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+json.dump(out, open('docs/audits/diatomic/2026-12-12-valence-module-shell-sum-output.json', 'w'), indent=1, default=_mpf_strict_json_default)

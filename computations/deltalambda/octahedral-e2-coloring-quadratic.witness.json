@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-26T00:50:48.888448+00:00",
-  "commitSha": "d317a9c2959e0fd94a09cb10d87c842993483f69",
+  "computedAt": "2026-12-20T21:48:48.627996+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "octahedral_constraint_holds",
@@ -27,18 +27,32 @@
   "durationMs": 0,
   "computation": "octahedral-e2-coloring-quadratic",
   "scriptFile": "octahedral_e2_coloring_quadratic_probe.py",
-  "scriptHash": "74c013f2a957",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "b97b6914f8f2",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/octahedral_e2_coloring_quadratic_probe.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/octahedral_e2_coloring_quadratic_probe.py"
   },
   "description": "The octahedral e₂ (where g₂ lives), from 2509.02354 eq (4.11-4.14, 4.19): a crossing's χ-coloring gives 4 tetrahedron shape-logs ζ⁰_{r,t,l,b}; the octahedral constraint ζ⁰_r+ζ⁰_l=ζ⁰_t+ζ⁰_b holds identically (z_r z_l=z_t z_b); e₁ is bar-odd (μ₀), e₂ bar-even (g₂) with the REAL paper shapes. e₂ is an explicit quadratic form in the 6 χ-coloring log-params; g₂ is its finite part at the deuteron trefoil coloring in the PINCHED limit (torus knot, ζ⁰∈ℤ, paper §5.2). Retracts an earlier a_r=−a_l guess. Getting the number needs the trefoil coloring solution + pinched limit (all DOF pinned, no fit) — the identified wall. scope-(a), audit-only, nothing wired.",
   "contentBlock": "rem:ohtsuki-tower-bar-parity",

@@ -191,7 +191,8 @@ theorem four_pow_le_catalan (k : ℕ) : 4 ^ k ≤ 2 * (k + 1) ^ 2 * catalan k :=
         _ ≤ 2 * (k + 1) ^ 2 * catalan k := Nat.mul_le_mul_right _ this
 
 /-- The Temperley–Lieb generator has FPdim 2: `Cat_k = dim Hom(𝟙, V^{⊗2k})` lies between
-`4^k/(2(k+1)²)` and `4^k`. -/
+`4^k/(2(k+1)²)` and `4^k`. That `Cat_k` is the invariant count of `V^{⊗2k}` for `U_q(sl₂)` is
+proved in `QOU.BraidsAndKnots.FibreCoamenabilityTL` (`tlHom_eq_catalan`, `tl_FPdim_rep`). -/
 theorem tl_FPdim : FPdimData 2 2 catalan where
   upper k := by rw [pow_mul]; norm_num; exact catalan_le_four_pow k
   lower := ⟨2, 2, fun k => by rw [pow_mul]; norm_num; exact four_pow_le_catalan k⟩

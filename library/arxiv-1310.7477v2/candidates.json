@@ -1,0 +1,102 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1310.7477v2",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": null,
+    "file": null,
+    "url": "https://arxiv.org/abs/1310.7477"
+  },
+  "provenance": {
+    "title": "Non-commutative integration, zeta functions and the Haar state for SU_q(2)",
+    "authors": "Marco Matassa",
+    "doi": "10.1007/s11040-015-9178-5",
+    "arxiv": {
+      "id": "1310.7477",
+      "version": "2",
+      "primary_class": "math.QA"
+    }
+  },
+  "reference": "matassa2015",
+  "disposition": "fair-use profile (owner, 2026-12-04): hand-written result index with short own-words statements for the results relevant to the alpha_EM Form C open steps; no full text, no proofs. Read the source via the reference's URL. The PDF could not be downloaded into the agent container: the session proxy refused the host (HTTP 403 on CONNECT, 2026-12-18). The paper was read through the agent's web-fetch service, so no sha256, no outline and no referenced.json (which needs the bytes) are recorded. Re-run cat-harness-tools/scripts/referenced-source.py on a machine that can fetch the PDF to complete the record.",
+  "summary": {
+    "candidates": 4,
+    "by_kind": {
+      "proposition": 3,
+      "theorem": 1
+    },
+    "formalization_candidates": 4
+  },
+  "candidates": [
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "8",
+      "name": "Modular-twisted zeta function on SU_q(2)",
+      "statement": "For real 0 < q < 1 and a +/- b > 0, zeta^{(a,b)}(z) = Tr(Delta_L^{-a} Delta_R^{b} |D_q|^{-z}) is holomorphic for Re z > a + |b| (spectral dimension n = a + |b|) and continues meromorphically, with simple poles when b != 0. Its series is a sum of geometric sums in q-powers over the Peter-Weyl labels l, i, j; no polylogarithm appears.",
+      "section_file": null,
+      "section_title": "5 The zeta function",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "9",
+      "name": "Modular group matches the Haar state's iff b = 1",
+      "statement": "The modular group of the residue functional equals the modular group of the Haar state exactly when b = 1.",
+      "section_file": null,
+      "section_title": "5.2 The modular property",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    },
+    {
+      "kind": "theorem",
+      "source_kind": "theorem",
+      "number": "11",
+      "name": "Haar state as a zeta residue",
+      "statement": "Normalised by its value on 1, the residue functional at the spectral dimension equals the Haar state of SU_q(2), for every admissible a (with b = 1).",
+      "section_file": null,
+      "section_title": "6 The Haar state",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    },
+    {
+      "kind": "proposition",
+      "source_kind": "proposition",
+      "number": "12",
+      "name": "An extra residue condition selects a = 2",
+      "statement": "Requiring the residue of Gamma(z) zeta^{(a,1)}(z) at z = n - 2 to vanish forces a = 2, so n = 3, the classical dimension of SU(2).",
+      "section_file": null,
+      "section_title": "7 An additional requirement",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "fair_use": "short statement in our own words of a result relevant to the alpha_EM Form C open steps; read the source for the full statement",
+      "added_by_hand": true
+    }
+  ]
+}

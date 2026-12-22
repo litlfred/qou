@@ -1,4 +1,4 @@
-import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy
+import QOU.Transcendental.BraidsAndKnots.KZHalfMonodromy.HalfMonodromy
 import QOU.Transcendental.BraidsAndKnots.FuchsianConvergence
 import QOU.Core.FuchsianParam
 import Mathlib.Analysis.Complex.LocallyUniformLimit

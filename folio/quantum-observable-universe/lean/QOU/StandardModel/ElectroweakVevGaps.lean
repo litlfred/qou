@@ -41,8 +41,10 @@ Audit: `docs/audits/2026-11-20-ew-vev-gaps.md`; probe:
    `b₀ = −(11/3)C_A + (2/3)ΣT(Weyl) + (1/3)ΣT(complex scalar)`, the SM `SU(2)_L` content
    gives `b₀ = −19/6` (`b0_su2_sm`), and any abelian group with a charged fermion gives
    `b₀ > 0` (`b0_abelian_pos`). The rule `s = sgn b₀` (`signRule`, in this `b₀` convention) gives `s = −1` for `SU(2)_L` and
-   `s = +1` for an abelian group (`signRule_su2`, `signRule_abelian`). This reduces the sign to
-   the hypothesis that the vev sector's loop is the `SU(2)_L` loop.
+   `s = +1` for an abelian group (`signRule_su2`, `signRule_abelian`). By owner ruling
+   2026-12-19 the vev loop takes the electromagnetic sign `s = +1` (`ewLoopSign`), i.e. the
+   reduction reads the vev sector's loop as an abelian loop (`signRule_ew_abelian`); the
+   `SU(2)_L` reading (`s = −1`) is the recorded fallback.
 
 5. **Loop coupling (proved identity + incompatibility).** For a loop coupling `κ` not tied to
    `N_v`, `N(κ) − N(κ') = −H(κ − κ')(1 − c(κ + κ'))` (`loopShift_identity`), so the
@@ -200,6 +202,15 @@ theorem signRule_su2 : signRule (oneLoopB0 (2 : K) (12 * (1 / 2)) (1 / 2)) = -1 
 theorem signRule_abelian (weylT scalarT : K) (hw : 0 < weylT) (hs : 0 ≤ scalarT) :
     signRule (oneLoopB0 (0 : K) weylT scalarT) = 1 := by
   unfold signRule; rw [if_neg (not_lt.mpr (b0_abelian_pos weylT scalarT hw hs).le)]
+
+/-- **The electroweak loop read as an abelian loop (owner ruling 2026-12-19, `σ = +1`).** With
+the SM vev-sector matter content (`ΣT(Weyl) = 6`, `ΣT(scalar) = 1/2`) and no non-abelian gauge
+self-coupling (`C_A = 0`), `s = sgn b₀ = +1`, the sign of the electromagnetic relation. This is
+the sign the vev fixed point now uses (`ewLoopSign`). The `SU(2)_L` reading (`signRule_su2`,
+`s = −1`) is the recorded fallback; item 5 (`su2_coupling_not_selfConsistent`) already shows
+that the `SU(2)_L` gauge coupling cannot be the self-consistent loop coupling `α_v`. -/
+theorem signRule_ew_abelian : signRule (oneLoopB0 (0 : K) (12 * (1 / 2)) (1 / 2)) = 1 :=
+  signRule_abelian _ _ (by norm_num) (by norm_num)
 
 end LoopSign
 

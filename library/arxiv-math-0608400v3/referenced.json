@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Order of current variance and diffusivity in the asymmetric simple exclusion process",
+    "version": "v3",
+    "document_number": "arXiv:math/0608400v3",
+    "date": "2008-02-05",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-math-0608400v3.pdf",
+    "sha256": "5b9a036c167ccac2d04063066d77011e3bec5b0484c187b376559edd72280f87",
+    "bytes": 344885,
+    "mtime": "2026-12-19T14:59:14Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "The exclusion process and the results",
+      "page": 4
+    },
+    {
+      "level": 1,
+      "title": "Upper bound",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "Lower bound",
+      "page": 21
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/math/0608400"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "The arXiv abstract page for math/0608400 states the 'assumed' licence for 1991-2003 submissions (http://arxiv.org/licenses/assumed-1991-2003/), which grants arXiv distribution only and no right to republish; the text is withheld and the PDF stays in qou-private (owner ruling 2026-11-25, 'pdfs stay in qou-private, derived KG is fair use')."
+  }
+}

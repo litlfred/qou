@@ -277,3 +277,18 @@ Lean: `folio/quantum-observable-universe/lean/QOU/StandardModel/MajoranaScaleThr
 3. A reason for integrality, such as an exact relation between the log interval and the r-adic scale of the premise.
 
 No conjecture statement, master parameter or production value was changed, and nothing here requires such a change.
+
+## 10. Step iii: the writhe factor and the full twist (2026-12-19, bean `qou-mrsc`)
+
+Question: is the `def:mass-identity` writhe factor `q^{-2w}` exactly the removal of the condensate `Δ² = σ₁²`?
+
+Answer: on the neutrino pair, yes; as an operator on `H₂`, no. Lean, §4 of `QOU/StandardModel/MajoranaCondensateScale.lean`, sorry-free, ring-first:
+
+- `antineutrino_eq_twist_inv_neutrino`: `ν̄ = g⁻¹ = Δ⁻²·g`. The two words differ by exactly the condensate.
+- `neutrino_trace_twist_ratio`: `τ(g) = q⁴ τ(g⁻¹)`. The writhe factor (`q⁻²` and `q⁺²`) removes that ratio.
+- `neutrino_mass_one`, `antineutrino_mass_one`: both words have mass `1` under `def:mass-identity`. The `1/[2]` of `stabilized_unknot_dirac_vs_majorana` is the same statement before the division by the vacuum loop `[2]`. Equal masses are consistent with Majorana.
+- `twist_trace_defect`: `(q²+1)(τ(Δ²x) − q⁴τ(x)) = (1 − q⁶)(x₁ + h x₂)` for every `x ∈ H₂`.
+- `twist_trace_defect_zero_iff`: when `q²+1` and `1−q⁶` are units, the scalar removal is exact only on the line of `g⁻¹`.
+- `full_twist_not_scalar`: `Δ²` is not a scalar when `h ≠ 0`.
+
+So `q^{-2w}` removes the twist on the stabilised-unknot carrier and nowhere else. For example it does not identify the Hopf closure `Δ²` with the unlink closure `1`; those masses differ by `(1 − q⁶)/(q²+1)` times the vacuum factor. This is a scope-(a) result: it says what the writhe factor does, and it does not fix the scale `M_R` or the exponent `k`, which stay the named premise `MajoranaCondensateScalePremise` (no instance). Literature: Elias–Hogancamp arXiv:1801.00191 (the full twist acts on `S^λ` by `q^{2·content}`, which is why it is not a scalar for `n ≥ 2`).

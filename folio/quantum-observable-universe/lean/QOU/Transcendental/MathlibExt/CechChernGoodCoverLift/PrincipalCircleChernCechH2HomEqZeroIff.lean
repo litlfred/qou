@@ -1,5 +1,6 @@
 import QOU.Transcendental.MathlibExt.CechChernGoodCoverLift.PrincipalCircleChernCechH2HomMk
 import QOU.Transcendental.MathlibExt.CechChernClassH2
+import QOU.Transcendental.MathlibExt.CechChernClassH2.CechChernEqOneIff
 import MathlibExt.CechH2ColimitAndBundleClassification
 import QOU.Transcendental.MathlibExt.CechLocalLog
 import QOU.Core.CutLimit

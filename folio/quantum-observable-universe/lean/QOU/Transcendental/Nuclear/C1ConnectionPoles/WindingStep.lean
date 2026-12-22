@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.MeasureTheory.Integral.CircleIntegral
-import QOU.Transcendental.MathlibExt.CircleIntegralFinsetSum
+import QOU.Transcendental.MathlibExt.CircleIntegralFinsetSum.AnalyticOrderAtEqOfFinsetFactorisation
 import QOU.Core.ZPowAnnulusMajorant
 import QOU.Core.QThetaPairing
 

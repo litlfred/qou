@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:59:40.239742+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "computedAt": "2026-12-21T22:22:20.841634+00:00",
+  "commitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
   "assertions": [
     {
       "name": "cap_k_ge_2_contributes_nothing_to_b3",
@@ -27,23 +27,24 @@
   "durationMs": 6,
   "computation": "two-term-structure-degeneracy",
   "scriptFile": "two_term_structure_degeneracy_probe.py",
-  "scriptHash": "793e545236b1",
-  "scriptCommitSha": "3e8ad01c3082d3ac885a3d2a444050ee25654735",
+  "scriptHash": "6f617f0b274d",
+  "scriptCommitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
