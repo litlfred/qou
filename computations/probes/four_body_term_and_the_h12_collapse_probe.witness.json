@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.4.6",
-  "computedAt": "2026-09-03T10:08:40.032421+00:00",
-  "commitSha": "601760607ab0af80685f2308f2753c862fe33e76",
+  "engineVersion": "numpy 2.5.5",
+  "computedAt": "2026-12-22T22:57:58.667550+00:00",
+  "commitSha": "d4222d2175c6a1a577bd05da4e17f3300a3e111d",
   "assertions": [
     {
       "name": "A1_convention_D_collapses_to_two_row_blocks",
@@ -18,7 +18,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "7 blocks, max dim 297, sum y.dim=1.000000000000, built 0.04s; reach by A: {4: 297, 5: 2002, 6: 13260, 7: 90440}"
+      "source": "7 blocks, max dim 297, sum y.dim=1.000000000000, built 0.09s; reach by A: {4: 297, 5: 2002, 6: 13260, 7: 90440}"
     },
     {
       "name": "A3_h12_reproduces_the_h6_h9_numbers",
@@ -26,7 +26,7 @@
       "expected": "1",
       "passed": true,
       "tolerance": 0,
-      "source": "pair bonds to 3.4e-13, band-routed (sep 2 and 3) to 3.4e-13, triangle to 3.7e-10"
+      "source": "pair bonds to 3.4e-13, band-routed (sep 2 and 3) to 3.4e-13, triangle to 1.4e-13"
     },
     {
       "name": "A4_bond_insertion_order_is_an_artifact",
@@ -54,26 +54,26 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 32,
   "computation": "four_body_term_and_the_h12_collapse_probe",
   "scriptFile": "four_body_term_and_the_h12_collapse_probe.py",
-  "scriptHash": "e6b224134329",
-  "scriptCommitSha": "afaef64ffb226da49edde573d3441266e477d531",
+  "scriptHash": "66fb9845849b",
+  "scriptCommitSha": "d4222d2175c6a1a577bd05da4e17f3300a3e111d",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -118,7 +118,7 @@
       ],
       "largest": 297,
       "sum_y_dim": "1.000000000000000",
-      "build_seconds": "0.04",
+      "build_seconds": "0.09",
       "largest_block_by_A": {
         "4": 297,
         "5": 2002,
@@ -129,7 +129,7 @@
     "cross_validation": {
       "pair_bonds_max_diff": "3.43e-13",
       "band_routed_sep2_and_sep3_max_diff": "3.42e-13",
-      "ppn_triangle_diff": "3.69e-10"
+      "ppn_triangle_diff": "1.39e-13"
     },
     "bond_order_artifact": {
       "A3_distinct_values": 3,
@@ -140,7 +140,7 @@
       ],
       "A3_spread_pct_of_mean": "11.12",
       "production_ppn": "1.503488161673",
-      "previous_probe_ppn": "1.607030798"
+      "previous_probe_ppn": "1.607030797631"
     },
     "four_body": {
       "ppnn": {
