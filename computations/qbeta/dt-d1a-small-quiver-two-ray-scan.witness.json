@@ -1,8 +1,8 @@
 {
   "engine": "python-int",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T08:39:42.364291+00:00",
-  "commitSha": "d1d72e5862c7d566f43931aaaaa7972a8c65211f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:44:54.645166+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "bar_split_7_1_is_ARITHMETIC_on_4_3_not_independent_data",
@@ -62,26 +62,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17410,
+  "durationMs": 27532,
   "computation": "dt-d1a-small-quiver-two-ray-scan",
   "scriptFile": "dt_d1a_small_quiver_two_ray_scan_probe.py",
-  "scriptHash": "7b43d30bb01a",
-  "scriptCommitSha": "613991a8e28a815fe37cbc596e26f73b1598add0",
+  "scriptHash": "0b5a0f457d4d",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

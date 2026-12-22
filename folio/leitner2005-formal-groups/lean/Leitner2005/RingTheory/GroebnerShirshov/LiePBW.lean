@@ -12,11 +12,11 @@ thesis, U. Arizona 2005, §3.2. The proofs are the Gröbner–Shirshov route now
 
 Scope, recorded in the blocks' notes:
 
-* The basis is **finite** (`Fintype G`) and has at least two elements of different rank. The
-  thesis allows any well-ordered basis.
+* The basis is **finite** (`Fintype G`) and has at least two elements of different rank. Any
+  ordered basis is treated in `PBW.lean`.
 * The ordering is `rankDegLex`, the graded lexicographic order of the thesis.
-* Proposition 3.2.1 is formalised in the "if" direction only (Jacobi ⇒ Gröbner–Shirshov). The
-  thesis's proof of "only if" has a gap (erratum E3.7 in the folio's errata list).
+* Proposition 3.2.1 is formalised here in the "if" direction only (Jacobi ⇒ Gröbner–Shirshov);
+  both directions are in `PBW.lean`.
 * The quotient `k⟨G⟩ / (x y − y x − [x, y])` is not identified with Mathlib's
   `UniversalEnvelopingAlgebra`; it is the presentation the thesis uses for `U𝔤`.
 
