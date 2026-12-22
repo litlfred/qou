@@ -2,13 +2,13 @@
 # qou-hroi
 $schema: bean/1.0.0
 title: 'q-Gamma: full proof with the four continuation places strangled (T1/T2/T3)'
-status: in-progress
+status: completed
 type: task
 tags:
     - github-issue
     - filed-2026-12-22
 created_at: 2026-12-22T11:22:17Z
-updated_at: 2026-12-22T22:27:00Z
+updated_at: 2026-12-22T23:50:00Z
 parent: qou-rtxm
 ---
 
@@ -27,3 +27,7 @@ State per docs/audits/2026-12-05-q-gamma-one-statement-and-what-does-not-fold.md
 Euler series and Jackson sum (`MathlibExt.QEulerSeries`), q-Wielandt (`MathlibExt.QGamma.q_wielandt`), q→1⁻ for real x > 0 (`MathlibExt.QGammaClassicalLimit.tendsto_qGammaReal`), and the analytic Jacobi triple product. Local branch, patch at /mnt/project-files/backlog-lanes-2026-12-22-lane3/q-gamma-jtp.patch. Not done: the q→1⁻ limit for complex argument.
 
 - 2026-12-22 (lane 3): in PR #17615 (q-Wielandt, the limit q to 1, Jackson sum, Jacobi triple product), approved by the owner, DR-2031. Close with #11976 after the merge.
+
+## Done 2026-12-22
+
+PR https://github.com/litlfred/qou/pull/17615 merged (head 07584270ca is in main at a50fc9dc1a); issue #11976 closed.
