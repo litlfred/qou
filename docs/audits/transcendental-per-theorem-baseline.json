@@ -315,7 +315,7 @@
   "QOU/Transcendental/MassTheory/KZPullbackTrivialHolonomy.lean": 3,
   "QOU/Transcendental/MassTheory/KohnoAssembly.lean": 1,
   "QOU/Transcendental/MassTheory/KohnoAssemblyGL.lean": 9,
-  "QOU/Transcendental/MassTheory/KohnoIntertwiner.lean": 3,
+  "QOU/Transcendental/MassTheory/KohnoIntertwiner.lean": 0,
   "QOU/Transcendental/MassTheory/KohnoThm128.lean": 12,
   "QOU/Transcendental/MassTheory/KohnoTwoPoint.lean": 8,
   "QOU/Transcendental/MassTheory/KohnoWeighted.lean": 5,
