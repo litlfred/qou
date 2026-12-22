@@ -230,7 +230,7 @@ lemma exists_pos_sep_of_disjoint {A B : Set E} (hA : IsCompact A) (hB : IsCompac
 noncomputable def AmbientIsotopy.inscribed {L L' : PolygonalLink ℝ E} (I : AmbientIsotopy L L')
     (t : unitInterval) (i : Fin L.k) (S : Finset ℝ) {N : ℕ} (hcard : S.card = N + 3) :
     Polygon ℝ E :=
-  polyOf fun k => I.H t ((L.comp i).param (S.orderEmbOfFin hcard k))
+  polyOf ℝ fun k => I.H t ((L.comp i).param (S.orderEmbOfFin hcard k))
 
 /-- **Assembly.** Let `φ i` be the end reparametrizations of an ambient isotopy. Choose, for each
 component, sample times in `[0, 1)` containing the vertex times and, for each vertex of the
