@@ -2,7 +2,7 @@
 # qou-3pw7
 $schema: bean/1.0.0
 title: 'Strengthen the Lean of prop:categorical-neutron-exists to distinguish the neutron'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-22T15:08:24Z
@@ -16,3 +16,5 @@ The Lean (QOU.CategoricalNeutron.exists_in_hecke) proves only that the Borromean
 
 ## Done when
 The Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.
+
+Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)": read the weights through the weight spaces (2,1) and (1,2) of V^{x3}.
