@@ -76,7 +76,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from exact_algebraic import all_roots_mp  # noqa: E402
+from exact_algebraic import certified_poly_roots  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
@@ -87,7 +87,7 @@ SCAN = range(-2, 3)
 
 
 def roots():
-    rs = all_roots_mp([1, -2, 3, -1])
+    rs = certified_poly_roots([1, -2, 3, -1])
     real = [r for r in rs if abs(mp.im(r)) < mp.mpf(10) ** -35]
     cplx = [r for r in rs if abs(mp.im(r)) >= mp.mpf(10) ** -35]
     cplx.sort(key=lambda r: -mp.im(r))

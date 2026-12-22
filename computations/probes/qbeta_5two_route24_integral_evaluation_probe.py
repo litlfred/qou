@@ -78,14 +78,13 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
+_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
+from exact_algebraic import certified_poly_roots  # noqa: E402
 import json
 import pathlib
 
-from mpmath import (arg, conj, diff, fabs, im, log, mp, mpf, nstr, pi, polylog,
-                    pslq, quad, re)
-
-_qou_sys.path.insert(0, str(_qou_pl.Path(__file__).resolve().parent.parent))
-from exact_algebraic import all_roots_mp  # noqa: E402
+from mpmath import (arg, conj, diff, fabs, im, log, mp, mpf, nstr, pi, polylog, pslq,
+                    quad, re)
 
 
 def main() -> int:
@@ -93,7 +92,7 @@ def main() -> int:
     TOL = mpf(10) ** -90
     gates = []
 
-    rts = all_roots_mp([1, -2, 3, -1])
+    rts = certified_poly_roots([1, -2, 3, -1])
     y3 = [r for r in rts if fabs(im(r)) < mpf(10) ** -90][0].real
     y1 = [r for r in rts if im(r) > mpf(10) ** -90][0]
     P = lambda z: 1 - 2 * z + 3 * z ** 2 - z ** 3
@@ -130,7 +129,7 @@ def main() -> int:
 
     # ---- G3: the residue route, run to its end, is circular -----------------
     ibp = quad(lambda z: log(z) * Pp(z) / P(z), [mpf(0), mpf(1)], maxdegree=14)
-    Proots = all_roots_mp([-1, 3, -2, 1])
+    Proots = certified_poly_roots([-1, 3, -2, 1])
     residues = [Pp(r) / diff(P, r) for r in Proots]
     per_pole = quad(lambda z: log(z) / (z - Proots[0]), [mpf(0), mpf(1)], maxdegree=14)
     back = sum(polylog(2, 1 / r) for r in Proots)
@@ -165,6 +164,7 @@ def main() -> int:
         subs[name] = pslq(b, maxcoeff=10 ** 6, maxsteps=10 ** 5, tol=mpf(10) ** -80)
     gates.append({
         "gate": "G4",
+        "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
         "claim": "PSLQ at 120 dps pins the closed form: 6I = 3 pi^2 - 3 L^2 + 4 th^2 - 8 pi th "
                  "with L = log y_3, th = arg y_1 -- and it is MINIMAL: no sub-basis of "
                  "{pi^2, L^2, th^2} supports any relation, so all four terms are needed. The "
@@ -186,6 +186,7 @@ def main() -> int:
                   maxcoeff=10 ** 6, maxsteps=10 ** 5, tol=mpf(10) ** -80)
     gates.append({
         "gate": "G5",
+        "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
         "claim": "CAUTION on the disc -23 literature lead. That machinery computes zeta_F(2) via "
                  "the BLOCH-WIGNER D, the imaginary-part invariant. Here sum_j D(y_j) = 0 "
                  "automatically (P is real: D(y_3) = 0 and D(conj y_1) = -D(y_1)), so it says "

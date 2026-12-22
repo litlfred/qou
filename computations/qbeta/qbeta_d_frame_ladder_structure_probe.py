@@ -214,14 +214,14 @@ def main() -> int:
     print("\nA5 — GENERICITY: which z reproduce Q_exp?")
     # Solve Q_N2(z) = Q_exp for z. Monotone in z near 1/2, so findroot is safe.
     f = lambda zz: Q_N2(q, mp.mpf(zz), me) - Q_exp
-    z_star = mp.findroot(f, mp.mpf("0.5"))
+    z_star = mp.findroot(f, mp.mpf("0.5"))  # measured-inverse: Q_exp is the measured Q_beta (1-parameter fit)
     print(f"   z* (exact N=2 match, a 1-parameter FIT) = {mp.nstr(z_star, 20)}")
     print(f"   z_C − z* = {mp.nstr(zc - z_star, 8)}    z_D − z* = {mp.nstr(zd - z_star, 8)}")
     # Width of the z-window consistent with the experimental uncertainty on
     # Q_β. CODATA-2022 neutron Q-value ~0.78233356(±~5e-7) MeV → ~6e-7 rel.
     sigma_rel = mp.mpf("6e-7")
     g = lambda zz: Q_N2(q, mp.mpf(zz), me) - Q_exp * (1 + sigma_rel)
-    z_hi = mp.findroot(g, z_star)
+    z_hi = mp.findroot(g, z_star)  # measured-inverse: 1-sigma window of the measured Q_beta
     window = mp.fabs(z_hi - z_star)
     print(f"   1σ_exp z-window half-width = {mp.nstr(window, 8)}")
     print(f"   |z_C − z*| / window = {mp.nstr(mp.fabs(zc - z_star) / window, 8)}")

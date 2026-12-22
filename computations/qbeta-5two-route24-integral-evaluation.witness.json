@@ -27,8 +27,8 @@
       "ibp_matches_I": "0.0",
       "residues_of_Pprime_over_P": [
         "1.0",
-        "(1.0 + 8.55172578805e-122j)",
-        "(1.0 - 8.55172578805e-122j)"
+        "(1.0 - 8.55172578805e-122j)",
+        "(1.0 + 8.55172578805e-122j)"
       ],
       "all_residues_are_one": true,
       "per_pole_integral": "0.488251591942598124049825702706",
@@ -39,6 +39,7 @@
     },
     {
       "gate": "G4",
+      "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
       "claim": "PSLQ at 120 dps pins the closed form: 6I = 3 pi^2 - 3 L^2 + 4 th^2 - 8 pi th with L = log y_3, th = arg y_1 -- and it is MINIMAL: no sub-basis of {pi^2, L^2, th^2} supports any relation, so all four terms are needed. The pi*L and th*L coefficients come out zero, so the relation is exactly the form -pi^2/6 - L^2/2 + (2/3)(th - pi)^2 that qou-0yqu records",
       "relation_coeffs": [
         -6,
@@ -68,6 +69,7 @@
     },
     {
       "gate": "G5",
+      "identification_status": "numerical: PSLQ at 120 dps within the stated coefficient bound; not proved",
       "claim": "CAUTION on the disc -23 literature lead. That machinery computes zeta_F(2) via the BLOCH-WIGNER D, the imaginary-part invariant. Here sum_j D(y_j) = 0 automatically (P is real: D(y_3) = 0 and D(conj y_1) = -D(y_1)), so it says nothing. And PSLQ finds D(y_1) INDEPENDENT of the whole log/arg basis, while I lies inside it -- D enters the relation with coefficient 0. Different invariants; the zeta_F(2) route governs the one this problem does not need",
       "D_y1": "0.942707362776927720921299603092",
       "sum_D": "0.0",
@@ -101,11 +103,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route24_integral_evaluation_probe.py",
-  "scriptHash": "f0b01c268c30",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
-  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "scriptHash": "54db515ed5fc",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "engine": "python",
-  "computedAt": "2026-12-22T17:38:03.350116+00:00",
+  "computedAt": "2026-12-22T17:54:13.299159+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

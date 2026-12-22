@@ -66,6 +66,10 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import fmt, set_compute_dps  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 set_compute_dps(max(mp.mp.dps, 80))
 
@@ -89,7 +93,7 @@ def _poly_roots_nearest(q_coeffs: list, target: mp.mpc) -> mp.mpc:
     desc = list(reversed(q_coeffs))
     while len(desc) > 1 and abs(desc[0]) == 0:
         desc.pop(0)
-    roots = mp.polyroots(desc, maxsteps=200, extraprec=40)
+    roots = poly_roots(desc)
     return min(roots, key=lambda r: abs(r - target))
 
 

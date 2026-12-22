@@ -62,6 +62,7 @@ for _p in (
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from exact_algebraic import schwinger_branch  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
@@ -84,10 +85,9 @@ def qbal(n: int, qv: mp.mpf) -> mp.mpf:
 def solve_cubic_alpha(t_em: mp.mpf, h_norm: mp.mpf, h_hecke: mp.mpf, c2_add: mp.mpf) -> mp.mpf:
     """Solve (c2_add - H * h^2) * alpha^3 + H * alpha^2 + T_EM * alpha - 1 = 0 at WORK_DPS."""
     c3 = c2_add - h_norm * (h_hecke ** 2)
-    return mp.findroot(
-        lambda a: c3 * (a ** 3) + h_norm * (a ** 2) + t_em * a - mp.mpf(1),
-        mp.mpf(1) / t_em,
-    )
+    # c3 a^3 + H a^2 + T a - 1 = 0 is 1/a = T + a H (1 - c a) with c = -c3/H: the
+    # certified perturbative branch continuing a = 1/T (exact_algebraic.schwinger_branch)
+    return schwinger_branch(t_em, h_norm, -c3 / h_norm, s=1)
 
 
 def build_habiro_chord_polys(max_terms: int) -> tuple[sp.Symbol, list[sp.Poly], list[sp.Poly]]:

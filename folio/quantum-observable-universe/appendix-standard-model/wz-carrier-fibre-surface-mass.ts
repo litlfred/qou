@@ -22,6 +22,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear." },
     {
       kind: "status",
       date: "2026-12-18",
