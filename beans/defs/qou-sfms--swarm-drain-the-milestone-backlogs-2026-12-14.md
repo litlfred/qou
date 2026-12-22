@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T10:14:34Z
+updated_at: 2026-12-22T11:05:05Z
 parent: qou-swrm
 ---
 
@@ -384,3 +384,7 @@ All 209 items in D3-10v9-part2.tsv swept on main 11ee557d6c2. 8 closed with quot
 ## 2026-12-22T11:30Z thread "Prove Bragg spacing for crystals" (FCC slice)
 
 Six beans claimed. qou-lz3i: (111) layer specialisation in PR #17174, handed to the merge steward; stays in progress until merge. qou-nkm8, qou-x5zq, qou-jzsq: re-measured, still active Conditional scorecard rows with no proof route from the axioms; released to todo with notes. qou-fcct: Dec 13 range-inversion result recorded (a* = 0.4919, no menu hit); released. qou-fbqu: still blocked on stiffness; released. Also PR #16830 (prop:fcc-bragg-reflection) owner-approved for merge.
+
+## 2026-12-22T11:05Z thread "Drain the exposition backlog lane"
+
+Lane C progress: 28 beans closed so far. PR #17149 (seven conjectures proved) passes all gates at fff922e50f and waits for the owner's merge card. A second card asks to open a PR for qou-ga2n and qou-sq0y. Most of what is left is open conjectures, epics and owner questions.

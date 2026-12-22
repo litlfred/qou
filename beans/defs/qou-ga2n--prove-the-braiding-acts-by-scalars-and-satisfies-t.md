@@ -7,7 +7,7 @@ type: task
 tags:
     - result-completeness
 created_at: 2026-12-08T00:26:44Z
-updated_at: 2026-12-22T10:22:37Z
+updated_at: 2026-12-22T11:05:05Z
 parent: qou-u3jb
 ---
 
@@ -20,3 +20,7 @@ Claimed. Statement changes go to an owner card first.
 ## 2026-12-22T10:22Z thread "Drain the exposition backlog lane"
 
 Lean proof ready, not yet in a PR: /mnt/project-files/exposition-lane/batch2/braiding-eigenvalue-extraction-conjecture.lean (`QOU.BraidingHeckeCat.braiding_hecke`, compiles, no sorry). Over any commutative ring, if End(S), End(L) are scalars and there are no maps between S and L, every endomorphism of S ⊞ L acts by scalars a, b; ab = -1 gives the Hecke relation, also after any linear functor. Finding: the last clause of the conjecture is false. c² = id gives q² = 1, not q = 1; -1 on S and +1 on L is a counterexample (`neg_one_occurs`). Needs an owner card for the corrected statement.
+
+## 2026-12-22T11:05Z thread "Drain the exposition backlog lane"
+
+Statement and narrative proof drafted beside the Lean in /mnt/project-files/exposition-lane/batch2/ (braiding-hecke-relation*.md). Waiting for the owner's card on opening the PR (posted 2026-12-22).

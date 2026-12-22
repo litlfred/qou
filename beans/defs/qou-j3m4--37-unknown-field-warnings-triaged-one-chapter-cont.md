@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T14:46:15Z
-updated_at: 2026-10-04T15:11:46Z
+updated_at: 2026-12-22T11:05:05Z
 parent: qou-mub3
 ---
 
@@ -167,3 +167,8 @@ then `grep 'Unknown field'`. Cheap, seconds, no producer involved.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-03 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## 2026-12-22T11:05Z thread "Drain the exposition backlog lane"
+
+Re-measured with `scripts/run-validate.ts` on fff922e50f (main 7411057e3e plus PR #17149): 64 unknown-field warnings, a different set from the 37. By field: `proofs` 32, `tracking` 28, `citations` 2, `lean` 1, `interprets` 1. No `authorNotes`, `chapter` or `md` warning is left, so both owner questions of the original triage are moot as warnings.
+Two are real losses: `bar-involution-cosymmetry-folding` and `bar-involution-cosymmetry-folding-rostov-remark` write `citations:` where the schema has `cites:`, so their references never render. Fix queued for this lane's next branch, after #17149 merges. The other 62 fields sit on kinds that do not carry them (`proofs` or `tracking` on remarks and definitions).
