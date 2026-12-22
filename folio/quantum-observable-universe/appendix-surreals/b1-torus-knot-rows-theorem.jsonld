@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-b1-torus-knot-rows-theorem",
+  "@id": "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:b1-torus-knot-rows-theorem",
-  "kind": "conjecture",
+  "label": "prop:b1-torus-knot-rows-theorem",
+  "kind": "proposition",
   "title": "The depth correspondence at the torus-knot rows (Bloch--Suslin + Kashaev--Tirkkonen)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-b1-figure-8-row-depth-reading"
@@ -20,7 +20,8 @@
     "references/bloch2000",
     "references/suslin1991",
     "references/kashaev-tirkkonen2014",
-    "references/neumann2004"
+    "references/neumann2004",
+    "references/dubois-kashaev2007"
   ],
   "tags": [
     "B1-discharge",
