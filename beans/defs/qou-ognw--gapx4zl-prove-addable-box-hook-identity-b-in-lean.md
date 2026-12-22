@@ -1,14 +1,13 @@
 ---
 # qou-ognw
-$schema: bean/1.0.0
 title: 'GAP(x4zl): prove addable-box hook identity (B) in Lean -- two-row/one-row brick first'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T07:46:36Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T15:47:17Z
 parent: qou-59vq
 ---
 
@@ -31,3 +30,8 @@ Was in-progress with no bean update since 2026-08-29 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Claimed by backlog lane 2 (evening): the addable-box hook identity (B) for every Young diagram, over a commutative ring where the hook lengths are units.

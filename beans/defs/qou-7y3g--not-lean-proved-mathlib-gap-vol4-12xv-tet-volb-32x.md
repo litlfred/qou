@@ -1,14 +1,13 @@
 ---
 # qou-7y3g
-$schema: bean/1.0.0
 title: 'NOT-LEAN-PROVED (Mathlib gap): Vol(4_1)=2xV_tet, Vol(B_3)=2xV_oct are numerical only'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:10:12Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T15:47:16Z
 parent: qou-c8p8
 ---
 
@@ -141,3 +140,8 @@ First half done on main: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): PR #17092 (issue #17029) is open and ready; the merge card is with the owner.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+PR #17092 (https://github.com/litlfred/qou/pull/17092) merged into main at 2026-12-22T15:45:57Z, merge commit ceefdaf9b6e0d40f90eff9287237fdef6a5d6290, head dbb1e3a6554f31644bf90e9277efe109c8afef58. The Borromean Chern-Simons result is on main with its Lean proof; the Lean, preflight, strangler and knowledge-graph checks passed on that head.
