@@ -1,5 +1,4 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.NormNum
 
 /-!
 # QOU.Encounter.MostowRigidity
@@ -9,14 +8,11 @@ Conditional-class axiomatisation of Mostow rigidity for the geometric face of co
 
 ## What this module provides
 
-- `MostowRigidity` — `class` whose fields are real numerical invariants (`volume`, `mostow_gap`)
-  plus their non-negativity / positivity witnesses.
-- `mass_rigidity_of_mostow` — fully proved conditional theorem concluding `0 ≤ volume` and
-  `volume < volume + mostow_gap`.
-- `volumeInvariant` / `volumeInvariant_nonneg` / `mass_eigenvalue_isolated` — generic accessors
-  and conditional consumers.
+- `MostowRigidity` — `class` carrying a real number, the `volume` of a complement, and a proof
+  that it is non-negative. It does not say that the volume is isolated among hyperbolic volumes.
+- `volumeInvariant` / `volumeInvariant_nonneg` — generic accessors.
 - `Unknot`, `FigureEight`, `Knot5_2` — knot-complement type markers, together with the rational
-  `MostowRigidity.unknot` instance (`volume = 0`, `mostow_gap = 1`).
+  `MostowRigidity.unknot` instance (`volume = 0`).
 
 The transcendental Clausen / Bloch–Wigner instances `MostowRigidity.figureEight` and
 `MostowRigidity.knot5_2` (and their exact volume-ordering theorems) live in
@@ -44,16 +40,6 @@ class MostowRigidity (M : Type*) where
   volume : ℝ
   /-- Volume is non-negative. -/
   volume_nonneg : 0 ≤ volume
-  /-- Strictly positive lower bound on the distance from `volume` to the next distinct value in
-      the hyperbolic-volume spectrum. -/
-  mostow_gap : ℝ
-  /-- The Mostow gap is strictly positive. -/
-  mostow_gap_pos : 0 < mostow_gap
-
-/-- **Mass rigidity from Mostow** — fully-proved downstream conditional theorem. -/
-theorem mass_rigidity_of_mostow {M : Type*} [h : MostowRigidity M] :
-    0 ≤ h.volume ∧ h.volume < h.volume + h.mostow_gap :=
-  ⟨h.volume_nonneg, lt_add_of_pos_right h.volume h.mostow_gap_pos⟩
 
 /-- **Volume of the categorical mass eigenvalue** — extraction helper. -/
 def volumeInvariant (M : Type*) [h : MostowRigidity M] : ℝ :=
@@ -78,15 +64,5 @@ structure Knot5_2
 instance unknot : MostowRigidity Unknot where
   volume := 0
   volume_nonneg := le_refl 0
-  mostow_gap := 1
-  mostow_gap_pos := by norm_num
-
-/-- **Downstream consumer: mass eigenvalue is isolated**. -/
-theorem mass_eigenvalue_isolated (M : Type*) [h : MostowRigidity M] :
-    0 < h.mostow_gap :=
-  h.mostow_gap_pos
-
-example : (0 : ℝ) < (inferInstance : MostowRigidity Unknot).mostow_gap :=
-  mass_eigenvalue_isolated Unknot
 
 end QOU.Encounter.MostowRigidity

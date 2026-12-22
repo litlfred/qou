@@ -58,11 +58,11 @@ theorem reach_subdiv (h : Reach G U₀ T.fam) : Reach G U₀ (T.subdiv hab).fam 
   -- step 2: split `ostar a = star a`
   have hA : tr T.H (T.nstar (a := a) (b := b) none) ≤ tr T.H (ostar T.F a b a) := by
     refine tr_mono T.H fun x hx => ?_
-    have := (bwd_none_pos (a := a) (b := b)).1 hx
+    have := (bwd_none_pos (a := a) (b := b) (p := x.1)).1 hx
     exact ⟨this.1, fun e => (hab e).elim⟩
   have hB : tr T.H (T.nstar (a := a) (b := b) (some a)) ≤ tr T.H (ostar T.F a b a) := by
     refine tr_mono T.H fun x hx => ?_
-    have h1 := (bwd_a_pos hab).1 hx
+    have h1 := (bwd_a_pos hab (p := x.1)).1 hx
     have := x.2.1 b
     exact ⟨by linarith, fun e => (hab e).elim⟩
   have hcov : tr T.H (ostar T.F a b a) ≤
@@ -71,9 +71,9 @@ theorem reach_subdiv (h : Reach G U₀ T.fam) : Reach G U₀ (T.subdiv hab).fam 
     refine tr_mono T.H fun x hx => ?_
     have hxa : 0 < x.1 a := hx.1
     by_cases hb : 0 < x.1 b
-    · exact Or.inl ((bwd_none_pos (a := a) (b := b)).2 ⟨hxa, hb⟩)
+    · exact Or.inl ((bwd_none_pos (a := a) (b := b) (p := x.1)).2 ⟨hxa, hb⟩)
     · have : x.1 b = 0 := le_antisymm (not_lt.1 hb) (x.2.1 b)
-      exact Or.inr ((bwd_a_pos hab).2 (by linarith))
+      exact Or.inr ((bwd_a_pos hab (p := x.1)).2 (by linarith))
   have hS : ConnFamily (splitFam (fun w => tr T.H (ostar T.F a b w)) a
       (tr T.H (T.nstar (a := a) (b := b) none)) (tr T.H (T.nstar (a := a) (b := b) (some a)))) := by
     rw [← T.fam_subdiv_eq_split hab]; exact (T.subdiv hab).connFamily_fam
