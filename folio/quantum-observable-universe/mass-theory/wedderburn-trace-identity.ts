@@ -17,17 +17,18 @@ export default proposition({
     "partition",
   ],
   lean: {
-    ref: "qou:QOU.EightfoldWay.wedderburn_markov_trace_normalisation_finite_ring",
+    ref: "qou:QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity",
     validation: "leanok",
   },
   uses: ["prop:three-parameters-wedderburn"],
-  cites: ["wenzl1988", "jones1987"],
-  provedIn: {
-    cite: "wenzl1988",
-    locator:
-      "§2–§3, Thm. 3.4 (Wedderburn decomposition tr_M = Σ_{λ⊢n} y_λ χ^λ of the normalised Markov trace on semisimple H_n(q), giving 1 = tr_M(1) = Σ_{λ⊢n} d_λ y_λ(q); see also jones1987, §5)",
-  },
+  proofs: ["prf:wedderburn-trace-identity"],
+  cites: ["wenzl1988", "jones1987", "geckpfeiffer2000"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Proved instead of cited (`qou-cw7h`). `QOU.SchurWeyl.MarkovWeights.wedderburn_trace_identity` (`BraidKnotOctonion/SchurTwoBranching.lean`) has the three clauses of the statement: (1) on any split Hecke algebra over a commutative ring, a trace with $\\tau(1) = 1$ is $\\sum y_i \\chi_i$ with $\\sum d_i y_i = 1$ (`SplitTraceWeights.lean`); (2) for $q$ not a root of unity the Markov weights are $s_\\lambda(q, q^{-1})/[2]^n$ and $\\chi^\\lambda(1) = f^\\lambda$; (3) $\\sum f^\\lambda s_\\lambda(q, q^{-1})/[2]^n = 1$ whenever $[2]$ is a unit. The earlier reference took the weights as arbitrary data in its first clause. That the algebra splits as soon as $[k]_q \\neq 0$ for $2 \\le k \\le n$ is not in Lean; it is cited in the text after the statement. Axioms: propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "status",
       date: "2026-12-16",
