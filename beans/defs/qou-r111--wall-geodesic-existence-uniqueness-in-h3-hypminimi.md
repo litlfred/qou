@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:11:36Z
-updated_at: 2026-12-22T13:40:00Z
+updated_at: 2026-12-22T15:05:00Z
 parent: qou-n4nr
 ---
 
@@ -41,3 +41,7 @@ _2026-12-22T13:41:59Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Uniqueness is already proved on main: `hyp_minimizer_unique_pointwise` and `hypMinimizerUnique_derived` (`HyperbolicGeodesicUniqueness/HypMinimizerUniquePointwise.lean`), with the instance `instHypMinimizerUnique` in `TotallyGeodesicUnconditional/`. Existence, the other half of this bean, was not on main. It is now proved on branch `claude/project-thread-b1d7sm` (commit da1248c30b): `vseg_isHypMinimizer` and `exists_unique_hypMinimizer`, axioms propext, Classical.choice, Quot.sound. Waiting for the owner's card on opening the PR; complete this bean when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Owner tapped "Open it, merge when checked" at 14:44Z (DR-1174). PR #17306, issue #17302. Complete this bean when it merges.

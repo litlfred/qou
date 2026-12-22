@@ -8,7 +8,7 @@ priority: low
 tags:
     - constructive
 created_at: 2026-11-27T14:50:13Z
-updated_at: 2026-12-22T14:26:24Z
+updated_at: 2026-12-22T15:05:00Z
 parent: qou-dk7p
 ---
 
@@ -29,3 +29,7 @@ Class: formalize-first work, now unblocked; not done this session. The qc3e chai
 2026-12-05: step 2 proved in Lean for every MarkovTower δ ε (tau_S_four, QOU/Observations/QCltMarkovFourthMoment.lean, PR 11728, commit a27f949c61d). Constant 2v at δε = 1. Next: k ≥ 3 moments, then the ClassicalClt instance over an Archimedean field.
 
 _2026-12-22T14:26:24Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Steps 3 to 5 proved in Lean, not yet in a PR (patch: /mnt/project-files/open-conjectures-lane/markov-trace-clt.patch). `mom_convergesTo_gaussian`: for every Markov trace on the Temperley-Lieb tower over an Archimedean ordered field and every k, tau(S_n^(2k))/n^k tends, as a located cut, to v^k (2k-1)!!, v = delta*eps - eps^2. `markovClassicalClt` is the element of `ClassicalClt` on the colimit TL_infinity, for v nonzero. The algebra is in the new `QOU/Core/CumulantGaussianLimit.lean`, over an ordered commutative ring. Axioms propext, Classical.choice, Quot.sound; all 104 downstream modules rebuilt. Needs an owner card before a PR; it goes on the lane branch after #17306 merges.

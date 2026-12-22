@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-27T14:57:31Z
-updated_at: 2026-12-22T14:07:41Z
+updated_at: 2026-12-22T15:05:00Z
 parent: qou-r9ih
 ---
 
@@ -208,3 +208,7 @@ _2026-12-22T14:07:41Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Main already has two uniqueness theorems for the restated goal, recompiled today with standard axioms: `faddeevPhi_proportional_of_same_divisor` (`FaddeevUniquenessCapstone.lean`, divisor route, density and quotient hypotheses left open) and `phiBProd_uniqueUpToScalar_of_normalForm` (`PhiBProdLociDensity.lean`, growth route). The divisor route needs no Hadamard factorization and no order bound (H2). New on branch `claude/project-thread-b1d7sm` (commit da1248c30b): `phiBProd_uniqueUpToScalar_of_same_divisor`, which proves the leftover hypotheses for `phiBProd`, so the only assumptions are the shift equations, meromorphic normal form and equal order at every point (H1). Waiting for the owner's card on opening the PR; complete this bean when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Owner tapped "Open it, merge when checked" at 14:44Z (DR-1174). PR #17306, issue #17302. Complete this bean when it merges.
