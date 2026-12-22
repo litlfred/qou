@@ -2,7 +2,7 @@
 # qou-xotg
 $schema: bean/1.0.0
 title: Matrix-tree theorem, KVL converse, and pi_0 / b_1 / ends per tower level
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-29T18:05:00Z
 updated_at: 2026-12-15T12:40:00Z
@@ -16,3 +16,6 @@ Leftovers from the Kirchhoff work: (1) Kirchhoff's matrix-tree theorem (not in M
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: Bring graph theory (card G1).
+
+## 2026-12-22 claimed
+Thread "Work the backlog, lane 1 of 3 (evening)": item (1), the matrix-tree theorem, in MathlibExt/Electrical.
