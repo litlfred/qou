@@ -167,6 +167,7 @@ import BraidKnotOctonion.SchenstedRecordingOfSYT
 import BraidKnotOctonion.SchenstedRecordingTrunc
 import BraidKnotOctonion.SchenstedReinsertRow
 import BraidKnotOctonion.SchenstedSYTRoundTrip
+import BraidKnotOctonion.SchurTwoBranching
 import BraidKnotOctonion.SchurWeylMarkovWeights
 import BraidKnotOctonion.SchenstedShapeOfPositions
 import BraidKnotOctonion.SchenstedShapeRun
@@ -194,6 +195,7 @@ import BraidKnotOctonion.SpechtWedderburnLe12
 import BraidKnotOctonion.SphericalCategory
 import BraidKnotOctonion.SphericalDualDimension
 import BraidKnotOctonion.SpinSectorMeasure
+import BraidKnotOctonion.SplitTraceWeights
 import BraidKnotOctonion.StandardYoungCountInstance
 import BraidKnotOctonion.SumSYTEqInvolution
 import BraidKnotOctonion.SymmetricOptimum
