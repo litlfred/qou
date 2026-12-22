@@ -365,7 +365,7 @@
   "QOU/Transcendental/MathlibExt/CechChernGoodCoverLift.lean": 20,
   "QOU/Transcendental/MathlibExt/CechChernRefinementIndep.lean": 1,
   "QOU/Transcendental/MathlibExt/CechLocalLog.lean": 6,
-  "QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean": 11,
+  "QOU/Transcendental/MathlibExt/CechPrincipalCircleClassification.lean": 3,
   "QOU/Transcendental/MathlibExt/CechRealLiftRefinement.lean": 6,
   "QOU/Transcendental/MathlibExt/CircleIntegralFinsetSum.lean": 1,
   "QOU/Transcendental/MathlibExt/ClausenFunctionMathlibFiller.lean": 4,
