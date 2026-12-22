@@ -1,0 +1,3 @@
+The sign sequence of a tableau records, for each box after the first, which row it entered. A tableau with $n$ boxes therefore has a sign sequence of length $n - 1$, whatever its shape and whatever the order of its boxes. The birthday sees only this length, so it cannot tell two tableaux of the same size apart, and the grading puts the whole sum in degree $n - 1$. This is item 1.
+
+For item 2, compare the two gradings in the degrees $n - 1$ and $m - 1$. If these degrees are the same, the gradings agree exactly when the sums do. If they differ, each grading must vanish in the degree where the other is concentrated, so both sums are $0$. Item 3 is the case of the degrees $n$ and $n + 1$ with a nonzero sum.
