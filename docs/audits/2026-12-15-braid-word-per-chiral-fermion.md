@@ -191,3 +191,17 @@ Probe `computations/probes/braid_word_doublet_words_probe.py`, witness `braid-wo
 **What this means.** The spectator word is the shortest word for a left-handed doublet that carries the electron's colour part. Up to conjugation it is the only shortest one, and its weak strand is free. It is not forced: from length 5 on, words with a linked weak strand carry the same sector with the same `Y` and `T₃`, and so do `σ₁^{2m}` for `Q_L`. Choosing the spectator is the named choice "the weak strand of a left-handed doublet is unlinked" (equivalently, minimal length). That choice is the owner's.
 
 **Standing after the owner's card (2026-12-22 09:54Z, "PR, record both, adopt nothing").** No doublet word is adopted. Both kinds are recorded: the spectator word (`Δ₃ ⊔ 1` for `L_L`, `1 ⊔ 1` for `Q_L`, free weak strand, shortest) and the linked words (`σ₁^{2m}` for `Q_L`; from length 5 for `L_L`), which carry the same `Y` and `T₃`.
+
+## Part 4 — does least action pick the unlinked doublet word? (preregistered 2026-12-22, before the fourth probe runs)
+
+Owner, verbatim (09:54:35Z, this thread): *"Category action minimize?"*. On main: [the dequantised action](#def:dequantised-action) `deg_q tr_M(T_w)`, [the least-action conjecture](#conj:least-action-principle) (a selection rule's word minimises it on positive feasible sets, tie-break by the rule), and [the even-twist convexity](#prop:even-twist-action-convexity), item 6: for `T² = (q − q⁻¹)T + 1`, real `q > 1`, `tr(1) > 0`, `tr(T) > 0`, the trace `f(k) = tr(T^{2k})` is strictly increasing in `k`.
+
+Setting: `H_4(q)` with `T_s² = (q − q⁻¹)T_s + 1`, the Markov trace with `tr(1) = 1` and `z = q³/(q² + 1)` (the corpus's value), computed exactly with rational functions in `q`. Feasible sets as in Part 3 (positive words only, the conjecture's scope).
+
+| # | Claim | Expected |
+|---|---|---|
+| A1 | `Q_L` (`σ₁^{2m}`, `m ≥ 0`): by item 6 the least trace, at every real `q > 1`, is `m = 0`, the spectator. Checked exactly for `m ≤ 3`: `tr(T^{2m})` strictly increasing, and `deg_q` strictly increasing. | holds |
+| A2 | On every positive word of `B_4` up to length 6, `deg_q tr_M(T_w) = ℓ(w)`, plus one constant that does not depend on `w`. | holds |
+| A3 | `L_L`: among the 122 words of Part 3 that carry the electron's colour part, the dequantised action is minimal exactly on the 12 length-3 words, all with a free weak strand (unique up to colour-strand conjugation). | holds |
+
+Outcomes: all hold — under the least-action conjecture (still a conjecture), least action selects the spectator word for both doublets, so "unlinked weak strand" becomes a consequence of least action rather than a separate choice. A2 failing would mean that degree and length differ on `B_4`: report it, and A3 is then read off the computed degrees. No measured value; nothing fitted.
