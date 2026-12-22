@@ -790,3 +790,5 @@ Plan: define HOMFLY of a braid word as the normalised Ocneanu colimit trace (`oc
 
 ## 2026-12-15 13:05Z — PR #14656 merged; claim released
 HOMFLY on braid classes is on main. Remaining: step 4 (MFW window on actual braids), scoped above. Status in-progress -> todo.
+
+- 2026-12-22: step 4 input (a) is built: Markov trace over any ring, incl. the Laurent ring, at any z (qou-r765, branch claude/project-thread-c0sy35-r765, `OcneanuTraceAnyRing.ocneanuTraceFamily`). No inverse of the unlink factor is needed for the trace itself.
