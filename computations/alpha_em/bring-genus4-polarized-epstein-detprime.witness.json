@@ -3,12 +3,12 @@
   "description": "Computes the deferred genus-4 Epstein det'\u0394 measures on Jac(Bring) at the principally polarized period \u03c4\u2080\u00b7M (Thm 2.12) and the diagonal period \u03c4\u2080\u00b7diag(5,5,5,1), via Fincke\u2013Pohst norm-cutoff enumeration (unblocks the thin Bring modulus that stalled the 2026-07-18 box enumeration). Validated genus-1 exact (\u03b7-form) + independent factorized-theta cross-checks at genus 2 and genus 4. No q\u2080; no 8\u03c0; nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-bring-genus4-polarized-epstein-detprime.md",
   "tier": "structural-exact machinery (genus-1 exact + factorized-theta cross-checks) + scope-(a) genus-4 numbers",
-  "computedAt": "2026-12-16T02:34:22.721683+00:00",
-  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "computedAt": "2026-12-22T20:33:49.119435+00:00",
+  "commitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
   "engine": "numpy+mpmath",
-  "engineVersion": "2.5.0/1.4.1",
+  "engineVersion": "2.5.5/1.3.0",
   "scriptFile": "bring_genus4_polarized_epstein_detprime_probe.py",
-  "scriptHash": "1be201c08fdc",
+  "scriptHash": "440b7fcf2e89",
   "assertions": [
     {
       "name": "genus1_fp_reproduces_eta_form",
@@ -28,7 +28,7 @@
     {
       "name": "genus4_diag_fp_eq_factorized_theta",
       "passed": true,
-      "detail": "FP=1472396096180.93896484 vs factorized=1472396096181.33105469 (pts 22106/1032604)"
+      "detail": "FP=1472396096180.93847656 vs factorized=1472396096181.01684570 (pts 22106/1032604)"
     },
     {
       "name": "genus4_polarized_cutoff_converged",
@@ -54,7 +54,7 @@
     "method": "Fincke\u2013Pohst exact norm-cutoff (Q=14, tail<8.5e-20) + Chowla\u2013Selberg heat-kernel split identical to the 2026-07-18 sibling",
     "scope_guard": "no q\u2080, no 8\u03c0 manufactured, nothing wired, no tier change; scope-(a)"
   },
-  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "scriptCommitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

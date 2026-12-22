@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-09-05T17:59:18.142075+00:00",
-  "commitSha": "7082789bfa658c72514e259dd82955acae1bafdb",
+  "computedAt": "2026-12-22T20:33:52.066262+00:00",
+  "commitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
   "assertions": [
     {
       "name": "object_is_bruhat_subsum_graded_dim",
@@ -67,8 +67,8 @@
   "durationMs": 0,
   "computation": "deltalambda-demazure-subcrystal-magnitude",
   "scriptFile": "deltalambda_demazure_subcrystal_magnitude_probe.py",
-  "scriptHash": "83aefc484cc8",
-  "scriptCommitSha": "4552fa0dd5d1d1efe7a7557c46b0c9dcf9140424",
+  "scriptHash": "7b8b74c8b539",
+  "scriptCommitSha": "e7558bbc48d319c99f94a254991a34b340a7780e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -76,14 +76,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
