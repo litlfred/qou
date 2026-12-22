@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 
 /-!
-# Backing for `conj:mass-coefficient-shadow-price`: the duals of the partition-indexed program
+# Backing for `prop:partition-shadow-prices`: the duals of the partition-indexed program
 
 The partition-indexed program has one variable `x_λ` and one Frobenius constraint per block:
 minimise `Σ_λ g_λ x_λ` subject to `Σ_λ x_λ = N` and `g_λ x_λ ≥ 0`, where `g_λ = w_λ / d_λ ≥ 0`.
@@ -32,7 +32,7 @@ and any weights, over an ordered commutative ring.
 
 No other datum enters the program, so its prices cannot depend on `(Z, N, A)`.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.md
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/partition-shadow-prices.md
 -/
 
 set_option autoImplicit false
@@ -226,5 +226,41 @@ theorem primal_value [DecidableEq ι] (hg : ∀ i, 0 ≤ g i) :
   · intro i; dsimp only; split_ifs <;> simp [mul_nonneg (hg _) hN.le]
   · simp
   · simp [mul_comm]
+
+include hmin in
+/-- **`prop:partition-shadow-prices`.** (1) The optimal points and the primal value when `x ≥ 0`;
+(2) the optimal points when `x` is free, given a solution `p ≥ 0` of `g_λ p_λ = g_λ - g_{i₀}`;
+(3) in both forms the optimal set does not depend on the target, and a price on a block of nonzero
+weight is at most one; (4) at every `q > 0` none of the four coefficients is such a price. -/
+theorem partition_shadow_prices [DecidableEq ι] (hg : ∀ i, 0 ≤ g i) {p : ι → R}
+    (hp0 : ∀ i, 0 ≤ p i) (hp : ∀ i, g i * p i = g i - g i₀) {q qi : R} (hq : 0 < q)
+    (hqi : q * qi = 1) :
+    (∀ N : R, 0 < N →
+      (∀ u₀ u, Optimal (Feasible g) N u₀ u ↔ u₀ = g i₀ ∧ ∀ i, 0 ≤ u i ∧ g i * u i ≤ g i - g i₀) ∧
+      Optimal (Feasible g) N (g i₀) (fun _ => 0) ∧
+      (∀ x : ι → R, (∀ i, 0 ≤ x i) → ∑ i, x i = N → N * g i₀ ≤ ∑ i, g i * x i) ∧
+      ∃ x : ι → R, (∀ i, 0 ≤ x i) ∧ (∀ i, 0 ≤ g i * x i) ∧ ∑ i, x i = N ∧
+        ∑ i, g i * x i = N * g i₀) ∧
+    (∀ N : R, 0 < N → ∀ u₀ u,
+      (Optimal (FeasibleEq g) N u₀ u ↔ u₀ = g i₀ ∧ ∀ i, 0 ≤ u i ∧ g i * u i = g i - g i₀) ∧
+      (Optimal (FeasibleEq g) N u₀ u → ∀ i, g i ≠ 0 →
+        u i = p i ∧ (g i = g i₀ → u i = 0))) ∧
+    (∀ N N' : R, 0 < N → 0 < N' → ∀ u₀ u,
+      (Optimal (Feasible g) N u₀ u ↔ Optimal (Feasible g) N' u₀ u) ∧
+      (Optimal (FeasibleEq g) N u₀ u ↔ Optimal (FeasibleEq g) N' u₀ u)) ∧
+    ∀ N : R, 0 < N → ∀ u₀ u, Optimal (Feasible g) N u₀ u ∨ Optimal (FeasibleEq g) N u₀ u →
+      ∀ i, g i ≠ 0 → u i ≤ 1 ∧ ∀ k, 1 < coefficients q qi k ∧ u i ≠ coefficients q qi k := by
+  refine ⟨fun N hN => ⟨fun _ _ => optimal_iff hg hmin hN, zero_price_optimal hg hmin hN,
+      primal_value hmin hN hg⟩,
+    fun N hN u₀ u => ⟨optimalEq_iff hg hN hp0 hp, fun h i hi => ?_⟩,
+    fun N N' hN hN' u₀ u => ⟨optimal_target_independent hg hmin hN hN',
+      optimalEq_target_independent hg hp0 hp hN hN'⟩,
+    fun N hN u₀ u h i hi => ?_⟩
+  · have h1 := optimalEq_price hg hN hp0 hp h hi
+    exact ⟨h1.1, h1.2.2⟩
+  · have h1 : u i ≤ 1 := h.elim (fun h => price_le_one hg hmin hN h hi)
+      fun h => (optimalEq_price hg hN hp0 hp h hi).2.1
+    exact ⟨h1, fun k => ⟨one_lt_coefficients hq hqi k,
+      (h1.trans_lt (one_lt_coefficients hq hqi k)).ne⟩⟩
 
 end QOU.MassTheory.Backing.PartitionShadowPrice
