@@ -25,3 +25,5 @@ The locator is verified and recorded as provedIn on the block, and a Lean theore
 
 
 2026-12-22 (thread "Prove cited descent and Bring results in Lean", session_01Qmmkt5SFscHwDpFEuB2awc): claimed (round-5 lane R5-N2, second half).
+
+2026-12-22 (same thread): Lean done on branch claude/project-thread-o8iu95 (c5ee325e2a), sorry-free, standard axioms. `MathlibExt/MetricConnectionFrames.lean`: `metricConnectionEquiv` (covariant derivatives preserving g = connections on orthonormal frames, as skew-valued local forms with the gauge rule), `jet_prolongation_frameConnection` (applied to the prolonged connection; new lean.ref of cor:jet-prolongation-C), `jetSplitting` (J1 E = E + Omega (x) E from a connection). About 450 lines; works over an open set with an orthonormal frame, over any commutative ring with derivations. Metric compatibility of nabla^A and Levi-Civita stay hypotheses, argued in prose. Locator in Kobayashi-Nomizu not verified (book not available). Waits for the owner card to open the PR.

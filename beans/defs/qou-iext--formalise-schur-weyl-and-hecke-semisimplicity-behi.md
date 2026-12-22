@@ -17,3 +17,5 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/DescartesKnotEigenbas
 
 
 2026-12-22 (thread "Prove cited descent and Bring results in Lean", session_01Qmmkt5SFscHwDpFEuB2awc): claimed (round-5 lane R5-N2, second half).
+
+2026-12-22 (same thread): Not re-proved here. "Work the backlog, lane 2 of 3" has the theorem (`QuantumGL.quantum_schur_weyl_duality`, any field, q not a root of unity) on branch lane2-markov-weights, PR to open after 17092. When it lands: re-point lean.ref of cor:descartes-knot-eigenbasis and close. Alexander's theorem is qou-1js9.

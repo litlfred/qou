@@ -18,3 +18,5 @@ parent: qou-rtxm
 
 
 2026-12-22 (thread "Prove cited descent and Bring results in Lean", session_01Qmmkt5SFscHwDpFEuB2awc): claimed (round-5 lane R5-N2, second half).
+
+2026-12-22 (same thread): Lean redone for the actual operators on branch claude/project-thread-o8iu95 (c5ee325e2a): `QOU/FluidDynamics/SimplicialHodgeLaplacian.lean` defines the signed coboundary of a finite simplicial complex over any commutative ring, proves dd = 0, adjointness, the diagonal entries and Tr Delta_0 = 2 f_1, Tr Delta_{k+1} = (k+2) f_{k+1} + (k+3) f_{k+2} (so 3F + 4N and the hollow 3F). It supersedes claude/qou-hd2t-hodge-traces (b9952371ae), whose definitions were the counts themselves. Remark cites it. Waits for the owner card.

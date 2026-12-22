@@ -19,3 +19,5 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/DescartesRigidity.lea
 
 
 2026-12-22 (thread "Prove cited descent and Bring results in Lean", session_01Qmmkt5SFscHwDpFEuB2awc): claimed (round-5 lane R5-N2, second half).
+
+2026-12-22 (same thread): Branch claude/project-thread-o8iu95 (c5ee325e2a), `QOU/BringsSurface/BringCanonicalUniqueness.lean`, sorry-free, standard axioms. Item (b), algebraic core proved: `canonical_model_unique` (S5-semi-invariant quadric and cubic on the standard representation cut out exactly Bring's equations, over any domain where 30 is a unit), `branch_triple_unique` and `monodromy_kernel_unique` ((2,4,5) data in S5 unique up to one conjugation). Item (c), cyclic stabilisers: already on main, `QOU.RiemannSurface.IdentityTheorem.isCyclic_stabilizer`. Item (c), Riemann-Hurwitz: qou-vfmg. STILL CITED, keep open: non-hyperellipticity, the canonical model in genus 4 (quadric and cubic), and the S5-representation on holomorphic differentials. These need compact Riemann surfaces with Riemann-Roch (Mathlib has none).
