@@ -76,9 +76,9 @@
     "layers": {
       "all": {
         "n": 2548,
-        "mean_abs_pct": "31.958",
-        "median_abs_pct": "33.129",
-        "mean_signed_pct": "-30.471"
+        "mean_abs_pct": "30.757",
+        "median_abs_pct": "31.779",
+        "mean_signed_pct": "-29.263"
       },
       "A2-16": {
         "n": 71,
@@ -88,60 +88,65 @@
       },
       "A17-56": {
         "n": 327,
-        "mean_abs_pct": "23.842",
-        "median_abs_pct": "24.012",
-        "mean_signed_pct": "-22.997"
+        "mean_abs_pct": "22.399",
+        "median_abs_pct": "23.229",
+        "mean_signed_pct": "-21.494"
       },
       "A57-150": {
         "n": 1083,
-        "mean_abs_pct": "30.981",
-        "median_abs_pct": "31.313",
-        "mean_signed_pct": "-30.981"
+        "mean_abs_pct": "29.568",
+        "median_abs_pct": "29.934",
+        "mean_signed_pct": "-29.568"
       },
       "A151-420": {
         "n": 1067,
-        "mean_abs_pct": "35.424",
-        "median_abs_pct": "35.516",
-        "mean_signed_pct": "-35.424"
+        "mean_abs_pct": "34.432",
+        "median_abs_pct": "34.63",
+        "mean_signed_pct": "-34.432"
       },
       "magic_Z_or_N": {
         "n": 238,
-        "mean_abs_pct": "29.103",
-        "median_abs_pct": "31.611",
-        "mean_signed_pct": "-26.701"
+        "mean_abs_pct": "27.837",
+        "median_abs_pct": "29.5",
+        "mean_signed_pct": "-25.435"
       },
       "S2n_drop_at_magic_N": {
         "8": {
           "chains": 9,
-          "model_mean_MeV": "0.3612",
+          "model_mean_MeV": "1.762",
           "ame_mean_MeV": "7.657"
         },
         "20": {
           "chains": 12,
-          "model_mean_MeV": "16.81",
+          "model_mean_MeV": "7.872",
           "ame_mean_MeV": "4.423"
         },
         "28": {
           "chains": 12,
-          "model_mean_MeV": "13.29",
+          "model_mean_MeV": "7.531",
           "ame_mean_MeV": "5.173"
         },
         "50": {
           "chains": 17,
-          "model_mean_MeV": "0.4774",
+          "model_mean_MeV": "-0.7114",
           "ame_mean_MeV": "4.637"
         },
         "82": {
           "chains": 20,
-          "model_mean_MeV": "0.124",
+          "model_mean_MeV": "-0.5622",
           "ame_mean_MeV": "4.495"
         },
         "126": {
           "chains": 12,
-          "model_mean_MeV": "-0.3423",
+          "model_mean_MeV": "3.118",
           "ame_mean_MeV": "3.595"
         }
       }
     }
-  }
+  },
+  "engine": "python",
+  "computedAt": "2026-12-22T09:47:13.535928+00:00",
+  "scriptFile": "layer_vs_radial_compare.py",
+  "scriptHash": "90f53b586aff",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2"
 }
