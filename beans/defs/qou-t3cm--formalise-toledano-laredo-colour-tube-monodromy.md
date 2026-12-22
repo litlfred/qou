@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-22T18:11:48Z
+updated_at: 2026-12-22T18:25:38Z
 parent: qou-pcit
 ---
 
@@ -74,3 +74,11 @@ Replaces the file list of the note above. Standard axioms only.
 - `casimir_twist`: Toledano Laredo Cor. 3.6. Adding `-x_aa - x_bb` to the residues conjugates the monodromy by one unit and multiplies sigma_j by `exp(-2 pi i kappa (x_jj + x_{j+1,j+1}))`. With `CasimirKZDuality` this closes gap item 1 below Theorem 7.1.
 - `MathlibExt/PowerSeriesTruncation.lean` replaces the Toeplitz matrices by operators on A^N.
 Gap items 2 (Kohno-Drinfeld, qou-86jb) and 3 (quantum dual pair, Theorem 6.5) stay open; item 3 is next here.
+
+## 2026-12-22 — quantum dual pair, step 1 (local, same bundle)
+`BraidKnotOctonion/QuantumDualPair.lean` (about 390 lines, any commutative ring with a unit q), Toledano Laredo section 5 for k = n = 2:
+- `Osc`, `Osc.monomials`: a q-oscillator, and the one on powers of a variable; `Osc.rep`: two oscillators give U_q(sl2).
+- `Osc.dual_pair`: the row action and the column action on functions of a quantum 2 x 2 matrix commute.
+- `Osc.quasiR_eq`: the series `sum_n c_n E^n (x) F^n` of the two actions are the same operator, term by term. The paper instead compares both sides on singular vectors (Prop. 6.2, 6.4).
+Left for Theorem 6.5 with two rows: (a) the Cartan factor and the signs on monomials; (b) the coproduct of the quantum Weyl element, `Delta(S) = quasi-R (S (x) S)` up to convention [Kirillov-Reshetikhin, Levendorskii-Soibelman], which is not in the repo. Left for k rows: the universal R-matrix of gl_k as a product over positive roots.
+Checks at `ddd13bf76f4` (local): 14 strangler ratchets clean, KG check pass.
