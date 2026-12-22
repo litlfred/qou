@@ -8,7 +8,7 @@ priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-22T15:17:15Z
+updated_at: 2026-12-22T15:29:49Z
 parent: qou-zfe3
 ---
 
@@ -31,3 +31,7 @@ _2026-12-22T11:58:12Z_ — Claimed by claude/project-thread-y44opg (drain round 
 Checked against qou `main` at `2a1c31ee84`.
 
 _2026-12-22T15:17:15Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — published tables in, fetch ready (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+Owner tapped "Use published line tables". PR litlfred/qou#17345 (issue #17344), head 24024eb40f: CO2 and CH4 NIST WebBook fundamentals join the existing H2O/H2/D2/CO/O2 files; scripts/hitran-fetch.sh (HITRAN API v2, key from HITRAN_API_KEY or a hidden prompt, private store ~/space_cats/hitran-data, manifest with hashes); computations/benchmarks/hitran/README.md (plan, owner steps, citation HITRAN2024 + per-line sources + HAPI). D2 is not in HITRAN. **Stays open:** the owner's free account and one run of the script; then build cited comparison tables from the manifest's files.
+Checked against qou `main` at `b8421f26e5`.
