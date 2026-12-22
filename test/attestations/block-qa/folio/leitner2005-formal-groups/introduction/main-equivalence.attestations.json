@@ -54,6 +54,23 @@
         "reviewed_at": "2026-12-22T16:46:07.097Z",
         "reviewed_sha": "3d13a08d6d74d0141d8e19dfeb2358dff017cb6f",
         "evidence": "Statement: SPL1 and FGL1 are equivalent; Lean DistEquivalence.toSPL1_isEquivalence. Proof steps 1-4 match skewPoisson_iff_exists and the instances Faithful, Full, EssSurj. Lean objects have n >= 1, commutative H_i, brackets compared modulo I'; the block says so. Reviewed by the authoring session."
+      },
+      {
+        "field_hash": {
+          "md": "1c031d2b5cd7",
+          "ts": "db8b0751a9c8",
+          "lean": "a6f4b74f439a",
+          "lean_statement": "32bfcce5c926"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:56:36.264Z",
+        "reviewed_sha": "89b516196c9b8f56b092458dc38aab46e90c2ec3",
+        "evidence": "Independent readings: faithful, full, essentially surjective each proved; matches DistEquivalence.toSPL1_isEquivalence. Lean's SPL1 keeps letter values only (E6.7)."
       }
     ]
   }

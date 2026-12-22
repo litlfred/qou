@@ -60,6 +60,23 @@
         "severity": "minor",
         "evidence": "integration-proof.md:32: statement agrees with DistIntegration.integration; the written proof omits the case of two letters on one axis, which needs internal symmetry and commutativity of Dist(H_i).",
         "notes": "Repair prepared for the next pull request."
+      },
+      {
+        "field_hash": {
+          "md": "741c35d49f7c",
+          "ts": "c35f9be3cad2",
+          "lean": "2f4a1c9b489b",
+          "lean_statement": "1719b09ad057"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:56:31.445Z",
+        "reviewed_sha": "89b516196c9b8f56b092458dc38aab46e90c2ec3",
+        "evidence": "Second independent reading, after repair: proof complete; Lean assumes less (letters only). 'Weakly integrates' read as the commutator identity, now in E6.21. Matches DistIntegration.integration."
       }
     ]
   }
