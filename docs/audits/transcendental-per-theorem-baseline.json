@@ -382,7 +382,7 @@
   "QOU/Transcendental/Nuclear/E0ReductionWordCount.lean": 1,
   "QOU/Transcendental/Nuclear/E0WeightAllWordsReal.lean": 9,
   "QOU/Transcendental/Nuclear/E0WeightCandidatesReal.lean": 1,
-  "QOU/Transcendental/Nuclear/EigenphaseCarrierClassicalLimit.lean": 4,
+  "QOU/Transcendental/Nuclear/EigenphaseCarrierClassicalLimit.lean": 1,
   "QOU/Transcendental/Nuclear/EigenphaseCarrierVacuity.lean": 5,
   "QOU/Transcendental/Nuclear/EigenphaseQuantization.lean": 1,
   "QOU/Transcendental/Nuclear/EllipticRTheta.lean": 6,
