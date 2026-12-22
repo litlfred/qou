@@ -126,11 +126,11 @@
     "sum_rule_status": "verified to 80 dps, unproved"
   },
   "scriptFile": "qbeta_5two_route13_rogers_extension_probe.py",
-  "scriptHash": "7af768c6a7f0",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
-  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "scriptHash": "ea9061ff6f8a",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "python",
-  "computedAt": "2026-12-04T19:30:25.480175+00:00",
+  "computedAt": "2026-12-22T16:44:06.299116+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

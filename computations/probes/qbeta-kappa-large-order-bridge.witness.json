@@ -3,12 +3,12 @@
   "description": "Resurgence large-order (bridge-equation) probe of the 4_1 Ohtsuki rungs kappa_5/kappa_6 past the exact-kappa_4 frontier: solve the leading one-instanton (S, beta) form on exact rung pairs with the C1-stabilized A, predict kappa_5/kappa_6 with A-spread bands, and invert the observed rungs for (A, beta) (audit item 6, G2+C3).",
   "audit_only": true,
   "tier": "structural-exact (kappa_1..kappa_4 closed forms) + numerical (leading large-order form; order-limited; hypothesis-class test, no value fit)",
-  "computedAt": "2026-07-12T15:48:21.882741+00:00",
-  "commitSha": "ee3aeeb2e5f1cd08c1df5b66d052a2a1f418fe66",
+  "computedAt": "2026-12-22T16:26:23.101407+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "engine": "mpmath",
-  "engineVersion": "1.4.1",
+  "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_kappa_large_order_bridge_probe.py",
-  "scriptHash": "19d79771d55a",
+  "scriptHash": "1d940f2a472b",
   "assertions": [
     {
       "name": "kappa_1_4_exact_match_witness",
@@ -323,5 +323,9 @@
     "normalization_crosscheck": "docs/audits/scripts/qbeta_borel_pade_action.py (A_k = k*kappa_{k-1}/kappa_k; Richardson A ~ 0.6937 on its own noisier order-11 ladder)",
     "budget_machinery": "computations/probes/qbeta_qsqrt3_borel_pslq_probe.py (C2)",
     "next": "bridge-equation arithmetic (Ecalle; Garoufalidis-Gu-Marino 4_1 Stokes structure over Q(sqrt(-3))) to generate kappa_5 exactly, or a higher-precision ladder extraction (~17+ trusted digits) to clear the PSLQ entropy wall"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
