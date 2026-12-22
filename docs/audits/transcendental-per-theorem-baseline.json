@@ -288,7 +288,7 @@
   "QOU/Transcendental/MassTheory/FHWExponentWindow.lean": 0,
   "QOU/Transcendental/MassTheory/FactorialSuperExponential.lean": 2,
   "QOU/Transcendental/MassTheory/FiveTwoOhtsukiBridge.lean": 7,
-  "QOU/Transcendental/MassTheory/GeodesicFaceH3.lean": 2,
+  "QOU/Transcendental/MassTheory/GeodesicFaceH3.lean": 1,
   "QOU/Transcendental/MassTheory/GrothendieckPeriodDischarge.lean": 11,
   "QOU/Transcendental/MassTheory/HyperbolicGeodesicUniqueness.lean": 1,
   "QOU/Transcendental/MassTheory/HyperbolicGeodesicZAxisUniqueness.lean": 1,
