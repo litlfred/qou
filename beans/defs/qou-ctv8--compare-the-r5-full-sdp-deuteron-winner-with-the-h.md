@@ -2,14 +2,14 @@
 # qou-ctv8
 $schema: bean/1.0.0
 title: Compare the R5-full SDP deuteron winner with the H_6 mass word beyond arity (both close to 3 components)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-21T21:21:48Z
-updated_at: 2026-11-27T14:18:28Z
+updated_at: 2026-12-22T11:40:19Z
 parent: qou-v2om
 ---
 
@@ -80,3 +80,5 @@ three-role collision), PR #5413.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8328, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+_2026-12-22T11:40:19Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
