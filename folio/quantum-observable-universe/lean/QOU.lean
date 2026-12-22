@@ -5800,6 +5800,7 @@ import QOU.Transcendental.Nuclear.LadderCoeffNormalisation.DerivDerivLadderModel
 import QOU.Transcendental.Nuclear.LadderCoeffNormalisation.NormalisedQuadCoeffEq
 import QOU.Transcendental.Nuclear.LadderCoeffNormalisation.NormalisedQuadCoeffAtNegOne
 import QOU.Transcendental.Nuclear.LadderCosClash
+import QOU.Transcendental.Nuclear.LadderCosClash.CosCorrectionNeAffineEvenPart
 import QOU.Transcendental.Nuclear.LadderFactorBound
 import QOU.Transcendental.Nuclear.LadderFactorBound.LadderN2LtOfOneLe
 import QOU.Transcendental.Nuclear.LadderFactorBound.LadderLtOfOneLe
