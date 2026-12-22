@@ -116,6 +116,24 @@ theorem isHighest_of_isSimple {M : Type*} [AddCommGroup M] [Module K M]
   exact ⟨hw, hE, (hs _ (stable_span ρ hw hE)).resolve_left fun h =>
     hw0 ((Submodule.mem_bot K).mp (h ▸ Submodule.subset_span ⟨[], rfl⟩))⟩
 
+/-- A nonzero simple weight module of `U_q(𝔰𝔩_{n+1})` is a highest-weight module for exactly one
+dominant weight, if `[m] ≠ 0` for `m ≠ 0`. -/
+theorem existsUnique_highest {n : ℕ} (hq : ∀ m : ℤ, m ≠ 0 → qIntZ q m ≠ 0)
+    {V : Type*} [AddCommGroup V] [Module K V] [Nontrivial V]
+    (ρ : QWt q (cartanA n) (fun _ => 1) (Module.End K V)) (hs : ρ.IsSimple) :
+    ∃! lam : Fin n → ℕ, ∃ v, v ≠ 0 ∧ ρ.IsHighest (fun i => (lam i : ℤ)) v := by
+  obtain ⟨x, hx⟩ := exists_ne (0 : V)
+  obtain ⟨lam, v, hv0, hv⟩ := isHighest_of_isSimple htA_pos cartanA_diag
+    (fun i m hm => by rw [pow_one]; exact hq m hm) hs hx
+  refine ⟨lam, ⟨v, hv0, hv⟩, ?_⟩
+  rintro lam' ⟨v', hv0', hv'⟩
+  have h1 := finrank_prim_highest htA_pos hv hv0 hs (fun i => (lam' i : ℤ))
+  by_contra hne
+  rw [if_neg fun h => hne (funext fun i => by exact_mod_cast congrFun h i)] at h1
+  haveI := hv.finiteDimensional htA_pos
+  rw [Submodule.finrank_eq_zero] at h1
+  exact hv0' ((Submodule.mem_bot K).mp (h1 ▸ (mem_prim ρ).mpr ⟨hv'.P_v, hv'.E_v⟩))
+
 /-- **Classification for `U_q(𝔰𝔩_{n+1})`**, when highest-weight modules are simple and `[m] ≠ 0` for
 `m ≠ 0`.
 1. For every dominant `λ` there is a finite-dimensional simple module of highest weight `λ`.
@@ -136,17 +154,7 @@ theorem classification {n : ℕ}
     obtain ⟨V, i1, i2, i3, ρ, v, hv0, hv⟩ := exists_highest q lam
     exact ⟨V, i1, i2, i3, ρ, v, hv0, hv, hS _ _ _ _ hv⟩
   · intro V _ _ _ ρ hs
-    obtain ⟨x, hx⟩ := exists_ne (0 : V)
-    obtain ⟨lam, v, hv0, hv⟩ := isHighest_of_isSimple htA_pos cartanA_diag
-      (fun i m hm => by rw [pow_one]; exact hq m hm) hs hx
-    refine ⟨lam, ⟨v, hv0, hv⟩, ?_⟩
-    rintro lam' ⟨v', hv0', hv'⟩
-    have h1 := finrank_prim_highest htA_pos hv hv0 hs (fun i => (lam' i : ℤ))
-    by_contra hne
-    rw [if_neg fun h => hne (funext fun i => by exact_mod_cast congrFun h i)] at h1
-    haveI := hv.finiteDimensional htA_pos
-    rw [Submodule.finrank_eq_zero] at h1
-    exact hv0' ((Submodule.mem_bot K).mp (h1 ▸ (mem_prim ρ).mpr ⟨hv'.P_v, hv'.E_v⟩))
+    exact existsUnique_highest hq ρ hs
 
 end QWt
 
