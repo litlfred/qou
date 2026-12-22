@@ -2,13 +2,13 @@
 # qou-cons
 $schema: bean/1.0.0
 title: 'T2: hratio — prove entireness of Φ₁/Φ₂ ratio (divisor cancellation: two FaddeevPhi solutions share zero/pole lattice)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-27T14:57:31Z
-updated_at: 2026-12-22T15:05:00Z
+updated_at: 2026-12-22T16:22:00Z
 parent: qou-r9ih
 ---
 
@@ -212,3 +212,7 @@ Main already has two uniqueness theorems for the restated goal, recompiled today
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Owner tapped "Open it, merge when checked" at 14:44Z (DR-1174). PR #17306, issue #17302. Complete this bean when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR https://github.com/litlfred/qou/pull/17306 merged 2026-12-22T16:19:12Z (merge commit 728158ea92); the files on origin/main are identical to the checked head f569ad058e (standard axioms, no sorry). Evidence: `QOU/Transcendental/QCalculus/PhiBProdSameDivisorUniqueness.lean`.

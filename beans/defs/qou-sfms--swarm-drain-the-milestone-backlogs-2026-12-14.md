@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T16:45:00Z
+updated_at: 2026-12-22T16:22:00Z
 parent: qou-swrm
 ---
 
@@ -499,3 +499,7 @@ B1 lane: qou-xzlt, qou-epy2 and qou-nalu completed (Whitehead link volume limit 
 
 
 2026-12-22 16:12Z heartbeat (round 5, owner 15:07Z 'keep all queues filled ... 100% complete'): 1,910 open; stabilization tree 150 (157 at 15:15Z); open cited-result Lean beans 62 (67). The stale-claim sweep released 287 beans into 7 new lanes (F1–F6b). The account is at its concurrent-session limit, so the sibling count is maxed. Witness sweep (qou-5glq, 882 stale) sharded across 4 threads. Cross-repo migration brief written, waiting on the owner to attach cat-harness, tools, core and sci. Map: /mnt/project-files/milestone-drain-2026-12-22/round5/README.md. Only non-claude ready PR: #15963, handed to the steward.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1 (open conjectures, older half): qou-r111, qou-cons (PR #17306 merged) and qou-rc4t completed. qou-1gpn proved at finite rank, awaiting an owner card. Open card out for the replaced positivity conjecture and the Markov-trace CLT.
