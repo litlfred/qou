@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-v2om
 created_at: 2026-12-21T13:30:00Z
-updated_at: 2026-12-21T22:35:00Z
+updated_at: 2026-12-22T01:00:00Z
 ---
 
 Raised by the round-3 agreement review of PR #16862 (work item qou-3qrv, backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN).
@@ -22,3 +22,7 @@ A Lean lemma (ring-first) shows that a rank-two fibre with a braiding-natural no
 ## 2026-12-21: proved in Lean, PR waits on the owner's card (backlog lane 3, https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 Given a Hecke relation (B - p)(B + s^-1) = 0 with p^4 != 1, over a domain, with a chiral free fibre: s = p^3, B = p + p^-1 (eps >> eta), and the q-antisymmetriser of H_3(q), q = p^2, is zero on V^(x)3. Files (sorry-free, standard axioms; copies in /mnt/project-files/backlog-lanes-2026-12-21-evening/evbr/): MathlibExt/HeckeBraidingSelfDual.lean, QOU/Core/FibreBraidingStandard.lean. Not on any branch yet.
 The Hecke relation stays a premise: a diagonal rank-two crossing with eigenvalues t, 1/t, -1/t is natural for a nondegenerate coform (sympy, not Lean; axioms outside condition 5's crossing rule not checked). See qou-x09d item 2.
+
+## 2026-12-22: PR #16993 ready for merge (issue #16992, DR-1161)
+Independent agreement review passed (round four). Close this bean when it merges. The Hecke relation is tracked by qou-x09d item 2.
+Review notes left open on `prop:h3-markov-wenzl-weights` (statement text, needs the owner): `c` in `[2]_q^{c-1}` is undefined (strand number); the Archimedean paragraph is boilerplate that does not fit; the context file reads as if the parameter were forced without the Hecke premise.
