@@ -14,6 +14,9 @@ the atlas, which is built and glued entirely on cuts, names `Real.Gamma` on all 
 Archimedean step: T2 gamma_eq_sheet_value
 
 No `sorry`, no axiom, no empirical input.
+
+Archimedean step: T3 `value_scaleStep`. The remaining 2 statement(s) of this file are one per module in the `GammaAtlas/` chain; import `QOU.Transcendental.Bridges.Gamma.GammaAtlas.GammaEqSheetValue` for all of them.
+
 -/
 
 namespace QOU.Transcendental.Bridges.Gamma.GammaAtlas
@@ -31,30 +34,5 @@ theorem value_scaleStep {R : Type*} [CommRing R] (S : AdelicStep R ℚ) (c : ℚ
   rw [this] at h1
   exact tendsto_nhds_unique h1 h2
 
-/-- `Γ(x + j) = c_j(x) Γ(x)` away from the poles. -/
-theorem Gamma_add_nat (x : ℝ) (j : ℕ) (hc : ∀ i < j, x + i ≠ 0) :
-    Real.Gamma (x + j) = (∏ i ∈ range j, (x + i)) * Real.Gamma x := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-    rw [prod_range_succ, Nat.cast_succ, ← add_assoc,
-      Real.Gamma_add_one (hc j (Nat.lt_succ_self j)), ih fun i hi => hc i (by omega)]
-    ring
-
-/-- **Bridge.** On every sheet of the Γ atlas, `Real.Gamma x` is the value of the
-sheet's cut. -/
-theorem gamma_eq_sheet_value (x : ℚ) (j : ℕ) (h : QOU.Core.GammaAtlas.dom j x) :
-    Real.Gamma x = value (sheetStep x j h.1 h.2) := by
-  rw [sheetStep, value_scaleStep, ← QOU.Transcendental.Bridges.Gamma.GammaRat.gamma_eq_value]
-  have hc : ∀ i < j, (x : ℝ) + i ≠ 0 := by
-    intro i hi h0
-    apply h.2
-    rw [c]
-    exact prod_eq_zero (mem_range.mpr hi) (by exact_mod_cast h0)
-  have hc' : (c j x : ℝ) ≠ 0 := by exact_mod_cast h.2
-  push_cast
-  rw [Gamma_add_nat (x : ℝ) j hc, c]
-  push_cast
-  rw [mul_div_cancel_left₀ _ (by simpa [c] using hc')]
 
 end QOU.Transcendental.Bridges.Gamma.GammaAtlas

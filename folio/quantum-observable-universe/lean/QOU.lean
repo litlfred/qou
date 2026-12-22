@@ -4031,6 +4031,8 @@ import QOU.Transcendental.Bridges.Exponential.Exp
 import QOU.Transcendental.Bridges.Exponential.Theta
 import QOU.Transcendental.Bridges.Exponential.Trig
 import QOU.Transcendental.Bridges.Gamma.GammaAtlas
+import QOU.Transcendental.Bridges.Gamma.GammaAtlas.GammaAddNat
+import QOU.Transcendental.Bridges.Gamma.GammaAtlas.GammaEqSheetValue
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
 import QOU.Transcendental.Bridges.Gamma.GammaRat
 import QOU.Transcendental.Bridges.Liouville.CuspExcursion
