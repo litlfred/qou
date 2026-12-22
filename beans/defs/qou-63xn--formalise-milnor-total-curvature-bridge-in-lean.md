@@ -2,7 +2,7 @@
 # qou-63xn
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:milnor-total-curvature-bridge (provedIn milnor1950)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -29,3 +29,4 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 Size: merged #16355 and #16450 give κ ≥ 2πμ for closed polygons. Closing the block as stated (inf over smooth representatives = 2π·b(L), for links) needs bridge number, smooth closed curves with curvature, and Milnor's flattening upper bound. Mathlib has none of these, so the layer is estimated at several thousand lines. The plan is the polygon sub-steps first.
 - 2026-12-22: branch claude/milnor-unknot-sharp-1797954126 adds QOU/Transcendental/Knot/MilnorTriangleSharp(.lean, /IsLeastTwoPi.lean): cycCurv_triangle (any triangle has total curvature 2π) and isLeast_two_pi (2π is the least total curvature over closed polygons). This is the b = 1 polygon case. Lean-direct exit 0, ratchet clean, KG PASS. The PR waits on an owner card.
 - 2026-12-22: Lean for the sharp Milnor bound (cycCurv_triangle, isLeast_two_pi) in draft PR https://github.com/litlfred/qou/pull/17513 (issue #17473), opened on owner card; with the merge steward.
+- 2026-12-22: #17513 merged 20:45Z (b = 1 polygon case: cycCurv_triangle, isLeast_two_pi). Claim released, back to todo: the link case (bridge number, smooth curves, Milnor flattening) remains, several thousand lines.

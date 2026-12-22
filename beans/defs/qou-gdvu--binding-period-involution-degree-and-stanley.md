@@ -2,7 +2,7 @@
 # qou-gdvu
 $schema: bean/1.0.0
 title: 'Formalise the binding-period involution statistic: Stanley citation, degree n²−H_min(n), small-n values'
-status: in-progress
+status: completed
 type: task
 parent: qou-rtxm
 priority: normal
@@ -50,3 +50,4 @@ Lean and text finished and pushed; owner card posted (cmsg_01H9cBvdoT3vcjHkS7QAy
 
 ## 2026-12-22 21:12Z
 The statement for every n landed first through PR 17474 (bean qou-anpu), so PR 17611 no longer carries this proof. Left over, optional: branch claude/involution-statistic-every-n proves the same identity without assuming the hook product is a unit (it constructs the Laurent polynomials D_lambda); it can be restated on top of main's SchenstedSymmetry.
+- 2026-12-22: DONE. prop:binding-period-involution-statistic marked proved, lean ref QOU.Mass.InvolutionStatisticGeneral.binding_period_involution_statistic_general; merged in https://github.com/litlfred/qou/pull/17474 (20:45Z).
