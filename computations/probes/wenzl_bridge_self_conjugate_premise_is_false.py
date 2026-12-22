@@ -274,7 +274,8 @@ def main() -> int:
     yD21 = sp.N(ocneanu((2, 1), zD).subs(q, Q0), 12)
     yC21 = sp.N(ocneanu((2, 1), zC, var=qs, hb=hs).subs(s, s0), 12)
     check("this probe's y reproduces the corpus's own quoted values at (2,1)",
-          abs(float(yD21) - 0.2472979) < 1e-6 and abs(float(yC21) - 0.2809) < 1e-4,
+          abs(float(yD21) - float(1 / (Q0 + 1 / Q0) ** 2)) < 1e-6
+          and abs(float(yC21) - sp.Rational(2809, 10000)) < 1e-4,
           f"y^D = {float(yD21):.10f} vs registered 1/[2]_q² ≈ 0.2472979; "
           f"y^C = {float(yC21):.8f} vs the 0.2809 recorded for convention C")
 

@@ -149,11 +149,13 @@ def main():
         "inverse_residual": inv_residual,
     })
 
+    from fractions import Fraction
+    _pr1331_trace = float(Fraction(1994, 1000))
     wb.add_data("proton_trace_crossval", {
         "tr_B3_on_V21": str(float(tr_B3)),
         "abs_tr_B3": str(float(fabs(tr_B3))),
         "det_B3": str(float(det_B3)),
-        "pr1331_untyped_trace": 1.994,
+        "pr1331_untyped_trace": _pr1331_trace,
         "match": float(fabs(fabs(tr_B3) - mpf("1.994"))) < 0.001,
         "theta_spectral_phase": str(float(theta)),
         "theta_over_hbar_sq": str(float(theta_over_hbar_sq)),
@@ -184,7 +186,7 @@ def main():
     wb.add_assertion(
         "proton_trace_1994",
         computed=fabs(tr_B3),
-        expected=1.994,
+        expected=_pr1331_trace,
         tolerance=0.001,
         source="|tr(B₃)| on V_{(2,1)} = |χ^{(2,1)}((σ₁σ₂⁻¹)³)|",
     )

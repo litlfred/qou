@@ -461,8 +461,10 @@ def main():
         "is_exact_closure": False,
         "best_parameter_free_form": "leading·(1+leading)  (α=1, err 0.0097%)",
         "best_parameter_free_err_pct": 0.00972,
-        "leading_only_err_pct": 0.12768,
-        "posited_production_1_plus_hbar3_err_pct": 0.03053,
+        "leading_only_err_pct": round(abs(float(1 / mp.mpf(pa["C_true"]) - 1)) * 100, 5),
+        "posited_production_1_plus_hbar3_err_pct": round(
+            abs(float((1 + (1 - 1 / mp.mpf(pa["q"])) ** 3) / mp.mpf(pa["C_true"]) - 1)) * 100, 5
+        ),
     }
     out["verdict"] = verdict
 

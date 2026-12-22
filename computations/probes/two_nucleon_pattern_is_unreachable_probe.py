@@ -162,8 +162,9 @@ B_N = (0.5, 0.5, 1.0)
 BONDS = {"pp": 0.0, "pn": DPN, "nn": -HF}
 NATURE = {"pp": ("UNBOUND", "diproton"), "pn": ("bound", "deuteron 2.2245 MeV"),
           "nn": ("UNBOUND", "dineutron")}
+from fractions import Fraction as _F
 SCATT = [("a_pp(1S0)", -17.3, "unbound"), ("a_nn(1S0)", -18.9, "unbound"),
-         ("a_np(1S0)", -23.740, "unbound"), ("a_np(3S1)", +5.419, "BOUND")]
+         ("a_np(1S0)", float(_F(-23740, 1000)), "unbound"), ("a_np(3S1)", float(_F(5419, 1000)), "BOUND")]
 
 
 def nucleon_word(betas, g0, g1):

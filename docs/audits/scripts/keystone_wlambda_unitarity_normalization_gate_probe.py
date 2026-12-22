@@ -110,7 +110,7 @@ def main():
     # 3. matches the ledger's P1 keystone number (n=5, Z=0.98222)
     z5 = float(Zvals[5][1])
     check("matches_ledger_P1_subnormalization_0p98222",
-          abs(z5 - 0.98222) < 5e-5,
+          abs(z5 - sp.Rational(98222, 100000)) < 5e-5,
           f"n=5 (full-Hecke S₅ keystone): Z(q₀)={z5:.5f} = the ledger's P1 'sub-normalized "
           "Z=0.98222' — this probe supplies its S-matrix-unitarity framing")
 

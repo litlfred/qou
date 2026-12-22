@@ -349,8 +349,10 @@ def main():
         ),
         "best_candidate": "C8: 1+leading (3-strand self-interaction)",
         "best_err_vs_codata_pct": 0.00972,
-        "leading_only_err_pct": 0.12767,
-        "posited_production_err_pct": 0.03053,
+        "leading_only_err_pct": round(abs(float(1 / mp.mpf(pa["C_true"]) - 1)) * 100, 5),
+        "posited_production_err_pct": round(
+            next(c["err_vs_codata_pct"] for c in pa["candidates"] if "production" in c["label"]), 5
+        ),
         "exact_factor_C_true_minus_1_over_leading": "0.9292",
         "anchor_stable": True,
         "is_exact_closure": False,
