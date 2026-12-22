@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:reverse-crystal-bar-image</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-reverse-crystal-bar-image",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:reverse-crystal-bar-image",
+  "kind": "proposition",
+  "title": "The reverse crystal at $q \\to \\infty$ is the bar image of the Kashiwara crystal",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/conj-crystal-graph-realization"
+  ],
+  "cites": [
+    "references/kashiwara1991",
+    "references/lusztig1990"
+  ],
+  "tags": [
+    "reverse-limit",
+    "q-to-infinity",
+    "duality-d13",
+    "kashiwara-paired",
+    "bar-paired",
+    "closure-tier-b",
+    "phase-2-sprint-3-discharge",
+    "partial-closure-algebraic",
+    "crystal-base"
+  ],
+  "leanRef": "qou:QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute",
+  "text": "reverse-limit-q-to-infinity.md",
+  "leanSource": "reverse-limit-q-to-infinity.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-reverse-crystal-bar-image/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:reverse-crystal-bar-image</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-reverse-crystal-bar-image</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:reverse-crystal-bar-image">en/quantum-observable-universe/#prop:reverse-crystal-bar-image</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.15.14</span> <strong>The reverse crystal at <code class="language-math math-inline">q \to \infty</code> is the bar image of the Kashiwara crystal.</strong> The Kashiwara crystal limit <code class="language-math math-inline">q \to 0</code> (<a href="../../../../../en/quantum-observable-universe/#conj:crystal-graph-realization">the crystal-graph realization</a>) has a counterpart at <code class="language-math math-inline">q \to \infty</code>, obtained from it by the bar involution <code class="language-math math-inline">q \mapsto q^{-1}</code> (<a href="../../../../../en/quantum-observable-universe/#def:bar-involution">Bar-involution and its <code class="language-math math-inline">P_{\mathrm{avg}}</code> / <code class="language-math math-inline">P_{\mathrm{skew}}</code> projections</a>, D1). This block defines that counterpart and proves that it is a crystal with the same graph.</p>
+<p><strong>Setting.</strong> Let <code class="language-math math-inline">U_q(\mathfrak{g})</code> be the quantised enveloping algebra of a symmetrisable Kac--Moody algebra over <code class="language-math math-inline">\mathbb{Q}(q)</code>, with generators <code class="language-math math-inline">E_i, F_i, K_i</code>. Its bar involution is the ring automorphism with <code class="language-math math-inline">\bar q = q^{-1}</code>, <code class="language-math math-inline">\bar E_i = E_i</code>, <code class="language-math math-inline">\bar F_i = F_i</code>, <code class="language-math math-inline">\bar K_i = K_i^{-1}</code>. For a dominant integral weight <code class="language-math math-inline">\lambda</code>, the irreducible module <code class="language-math math-inline">V(\lambda)</code> with highest-weight vector <code class="language-math math-inline">v_\lambda</code> carries the bar involution <code class="language-math math-inline">\psi(u\,v_\lambda) = \bar u\,v_\lambda</code> <span class="cite" data-keys="lusztig1990">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lusztig1990/">Lusztig 1990</a>]</span>, <span class="cite" data-keys="kashiwara1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kashiwara1991/">Kashiwara 1991</a>]</span>. Write <code class="language-math math-inline">A_0</code> and <code class="language-math math-inline">A_\infty</code> for the rational functions in <code class="language-math math-inline">q</code> regular at <code class="language-math math-inline">0</code> and at <code class="language-math math-inline">\infty</code>. The field map <code class="language-math math-inline">f \mapsto \bar f</code> sends <code class="language-math math-inline">A_0</code> onto <code class="language-math math-inline">A_\infty</code> and <code class="language-math math-inline">qA_0</code> onto <code class="language-math math-inline">q^{-1}A_\infty</code>. Let <code class="language-math math-inline">(L(\lambda), B(\lambda))</code> be Kashiwara's crystal base of <code class="language-math math-inline">V(\lambda)</code> at <code class="language-math math-inline">q = 0</code>, with Kashiwara operators <code class="language-math math-inline">\tilde e_i, \tilde f_i</code> <span class="cite" data-keys="kashiwara1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kashiwara1991/">Kashiwara 1991</a>]</span>.</p>
+<p><strong>Definition.</strong> The <strong>reverse crystal</strong> of <code class="language-math math-inline">V(\lambda)</code> is the pair <code class="language-math math-inline">\bigl(L^\infty(\lambda), B^\infty(\lambda)\bigr) = \bigl(\psi L(\lambda),\, \psi B(\lambda)\bigr)</code>, where <code class="language-math math-inline">\psi B(\lambda)</code> is read in <code class="language-math math-inline">\psi L(\lambda) / q^{-1}\psi L(\lambda)</code>.</p>
+<p><strong>Proposition (the reverse crystal is the bar image).</strong> <em><code class="language-math math-inline">L^\infty(\lambda)</code> is a free <code class="language-math math-inline">A_\infty</code>-lattice in <code class="language-math math-inline">V(\lambda)</code> stable under <code class="language-math math-inline">\tilde e_i</code> and <code class="language-math math-inline">\tilde f_i</code>, and <code class="language-math math-inline">B^\infty(\lambda)</code> is a basis of <code class="language-math math-inline">L^\infty(\lambda)/q^{-1}L^\infty(\lambda)</code>, so the pair is a crystal base at <code class="language-math math-inline">q = \infty</code>. The map <code class="language-math math-inline">b \mapsto \psi(b)</code> is a bijection <code class="language-math math-inline">B(\lambda) \to B^\infty(\lambda)</code> that commutes with every <code class="language-math math-inline">\tilde e_i</code> and <code class="language-math math-inline">\tilde f_i</code> and preserves weights. So the reverse crystal graph is isomorphic to the Kashiwara crystal graph, with the same arrow colours and the same weights.</em></p>
+<p><em>Proof.</em> Three facts about <code class="language-math math-inline">\psi</code> do the work.</p>
+<p>First, <code class="language-math math-inline">\psi</code> is additive and bar-semilinear, <code class="language-math math-inline">\psi(f v) = \bar f\,\psi(v)</code>. So for <code class="language-math math-inline">a \in A_0</code> and <code class="language-math math-inline">x \in L(\lambda)</code>, <code class="language-math math-inline">\bar a\,\psi(x) = \psi(a x) \in \psi L(\lambda)</code>: the image of an <code class="language-math math-inline">A_0</code>-lattice is an <code class="language-math math-inline">A_\infty</code>-lattice, free on the image of a basis, and <code class="language-math math-inline">\psi(qL) = q^{-1}\psi(L)</code>. Hence <code class="language-math math-inline">\psi</code> induces a <code class="language-math math-inline">\mathbb{Q}</code>-linear isomorphism <code class="language-math math-inline">L/qL \to \psi L / q^{-1} \psi L</code>, which carries the basis <code class="language-math math-inline">B(\lambda)</code> to a basis.</p>
+<p>Second, <code class="language-math math-inline">\psi</code> preserves weights. If <code class="language-math math-inline">K_i v = q^{n} v</code>, then <code class="language-math math-inline">K_i^{-1}\psi(v) = \psi(K_i v) = q^{-n}\psi(v)</code>, so <code class="language-math math-inline">K_i\,\psi(v) = q^{n}\psi(v)</code>.</p>
+<p>Third, <code class="language-math math-inline">\psi</code> commutes with the Kashiwara operators. Every weight vector has a unique decomposition <code class="language-math math-inline">v = \sum_n F_i^{(n)} u_n</code> with <code class="language-math math-inline">E_i u_n = 0</code>, and <code class="language-math math-inline">\tilde f_i v = \sum_n F_i^{(n+1)} u_n</code>, <code class="language-math math-inline">\tilde e_i v = \sum_n F_i^{(n-1)} u_n</code>. The divided powers <code class="language-math math-inline">F_i^{(n)} = F_i^n/[n]_i!</code> are bar-invariant, since <code class="language-math math-inline">[n]_i!</code> is, so <code class="language-math math-inline">\psi(v) = \sum_n F_i^{(n)} \psi(u_n)</code> with <code class="language-math math-inline">E_i\,\psi(u_n) = \psi(E_i u_n) = 0</code>. By uniqueness this is the decomposition of <code class="language-math math-inline">\psi(v)</code>, and <code class="language-math math-inline">\tilde f_i\,\psi(v) = \psi(\tilde f_i v)</code>, <code class="language-math math-inline">\tilde e_i\,\psi(v) = \psi(\tilde e_i v)</code>.</p>
+<p>By the first and third facts, <code class="language-math math-inline">L^\infty(\lambda)</code> is stable under <code class="language-math math-inline">\tilde e_i, \tilde f_i</code>, and the operators act on <code class="language-math math-inline">B^\infty(\lambda) \cup \{0\}</code> exactly as they act on <code class="language-math math-inline">B(\lambda) \cup \{0\}</code> under <code class="language-math math-inline">\psi</code>. By the second, weights match. <code class="language-math math-inline">\square</code></p>
+<p><strong>Arrow colours.</strong> The bar involution keeps weights, so an arrow of colour <code class="language-math math-inline">i</code> in the crystal graph goes to an arrow of colour <code class="language-math math-inline">i</code> in the reverse crystal, not of colour <code class="language-math math-inline">-i</code>. What the bar involution reverses is the parameter, <code class="language-math math-inline">q \to 0</code> against <code class="language-math math-inline">q \to \infty</code>, not the root data. The lattice <code class="language-math math-inline">L^\infty(\lambda)</code> is the <code class="language-math math-inline">L_\infty</code> member of Kashiwara's balanced triple <code class="language-math math-inline">(V_{\mathbb{Q}}(\lambda), L(\lambda), \psi L(\lambda))</code> <span class="cite" data-keys="kashiwara1991">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/kashiwara1991/">Kashiwara 1991</a>]</span>, which is how the two conventions meet in the global basis.</p>
+<p><strong>Cited inputs.</strong> The existence of the crystal base, the bar involution of <code class="language-math math-inline">V(\lambda)</code> and the uniqueness of the string decomposition, in which <code class="language-math math-inline">u_n = 0</code> whenever <code class="language-math math-inline">F_i^{(n)} u_n = 0</code>, are cited.</p>
+<p><strong>The Hecke-algebra fragment.</strong> The same duality holds for the Hecke algebra: an isomorphism of <code class="language-math math-inline">0</code>-Hecke algebras intertwines the <code class="language-math math-inline">q \to 0</code> and <code class="language-math math-inline">q \to \infty</code> specialisations.</p>
+<p><strong>The four canonical limits of <code class="language-math math-inline">H_n(q)</code></strong></p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Categorical content</th>
+<th>Pairing via bar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code class="language-math math-inline">q = 1</code></strong> (classical)</td>
+<td>Lusztig canonical basis / KL polynomials</td>
+<td>self-paired (bar fixes <code class="language-math math-inline">q = 1</code>)</td>
+</tr>
+<tr>
+<td><strong><code class="language-math math-inline">q = q_0</code></strong> (aether)</td>
+<td>full Hecke at the framework's calibration point</td>
+<td>bar-paired with <code class="language-math math-inline">q = q_0^{-1}</code></td>
+</tr>
+<tr>
+<td><strong><code class="language-math math-inline">q \to 0</code></strong> (Kashiwara)</td>
+<td>crystal basis, 0-Hecke quotient</td>
+<td>bar-paired with <code class="language-math math-inline">q \to \infty</code> (this proposition)</td>
+</tr>
+<tr>
+<td><strong><code class="language-math math-inline">q \to \infty</code></strong> (reverse limit)</td>
+<td>reverse crystal</td>
+<td>bar-paired with <code class="language-math math-inline">q \to 0</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Significance</strong></p>
+<p>If matter is identified with Kashiwara crystal fixed points (at <code class="language-math math-inline">q \to 0</code>), antimatter corresponds to reverse-crystal fixed points (at <code class="language-math math-inline">q \to \infty</code>), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation orthogonal to the colour-tube charge-conjugation action of <a href="../../../../../en/quantum-observable-universe/#conj:c-from-color-flavor-swap">Charge conjugation <code class="language-math math-inline">C</code> as the color-sheet flavor-swap <code class="language-math math-inline">u \leftrightarrow \bar u</code>, <code class="language-math math-inline">d \leftrightarrow \bar d</code></a>.</p>
+<p><strong>Diagnostics</strong></p>
+<ul>
+<li><strong>GB filtration level</strong>: same as the Kashiwara crystal at <code class="language-math math-inline">q \to 0</code>.</li>
+<li><strong>Jet order</strong>: <code class="language-math math-inline">h^0</code>.</li>
+<li><strong>Bar-symmetry status</strong>: bar-paired by construction.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:reverse-crystal-bar-image</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The reverse crystal at $q \to \infty$ is the bar image of the Kashiwara crystal</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-bar-involution</li><li>papers/quantum-observable-universe/blocks/conj-crystal-graph-realization</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/kashiwara1991</li><li>references/lusztig1990</li></ul></dd>
+<dt>tags</dt><dd><ul><li>reverse-limit</li><li>q-to-infinity</li><li>duality-d13</li><li>kashiwara-paired</li><li>bar-paired</li><li>closure-tier-b</li><li>phase-2-sprint-3-discharge</li><li>partial-closure-algebraic</li><li>crystal-base</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute</dd>
+<dt>text</dt><dd>reverse-limit-q-to-infinity.md</dd>
+<dt>leanSource</dt><dd>reverse-limit-q-to-infinity.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

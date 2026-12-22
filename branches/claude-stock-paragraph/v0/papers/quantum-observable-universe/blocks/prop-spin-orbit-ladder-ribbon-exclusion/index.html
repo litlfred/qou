@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:spin-orbit-ladder-ribbon-exclusion</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-spin-orbit-ladder-ribbon-exclusion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:spin-orbit-ladder-ribbon-exclusion",
+  "kind": "proposition",
+  "title": "The spin-orbit magic ladder, and why one ribbon twist cannot produce it",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-spin-orbit-ladder-ribbon-exclusion"
+  ],
+  "cites": [
+    "references/mayer1955"
+  ],
+  "tags": [
+    "magic-numbers",
+    "shell-closure",
+    "spin-orbit",
+    "ribbon-twist"
+  ],
+  "leanRef": "qou:QOU.MassTheory.SpinOrbitLadder.spin_orbit_ladder",
+  "text": "spin-orbit-ladder-ribbon-exclusion.md",
+  "leanSource": "spin-orbit-ladder-ribbon-exclusion.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-spin-orbit-ladder-ribbon-exclusion/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:spin-orbit-ladder-ribbon-exclusion</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-spin-orbit-ladder-ribbon-exclusion</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:spin-orbit-ladder-ribbon-exclusion">en/quantum-observable-universe/#prop:spin-orbit-ladder-ribbon-exclusion</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition III.2.99</span> <strong>The spin-orbit magic ladder, and why one ribbon twist cannot produce it.</strong> <em>Fill the levels <code class="language-math math-inline">(N, \ell, j)</code> of the three-dimensional oscillator with spin <code class="language-math math-inline">\tfrac12</code>, where <code class="language-math math-inline">N</code> is the shell, <code class="language-math math-inline">j = \ell \pm \tfrac12</code>, and the energy in units of the oscillator quantum is</em></p>
+<pre><code class="language-math math-display">  e = N + D\,\ell(\ell+1) + C\,\ell\cdot s .</code></pre>
+<p><em>(1) Closures. Shell <code class="language-math math-inline">N</code> holds <code class="language-math math-inline">(N+1)(N+2)</code> states, so the oscillator closures <code class="language-math math-inline">h_N</code> satisfy <code class="language-math math-inline">3h_N = (N+1)(N+2)(N+3)</code>, giving <code class="language-math math-inline">2, 8, 20, 40, 70, \dots</code>. If the top level <code class="language-math math-inline">j = N + \tfrac12</code> of shell <code class="language-math math-inline">N</code>, with its <code class="language-math math-inline">2N + 2</code> states, moves down onto shell <code class="language-math math-inline">N - 1</code>, the closure becomes <code class="language-math math-inline">s_N = h_{N-1} + 2(N+1)</code>. The sequence <code class="language-math math-inline">h_0, h_1, h_2, s_3, s_4, s_5, s_6</code> is <code class="language-math math-inline">2, 8, 20, 28, 50, 82, 126</code>.</em></p>
+<p><em>(2) Sign. The level <code class="language-math math-inline">0f_{7/2}</code> lies below <code class="language-math math-inline">0f_{5/2}</code> exactly when <code class="language-math math-inline">C &#x3C; 0</code>.</em></p>
+<p><em>(3) One ribbon. On the line <code class="language-math math-inline">C = 2D</code>, the shell-6 level <code class="language-math math-inline">0i_{11/2}</code> lies at or below the shell-5 level <code class="language-math math-inline">1p_{1/2}</code> exactly when <code class="language-math math-inline">35D + 1 \le 0</code>. So with <code class="language-math math-inline">C = 2D</code> the 82–126 shell keeps its order only for <code class="language-math math-inline">-\tfrac{1}{35} &#x3C; D</code>.</em></p>
+<p>The line <code class="language-math math-inline">C = 2D</code> is what the ribbon twist gives when it acts on the total spin <code class="language-math math-inline">J = L + S</code>: at first order in <code class="language-math math-inline">\ln q</code> the twist <code class="language-math math-inline">\theta_j = q^{j(j+1)}</code> contributes <code class="language-math math-inline">j(j+1) - \tfrac34 = \ell(\ell+1) + 2\,\ell\cdot s</code>, so its spin-orbit and orbit-orbit coefficients are in the ratio <code class="language-math math-inline">2</code>. Part (3) shows that this single source cannot reach the strength <code class="language-math math-inline">D = -\ln q_0</code> while keeping the order of the 82–126 shell. A computation recorded in the <a href="../../../../../en/quantum-observable-universe/#rem:magic-numbers-from-q-computation">conjecture's remark</a> shows more: on the line <code class="language-math math-inline">C = 2D</code>, no strength with <code class="language-math math-inline">-\tfrac12 \le D &#x3C; 0</code> puts the seven largest gaps at the magic numbers.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/spin-orbit-ladder-ribbon-exclusion.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/spin-orbit-ladder-ribbon-exclusion.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:spin-orbit-ladder-ribbon-exclusion</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The spin-orbit magic ladder, and why one ribbon twist cannot produce it</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-spin-orbit-ladder-ribbon-exclusion</dd>
+<dt>cites</dt><dd>references/mayer1955</dd>
+<dt>tags</dt><dd><ul><li>magic-numbers</li><li>shell-closure</li><li>spin-orbit</li><li>ribbon-twist</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.SpinOrbitLadder.spin_orbit_ladder</dd>
+<dt>text</dt><dd>spin-orbit-ladder-ribbon-exclusion.md</dd>
+<dt>leanSource</dt><dd>spin-orbit-ladder-ribbon-exclusion.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
