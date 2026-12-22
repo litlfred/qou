@@ -5530,6 +5530,7 @@ import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenApply
 import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenEquivApply
 import QOU.Transcendental.MathlibExt.ImplicitScalar.StraightenEquivSymmApply
 import QOU.Transcendental.MathlibExt.ImplicitScalar.UnstraightenApply
+import QOU.Transcendental.MathlibExt.JacobiTripleProductAnalytic
 import QOU.Transcendental.MathlibExt.JensenZeroCounting
 import QOU.Transcendental.MathlibExt.JensenZeroCounting.JensenEntire
 import QOU.Transcendental.MathlibExt.JensenZeroCounting.LogCountingZeroEq
@@ -5643,6 +5644,9 @@ import QOU.Transcendental.MathlibExt.Polylog.DilogBridge.PolylogTwoEqCLiTwoPrime
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm.RogersLFiveTermAdd
 import QOU.Transcendental.MathlibExt.PolylogarithmReal
+import QOU.Transcendental.MathlibExt.QEulerSeries
+import QOU.Transcendental.MathlibExt.QGamma
+import QOU.Transcendental.MathlibExt.QGammaClassicalLimit
 import QOU.Transcendental.MathlibExt.QGevreyOrder
 import QOU.Transcendental.MathlibExt.QGevreyOrder.BarNegates
 import QOU.Transcendental.MathlibExt.QGevreyOrder.C1InfCoeffOrderTwo

@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.JacobiTripleProductAnalytic
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal.F0EqG1OfJTP
 
 /-!
@@ -37,11 +38,13 @@ def OmegaSModular : Prop :=
       MeromorphicOn (fun z => F z τ) Set.univ ∧
       ∀ z, (∀ m n : ℕ, z ≠ m + n * τ) → AnalyticAt ℂ (fun w => F w τ) z
 
-/-- **Theorem 1.5** of Garoufalidis–Wheeler, up to its two named inputs.
+/-- **Theorem 1.5** of Garoufalidis–Wheeler, as the monodromy clause and the cocycle clause.
 Cited result: modularqholonomicmodules#theorem:1.5 -/
 def GWTheorem15 : Prop := GWTheorem15Monodromy ∧ OmegaSModular
 
-theorem GWTheorem15_of (hJ : JacobiTripleProduct) (hΩ : OmegaSModular) : GWTheorem15 :=
-  ⟨monodromy_of_JTP hJ, hΩ⟩
+/-- The monodromy clause holds, by the Jacobi triple product; the cocycle clause `OmegaSModular`
+is the one input left. -/
+theorem GWTheorem15_of (hΩ : OmegaSModular) : GWTheorem15 :=
+  ⟨monodromy_of_JTP MathlibExt.JacobiTripleProductAnalytic.jacobiTripleProduct, hΩ⟩
 
 end QOU.QCalculus.GaroufalidisWheelerPochhammerModule
