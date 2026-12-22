@@ -1,7 +1,7 @@
 ---
 # qou-bia2
 $schema: bean/1.0.0
-title: 'Prove Biane''s Theorem 2 in Lean: characters of symmetric groups concentrate'
+title: 'Prove Biane''s Theorems 1 and 2 in Lean: characters and transition measures concentrate'
 status: in-progress
 type: task
 priority: normal
@@ -19,7 +19,9 @@ Claimed and proved 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)
 
 The same branch corrects "of support size l" in that remark to "of length l", which is what the source defines.
 
-Not covered: `BianeTheorem1` (moments of the transition measure), still a named hypothesis.
+`BianeTheorem1` (moments of the transition measure) is proved on the same branch, from Theorem 2: `bianeTheorem1` in `BianeConcentration/MomentsConcentrate.lean`. New on the way: the moments of the last Jucys–Murphy element (`moment_jucysMurphy_last`) and Kerov's formula for the transition measure (`transitionWeight_content`).
+
+Not covered: Corollary 1 (free cumulants) and Theorem 3 of the paper; the corpus does not state or use them.
 
 ## Done when
 
