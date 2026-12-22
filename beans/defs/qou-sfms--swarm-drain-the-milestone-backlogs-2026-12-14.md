@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T19:50:00Z
+updated_at: 2026-12-22T19:52:30Z
 parent: qou-swrm
 ---
 
@@ -611,3 +611,9 @@ PR #17456 merged 2026-12-22 (eight Lean results). What this item still needs is 
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 qou-s8gi (6_1 recursion) and qou-fl77 (Tait edge weight) both proved; one owner card for both, issue #17575. PR 17444 re-merged with main at d91241fc3b.
+
+## 2026-12-22T19:52Z thread "Drain the exposition backlog lane"
+
+2026-12-22 19:37Z: all 24 rewording PRs (#17350 to #17373) and #15963 are merged. Main now has 1 L1 "Lean" group left from before (`mass-theory/em-coupling-projection.md`, needs its own owner answer) and about 15 files that name Lean and arrived with other PRs merged today, among them `mass-theory/jet-prefix-gb-filtration`, `mass-theory/conj-atom-braid-exterior-algebra`, `observations/mirror-conjugation-unit-circle-proof`, `stochastic-mechanics/graded-baer-star-Hq` and `reverse-limit-q-to-infinity`. List them with `bun run folio/pipeline/voice-leak-audit.ts`.
+
+2026-12-22 19:55Z: the 15 files (em-coupling-projection included) are reworded on branch `claude/voice-followup`, with four corrections of older statements from the agreement review. The owner card for opening and merging is posted. Minor items the reviewer left: `particles-defined/categorical-neutron-exists` ("Archimedean specialisation" paragraph describes nothing that follows), `mass-theory/em-coupling-projection` ("lives in $R$" is loose), `stochastic-mechanics/reverse-limit-q-to-infinity` ("Significance", "GB filtration level" and the q = 1 table cell), and the level-0 bound of the counting barrier against Lean's `PolyBounded`.
