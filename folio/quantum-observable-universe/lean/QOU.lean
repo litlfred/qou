@@ -50,6 +50,7 @@ import BraidKnotOctonion.HeckeDeltaQ
 import BraidKnotOctonion.HeckeLimitTraceUnique
 import BraidKnotOctonion.HeckeSchurInRam
 import BraidKnotOctonion.HeckeCharacterTable
+import BraidKnotOctonion.FullTwistScalar
 import QOU.Confinement.ClassicalMarkovTrace
 import BraidKnotOctonion.HeckeFrobeniusFormula
 import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
