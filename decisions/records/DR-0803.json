@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L113",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L113",
+      "ref": "docs/coordination/owner-rulings.md#L303",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L303",
       "quote": "Formal no-go only"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 113"
+      "note": "from owner-rulings.md line 303"
     }
   ],
   "summary": "The facet-capacitor permittivity ε is settled by a formal no-go only",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L113",
+  "targetLabel": "docs/coordination/owner-rulings.md#L303",
   "tags": {
     "roles": [
       "adjudicator",

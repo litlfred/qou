@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L353",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L353",
+      "ref": "docs/coordination/owner-rulings.md#L546",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L546",
       "quote": "folio-asst-sci should have lean rendeing pipeline. check and use"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 353"
+      "note": "from owner-rulings.md line 546"
     }
   ],
   "summary": "The paper links the rendered Lean library through folio-assistant-sci's Lean pipeline, not the deprecated `litlfred.github.io/qou/lean/` Pages build",
   "createdAt": "2026-11-23",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L353",
+  "targetLabel": "docs/coordination/owner-rulings.md#L546",
   "tags": {
     "roles": [
       "adjudicator",

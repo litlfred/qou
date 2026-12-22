@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1235",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
+  "decides": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
+  "statement": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear trace, so the toy model's trace is a `LinearMap`; the assembly itself is T2.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Admit it at T3",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1202",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1202",
+      "quote": "Admit it at T3"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAQApsdnGHjTcBSjy9aWEr8"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13161",
+      "url": "https://github.com/litlfred/qou/pull/13161"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #13161"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1202"
+    }
+  ],
+  "summary": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1202",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13161",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

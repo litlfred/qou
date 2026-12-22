@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L216",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L216"
+      "ref": "docs/coordination/owner-rulings.md#L406",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L406"
     }
   ],
   "effects": [
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 216"
+      "note": "from owner-rulings.md line 406"
     }
   ],
   "summary": "The proton's `/q³` in F_Bor is stated as asserted, not derived",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L216",
+  "targetLabel": "docs/coordination/owner-rulings.md#L406",
   "tags": {
     "roles": [
       "adjudicator",

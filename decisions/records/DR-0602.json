@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L739",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L739",
+      "ref": "docs/coordination/owner-rulings.md#L933",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L933",
       "quote": "Label pin as asserted identity"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 739"
+      "note": "from owner-rulings.md line 933"
     }
   ],
   "summary": "q₀ is labelled as pinned through an asserted identity",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L739",
+  "targetLabel": "docs/coordination/owner-rulings.md#L933",
   "tags": {
     "roles": [
       "adjudicator",

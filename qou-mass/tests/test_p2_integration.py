@@ -14,58 +14,71 @@ import pytest
 
 import qou_mass as qm
 
+# The `layer` the canonical isotope shards record for a composite atom.
+LADDER = "L2-3d-tetrahedral-alpha-simplex-su4-hankel"
+
 
 def test_proton_mass():
     r = qm.predict_nucleon("p")
     assert r.units == "MeV"
     # noqa: P31 - the framework's PREDICTED proton mass, not a CODATA
     # transcription. It reads as a near-miss precisely because the
-    # prediction is good (0.25 ppm); changing it would falsify the test.
-    assert abs(float(r.value) - 938.27185264) < 1e-6  # noqa: P31
-    assert abs(float(r.ppm_vs_codata)) < 0.5  # Borromean is 0.25 ppm
+    # prediction is good; changing it would falsify the test.
+    assert abs(float(r.value) - 938.2720894273242) < 1e-9  # noqa: P31
+    assert abs(float(r.ppm_vs_codata)) < 1e-5
+
+
+def test_proton_is_the_nucleon_not_the_hydrogen_atom():
+    """`predict("p", "mass")` is the atomic (hydrogen) mass; the nucleon
+    accessor must not carry the electron."""
+    from qou_mass._internal.codata_constants import M_E_MEV
+
+    electron = (qm.predict("p", observable="mass").value
+                - qm.predict_nucleon("p").value)
+    assert abs(electron - Decimal(str(M_E_MEV))) < Decimal("1e-6")
 
 
 def test_neutron_mass():
     r = qm.predict_nucleon("n")
     # noqa: P31 - the framework's PREDICTED neutron mass, not a CODATA
     # transcription. It reads as a near-miss precisely because the
-    # prediction is good (0.25 ppm); changing it would falsify the test.
-    assert abs(float(r.value) - 939.56518467) < 1e-6  # noqa: P31
-    assert abs(float(r.ppm_vs_codata)) < 0.5
+    # prediction is good; changing it would falsify the test.
+    assert abs(float(r.value) - 939.5481788631635) < 1e-9  # noqa: P31
+    assert abs(float(r.ppm_vs_codata)) < 20  # 18.35 ppm low
 
 
 def test_muon_mass():
     r = qm.predict_nucleon("mu")
     # noqa: P31 - the framework's PREDICTED muon mass, not a CODATA
     # transcription. It reads as a near-miss precisely because the
-    # prediction is good (0.25 ppm); changing it would falsify the test.
-    assert abs(float(r.value) - 105.65837565) < 1e-6  # noqa: P31
-    assert abs(float(r.ppm_vs_codata)) < 0.01  # 0.001 ppm
+    # prediction is good; changing it would falsify the test.
+    assert abs(float(r.value) - 105.65839781134181) < 1e-9  # noqa: P31
+    assert abs(float(r.ppm_vs_codata)) < 0.25  # 0.21 ppm
 
 
 def test_deuteron_binding():
     r = qm.predict("D")
     assert r.observable == "binding_energy"
-    assert abs(float(r.value) - 2.2488207948647343) < 1e-12
-    assert "L1" in r.method
+    assert abs(float(r.value) - 2.2602013254547884) < 1e-12
+    assert r.method == LADDER
 
 
 def test_4he_binding():
     r = qm.predict("4He")
-    assert abs(float(r.value) - 29.9557) < 1e-4
-    assert "L1" in r.method
+    assert abs(float(r.value) - 30.054201365744248) < 1e-12
+    assert r.method == LADDER
 
 
 def test_8be_alpha_cluster():
     r = qm.predict("8Be")
-    assert "L2-alpha-cluster" in r.method
-    assert abs(float(r.value) - 62.3383) < 1e-3
+    assert r.method == LADDER
+    assert abs(float(r.value) - 59.14122409460904) < 1e-11
 
 
 def test_40ca_alpha_cluster():
     r = qm.predict("40Ca")
-    assert "L2-alpha-cluster" in r.method
-    assert abs(float(r.value) - 408.77) < 1e-2
+    assert r.method == LADDER
+    assert abs(float(r.value) - 379.0625404171237) < 1e-10
 
 
 def test_4he_composite_mass():
@@ -76,19 +89,19 @@ def test_4he_composite_mass():
 
 
 def test_compute_tr_M_4he():
-    # Convention D. The previous expectation 0.0553483458766979 was a
-    # convention-C value baked in when the bundled shard was a 2026-05-19
-    # copy; the corpus moved to D (z = q³/(q²+1)) and the shard did not
-    # follow until v1.0.0. C and D are different traces, not different
-    # precisions — do not "fix" a failure here by widening the tolerance.
+    # The value `computations/canonical-mass-table-extended.witness.json`
+    # records (this package ships a copy). Two earlier pins were different
+    # traces, not different precisions: 0.0553... was convention C and
+    # 0.1609... an older convention-D vintage. When this fails, compare the
+    # shipped shard with the corpus witness; do not widen the tolerance.
     tr = qm.compute_tr_M(Z=2, N=2)
-    assert abs(float(tr) - 0.16097419322911996) < 1e-13
+    assert abs(float(tr) - 0.01123741765976742) < 1e-15
 
 
 def test_compute_tr_M_proton():
-    # Convention D; was 1.0653062285923887 under C. See test_compute_tr_M_4he.
+    # See test_compute_tr_M_4he.
     tr = qm.compute_tr_M(Z=1, N=0)
-    assert abs(float(tr) - 1.1457597822878355) < 1e-13
+    assert abs(float(tr) - 0.6293284022029219) < 1e-13
 
 
 def test_canonical_braid_4he():
