@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T19:08:54.185803+00:00",
-  "commitSha": "e08ddb48ba3b1e7ee94bafdd365730c793cecc0b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T22:18:35.924735+00:00",
+  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
   "assertions": [
     {
       "name": "registry_stated_102x_error_is_one_over_hbar_q_squared",
@@ -29,27 +29,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "e0-convention-ladder-probe",
   "scriptFile": "e0_convention_ladder_probe.py",
-  "scriptHash": "688ee86ac725",
-  "scriptCommitSha": "8a51be2e1185d397db5b6dafc674326efda41dce",
+  "scriptHash": "94a2b01d20e6",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 40,
+    "output_dps": 40,
+    "guard_digits": 0,
+    "truncation_bound": "1e-40",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

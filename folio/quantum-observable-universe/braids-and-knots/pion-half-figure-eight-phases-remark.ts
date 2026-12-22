@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:pion-half-figure-eight",
   label: "rem:pion-half-figure-eight-phases",
-  title: "Eigenvalue phases of $\\rho(\\beta_6) = \\rho(\\sigma_1\\sigma_2^{-1})$ for real $q$, and the meson word",
+  title: "Eigenvalue phases of $\\rho(\\beta_6) = \\rho(\\sigma_1\\sigma_2^{-1})$ for real $q$, and the Hopf class",
   uses: ["prop:pion-half-figure-eight"],
   authorNotes: [
     {

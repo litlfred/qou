@@ -1,6 +1,9 @@
+import QOU.Transcendental.MathlibExt.LiouvilleThird.NormExpTwoPiIMul
 import QOU.Transcendental.MathlibExt.EllipticDivisorDegree
 import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent
+import QOU.Transcendental.MathlibExt.EllipticAnnulusDescent.AnnulusPullbackMul
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
 
 /-!
 # LiouvilleThird — Liouville's third theorem, proved
@@ -29,89 +32,18 @@ Bean `qou-z4jb` (owner ruling 2026-11-20 on #8526). Route:
 
 No `sorry`, no axiom beyond Lean's three; nonconstancy of `f` is not used.
 The main proof raises `maxHeartbeats` (it is one long declaration).
+
+This file is split into a chain under `LiouvilleThird/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
 -/
 
 open Filter Topology Complex Metric
-
 namespace LiouvilleThird
-
-/-- A set that is locally isolated near every point of a compact set meets that
-compact set in finitely many points. -/
-theorem finite_inter_of_locally_isolated {B K : Set ℂ} (hK : IsCompact K)
-    (hloc : ∀ x ∈ K, ∀ᶠ z in 𝓝[≠] x, z ∉ B) : (K ∩ B).Finite := by
-  have hU : ∀ x ∈ K, {z | z ≠ x → z ∉ B} ∈ 𝓝 x := by
-    intro x hx
-    have := hloc x hx
-    rw [eventually_nhdsWithin_iff] at this
-    exact this
-  obtain ⟨t, -, hcov⟩ := hK.elim_nhds_subcover (fun x => {z | z ≠ x → z ∉ B}) hU
-  refine (t.finite_toSet).subset ?_
-  rintro b ⟨hbK, hbB⟩
-  obtain ⟨x, hx, hbx⟩ := Set.mem_iUnion₂.mp (hcov hbK)
-  by_contra hbt
-  have hne : b ≠ x := fun h => hbt (h ▸ hx)
-  exact hbx hne hbB
-
-/-- **A clean radius.** If `g` is meromorphic with finite order at every point
-of `ℂ*` and `‖p‖ > 1`, there is `ρ ∈ (1, ‖p‖)` such that `g` is analytic and
-nonzero on both circles `|w| = ρ` and `|w| = ‖p‖ ρ`. -/
-theorem exists_clean_radius {g : ℂ → ℂ} {p : ℂ} (hp : 1 < ‖p‖)
-    (hmero : ∀ w, w ≠ 0 → MeromorphicAt g w)
-    (hord : ∀ w, w ≠ 0 → meromorphicOrderAt g w ≠ ⊤) :
-    ∃ ρ : ℝ, 1 < ρ ∧ ρ < ‖p‖ ∧
-      ∀ z, (‖z‖ = ρ ∨ ‖z‖ = ‖p‖ * ρ) → AnalyticAt ℂ g z ∧ g z ≠ 0 := by
-  set B : Set ℂ := {w | ¬ (AnalyticAt ℂ g w ∧ g w ≠ 0)} with hB
-  set K : Set ℂ := closedBall (0 : ℂ) (‖p‖ ^ 2) \ ball (0 : ℂ) 1 with hKdef
-  have hK : IsCompact K := (isCompact_closedBall _ _).diff isOpen_ball
-  have hK0 : ∀ x ∈ K, x ≠ 0 := by
-    intro x hx h
-    have := hx.2; rw [h] at this; simp at this
-  have hloc : ∀ x ∈ K, ∀ᶠ z in 𝓝[≠] x, z ∉ B := by
-    intro x hx
-    have hx0 := hK0 x hx
-    filter_upwards [(hmero x hx0).eventually_analyticAt,
-      ((meromorphicOrderAt_ne_top_iff_eventually_ne_zero (hmero x hx0)).mp (hord x hx0))]
-      with z h1 h2
-    simp only [hB, Set.mem_setOf_eq, not_not]
-    exact ⟨h1, h2⟩
-  have hfin : (K ∩ B).Finite := finite_inter_of_locally_isolated hK hloc
-  set F : Set ℝ := (fun w : ℂ => ‖w‖) '' (K ∩ B) with hF
-  have hFfin : F.Finite := hfin.image _
-  have hp0 : 0 < ‖p‖ := by linarith
-  set X : Set ℝ := F ∪ (fun r => r / ‖p‖) '' F with hX
-  have hXfin : X.Finite := hFfin.union (hFfin.image _)
-  obtain ⟨ρ, hρI, hρX⟩ := ((Set.Ioo_infinite hp).diff hXfin).nonempty
-  refine ⟨ρ, hρI.1, hρI.2, ?_⟩
-  intro z hz
-  by_contra hbad
-  have hzB : z ∈ B := hbad
-  have hzK : z ∈ K := by
-    rcases hz with hz | hz
-    · refine ⟨?_, ?_⟩
-      · rw [mem_closedBall, dist_zero_right, hz]; nlinarith [hρI.2]
-      · rw [mem_ball, dist_zero_right, hz]; linarith [hρI.1]
-    · refine ⟨?_, ?_⟩
-      · rw [mem_closedBall, dist_zero_right, hz, sq]
-        exact mul_le_mul_of_nonneg_left hρI.2.le hp0.le
-      · rw [mem_ball, dist_zero_right, hz]; nlinarith [hρI.1]
-  have hnF : ‖z‖ ∈ F := ⟨z, ⟨hzK, hzB⟩, rfl⟩
-  apply hρX
-  rcases hz with hz | hz
-  · exact Or.inl (hz ▸ hnF)
-  · refine Or.inr ⟨‖z‖, hnF, ?_⟩
-    simp only [hz]; field_simp
-
-/-! ### Lattice coordinates and reduction to the fundamental parallelogram -/
-
 section Coords
-
 variable (ω₁ ω₂ : ℂ)
-
-/-- Second lattice coordinate: `z = s ω₁ + t ω₂` gives `t = Im(z/ω₁) / Im(ω₂/ω₁)`. -/
-noncomputable def tc (z : ℂ) : ℝ := (z / ω₁).im / (ω₂ / ω₁).im
-
-/-- First lattice coordinate. -/
-noncomputable def sc (z : ℂ) : ℝ := (z / ω₁).re - tc ω₁ ω₂ z * (ω₂ / ω₁).re
 
 variable {ω₁ ω₂}
 
@@ -135,10 +67,6 @@ theorem sc_lin (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (s t : ℝ) 
   have : ((s : ℂ) * ω₁ + (t : ℂ) * ω₂) / ω₁ = s + t * (ω₂ / ω₁) := by field_simp
   rw [sc, tc_lin hω him, this]
   simp
-
-/-- Reduction modulo the lattice into the half-open fundamental parallelogram. -/
-noncomputable def red (ω₁ ω₂ : ℂ) (z : ℂ) : ℂ :=
-  z - (⌊sc ω₁ ω₂ z⌋ : ℂ) * ω₁ - (⌊tc ω₁ ω₂ z⌋ : ℂ) * ω₂
 
 theorem red_eq (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (z : ℂ) :
     red ω₁ ω₂ z = ((Int.fract (sc ω₁ ω₂ z) : ℝ) : ℂ) * ω₁
@@ -169,15 +97,9 @@ theorem red_add (hω : ω₁ ≠ 0) (him : (ω₂ / ω₁).im ≠ 0) (z : ℂ) (
     push_cast; ring
   rw [red_eq hω him, red_eq hω him, hz, sc_lin hω him, tc_lin hω him,
     Int.fract_add_intCast, Int.fract_add_intCast]
-
 end Coords
-
 open EllipticDivisorDegree EllipticAnnulusDescent EllipticAnnulusWinding
   ArgumentPrincipleAnnulus
-
-theorem norm_exp_two_pi_I_mul (x : ℂ) :
-    ‖exp (2 * Real.pi * I * x)‖ = Real.exp (-(2 * Real.pi * x.im)) := by
-  rw [Complex.norm_exp]; congr 1; simp
 
 /-- The divisor of a doubly periodic meromorphic function is lattice-periodic. -/
 theorem divisor_lattice {f : ℂ → ℂ} {ω₁ ω₂ : ℂ} (hf : IsElliptic f ω₁ ω₂) (z : ℂ) (m n : ℤ) :
@@ -424,5 +346,3 @@ theorem elliptic_divisor_degree_zero {f : ℂ → ℂ} {ω₁ ω₂ : ℂ}
   LiouvilleThird.divisor_sum_eq_zero hf hindep S hS
 
 end EllipticDivisorDegree
-
-

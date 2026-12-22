@@ -91,7 +91,11 @@ open QOU.Knot.AngleStructureUniqueness
 
 set_option linter.unusedVariables false
 
-/-! ## The total volume of a coupled family of tetrahedra -/
+/-! ## The total volume of a coupled family of tetrahedra 
+
+Archimedean step: T3 `totalVol_strictConcaveOn`. The remaining 5 statement(s) of this file are one per module in the `MultiTetVolumeConcave/` chain; import `QOU.Transcendental.BraidKnotOctonion.MultiTetVolumeConcave.M004VolConcaveOn` for all of them.
+
+-/
 
 /-- **Total volume** of a finite family of ideal tetrahedra indexed by `ι`, with
 angle coordinates `x i ∈ ℝ × ℝ` (third angle `π − (x i).1 − (x i).2` implicit):
@@ -143,85 +147,11 @@ theorem totalVol_strictConcaveOn {ι : Type*} [Fintype ι]
 
 /-! ## Unique maximiser of the coupled total volume -/
 
-/-- **The coupled total volume has at most one maximiser.**  The multi-tetrahedron
-analytic discharge of `qou-krvm` (ii): on any convex block-in-simplex coupled
-polytope, two maximisers of `totalVol` coincide.  This is what pins the LP optimum
-and the volume-maximising point to a single common point (the vanishing-offset
-explanation), by strict concavity rather than by the symmetry fixing a lone
-point. -/
-theorem totalVol_maximizer_unique {ι : Type*} [Fintype ι]
-    {K : Set (ι → ℝ × ℝ)} (hK : Convex ℝ K)
-    (hmem : ∀ x ∈ K, ∀ i, x i ∈ tetSimplex)
-    {p q : ι → ℝ × ℝ}
-    (hpK : p ∈ K) (hp : ∀ z ∈ K, totalVol z ≤ totalVol p)
-    (hqK : q ∈ K) (hq : ∀ z ∈ K, totalVol z ≤ totalVol q) : p = q :=
-  strictConcaveOn_maximizer_unique (totalVol_strictConcaveOn hK hmem) hpK hp hqK hq
-
-/-- **Unique symmetric maximiser of the coupled total volume.**  When a symmetry
-`ρ` stabilises the coupled polytope and leaves `totalVol` invariant, the (unique)
-maximiser is symmetric — the multi-tetrahedron form of
-`strictConcave_symmetric_maximizer_unique`.  The representation is a hypothesis:
-the concrete m004 / L6a4 symmetry groups are not built here (see the file header,
-gap 3); for m004, uniqueness needs no symmetry at all. -/
-theorem totalVol_symmetric_maximizer_unique {ι G : Type*} [Fintype ι]
-    [Group G] [Fintype G] (ρ : Representation ℝ G (ι → ℝ × ℝ))
-    {K : Set (ι → ℝ × ℝ)} (hK : Convex ℝ K)
-    (hmem : ∀ x ∈ K, ∀ i, x i ∈ tetSimplex)
-    (hstab : ∀ g : G, ∀ y ∈ K, ρ g y ∈ K)
-    (hinv : ∀ (g : G) (y : ι → ℝ × ℝ), totalVol (ρ g y) = totalVol y)
-    {p : ι → ℝ × ℝ} (hpK : p ∈ K) (hp : ∀ z ∈ K, totalVol z ≤ totalVol p) :
-    (∀ g : G, ρ g p = p) ∧
-      (∀ q : ι → ℝ × ℝ, q ∈ K → (∀ z ∈ K, totalVol z ≤ totalVol q) → q = p) :=
-  strictConcave_symmetric_maximizer_unique ρ (totalVol_strictConcaveOn hK hmem)
-    hstab hinv hpK hp
-
-/-! ## Concrete instantiation: the m004 (figure-eight) coupled polytope
-
-Two ideal tetrahedra, indexed by `Fin 2`.  The m004 gluing data
-(`M004AngleStructure.GA`, SnapPy, π-units) has two edge equations on the six
-angles `(α₁,β₁,γ₁,α₂,β₂,γ₂)`.  Eliminating `γⱼ = π − αⱼ − βⱼ` (the per-tet sum),
-`edge₁ : 2α₁+β₁+α₂+2γ₂ = 2` becomes `2α₁+β₁−α₂−2β₂ = 0`, and `edge₂` becomes its
-negation — a single independent constraint, matching the rank-3 feasible set.  The
-constraint is homogeneous, hence identical in π-units and radians, so it reads off
-directly on the radian coordinates `x : Fin 2 → ℝ × ℝ`. -/
-
 /-- The m004 coupled angle polytope (open, radians): both tetrahedron blocks in
 the open simplex, cut by the single reduced edge equation. -/
 def m004Polytope : Set (Fin 2 → ℝ × ℝ) :=
   {x | (∀ i, x i ∈ tetSimplex) ∧
         2 * (x 0).1 + (x 0).2 - (x 1).1 - 2 * (x 1).2 = 0}
-
-/-- **The m004 coupled polytope is convex** — the intersection of the two block
-simplices (each convex, `convex_tetSimplex`) with a hyperplane. -/
-theorem convex_m004Polytope : Convex ℝ m004Polytope := by
-  intro x hx y hy a b ha hb hab
-  obtain ⟨hxs, hxe⟩ := hx
-  obtain ⟨hys, hye⟩ := hy
-  have e0 : (a • x + b • y) 0 = a • x 0 + b • y 0 := by
-    simp only [Pi.add_apply, Pi.smul_apply]
-  have e1 : (a • x + b • y) 1 = a • x 1 + b • y 1 := by
-    simp only [Pi.add_apply, Pi.smul_apply]
-  refine ⟨fun i => ?_, ?_⟩
-  · have hpt : (a • x + b • y) i = a • x i + b • y i := by
-      simp only [Pi.add_apply, Pi.smul_apply]
-    rw [hpt]
-    exact convex_tetSimplex (hxs i) (hys i) ha hb hab
-  · rw [e0, e1]
-    simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-    linear_combination a * hxe + b * hye
-
-/-- **The m004 coupled volume has at most one maximiser** — bean `qou-7425`, the
-concrete multi-tetrahedron discharge of `qou-krvm` (ii) for the figure-eight knot.
-Sorry-free, by the generic `totalVol_maximizer_unique` applied to the transcribed
-SnapPy polytope.  (What remains open — the geometric identification that `totalVol`
-IS the hyperbolic volume — is gap 1 in the file header, a sibling-bean matter, not
-sorried here.) -/
-theorem m004Vol_maximizer_unique {p q : Fin 2 → ℝ × ℝ}
-    (hpK : p ∈ m004Polytope) (hp : ∀ z ∈ m004Polytope, totalVol z ≤ totalVol p)
-    (hqK : q ∈ m004Polytope) (hq : ∀ z ∈ m004Polytope, totalVol z ≤ totalVol q) :
-    p = q :=
-  totalVol_maximizer_unique convex_m004Polytope (fun x hx i => hx.1 i)
-    hpK hp hqK hq
 
 /-- The regular ideal tetrahedron block `(π/3, π/3)` (third angle `π/3`) lies in
 the open angle simplex. -/
@@ -240,27 +170,5 @@ theorem m004_regular_mem :
   · simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
 
-/-- **Hypothesis (iv) of `SymmetricOptimum.optima_coincide` for m004, concave
-half — DISCHARGED.**  The figure-eight volume functional `totalVol` is concave on
-the m004 coupled polytope, in the exact `ConcaveOn ℝ m004Polytope totalVol` form
-`optima_coincide` consumes as its `hf₂`.  This is the `ConcaveOn` companion of the
-strict concavity behind `m004Vol_maximizer_unique`.
-
-Beans `qou-krvm` (iv) / `qou-rvnc` / `qou-7425`.  Two independent single-tetrahedron
-proofs feed the strict concavity this weakens from:
-`QOU.Archimedean.tetVol_strictConcaveOn` (the 2-D simplex route used here, through
-`totalVol_strictConcaveOn`) and `QOU.Knot.Rivin.strictConcaveOn_tetVolLine` (the
-line-parametrised sum-of-squares Hessian, `−cot` on the tangent space of
-`α+β+γ = π`).
-
-What (iv) still lacks is **only the geometric identification** — that the analytic
-functional `totalVol` IS the hyperbolic volume of the ideal simplex — a
-Mostow/Thurston fact Mathlib has no theory for (beans `qou-7y3g`, `qou-idvt` T2).
-The concavity itself is complete.  Invariance under the concrete m004 symmetry is
-not needed for m004: strict concavity alone pins the maximiser
-(`m004Vol_maximizer_unique`), so `optima_coincide`'s symmetry route is not the one
-that closes this anchor. -/
-theorem m004Vol_concaveOn : ConcaveOn ℝ m004Polytope totalVol :=
-  (totalVol_strictConcaveOn convex_m004Polytope (fun x hx i => hx.1 i)).concaveOn
 
 end QOU.Knot.MultiTetVolumeConcave

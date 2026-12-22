@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T3 pullCov_dot
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 /-- Pull-back of the covector field `A` along `ψ`: `(ψ^* A)(z) = (Dψ(z))ᵀ A(ψ z)`, i.e. the

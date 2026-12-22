@@ -74,14 +74,30 @@ def _z_convention_C_HISTORICAL(q):
 
 Z_C_HIST = _z_convention_C_HISTORICAL(Q0)
 
-# Observed Q-values (NNDC/ENSDF), as strings -> mpf (no float64 path).
+# Observed ground-to-ground Q-values, as strings -> mpf (no float64 path).
+# The model has no excited states, so every row is scored against the
+# ground-state Q. 60Co and 137Cs are read from AME2020
+# (library/ame-2020/values.json, beta_decay_energy_keV); before the owner's
+# 2026-12-21 ruling they were scored against the beta endpoint to an excited
+# daughter level (0.31817 and 0.51400 MeV), which no mass difference predicts.
+def _ame2020_qbeta_MeV(key):
+    """(Q, sigma) in MeV as exact decimal strings from the AME2020 library entry."""
+    import json
+    from decimal import Decimal
+    from pathlib import Path
+    vals = json.loads((Path(__file__).resolve().parents[1] / "library" / "ame-2020"
+                       / "values.json").read_text())[key]
+    return (str(Decimal(vals["beta_decay_energy_keV"]).scaleb(-3)),
+            str(Decimal(vals["beta_decay_energy_unc_keV"]).scaleb(-3)))
+
+
 NUCLEI = [
     # (Z, N, name, Q_exp, Q_exp_err)
     (1, 2, "3H", "0.01861", "0.00001"),
     (6, 8, "14C", "0.15648", "0.00004"),
-    (27, 33, "60Co", "0.31817", "0.00013"),
+    (27, 33, "60Co", *_ame2020_qbeta_MeV("co-60")),
     (38, 52, "90Sr", "0.54590", "0.00007"),
-    (55, 82, "137Cs", "0.51400", "0.00021"),
+    (55, 82, "137Cs", *_ame2020_qbeta_MeV("cs-137")),
     (83, 127, "210Bi", "1.16270", "0.00006"),
 ]
 MAGIC = [0, 2, 8, 20, 28, 50, 82, 126]

@@ -16,6 +16,7 @@ export default conjecture({
   ],
   cites: [
     "farkas-kra1992",
+    "braden-disney-hogg-2022",
     "chen-fallbacher-mahanthappa-ratz-trautner2014",
     "fritzsch-xing2000",
     "grimus-joshipura-lavoura-tanimoto2004",
@@ -31,6 +32,11 @@ export default conjecture({
     "hodge",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-19",
+      body: "Bridge 2 restated on owner card 2026-12-19 01:38Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQMCsFnnbtg5QoqNepd5Zjk8A), verbatim option \"Lean PR + restate bridge 2\": the interpretation step is now that the transcribed cup is Bring's intersection form with the sigma-even line weighted by s = q^-1 (2 E_s = E_1 P_s, P_s = (1+s) + (s-1) sigma). Lean `QOU/StandardModel/CkmVacuumMirrorDeck.lean`: `deformed_cup_not_congruent_to_intersection` ((1-s)^2 (det X)^2 = 0, so the intersection form is the cup only at q = 1), `hodgeJ_preserves_intersection`, `reflection_reverses_intersection`, `two_vacuumE_eq_cup_weight`, `hodgeJ_conj_weight`; mirror = deck: `transpose_vacuumE_eq` (E_s^T = -s E_{s^-1}), `mirror_iff_deck`, `hodgeJ_pulls_to_deck`, `vacuumMirrorCoupling_is_deck`, `deck_blind_to_orientation`. Axioms within propext, Classical.choice, Quot.sound. Old wording retired to fsh-guts retired-blocks/appendix-standard-model/ckm-hodge-dual-coupling-vacuum-ring-2026-12-19 (c63ee7fd21). Bean qou-89sw.",
+    },
     {
       kind: "status",
       date: "2026-12-18",

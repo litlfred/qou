@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "degrassi-gambino-giardino2015",
+  "type": "article-journal",
+  "title": "The m_W–m_Z interdependence in the Standard Model: a new scrutiny",
+  "author": [
+    {
+      "family": "Degrassi",
+      "given": "Giuseppe"
+    },
+    {
+      "family": "Gambino",
+      "given": "Paolo"
+    },
+    {
+      "family": "Giardino",
+      "given": "Pier Paolo"
+    }
+  ],
+  "container-title": "Journal of High Energy Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "volume": "05",
+  "page": "154",
+  "DOI": "10.1007/JHEP05(2015)154",
+  "URL": "https://doi.org/10.1007/JHEP05(2015)154",
+  "note": "arXiv:1411.7040. Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

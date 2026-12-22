@@ -80,7 +80,7 @@ class HabiroResidueSumEquivalence where
       `HabiroCompletion.trace`). -/
   habiro_trace : Polynomial ℤ
   /-- The GB residue-sum mass value in `ℝ` (matches
-      `GBResidueSpectralSum.mass`). -/
+      `GBResidueSpectralSum.spectralMass`, a definition). -/
   gb_mass : ℝ
   /-- **Analytic identity (substrate axiom).**
 

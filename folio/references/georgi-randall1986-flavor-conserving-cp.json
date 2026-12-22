@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "georgi-randall1986-flavor-conserving-cp",
+  "type": "article-journal",
+  "title": "Flavor conserving CP violation in invisible axion models",
+  "author": [
+    {
+      "family": "Georgi",
+      "given": "H."
+    },
+    {
+      "family": "Randall",
+      "given": "L."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        1986
+      ]
+    ]
+  },
+  "volume": "276",
+  "page": "241",
+  "DOI": "10.1016/0550-3213(86)90022-2",
+  "URL": "https://doi.org/10.1016/0550-3213(86)90022-2",
+  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). UNVERIFIED: last page. Verdict: long-distance CKM contributions to the induced theta term. Bears on loop_shift_jarlskog_suppressed. Not used by QOU; nothing wired."
+}

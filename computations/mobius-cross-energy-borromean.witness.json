@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:43:43.650426+00:00",
-  "commitSha": "ad13600fdb2001a4bd70f749e817e5db917fecf9",
+  "computedAt": "2026-12-20T11:40:35.180446+00:00",
+  "commitSha": "bfe11955689f2802937bf6beeb2f87bf3ec46b51",
   "assertions": [
     {
       "name": "quadrature_converged",
-      "computed": "0.000000000000002792113771531651293988474919761645507737543892649590339025135410471745",
+      "computed": "0.00000000000000279211377153165129398847491976164550773754389264959033902514",
       "expected": 0,
       "passed": true,
-      "tolerance": "0.000000000001",
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
       "unit": "relative",
       "source": "N=96 vs N=128 at a/b = phi agree to 2.792e-15 relative. Set at 1e-12 because the 10*pi^2 comparison below turns on a discrepancy of 5.9e-5, and that verdict is only meaningful if the quadrature error is orders below it."
     },
@@ -39,23 +39,14 @@
       "tolerance": 0,
       "unit": "boolean",
       "source": "At a = b the three orthogonal circles TOUCH: min separation squared = 1.66614e-143. Measured, not assumed -- it is why the family needs a != b at all."
-    },
-    {
-      "name": "TOPOLOGY_NOT_VERIFIED_across_the_scan",
-      "computed": 0,
-      "expected": 0,
-      "passed": true,
-      "tolerance": 0,
-      "unit": "boolean",
-      "source": "DELIBERATE ZERO, recording a known gap rather than a result. Nothing here checks that the configuration stays BORROMEAN as a/b varies -- only that the components do not touch. The Hopf calibration's assertion 4 records the identical trap: a scan guarded only against touching walked into a SPLIT link and 'minimised' below a proved bound. Two reasons this is less likely here -- the energy RISES on both sides of the interior minimum (142.6 at a/b=1.1, 149.5 at 6.0), rather than running away; and pairwise linking number is 0 by construction for the Borromean carrier, so there is no linking-number guard to write. But less likely is not verified. The family minimum above must NOT be cited as the Borromean energy minimum until the topology is checked."
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 3,
   "computation": "mobius-cross-energy-borromean",
   "scriptFile": "mobius_cross_energy_borromean.py",
-  "scriptHash": "0b80721bd5f3",
-  "scriptCommitSha": "b863f801bbf45a53d7c0ab84942c5831f55ba27b",
+  "scriptHash": "c5fa9a16143f",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -63,14 +54,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -98,7 +90,11 @@
       "caveat": "TOPOLOGY NOT VERIFIED across the scan -- see the assertion of the same name. This is NOT claimed to be the Borromean energy minimum."
     },
     "equal_circles_min_separation_squared": "1.6661407e-143",
-    "pair_convention": "E_total sums UNORDERED pairs, the convention in which Agol-Marques-Neves state E(Hopf) >= 2*pi^2 and in which the calibration reproduces it. Doubling gives the ordered-pair value."
+    "pair_convention": "E_total sums UNORDERED pairs, the convention in which Agol-Marques-Neves state E(Hopf) >= 2*pi^2 and in which the calibration reproduces it. Doubling gives the ordered-pair value.",
+    "topology_verified_across_the_scan": {
+      "verified": false,
+      "reason": "DELIBERATE ZERO, recording a known gap rather than a result. Nothing here checks that the configuration stays BORROMEAN as a/b varies -- only that the components do not touch. The Hopf calibration's assertion 4 records the identical trap: a scan guarded only against touching walked into a SPLIT link and 'minimised' below a proved bound. Two reasons this is less likely here -- the energy RISES on both sides of the interior minimum (142.6 at a/b=1.1, 149.5 at 6.0), rather than running away; and pairwise linking number is 0 by construction for the Borromean carrier, so there is no linking-number guard to write. But less likely is not verified. The family minimum above must NOT be cited as the Borromean energy minimum until the topology is checked."
+    }
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

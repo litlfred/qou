@@ -63,7 +63,12 @@ set_compute_dps()
 
 ME = mp.mpf(str(M_E_MEV))
 QEXP = mp.mpf(str(Q_NEUTRON_MEV))
-MUON_WITNESS = HERE.parent / "q-pinning-50-digit.witness.json"
+# The muon (ideal / CAL-2) pin, through the q_parameter API rather than a
+# direct read of the anchor-defining witness (bean qou-aj91). q_muon_at(70)
+# is the same 70-digit string as q-pinning-50-digit.witness.json:
+# derived_50_digit.q, so no number moves.
+from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
+Q_MUON_LIVE_STR = mp.nstr(_q_muon_at(70), 70, strip_zeros=False)
 
 # The block's headline, as prose: "-0.0066 ppm residual against CODATA".
 HEADLINE_PPB = mp.mpf("-6.6")
@@ -107,8 +112,7 @@ def main() -> int:
     import json
 
     q_pr = Q_MP
-    q_mu = mp.mpf(str(json.loads(MUON_WITNESS.read_text())
-                      ["derived_50_digit"]["q"]))
+    q_mu = mp.mpf(Q_MUON_LIVE_STR)
 
     wb = WitnessBuilder("qbeta-ladder-headline-residual-provenance",
                         engine="mpmath")

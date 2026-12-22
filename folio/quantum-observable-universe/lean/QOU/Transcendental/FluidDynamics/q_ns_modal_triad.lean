@@ -1,4 +1,5 @@
 import QOU.Transcendental.FluidDynamics.q_ns_enstrophy_order_parameter
+import QOU.Transcendental.FluidDynamics.q_ns_enstrophy_order_parameter.PartATrivialOverWeakenedClass
 import QOU.FluidDynamics.q_ns_triad_core
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 

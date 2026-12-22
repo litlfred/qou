@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/cor-bohr-model-physical-scale",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:bohr-model-physical-scale",
+  "kind": "corollary",
+  "title": "Hartree energy and Bohr radius under the scale hypotheses",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance",
+    "papers/quantum-observable-universe/blocks/conj-bohr-model-closure"
+  ],
+  "tags": [
+    "hydrogen",
+    "bohr-model",
+    "bohr-radius",
+    "hartree",
+    "named-hypothesis"
+  ],
+  "leanRef": "qou:QOU.Observations.BohrModel.bohr_physical_statement",
+  "text": "bohr-model-physical-scale.md",
+  "provenance": "authored"
+}

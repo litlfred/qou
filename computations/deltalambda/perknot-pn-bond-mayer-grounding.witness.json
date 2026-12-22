@@ -57,10 +57,10 @@
     "verdict": "STRUCTURE GROUNDED, MAGNITUDE NOT REPRODUCED: the inverse-product weight is the Mayer b2 normalization and the T/3He split reduces exactly to (tr_p/tr_n)^2 with correct Coulomb sign; on the canonical traces (borromean, D, proton) its magnitude misses the target by 28.33%. The earlier -2.61% held only on retired convention-C traces. Scope-(a) negative for the magnitude; ORTHOGONAL to the open connected-b4 extensivity gap. No wiring; gate not widened."
   },
   "scriptFile": "perknot_pn_bond_mayer_grounding_probe.py",
-  "scriptHash": "e441dfafe0e2",
-  "scriptCommitSha": "2f45eb9c1c748ed222a7113bfee7ef1b4fd701d4",
-  "commitSha": "0b88920e3516ad7d6c2744ca4f7c49cad9a81029",
-  "computedAt": "2026-11-15T07:52:22.945814+00:00",
+  "scriptHash": "ae74b0c9216c",
+  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "computedAt": "2026-12-20T21:48:49.931776+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

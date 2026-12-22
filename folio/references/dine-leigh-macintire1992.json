@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dine-leigh-macintire1992",
+  "type": "article-journal",
+  "title": "Of CP and Other Gauge Symmetries in String Theory",
+  "author": [
+    {
+      "family": "Dine",
+      "given": "M."
+    },
+    {
+      "family": "Leigh",
+      "given": "R. G."
+    },
+    {
+      "family": "MacIntire",
+      "given": "D. A."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "69",
+  "page": "2030-2032",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.69.2030",
+  "URL": "https://arxiv.org/abs/hep-th/9205011",
+  "note": "Metadata (title, authors, journal reference, DOI) verified 2026-12-19 from the arXiv API record export.arxiv.org/api/query?id_list=hep-th/9205011. Cited by QOU/StandardModel/CkmPhaseSignOrientationField.lean (what fixes the sign of the CKM phase)."
+}
