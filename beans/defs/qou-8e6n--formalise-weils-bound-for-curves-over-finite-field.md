@@ -42,3 +42,5 @@ QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 
   truncated Taylor expansion (no Hasse derivatives), dimension count, level-set bound, d-th root
   count. Next: M3 (Bombieri–Stepanov via Riemann–Roch for general curves), long-running.
   PR not opened yet: waiting on the owner's card.
+
+- 2026-12-22 20:25Z: owner tapped "Open PR, admit the new files". Draft PR #17603, issue #17602, head be4b45c6c5; 10 files admitted at T4 (owner-rulings row). Not merged: merge steward after owner merge yes.
