@@ -317,7 +317,8 @@ theorem isSiegel_cons {t u : K} {v : V} {w : Fin n → V}
     (hd : ∀ i : Fin n, (i : ℕ) = 0 → B v v ≤ t * sqLen B (perp B v ∘ w) i) :
     IsSiegel B t u (Fin.cons v w : Fin (n + 1) → V) where
   coeff_le i j hj := by
-    rw [coeff_unique (b := (Fin.cons v w : Fin (n + 1) → V)) _ (cons_decomp w) (cons_orthogonal hB (h.ne_zero 0) w)
+    rw [coeff_unique (b := (Fin.cons v w : Fin (n + 1) → V)) _ (cons_decomp w)
+      (cons_orthogonal hB (h.ne_zero 0) w)
       (cons_ne_zero hB h) hj]
     induction i using Fin.cases with
     | zero => exact absurd hj (Fin.not_lt_zero _)
@@ -461,7 +462,8 @@ theorem exists_basis_isSiegel {t u : K} (hu : 1 ≤ 2 * u) (ht : 4 ≤ 3 * t)
         simp only [Module.Basis.equivFun_apply, ← hsum]
         exact hx
       obtain ⟨z, ⟨h1, h2⟩, h3⟩ := Set.exists_min_image _ (fun x => B (f x) (f x))
-        (fin.subset (fun x hx => hx.1 : {x : M | B (f x) (f x) ≤ B (f (b 0)) (f (b 0)) ∧ x ≠ 0} ⊆ _))
+        (fin.subset (fun x hx => hx.1 :
+          {x : M | B (f x) (f x) ≤ B (f (b 0)) (f (b 0)) ∧ x ≠ 0} ⊆ _))
         ⟨b 0, le_rfl, b.ne_zero 0⟩
       refine ⟨z, h2, fun x hx => ?_⟩
       rcases le_total (B (f x) (f x)) (B (f (b 0)) (f (b 0))) with h | h
