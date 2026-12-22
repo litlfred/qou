@@ -131,6 +131,14 @@ def motif : Fin 4 → Fin 4 → V3
 def piece (k : Fin 4) (t : V3) : Set (Fin 3 → ℝ) :=
   convexHull ℝ (Set.range fun j : Fin 4 => fun i : Fin 3 => ((motif k j + t) i : ℝ))
 
+/-- If a plane weakly separates the vertices of two tetrahedra, their interiors are disjoint. -/
+theorem disjoint_interior_of_separated (A B : Fin 4 → Fin 3 → ℝ) (w : Fin 3 → ℝ)
+    (hw : 0 < dotR w w) (h : ∀ j j', dotR w (A j) ≤ dotR w (B j')) :
+    Disjoint (interior (convexHull ℝ (Set.range A))) (interior (convexHull ℝ (Set.range B))) :=
+  Set.disjoint_iff_inter_eq_empty.2 <|
+    eq_empty_of_isOpen_of_separated A B w hw h _ (isOpen_interior.inter isOpen_interior)
+      (Set.inter_subset_left.trans interior_subset) (Set.inter_subset_right.trans interior_subset)
+
 /-! ### The configuration in integers
 
 All coordinates are multiplied by `320`. -/
