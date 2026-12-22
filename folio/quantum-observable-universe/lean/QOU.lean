@@ -1365,6 +1365,7 @@ import QOU.Core.QuaternionPoincareExtension
 import QOU.Core.ReebHamiltonianChartBridge
 import QOU.Core.ReebWorldlineSignature
 import QOU.Core.ReesFiltration
+import QOU.Core.QRothe
 import QOU.Core.RegularityAlgebra
 import QOU.Core.RelativeReebDatum
 import QOU.Core.RiemannXiAlgebra
