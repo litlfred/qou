@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-real-line",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/rogers-dilogarithm-real-line"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c8705cc2910c",
+          "ts": "a818e0bb0963"
+        },
+        "result": "pass",
+        "evidence": "extend (pi^2/6) rogersL x = Re cRogersL x for real x other than 0 and 1 is exactly the stated two-rule extension, with the same integral Li2 and principal logarithms; both cancellations (x < 0, x > 1) re-derived by hand; numerics agree to about 1e-21.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at ff7c95d41a. A first reviewer's wording corrections were applied before this read.",
+        "reviewed_at": "2026-12-22T18:34:54.000Z",
+        "reviewed_sha": "f4ce1e15abdab79344c047b4b173b0a41e18d718",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a535bfd6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c8705cc2910c",
+          "ts": "a818e0bb0963"
+        },
+        "result": "pass",
+        "evidence": "extend (pi^2/6) rogersL x = Re cRogersL x for real x other than 0 and 1 is exactly the stated two-rule extension, with the same integral Li2 and principal logarithms; both cancellations (x < 0, x > 1) re-derived by hand; numerics agree to about 1e-21.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at ff7c95d41a. A first reviewer's wording corrections were applied before this read.",
+        "reviewed_at": "2026-12-22T18:34:54.000Z",
+        "reviewed_sha": "f4ce1e15abdab79344c047b4b173b0a41e18d718",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a535bfd6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@ export default lemma({
     "Surreal squeeze: standard-scale cost dominates infinitesimal dissipation",
   lean: {
     ref: "qou:QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [],
   tags: [
