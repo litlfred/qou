@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L821",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L821",
+      "ref": "docs/coordination/owner-rulings.md#L825",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L825",
       "quote": "Record verdict, keep 5a9z (Recommended)"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 821"
+      "note": "from owner-rulings.md line 825"
     }
   ],
   "summary": "Binding no-go recorded as the Q1 verdict; qou-5a9z kept open",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L821",
+  "targetLabel": "docs/coordination/owner-rulings.md#L825",
   "tags": {
     "roles": [
       "adjudicator",

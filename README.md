@@ -211,8 +211,8 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1081 | 1063 | **1063 sorry-free (98.3%)** |
-| | Conjectures (open) | 369 | 315 | **238 class-axiomatised (64.5%)** |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1082 | 1065 | **1065 sorry-free (98.4%)** |
+| | Conjectures (open) | 369 | 315 | **237 class-axiomatised (64.2%)** |
 | | Definitions | 354 | 347 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 4 | **4 sorry-free (80%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -411,6 +411,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.LinkDiagramCode` | `LinkDiagramCode.lean` |
 | `MathlibExt.LinkDiagramSl2` | `LinkDiagramSl2.lean` |
 | `MathlibExt.LinkDiagramStateSum` | `LinkDiagramStateSum.lean` |
+| `MathlibExt.LinkDiagramTurnSlide` | `LinkDiagramTurnSlide.lean` |
 | `MathlibExt.ListProdPerturbation` | `ListProdPerturbation.lean` |
 | `MathlibExt.LittlewoodRichardson` | `LittlewoodRichardson.lean` |
 | `MathlibExt.LongExactSequence` | `LongExactSequence.lean` |
@@ -492,7 +493,10 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.QuantumPlaneNoetherian` | `QuantumPlaneNoetherian.lean` |
 | `MathlibExt.QuantumPlaneOpposite` | `QuantumPlaneOpposite.lean` |
 | `MathlibExt.QuantumPlanePBW` | `QuantumPlanePBW.lean` |
+| `MathlibExt.QuantumSimplicity` | `QuantumSimplicity.lean` |
 | `MathlibExt.QuantumTorus` | `QuantumTorus.lean` |
+| `MathlibExt.QuantumWeightModule` | `QuantumWeightModule.lean` |
+| `MathlibExt.QuantumWeightMultiplicity` | `QuantumWeightMultiplicity.lean` |
 | `MathlibExt.QuasitriangularYangBaxter` | `QuasitriangularYangBaxter.lean` |
 | `MathlibExt.RankMinor` | `RankMinor.lean` |
 | `MathlibExt.ReebVector` | `ReebVector.lean` |
@@ -603,10 +607,14 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.TraceWeightsOfAlgEquiv` | `TraceWeightsOfAlgEquiv.lean` |
 | `MathlibExt.TriangularBasis` | `TriangularBasis.lean` |
 | `MathlibExt.TwistedNormEquivariantVanishing` | `TwistedNormEquivariantVanishing.lean` |
+| `MathlibExt.TypeACasimir` | `TypeACasimir.lean` |
 | `MathlibExt.UnitGtOneDichotomy` | `UnitGtOneDichotomy.lean` |
 | `MathlibExt.UqSl2Classification` | `UqSl2Classification.lean` |
+| `MathlibExt.UqSl2ClebschGordan` | `UqSl2ClebschGordan.lean` |
+| `MathlibExt.UqSl2CompleteReducibility` | `UqSl2CompleteReducibility.lean` |
 | `MathlibExt.UqSl2Modules` | `UqSl2Modules.lean` |
 | `MathlibExt.UqSl2TensorInvariants` | `UqSl2TensorInvariants.lean` |
+| `MathlibExt.UqSl2WeightStrings` | `UqSl2WeightStrings.lean` |
 | `MathlibExt.VacuumAlgebra` | `VacuumAlgebra.lean` |
 | `MathlibExt.VacuumAlgebraQuantumPlane` | `VacuumAlgebraQuantumPlane.lean` |
 | `MathlibExt.VacuumAlgebraRankTwo` | `VacuumAlgebraRankTwo.lean` |
@@ -638,6 +646,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.WeightedTraceCasimir` | `WeightedTraceCasimir.lean` |
 | `MathlibExt.WeightedTraceGram` | `WeightedTraceGram.lean` |
 | `MathlibExt.WeylAlgebra` | `WeylAlgebra.lean` |
+| `MathlibExt.WeylSimplicity` | `WeylSimplicity.lean` |
 | `MathlibExt.WronskianHeight` | `WronskianHeight.lean` |
 | `MathlibExt.WronskianIndex` | `WronskianIndex.lean` |
 | `MathlibExt.YekutieliIntegration` | `YekutieliIntegration.lean` |

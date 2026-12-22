@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1577",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1577",
+      "ref": "docs/coordination/owner-rulings.md#L1592",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1592",
       "quote": "Both, write-up first"
     },
     {
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1577"
+      "note": "from owner-rulings.md line 1592"
     }
   ],
   "summary": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1577",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1592",
   "tags": {
     "roles": [
       "adjudicator",

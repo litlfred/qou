@@ -30,7 +30,7 @@
     "markov-trace",
     "uniqueness"
   ],
-  "leanRef": "qou:QOU.Archimedean.rj_canonical_inner_product",
+  "leanRef": "qou:QOU.Archimedean.SchurWeylTrace.rj_canonical_inner_product_general",
   "text": "rj-canonical-inner-product.md",
   "provenance": "authored"
 }

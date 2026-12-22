@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L200",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L200",
+      "ref": "docs/coordination/owner-rulings.md#L204",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L204",
       "quote": "Yes (Recommended) … Yes, both (Recommended) … Narrow + conjecture the rest (Recommended) … Yes, standing rule (Recommended)"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 200"
+      "note": "from owner-rulings.md line 204"
     }
   ],
   "summary": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L200",
+  "targetLabel": "docs/coordination/owner-rulings.md#L204",
   "tags": {
     "roles": [
       "adjudicator",

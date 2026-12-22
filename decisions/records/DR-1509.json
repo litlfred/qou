@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1386",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1386",
+      "ref": "docs/coordination/owner-rulings.md#L1392",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1392",
       "quote": "Also formalise the 8"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1386"
+      "note": "from owner-rulings.md line 1392"
     }
   ],
   "summary": "The 23 slice-04 beans that ask for a cited result to be formalised in Lean: the 9 blocks that already have Lean are checked independently, those that pass close on evidence and…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1386",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1392",
   "tags": {
     "roles": [
       "adjudicator",

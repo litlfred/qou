@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L343",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L343",
+      "ref": "docs/coordination/owner-rulings.md#L347",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L347",
       "quote": "ν_q next step? … B* vector velocity … it m=1 is result---- warn me"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 343"
+      "note": "from owner-rulings.md line 347"
     }
   ],
   "summary": "ν_q (`qou-0nqs`, still open): next step is route B*'s vector velocity (multi-species exclusion / crossing-as-collision lifted from the 1-D density to a velocity field)",
   "createdAt": "2026-11-30",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L343",
+  "targetLabel": "docs/coordination/owner-rulings.md#L347",
   "tags": {
     "roles": [
       "adjudicator",

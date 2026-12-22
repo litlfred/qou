@@ -48,8 +48,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1090",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1090",
+      "ref": "docs/coordination/owner-rulings.md#L1096",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1096",
       "quote": "Record + one-density column"
     },
     {
@@ -87,14 +87,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1090"
+      "note": "from owner-rulings.md line 1096"
     }
   ],
   "summary": "Coulomb, the shell term and the Pauli ladder share one density as a Conditional column; production keeps its three coefficients (q₀² / 1 / c_fcc) and the compensation is recorded",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1090",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1096",
   "tags": {
     "roles": [
       "adjudicator",

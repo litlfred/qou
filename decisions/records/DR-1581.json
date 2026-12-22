@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L99",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L99",
+      "ref": "docs/coordination/owner-rulings.md#L103",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L103",
       "quote": "all 4 … option 1 2 3 4 … option 1 + 2 + 3 + 4 … Decision: Queue All Four Trap-Fixed Lanes (Options 1, 2, 3, and 4)"
     }
   ],
@@ -94,14 +94,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 99"
+      "note": "from owner-rulings.md line 103"
     }
   ],
   "summary": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L99",
+  "targetLabel": "docs/coordination/owner-rulings.md#L103",
   "tags": {
     "roles": [
       "adjudicator",
