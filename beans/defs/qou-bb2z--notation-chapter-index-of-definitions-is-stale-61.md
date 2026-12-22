@@ -1,5 +1,6 @@
 ---
 # qou-bb2z
+$schema: bean/1.0.0
 title: 'Notation chapter: index of definitions is stale (61 undefined references)'
 status: todo
 type: bug
