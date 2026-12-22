@@ -1,0 +1,32 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/leitner2005-formal-groups/commutative-approximation/spl1-to-fg1",
+    "path": "folio/leitner2005-formal-groups/commutative-approximation/spl1-to-fg1"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "550381311c32",
+          "ts": "9988ea3bc449",
+          "lean": "52f5a03ed6e9",
+          "lean_statement": "f75149f3e6a6"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:44:02.391Z",
+        "reviewed_sha": "5321ff9385f4c2f07702db213cf02c5192ce8563",
+        "severity": "minor",
+        "evidence": "spl1-to-fg1-proof.md:1-7: statement agrees with DistMorphism.spl1_to_fg1; the case of two letters on one axis is not said.",
+        "notes": "Repair prepared for the next pull request."
+      }
+    ]
+  }
+}
