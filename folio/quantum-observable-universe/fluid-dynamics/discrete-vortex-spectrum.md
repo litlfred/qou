@@ -25,5 +25,3 @@ Then:
    - The selection rule $\Delta j = \pm 1$ has the form of the classical dipole selection rule.
 
 The first two limits in item 3 hold independently of items 1–2, which are the conjectural part: they are properties of the $q$-number alone. Writing $[k]_q = q^{k-1} + q^{k-3} + \cdots + q^{-(k-1)}$, a sum of $k$ powers of $q$, each term equals $1$ at $q = 1$, so $[k]_1 = k$, and since $[k]_q$ is a Laurent polynomial in $q$ this value is also its limit as $q \to 1$; applied to the factors of $[n]_q[n+1]_q$ for integer $n$ this gives the rigid-rotor values $n(n+1)$.
-
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the aether parameter $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
