@@ -1,0 +1,31 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0810.1064v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [],
+  "tally": {},
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/907ee74207a104349547104e4b409ae92d930bdf/folio/quantum-observable-universe/appendix-surreals"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Multiple polylogarithm values at roots of unity",
+  "reference": "zhao2008-mpl-roots-of-unity",
+  "authors": [
+   "Jianqiang Zhao"
+  ],
+  "url": "https://arxiv.org/abs/0810.1064"
+ }
+}

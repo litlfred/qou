@@ -1,0 +1,262 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0612655v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-math-0612655v1#theorem:1",
+   "kind": "theorem",
+   "number": "1",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "QOU.Eightfold.ButruilleNK.ButruilleThm1",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/ButruilleHomogeneousNearlyKahler.lean",
+      "line": 290
+     },
+     "package": "qou",
+     "module": "BraidKnotOctonion.ButruilleHomogeneousNearlyKahler",
+     "href": "en/lean/qou/#/m/BraidKnotOctonion.ButruilleHomogeneousNearlyKahler/QOU.Eightfold.ButruilleNK.ButruilleThm1",
+     "description": {
+      "layer": "L2",
+      "text": "**Butruille, Theorem 1** (named hypothesis): every homogeneous strict nearly Kähler\n6-manifold is a finite quotient of one of the four models, and each model's invariant nearly\nKähler structure is unique up to homothety."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "1-4",
+   "section": "Front matter",
+   "sectionFile": "sections/sec-front-matter.md",
+   "excerpt": {
+    "text": "Nearly Kahler, 6-dimensional, Riemannian homogeneous mani-",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0612655v1#definition:1.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.1",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#definition:1.2",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.2",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#proposition:1.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.3",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#definition:1.4",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.4",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#definition:1.5",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.5",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#lemma:1.6",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.6",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#proposition:1.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.7",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#theorem:1.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.8",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#definition:1.9",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.9",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#proposition:1.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.10",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#definition:2.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.1",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#lemma:2.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.4",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#proposition:2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "4-13"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#theorem:3.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.1",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#proposition:3.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.2",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#proposition:3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#proposition:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#corollary:4.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.3",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "19-25"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "1-4"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#theorem:1",
+    "kind": "theorem",
+    "status": "stated",
+    "number": "1",
+    "pages": "1-4",
+    "lean": [
+     {
+      "name": "QOU.Eightfold.ButruilleNK.ButruilleThm1",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/BraidKnotOctonion.ButruilleHomogeneousNearlyKahler/QOU.Eightfold.ButruilleNK.ButruilleThm1"
+     }
+    ]
+   },
+   {
+    "claim": "arxiv-math-0612655v1#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "1-4"
+   },
+   {
+    "claim": "arxiv-math-0612655v1#conjecture:2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2",
+    "pages": "1-4"
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "none": 25
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/907ee74207a104349547104e4b409ae92d930bdf/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Homogeneous nearly Kähler manifolds",
+  "reference": "butruille2010",
+  "authors": [
+   "Jean-Baptiste Butruille"
+  ],
+  "issued": "2010",
+  "container": "Handbook of Pseudo-Riemannian Geometry and Supersymmetry",
+  "url": "https://arxiv.org/abs/math/0612655"
+ }
+}
