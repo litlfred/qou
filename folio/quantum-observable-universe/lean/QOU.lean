@@ -680,6 +680,8 @@ import QOU.BraidsAndKnots.CupAlgebraHilbertInstance
 import QOU.BraidsAndKnots.CupChangeOfGenerators
 import QOU.BraidsAndKnots.TraceSideCatalan
 import QOU.BraidsAndKnots.TranCables
+import QOU.BraidsAndKnots.NguyenTranTorus
+import BraidKnotOctonion.BringHulekCraig
 import QOU.BraidsAndKnots.FibreRankTwoAndE0Closure
 import QOU.BraidsAndKnots.FigureEightPachnerAndJetTranscendence
 import QOU.BraidsAndKnots.FigureEightSelfDuality

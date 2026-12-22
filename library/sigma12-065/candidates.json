@@ -67,8 +67,8 @@
    "claim_id": "sigma12-065#theorem:1",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringHauptmodulGate.lean:hauptmodul_sextic_root",
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/TrBIntegerTracePrune.lean:trace_intMatrix_eq_intCast"
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringHulekCraig.lean:dye_hulekCraig",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/BringHulekCraig.lean:dye_eq_zero_iff_inv"
    ],
    "needs_lean_proof": false
   },
