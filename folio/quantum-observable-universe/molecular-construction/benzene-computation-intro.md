@@ -4,4 +4,4 @@ The [benzene braid](#def:benzene-molecular-braid) has six C–C and six C–H si
 
 The last three remarks place benzene at the end of [the assembly spine](#rem:benzene-assembly-spine), from photon pairs through nucleons and atoms to the ring. [The shortest-production remark](#rem:assembly-shortest-production) observes that the :refterm[Hecke normal form]{#hecke-normal-form} gives a canonical shortest assembly path, and [the emission ledger](#rem:assembly-emission-ledger) accounts for the binding energy released along it.
 
-Standard identifier (InChIKey): `UHOVQNZJYSORNB-UHFFFAOYSA-N`. See [`rem:molecular-identifier-map`](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.
+Standard identifier (InChIKey): `UHOVQNZJYSORNB-UHFFFAOYSA-N`. See [the molecular identifier map](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.

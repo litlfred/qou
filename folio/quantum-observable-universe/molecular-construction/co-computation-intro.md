@@ -4,4 +4,4 @@ Hydrogen is homonuclear and has a single bond, so it cannot show how unequal ato
 
 The next three remarks justify the channel picture. [The orthogonal-channel remark](#rem:co-lp-dual-orthogonal-channels) explains why a multiple bond is a set of orthogonal channels rather than one tightened chain, [the axial–transverse remark](#rem:embeddable-knot-operator-remark) splits an order-$k$ bond into one $\sigma$ and $k - 1$ $\pi$ channels, and [the weighting remark](#rem:embeddable-cardinality-vs-energy) shows that overlap weights change the energy but never the channel count. [The bond-energy remark](#rem:co-triple-bond-energy) writes the triple-bond energy as a sum over :refterm[Wedderburn]{#wedderburn-decomposition} channels; its comparison with measurement belongs to Volume III.
 
-Standard identifier (InChIKey): `UGFAIRIUMAVXCW-UHFFFAOYSA-N`. See [`rem:molecular-identifier-map`](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.
+Standard identifier (InChIKey): `UGFAIRIUMAVXCW-UHFFFAOYSA-N`. See [the molecular identifier map](#rem:molecular-identifier-map) for the reading of the InChI layers as a weighted bond graph.

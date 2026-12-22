@@ -67,6 +67,7 @@ for _rel in (
         sys.path.insert(0, _p)
 
 import mpmath as mp  # noqa: E402
+from exact_algebraic import upper_half_root  # noqa: E402
 from qou_substrate.constants import MASS_RATIO_P_E_STR, q_at, vol_4_1_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
@@ -213,7 +214,8 @@ def exact_closure_shapes(name: str):
         return [w, w], "z^2 - z + 1 = 0 (2 regular ideal tetrahedra)"
     if name == "5_2":
         # Exact Riley/Thurston gluing polynomial of 5_2 (m015): z^3 - z + 1 = 0 (Im(z) > 0)
-        z52 = mp.findroot(lambda u: u**3 - u + 1, mp.mpc("0.662359", "0.562280"))
+        # the root with Im > 0, isolated exactly over Q (exact_algebraic, sdx8)
+        z52 = upper_half_root([1, 0, -1, 1]).approx()
         return [z52, z52, z52], "z^3 - z + 1 = 0 (3 congruent ideal tetrahedra)"
     if name == "B_3":
         zi = mp.mpc(0, 1)
