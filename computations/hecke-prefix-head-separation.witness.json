@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-22T02:03:56.533751+00:00",
-  "commitSha": "9983cc577b53ee5962d40926734b8fce4ab86737",
+  "computedAt": "2026-12-22T18:20:54.789646+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "a_values_where_the_clash_counts_depend_on_b",
@@ -54,22 +54,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 163,
+  "durationMs": 104,
   "computation": "hecke-prefix-head-separation",
   "scriptFile": "hecke_prefix_head_separation.py",
   "scriptHash": "bbcbac2cde63",
-  "scriptCommitSha": "5c029876f44af55a2c713212947b2ca815ad3028",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/hecke_prefix_head_separation.py"
+    ],
+    "reproduce": "python3 -u computations/hecke_prefix_head_separation.py"
   },
   "description": "Every context hypothesis in the tail was discharged by ONE letter: no other term shared the source's first letter, so 'no other term extends this context' followed from List.cons.inj regardless of which context the lemma picked. This measures that sufficient condition step by step across the prefix, alongside the longest common prefix with any other entry -- which says how much work a failing step needs, a clash at length 1 being a different problem from one at length 9. The necessary condition (no duplicated redex word) was already measured clean chain-wide by hecke-prefix-schedule-check.",
   "parameters": {

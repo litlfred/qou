@@ -1,8 +1,8 @@
 {
   "engine": "python+algebra",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-15T22:06:39.297655+00:00",
-  "commitSha": "1bd143b2d52b798673fb3105a87a69ffa2c20225",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:48:33.197436+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "exponent_is_five_times_open_chain_sites",
@@ -27,21 +27,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 50,
   "computation": "qlommel-offset-open-chain-site-law",
   "scriptFile": "qlommel_offset_open_chain_site_law.py",
   "scriptHash": "04d1e1e095cf",
-  "scriptCommitSha": "40cc8debbd3db9956258b38db71953e4af31606b",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "mpmath": "1.4.1"
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qlommel_offset_open_chain_site_law.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qlommel_offset_open_chain_site_law.py"
   },
   "description": "Derive-or-refute (pure algebra, no fit): the Δ_λ exponent offset is the OPEN-CHAIN boundary. 10A−5 = 5·(2A−1) = 5·[A nucleons + (A−1) bonds]: 5 per chain-site of an open A-chain. The slope 10/nucleon is forced (2 sites/nucleon × 5); the −5 offset is the open chain having one fewer bond (A−1) than nucleons (A) — a closed chain would give 10A. The '−3 vs crossings' was a category error (crossing COUNT σ+σ⁻¹=10A−2 ≠ q-POWER 5(2A−1)). Reduces the keystone to a SINGLE unknown: per-site q-power = 5 (Bring quintic 𝒳₅, Aut=S₅), whose confirmation needs the q-graded trace (Rust engine, out of scope). Gate-respecting; NOT wired.",
   "parameters": {

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.2",
-  "computedAt": "2026-06-13T22:07:04.496377+00:00",
-  "commitSha": "3da85c27ecc19de094e27f4fa7165c42b32d4bd2",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:48:29.644790+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "monodromy_trace_yields_sqrt5",
@@ -20,25 +20,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 17,
   "computation": "quintic-zeta5-monodromy-phase",
   "scriptFile": "quintic_zeta5_monodromy_phase.py",
   "scriptHash": "7bfea099e703",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.2",
-    "numpy": "1.26.4",
-    "scipy": "1.17.1",
-    "sympy": "1.11.1",
-    "mpmath": "0.0.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/quintic_zeta5_monodromy_phase.py"
+    ],
+    "reproduce": "python3 -u computations/quintic_zeta5_monodromy_phase.py"
   },
   "description": "Evaluates the open Picard-Lefschetz monodromy of the H₂S chiral residue over the embedded hyperelliptic quintic 𝒳₅: y² = x⁵ − 1. The contour integral around the 5 singular branch points analytically inherits the quadratic Gauss sum, bounding the monodromy normalisation to exactly √5. Projecting this onto the archimedean phase yields the Bring scaling factor 1/√5. Applied to the size-scaled (n=3) sp³ geometric opening, this definitively returns the +2.17° H₂S residual phase angle, completely closing the conj:h2s-angle-s3-braid-holonomy monodromy compute.",
   "data": {

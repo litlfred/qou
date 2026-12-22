@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "60ed89f81e22",
+          "ts": "c60705343261"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt85ToaaBtxQ34JPSN2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:35:17.592Z",
+        "reviewed_sha": "e54ad29781e16900008ec25a41e2db9f7a1db3d4",
+        "notes": "Narrative now explains why σ₁ is diagonal (1,2 adjacent; s₁T never standard; entries a(±1)=q,−q⁻¹); Lean h3_character_sum_of_sigma_power_seminormal proves the three traces of σ₁ⁿ in seminormalRepEndOf for shapes (3),(2,1),(1,1,1) and the weighted sum, via SeminormalSigmaOnePower (seminormalRepEndOf_σ_zero, trace_σ_zero_pow, card_two_*). Statement hypothesis (q generic) matches Lean GenericUnits."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:35:17.592Z"
+}
