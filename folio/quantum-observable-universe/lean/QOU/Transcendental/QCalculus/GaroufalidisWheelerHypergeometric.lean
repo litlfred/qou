@@ -173,20 +173,19 @@ def Resonant (p : Param n) : Set ℂ :=
     (∃ i j, InLattice (p.1 i - p.2 j) τ) ∨ (∃ i j, i ≠ j ∧ InLattice (p.1 i - p.1 j) τ) ∨
     ∃ i j, i ≠ j ∧ InLattice (p.2 i - p.2 j) τ}
 
-/-- **Definition 1.1 with parameters**: the cocycle extends to `ℂ × C_γ`, with poles in `z` on
-finitely many lattice translates, away from the resonant `τ`.
+/-- **Definition 1.1 with parameters**, for the cocycle of `U` and parameters outside
+`Z`: it extends to `ℂ × C_γ`, with poles in `z` on finitely many lattice translates, away from the
+resonant `τ`.
 
 *Departure from the source.* Def. 1.1 allows poles in `z` only. With parameters the cocycle of
 (11) also has poles in `τ`: for `r = 2`, `γ = S` and `α₁ = −1 − τ₀` with `Im τ₀ > 0`, the factor
 `(a₁; q)_∞` of `B₁` vanishes at `τ₀` and its `S`-image does not, so `Ω_S` has a pole at `τ = τ₀` for
 every `z` (confirmed numerically). Every `p` with `Im α₁ < 0` has such a `τ₀`, so no choice of
 generic `p` avoids it. -/
-def IsModularOffResonant {r : ℕ}
-    (Ω : Matrix.SpecialLinearGroup (Fin 2) ℤ → ℂ → Param n → ℂ → Matrix (Fin r) (Fin r) ℂ)
-    (valid : Matrix.SpecialLinearGroup (Fin 2) ℤ → ℂ → Param n → ℂ → Prop) : Prop :=
-  ∀ γ (p : Param n), ∃ S : Finset ℂ, ∃ F : ℂ → ℂ → Matrix (Fin r) (Fin r) ℂ,
-    (∀ z τ, valid γ z p τ → τ ∉ Resonant p → z ∉ latticeTranslates S τ →
-      F z τ = Ω γ z p τ) ∧
+def IsModularOffResonant (Z : Set (Param n)) : Prop :=
+  ∀ γ, ∀ p ∉ Z, ∃ S : Finset ℂ, ∃ F : ℂ → ℂ → Fin (n + 1) → Fin (n + 1) → ℂ,
+    (∀ z τ, BothLoci γ z p τ → τ ∉ Resonant p → z ∉ latticeTranslates S τ →
+      ∀ i j, F z τ i j = cocycle kappaU U γ z p τ i j) ∧
     (∀ τ ∈ cutPlane γ, τ ∉ Resonant p → ∀ z, z ∉ latticeTranslates S τ → ∀ i j,
       AnalyticAt ℂ (fun x : ℂ × ℂ => F x.1 x.2 i j) (z, τ)) ∧
     ∀ τ ∈ cutPlane γ, τ ∉ Resonant p → ∀ i j, MeromorphicOn (fun z => F z τ i j) Set.univ
@@ -205,7 +204,7 @@ def GWTheorem14 (n : ℕ) : Prop :=
       MonodromyLawAt kappaU kappaV Mexp γ z p τ) ∧
     (∀ p ∉ Z, ∀ γ z τ, BothLoci γ z p τ →
       cocycle kappaU U γ z p τ = cocycle kappaV V γ z p τ) ∧
-    IsModularOffResonant (cocycle kappaU (U (n := n))) fun γ z p τ => p ∉ Z ∧ BothLoci γ z p τ
+    IsModularOffResonant Z
 
 /-- `U = VM` from `V⁻¹U = M` and `V` invertible; then `M` is invertible when `U` is. -/
 theorem U_eq_V_mul {z : ℂ} {p : Param n} {τ : ℂ} (hV : IsUnit (V z p τ).det)
