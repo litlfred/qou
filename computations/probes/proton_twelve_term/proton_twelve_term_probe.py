@@ -8,10 +8,11 @@ F_Bor = |tr V^3| [3]_q! / q^3, |tr_M| per Lean BorromeanMarkovTrace closed form 
 CODATA 2022 m_p/m_e = 1836.152673426, m_mu/m_e = 206.7682827.
 """
 import mpmath as mp
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 with mp.workdps(50):
     S = mp.mpf
     VOL = 2 * mp.clsin(2, mp.pi / 3)
-    MU_E, MP_E = S('206.7682827'), S('1836.152673426')
+    MU_E, MP_E = S('206.7682827'), S(_codata_value("proton-electron mass ratio"))
     q_mu = 1 / (1 - mp.sqrt(VOL / MU_E))
     q_p = S('1.1099785827513808075916690956107688798744991218736')
     qi = lambda n, q: (q**n - q**-n) / (q - 1 / q)
