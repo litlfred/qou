@@ -532,7 +532,7 @@
   "QOU/Transcendental/Nuclear/ThomaeJacksonCoulombAndAlphaTunnelingReal.lean": 1,
   "QOU/Transcendental/Nuclear/ToroidalHarmonicsBasisReal.lean": 1,
   "QOU/Transcendental/Nuclear/TowerGeometricSumTsum.lean": 1,
-  "QOU/Transcendental/Nuclear/TransferMatrixNoSurfaceTermReal.lean": 4,
+  "QOU/Transcendental/Nuclear/TransferMatrixNoSurfaceTermReal.lean": 0,
   "QOU/Transcendental/Nuclear/TwoChannelTotalBindingFloor.lean": 0,
   "QOU/Transcendental/Nuclear/UniformShuntPressure.lean": 0,
   "QOU/Transcendental/Nuclear/UnitaryLineNoEnergy.lean": 1,
