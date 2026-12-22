@@ -2,7 +2,7 @@
 
 - **Block:** `conj:operator-valued-combiner-convergence` (folio/quantum-observable-universe/mass-theory/operator-valued-combiner-convergence.md)
 - **Work item:** qou-qkev. Issue #14939; owner card 14, 17:27:56Z 2026-12-15, option "Candidate formula, preregistered test".
-- **Status:** preregistered 2026-12-15, **not yet run**. This file is committed before any evaluation.
+- **Status:** preregistered 2026-12-15. On 2026-12-22 the run stopped at its first step, because no level-A partition is recorded (see RESULT.md); nothing was computed. This file is otherwise unchanged since it was committed before any evaluation.
 
 ## Quantity tested
 
