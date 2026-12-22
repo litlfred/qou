@@ -2,7 +2,7 @@
 # qou-xb2h
 $schema: bean/1.0.0
 title: 'Q_alpha: why the site-sum Coulomb alpha step overshoots by ~3 MeV (test against charge radii, no fit)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,6 @@ Source: computations/probes/bulk_coefficients_derived/RESULTS.md section 14 (D3)
 Plan: preregister a diagnostic of the site-sum Delta E_C(parent to daughter) against the uniform-ball Delta E_C, with the radius taken from the site sum's own charge radius (coulomb_fcc_site_radii section 1, Y_half against Y4). Nothing fitted, nothing wired.
 
 Done when: the preregistered diagnostic reports which part of the alpha-step Coulomb (direct, exchange, or the radius premise) carries the overshoot.
+
+## Outcome (2026-12-22)
+Done in PR 17081 (merged): D4 found the double-counted Coulomb self-energy; the Z² arm takes Q_α from 54.0 to 45.5 %; D5 and D6 point to the volume and surface and to the hinge; the hinge derivation routes fail (RESULTS §23–24). Pairing: PR 17158 (merged), where the on-shell route fails and the light term is no double count.
