@@ -27,3 +27,5 @@ Claimed by lane 3 of the citation drain (thread "Prove cited results in Lean"). 
 - The cross-ratios of the five tetrahedra of five points on the projective line satisfy the same three relations over any commutative ring (`shape_relations`), with left factors = the tetrahedra sharing the face 024 (omit 1, 3) and right factors = those around the axis 13 (omit 2, 0, 4). The relations determine B, C, T (`dressed_unique`) and every admissible pair is realised (`shape_points`).
 - Rogers form: with x = b, y = T the five arguments are x, y, xy, x(1-y)/(1-xy), y(1-x)/(1-xy), where C = xy/(xy-1). Checked by hand, not a Lean statement.
 - No -3/4 identification, no volume, no new block. Files: /mnt/project-files/backlog-lanes-2026-12-22-lane3/l71h/. Goes on the next grouped owner card of this thread.
+
+- 2026-12-22: on the grouped owner card in thread "Work the backlog, lane 3 of 3 (evening)" (with dm62, tx5g, n0wz). Strangler diff and paper preflight pass on the local branch; no PR until the owner taps.
