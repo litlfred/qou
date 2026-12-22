@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T11:51:07Z
+updated_at: 2026-12-22T11:52:07Z
 parent: qou-swrm
 ---
 
@@ -407,3 +407,6 @@ Lane B1: PR #17226 opened (owner tap 11:28Z, DR-1171), going to the merge stewar
 
 
 - 2026-12-22 drum thread: qou-085a looked at and released (research-level; already a named premise). qou-u8sr not started: block conj:fibre-rank-naturality says the condition cannot come from the braided structure alone and needs the framework's fibre functor (open issue #12554), so it is research, not a Lean gap.
+
+
+- 2026-12-22 drum thread: qou-uffu closed (already done: fullTwist_eq_smul plus the RibbonTwistRemainder lean.ref; provedIn now ram1997/qou-jyax). qou-ai99 and qou-1eiy handed back. What remains of ai99 is the general-n braid action on V^{⊗n} beside MathlibExt/QuasitriangularYangBaxter.lean, and 1eiy's lean.ref is QOU.MassTheory; both are folders this thread is excluded from.
