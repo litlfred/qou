@@ -76,6 +76,12 @@ $$
   \mu_0 \;=\; \frac{m_e c^2}{\mathfrak{S}_q(e)}.
 $$
 
-   The pure number is therefore $1/\mathfrak{S}_q(e)$, the inverse action of the electron word $\sigma_0\sigma_1\sigma_0$ in the normalisation of the [pair Skein mass formula](#lem:pair-skein-mass-formula).
+   The pure number is therefore $1/\mathfrak{S}_q(e)$, the inverse action of the electron word $\sigma_0\sigma_1\sigma_0$. The action is taken in the normalisation of the mass tower, $\mathfrak{S}_q(e) = q(q-1)$, so $\mu_0$ is the mass-tower energy unit of the [energy-scale remark](#rem:energy-scale-planck),
+
+$$
+  \mu_0 \;=\; E_0 \;=\; \frac{m_e c^2}{q(q-1)},
+$$
+
+   and the pure number is $1/(q(q-1))$. The crossing energy $3\mathfrak{E}_\times$ of the three crossings of $\sigma_0\sigma_1\sigma_0$ is not this action.
 
 **Conclusion.** Collecting the factors, $[2]_q$, $|\mathcal{M}_q|^2$ and, for a uniform charge assignment, $\mathcal{W}_2 = t_1$ are functions of $q$ and the two nuclei; $\mu_0$ sets the units; and $f(Q)$ is an input evaluated at a $Q$-value that is itself computed at $q$. For mixed strands the only further dependence enters through $c_{\mathrm{em}}\,t_2$, which is the dependence the definition states. The rate formula itself is the defining model and is not derived from the categorical action.

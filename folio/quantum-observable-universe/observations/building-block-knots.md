@@ -41,7 +41,7 @@ $$
   +  \sum_{\text{crossings}} \mathfrak{E}_{\times}(q)
 $$
 
-- **Torus knots** ($\mathrm{Vol} = 0$): Mass comes from crossing energy; in the two-strand torus-knot model the trefoil yields $m_{e} = 3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$.
+- **Torus knots** ($\mathrm{Vol} = 0$): Mass comes from crossing energy; in the two-strand torus-knot model the trefoil carries crossing energy $3 \cdot \mathfrak{E}_{\times}(q) \cdot \mu_0$. This is not the electron mass: with $\mu_0 = E_0$ the electron's mass-tower action is $q(q-1)$, so $m_e = q(q-1)\,\mu_0$.
 - **Hyperbolic knots** ($\mathrm{Vol} > 0$): Mass combines volume and crossing terms. At the active proton-pinned aether parameter $q_0$, the figure-eight Higgs period coupling gives $m_\mu / m_e = \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ as a $+211.21\;\mathrm{ppb}$ forward prediction (while the ideal-layer $\mathrm{Cal}_q$ muon-ratio pin stays on hold pending rederivation from the muon carrier).
 - **Links**: Linking numbers and hyperbolic link complements govern multi-component closures, including the primary three-strand charged-lepton ladder ($e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, and $\tau^-: \sigma_0^6\sigma_1^{-1} \to 6^2_1 = T(2,6)$, a torus link with $\mathrm{Vol} = 0$ and linking number $3$).
 

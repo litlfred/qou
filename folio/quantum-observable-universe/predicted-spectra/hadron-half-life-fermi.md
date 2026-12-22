@@ -11,14 +11,13 @@ $$
   = 
   \frac{m_e^5}{2v^4}
   = 
-  \frac{(3\mathfrak{E}_{\times})^5}{2(N_v\mathfrak{E}_{\times})^4}
-   \cdot  \mu_0
+  \frac{81\,m_e}{2N_v^4}
   = 
-  \frac{243\mathfrak{E}_{\times}}{2N_v^4}
+  \frac{81\,q(q-1)}{2N_v^4}
    \cdot  \mu_0,
 $$
 
-with effective weak-scale crossing count $N_v = v / (\mathfrak{E}_{\times}\mu_0)$. This reduces to a pure function of $q$ times $\mu_0$: the Fermi constant is not an independent parameter.
+with effective weak-scale crossing count $N_v = 3v/m_e$ and $m_e = q(q-1)\,\mu_0$, since $\mu_0 = E_0$ ([factor 5 of the half-life proof](#rem:hadron-half-life-derivation)). This reduces to a pure function of $q$ times $\mu_0$: the Fermi constant is not an independent parameter.
 
 **$q$-dependence of the decay rate**
 
@@ -33,7 +32,7 @@ In the classical limit $q = 1$, $s = 0$ and $[2]_1 = 2$; crossing asymmetry vani
 
 **Parameter count**
 
-The half-life formula depends on $q$ (the aether parameter, fixed by the muon-electron mass ratio), $\mu_0$ (the energy unit; by [no free scale](#prop:no-free-scale) it is $m_e c^2$ times a pure number depending on $q$, not a further choice once $\mathrm{Cal}_e$ is fixed), and the nuclear quantum numbers $(p, n)$. Every standard-physics constant decomposes into $q$-dependent factors times $\mu_0$: the electron mass is $m_e = 3\mathfrak{E}_{\times}\mu_0$, the weak scale is $v = N_v\mathfrak{E}_{\times}\mu_0$, and the fine structure constant is $\alpha = q^{-1}/([9]_q \cdot [10]_q)$ ([EM coupling projection](#prop:em-coupling-projection)), which is the **bare** form and sits $-0.155\%$ from CODATA \cite{codata2022}. The Chern-Simons correction is a separate and conjectural addition, stated in [the Chern-Simons block](#rem:em-coupling-chern-simons) rather than in the projection proposition, and its Gram constant $\kappa$ is unproved; with the candidate $\kappa$ at the proton-pinned $q_0$ it leaves $-468\;\mathrm{ppb}$.
+The half-life formula depends on $q$ (the aether parameter, fixed by the muon-electron mass ratio), $\mu_0$ (the energy unit; by [no free scale](#prop:no-free-scale) it is $m_e c^2$ times a pure number depending on $q$, not a further choice once $\mathrm{Cal}_e$ is fixed), and the nuclear quantum numbers $(p, n)$. Every standard-physics constant decomposes into $q$-dependent factors times $\mu_0$: the electron mass is $m_e = q(q-1)\,\mu_0$, the weak scale is $v = N_v m_e/3$, and the fine structure constant is $\alpha = q^{-1}/([9]_q \cdot [10]_q)$ ([EM coupling projection](#prop:em-coupling-projection)), which is the **bare** form and sits $-0.155\%$ from CODATA \cite{codata2022}. The Chern-Simons correction is a separate and conjectural addition, stated in [the Chern-Simons block](#rem:em-coupling-chern-simons) rather than in the projection proposition, and its Gram constant $\kappa$ is unproved; with the candidate $\kappa$ at the proton-pinned $q_0$ it leaves $-468\;\mathrm{ppb}$.
 
 **Open computations**
 

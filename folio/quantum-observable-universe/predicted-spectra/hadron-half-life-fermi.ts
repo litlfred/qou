@@ -10,5 +10,5 @@ export default remark({
   interprets: "def:hadron-half-life",
   label: "rem:hadron-half-life-fermi",
   title: "Fermi-constant relation, $q$-dependence, and parameter count",
-  uses: ["def:hadron-half-life", "prop:em-coupling-projection", "prop:no-free-scale"],
+  uses: ["def:hadron-half-life", "prop:em-coupling-projection", "prop:no-free-scale", "rem:hadron-half-life-derivation"],
 });

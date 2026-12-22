@@ -23,7 +23,7 @@ Substituting the quantum dilogarithm $Q$-value into the Fermi golden rule gives:
 $$
   t_{1/2}
   = 
-  \frac{\ln 2 \cdot 2N_v^4}{243\mathfrak{E}_{\times} \cdot \mu_0}
+  \frac{\ln 2 \cdot 2N_v^4}{81\,q(q-1) \cdot \mu_0}
    \cdot 
   \frac{1}{[2]_q  \cdot  s^2
      \cdot  f(Z_d, Q)}
@@ -34,7 +34,7 @@ $$
   \right|^2,
 $$
 
-where $s = q^{1/2} - q^{-1/2}$ and $\mathfrak{E}_{\times} = \frac{1}{2}(q - q^{-1})$. The parameter $\mu_0$ is the single dimensional scale, and $N_v$ is the effective crossing count of the weak scale ($v = N_v\mathfrak{E}_{\times}\mu_0$). The prefactor replaces $G_F^2m_e^5/(2\pi^3)$ ([hadron half-life](#def:hadron-half-life)). Every quantity is determined by the Iwahori–Hecke algebra computation at $q$, plus $\mu_0$ (unit choice) and $N_v$ (topological invariant of the weak scale).
+where $s = q^{1/2} - q^{-1/2}$ and $\mathfrak{E}_{\times} = \frac{1}{2}(q - q^{-1})$. The parameter $\mu_0$ is the single dimensional scale, and $N_v$ is the effective crossing count of the weak scale ($N_v = 3v/m_e$), with $\mu_0 = E_0 = m_e/(q(q-1))$. The prefactor replaces $G_F^2m_e^5/(2\pi^3)$ ([hadron half-life](#def:hadron-half-life)). Every quantity is determined by the Iwahori–Hecke algebra computation at $q$, plus $\mu_0 = E_0$ (fixed by $\mathrm{Cal}_e$) and $N_v$ (topological invariant of the weak scale).
 
 **Two-level structure (cosimplicial)**
 

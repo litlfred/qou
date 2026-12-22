@@ -11,7 +11,7 @@ Combine the trace ratio with the phase space integral:
 $$
   t_{1/2}
   = 
-  \frac{\ln 2 \cdot 2N_v^4}{243\mathfrak{E}_{\times} \cdot \mu_0}
+  \frac{\ln 2 \cdot 2N_v^4}{81\,q(q-1) \cdot \mu_0}
    \cdot 
   \frac{1}{[2]_q  \cdot  s^2}
    \cdot 
@@ -23,4 +23,4 @@ $$
   \right|^2
 $$
 
-Here $s = q^{1/2} - q^{-1/2}$ is the Skein amplitude, $\mathfrak{E}_{\times} = \frac{1}{2}(q - q^{-1})$ is the :refterm[crossing energy]{#crossing-energy}, $\mu_0$ is the single dimensional scale, and $N_v$ is the effective crossing count of the weak scale ($v = N_v\mathfrak{E}_{\times}\mu_0$). The function $f(Z_d, Q)$ is the Coulomb-corrected phase space integral ([Skein-Coulomb enhancement](#rem:skein-coulomb-enhancement)). The prefactor replaces the standard-physics combination $G_F^2m_e^5/(2\pi^3)$ ([hadron half-life](#def:hadron-half-life)). The product of volume ratios provides the topological part of $|\mathcal{M}_q|^2$.
+Here $s = q^{1/2} - q^{-1/2}$ is the Skein amplitude, $\mathfrak{E}_{\times} = \frac{1}{2}(q - q^{-1})$ is the :refterm[crossing energy]{#crossing-energy}, $\mu_0$ is the single dimensional scale, and $N_v$ is the effective crossing count of the weak scale ($N_v = 3v/m_e$), with $\mu_0 = E_0 = m_e/(q(q-1))$. The function $f(Z_d, Q)$ is the Coulomb-corrected phase space integral ([Skein-Coulomb enhancement](#rem:skein-coulomb-enhancement)). The prefactor replaces the standard-physics combination $G_F^2m_e^5/(2\pi^3)$ ([hadron half-life](#def:hadron-half-life)). The product of volume ratios provides the topological part of $|\mathcal{M}_q|^2$.
