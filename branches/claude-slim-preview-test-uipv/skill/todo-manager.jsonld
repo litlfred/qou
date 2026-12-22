@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/todo-manager.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/slim-preview-test-uipv",
+    "sha": "cc3978c936655738a414347311d27ead89f59cdd",
+    "pr": "claude/slim-preview-test-uipv",
+    "run": "51025365603"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/todo-manager",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "todo-manager",
+      "title": "Session Task Manager (`beans`)",
+      "description": "Maintain and display work-in-progress task lists using the TodoWrite tool. Track implementation progress, open computations, missing Lean files, and blocked items across content blocks.",
+      "instructionsPath": "skills/local/todo-manager.md",
+      "instructionLines": 153,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

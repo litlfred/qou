@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/deployment-auth.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/slim-preview-test-uipv",
+    "sha": "cc3978c936655738a414347311d27ead89f59cdd",
+    "pr": "claude/slim-preview-test-uipv",
+    "run": "51025365603"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/deployment-auth",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "deployment-auth",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/deployment-auth.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

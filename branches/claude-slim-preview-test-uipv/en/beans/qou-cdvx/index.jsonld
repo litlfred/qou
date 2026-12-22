@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cdvx",
+  "dcterms:title": "Triage the 19 producerless witnesses: write a producer, or retire — evidence per witness, no corpus-wide convention change",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T14:22:21Z",
+  "dcterms:modified": "2026-12-15T13:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cdvx--triage-the-19-producerless-witnesses-write-a-produ.md"
+  },
+  "dcterms:description": "In-progress in Round 102 PR litlfred/qou#8453.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-15 round-2 reconcile (milestone drain, thread \"Drain the stability backlog chores\")\n\nCategory: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work; its last in-progress note names a batch-round PR that was closed unmerged on 11-20/11-27, so that work is not on main. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.\n\n## 2026-12-20: measured, resolver fixed (PR #16186)\nThe static audit reported 21 witnesses as PRODUCER_NOT_FOUND. 19 of them have their producer beside the witness, and the resolver did not look there. After the fix 2 are left: chi-helium-4-h12-at-q0-50dps-binding (its scriptFile names a route, and chi_4he_binding_lossless.py refers to it) and q-beta-predicted (its producer is retired)."
+}

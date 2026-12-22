@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ry2a",
+  "dcterms:title": "Formalise fulton-harris1991 in Lean (prop:su2-clebsch-gordan, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-21T22:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ry2a--formalise-fulton-harris1991-in-lean-su2-clebsch-gordan.md"
+  },
+  "dcterms:description": "`prop:su2-clebsch-gordan` (`folio/quantum-observable-universe/quantum-observable-universes/su2-clebsch-gordan.ts`) is provedIn **fulton-harris1991**: Lecture 11, §11.2.\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- No lean.ref.\n- Block caveat: Lean pending: needs the $\\mathcal{U}_q(\\mathfrak{sl}_2)$ Clebsch--Gordan matrix model (F15). Tracked in bean ry2a.\n\nThe block's caveat already says \"Tracked in bean ry2a\", but no such bean existed. This bean takes that id so the reference resolves.\n\n## Done when\n\nLean proves the statement fulton-harris1991 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22 (thread \"Work the backlog, lane 2 of 3 (evening)\"): Already met on main 2ac0bf9141 (read from the block, its authorNotes and the Lean source; not recompiled here). lean.ref `qou:Sl2Mod.su2_clebsch_gordan`; caveat reads \"Resolved 2026-12-15 for the classical statement\"."
+}

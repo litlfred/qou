@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4jgs",
+  "dcterms:title": "Vol I source slips that touch a core definition or q0 (owner tap needed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T19:55:00Z",
+  "dcterms:modified": "2026-12-21T22:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-q4oa/",
+    "dcterms:identifier": "qou-q4oa",
+    "dcterms:title": "Statement-correctness reports (owner-gated content changes)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4jgs--vol1-source-slips-core-owner-tap.md"
+  },
+  "dcterms:description": "The Vol I UN-language translation refresh (qou PR #13579) found these slips. The clear math slips were fixed in qou PR #13603, by Carl's tap on 2026-12-11 19:42Z, \"Fix the 10 clear slips now\". The items below change a core definition, a master parameter or an axiom count, so each one needs Carl's own tap. The list with proposed fixes is in project files: vol1-translation-refresh-2026-12-11/source-fixes-math.md, group B.\n\n1. quantum-universe.md:3 (definition of quantum universe) requires \"an involutive braided anti-automorphic antipode\". #342 says the antipode need not be an involution, and O_q(SU(2)) (q ≠ ±1), the main example, is not involutive. Proposed: drop \"involutive\".\n2. tannaka-krein-overview.md:8 says q's value is fixed by \"the weak-sector lepton-to-electron mass ratio\". The introduction and the Nov 28 pin say m_p/m_e. Proposed: \"proton-to-electron mass ratio\".\n3. quantum-universe-su2.md:11 says \"all four axioms\". The definition has three. Proposed: \"three\".\n4. emergence-intro.md:1 says \"the four axioms\" of a QOU, but qou-axioms-physical-reading.md says five conditions. Make the counts agree.\n\n## Done when\n\nCarl has tapped on each item, and the chosen fixes are merged with the catalogues (translations/<loc>/*.po) updated to match.\n\n## 2026-12-19 — bean hygiene (qou-w3yy)\n\nHad no parent (orphan). Parent set to `qou-q4oa` by the owner-approved 2026-11-22 rule (orphans get a topical epic): owner-gated source slip. Old parent: none.\n\n## 2026-12-21T22:13Z (thread \"Work the backlog, lane 1 of 3 (evening)\")\nRe-checked on main a2f8728695: items 2, 3 and 4 no longer appear in the text. Item 1 (the word \"involutive\" in def:quantum-universe) remains; the owner dropped the axiom S∘S = id on 2026-12-05 and the Lean has no such field. Owner card posted (drop the word and state the condition in ex:involutive-structure-example).\n\n## 2026-12-21, backlog lane 2 (evening)\n\nBranch `claude/project-thread-7qhxct` (commit dc1222fe44), pull request waiting for the owner's card. Antipode no longer \"involutive\"; \"four axioms\" in the definition; axiom-independence says \"first three\". Items 2 and 4 were already fixed on main.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22: the owner tapped \"Open it, bin the old file\" (DR-1161). PR #17002 (issue #17001), head 2ef658befa, is with the merge steward. The involutive-structure example is left to lane 1 (issue #16996): its S o S = id wording is under question by the owner.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22: PR #17002 is merged into main at 2ac0bf9141. All four items are fixed on main. The involutive-structure example stays with lane 1 (issue #16996)."
+}

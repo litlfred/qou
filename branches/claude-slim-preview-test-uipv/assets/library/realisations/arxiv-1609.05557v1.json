@@ -1,0 +1,57 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1609.05557v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1609.05557v1#proposition:1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1"
+   },
+   {
+    "claim": "arxiv-1609.05557v1#theorem:17",
+    "kind": "theorem",
+    "status": "none",
+    "number": "17"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/cc3978c936655738a414347311d27ead89f59cdd/folio/quantum-observable-universe/appendix-formalisation-notes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/cc3978c936655738a414347311d27ead89f59cdd/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/cc3978c936655738a414347311d27ead89f59cdd/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Multiple polylogarithms in weight 4",
+  "reference": "gangl2016-weight4",
+  "authors": [
+   "Herbert Gangl"
+  ],
+  "issued": "2016",
+  "url": "https://arxiv.org/abs/1609.05557"
+ }
+}
