@@ -2,13 +2,13 @@
 # qou-dtd3
 $schema: bean/1.0.0
 title: "CORRECTION: T4 probe used S = A_ω·Im \U0001D519₄₁ linearly. But the actual Stokes phenomenon is exponential: δf ~ A_ω·exp(−\U0001D519/ℏ). Also: A_ω is a discrete integer (DT invariant), NOT a continuous phase source. Median resummation is single-valued — cannot tune ϑ_K. The linear formula S = 3κ(ln²q₀ − ϑ²) may be wrong. Need to re-derive the correct S(\U0001D532_K) relation from the bridge equation."
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-27T15:17:03Z
-updated_at: 2026-11-15T17:33:10Z
+updated_at: 2026-12-22T10:32:11Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -23,3 +23,5 @@ Evidence: The exponential-bridge test was run (`computations/qbeta/qbeta_c3_magn
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+_2026-12-22T10:32:11Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
