@@ -496,3 +496,6 @@ B1 lane: qou-xzlt, qou-epy2 and qou-nalu completed (Whitehead link volume limit 
 2026-12-22, thread "Prove cited descent and Bring results in Lean": k6ch, hd2t, vyjx cores proved, bqt0 algebraic core proved (curve facts stay cited), iext waits on branch lane2-markov-weights. Branch claude/project-thread-o8iu95 at 84619ba9cb; owner card posted for opening the PR. Lane has no further claimed items.
 
 - 2026-12-22 lane R5-N1: saiv proved, 07pq proved for sl2, t3cm flatness proved for all n (branch claude/project-thread-ulzdgk, ab3fb1d80, issue #17388). PR and the leanok correction wait on two owner cards.
+
+
+2026-12-22 16:12Z heartbeat (round 5, owner 15:07Z 'keep all queues filled ... 100% complete'): 1,910 open; stabilization tree 150 (157 at 15:15Z); open cited-result Lean beans 62 (67). The stale-claim sweep released 287 beans into 7 new lanes (F1–F6b). The account is at its concurrent-session limit, so the sibling count is maxed. Witness sweep (qou-5glq, 882 stale) sharded across 4 threads. Cross-repo migration brief written, waiting on the owner to attach cat-harness, tools, core and sci. Map: /mnt/project-files/milestone-drain-2026-12-22/round5/README.md. Only non-claude ready PR: #15963, handed to the steward.
