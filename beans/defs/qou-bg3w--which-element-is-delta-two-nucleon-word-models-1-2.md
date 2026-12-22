@@ -2,13 +2,13 @@
 # qou-bg3w
 $schema: bean/1.0.0
 title: Which element is Delta? Two nucleon-word models (1-/2-crossing vs 11-crossing) both carry the name, and a possible third in pyhecke
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:47:38Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T19:53:53Z
 parent: qou-5vkl
 ---
 
@@ -407,3 +407,6 @@ The question has shifted under the N26 owner ruling (2026-12-14 card "Full rewor
 2. The N26 audit (docs/audits/2026-12-14-n26-invariant-rework-plan.md) records that the bare 9-crossing proton reproduces the quoted tr_M = 0.5444 and that "the eleven-crossing nucleons have no linked producer". Of the six candidates only Δ_S and the 9-crossing model are tied to content or production.
 3. Canonical intra-nucleon word: β_Bor = (σ₀σ₁⁻¹)³ (rulings 2026-12-15, 2026-12-19). The 9-crossing builder's core 3×(σ₀, σ₁⁻¹) is that word, which is a corpus reason, not yet an owner call, to prefer it over the 11-crossing grouped/interleaved models.
 Narrowed close condition: when qbeta-counit-closed-form is restated in characters, state its Δ as the canonical-word element (9-crossing) or Δ_S and record which; the ε half then closes with net's withdrawal. Still needs the owner's pick between Δ_S and the 9-crossing element on a card; left todo, unclaimed.
+
+## 2026-12-22 — close condition met (thread "Clear the stabilization platform chores", lane R5-N4)
+The narrowed condition was: when qbeta-counit-closed-form is restated, state which element its Δ is, on the owner's pick. The owner ruled on 2026-12-22 (owner-rulings.md: Δ on the production word; "derive the gluon from all strands"; card tap "Restate on the full twist"), and 8e3755b646 on main defines Δ = NF(n) − NF(p) on the 15-crossing full-twist word. PR #17272 moved the structural consumers. The production gluon swap stays on qou-yrxx, and the short-model question on qou-hpwf.
