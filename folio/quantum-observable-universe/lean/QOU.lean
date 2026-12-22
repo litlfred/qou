@@ -737,7 +737,6 @@ import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import MathlibExt.CupEigenspace
-import MathlibExt.SchenstedSymmetry
 import MathlibExt.SymplecticLefschetz
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
