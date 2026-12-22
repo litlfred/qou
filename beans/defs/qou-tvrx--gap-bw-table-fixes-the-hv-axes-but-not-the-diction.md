@@ -20,3 +20,7 @@ From qou-qs2u, PR #7825, ChiralityPolarizationHopf.lean. The sigma_0/sigma_1 cha
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8462, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 ## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+- 2026-12-22 probe (preregistered, PR #17172, `computations/probes/photon_eigenline_polarization/`): the eigenlines of ρ(P) in the 2-dim block of H₃(q) are canonical, conjugation-equivariant polarization points of the photon. Δ(φ) = tr² − 4det is a B₃ class invariant over ℤ[q,q⁻¹]. On φ₀₁ = 0 it is positive definite (two real points, linear), and circular pairs need φ₀₁ ≠ 0. At real q the two points are not Hermitian-orthogonal (Squier's form is indefinite). H1–H4 pass, H5 fails (see RESULTS.md).
+
+- What remains: whether the paper should name a photon's polarization points as the eigenlines of ρ(P) instead of the dictionary [φ₁ : λφ₀]. That is a math change and needs an owner card before it goes into a block.
