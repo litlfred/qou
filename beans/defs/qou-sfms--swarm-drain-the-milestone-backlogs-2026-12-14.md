@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T21:52:00Z
+updated_at: 2026-12-22T21:57:30Z
 parent: qou-swrm
 ---
 
@@ -655,3 +655,5 @@ PR #17585 merged 2026-12-22 21:44Z. On main at 286c7ee896 the voice audit finds 
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 B1 lane: qou-jv2n completed on evidence; qou-tgq7 and qou-gd5s proved in Lean, same card as qou-8wbk and qou-vlow (issue #17669). PR #17630 updated to head 15b92c4b79.
+
+## 2026-12-22 — R5-N1: complete reducibility for quantum sl_(r+1) at every q not a root of unity proved (qou-07pq, local, third batch). PR #17618 still open, mergeable.

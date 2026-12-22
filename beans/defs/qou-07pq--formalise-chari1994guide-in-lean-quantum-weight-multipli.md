@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T21:29:56Z
+updated_at: 2026-12-22T21:57:30Z
 parent: qou-pcit
 ---
 
@@ -78,3 +78,14 @@ Layer size: 6 files, 1933 lines (QuantumTensorWeightModule, QuantumTensorReducib
 1. Complete reducibility of EVERY finite-dimensional weight module at an algebraic q (type A). For generic q it is `isCompl_transcendental`. A plan, not checked in Lean: it is enough that an extension of the trivial module by a simple L(mu) splits; L(mu), mu in the root lattice, is a summand of L(nu) (x) L(nu)* for deep nu (count: V^(x)m (x) L(nu) has as many highest-weight vectors of weight nu as V^(x)m has vectors of weight 0, and each summand has at most that many); and a self-extension of L(nu) splits by weights. Estimate 800-1200 lines.
 2. The other simple types: needs the classical input (highest-weight modules simple at q = 1) and a replacement for Schur-Weyl duality.
 The block stays cited (`provedIn` chari1994guide); its status note is updated on the branch.
+
+## 2026-12-22 — sl_(r+1): complete reducibility of every finite-dimensional weight module, every q that is not a root of unity (local branch k-columns-local)
+Any field of characteristic 0, algebraic q included. Axioms: propext, Classical.choice, Quot.sound. This closes open item 1 of the previous note.
+- `QWt.isSimple_notRoot`, `QWt.exists_isCompl_notRoot`, `QWt.prim_eq_notRoot` (`BraidKnotOctonion/QuantumReducibleNotRoot.lean`)
+- General form, any simply-laced symmetric Cartan datum: `QWt.isSimple_of_tensor`, `QWt.exists_isCompl_of_tensor` (`MathlibExt/QuantumWeightDual.lean`). Inputs: every dominant weight has a simple module, and tensor products of two simple modules are completely reducible.
+Route: (a) an extension of the trivial module by a simple S splits once S acts nontrivially N (x) S -> N for some simple N; (b) such N exists for every S with a root weight: N = L(nu), nu deep, by counting the weight nu in N (x) S twice, where dim L(nu)_(nu-beta) is stable for deep nu; (c) duals from the antipode; (d) a highest-weight module of length two contradicts (a) by dimensions. No R-matrix, no central element, no character formula.
+Layer size: 6 files, 2170 lines (MathlibExt/QuantumWeight{Quotient,Invariant,Splitting,Stability,Dual}, BraidKnotOctonion/QuantumReducibleNotRoot); the earlier estimate was 800-1200.
+With this the whole statement of prop:quantum-weight-multiplicities is proved for sl_(n+1).
+
+### Still open
+The other simple types: (1) existence of the simple modules and complete reducibility of L (x) L' at q for types D, E; (2) types that are not simply laced (the coproduct on `QWt` is written for a_ij in {0,-1}). The block stays cited (`provedIn` chari1994guide).
