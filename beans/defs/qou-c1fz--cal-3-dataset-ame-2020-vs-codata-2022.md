@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-10-04T15:10:19Z
-updated_at: 2026-12-22T22:20:48Z
+updated_at: 2026-12-22T22:39:37Z
 parent: qou-2002
 ---
 
@@ -39,3 +39,5 @@ Owner tap 21:25Z: CODATA 2022 for the decay energy. The calibration witness cal-
 
 ## 2026-12-22 second ruling
 Owner tap 22:06Z: switch the default neutron mass to CODATA 2022 too, replacing the ruling of 2026-12-04. Work is on branch claude/neutron-mass-codata-2026-12-22 (every reader re-run with both values).
+
+2026-12-22: PR #17731 (issue #17730), draft while the last checks run.

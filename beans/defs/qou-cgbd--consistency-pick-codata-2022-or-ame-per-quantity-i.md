@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T06:53:56Z
-updated_at: 2026-12-22T22:20:48Z
+updated_at: 2026-12-22T22:39:37Z
 parent: qou-2002
 ---
 
@@ -71,3 +71,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Searched computations/ and tools/ for both m_n literals and for variables named AME or CODATA bound to the other dataset. No m_n mismatch is left: every CODATA-named neutron mass is 939.56542194 and 939.56542179 appears only under AME-derived names or with that comment. Remaining: the choice of default for constants.M_N_MEV, which waits on qou-c1fz.
 
 2026-12-22: the last item (the default for M_N_MEV) is decided: CODATA 2022, owner tap 22:06Z. Branch claude/neutron-mass-codata-2026-12-22.
+
+2026-12-22: PR #17731 (issue #17730) switches the default. Six stored results were already out of date on main before it, for other reasons: delta-lambda-energy-scale-extensivity and qbeta-delta-element-fork-pricing (now fail their own assertion when re-run), derive-binding-bond-type, markov-free-energy-qvalues, probe-9b-gate-interface-algebra, vol-density-per-block-wiring.
