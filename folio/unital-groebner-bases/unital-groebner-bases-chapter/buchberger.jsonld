@@ -28,7 +28,7 @@
     "buchberger",
     "s-polynomial"
   ],
-  "leanRef": "ugb:UGB.UnitalGroebner.Buchberger.buchberger_forward",
+  "leanRef": "ugb:UGB.UnitalGroebner.BuchbergerConverse.isGroebnerBasis_iff_sPolysReduce",
   "text": "buchberger.md",
   "meta": {
     "paperNumber": "8",
