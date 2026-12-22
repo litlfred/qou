@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:23:36Z
-updated_at: 2026-12-22T11:12:12Z
+updated_at: 2026-12-22T11:32:57Z
 parent: qou-9nnz
 ---
 
@@ -118,3 +118,7 @@ _2026-12-22T10:57:11Z_ — Claimed by claude/project-thread-y44opg (drain round 
 Checked against qou `main` at `9f00384e0b`.
 
 _2026-12-22T11:12:12Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 fix (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Fixed in PR #17223** (issue #17222), on the owner's card "Fix the three defects, keep rest". Close when it merges.
+Checked against qou `main` at `6395eb2455`.
