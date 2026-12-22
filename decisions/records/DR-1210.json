@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1224",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1224",
+      "ref": "docs/coordination/owner-rulings.md#L1230",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1230",
       "quote": "Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1224"
+      "note": "from owner-rulings.md line 1230"
     }
   ],
   "summary": "#13103 statement fixes approved as listed; the tritium Q-value statement gets a tracking bean because the parity offset δ₃ = 0 is not derived (corpus grep 2026-12-10…",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1224",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1230",
   "tags": {
     "roles": [
       "adjudicator",

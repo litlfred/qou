@@ -1,15 +1,17 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:bring-residue-resolvent",
+export default definition({
+  label: "def:bring-resolvent",
+  renamedFrom: ["conj:bring-residue-resolvent"],
   tracking: ["qou-e7uk"],
-  title: "Bring residue to canonical resolvent form $1/(1 - h_q \\cdot q^{\\alpha_{\\mathrm{shift}}})$",
+  title: "The Bring resolvent $1/(1 - h_q \\cdot q^{n})$ and the residue it names",
   cites: ["suslin1991", "thurston1978"],
-  uses: [],
-  defines: [],
+  uses: ["sec:introduction-named-choices"],
+  defines: ["bring-resolvent"],
   tags: ["normalization", "no-fitting", "uniqueness", "bring", "residue"],
   lean: { ref: "qou:QOU.BraidKnot.bring_residue_equation" },
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Restated as a definition plus named choice N70 by owner card tap 17:28:10Z 2026-12-15, option \"Definition plus named choice\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Construction of the residue stays tracked by qou-e7uk. Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"so the statement is a conjecture and its Lean carrier states it rather than proving it.\"" },
     {
       kind: "status",

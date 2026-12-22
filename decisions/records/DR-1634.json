@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1505",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1505",
+      "ref": "docs/coordination/owner-rulings.md#L1520",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1520",
       "quote": "Both: test first, then Lean … Both Lean pieces … Compare all three readings first"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1505"
+      "note": "from owner-rulings.md line 1520"
     }
   ],
   "summary": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1505",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1520",
   "tags": {
     "roles": [
       "adjudicator",

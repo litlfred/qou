@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L176",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L176",
+      "ref": "docs/coordination/owner-rulings.md#L180",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L180",
       "quote": "Add the remark … make formal conjectures on needs. work them"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 176"
+      "note": "from owner-rulings.md line 180"
     }
   ],
   "summary": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L176",
+  "targetLabel": "docs/coordination/owner-rulings.md#L180",
   "tags": {
     "roles": [
       "adjudicator",

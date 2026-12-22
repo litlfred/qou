@@ -294,6 +294,94 @@ def schwinger_branch(T, H, c, s: int = 1, dps: int | None = None):
     return certified_real_root(coeffs, (1 - e) / T, (1 + e) / T, dps)
 
 
+
+def _certify_roots(coeffs, n, dps, extra):
+    iv = mpmath.iv
+    old = iv.dps
+    iv.dps = dps + extra
+    try:
+        with mp.workdps(dps + extra):
+            cs = [mp.mpmathify(c) for c in coeffs]
+            zs = mp.polyroots(cs, maxsteps=200 + 20 * n, extraprec=4 * (dps + extra))
+            ci = [iv.mpc(mp.mpc(c).real, mp.mpc(c).imag) for c in cs]
+            zi = [iv.mpc(mp.mpc(z).real, mp.mpc(z).imag) for z in zs]
+        rad = []
+        for i in range(n):
+            den = ci[0]
+            for j in range(n):
+                if j != i:
+                    den = den * (zi[i] - zi[j])
+            w = _iv_horner(ci, zi[i]) / den
+            rad.append(mp.mpf(abs(w).b) * n)
+        bound = mp.mpf(10) ** -dps
+        for i in range(n):
+            if not rad[i] < bound:
+                raise ValueError(f"root {i}: inclusion radius {rad[i]} not below 1e-{dps}")
+            for j in range(i + 1, n):
+                if not mp.mpf(abs(zi[i] - zi[j]).a) > rad[i] + rad[j]:
+                    raise ValueError(f"roots {i}, {j}: inclusion discs overlap")
+    finally:
+        iv.dps = old
+    return zs, rad
+
+
+def certified_poly_roots(coeffs, dps: int | None = None, radii: bool = False):
+    """Every root of ``sum coeffs[i] x^(n-i)`` (real or complex coefficients that
+    are evaluated quantities), each with a certified inclusion disc.
+
+    The approximations come from ``mp.polyroots`` at ``dps + 20`` digits, in its
+    order, so this is a drop-in for it. They are then CERTIFIED, not trusted: with
+    ``w_i = p(z_i) / (a_n prod_{j != i} (z_i - z_j))`` (the Weierstrass correction),
+    every root lies in the union of the discs ``|z - z_i| <= n |w_i|`` and each
+    connected component of m discs holds exactly m roots (Braess-Hadeler inclusion
+    theorem; Petkovic, *Point Estimation of Root Finding Methods*, 2008, Thm 3.1).
+    The ``w_i`` are enclosed with mpmath interval arithmetic, and the call raises
+    ``ValueError`` unless the discs are pairwise disjoint (so each holds exactly
+    one root, counted with multiplicity: the roots are simple) and every radius is
+    below ``10^-dps``.
+
+    As in ``certified_real_root``, the coefficients are taken as exact at the
+    working precision; each root is the algebraic function of them, evaluated as a
+    cut with a proved remainder. A real or imaginary part below the certified
+    radius or below the working precision is set to 0 (as ``mp.polyroots``'
+    ``cleanup`` does), so a real root is returned as an ``mpf``; the roots come in
+    ``mp.polyroots``' order at the working precision. With ``radii=True`` the
+    radii that cover the returned values are returned as well."""
+    dps = mp.dps if dps is None else dps
+    n = len(coeffs) - 1
+    if n < 1:
+        return ([], []) if radii else []
+    err = None
+    for extra in (20, 60, 200):  # a badly conditioned polynomial needs more digits
+        try:
+            zs, rad = _certify_roots(coeffs, n, dps, extra)
+            break
+        except ValueError as e:
+            err = e
+    else:
+        raise err
+    # Keep mp.polyroots' own order at the working precision (callers index into
+    # it): match each working-precision approximation to its certified root.
+    low = mp.polyroots([mp.mpmathify(c) for c in coeffs], maxsteps=200 + 20 * n,
+                       extraprec=4 * dps)
+    order = [min(range(n), key=lambda k: abs(zs[k] - w)) for w in low]
+    if sorted(order) != list(range(n)):
+        raise ValueError("working-precision roots do not match the certified ones")
+    out, rout = [], []
+    eps = mp.mpf(10) ** -dps
+    for k in order:
+        z, r = mp.mpc(zs[k]), rad[k]
+        # A real or imaginary part below the certified radius, or below the working
+        # precision, is not resolved: report 0 for it, as mp.polyroots' ``cleanup``
+        # does. The reported value then lies within r + t of the root.
+        t = max(r, eps * max(1, abs(z)))
+        re_ = z.real if abs(z.real) > t else mp.mpf(0)
+        im_ = z.imag if abs(z.imag) > t else mp.mpf(0)
+        out.append(+re_ if im_ == 0 else +mp.mpc(re_, im_))
+        rout.append(r + t)
+    rad = rout
+    return (out, rad) if radii else out
+
 # -----------------------------------------------------------------------------
 def _self_test() -> int:
     fails = 0

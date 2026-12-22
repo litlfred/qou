@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1647",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1647"
+      "ref": "docs/coordination/owner-rulings.md#L1667",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1667"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1647"
+      "note": "from owner-rulings.md line 1667"
     }
   ],
   "summary": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1647",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1667",
   "tags": {
     "roles": [
       "adjudicator",
