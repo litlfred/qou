@@ -9,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T12:46:09Z
+updated_at: 2026-12-22T12:52:53Z
 parent: qou-pcit
 ---
 
@@ -30,3 +30,8 @@ Lean proves the statement bozejko-speicher1991 gives at the locator above, in th
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed by backlog lane 2 (evening). Plan: the crossing moments expand in q-Hermite polynomials over any commutative ring; for q > 1 an explicit measure (hyperbolic sine of a Gaussian) has these moments, so no Hamburger theorem is needed; no such measure has a finite moment-generating function; no two-mode q-Fock representation exists.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Proved in Lean, whole statement, nothing cited any more: BraidKnotOctonion/QGaussianObstruction.lean, q_gaussian_obstruction (no two-mode q-Fock vacuum for q > 1; growth; Hankel determinants = prod [k]^(n-k); an explicit probability measure, 2 sinh(xi)/sqrt(q-1) with xi a symmetric mixture of two Gaussians; no exponential moment for any such measure). Combinatorics over any commutative ring in MathlibExt/CrossingMoments.lean and CrossingMomentHankel.lean. Axioms propext, Classical.choice, Quot.sound. New written proof. Statement corrected: two or more modes, since the one-mode q-Fock form is positive for q > 1. On branch lane2-markov-weights, stays in progress until merged.
