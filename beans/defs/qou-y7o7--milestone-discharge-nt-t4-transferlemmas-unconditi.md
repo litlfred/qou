@@ -2,13 +2,13 @@
 # qou-y7o7
 $schema: bean/1.0.0
 title: Discharge NT-T4 TransferLemmas → UNCONDITIONAL strong-AJ (provide the class instance)
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-20T04:47:59Z
-updated_at: 2026-11-22T21:52:52Z
+updated_at: 2026-12-22T23:59:05Z
 parent: c7vs
 ---
 
@@ -29,3 +29,10 @@ Done on PR #9141, commit f6b5788f1. TransferLemmas (Machinery/StrongAJFigureEigh
 
 ## 2026-11-22 — merged
 PR #9141 merged to main (3a1a9e87e).
+
+## 2026-12-22 23:59Z claimed
+Thread "Prove cited information and knot results in Lean". Plan for minimality, without character varieties:
+1. If (c0, c1, c2) with coefficients in k[q][q^N] kills J_4_1, eliminating with the known inhomogeneous order-2 recurrence gives alpha J(N) + beta J(N+1) = gamma.
+2. Combining this with the recurrence at N gives X J(N) = Y, and deg J(N) = N(N-1) grows quadratically while X, Y are polynomials in q^N, so X = 0. That is a Riccati equation a beta beta' - b alpha beta' + c alpha alpha' = 0 (prime: m -> qm).
+3. Divide alpha, beta by the common power of q - 1 and set q = 1: A_4_1(L, M) would have a root L in k(M). Its discriminant is not a square, so alpha = beta = 0.
+Defect found: `NoLowOrderHomogAnnihilator` in AJMinimality.lean quantifies over all functions Z -> K as coefficients, and is then false (c0(N) = J(N+1), c1(N) = -J(N), c2 = 0). The coefficients must be polynomials in q^N. Needs an owner card with the proof.

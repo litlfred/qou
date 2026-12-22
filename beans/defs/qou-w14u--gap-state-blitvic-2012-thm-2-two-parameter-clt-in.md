@@ -5,7 +5,7 @@ title: 'GAP: state Blitvic 2012 Thm 2 (two-parameter CLT) in Lean; fix hecke-sat
 status: in-progress
 type: task
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T21:12:00Z
+updated_at: 2026-12-22T23:59:05Z
 parent: qou-5tog
 ---
 
@@ -28,3 +28,5 @@ State-only Lean statement of Thm 2.
 ## 2026-12-22 23:55Z reopened: proof of Theorem 2
 Owner 2026-12-22 22:52Z: approved results "really need to be fully lien proved and not cited". Claimed by thread "Prove cited information and knot results in Lean".
 Plan: (A) reordering a word gives a product of commutation coefficients times the block moments; (B) words that are not pair partitions contribute O(N^(-1/2)); (C) almost-sure law for sums over injections of products of i.i.d. edge weights with a first moment only: truncate, second moments plus Borel-Cantelli for the bounded part, and a maximal inequality for averages over injections (exchangeability) for the tail. The statement on main assumes only E mu^2 finite, which is enough for (C).
+
+2026-12-22 23:59Z: Theorem 2 PROVED, standard axioms: `blitvic_theorem_2` in QOU/Transcendental/Analysis/BlitvicTwoParameterClt/Theorem2.lean. Patch in /mnt/project-files/milestone-drain-2026-12-22/round5/blitvic; owner card pending. The old `Statement` lacked `StarModule C A` (star conjugate-linear).
