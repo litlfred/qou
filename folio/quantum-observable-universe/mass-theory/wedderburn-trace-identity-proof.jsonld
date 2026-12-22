@@ -14,7 +14,8 @@
   "kind": "proof",
   "title": "Proof of Markov-trace normalization for $H_n(q)$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity"
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-trace-identity",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],
   "text": "wedderburn-trace-identity-proof.md",
   "provenance": "authored"

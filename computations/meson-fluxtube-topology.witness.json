@@ -4,8 +4,8 @@
   "description": "Borromean baryon knot is hyperbolic (Vol=2 V_oct); every 2-strand T(2,k) closure has Vol=0. The naive Y-junction -> single-tube (3->2 strand) reduction cannot yield a hyperbolic meson mass-knot. Verification, not fit.",
   "witness": {
     "engine": "snappy-3.3.2",
-    "scriptHash": "56515c1c31ba",
-    "scriptCommitSha": "a421bda5d09a89f8fb8304b3ec40e98f148a5b5a",
+    "scriptHash": "fcca20fecf24",
+    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
     "producer": "computations/meson_fluxtube_topology_probe.py"
   },
   "results": [
@@ -180,7 +180,16 @@
   "all_checks_pass": true,
   "refs": [
     "docs/audits/2026-08-02-meson-fluxtube-junction-reduction.md",
-    "content/quantum-observable-universe/lean/QOU/ParticleInteractions/MesonFluxTubeReduction.lean",
+    "folio/quantum-observable-universe/lean/QOU/ParticleInteractions/MesonFluxTubeReduction.lean",
     "bean qou-qpj9"
-  ]
+  ],
+  "scriptFile": "meson_fluxtube_topology_probe.py",
+  "scriptHash": "fcca20fecf24",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:54:54.211764+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

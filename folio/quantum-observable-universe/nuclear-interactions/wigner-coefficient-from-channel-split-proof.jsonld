@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-wigner-coefficient-from-channel-split"
   ],
-  "leanRef": "qou:QOU.Nuclear.WignerCoefficientFromChannelSplit.contact_energy",
+  "leanRef": "qou:QOU.Nuclear.NucleonPairSums.contact_energy_of_state",
   "text": "wigner-coefficient-from-channel-split-proof.md",
   "provenance": "authored"
 }

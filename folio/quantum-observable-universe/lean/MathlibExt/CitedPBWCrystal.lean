@@ -45,7 +45,8 @@ def moveA2 (x : ℕ × ℕ × ℕ) : ℕ × ℕ × ℕ :=
   (x.2.1 + x.2.2 - min x.1 x.2.2, min x.1 x.2.2, x.1 + x.2.1 - min x.1 x.2.2)
 
 /-- The `A₂` transition map is an involution (the two words play symmetric roles).
-Cited result: arxiv-1606.01978v2#lemma:2.16 -/
+Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
+that the map relates the Lusztig data of the two words) -/
 theorem moveA2_involutive (x : ℕ × ℕ × ℕ) : moveA2 (moveA2 x) = x := by
   obtain ⟨a, b, c⟩ := x
   simp only [moveA2, Prod.mk.injEq]
@@ -58,7 +59,8 @@ theorem moveA2_involutive (x : ℕ × ℕ × ℕ) : moveA2 (moveA2 x) = x := by
     rw [this]; omega
 
 /-- The transition map preserves the weight: the `α`-content `a + b` and the `α'`-content `b + c`.
-Cited result: arxiv-1606.01978v2#lemma:2.16 -/
+Cited result: arxiv-1606.01978v2#lemma:2.16 (part; missing:
+that the map relates the Lusztig data of the two words) -/
 theorem moveA2_weight (a b c : ℕ) :
     let y := moveA2 (a, b, c)
     y.2.1 + y.2.2 = a + b ∧ y.1 + y.2.1 = b + c := by
@@ -109,7 +111,8 @@ def moveB2 (c : ℤ × ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ × ℤ :=
   (c12 + 2 * c122 + c2 - p2, p2 - p1, 2 * p1 - p2, c1 + c12 + c122 - p1)
 
 /-- The `B₂` transition map preserves the weight `x α₁ + y α₂`.
-Cited result: arxiv-1606.01978v2#lemma:2.17 -/
+Cited result: arxiv-1606.01978v2#lemma:2.17 (part; missing:
+that the map relates the Lusztig data of the two words) -/
 theorem moveB2_weight (c1 c12 c122 c2 : ℤ) :
     let d := moveB2 (c1, c12, c122, c2)
     d.2.1 + d.2.2.1 + d.2.2.2 = c1 + c12 + c122 ∧

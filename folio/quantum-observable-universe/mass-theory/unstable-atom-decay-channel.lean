@@ -53,7 +53,7 @@ below from `ContinuousOn` and a sign change, rather than assumed.
   wherever it is needed.
 - **The LP-duality selection input.**  That off the boundary variety any
   energy-minimising partition equals `lam_star` is
-  `prop:mass-coefficient-shadow-price`, taken as a hypothesis.
+  the selection hypothesis of the statement, not derived here.
 - **The boundary variety itself.**  `OnBoundary` is an opaque predicate; that
   it is `{q : ∃ λ₁ ≠ λ₂, |y_{λ₁}(q)| = |y_{λ₂}(q)|}` and has measure zero is
   not encoded, so "generically" is not formalised.
@@ -76,7 +76,6 @@ so the hypothesis constrains the caller's data rather than data an instance
 chose.  The conclusion is not the hypothesis: it is the two-sided
 consequence, reached by composing the selection input with itself through
 `lamStar`. -/
--- Ref: [leitner2026] prop:mass-coefficient-shadow-price (the LP-duality input)
 -- Ref: [leitner2026] braids-and-knots/local-shadow-ordering
 theorem decay_channel_unique {ι : Type*}
     (lamStar : ι) (IsMinimiser : ι → Prop) (OnBoundary : ℝ → Prop) (q : ℝ)

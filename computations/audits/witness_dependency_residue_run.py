@@ -13,11 +13,13 @@ loop, not the comparison logic. Two changes:
      move and aborts unless the loop reports it IDENTICAL. Standalone
      validation is precisely what failed to catch attempt 1.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import json, os, subprocess, sys, time
 from pathlib import Path
 from collections import Counter
 
-ROOT = Path("/home/user/qou"); COMP = ROOT / "computations"
+ROOT = Path(_REPO); COMP = ROOT / "computations"
 T = json.load(open("/tmp/residue_targets.json")); SHA = T["sha"]
 # targets were collected against /home/user/qou; remap onto the worktree so the
 # sweep can never touch the session's tree (the reason attempt 2 was stopped)

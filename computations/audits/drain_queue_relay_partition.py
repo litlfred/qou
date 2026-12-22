@@ -13,11 +13,13 @@ no-op; the loss already happened upstream.
 
 Nothing here writes.
 """
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path("/home/user/qou")
+ROOT = pathlib.Path(_REPO)
 COMP = ROOT / "computations"
 sys.path.insert(0, str(COMP))
 import witness_raw_float64_audit as A  # noqa: E402
