@@ -2,7 +2,7 @@
 # qou-pjfi
 $schema: bean/1.0.0
 title: '[REST S-REST-1] Declare qou''s undeclared directories'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - rest
     - upstream-fa
 created_at: 2026-10-04T16:35:58Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T20:35:30Z
 parent: qou-n4r9
 ---
 
@@ -49,3 +49,6 @@ The `notes` kind now exists (cat-harness-tools 3641e0f, graph-typology-registry.
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 — schemas/ declared (thread "Clear the stabilization platform chores")
+qou.json declares schemas/ (typology `schemas`), with schemas/schemas.json naming no concern group and the two TypeScript modules marked as not schema documents. check-declared-dirs goes 168 → 169 with the same 8 findings; check-concern-groups reports nothing new. It goes into the lane's next PR, after #17535 merges. Patch kept in milestone-drain-2026-12-22/patches/. Left: docs/, which the owner ruled must be split first (2026-10-04).
