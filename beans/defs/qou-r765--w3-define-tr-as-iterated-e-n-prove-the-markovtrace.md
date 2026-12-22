@@ -2,7 +2,7 @@
 # qou-r765
 $schema: bean/1.0.0
 title: 'W3: define tr as iterated E_n; prove the MarkovTrace fields (cyclic + Markov normalization) from the tower'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -150,3 +150,4 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - 2026-12-22 (lane A drain), main 9676a20141: half the tower is on main. `HeckeTemperleyLieb/OcneanuExpectationHecke.lean:86` `condExp m : Hecke (m+1) →ₗ Hecke m` over any CommRing with no hypothesis on q, qi, z, the two Ocneanu rules `condExp_incl`, `condExp_sandwich`, and the colimit `expLim`. But the trace is not *defined* as tr₁ ∘ condExp ∘ ⋯ with cyclicity proved from the tower: existence of a `MarkovTraceFamily` at every z is still only over a field at generic q (`SeminormalRep.ocneanuMarkovTraceEveryZ`). Closing this bean (cyclicity of the iterated condExp over any ring) is exactly what qou-e6db step 4 needs (the Ocneanu trace over the Laurent ring). Still todo.
 - 2026-12-22 claimed by thread "Build knot-theory Lean layer": building `MarkovTraceFamily` over any CommRing as tr (n+1) := tr n ∘ condExp n; cyclicity by the Kassel–Turaev induction (H_{n+1} = H_n + H_n σ_n H_n; bimodule property; σ u σ v case via the braid relation).
 - 2026-12-22: DONE on branch claude/project-thread-c0sy35-r765 @ 7370c6703395: `HeckeTemperleyLieb/OcneanuTraceAnyRing.lean`, `ocneanuTraceFamily q qi z : MarkovTraceFamily K q qi z` over any CommRing, sorry-free, axioms [propext, Classical.choice, Quot.sound]; `eq_ocneanuTrace` (uniqueness). Gates: kg-update-check PASS, strangler-ratchet-diff clean (14). PR waits on the owner card (math PR rule).
+- 2026-12-22: PR #17203 merged. `HeckeTemperleyLieb/OcneanuTraceAnyRing.lean` (`ocneanuTraceFamily`, `eq_ocneanuTrace`) on main. Closed.
