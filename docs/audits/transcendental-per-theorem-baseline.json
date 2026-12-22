@@ -348,7 +348,7 @@
   "QOU/Transcendental/MassTheory/ZagierCaseCDifferentialEquation.lean": 1,
   "QOU/Transcendental/MathlibExt/AlternatingZetaTwoReal.lean": 4,
   "QOU/Transcendental/MathlibExt/ArgumentPrinciple.lean": 2,
-  "QOU/Transcendental/MathlibExt/ArgumentPrincipleAnnulus.lean": 4,
+  "QOU/Transcendental/MathlibExt/ArgumentPrincipleAnnulus.lean": 3,
   "QOU/Transcendental/MathlibExt/BesselAiryReal.lean": 2,
   "QOU/Transcendental/MathlibExt/BlochWignerLobachevsky.lean": 5,
   "QOU/Transcendental/MathlibExt/BorelCaratheodory.lean": 1,
