@@ -2,13 +2,13 @@
 # qou-ffwk
 $schema: bean/1.0.0
 title: 'GAP: 10 conjecture carriers use a trivially-inhabited ''residual = 0'' placeholder'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T15:15:21Z
-updated_at: 2026-12-15T11:56:10Z
+updated_at: 2026-12-22T10:35:16Z
 parent: qou-5p7n
 ---
 
@@ -843,3 +843,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-15 12:10Z drain manager, re-measured on main 129211883: 1 of 10 left: QOU/Observations/VacuumEpsilon.lean:41-44 (residual : ℝ, residual_eq_zero : residual = 0).
 
 - 2026-12-15 12:29Z (carriers thread, relayed): BLOCKED, the corpus has no Geom : Link → ℝ to type VacuumEpsilon's residual against.
+
+## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measuring on current main.

@@ -2,7 +2,7 @@
 # qou-12ge
 $schema: bean/1.0.0
 title: 'Prove or refute conj:volume-tower-decomposition (Vol(K) = sum_n Phi_n(K), tower-level Chern-Simons integrals, absolutely convergent)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - mass-endomorphism
     - hyperbolic-volume
 created_at: 2026-12-11T21:00:00Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T10:35:16Z
 parent: b9cj
 ---
 
@@ -31,3 +31,6 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope (the library is the Poincare polyhedron theorem for ideal tetrahedral gluings, P1-P5). Unchanged; stays open.
+
+## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measuring on current main.

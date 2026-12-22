@@ -2,14 +2,14 @@
 # qou-6l9x
 $schema: bean/1.0.0
 title: 'Macdonald hook telescope: prove the integer-level identity Z_n(Q^r) = ((1-Q^r)/(1-Q))^n'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T20:59:29Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T10:35:16Z
 parent: b9cj
 ---
 
@@ -18,3 +18,6 @@ Block prop:macdonald-hook-telescope (mass-theory). On 2026-12-11 Z_n was defined
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
+
+## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measuring on current main.

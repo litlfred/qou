@@ -2,13 +2,13 @@
 # qou-1vu3
 $schema: bean/1.0.0
 title: 'DEFECT: the only concrete VolumeTowerDecompositions in HyperbolicVolumeTranscendence.lean (volumeTowerDecomp_4_1/5_2/B3) are baselineDecomposition = trivially closed at height 0 (Phi_n=0 for n>=1), which is INCONSISTENT with CSEvaluationFaithful + perpetual obstruction; no CSEvaluationFaithful instance can use them'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T22:14:22Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T10:35:16Z
 parent: b9cj
 ---
 
@@ -36,3 +36,6 @@ P5 (#14934) makes Vol(4_1) and Vol(5_2) unconditional. The baseline tower decomp
 
 ## 2026-12-15 — second look (thread "Build a hyperbolic 3-space library in Lean")
 Second look after P5 merged (#14934): the unconditional volumes `quotientVolume_figureEight_proved` / `quotientVolume_fiveTwo_proved` do not use `VolumeTowerDecomposition`, so this defect is untouched by the library. Stays open; not hyperbolic-library work.
+
+## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measuring on current main.
