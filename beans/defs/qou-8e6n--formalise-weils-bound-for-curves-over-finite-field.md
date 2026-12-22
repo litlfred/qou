@@ -34,3 +34,11 @@ Branch claude/project-thread-q0e601. Starting with M1. Route: Manin's elementary
 
 ## 2026-12-22T19:05:00Z — M1 done on branch (session_01Qmmkt7yHEwrQ5audL7azvr)
 QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 4 * q for every W.IsElliptic over a finite field, all characteristics. Five files under folio/quantum-observable-universe/lean/QOU/MathlibExt/HasseWeil/, commit 342de87abd on claude/project-thread-q0e601, sorry-free, axioms propext/Classical.choice/Quot.sound, compiled lean-direct. Manin's argument: degree of x(Frob - n Q) obeys d(n+1)+d(n-1)=2d(n)+2 via coprime-pair minors; d(0)=q, d(1)=#E. Owner asked on a card whether to open the math PR now. Block text unchanged (Bring's curve is genus 4). Next: M2.
+
+- 2026-12-22 (claude/project-thread-q0e601, a6d9cd08a4): **M2 done.** Stepanov's bound for
+  y^d = g(x) over F_q (d ≥ 2, d | q − 1, gcd(deg g, d) = 1): `(N − q)^2 ≤ C(d, m)^2 · q`,
+  `Polynomial.Stepanov.card_points_sq_le` in `QOU/MathlibExt/Stepanov/*.lean` (7 files, standard
+  axioms only, 0 warnings). Elementary: auxiliary polynomial with distinct-degree nonvanishing,
+  truncated Taylor expansion (no Hasse derivatives), dimension count, level-set bound, d-th root
+  count. Next: M3 (Bombieri–Stepanov via Riemann–Roch for general curves), long-running.
+  PR not opened yet: waiting on the owner's card.
