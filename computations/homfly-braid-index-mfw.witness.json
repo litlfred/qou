@@ -1,8 +1,8 @@
 {
   "engine": "skein-recursion-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-22T00:42:33.338157+00:00",
-  "commitSha": "16f649ac4661fcb62f986694d87ba04a0420b600",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:20:59.775969+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "textbook_homfly_all",
@@ -46,25 +46,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 187,
+  "durationMs": 168,
   "computation": "homfly-braid-index-mfw",
   "scriptFile": "homfly_braid_index_mfw.py",
   "scriptHash": "93b38d5cb18d",
-  "scriptCommitSha": "a9fdd9076315a80dd7d4dd505f62865632f78b66",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/homfly_braid_index_mfw.py"
+    ],
+    "reproduce": "python3 -u computations/homfly_braid_index_mfw.py"
   },
   "description": "Derives braid indices from the exact two-variable HOMFLY of braid closures (descending-diagram skein recursion, integer Laurent arithmetic) via the Morton-Franks-Williams bound spread/2+1. Settles braid index(6_1) = 4: lower bound from spread 6, upper bound from the explicit 4-strand word [1,1,2,-1,-3,2,-3] (SnapPy-identified as 6_1/m032), replacing the literature-recalled value flagged by qou-xpgq. Gated on textbook HOMFLY for 5 links, the Conway specialisation P(v=1,z) for 7 knots, and agreement with the tabulated braid index for the 6 knots not under test, and the torus family T(2,3)..T(4,5) against the theorem braid index = min(p,q) -- T(4,5) pins 4 on a knot that is not 6_1, supplying the 3-vs-4 discrimination the tabulated set cannot. Scope-(a); nothing wired. Bean qou-dr8m.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",

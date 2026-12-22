@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-08T11:46:47.497280+00:00",
-  "commitSha": "1a7408ed1b65af12a5364a2f2587bf128f9d60e0",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T18:10:17.297770+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "exponent_is_minus_one_half_on_tightest_pair",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 21,
   "computation": "one-loop-prefactor-exponent",
   "scriptFile": "one_loop_prefactor_exponent_probe.py",
   "scriptHash": "9f8353bf46d1",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,10 +34,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/one_loop_prefactor_exponent_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/one_loop_prefactor_exponent_probe.py"
   },
   "description": "Measures the exponent p in the prefactor form c_sigma = k*|tau|^p instead of assuming it. Every prior check in this arc computes k_c = c_sigma*|tau|^(1/2) and tests its constancy, which has p = -1/2 substituted in and so cannot see the exponent at all. Here p is free and -1/2 is a prediction. Four manifolds whose c_sigma is determined INDEPENDENTLY of tau (three from colored Jones asymptotics, 5_2 from Ohtsuki's Theorem 1.1), spanning ~1 decade in |tau|. Splits the single assumption recorded in the c_sigma derivation status audit into two, of which only one — that c_sigma depends on tau alone — is still assumed. Derives nothing new; nothing wired.",
   "auditOnly": "docs/audits/2026-08-08-c-sigma-derivation-status.md",
@@ -124,11 +135,11 @@
       },
       {
         "path": "one-loop-ohtsuki-5-2-crosscheck.witness.json",
-        "sha256": "41b1a4b06f560eea762070d59771a9f0f91328db785f3d721443a044b089ce6d",
-        "size_bytes": 1891,
-        "commitSha": null,
-        "scriptCommitSha": null,
-        "computedAt": null
+        "sha256": "8500f57009f6920a7ac40904a5fc9ff53722303af21ff9fcd4960ba18f0da314",
+        "size_bytes": 2422,
+        "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+        "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+        "computedAt": "2026-12-04T19:30:37.452865+00:00"
       }
     ]
   }

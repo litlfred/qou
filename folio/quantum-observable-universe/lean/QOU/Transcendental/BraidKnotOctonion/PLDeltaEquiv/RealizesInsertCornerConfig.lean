@@ -35,7 +35,7 @@ theorem realizes_insertCornerConfig {k : ℕ} {N : Fin k → ℕ}
     ∃ L_hi : PolygonalLink ℝ E, Move L L_hi ∧ Realizes (insertCornerConfig W m c) L_hi := by
   obtain ⟨hk, hcomp⟩ := hL
   set m' : Fin L.k := Fin.cast hk m
-  have hm_eq : L.comp m' = polyOf (W m) := hcomp m
+  have hm_eq : L.comp m' = polyOf ℝ (W m) := hcomp m
   have hva : (L.comp m').v (Fin.last _) = W m (Fin.last (N m + 2)) := by
     cases h : L.comp m' with
     | mk n two_le v =>
@@ -62,7 +62,7 @@ theorem realizes_insertCornerConfig {k : ℕ} {N : Fin k → ℕ}
     rwa [hva, hvb]
   refine ⟨L.insertCollinear m' c hc', L.move_insertCollinear m' c hc', hk, fun i => ?_⟩
   change Function.update L.comp m' ((L.comp m').subdivideLast c) (Fin.cast hk i) =
-    polyOf (insertCornerConfig W m c i)
+    polyOf ℝ (insertCornerConfig W m c i)
   by_cases hi : i = m
   · subst hi
     rw [Function.update_self, hm_eq]

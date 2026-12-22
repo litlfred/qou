@@ -155,8 +155,8 @@ Convert raw format to `extracted-text.md`:
 
 **The scripts live in the `folio-assistant` clone, not in qou.** Invoke them
 across the boundary, as `scripts/migrate-uploads-to-library.py` already does.
-The PDF rungs moved to `cat-harness-tools/scripts/` (mounted at the qou root and
-at `folio-assistant/cat-harness-tools/`); `folio-assistant/scripts/pdf-structure.py`
+The PDF rungs moved to `cat-harness-tools/scripts/` (mounted at the qou
+root); `folio-assistant/scripts/pdf-structure.py`
 no longer exists (checked 2026-12-04):
 
 | Format | Extraction method |
@@ -210,7 +210,7 @@ Four things that matter here and are not guessable from the table:
 Analyze extracted text for formal environments, scientific claims, and document structure:
 
 #### For academic papers (Math + Deductive Logic vs Science + Empirical Evidence):
-Stage-B extraction (`folio-assistant/cat-harness-tools/scripts/extract-candidates.py`, loading `folio-assistant-sci/scripts/extractors/math-environments.py` scoped to `qou`'s `needs` closure) populates `library/<doc-id>/candidates.json` (`ingest-candidates/v1`) and typed `blocks/*.jsonld` nodes. It explicitly differentiates:
+Stage-B extraction (`cat-harness-tools/scripts/extract-candidates.py`, loading `folio-assistant-sci/scripts/extractors/math-environments.py` scoped to `qou`'s `needs` closure) populates `library/<doc-id>/candidates.json` (`ingest-candidates/v1`) and typed `blocks/*.jsonld` nodes. It explicitly differentiates:
 
 1. **Math Claim + Deductive Logic (`claim_domain: "math"`)**:
    - Multi-line formal declarations (`Theorem`, `Proposition`, `Lemma`, `Corollary`, `Definition`, `Conjecture`, `Claim`, `Axiom`, `Postulate`, `Property`, `Fact`, `Criterion`, `Hypothesis`, `Remark`, `Example`), supporting both `Theorem 2.1.` and Bourbaki `2.1. Theorem.` headers and filtering out prose cross-references (`"Theorem 2.1 has..."`).
@@ -384,7 +384,7 @@ Requires `pymupdf` (`pip install pymupdf`) for the outline.
 
 * **A relevance row joins its reference only through an upload source**:
   `source: {kind: "upload", file: "library/<doc-id>/<pdf name>"}`, written with
-  `writeSourceLedger` from `folio-assistant/cat-harness-tools/schemas/library/bib-attestations.ts`.
+  `writeSourceLedger` from `cat-harness-tools/schemas/library/bib-attestations.ts`.
   An `external` source does not join, and `sync-references-library.py` then
   reports the reference as unexamined.
 * **The repo-wide regenerators are stale on main.** `sync-references-library.py
