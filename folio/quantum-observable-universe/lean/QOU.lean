@@ -4769,6 +4769,7 @@ import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.HatPtOfGeneric
 import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.HatPtSpec
 import QOU.Transcendental.MassTheory.KZHolonomy.ArtinGeneration.KzGaugeOfBraidConjPrime
 import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.BraidGauge.KzGaugeOfBraidConj
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfConnected
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfGeneric
 import QOU.Transcendental.MassTheory.KZHolonomy.ConfRegions
