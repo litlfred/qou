@@ -590,3 +590,31 @@ that factor (for example a ratio of q-integers close to 3/2) would be picked aft
 selection, so none is proposed. A real derivation needs a new bridge from the multiplicative Turaev–Viro amplitude of
 two tetrahedra glued along an edge, with a stated spin labelling, to an additive cell weight. That is new mathematics,
 and it is the owner's call whether to start it.
+
+## 24. The Turaev–Viro-to-additive hinge bridge (addendum 14)
+
+Script `tv_hinge.py`, witness `tv_hinge.json`. Exact in q with sympy, evaluated at q₀ = 1.10998.
+Checks: Tet with every label 0 equals 1, and η_TV = −1/(Δ₂·θ(2,2,2)) holds exactly. At q₀, η_TV = 0.106210, which
+matches production's w_hinge/w_tet.
+
+| j (shared edge) | Δ_j | g(j) = Tet[2 2 j; 2 2 2]/θ(2,2,j)² |
+|---|---|---|
+| 0 | 1 | −0.33391 |
+| 2 | 3.04371 | +0.16779 |
+| 4 | 5.22044 | +0.09526 |
+
+* The exact form of η₁ is (q²−q+1)²(q²+q+1)²·P₁₂(q²) / (q²·Φ₁₀(q)·Φ₅(q)·(q¹⁰+q⁸+q⁷+q⁶+q⁴+q³+q²+1)²), where P₁₂ is the
+  palindromic polynomial in the witness. Its value at q₀ is **η₁ = 4.98609**.
+* **P1 held.** Every Δ_j is positive at q₀, so η₁ ≥ 1, as Cauchy–Schwarz requires.
+* w_hinge^B1 = w_tet(η₁ − 1) = 13.525 MeV, which is **37.5 times** production's 0.3604.
+* That moves (a_vol, a_surf) by **(+19.7, +62.3) MeV**, against a demand of (+0.32, +0.88). **The bridge fails** by a
+  factor of about 60.
+
+**What it means.**
+* The finite admissible sum makes the connected ratio large, because g(0) has the opposite sign to g(2) and g(4), so
+  the single-tetrahedron sum Z(t) partly cancels and η₁ is pushed up.
+* With every label fixed, B0, the connected part is exactly zero.
+* So neither of the two natural bridges gives a weight of the size the data ask for. **The hinge stays underived.**
+* The one positive result is an identification: production's η_TV is exactly −1/(Δ₂·θ(2,2,2)), one spin-1 edge
+  dimension times one θ-net, inverted. That is a fact about the present weight, not a derivation of it.
+* Nothing is wired.
