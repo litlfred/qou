@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:45:03Z
-updated_at: 2026-12-22T17:56:22Z
+updated_at: 2026-12-22T18:02:00Z
 parent: qou-rtxm
 ---
 
@@ -279,3 +279,6 @@ Thread "Complete the universe chapter, blocks A–M" (session_01Qmmkt4rWNKiWgFep
 
 ## 2026-12-22 — PR open (session_01Qmmkt5ZMWZazqDu6gwQaua)
 Option 1, tightened: https://github.com/litlfred/qou/pull/17461 (issue #17460). Follows imports one hop in the same Lake root; downgrades only when the import is archimedean (STRONG, or ℝ + ordered tactic) AND the file uses one of its declarations, naming both. Measured over main's 13,413 .lean: base-ring-minimal 1,068 → 813. A path-only rule (any Transcendental/ import) cleared 865/918 inside Transcendental/ and was dropped. The MIXED class in section 2 was already fixed on main by the ORDERED demotion. Completes when 17461 merges.
+
+## 2026-12-22 18:02Z
+PR #17468 (issue in its body): the per-declaration inheritance check. 37 of 213 flagged files read as inherited. Close when it merges.

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-22T16:25:27Z
-updated_at: 2026-12-22T17:46:00Z
+updated_at: 2026-12-22T18:02:00Z
 parent: qou-u3jb
 ---
 
@@ -29,3 +29,6 @@ Nine of the eleven reviewed, all pass: PR #17402 (with qou-122b's block). The ot
 
 ## 2026-12-22 17:46Z
 PR #17402 merged (0601d0de96): nine of the eleven done. categorical-action-jet-sequence and categorical-jet-prolongation still wait for the owner card.
+
+## 2026-12-22 18:02Z
+Owner approved both jet changes in one PR (card, 17:52Z). Draft PR #17464, head 4282b1ecf0. Independent agreement review requested from the coordinator; second owner card due before merge.

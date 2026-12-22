@@ -8,7 +8,7 @@ priority: normal
 tags:
     - pl-knots
 created_at: 2026-11-21T22:45:00Z
-updated_at: 2026-12-15T14:00:00Z
+updated_at: 2026-12-22T18:02:00Z
 parent: qou-rtxm
 ---
 
@@ -135,3 +135,6 @@ Next: check the move sequence by machine, then write it in Lean.
 ## 2026-12-22 PROVED in Lean (owner card next)
 The slide follows from r1, r2par, r2anti, r3 and the join moves, for either sign and any number of turns: `ReidemeisterEquiv.slide`, new file `MathlibExt/LinkDiagramTurnSlide.lean`, sorry-free. The constructor `Move.slide` is removed, so the theorem cannot use it, and `HeckeTemperleyLieb/LinkDiagramMarkov` and `LinkDiagramBraidMarkov` compile against the shorter move list. The `slide` field of `Model.Invariant` is dropped as well. The antiparallel r2 move is needed: Becerra–van Helden (arXiv:2506.15628) have a minimal rotational move set that contains the crossing slides and has only the parallel r2 move.
 Files: /mnt/project-files/universe-chapter-am-2026-12-22/LinkDiagramTurnSlide.lean and turn-slide-other-files.patch.
+
+## 2026-12-22 18:02Z
+Owner approved opening the PR (card, 17:52Z). Draft PR #17462, head 42c483dfec. A second owner card is due before merge.
