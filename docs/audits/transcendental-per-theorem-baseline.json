@@ -342,7 +342,7 @@
   "QOU/Transcendental/MassTheory/TotallyGeodesicFaces.lean": 5,
   "QOU/Transcendental/MassTheory/VolumeIndependenceAudit.lean": 1,
   "QOU/Transcendental/MassTheory/VolumeTranscendental.lean": 1,
-  "QOU/Transcendental/MassTheory/WhiteheadRegulator.lean": 4,
+  "QOU/Transcendental/MassTheory/WhiteheadRegulator.lean": 1,
   "QOU/Transcendental/MassTheory/ZagierCaseCDifferentialEquation.lean": 1,
   "QOU/Transcendental/MathlibExt/AlternatingZetaTwoReal.lean": 4,
   "QOU/Transcendental/MathlibExt/ArgumentPrinciple.lean": 2,
