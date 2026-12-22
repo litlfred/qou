@@ -307,6 +307,13 @@ for f in "${files[@]}"; do
           echo "▸ $f  [⚠ §7c MIXED generic + archimedean → split into two files per §7c]"
           printf '%s\n' "$body" | grep -nE "$RTYPE|$STRONG" | head -6 | sed 's/^/         /'
           action=1
+        elif [ "$hasR" = 1 ] && [ "$hasJ" = 0 ] \
+             && inherited=$(python3 "$ROOT/scripts/lean_inherited_real.py" "$f"); then
+          # Every ℝ here is fixed by an imported declaration, so this file cannot be
+          # generalized on its own (bean qou-9e7p). Informational: it says where the
+          # ring is set, not that the upstream ℝ is needed.
+          echo "▸ $f  [library Lean — ℝ inherited from an import; to generalize, start there]"
+          printf '%s\n' "$inherited" | head -6 | sed 's/^/         from /'
         elif [ "$hasR" = 1 ] && [ "$hasJ" = 0 ]; then
           echo "▸ $f  [⚠ §7c base-ring-minimal: ℝ in type but NO archimedean construct → likely gratuitous; generalize to {R}/[Field R]]"
           printf '%s\n' "$body" | grep -nE "$RTYPE" | head -6 | sed 's/^/         ℝ: /'

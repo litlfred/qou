@@ -176,9 +176,9 @@ theorem riemann_hurwitz_check :
     (since `π₁(SU(2)) = 0`), so the nonabelian MI integral of the
     connection–curvature pair abelianises.  The Cartan component of the
     restricted connection equals the Seiberg–Witten differential `lam_SW = X dz`,
-    and the MI integral at jet level `n` equals the `n`-th prolonged SW period.
+    and the MI integral at jet level `n` is the exponential of the `n`-th prolonged SW period.
 
-    `‖MI∫_{E_c} (∇_A q, L ∧ F⁺)‖_{Jⁿ} = |a_D^(n)| = |∮_{E_c} lam_SW^(n)|`
+    `(MI∫_{E_c} (∇_A q, L ∧ F⁺))_{Jⁿ} = exp(a_D^(n) H) = exp((∮_γ lam_SW^(n)) H)`
 
     Proof outline:
     (1) SU(2) bundle over S² is trivial → connection abelianises to U(1)
@@ -206,20 +206,21 @@ theorem riemann_hurwitz_check :
 
     LaTeX: `\label{conj:mi-sw-abelianisation}` -/
 -- Ref: [yekutieli2015] Amnon Yekutieli, *Nonabelian Multiplicative Integration on Surfaces*, 2015
-class MISWAbelianisation (sw_period mi_integral : ℕ → ℝ) : Prop where
-  /-- Fake-flatness `F_A = B` forces the 2-form datum into the Cartan
-  subalgebra on the exceptional divisor, so the nonabelian MI integral reduces
-  to the classical contour integral of `λ_SW^(n)`. **No instance is provided**;
+class MISWAbelianisation {P G : Type*} [AddMonoid P] [Monoid G]
+    (expH : Multiplicative P →* G) (sw_period : ℕ → P) (mi_integral : ℕ → G) : Prop where
+  /-- On the Cartan line the nonabelian MI integral reduces to the exponential of the contour
+  integral of `λ_SW^(n)`. `expH` is `c ↦ exp (c H)`. **No instance is provided**;
   see the note above. -/
-  abelianises : ∀ k, mi_integral k = sw_period k
+  abelianises : ∀ k, mi_integral k = expH (Multiplicative.ofAdd (sw_period k))
 
-theorem mi_sw_abelianisation
+theorem mi_sw_abelianisation {P G : Type*} [AddMonoid P] [Monoid G]
     (_bs : BringsSurface)
     (n : ℕ)  -- vertical degree (jet level)
-    (sw_period : ℕ → ℝ)  -- |a_D^(n)| for each jet level
-    (mi_integral : ℕ → ℝ)  -- ‖MI∫_{E_c}(∇_A q, L ∧ F⁺)‖_{Jⁿ}
-    [K : MISWAbelianisation sw_period mi_integral]
-    : mi_integral n = sw_period n :=
+    (expH : Multiplicative P →* G)  -- `c ↦ exp (c H)`
+    (sw_period : ℕ → P)  -- `a_D^(n)` for each jet level
+    (mi_integral : ℕ → G)  -- `(MI∫_{E_c}(∇_A q, L ∧ F⁺))_{Jⁿ}`
+    [K : MISWAbelianisation expH sw_period mi_integral] :
+    mi_integral n = expH (Multiplicative.ofAdd (sw_period n)) :=
   K.abelianises n
 
 /-! ## §9  Bring's Surface is a QOU -/
