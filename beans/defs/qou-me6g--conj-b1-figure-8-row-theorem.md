@@ -2,13 +2,13 @@
 # qou-me6g
 $schema: bean/1.0.0
 title: 'Prove or refute conj:b1-figure-8-row-theorem (figure-8 row of the depth correspondence)'
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
     - conjecture-tracking
 created_at: 2026-12-08T00:45:00Z
-updated_at: 2026-12-15T14:00:00Z
+updated_at: 2026-12-22T10:05:00Z
 parent: qou-vwtg
 ---
 
