@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/def-ccg-cosimplicial-identities",
     "papers/quantum-observable-universe/blocks/lem-ccg-crossed-module-structure",
     "papers/quantum-observable-universe/blocks/def-yekutieli-triple",
-    "papers/quantum-observable-universe/blocks/prop-tangent-cosimplicial-group"
+    "papers/quantum-observable-universe/blocks/prop-tangent-cosimplicial-group",
+    "papers/quantum-observable-universe/blocks/prop-twisted-cocycle-lift"
   ],
   "text": "cosimplicial-crossed-groupoid-proof.md",
   "provenance": "authored"

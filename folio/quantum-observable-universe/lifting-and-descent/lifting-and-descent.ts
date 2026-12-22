@@ -189,6 +189,8 @@ export default chapter({
         "ccg-cosimplicial-identities",
         "tangent-cosimplicial-group",
         "tangent-cosimplicial-group-proof",
+        "twisted-cocycle-lift",
+        "twisted-cocycle-lift-proof",
         "cosimplicial-crossed-groupoid",
         "ccg-crossed-module-structure",
         "ccg-crossed-module-structure-proof",
