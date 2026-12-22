@@ -3,6 +3,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import HeckeTemperleyLieb.HoefsmitBranchingOneStrand
+import BraidKnotOctonion.HeckeBranchedMatrix
 
 /-!
 # `prop:hecke-branching-trace-decomposition` — Hecke branching trace decomposition
@@ -206,6 +207,78 @@ theorem hecke_branching_trace_decomposition_one_strand {q : K} (qi : K) (hqi : q
     (seminormal_heckeIncl_branched qi hqi hq2 hN y) (seminormal_scalar_branched qi hqi hq2 hN r)
 
 end OneStrand
+
+/-! ## The branched basis for every split of the strands
+
+For a second factor with any number of strands, both hypotheses hold in the branched
+coordinates of `QOU.SchurWeyl.HeckeBranched.branchedCoord`: there the left block acts by
+`ρ_μ(x) ⊗ 1` and the right block by `1 ⊗ ρ_{μ'}(y)`, with each pair `(μ, μ')` repeated
+`c^ν_{μμ'}` times (`HeckeBranched.finrank_M_eq_lrCoeff`). This is Halverson–Ram's
+Theorem 2.4 for every split; over any field, `q ≠ 0` not a root of unity. -/
+
+section General
+
+open QOU.Mathlib QOU.SchurWeyl QOU.SchurWeyl.HeckeBranched QOU.SchurWeyl.HeckeParabolic
+open QOU.SchurWeyl.SeminormalRep (seminormalRep)
+
+variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+  (m m' : ℕ) (nu : Nat.Partition (m + 1 + m' + 1))
+
+/-- An operator on `V_ν` read in the branched coordinates. -/
+noncomputable def branchedMatrix (X : Module.End K (StandardYoungTableau (partitionShape nu) → K)) :
+    Matrix (Σ p : Block q hq hq2 m m' nu, TL q hq hq2 m m' nu p × TR q hq hq2 m m' nu p)
+      (Σ p : Block q hq hq2 m m' nu, TL q hq hq2 m m' nu p × TR q hq hq2 m m' nu p) K :=
+  LinearMap.toMatrix' ((branchedCoord q hq hq2 m m' nu).symm.toLinearMap ∘ₗ X
+    ∘ₗ (branchedCoord q hq hq2 m m' nu).toLinearMap)
+
+/-- **`prop:hecke-branching-trace-decomposition` for every split of the strands,
+unconditional.** For `x` on the first `m + 1` strands, `y` on the last `m' + 1` and every
+interface element `I` of `H_{M+1}(q)`, with `A_p(I)` the diagonal block of `ρ_ν(I)` at the
+block `p = (μ, μ', k)`, `k < c^ν_{μμ'}`:
+
+1. `tr ρ_ν(x · I · y) = Σ_p tr(A_p(I) · (ρ_μ(x) ⊗ ρ_{μ'}(y)))`;
+2. `χ^ν(I) = Σ_p tr A_p(I)`. -/
+theorem hecke_branching_trace_decomposition_general (x : Hecke K q q⁻¹ m)
+    (y : Hecke K q q⁻¹ m') (I : Hecke K q q⁻¹ (m + 1 + m')) :
+    LinearMap.trace K _ (rhoEnd q hq hq2 m m' nu
+        (blockIncl q q⁻¹ 0 (by omega) x * I
+          * blockIncl q q⁻¹ (m + 1) (by omega) y))
+      = ∑ p, (Matrix.blockDiag' (branchedMatrix q hq hq2 m m' nu (rhoEnd q hq hq2 m m' nu I)) p
+          * (seminormalRep q hq hq2 m (partitionShape_card_succ p.1.1) x
+            ⊗ₖ seminormalRep q hq hq2 m' (partitionShape_card_succ p.1.2) y)).trace ∧
+    LinearMap.trace K _ (rhoEnd q hq hq2 m m' nu I)
+      = ∑ p, (Matrix.blockDiag'
+          (branchedMatrix q hq hq2 m m' nu (rhoEnd q hq hq2 m m' nu I)) p).trace := by
+  set Φ := branchedCoord q hq hq2 m m' nu
+  have htr : ∀ X : Module.End K (StandardYoungTableau (partitionShape nu) → K),
+      LinearMap.trace K _ X = (branchedMatrix q hq hq2 m m' nu X).trace := by
+    intro X
+    have hc : ((Φ.symm : _ →ₗ[K] _) ∘ₗ X ∘ₗ (Φ : _ →ₗ[K] _)) = Φ.symm.conj X := by
+      rw [LinearEquiv.conj_apply, LinearEquiv.symm_symm]; rfl
+    simp only [branchedMatrix]
+    rw [← LinearMap.toMatrix_eq_toMatrix', ← LinearMap.trace_eq_matrix_trace, hc,
+      LinearMap.trace_conj']
+  have hmul : ∀ X Y : Module.End K (StandardYoungTableau (partitionShape nu) → K),
+      branchedMatrix q hq hq2 m m' nu (X * Y)
+        = branchedMatrix q hq hq2 m m' nu X * branchedMatrix q hq hq2 m m' nu Y := by
+    intro X Y
+    simp only [branchedMatrix]
+    rw [← LinearMap.toMatrix'_mul]
+    congr 1
+    refine LinearMap.ext fun v => ?_
+    simp [Module.End.mul_apply]
+  obtain ⟨h1, h2⟩ := hecke_branching_trace_decomposition
+    (fun p : Block q hq hq2 m m' nu => seminormalRep q hq hq2 m (partitionShape_card_succ p.1.1) x)
+    (fun p => seminormalRep q hq hq2 m' (partitionShape_card_succ p.1.2) y)
+    (branchedMatrix q hq hq2 m m' nu (leftRep q hq hq2 m m' nu x))
+    (branchedMatrix q hq hq2 m m' nu (rhoEnd q hq hq2 m m' nu I))
+    (branchedMatrix q hq hq2 m m' nu (rightRep q hq hq2 m m' nu y))
+    (toMatrix_left q hq hq2 m m' nu x) (toMatrix_right q hq hq2 m m' nu y)
+  refine ⟨?_, by rw [htr]; exact h2⟩
+  rw [htr, map_mul, map_mul, hmul, hmul]
+  exact h1
+
+end General
 
 end BranchingDerived
 
