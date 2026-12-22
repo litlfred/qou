@@ -585,7 +585,7 @@ _PROD_PAIRING_NOTE = (
     "strength $G$: a labelled reading, not derived (empirical $1/\\sqrt{A}$ form with the model $w_{\\mathrm{tet}}$ scale)"
 )
 _DLP_LABEL = "| **Deformed-level pairing arm `c1bP`** (shell and Lipkin–Nogami pairing on the $\\Delta N \\le 2$ deformed oscillator levels, $D_{\\mathrm{Thomas}}$, minimised over $(\\beta_2, \\gamma, \\beta_4)$, on the production core and its selected pairing constants; stated as conditional on [`conj:deformed-level-pairing-shell`](folio/quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.md); [witness](computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore.witness.json)):"
-_PROD_ROW_LABEL = "**Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, raw Thomas $D_{\\mathrm{Thomas}}(q_0) = (q_0-1)/(4q_0^2)$ (`N43(b)+(d)`), selected constants N51, N52, N54; " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
+_PROD_ROW_LABEL = "**Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, raw Thomas $D_{\\mathrm{Thomas}}(q_0) = (q_0-1)/(4q_0^2)$ (`N43(b)+(d)`), selected constants N52, N53; N51 and N54 derived from the arm's own spectrum; " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
 _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
     ("Table 3.1b", "**Production arm", f"Nuclear rest masses, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
     ("Table 3.2b", "**Production arm", f"Nuclear binding energy, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
@@ -5068,26 +5068,27 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         # Nuclear aggregate rows: production arm only. Every number reads PRODUCTION_NUCLEAR_ARM
         # (arm_4); the legacy arms stay in the ACCURACY §3 tables. N50 (11/500) is retired in favour
         # of the zero-fit N43(b)+(d) raw Thomas formula D_Thomas(q_0) = (q_0 - 1)/(4 q_0^2); the
-        # remaining typed constants are named choices N51–N54.
+        # remaining typed constants are N52 and N53 (N51 and N54 derived from the arm's own spectrum,
+        # owner cards 2026-12-15 "Adopt both" and 2026-12-22 "Redo it on current main").
         (
             f"| Binding, all $2{{,}}548$ measured nuclides, production arm | Lipkin--Nogami + shared-$A$-core + Pauli $4N$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['binding_2548_median_pct']), 3)}\\%$ (${_fmt_fixed(_m(prod_arm['binding_2548_mean_pct']), 3)}\\%$ mean) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N51](#named-choice-n51)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N52](#named-choice-n52), [N53](#named-choice-n53) ([N51](#named-choice-n51), [N54](#named-choice-n54) derived) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| Nuclear rest masses, all $2{{,}}548$ measured nuclides, production arm | $Z m_p + N m_n - B$ | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['rest_mass_2548_median_pct']), 4)}\\%$ (${_fmt_fixed(_m(prod_arm['rest_mass_2548_mean_pct']), 4)}\\%$ mean) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N51](#named-choice-n51)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N52](#named-choice-n52), [N53](#named-choice-n53) ([N51](#named-choice-n51), [N54](#named-choice-n54) derived) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\beta^-$ decays of nuclei, production arm | ${int(prod_arm['qbeta_1013_exothermic_count'])}$ of $1{{,}}013$ exothermic | "
             f"$1{{,}}009$ $Q_{{\\beta^-}}${_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_pct']), 2)}\\%$ in $Q$ (${_fmt_fixed(_m(prod_arm['qbeta_1009_canonical_median_abs_keV']), 0)}\\;\\mathrm{{keV}}$ median) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N51](#named-choice-n51)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N52](#named-choice-n52), [N53](#named-choice-n53) ([N51](#named-choice-n51), [N54](#named-choice-n54) derived) | {_ref('not compared', 'not-compared')} |"
         ),
         (
             f"| $\\alpha$-decays of $1{{,}}051$ nuclei & $6$-emitter WKB half-lives, production arm | $^{{208}}\\mathrm{{Pb}}$ sub-MeV (${_fmt_fixed(_m(prod_arm['Q_alpha_208Pb_neutral_MeV']), 3, signed=True)}$ vs $+0.517\\;\\mathrm{{MeV}}$) | "
             f"AME2020{_src('ame2020')} | median ${_fmt_fixed(_m(prod_arm['qalpha_1051_median_pct']), 2)}\\%$ in $Q_\\alpha$ (${_fmt_fixed(_m(prod_arm['wkb_6_emitter_median_abs_dex']), 3)}\\;\\mathrm{{dex}}$ $6$-emitter WKB) | "
-            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N51](#named-choice-n51)–[N54](#named-choice-n54) | {_ref('not compared', 'not-compared')} |"
+            f"{_ref('conditional', 'conditional')} on [lipkin-nogami-shared-core-qbeta-qalpha](#conj:lipkin-nogami-shared-core-qbeta-qalpha), raw Thomas $D_{{\\mathrm{{Thomas}}}}(q_0) = (q_0 - 1)/(4q_0^2)$ ([N43](#named-choice-n43)(b)+(d)), selected constants [N52](#named-choice-n52), [N53](#named-choice-n53) ([N51](#named-choice-n51), [N54](#named-choice-n54) derived) | {_ref('not compared', 'not-compared')} |"
         ),
     ]
     dash_replacements: dict[str, str] = {
