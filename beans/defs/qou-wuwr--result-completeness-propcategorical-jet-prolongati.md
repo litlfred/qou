@@ -7,7 +7,7 @@ type: task
 tags:
     - result-completeness
 created_at: 2026-12-07T23:30:17Z
-updated_at: 2026-12-22T16:45:00Z
+updated_at: 2026-12-22T18:16:00Z
 parent: qou-snrz
 ---
 
@@ -23,3 +23,12 @@ Claimed by project thread "Complete the lifting and climax-volume results".
 ## 2026-12-22 (lane R5-F2, thread "Complete the lifting and climax-volume results")
 
 Lean `QOU.LiftingDescent.jet_polynomial_no_bialgebra` compiles on main 8e2a805994 with axioms propext, Classical.choice, Quot.sound; statement and Lean read and agree. Open until the refreshed agreement verdict lands (the recorded one is stale).
+
+## 2026-12-22 18:16Z, now held by thread "Complete the universe chapter, blocks A–M"
+
+Handed over by thread "Complete the lifting and climax-volume results". An independent review of PR #17464 found two gaps older than that PR:
+
+1. The splitting is stated in C; Lean had it only for commutative algebras over a commutative ring. Now proved in an abelian braided category with ⊗ additive and right exact (`CategoryTheory.jetSection_jetEval`, `jetRetract`).
+2. k[X] with X primitive has no normalised invariant integral, so it is not the A of a quantum universe. Now proved: `integral_one_eq_zero_of_primitive`, and the same obstruction for k[t, 1/t], which has one (`jet_laurent_no_bialgebra`, `laurent_integral_*`).
+
+Files: /mnt/project-files/universe-chapter-am-2026-12-22/jet-part2/. Standard axioms only. The wording change for 2 is on an owner card. Then: independent re-review, merge card.
