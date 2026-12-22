@@ -8,6 +8,4 @@ Call the real part of $\mathrm{Li}_n$ the right-parity part when $n$ is odd and 
 
 **Step 4 (count).** Let $\bar x_j$ be the class of $x_j$ in $\mathbb{R}/L_n$. By Step 2 each $\bar y_j = 0$, so $\mathcal{V}_{n,K}$ is spanned by $\bar x_1, \dots, \bar x_m$ and has dimension at most $m = (K-1)/2$. For $n$ odd, Step 3 gives $\sum_j \bar x_j = 0$: the linear map $\mathbb{Q}^m \to \mathbb{R}/L_n$, $c \mapsto \sum_j c_j \bar x_j$, has image $\mathcal{V}_{n,K}$ and kills the nonzero vector $(1,\dots,1)$, so by rank–nullity its image has dimension at most $m - 1 = (K-3)/2$. $\square$
 
-**Lean.** `QOU.BraidKnot.CyclotomicDimensionUpperBound` proves Step 4 for any $\mathbb{Q}$-vector space $W$, subspace $L$ and families `re`, `im` indexed by $m$ pairs: `finrank_newSpan_le` gives $\dim \leq m$ when every `im j` lies in $L$, and `finrank_newSpan_le_pred` gives $\dim \leq m-1$ when moreover $\sum_j$ `re j` lies in $L$. Steps 2 and 3 enter as those two hypotheses; they are the cited propositions.
-
 **Remark (what is open).** Equality would need $\bar x_1, \dots, \bar x_m$ to satisfy no further $\mathbb{Q}$-linear relation. Borel's theorem gives the rank of the regulator lattice in $\mathbb{R}^{m}$, a statement about vectors, not the $\mathbb{Q}$-linear independence of their individual real coordinates; the latter is open at every depth, including $n = 2$.

@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L128",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L128"
+      "ref": "docs/coordination/owner-rulings.md#L132",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L132"
     }
   ],
   "effects": [
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 128"
+      "note": "from owner-rulings.md line 132"
     }
   ],
   "summary": "The type-B muon block's T0 = diag(q², 1) is stated as q² times the double braiding of V with the Verma core M(0); no new parameter",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L128",
+  "targetLabel": "docs/coordination/owner-rulings.md#L132",
   "tags": {
     "roles": [
       "adjudicator",

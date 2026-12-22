@@ -1,11 +1,11 @@
 {
   "engine": "mpmath+numpy",
-  "engineVersion": "mpmath 1.3.0, numpy",
-  "computedAt": "2026-07-25T12:16:45.394059+00:00",
-  "commitSha": "f4e06d6beb12b59ae0821880e2fed998d1a15b95",
+  "engineVersion": "mpmath 1.4.1, numpy",
+  "computedAt": "2026-12-22T16:36:43.846809+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "scriptFile": "computations/probes/borromean_jones_volume_anchor.py",
-  "scriptHash": "6c1bb3999df4",
-  "scriptCommitSha": "f4e06d6beb12b59ae0821880e2fed998d1a15b95",
+  "scriptHash": "79ce1a778d48",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "description": "Colored-Jones volume-conjecture growth rate for the Borromean rings vs Vol(\ud835\udcd1\u2083)=8G \u2014 anchors the leading term of the volume-asymptotics bridge route (W1) from the computable Jones side. Audit-only; no fit; nothing wired.",
   "auditOnly": true,
   "parameters": {
@@ -257,5 +257,8 @@
     },
     "verdict_leading_term_matches": true,
     "target_vol_borromean_8G": 7.327724753417752
-  }
+  },
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

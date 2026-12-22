@@ -99,7 +99,7 @@ def main() -> int:
     # Refine the real solution to match CAL-2 exactly (this gives the canonical q_0)
     def cal2_only_real(u):
         return cal2_observable(mp.mpc(u, 0)) - cal2_target
-    u_real = mp.findroot(cal2_only_real, mp.mpf("1.110"), tol=mp.mpf("1e-45"))
+    u_real = mp.findroot(cal2_only_real, mp.mpf("1.110"), tol=mp.mpf("1e-45"))  # measured-inverse: CAL-2 pin to the measured muon ratio
     print(f"=== Canonical real q_0 from CAL-2 alone ===")
     print(f"  q_0 (real, CAL-2 fit)        = {u_real}")
     print(f"  CAL-3 residual at q_0 (real) = {float(q_beta_observable(mp.mpc(u_real, 0)) - cal3_target):+.6e} MeV")
@@ -131,7 +131,7 @@ def main() -> int:
 
     for label, u_start, v_start in starting_points:
         try:
-            sol = mp.findroot(
+            sol = mp.findroot(  # measured-inverse: joint CAL-2 + CAL-3 pin to measured targets
                 lambda u, v: joint_residual(u, v),
                 (u_start, v_start),
                 tol=mp.mpf("1e-40"),

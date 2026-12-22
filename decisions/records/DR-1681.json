@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1551",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1551",
+      "ref": "docs/coordination/owner-rulings.md#L1566",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1566",
       "quote": "Fix the sentence … Update the explanation … Restate on weights … lean prove all"
     },
     {
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1551"
+      "note": "from owner-rulings.md line 1566"
     }
   ],
   "summary": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1551",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1566",
   "tags": {
     "roles": [
       "adjudicator",

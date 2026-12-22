@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1260",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1260",
+      "ref": "docs/coordination/owner-rulings.md#L1266",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1266",
       "quote": "CAL 123 should be pretty directly associated to alpha_i's... … corpus language can be adjusted / improved if more consistent … Keep fact, add force-scale reading"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1260"
+      "note": "from owner-rulings.md line 1266"
     }
   ],
   "summary": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1260",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1266",
   "tags": {
     "roles": [
       "adjudicator",

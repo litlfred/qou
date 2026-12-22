@@ -35,7 +35,7 @@ is not used elsewhere.
 
 namespace Leitner2005.Thesis.DistCommutativeModel
 
-open MvPowerSeries QOU.FormalGroups Leitner2005.Thesis.DistFiltration
+open MvPowerSeries FormalGroups Leitner2005.Thesis.DistFiltration
   Leitner2005.Thesis.DistMultBasis Leitner2005.Thesis.DistPresentationFull
   Leitner2005.DistPresentation UGB.GrobnerShirshov UGB.GrobnerShirshov.Diamond
 

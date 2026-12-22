@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1506",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1506",
+      "ref": "docs/coordination/owner-rulings.md#L1521",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1521",
       "quote": "all."
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1506"
+      "note": "from owner-rulings.md line 1521"
     }
   ],
   "summary": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1506",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1521",
   "tags": {
     "roles": [
       "adjudicator",

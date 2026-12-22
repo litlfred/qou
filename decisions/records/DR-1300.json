@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1267",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1267",
+      "ref": "docs/coordination/owner-rulings.md#L1273",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1273",
       "quote": "Adopt both"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1267"
+      "note": "from owner-rulings.md line 1273"
     }
   ],
   "summary": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1267",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1273",
   "tags": {
     "roles": [
       "adjudicator",

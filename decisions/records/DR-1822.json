@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1640",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1640"
+      "ref": "docs/coordination/owner-rulings.md#L1659",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1659"
     },
     {
       "kind": "card",
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1640"
+      "note": "from owner-rulings.md line 1659"
     }
   ],
   "summary": "Hold qou-mxnu (the (4,1) Wedderburn block pin under the α_EM chain qou-3l2l) with the other α beans: tracked, no work",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1640",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1659",
   "tags": {
     "roles": [
       "adjudicator",

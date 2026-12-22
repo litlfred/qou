@@ -6,7 +6,7 @@ export default remark({
     "Chirality structure on Goncharov period classes via the bar involution",
   interprets: "prop:hecke-baer-star-generic",
   uses: ["conj:bring-trilog-depth-3-witness"],
-  cites: ["bloch2000"],
+  cites: ["bloch2000", "neumann2004"],
   tags: [
     "chirality",
     "amphichirality",

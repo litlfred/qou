@@ -87,7 +87,7 @@ def main() -> int:
 
     # Required dressings, both attributions of the tension.
     delta_p = M_P_CODATA / m_p_pure_q(q0, m_e) - 1
-    q0_proton = mp.findroot(
+    q0_proton = mp.findroot(  # measured-inverse: proton pin to CODATA m_p
         lambda q: m_p_pure_q(q, m_e) - M_P_CODATA, q0)
     delta_mu = M_MU_CODATA / m_mu_pred(q0_proton, m_e) - 1
 
