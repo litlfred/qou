@@ -1,5 +1,6 @@
 import BraidKnotOctonion.A5LeastHyperbolicChi
 import BraidKnotOctonion.A5VoltageMapChi
+import BraidKnotOctonion.AlternantDiagram
 import BraidKnotOctonion.AngleStructureUniqueness
 import BraidKnotOctonion.BorromeanCanonicalTraceDerivation
 import BraidKnotOctonion.BorromeanThreeCuspNZHessian
@@ -45,8 +46,10 @@ import BraidKnotOctonion.GenusFourFromGermStabilisers
 import BraidKnotOctonion.GluingBridge
 import BraidKnotOctonion.HeckeCarrierSemisimple
 import BraidKnotOctonion.HeckeCrossing
+import BraidKnotOctonion.HeckeFrobeniusFormula
 import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
 import BraidKnotOctonion.HeckeMapFaceSize
+import BraidKnotOctonion.HeckeMurnaghanNakayama
 import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleGeneral
 import BraidKnotOctonion.HeckeSemisimpleReal
@@ -227,6 +230,7 @@ import CompactQuantumMetrics.SDP
 import CompactQuantumMetrics.SDPEmptyConstraints
 import CompactQuantumMetrics.SDPRealUniqueness
 import CompactQuantumMetrics.UniversalDifferentials
+import HeckeTemperleyLieb.AlternantWalk
 import HeckeTemperleyLieb.DemazureFiberTrace
 import HeckeTemperleyLieb.A3BranchingModulusReflection
 import HeckeTemperleyLieb.AxialDistanceBound
