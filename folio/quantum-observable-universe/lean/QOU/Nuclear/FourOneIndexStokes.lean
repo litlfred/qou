@@ -34,6 +34,9 @@ Shift the first tetrahedron: `L_i = Σ_{a, b} q^{-ab} F(a - i, b) F(b, a)` (`SS 
 
 The same family gives the rest of the top row: `S⁺₁₂ = 2 L₀ - L₋₁` (`stokes_m01`).
 
+The coefficient of `q` is `-8` (`coeff_one_stokes`), so the full series has a negative coefficient and
+is not a `q`-dimension (`stokes_ne_of_nonneg`).
+
 Formal power series over `ℤ` throughout. No analysis, and no numerical input. That these series are
 the Stokes matrices of a resummed perturbative series is a statement of analysis; it is cited in
 `QCalculus.FigureEightStokesQSeries` and not used here.
@@ -465,5 +468,74 @@ theorem stokes_m01 (j : ℤ) : cz (stokesPlus ℤ).m01 j = 2 * SS 0 0 j - SS 1 0
   have h' := congrArg (fun a => cz a j) h
   simp only [cz_sub, two, ← two_SS_one, ← SS_zero] at h'
   linarith
+
+/-! ### The series is not a `q`-dimension -/
+
+/-- Modulo `q²`, `G⁰₀ ≡ 1 - q`. -/
+theorem G_zero_low : X ^ 2 ∣ G ℤ 0 1 - (1 - X) := by
+  obtain ⟨u, hu⟩ := G_trunc 0 1 2
+  have h1 : invQPoch ℤ 1 * (1 - X) = 1 := by
+    simpa [invQPoch_eq, QOU.QBeta.TetIndexTriality.iqp_zero] using
+      (QOU.QBeta.TetIndexTriality.iqp_pred 0).symm
+  have h0 : invQPoch ℤ 0 = 1 := by rw [invQPoch_eq, QOU.QBeta.TetIndexTriality.iqp_zero]
+  have e : ∑ n ∈ range (2 + 1), term ℤ 0 1 n =
+      1 - X * invQPoch ℤ 1 ^ 2 + X ^ 3 * invQPoch ℤ 2 ^ 2 := by
+    simp [sum_range_succ, term, expo, h0]; ring
+  rw [e] at hu
+  refine ⟨u + X * invQPoch ℤ 2 ^ 2 - (invQPoch ℤ 1 ^ 2 + invQPoch ℤ 1), ?_⟩
+  linear_combination hu - (X * invQPoch ℤ 1 + X) * h1
+
+/-- Modulo `q²`, `G¹₀ ≡ 1 - 7q`. -/
+theorem G_one_low : X ^ 2 ∣ G ℤ 1 1 - (1 - 7 * X) := by
+  obtain ⟨u, hu⟩ := G_trunc 1 1 2
+  have h1 : invQPoch ℤ 1 * (1 - X) = 1 := by
+    simpa [invQPoch_eq, QOU.QBeta.TetIndexTriality.iqp_zero] using
+      (QOU.QBeta.TetIndexTriality.iqp_pred 0).symm
+  have h0 : invQPoch ℤ 0 = 1 := by rw [invQPoch_eq, QOU.QBeta.TetIndexTriality.iqp_zero]
+  have hE : X ^ 2 ∣ E1 ℤ - (1 - 4 * X) := by
+    rw [X_pow_dvd_iff]
+    intro n hn
+    rw [show (4 : PowerSeries ℤ) = C (4 : ℤ) from (map_ofNat C 4).symm]
+    rw [map_sub, map_sub, coeff_C_mul, coeff_X, coeff_one, E1, coeff_mk]
+    interval_cases n <;> simp
+  obtain ⟨v, hv⟩ := hE
+  have hr : ratio ℤ 0 = 1 + 2 * X * invQPoch ℤ 1 := by
+    have := one_sub_mul_ratio ℤ 0
+    simp only [zero_add, pow_one] at this
+    linear_combination invQPoch ℤ 1 * this - (ratio ℤ 0 - 1 ) * h1
+  have w0 : weight1 ℤ 1 0 = E1 ℤ := by simp [weight1]
+  have w1 : weight1 ℤ 1 1 = E1 ℤ + 2 * ratio ℤ 0 := by simp [weight1]
+  have e : ∑ n ∈ range (2 + 1), term ℤ 1 1 n = E1 ℤ
+      - X * invQPoch ℤ 1 ^ 2 * (E1 ℤ + 2 * ratio ℤ 0)
+      + X ^ 3 * invQPoch ℤ 2 ^ 2 * weight1 ℤ 1 2 := by
+    simp [sum_range_succ, term, expo, h0, w0, w1]; ring
+  rw [e, hr] at hu
+  set a := invQPoch ℤ 1
+  refine ⟨u + v + X * invQPoch ℤ 2 ^ 2 * weight1 ℤ 1 2 - a ^ 2 * (X * v - 4 + 4 * a)
+    - 3 * (a ^ 2 + a), ?_⟩
+  linear_combination hu + (1 - X * a ^ 2) * hv - 3 * (X * a + X) * h1
+
+/-- The coefficient of `q` in `S⁺₁₁` is `-8`. -/
+theorem coeff_one_stokes : coeff 1 (stokesPlus ℤ).m00 = -8 := by
+  have hs : (stokesPlus ℤ).m00 = G ℤ 0 1 * G ℤ 1 1 := by
+    simp only [stokesPlus, halfGram, QCalculus.FigureEightRotated3DIndexConvention.Mat2.mul]; ring
+  obtain ⟨u, hu⟩ := G_zero_low
+  obtain ⟨v, hv⟩ := G_one_low
+  have h : X ^ 2 ∣ (stokesPlus ℤ).m00 - (1 - C (8 : ℤ) * X) := by
+    refine ⟨u * G ℤ 1 1 + (1 - X) * v + 7, ?_⟩
+    rw [hs, show C (8 : ℤ) = (8 : PowerSeries ℤ) from map_ofNat C 8]
+    linear_combination G ℤ 1 1 * hu + (1 - X) * hv
+  have := X_pow_dvd_iff.1 h 1 (by norm_num)
+  rw [map_sub, map_sub, coeff_C_mul, coeff_X, coeff_one, if_neg one_ne_zero, if_pos rfl] at this
+  linarith
+
+/-- **`S⁺₁₁` is not a `q`-dimension**: no series with nonnegative coefficients equals it. This is
+the full series, where `StokesConstantQDimCategoricity.stokesDesc` is its truncation at `q⁴`. -/
+theorem stokes_ne_of_nonneg {p : PowerSeries ℤ} (hp : ∀ k, 0 ≤ coeff k p) :
+    p ≠ (stokesPlus ℤ).m00 := by
+  rintro rfl
+  have := hp 1
+  rw [coeff_one_stokes] at this
+  omega
 
 end QOU.QBeta.FourOneIndex
