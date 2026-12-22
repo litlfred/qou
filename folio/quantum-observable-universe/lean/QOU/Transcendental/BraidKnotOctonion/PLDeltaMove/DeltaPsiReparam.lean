@@ -1,4 +1,5 @@
-import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.SubdivideLastFacts
+import BraidKnotOctonion.Topology.PL.ClosingEdge
+import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.IsCompactSegmentPrime
 
 /-!
 # `PLDeltaMove`, step 8 of 12: `deltaPsi_reparam`
@@ -14,18 +15,6 @@ set_option autoImplicit false
 namespace QOU.MathlibExt.PL
 open Set Metric
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a b c : E} {ρ : ℝ}
-namespace Polygon
-variable (P : Polygon ℝ E)
-
-end Polygon
-
-/-! ### The reparametrization of the Δ-move -/
-
-/-- The unit map: the first `n` pieces are squeezed to `n` of `n + 2`, the closing piece is
-stretched over the last two. -/
-noncomputable def deltaPsi (n : ℕ) (s : ℝ) : ℝ :=
-  max ((n + 1) * s) (2 * (n + 1) * s - n) / (n + 2)
-
 lemma deltaPsi_reparam (n : ℕ) :
     OrientedReparam (fun t => t + (deltaPsi n (Int.fract t) - Int.fract t)) := by
   have hn : (0 : ℝ) < n + 2 := by positivity
