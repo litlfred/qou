@@ -6,12 +6,12 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "q-GENERIC: solves and factors over the symbol `q` and never evaluates at any anchor, so there is no pin to record. Deliberately carries no `q0Value` \u2014 the audit correctly reads one alongside `independent` as a contradiction, since it would mean something did supply a pin. Contrast the step-1 probe `qbeta_d_frame_eigenphase_bar_parity_probe`, which evaluates the ladder at both anchors and so does carry one.",
   "scope": "scope-(a), and NEGATIVE: this narrows where a D-frame ladder derivation may look; it does not supply one. Nothing wired, no c_k value or tier changes, channel stays `disputed`. It does NOT show the decay trace IS the D one \u2014 that is the 2026-08-15 owner ruling.",
-  "computedAt": "2026-08-19T15:41:19.317584+00:00",
-  "commitSha": "03d1c95465daea084a6ce28fbb7986843e8d328b",
+  "computedAt": "2026-12-22T16:47:36.447700+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_d_frame_markov_weights_probe.py",
-  "scriptHash": "2115027678d1",
+  "scriptHash": "6fe51bd2c8b2",
   "assertions": [
     {
       "name": "1_threeRow_vanishes_at_zD",
@@ -59,5 +59,7 @@
     "corroborates": "WenzlWeightVanishing.lean (all n, z_D is Wenzl level r = 2) \u2014 reached here independently from the Markov side",
     "bean": "qou-cds1",
     "flip_flop_guard": "registry section 8 \u2014 no c_k wired"
-  }
+  },
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "durationMs": 0
 }

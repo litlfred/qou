@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1555",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired",
+  "decides": "Retire the Gram-ratio formula or repair it?",
+  "statement": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired:",
+  "topics": [
+    "decision-cards",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Restate on 3 strands, integer exponents",
+      "chosen": true
+    },
+    {
+      "label": "Retire to the recycle bin",
+      "chosen": false
+    },
+    {
+      "label": "Keep as is",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1432",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1432",
+      "quote": "Restate on 3 strands, integer exponents"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/gram.json`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1432"
+    }
+  ],
+  "summary": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1432",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

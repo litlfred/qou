@@ -165,7 +165,8 @@ mp.mp.dps = 60
 
 # Convention values, quoted from the producers that use them.
 E0_A_MEV = "4.18598136329447"        # derive_binding_chain_cooperative
-E0_B_MEV = "0.78233340931"           # binding_canonical's Q_beta_n_MeV
+from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+E0_B_MEV = mp.nstr(mp.mpf(_Q_N_STR), 15)           # binding_canonical's Q_beta_n_MeV
 AME_B_DEUTERON = AME_B_DEUTERON_MEV_VALIDATION
 
 

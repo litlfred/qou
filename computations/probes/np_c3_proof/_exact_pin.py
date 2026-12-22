@@ -10,12 +10,13 @@
   closed-form cut, not an iterated float.
 """
 import sympy as sp
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 q = sp.symbols("q", positive=True)
 _vol = sp.N(2*sp.im(sp.polylog(2, sp.exp(sp.I*sp.pi/3))), 100)
 VOL_MID = sp.Rational(str(_vol))
 VOL_LO, VOL_HI = VOL_MID - sp.Rational(1, 10**90), VOL_MID + sp.Rational(1, 10**90)
-MP_ME = sp.Rational("1836.152673426")   # CAL-1 pin (CODATA 2022)
+MP_ME = sp.Rational(_codata_value("proton-electron mass ratio"))   # CAL-1 pin (CODATA 2022)
 ME = sp.Rational("0.51099895069")       # MeV, comparison only
 
 

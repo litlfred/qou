@@ -647,8 +647,6 @@ export default chapter({
         "cottingham-np-split-comparison",
         "neutron-proton-cottingham-kms-comparison",
         "type-b-higgs-pole-split-comparison",
-        "q-beta-cos-resummation-comparison",
-        "q-beta-cos-resummation-table-data",
         "qbeta-counit-descending-comparison",
         "few-body-tensor-hall-post-comparison",
         "yukawa-resolvent-formfactor-a3-coulomb-shape-comparison",

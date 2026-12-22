@@ -23,7 +23,8 @@ sys.argv = sys.argv[:1] + [F7_DIR]
 import f3d_ratio_bound_probe as RB  # noqa: E402
 
 mp, F2C = RB.mp, RB.F2C
-QB = mp.mpf("0.78233340931")          # Q_beta(n), scored (CAL-2)
+from qou_substrate.constants import Q_NEUTRON_MEV_STR as _Q_N_STR  # noqa: E402  Q_beta(n) = m_n - m_p - m_e, one source (bean qou-q5pf)
+QB = mp.mpf(_Q_N_STR)          # Q_beta(n), scored (CAL-2)
 E0 = mp.mpf("4.2275")                 # posited E_0, alternative
 AME = RB.AME
 
