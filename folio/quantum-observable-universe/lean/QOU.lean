@@ -2223,6 +2223,13 @@ import QOU.MathlibExt.HasseWeil.DegreeRecurrence
 import QOU.MathlibExt.HasseWeil.HasseBound
 import QOU.MathlibExt.HasseWeil.PointCount
 import QOU.MathlibExt.HasseWeil.QuadraticBound
+import QOU.MathlibExt.Stepanov.Nonvanishing
+import QOU.MathlibExt.Stepanov.Taylor
+import QOU.MathlibExt.Stepanov.LinearAlgebra
+import QOU.MathlibExt.Stepanov.LevelSet
+import QOU.MathlibExt.Stepanov.Roots
+import QOU.MathlibExt.Stepanov.Parameters
+import QOU.MathlibExt.Stepanov.PointCount
 import QOU.MathlibExt.OctonionDerivations
 import QOU.MathlibExt.PL
 import QOU.MathlibInfra.ConfinementLayerTower

@@ -1264,6 +1264,36 @@
    "pr": "branch claude/project-thread-q0e601 (Hasse's bound, bean qou-8e6n)",
    "reason": "Hand-reviewed 2026-12-22: the point count of a curve over a finite field F_q, through the factorisation X^q - X = prod (X - a) over F_q."
   },
+  "QOU/MathlibExt/Stepanov/LevelSet.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound counts roots of a polynomial over a finite field F_q (multiplicity count of (X - x)^L | R)."
+  },
+  "QOU/MathlibExt/Stepanov/LinearAlgebra.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's coefficient choice is a dimension count of F-vector spaces (ker_ne_bot_of_finrank_lt on degreeLT F n), which needs F a field."
+  },
+  "QOU/MathlibExt/Stepanov/Parameters.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's level-set bound with the parameters chosen, a corollary of the finite-field statement in LevelSet."
+  },
+  "QOU/MathlibExt/Stepanov/PointCount.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the point count of y^d = g(x) over a finite field F_q, split by the level sets g(x)^c = zeta; inverts the d-th root eta."
+  },
+  "QOU/MathlibExt/Stepanov/Roots.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: the number of d-th roots of an element of a finite field F_q with d | q - 1 (cyclic unit group)."
+  },
+  "QOU/MathlibExt/Stepanov/Taylor.lean": {
+   "field-class": 1,
+   "pr": "branch claude/project-thread-q0e601 (Stepanov's bound, bean qou-8e6n)",
+   "reason": "Hand-reviewed 2026-12-22: Stepanov's vanishing to order L at the points of a finite field F_q (x^q = x), the Frobenius step of the method."
+  },
   "QOU/Nuclear/BondLetterPositiveBasisNoGo.lean": {
    "field-class": 1,
    "pr": "#11896 (base-ring Nuclear batch)",
