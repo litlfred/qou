@@ -353,53 +353,39 @@ theorem isShift (N : ℕ) : IsShift (proj (Finset.range N) : StableEnd R)
     refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j hj => matUnit_mul_of_ne ?_ _ _ _ _
     have := Finset.mem_range.mp hj; omega
 
-/-- For `g` in `GL_N(R)`, the element `g ⊕ g⁻¹` of `GL_{2N}(R)` is elementary. -/
-theorem exists_elementary_shift {N : ℕ} (g : levelGL R N) :
+/-- If `s` moves the coordinates in `A` to those in a disjoint set `B` and `t` moves them back,
+then `g ⊕ g⁻¹` on `A` and `B` is elementary. -/
+theorem exists_elementary_mul_shift {A B : Finset ℕ} (hAB : Disjoint A B) {s t : StableEnd R}
+    (h : IsShift (proj A) s t) (tB : t * proj B = t) (Bs : proj B * s = s)
+    (g : cornerUnits (proj A : StableEnd R)) :
     ∃ u ∈ elementary R, ((u : (StableEnd R)ˣ) : StableEnd R) =
-      ((g : (StableEnd R)ˣ) : StableEnd R) * (isShift N).shift g⁻¹ := by
-  have h := isShift (R := R) N
-  set p : StableEnd R := proj (Finset.range N)
-  set s : StableEnd R := ∑ i ∈ Finset.range N, matUnit (i + N) i 1 with hs
-  set t : StableEnd R := ∑ i ∈ Finset.range N, matUnit i (i + N) 1 with ht
-  let B : Finset ℕ := (Finset.range N).map (addRightEmbedding N)
-  have hB : ∀ i ∈ Finset.range N, i + N ∈ B := fun i hi => Finset.mem_map.mpr ⟨i, hi, rfl⟩
-  have hAB : Disjoint (Finset.range N) B := by
-    rw [Finset.disjoint_left]
-    intro i hi hi'
-    obtain ⟨j, _, rfl⟩ := Finset.mem_map.mp hi'
-    have := Finset.mem_range.mp hi
-    simp at this
-  have tB : t * proj B = t := by
-    rw [ht, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun i hi => matUnit_mul_proj (hB i hi) _ _
-  have Bs : proj B * s = s := by
-    rw [hs, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun i hi => proj_mul_matUnit (hB i hi) _ _
+      ((g : (StableEnd R)ˣ) : StableEnd R) * h.shift g⁻¹ := by
   obtain ⟨g1, g2⟩ := g.2
   obtain ⟨k1, k2⟩ := (g⁻¹).2
   set x : StableEnd R := ((g : (StableEnd R)ˣ) : StableEnd R) with hx
-  set y : StableEnd R := (((g⁻¹ : levelGL R N) : (StableEnd R)ˣ) : StableEnd R) with hy
+  set y : StableEnd R := 
+    (((g⁻¹ : cornerUnits (proj A : StableEnd R)) : (StableEnd R)ˣ) : StableEnd R) with hy
   have xy : x * y = 1 := Units.mul_inv (g : (StableEnd R)ˣ)
   have yx : y * x = 1 := Units.inv_mul (g : (StableEnd R)ˣ)
-  have pa : p * (x - 1 + p) = x - 1 + p := by rw [mul_add, g1, h.pp]
-  have ap : (x - 1 + p) * p = x - 1 + p := by rw [add_mul, g2, h.pp]
-  have pb : p * (y - 1 + p) = y - 1 + p := by rw [mul_add, k1, h.pp]
-  have bp : (y - 1 + p) * p = y - 1 + p := by rw [add_mul, k2, h.pp]
-  have ab : (x - 1 + p) * (y - 1 + p) = p := by
+  have pa : proj A * (x - 1 + proj A) = x - 1 + proj A := by rw [mul_add, g1, h.pp]
+  have ap : (x - 1 + proj A) * proj A = x - 1 + proj A := by rw [add_mul, g2, h.pp]
+  have pb : proj A * (y - 1 + proj A) = y - 1 + proj A := by rw [mul_add, k1, h.pp]
+  have bp : (y - 1 + proj A) * proj A = y - 1 + proj A := by rw [add_mul, k2, h.pp]
+  have ab : (x - 1 + proj A) * (y - 1 + proj A) = proj A := by
     rw [mul_add, ap, add_mul, k1]
     have : (x - 1) * (y - 1) = x * y - x - y + 1 := by
       rw [sub_mul, mul_sub, mul_one, one_mul]; abel
     rw [this, xy]; abel
-  have ba : (y - 1 + p) * (x - 1 + p) = p := by
+  have ba : (y - 1 + proj A) * (x - 1 + proj A) = proj A := by
     rw [mul_add, bp, add_mul, g1]
     have : (y - 1) * (x - 1) = y * x - y - x + 1 := by
       rw [sub_mul, mul_sub, mul_one, one_mul]; abel
     rw [this, yx]; abel
-  obtain ⟨u1, m1, e1⟩ := exists_elementary (R := R) hAB (y := (x - 1 + p) * t)
+  obtain ⟨u1, m1, e1⟩ := exists_elementary (R := R) hAB (y := (x - 1 + proj A) * t)
     (by rw [← mul_assoc, pa]) (by rw [mul_assoc, tB])
-  have q1 : proj B * (s * (y - 1 + p)) = s * (y - 1 + p) := by rw [← mul_assoc, Bs]
-  have q2 : s * (y - 1 + p) * proj (Finset.range N) = s * (y - 1 + p) := by rw [mul_assoc, bp]
-  obtain ⟨u2, m2, e2⟩ := exists_elementary (R := R) hAB.symm (y := -(s * (y - 1 + p)))
+  have q1 : proj B * (s * (y - 1 + proj A)) = s * (y - 1 + proj A) := by rw [← mul_assoc, Bs]
+  have q2 : s * (y - 1 + proj A) * proj (A) = s * (y - 1 + proj A) := by rw [mul_assoc, bp]
+  obtain ⟨u2, m2, e2⟩ := exists_elementary (R := R) hAB.symm (y := -(s * (y - 1 + proj A)))
     ((mul_neg _ _).trans (congrArg Neg.neg q1)) ((neg_mul _ _).trans (congrArg Neg.neg q2))
   obtain ⟨u3, m3, e3⟩ := exists_elementary (R := R) hAB (y := -t)
     ((mul_neg _ _).trans (congrArg Neg.neg h.pt)) ((neg_mul _ _).trans (congrArg Neg.neg tB))
@@ -409,6 +395,24 @@ theorem exists_elementary_shift {N : ℕ} (g : levelGL R N) :
   rw [IsShift.mul_shift_inv]
   simp only [Units.val_mul, e1, e2, e3, e4]
   rw [h.whitehead_identity pa ap pb ab ba, add_sub_cancel_right, add_sub_cancel_right]
+
+/-- For `g` in `GL_N(R)`, the element `g ⊕ g⁻¹` of `GL_{2N}(R)` is elementary. -/
+theorem exists_elementary_shift {N : ℕ} (g : levelGL R N) :
+    ∃ u ∈ elementary R, ((u : (StableEnd R)ˣ) : StableEnd R) =
+      ((g : (StableEnd R)ˣ) : StableEnd R) * (isShift N).shift g⁻¹ := by
+  have hB : ∀ i ∈ Finset.range N, i + N ∈ (Finset.range N).map (addRightEmbedding N) :=
+    fun i hi => Finset.mem_map.mpr ⟨i, hi, rfl⟩
+  refine exists_elementary_mul_shift (B := (Finset.range N).map (addRightEmbedding N))
+    ?_ (isShift N) ?_ ?_ g
+  · rw [Finset.disjoint_left]
+    intro i hi hi'
+    obtain ⟨j, _, rfl⟩ := Finset.mem_map.mp hi'
+    have := Finset.mem_range.mp hi
+    simp at this
+  · rw [Finset.sum_mul]
+    exact Finset.sum_congr rfl fun i hi => matUnit_mul_proj (hB i hi) _ _
+  · rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i hi => proj_mul_matUnit (hB i hi) _ _
 
 theorem commutator_mem_elementary {N : ℕ} (g k : levelGL R N) :
     ((⁅g, k⁆ : levelGL R N) : (StableEnd R)ˣ) ∈ elementary R := by
