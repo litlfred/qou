@@ -2,7 +2,7 @@
 # qou-7y3g
 $schema: bean/1.0.0
 title: 'NOT-LEAN-PROVED (Mathlib gap): Vol(4_1)=2xV_tet, Vol(B_3)=2xV_oct are numerical only'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
@@ -129,3 +129,7 @@ Folded into P5: Vol(4_1) = 2 V_tet becomes unconditional once IdealPoincarePolyh
 ## 2026-12-21, backlog lane 2 (evening)
 
 First half done on main: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_figureEight_proved` gives Vol(4_1) with no hypothesis. The Borromean half (two regular ideal octahedra) is open; the hyperbolic library (Poincare polyhedron theorem for ideal tetrahedra) now makes it feasible by cutting the octahedra into tetrahedra.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (lane 2): both halves are proved in Lean. 4_1: `quotientVolume_figureEight_proved`. Borromean rings: `QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling` (ideal tiling of the image of the Borromean group by eight tetrahedra of shape i over Z[i]; volume 8 D(i) = 8G; standard axioms only). Still cited: Artin's theorem on the group of a closed braid and faithfulness of the representation. Not on main yet: local branch lane2-borromean, patch at /mnt/project-files/borromean-2026-12-22/borromean.patch (applies on PR #17002). Waiting for the owner's card before a PR.
