@@ -13,6 +13,7 @@ import json
 import sys
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -61,6 +62,6 @@ for r in rows:
 out = dict(bean="qou-zf4a", preregistration="computations/benchmarks/PREREGISTRATION_vsepr_angles_zf4a.md",
            rows=rows, passes_per_class_reading={k: f"{a}/{b}" for k, (a, b) in summary.items()},
            note="theta_h2s_deg in the production witness is 90 (pure p, no residual mixing); PureP here follows predict_angle")
-(HERE / "vsepr-angles-zf4a.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "vsepr-angles-zf4a.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
 for r in rows: print(r)
 print(out["passes_per_class_reading"])

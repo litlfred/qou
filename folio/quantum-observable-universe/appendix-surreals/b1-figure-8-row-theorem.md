@@ -1,8 +1,15 @@
-Consider the figure-8 row of [GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence), the depth-2 instance over $F = \mathbb{Q}(\zeta_6)$ indexed by the dominant cell $\lambda_K = (2, 2)$ of $4_1$ in $H_4(q)$. Assume that the Markov-trace pairing of the central idempotent $e_{(2,2)}$ with $\mathrm{Li}_2^q(\zeta_6)$, computed through the Hoefsmit seminormal form, evaluates to $2\,D(\zeta_6)$, where $D$ is the Bloch–Wigner dilogarithm. Then, with no part of Goncharov's or Beilinson's conjectures,
+Let $V$ be the two-dimensional representation, so that a closed loop has value $[2]_q = q + q^{-1}$, and let $\operatorname{tr}_q$ be the quantum trace on $V^{\otimes 4}$, which counts loops. Let $e_{(2,2)}$ be the central idempotent of the cell $\lambda = (2,2)$ on four strands: the unit of the ideal spanned by the Temperley--Lieb diagrams with no through strand. Let $\zeta_6 = e^{i\pi/3}$ and $\mathrm{Li}_2^q(z) = \sum_{n \ge 1} z^n / (n\,[n]_q)$. Then, for every real $q > 0$,
 
 $$
-  \tau_{\mathrm{arch}}\bigl(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6)\bigr)
-  \ \text{generates}\ [\mathrm{Vol}(4_1)] = [2\,\mathrm{Cl}_2(\pi/3)] \in \mathcal{P}_2 / \mathcal{P}_1.
+  \operatorname{tr}_q\bigl(e_{(2,2)}\bigr) = 2 ,
+  \qquad\text{so}\qquad
+  \operatorname{tr}_q\bigl(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6)\bigr) = 2\,\mathrm{Li}_2^q(\zeta_6) ,
 $$
 
-Granting the trace evaluation and the [depth-2 identification](#conj:depth-2-identification-bloch-suslin), the argument that follows derives this row from the Bloch–Suslin depth-2 inclusion, Borel-rank-1 sharpness, and the Murakami–Murakami (2001) coloured-Jones volume asymptotic. The analog for chiral hyperbolic knots ($5_2$, $6_2$, $6_3$, etc.) requires the depth-3 partner (Chern–Simons) and remains open.
+and in the classical limit
+
+$$
+  \lim_{q \to 1} \operatorname{Im}\, \operatorname{tr}_q\bigl(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6)\bigr) = 2\,\mathrm{Cl}_2(\pi/3) .
+$$
+
+The right-hand side is the hyperbolic volume $\mathrm{Vol}(4_1)$ of the figure-eight knot complement \cite{thurston1978, milnor1982}.

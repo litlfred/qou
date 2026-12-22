@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e47788a0be92",
+          "ts": "6f6e837d5ba3",
+          "lean": "6fd80e5d8b65",
+          "lean_statement": "6a2600d3eca9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:37.046Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "30 corrected to 29 subshells (1s1/2 to 1j15/2, degeneracies sum to 184). The Lean evaluates cumSpinOrbitCleared4 at the closures [2,8,...,184] and does not count subshells; agreement unchanged. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:39:37.046Z"
+}

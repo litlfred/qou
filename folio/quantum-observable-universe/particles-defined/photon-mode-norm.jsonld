@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-mode-norm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-mode-norm",
+  "kind": "proposition",
+  "title": "The mode norm $1/(2\\omega)$ is the vacuum variance of an oscillator, over any ring",
+  "cites": [
+    "references/dirac1958",
+    "references/bethe1947"
+  ],
+  "tags": [
+    "photon",
+    "oscillator",
+    "vacuum",
+    "ring-first",
+    "lamb-shift"
+  ],
+  "leanRef": "qou:QOU.StandardModel.PhotonModeNorm.two_omega_vacuum_variance",
+  "text": "photon-mode-norm.md",
+  "provenance": "authored"
+}
