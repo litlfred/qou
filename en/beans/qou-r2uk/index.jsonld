@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:16:44Z",
-  "dcterms:modified": "2026-12-14T23:39:12Z",
+  "dcterms:modified": "2026-12-22T12:34:04Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-r2uk--formalise-existence-of-the-homflypt-polynomial-and.md"
   },
-  "dcterms:description": "prop:skein-generation is case (c): provedIn lickorish1997 Ch. 15 Thm 15.2 (existence and uniqueness of HOMFLYPT). Its lean.ref QOU.LiftingDescent.skein_generation proves abstract subalgebra generation from the complexity data of the context class SkeinGenerationContext; it is a wrapper and does not prove freeness. Related: qou-skgn (self-assuming projection).\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/mass-theory/skein-generation.\n\n## Done when\n\nLean proves that Sk(S³) over Q(a,q) is free of rank one on the unknot (spanning by crossing changes plus the HOMFLYPT functional), on a link-diagram model; lean.ref points at it."
+  "dcterms:description": "prop:skein-generation is case (c): provedIn lickorish1997 Ch. 15 Thm 15.2 (existence and uniqueness of HOMFLYPT). Its lean.ref QOU.LiftingDescent.skein_generation proves abstract subalgebra generation from the complexity data of the context class SkeinGenerationContext; it is a wrapper and does not prove freeness. Related: qou-skgn (self-assuming projection).\n\nOwner card 2026-12-11, verbatim option: \"Cite + Lean bean (Recommended)\" (docs/coordination/owner-rulings.md). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Block: folio/quantum-observable-universe/mass-theory/skein-generation.\n\n## Done when\n\nLean proves that Sk(S³) over Q(a,q) is free of rank one on the unknot (spanning by crossing changes plus the HOMFLYPT functional), on a link-diagram model; lean.ref points at it.\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nqou-ynv6 was a duplicate and is scrapped; the work continues here. Its acceptance test, kept here: the statement in the form the block uses, no empirical values, no new axioms, lean.ref pointing at it, and the block's caveat updated."
 }

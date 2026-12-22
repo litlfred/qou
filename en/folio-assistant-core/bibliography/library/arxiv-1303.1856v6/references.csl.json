@@ -1,0 +1,19 @@
+[
+  {
+    "id": "arxiv-1303.1856v6",
+    "type": "article-journal",
+    "title": "EULER’S CONSTANT: EULER’S WORK AND MODERN DEVELOPMENTS",
+    "author": [
+      {
+        "family": "LAGARIAS",
+        "given": "JEFFREY C."
+      }
+    ],
+    "issued": {
+      "raw": "D:20131027"
+    },
+    "URL": "https://arxiv.org/abs/1303.1856",
+    "abstract": "This paper has two parts. The ﬁrst part surveys Euler’s work o n the con- stant γ = 0 .57721... bearing his name, together with some of his related work on th e gamma function, values of the zeta function, and divergent s eries. The second part describes various mathematical developments involving Eu ler’s constant, as well as another constant, the Euler-Gompertz constant. These deve lopments include connec- tions with arithmetic functions and the Riemann hypothesis , and with sieve methods, random permutations, and random matrix products. It also in cludes recent results on Diophantine approximation and transcendence related to Eu ler’s constant.",
+    "note": "arXiv:1303.1856"
+  }
+]

@@ -691,11 +691,11 @@
           "heading": true
         },
         {
-          "term": "π2f log",
+          "term": "k0π",
           "heading": false
         },
         {
-          "term": "k0π",
+          "term": "π2f log",
           "heading": false
         },
         {
@@ -1319,11 +1319,11 @@
           "heading": false
         },
         {
-          "term": "pich",
+          "term": "yukawa interactions",
           "heading": false
         },
         {
-          "term": "yukawa interactions",
+          "term": "pich",
           "heading": false
         },
         {
@@ -1540,11 +1540,11 @@
       "heading": false
     },
     {
-      "term": "chiral expansion",
+      "term": "qcd lagrangian",
       "heading": false
     },
     {
-      "term": "qcd lagrangian",
+      "term": "chiral expansion",
       "heading": false
     },
     {

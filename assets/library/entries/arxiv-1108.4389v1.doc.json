@@ -479,11 +479,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "four-dimensional cal",
+          "term": "cal scft",
           "heading": false
         },
         {
-          "term": "cal scft",
+          "term": "four-dimensional cal",
           "heading": false
         },
         {
@@ -1194,11 +1194,11 @@
           "heading": false
         },
         {
-          "term": "add",
+          "term": "mathcal",
           "heading": false
         },
         {
-          "term": "mathcal",
+          "term": "add",
           "heading": false
         }
       ],
@@ -1226,11 +1226,11 @@
           "heading": false
         },
         {
-          "term": "four-dimensional theory",
+          "term": "electric-magnetic charges",
           "heading": false
         },
         {
-          "term": "electric-magnetic charges",
+          "term": "four-dimensional theory",
           "heading": false
         },
         {

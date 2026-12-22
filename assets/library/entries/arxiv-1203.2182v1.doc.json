@@ -982,11 +982,11 @@
           "heading": false
         },
         {
-          "term": "operator cal",
+          "term": "aligned lambda",
           "heading": false
         },
         {
-          "term": "aligned lambda",
+          "term": "operator cal",
           "heading": false
         }
       ],
@@ -1286,11 +1286,11 @@
           "heading": false
         },
         {
-          "term": "reca",
+          "term": "refinerecursion",
           "heading": false
         },
         {
-          "term": "refinerecursion",
+          "term": "reca",
           "heading": false
         },
         {

@@ -496,11 +496,11 @@
           "heading": false
         },
         {
-          "term": "excitation energy",
+          "term": "excitation energies",
           "heading": false
         },
         {
-          "term": "excitation energies",
+          "term": "excitation energy",
           "heading": false
         },
         {
@@ -596,11 +596,11 @@
           "heading": false
         },
         {
-          "term": "nuclear chart",
+          "term": "experimental data",
           "heading": false
         },
         {
-          "term": "experimental data",
+          "term": "nuclear chart",
           "heading": false
         },
         {
@@ -2132,7 +2132,7 @@
           "heading": false
         },
         {
-          "term": "average",
+          "term": "inm",
           "heading": false
         }
       ],
@@ -2428,11 +2428,11 @@
           "heading": true
         },
         {
-          "term": "favored decay",
+          "term": "above tmm",
           "heading": false
         },
         {
-          "term": "above tmm",
+          "term": "favored decay",
           "heading": false
         },
         {

@@ -2063,11 +2063,11 @@
           "heading": false
         },
         {
-          "term": "sin big",
+          "term": "geq frac",
           "heading": false
         },
         {
-          "term": "geq frac",
+          "term": "sin big",
           "heading": false
         },
         {
@@ -2423,11 +2423,11 @@
           "heading": false
         },
         {
-          "term": "baker-campbell-hausdorff formula",
+          "term": "bijective exponential",
           "heading": false
         },
         {
-          "term": "bijective exponential",
+          "term": "baker-campbell-hausdorff formula",
           "heading": false
         }
       ],
@@ -2770,6 +2770,10 @@
           "heading": false
         },
         {
+          "term": "delta map",
+          "heading": false
+        },
+        {
           "term": "map germ",
           "heading": false
         },
@@ -2779,10 +2783,6 @@
         },
         {
           "term": "ref prop",
-          "heading": false
-        },
-        {
-          "term": "height",
           "heading": false
         }
       ],

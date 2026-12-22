@@ -1133,12 +1133,12 @@
           "heading": false
         },
         {
-          "term": "kontsevich",
-          "heading": true
-        },
-        {
           "term": "varphi",
           "heading": false
+        },
+        {
+          "term": "kontsevich",
+          "heading": true
         },
         {
           "term": "analytical continuation",
@@ -1683,11 +1683,11 @@
           "heading": false
         },
         {
-          "term": "kontsevich models",
+          "term": "integrable hierarchies",
           "heading": false
         },
         {
-          "term": "integrable hierarchies",
+          "term": "kontsevich models",
           "heading": false
         },
         {
@@ -1973,11 +1973,11 @@
       "heading": false
     },
     {
-      "term": "frac gamma",
+      "term": "delta frac",
       "heading": false
     },
     {
-      "term": "delta frac",
+      "term": "frac gamma",
       "heading": false
     },
     {

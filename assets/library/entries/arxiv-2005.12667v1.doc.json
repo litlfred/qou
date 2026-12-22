@@ -1142,11 +1142,11 @@
           "heading": false
         },
         {
-          "term": "mode frequency",
+          "term": "waveguide geometry",
           "heading": false
         },
         {
-          "term": "waveguide geometry",
+          "term": "mode frequency",
           "heading": false
         },
         {
@@ -1286,15 +1286,15 @@
           "heading": false
         },
         {
-          "term": "josephson energy",
-          "heading": false
-        },
-        {
           "term": "transmon qubit",
           "heading": false
         },
         {
           "term": "transmon regime",
+          "heading": false
+        },
+        {
+          "term": "josephson energy",
           "heading": false
         },
         {
@@ -1989,11 +1989,11 @@
           "heading": false
         },
         {
-          "term": "purcell decay",
+          "term": "purcell rate",
           "heading": false
         },
         {
-          "term": "purcell rate",
+          "term": "purcell decay",
           "heading": false
         },
         {
@@ -2559,11 +2559,11 @@
           "heading": false
         },
         {
-          "term": "ground state",
+          "term": "qubit",
           "heading": false
         },
         {
-          "term": "qubit",
+          "term": "ground state",
           "heading": false
         },
         {
@@ -2907,7 +2907,7 @@
           "heading": false
         },
         {
-          "term": "system frequencies",
+          "term": "transmission line",
           "heading": false
         }
       ],
@@ -3733,11 +3733,11 @@
           "heading": false
         },
         {
-          "term": "cavities separated",
+          "term": "same cavity",
           "heading": false
         },
         {
-          "term": "same cavity",
+          "term": "cavities separated",
           "heading": false
         },
         {
@@ -3773,11 +3773,11 @@
           "heading": false
         },
         {
-          "term": "radiative decay",
+          "term": "superconducting transmission",
           "heading": false
         },
         {
-          "term": "superconducting transmission",
+          "term": "radiative decay",
           "heading": false
         },
         {
@@ -4249,7 +4249,7 @@
           "heading": false
         },
         {
-          "term": "cos",
+          "term": "λec",
           "heading": false
         }
       ],
@@ -4325,12 +4325,12 @@
           "heading": false
         },
         {
-          "term": "transmission line",
-          "heading": false
-        },
-        {
           "term": "input-output",
           "heading": true
+        },
+        {
+          "term": "transmission line",
+          "heading": false
         },
         {
           "term": "oscillator charge",
@@ -4456,15 +4456,11 @@
       "heading": false
     },
     {
-      "term": "qubit coupled",
-      "heading": false
-    },
-    {
       "term": "superconducting qubit",
       "heading": false
     },
     {
-      "term": "cavity frequency",
+      "term": "qubit coupled",
       "heading": false
     },
     {
@@ -4472,12 +4468,16 @@
       "heading": false
     },
     {
-      "term": "qubit state",
+      "term": "cavity frequency",
       "heading": false
     },
     {
       "term": "qubit dephasing",
       "heading": true
+    },
+    {
+      "term": "qubit state",
+      "heading": false
     }
   ],
   "pageLabels": [

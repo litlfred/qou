@@ -1033,11 +1033,11 @@
           "heading": false
         },
         {
-          "term": "injective resolution",
+          "term": "map exti",
           "heading": false
         },
         {
-          "term": "map exti",
+          "term": "injective resolution",
           "heading": false
         },
         {
@@ -1824,7 +1824,7 @@
           "heading": false
         },
         {
-          "term": "letr",
+          "term": "cdimr",
           "heading": false
         }
       ],
@@ -2775,7 +2775,7 @@
           "heading": false
         },
         {
-          "term": "den bergh",
+          "term": "auslander condition",
           "heading": false
         }
       ],

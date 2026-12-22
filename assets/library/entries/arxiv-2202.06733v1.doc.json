@@ -643,12 +643,12 @@
           "heading": false
         },
         {
-          "term": "sta",
-          "heading": true
-        },
-        {
           "term": "psi star",
           "heading": false
+        },
+        {
+          "term": "sta",
+          "heading": true
         },
         {
           "term": "boxed psi",

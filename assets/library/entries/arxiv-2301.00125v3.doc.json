@@ -636,11 +636,11 @@
           "heading": false
         },
         {
-          "term": "equation mathcal",
+          "term": "cdot frac",
           "heading": false
         },
         {
-          "term": "cdot frac",
+          "term": "equation mathcal",
           "heading": false
         },
         {
@@ -1162,15 +1162,15 @@
       "heading": true
     },
     {
-      "term": "equation varkappa",
-      "heading": false
-    },
-    {
       "term": "mathbf big",
       "heading": false
     },
     {
-      "term": "equation because",
+      "term": "equation varkappa",
+      "heading": false
+    },
+    {
+      "term": "cdot big",
       "heading": false
     }
   ],

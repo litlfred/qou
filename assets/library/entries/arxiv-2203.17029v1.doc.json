@@ -515,11 +515,11 @@
           "heading": false
         },
         {
-          "term": "difference equation",
+          "term": "linear difference",
           "heading": false
         },
         {
-          "term": "linear difference",
+          "term": "difference equation",
           "heading": false
         },
         {
@@ -1764,10 +1764,6 @@
           "heading": false
         },
         {
-          "term": "frits beukers",
-          "heading": false
-        },
-        {
           "term": "rinat kashaev",
           "heading": false
         },
@@ -1776,7 +1772,11 @@
           "heading": false
         },
         {
-          "term": "masanobu kaneko",
+          "term": "frits beukers",
+          "heading": false
+        },
+        {
+          "term": "mark graev",
           "heading": false
         }
       ],

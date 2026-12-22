@@ -1704,8 +1704,8 @@
           "heading": false
         },
         {
-          "term": "lyapunov",
-          "heading": true
+          "term": "time label",
+          "heading": false
         }
       ],
       "extract": "\\label{Sec: Lyap and Rind} Let's come back to the relation between circuit clock time and Rindler time. You may think that the arguments were not very compelling but equations \\ref{difference equ} through \\ref{expgro} provide a quantitative basis for the identification. The exponential growth in \\ref{expgro} is expected and should be compared with the OTOC theory of scrambling, especially as applied to black holes.",
@@ -2309,11 +2309,11 @@
           "heading": false
         },
         {
-          "term": "ref box-cor",
+          "term": "ref psi",
           "heading": false
         },
         {
-          "term": "ref psi",
+          "term": "ref box-cor",
           "heading": false
         },
         {

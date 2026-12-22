@@ -1,0 +1,994 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-2007.08280v4",
+  "blocks": [
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:2007.08280v4  [math.NT]  28 Mar 2025\nEXPONENTIAL PERIODS AND O-MINIMALITY\nJOHAN COMMELIN, PHILIPP HABEGGER, AND ANNETTE HUBER\nAbstract. Let α ∈ C be an exponential period. This paper shows\nthat the real and imaginary part of α are up to signs volumes of sets\ndeﬁnable without parameters in the o-minimal structure gen erated by\nthe real exponential function and sin |[0, 1]. This is a weaker analogue of\nthe precise characterisation of ordinary periods as number s whose real\nand imaginary part are up to signs volumes of Q-semi-algebraic sets.\nFurthermore, we deﬁne a notion of naive exponenti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-introduction.md",
+      "narrative": null,
+      "content": "Exponential periods are, roughly speaking, complex number s of the form\n(1)\n∫\nσ\ne−fω\nwhere ω is an algebraic diﬀerential form, f an algebraic function and σ a\ndomain of integration of algebraic nature. They have a conce ptual interpre-\ntation as entries of the period matrix between twisted de Rha m cohomology\nand rapid decay homology; more on this later.\nThe aim of this paper is to give several deﬁnitions that make ( 1) precise,\nand to compare them. Our main result is the following theorem .\nTheorem 0.1 (Theorem 12.4). Letk⊂ C be a subﬁeld such that k is alge-\nbraic over k0 =k∩ R. The followin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Naive exponential periods",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-001-01-naive-exponential-periods.md",
+      "narrative": null,
+      "content": "deﬁnition as one way of making (1) precise.\nDeﬁnition 0.2. Letk⊂ C be a subﬁeld such that k is algebraic overk∩ R.\nA naive exponential period overk is a complex number of the form\n∫\nG\ne−fω\nwhereG⊂ Cn is a pseudo-oriented (not necessarily compact) closed (k∩ R)-\nsemi-algebraic subset, ω is a rational algebraic diﬀerential form on An\nk that\nis regular on G andf is a rational function on An\nk such thatf is regular and\nproper on G and, moreover, f(G) is contained in a strip\nSr,s ={z∈ C|ℜ (z)>r,|ℑ(z)|<s},\nfor some real numbers r,s.\nA pseudo-orientation on G is the choice of an orientation on a ( k∩",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "On o-minimality",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "../sections/sec-002-02-on-o-minimality.md",
+      "narrative": null,
+      "content": "set forth the need for, and the principles of, some form of “ta me” topology.\nO-minimality provides a good theory of “tame” subsets of Rn, avoiding\nCantor sets, fractals, the graph of a space-ﬁlling curve and sin(1/x). In\nrecent years, o-minimality has seen spectacular applicati ons in algebraic\ngeometry, most notably as an important tool in the proof of the Andr´ e–Oort\nconjecture forAg via the Pila–Zannier strategy, see the survey [KUY18].\nThe ‘o’ in “o-minimality” stands for “order”. The concept wa s ﬁrst in-\ntroduced in work of Van den Dries [vdD84] and Pillay–Steinho rn [PS84] at\n1Unfortu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Exponential periods and cohomology",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-003-03-exponential-periods-and-cohomology.md",
+      "narrative": null,
+      "content": "exponential periods lie in a version of Hodge theory for vect or bundles with\nirregular connections. To our knowledge such a theory was ﬁr st considered\nby Deligne, see [DMR07, p. 17]. A systematic study of the peri od isomor-\nphism was started by Bloch and Esnault in [BE00], and fully de veloped by\nHien [Hie07]. He establishes a period isomorphism between d e Rham co-\nhomology of the connection and a suitable homology theory. T he special\nand central case of exponential connections is treated by Hi en and Rou-\ncairol [HR08]. If X is a smooth variety over a ﬁeld k⊂ C and f∈O (X) a\nregular func",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Method of proof",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-004-04-method-of-proof.md",
+      "narrative": null,
+      "content": "dinary periods. Algebraic varieties admit triangulations by semi-algebraic\nsimplices. This allows us to represent homology classes by s emi-algebraic\nsets. In the simplest case, the period pairing on cohomology has the shape\n(σ,ω )↦→\n∫\nσ\ne−fω,\nsuggesting the relation to naive periods. Conversely, the Z ariski closure of\na semi-algebraic set G is an algebraic variety X, and the Zariski closure of\nits boundary is a closed subvariety Y ⊂X.\nThe main new tool compared to the classical case is the real oriented blow-\nup of a smooth analytic variety at some divisor. In the simple st case of P1\nand th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Structure of the paper",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-005-05-structure-of-the-paper.md",
+      "narrative": null,
+      "content": "structure of the paper, and how the diﬀerent theorems contrib ute to the\nmain comparison result.\nEXPONENTIAL PERIODS AND O-MINIMALITY 7\nVol\nPnv Pgnv Pabs\nPlog Pcoh PSmAﬀ\nPmot\nTheorem 5.13\nLemma 5.5\nProposition 11.1\nCorollary 5.21\nProposition 10.1\ntriv Rmk\n9.14\nProposition 12.3Proposition 12.1\nAfter settling notation in Section 1, we review o-minimal st ructures for\nthose readers not familiar with the theory in Section 2. In Se ction 3, we\nintroduce the notion of a deﬁnable Cp-manifold with corners because rapid\ndecay homology has a natural description in such terms. We se t up the\ntheory of in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Outlook",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-006-06-outlook.md",
+      "narrative": null,
+      "content": "periods and o-minimal theory. While the case of ordinary per iods—with\ntheir incarnations as entries of periods matrices or as volu mes of semi-\nalgebraic sets—might be seen as a coincidence, this second instance suggests\n8 JOHAN COMMELIN, PHILIPP HABEGGER, AND ANNETTE HUBER\nthat this is not the case. Bakker, Brunebarbe, Klingler and Tsimerman have\nbeen pursuing a project of making a systematic use of tame geo metry in\nHodge theory and apply it successfully to questions related to the Hodge\nconjecture. A central tool was their GAGA theory merging com plex spaces\nwith o-minimal geometry. We hop",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgements",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-007-acknowledgements.md",
+      "narrative": null,
+      "content": "ing two of us (Commelin and Huber) not only the formalism but a lso the\nintuition of o-minimal theory. The review of o-minimal theo ry in Section 2\nowes a lot to his talks. We also thank Fabrizio Barroero and Reid Barton for\ndiscussions on o-minimality and Lou van den Dries for carefu lly explaining\naspects of Cp-cell decomposition and triangulation.\nWe thank Marco Hien, Ulf Persson and Claus Scheiderer for ans wering\nquestions on the real oriented blow-up. Stefan Kebekus shar ed his insights\non blow-ups in algebraic geometry. Finally, we appreciated the help of Na-\ndine Große with the theory",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Notation and preliminaries",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-008-1-notation-and-preliminaries.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Fields of definition",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-009-11-fields-of-definition.md",
+      "narrative": null,
+      "content": "ℑ(z) for its real and imaginary part. Let k⊂ C be a subﬁeld. We denote by\nk0 the intersection k∩ R, by ¯k the algebraic closure of k in C, and by ˜k the\nreal closure of k0 in R. Note that k is not automatically algebraic over k0.\n(For example, let a,b ∈ R be such that trdeg Q(Q(a,b )) = 2, and consider\nk = Q(a +bi). Then k0 = Q.) The following conditions on k are equivalent:\nk0⊂k is alg. ⇐⇒ k0⊂ ¯k is alg. ⇐⇒ ˜k⊂ ¯k is alg. ⇐⇒ [¯k : ˜k] = 2.\nIf k satisﬁes these conditions, then so does every intermediate extension\nk⊂L⊂ C with k⊂L algebraic.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Categories of varieties",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-010-12-categories-of-varieties.md",
+      "narrative": null,
+      "content": "mean a quasi-projective reduced separated scheme of ﬁnite t ype overk. We\ndenote the associated analytic space on X(C) by X an.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Good compactifications",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-011-13-good-compactifications.md",
+      "narrative": null,
+      "content": "smooth of pure dimension d, and Y a simple normal crossings divisor. A\ngood compactiﬁcation of (X,Y ) is the choice of an open immersion X⊂ ¯X\nsuch that ¯X is smooth projective, X is dense in ¯X and ¯Y +X∞ is a simple\nnormal crossings divisor where ¯Y is the closure of Y in ¯X andX∞ = ¯X /integerdivideX.\nEXPONENTIAL PERIODS AND O-MINIMALITY 9\nIf, in addition, we have a morphism f :X→ A1, we say that ¯X is a good\ncompactiﬁcation relative to f (or a good compactiﬁcation of (X,f )) if ¯X is\na good compactiﬁcation and f extends to ¯f : ¯X→ P1. Note that ¯f −1(∞)\nis a simple normal crossings diviso",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Some semi-algebraic sets",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/sec-012-14-some-semi-algebraic-sets.md",
+      "narrative": null,
+      "content": "smooth variety, ¯X a good compactiﬁcation, X∞ = ¯X /integerdivideX. We denote by\nB ¯X(X) the oriented real blow-up OBl X∞(X an) of ¯X an in X an\n∞ ; for details\nsee Remark 4.5 and Deﬁnition 4.2. It is a k0-semi-algebraic C ∞-manifold\nwith corners, see Proposition 4.3.\nIn the case X = A1, ¯X = P1, we write ˜P1 =BP1(A1). This is a manifold\nwith boundary: the compactiﬁcation of C∼= R2 by a circle at inﬁnity, one\npoint for each half ray. For s∈ C /integerdivide{0}, we write s∞ for the point of ∂˜P1\ncorresponding to the half ray s[0,∞). We say ℜ(s∞)> 0 ifℜ(s) > 0. We\nput\nB◦ = ˜P1 /integerdivide{s∞∈",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "C1-homology",
+      "pageStart": 9,
+      "pageEnd": 12,
+      "target": "../sections/sec-013-15-c1-homology.md",
+      "narrative": null,
+      "content": "is the interior of a convex hull of m + 1 aﬃnely independent points. Our\nmost important example is the standard simplex ∆n (in the normalisation\nof [War83]), the convex hull of 0 and the standard basis vecto rs of Rn. This\nmeans:\n∆n =\n{\n(x1,...,x n)|xi> 0 and\n∑\ni\nxi < 1\n}\n⊂ Rn.\nIt is open in the ambient space. We denote by ¯∆n its closure in Rn. We\nﬁx the standard orientation. We deﬁne the face maps ¯∆n−1→ ¯∆n as in\n10 JOHAN COMMELIN, PHILIPP HABEGGER, AND ANNETTE HUBER\n[War83, (2) p.142]. Moreover, for any topological space X and subspace Y ,\nwe let Hn(X,Y ;R) denote n-th singular homology wi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "O-minimal structures",
+      "pageStart": 12,
+      "pageEnd": 16,
+      "target": "../sections/sec-014-2-o-minimal-structures.md",
+      "narrative": null,
+      "content": "For the purposes of our paper it is helpful to think of o-minim al geom-\netry as a generalisation of semi-algebraic geometry. The ca nonical refer-\nence for o-minimality is [vdD98]. Within the encyclopedia o f mathematics,\no-minimality is ﬁrmly rooted in the ﬁeld of mathematical log ic and more\nparticularly model theory. In this section we brieﬂy survey the essentials in\na fashion that is geared towards geometers with no background in model the-\nory. The reader is warned in advance that some of the deﬁnitio ns presented\nbelow are severe mutations of more general concepts in model theory.\nDeﬁni",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definable manifolds",
+      "pageStart": 16,
+      "pageEnd": 26,
+      "target": "../sections/sec-015-3-definable-manifolds.md",
+      "narrative": null,
+      "content": "Fix an arbitrary o-minimal structure S expanding ( R,<, 0, 1, +,·). and\na subﬁeld k⊂ R. In the remainder of this section, all deﬁnable sets are\nunderstood to be deﬁnable in S with parameters from k unless otherwise\nspeciﬁed.\nDeﬁnition 3.1. Let 0≤p≤∞ .\n(1) A deﬁnable Cp-manifold with corners M is a Cp-manifold with cor-\nners together with the choice of a ﬁnite atlas ( φi : Ui → Vi ⊂\nRni× Rmi\n≥0)i∈I such that the Vi are open in Rni× Rmi\n≥0 and deﬁn-\nable and the transition maps φij = φj◦φ−1\ni are deﬁnable and of\nclass Cp on their domains. Its boundary ∂M is the union of the\npreimages of the boun",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Oriented real blow-up",
+      "pageStart": 26,
+      "pageEnd": 29,
+      "target": "../sections/sec-016-4-oriented-real-blow-up.md",
+      "narrative": null,
+      "content": "The oriented real blow-up is a natural construction in the context of semi-\nalgebraic geometry. Nevertheless, it seems that little is w ritten about it\nfrom this point of view. The construction is discussed in §I.3 of [Maj84],\n§3.4 of [FJ20] and [Gil]. One of the main purposes of this secti on is to argue\nthat the oriented real blow-up is semi-algebraic (in other words, deﬁnable in\nRalg) with suitable parameters. For a general discussion we refe r the reader\nto the aforementioned sources.\nLet X be a topological space, let π : L→ X be a complex (topological)\nline bundle onX, and lets: X→L be a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Naive exponential periods",
+      "pageStart": 29,
+      "pageEnd": 29,
+      "target": "../sections/sec-017-5-naive-exponential-periods.md",
+      "narrative": null,
+      "content": "Let k ⊂ C, k0 = k∩ R and assume that k is algebraic over k0, see\nthe discussion in Section 1.1. Recall from Deﬁnition 0.2 the notion of a\nnaive exponential period. We denote by Pnv(k) the set of naive exponential\nperiods. Let ˜P1 denote the real oriented blow-up ofP1 at the point at inﬁnity,\nsee Example 4.1.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Examples of integrals",
+      "pageStart": 29,
+      "pageEnd": 30,
+      "target": "../sections/sec-018-51-examples-of-integrals.md",
+      "narrative": null,
+      "content": "Example 5.1. Let G = [1,∞)⊂ C, f = 1\nz, ω = dz. Consider\n∫\nG\ne−fω =\n∫ ∞\n1\ne− 1\nt dt =\n∫ 0\n1\n−e−s 1\ns2 ds.\nIt does not converge. Note that the image f(G) = (0, 1] is not closed, hence\nf : G→ C is not proper. The properness condition in the deﬁnition of a\nnaive exponential period was added to exclude cases like thi s.\nExample 5.2. Once again let G = [1,∞)⊂ C, f = 1\nz , but ω = 1\nz2 dz. As\nin the previous example, the data do not satisfy the deﬁnitio n of a naive\nexponential period because f : G→ C is not proper. However, this time\n∫\nG\ne−fω =\n∫ ∞\n1\ne− 1\nt\n1\nt2 dt =−\n∫ 0\n1\ne−s ds\nconverges. It can",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "General properties",
+      "pageStart": 30,
+      "pageEnd": 32,
+      "target": "../sections/sec-019-52-general-properties.md",
+      "narrative": null,
+      "content": "Deﬁnition 5.4. A generalised naive exponential period overk is a complex\nnumber of the form ∫\nG\ne−fω\nwhere G⊂ Cn is a pseudo-oriented closed k0-semi-algebraic subset, ω is a\nrational algebraic diﬀerential form on An\nk that is regular on G and f is a\nrational function on An\nk such thatf is regular and proper onG and, moreover,\nthe closure of f(G) in ˜P1 is contained in B◦ = C∪{s∞| s∈S1,ℜ(s)> 0}.\nWe denote byPgnv(k) the set of generalised naive exponential periods.\nWe are going to show in Corollary 5.12 that these generalised naive expo-\nnential periods converge absolutely. For the rest of this",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Convergence and definability",
+      "pageStart": 32,
+      "pageEnd": 34,
+      "target": "../sections/sec-020-53-convergence-and-definability.md",
+      "narrative": null,
+      "content": "integration can be reformulated.\nLemma 5.10. Letf : An→ P1 be a rational function over k and let G⊂ Cn\nbe a closed semi-algebraic set such that f is regular and proper on G. Let ω\nbe a rational diﬀerential form on An over k. Let X⊂ Pn be the complement\nof the polar loci of f andω, ¯X a good compactiﬁcation of X relative to f , see\nSection 1.3. Let ¯G be the closure of G in the real oriented blow-up B ¯X(X)\nEXPONENTIAL PERIODS AND O-MINIMALITY 33\nof ¯X at the divisor at inﬁnity, see Remark 4.5, and G∞ = ¯G /integerdivideG. (The case\nG∞ =∅ can occur.)\nThenf extends to a semi-algebraic C ∞-map ˜f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The definition of Kontsevich and Zagier",
+      "pageStart": 34,
+      "pageEnd": 39,
+      "target": "../sections/sec-021-54-the-definition-of-kontsevich-and-zagier.md",
+      "narrative": null,
+      "content": "sevich and Zagier give the following deﬁnition. An exponential period in\nthe sense of Kontsevich–Zagier is “an absolutely convergent integral of the\nEXPONENTIAL PERIODS AND O-MINIMALITY 35\nproduct of an algebraic function with the exponent of an alge braic function,\nover a real semi-algebraic set, where all polynomials enter ing the deﬁnition\nhave algebraic coeﬃcients”. We take this to mean numbers of t he form\n∫\nG\ne−fω\nwhere G⊂ Rn is semi-algebraic over ˜Q = Q∩ R, f∈ Q(z1,...,z n), and ω\na rational algebraic diﬀerential form deﬁned over Q such that the integral\nconverges absolutely. It is not",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Review of cohomological exponential periods",
+      "pageStart": 39,
+      "pageEnd": 39,
+      "target": "../sections/sec-022-6-review-of-cohomological-exponential-periods.md",
+      "narrative": null,
+      "content": "Throughout this section let k⊂ C be a subﬁeld. All varieties are deﬁned\noverk.\nWe give the deﬁnition of exponential periods following Fres´ an and Jossen\nin [FJ20] concentrating on the smooth aﬃne case at the moment . The\ngeneral case will be described in detail in Section 9.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Rapid decay homology",
+      "pageStart": 39,
+      "pageEnd": 41,
+      "target": "../sections/sec-023-61-rapid-decay-homology.md",
+      "narrative": null,
+      "content": "Sr ={z∈ C|ℜ (z)≥r}\nfor r∈ R.\nDeﬁnition 6.1. Let X be a complex algebraic variety, Y ⊂ X a closed\nsubvariety,f∈O (X). The rapid decay homology of (X,Y,f ) is deﬁned as\nH rd\nn (X,Y,f ) = lim\nr→∞\nHn(X an,Y an∪f −1(Sr); Q).\nForr′≥r, there is a projection map on relative homology, so this real ly\nis a projective limit. A direct limit construction using sin gular cohomology\nyields rapid decay cohomology Hn\nrd(X,Y,f ). It is dual to rapid decay ho-\nmology. By [FJ20, 3.1.2], these limits stabilise, so it suﬃc es to work with a\nsingle, big enough r. Indeed:\nTheorem 6.2 (Verdier [Ver76, Corollaire 5.1])",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Twisted de Rham cohomology: the smooth case",
+      "pageStart": 41,
+      "pageEnd": 41,
+      "target": "../sections/sec-024-62-twisted-de-rham-cohomology-the-smooth-case.md",
+      "narrative": null,
+      "content": "a smooth variety, f ∈O (X). We deﬁne a vector bundle with connection\nEf = (OX,df) with df(1) =−df. The de Rham complex DR( Ef) has the\nsame entries as the standard de Rham complex for X, but with diﬀerential\nΩp→ Ωp+1 given by dω−df∧ω.\nDeﬁnition 6.8. Let (X,f ) be as above. We deﬁne algebraic de Rham\ncohmologyH ∗\ndR(X,f ) of (X,f ) as the hypercohomology of DR(Ef).\nIfX is aﬃne, this is nothing but the cohomology of the complex\nRΓdR(X) := [O(X)\ndf\n−→Ω1(X)\ndf\n−→... ].\nThe deﬁnition needs to be extended to the relative cohomolog y of singular\nvarieties. We ﬁrst consider a special case. Let X be sm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The period isomorphism",
+      "pageStart": 41,
+      "pageEnd": 43,
+      "target": "../sections/sec-025-63-the-period-isomorphism.md",
+      "narrative": null,
+      "content": "tence of a canonical isomorphism\nHn\nrd(X,f )⊗Q C→Hn\ndR(X,f )⊗k C\nfor smooth aﬃne varieties X, see [HR08, Theorem 2.7]. It is also explained\nand extended to the relative case for any variety X and closed subvariety\nY by Fres´ an and Jossen, see [FJ20, Theorem 7.6.1]. We refer to it as the\nperiod isomorphism. It induces a period pairing\n(6) ⟨−,−⟩: Hn\ndR(X,Y,f )×H rd\nn (X,Y,f )→ C.\nWe will go through the details in Section 9.\nDeﬁnition 6.10. LetX be a variety,f∈O (X) a regular function, Y⊂X\na closed subvariety,n∈ N0. The elements in the image of the period pairing\n(6) are called the (cohomologica",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Triangulations",
+      "pageStart": 43,
+      "pageEnd": 44,
+      "target": "../sections/sec-026-7-triangulations.md",
+      "narrative": null,
+      "content": "We ﬁx a real closed ﬁeld ˜k⊂ R and work with semi-algebraic sets of RN\ndeﬁned over ˜k. We expect that everything holds in general for o-minimal\nstructures, but we do not need this for our application. We use the set-up of\n[vdD98, Chapter 8] for complexes. It is not completely stand ard, but very\nconvenient for us.\nLet n∈ N0. Let a0,...,a n∈ ˜kN be aﬃnely independent, i.e, the vectors\na1−a0,...,a n−a0 are linearly independent. The open n-simplex deﬁned\nby these vectors is the set\nσ = (a0,...,a n)\n=\n{ n∑\ni=0\nλiai∈ RN : for all i we haveλi> 0 and λ0 +··· +λn = 1\n}\n.\nWe ﬁx the orientation given by",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Existence of triangulations",
+      "pageStart": 44,
+      "pageEnd": 46,
+      "target": "../sections/sec-027-71-existence-of-triangulations.md",
+      "narrative": null,
+      "content": "manifolds with corners, see Deﬁnition 3.1.\nLemma 7.5. LetX be a compactd-dimensional ˜k-semi-algebraicC 1-manifold\nwith corners. Then there exist ˜k-semi-algebraic maps\ng1,...,g m :X→ Rd\nof class C 1 with the following property: Let Y be another ˜k-semi-algebraic\nC 1-manifold with corners and h : Y → X a continuous ˜k-semi-algebraic\nmap. Then h is C 1 if and only if all gj◦h areC 1.\nProof. Pick an atlas (φi :Ui→Vi|i = 1,...,N ) of X. We claim that there\nare ˜k-semi-algebraic functions of class C 1\nf1,...,f m :X→ [0, 1]\nsuch that for every j there is an i(j) such that\n• the support of fj is con",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A deformation retract",
+      "pageStart": 46,
+      "pageEnd": 47,
+      "target": "../sections/sec-028-72-a-deformation-retract.md",
+      "narrative": null,
+      "content": "tion, a complex K can be identiﬁed with a closed complex. The arguments\nare similar to the ones in [vdD98, Chapter 8, (3.5)]. Compare also with\nFriedrich’s [HMS17, Proposition 2.6.9] and its proof, [HMS 17, p 69].\nIf σ is a simplex in RN, then b(σ) denotes its barycenter. Let K⊂ RN\nbe a complex. We denote by β(K) its barycentric subdivision as deﬁned in\n[vdD98, Chapter 8, (1.8)]. Note that |K| =|β(K)|.\nWe deﬁne the closed core of a complex K as\ncc(K) ={σ∈K|K contains all faces of σ}.\nThen cc(K) is a subcomplex of K. It is a closed complex by deﬁnition.\nBut it can be empty: consider a complex c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The case of curves",
+      "pageStart": 47,
+      "pageEnd": 47,
+      "target": "../sections/sec-029-8-the-case-of-curves.md",
+      "narrative": null,
+      "content": "Letk⊂ C be a subﬁeld which is algebraic over k0 =k∩ R. For simplicity,\nwe assume that k is algebraically closed. In this section we will show that\nnaive exponential periods of the form\n∫\nG e−fω whereG is 1-dimensional are\nthe same as cohomological exponential periods of smooth mar ked curves.\nThis comparison is a special case of the general result in The orem 12.4, but\nwe include it to illustrate the key ideas of the general proof , while avoiding\nseveral technical problems.\nThis section is organised as follows: ﬁrst we give some eleme ntary exam-\nples of cohomological exponential periods and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Examples of cohomological exponential periods",
+      "pageStart": 47,
+      "pageEnd": 49,
+      "target": "../sections/sec-030-81-examples-of-cohomological-exponential-periods.md",
+      "narrative": null,
+      "content": "we saw explicit examples of naive exponential periods. We wi ll now look at\nsome examples of cohomological exponential periods, befor e considering the\ncase for general curves.\n48 JOHAN COMMELIN, PHILIPP HABEGGER, AND ANNETTE HUBER\nExample 8.1. We start with the simplest non-trivial case: X = A1, Y =\n{0}, f = id. Then\nH rd\n1 (A1,{0}, id) =H1(B◦(A1, id),{0}∪ ∂B ◦(A1, id); Q).\nBothB◦ =B◦(A1, id) and its boundary are contractible, henceH rd\n1 (A1,{0}, id)\nis of dimension 1. The generator is the path from 0 to a point on ∂B ◦, i.e.,\none of the Gs of Example 5.3. We use G1 = [0,∞) because it is in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The oriented real blow-up of a marked curve",
+      "pageStart": 49,
+      "pageEnd": 50,
+      "target": "../sections/sec-031-82-the-oriented-real-blow-up-of-a-marked-curve.md",
+      "narrative": null,
+      "content": "projective complex curve, or in other words, a compact Riemann surface. Let\n¯f : ¯C→ P1 be a non-constant meromorphic function. Let Q1,...,Q n∈ ¯C\ndenote the poles of ¯f, let P1,...,P m be some points on ¯C distinct from\nthe Qi, and denote by C⊂ ¯C the complement of {P1,...,P m,Q 1...Q n}.\nDenote by f : C→ A1 the restriction of ¯f to C.\nWe now consider the real oriented blow-up B(C) =B ¯C(C) and the map\n˜f : B(C)→ ˜P1 induced by f. It adds a circle to C an in each of the points\nPi and Qj. The algebraic map f : C→ A1 induces a semi-algebraic map\nof manifolds with boundary ˜f : B(C)→ ˜P1. The ci",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A 1-dimensional comparison",
+      "pageStart": 50,
+      "pageEnd": 50,
+      "target": "../sections/sec-032-83-a-1-dimensional-comparison.md",
+      "narrative": null,
+      "content": "exponential periods are cohomological exponential period s.\nProposition 8.3. Let α =\n∫\nG e−fω be a generalised naive exponential pe-\nriod over k0 as in Deﬁnition 5.4. Assume that dim(G) = 1 . Then α is a\ncohomological exponential period for a tuple (C,Y,f, 1), where C is a smooth\ncurve deﬁned over k, Y ⊂ C is a ﬁnite set of points, and f : C→ A1\nk is a\nregular function.\nThis is a special case of Proposition 11.1.\nProof. By Corollary 5.12, every generalised naive exponential period is abso-\nlutely convergent. Hence we may apply Proposition 5.20 to obtain a smooth\naﬃne curve C over k0, a ﬁnite s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Converse direction",
+      "pageStart": 50,
+      "pageEnd": 52,
+      "target": "../sections/sec-033-84-converse-direction.md",
+      "narrative": null,
+      "content": "tial periods as naive exponential periods. This means that w e start with a\nmarked curve (C,Y ), a regular function f∈O (Y ) and cohomology classes\nγ∈ H rd\n1 (C,Y,f ) and ω∈ H 1\ndR(C,Y,f ). We want to show that the period\npairing⟨ω,γ⟩ is a naive exponential period. Let us sketch the ingredients of\nthe proof:\n(i) The ﬁrst step is the observation that rapid decay homologyH rd\n1 (C,Y,f )\nis computed via the ordinary homology of the space B◦(C,f ).\n(ii) We then note thatB◦(C,f ) is homotopic to a certain subsetB♯(C,f ).\nWe will give an ad hoc deﬁnition of this subset here; for the ge neral\ndeﬁniti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Exponential periods: the general case",
+      "pageStart": 52,
+      "pageEnd": 52,
+      "target": "../sections/sec-034-9-exponential-periods-the-general-case.md",
+      "narrative": null,
+      "content": "Throughout this section let k⊂ C be a subﬁeld such that k is algebraic\noverk0 =k∩ R. All varieties are deﬁned over k.\nWe turn to the deﬁnition of exponential periods for general (X,Y,f ) again\nfollowing Fres´ an and Jossen in [FJ20]. Notation for the smooth aﬃne case\nwas set up in Section 6.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Complexes of varieties and their compactifications",
+      "pageStart": 52,
+      "pageEnd": 54,
+      "target": "../sections/sec-035-91-complexes-of-varieties-and-their-compactifica.md",
+      "narrative": null,
+      "content": "by SmAﬀ/A1 the category of smooth aﬃne varieties X together with a\nstructure map f : X→ A1. Note that we do not require f to be smooth.\nWe often write X instead of (X,f ). Let Z[SmAﬀ/A1] be the additive hull\nof SmAﬀ/A1:\n• the objects are the objects of SmAﬀ /A1;\n• the morphisms are formal Z-linear combinations of morphisms in\nSmAﬀ/A1, more precisely for connected X we have\nHomZ[SmAﬀ/A1]((X,Y ) = Z[MorSmAﬀ/A1(X,Y )];\n• the disjoint union is the direct sum.\nWe denote by C+(SmAﬀ/A1) the category of bounded below homological\ncomplexes over Z[SmAﬀ/A1].\nEXPONENTIAL PERIODS AND O-MINIMALITY 53\nWe den",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-036",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Rapid decay homology for complexes",
+      "pageStart": 54,
+      "pageEnd": 54,
+      "target": "../sections/sec-036-92-rapid-decay-homology-for-complexes.md",
+      "narrative": null,
+      "content": "the description of rapid decay homology for ( X,f )∈ SmAﬀ/A1. We put\nSrd\n∗ (X,f ) =S∗(B◦¯X(X,f ))/S∗(∂B ◦¯X(X,f ))\nwhere S∗(−) is as in Section 1.5 the complex of C 1-simplices and B◦¯X(X,f )\nthe semi-algebraic partial compactiﬁcation of X an of Deﬁnition 6.3. By\nTheorem 1.4 it computes singular homology.\nNote that the complex Srd\n∗ (X,f ) depends on the choice of a good com-\npactiﬁcation ¯X relative to f. Viewed in the derived category it becomes\nindependent of the choice up to canonical isomorphism. It is essential for\nour constructions to work with actual complexes. We want to e xtend the\nc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-037",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Twisted de Rham cohomology and periods for complexes",
+      "pageStart": 54,
+      "pageEnd": 55,
+      "target": "../sections/sec-037-93-twisted-de-rham-cohomology-and-periods-for-co.md",
+      "narrative": null,
+      "content": "call from [FJ20], see also Section 6.2, that the twisted de Rh am cohomology\nof (X,f )∈ SmAﬀ/A1 is deﬁned as the cohomology of the complex Ω ∗(X)\nwith diﬀerential Ω p(X)→ Ωp+1(X) given by dω−df∧ω. As before we\ndenote the complex of sheaves by DR(Ef).\nDeﬁnition 9.6. Let (X•,f •)∈ C+(SmAﬀ/A1). We deﬁne Hn\ndR(X•,f •) to\nbe the cohomology of the total complexRΓdR(X•,f •) of the double complex\nDR(Ef•)(X•).\nLemma 9.7. Let (X•,f •) ∈ C+(SmAﬀ/A1). Then the period map of\nDeﬁnition 6.12 extends to a pairing of complexes\nRΓdR(X•,f •)×Srd\n∗ (X•,f •)→ C,\ni.e., a morphism of complexes\nRΓdR(X•,f •)→ Hom(Srd",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-038",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Rapid decay homology via hypercovers",
+      "pageStart": 55,
+      "pageEnd": 56,
+      "target": "../sections/sec-038-94-rapid-decay-homology-via-hypercovers.md",
+      "narrative": null,
+      "content": "andf∈O (X) a regular function. We describeH rd\nn (X,f ) viaC+(SmAﬀ/A1).\nA simplicial or bisimplicial variety X•→X is called a hypercover ofX if\nit is a hypercover for the h-topology. We do not go into detail s about this\ntopology, which is introduced and studied in [Voe96]. For ou r purposes it\nsuﬃces to remark that hypercovers are universal homological isomorphisms:\nHn(X an\n• , Z)→ Hn(X an, Z) is an isomorphism and the same is true after\npassing to any base change T → X an. The only examples that we are\ngoing to need are open and closed covers, Section 10.3. We say that a\nhypercover is smooth",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-039",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The relative case",
+      "pageStart": 56,
+      "pageEnd": 57,
+      "target": "../sections/sec-039-95-the-relative-case.md",
+      "narrative": null,
+      "content": "variety and f ∈O (X) a regular function. We want to deﬁne exponential\nperiods for H rd\nn (X,Y,f ) by reduction to the case C+(SmAﬀ/A1).\nLemma 9.12. LetX be a variety over k, f∈O (X) a regular function and\nY ⊂ X a closed subvariety. Let X•→ X be a smooth aﬃne hypercover,\nY•→Y a smooth aﬃne hypercover with a morphism Y•→X• of simplicial\nschemes compatible with the inclusion. Let\nC(X,Y ) = Cone(Y•→X•)\nbe the cone of the associated map of total complexes in C+(SmAﬀ/Z). Then\nthere is a natural isomorphism\nH rd\nn (X,Y,f )∼=H rd\nn (C(X,Y )).\nProof. We apply Lemma 9.10 toX andY . As pointed out in Rem",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-040",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Cohomological exponential periods are naive exponential periods",
+      "pageStart": 57,
+      "pageEnd": 57,
+      "target": "../sections/sec-040-10-cohomological-exponential-periods-are-naive-e.md",
+      "narrative": null,
+      "content": "periods\nThe aim of this section is to prove the key comparison in Proposition 10.1.\nSee Proposition 8.4 for the corresponding statement in the special case where\nX is a curve. In that case, the main ideas of the proof are present, but several\ntechnicalities are avoided.\nProposition 10.1. Let k⊂ C be as in Section 1.1. Let (X,Y ) be a log\npair, i.e., X a smooth variety, Y ⊂ X a simple normal crossings divisor.\nLetf∈O (X), and let α be a cohomological exponential period of (X,Y,f,n )\n(see Deﬁnition 6.10). Then α is a naive exponential period:\nPlog(k)⊂P nv(k).\nRemark 10.2. This justiﬁes that our",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-041",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Notation",
+      "pageStart": 57,
+      "pageEnd": 58,
+      "target": "../sections/sec-041-101-notation.md",
+      "narrative": null,
+      "content": "If X is a smooth variety, f ∈O (X) a regular function, and ¯X a good\ncompactiﬁcation relative to f, then we put X∞ = ¯X /integerdivideX. We decompose\nX∞ =D0∪D∞ whereD0 consists of the horizontal components and D∞ of\nthe vertical components mapping to ∞ in P1.\nAs before, we denote by ˜f : B ¯X(X)→ ˜P1 the induced map on the oriented\nreal blow-up of ¯X an in X an\n∞ .\nRecall from Deﬁnition 6.3 that\nB◦¯X(X,f ) =B ¯X(X) /integerdivide{x∈∂(B ¯X(X))|π(x)∈Dan\n0 orℜ( ˜f(x))≤ 0},\n∂B ◦¯X(X,f ) =B◦¯X(X,f ) /integerdivideX an.\nWe introduce a variant.\nDeﬁnition 10.3. We put\nB♯\n¯X(X,f ) =B ¯X(X) /integerdivi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-042",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A comparison of homology",
+      "pageStart": 58,
+      "pageEnd": 59,
+      "target": "../sections/sec-042-102-a-comparison-of-homology.md",
+      "narrative": null,
+      "content": "alternative description of rapid decay homology using B♯(X,f ) rather than\nB◦(X,f ). Let us motivate why this is needed. We are going to represen t ho-\nmology classes by k0-semi-algebraic sets G such that ¯G⊂B◦¯X(X,f ). Hence\nf(G)⊂B◦ as in the deﬁnition of a generalised naive exponential period. The\nproposition will allow us to even choose ¯G⊂ B♯\n¯X(X,f ). Hence f(G)⊂ B♯\nand the data deﬁnes a naive exponential period. Indeed, the c losure of the\nstrip\nSr,s ={z∈ C|ℜ (z)>r,|ℑ(z)|<s}\ninside ˜P1 is contained in B♯ (see Section 1.4). Actually, we can only ap-\nply this argument in the case of smooth",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-043",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Hypercovers",
+      "pageStart": 59,
+      "pageEnd": 61,
+      "target": "../sections/sec-043-103-hypercovers.md",
+      "narrative": null,
+      "content": "need to ﬁx a smooth aﬃne hypercover of our log-pair ( X,Y ). We do this\nexplicitly.\nLetp: S→T be a morphism of schemes. Its ˇCech-nerve is the simplicial\nschemeS•→T with\nSn =S×T···× T S (n + 1 factors)\nand the usual face and degeneracy maps. It is a hypercover if p is a cover\nfor the h-topology.\nExample 10.5. If T = Spec(k) and S ={s1,...,s n}, then the ˇCech-nerve\nis a simplicial set, in fact the simplicial n-simplex. It is contractible and has\ntrivial homology.\nWe need two easy cases.\nLetX be a smooth variety, U 1,...,U M an aﬃne open cover. We put\nU0 =U 1∐···∐ UM→U.\nLet U• be its ˇCech-nerv",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-044",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Real oriented blow-up and closed Čech complexes",
+      "pageStart": 61,
+      "pageEnd": 63,
+      "target": "../sections/sec-044-104-real-oriented-blow-up-and-closed-čech-comple.md",
+      "narrative": null,
+      "content": "smooth variety,Y⊂X a simple normal crossings divisor, f∈O (X). Let ¯X\nbe a good compactiﬁcation of (X,Y ) relative tof, i.e., such that Y +X∞ is\na simple normal crossing divisor and f extends to ¯X. Let ¯Y be the closure\nof Y in ¯X. Denote by B ¯X(Y ), B◦¯X(Y,f ) and B♯\n¯X(Y,f ) the closure of Y an\nin B ¯X(X), B◦¯X(X,f ) and B♯\n¯X(X,f ), respectively. As in the last section let\nY•→Y and ¯Y•→ ¯Y be the ˇCech-complexes for the closed covers of Y and\n¯Y by their irreducible components.\nApplying our oriented blow-ups, we get simplicial k0-semi-algebraic man-\nifolds with corners B ¯Y•(Y•) and B◦¯Ym",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-045",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Semi-algebraic triangulations of hypercovers",
+      "pageStart": 63,
+      "pageEnd": 64,
+      "target": "../sections/sec-045-105-semi-algebraic-triangulations-of-hypercovers.md",
+      "narrative": null,
+      "content": "tion of Section 10.3. In particular, U• andY• are the ˇCech-nerves of certain\nopen and closed covers introduced there.\nNote that the natural map B ¯X(UJ) → B ¯X(X) induces an inclusion\nB◦¯X(UJ,f )⊂B◦¯X(X,f ).\nProposition 10.9. There is a ﬁnite dimensional subcomplex\nS∆\n∗ (X,Y,f )⊂Srd\n∗ (X,Y,f )\nsuch that the inclusion is a quasi-isomorphism and every S∆\nn (X,Y,f ) has a\nﬁnite basis consisting of k0-semi-algebraicC 1-simplices of the form\nσ : ¯∆a→B♯(Ub) a +b =n\nor\nσ : ¯∆a→B♯(Ub∩Yc) a +b +c =n− 1\nsuch that σ is a homeomorphism onto its image.\nProof. By deﬁnition, Srd\n∗ (X,Y,f ) is the total comp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-046",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Proof of Proposition 10.1",
+      "pageStart": 64,
+      "pageEnd": 65,
+      "target": "../sections/sec-046-106-proof-of-proposition-101.md",
+      "narrative": null,
+      "content": "Proof. Letα =⟨Ω, Σ⟩ be an exponential period for the log-pair ( X,Y ) over\nf. We want to express it as a naive exponential period.\nWe work with the hypercovers U• and Y• as in Section 10.3. By deﬁni-\ntion, Σ ∈ H rd\nn (X,Y,f ). We compute rapid decay homology via the com-\nplex S∆\n∗ (X,Y,f ) of Proposition 10.9. By deﬁnition this means that the\ncohomology class Σ is represented by a tuple ( σbc)∈ ⨁ S∆\na (Ub∩Yc) with\na +b +c =n− 1, b≥ 0, c≥− 1.\nAlso by deﬁnition, Ω is represented by a cycle in Ω∗(Cone(U•∩Y•→U•)),\ni.e., a tuple ( ωbc)∈ ⨁ Ωa(Ub∩Yc) with a +b +c = n− 1, b≥ 0, c≥− 1\n(again we use the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-047",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generalised naive exponential periods are cohomological",
+      "pageStart": 65,
+      "pageEnd": 65,
+      "target": "../sections/sec-047-11-generalised-naive-exponential-periods-are-coh.md",
+      "narrative": null,
+      "content": "Let k⊂ C be a subﬁeld, k0 =k∩ R and assume that k is algebraic over\nk0, see Section 1.1. Recall from Deﬁnition 5.4 the notion of a ge neralised\nnaive exponential period. We denote byPgnv(k) the set of generalised naive\nexponential periods. Recall from Deﬁnition 6.10 the notion of an exponential\nperiod of a log pair and the set Plog(k) of all such numbers.\nThe aim of this section is the proof of the following converse of Proposi-\ntion 10.1:\nProposition 11.1. Every generalised naive exponential period over k is an\nexponential period of a log-pair over k:\nPgnv(k)⊂P log(k).\nMore precisely, given\n•",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-048",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Horizontal divisors",
+      "pageStart": 65,
+      "pageEnd": 68,
+      "target": "../sections/sec-048-111-horizontal-divisors.md",
+      "narrative": null,
+      "content": "from the components of the divisor that are horizontal relat ive to f. We\nstart with a local criterion.\nLemma 11.2. Let k ⊂ R be a real closed ﬁeld, so that ¯k = k(i). Let\nE ⊂ An\nk be a union of coordinate hyperplanes, i.e., E =\n{ ∏\nj∈Jxj = 0\n}\n,\nwith J⊂{ 1,...,n }. Let G be a semi-algebraic subset of An\nk(R) = Rn such\nthat ¯G contains the origin. Let ∂ ¯G = ¯G /integerdivide¯Gint be its boundary in Rn. Let\nU⊂ An\nk(R) be an open neighbourhood of the origin, and assume that G∩U\nis open in Rn and∂ ¯G∩U⊂E(R). Then G meets all coordinate hyperplanes\nDi ={xi = 0} for i /∈J.\n66 JOHAN COMMELIN, PHILI",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-049",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusion",
+      "pageStart": 68,
+      "pageEnd": 70,
+      "target": "../sections/sec-049-12-conclusion.md",
+      "narrative": null,
+      "content": "Fres´ an and Jossen develop a fully ﬂedged theory of exponential motives\nin [FJ20]. It behaves very much like the theory of ordinary No ri motives.\nIn particular, there is a so-called “basic lemma” for aﬃne pa irs (X,Y,f ).\nWe refer to their book for further details. We denote by Pmot(k) the set of\nperiods of eﬀective exponential motives.\nEXPONENTIAL PERIODS AND O-MINIMALITY 69\nProposition 12.1. The periods of eﬀective exponential motives are expo-\nnential periods in the sense of Deﬁnition 6.10 for a tuple (X,Y,f,n ) withX\nsmooth,Y a strict normal crossings divisor and n = dimX. In other words",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2007.08280v4/blocks/prose-sec-050",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 70,
+      "pageEnd": 72,
+      "target": "../sections/sec-050-references.md",
+      "narrative": null,
+      "content": "[BB03] Prakash Belkale and Patrick Brosnan. Periods and Igu sa local zeta functions.\nInt. Math. Res. Not. , 49:2655–2670, 2003.\n[BBT23] Benjamin Bakker, Yohan Brunebarbe, and Jacob Tsime rman. o-minimal\nGAGA and a conjecture of Griﬃths. Invent. Math. , 232(1):163–228, 2023.\n[BCR98] Jacek Bochnak, Michel Coste, and Marie-Fran¸ coise Roy. Real algebraic geome-\ntry, volume 36 of Ergebnisse der Mathematik und ihrer Grenzgebiete (3) [Resu lts\nin Mathematics and Related Areas (3)] . Springer-Verlag, Berlin, 1998. Trans-\nlated from the 1987 French original, Revised by the authors.\n[BE00] Spencer Bloc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

@@ -424,11 +424,11 @@
           "heading": false
         },
         {
-          "term": "ﬂat normal",
+          "term": "ﬂat unknots",
           "heading": false
         },
         {
-          "term": "ﬂat unknots",
+          "term": "ﬂat normal",
           "heading": false
         },
         {
@@ -530,12 +530,12 @@
       "heading": false
     },
     {
-      "term": "mechanical model",
-      "heading": true
-    },
-    {
       "term": "fat knot",
       "heading": false
+    },
+    {
+      "term": "mechanical model",
+      "heading": true
     },
     {
       "term": "knot energy",

@@ -505,6 +505,10 @@
           "heading": false
         },
         {
+          "term": "rsin",
+          "heading": false
+        },
+        {
           "term": "arc length",
           "heading": false
         },
@@ -514,10 +518,6 @@
         },
         {
           "term": "const",
-          "heading": false
-        },
-        {
-          "term": "helicity",
           "heading": false
         }
       ],

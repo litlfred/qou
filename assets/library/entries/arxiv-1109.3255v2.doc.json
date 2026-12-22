@@ -613,11 +613,11 @@
           "heading": false
         },
         {
-          "term": "affine structure",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "affine structure",
           "heading": false
         },
         {
@@ -1477,11 +1477,11 @@
           "heading": false
         },
         {
-          "term": "anticanonical divisor",
+          "term": "del pezzo",
           "heading": false
         },
         {
-          "term": "del pezzo",
+          "term": "anticanonical divisor",
           "heading": false
         }
       ],
@@ -1625,7 +1625,7 @@
           "heading": false
         },
         {
-          "term": "formed",
+          "term": "otimes",
           "heading": false
         }
       ],

@@ -759,6 +759,10 @@
           "heading": false
         },
         {
+          "term": "quantum error",
+          "heading": false
+        },
+        {
           "term": "quantum mechanical",
           "heading": false
         },
@@ -780,10 +784,6 @@
         },
         {
           "term": "protected",
-          "heading": false
-        },
-        {
-          "term": "global topology",
           "heading": false
         }
       ],
@@ -2610,16 +2610,16 @@
       "heading": false
     },
     {
-      "term": "topological quantum",
-      "heading": true
-    },
-    {
       "term": "excitations particles",
       "heading": false
     },
     {
       "term": "identical particles",
       "heading": false
+    },
+    {
+      "term": "topological quantum",
+      "heading": true
     },
     {
       "term": "quantum computation",

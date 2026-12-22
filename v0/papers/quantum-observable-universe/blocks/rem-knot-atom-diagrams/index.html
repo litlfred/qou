@@ -29,7 +29,7 @@
   "interprets": "papers/quantum-observable-universe/blocks/def-stable-nucleus",
   "tags": [
     "knot-diagram",
-    "trefoil",
+    "braid-closure",
     "hopf-link",
     "sub-link",
     "atom",
@@ -75,10 +75,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><span class="fa-block-kind">Remark A.7</span> <strong>Knot diagrams of light atoms (<code class="language-math math-inline">Z \leq 4</code>).</strong> Closed sub-links govern shell closure, determining both chemical reactivity and nuclear stability. A shell is closed precisely when its components separate as a self-contained Hopf sub-link. The table below provides the knot structure of atoms with <code class="language-math math-inline">Z \leq 4</code>.</p>
 <p><strong>Visual conventions.</strong></p>
 <ul>
-<li><strong>Solid trefoil</strong> (filled): left trefoil <code class="language-math math-inline">T_{2,3}</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a>).</li>
-<li><strong>Outline trefoil</strong> (unfilled): <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a>. The electron is the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, whose closure is the Hopf link; the figure draws its backup reading, the right trefoil <code class="language-math math-inline">T_{2,3}^{\sigma}</code>.</li>
-<li><strong>Circle</strong>: unknot <code class="language-math math-inline">K_{0_1}</code> (<a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a>).</li>
-<li><strong>Dashed circle</strong>: mirror unknot <code class="language-math math-inline">T_{1,0}^{\sigma}</code> (antineutrino, see <a href="../../../../../en/quantum-observable-universe/#def:antineutrino-knot">antineutrino knot</a>).</li>
+<li><strong>Borromean glyph</strong>: the closure of <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code>, the Borromean rings. It is the word of both the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> (strand weights <code class="language-math math-inline">uud</code>) and the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> (strand weights <code class="language-math math-inline">udd</code>); the two differ in their weights, not in the braid.</li>
+<li><strong>Hopf glyph</strong>: the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a>, the word <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, whose closure is the Hopf link.</li>
+<li><strong>Antineutrino</strong> (not drawn for <code class="language-math math-inline">Z \le 4</code>): the unknot with framing <code class="language-math math-inline">-1</code> (<a href="../../../../../en/quantum-observable-universe/#def:antineutrino-knot">antineutrino knot</a>).</li>
 <li><strong>Interlocked circles</strong>: Hopf link <code class="language-math math-inline">\mathcal{L}_H</code> (the <code class="language-math math-inline">\oplus</code> binding operation).</li>
 <li><strong><code class="language-math math-inline">\alpha</code></strong>: alpha particle <code class="language-math math-inline">2\mathfrak{p} \oplus 2\mathfrak{n}</code> (helium-4 <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a>).</li>
 <li><strong>Bracket-star <code class="language-math math-inline">[\cdots]^*</code></strong>: closed sub-Hopf link (splits from remaining components).</li>
@@ -110,7 +109,7 @@ addEventListener("DOMContentLoaded", () => {
 <td align="right">2</td>
 <td>He</td>
 <td align="right">2</td>
-<td><code class="language-math math-inline">[\alpha] \oplus [T_{2,3} \oplus T_{2,3}]^*</code></td>
+<td><code class="language-math math-inline">[\alpha] \oplus [e \oplus e]^*</code></td>
 <td align="right">1</td>
 <td><code class="language-math math-inline">1s^2</code> <code class="language-math math-inline">{}^*</code></td>
 </tr>
@@ -126,13 +125,13 @@ addEventListener("DOMContentLoaded", () => {
 <td align="right">4</td>
 <td>Be</td>
 <td align="right">5</td>
-<td><code class="language-math math-inline">[4\mathfrak{p}5\mathfrak{n}] \oplus [T \oplus T]^* \oplus [e \oplus e]^*</code></td>
+<td><code class="language-math math-inline">[4\mathfrak{p}5\mathfrak{n}] \oplus [e \oplus e]^* \oplus [e \oplus e]^*</code></td>
 <td align="right">2</td>
 <td><code class="language-math math-inline">1s^2 + 2s^2</code></td>
 </tr>
 </tbody>
 </table>
-<p><code class="language-math math-inline">e</code> is the electron, the closure of <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> (the Hopf link; backup reading the trefoil <code class="language-math math-inline">T_{2,3}</code>). Brackets <code class="language-math math-inline">[\cdots]^*</code> denote a closed sub-Hopf link.</p>
+<p><code class="language-math math-inline">e</code> is the electron, the closure of <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code> (the Hopf link). Brackets <code class="language-math math-inline">[\cdots]^*</code> denote a closed sub-Hopf link.</p>
 <p><strong>Observations.</strong></p>
 <ol>
 <li><strong>Hydrogen</strong> (<code class="language-math math-inline">Z = 1</code>): A single proton <code class="language-math math-inline">\mathfrak{p}</code> links to a single electron <code class="language-math math-inline">e</code>. There are no sub-links; the shell is open.</li>
@@ -197,7 +196,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Knot diagrams of light atoms ($Z \leq 4$)</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-shell-structure-eigenvalues</dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-stable-nucleus</dd>
-<dt>tags</dt><dd><ul><li>knot-diagram</li><li>trefoil</li><li>hopf-link</li><li>sub-link</li><li>atom</li><li>transfer-matrix</li><li>antineutrino</li><li>borromean</li></ul></dd>
+<dt>tags</dt><dd><ul><li>knot-diagram</li><li>braid-closure</li><li>hopf-link</li><li>sub-link</li><li>atom</li><li>transfer-matrix</li><li>antineutrino</li><li>borromean</li></ul></dd>
 <dt>text</dt><dd>knot-atom-diagrams.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

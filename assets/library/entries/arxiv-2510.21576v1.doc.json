@@ -512,12 +512,12 @@
           "heading": false
         },
         {
-          "term": "nonrelativistic",
-          "heading": true
-        },
-        {
           "term": "current operator",
           "heading": false
+        },
+        {
+          "term": "nonrelativistic",
+          "heading": true
         },
         {
           "term": "nonrelativistic reduction",
@@ -568,11 +568,11 @@
           "heading": false
         },
         {
-          "term": "real-time propagator",
+          "term": "two-nucleon correlations",
           "heading": false
         },
         {
-          "term": "two-nucleon correlations",
+          "term": "real-time propagator",
           "heading": false
         },
         {
@@ -852,11 +852,11 @@
           "heading": false
         },
         {
-          "term": "kinematical relativistic",
+          "term": "national laboratory",
           "heading": false
         },
         {
-          "term": "national laboratory",
+          "term": "kinematical relativistic",
           "heading": false
         },
         {
@@ -990,12 +990,12 @@
       "heading": true
     },
     {
-      "term": "relativistic current",
-      "heading": false
-    },
-    {
       "term": "transverse response",
       "heading": true
+    },
+    {
+      "term": "relativistic current",
+      "heading": false
     },
     {
       "term": "relativistic final-state",
@@ -1018,11 +1018,11 @@
       "heading": false
     },
     {
-      "term": "relativistic treatment",
-      "heading": true
+      "term": "boldsymbol prime",
+      "heading": false
     },
     {
-      "term": "boldsymbol prime",
+      "term": "boldsymbol perp",
       "heading": false
     }
   ],

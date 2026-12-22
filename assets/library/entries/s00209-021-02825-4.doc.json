@@ -518,7 +518,7 @@
           "heading": false
         },
         {
-          "term": "closed circular",
+          "term": "convex regions",
           "heading": false
         }
       ],
@@ -985,15 +985,15 @@
           "heading": false
         },
         {
-          "term": "real stable",
-          "heading": false
-        },
-        {
           "term": "stable polynomials",
           "heading": false
         },
         {
           "term": "doesn vanish",
+          "heading": false
+        },
+        {
+          "term": "operator preserves",
           "heading": false
         }
       ],
@@ -1089,7 +1089,7 @@
           "heading": false
         },
         {
-          "term": "pole",
+          "term": "preserves strong",
           "heading": false
         }
       ],

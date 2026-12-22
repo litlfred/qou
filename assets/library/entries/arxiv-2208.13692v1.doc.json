@@ -740,11 +740,11 @@
           "heading": false
         },
         {
-          "term": "right rvert",
+          "term": "mathcal left",
           "heading": false
         },
         {
-          "term": "mathcal left",
+          "term": "right rvert",
           "heading": false
         },
         {
@@ -872,11 +872,11 @@
           "heading": false
         },
         {
-          "term": "mathcal arrow",
+          "term": "mathcal left",
           "heading": false
         },
         {
-          "term": "mathcal left",
+          "term": "mathcal arrow",
           "heading": false
         },
         {

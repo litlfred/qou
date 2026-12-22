@@ -1399,16 +1399,16 @@
       "summary": null,
       "keywords": [
         {
-          "term": "euler-maclaurin summation",
-          "heading": false
-        },
-        {
           "term": "mehlig",
           "heading": true
         },
         {
           "term": "chalker",
           "heading": true
+        },
+        {
+          "term": "euler-maclaurin summation",
+          "heading": false
         },
         {
           "term": "recursion relation",
@@ -1955,11 +1955,11 @@
       "heading": true
     },
     {
-      "term": "frac right",
+      "term": "frac left",
       "heading": false
     },
     {
-      "term": "frac left",
+      "term": "frac right",
       "heading": false
     },
     {

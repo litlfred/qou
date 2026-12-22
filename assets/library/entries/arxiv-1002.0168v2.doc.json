@@ -413,11 +413,11 @@
           "heading": false
         },
         {
-          "term": "shaded planar",
+          "term": "fill white",
           "heading": false
         },
         {
-          "term": "fill white",
+          "term": "shaded planar",
           "heading": false
         },
         {
@@ -565,11 +565,11 @@
           "heading": false
         },
         {
-          "term": "underline operatorname",
+          "term": "otimes rightarrow",
           "heading": false
         },
         {
-          "term": "otimes rightarrow",
+          "term": "underline operatorname",
           "heading": false
         },
         {

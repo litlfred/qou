@@ -636,11 +636,11 @@
           "heading": false
         },
         {
-          "term": "refined quantum",
+          "term": "smoothed optimal",
           "heading": false
         },
         {
-          "term": "smoothed optimal",
+          "term": "refined quantum",
           "heading": false
         }
       ],
@@ -1438,6 +1438,10 @@
           "heading": false
         },
         {
+          "term": "gamma alpha",
+          "heading": false
+        },
+        {
           "term": "cocycle gamma",
           "heading": false
         },
@@ -1447,10 +1451,6 @@
         },
         {
           "term": "wrqmc",
-          "heading": false
-        },
-        {
-          "term": "gamma bigl",
           "heading": false
         }
       ],
@@ -1649,12 +1649,12 @@
           "heading": false
         },
         {
-          "term": "bloch group",
-          "heading": false
-        },
-        {
           "term": "series",
           "heading": true
+        },
+        {
+          "term": "bloch group",
+          "heading": false
         }
       ],
       "extract": "[]{#sec.perturbation label=\"sec.perturbation\"} In Section [\\[sec.Phi\\]](#sec.Phi){reference-type=\"ref\" reference=\"sec.Phi\"}, we introduced a finite set $\\mathcal P_K$ associated to a knot $K$ and the formal power series for each $\\alpha\\in\\mathbb Q$ and $\\sigma\\in\\mathcal{P}^{\\text{red}}_K=\\mathcal P_K\\smallsetminus\\{\\sigma_0\\}$, as defined by Dimofte and the first author in [@DG; @DG2] in terms of the",
@@ -2345,12 +2345,12 @@
           "heading": false
         },
         {
-          "term": "computing",
-          "heading": true
-        },
-        {
           "term": "jones polynomial",
           "heading": false
+        },
+        {
+          "term": "computing",
+          "heading": true
         },
         {
           "term": "n-th colored",
@@ -2641,11 +2641,11 @@
           "heading": false
         },
         {
-          "term": "modern phys",
+          "term": "cheeger chern",
           "heading": false
         },
         {
-          "term": "cheeger chern",
+          "term": "modern phys",
           "heading": false
         },
         {
@@ -2699,11 +2699,11 @@
       "heading": true
     },
     {
-      "term": "zeta mathbf",
+      "term": "mathbf widehat",
       "heading": false
     },
     {
-      "term": "mathbf widehat",
+      "term": "zeta mathbf",
       "heading": false
     },
     {

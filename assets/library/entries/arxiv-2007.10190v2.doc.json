@@ -923,15 +923,15 @@
           "heading": false
         },
         {
-          "term": "energy phys",
-          "heading": false
-        },
-        {
           "term": "sergei gukov",
           "heading": false
         },
         {
           "term": "theory phys",
+          "heading": false
+        },
+        {
+          "term": "energy phys",
           "heading": false
         },
         {
@@ -996,19 +996,19 @@
       "heading": true
     },
     {
-      "term": "stokes constants",
-      "heading": false
-    },
-    {
       "term": "quantum knot",
       "heading": false
     },
     {
-      "term": "stokes matrices",
+      "term": "stokes constants",
       "heading": false
     },
     {
       "term": "perturbative series",
+      "heading": false
+    },
+    {
+      "term": "stokes matrices",
       "heading": false
     },
     {

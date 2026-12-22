@@ -198,11 +198,11 @@
           "heading": false
         },
         {
-          "term": "dimensional mathfrak",
+          "term": "end mathfrak",
           "heading": false
         },
         {
-          "term": "end mathfrak",
+          "term": "dimensional mathfrak",
           "heading": false
         },
         {
@@ -398,12 +398,12 @@
           "heading": false
         },
         {
-          "term": "group tau",
-          "heading": false
-        },
-        {
           "term": "mathcal",
           "heading": true
+        },
+        {
+          "term": "group tau",
+          "heading": false
         },
         {
           "term": "exchange dynamical",
@@ -430,11 +430,11 @@
           "heading": true
         },
         {
-          "term": "quantum aﬃne",
+          "term": "elliptic quantum",
           "heading": false
         },
         {
-          "term": "elliptic quantum",
+          "term": "quantum aﬃne",
           "heading": false
         },
         {

@@ -471,11 +471,11 @@
           "heading": false
         },
         {
-          "term": "energy bendingenergy",
+          "term": "arclength submanifolds",
           "heading": false
         },
         {
-          "term": "arclength submanifolds",
+          "term": "energy bendingenergy",
           "heading": false
         },
         {
@@ -646,12 +646,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "varsigma reg",
-          "heading": false
-        },
-        {
           "term": "arclength manifolds",
           "heading": true
+        },
+        {
+          "term": "varsigma reg",
+          "heading": false
         },
         {
           "term": "varsigma injreg",

@@ -439,8 +439,8 @@
           "heading": false
         },
         {
-          "term": "crossing circle",
-          "heading": false
+          "term": "meridians",
+          "heading": true
         }
       ],
       "extract": "[]{#sec.Vol label=\"sec.Vol\"} In this section, we recall some results on hyperbolic graphs in $S^3$ with parabolic meridians; for details see [@HHMP] and [@Mas]. In this paper, spatial graphs may contain link components, and we regard every link as a spatial graph without vertices. We use the word *link* to emphasize that the graph does not have any vertices. Let $G$ be a spatial trivalent graph in $S^3$ and let $N$",
@@ -531,11 +531,11 @@
           "heading": false
         },
         {
-          "term": "modulus sqrt",
+          "term": "packing invariant",
           "heading": false
         },
         {
-          "term": "packing invariant",
+          "term": "modulus sqrt",
           "heading": false
         }
       ],

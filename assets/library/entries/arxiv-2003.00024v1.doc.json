@@ -266,11 +266,11 @@
           "heading": false
         },
         {
-          "term": "wet etch",
+          "term": "qubit lifetimes",
           "heading": false
         },
         {
-          "term": "qubit lifetimes",
+          "term": "wet etch",
           "heading": false
         }
       ],
@@ -453,15 +453,15 @@
           "heading": true
         },
         {
+          "term": "s5a",
+          "heading": false
+        },
+        {
           "term": "mounted",
           "heading": false
         },
         {
           "term": "lid",
-          "heading": false
-        },
-        {
-          "term": "enclosure",
           "heading": false
         }
       ],

@@ -1013,11 +1013,11 @@
           "heading": false
         },
         {
-          "term": "sum partial",
+          "term": "alpha geq",
           "heading": false
         },
         {
-          "term": "alpha geq",
+          "term": "sum partial",
           "heading": false
         },
         {
@@ -1057,11 +1057,11 @@
           "heading": false
         },
         {
-          "term": "hyperbolic cone",
+          "term": "cusp torus",
           "heading": false
         },
         {
-          "term": "cusp torus",
+          "term": "hyperbolic cone",
           "heading": false
         },
         {
@@ -1273,11 +1273,11 @@
           "heading": false
         },
         {
-          "term": "normalized height",
+          "term": "bridge knot",
           "heading": false
         },
         {
-          "term": "bridge knot",
+          "term": "normalized height",
           "heading": false
         },
         {
@@ -1329,11 +1329,11 @@
           "heading": false
         },
         {
-          "term": "dehn surgery",
+          "term": "london math",
           "heading": false
         },
         {
-          "term": "london math",
+          "term": "dehn surgery",
           "heading": false
         }
       ],

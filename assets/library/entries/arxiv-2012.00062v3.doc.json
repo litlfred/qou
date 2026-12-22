@@ -871,11 +871,11 @@
           "heading": false
         },
         {
-          "term": "borel summed",
+          "term": "descendant state-integrals",
           "heading": false
         },
         {
-          "term": "descendant state-integrals",
+          "term": "borel summed",
           "heading": false
         },
         {
@@ -939,7 +939,7 @@
           "heading": false
         },
         {
-          "term": "holomorphic functions",
+          "term": "siv",
           "heading": false
         }
       ],
@@ -1046,11 +1046,11 @@
           "heading": false
         },
         {
-          "term": "end equation",
+          "term": "label phi",
           "heading": false
         },
         {
-          "term": "label phi",
+          "term": "end equation",
           "heading": false
         }
       ],
@@ -1397,11 +1397,11 @@
           "heading": false
         },
         {
-          "term": "end equation",
+          "term": "label phi",
           "heading": false
         },
         {
-          "term": "label phi",
+          "term": "end equation",
           "heading": false
         }
       ],
@@ -1661,12 +1661,12 @@
           "heading": false
         },
         {
-          "term": "descendants",
-          "heading": true
-        },
-        {
           "term": "begin align",
           "heading": false
+        },
+        {
+          "term": "descendants",
+          "heading": true
         },
         {
           "term": "equation label",

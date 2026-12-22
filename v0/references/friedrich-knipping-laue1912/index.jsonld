@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/friedrich-knipping-laue1912",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Interferenz-Erscheinungen bei Röntgenstrahlen",
+  "dcterms:creator": [
+    "Friedrich, Walter",
+    "Knipping, Paul",
+    "Laue, Max"
+  ],
+  "dcterms:issued": "1912",
+  "dcterms:isPartOf": "Sitzungsberichte der Königlich Bayerischen Akademie der Wissenschaften, Mathematisch-physikalische Klasse",
+  "bibo:pages": "303-322",
+  "dcterms:identifier": "https://publikationen.badw.de/en/003395746"
+}

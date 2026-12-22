@@ -303,15 +303,15 @@
           "heading": false
         },
         {
-          "term": "eigenfunctions",
-          "heading": false
-        },
-        {
           "term": "almost-holomorphic",
           "heading": false
         },
         {
           "term": "ample line",
+          "heading": false
+        },
+        {
+          "term": "eigenfunctions",
           "heading": false
         },
         {
@@ -924,11 +924,11 @@
       "heading": false
     },
     {
-      "term": "chaotic eigenfunctions",
+      "term": "frac sqrt",
       "heading": false
     },
     {
-      "term": "frac sqrt",
+      "term": "chaotic eigenfunctions",
       "heading": false
     },
     {

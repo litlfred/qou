@@ -1274,15 +1274,15 @@
           "heading": false
         },
         {
-          "term": "thi",
-          "heading": false
-        },
-        {
           "term": "ﬁrst order",
           "heading": false
         },
         {
           "term": "evr",
+          "heading": false
+        },
+        {
+          "term": "thi",
           "heading": false
         }
       ],
@@ -1782,7 +1782,7 @@
           "heading": false
         },
         {
-          "term": "transformation properties",
+          "term": "ﬂuid",
           "heading": false
         }
       ],
@@ -2029,12 +2029,12 @@
       "heading": false
     },
     {
-      "term": "order metric",
-      "heading": true
-    },
-    {
       "term": "stress ensor",
       "heading": false
+    },
+    {
+      "term": "order metric",
+      "heading": true
     },
     {
       "term": "conformal ﬂuid",

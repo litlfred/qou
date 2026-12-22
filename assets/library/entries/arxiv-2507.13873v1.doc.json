@@ -324,11 +324,11 @@
           "heading": false
         },
         {
-          "term": "delta sin",
+          "term": "otimes delta",
           "heading": false
         },
         {
-          "term": "otimes delta",
+          "term": "delta sin",
           "heading": false
         }
       ],
@@ -596,7 +596,7 @@
           "heading": false
         },
         {
-          "term": "principal series",
+          "term": "hopf algebra",
           "heading": false
         }
       ],

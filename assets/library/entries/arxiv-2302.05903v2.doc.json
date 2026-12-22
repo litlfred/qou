@@ -334,11 +334,11 @@
           "heading": false
         },
         {
-          "term": "exp left",
+          "term": "prod infty",
           "heading": false
         },
         {
-          "term": "prod infty",
+          "term": "exp left",
           "heading": false
         },
         {
@@ -762,11 +762,11 @@
           "heading": false
         },
         {
-          "term": "averaging procedure",
+          "term": "cdot ldots",
           "heading": false
         },
         {
-          "term": "cdot ldots",
+          "term": "averaging procedure",
           "heading": false
         },
         {
@@ -832,7 +832,7 @@
       "heading": false
     },
     {
-      "term": "right sum",
+      "term": "aligned label",
       "heading": false
     },
     {
@@ -840,7 +840,7 @@
       "heading": false
     },
     {
-      "term": "aligned label",
+      "term": "right sum",
       "heading": false
     }
   ],

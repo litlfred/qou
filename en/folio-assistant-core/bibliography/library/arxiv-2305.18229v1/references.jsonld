@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2305.18229v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+      "dcterms:creator": [
+        "Dynamical Symmetries of the H Atom, One of the"
+      ],
+      "dcterms:issued": "D:20230530",
+      "bibo:doi": "10.3390/sym00000000",
+      "dcterms:identifier": "https://arxiv.org/abs/2305.18229",
+      "dcterms:abstract": "Understanding the hydrogen atom has been at the heart of modern physics. Exploring the symmetry of the most fundamental two body system has led to advances in atomic physics, quantum mechanics, quantum electrodynamics, and elementary particle physics. In this pedagogic review we present an integrated treatment of the symmetries of the Schrodinger hydrogen atom, including the classical atom, the SO(4) degeneracy group, the non-invariance group or spectrum generating group SO(4,1) and the expanded group SO(4,2). After giving a brief history of these discoveries, most of which took place from 1935-1975, we focus on the physics of the hydrogen atom, providing a background discussion of the symmetries, providing explicit expressions for all the manifestly Hermitian generators in terms of position and momenta operators in a Cartesian space, explaining the action of the generators on the basis states, and giving a unified treatment of the bound and continuum states in terms of eigenfunctions that have the same quantum numbers as the ordinary bound states. We present some new results from SO(4,2) group theory that are useful in a practical application, the computation of the first order Lamb shift in the hydrogen atom. By using SO(4,2) methods, we are able to obtain a generating function for the radiative shift for all levels. Students, non-experts and the new generation of scientists may find the clearer, integrated presentation of the symmetries of the hydrogen atom helpful and illuminating. Experts will find new perspectives, even some surprises.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2305.18229v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2305.18229v1"
+    }
+  ]
+}

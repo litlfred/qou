@@ -724,11 +724,11 @@
           "heading": false
         },
         {
-          "term": "eit",
+          "term": "resistor",
           "heading": false
         },
         {
-          "term": "resistor",
+          "term": "eit",
           "heading": false
         }
       ],
@@ -2011,7 +2011,7 @@
           "heading": false
         },
         {
-          "term": "operator",
+          "term": "adjoint",
           "heading": false
         }
       ],

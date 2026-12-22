@@ -1093,11 +1093,11 @@
           "heading": false
         },
         {
-          "term": "jacob lurie",
+          "term": "segal spaces",
           "heading": false
         },
         {
-          "term": "segal spaces",
+          "term": "jacob lurie",
           "heading": false
         },
         {
@@ -1160,12 +1160,12 @@
       "heading": false
     },
     {
-      "term": "prime bordism",
-      "heading": true
-    },
-    {
       "term": "setminus operatorname",
       "heading": false
+    },
+    {
+      "term": "prime bordism",
+      "heading": true
     },
     {
       "term": "operatorname int",

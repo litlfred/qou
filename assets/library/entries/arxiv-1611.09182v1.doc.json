@@ -1104,7 +1104,7 @@
           "heading": false
         },
         {
-          "term": "essay",
+          "term": "chapter",
           "heading": false
         }
       ],
@@ -2704,12 +2704,12 @@
           "heading": false
         },
         {
-          "term": "operators",
-          "heading": true
-        },
-        {
           "term": "frac left",
           "heading": false
+        },
+        {
+          "term": "operators",
+          "heading": true
         }
       ],
       "extract": "With the algebra $\\COOO$ in hand, we can now set out to find a system of ladder operators within the octonionic chain algebra. Consider $\\alpha_1 \\equiv \\frac{1}{2}\\left(-e_5+ie_4\\right)$, $\\alpha_2 \\equiv \\frac{1}{2}\\left(-e_3+ie_1\\right),$ and $\\alpha_3 \\equiv \\frac{1}{2}\\left(-e_6+ie_2\\right)$, similar to that defined in~\\cite{GGquarks}. For all $f$ in $\\mathbb{C}\\otimes\\mathbb{O}$, and assuming right-to-left",

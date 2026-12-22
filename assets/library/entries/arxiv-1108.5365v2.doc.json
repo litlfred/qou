@@ -1359,11 +1359,11 @@
           "heading": false
         },
         {
-          "term": "πis",
+          "term": "dsdt",
           "heading": false
         },
         {
-          "term": "dsdt",
+          "term": "πis",
           "heading": false
         },
         {
@@ -1822,7 +1822,7 @@
           "heading": false
         },
         {
-          "term": "mapsto int",
+          "term": "mapsto frac",
           "heading": false
         }
       ],
@@ -2282,11 +2282,11 @@
       "heading": false
     },
     {
-      "term": "log inv",
+      "term": "inv cdot",
       "heading": false
     },
     {
-      "term": "inv cdot",
+      "term": "log inv",
       "heading": false
     },
     {

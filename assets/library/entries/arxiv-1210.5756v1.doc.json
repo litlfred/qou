@@ -423,11 +423,11 @@
           "heading": false
         },
         {
-          "term": "angular radius",
+          "term": "sharing vertex",
           "heading": false
         },
         {
-          "term": "sharing vertex",
+          "term": "angular radius",
           "heading": false
         }
       ],
@@ -591,15 +591,15 @@
           "heading": false
         },
         {
-          "term": "angular radius",
-          "heading": false
-        },
-        {
           "term": "means triangle",
           "heading": false
         },
         {
           "term": "mathcal means",
+          "heading": false
+        },
+        {
+          "term": "angular radius",
           "heading": false
         }
       ],

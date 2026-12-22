@@ -689,11 +689,11 @@
           "heading": false
         },
         {
-          "term": "convenient sector",
+          "term": "compacts",
           "heading": false
         },
         {
-          "term": "compacts",
+          "term": "convenient sector",
           "heading": false
         },
         {
@@ -769,11 +769,11 @@
           "heading": false
         },
         {
-          "term": "analytic function",
+          "term": "qnx",
           "heading": false
         },
         {
-          "term": "qnx",
+          "term": "analytic function",
           "heading": false
         },
         {
@@ -1263,12 +1263,12 @@
           "heading": false
         },
         {
-          "term": "functional space",
-          "heading": true
-        },
-        {
           "term": "generic q-gevrey",
           "heading": false
+        },
+        {
+          "term": "functional space",
+          "heading": true
         },
         {
           "term": "q-gevrey series",
@@ -1433,7 +1433,7 @@
       "heading": false
     },
     {
-      "term": "gevrey series",
+      "term": "euler series",
       "heading": false
     }
   ],

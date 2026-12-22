@@ -358,11 +358,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "zeta bar",
+          "term": "pmatrix bar",
           "heading": false
         },
         {
-          "term": "pmatrix bar",
+          "term": "zeta bar",
           "heading": false
         },
         {
@@ -653,11 +653,11 @@
           "heading": false
         },
         {
-          "term": "int mathfrak",
+          "term": "end gathered",
           "heading": false
         },
         {
-          "term": "end gathered",
+          "term": "int mathfrak",
           "heading": false
         },
         {

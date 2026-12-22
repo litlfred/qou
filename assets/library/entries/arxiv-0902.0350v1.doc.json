@@ -212,11 +212,11 @@
           "heading": false
         },
         {
-          "term": "kepler conjecture",
+          "term": "dcg",
           "heading": false
         },
         {
-          "term": "dcg",
+          "term": "kepler conjecture",
           "heading": false
         },
         {
@@ -283,11 +283,11 @@
           "heading": false
         },
         {
-          "term": "kepler conjecture",
+          "term": "proof assistant",
           "heading": false
         },
         {
-          "term": "proof assistant",
+          "term": "kepler conjecture",
           "heading": false
         },
         {
@@ -642,11 +642,11 @@
           "heading": false
         },
         {
-          "term": "cite hales",
+          "term": "w-u",
           "heading": false
         },
         {
-          "term": "w-u",
+          "term": "cite hales",
           "heading": false
         },
         {
@@ -730,11 +730,11 @@
           "heading": false
         },
         {
-          "term": "kepler conjecture",
+          "term": "hales",
           "heading": false
         },
         {
-          "term": "hales",
+          "term": "kepler conjecture",
           "heading": false
         },
         {
@@ -806,8 +806,8 @@
       "heading": false
     },
     {
-      "term": "original proof",
-      "heading": true
+      "term": "proof cite",
+      "heading": false
     },
     {
       "term": "tame graphs",

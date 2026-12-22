@@ -228,15 +228,15 @@
           "heading": false
         },
         {
-          "term": "drive laser",
-          "heading": false
-        },
-        {
           "term": "optomechanical damping",
           "heading": false
         },
         {
           "term": "optical back-action",
+          "heading": false
+        },
+        {
+          "term": "drive laser",
           "heading": false
         },
         {
@@ -248,7 +248,7 @@
           "heading": false
         },
         {
-          "term": "mechanical noise",
+          "term": "phonon occupancy",
           "heading": false
         }
       ],

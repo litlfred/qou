@@ -1504,11 +1504,11 @@
           "heading": false
         },
         {
-          "term": "w1w2forcampbell",
+          "term": "frac right",
           "heading": false
         },
         {
-          "term": "frac right",
+          "term": "w1w2forcampbell",
           "heading": false
         },
         {
@@ -1656,12 +1656,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "ladder relation",
-          "heading": true
-        },
-        {
           "term": "gathered operatorname",
           "heading": false
+        },
+        {
+          "term": "ladder relation",
+          "heading": true
         },
         {
           "term": "frac operatorname",

@@ -627,7 +627,7 @@
           "heading": false
         },
         {
-          "term": "vector mesons",
+          "term": "pit",
           "heading": false
         }
       ],
@@ -861,12 +861,12 @@
       "heading": false
     },
     {
-      "term": "meson exchange",
-      "heading": true
-    },
-    {
       "term": "cal frac",
       "heading": false
+    },
+    {
+      "term": "meson exchange",
+      "heading": true
     },
     {
       "term": "cal phi",

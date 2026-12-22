@@ -76,7 +76,7 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-mass-formula-validation</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:mass-formula-validation">en/quantum-observable-universe/#rem:mass-formula-validation</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark III.2.74</span> <strong>Mass formula validation: source classification and isotope coverage.</strong> The atomic mass formula recombines CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> nucleon masses and AME2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> binding energies tautologically.</p>
+<p><span class="fa-block-kind">Remark III.2.75</span> <strong>Mass formula validation: source classification and isotope coverage.</strong> The atomic mass formula recombines CODATA <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> nucleon masses and AME2020 <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span> binding energies tautologically.</p>
 <p><strong>The ruler: <code class="language-math math-inline">m_e</code> as external scaling parameter</strong></p>
 <p>Converting dimensionless mass ratios into physical units requires one external input: <code class="language-math math-inline">m_e \approx 0.511</code> MeV. This fixes the absolute energy scale.</p>
 <p>The hadronic scale is <code class="language-math math-inline">E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186</code> MeV. The neutron <code class="language-math math-inline">Q</code>-value is <code class="language-math math-inline">\mathfrak{Q}_\beta = |\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})| \times E_0 \approx 0.4447</code> MeV, the convention-D Markov trace of the neutron–proton difference; it falls <code class="language-math math-inline">43\%</code> short of the measured <code class="language-math math-inline">0.7823</code> MeV, and the gap is open.</p>
@@ -97,18 +97,15 @@ addEventListener("DOMContentLoaded", () => {
 <p><strong>Genuine predictions summary</strong>:</p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:mass-formula-validation-table4-data">Table 4</a>.</p>
 <p>MAE is <code class="language-math math-inline">4.4\%</code> across all benchmarks.</p>
-<p><strong>BW mass table</strong></p>
-<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:mass-formula-validation-table5-data">Table 5</a>.</p>
-<p>All <code class="language-math math-inline">\beta</code>-stable nuclei satisfy <code class="language-math math-inline">|\Delta/M| &#x3C; 0.04\%</code>. For <code class="language-math math-inline">Z = N</code> odd-odd nuclei, entanglement imbalance produces a residual <code class="language-math math-inline">0.05\%</code> error.</p>
 <p><strong>What <code class="language-math math-inline">\Delta/M</code> measures, and what it does not</strong></p>
-<p>The denominator in Table 5 is the <strong>atomic mass</strong>, which is not a quantity
+<p>A mass residual <code class="language-math math-inline">\Delta</code> is often quoted against the <strong>atomic mass</strong>, which is not a quantity
 this framework predicts: absolute mass is <code class="language-math math-inline">m_e</code> times a dimensionless ratio,
 and <code class="language-math math-inline">m_e</code> fixes the MeV scale by fiat as <code class="language-math math-inline">\mathrm{Cal}_e</code>, so a MeV figure carries no
 content beyond the ratio. Normalising a residual by it therefore divides a
 binding-scale error by a nucleon-scale mass, and the ratio is small for that
 reason rather than because the prediction is close.</p>
 <p>Against the <strong>binding energy</strong> <code class="language-math math-inline">B</code> — the extensive quantity the framework
-does predict — the same residuals of Table 5 read:</p>
+does predict — the residuals read:</p>
 <table>
 <thead>
 <tr>
@@ -164,11 +161,11 @@ does predict — the same residuals of Table 5 read:</p>
 </tr>
 </tbody>
 </table>
-<p>So <code class="language-math math-inline">{}^6</code>Li, the row against which the <code class="language-math math-inline">0.04\%</code> bound is tightest, is
-<code class="language-math math-inline">6.85\%</code> of the binding it is meant to reproduce — a factor of <code class="language-math math-inline">176</code> between
-the two normalisations. The bound as stated is a statement about the choice
-of denominator at least as much as about the accuracy of the formula.</p>
-<p>The <code class="language-math math-inline">{}^1</code>H row is not an accuracy result at all. Hydrogen is a free
+<p>So <code class="language-math math-inline">{}^6</code>Li, at <code class="language-math math-inline">|\Delta/M| = 0.039\%</code>, is <code class="language-math math-inline">6.85\%</code> of the binding it is
+meant to reproduce — a factor of <code class="language-math math-inline">176</code> between the two normalisations. A small
+<code class="language-math math-inline">|\Delta/M|</code> is a statement about the choice of denominator at least as much
+as about the accuracy of the formula.</p>
+<p><code class="language-math math-inline">{}^1</code>H is not an accuracy result at all. Hydrogen is a free
 nucleon: it has no binding energy, and Table 1 classifies it as such. Its
 agreement to <code class="language-math math-inline">10^{-6}\%</code> is the <code class="language-math math-inline">m_e</code> scale returning the value that was put
 in, the same round-trip for which the per-observable dashboard excludes

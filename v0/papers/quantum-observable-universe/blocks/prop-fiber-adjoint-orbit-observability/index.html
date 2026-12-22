@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:fiber-adjoint-orbit-observability</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-orbit-observability",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fiber-adjoint-orbit-observability",
+  "kind": "proposition",
+  "title": "Coadjoint orbits through the Frobenius form, and observability for irreducible gauge groups",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
+    "papers/quantum-observable-universe/blocks/thm-fai-projector-coadjoint-orbit-full",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/def-projective-line-object",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-fiber-adjoint-orbit-observability"
+  ],
+  "tags": [
+    "involution",
+    "adjoint",
+    "coadjoint-orbit"
+  ],
+  "leanRef": "qou:QOU.FiberAdjointOrbit.orbit_observability",
+  "text": "fiber-adjoint-orbit-observability.md",
+  "leanSource": "fiber-adjoint-orbit-observability.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-fiber-adjoint-orbit-observability/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:fiber-adjoint-orbit-observability</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-fiber-adjoint-orbit-observability</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:fiber-adjoint-orbit-observability">en/quantum-observable-universe/#prop:fiber-adjoint-orbit-observability</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.3.42</span> <strong>Coadjoint orbits through the Frobenius form, and observability for irreducible gauge groups.</strong> Let a group <code class="language-math math-inline">G</code> act linearly on a module <code class="language-math math-inline">\mathrm{Ad}(A)</code> over a commutative ring <code class="language-math math-inline">K</code>.</p>
+<ol>
+<li><em>Orbits.</em> Let <code class="language-math math-inline">B</code> be a <code class="language-math math-inline">G</code>-invariant bilinear form on <code class="language-math math-inline">\mathrm{Ad}(A)</code> for which <code class="language-math math-inline">x \mapsto B(x, -)</code> is injective, such as the restriction of a <code class="language-math math-inline">G</code>-invariant Frobenius pairing <code class="language-math math-inline">(a, b) \mapsto \int_A \mu(a \otimes b)</code> that is non-degenerate on <code class="language-math math-inline">\mathrm{Ad}(A)</code>. Then for every <code class="language-math math-inline">x</code> the map <code class="language-math math-inline">y \mapsto B(y, -)</code> is a bijection from the orbit <code class="language-math math-inline">G \cdot x</code> onto the coadjoint orbit of the functional <code class="language-math math-inline">B(x, -)</code>.</li>
+<li><em>Observability.</em> If <code class="language-math math-inline">G</code> acts irreducibly and non-trivially on <code class="language-math math-inline">\mathrm{Ad}(A)</code>, then every intertwiner from the trivial representation <code class="language-math math-inline">K</code> to <code class="language-math math-inline">\mathrm{Ad}(A)</code> is zero, that is <code class="language-math math-inline">\mathrm{Hom}(\mathbf{1}, \mathrm{Ad}(A)) = 0</code>.</li>
+</ol>
+<p>As a consequence, take <code class="language-math math-inline">G = \mathrm{SU}(2)</code>, <code class="language-math math-inline">K = \mathbb{R}</code> and for <code class="language-math math-inline">\mathrm{Ad}(A)</code> the real space of traceless self-adjoint <code class="language-math math-inline">2 \times 2</code> matrices with the trace form. Item 1 then combines with the <a href="../../../../../en/quantum-observable-universe/#thm:fai-projector-coadjoint-orbit-full">projector orbit theorem</a>: the embedding <code class="language-math math-inline">\sigma \colon \mathbb{P}(V) \hookrightarrow \mathrm{Ad}(A)</code>, followed by <code class="language-math math-inline">X \mapsto \operatorname{tr}(X\,\cdot)</code>, a real functional on <code class="language-math math-inline">\mathrm{Ad}(A)</code>, identifies the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-projective-line-object">projective line object</a> with the coadjoint orbit of the functional of <code class="language-math math-inline">\sigma_0 = \tfrac12\,\mathrm{diag}(1, -1)</code>. Irreducibility in item 2 is a hypothesis: the <a href="../../../../../en/quantum-observable-universe/#thm:su2-emergence"><code class="language-math math-inline">\mathrm{SU}(2)</code> emergence theorem</a> gives only <code class="language-math math-inline">G \subseteq \mathrm{SU}(2)</code>, and a proper subgroup need not act irreducibly, since the maximal torus fixes its own generator in <code class="language-math math-inline">\mathfrak{su}(2)</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-orbit-observability.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-orbit-observability.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:fiber-adjoint-orbit-observability</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Coadjoint orbits through the Frobenius form, and observability for irreducible gauge groups</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution</li><li>papers/quantum-observable-universe/blocks/thm-fai-projector-coadjoint-orbit-full</li><li>papers/quantum-observable-universe/blocks/def-frobenius-pairing</li><li>papers/quantum-observable-universe/blocks/def-projective-line-object</li><li>papers/quantum-observable-universe/blocks/thm-su2-emergence</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-fiber-adjoint-orbit-observability</dd>
+<dt>tags</dt><dd><ul><li>involution</li><li>adjoint</li><li>coadjoint-orbit</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FiberAdjointOrbit.orbit_observability</dd>
+<dt>text</dt><dd>fiber-adjoint-orbit-observability.md</dd>
+<dt>leanSource</dt><dd>fiber-adjoint-orbit-observability.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

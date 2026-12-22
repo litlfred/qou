@@ -1370,12 +1370,12 @@
           "heading": false
         },
         {
-          "term": "effects",
-          "heading": true
-        },
-        {
           "term": "isospin",
           "heading": false
+        },
+        {
+          "term": "effects",
+          "heading": true
         }
       ],
       "extract": "Separating QED and QCD effects Here we show how to separate the electromagnetic and strong contributions in an isospin splitting, i.e. ∆MX = ∆QEDMX + ∆QCDMX, where the ﬁrst and second terms are proportional to α and δm, respectively. It is clear, that it is sufﬁcient to decompose the kaon mass squared difference, ∆M 2 K = ∆QEDM 2 K + ∆QCDM 2 K, since the separation for the other splittings can be obtained from this",

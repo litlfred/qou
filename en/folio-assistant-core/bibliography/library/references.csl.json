@@ -746,6 +746,19 @@
     "note": "arXiv:1908.07065"
   },
   {
+    "id": "arxiv-2604.06806v1",
+    "type": "article-journal",
+    "title": "Perturbative hydrogenic Lamb shifts and radiative decay rates -- an so(4,2)-based algebraic approach",
+    "author": [
+      {
+        "family": "Alber",
+        "given": "G."
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2604.06806",
+    "note": "arXiv:2604.06806"
+  },
+  {
     "id": "arxiv-math-9802116v1",
     "type": "article-journal",
     "title": "Quasialgebra structure of the octonions",
@@ -5820,6 +5833,24 @@
     "note": "arXiv:2105.09342"
   },
   {
+    "id": "arxiv-2305.18229v1",
+    "type": "article-journal",
+    "title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+    "author": [
+      {
+        "family": "Dynamical Symmetries of the H Atom",
+        "given": "One of the"
+      }
+    ],
+    "issued": {
+      "raw": "D:20230530"
+    },
+    "DOI": "10.3390/sym00000000",
+    "URL": "https://arxiv.org/abs/2305.18229",
+    "abstract": "Understanding the hydrogen atom has been at the heart of modern physics. Exploring the symmetry of the most fundamental two body system has led to advances in atomic physics, quantum mechanics, quantum electrodynamics, and elementary particle physics. In this pedagogic review we present an integrated treatment of the symmetries of the Schrodinger hydrogen atom, including the classical atom, the SO(4) degeneracy group, the non-invariance group or spectrum generating group SO(4,1) and the expanded group SO(4,2). After giving a brief history of these discoveries, most of which took place from 1935-1975, we focus on the physics of the hydrogen atom, providing a background discussion of the symmetries, providing explicit expressions for all the manifestly Hermitian generators in terms of position and momenta operators in a Cartesian space, explaining the action of the generators on the basis states, and giving a unified treatment of the bound and continuum states in terms of eigenfunctions that have the same quantum numbers as the ordinary bound states. We present some new results from SO(4,2) group theory that are useful in a practical application, the computation of the first order Lamb shift in the hydrogen atom. By using SO(4,2) methods, we are able to obtain a generating function for the radiative shift for all levels. Students, non-experts and the new generation of scientists may find the clearer, integrated presentation of the symmetries of the hydrogen atom helpful and illuminating. Experts will find new perspectives, even some surprises.",
+    "note": "arXiv:2305.18229"
+  },
+  {
     "id": "arxiv-hep-ph-0702263v1",
     "type": "article-journal",
     "title": "Chiral Low-Energy Constants ∗",
@@ -9485,6 +9516,47 @@
     "abstract": "We review and further develop the framework in [10] of the sta- tionary theory of resonances, arising by perturbation of either threshold, or embedded in the continuum, eigenvalues. While in [10] only non-degenerate eigenvalues were considered, here we add some results for the degenerate case."
   },
   {
+    "id": "arxiv-physics-0406015v1",
+    "type": "article-journal",
+    "title": "Relativistic and Radiative Energy Shifts for Rydberg State s",
+    "author": [
+      {
+        "family": "Jentschura",
+        "given": "Ulrich D."
+      },
+      {
+        "family": "1"
+      },
+      {
+        "family": "Bigot",
+        "given": "2 Eric-Olivier Le"
+      },
+      {
+        "family": "Evers",
+        "given": "3 Jörg"
+      },
+      {
+        "family": "Mohr",
+        "given": "2 Peter J."
+      },
+      {
+        "family": "4"
+      },
+      {
+        "family": "1",
+        "given": "Christoph H. Keitel"
+      },
+      {
+        "family": "2"
+      }
+    ],
+    "issued": {
+      "raw": "D:20220622"
+    },
+    "URL": "https://arxiv.org/abs/physics/0406015",
+    "note": "arXiv:physics/0406015"
+  },
+  {
     "id": "arxiv-0706.2213v3",
     "type": "article-journal",
     "title": "NON–ABELIAN REIDEMEISTER TORSION FOR TWIST KNOTS",
@@ -9593,6 +9665,27 @@
     "issued": {
       "raw": "D:20080225"
     }
+  },
+  {
+    "id": "arxiv-2007.08280v4",
+    "type": "article-journal",
+    "title": "EXPONENTIAL PERIODS AND O-MINIMALITY",
+    "author": [
+      {
+        "family": "JOHAN COMMELIN",
+        "given": "PHILIPP HABEGGER"
+      },
+      {
+        "family": "HUBER",
+        "given": "ANNETTE"
+      }
+    ],
+    "issued": {
+      "raw": "D:20250330"
+    },
+    "URL": "https://arxiv.org/abs/2007.08280",
+    "abstract": "Let α ∈ C be an exponential period. This paper shows that the real and imaginary part of α are up to signs volumes of sets deﬁnable without parameters in the o-minimal structure gen erated by the real exponential function and sin |[0, 1]. This is a weaker analogue of the precise characterisation of ordinary periods as number s whose real and imaginary part are up to signs volumes of Q-semi-algebraic sets. Furthermore, we deﬁne a notion of naive exponential period and com- pare it to the existing notions using cohomological methods . In particu- lar, naive exponential periods are the same as periods of exponential Nori motives, which justiﬁes that the deﬁnition of naive exponen tial periods singles out the correct set of complex numbers to be called exponential periods.",
+    "note": "arXiv:2007.08280"
   },
   {
     "id": "arxiv-math-9906120v3",
@@ -10576,6 +10669,23 @@
     "issued": {
       "raw": "D:20080313"
     }
+  },
+  {
+    "id": "arxiv-1303.1856v6",
+    "type": "article-journal",
+    "title": "EULER’S CONSTANT: EULER’S WORK AND MODERN DEVELOPMENTS",
+    "author": [
+      {
+        "family": "LAGARIAS",
+        "given": "JEFFREY C."
+      }
+    ],
+    "issued": {
+      "raw": "D:20131027"
+    },
+    "URL": "https://arxiv.org/abs/1303.1856",
+    "abstract": "This paper has two parts. The ﬁrst part surveys Euler’s work o n the con- stant γ = 0 .57721... bearing his name, together with some of his related work on th e gamma function, values of the zeta function, and divergent s eries. The second part describes various mathematical developments involving Eu ler’s constant, as well as another constant, the Euler-Gompertz constant. These deve lopments include connec- tions with arithmetic functions and the Riemann hypothesis , and with sieve methods, random permutations, and random matrix products. It also in cludes recent results on Diophantine approximation and transcendence related to Eu ler’s constant.",
+    "note": "arXiv:1303.1856"
   },
   {
     "id": "arxiv-1103.3475v3",
@@ -15345,6 +15455,20 @@
     "URL": "https://arxiv.org/abs/math/0411647",
     "abstract": "The convolution of indicators of two conjugacy classes on the symmetric group Sq is usually a complicated linear combination of indicators of many conjugacy classes. Similarly, a product of the mo- ments of the Jucys–Murphy element involves many conjugacy classes with complicated coefﬁcients. In this article we consider a combinato- rial setup which allows us to manipulate such products easily: to each conjugacy class we associate a two-dimensional surface and the asymp- totic properties of the conjugacy class depend only on the genus of the resulting surface. This construction closely resembles the genus expan- sion from the random matrix theory. As the main application we study irreducible representations of symmetric groups Sq for large q. We ﬁnd the asymptotic behavior of characters when the corresponding Young di- agram rescaled by a factor q−1/2 converge to a prescribed shape. The character formula (known as the Kerov polynomial) can be viewed as a power series, the terms of which correspond to two-dimensional surfaces with prescribed genus and we compute explicitly the ﬁrst two terms, thus we prove a conjecture of Biane. 1.1. Irreducible representations of large symmetric groups. Irreducible representations of symmetric groups are in the one-to-one correspondence with Young diagrams and due to algorithms such as Murnaghan–Nakayama rule or Robinson–Littlewood rule the essential questions concerning repre- sentations and characters of symmetric groups can be answered by a com- binatorial study of the corresponding Young diagrams [Ful97]. However, when one studies the asymptotic properties of large symmetric groups, the work with Young tableaux becomes cumbersome and one is in the need to ﬁnd another object which would encode the same information in a more convenient way. Alternatively, one can state the above problem as follows: a typical partition of a large number q (or equivalently, a Young diagram with q boxes) is a collection of at least √q numbers, hence",
     "note": "arXiv:math/0411647"
+  },
+  {
+    "id": "arxiv-2608.06005v2",
+    "type": "article-journal",
+    "title": "Periods of E-operators",
+    "author": [
+      {
+        "family": "Snodgrass",
+        "given": "Ben"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2608.06005",
+    "abstract": "We define an enlargement of the class of exponential periods by applying the rapid decay cohomology theory of Hien to a larger class of integrable connections on varieties than those twisted by a regular function. The main and motivating examples are given by those associated toE-operators. This delivers a method to realise a class of absolutely convergent integrals involvingE-functions as matrix elements of a period pairing, which we callE-periods. Furthermore, we generalise rapid decay cohomology to singular varieties and prove a version of Nori’s basic lemma in this setting.",
+    "note": "arXiv:2608.06005"
   },
   {
     "id": "arxiv-1108.5286v3",

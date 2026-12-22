@@ -398,11 +398,11 @@
           "heading": false
         },
         {
-          "term": "associated cohomological",
+          "term": "perverse ﬁltration",
           "heading": false
         },
         {
-          "term": "perverse ﬁltration",
+          "term": "associated cohomological",
           "heading": false
         }
       ],
@@ -1198,11 +1198,11 @@
           "heading": false
         },
         {
-          "term": "mathbf uppi",
+          "term": "mathop mathrm",
           "heading": false
         },
         {
-          "term": "mathop mathrm",
+          "term": "mathbf uppi",
           "heading": false
         },
         {
@@ -1612,11 +1612,11 @@
           "heading": false
         },
         {
-          "term": "bps upzeta",
+          "term": "mathcal upzeta",
           "heading": false
         },
         {
-          "term": "mathcal upzeta",
+          "term": "bps upzeta",
           "heading": false
         },
         {

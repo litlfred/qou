@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-gru6",
   "dcterms:title": "Lean: construct an Ocneanu MarkovTraceFamily at general z on the presented Hecke tower (discharges trm-hopf-sigma1-sq existence)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:15:36Z",
-  "dcterms:modified": "2026-12-14T23:39:10Z",
+  "dcterms:modified": "2026-12-22T13:35:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-k4oq/",
     "dcterms:identifier": "qou-k4oq",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gru6--lean-construct-an-ocneanu-markovtracefamily-at-gen.md"
   },
-  "dcterms:description": "Owner ruling 2026-12-11 (Formalise now). prop:trm-hopf-sigma1-sq-closed-form is now computed in QOU/BraidsAndKnots/TrMHopfSigma1SqFromHecke.lean for EVERY MarkovTraceFamily on QOU.SchurWeyl.Hecke (trM_sigma0_sq_conventionD). Remaining gap: no MarkovTraceFamily instance exists at z != 0 (MarkovTraceUnique.lean proves uniqueness only). Construct the Ocneanu trace (Jones 1987 / Ocneanu) as a MarkovTraceFamily, e.g. by packaging the seminormal/ocneanuWeight trace (cyclicity + consistency), at convention D z = q^3/(q^2+1). Then instantiate trM_sigma0_sq_conventionD."
+  "dcterms:description": "Owner ruling 2026-12-11 (Formalise now). prop:trm-hopf-sigma1-sq-closed-form is now computed in QOU/BraidsAndKnots/TrMHopfSigma1SqFromHecke.lean for EVERY MarkovTraceFamily on QOU.SchurWeyl.Hecke (trM_sigma0_sq_conventionD). Remaining gap: no MarkovTraceFamily instance exists at z != 0 (MarkovTraceUnique.lean proves uniqueness only). Construct the Ocneanu trace (Jones 1987 / Ocneanu) as a MarkovTraceFamily, e.g. by packaging the seminormal/ocneanuWeight trace (cyclicity + consistency), at convention D z = q^3/(q^2+1). Then instantiate trM_sigma0_sq_conventionD.\n\n## 2026-12-22: closed, met on main\nThe Markov trace exists as a `MarkovTraceFamily`: `ocneanuMarkovTraceOf` (convention D, commutative ring) and `SeminormalRep.ocneanuMarkovTraceEveryZ` (every z). `QOU.Braiding.trM_sigma1_sq_closed_form` takes any linear functional with tr 1 = 1 and tr sigma = z, so it applies to them. `trM_sigma0_sq_conventionD`, named above, is no longer in the tree."
 }

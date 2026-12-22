@@ -812,11 +812,11 @@
           "heading": false
         },
         {
-          "term": "eqs",
+          "term": "rearrange",
           "heading": false
         },
         {
-          "term": "rearrange",
+          "term": "eqs",
           "heading": false
         }
       ],
@@ -844,7 +844,7 @@
           "heading": false
         },
         {
-          "term": "sin",
+          "term": "seifert",
           "heading": false
         },
         {
@@ -852,7 +852,7 @@
           "heading": false
         },
         {
-          "term": "seifert",
+          "term": "sin",
           "heading": false
         }
       ],
@@ -972,7 +972,7 @@
           "heading": false
         },
         {
-          "term": "sin",
+          "term": "chances",
           "heading": false
         }
       ],

@@ -1168,11 +1168,11 @@
           "heading": false
         },
         {
-          "term": "perverse sheaf",
+          "term": "euler characteristic",
           "heading": false
         },
         {
-          "term": "euler characteristic",
+          "term": "perverse sheaf",
           "heading": false
         },
         {
@@ -1300,15 +1300,15 @@
           "heading": false
         },
         {
-          "term": "skyscraper sheaf",
-          "heading": false
-        },
-        {
           "term": "rigid symmetric",
           "heading": false
         },
         {
           "term": "monoidal category",
+          "heading": false
+        },
+        {
+          "term": "skyscraper sheaf",
           "heading": false
         },
         {
@@ -2340,11 +2340,11 @@
           "heading": false
         },
         {
-          "term": "etale double",
+          "term": "complex ppav",
           "heading": false
         },
         {
-          "term": "complex ppav",
+          "term": "etale double",
           "heading": false
         },
         {
@@ -2676,11 +2676,11 @@
           "heading": false
         },
         {
-          "term": "c2n",
+          "term": "n-element subsets",
           "heading": false
         },
         {
-          "term": "n-element subsets",
+          "term": "c2n",
           "heading": false
         },
         {
@@ -2764,12 +2764,12 @@
           "heading": false
         },
         {
-          "term": "constant perverse",
-          "heading": false
-        },
-        {
           "term": "generic rank",
           "heading": true
+        },
+        {
+          "term": "constant perverse",
+          "heading": false
         },
         {
           "term": "sl2g",
@@ -2852,12 +2852,12 @@
           "heading": false
         },
         {
-          "term": "brill-noether sheaves",
-          "heading": false
-        },
-        {
           "term": "symmetric product",
           "heading": true
+        },
+        {
+          "term": "brill-noether sheaves",
+          "heading": false
         },
         {
           "term": "let h2c",
@@ -2912,7 +2912,7 @@
           "heading": false
         },
         {
-          "term": "dense subset",
+          "term": "euler characteristic",
           "heading": false
         },
         {
@@ -2920,7 +2920,7 @@
           "heading": false
         },
         {
-          "term": "euler characteristic",
+          "term": "dense subset",
           "heading": false
         },
         {
@@ -3104,11 +3104,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite abelian",
+          "term": "connected reductive",
           "heading": false
         },
         {
-          "term": "connected reductive",
+          "term": "ﬁnite abelian",
           "heading": false
         },
         {

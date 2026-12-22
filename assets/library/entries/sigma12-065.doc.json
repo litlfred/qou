@@ -418,12 +418,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "desingularisation",
-          "heading": true
-        },
-        {
           "term": "nonsingular",
           "heading": false
+        },
+        {
+          "term": "desingularisation",
+          "heading": true
         },
         {
           "term": "points",
@@ -585,7 +585,7 @@
           "heading": false
         },
         {
-          "term": "rotation",
+          "term": "edge",
           "heading": false
         }
       ],
@@ -649,11 +649,11 @@
           "heading": false
         },
         {
-          "term": "central rotation",
+          "term": "hyperbolic model",
           "heading": false
         },
         {
-          "term": "hyperbolic model",
+          "term": "central rotation",
           "heading": false
         },
         {

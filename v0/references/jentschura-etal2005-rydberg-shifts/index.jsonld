@@ -1,0 +1,27 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/jentschura-etal2005-rydberg-shifts",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Relativistic and radiative energy shifts for Rydberg states",
+  "dcterms:creator": [
+    "Jentschura, U. D.",
+    "Le Bigot, E.-O.",
+    "Evers, J.",
+    "Mohr, P. J.",
+    "Keitel, C. H."
+  ],
+  "dcterms:issued": "2005"
+}

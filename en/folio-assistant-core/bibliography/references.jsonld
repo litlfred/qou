@@ -1222,6 +1222,32 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1908.07065v3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2604.06806v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Perturbative hydrogenic Lamb shifts and radiative decay rates -- an so(4,2)-based algebraic approach",
+      "dcterms:creator": [
+        "Alber, G."
+      ],
+      "dcterms:identifier": "https://arxiv.org/abs/2604.06806",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2604.06806v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2604.06806v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/alber2026-so42-lamb-shifts-decay-rates",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Perturbative hydrogenic Lamb shifts and radiative decay rates -- an so(4,2)-based algebraic approach",
+      "dcterms:creator": [
+        "Alber, Gernot"
+      ],
+      "dcterms:issued": "2026"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/alberts2002",
       "@type": [
         "fabio:Work",
@@ -3045,6 +3071,20 @@
       "bibo:issue": "3",
       "bibo:pages": "849-868",
       "bibo:doi": "10.1215/S0012-7094-86-05346-9"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/ashcroft-mermin1976",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Solid State Physics",
+      "dcterms:creator": [
+        "Ashcroft, Neil W.",
+        "Mermin, N. David"
+      ],
+      "dcterms:issued": "1976",
+      "dcterms:publisher": "Holt, Rinehart and Winston"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ashtekar1986",
@@ -6363,6 +6403,23 @@
       "bibo:doi": "10.1103/RevModPhys.8.82"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bethe1947",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The Electromagnetic Shift of Energy Levels",
+      "dcterms:creator": [
+        "Bethe, H. A."
+      ],
+      "dcterms:issued": "1947",
+      "dcterms:isPartOf": "Physical Review",
+      "bibo:volume": "72",
+      "bibo:issue": "4",
+      "bibo:pages": "339-341",
+      "bibo:doi": "10.1103/PhysRev.72.339"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1905.02045v3",
       "@type": [
         "fabio:Work",
@@ -9211,6 +9268,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/1802.00038"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bragg-bragg1913",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "The reflection of X-rays by crystals",
+      "dcterms:creator": [
+        "Bragg, William Henry",
+        "Bragg, William Lawrence"
+      ],
+      "dcterms:issued": "1913",
+      "dcterms:isPartOf": "Proceedings of the Royal Society of London. Series A",
+      "bibo:volume": "88",
+      "bibo:issue": "605",
+      "bibo:pages": "428-438",
+      "bibo:doi": "10.1098/rspa.1913.0040"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/mcmullen-braids-hodge-2013",
       "@type": [
         "fabio:Work",
@@ -10863,6 +10938,22 @@
       "dcterms:identifier": "https://arxiv.org/abs/2408.15403"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/calmet-fritzsch2002",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Cosmological evolution of the unified gauge coupling constant",
+      "dcterms:creator": [
+        "Calmet, Xavier",
+        "Fritzsch, Harald"
+      ],
+      "dcterms:issued": "2002",
+      "dcterms:isPartOf": "European Physical Journal C",
+      "bibo:volume": "24",
+      "bibo:pages": "639"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-hep-ph-9806462v1",
       "@type": [
         "fabio:Work",
@@ -11788,7 +11879,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Decoupling parity and SU(2)_R breaking scales: a new approach to left-right symmetric models",
+      "dcterms:title": "Decoupling parity and $SU(2)_R$ breaking scales: a new approach to left-right symmetric models",
       "dcterms:creator": [
         "Chang, D.",
         "Mohapatra, R. N.",
@@ -13500,6 +13591,20 @@
       "dcterms:identifier": "https://arxiv.org/abs/0910.5695"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/commelin-habegger-huber-exponential-periods",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Exponential periods and o-minimality",
+      "dcterms:creator": [
+        "Commelin, Johan",
+        "Habegger, Philipp",
+        "Huber, Annette"
+      ],
+      "dcterms:issued": "2020"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/gromada2020-thesis",
       "@type": [
         "fabio:Work",
@@ -14636,22 +14741,6 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-hep-ph-0210230v2"
     },
     {
-      "@id": "https://litlfred.github.io/qou/v0/references/czarnecki2019",
-      "@type": [
-        "fabio:Work",
-        "bibo:AcademicArticle"
-      ],
-      "dcterms:title": "Radiative Corrections to Neutron and Nuclear Beta Decays Revisited",
-      "dcterms:creator": [
-        "Czarnecki, A.",
-        "Marciano, W. J.",
-        "Sirlin, A."
-      ],
-      "dcterms:issued": "2019",
-      "bibo:doi": "10.1103/PhysRevD.100.073008",
-      "dcterms:identifier": "https://arxiv.org/abs/1907.06737"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/v0/references/czarnecki-marciano-sirlin2004",
       "@type": [
         "fabio:Work",
@@ -14659,7 +14748,9 @@
       ],
       "dcterms:title": "Precision measurements and CKM unitarity",
       "dcterms:creator": [
-        "Czarnecki, Marciano, Sirlin"
+        "Czarnecki",
+        "Marciano",
+        "Sirlin"
       ],
       "dcterms:issued": "2004",
       "dcterms:isPartOf": "Physical Review D",
@@ -14674,7 +14765,9 @@
       ],
       "dcterms:title": "Neutron lifetime and axial coupling connection",
       "dcterms:creator": [
-        "Czarnecki, Marciano, Sirlin"
+        "Czarnecki",
+        "Marciano",
+        "Sirlin"
       ],
       "dcterms:issued": "2018",
       "dcterms:isPartOf": "Physical Review Letters",
@@ -14689,12 +14782,30 @@
       ],
       "dcterms:title": "Radiative corrections to neutron and nuclear beta decays revisited",
       "dcterms:creator": [
-        "Czarnecki, Marciano, Sirlin"
+        "Czarnecki",
+        "Marciano",
+        "Sirlin"
       ],
       "dcterms:issued": "2019",
       "dcterms:isPartOf": "Physical Review D",
       "bibo:volume": "100",
       "bibo:pages": "073008"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/czarnecki2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Radiative Corrections to Neutron and Nuclear Beta Decays Revisited",
+      "dcterms:creator": [
+        "Czarnecki, A.",
+        "Marciano, W. J.",
+        "Sirlin, A."
+      ],
+      "dcterms:issued": "2019",
+      "bibo:doi": "10.1103/PhysRevD.100.073008",
+      "dcterms:identifier": "https://arxiv.org/abs/1907.06737"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/dandrea-martinetti2010",
@@ -15087,7 +15198,9 @@
       ],
       "dcterms:title": "Spin-flavor structure of large $N$ baryons",
       "dcterms:creator": [
-        "Dashen, Jenkins, Manohar"
+        "Dashen",
+        "Jenkins",
+        "Manohar"
       ],
       "dcterms:issued": "1995",
       "dcterms:isPartOf": "Physical Review D",
@@ -15462,7 +15575,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Relations between the on-shell and MS-bar frameworks and the M_W–M_Z interdependence",
+      "dcterms:title": "Relations between the on-shell and MS-bar frameworks and the $M_W$–$M_Z$ interdependence",
       "dcterms:creator": [
         "Degrassi, Giuseppe",
         "Fanchiotti, Sergio",
@@ -15481,7 +15594,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Precise calculation of M_W, sin²θ_W(M_Z), and sin²θ_eff^lept",
+      "dcterms:title": "Precise calculation of $M_W$, $\\sin^2\\theta_W(M_Z)$, and $\\sin^2\\theta_{\\mathrm{eff}}^{\\mathrm{lept}}$",
       "dcterms:creator": [
         "Degrassi, Giuseppe",
         "Gambino, Paolo",
@@ -15524,7 +15637,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "The m_W–m_Z interdependence in the Standard Model: a new scrutiny",
+      "dcterms:title": "The $m_W$–$m_Z$ interdependence in the Standard Model: a new scrutiny",
       "dcterms:creator": [
         "Degrassi, Giuseppe",
         "Gambino, Paolo",
@@ -16208,7 +16321,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "The Relation between the Perturbative QCD Scale Λ_s and Hadronic Masses from Light-Front Holography",
+      "dcterms:title": "The Relation between the Perturbative QCD Scale $\\Lambda_s$ and Hadronic Masses from Light-Front Holography",
       "dcterms:creator": [
         "Deur, A.",
         "Brodsky, S. J.",
@@ -16868,6 +16981,19 @@
       "bibo:pages": "416-418",
       "bibo:doi": "10.1017/S0305004100021162",
       "dcterms:identifier": "https://doi.org/10.1017/S0305004100021162"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dirac1958",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "The Principles of Quantum Mechanics",
+      "dcterms:creator": [
+        "Dirac, P. A. M."
+      ],
+      "dcterms:issued": "1958",
+      "dcterms:publisher": "Clarendon Press"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/ito-terwilliger2006-drg",
@@ -18222,6 +18348,23 @@
       "dcterms:identifier": "https://math.mit.edu/~dyatlov/res/"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2305.18229v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+      "dcterms:creator": [
+        "Dynamical Symmetries of the H Atom, One of the"
+      ],
+      "dcterms:issued": "D:20230530",
+      "bibo:doi": "10.3390/sym00000000",
+      "dcterms:identifier": "https://arxiv.org/abs/2305.18229",
+      "dcterms:abstract": "Understanding the hydrogen atom has been at the heart of modern physics. Exploring the symmetry of the most fundamental two body system has led to advances in atomic physics, quantum mechanics, quantum electrodynamics, and elementary particle physics. In this pedagogic review we present an integrated treatment of the symmetries of the Schrodinger hydrogen atom, including the classical atom, the SO(4) degeneracy group, the non-invariance group or spectrum generating group SO(4,1) and the expanded group SO(4,2). After giving a brief history of these discoveries, most of which took place from 1935-1975, we focus on the physics of the hydrogen atom, providing a background discussion of the symmetries, providing explicit expressions for all the manifestly Hermitian generators in terms of position and momenta operators in a Cartesian space, explaining the action of the generators on the basis states, and giving a unified treatment of the bound and continuum states in terms of eigenfunctions that have the same quantum numbers as the ordinary bound states. We present some new results from SO(4,2) group theory that are useful in a practical application, the computation of the first order Lamb shift in the hydrogen atom. By using SO(4,2) methods, we are able to obtain a generating function for the radiative shift for all levels. Students, non-experts and the new generation of scientists may find the clearer, integrated presentation of the symmetries of the hydrogen atom helpful and illuminating. Experts will find new perspectives, even some surprises.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2305.18229v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2305.18229v1"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/earman1989",
       "@type": [
         "fabio:Work",
@@ -18517,6 +18660,20 @@
       "bibo:pages": "151302",
       "bibo:doi": "10.1103/PhysRevLett.121.151302",
       "dcterms:identifier": "https://doi.org/10.1103/PhysRevLett.121.151302"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/eides-grotch-shelyuto2001-light-hydrogenlike",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Theory of light hydrogenlike atoms",
+      "dcterms:creator": [
+        "Eides, Michael I.",
+        "Grotch, Howard",
+        "Shelyuto, Valery A."
+      ],
+      "dcterms:issued": "2001"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/eides2001",
@@ -21363,6 +21520,19 @@
       "dcterms:identifier": "https://arxiv.org/abs/2002.07344"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/fresan-jossen-exponential-motives",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Exponential motives",
+      "dcterms:creator": [
+        "Fresán, Javier",
+        "Jossen, Peter"
+      ],
+      "dcterms:issued": "2020"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/freyd-etal1985",
       "@type": [
         "fabio:Work",
@@ -21427,6 +21597,23 @@
       ],
       "dcterms:issued": "2010",
       "dcterms:identifier": "https://arxiv.org/abs/0905.0591"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/friedrich-knipping-laue1912",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Interferenz-Erscheinungen bei Röntgenstrahlen",
+      "dcterms:creator": [
+        "Friedrich, Walter",
+        "Knipping, Paul",
+        "Laue, Max"
+      ],
+      "dcterms:issued": "1912",
+      "dcterms:isPartOf": "Sitzungsberichte der Königlich Bayerischen Akademie der Wissenschaften, Mathematisch-physikalische Klasse",
+      "bibo:pages": "303-322",
+      "dcterms:identifier": "https://publikationen.badw.de/en/003395746"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/0504116v2",
@@ -30548,6 +30735,22 @@
       "dcterms:identifier": "https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/jentschura-etal2005-rydberg-shifts",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Relativistic and radiative energy shifts for Rydberg states",
+      "dcterms:creator": [
+        "Jentschura, U. D.",
+        "Le Bigot, E.-O.",
+        "Evers, J.",
+        "Mohr, P. J.",
+        "Keitel, C. H."
+      ],
+      "dcterms:issued": "2005"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/jentschura-nandori2014",
       "@type": [
         "fabio:Work",
@@ -30565,6 +30768,41 @@
       "bibo:pages": "591-613",
       "bibo:doi": "10.1140/epjh/e2014-50044-7",
       "dcterms:identifier": "https://arxiv.org/abs/1411.4673"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-physics-0406015v1",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Relativistic and Radiative Energy Shifts for Rydberg State s",
+      "dcterms:creator": [
+        "Jentschura, Ulrich D.",
+        "1",
+        "Bigot, 2 Eric-Olivier Le",
+        "Evers, 3 Jörg",
+        "Mohr, 2 Peter J.",
+        "4",
+        "1, Christoph H. Keitel",
+        "2"
+      ],
+      "dcterms:issued": "D:20220622",
+      "dcterms:identifier": "https://arxiv.org/abs/physics/0406015",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-physics-0406015v1/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-physics-0406015v1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/jentschura-mohr2005-bethe-log-rydberg",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Calculation of hydrogenic Bethe logarithms for Rydberg states",
+      "dcterms:creator": [
+        "Jentschura, Ulrich D.",
+        "Mohr, Peter J."
+      ],
+      "dcterms:issued": "2005"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/jeong2014",
@@ -30770,6 +31008,23 @@
       "dcterms:issued": "D:20080225",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/joannopoulos2008/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/joannopoulos2008"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2007.08280v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "EXPONENTIAL PERIODS AND O-MINIMALITY",
+      "dcterms:creator": [
+        "JOHAN COMMELIN, PHILIPP HABEGGER",
+        "HUBER, ANNETTE"
+      ],
+      "dcterms:issued": "D:20250330",
+      "dcterms:identifier": "https://arxiv.org/abs/2007.08280",
+      "dcterms:abstract": "Let α ∈ C be an exponential period. This paper shows that the real and imaginary part of α are up to signs volumes of sets deﬁnable without parameters in the o-minimal structure gen erated by the real exponential function and sin |[0, 1]. This is a weaker analogue of the precise characterisation of ordinary periods as number s whose real and imaginary part are up to signs volumes of Q-semi-algebraic sets. Furthermore, we deﬁne a notion of naive exponential period and com- pare it to the existing notions using cohomological methods . In particu- lar, naive exponential periods are the same as periods of exponential Nori motives, which justiﬁes that the deﬁnition of naive exponen tial periods singles out the correct set of complex numbers to be called exponential periods.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2007.08280v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2007.08280v4"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-math-9906120v3",
@@ -34941,7 +35196,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "L^2-Betti numbers of coamenable quantum groups",
+      "dcterms:title": "$L^2$-Betti numbers of coamenable quantum groups",
       "dcterms:creator": [
         "Kyed, David"
       ],
@@ -35078,6 +35333,22 @@
       "dcterms:identifier": "https://doi.org/10.1016/S0022-4049(03)00069-0"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1303.1856v6",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "EULER’S CONSTANT: EULER’S WORK AND MODERN DEVELOPMENTS",
+      "dcterms:creator": [
+        "LAGARIAS, JEFFREY C."
+      ],
+      "dcterms:issued": "D:20131027",
+      "dcterms:identifier": "https://arxiv.org/abs/1303.1856",
+      "dcterms:abstract": "This paper has two parts. The ﬁrst part surveys Euler’s work o n the con- stant γ = 0 .57721... bearing his name, together with some of his related work on th e gamma function, values of the zeta function, and divergent s eries. The second part describes various mathematical developments involving Eu ler’s constant, as well as another constant, the Euler-Gompertz constant. These deve lopments include connec- tions with arithmetic functions and the Riemann hypothesis , and with sieve methods, random permutations, and random matrix products. It also in cludes recent results on Diophantine approximation and transcendence related to Eu ler’s constant.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1303.1856v6/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1303.1856v6"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lagarias2010",
       "@type": [
         "fabio:Work",
@@ -35091,6 +35362,18 @@
       "dcterms:publisher": "American Mathematical Society",
       "bibo:doi": "10.1090/mbk/078",
       "bibo:isbn": "978-0-8218-4940-8"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/lagarias2013-euler-constant",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Euler's constant: Euler's work and modern developments",
+      "dcterms:creator": [
+        "Lagarias, Jeffrey C."
+      ],
+      "dcterms:issued": "2013"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/lakshmibai-seshadri1991",
@@ -38139,6 +38422,18 @@
       "bibo:pages": "185-196"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/maclay2023-hydrogen-so42-radiative-shifts",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+      "dcterms:creator": [
+        "Maclay, G. Jordan"
+      ],
+      "dcterms:issued": "2023"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/madelung1927",
       "@type": [
         "fabio:Work",
@@ -38591,7 +38886,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Precise SU(5) predictions for sin²θ_W, m_W and m_Z",
+      "dcterms:title": "Precise SU(5) predictions for $\\sin^2\\theta_W$, $m_W$ and $m_Z$",
       "dcterms:creator": [
         "Marciano, William J.",
         "Sirlin, Alberto"
@@ -48228,6 +48523,23 @@
       "bibo:doi": "10.1017/CBO9780511755804"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/rowell-stong-wang2009",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "On classification of modular tensor categories",
+      "dcterms:creator": [
+        "Rowell",
+        "Stong",
+        "Wang"
+      ],
+      "dcterms:issued": "2009",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:volume": "292",
+      "bibo:pages": "343"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/rowell2005-unitary-mtc",
       "@type": [
         "fabio:Work",
@@ -48240,21 +48552,6 @@
       "dcterms:issued": "2005",
       "dcterms:isPartOf": "Contemporary Mathematics",
       "dcterms:identifier": "https://arxiv.org/abs/math/0503226"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/rowell-stong-wang2009",
-      "@type": [
-        "fabio:Work",
-        "bibo:AcademicArticle"
-      ],
-      "dcterms:title": "On classification of modular tensor categories",
-      "dcterms:creator": [
-        "Rowell, Stong, Wang"
-      ],
-      "dcterms:issued": "2009",
-      "dcterms:isPartOf": "Communications in Mathematical Physics",
-      "bibo:volume": "292",
-      "bibo:pages": "343"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/arxiv-0806.2317v1",
@@ -49813,6 +50110,43 @@
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-math-9511223v1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/seng-et-al2018",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
+      "dcterms:creator": [
+        "Seng",
+        "Gorchtein",
+        "Patel",
+        "Ramsey-Musolf"
+      ],
+      "dcterms:issued": "2018",
+      "dcterms:isPartOf": "Physical Review Letters",
+      "bibo:volume": "121",
+      "bibo:pages": "241804"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/seng-gorchtein-ramsey-musolf2019",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Dispersive evaluation of the inner radiative correction in neutron and nuclear beta decay",
+      "dcterms:creator": [
+        "Seng",
+        "Gorchtein",
+        "Ramsey-Musolf"
+      ],
+      "dcterms:issued": "2019",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "100",
+      "bibo:pages": "013001",
+      "bibo:doi": "10.1103/PhysRevD.100.013001",
+      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.100.013001"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/seng2018",
       "@type": [
         "fabio:Work",
@@ -49843,38 +50177,6 @@
       ],
       "dcterms:issued": "2022",
       "dcterms:identifier": "https://arxiv.org/abs/2207.10492"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/seng-et-al2018",
-      "@type": [
-        "fabio:Work",
-        "bibo:AcademicArticle"
-      ],
-      "dcterms:title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
-      "dcterms:creator": [
-        "Seng, Gorchtein, Patel, Ramsey-Musolf"
-      ],
-      "dcterms:issued": "2018",
-      "dcterms:isPartOf": "Physical Review Letters",
-      "bibo:volume": "121",
-      "bibo:pages": "241804"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/v0/references/seng-gorchtein-ramsey-musolf2019",
-      "@type": [
-        "fabio:Work",
-        "bibo:AcademicArticle"
-      ],
-      "dcterms:title": "Dispersive evaluation of the inner radiative correction in neutron and nuclear beta decay",
-      "dcterms:creator": [
-        "Seng, Gorchtein, Ramsey-Musolf"
-      ],
-      "dcterms:issued": "2019",
-      "dcterms:isPartOf": "Physical Review D",
-      "bibo:volume": "100",
-      "bibo:pages": "013001",
-      "bibo:doi": "10.1103/PhysRevD.100.013001",
-      "dcterms:identifier": "https://doi.org/10.1103/PhysRevD.100.013001"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/senjanovic-mohapatra1975",
@@ -50814,6 +51116,33 @@
       "bibo:pages": "263-297",
       "bibo:doi": "10.1007/s00440-005-0483-y",
       "dcterms:identifier": "https://doi.org/10.1007/s00440-005-0483-y"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2608.06005v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Periods of E-operators",
+      "dcterms:creator": [
+        "Snodgrass, Ben"
+      ],
+      "dcterms:identifier": "https://arxiv.org/abs/2608.06005",
+      "dcterms:abstract": "We define an enlargement of the class of exponential periods by applying the rapid decay cohomology theory of Hien to a larger class of integrable connections on varieties than those twisted by a regular function. The main and motivating examples are given by those associated toE-operators. This delivers a method to realise a class of absolutely convergent integrals involvingE-functions as matrix elements of a period pairing, which we callE-periods. Furthermore, we generalise rapid decay cohomology to singular varieties and prove a version of Nori’s basic lemma in this setting.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2608.06005v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2608.06005v2"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/snodgrass2026-periods-e-operators",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Periods of E-operators",
+      "dcterms:creator": [
+        "Snodgrass, Ben"
+      ],
+      "dcterms:issued": "2026"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/snyder-tingley-2009-half-twist",
@@ -54316,6 +54645,22 @@
       "dcterms:identifier": "https://doi.org/10.1088/1674-1137/abddae",
       "dcterms:source": "https://litlfred.github.io/qou/v0/library/kondev-2021-chinese-phys-c-45-030001/manifest.jsonld",
       "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/kondev-2021-chinese-phys-c-45-030001"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/uzan2011",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Varying constants, gravitation and cosmology",
+      "dcterms:creator": [
+        "Uzan, Jean-Philippe"
+      ],
+      "dcterms:issued": "2011",
+      "dcterms:isPartOf": "Living Reviews in Relativity",
+      "bibo:volume": "14",
+      "bibo:pages": "2",
+      "bibo:doi": "10.12942/lrr-2011-2"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/vafa-witten1984",

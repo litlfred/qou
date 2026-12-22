@@ -2297,11 +2297,11 @@
           "heading": false
         },
         {
-          "term": "horizontal line",
+          "term": "section scont",
           "heading": false
         },
         {
-          "term": "section scont",
+          "term": "horizontal line",
           "heading": false
         },
         {
@@ -3809,11 +3809,11 @@
       "heading": false
     },
     {
-      "term": "diﬀerential operators",
+      "term": "graded coalgebra",
       "heading": false
     },
     {
-      "term": "graded coalgebra",
+      "term": "diﬀerential operators",
       "heading": false
     }
   ],

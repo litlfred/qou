@@ -1,0 +1,43 @@
+[
+  {
+    "id": "arxiv-physics-0406015v1",
+    "type": "article-journal",
+    "title": "Relativistic and Radiative Energy Shifts for Rydberg State s",
+    "author": [
+      {
+        "family": "Jentschura",
+        "given": "Ulrich D."
+      },
+      {
+        "family": "1"
+      },
+      {
+        "family": "Bigot",
+        "given": "2 Eric-Olivier Le"
+      },
+      {
+        "family": "Evers",
+        "given": "3 Jörg"
+      },
+      {
+        "family": "Mohr",
+        "given": "2 Peter J."
+      },
+      {
+        "family": "4"
+      },
+      {
+        "family": "1",
+        "given": "Christoph H. Keitel"
+      },
+      {
+        "family": "2"
+      }
+    ],
+    "issued": {
+      "raw": "D:20220622"
+    },
+    "URL": "https://arxiv.org/abs/physics/0406015",
+    "note": "arXiv:physics/0406015"
+  }
+]

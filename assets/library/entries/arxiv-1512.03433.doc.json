@@ -413,15 +413,15 @@
           "heading": false
         },
         {
-          "term": "elds",
-          "heading": false
-        },
-        {
           "term": "coe cient",
           "heading": false
         },
         {
           "term": "plethystic exponential",
+          "heading": false
+        },
+        {
+          "term": "elds",
           "heading": false
         },
         {
@@ -433,7 +433,7 @@
           "heading": false
         },
         {
-          "term": "lorentz group",
+          "term": "mass dimension",
           "heading": false
         }
       ],
@@ -813,10 +813,6 @@
       "heading": false
     },
     {
-      "term": "independent operators",
-      "heading": true
-    },
-    {
       "term": "independent ibp",
       "heading": false
     },
@@ -826,6 +822,10 @@
     },
     {
       "term": "free eld",
+      "heading": false
+    },
+    {
+      "term": "additional operators",
       "heading": false
     }
   ],

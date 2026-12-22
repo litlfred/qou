@@ -304,7 +304,7 @@
           "heading": false
         },
         {
-          "term": "orbital",
+          "term": "contours",
           "heading": false
         }
       ],
@@ -560,12 +560,12 @@
           "heading": false
         },
         {
-          "term": "coherent",
-          "heading": true
-        },
-        {
           "term": "invariant eigendistributions",
           "heading": false
+        },
+        {
+          "term": "coherent",
+          "heading": true
         },
         {
           "term": "h2n",
@@ -615,11 +615,11 @@
           "heading": false
         },
         {
-          "term": "conormal variety",
+          "term": "global character",
           "heading": false
         },
         {
-          "term": "global character",
+          "term": "conormal variety",
           "heading": false
         },
         {
@@ -1003,7 +1003,7 @@
           "heading": false
         },
         {
-          "term": "borho",
+          "term": "unipotent classes",
           "heading": false
         }
       ],

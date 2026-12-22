@@ -174,11 +174,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "virial expansion",
+          "term": "bogolyubov",
           "heading": false
         },
         {
-          "term": "bogolyubov",
+          "term": "virial expansion",
           "heading": false
         },
         {
@@ -618,11 +618,11 @@
       "heading": false
     },
     {
-      "term": "configuration gamma",
+      "term": "subseteq gamma",
       "heading": false
     },
     {
-      "term": "subseteq gamma",
+      "term": "configuration gamma",
       "heading": false
     },
     {

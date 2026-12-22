@@ -811,11 +811,11 @@
           "heading": false
         },
         {
-          "term": "differential operator",
+          "term": "mathsf",
           "heading": false
         },
         {
-          "term": "mathsf",
+          "term": "differential operator",
           "heading": false
         },
         {
@@ -1113,15 +1113,15 @@
           "heading": false
         },
         {
+          "term": "opera tors",
+          "heading": false
+        },
+        {
           "term": "aodd",
           "heading": false
         },
         {
           "term": "schmidt class",
-          "heading": false
-        },
-        {
-          "term": "opera tors",
           "heading": false
         },
         {

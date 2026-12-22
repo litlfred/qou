@@ -146,11 +146,11 @@
       "heading": false
     },
     {
-      "term": "bmatrix right",
+      "term": "mathrm alpha",
       "heading": false
     },
     {
-      "term": "mathrm alpha",
+      "term": "bmatrix right",
       "heading": false
     }
   ],

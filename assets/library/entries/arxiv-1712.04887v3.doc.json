@@ -558,11 +558,11 @@
           "heading": false
         },
         {
-          "term": "bloch group",
+          "term": "called nahm",
           "heading": false
         },
         {
-          "term": "called nahm",
+          "term": "bloch group",
           "heading": false
         },
         {
@@ -1061,11 +1061,11 @@
           "heading": false
         },
         {
-          "term": "sahinj",
+          "term": "mathcal times",
           "heading": false
         },
         {
-          "term": "mathcal times",
+          "term": "sahinj",
           "heading": false
         },
         {
@@ -1141,11 +1141,11 @@
           "heading": false
         },
         {
-          "term": "zeta notin",
+          "term": "mathbf times",
           "heading": false
         },
         {
-          "term": "mathbf times",
+          "term": "zeta notin",
           "heading": false
         },
         {
@@ -1509,11 +1509,11 @@
           "heading": false
         },
         {
-          "term": "phi zeta",
+          "term": "theta bigl",
           "heading": false
         },
         {
-          "term": "theta bigl",
+          "term": "phi zeta",
           "heading": false
         }
       ],
@@ -1721,11 +1721,11 @@
       "heading": false
     },
     {
-      "term": "element zeta",
+      "term": "mathbf bigl",
       "heading": false
     },
     {
-      "term": "mathbf bigl",
+      "term": "element zeta",
       "heading": false
     }
   ],

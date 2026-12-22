@@ -1313,15 +1313,11 @@
           "heading": false
         },
         {
-          "term": "eﬀective ranges",
-          "heading": false
-        },
-        {
           "term": "stoks",
           "heading": false
         },
         {
-          "term": "klarsfeld",
+          "term": "eﬀective ranges",
           "heading": false
         },
         {
@@ -1330,6 +1326,10 @@
         },
         {
           "term": "williams",
+          "heading": false
+        },
+        {
+          "term": "klarsfeld",
           "heading": false
         }
       ],
@@ -1679,11 +1679,11 @@
           "heading": false
         },
         {
-          "term": "urich",
+          "term": "none",
           "heading": false
         },
         {
-          "term": "none",
+          "term": "urich",
           "heading": false
         }
       ],
@@ -1985,7 +1985,7 @@
           "heading": false
         },
         {
-          "term": "δpp",
+          "term": "deg",
           "heading": false
         }
       ],

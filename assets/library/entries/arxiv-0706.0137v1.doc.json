@@ -1724,12 +1724,12 @@
           "heading": false
         },
         {
-          "term": "sing",
-          "heading": true
-        },
-        {
           "term": "singint",
           "heading": false
+        },
+        {
+          "term": "sing",
+          "heading": true
         }
       ],
       "extract": "The convolution algebra SING Starting with Section 1.3, we have dealt with convolution of regular germs. But the space C{ζ} of regular germs is contained in the space ANAint of integrable minors, and we can extend the convolution law: ∧ϕ1, ∧ϕ2 ∈ANAint 7→ ∧ϕ3 = ∧ϕ1 ∗ ∧ϕ2 ∈ANAint, ∧ϕ3(ζ) = Z ζ 0 ∧ϕ1(ζ1) ∧ϕ2(ζ −ζ1). Indeed, in any sector θ1 ≤arg ζ ≤θ2, using integrable functions f1, f2 : ]0, r∗] →]0, +∞[ such that |",
@@ -2035,11 +2035,11 @@
           "heading": true
         },
         {
-          "term": "formal vector",
+          "term": "enon map",
           "heading": false
         },
         {
-          "term": "enon map",
+          "term": "formal vector",
           "heading": false
         },
         {
@@ -2103,12 +2103,12 @@
           "heading": false
         },
         {
-          "term": "singularity",
-          "heading": false
-        },
-        {
           "term": "resurgence",
           "heading": true
+        },
+        {
+          "term": "singularity",
+          "heading": false
         }
       ],
       "extract": "From now on we thus set f(x, y) = −x2 and we keep using the notation (70) for the diﬀerence operators D and P. Theorem 5 The nonzero solutions x(z) ∈C[[z−1]] of the equation Px = −x2 (71) are the formal series x(z) = ˜x0(z +a), where a ∈C is arbitrary and ˜x0(z) is the unique nonzero even formal solution: ˜x0(z) = −6z−2 + 15 2 z−4 −663 40 z−6 + · · · They are resurgent and Borel summable: the formal Borel transform",
@@ -2501,10 +2501,6 @@
       "heading": true
     },
     {
-      "term": "formal solution",
-      "heading": false
-    },
-    {
       "term": "resurgent solution",
       "heading": false
     },
@@ -2538,6 +2534,10 @@
     },
     {
       "term": "simple resurgent",
+      "heading": true
+    },
+    {
+      "term": "ecalle analytic",
       "heading": true
     }
   ],

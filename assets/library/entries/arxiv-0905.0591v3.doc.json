@@ -1223,11 +1223,11 @@
           "heading": false
         },
         {
-          "term": "twisted invariants",
+          "term": "mbox",
           "heading": false
         },
         {
-          "term": "mbox",
+          "term": "twisted invariants",
           "heading": false
         }
       ],
@@ -1430,11 +1430,11 @@
           "heading": false
         },
         {
-          "term": "epimorphism gamma",
+          "term": "emph monic",
           "heading": false
         },
         {
-          "term": "emph monic",
+          "term": "epimorphism gamma",
           "heading": false
         }
       ],
@@ -1478,7 +1478,7 @@
           "heading": false
         },
         {
-          "term": "norm cite",
+          "term": "mcmullen cite",
           "heading": false
         },
         {
@@ -2248,11 +2248,11 @@
           "heading": false
         },
         {
-          "term": "ore localization",
+          "term": "let gamma",
           "heading": false
         },
         {
-          "term": "let gamma",
+          "term": "ore localization",
           "heading": false
         },
         {

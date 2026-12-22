@@ -572,7 +572,7 @@
           "heading": false
         },
         {
-          "term": "eprint",
+          "term": "schapira",
           "heading": false
         }
       ],
@@ -622,11 +622,11 @@
       "heading": false
     },
     {
-      "term": "opn mult",
+      "term": "geq opn",
       "heading": false
     },
     {
-      "term": "geq opn",
+      "term": "opn mult",
       "heading": false
     },
     {

@@ -1953,11 +1953,11 @@
           "heading": true
         },
         {
-          "term": "wavefunction",
+          "term": "tempered",
           "heading": false
         },
         {
-          "term": "tempered",
+          "term": "wavefunction",
           "heading": false
         }
       ],
@@ -2052,11 +2052,11 @@
           "heading": true
         },
         {
-          "term": "wavefunction",
+          "term": "tempered",
           "heading": false
         },
         {
-          "term": "tempered",
+          "term": "wavefunction",
           "heading": false
         }
       ],

@@ -501,11 +501,11 @@
           "heading": false
         },
         {
-          "term": "section discusses",
+          "term": "centre",
           "heading": false
         },
         {
-          "term": "centre",
+          "term": "section discusses",
           "heading": false
         },
         {
@@ -737,11 +737,11 @@
           "heading": false
         },
         {
-          "term": "ﬁne structure",
+          "term": "observed room",
           "heading": false
         },
         {
-          "term": "observed room",
+          "term": "ﬁne structure",
           "heading": false
         },
         {
@@ -837,11 +837,11 @@
           "heading": false
         },
         {
-          "term": "optical dynamics",
+          "term": "intermediate singlet",
           "heading": false
         },
         {
-          "term": "intermediate singlet",
+          "term": "optical dynamics",
           "heading": false
         },
         {
@@ -1100,7 +1100,7 @@
           "heading": false
         },
         {
-          "term": "energy zpl",
+          "term": "zpl width",
           "heading": false
         }
       ],
@@ -1304,11 +1304,11 @@
           "heading": true
         },
         {
-          "term": "radiative transitions",
+          "term": "non-radiative decay",
           "heading": false
         },
         {
-          "term": "non-radiative decay",
+          "term": "radiative transitions",
           "heading": false
         },
         {
@@ -1504,11 +1504,11 @@
       "heading": true
     },
     {
-      "term": "optical transitions",
+      "term": "optical spin",
       "heading": true
     },
     {
-      "term": "optical spin",
+      "term": "optical transitions",
       "heading": true
     },
     {

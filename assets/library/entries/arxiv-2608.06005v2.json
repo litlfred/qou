@@ -1,0 +1,329 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-2608.06005v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-introduction.md",
+      "narrative": null,
+      "content": "1.1 Overview of this article . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3\n1.2 Comparison with previous work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4\n2 Connections of exponential type 5\n2.1 Rapid decay cohomology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6\n2.2 Connections of exponential type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7\n2.3 A simpler way to compute RD cohomology . . . . . . . . . . . . . . . . . . . . . . . . . . . 10\n2.3.1 Preliminaries . . . . . . . . . . .",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Periods ofE-operators\nBen Snodgrass\nAbstract\nWe define an enlargement of the class of exponential periods by applying the rapid decay cohomology\ntheory of Hien to a larger class of integrable connections on varieties than those twisted by a regular\nfunction. The main and motivating examples are given by those associated toE-operators. This delivers\na method to realise a class of absolutely convergent integrals involvingE-functions as matrix elements\nof a period pairing, which we callE-periods. Furthermore, we generalise rapid decay cohomology to\nsingular varieties and prove a version of Nori’s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Overview of this article",
+      "pageStart": 3,
+      "pageEnd": 4,
+      "target": "../sections/sec-001-overview-of-this-article.md",
+      "narrative": null,
+      "content": "In this paper, we consider a special case in which there is a natural way to choose a rational structure\nover a small field, namely some cyclotomic fieldQ(ζ), where we take a connectionEonGm ofexponential\ntype, satisfying two additional mild conditions. The connection associated to anE-operator automatically\nsatisfies two of the three conditions. Considered as meromorphic connections onP1, such objects have a\nregular singularity at0and an irregular singularity at∞. Under an assumption onE(see 2.12), we endow\nthe rapid decay cohomology groups off∗Ewith a rational structure overQ(ζ), wheref:X→G",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Comparison with previous work",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-002-comparison-with-previous-work.md",
+      "narrative": null,
+      "content": "The main inspiration for this article is the body of work on algebraic connections twisted by a regular\nfunction and the associated tools. In vague terms, what we show here is that some methods in the twisted\ncase can be applied in a similar way to study a class of connections that are, on the face of it, significantly\nmore complicated. The main obstruction is the Stokes phenomenon, which states that the behaviour of a\nsolution to a differential equation around an irregular singularity is usually extremely erratic, whicha priori\nmakes its rapid decay cohomology groups very difficult to calcula",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Connections of exponential type",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-003-connections-of-exponential-type.md",
+      "narrative": null,
+      "content": "In this section, we recall Hien’s notion of rapid decay homology [Hie09] and give the definition of the dual\ncohomology theory along with its relative version. We then take a connection of exponential typeEon\nGm satisfying a certain condition (see 2.12) and construct a new sheaf that also calculates rapid decay\ncohomology off∗E, wheref:X→G m is a morphism. In practice, we are interested in the case thatEis\nassociated to anE-operator, but here we can be more general at no extra cost.\n5",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Rapid decay cohomology",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-004-rapid-decay-cohomology.md",
+      "narrative": null,
+      "content": "LetFbe an integrable connection on a smooth varietyXover a number fieldk, that is, aD X-module\nwhich is locally free as anOX-module. Hien [Hie09] defines certain so-calledrapid decay homologygroups\nHrd\ni (X,F)which are constructed so that there is a canonical perfect pairing between them and the algebraic\nde Rham cohomology groups ofF. To the knowledge of the author, the definition of the dual rapid decay\ncohomologygroups does not exist explicitly in the literature in generality, nor that ofrelativerapid decay\n(co)homology. We thus begin with a brief recapitulation of Hien’s theory and give th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Connections of exponential type",
+      "pageStart": 7,
+      "pageEnd": 10,
+      "target": "../sections/sec-005-connections-of-exponential-type.md",
+      "narrative": null,
+      "content": "LetFbe a meromorphic connection overk(t). We may consider the formal completion over a ramified cover\nbFb :=k((t\n1\nb ))⊗k(t)F,b≥1. Recall the following well-known result of Levelt and Turrittin [Tur55, Lev75],\nsee also [KW20]. For some (minimal)bthere exist regular singular connectionsRi overC(t\n1\nb )and distinct\nexponentsf i∈k((t\n1\nb ))/t−1k[[t\n1\nb ]]such that\nbFb≃\nM\ni∈I\nRi⊗k(t\n1\nb )k(t\n1\nb )efi,(2.11)\nwhereIis an index set andk(t\n1\nb )efi is thek(t\n1\nb )⟨∂⟩-module whereby the differential∂:k(t\n1\nb )→k(t\n1\nb )acts\nas∂(g) = ∂g\n∂t−g ∂fi\n∂t .\nWe setri to be the rank ofRi. Letj:G m→P 1 be the inc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A simpler way to compute RD cohomology",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-006-a-simpler-way-to-compute-rd-cohomology.md",
+      "narrative": null,
+      "content": "We now wish to investigate the rapid decay cohomology of the pullback connectionf∗E, wheref:X→G m\nis a regular, non-vanishing function andE∈Mod(D Gm)satisfiesAas above. We construct in several steps\na more tangible sheaf that also computes rapid decay cohomology of the triple(X,Y,f∗E), whereY⊂X\nis a closed subvariety. Put simply, we reduce rapid decay cohomology in this setting to relative cohomology\nwith coefficients in a local system. This culminates in Theorem 2.13; the key result that gives us rational\nstructures (Thm. 6.2) and is also applied in Section 5 to eventually prove the basic lem",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Preliminaries",
+      "pageStart": 10,
+      "pageEnd": 11,
+      "target": "../sections/sec-007-preliminaries.md",
+      "narrative": null,
+      "content": "The expert and the uninterested reader may look at only (2.24), the statement of Lemma 2.10 and skip to\nSection 2.3.2.\nFirst, we note that as in the twisted case [CHH20, FJ20], we do not have to use the ‘full’ blow-up; we can\nsafely discard parts of it without disturbing the cohomology groups of our sheaves. Take a compactification\nXc ⊃XwithD:= Xc\\Xa divisor with simple normal crossings such thatfextends to a map fc :\nXc→P 1. Let( eXc, π: eXc→ Xc)be the oriented real blow-up of eXc alongD. There is a natural map\n˜fc : eXc→OBl{0,∞}P1 lifting fc [CHH20, Lemma 4.4]. We decomposeD=P∪HwhereP= f−1\nc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Results",
+      "pageStart": 11,
+      "pageEnd": 14,
+      "target": "../sections/sec-008-results.md",
+      "narrative": null,
+      "content": "We now begin the work that provides the foundations for the main results of this paper. From now on,\nLmod is considered as a sheaf ongGm.\nLemma 2.11.There is an isomorphism\ncoker(Lmod ,→L)≃\nM\ni\n(ιSi\n)∗Cri (2.28)\nwhereι Si\n:Si ,→gGm is the inclusion.\nProof.At each non-anti Stokes directionσ∈∂ gGm, we have the Stokes decomposition\nLσ =⊕ i∈ISti\nσ (2.29)\nwhere Sti\nσ consists of sections ofLwhose analytic continuations to the sectorSargσ,ε for someε>0are of\nasymptotic growth∼e λiz. Ifι:Y→Xis a closed immersion of topological spaces,Fa local system of\nC-vector spaces onX, then aC-linear morphismF→ι",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Review of perverse sheaves on the affine line",
+      "pageStart": 14,
+      "pageEnd": 16,
+      "target": "../sections/sec-009-review-of-perverse-sheaves-on-the-affine-line.md",
+      "narrative": null,
+      "content": "We briefly review some key results on perverse sheaves on the affine line.\nLetF •∈D b\nc(Q)be a complex ofQ-sheaves onA 1 such that the cohomology sheaves are constructible.\nThenF • is a perverse sheaf if and only if the following conditions hold:\n•H i(F•) = 0unlessi∈{−1,0}.\n•H −1(F•)has no non-zero global sections with finite support.\n•H 0(F•)is a skyscraper sheaf.\nThe full subcategory Perv0 ⊂Perv consisting of the objects with zero cohomology admits a very tidy\ndescription:\nProposition 3.1([KKP08, Thm. 2.29]).EveryF •∈Perv 0 has cohomology concentrated in degree−1. In\nother words, the objects",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A vanishing result",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-010-a-vanishing-result.md",
+      "narrative": null,
+      "content": "In this section, we prove the vanishing of certain cohomology groups, which shall be used in the results of\nSection 5 on perverse sheaves and rapid decay cohomology (Proposition 5.1). The results in this section\nonly depend of the structure of the varietyXas a topological space, so we can work over the category of\nlocally compact topological spaces.\nIn the following, we use the notationz\na\nb Cto denote a rank 1 local system onGm with monodromye2πia\nb.\nRecall also that ifXis a topological space or algebraic variety,p1 :X×A 1→Xandp 2 :X×A 1→A 1\ndenote the projections.\nLemma 4.1.LetXbe a locally",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Comparison to perverse cohomology",
+      "pageStart": 17,
+      "pageEnd": 19,
+      "target": "../sections/sec-011-comparison-to-perverse-cohomology.md",
+      "narrative": null,
+      "content": "Now we follow arguments in [FJ20, §3.2, 3.3], adapted to our setting, that will lead us to a perverse sheaf\nassociated to(X,Y,f,E)from which we can recover rapid decay cohomology, whereXis any variety overk,\nYa closed subvariety,f:X→G m andE∈Mod(D Gm)satisfiesA qu\n+ . The application is this paper is the\nbasic lemma (Corollary 5.6). Recall thatp1 :X×A 1→Xandp 2 :X×A 1→A 1 denote the projections.\nProposition 5.1.Letg:= [X\nf\n− →Gm ,→A1]and letGbe a sheaf onXsatisfying\nRΓ(X×A 1,\n\u0000\np−1\n1 G\n\u0001\n[X×A 1,Γ∪Y×A 1]) = 0.(5.1)\nThen\nΠ(Rg∗G[X,Y] )≃R(p 2)∗\n\u0000\np−1\n1 G\n\u0001\n[X×A 1,Γ∪Y×A 1] [1](5.2)\nProof.We have\n[X",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A basic lemma",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/sec-012-a-basic-lemma.md",
+      "narrative": null,
+      "content": "Just as in the exponential case, the perverse realisation provides a quick proof of a basic lemma, with the\nhelp of Beilison’s famous result:\nTheorem 5.5(Beilinson’s basic lemma).Letf:X→Sbe a morphism of quasi-projective varieties and\nletFbe a perverse sheaf onX. Setd= dimX. Then there exists a dense open subsetj:U ,→Xsuch that\npHi(Rf∗j!j−1F) = 0for alli<0.(5.19)\nProposition 5.6(Basic lemma).LetXbe an affine variety of dimensiond,Y⊂Xa closed subvariety\nand letf:X→G m be a morphism. We takeE∈Mod(D Gm)satisfying Assumption 2.2. Then there exists\na subvarietyY⊂Z⊂Xsuch that\nHi\nrd(X,Z,f ∗E) = 0for",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Endowing RD cohomology with a rational structure",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/sec-013-endowing-rd-cohomology-with-a-rational-structure.md",
+      "narrative": null,
+      "content": "LetK⊂Cbe a subring of the complex numbers. In the following, we assume for ease of notation that\nY=∅.\nDefinition 6.1.AK-rational structure on a local system ofC-vector spacesLis a local system ofK-\nmodulesL K together with an isomorphism of complex local systemsLK⊗K C\n∼\n− →L.\nWe can now state the main result of this paper.\nTheorem 6.2.LetXbe a (smooth) variety overkand letY⊂Xbe a closed subvariety. We take\nE ∈Mod(DGm)satisfyingA + (Assumptions 2.2 and 2.12) and letLbe its corresponding local system of\nhorizontal sections. Then anyK-rational structureL K onLinduces aK-rational structure on the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Determining the Q()-structure",
+      "pageStart": 19,
+      "pageEnd": 21,
+      "target": "../sections/sec-014-determining-the-q-structure.md",
+      "narrative": null,
+      "content": "Recall that any connection onGm of typeEhas a basis of solutions of the form\n\u0000F1 ... F n\n\u0001\nzΓ0,(6.4)\n19\nwithF i anE-function andΓ 0 an upper triangular matrix with entries inQ. More explicitly, assumingΓ0\nto be in Jordan normal form and restricting attention to the top Jordan block of sizem>0and eigenvalue\nq∈Q, the solutions are of the form\nzq·\n\u0012\nF1,F 2 +F 1 log(z),F 3 +F 2 log(z) +F 1\nlog2(z)\n2! ,...,F m +Fm−1 log(z) +···+F 1\nlogm(z)\nm!\n\u0013\n,(6.5)\nNote that each Jordan block corresponds to a subsystem ofL=Sol(E). Sincelog(e 2πiz) = 2πi+ log(z),\nwith respect to this basis, the monodromy has entr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2608.06005v2/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusion and outlook",
+      "pageStart": 21,
+      "pageEnd": 23,
+      "target": "../sections/sec-015-conclusion-and-outlook.md",
+      "narrative": null,
+      "content": "The broad goal of this paper is to define a generalisation of the exponential periods by considering a wider\nclass of algebraicD-modules than the exponential twists of the structure sheaf. Our investigation has\nshone some light on the circumstances under which one can reasonably expect to be able to perform such a\nconstruction. In this setting, our version of rapid decay cohomology on singular varieties and Nori’s basic\nlemma could also be key tools in a motivic theory of these numbers.\nAnE-valueis a complex number realised as the evaluation of anE-function at an algebraic argument\nα∈ Q\n×\n. Si",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

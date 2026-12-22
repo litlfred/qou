@@ -561,7 +561,7 @@
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "omega",
           "heading": false
         }
       ],
@@ -1205,15 +1205,15 @@
       "heading": false
     },
     {
-      "term": "duttagopakumar ben",
-      "heading": false
-    },
-    {
       "term": "young lattice",
       "heading": true
     },
     {
       "term": "random young",
+      "heading": false
+    },
+    {
+      "term": "duttagopakumar ben",
       "heading": false
     },
     {

@@ -744,11 +744,11 @@
           "heading": false
         },
         {
-          "term": "critical points",
+          "term": "symplectic lefschetz",
           "heading": false
         },
         {
-          "term": "symplectic lefschetz",
+          "term": "critical points",
           "heading": false
         },
         {
@@ -1695,11 +1695,11 @@
           "heading": false
         },
         {
-          "term": "gpv ﬁnite-type",
+          "term": "ﬁnite-type invariants",
           "heading": false
         },
         {
-          "term": "ﬁnite-type invariants",
+          "term": "gpv ﬁnite-type",
           "heading": false
         },
         {
@@ -1776,11 +1776,11 @@
       "heading": false
     },
     {
-      "term": "virtual crossing",
+      "term": "knot diagram",
       "heading": false
     },
     {
-      "term": "knot diagram",
+      "term": "virtual crossing",
       "heading": false
     },
     {

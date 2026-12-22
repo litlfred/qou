@@ -2335,11 +2335,11 @@
           "heading": false
         },
         {
-          "term": "projection map",
+          "term": "natural embedding",
           "heading": false
         },
         {
-          "term": "natural embedding",
+          "term": "projection map",
           "heading": false
         }
       ],
@@ -2567,11 +2567,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "indb dots",
+          "term": "ind dots",
           "heading": false
         },
         {
-          "term": "ind dots",
+          "term": "indb dots",
           "heading": false
         },
         {
@@ -2579,7 +2579,7 @@
           "heading": false
         },
         {
-          "term": "star indb",
+          "term": "star ind",
           "heading": false
         },
         {
@@ -3216,11 +3216,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "realize",
+          "term": "ideal",
           "heading": false
         },
         {
-          "term": "ideal",
+          "term": "realize",
           "heading": false
         },
         {

@@ -354,11 +354,11 @@
           "heading": false
         },
         {
-          "term": "probability distribution",
+          "term": "nσ2im",
           "heading": false
         },
         {
-          "term": "nσ2im",
+          "term": "probability distribution",
           "heading": false
         },
         {
@@ -763,10 +763,6 @@
       "heading": false
     },
     {
-      "term": "zeta function",
-      "heading": true
-    },
-    {
       "term": "bessel function",
       "heading": false
     },
@@ -776,6 +772,10 @@
     },
     {
       "term": "resolvent kernel",
+      "heading": false
+    },
+    {
+      "term": "discrete tori",
       "heading": false
     }
   ],

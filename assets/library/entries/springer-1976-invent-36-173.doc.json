@@ -915,11 +915,11 @@
           "heading": false
         },
         {
-          "term": "fis",
+          "term": "regular element",
           "heading": false
         },
         {
-          "term": "regular element",
+          "term": "fis",
           "heading": false
         },
         {
@@ -1696,11 +1696,11 @@
       "heading": false
     },
     {
-      "term": "nilpotent orbits",
+      "term": "nilpotent g-orbits",
       "heading": false
     },
     {
-      "term": "nilpotent g-orbits",
+      "term": "nilpotent orbits",
       "heading": false
     },
     {

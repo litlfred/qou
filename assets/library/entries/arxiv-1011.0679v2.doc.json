@@ -246,7 +246,7 @@
           "heading": false
         },
         {
-          "term": "ree",
+          "term": "induction data",
           "heading": false
         }
       ],
@@ -708,12 +708,12 @@
       "heading": false
     },
     {
-      "term": "tempered representations",
-      "heading": true
-    },
-    {
       "term": "cite deop",
       "heading": false
+    },
+    {
+      "term": "tempered representations",
+      "heading": true
     },
     {
       "term": "irreducible tempered",

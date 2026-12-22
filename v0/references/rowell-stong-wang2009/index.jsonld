@@ -17,7 +17,9 @@
   ],
   "dcterms:title": "On classification of modular tensor categories",
   "dcterms:creator": [
-    "Rowell, Stong, Wang"
+    "Rowell",
+    "Stong",
+    "Wang"
   ],
   "dcterms:issued": "2009",
   "dcterms:isPartOf": "Communications in Mathematical Physics",

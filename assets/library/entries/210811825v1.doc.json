@@ -376,7 +376,7 @@
           "heading": false
         },
         {
-          "term": "weierstrass points",
+          "term": "hyperbolic surface",
           "heading": false
         }
       ],
@@ -627,11 +627,11 @@
           "heading": false
         },
         {
-          "term": "non-elliptic sum",
+          "term": "reversing isometries",
           "heading": false
         },
         {
-          "term": "reversing isometries",
+          "term": "non-elliptic sum",
           "heading": false
         }
       ],
@@ -1262,11 +1262,11 @@
           "heading": false
         },
         {
-          "term": "cxt cos",
+          "term": "solver crout",
           "heading": false
         },
         {
-          "term": "solver crout",
+          "term": "cxt cos",
           "heading": false
         },
         {
@@ -1457,11 +1457,11 @@
       "heading": true
     },
     {
-      "term": "arccosh cos",
+      "term": "hyperbolic surface",
       "heading": false
     },
     {
-      "term": "hyperbolic surface",
+      "term": "arccosh cos",
       "heading": false
     },
     {

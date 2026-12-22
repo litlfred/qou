@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:39:38Z",
-  "dcterms:modified": "2026-12-15T12:45:00Z",
+  "dcterms:modified": "2026-12-22T12:44:55Z",
   "dcterms:isPartOf": {
     "@id": "../b9cj/",
     "dcterms:identifier": "b9cj",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mpjo--settle-conjnuclear-knot-classification-prove-refut.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture `conj:nuclear-knot-classification` (folio/quantum-observable-universe/mass-theory/nuclear-knot-classification.ts), required by the result-completeness rule (case b: a conjecture names its tracking work). Created by thread \"Drain mass-theory proofs, blocks i–p\" (epic qou-hitc).\n\n## Done when\nThe conjecture is proved (narrative proof plus consistent Lean), refuted, or restated on an owner card; or the owner decides to keep it open with this bean as its tracker.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: mass, binding and molecule conjectures (card G2)."
+  "dcterms:description": "Tracking bean for the conjecture `conj:nuclear-knot-classification` (folio/quantum-observable-universe/mass-theory/nuclear-knot-classification.ts), required by the result-completeness rule (case b: a conjecture names its tracking work). Created by thread \"Drain mass-theory proofs, blocks i–p\" (epic qou-hitc).\n\n## Done when\nThe conjecture is proved (narrative proof plus consistent Lean), refuted, or restated on an owner card; or the owner decides to keep it open with this bean as its tracker.\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.\nTheme: mass, binding and molecule conjectures (card G2).\n\n\n## 2026-12-22 — re-measured (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)\nRe-measured on main: the block was renamed conj:nuclear-knot-classification -> conj:nuclear-word-classification (mass-theory/nuclear-word-classification.ts). Still a conjecture; this bean now tracks the new label."
 }

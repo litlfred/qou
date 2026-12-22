@@ -2614,11 +2614,11 @@
           "heading": false
         },
         {
-          "term": "las",
+          "term": "euler factors",
           "heading": false
         },
         {
-          "term": "euler factors",
+          "term": "las",
           "heading": false
         },
         {
@@ -2825,7 +2825,7 @@
           "heading": false
         },
         {
-          "term": "operators",
+          "term": "modulo",
           "heading": false
         }
       ],
@@ -3072,7 +3072,7 @@
           "heading": false
         },
         {
-          "term": "realisation",
+          "term": "loop around",
           "heading": false
         }
       ],
@@ -3704,11 +3704,11 @@
           "heading": false
         },
         {
-          "term": "dirichlet l-series",
+          "term": "bianchi modular",
           "heading": false
         },
         {
-          "term": "bianchi modular",
+          "term": "dirichlet l-series",
           "heading": false
         },
         {
@@ -4019,7 +4019,7 @@
           "heading": false
         },
         {
-          "term": "multiple harmonic",
+          "term": "cyclotomic multiple",
           "heading": false
         },
         {
@@ -4174,11 +4174,11 @@
           "heading": false
         },
         {
-          "term": "multiple zeta",
+          "term": "iterated times",
           "heading": false
         },
         {
-          "term": "iterated times",
+          "term": "multiple zeta",
           "heading": false
         },
         {
@@ -4190,8 +4190,8 @@
           "heading": false
         },
         {
-          "term": "noncommutative generating",
-          "heading": false
+          "term": "crystalline",
+          "heading": true
         }
       ],
       "extract": "the pull back of X by σ iterated α times. Let φ be the Frobenius of the crystalline pro-unipotent fundamental groupoid of P1 \\ {0, µN, ∞} [Deligne 1989, Sections 11 and 13.6]. It is a σ-linear isomorphism of groupoids πun,dR 1 (X(p)) ∼ −→ πun,dR 1 (X). For any α ∈N∗, the Frobenius iterated α times is φα = (σ α−1)∗φ ◦· · · ◦σ ∗(φ) ◦φ. It is a σ α- linear isomorphism of groupoids πun,dR 1 (X(pα)) ∼ −→πun,dR 1 (X).",
@@ -5802,7 +5802,7 @@
           "heading": false
         },
         {
-          "term": "quasi-isomorphe colim",
+          "term": "est donné",
           "heading": false
         }
       ],
@@ -6422,11 +6422,11 @@
           "heading": false
         },
         {
-          "term": "purity isomorphism",
+          "term": "hoyois",
           "heading": false
         },
         {
-          "term": "hoyois",
+          "term": "purity isomorphism",
           "heading": false
         },
         {
@@ -6614,11 +6614,11 @@
           "heading": false
         },
         {
-          "term": "proper morphism",
+          "term": "line bundle",
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "proper morphism",
           "heading": false
         },
         {
@@ -6662,11 +6662,11 @@
           "heading": false
         },
         {
-          "term": "closed immersion",
+          "term": "general base-scheme",
           "heading": false
         },
         {
-          "term": "general base-scheme",
+          "term": "closed immersion",
           "heading": false
         },
         {
@@ -7054,11 +7054,11 @@
           "heading": false
         },
         {
-          "term": "murty",
+          "term": "elliptic curve",
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "murty",
           "heading": false
         },
         {
@@ -7693,11 +7693,11 @@
           "heading": false
         },
         {
-          "term": "ﬁxed integer",
+          "term": "implied constant",
           "heading": false
         },
         {
-          "term": "implied constant",
+          "term": "ﬁxed integer",
           "heading": false
         },
         {
@@ -8008,7 +8008,7 @@
           "heading": false
         },
         {
-          "term": "trivial bound",
+          "term": "fouvry",
           "heading": false
         }
       ],
@@ -8893,11 +8893,11 @@
           "heading": false
         },
         {
-          "term": "mod",
+          "term": "weil-strength",
           "heading": false
         },
         {
-          "term": "weil-strength",
+          "term": "mod",
           "heading": false
         },
         {
@@ -9917,19 +9917,19 @@
       "heading": false
     },
     {
-      "term": "dirichlet l-functions",
-      "heading": false
-    },
-    {
       "term": "motivic galois",
       "heading": true
     },
     {
-      "term": "p-adic integer",
+      "term": "dirichlet l-functions",
       "heading": false
     },
     {
       "term": "p-adic iterated",
+      "heading": false
+    },
+    {
+      "term": "p-adic integer",
       "heading": false
     },
     {

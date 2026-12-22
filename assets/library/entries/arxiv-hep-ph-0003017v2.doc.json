@@ -1572,11 +1572,11 @@
           "heading": false
         },
         {
-          "term": "continuum limit",
+          "term": "lattice spacing",
           "heading": false
         },
         {
-          "term": "lattice spacing",
+          "term": "continuum limit",
           "heading": false
         },
         {
@@ -1967,11 +1967,11 @@
           "heading": false
         },
         {
-          "term": "dirac operator",
+          "term": "nucleon mass",
           "heading": false
         },
         {
-          "term": "nucleon mass",
+          "term": "dirac operator",
           "heading": false
         },
         {
@@ -2515,12 +2515,12 @@
           "heading": false
         },
         {
-          "term": "scattering",
-          "heading": true
-        },
-        {
           "term": "microscopic",
           "heading": false
+        },
+        {
+          "term": "scattering",
+          "heading": true
         }
       ],
       "extract": "The term Andreev scattering (or Andreev reflection) refers to a process in which an electron hits the interface between a normal metal and a superconductor and is reflected as a hole with the opposite momentum (or vice versa) [@Andr64]. Stated differently, two electrons can tunnel through the interface so that a Cooper pair is added to the superconducting condensate (or removed from it). This process can be",

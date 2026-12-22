@@ -1356,11 +1356,11 @@
           "heading": false
         },
         {
-          "term": "states",
+          "term": "figure",
           "heading": false
         },
         {
-          "term": "figure",
+          "term": "states",
           "heading": false
         }
       ],
@@ -1871,11 +1871,11 @@
           "heading": false
         },
         {
-          "term": "semiclassical approximation",
+          "term": "resonance width",
           "heading": false
         },
         {
-          "term": "resonance width",
+          "term": "semiclassical approximation",
           "heading": false
         },
         {
@@ -3166,11 +3166,11 @@
           "heading": false
         },
         {
-          "term": "boundary deﬁning",
+          "term": "co-compact hyperbolic",
           "heading": false
         },
         {
-          "term": "co-compact hyperbolic",
+          "term": "boundary deﬁning",
           "heading": false
         },
         {
@@ -3566,11 +3566,11 @@
           "heading": false
         },
         {
-          "term": "meromorphic continuation",
+          "term": "geodesic ﬂow",
           "heading": false
         },
         {
-          "term": "geodesic ﬂow",
+          "term": "meromorphic continuation",
           "heading": false
         }
       ],
@@ -3621,12 +3621,12 @@
           "heading": false
         },
         {
-          "term": "semiclassical",
-          "heading": false
-        },
-        {
           "term": "chapter",
           "heading": true
+        },
+        {
+          "term": "semiclassical",
+          "heading": false
         },
         {
           "term": "thp",
@@ -5098,11 +5098,11 @@
           "heading": false
         },
         {
-          "term": "dimensional subspace",
+          "term": "kix",
           "heading": false
         },
         {
-          "term": "kix",
+          "term": "dimensional subspace",
           "heading": false
         }
       ],
@@ -5811,7 +5811,7 @@
       "heading": false
     },
     {
-      "term": "outgoing resolvent",
+      "term": "supp ellh",
       "heading": false
     }
   ],

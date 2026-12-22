@@ -1071,11 +1071,11 @@
           "heading": false
         },
         {
-          "term": "gac",
+          "term": "λmπ",
           "heading": false
         },
         {
-          "term": "λmπ",
+          "term": "two-body",
           "heading": false
         }
       ],
@@ -1307,23 +1307,23 @@
           "heading": false
         },
         {
-          "term": "eﬀective ﬁeld",
-          "heading": false
-        },
-        {
           "term": "lattice",
           "heading": true
+        },
+        {
+          "term": "eﬀective ﬁeld",
+          "heading": false
         },
         {
           "term": "lattice spacing",
           "heading": false
         },
         {
-          "term": "momentum space",
+          "term": "one-pion exchange",
           "heading": false
         },
         {
-          "term": "one-pion exchange",
+          "term": "momentum space",
           "heading": false
         }
       ],
@@ -1355,11 +1355,11 @@
           "heading": false
         },
         {
-          "term": "angular momenta",
+          "term": "exact discretization",
           "heading": false
         },
         {
-          "term": "exact discretization",
+          "term": "angular momenta",
           "heading": false
         },
         {
@@ -1415,11 +1415,11 @@
           "heading": false
         },
         {
-          "term": "wave function",
+          "term": "ﬁnite volume",
           "heading": false
         },
         {
-          "term": "ﬁnite volume",
+          "term": "wave function",
           "heading": false
         }
       ],
@@ -1809,11 +1809,11 @@
           "heading": false
         },
         {
-          "term": "one-pion-exchange potential",
+          "term": "lattice spacings",
           "heading": false
         },
         {
-          "term": "lattice spacings",
+          "term": "one-pion-exchange potential",
           "heading": false
         }
       ],
@@ -2331,7 +2331,7 @@
           "heading": false
         },
         {
-          "term": "trial states",
+          "term": "next-to-neighboring",
           "heading": false
         }
       ],
@@ -2738,7 +2738,7 @@
           "heading": false
         },
         {
-          "term": "bound-state energy",
+          "term": "continuum observables",
           "heading": false
         }
       ],

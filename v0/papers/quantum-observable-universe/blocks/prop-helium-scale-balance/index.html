@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:helium-scale-balance</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-helium-scale-balance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:helium-scale-balance",
+  "kind": "proposition",
+  "title": "Helium ground state from the two-electron scale balance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-helium-scale-balance"
+  ],
+  "cites": [
+    "references/hylleraas1929"
+  ],
+  "tags": [
+    "helium",
+    "two-electron",
+    "scale-balance",
+    "green-function",
+    "virial",
+    "ring-level"
+  ],
+  "leanRef": "qou:QOU.Observations.HeliumScaleBalance.helium_scale_balance_statement",
+  "text": "helium-scale-balance.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-helium-scale-balance/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:helium-scale-balance</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-helium-scale-balance</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:helium-scale-balance">en/quantum-observable-universe/#prop:helium-scale-balance</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.11.29</span> <strong>Helium ground state from the two-electron scale balance.</strong> <em>Let <code class="language-math math-inline">\tau, \kappa > 0</code> be the coefficients of the <a href="../../../../../en/quantum-observable-universe/#prop:rydberg-scale-balance">hydrogen scale balance</a>, so that hydrogen's ground level is <code class="language-math math-inline">-\kappa^2/(4\tau)</code>, and write <code class="language-math math-inline">E_h = \kappa^2/(2\tau)</code>. Place two electrons in one <code class="language-math math-inline">1s</code> orbital of scale <code class="language-math math-inline">s</code> about a nucleus of charge <code class="language-math math-inline">Z</code>.</em></p>
+<p><em>Inputs.</em> (a) The kinetic term is the quantum pressure of each electron, and attraction and repulsion are the Green function of the same Laplacian in three dimensions; the repulsion between like charges, with sign <code class="language-math math-inline">+</code>, extends the named hypothesis behind the hydrogen balance. (b) Pressure has degree <code class="language-math math-inline">-2</code> and each Green-function term degree <code class="language-math math-inline">-1</code> in <code class="language-math math-inline">s</code>, so the energy is</p>
+<pre><code class="language-math math-display">  E(s) = \frac{2\tau}{s^2} - \frac{(2Z - J)\,\kappa}{s},</code></pre>
+<p><em>where <code class="language-math math-inline">J</code> is the Green-function pairing of the two unit-scale densities <code class="language-math math-inline">\rho(r) = 4r^2 e^{-2r}</code>.</em> (c) By Newton's shell theorem this pairing is the combination <code class="language-math math-inline">J = 2\int \rho(R)\,Q(R)/R\,dR</code> of the radial moments <code class="language-math math-inline">\int_0^\infty r^k e^{-ar}dr</code>, with <code class="language-math math-inline">Q(R) = \int_0^R \rho</code>.</p>
+<p><em>Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">J = 5/8</code>;</em></li>
+<li><em>for every <code class="language-math math-inline">s > 0</code>, <code class="language-math math-inline">E(s) \ge E_{\min}</code>, with equality at <code class="language-math math-inline">s = 4\tau/((2Z - J)\kappa)</code>, where</em></li>
+</ol>
+<pre><code class="language-math math-display">  E_{\min} = -\Bigl(Z - \frac{5}{16}\Bigr)^2 E_h ,</code></pre>
+<p><em>which is <code class="language-math math-inline">-729/256\,E_h</code> for helium (<code class="language-math math-inline">Z = 2</code>), at the screened charge <code class="language-math math-inline">Z - 5/16</code>.</em></p>
+<p>The value is a variational upper bound for that Hamiltonian; the <a href="../../../../../en/quantum-observable-universe/#rem:helium-hylleraas-convergence">Hylleraas convergence remark</a> improves it.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/helium-scale-balance.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/helium-scale-balance.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:helium-scale-balance</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Helium ground state from the two-electron scale balance</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-helium-scale-balance</dd>
+<dt>cites</dt><dd>references/hylleraas1929</dd>
+<dt>tags</dt><dd><ul><li>helium</li><li>two-electron</li><li>scale-balance</li><li>green-function</li><li>virial</li><li>ring-level</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.HeliumScaleBalance.helium_scale_balance_statement</dd>
+<dt>text</dt><dd>helium-scale-balance.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

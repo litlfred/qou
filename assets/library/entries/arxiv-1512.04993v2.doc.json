@@ -1738,11 +1738,11 @@
           "heading": false
         },
         {
-          "term": "transverse directions",
+          "term": "opaque",
           "heading": false
         },
         {
-          "term": "opaque",
+          "term": "transverse directions",
           "heading": false
         },
         {
@@ -2341,11 +2341,11 @@
           "heading": false
         },
         {
-          "term": "iht",
+          "term": "com plexity",
           "heading": false
         },
         {
-          "term": "com plexity",
+          "term": "iht",
           "heading": false
         },
         {
@@ -2597,11 +2597,11 @@
       "heading": true
     },
     {
-      "term": "complexity growth",
+      "term": "rotating black",
       "heading": true
     },
     {
-      "term": "rotating black",
+      "term": "complexity growth",
       "heading": true
     },
     {

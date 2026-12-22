@@ -537,11 +537,11 @@
           "heading": false
         },
         {
-          "term": "continuous spectral",
+          "term": "color",
           "heading": false
         },
         {
-          "term": "color",
+          "term": "continuous spectral",
           "heading": false
         }
       ],
@@ -673,11 +673,11 @@
           "heading": false
         },
         {
-          "term": "continuous spectral",
+          "term": "long knot",
           "heading": false
         },
         {
-          "term": "long knot",
+          "term": "continuous spectral",
           "heading": false
         },
         {
@@ -809,19 +809,19 @@
           "heading": false
         },
         {
-          "term": "patrick shanahan",
-          "heading": false
-        },
-        {
           "term": "colored jones",
           "heading": false
         },
         {
-          "term": "johannes kepler",
+          "term": "patrick shanahan",
           "heading": false
         },
         {
           "term": "vladimir turaev",
+          "heading": false
+        },
+        {
+          "term": "johannes kepler",
           "heading": false
         }
       ],
@@ -871,11 +871,11 @@
       "heading": false
     },
     {
-      "term": "jones functions",
+      "term": "jones polyno",
       "heading": false
     },
     {
-      "term": "jones polyno",
+      "term": "jones functions",
       "heading": false
     },
     {

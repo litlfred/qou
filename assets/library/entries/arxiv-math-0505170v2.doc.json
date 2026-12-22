@@ -189,12 +189,12 @@
           "heading": false
         },
         {
-          "term": "simplicial sections",
-          "heading": true
-        },
-        {
           "term": "times bsym",
           "heading": false
+        },
+        {
+          "term": "simplicial sections",
+          "heading": true
         },
         {
           "term": "bsym delta",

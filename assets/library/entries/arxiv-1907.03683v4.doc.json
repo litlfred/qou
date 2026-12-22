@@ -887,7 +887,7 @@
           "heading": false
         },
         {
-          "term": "bessel functions",
+          "term": "frac dim",
           "heading": false
         }
       ],
@@ -1312,11 +1312,11 @@
       "heading": false
     },
     {
-      "term": "aligned omega",
+      "term": "end aligned",
       "heading": false
     },
     {
-      "term": "end aligned",
+      "term": "aligned omega",
       "heading": false
     },
     {
@@ -1336,7 +1336,7 @@
       "heading": false
     },
     {
-      "term": "christoffel deformation",
+      "term": "aligned gamma",
       "heading": false
     }
   ],

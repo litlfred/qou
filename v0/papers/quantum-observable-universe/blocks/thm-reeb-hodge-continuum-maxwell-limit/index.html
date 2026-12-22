@@ -24,6 +24,7 @@
   "kind": "theorem",
   "title": "Discrete exterior Maxwell laws on cell complexes and the $O(a^2)$ Reeb--Hodge continuum limit",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure",
     "papers/quantum-observable-universe/blocks/def-electrical-network"
   ],
   "proofs": [
@@ -102,6 +103,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>(reducing to <code class="language-math math-inline">1</code> at <code class="language-math math-inline">q = 1</code>). Under Tellegen gyrator scaling <code class="language-math math-inline">\mu_0\varepsilon_0 = \gamma^2/a^2</code> with phase speed <code class="language-math math-inline">c_{\mathrm{light}} := a/\gamma</code>, the face-to-edge Hodge ratios satisfy <code class="language-math math-inline">\star_{2,\parallel}/\star_{1,\perp} = c_{\mathrm{light}}^2/a^2</code> and <code class="language-math math-inline">\star_{2,\perp}/\star_{1,\perp} = q^2 c_{\mathrm{light}}^2/a^2</code>, and on every separable quartic field <code class="language-math math-inline">U(x,y,z) = P_x(x) + P_y(y) + P_z(z)</code> the discrete Reeb Laplacian <code class="language-math math-inline">\Delta_{a,q}^{\mathrm{Reeb}} U := a^{-2}(\delta_x^2 U + \delta_y^2 U + q^2\delta_z^2 U)</code> satisfies</p>
 <pre><code class="language-math math-display">\Delta_{a,q}^{\mathrm{Reeb}} U(x,y,z) - \bigl(\partial_x^2 + \partial_y^2 + q^2\partial_z^2\bigr) U(x,y,z) = 2\bigl(c_{4,x} + c_{4,y} + q^2 c_{4,z}\bigr)\,a^2,</code></pre>
 <p>reducing to the isotropic continuum Laplacian <code class="language-math math-inline">\partial_x^2 + \partial_y^2 + \partial_z^2</code> at <code class="language-math math-inline">q = 1</code> with zero truncation error on all cubic polynomials.</p>
+<p>Item 1 transforms the gauge field alone. A charged amplitude couples to it through a twisted Laplacian, with one unit <code class="language-math math-inline">U_e</code> per edge, and the multiplicative form <code class="language-math math-inline">U_{AB} \mapsto g_A U_{AB} g_B^{-1}</code>, <code class="language-math math-inline">a \mapsto g a</code> of the gauge transformation leaves its quantum pressure unchanged (<a href="../../../../../en/quantum-observable-universe/#prop:twisted-discrete-quantum-pressure">twisted discrete quantum pressure</a>).</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -112,7 +114,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>thm:reeb-hodge-continuum-maxwell-limit</dd>
 <dt>kind</dt><dd>theorem</dd>
 <dt>title</dt><dd>Discrete exterior Maxwell laws on cell complexes and the $O(a^2)$ Reeb--Hodge continuum limit</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-electrical-network</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/def-electrical-network</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-reeb-hodge-continuum-maxwell-limit</dd>
 <dt>cites</dt><dd><ul><li>references/weyl1923</li><li>references/maxwell1873treatise2</li><li>references/dorfler-bullo2013</li></ul></dd>
 <dt>tags</dt><dd><ul><li>electrical-network</li><li>discrete-exterior-calculus</li><li>hodge-star</li><li>reeb-metric</li><li>maxwell-equations</li><li>continuum-limit</li><li>poynting-theorem</li></ul></dd>

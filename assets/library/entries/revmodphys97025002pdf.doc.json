@@ -965,12 +965,12 @@
           "heading": false
         },
         {
-          "term": "maryland",
+          "term": "gaithersburg",
           "heading": false
         },
         {
-          "term": "codata",
-          "heading": true
+          "term": "maryland",
+          "heading": false
         }
       ],
       "extract": "constants: 2022* Peter J. Mohr ,† David B. Newell ,‡ and Barry N. Taylor § National Institute of Standards and Technology, Gaithersburg, Maryland 20899, USA Eite Tiesinga ∥ National Institute of Standards and Technology, Gaithersburg, Maryland 20899, USA and Joint Quantum Institute and Joint Center for Quantum Information and Computer Science, College Park, Maryland 20742, USA (published 30 April 2025) We report the",
@@ -1384,11 +1384,11 @@
           "heading": false
         },
         {
-          "term": "precession",
+          "term": "brookhaven",
           "heading": false
         },
         {
-          "term": "brookhaven",
+          "term": "precession",
           "heading": false
         },
         {
@@ -1699,7 +1699,7 @@
           "heading": false
         },
         {
-          "term": "relative atomic",
+          "term": "atomic mass",
           "heading": false
         }
       ],
@@ -1783,11 +1783,11 @@
           "heading": true
         },
         {
-          "term": "rydberg constant",
+          "term": "khz",
           "heading": false
         },
         {
-          "term": "khz",
+          "term": "rydberg constant",
           "heading": false
         },
         {
@@ -1831,11 +1831,11 @@
           "heading": false
         },
         {
-          "term": "grotch",
+          "term": "shelyuto",
           "heading": false
         },
         {
-          "term": "shelyuto",
+          "term": "grotch",
           "heading": false
         },
         {
@@ -1867,6 +1867,10 @@
           "heading": false
         },
         {
+          "term": "mrc",
+          "heading": false
+        },
+        {
           "term": "κð2l",
           "heading": false
         },
@@ -1885,10 +1889,6 @@
         {
           "term": "ðzαþ",
           "heading": false
-        },
-        {
-          "term": "mass",
-          "heading": true
         }
       ],
       "extract": "The largest contribution to the electron energy, including its rest mass, is the Dirac eigenvalue for an electron bound to an infinitely heavy point nucleus, which is given by ED ¼ fðn; κÞmec2; ð28Þ with fðn; κÞ ¼ \u0005 1 þ ðZαÞ2 ðn −δÞ2 \u0006−1=2 ; ð29Þ where n is the principal quantum number, κ ¼ ð−1Þj−lþ1=2ðj þ 1=2Þ is the Dirac angular-momentum-parity quantum number, j ¼ jκj −1=2, l ¼ jκ þ 1=2j −1=2, and lj ¼ S1=2,",
@@ -2027,11 +2027,11 @@
           "heading": false
         },
         {
-          "term": "jentschura",
+          "term": "pachucki",
           "heading": false
         },
         {
-          "term": "pachucki",
+          "term": "jentschura",
           "heading": false
         },
         {
@@ -2107,11 +2107,11 @@
           "heading": false
         },
         {
-          "term": "mec αðzαþ",
+          "term": "eð6þ rad",
           "heading": false
         },
         {
-          "term": "eð6þ rad",
+          "term": "mec αðzαþ",
           "heading": false
         },
         {
@@ -2762,11 +2762,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "hydrogenic",
+          "term": "viii",
           "heading": true
         },
         {
-          "term": "viii",
+          "term": "hydrogenic",
           "heading": true
         },
         {
@@ -2826,11 +2826,11 @@
           "heading": false
         },
         {
-          "term": "vacuum-polarization loops",
+          "term": "order ðzαþ",
           "heading": false
         },
         {
-          "term": "order ðzαþ",
+          "term": "vacuum-polarization loops",
           "heading": false
         }
       ],
@@ -2874,12 +2874,12 @@
           "heading": false
         },
         {
-          "term": "hydrogenic",
-          "heading": false
-        },
-        {
           "term": "cyclotron",
           "heading": true
+        },
+        {
+          "term": "mpik",
+          "heading": false
         }
       ],
       "extract": "of 12C5 + and 28Si13 + The experimentally determined quantities are ratios of the electron spin-precession (or spin-flip) frequency in hydro- genic carbon and silicon ions to the cyclotron frequency of the ions, both in the same magnetic flux density. The input data used in the 2022 adjustment for hydrogenic carbon and silicon are TABLE XXI. Theoretical contributions and total value for the g-factor of hydrogenic",
@@ -2986,23 +2986,23 @@
           "heading": false
         },
         {
-          "term": "muonium",
-          "heading": true
-        },
-        {
           "term": "ðzαþ",
           "heading": false
+        },
+        {
+          "term": "muonium",
+          "heading": true
         },
         {
           "term": "lnðzαþ",
           "heading": false
         },
         {
-          "term": "shelyuto",
+          "term": "mμþ",
           "heading": false
         },
         {
-          "term": "mμþ",
+          "term": "shelyuto",
           "heading": false
         },
         {
@@ -3170,12 +3170,12 @@
           "heading": false
         },
         {
-          "term": "bound-state",
-          "heading": true
-        },
-        {
           "term": "geðxþ",
           "heading": false
+        },
+        {
+          "term": "bound-state",
+          "heading": true
         },
         {
           "term": "ð192þ",
@@ -3214,11 +3214,11 @@
           "heading": false
         },
         {
-          "term": "relative atomic",
+          "term": "atomic mass",
           "heading": false
         },
         {
-          "term": "atomic mass",
+          "term": "relative atomic",
           "heading": false
         },
         {
@@ -3652,11 +3652,11 @@
           "heading": false
         },
         {
-          "term": "codata",
+          "term": "absolute value",
           "heading": false
         },
         {
-          "term": "absolute value",
+          "term": "codata",
           "heading": false
         }
       ],
@@ -3803,11 +3803,11 @@
           "heading": false
         },
         {
-          "term": "lamb shift",
+          "term": "recommended values",
           "heading": false
         },
         {
-          "term": "recommended values",
+          "term": "lamb shift",
           "heading": false
         },
         {
@@ -3954,7 +3954,7 @@
           "heading": false
         },
         {
-          "term": "decimal",
+          "term": "inconsistencies",
           "heading": false
         }
       ],
@@ -4074,15 +4074,15 @@
           "heading": false
         },
         {
-          "term": "lamb shift",
-          "heading": false
-        },
-        {
           "term": "input data",
           "heading": false
         },
         {
           "term": "lkb",
+          "heading": false
+        },
+        {
+          "term": "lamb shift",
           "heading": false
         },
         {
@@ -4106,11 +4106,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "muonic hydrogen",
+          "term": "muonic deuterium",
           "heading": false
         },
         {
-          "term": "muonic deuterium",
+          "term": "muonic hydrogen",
           "heading": false
         },
         {
@@ -4210,7 +4210,7 @@
           "heading": false
         },
         {
-          "term": "jentschura",
+          "term": "shabaev",
           "heading": false
         }
       ],
@@ -4288,19 +4288,19 @@
       "heading": false
     },
     {
-      "term": "theoretical uncertainty",
-      "heading": false
-    },
-    {
       "term": "previous adjustment",
       "heading": false
     },
     {
-      "term": "relative uncertainty",
+      "term": "theoretical uncertainty",
       "heading": false
     },
     {
       "term": "final adjustment",
+      "heading": false
+    },
+    {
+      "term": "relative uncertainty",
       "heading": false
     },
     {

@@ -210,11 +210,11 @@
           "heading": false
         },
         {
-          "term": "rhom til",
+          "term": "opn spec",
           "heading": false
         },
         {
-          "term": "opn spec",
+          "term": "rhom til",
           "heading": false
         },
         {
@@ -262,11 +262,11 @@
           "heading": false
         },
         {
-          "term": "opn sup",
+          "term": "opn smt",
           "heading": false
         },
         {
-          "term": "opn smt",
+          "term": "opn sup",
           "heading": false
         },
         {
@@ -366,7 +366,7 @@
           "heading": false
         },
         {
-          "term": "opn cone",
+          "term": "bar module",
           "heading": false
         }
       ],

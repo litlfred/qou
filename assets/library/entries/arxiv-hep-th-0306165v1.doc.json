@@ -578,7 +578,7 @@
           "heading": false
         },
         {
-          "term": "corresponding representations",
+          "term": "reversal",
           "heading": false
         }
       ],
@@ -614,15 +614,15 @@
           "heading": false
         },
         {
-          "term": "spinless particle",
-          "heading": false
-        },
-        {
           "term": "cosmological constant",
           "heading": false
         },
         {
           "term": "einstein-hilbert action",
+          "heading": false
+        },
+        {
+          "term": "spinless particle",
           "heading": false
         },
         {
@@ -1261,7 +1261,7 @@
           "heading": false
         },
         {
-          "term": "deﬁcit angle",
+          "term": "hyperbolic metrics",
           "heading": false
         }
       ],
@@ -1669,11 +1669,11 @@
           "heading": false
         },
         {
-          "term": "hamiltonian system",
+          "term": "zsu",
           "heading": false
         },
         {
-          "term": "zsu",
+          "term": "hamiltonian system",
           "heading": false
         },
         {

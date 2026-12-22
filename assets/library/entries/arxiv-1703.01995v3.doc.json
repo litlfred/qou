@@ -486,15 +486,15 @@
           "heading": false
         },
         {
-          "term": "hardy ﬁeld",
-          "heading": false
-        },
-        {
           "term": "h-ﬁeld",
           "heading": false
         },
         {
-          "term": "o-minimal structure",
+          "term": "hardy ﬁeld",
+          "heading": false
+        },
+        {
+          "term": "logarithmic-exponential series",
           "heading": false
         }
       ],
@@ -642,7 +642,7 @@
           "heading": true
         },
         {
-          "term": "xin",
+          "term": "summable",
           "heading": false
         }
       ],
@@ -670,11 +670,11 @@
           "heading": false
         },
         {
-          "term": "closed subﬁeld",
+          "term": "truncation closed",
           "heading": false
         },
         {
-          "term": "truncation closed",
+          "term": "closed subﬁeld",
           "heading": false
         },
         {
@@ -894,7 +894,7 @@
           "heading": false
         },
         {
-          "term": "deﬁnition",
+          "term": "axiomatic",
           "heading": false
         }
       ],
@@ -1058,11 +1058,11 @@
           "heading": false
         },
         {
-          "term": "subﬁeld",
+          "term": "elt",
           "heading": false
         },
         {
-          "term": "elt",
+          "term": "subﬁeld",
           "heading": false
         }
       ],

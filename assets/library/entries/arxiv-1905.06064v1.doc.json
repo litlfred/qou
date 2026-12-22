@@ -158,15 +158,15 @@
           "heading": false
         },
         {
+          "term": "o'hara cite",
+          "heading": false
+        },
+        {
           "term": "lambda sol",
           "heading": false
         },
         {
           "term": "sol mapsto",
-          "heading": false
-        },
-        {
-          "term": "o'hara cite",
           "heading": false
         }
       ],
@@ -290,11 +290,11 @@
           "heading": false
         },
         {
-          "term": "x-y abs",
+          "term": "rho solu",
           "heading": false
         },
         {
-          "term": "rho solu",
+          "term": "x-y abs",
           "heading": false
         },
         {
@@ -402,11 +402,11 @@
           "heading": false
         },
         {
-          "term": "philipp reiter",
+          "term": "hara energies",
           "heading": false
         },
         {
-          "term": "hara energies",
+          "term": "philipp reiter",
           "heading": false
         },
         {

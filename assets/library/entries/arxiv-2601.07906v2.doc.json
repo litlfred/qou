@@ -460,11 +460,11 @@
           "heading": false
         },
         {
-          "term": "anchor north",
+          "term": "color rgb",
           "heading": false
         },
         {
-          "term": "color rgb",
+          "term": "anchor north",
           "heading": false
         }
       ],
@@ -1887,7 +1887,7 @@
           "heading": false
         },
         {
-          "term": "semiclassical gravity",
+          "term": "narain ensemble",
           "heading": false
         }
       ],

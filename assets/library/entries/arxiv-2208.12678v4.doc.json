@@ -255,11 +255,11 @@
           "heading": false
         },
         {
-          "term": "obius energy",
+          "term": "bi-lipschitz embedding",
           "heading": false
         },
         {
-          "term": "bi-lipschitz embedding",
+          "term": "obius energy",
           "heading": false
         },
         {
@@ -439,7 +439,7 @@
           "heading": false
         },
         {
-          "term": "titled",
+          "term": "obius-plateau",
           "heading": false
         }
       ],
@@ -561,12 +561,12 @@
       "heading": false
     },
     {
-      "term": "energy minimization",
-      "heading": true
-    },
-    {
       "term": "plateau solutions",
       "heading": false
+    },
+    {
+      "term": "energy minimization",
+      "heading": true
     },
     {
       "term": "elastic energy",

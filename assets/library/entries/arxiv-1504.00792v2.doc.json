@@ -1654,15 +1654,15 @@
           "heading": false
         },
         {
+          "term": "forms onck",
+          "heading": false
+        },
+        {
           "term": "dim ker",
           "heading": false
         },
         {
           "term": "holomorphic diﬀerential",
-          "heading": false
-        },
-        {
-          "term": "diﬀerential forms",
           "heading": false
         },
         {
@@ -1974,11 +1974,11 @@
           "heading": true
         },
         {
-          "term": "isoradial graph",
+          "term": "spanning tree",
           "heading": false
         },
         {
-          "term": "spanning tree",
+          "term": "isoradial graph",
           "heading": false
         }
       ],
@@ -2106,7 +2106,7 @@
           "heading": false
         },
         {
-          "term": "connect",
+          "term": "conﬁguration",
           "heading": false
         }
       ],

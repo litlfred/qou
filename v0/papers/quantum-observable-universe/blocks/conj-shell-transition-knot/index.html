@@ -33,11 +33,10 @@
     "spin-orbit",
     "borromean",
     "shell-transition",
-    "crossing-number"
+    "strand-count"
   ],
   "leanRef": "qou:QOU.Core.ShellTransitionKnot",
   "text": "shell-transition-knot.md",
-  "leanSource": "shell-transition-knot.lean",
   "provenance": "authored"
 }
 </script>
@@ -72,8 +71,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-shell-transition-knot</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:shell-transition-knot">en/quantum-observable-universe/#conj:shell-transition-knot</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture II.7.57</span> <strong>Stability pairs from Borromean spin-orbit shell-transition knots.</strong> <strong>Proposition (conditional on the Borromean quark hypothesis).</strong>
-The stability pairs <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code> arise from the harmonic oscillator shell structure of nucleons in the nuclear mean field, corrected by the spin-orbit coupling of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-borromean-baryon">Borromean baryon</a>'s 3 internal crossings.</p>
+<p><span class="fa-block-kind">Conjecture II.7.57</span> <strong>Stability pairs from Borromean spin-orbit shell-transition knots.</strong> <strong>Conjecture.</strong>
+The stability pairs <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code> arise from the harmonic oscillator shell structure of nucleons in the nuclear mean field, with one sub-shell lowered by spin-orbit coupling from level <code class="language-math math-inline">N = 3</code> on, and that threshold is the number of strands of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-borromean-baryon">Borromean baryon</a>, which is three.</p>
+<p>The closure numbers follow from the threshold by arithmetic, which is proved. That the threshold equals the strand count is the conjecture, and nothing here derives it.</p>
 <p><strong>1. Harmonic oscillator levels.</strong>
 Each nucleon (a Borromean baryon <code class="language-math math-inline">\mathcal{B}_3</code>) vibrates in the nuclear mean field created by all other nucleons. The 3D harmonic oscillator has shell sizes</p>
 <pre><code class="language-math math-display">  s_N =  (N + 1)(N + 2),
@@ -94,17 +94,17 @@ At HO level <code class="language-math math-inline">N</code>, the orbital angula
   [\ell]_q [\ell + 1]_q
   \cdot (j - \ell)</code></pre>
 <p>where <code class="language-math math-inline">j - \ell = +\tfrac{1}{2}</code> for the high-<code class="language-math math-inline">j</code> level (pushed down in energy) and <code class="language-math math-inline">j - \ell = -\tfrac{1}{2}</code> for the low-<code class="language-math math-inline">j</code> level (pushed up).</p>
-<p><strong>3. The shell-transition threshold at <code class="language-math math-inline">N = 3</code>.</strong>
-The Borromean baryon <code class="language-math math-inline">\mathcal{B}_3</code> has exactly 3 internal crossings. Spin-orbit coupling strength is proportional to the number of Borromean crossings times the orbital <code class="language-math math-inline">q</code>-Laplacian eigenvalue.</p>
-<p>The coupling exceeds the HO level spacing when</p>
+<p><strong>3. The threshold.</strong>
+The highest-<code class="language-math math-inline">j</code> sub-level at level <code class="language-math math-inline">N</code> has <code class="language-math math-inline">j = N + \tfrac{1}{2}</code> and <code class="language-math math-inline">2(N+1)</code> states. Suppose that for every <code class="language-math math-inline">N \geq t</code> it drops below the gap and joins the previous shell closure. This is the shell-transition level, and <code class="language-math math-inline">t</code> is the threshold.</p>
+<p>The Borromean baryon is the closure of <code class="language-math math-inline">(\sigma_0\sigma_1^{-1})^3</code>, which has six crossings and three strands. The conjecture is that the three strands set <code class="language-math math-inline">t = 3</code>.</p>
+<p>The threshold is an assumption, not a consequence of the coupling above. If the coupling strength is taken as three times the orbital <code class="language-math math-inline">q</code>-Laplacian eigenvalue and is required to exceed the shell-size increment, the criterion is</p>
 <pre><code class="language-math math-display">  3 \cdot [\ell]_q [\ell + 1]_q  >  2(N + 1).</code></pre>
-<p>At <code class="language-math math-inline">q = 1</code>, this reduces to <code class="language-math math-inline">3 \cdot N(N+1) > 2(N+1)</code> (<code class="language-math math-inline">N \geq 1</code>). The coupling must exceed a full gap. The empirical threshold is <code class="language-math math-inline">N \geq 3</code>, matching the 3 Borromean crossings.</p>
-<p>When the threshold is exceeded, the highest-<code class="language-math math-inline">j</code> sub-level at HO level <code class="language-math math-inline">N</code> drops below the gap and joins the previous shell closure. This is the shell-transition level.</p>
-<p><strong>4. The stability pairs.</strong>
-See <a href="../../../../../en/quantum-observable-universe/#tbl:shell-transition-knot-table2-data">Table 2</a>.</p>
-<p>The shell-transition levels and their state counts <code class="language-math math-inline">2(N+1)</code> are shown in <a href="../../../../../en/quantum-observable-universe/#tbl:shell-transition-knot-table3-data">Table 3</a>. All 7 stability pairs are reproduced exactly.</p>
-<p><em>Proof.</em>
-The HO cumulative <code class="language-math math-inline">C_N = (N+1)(N+2)(N+3)/3</code> is standard. The shell-transition mechanism at <code class="language-math math-inline">N \geq 3</code> follows from the spin-orbit coupling exceeding the HO gap, with the Borromean crossing number <code class="language-math math-inline">3</code> setting the threshold. The state count <code class="language-math math-inline">2(N+1)</code> for the shell-transition level is the degeneracy of the <code class="language-math math-inline">j = N + 1/2</code> sub-level. The cumulative result matches <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code> by direct computation. <code class="language-math math-inline">\square</code></p>
+<p>At <code class="language-math math-inline">q = 1</code> and <code class="language-math math-inline">\ell = N</code> this reads <code class="language-math math-inline">3N(N+1) > 2(N+1)</code>, which holds from <code class="language-math math-inline">N = 1</code> on, not from <code class="language-math math-inline">N = 3</code>.</p>
+<p><strong>4. The closures, given the threshold.</strong>
+For <code class="language-math math-inline">N &#x3C; t</code> the closure is <code class="language-math math-inline">C_N</code>. For <code class="language-math math-inline">N \geq t</code> it is the previous oscillator closure together with the lowered sub-level:</p>
+<pre><code class="language-math math-display">  C_{N-1} + 2(N+1)  =  \frac{N(N+1)(N+2)}{3} + 2(N+1).</code></pre>
+<p>With <code class="language-math math-inline">t = 3</code> the levels <code class="language-math math-inline">N = 3, 4, 5, 6</code> give <code class="language-math math-inline">20 + 8</code>, <code class="language-math math-inline">40 + 10</code>, <code class="language-math math-inline">70 + 12</code> and <code class="language-math math-inline">112 + 14</code>, so the first seven closures are <code class="language-math math-inline">\{2, 8, 20, 28, 50, 82, 126\}</code>. No other threshold gives this list: a smaller <code class="language-math math-inline">t</code> changes one of the closures <code class="language-math math-inline">2</code>, <code class="language-math math-inline">8</code>, <code class="language-math math-inline">20</code>, and a larger one leaves <code class="language-math math-inline">C_3 = 40</code> in place of <code class="language-math math-inline">28</code>. The level assignments are in <a href="../../../../../en/quantum-observable-universe/#tbl:shell-transition-knot-table2-data">Table 2</a> and the state counts <code class="language-math math-inline">2(N+1)</code> in <a href="../../../../../en/quantum-observable-universe/#tbl:shell-transition-knot-table3-data">Table 3</a>.</p>
+<p>The closed form, the list at <code class="language-math math-inline">t = 3</code>, its uniqueness and the range of the criterion are proved in Lean (<code>QOU.Conjectures.three_mul_shellClosure</code>, <code>shellClosure_eq_stabilityPairs_iff</code>, <code>spinOrbit_criterion_iff</code>).</p>
 </div>
 
 </section>
@@ -115,10 +115,9 @@ The HO cumulative <code class="language-math math-inline">C_N = (N+1)(N+2)(N+3)/
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Stability pairs from Borromean spin-orbit shell-transition knots</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-orbital-fourier-decomposition</dd>
-<dt>tags</dt><dd><ul><li>stability-pairs</li><li>nuclear-shell</li><li>harmonic-oscillator</li><li>spin-orbit</li><li>borromean</li><li>shell-transition</li><li>crossing-number</li></ul></dd>
+<dt>tags</dt><dd><ul><li>stability-pairs</li><li>nuclear-shell</li><li>harmonic-oscillator</li><li>spin-orbit</li><li>borromean</li><li>shell-transition</li><li>strand-count</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Core.ShellTransitionKnot</dd>
 <dt>text</dt><dd>shell-transition-knot.md</dd>
-<dt>leanSource</dt><dd>shell-transition-knot.lean</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
 <p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>

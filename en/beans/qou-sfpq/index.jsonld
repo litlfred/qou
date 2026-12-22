@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-sfpq",
   "dcterms:title": "Formalise Leitner GS Jacobi converse and infinite-basis PBW",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T02:44:18Z",
-  "dcterms:modified": "2026-12-14T23:39:29Z",
+  "dcterms:modified": "2026-12-22T13:46:08Z",
   "dcterms:isPartOf": {
     "@id": "../qou-1o8n/",
     "dcterms:identifier": "qou-1o8n",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sfpq--formalise-leitner-gs-jacobi-converse-and-infinite.md"
   },
-  "dcterms:description": "PR 13708 narrowed jacobi-gs, pbw, pbw-corollary to finite basis (>=2) and the Jacobi=>GS direction. Open: converse (thesis proof gap, erratum E3.7) and infinite basis. Lean: LiePBW.lean prop_3_2_1_of_jacobi, cor_3_2_2_pbw."
+  "dcterms:description": "PR 13708 narrowed jacobi-gs, pbw, pbw-corollary to finite basis (>=2) and the Jacobi=>GS direction. Open: converse (thesis proof gap, erratum E3.7) and infinite basis. Lean: LiePBW.lean prop_3_2_1_of_jacobi, cor_3_2_2_pbw.\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nClaimed 2026-12-22 (thread Work the backlog, lane 2 of 3 (evening)).\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nProved on branch lane2-markov-weights (be0299be6c), waiting for the owner card. Leitner2005/RingTheory/GroebnerShirshov/{OrderedNormalForm,OrderedBasis,PBW}.lean: Leitner2005.Thesis.prop_3_2_1 (both directions, any linearly ordered basis, finite or infinite, any commutative ring), Leitner2005.Thesis.cor_3_2_2 (non-decreasing monomials are a basis of the enveloping algebra, presented as free algebra modulo relations) and U_universal (its universal property). Axioms propext, Classical.choice, Quot.sound. Statements and written proofs of prop:jacobi-gs and cor:pbw restored to any basis. In the text only: U(g) and S(g) isomorphic as modules. Close when merged."
 }

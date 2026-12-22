@@ -694,12 +694,12 @@
           "heading": false
         },
         {
-          "term": "algebraic",
-          "heading": true
-        },
-        {
           "term": "guni",
           "heading": false
+        },
+        {
+          "term": "algebraic",
+          "heading": true
         },
         {
           "term": "nil",

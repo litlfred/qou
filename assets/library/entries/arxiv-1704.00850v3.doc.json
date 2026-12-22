@@ -517,11 +517,11 @@
           "heading": false
         },
         {
-          "term": "lambda grows",
+          "term": "lambda infty",
           "heading": false
         },
         {
-          "term": "lambda infty",
+          "term": "lambda grows",
           "heading": false
         },
         {
@@ -629,7 +629,7 @@
           "heading": false
         },
         {
-          "term": "carlo sample",
+          "term": "int delta",
           "heading": false
         }
       ],

@@ -359,12 +359,12 @@
           "heading": false
         },
         {
-          "term": "drinfeld center",
-          "heading": true
-        },
-        {
           "term": "align hom",
           "heading": false
+        },
+        {
+          "term": "drinfeld center",
+          "heading": true
         },
         {
           "term": "half-braiding",
@@ -923,11 +923,11 @@
       "heading": false
     },
     {
-      "term": "ocite turaev",
+      "term": "begin align",
       "heading": false
     },
     {
-      "term": "begin align",
+      "term": "ocite turaev",
       "heading": false
     },
     {

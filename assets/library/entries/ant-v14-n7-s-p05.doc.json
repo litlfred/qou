@@ -507,11 +507,11 @@
           "heading": false
         },
         {
-          "term": "proper morphism",
+          "term": "line bundle",
           "heading": false
         },
         {
-          "term": "line bundle",
+          "term": "proper morphism",
           "heading": false
         },
         {
@@ -555,11 +555,11 @@
           "heading": false
         },
         {
-          "term": "closed immersion",
+          "term": "general base-scheme",
           "heading": false
         },
         {
-          "term": "general base-scheme",
+          "term": "closed immersion",
           "heading": false
         },
         {
@@ -729,12 +729,12 @@
       "heading": false
     },
     {
-      "term": "gauss bonnet",
-      "heading": true
-    },
-    {
       "term": "motivic euler",
       "heading": false
+    },
+    {
+      "term": "gauss bonnet",
+      "heading": true
     },
     {
       "term": "motivic homotopy",

@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1303.1856v6",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "EULER’S CONSTANT: EULER’S WORK AND MODERN DEVELOPMENTS",
+      "dcterms:creator": [
+        "LAGARIAS, JEFFREY C."
+      ],
+      "dcterms:issued": "D:20131027",
+      "dcterms:identifier": "https://arxiv.org/abs/1303.1856",
+      "dcterms:abstract": "This paper has two parts. The ﬁrst part surveys Euler’s work o n the con- stant γ = 0 .57721... bearing his name, together with some of his related work on th e gamma function, values of the zeta function, and divergent s eries. The second part describes various mathematical developments involving Eu ler’s constant, as well as another constant, the Euler-Gompertz constant. These deve lopments include connec- tions with arithmetic functions and the Riemann hypothesis , and with sieve methods, random permutations, and random matrix products. It also in cludes recent results on Diophantine approximation and transcendence related to Eu ler’s constant.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1303.1856v6/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1303.1856v6"
+    }
+  ]
+}

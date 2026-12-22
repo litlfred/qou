@@ -632,11 +632,11 @@
           "heading": false
         },
         {
-          "term": "character variety",
+          "term": "gluing equations",
           "heading": false
         },
         {
-          "term": "gluing equations",
+          "term": "character variety",
           "heading": false
         }
       ],
@@ -1020,7 +1020,7 @@
           "heading": false
         },
         {
-          "term": "sec",
+          "term": "thm",
           "heading": false
         }
       ],
@@ -1639,7 +1639,7 @@
           "heading": false
         },
         {
-          "term": "pmatrix frac",
+          "term": "mathbf begin",
           "heading": false
         }
       ],
@@ -1967,11 +1967,11 @@
           "heading": false
         },
         {
-          "term": "character variety",
+          "term": "shape parameters",
           "heading": false
         },
         {
-          "term": "shape parameters",
+          "term": "character variety",
           "heading": false
         },
         {
@@ -2695,11 +2695,11 @@
           "heading": false
         },
         {
-          "term": "digits",
+          "term": "snappy",
           "heading": false
         },
         {
-          "term": "snappy",
+          "term": "digits",
           "heading": false
         }
       ],

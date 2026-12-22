@@ -552,7 +552,7 @@
           "heading": false
         },
         {
-          "term": "direct sums",
+          "term": "star",
           "heading": false
         }
       ],
@@ -672,11 +672,11 @@
           "heading": false
         },
         {
-          "term": "vect presheaf",
+          "term": "vect presheaves",
           "heading": false
         },
         {
-          "term": "vect presheaves",
+          "term": "vect presheaf",
           "heading": false
         },
         {
@@ -912,11 +912,11 @@
           "heading": false
         },
         {
-          "term": "circ eta",
+          "term": "circ operatorname",
           "heading": false
         },
         {
-          "term": "circ operatorname",
+          "term": "circ eta",
           "heading": false
         },
         {

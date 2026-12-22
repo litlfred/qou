@@ -449,11 +449,11 @@
           "heading": false
         },
         {
-          "term": "quad zeta",
+          "term": "qquad chi",
           "heading": false
         },
         {
-          "term": "qquad chi",
+          "term": "quad zeta",
           "heading": false
         },
         {
@@ -593,11 +593,11 @@
           "heading": false
         },
         {
-          "term": "dyon period",
+          "term": "equation epsilon",
           "heading": false
         },
         {
-          "term": "equation epsilon",
+          "term": "dyon period",
           "heading": false
         },
         {
@@ -629,12 +629,12 @@
           "heading": true
         },
         {
-          "term": "periods",
-          "heading": true
-        },
-        {
           "term": "resummation",
           "heading": false
+        },
+        {
+          "term": "periods",
+          "heading": true
         }
       ],
       "extract": "\\label{res} Instanton calculus \\cite{n,ns} leads to a resummation of the quantum periods of the modified Mathieu equation \\eqref{QP}, as pointed out in \\cite{mirmor}. This produces exact functions of $\\hbar$ which we will denote by \\begin{equation} \\Pi_{A,B}^{\\rm ex} (E,\\hbar). \\end{equation} In this section we explain this resummation in detail and we compare it to the Borel resummation obtained in the context of",
@@ -1005,11 +1005,11 @@
           "heading": false
         },
         {
-          "term": "quantum periods",
+          "term": "modified mathieu",
           "heading": false
         },
         {
-          "term": "modified mathieu",
+          "term": "quantum periods",
           "heading": false
         },
         {
@@ -1057,11 +1057,11 @@
           "heading": false
         },
         {
-          "term": "sinh",
+          "term": "fredholm",
           "heading": false
         },
         {
-          "term": "fredholm",
+          "term": "sinh",
           "heading": false
         },
         {
@@ -1189,12 +1189,12 @@
       "heading": false
     },
     {
-      "term": "tba equation",
-      "heading": true
-    },
-    {
       "term": "infty hbar",
       "heading": false
+    },
+    {
+      "term": "tba equation",
+      "heading": true
     }
   ],
   "pageLabels": [

@@ -720,11 +720,11 @@
           "heading": false
         },
         {
-          "term": "random matrix",
+          "term": "level spacing",
           "heading": false
         },
         {
-          "term": "level spacing",
+          "term": "random matrix",
           "heading": false
         }
       ],
@@ -761,19 +761,19 @@
       "heading": false
     },
     {
-      "term": "logarithmic diﬀerential",
-      "heading": false
-    },
-    {
       "term": "airy kernel",
       "heading": false
     },
     {
-      "term": "painlev transcendent",
+      "term": "logarithmic diﬀerential",
       "heading": false
     },
     {
       "term": "sine kernel",
+      "heading": false
+    },
+    {
+      "term": "painlev transcendent",
       "heading": false
     },
     {

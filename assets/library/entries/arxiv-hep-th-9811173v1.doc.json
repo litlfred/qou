@@ -1356,11 +1356,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dedekind zeta",
+          "term": "feynman knots",
           "heading": true
         },
         {
-          "term": "feynman knots",
+          "term": "dedekind zeta",
           "heading": true
         },
         {
@@ -1604,11 +1604,11 @@
           "heading": false
         },
         {
-          "term": "broadhurst",
+          "term": "ﬁeld sig",
           "heading": false
         },
         {
-          "term": "ﬁeld sig",
+          "term": "broadhurst",
           "heading": false
         },
         {
@@ -1656,11 +1656,11 @@
       "heading": false
     },
     {
-      "term": "dedekind zeta",
+      "term": "dedekind-zeta knots",
       "heading": true
     },
     {
-      "term": "dedekind-zeta knots",
+      "term": "dedekind zeta",
       "heading": true
     },
     {

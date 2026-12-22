@@ -778,11 +778,11 @@
           "heading": true
         },
         {
-          "term": "nine crossings",
+          "term": "ref thm-quasi",
           "heading": false
         },
         {
-          "term": "ref thm-quasi",
+          "term": "nine crossings",
           "heading": false
         },
         {
@@ -822,11 +822,11 @@
           "heading": false
         },
         {
-          "term": "ref thm-quasi-constant",
+          "term": "end eqnarray",
           "heading": false
         },
         {
-          "term": "end eqnarray",
+          "term": "ref thm-quasi-constant",
           "heading": false
         },
         {
@@ -1114,11 +1114,11 @@
           "heading": false
         },
         {
-          "term": "roland van",
+          "term": "cabled knots",
           "heading": false
         },
         {
-          "term": "cabled knots",
+          "term": "roland van",
           "heading": false
         },
         {

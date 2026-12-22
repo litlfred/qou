@@ -1032,7 +1032,7 @@
           "heading": false
         },
         {
-          "term": "onnections",
+          "term": "φvv",
           "heading": false
         }
       ],
@@ -1654,11 +1654,11 @@
           "heading": false
         },
         {
-          "term": "poisson varieties",
+          "term": "teichm uller",
           "heading": false
         },
         {
-          "term": "teichm uller",
+          "term": "poisson varieties",
           "heading": false
         },
         {
@@ -2941,11 +2941,11 @@
           "heading": false
         },
         {
-          "term": "face weights",
+          "term": "spider move",
           "heading": false
         },
         {
-          "term": "spider move",
+          "term": "face weights",
           "heading": false
         },
         {
@@ -3834,12 +3834,12 @@
           "heading": false
         },
         {
-          "term": "logz",
-          "heading": false
-        },
-        {
           "term": "toric",
           "heading": true
+        },
+        {
+          "term": "logz",
+          "heading": false
         },
         {
           "term": "shifting",
@@ -4025,6 +4025,10 @@
           "heading": true
         },
         {
+          "term": "iγi",
+          "heading": false
+        },
+        {
           "term": "star",
           "heading": false
         },
@@ -4034,10 +4038,6 @@
         },
         {
           "term": "vertex",
-          "heading": false
-        },
-        {
-          "term": "abelian group",
           "heading": false
         }
       ],

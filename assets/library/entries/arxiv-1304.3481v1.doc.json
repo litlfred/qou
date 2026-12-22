@@ -563,10 +563,6 @@
           "heading": true
         },
         {
-          "term": "homology bar",
-          "heading": false
-        },
-        {
           "term": "unknot bar",
           "heading": false
         },
@@ -584,6 +580,10 @@
         },
         {
           "term": "colored differentials",
+          "heading": false
+        },
+        {
+          "term": "second-symmetric representation",
           "heading": false
         }
       ],

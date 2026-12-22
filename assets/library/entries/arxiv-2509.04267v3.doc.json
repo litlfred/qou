@@ -514,12 +514,12 @@
           "heading": false
         },
         {
-          "term": "cohomology",
-          "heading": true
-        },
-        {
           "term": "eis",
           "heading": false
+        },
+        {
+          "term": "cohomology",
+          "heading": true
         },
         {
           "term": "sz-ybh",
@@ -721,11 +721,11 @@
           "heading": false
         },
         {
-          "term": "label passcap",
+          "term": "tilde phi",
           "heading": false
         },
         {
-          "term": "tilde phi",
+          "term": "label passcap",
           "heading": false
         },
         {

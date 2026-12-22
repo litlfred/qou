@@ -217,11 +217,11 @@
           "heading": false
         },
         {
-          "term": "fermionic modes",
+          "term": "quan tum",
           "heading": false
         },
         {
-          "term": "quan tum",
+          "term": "fermionic modes",
           "heading": false
         },
         {
@@ -413,11 +413,11 @@
           "heading": false
         },
         {
-          "term": "measuring state",
+          "term": "shifts boxes",
           "heading": false
         },
         {
-          "term": "shifts boxes",
+          "term": "measuring state",
           "heading": false
         }
       ],
@@ -649,11 +649,11 @@
           "heading": false
         },
         {
-          "term": "greta panova",
+          "term": "vojtech havlicek",
           "heading": false
         },
         {
-          "term": "vojtech havlicek",
+          "term": "greta panova",
           "heading": false
         },
         {
@@ -715,12 +715,12 @@
       "heading": true
     },
     {
-      "term": "quantum algorithm",
-      "heading": true
-    },
-    {
       "term": "mps tensors",
       "heading": false
+    },
+    {
+      "term": "quantum algorithm",
+      "heading": true
     },
     {
       "term": "corresponding mps",

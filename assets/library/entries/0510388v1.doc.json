@@ -1211,11 +1211,11 @@
           "heading": true
         },
         {
-          "term": "sin cos",
+          "term": "right-invariant vector",
           "heading": false
         },
         {
-          "term": "right-invariant vector",
+          "term": "sin cos",
           "heading": false
         },
         {
@@ -3184,15 +3184,15 @@
       "heading": true
     },
     {
-      "term": "cos sin",
-      "heading": false
-    },
-    {
       "term": "biot-savart formula",
       "heading": false
     },
     {
       "term": "vector field",
+      "heading": false
+    },
+    {
+      "term": "cos sin",
       "heading": false
     },
     {

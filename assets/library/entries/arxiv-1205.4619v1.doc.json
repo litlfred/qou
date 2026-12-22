@@ -607,11 +607,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "casimir operators",
+          "term": "split octonion",
           "heading": false
         },
         {
-          "term": "split octonion",
+          "term": "casimir operators",
           "heading": false
         },
         {
@@ -685,12 +685,12 @@
       "heading": false
     },
     {
-      "term": "casimir operators",
-      "heading": true
-    },
-    {
       "term": "nonumber widehat",
       "heading": false
+    },
+    {
+      "term": "casimir operators",
+      "heading": true
     },
     {
       "term": "widehat right",

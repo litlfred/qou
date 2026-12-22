@@ -84,11 +84,11 @@
           "heading": false
         },
         {
-          "term": "rat",
+          "term": "smale",
           "heading": false
         },
         {
-          "term": "smale",
+          "term": "rat",
           "heading": false
         },
         {
@@ -347,11 +347,11 @@
           "heading": false
         },
         {
-          "term": "simple closed",
+          "term": "separates",
           "heading": false
         },
         {
-          "term": "separates",
+          "term": "simple closed",
           "heading": false
         },
         {
@@ -433,6 +433,10 @@
           "heading": false
         },
         {
+          "term": "zej",
+          "heading": false
+        },
+        {
           "term": "critical point",
           "heading": false
         },
@@ -446,10 +450,6 @@
         },
         {
           "term": "attractive",
-          "heading": false
-        },
-        {
-          "term": "conjugacy",
           "heading": false
         }
       ],

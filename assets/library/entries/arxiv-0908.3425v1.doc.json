@@ -1036,8 +1036,8 @@
           "heading": false
         },
         {
-          "term": "generating functional",
-          "heading": true
+          "term": "frac cal",
+          "heading": false
         }
       ],
       "extract": "[]{#subsubsection_gfcwigf label=\"subsubsection_gfcwigf\"} For conserved currents, the spatial integrals of the charge densities are time independent, i.e., in a quantized theory the corresponding charge operators commute with the Hamilton operator. These operators are generators of infinitesimal transformations on the Hilbert space of the theory. The mass eigenstates should organize themselves in degenerate",
@@ -1127,11 +1127,11 @@
           "heading": false
         },
         {
-          "term": "spontaneous symmetry",
+          "term": "rrrr end",
           "heading": false
         },
         {
-          "term": "rrrr end",
+          "term": "spontaneous symmetry",
           "heading": false
         },
         {
@@ -1171,11 +1171,11 @@
           "heading": false
         },
         {
-          "term": "baryon octet",
+          "term": "dagger alpha",
           "heading": false
         },
         {
-          "term": "dagger alpha",
+          "term": "baryon octet",
           "heading": false
         },
         {
@@ -1595,15 +1595,11 @@
           "heading": false
         },
         {
-          "term": "pipi scattering",
-          "heading": false
-        },
-        {
           "term": "frac mbox",
           "heading": false
         },
         {
-          "term": "ato",
+          "term": "pipi scattering",
           "heading": false
         },
         {
@@ -1616,6 +1612,10 @@
         },
         {
           "term": "mbox mev",
+          "heading": false
+        },
+        {
+          "term": "ato",
           "heading": false
         }
       ],
@@ -2178,7 +2178,7 @@
           "heading": false
         },
         {
-          "term": "bare quantities",
+          "term": "bare parameters",
           "heading": false
         }
       ],
@@ -2501,12 +2501,12 @@
           "heading": false
         },
         {
-          "term": "counting analysis",
-          "heading": true
-        },
-        {
           "term": "mbox tilde",
           "heading": false
+        },
+        {
+          "term": "counting analysis",
+          "heading": true
         },
         {
           "term": "cdot tilde",
@@ -2684,12 +2684,12 @@
           "heading": false
         },
         {
-          "term": "form factor",
-          "heading": true
-        },
-        {
           "term": "dashed lines",
           "heading": false
+        },
+        {
+          "term": "form factor",
+          "heading": true
         },
         {
           "term": "solid lines",

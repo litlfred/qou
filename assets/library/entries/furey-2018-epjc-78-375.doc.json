@@ -532,7 +532,7 @@
           "heading": false
         },
         {
-          "term": "gsm",
+          "term": "standard model",
           "heading": false
         },
         {
@@ -540,7 +540,7 @@
           "heading": false
         },
         {
-          "term": "standard model",
+          "term": "gsm",
           "heading": false
         },
         {
@@ -1071,11 +1071,11 @@
           "heading": false
         },
         {
-          "term": "transitions",
+          "term": "faithful representation",
           "heading": false
         },
         {
-          "term": "faithful representation",
+          "term": "transitions",
           "heading": false
         },
         {
@@ -1338,7 +1338,7 @@
           "heading": false
         },
         {
-          "term": "exclude",
+          "term": "left ideal",
           "heading": false
         }
       ],
@@ -1482,11 +1482,11 @@
           "heading": false
         },
         {
-          "term": "proton decay",
+          "term": "arxiv",
           "heading": false
         },
         {
-          "term": "arxiv",
+          "term": "proton decay",
           "heading": false
         },
         {

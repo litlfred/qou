@@ -282,12 +282,12 @@
           "heading": true
         },
         {
-          "term": "derived category",
-          "heading": true
-        },
-        {
           "term": "dgmod mathcal",
           "heading": false
+        },
+        {
+          "term": "derived category",
+          "heading": true
         },
         {
           "term": "res mathcal",

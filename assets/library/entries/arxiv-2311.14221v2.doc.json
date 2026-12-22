@@ -1241,7 +1241,7 @@
           "heading": false
         },
         {
-          "term": "comodule structure",
+          "term": "functor widehat",
           "heading": false
         }
       ],
@@ -1392,11 +1392,11 @@
           "heading": false
         },
         {
-          "term": "vect",
+          "term": "tensor category",
           "heading": false
         },
         {
-          "term": "tensor category",
+          "term": "vect",
           "heading": false
         },
         {

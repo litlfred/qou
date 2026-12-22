@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-plxd",
   "dcterms:title": "Result-completeness: Lean sibling for UGB prop:s-polynomial-decomposition",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T12:13:39Z",
-  "dcterms:modified": "2026-12-14T23:39:31Z",
+  "dcterms:modified": "2026-12-22T13:35:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-1o8n/",
     "dcterms:identifier": "qou-1o8n",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-plxd--result-completeness-lean-sibling-for-ugb-props-pol.md"
   },
-  "dcterms:description": "Block has no lean.ref resolving; s_polynomial_decomposition.lean exists under UnitalGroebner but is not linked."
+  "dcterms:description": "Block has no lean.ref resolving; s_polynomial_decomposition.lean exists under UnitalGroebner but is not linked.\n\n## 2026-12-22: closed, met on main\nThe block `prop:s-polynomial-decomposition` carries `lean.ref` `UGB.UnitalGroebner.Prop7.s_polynomial_decomposition` with a passing agreement review of 2026-12-15."
 }

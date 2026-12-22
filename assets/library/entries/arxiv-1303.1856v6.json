@@ -1,0 +1,519 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1303.1856v6",
+  "blocks": [
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1303.1856v6  [math.NT]  25 Oct 2013\nEULER’S CONST ANT: EULER’S WORK AND MODERN\nDEVELOPMENTS\nJEFFREY C. LAGARIAS\nAbstract. This paper has two parts. The ﬁrst part surveys Euler’s work o n the con-\nstant γ = 0 .57721... bearing his name, together with some of his related work on th e\ngamma function, values of the zeta function, and divergent s eries. The second part\ndescribes various mathematical developments involving Eu ler’s constant, as well as\nanother constant, the Euler-Gompertz constant. These deve lopments include connec-\ntions with arithmetic functions and the Riemann hypothesis ,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "Euler discovered the constant γ, deﬁned by\nγ := lim\nn→∞\n\n\nn∑\nj=1\n1\nj − logn\n\n.\nThis is a fundamental constant, now called Euler’s constant. We give it to 50 decimal\nplaces as\nγ = 0.57721 56649 01532 86060 65120 90082 40243 10421 59335 93992 ...\nIn this paper we shall describe Euler’s work on it, and its con nection with values of\nthe gamma function and Riemann zeta function. We consider as well its close relatives\neγ = 1.7810724... and e−γ = 0.561459.... We also inquire as to its possible meaning, by\ndescribing many situations in mathematics where it occurs.\nThe constant γ is often known a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's work",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-001-2-eulers-work.md",
+      "narrative": null,
+      "content": "Euler (1707–1783) was born in Basel, and entered the Univers ity of Basel at age\n13, to study theology. He also received private tutorials in mathematics from Johann\nBernoulli (1667–1748), who was Professor of Mathematics at the University of Basel.\nJohann recognized his mathematical gift and convinced his f amily to let him switch to\nmathematics. Euler was excellent at computation and had an e ssentially photographic\nmemory. He had great persistence, and returned over and over again to problems that\nchallenged him.\nHere we only scratch the surface of Euler’s enormous output, which contains ov",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Background",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-002-21-background.md",
+      "narrative": null,
+      "content": "ζ(m) :=\n∞∑\nj=1\n1\njm. (2.1.1)\nfor integer m ≥ 2. He obtained the formula ζ(2) = π2\n6 , solving the “Basel problem,”\nas well as formulas for all even zeta values ζ(2n). He repeatedly tried to ﬁnd analogous\nformulas for the odd zeta values ζ(2n + 1) which would explain the nature of these\nnumbers. Here he did not completely succeed, and the nature o f the odd zeta values\nremains unresolved to this day. Euler’s constant naturally arises in this context, in\nattempting to assign a value to ζ(1).\nEuler discovered the constant γ in a study of the harmonic numbers\nHn :=\nn∑\nj=1\n1\nj, (2.1.2)\nwhich are th",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Harmonic series and Euler's constant",
+      "pageStart": 5,
+      "pageEnd": 11,
+      "target": "../sections/sec-003-22-harmonic-series-and-eulers-constant.md",
+      "narrative": null,
+      "content": "volved ﬁnding continuous interpolations of various discre te sequences. For the sequence\nof factorials this led to the gamma function, discussed belo w. In the 1729 paper [90,\nE20] he notes that the harmonic numbers Hn =∑ n\nk=1\n1\nk are given by the integrals\nHn :=\n∫ 1\n0\n1 −xn\n1 −x dx.\nHe proposes a function interpolating Hn by treating n as a continuous variable in this\nintegral. The resulting interpolating function, valid for real z ≥ 0, is\nHz :=\n∫ 1\n0\n1 −xz\n1 −x dx. (2.2.1)\nUsing this deﬁnition, he derives the formula\nH 1\n2\n= 2 − 2 log 2.\nThe function Hz is related to the digamma function ψ(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The gamma function",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "../sections/sec-004-23-the-gamma-function.md",
+      "narrative": null,
+      "content": "tion. This function was initially studied by John Wallis (16 16–1703), followed by Abra-\nham de Moivre (1667–1754) and James Stirling (1692–1770). T heir work, together with\nwork of Euler, Daniel Bernoulli (1700–1782) and Lagrange (1 736–1813) is reviewed in\nDutka [79].\nIn 1729, in correspondence with Christian Goldbach, Euler d iscussed the problem\nof obtaining continuous interpolations of discrete series . He described a (convergent)\ninﬁnite product interpolating the factorial function, m!,\n1 · 2m\n1 +m · 21−m · 3m\n2 +m · 31−m · 4m\n3 +m · 41−m · 5m\n4 +m ·etc.\nThis inﬁnite product, grouped as",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Zeta values",
+      "pageStart": 13,
+      "pageEnd": 22,
+      "target": "../sections/sec-005-24-zeta-values.md",
+      "narrative": null,
+      "content": "1720’s Euler was shown problems on the summation of inﬁnite s eries of arithmetical func-\ntions, including in particular the sums of inverse k-th powers of integers. The problem of\nﬁnding a closed form expression for this value, ζ(2), became a celebrated problem, called\n“The Basel Problem.” The Basel problem had been raised by Pie tro Mengoli (1628-1686)\nin his 1650 book on the arithmetical series arising in geomet rical quadratures (see [215],\n[126]). In that book Mengoli [217, Prop. 17] summed in closed form the series of (twice\nthe) inverse triangular numbers\n∞∑\nn=1\n1\nn(n + 1) = 1\n2 + 1\n6 +",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Summing divergent series: the Euler-Gompertz constant",
+      "pageStart": 22,
+      "pageEnd": 27,
+      "target": "../sections/sec-006-25-summing-divergent-series-the-euler-gompertz-c.md",
+      "narrative": null,
+      "content": "of his investigations Euler encountered many divergent ser ies. His work on divergent\nseries was a by-product of his aim to obtain accurate numeric al estimates for the sum\nof various convergent series, and he learned and developed s ummability methods which\ncould be applied to both convergent and divergent series. By cross-checking predictions\nof various summability methods he developed useful methods to sum divergent series.\nOf particular interest here, Euler’s summation of a particu lar divergent series, the Wal-\nlis hypergeometric series, produced an interesting new con stant, the Euler-Go",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler-Mascheroni constant; Euler's approach to research",
+      "pageStart": 27,
+      "pageEnd": 28,
+      "target": "../sections/sec-007-26-euler-mascheroni-constant-eulers-approach-to.md",
+      "narrative": null,
+      "content": "is often called the Euler-Mascheroni constant, after later work of Lorenzo Mascheroni\n[213], [214]. In 1790, in a book proposing to answer some prob lems raised by Euler,\nMascheroni [213] introduced the notation A for this constant. In 1792 Mascheroni [214,\np.11] also reconsidered integrals in Euler’s paper [112, E6 29], using both the notations A\nand a for Euler’s constant. In his book, using an expansion of the l ogarithmic integral,\nhe gave a numerical expression for it to 32 decimal places ([2 13, p. 23]), which stated\nA ≈ 0.57721 56649 01532 86061 81120 90082 39\nThis computation attached",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and the gamma function",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "../sections/sec-008-31-eulers-constant-and-the-gamma-function.md",
+      "narrative": null,
+      "content": "To conclude our discussion of Euler’s work, it seems useful to contemplate the approach\nto research used by Euler in his long successful career. C. Tr uesdell [303, Essay 10], [304,\npp. 91–92], makes the following observations about the meth ods used by Euler, his\nteacher Johann Bernoulli, and Johann’s teacher and brother Jacob Bernoulli.\n(1) Always attack a special problem. If possible solve the sp ecial problem in a way\nthat leads to a general method.\n(2) Read and digest every earlier attempt at a theory of the ph enomenon in question.\n(3) Let a key problem solved be a father to a key proble",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Mathematical Developments",
+      "pageStart": 28,
+      "pageEnd": 32,
+      "target": "../sections/sec-009-3-mathematical-developments.md",
+      "narrative": null,
+      "content": "We now consider a collection of mathematical topics in which Euler’s constant appears.\n3.1. Euler’s constant and the gamma function. Euler’s constant appears in several\nplaces in connection with the gamma function. Already Euler noted a basic occurrence\nof Euler’s constant with the gamma function,\nΓ ′(1) = −γ. (3.1.1)\nThusγ appears in the Taylor series expansion of Γ( z) around the point z = 1. Further-\nmore Euler’s constant also appears (in the form eγ) in the Hadamard product expansion\nfor the entire function 1\nΓ(z), which states:\n1\nΓ(z) =zeγz\n∞∏\nn=1\n(\n1 + z\nn\n)\ne− z\nn.\nEuler’s constant seem",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and the zeta function",
+      "pageStart": 32,
+      "pageEnd": 35,
+      "target": "../sections/sec-010-32-eulers-constant-and-the-zeta-function.md",
+      "narrative": null,
+      "content": "length by Euler, but is named after Riemann [259], commemora ting his epoch-making\n1859 paper. Riemann showed that ζ(s) extends to a meromorphic function in the plane\nwith its only singularity being a simple pole at s = 1. Euler’s constant appears in the\nLaurent series expansion of ζ(s) around the point s = 1, as follows.\nTheorem 3.2.1. (Stieltjes 1885) The Laurent expansion of ζ(s) arounds = 1 has the\nform\nζ(s) = 1\ns − 1 +γ0 +\n∞∑\nn=1\n(−1)n\nn! γn(s − 1)n (3.2.1)\nin which γ0 =γ is Euler’s constant, and the coeﬃcients γn for n ≥ 0 are deﬁned by\nγn := lim\nm→∞\n( m∑\nk=1\n(logk)n\nk − (logm)n+1\nn + 1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and prime numbers",
+      "pageStart": 35,
+      "pageEnd": 36,
+      "target": "../sections/sec-011-33-eulers-constant-and-prime-numbers.md",
+      "narrative": null,
+      "content": "tistics associated to prime numbers. In 1874 Franz Mertens [ 219] determined the growth\nbehavior of the sum of reciprocals of prime numbers, as follo ws.\nTheorem 3.3.1. (Mertens’s Sum Theorem 1874) Forx ≥ 2,\n∑\np≤x\n1\np = log logx +B +R(x),\nwith B being a constant\nB =γ +\n∞∑\nm=2\nµ(m) logζ(m)\nm ≈ 0.26149 72129· · · (3.3.1)\nand with remainder term bounded by\n|R(x)| ≤ 4\nlog(P + 1) + 2\nP logP,\nwhereP denotes the largest prime smaller than x.\nHere µ(n) is the M¨ obius function, which takes the values µ(1) = 1 and µ(n) = ( −1)k\nif n is a product of k distinct prime factors, and µ(n) = 0 otherwise. This",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and arithmetic functions",
+      "pageStart": 36,
+      "pageEnd": 39,
+      "target": "../sections/sec-012-34-eulers-constant-and-arithmetic-functions.md",
+      "narrative": null,
+      "content": "the behavior of three basic arithmetic functions, the divis or functiond(n), Euler’s totient\nfunction φ(n) and the sum of divisors function σ(n). For the divisor function d(n) it\narises in its average behavior, while for φ(n) and σ(n) it concerns extremal asymptotic\nbehavior and there appears in the form eγ. These extremal behaviors can be deduced\nstarting from Mertens’s results.\nA basic arithmetic function is the divisor function\nd(n) := # {d :d|n, 1 ≤d ≤n}.\nEULER’S CONSTANT: EULER’S WORK AND MODERN DEVELOPMENTS 37\nwhich counts the number of divisors of n. In 1849 Dirichlet [75] introduced a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and sieve methods: the Dickman function",
+      "pageStart": 39,
+      "pageEnd": 42,
+      "target": "../sections/sec-013-35-eulers-constant-and-sieve-methods-the-dickman.md",
+      "narrative": null,
+      "content": "stant appears in connection with statistics on the sizes of p rime factors of general integers.\nLet Ψ( x,y ) count the number of integers n ≤ x having largest prime factor no larger\nthany. These are the numbers remaining if one sieves out all intege rs divisible by some\nprime exceeding y. The Dirichlet series associated to the set of integers havi ng no prime\nfactor >y is the partial zeta function\nζ(s;y) :=\n∏\np≤y\n(\n1 − 1\nps\n) −1\n, (3.5.1)\nand we have\nζ(1;y) = 1\nD(y),\nwhere D(y) is given in (3.3.4). It was shown by Dickman [73] in 1930 that , for each\nu > 0, a positive fraction of all integers",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and sieve methods: the Buchstab function",
+      "pageStart": 42,
+      "pageEnd": 44,
+      "target": "../sections/sec-014-36-eulers-constant-and-sieve-methods-the-buchsta.md",
+      "narrative": null,
+      "content": "stant also arises in sieve methods in number theory in the com plementary problem where\none removes integers having some small prime factor. Let Φ( x,y ) count the number of\nintegers n ≤ x having no prime factor p ≤ y. In 1937 Buchstab [52] (see also [53])\nestablished for u> 1 an asymptotic formula\nΦ(x,x\n1\nu ) ∼uω (u) x\nlogx,\nfor a certain function ω(u) named by de Bruijn [49] the Buchstab function.\nThe Buchstab function is deﬁned for u ≥ 1 by the properties:\n(1) (Initial conditions) For 1 ≤u ≤ 2, it satisﬁes\nω(u) = 1\nu.\n(2) (Diﬀerential-diﬀerence equation) For u ≥ 2,\n(uω (u))\n′\n=ω(u − 1).\nThi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and the Riemann hypothesis",
+      "pageStart": 44,
+      "pageEnd": 46,
+      "target": "../sections/sec-015-37-eulers-constant-and-the-riemann-hypothesis.md",
+      "narrative": null,
+      "content": "Riemann hypothesis can be given in terms of Euler’s constant . Here we describe some\nthat involve the approach towards the extremal behaviors of Euler’s totient functionφ(n)\nand the sum of divisors function σ(n) given in Section 3.4. The Riemann hypothesis is\nalso related, in another way, to generalized Euler’s consta nts considered in Section 3.8.\nIn 1981 J.-L. Nicolas ([236], [237]) proved that the Riemann hypothesis is encoded\nin the property that the Euler totient function values φ(nk) for the extremal numbers\nnk =p1p2 · · ·pk given in Landau’s theorem approach their limiting value fro m o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Generalized Euler constants and the Riemann hypothesis",
+      "pageStart": 46,
+      "pageEnd": 48,
+      "target": "../sections/sec-016-38-generalized-euler-constants-and-the-riemann-h.md",
+      "narrative": null,
+      "content": "Briggs [47] introduced the notion of an Euler constant associated to an arithmetic pro-\ngression of integers. This notion was studied in detail by D. H. Lehmer [201] in 1975.\nFor the arithmetic progression h (mod k) with 0 ≤h<k we set\nγ(h,k ) := lim\nx→∞\n( ∑\n0<n≤x\nn≡h ( mod k)\n1\nn − logx\nk\n)\n.\nThese constants were later termed Euler-Lehmer constants by Murty and Saradha [228].\nHere one has γ(0, 1) = γ, γ(1, 2) = 1\n2 (γ + log 2) and γ(2, 4) = 1\n4γ, where γ is Euler’s\nconstant. It suﬃces to study the constants where gcd( h,k ) = 1, other cases reduce to\nthese by dividing out the greatest common f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and extreme values of (1+it) and L(1, -d)",
+      "pageStart": 48,
+      "pageEnd": 51,
+      "target": "../sections/sec-017-39-eulers-constant-and-extreme-values-of-1it-and.md",
+      "narrative": null,
+      "content": "deepest questions in number theory concern the distributio n of values of the Riemann\nzeta function and its generalizations, Dirichlet L-functions. In this section we consider\nsuch value distributions at the special point s = 1 and on the vertical line Re( s) = 1.\nHere Euler’s constant appears in connection with the size of extreme values of ζ(1 +it)\nas t → ∞ . It also appears in the same guise in connection with extreme values of the\nDirichletL-functionL(s,χ −d) at the point s = 1 where χ−d is the real primitive Dirichlet\ncharacter associated to the quadratic ﬁeld Q(\n√\n−d), and we let d → ∞.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and random permutations: cycle structure",
+      "pageStart": 51,
+      "pageEnd": 56,
+      "target": "../sections/sec-018-310-eulers-constant-and-random-permutations-cycl.md",
+      "narrative": null,
+      "content": "note the symmetric group of all permutations on [1 ,N ] := {1, 2, 3, · · ·,N }. By a random\npermutation we mean an element σ ∈ SN drawn with the uniform distribution, picked\nwith probability 1\nN ! . We view σ as a product of distinct cycles, and let cj(σ) count the\n52 JEFFREY C. LAGARIAS\nnumber of cycles of length j in σ. Three interesting statistics on the cycle structure of\na permutation σ ∈SN are its total number of cycles\nn(σ) :=\nn∑\nj=1\ncj,\nthe length of its longest cycle\nM (σ) := max {j : cj > 0},\nand the length of its shortest cycle\nm(σ) := min {j : cj > 0}.\nEuler’s constant γ appears in",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and random permutations: shortest cycle",
+      "pageStart": 56,
+      "pageEnd": 59,
+      "target": "../sections/sec-019-311-eulers-constant-and-random-permutations-shor.md",
+      "narrative": null,
+      "content": "striking parallels between the distribution of cycles of ra ndom permutations of SN and\nthe distributions of factorizations of random numbers in an interval [1,n ], particularly\nconcerning the number of these having factorizations of res tricted types, allowing either\nfactorizations with only small factors, treated in Section 3.5, or having only large prime\nfactors, treated in Section 3.6, where we take N to be on the order of log n. This\nrelation was ﬁrst observed by Knuth and Trabb-Pardo [180], w hose 1976 work (already\nmentioned in Sections 3.5 and 3.10) was done to analyze the pe rformance",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant and random finite functions",
+      "pageStart": 59,
+      "pageEnd": 60,
+      "target": "../sections/sec-020-312-eulers-constant-and-random-finite-functions.md",
+      "narrative": null,
+      "content": "in connection with the distribution of cycles in a random ﬁni te function F : [1,N ] →\n[1,N ]. Iteration of a ﬁnite function on a given initial seed leads to iterates of an element\nhaving a preperiodic part, followed by arrival at a cycle of t he function. Thus not every\nelement of N belongs to a cycle.\nIn 1968 Purdom and Williams [251] established results for ra ndom ﬁnite functions\nthat are analogous to results for random permutations given in Section 3.10. They\nstudied the length of the longest and shortest cycles for a ra ndom function; note however\nthat the expected length of the longest",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euler's constant as a Lyapunov exponent",
+      "pageStart": 60,
+      "pageEnd": 65,
+      "target": "../sections/sec-021-313-eulers-constant-as-a-lyapunov-exponent.md",
+      "narrative": null,
+      "content": "stant have formal resemblance to properties of a dynamical e ntropy. More precisely, the\nquantityC =eγ might be interpretable as the growth rate of some dynamical q uantity,\nwithγ = logC being the associated (topological or metric) entropy. Here we present re-\nsults about the growth rates of the size of products of random matrices having normally\ndistributed entires. These growth rates naturally involve γ, together with other known\nconstants.\nBefore stating results precisely, we remark that products o f random matrices often\nhave well-deﬁned growth rates, which can be stated either in terms of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Diophantine approximations to Euler's constant",
+      "pageStart": 65,
+      "pageEnd": 73,
+      "target": "../sections/sec-022-315-diophantine-approximations-to-eulers-constan.md",
+      "narrative": null,
+      "content": "nal or irrational? This is unknown.\nOne can empirically test this possibility by obtaining good rational approximations\nto Euler’s constant. The early calculations of Euler’s cons tant were based on Euler-\nMaclaurin summation. In 1872 Glaisher [128] reviewed earli er work on Euler’s constant,\nwhich included his own 1871 calculation accurate to 100 plac es ([127]) and uncovered\na mistake in an earlier calculation of Shanks. In 1878 the ast ronomer J. C. Adams [2]\ndeterminedγ to 263 places, again using Euler-Maclaurin summation, an en ormous labor\ndone by hand. In 1952 J. W. Wrench, Jr [318], us",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Transcendence results related to Euler's constant",
+      "pageStart": 73,
+      "pageEnd": 77,
+      "target": "../sections/sec-023-316-transcendence-results-related-to-eulers-cons.md",
+      "narrative": null,
+      "content": "results for numbers involving Euler’s constant came from th e breakthrough of Shidlovskii\n[269], [270] in the 1950’s and 1960’s on transcendental valu es of E-functions, which is\ndetailed in his book [271]. The class of E-functions was introduced in 1929 by Siegel\n[272, p. 223], consisting of those analytic functions F (z) = ∑ ∞\nn=0cnzn\nn! whose power\nseries expansions have the following properties:\n(1) The coeﬃcients cn belong to a ﬁxed algebraic number ﬁeld K (a ﬁnite extension\nof Q). For each ǫ > 0, the maximum of the absolute values of the algebraic\nconjugates of cn is bounded by O(nnǫ) as",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Concluding remarks",
+      "pageStart": 77,
+      "pageEnd": 81,
+      "target": "../sections/sec-024-4-concluding-remarks.md",
+      "narrative": null,
+      "content": "Euler’s constant appears sui generis . Despite three centuries of eﬀort, it seems unre-\nlated to other constants in any simple way.\nA ﬁrst consequence arising from this is: the appearance of Euler’s constant in osten-\nsibly unrelated ﬁelds of mathematics may signal some hidden relationship between these\nﬁelds. A striking example is the analogy between results concernin g the structure of\nfactorizations of random integers and cycle structure of ra ndom permutations. These\nresults are given for restricted factorizations in Section s 3.5 and 3.6 and for restricted\ncycle structure of permutations",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1303.1856v6/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 81,
+      "pageEnd": 93,
+      "target": "../sections/sec-025-references.md",
+      "narrative": null,
+      "content": "thank the reviewers for many historical and mathematical su ggestions and corrections.\nReferences\n[1] M. Abramowitz and I. Stegun, Eds., Handbook of Mathematical Functions with Formulas, Graphs\nand Mathematical Tables, U.S. Govt. Printing Oﬃce, June 1964. (Reprint: Dover.) [2.5 , 3.1. 3.16]\n[2] J. C. Adams, Note on the Value of Euler’s Constant; likewise on the Values of the Napierian\nLogarithms of 2, 3, 5, 7 and 10, and of the Modulus of common Logarithms, all carried to 260 places\nof Decimals, Proc. Roy. Soc. London, 27 (1878) 88–94. [3.15]\n[3] L. Alaoglu and P. Erd˝ os, On highly composite",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

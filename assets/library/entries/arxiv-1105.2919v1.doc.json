@@ -1630,15 +1630,15 @@
           "heading": false
         },
         {
-          "term": "app n3lo",
-          "heading": false
-        },
-        {
           "term": "noalign smallskip",
           "heading": false
         },
         {
           "term": "peripheral phase",
+          "heading": false
+        },
+        {
+          "term": "app n3lo",
           "heading": false
         }
       ],
@@ -1758,11 +1758,11 @@
           "heading": false
         },
         {
-          "term": "contact potential",
+          "term": "lagrangian widehat",
           "heading": false
         },
         {
-          "term": "lagrangian widehat",
+          "term": "contact potential",
           "heading": false
         }
       ],
@@ -1821,11 +1821,11 @@
           "heading": false
         },
         {
-          "term": "relativistic",
+          "term": "contact terms",
           "heading": false
         },
         {
-          "term": "contact terms",
+          "term": "relativistic",
           "heading": false
         }
       ],
@@ -2016,11 +2016,11 @@
           "heading": false
         },
         {
-          "term": "regulator independence",
+          "term": "counting scheme",
           "heading": false
         },
         {
-          "term": "counting scheme",
+          "term": "regulator independence",
           "heading": false
         },
         {
@@ -2219,11 +2219,11 @@
           "heading": true
         },
         {
-          "term": "nuclear structure",
+          "term": "nfs",
           "heading": false
         },
         {
-          "term": "nfs",
+          "term": "nuclear structure",
           "heading": false
         }
       ],
@@ -2674,11 +2674,11 @@
           "heading": false
         },
         {
-          "term": "ϵijk",
+          "term": "destruction",
           "heading": false
         },
         {
-          "term": "destruction",
+          "term": "pion ﬁelds",
           "heading": false
         }
       ],
@@ -3412,11 +3412,11 @@
           "heading": true
         },
         {
-          "term": "van kolck",
+          "term": "idaho n3lo",
           "heading": false
         },
         {
-          "term": "idaho n3lo",
+          "term": "van kolck",
           "heading": false
         },
         {

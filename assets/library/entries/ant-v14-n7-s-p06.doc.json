@@ -236,11 +236,11 @@
           "heading": false
         },
         {
-          "term": "l-functions",
+          "term": "elliptic curve",
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "l-functions",
           "heading": false
         }
       ],
@@ -275,11 +275,11 @@
           "heading": false
         },
         {
-          "term": "murty",
+          "term": "elliptic curve",
           "heading": false
         },
         {
-          "term": "elliptic curve",
+          "term": "murty",
           "heading": false
         },
         {
@@ -423,19 +423,19 @@
           "heading": false
         },
         {
-          "term": "curve l-functions",
-          "heading": false
-        },
-        {
           "term": "euler factor",
           "heading": false
         },
         {
-          "term": "vdeg",
+          "term": "curve l-functions",
           "heading": false
         },
         {
           "term": "euler product",
+          "heading": false
+        },
+        {
+          "term": "vdeg",
           "heading": false
         }
       ],

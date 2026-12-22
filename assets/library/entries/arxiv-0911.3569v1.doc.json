@@ -700,15 +700,15 @@
           "heading": false
         },
         {
+          "term": "geq",
+          "heading": false
+        },
+        {
           "term": "showoff",
           "heading": false
         },
         {
           "term": "showon",
-          "heading": false
-        },
-        {
-          "term": "geq",
           "heading": false
         },
         {
@@ -792,11 +792,11 @@
           "heading": false
         },
         {
-          "term": "gws",
+          "term": "leq cdots",
           "heading": false
         },
         {
-          "term": "leq cdots",
+          "term": "gws",
           "heading": false
         },
         {
@@ -1328,11 +1328,11 @@
           "heading": false
         },
         {
-          "term": "waerden conjecture",
+          "term": "jensen inequality",
           "heading": false
         },
         {
-          "term": "jensen inequality",
+          "term": "waerden conjecture",
           "heading": false
         }
       ],

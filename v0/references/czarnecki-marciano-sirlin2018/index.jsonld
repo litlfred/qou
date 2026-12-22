@@ -17,7 +17,9 @@
   ],
   "dcterms:title": "Neutron lifetime and axial coupling connection",
   "dcterms:creator": [
-    "Czarnecki, Marciano, Sirlin"
+    "Czarnecki",
+    "Marciano",
+    "Sirlin"
   ],
   "dcterms:issued": "2018",
   "dcterms:isPartOf": "Physical Review Letters",

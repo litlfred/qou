@@ -1172,15 +1172,15 @@
           "heading": true
         },
         {
-          "term": "kernel",
-          "heading": true
-        },
-        {
           "term": "gaussian kernel",
           "heading": false
         },
         {
           "term": "ridge",
+          "heading": true
+        },
+        {
+          "term": "regression",
           "heading": true
         }
       ],
@@ -1256,11 +1256,11 @@
           "heading": false
         },
         {
-          "term": "signal tracking",
+          "term": "krr algorithms",
           "heading": false
         },
         {
-          "term": "krr algorithms",
+          "term": "signal tracking",
           "heading": false
         },
         {
@@ -1276,7 +1276,7 @@
           "heading": false
         },
         {
-          "term": "real kernel",
+          "term": "support vectors",
           "heading": false
         }
       ],

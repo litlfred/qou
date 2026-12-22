@@ -1,0 +1,158 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-physics-0406015v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-physics-0406015v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-introduction.md",
+      "narrative": null,
+      "content": "Circular Rydberg states ( n − 1 = l = |m|) have attracted attention in the past two decades, in part becau se\nthe transitions among these states are resonant with typical mod es of microwave cavities. A convenient mechanism\nfor the preparation of these states has been described in [1, 2, 3 ]. When coupled to the modes of a microwave\ncavity, the metastable Rydberg atoms undergo Rabi oscillations, le ading to a direct veriﬁcation of the concept of ﬁeld\nquantization [4]. The coupling of the resonant cavity to the Rydberg atom can be used for the generation of entangled\nEinstein–Podolsky–Rosen pai",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-physics-0406015v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:physics/0406015v1  [physics.atom-ph]  3 Jun 2004\nRelativistic and Radiative Energy Shifts for Rydberg State s\nUlrich D. Jentschura, 1, 2 Eric-Olivier Le Bigot, 3 J¨ org Evers,2 Peter J. Mohr, 4 and Christoph H. Keitel 1, 2\n1Max–Planck–Institut f¨ ur Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany\n2Theoretische Quantendynamik, Physikalisches Institut, U niversit¨ at Freiburg, 79104 Freiburg im Breisgau, Germany\n3Laboratoire Kastler Brossel, ´Ecole Normale Sup´ erieure et Universit´ e Pierre et Marie Curie, Case 74, 75005 Paris, France\n4National Institute of Standards and Technolo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-physics-0406015v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Relativistic and Radiative Effects",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-001-relativistic-and-radiative-effects.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-physics-0406015v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Relativistic corrections",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-002-relativistic-corrections.md",
+      "narrative": null,
+      "content": "We brieﬂy recall some basic facts about relativistic corrections to h ighly-excited states in hydrogenlike systems.\nThe numerical values of the coeﬃcients multiplying the relativistic cor rections of order ( Zα)4mc2 are typically small\nfor high-n states. In order to illustrate this point, we brieﬂy recall the expan sion of the Dirac bound-state energy in\na hydrogenlike system in powers of Zα up to order ( Zα)4 (see, e.g., [26, Eq. (2-87)]):\nEnj =m − (Zα)2m\n2n2 − (Zα)4m\nn3\n[ 1\n2j + 1 − 3\n8n\n]\n+ O(Zα)6. (1)\nThe (Zα)4-term is the dominant relativistic correction for low-Z hydrogenlike systems and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-physics-0406015v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Self Energy and Radiative Lifetime",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-003-self-energy-and-radiative-lifetime.md",
+      "narrative": null,
+      "content": "In this article, we study radiative eﬀects in highly-excited hydrogen ic energy levels. Our focus is on the self-energy\nand the radiative lifetime. As pointed out in Ref. [27], the self-energ y and the radiative lifetime are intimately related\nto each other. Namely, the radiative lifetime of a hydrogenic state is proportional to the imaginary part of the\nexpectation value of that state ⟨ψ|Σ ren|ψ⟩, where Σ ren is the renormalized self-energy operator discussed in Ch. 7\nof [26], and ψ is the relativistic (Dirac) wave function. The self-energy is just the real part of ⟨ψ|Σ ren|ψ⟩ and leads to\nth",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-physics-0406015v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Radiative Lifetime: Asymptotics for Rydberg States",
+      "pageStart": 3,
+      "pageEnd": 6,
+      "target": "../sections/sec-004-radiative-lifetime-asymptotics-for-rydberg-state.md",
+      "narrative": null,
+      "content": "To a good approximation, the lifetime of a highly-excited hydrogenic s tate does not depend on the spin of the\nelectron, and it is only the principal quantum number and the orbital angular momentum which enter into the\nleading-order (nonrelativistic) expression for the decay rate of e xcited hydrogenic states.\nWe denote the (leading-order) decay width of a state with principal quantum number n and orbital angular mo-\nmentuml by the symbol Γ( n,l ). Here, we are particularly interested in states with n =l + 1, and our goal is to study\nthe dependence of the lifetime on the bound-state quantum nu",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-physics-0406015v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Conclusions",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-005-conclusions.md",
+      "narrative": null,
+      "content": "We have studied relativistic and radiative corrections for highly-exc ited hydrogenic states. In addition to S and\nP states, we have concentrated on circular Rydberg states (for w hichl =n − 1). We have observed on the relativistic\nand radiative corrections considered here that circular Rydberg s tate corrections have a faster asymptotic behavior\n(as a function of n) than states with a ﬁxed angular momentum.\nThe following scaling properties hold for the dominant relativistic and r adiative eﬀects on circular hydrogenic\nRydberg states: (i) The leading relativistic corrections to the energy leve",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-physics-0406015v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgments",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-006-acknowledgments.md",
+      "narrative": null,
+      "content": "U.D.J. and E.O.L. acknowledge support from the National Institute o f Standards and Technology during a number\nof research appointments. P. Indelicato is acknowledged for helpf ul discussions. J. Evers acknowledges support from\nthe National German Academic Foundation.\n[1] R. G. Hulet and D. Kleppner, Phys. Rev. Lett. 51, 1430 (1983).\n[2] F. Roussel, M. Cheret, L. Chen, T. Bolzinger, G. Spiess, J . Hare, and M. Gross, Phys. Rev. Lett. 65, 3112 (1990).\n[3] P. Nussenzveig, F. Bernardot, M. Brune, J. Hare, J. M. Rai mond, S. Haroche, and W. Gawlik, Phys. Rev. A 48, 3991\n(1993).\n[4] M. Brune, F. Sc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

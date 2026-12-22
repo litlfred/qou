@@ -1311,11 +1311,11 @@
           "heading": false
         },
         {
-          "term": "generating functions",
+          "term": "univariate theory",
           "heading": false
         },
         {
-          "term": "univariate theory",
+          "term": "generating functions",
           "heading": false
         }
       ],
@@ -1811,11 +1811,11 @@
           "heading": false
         },
         {
-          "term": "exponential generating",
+          "term": "labeled class",
           "heading": false
         },
         {
-          "term": "labeled class",
+          "term": "exponential generating",
           "heading": false
         },
         {
@@ -2035,11 +2035,11 @@
           "heading": false
         },
         {
-          "term": "flajolet",
+          "term": "generating function",
           "heading": false
         },
         {
-          "term": "generating function",
+          "term": "flajolet",
           "heading": false
         },
         {
@@ -2079,11 +2079,11 @@
           "heading": false
         },
         {
-          "term": "maximum modulus",
+          "term": "univariate asymptotics",
           "heading": false
         },
         {
-          "term": "univariate asymptotics",
+          "term": "maximum modulus",
           "heading": false
         },
         {
@@ -3206,7 +3206,7 @@
           "heading": false
         },
         {
-          "term": "divis ible",
+          "term": "lexicographic order",
           "heading": false
         }
       ],
@@ -3970,11 +3970,11 @@
           "heading": true
         },
         {
-          "term": "smooth point",
+          "term": "height less",
           "heading": false
         },
         {
-          "term": "height less",
+          "term": "smooth point",
           "heading": false
         }
       ],
@@ -4322,12 +4322,12 @@
           "heading": false
         },
         {
-          "term": "time spent",
-          "heading": false
-        },
-        {
           "term": "transfer matrices",
           "heading": true
+        },
+        {
+          "term": "time spent",
+          "heading": false
         },
         {
           "term": "spent among",
@@ -4602,11 +4602,11 @@
           "heading": false
         },
         {
-          "term": "determine asymptotics",
+          "term": "acsv",
           "heading": false
         },
         {
-          "term": "acsv",
+          "term": "determine asymptotics",
           "heading": false
         }
       ],
@@ -4798,7 +4798,7 @@
           "heading": false
         },
         {
-          "term": "furstenberg",
+          "term": "safonov",
           "heading": false
         }
       ],
@@ -4986,11 +4986,11 @@
           "heading": false
         },
         {
-          "term": "chart map",
+          "term": "cotangent bundle",
           "heading": false
         },
         {
-          "term": "cotangent bundle",
+          "term": "chart map",
           "heading": false
         },
         {
@@ -5138,11 +5138,11 @@
           "heading": false
         },
         {
-          "term": "singular n-simplex",
+          "term": "cell complex",
           "heading": false
         },
         {
-          "term": "cell complex",
+          "term": "singular n-simplex",
           "heading": false
         },
         {
@@ -5182,7 +5182,7 @@
           "heading": false
         },
         {
-          "term": "relative homology",
+          "term": "cellular chain",
           "heading": false
         },
         {
@@ -5190,7 +5190,7 @@
           "heading": false
         },
         {
-          "term": "cellular chain",
+          "term": "relative homology",
           "heading": false
         },
         {
@@ -5382,11 +5382,11 @@
           "heading": false
         },
         {
-          "term": "smooth poles",
+          "term": "analytic hypersurface",
           "heading": false
         },
         {
-          "term": "analytic hypersurface",
+          "term": "smooth poles",
           "heading": false
         },
         {
@@ -5522,11 +5522,11 @@
           "heading": false
         },
         {
-          "term": "admits whitney",
+          "term": "stratiﬁed spaces",
           "heading": false
         },
         {
-          "term": "stratiﬁed spaces",
+          "term": "admits whitney",
           "heading": false
         },
         {
@@ -5726,7 +5726,7 @@
           "heading": false
         },
         {
-          "term": "asymptotic enumeration",
+          "term": "trends math",
           "heading": false
         }
       ],
@@ -5913,11 +5913,11 @@
       "heading": false
     },
     {
-      "term": "morse function",
+      "term": "minimal critical",
       "heading": false
     },
     {
-      "term": "minimal critical",
+      "term": "morse function",
       "heading": false
     },
     {

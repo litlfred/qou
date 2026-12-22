@@ -827,12 +827,12 @@
           "heading": false
         },
         {
-          "term": "quantum",
-          "heading": true
-        },
-        {
           "term": "conjugate transpose",
           "heading": false
+        },
+        {
+          "term": "quantum",
+          "heading": true
         },
         {
           "term": "quantum information",
@@ -1387,7 +1387,7 @@
           "heading": false
         },
         {
-          "term": "linear mappings",
+          "term": "cob",
           "heading": false
         }
       ],
@@ -2027,12 +2027,12 @@
       "heading": true
     },
     {
-      "term": "lieb recoupling",
-      "heading": false
-    },
-    {
       "term": "figure braiding",
       "heading": true
+    },
+    {
+      "term": "lieb recoupling",
+      "heading": false
     },
     {
       "term": "recoupling coeﬃcients",

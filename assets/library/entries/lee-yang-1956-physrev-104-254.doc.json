@@ -45,11 +45,11 @@
           "heading": false
         },
         {
-          "term": "atomic",
+          "term": "phys",
           "heading": false
         },
         {
-          "term": "phys",
+          "term": "atomic",
           "heading": false
         }
       ],
@@ -94,11 +94,11 @@
           "heading": false
         },
         {
-          "term": "forbidden spectra",
+          "term": "interference terms",
           "heading": false
         },
         {
-          "term": "interference terms",
+          "term": "forbidden spectra",
           "heading": false
         },
         {

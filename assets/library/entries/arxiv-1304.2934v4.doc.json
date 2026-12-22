@@ -1456,11 +1456,11 @@
           "heading": false
         },
         {
-          "term": "levy exponent",
+          "term": "ref thm",
           "heading": false
         },
         {
-          "term": "ref thm",
+          "term": "levy exponent",
           "heading": false
         },
         {
@@ -1996,11 +1996,11 @@
           "heading": true
         },
         {
-          "term": "esper theta",
+          "term": "mathbb theta",
           "heading": false
         },
         {
-          "term": "mathbb theta",
+          "term": "esper theta",
           "heading": false
         },
         {
@@ -2544,11 +2544,11 @@
           "heading": false
         },
         {
-          "term": "line width",
+          "term": "begin minipage",
           "heading": false
         },
         {
-          "term": "begin minipage",
+          "term": "line width",
           "heading": false
         },
         {
@@ -2936,11 +2936,11 @@
           "heading": false
         },
         {
-          "term": "variables varsigma",
+          "term": "leq ell",
           "heading": false
         },
         {
-          "term": "leq ell",
+          "term": "variables varsigma",
           "heading": false
         }
       ],
@@ -3112,11 +3112,11 @@
       "heading": false
     },
     {
-      "term": "proof bigskip",
+      "term": "frac eta",
       "heading": false
     },
     {
-      "term": "frac eta",
+      "term": "proof bigskip",
       "heading": false
     }
   ],

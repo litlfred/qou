@@ -143,11 +143,11 @@
           "heading": false
         },
         {
-          "term": "conserved",
+          "term": "evolves",
           "heading": false
         },
         {
-          "term": "evolves",
+          "term": "conserved",
           "heading": false
         },
         {
@@ -464,11 +464,11 @@
           "heading": false
         },
         {
-          "term": "micro-locality",
+          "term": "interac tions",
           "heading": false
         },
         {
-          "term": "interac tions",
+          "term": "micro-locality",
           "heading": false
         },
         {
@@ -635,11 +635,11 @@
       "heading": true
     },
     {
-      "term": "conserved quantum",
+      "term": "ribbon braids",
       "heading": false
     },
     {
-      "term": "ribbon braids",
+      "term": "conserved quantum",
       "heading": false
     },
     {
@@ -671,7 +671,7 @@
       "heading": false
     },
     {
-      "term": "conserved degrees",
+      "term": "emergent degrees",
       "heading": false
     }
   ],

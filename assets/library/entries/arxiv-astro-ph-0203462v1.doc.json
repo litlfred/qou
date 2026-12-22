@@ -323,11 +323,11 @@
           "heading": true
         },
         {
-          "term": "barycentric",
+          "term": "resolving power",
           "heading": false
         },
         {
-          "term": "resolving power",
+          "term": "barycentric",
           "heading": false
         },
         {
@@ -374,11 +374,11 @@
           "heading": false
         },
         {
-          "term": "effective temperature",
+          "term": "b-v",
           "heading": false
         },
         {
-          "term": "b-v",
+          "term": "effective temperature",
           "heading": false
         },
         {
@@ -885,11 +885,11 @@
       "heading": true
     },
     {
-      "term": "abundance log",
+      "term": "solar r-process",
       "heading": true
     },
     {
-      "term": "solar r-process",
+      "term": "abundance log",
       "heading": true
     },
     {
@@ -913,8 +913,8 @@
       "heading": true
     },
     {
-      "term": "mean abundance",
-      "heading": true
+      "term": "mean abundances",
+      "heading": false
     },
     {
       "term": "derived abundances",

@@ -17,7 +17,9 @@
   ],
   "dcterms:title": "Dispersive evaluation of the inner radiative correction in neutron and nuclear beta decay",
   "dcterms:creator": [
-    "Seng, Gorchtein, Ramsey-Musolf"
+    "Seng",
+    "Gorchtein",
+    "Ramsey-Musolf"
   ],
   "dcterms:issued": "2019",
   "dcterms:isPartOf": "Physical Review D",

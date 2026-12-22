@@ -287,7 +287,7 @@
           "heading": false
         },
         {
-          "term": "effective field",
+          "term": "nucleon mass",
           "heading": false
         }
       ],
@@ -616,11 +616,11 @@
       "heading": false
     },
     {
-      "term": "chiral effective",
+      "term": "nuclear physics",
       "heading": false
     },
     {
-      "term": "nuclear physics",
+      "term": "chiral effective",
       "heading": false
     },
     {
@@ -636,15 +636,15 @@
       "heading": false
     },
     {
-      "term": "gerry group",
-      "heading": false
-    },
-    {
       "term": "nuclear many-body",
       "heading": false
     },
     {
-      "term": "gerry brown",
+      "term": "gerry group",
+      "heading": false
+    },
+    {
+      "term": "chiral symmetry",
       "heading": false
     }
   ],

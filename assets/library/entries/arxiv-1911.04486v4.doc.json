@@ -380,11 +380,11 @@
           "heading": false
         },
         {
-          "term": "partial theta",
+          "term": "bar theta",
           "heading": false
         },
         {
-          "term": "bar theta",
+          "term": "partial theta",
           "heading": false
         }
       ],
@@ -404,19 +404,19 @@
       "summary": null,
       "keywords": [
         {
-          "term": "varepsilon jmn",
-          "heading": false
-        },
-        {
           "term": "align mathbf",
           "heading": false
         },
         {
-          "term": "jmn partial",
+          "term": "varepsilon jmn",
           "heading": false
         },
         {
           "term": "varepsilon jkl",
+          "heading": false
+        },
+        {
+          "term": "jmn partial",
           "heading": false
         },
         {

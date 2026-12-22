@@ -1600,11 +1600,11 @@
           "heading": false
         },
         {
-          "term": "coinvariant",
+          "term": "graded",
           "heading": false
         },
         {
-          "term": "graded",
+          "term": "coinvariant",
           "heading": false
         }
       ],
@@ -1762,11 +1762,11 @@
           "heading": false
         },
         {
-          "term": "projective object",
+          "term": "text",
           "heading": false
         },
         {
-          "term": "text",
+          "term": "projective object",
           "heading": false
         },
         {

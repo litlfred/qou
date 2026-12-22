@@ -309,11 +309,11 @@
           "heading": false
         },
         {
-          "term": "equation item",
+          "term": "begin equation",
           "heading": false
         },
         {
-          "term": "begin equation",
+          "term": "equation item",
           "heading": false
         },
         {

@@ -203,15 +203,15 @@
           "heading": false
         },
         {
-          "term": "rydberg excitation",
-          "heading": false
-        },
-        {
           "term": "rangle right",
           "heading": false
         },
         {
           "term": "cavity photon",
+          "heading": false
+        },
+        {
+          "term": "rydberg excitation",
           "heading": false
         },
         {
@@ -515,11 +515,11 @@
           "heading": false
         },
         {
-          "term": "rydberg",
+          "term": "cavities",
           "heading": false
         },
         {
-          "term": "cavities",
+          "term": "rydberg",
           "heading": false
         },
         {
@@ -601,27 +601,11 @@
       "heading": false
     },
     {
-      "term": "rydberg blockade",
-      "heading": false
-    },
-    {
       "term": "neighboring subnodes",
       "heading": false
     },
     {
-      "term": "rydberg state",
-      "heading": false
-    },
-    {
-      "term": "rydberg excitation",
-      "heading": false
-    },
-    {
-      "term": "rydberg blocked",
-      "heading": false
-    },
-    {
-      "term": "collective rydberg",
+      "term": "rydberg blockade",
       "heading": false
     },
     {
@@ -629,15 +613,31 @@
       "heading": false
     },
     {
-      "term": "rydberg excited",
+      "term": "rydberg state",
       "heading": false
     },
     {
-      "term": "rydberg atom",
+      "term": "rydberg blocked",
+      "heading": false
+    },
+    {
+      "term": "rydberg excitation",
+      "heading": false
+    },
+    {
+      "term": "collective rydberg",
       "heading": false
     },
     {
       "term": "rangle right",
+      "heading": false
+    },
+    {
+      "term": "auxiliary subnodes",
+      "heading": false
+    },
+    {
+      "term": "rangle leftrightarrow",
       "heading": false
     }
   ],

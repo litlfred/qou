@@ -335,7 +335,7 @@
           "heading": false
         },
         {
-          "term": "generalised",
+          "term": "reﬂection",
           "heading": false
         }
       ],
@@ -413,11 +413,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "casimir connection",
+          "term": "hreg",
           "heading": false
         },
         {
-          "term": "hreg",
+          "term": "casimir connection",
           "heading": false
         },
         {
@@ -721,11 +721,11 @@
           "heading": false
         },
         {
-          "term": "monodromy representation",
+          "term": "qweyl group",
           "heading": false
         },
         {
-          "term": "qweyl group",
+          "term": "monodromy representation",
           "heading": false
         },
         {
@@ -980,11 +980,11 @@
           "heading": false
         },
         {
-          "term": "quantized universal",
+          "term": "universal enveloping",
           "heading": false
         },
         {
-          "term": "universal enveloping",
+          "term": "quantized universal",
           "heading": false
         },
         {
@@ -1037,11 +1037,11 @@
       "heading": false
     },
     {
-      "term": "casimir algebra",
+      "term": "uℏg ℏuℏg",
       "heading": false
     },
     {
-      "term": "uℏg ℏuℏg",
+      "term": "casimir algebra",
       "heading": false
     },
     {

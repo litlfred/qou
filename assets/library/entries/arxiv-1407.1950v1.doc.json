@@ -129,11 +129,11 @@
           "heading": false
         },
         {
-          "term": "electron spin",
+          "term": "clifford gates",
           "heading": false
         },
         {
-          "term": "clifford gates",
+          "term": "electron spin",
           "heading": false
         },
         {
@@ -325,11 +325,11 @@
           "heading": false
         },
         {
-          "term": "spin-down electron",
+          "term": "spin readout",
           "heading": false
         },
         {
-          "term": "spin readout",
+          "term": "spin-down electron",
           "heading": false
         },
         {
@@ -503,11 +503,11 @@
       "heading": false
     },
     {
-      "term": "electron spin",
+      "term": "control ﬁdelity",
       "heading": true
     },
     {
-      "term": "control ﬁdelity",
+      "term": "electron spin",
       "heading": true
     },
     {
@@ -527,8 +527,8 @@
       "heading": true
     },
     {
-      "term": "electron spin-up",
-      "heading": false
+      "term": "quantum dot",
+      "heading": true
     }
   ],
   "pageLabels": [

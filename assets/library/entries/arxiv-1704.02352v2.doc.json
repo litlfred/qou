@@ -676,11 +676,11 @@
           "heading": false
         },
         {
-          "term": "ensembles",
+          "term": "beta",
           "heading": false
         },
         {
-          "term": "beta",
+          "term": "ensembles",
           "heading": false
         }
       ],
@@ -1216,19 +1216,19 @@
           "heading": false
         },
         {
-          "term": "schwartz distribution",
-          "heading": false
-        },
-        {
           "term": "gaussian distribution",
           "heading": false
         },
         {
-          "term": "theo",
+          "term": "schwartz distribution",
           "heading": false
         },
         {
           "term": "omega lambda",
+          "heading": false
+        },
+        {
+          "term": "theo",
           "heading": false
         }
       ],
@@ -1676,11 +1676,11 @@
           "heading": true
         },
         {
-          "term": "second-named author",
+          "term": "gamma mathop",
           "heading": false
         },
         {
-          "term": "gamma mathop",
+          "term": "algebra mathscr",
           "heading": false
         }
       ],
@@ -1712,7 +1712,7 @@
           "heading": false
         },
         {
-          "term": "second-named",
+          "term": "sniady-asymptoticsjack",
           "heading": false
         }
       ],
@@ -2104,7 +2104,7 @@
           "heading": false
         },
         {
-          "term": "coordinate system",
+          "term": "density label",
           "heading": false
         }
       ],

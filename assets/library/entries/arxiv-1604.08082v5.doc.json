@@ -838,7 +838,7 @@
           "heading": false
         },
         {
-          "term": "landau pole",
+          "term": "initial color",
           "heading": false
         },
         {
@@ -1394,7 +1394,7 @@
           "heading": false
         },
         {
-          "term": "scale dependence",
+          "term": "perturbative expansion",
           "heading": false
         }
       ],
@@ -2241,7 +2241,7 @@
           "heading": false
         },
         {
-          "term": "bethe-salpeter",
+          "term": "green functions",
           "heading": false
         }
       ],
@@ -3816,7 +3816,7 @@
           "heading": false
         },
         {
-          "term": "leroy",
+          "term": "chetyrkin",
           "heading": false
         }
       ],
@@ -4180,11 +4180,11 @@
           "heading": false
         },
         {
-          "term": "blumlein",
+          "term": "qcd corrections",
           "heading": false
         },
         {
-          "term": "qcd corrections",
+          "term": "blumlein",
           "heading": false
         },
         {
@@ -4656,11 +4656,11 @@
           "heading": false
         },
         {
-          "term": "coulomb gauge",
+          "term": "hep-ph",
           "heading": false
         },
         {
-          "term": "hep-ph",
+          "term": "coulomb gauge",
           "heading": false
         },
         {
@@ -5256,7 +5256,7 @@
           "heading": false
         },
         {
-          "term": "reinhardt",
+          "term": "gauge qcd",
           "heading": false
         }
       ],
@@ -5296,11 +5296,11 @@
           "heading": false
         },
         {
-          "term": "schwinger dyson",
+          "term": "cornwall",
           "heading": false
         },
         {
-          "term": "cornwall",
+          "term": "schwinger dyson",
           "heading": false
         },
         {
@@ -5524,11 +5524,11 @@
           "heading": false
         },
         {
-          "term": "landau gauge",
+          "term": "gluon vertex",
           "heading": false
         },
         {
-          "term": "gluon vertex",
+          "term": "landau gauge",
           "heading": false
         },
         {
@@ -5536,11 +5536,11 @@
           "heading": false
         },
         {
-          "term": "string breaking",
+          "term": "gauge qcd",
           "heading": false
         },
         {
-          "term": "gauge qcd",
+          "term": "string breaking",
           "heading": false
         },
         {
@@ -5960,11 +5960,11 @@
           "heading": false
         },
         {
-          "term": "nesterenko",
+          "term": "bakulev",
           "heading": false
         },
         {
-          "term": "bakulev",
+          "term": "nesterenko",
           "heading": false
         },
         {
@@ -6164,11 +6164,11 @@
           "heading": false
         },
         {
-          "term": "bakker",
+          "term": "titard",
           "heading": false
         },
         {
-          "term": "titard",
+          "term": "yndurain",
           "heading": false
         }
       ],

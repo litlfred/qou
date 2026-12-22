@@ -845,15 +845,15 @@
           "heading": false
         },
         {
+          "term": "sqrt theta",
+          "heading": false
+        },
+        {
           "term": "gamma theta",
           "heading": false
         },
         {
           "term": "formula-vtheta hat",
-          "heading": false
-        },
-        {
-          "term": "sqrt theta",
           "heading": false
         },
         {
@@ -953,11 +953,11 @@
           "heading": false
         },
         {
-          "term": "frac cos",
+          "term": "hat theta",
           "heading": false
         },
         {
-          "term": "hat theta",
+          "term": "frac cos",
           "heading": false
         },
         {
@@ -1069,7 +1069,7 @@
       "heading": false
     },
     {
-      "term": "sqrt sin",
+      "term": "gamma theta",
       "heading": false
     }
   ],

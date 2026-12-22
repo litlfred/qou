@@ -1687,11 +1687,11 @@
           "heading": false
         },
         {
-          "term": "asa",
+          "term": "msa",
           "heading": false
         },
         {
-          "term": "msa",
+          "term": "asa",
           "heading": false
         },
         {
@@ -2801,15 +2801,15 @@
           "heading": false
         },
         {
-          "term": "mnk",
-          "heading": false
-        },
-        {
           "term": "ωis cyclic",
           "heading": false
         },
         {
           "term": "separating vector",
+          "heading": false
+        },
+        {
+          "term": "itpfi",
           "heading": false
         }
       ],
@@ -3363,11 +3363,11 @@
           "heading": true
         },
         {
-          "term": "complex hilbert",
+          "term": "quasi-free states",
           "heading": false
         },
         {
-          "term": "quasi-free states",
+          "term": "complex hilbert",
           "heading": false
         },
         {

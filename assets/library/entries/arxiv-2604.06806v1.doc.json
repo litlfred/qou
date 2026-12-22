@@ -1,0 +1,1233 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2604.06806v1",
+  "title": "arxiv-2604.06806v1",
+  "variant": "pdf",
+  "pages": 21,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 746,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "dipole approximation",
+          "heading": false
+        },
+        {
+          "term": "retardation effects",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic energy",
+          "heading": false
+        },
+        {
+          "term": "decay rates",
+          "heading": false
+        },
+        {
+          "term": "bethe-logarithm",
+          "heading": false
+        }
+      ],
+      "extract": "Perturbative hydrogenic Lamb shifts and radiative decay rates - anso(4,2)-based algebraic approach G. Alber Institut f¨ ur Angewandte Physik, Technische Universit¨ at Darmstadt, D-64289, Germany (Dated: April 9, 2026) It is shown that algebraic techniques based on the Lie algebraso(4,2) provide efficient tools for evaluating Lamb shifts and radiative decay rates for hydrogenic energy eigenstates as they",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 920,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic energy",
+          "heading": false
+        },
+        {
+          "term": "dipole approximation",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "decay rates",
+          "heading": false
+        },
+        {
+          "term": "energy eigenstates",
+          "heading": false
+        },
+        {
+          "term": "lie algebraso",
+          "heading": false
+        },
+        {
+          "term": "representation ofso",
+          "heading": false
+        }
+      ],
+      "extract": "By extending earlier group theoretical approaches based on the Lie algebraso(4,2), recently Maclay [1, 11] presented an interesting integral representation for the Lamb shifts of hydrogenic energy eigenstates with well defined angular momenta valid in lowest order perturbation theory within the framework of the dipole approximation. This approach is based on a particular infinite dimensional unitary representation",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 652,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogenic lamb",
+          "heading": false
+        },
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "hydrogen-like ion",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "decay rates",
+          "heading": false
+        },
+        {
+          "term": "time integrations",
+          "heading": false
+        },
+        {
+          "term": "energy shifts",
+          "heading": false
+        },
+        {
+          "term": "effective time",
+          "heading": false
+        }
+      ],
+      "extract": "the retarded resolvent of the hydrogenic Hamiltonian and the perturbative complex-valued energy shifts is established within the framework of thisso(4,2)-based algebraic approach. Thereby, integral representations are derived for these complex-valued energy shifts which involve integrations over the frequencies of the relevant virtual photons and over a real-valued effective time. In the second subsection the",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 633,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "enlm",
+          "heading": false
+        },
+        {
+          "term": "transverse electromagnetic",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "frequency cut-off",
+          "heading": false
+        },
+        {
+          "term": "electromagnetic field",
+          "heading": false
+        },
+        {
+          "term": "hydrogen-like ion",
+          "heading": false
+        },
+        {
+          "term": "bosonic field",
+          "heading": false
+        },
+        {
+          "term": "complex-valued energies",
+          "heading": false
+        }
+      ],
+      "extract": "Thereby, the orthonormal unit vectorse k,σ withσ∈{1,2}describe the photon’s two helicity degrees of freedom and have to be chosen so that they are orthogonal to the wave vectorsk= 2πn/Lwith 0̸=n∈Z 3. The quantization volume is denoted byV=L 3 and eventually tends to infinity in the continuum limitL→∞so that (1/V) P k−→ (2π)−3R R3d3k. The bosonic annihilation and creation operators of the transverse modes of the",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 711,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogenic lamb",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic hamiltonian",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic energy",
+          "heading": false
+        },
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "photon frequencies",
+          "heading": false
+        },
+        {
+          "term": "lie algebraso",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "dipole approximation",
+          "heading": false
+        }
+      ],
+      "extract": "with the Rydberg energiesE N =−E 0/(2N2) being determined by the physically observable electron massm e and its corresponding atomic unit of energyE 0 =m ec2(Zα0)2. Within this non-relativistic framework the real-valued part of ∆ENLM , i.e. ∆E Lamb NML , is the Lamb shift of the hydrogenic state|NLM⟩and Γ NLM is the radiative decay rate originating from the spontaneous emission of photons irrespective of their",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 566,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eigenstate nlm",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic energy",
+          "heading": false
+        },
+        {
+          "term": "groupso",
+          "heading": false
+        },
+        {
+          "term": "arbitrary values",
+          "heading": false
+        },
+        {
+          "term": "hilbert space",
+          "heading": false
+        },
+        {
+          "term": "dimensionless",
+          "heading": false
+        },
+        {
+          "term": "cartesian",
+          "heading": false
+        },
+        {
+          "term": "transforming",
+          "heading": false
+        }
+      ],
+      "extract": "withr 2 =X 2 and witha>0 denoting an arbitrary constant with the physical dimension of a wave number. In view of the symmetric operator ordering all these operators are hermitian (symmetric) with respect to the canonical scalar product⟨ϕ,ψ⟩:= R R3d3x ϕ∗(x)ψ(x) in the Hilbert spaceL 2(R3,⟨.,.⟩). On appropriately chosen dense subspaces of this Hilbert space these operators are also self-adjoint. Thereby, the",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": "7",
+      "labelEnd": "7",
+      "words": 465,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogenic lamb",
+          "heading": false
+        },
+        {
+          "term": "retarded resolvent",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "lie algebraso",
+          "heading": false
+        },
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "evolution operatore",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "resolvent operator",
+          "heading": false
+        }
+      ],
+      "extract": "IV. THE LIE ALGEBRAso(4,2)AND NON-RELATIVISTIC HYDROGENIC LAMB SHIFTS AND RADIATIVE DECAY RATES Based on the particular representation of the Lie algebraso(4,2) introduced in Sec. III in this section integral representations are derived for the complex-valued energy shifts (8) by which hydrogenic Lamb shifts and radiative decay rates of all energy eigenstates of definite angular momenta can be evaluated in a unified",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 522,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "enlm mec2α",
+          "heading": false
+        },
+        {
+          "term": "sinh lim",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "momentum operatorl",
+          "heading": false
+        },
+        {
+          "term": "lie groupsu",
+          "heading": false
+        },
+        {
+          "term": "ofso",
+          "heading": false
+        },
+        {
+          "term": "squared angular",
+          "heading": false
+        },
+        {
+          "term": "subalgebraso",
+          "heading": false
+        }
+      ],
+      "extract": "contributing to the mass renormalization. Inserting (19) and (21) into (6) the (renormalized) complex-valued energy shift ∆ENLM of (8) can be rewritten in the form ∆ENLM =−i 4mec2α0(Zα0)2 3πN 3 Z ∞ 0 dΦeΦ−1 + p 1 + 2(Zα0/N)2eΦ sinh Φp 1 + 2(Zα0/N)2eΦ sinh Φ lim ϵ→0 Z ∞ 0 dT ei(Ne−Φ+iϵ)Td2QNLM dT 2 (T,Φ) (23) with QNLM (T,Φ) = sin 2(T/2)(NLM;a N|e−iΓ0(aNeΦ)T|NLM;a N) (24) anda N =a 1/N,EN =−(ℏa N)2/(2me). In the",
+      "extractCut": true
+    },
+    {
+      "id": "page-009",
+      "number": null,
+      "title": "Page 9",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 563,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogenic lamb",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "qnlm",
+          "heading": false
+        },
+        {
+          "term": "eiφg",
+          "heading": false
+        },
+        {
+          "term": "decay rates",
+          "heading": false
+        },
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "energy eigenstates",
+          "heading": false
+        }
+      ],
+      "extract": "time evolution operator entering (24) and (25). In particular, it is demonstrated in detail in appendix C that taking advantage of a well known Baker-Campbell-Hausdorff relation for the groupSU(1,1) [31, 32] yields the final result (NLM;a N|e−iΓ0(aNeΦ)T|NLM;a N) = (f(T,ϕ)) −2N 2F1(L+ 1−N,−L−N; 1; 1−|f(T,Φ)| 2) = e−i2Nχ(T,Φ) (1−z(T,Φ)) LP (0,−1−2L) N+L \u00121 +z(T,Φ) 1−z(T,Φ) \u0013 , f(T,Φ) =|f(T,Φ)|e iχ(T,Φ) = cos(T/2)",
+      "extractCut": true
+    },
+    {
+      "id": "page-010",
+      "number": null,
+      "title": "Page 10",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 576,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dipole approximation",
+          "heading": false
+        },
+        {
+          "term": "lamb shift",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic energy",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic electron",
+          "heading": false
+        },
+        {
+          "term": "cut-off independent",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "mec2α",
+          "heading": false
+        },
+        {
+          "term": "mec",
+          "heading": false
+        }
+      ],
+      "extract": "withe−Φ0 =n/N. Correspondingly, forN≥2 the total spontaneous decay rate Γ NLM is given by ΓNLM = N−1X 1≤n=L Γ(NLM) n (34) and the hydrogenic ground state|100⟩is stable. It should be mentioned that the corresponding radiative decay rates in the dipole approximation are obtained in the limit (Zα 0/N)2eΦ0 sinh Φ0≪1. The terms of (32) not involving theδ-distribution are real-valued and yield the Lamb shift of the",
+      "extractCut": true
+    },
+    {
+      "id": "page-011",
+      "number": null,
+      "title": "Page 11",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "11",
+      "labelEnd": "11",
+      "words": 512,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eigenstates withz",
+          "heading": false
+        },
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "quantum numbersn",
+          "heading": false
+        },
+        {
+          "term": "depicts lamb",
+          "heading": false
+        },
+        {
+          "term": "dipole approximation",
+          "heading": false
+        },
+        {
+          "term": "numbersnand angular",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "energy eigenstates",
+          "heading": false
+        }
+      ],
+      "extract": "(N,L,n) ∆EN LM Γ(N LM) n (1,0,1) 7936,29 0 (2,0,1) 1015,40 0 (2,1,1) 4,09715 626,813 (3,0,1) 302,626 0 (3,0,2) 6,31698 (3,1,1) 1,53944 167,338 (3,1,2) 22,4604 (4,0,1) 127,993 0 (4,0,2) 2,57953 (4,0,3) 1,83642 (4,1,1) 0,713471 68,2212 (4,1,2) 9,67325 (4,1,3) 3,41451 TABLE I: Lamb shifts ∆E N LM of hydrogenic energy eigenstates withZ= 1, principal quantum numbersNand angular momentum quantum numbersL∈{0,1}(in units of",
+      "extractCut": true
+    },
+    {
+      "id": "page-012",
+      "number": null,
+      "title": "Page 12",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": "12",
+      "labelEnd": "12",
+      "words": 594,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "constante mec2α",
+          "heading": false
+        },
+        {
+          "term": "shifts enl",
+          "heading": false
+        },
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "rydberg constante",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "quantum numbersn",
+          "heading": false
+        },
+        {
+          "term": "decay rates",
+          "heading": false
+        },
+        {
+          "term": "electrodynamic contributions",
+          "heading": false
+        }
+      ],
+      "extract": "significance of the relativistic contributions included in (36) also the Lamb shifts ˜∆ENL=0J without the relativistic quantum electrodynamic contributions proportional to 19/30 are depicted. In addition, the corresponding values of the Bethe-logarithmsγ(N,L= 0) and their equivalent average energies⟨E NL=0⟩as evaluated from (32) (in units of the Rydberg constantE 0/2 =Z 2mec2α2 0/2) are shown. The well-known weak",
+      "extractCut": true
+    },
+    {
+      "id": "page-013",
+      "number": null,
+      "title": "Page 13",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": "13",
+      "labelEnd": "13",
+      "words": 673,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dipole approximation",
+          "heading": false
+        },
+        {
+          "term": "lamb shifts",
+          "heading": false
+        },
+        {
+          "term": "radiative decay",
+          "heading": false
+        },
+        {
+          "term": "decay rates",
+          "heading": false
+        },
+        {
+          "term": "energy shifts",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic energy",
+          "heading": false
+        },
+        {
+          "term": "real-time evolution",
+          "heading": false
+        },
+        {
+          "term": "unitary real-time",
+          "heading": false
+        }
+      ],
+      "extract": "of Marxer and Spruch [37] with corrections of the order ofN −2, i.e. Γ(N N−1M) N−1 = 2 3 \u0000 1 +O(N−2) \u0001 N4(N−1) \u0012mec2α0(Zα0)4 ℏ \u0013 .(40) VIII. SUMMARY AND CONCLUSIONS An algebraic approach has been presented for evaluating Lamb shifts and radiative decay rates for hydrogen-like ions in lowest order perturbation theory. Within the framework of a lowest order non-relativistic treatment of the electron velocities the",
+      "extractCut": true
+    },
+    {
+      "id": "page-014",
+      "number": null,
+      "title": "Page 14",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": "14",
+      "labelEnd": "14",
+      "words": 506,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lie algebraso",
+          "heading": false
+        },
+        {
+          "term": "subalgebra ofso",
+          "heading": false
+        },
+        {
+          "term": "component ofso",
+          "heading": false
+        },
+        {
+          "term": "identity-connected component",
+          "heading": false
+        },
+        {
+          "term": "isso",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "groupsu",
+          "heading": false
+        },
+        {
+          "term": "mass renormalization",
+          "heading": false
+        }
+      ],
+      "extract": "Appendix A: Basic properties of the Lie algebraso(4,2) For convenience in this appendix characteristic basic properties of the Lie algebraso(4,2) are briefly summarized. They are discussed in detail in numerous references, such as [1, 19, 25–27]. A basis of the abstract Lie algebraso(4,2) hasn(n−1)/2 elements withn= 4 + 2 = 6. They define a totally antisymmetric matrixSwith componentsS ij =−S ji i,j∈{0,1,2,3,4,5}.",
+      "extractCut": true
+    },
+    {
+      "id": "page-015",
+      "number": null,
+      "title": "Page 15",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 375,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "giiγi",
+          "heading": false
+        },
+        {
+          "term": "gii",
+          "heading": false
+        },
+        {
+          "term": "sij",
+          "heading": false
+        },
+        {
+          "term": "commutation relations",
+          "heading": false
+        },
+        {
+          "term": "ofso",
+          "heading": false
+        },
+        {
+          "term": "int",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        }
+      ],
+      "extract": "From the commutation relations ofso(4,2) we find Γi(T,a) = Γ i(a) cosh \u0010 T p −g55nTgn \u0011 − g55 P4 j=0(njSji(a))p −g55nTgn sinh \u0010 T p −g55nTgn \u0011 − g55giini(nT Γ(a)) (−g55nTgn) \u0010 1−cosh \u0010 T p −g55nTgn \u0011\u0011 (B2) by solving the differential equations ∂2 ∂T 2 Γi(T,a) =−g 55 \u0000 (nTgn)Γi(T,a)−(n T Γ(a))giini \u0001 , ∂Γi ∂T (T,a) =−g 55 4X j=0 njSji(T,a).(B3) This differential equation is a consequence of the vector character of",
+      "extractCut": true
+    },
+    {
+      "id": "page-016",
+      "number": null,
+      "title": "Page 16",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 16,
+      "labelStart": "16",
+      "labelEnd": "16",
+      "words": 450,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "lie groupsu",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "ofsu",
+          "heading": false
+        },
+        {
+          "term": "evolution operator",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "ofso",
+          "heading": false
+        },
+        {
+          "term": "sinh",
+          "heading": false
+        },
+        {
+          "term": "irreducible unitary",
+          "heading": false
+        }
+      ],
+      "extract": "withν=Ne −Φ andn= (cosh Φ,0,0,0,−sinh Φ) T . From (13) we obtain the relation \u0000 Γ0(aNeΦ)−ν \u0001 |NLM;a N) = \u0000 nT Γ(aN)−ν \u0001 |NLM;a N) = sinh Φ (N−Γ 4(aN))|NLM;a N) (B9) which implies ∆ = meν N2 sinh2 Φ(NLM;a N| \u0000 nT Γ(aN)−ν \u0001 |NLM;a N) (B10) for Φ̸= 0. Using (NLM;a N|Γ4(aN)|NLM;a N) = 0, (15) andE=E Ne2Φ withE N =−(ℏa N)2/(2me) = −(ℏa1)2/(2meN2) (ℏa1 =m ecZα0) one obtains the result ∆ = 2meEN E−E N .(B11) The virial",
+      "extractCut": true
+    },
+    {
+      "id": "page-017",
+      "number": null,
+      "title": "Page 17",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 17,
+      "labelStart": "17",
+      "labelEnd": "17",
+      "words": 687,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ladder operatorj",
+          "heading": false
+        },
+        {
+          "term": "lie algebrasu",
+          "heading": false
+        },
+        {
+          "term": "lie groupsu",
+          "heading": false
+        },
+        {
+          "term": "normalized states",
+          "heading": false
+        },
+        {
+          "term": "unitary representation",
+          "heading": false
+        },
+        {
+          "term": "value ofm",
+          "heading": false
+        },
+        {
+          "term": "spectra bounded",
+          "heading": false
+        },
+        {
+          "term": "successive applications",
+          "heading": false
+        }
+      ],
+      "extract": "is the only independent Casimir operator of this semi-simple Lie algebra of rank 1. This two-dimensional matrix representation of the abstract Lie algebrasu(1,1) is not unitary reflecting the fact that the associated Lie group SU(1,1) is non compact, as a unitary representation of a non-compact Lie group necessarily has to be infinite dimensional. In a unitary infinite dimensional representation of the Lie",
+      "extractCut": true
+    },
+    {
+      "id": "page-018",
+      "number": null,
+      "title": "Page 18",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "18",
+      "labelEnd": "18",
+      "words": 570,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "representation ofsu",
+          "heading": false
+        },
+        {
+          "term": "properties ofsu",
+          "heading": false
+        },
+        {
+          "term": "irreducible unitary",
+          "heading": false
+        },
+        {
+          "term": "lie algebrasu",
+          "heading": false
+        },
+        {
+          "term": "baker-campbell-hausdorff relation",
+          "heading": false
+        },
+        {
+          "term": "representations ofso",
+          "heading": false
+        },
+        {
+          "term": "elements ofu",
+          "heading": false
+        },
+        {
+          "term": "universal covering",
+          "heading": false
+        }
+      ],
+      "extract": "With respect to thisU(1) subgroup every irreducible unitary representation ofSU(1,1) decomposes into a direct sum of one-dimensional irreducible unitary representations of thisU(1) subgroup. It is known that every irreducible representation of this maximal compact subgroupU(1)⊂SU(1,1) occurs at most once in every irreducible unitary representation ofSU(1,1) [38]. Thus, the global propertyu 1(4π) =u 1(0) of this",
+      "extractCut": true
+    },
+    {
+      "id": "page-019",
+      "number": null,
+      "title": "Page 19",
+      "level": 1,
+      "pageStart": 19,
+      "pageEnd": 19,
+      "labelStart": "19",
+      "labelEnd": "19",
+      "words": 392,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tanhρ",
+          "heading": false
+        },
+        {
+          "term": "aneφ",
+          "heading": false
+        },
+        {
+          "term": "coshρ",
+          "heading": false
+        },
+        {
+          "term": "representationd",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "withm",
+          "heading": false
+        }
+      ],
+      "extract": "orthonormal basis states{|X m)}ofD (X) are given by (m,m′≥m 0) (X m′|U(u(α,β))|X m) = min(m,m′)X r=m0 (X m′|e−(J+ √ 2ei(χ+ψ) tanhρ)|X r) e2iχm (coshρ) 2r (X r|e−(J− √ 2e−i(χ+ψ) tanhρ)|X m) = min(m,m′)X r=m0 \u0000 −ei(χ+ψ) tanhρ \u0001m′−r (m′−r)! (X m′| \u0010√ 2J+ \u0011m′−r |X r) e2iχm (coshρ) 2r× \u0000 −e−i(χ+ψ) tanhρ \u0001m−r (m−r)! (X r| \u0010√ 2J− \u0011m−r |X m) = min(m,m′)X r=m0 \u0010 −ei(χ+ψ) tanhρ \u0011m′−r\u0010 e−i(χ+ψ) tanhρ \u0011m−r e2iχm (coshρ) 2r× p",
+      "extractCut": true
+    },
+    {
+      "id": "page-020",
+      "number": null,
+      "title": "Page 20",
+      "level": 1,
+      "pageStart": 20,
+      "pageEnd": 20,
+      "labelStart": "20",
+      "labelEnd": "20",
+      "words": 459,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "isin",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "maclay",
+          "heading": false
+        },
+        {
+          "term": "eiφg",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "cosh",
+          "heading": false
+        },
+        {
+          "term": "itγ",
+          "heading": false
+        }
+      ],
+      "extract": "with u(α0(T,Φ),β 0(T,Φ)) =e −iT(j 3 coshϕ−j 1 sinh Φ) = cos(T/2)−isin(T/2) cosh Φ−sin(T/2) sinh Φ −sin(T/2) sinh Φ cos(T/2) +isin(T/2) cosh Φ ! withj 3 =σ 3/2,j 1 =iσ 1/2. Therefore, we obtain the coordinate functions α0(T,Φ) = cos(T/2)−isin(T/2) cosh Φ, β 0(T,Φ) =−sin(T/2) sinh Φ.(C24) Inserting these coordinate functions into (C18) we finally arrive at (29). Analogously one obtains the result eiΦG4 =U(u(α 1(Φ),β",
+      "extractCut": true
+    },
+    {
+      "id": "page-021",
+      "number": null,
+      "title": "Page 21",
+      "level": 1,
+      "pageStart": 21,
+      "pageEnd": 21,
+      "labelStart": "21",
+      "labelEnd": "21",
+      "words": 202,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "wiley",
+          "heading": false
+        },
+        {
+          "term": "york",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "mathematical",
+          "heading": false
+        },
+        {
+          "term": "ann",
+          "heading": false
+        },
+        {
+          "term": "math",
+          "heading": false
+        }
+      ],
+      "extract": "[25] M. J. Englefield,Group theory and the Coulomb problem, New York, Wiley, 1972. [26] B. G. Wybourne,Classical groups for physicists, New York, Wiley, 1974. [27] A. R. P. Rau and G. Alber, J. Phys. B: At. Mol. Opt. Phys.50, pp. 242001-1-9, 2017. [28] C. Cohen Tannoudji, B. Diu, and F. Laloe,Quantum mechanics, New York, Wiley, 1977. [29] V. Bargmann, Ann. Math.48, pp. 568-640, 1947. [30] L. C. Biedenharn, J. Nuyts,",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "hydrogenic lamb",
+      "heading": false
+    },
+    {
+      "term": "eigenstates nlm",
+      "heading": false
+    },
+    {
+      "term": "hydrogenic energy",
+      "heading": false
+    },
+    {
+      "term": "lamb shifts",
+      "heading": false
+    },
+    {
+      "term": "non-relativistic hydrogenic",
+      "heading": false
+    },
+    {
+      "term": "complex-valued hydrogenic",
+      "heading": false
+    },
+    {
+      "term": "hydrogenic electron",
+      "heading": false
+    },
+    {
+      "term": "states nlm",
+      "heading": false
+    },
+    {
+      "term": "hydrogenic hamiltonian",
+      "heading": false
+    },
+    {
+      "term": "hydrogenic hamiltonianh",
+      "heading": false
+    },
+    {
+      "term": "hydrogenic resolvent",
+      "heading": false
+    },
+    {
+      "term": "eiφg nlm",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 21,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 21 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2604.06806v1"
+  }
+}

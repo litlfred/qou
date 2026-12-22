@@ -661,11 +661,11 @@
           "heading": false
         },
         {
-          "term": "virtual dimension",
+          "term": "gw-invariants",
           "heading": false
         },
         {
-          "term": "gw-invariants",
+          "term": "virtual dimension",
           "heading": false
         },
         {
@@ -709,11 +709,11 @@
           "heading": false
         },
         {
-          "term": "perfect complexes",
+          "term": "triangulated category",
           "heading": false
         },
         {
-          "term": "triangulated category",
+          "term": "perfect complexes",
           "heading": false
         },
         {
@@ -964,11 +964,11 @@
           "heading": false
         },
         {
-          "term": "lie algebra",
+          "term": "parallel",
           "heading": false
         },
         {
-          "term": "parallel",
+          "term": "lie algebra",
           "heading": false
         },
         {
@@ -1204,12 +1204,12 @@
           "heading": true
         },
         {
-          "term": "strict cone",
-          "heading": false
-        },
-        {
           "term": "symplectic",
           "heading": true
+        },
+        {
+          "term": "strict cone",
+          "heading": false
         },
         {
           "term": "convex strict",
@@ -1356,7 +1356,7 @@
           "heading": false
         },
         {
-          "term": "irregular",
+          "term": "define subspace",
           "heading": false
         }
       ],
@@ -1699,11 +1699,11 @@
           "heading": false
         },
         {
-          "term": "constructible vector",
+          "term": "delo",
           "heading": false
         },
         {
-          "term": "delo",
+          "term": "constructible vector",
           "heading": false
         },
         {
@@ -1795,11 +1795,11 @@
           "heading": false
         },
         {
-          "term": "constructible isomorphism",
+          "term": "cal eff",
           "heading": false
         },
         {
-          "term": "cal eff",
+          "term": "constructible isomorphism",
           "heading": false
         },
         {
@@ -1851,7 +1851,7 @@
           "heading": false
         },
         {
-          "term": "char",
+          "term": "finite type",
           "heading": false
         }
       ],
@@ -1890,12 +1890,12 @@
           "heading": true
         },
         {
-          "term": "constructible super",
-          "heading": false
-        },
-        {
           "term": "milnor fiber",
           "heading": true
+        },
+        {
+          "term": "constructible super",
+          "heading": false
         },
         {
           "term": "sdet",
@@ -1938,11 +1938,11 @@
           "heading": false
         },
         {
-          "term": "ind-constructible super",
+          "term": "cal otimes",
           "heading": false
         },
         {
-          "term": "cal otimes",
+          "term": "ind-constructible super",
           "heading": false
         },
         {
@@ -2065,11 +2065,11 @@
           "heading": true
         },
         {
-          "term": "mot",
+          "term": "gamma",
           "heading": false
         },
         {
-          "term": "gamma",
+          "term": "mot",
           "heading": false
         },
         {
@@ -2257,12 +2257,12 @@
           "heading": false
         },
         {
-          "term": "macmahon function",
-          "heading": true
-        },
-        {
           "term": "object cal",
           "heading": false
+        },
+        {
+          "term": "macmahon function",
+          "heading": true
         },
         {
           "term": "semistable objects",
@@ -2699,11 +2699,11 @@
           "heading": false
         },
         {
-          "term": "cal prime",
+          "term": "hat vee",
           "heading": false
         },
         {
-          "term": "hat vee",
+          "term": "cal prime",
           "heading": false
         },
         {

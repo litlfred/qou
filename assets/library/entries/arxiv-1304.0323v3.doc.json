@@ -524,16 +524,16 @@
           "heading": true
         },
         {
+          "term": "subc",
+          "heading": false
+        },
+        {
           "term": "ategory",
           "heading": false
         },
         {
           "term": "algebras",
           "heading": true
-        },
-        {
-          "term": "ensor",
-          "heading": false
         }
       ],
       "extract": "matrices for Khovanov-Lauda-Rouquier algebras and study their basic properties. In the second section, we recall the quantum aﬃne algebras and their representation theory. The notion of normalized R-matrices are also recalled. In th e third section, we deﬁne an ( RJ (β)),U′ q(g))-bimodule ˆV⊗β and a functor Fβ between the category of graded RJ (β)-modules and the category of U′ q(g)-modules. In the last section, we",
@@ -556,11 +556,11 @@
           "heading": false
         },
         {
-          "term": "gproj",
+          "term": "item",
           "heading": false
         },
         {
-          "term": "item",
+          "term": "gproj",
           "heading": false
         },
         {
@@ -596,11 +596,11 @@
           "heading": false
         },
         {
-          "term": "δij",
+          "term": "free abelian",
           "heading": false
         },
         {
-          "term": "free abelian",
+          "term": "δij",
           "heading": false
         },
         {
@@ -1243,7 +1243,7 @@
           "heading": false
         },
         {
-          "term": "central object",
+          "term": "quiver hecke",
           "heading": false
         }
       ],

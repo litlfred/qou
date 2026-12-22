@@ -1,0 +1,405 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-2604.06806v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "Perturbative hydrogenic Lamb shifts and radiative decay rates - anso(4,2)-based\nalgebraic approach\nG. Alber\nInstitut f¨ ur Angewandte Physik, Technische Universit¨ at Darmstadt, D-64289, Germany\n(Dated: April 9, 2026)\nIt is shown that algebraic techniques based on the Lie algebraso(4,2) provide efficient tools\nfor evaluating Lamb shifts and radiative decay rates for hydrogenic energy eigenstates as they\nsystematically exploit the intrinsic symmetry of the hydrogenic Hamiltonian. As a main result in\nlowest order perturbation theory with respect to the fine-structure constant integral representa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "By extending earlier group theoretical approaches based on the Lie algebraso(4,2), recently Maclay [1, 11] presented\nan interesting integral representation for the Lamb shifts of hydrogenic energy eigenstates with well defined angular\nmomenta valid in lowest order perturbation theory within the framework of the dipole approximation. This approach\nis based on a particular infinite dimensional unitary representation ofso(4,2) and its associated Lie groupSO(4,2).\nThe particular values of the Casimir operators of this representation yield a powerful contraction relation, which\ngreatly simplifies t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "the retarded resolvent of the hydrogenic Hamiltonian and the perturbative complex-valued energy shifts is established\nwithin the framework of thisso(4,2)-based algebraic approach. Thereby, integral representations are derived for\nthese complex-valued energy shifts which involve integrations over the frequencies of the relevant virtual photons\nand over a real-valued effective time. In the second subsection the relevant matrix elements of the effective time\nevolution operator entering these integral representations are evaluated algebraically with the help of a particular\nso(2,1) subalgebra of t",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "Thereby, the orthonormal unit vectorse k,σ withσ∈{1,2}describe the photon’s two helicity degrees of freedom and\nhave to be chosen so that they are orthogonal to the wave vectorsk= 2πn/Lwith 0̸=n∈Z 3. The quantization\nvolume is denoted byV=L 3 and eventually tends to infinity in the continuum limitL→∞so that (1/V) P\nk−→\n(2π)−3R\nR3d3k. The bosonic annihilation and creation operators of the transverse modes of the electromagnetic field\nak,σ anda†\nk,σ fulfil the characteristic commutation relations [a k,σ,a†\nk′,σ′] =δ k,k′δσ,σ′. The symbol :: in Eq.(1) denotes\nthe normal ordering of the bosonic fi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "with the Rydberg energiesE N =−E 0/(2N2) being determined by the physically observable electron massm e and\nits corresponding atomic unit of energyE 0 =m ec2(Zα0)2. Within this non-relativistic framework the real-valued\npart of ∆ENLM , i.e. ∆E Lamb\nNML , is the Lamb shift of the hydrogenic state|NLM⟩and Γ NLM is the radiative decay\nrate originating from the spontaneous emission of photons irrespective of their helicity. It is apparent that within this\napproximation the ground state of this effective Hamiltonian is stable, i.e. Γ 100 = 0.\nIt is of interest to compare non-relativistic calculatio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "withr 2 =X 2 and witha>0 denoting an arbitrary constant with the physical dimension of a wave number. In view\nof the symmetric operator ordering all these operators are hermitian (symmetric) with respect to the canonical scalar\nproduct⟨ϕ,ψ⟩:=\nR\nR3d3x ϕ∗(x)ψ(x) in the Hilbert spaceL 2(R3,⟨.,.⟩). On appropriately chosen dense subspaces\nof this Hilbert space these operators are also self-adjoint. Thereby, the operatorL= P\ni=1,2,3Liei with its three\nCartesian componentsL i is the canonical (dimensionless) angular momentum operator (in units ofℏ) and generator\nof rotations. The three components of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "IV. THE LIE ALGEBRAso(4,2)AND NON-RELATIVISTIC HYDROGENIC LAMB SHIFTS AND\nRADIATIVE DECAY RATES\nBased on the particular representation of the Lie algebraso(4,2) introduced in Sec. III in this section integral\nrepresentations are derived for the complex-valued energy shifts (8) by which hydrogenic Lamb shifts and radiative\ndecay rates of all energy eigenstates of definite angular momenta can be evaluated in a unified way.\nA. General integral representations of the complex-valued hydrogenic energy shifts of (8)\nAs apparent from (8), for the determination of Lamb shifts and radiative decay rates",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "contributing to the mass renormalization. Inserting (19) and (21) into (6) the (renormalized) complex-valued energy\nshift ∆ENLM of (8) can be rewritten in the form\n∆ENLM =−i 4mec2α0(Zα0)2\n3πN 3\nZ ∞\n0\ndΦeΦ−1 +\np\n1 + 2(Zα0/N)2eΦ sinh Φp\n1 + 2(Zα0/N)2eΦ sinh Φ\nlim\nϵ→0\nZ ∞\n0\ndT ei(Ne−Φ+iϵ)Td2QNLM\ndT 2 (T,Φ)\n(23)\nwith\nQNLM (T,Φ) = sin 2(T/2)(NLM;a N|e−iΓ0(aNeΦ)T|NLM;a N) (24)\nanda N =a 1/N,EN =−(ℏa N)2/(2me). In the subsequent subsection it will be demonstrated that for fixed values\nofLandMthe matrix elements of the effective time evolution operator (NLM;a N|e−iΓ0(aNeΦ)T|NLM;a N) are\nclosely relate",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "time evolution operator entering (24) and (25). In particular, it is demonstrated in detail in appendix C that taking\nadvantage of a well known Baker-Campbell-Hausdorff relation for the groupSU(1,1) [31, 32] yields the final result\n(NLM;a N|e−iΓ0(aNeΦ)T|NLM;a N) = (f(T,ϕ)) −2N\n2F1(L+ 1−N,−L−N; 1; 1−|f(T,Φ)| 2) =\ne−i2Nχ(T,Φ) (1−z(T,Φ)) LP (0,−1−2L)\nN+L\n\u00121 +z(T,Φ)\n1−z(T,Φ)\n\u0013\n,\nf(T,Φ) =|f(T,Φ)|e iχ(T,Φ) = cos(T/2) +isin(T/2) cosh Φ,\nz(T,Φ) = 1−|f(T,Φ)| 2 =−sin 2(T/2) sinh2 Φ (29)\nwith the hypergeometric functions 2F1(a,b;c;z) and the Jacobi polynomialsP (α,β)\nn (w). In order to establish the\nrela",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "withe−Φ0 =n/N. Correspondingly, forN≥2 the total spontaneous decay rate Γ NLM is given by\nΓNLM =\nN−1X\n1≤n=L\nΓ(NLM)\nn (34)\nand the hydrogenic ground state|100⟩is stable. It should be mentioned that the corresponding radiative decay rates\nin the dipole approximation are obtained in the limit (Zα 0/N)2eΦ0 sinh Φ0≪1.\nThe terms of (32) not involving theδ-distribution are real-valued and yield the Lamb shift of the hydrogenic\nquantum state|NLM⟩. Again, the dipole approximation corresponds to the limit (Zα 0/N)2eΦ> sinh Φ>≪1 and\nimplies that in this limit the hydrogenic Lamb shifts depend on the chos",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "(N,L,n) ∆EN LM Γ(N LM)\nn\n(1,0,1) 7936,29 0\n(2,0,1) 1015,40 0\n(2,1,1) 4,09715 626,813\n(3,0,1) 302,626 0\n(3,0,2) 6,31698\n(3,1,1) 1,53944 167,338\n(3,1,2) 22,4604\n(4,0,1) 127,993 0\n(4,0,2) 2,57953\n(4,0,3) 1,83642\n(4,1,1) 0,713471 68,2212\n(4,1,2) 9,67325\n(4,1,3) 3,41451\nTABLE I: Lamb shifts ∆E N LM of hydrogenic energy eigenstates withZ= 1, principal quantum numbersNand angular\nmomentum quantum numbersL∈{0,1}(in units of 10 6 Hz) and their corresponding radiative decay rates Γ(N LM)\nn to all lower\nlying energy eigenstates with principal quantum numbersn(in units of 10 6s−1) according to (32) and (3",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "significance of the relativistic contributions included in (36) also the Lamb shifts ˜∆ENL=0J without the relativistic\nquantum electrodynamic contributions proportional to 19/30 are depicted. In addition, the corresponding values of\nthe Bethe-logarithmsγ(N,L= 0) and their equivalent average energies⟨E NL=0⟩as evaluated from (32) (in units of\nthe Rydberg constantE 0/2 =Z 2mec2α2\n0/2) are shown. The well-known weak dependences of the Bethe-logarithms\nand the corresponding average energies on the principal quantum number and the good agreement with previous\nresults are apparent [3, 35].\n(N,J,n) ∆",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "of Marxer and Spruch [37] with corrections of the order ofN −2, i.e.\nΓ(N N−1M)\nN−1 = 2\n3\n\u0000\n1 +O(N−2)\n\u0001\nN4(N−1)\n\u0012mec2α0(Zα0)4\nℏ\n\u0013\n.(40)\nVIII. SUMMARY AND CONCLUSIONS\nAn algebraic approach has been presented for evaluating Lamb shifts and radiative decay rates for hydrogen-like\nions in lowest order perturbation theory. Within the framework of a lowest order non-relativistic treatment of the\nelectron velocities the presented results transcend the dipole approximation. Corresponding results in the dipole\napproximation can easily be obtained as a limiting case of this theoretical framework (cf. Sec",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "Appendix A: Basic properties of the Lie algebraso(4,2)\nFor convenience in this appendix characteristic basic properties of the Lie algebraso(4,2) are briefly summarized.\nThey are discussed in detail in numerous references, such as [1, 19, 25–27].\nA basis of the abstract Lie algebraso(4,2) hasn(n−1)/2 elements withn= 4 + 2 = 6. They define a totally\nantisymmetric matrixSwith componentsS ij =−S ji i,j∈{0,1,2,3,4,5}. The Lie products (commutators) of these\nelements are defined by\n[Sab,Scd] =i(g acSbd +gbdSac−gadSbc−gbcSad) (A1)\nwith the corresponding metric tensorgbeing diagonal with diagonal mat",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 15",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/page-015.md",
+      "narrative": null,
+      "content": "From the commutation relations ofso(4,2) we find\nΓi(T,a) = Γ i(a) cosh\n\u0010\nT\np\n−g55nTgn\n\u0011\n−\ng55\nP4\nj=0(njSji(a))p\n−g55nTgn\nsinh\n\u0010\nT\np\n−g55nTgn\n\u0011\n−\ng55giini(nT Γ(a))\n(−g55nTgn)\n\u0010\n1−cosh\n\u0010\nT\np\n−g55nTgn\n\u0011\u0011\n(B2)\nby solving the differential equations\n∂2\n∂T 2 Γi(T,a) =−g 55\n\u0000\n(nTgn)Γi(T,a)−(n T Γ(a))giini\n\u0001\n,\n∂Γi\n∂T (T,a) =−g 55\n4X\nj=0\nnjSji(T,a).(B3)\nThis differential equation is a consequence of the vector character of the 5-vector Γ(a) underso(4,2) and the commu-\ntation relations [Γk(a),Γj(a)] =ig 55Skj(a). From these latter commutation relations we find P4\ni=0gii(Γi(a)Sij(a) +\nSij(a)Γi(a)) = 0 and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 16",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/page-016.md",
+      "narrative": null,
+      "content": "withν=Ne −Φ andn= (cosh Φ,0,0,0,−sinh Φ) T . From (13) we obtain the relation\n\u0000\nΓ0(aNeΦ)−ν\n\u0001\n|NLM;a N) =\n\u0000\nnT Γ(aN)−ν\n\u0001\n|NLM;a N) = sinh Φ (N−Γ 4(aN))|NLM;a N) (B9)\nwhich implies\n∆ = meν\nN2 sinh2 Φ(NLM;a N|\n\u0000\nnT Γ(aN)−ν\n\u0001\n|NLM;a N) (B10)\nfor Φ̸= 0. Using (NLM;a N|Γ4(aN)|NLM;a N) = 0, (15) andE=E Ne2Φ withE N =−(ℏa N)2/(2me) =\n−(ℏa1)2/(2meN2) (ℏa1 =m ecZα0) one obtains the result\n∆ = 2meEN\nE−E N\n.(B11)\nThe virial theorem states⟨NLM|\n\u0000\nP2/me\n\u0001\n|NLM⟩=⟨NLM|\n\u0000\nZe2/(4πϵ0r)\n\u0001\n|NLM⟩=−2E N ([28]) so that we finally\nobtain the result\n∆ = ⟨NLM|P 2|NLM⟩\nEN−E (B12)\nforE N̸=E. Thus ∆ contributes to the mass",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 17",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/page-017.md",
+      "narrative": null,
+      "content": "is the only independent Casimir operator of this semi-simple Lie algebra of rank 1. This two-dimensional matrix\nrepresentation of the abstract Lie algebrasu(1,1) is not unitary reflecting the fact that the associated Lie group\nSU(1,1) is non compact, as a unitary representation of a non-compact Lie group necessarily has to be infinite\ndimensional.\nIn a unitary infinite dimensional representation of the Lie groupSU(1,1) with respect to a given scalar product the\ngeneratorsJ k (k= 1,2,3) of unitary transformations of the formU(λ) =e iλJk, corresponding to the two-dimensional\ngeneratorsj 1.j2,j 3",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 18",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/page-018.md",
+      "narrative": null,
+      "content": "With respect to thisU(1) subgroup every irreducible unitary representation ofSU(1,1) decomposes into a direct\nsum of one-dimensional irreducible unitary representations of thisU(1) subgroup. It is known that every irreducible\nrepresentation of this maximal compact subgroupU(1)⊂SU(1,1) occurs at most once in every irreducible unitary\nrepresentation ofSU(1,1) [38]. Thus, the global propertyu 1(4π) =u 1(0) of this compact maximal Abelian subgroup\nU(1) imposes the further constraint\n0≤2m 0∈Z(C13)\nfor possible irreducible unitary representations ofSU(1,1). Contrary to the case ofSU(2) this quantiza",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 19",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/page-019.md",
+      "narrative": null,
+      "content": "orthonormal basis states{|X m)}ofD (X) are given by (m,m′≥m 0)\n(X m′|U(u(α,β))|X m) =\nmin(m,m′)X\nr=m0\n(X m′|e−(J+\n√\n2ei(χ+ψ) tanhρ)|X r) e2iχm\n(coshρ) 2r (X r|e−(J−\n√\n2e−i(χ+ψ) tanhρ)|X m) =\nmin(m,m′)X\nr=m0\n\u0000\n−ei(χ+ψ) tanhρ\n\u0001m′−r\n(m′−r)! (X m′|\n\u0010√\n2J+\n\u0011m′−r\n|X r) e2iχm\n(coshρ) 2r×\n\u0000\n−e−i(χ+ψ) tanhρ\n\u0001m−r\n(m−r)! (X r|\n\u0010√\n2J−\n\u0011m−r\n|X m) =\nmin(m,m′)X\nr=m0\n\u0010\n−ei(χ+ψ) tanhρ\n\u0011m′−r\u0010\ne−i(χ+ψ) tanhρ\n\u0011m−r e2iχm\n(coshρ) 2r×\np\nΓ(m′ +m 0)Γ(m′−m 0 + 1)Γ(m−m 0 + 1)Γ(m+m 0)\nΓ(r+m 0)Γ(r−m 0 + 1)Γ(m′−r+ 1)Γ(m−r+ 1) (C17)\nwith Γ(m+ 1) =m! [33]. Form ′≤mthis relation yields the matrix elements of the representatio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 20",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/page-020.md",
+      "narrative": null,
+      "content": "with\nu(α0(T,Φ),β 0(T,Φ)) =e −iT(j 3 coshϕ−j 1 sinh Φ) =\n \ncos(T/2)−isin(T/2) cosh Φ−sin(T/2) sinh Φ\n−sin(T/2) sinh Φ cos(T/2) +isin(T/2) cosh Φ\n!\nwithj 3 =σ 3/2,j 1 =iσ 1/2. Therefore, we obtain the coordinate functions\nα0(T,Φ) = cos(T/2)−isin(T/2) cosh Φ, β 0(T,Φ) =−sin(T/2) sinh Φ.(C24)\nInserting these coordinate functions into (C18) we finally arrive at (29).\nAnalogously one obtains the result\neiΦG4 =U(u(α 1(Φ),β 1(Φ))) (C25)\nwith\nu(α1(Φ),β 1(Φ)) =e iΦj2 =\n \ncosh(Φ/2)isinh(Φ/2)\n−isinh(Φ/2) cosh(Φ/2)\n!\nand with the coordinate functions\nα1(Φ) = cosh(Φ/2), β 1(Φ) =isinh(Φ/2) (C26)\nfrom which a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-2604.06806v1/blocks/prose-page-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 21",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/page-021.md",
+      "narrative": null,
+      "content": "[25] M. J. Englefield,Group theory and the Coulomb problem, New York, Wiley, 1972.\n[26] B. G. Wybourne,Classical groups for physicists, New York, Wiley, 1974.\n[27] A. R. P. Rau and G. Alber, J. Phys. B: At. Mol. Opt. Phys.50, pp. 242001-1-9, 2017.\n[28] C. Cohen Tannoudji, B. Diu, and F. Laloe,Quantum mechanics, New York, Wiley, 1977.\n[29] V. Bargmann, Ann. Math.48, pp. 568-640, 1947.\n[30] L. C. Biedenharn, J. Nuyts, and N. Straumann, Ann. Inst. Henri Poincare3, pp. 13-39, 1965.\n[31] G. Chiribella, G. M. D’Ariano, and P. Perinotti, Laser Physics16, pp. 1572-1581, 2006.\n[32] R. R. Puri,Mathemati",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

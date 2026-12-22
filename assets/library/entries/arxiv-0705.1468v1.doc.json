@@ -136,11 +136,11 @@
           "heading": false
         },
         {
-          "term": "minimal energy",
+          "term": "global minimum",
           "heading": false
         },
         {
-          "term": "global minimum",
+          "term": "minimal energy",
           "heading": false
         },
         {
@@ -284,11 +284,11 @@
           "heading": false
         },
         {
-          "term": "white circles",
+          "term": "optimum value",
           "heading": false
         },
         {
-          "term": "optimum value",
+          "term": "white circles",
           "heading": false
         }
       ],
@@ -354,12 +354,12 @@
   "withheld": false,
   "keywords": [
     {
-      "term": "energy soliton",
-      "heading": false
-    },
-    {
       "term": "charge solitons",
       "heading": true
+    },
+    {
+      "term": "energy soliton",
+      "heading": false
     },
     {
       "term": "knot solitons",

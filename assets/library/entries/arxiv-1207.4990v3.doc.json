@@ -294,11 +294,11 @@
           "heading": false
         },
         {
-          "term": "szegő limit",
+          "term": "frac theta",
           "heading": false
         },
         {
-          "term": "frac theta",
+          "term": "szegő limit",
           "heading": false
         },
         {
@@ -398,7 +398,7 @@
           "heading": false
         },
         {
-          "term": "wmtb",
+          "term": "aligned left",
           "heading": false
         }
       ],
@@ -686,7 +686,7 @@
           "heading": false
         },
         {
-          "term": "sinh frac",
+          "term": "rho infty",
           "heading": false
         }
       ],

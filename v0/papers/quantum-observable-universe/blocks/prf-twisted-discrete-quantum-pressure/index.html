@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:twisted-discrete-quantum-pressure</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-twisted-discrete-quantum-pressure",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:twisted-discrete-quantum-pressure",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.TwistedQuantumPressure.twisted_quantum_pressure",
+  "leanVerified": true,
+  "text": "twisted-discrete-quantum-pressure-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-twisted-discrete-quantum-pressure/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:twisted-discrete-quantum-pressure</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-twisted-discrete-quantum-pressure</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:twisted-discrete-quantum-pressure">en/quantum-observable-universe/#prf:twisted-discrete-quantum-pressure</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof (Lean verified)</span> <strong>Proof.</strong> The pressure is a ratio, <code class="language-math math-inline">-(\Delta_U a)_A / a_A</code>, so anything that multiplies the numerator and the denominator at <code class="language-math math-inline">A</code> by the same unit leaves it alone. Every item comes from that observation together with one computation at a single edge.</p>
+<p><strong>(a)</strong> With <code class="language-math math-inline">U_{AB} = 1</code> the edge term <code class="language-math math-inline">U_{AB} a_B - a_A</code> is the untwisted difference <code class="language-math math-inline">a_B - a_A</code>, so the two Laplacians agree term by term, and so do the pressures.</p>
+<p><strong>(b)</strong> Look at the edge from <code class="language-math math-inline">A</code> to <code class="language-math math-inline">B</code> after the transformation. The new twist <code class="language-math math-inline">g_A U_{AB} g_B^{-1}</code> meets the new amplitude <code class="language-math math-inline">g_B a_B</code>, and the <code class="language-math math-inline">g_B^{-1}</code> cancels the <code class="language-math math-inline">g_B</code>, leaving <code class="language-math math-inline">g_A U_{AB} a_B</code>. The diagonal term <code class="language-math math-inline">g_A a_A</code> carries the same factor <code class="language-math math-inline">g_A</code>. So every edge term at <code class="language-math math-inline">A</code> is multiplied by <code class="language-math math-inline">g_A</code>, and so is the sum <code class="language-math math-inline">(\Delta_U a)_A</code>. The amplitude at <code class="language-math math-inline">A</code> is multiplied by the same <code class="language-math math-inline">g_A</code>, so the ratio <code class="language-math math-inline">Q^U_A</code> does not change. This is the discrete form of the minimal coupling: the phase of the matter field and the gauge field change together, so that the covariant difference <code class="language-math math-inline">U_{AB} a_B - a_A</code> transforms like <code class="language-math math-inline">a_A</code>.</p>
+<p><strong>(c)</strong> Apply (b) with the units <code class="language-math math-inline">g</code> to the twist <code class="language-math math-inline">U_{AB} = g_A^{-1} g_B</code>. The transformed twist is <code class="language-math math-inline">g_A\, g_A^{-1} g_B\, g_B^{-1} = 1</code>, and the transformed amplitude is <code class="language-math math-inline">g a</code>. By (b) the pressure of <code class="language-math math-inline">a</code> under the twist <code class="language-math math-inline">U</code> equals the pressure of <code class="language-math math-inline">g a</code> under the trivial twist, which is the untwisted pressure of <code class="language-math math-inline">g a</code> by (a).</p>
+<p><strong>(d)</strong> Around the triangle <code class="language-math math-inline">A \to B \to C \to A</code> the transformed holonomy is <code class="language-math math-inline">g_A U_{AB} g_B^{-1} \cdot g_B U_{BC} g_C^{-1} \cdot g_C U_{CA} g_A^{-1}</code>. Each <code class="language-math math-inline">g_X^{-1}</code> meets the <code class="language-math math-inline">g_X</code> of the next edge, and the last <code class="language-math math-inline">g_A^{-1}</code> meets the first <code class="language-math math-inline">g_A</code>, because <code class="language-math math-inline">K</code> is commutative. So the holonomy is unchanged. This is why (c) cannot remove a twist with a nontrivial holonomy: any gauge transformation of the trivial twist has every holonomy equal to <code class="language-math math-inline">1</code>.</p>
+<p><strong>(e)</strong> The hypothesis says <code class="language-math math-inline">-(\Delta_U a)_A = (E - W_A)\, a_A</code>. Dividing by the unit <code class="language-math math-inline">a_A</code> gives <code class="language-math math-inline">Q^U_A(a) = E - W_A</code>, as in the untwisted case. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-lemma" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:twisted-discrete-quantum-pressure</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.TwistedQuantumPressure.twisted_quantum_pressure</dd>
+<dt>leanVerified</dt><dd>true</dd>
+<dt>text</dt><dd>twisted-discrete-quantum-pressure-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

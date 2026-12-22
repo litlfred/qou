@@ -1014,12 +1014,12 @@
           "heading": false
         },
         {
-          "term": "bundles",
-          "heading": true
-        },
-        {
           "term": "begin array",
           "heading": false
+        },
+        {
+          "term": "bundles",
+          "heading": true
         },
         {
           "term": "corfu summer",
@@ -1056,11 +1056,11 @@
       "heading": false
     },
     {
-      "term": "xymatrix bullet",
+      "term": "itemize item",
       "heading": false
     },
     {
-      "term": "itemize item",
+      "term": "xymatrix bullet",
       "heading": false
     },
     {
@@ -1076,11 +1076,11 @@
       "heading": false
     },
     {
-      "term": "form alpha",
+      "term": "alpha circ",
       "heading": false
     },
     {
-      "term": "alpha circ",
+      "term": "form alpha",
       "heading": false
     },
     {

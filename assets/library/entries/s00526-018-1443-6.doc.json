@@ -854,12 +854,12 @@
       "heading": false
     },
     {
-      "term": "energy functionals",
-      "heading": false
-    },
-    {
       "term": "fractional sobolev",
       "heading": true
+    },
+    {
+      "term": "energy functionals",
+      "heading": false
     },
     {
       "term": "arc-length parametrized",

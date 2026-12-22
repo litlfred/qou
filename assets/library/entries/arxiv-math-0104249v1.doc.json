@@ -39,11 +39,11 @@
           "heading": false
         },
         {
-          "term": "irrationality measure",
+          "term": "moscow univ",
           "heading": false
         },
         {
-          "term": "moscow univ",
+          "term": "irrationality measure",
           "heading": false
         },
         {
@@ -55,15 +55,15 @@
           "heading": false
         },
         {
-          "term": "rivoal",
-          "heading": false
-        },
-        {
           "term": "e-print math",
           "heading": false
         },
         {
           "term": "aux entiers",
+          "heading": false
+        },
+        {
+          "term": "rivoal",
           "heading": false
         }
       ],
@@ -118,11 +118,11 @@
           "heading": false
         },
         {
-          "term": "rivoal",
+          "term": "lim log",
           "heading": false
         },
         {
-          "term": "lim log",
+          "term": "e-print math",
           "heading": false
         }
       ],
@@ -152,15 +152,11 @@
       "heading": false
     },
     {
-      "term": "rivoal",
+      "term": "e-print math",
       "heading": false
     },
     {
       "term": "irrationality measure",
-      "heading": false
-    },
-    {
-      "term": "e-print math",
       "heading": false
     },
     {
@@ -169,6 +165,10 @@
     },
     {
       "term": "valeurs irrationnelles",
+      "heading": false
+    },
+    {
+      "term": "rivoal",
       "heading": false
     },
     {

@@ -883,11 +883,11 @@
           "heading": true
         },
         {
-          "term": "sac",
+          "term": "ψab",
           "heading": false
         },
         {
-          "term": "ψab",
+          "term": "sac",
           "heading": false
         }
       ],
@@ -1166,12 +1166,12 @@
           "heading": false
         },
         {
-          "term": "sheaf",
-          "heading": true
-        },
-        {
           "term": "dgvect",
           "heading": false
+        },
+        {
+          "term": "sheaf",
+          "heading": true
         },
         {
           "term": "corr",

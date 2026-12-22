@@ -703,12 +703,12 @@
           "heading": false
         },
         {
-          "term": "quantum dimension",
-          "heading": true
-        },
-        {
           "term": "hbox dim",
           "heading": false
+        },
+        {
+          "term": "quantum dimension",
+          "heading": true
         },
         {
           "term": "mathbb hbox",
@@ -887,11 +887,11 @@
           "heading": false
         },
         {
-          "term": "qat n-i",
+          "term": "epsilon lambda",
           "heading": false
         },
         {
-          "term": "epsilon lambda",
+          "term": "qat n-i",
           "heading": false
         },
         {

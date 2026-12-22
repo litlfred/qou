@@ -2567,11 +2567,11 @@
           "heading": false
         },
         {
-          "term": "klein-gordon ﬁeld",
+          "term": "dµlµ",
           "heading": false
         },
         {
-          "term": "dµlµ",
+          "term": "klein-gordon ﬁeld",
           "heading": false
         },
         {
@@ -2583,7 +2583,7 @@
           "heading": false
         },
         {
-          "term": "equati ons",
+          "term": "pure yang-mills",
           "heading": false
         }
       ],
@@ -2735,11 +2735,11 @@
           "heading": false
         },
         {
-          "term": "provi",
+          "term": "yang-mills",
           "heading": false
         },
         {
-          "term": "yang-mills",
+          "term": "provi",
           "heading": false
         }
       ],
@@ -3683,23 +3683,23 @@
           "heading": false
         },
         {
-          "term": "cohomology",
-          "heading": true
-        },
-        {
           "term": "trsu",
           "heading": false
+        },
+        {
+          "term": "cohomology",
+          "heading": true
         },
         {
           "term": "casimir operators",
           "heading": false
         },
         {
-          "term": "independent casimir",
+          "term": "θ1θ",
           "heading": false
         },
         {
-          "term": "θ1θ",
+          "term": "independent casimir",
           "heading": false
         },
         {
@@ -4110,11 +4110,11 @@
           "heading": false
         },
         {
-          "term": "deﬁnition",
+          "term": "decomposition",
           "heading": false
         },
         {
-          "term": "decomposition",
+          "term": "deﬁnition",
           "heading": false
         },
         {

@@ -56,11 +56,11 @@
           "heading": false
         },
         {
-          "term": "poisson lie",
+          "term": "inﬁnitesimal dressing",
           "heading": false
         },
         {
-          "term": "inﬁnitesimal dressing",
+          "term": "poisson lie",
           "heading": false
         },
         {
@@ -252,11 +252,11 @@
       "heading": false
     },
     {
-      "term": "poisson structure",
+      "term": "monodromy data",
       "heading": false
     },
     {
-      "term": "monodromy data",
+      "term": "poisson structure",
       "heading": false
     }
   ],

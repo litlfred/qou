@@ -106,11 +106,11 @@
           "heading": false
         },
         {
-          "term": "polylog",
+          "term": "operatorname",
           "heading": false
         },
         {
-          "term": "operatorname",
+          "term": "polylog",
           "heading": false
         }
       ],

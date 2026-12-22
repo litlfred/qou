@@ -1058,12 +1058,12 @@
           "heading": true
         },
         {
-          "term": "compact lateral",
-          "heading": false
-        },
-        {
           "term": "deformations",
           "heading": true
+        },
+        {
+          "term": "compact lateral",
+          "heading": false
         },
         {
           "term": "lateral hexagon",

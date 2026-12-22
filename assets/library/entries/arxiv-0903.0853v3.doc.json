@@ -1950,11 +1950,11 @@
           "heading": true
         },
         {
-          "term": "roques",
+          "term": "linear difference",
           "heading": false
         },
         {
-          "term": "linear difference",
+          "term": "roques",
           "heading": false
         }
       ],
@@ -3131,11 +3131,11 @@
           "heading": true
         },
         {
-          "term": "underline text",
+          "term": "text ker",
           "heading": false
         },
         {
-          "term": "text ker",
+          "term": "underline text",
           "heading": false
         }
       ],
@@ -4525,11 +4525,11 @@
           "heading": false
         },
         {
-          "term": "jsfvqde",
+          "term": "begin pmatrix",
           "heading": false
         },
         {
-          "term": "begin pmatrix",
+          "term": "jsfvqde",
           "heading": false
         },
         {
@@ -4712,11 +4712,11 @@
           "heading": false
         },
         {
-          "term": "stokes phenomenon",
+          "term": "algebraicirregularity",
           "heading": false
         },
         {
-          "term": "algebraicirregularity",
+          "term": "stokes phenomenon",
           "heading": false
         },
         {
@@ -5837,11 +5837,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite rank",
+          "term": "k-module",
           "heading": false
         },
         {
-          "term": "k-module",
+          "term": "ﬁnite rank",
           "heading": false
         }
       ],

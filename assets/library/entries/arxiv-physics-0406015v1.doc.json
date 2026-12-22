@@ -1,0 +1,620 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-physics-0406015v1",
+  "title": "arxiv-physics-0406015v1",
+  "variant": "pdf",
+  "pages": 8,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 1,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Relativistic and Radiative Effects",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-relativistic-and-radiative-effects"
+    },
+    {
+      "level": 2,
+      "title": "Relativistic corrections",
+      "number": null,
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-relativistic-corrections"
+    },
+    {
+      "level": 2,
+      "title": "Self Energy and Radiative Lifetime",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-self-energy-and-radiative-lifetime"
+    },
+    {
+      "level": 2,
+      "title": "Radiative Lifetime: Asymptotics for Rydberg States",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-radiative-lifetime-asymptotics-for-rydberg-state"
+    },
+    {
+      "level": 2,
+      "title": "Self--Energy",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Conclusions",
+      "number": null,
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-conclusions"
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgments",
+      "number": null,
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-acknowledgments"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 269,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rydberg states",
+          "heading": false
+        },
+        {
+          "term": "bethe logarithms",
+          "heading": false
+        },
+        {
+          "term": "quantum electrodynamic",
+          "heading": false
+        },
+        {
+          "term": "freiburg",
+          "heading": false
+        },
+        {
+          "term": "radiative",
+          "heading": false
+        },
+        {
+          "term": "circular",
+          "heading": false
+        },
+        {
+          "term": "germany",
+          "heading": false
+        },
+        {
+          "term": "relativistic",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:physics/0406015v1 [physics.atom-ph] 3 Jun 2004 Relativistic and Radiative Energy Shifts for Rydberg State s Ulrich D. Jentschura, 1, 2 Eric-Olivier Le Bigot, 3 J¨ org Evers,2 Peter J. Mohr, 4 and Christoph H. Keitel 1, 2 1Max–Planck–Institut f¨ ur Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany 2Theoretische Quantendynamik, Physikalisches Institut, U niversit¨ at Freiburg, 79104 Freiburg im Breisgau,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": "2",
+      "words": 1147,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "circular rydberg",
+          "heading": false
+        },
+        {
+          "term": "rydberg states",
+          "heading": false
+        },
+        {
+          "term": "rydberg atoms",
+          "heading": false
+        },
+        {
+          "term": "radiative corrections",
+          "heading": false
+        },
+        {
+          "term": "radiative eﬀects",
+          "heading": false
+        },
+        {
+          "term": "highly-excited states",
+          "heading": false
+        },
+        {
+          "term": "excited circular",
+          "heading": false
+        },
+        {
+          "term": "electrodynamic corrections",
+          "heading": false
+        }
+      ],
+      "extract": "Circular Rydberg states ( n − 1 = l = |m|) have attracted attention in the past two decades, in part becau se the transitions among these states are resonant with typical mod es of microwave cavities. A convenient mechanism for the preparation of these states has been described in [1, 2, 3 ]. When coupled to the modes of a microwave cavity, the metastable Rydberg atoms undergo Rabi oscillations, le ading to a direct",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-relativistic-and-radiative-effects",
+      "number": null,
+      "title": "Relativistic and Radiative Effects",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-002-relativistic-corrections",
+      "number": null,
+      "title": "Relativistic corrections",
+      "level": 2,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": "2",
+      "labelEnd": "3",
+      "words": 178,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "relativistic",
+          "heading": true
+        },
+        {
+          "term": "hydrogenlike systems",
+          "heading": false
+        },
+        {
+          "term": "corrections",
+          "heading": true
+        },
+        {
+          "term": "brieﬂy recall",
+          "heading": false
+        }
+      ],
+      "extract": "We brieﬂy recall some basic facts about relativistic corrections to h ighly-excited states in hydrogenlike systems. The numerical values of the coeﬃcients multiplying the relativistic cor rections of order ( Zα)4mc2 are typically small for high-n states. In order to illustrate this point, we brieﬂy recall the expan sion of the Dirac bound-state energy in a hydrogenlike system in powers of Zα up to order ( Zα)4 (see,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-self-energy-and-radiative-lifetime",
+      "number": null,
+      "title": "Self Energy and Radiative Lifetime",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 279,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "radiative lifetime",
+          "heading": true
+        },
+        {
+          "term": "nlj",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic state",
+          "heading": false
+        },
+        {
+          "term": "ren",
+          "heading": false
+        },
+        {
+          "term": "self-energy",
+          "heading": false
+        },
+        {
+          "term": "energy levels",
+          "heading": false
+        }
+      ],
+      "extract": "In this article, we study radiative eﬀects in highly-excited hydrogen ic energy levels. Our focus is on the self-energy and the radiative lifetime. As pointed out in Ref. [27], the self-energ y and the radiative lifetime are intimately related to each other. Namely, the radiative lifetime of a hydrogenic state is proportional to the imaginary part of the expectation value of that state ⟨ψ|Σ ren|ψ⟩, where Σ ren is",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-radiative-lifetime-asymptotics-for-rydberg-state",
+      "number": null,
+      "title": "Radiative Lifetime: Asymptotics for Rydberg States",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 6,
+      "labelStart": "3",
+      "labelEnd": "6",
+      "words": 1964,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rydberg states",
+          "heading": true
+        },
+        {
+          "term": "lifetime",
+          "heading": true
+        },
+        {
+          "term": "circular rydberg",
+          "heading": false
+        },
+        {
+          "term": "quantum numbe",
+          "heading": false
+        },
+        {
+          "term": "nlj",
+          "heading": false
+        },
+        {
+          "term": "bethe logarithm",
+          "heading": false
+        },
+        {
+          "term": "principal quantum",
+          "heading": false
+        },
+        {
+          "term": "orbital angular",
+          "heading": false
+        }
+      ],
+      "extract": "To a good approximation, the lifetime of a highly-excited hydrogenic s tate does not depend on the spin of the electron, and it is only the principal quantum number and the orbital angular momentum which enter into the leading-order (nonrelativistic) expression for the decay rate of e xcited hydrogenic states. We denote the (leading-order) decay width of a state with principal quantum number n and orbital angular",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-conclusions",
+      "number": null,
+      "title": "Conclusions",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": "6",
+      "labelEnd": "7",
+      "words": 639,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "circular rydberg",
+          "heading": false
+        },
+        {
+          "term": "rydberg states",
+          "heading": false
+        },
+        {
+          "term": "lamb shift",
+          "heading": false
+        },
+        {
+          "term": "radiative corrections",
+          "heading": false
+        },
+        {
+          "term": "bethe logarithm",
+          "heading": false
+        },
+        {
+          "term": "laser-dressed",
+          "heading": false
+        },
+        {
+          "term": "hydrogenic",
+          "heading": false
+        },
+        {
+          "term": "highly-excited",
+          "heading": false
+        }
+      ],
+      "extract": "We have studied relativistic and radiative corrections for highly-exc ited hydrogenic states. In addition to S and P states, we have concentrated on circular Rydberg states (for w hichl =n − 1). We have observed on the relativistic and radiative corrections considered here that circular Rydberg s tate corrections have a faster asymptotic behavior (as a function of n) than states with a ﬁxed angular momentum. The",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-acknowledgments",
+      "number": null,
+      "title": "Acknowledgments",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 8,
+      "labelStart": "7",
+      "labelEnd": "8",
+      "words": 847,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jentschura",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "soﬀ",
+          "heading": false
+        },
+        {
+          "term": "drake",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "evers",
+          "heading": false
+        },
+        {
+          "term": "korobov",
+          "heading": false
+        },
+        {
+          "term": "lett",
+          "heading": false
+        }
+      ],
+      "extract": "U.D.J. and E.O.L. acknowledge support from the National Institute o f Standards and Technology during a number of research appointments. P. Indelicato is acknowledged for helpf ul discussions. J. Evers acknowledges support from the National German Academic Foundation. [1] R. G. Hulet and D. Kleppner, Phys. Rev. Lett. 51, 1430 (1983). [2] F. Roussel, M. Cheret, L. Chen, T. Bolzinger, G. Spiess, J . Hare, and M.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "circular rydberg",
+      "heading": true
+    },
+    {
+      "term": "rydberg states",
+      "heading": true
+    },
+    {
+      "term": "highly-excited states",
+      "heading": false
+    },
+    {
+      "term": "radiative corrections",
+      "heading": false
+    },
+    {
+      "term": "highly-excited hydrogenic",
+      "heading": false
+    },
+    {
+      "term": "rydberg atoms",
+      "heading": false
+    },
+    {
+      "term": "radiative lifetime",
+      "heading": true
+    },
+    {
+      "term": "radiative eﬀects",
+      "heading": false
+    },
+    {
+      "term": "radiative decay",
+      "heading": false
+    },
+    {
+      "term": "relativistic corrections",
+      "heading": true
+    },
+    {
+      "term": "lamb shift",
+      "heading": false
+    },
+    {
+      "term": "bethe logarithms",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "numbers n = 10 and l = 9, but diﬀerent magnetic quantum numbers. Figure (a) displays the density of the states with |m| = 9, in the plane of constant polar angle θ = π/2. In space, the probability density of the electron in this maximum-|m| state describes a circular shape, which is why circular sta",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "(color online.) Relative diﬀerence between the Bethe logarithm values presented in Tab. I and the asymptotic formula (9), for circular Rydberg states (l = n − 1) in the range 20 < n ≤ 60. Since zero is contained in all the error bars, the Bethe logarithms in Tab. I are fully consistent with the appr",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 9,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 8,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 8 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-physics-0406015v1"
+  }
+}

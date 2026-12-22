@@ -70,11 +70,11 @@
           "heading": false
         },
         {
-          "term": "ise department",
+          "term": "ece department",
           "heading": false
         },
         {
-          "term": "ece department",
+          "term": "ise department",
           "heading": false
         },
         {
@@ -315,11 +315,11 @@
       "heading": false
     },
     {
-      "term": "vector-valued lipschitz",
+      "term": "epsilon right",
       "heading": false
     },
     {
-      "term": "epsilon right",
+      "term": "vector-valued lipschitz",
       "heading": false
     },
     {

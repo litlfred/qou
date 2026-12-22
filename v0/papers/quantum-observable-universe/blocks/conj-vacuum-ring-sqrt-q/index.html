@@ -25,7 +25,8 @@
   "title": "Ribbon half-twist square root of $q$ over the aether ring",
   "uses": [
     "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
-    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-ring-sqrt-q-criterion"
   ],
   "tags": [
     "vacuum-ring",
@@ -34,7 +35,7 @@
     "inertia",
     "ribbon"
   ],
-  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQ",
+  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQCriterion.VacuumRingLoopSquare",
   "text": "vacuum-ring-sqrt-q.md",
   "provenance": "authored"
 }
@@ -70,9 +71,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-vacuum-ring-sqrt-q</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:vacuum-ring-sqrt-q">en/quantum-observable-universe/#conj:vacuum-ring-sqrt-q</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture I.3.16</span> <strong>Ribbon half-twist square root of <code class="language-math math-inline">q</code> over the aether ring.</strong> Let <code class="language-math math-inline">k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code> be the <a href="../../../../../en/quantum-observable-universe/#cor:vacuum-ring">vacuum ring</a>, let <code class="language-math math-inline">\delta \in k</code> be the fundamental loop value, and let <code class="language-math math-inline">k_q = k[x]/(x^2 - \delta x + 1)</code> be the <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether ring</a> with <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q = [x] \in k_q^{\times}</code>. In a ribbon model of a quantum observable universe over an <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether algebra</a> <code class="language-math math-inline">R</code> extending <code class="language-math math-inline">k_q</code>, <code class="language-math math-inline">R</code> contains a unit <code class="language-math math-inline">u \in R^{\times}</code> satisfying</p>
-<pre><code class="language-math math-display">  u^2 = q, \qquad u^4 - \delta u^2 + 1 = 0.</code></pre>
-<p>Neither the <a href="../../../../../en/quantum-observable-universe/#cor:vacuum-ring">vacuum ring</a> <code class="language-math math-inline">k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code> nor the quadratic extension <code class="language-math math-inline">k_q = k[x]/(x^2 - \delta x + 1)</code> supplies a square root of <code class="language-math math-inline">q</code> automatically: adjoining <code class="language-math math-inline">u</code> is a further quadratic ribbon half-twist extension <code class="language-math math-inline">k_q[u]/(u^2 - q) \cong k[u]/(u^4 - \delta u^2 + 1)</code> unless <code class="language-math math-inline">q</code> is already a square in <code class="language-math math-inline">R</code>. When such a unit <code class="language-math math-inline">u</code> is present, the one-strand chain inertia <code class="language-math math-inline">(q - 1)u^{-1}</code> equals <code class="language-math math-inline">u</code> times the one-strand shell inertia <code class="language-math math-inline">(q - 1)q^{-1}</code>, relating the two one-strand inertia forms inside <code class="language-math math-inline">R</code> without taking square roots outside the ring.</p>
+<p><span class="fa-block-kind">Conjecture I.3.17</span> <strong>Ribbon half-twist square root of <code class="language-math math-inline">q</code> over the aether ring.</strong> Let <code class="language-math math-inline">k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code> be the <a href="../../../../../en/quantum-observable-universe/#cor:vacuum-ring">vacuum ring</a>, let <code class="language-math math-inline">\delta \in k</code> be the fundamental loop value, and let <code class="language-math math-inline">k_q = k[x]/(x^2 - \delta x + 1)</code> be the <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether ring</a> with <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q = [x] \in k_q^{\times}</code>. In a ribbon model of a quantum observable universe, there are <code class="language-math math-inline">\varepsilon \in k</code> with <code class="language-math math-inline">\varepsilon^2 = 1</code> and a unit <code class="language-math math-inline">t \in k^{\times}</code> with</p>
+<pre><code class="language-math math-display">  t^2 = \delta + 2\varepsilon.</code></pre>
+<p>By the <a href="../../../../../en/quantum-observable-universe/#prop:vacuum-ring-sqrt-q-criterion">square-root criterion</a>, this holds exactly when <code class="language-math math-inline">k_q</code> itself contains a unit <code class="language-math math-inline">u</code> with <code class="language-math math-inline">u^2 = q</code>, namely <code class="language-math math-inline">u = t^{-1}(q + \varepsilon)</code>, over any commutative ring <code class="language-math math-inline">k</code>. When <code class="language-math math-inline">k</code> is a domain, <code class="language-math math-inline">\varepsilon = \pm 1</code> and the condition says that <code class="language-math math-inline">\delta + 2</code> or <code class="language-math math-inline">\delta - 2</code> is the square of a unit. The condition depends on the pair <code class="language-math math-inline">(k, \delta)</code>. For a loop value of the form <code class="language-math math-inline">\delta = A^2 + A^{-2}</code> with <code class="language-math math-inline">A \in k^{\times}</code>, <code class="language-math math-inline">t = A + A^{-1}</code> (with <code class="language-math math-inline">\varepsilon = 1</code>) or <code class="language-math math-inline">t = A - A^{-1}</code> (with <code class="language-math math-inline">\varepsilon = -1</code>) satisfies <code class="language-math math-inline">t^2 = \delta + 2\varepsilon</code>, so the condition holds whenever one of them is a unit. For the opposite sign, <code class="language-math math-inline">\delta = -A^2 - A^{-2}</code>, both <code class="language-math math-inline">\delta + 2</code> and <code class="language-math math-inline">\delta - 2</code> are minus a square, and at <code class="language-math math-inline">A = 2</code> over <code class="language-math math-inline">\mathbb{Q}</code> the condition fails for that pair; this is a statement about <code class="language-math math-inline">(k, \delta)</code>, not a ribbon model that refutes the conjecture. When such a <code class="language-math math-inline">u</code> is present, the one-strand chain inertia <code class="language-math math-inline">(q - 1)u^{-1}</code> equals <code class="language-math math-inline">u</code> times the one-strand shell inertia <code class="language-math math-inline">(q - 1)q^{-1}</code>, relating the two one-strand inertia forms inside <code class="language-math math-inline">k_q</code> without taking square roots outside the ring.</p>
 </div>
 
 </section>
@@ -82,9 +83,9 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>conj:vacuum-ring-sqrt-q</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Ribbon half-twist square root of $q$ over the aether ring</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/cor-vacuum-ring</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/cor-vacuum-ring</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-vacuum-ring-sqrt-q-criterion</li></ul></dd>
 <dt>tags</dt><dd><ul><li>vacuum-ring</li><li>aether-ring</li><li>conjecture</li><li>inertia</li><li>ribbon</li></ul></dd>
-<dt>leanRef</dt><dd>qou:QOU.Observations.VacuumRingSqrtQ</dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.VacuumRingSqrtQCriterion.VacuumRingLoopSquare</dd>
 <dt>text</dt><dd>vacuum-ring-sqrt-q.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

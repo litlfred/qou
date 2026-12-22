@@ -399,6 +399,13 @@ AB  - We study various non-perturbative approaches to the quantization of the Se
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-2604.06806v1
+AU  - Alber, G.
+TI  - Perturbative hydrogenic Lamb shifts and radiative decay rates -- an so(4,2)-based algebraic approach
+UR  - https://arxiv.org/abs/2604.06806
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-math-9802116v1
 AU  - Albuquerque1, Helena
 TI  - Quasialgebra structure of the octonions
@@ -2933,6 +2940,16 @@ AB  - In this paper we construct a unitary matrix model that captures the asympt
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-2305.18229v1
+AU  - Dynamical Symmetries of the H Atom, One of the
+TI  - Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts
+DA  - D:20230530
+DO  - 10.3390/sym00000000
+UR  - https://arxiv.org/abs/2305.18229
+AB  - Understanding the hydrogen atom has been at the heart of modern physics. Exploring the symmetry of the most fundamental two body system has led to advances in atomic physics, quantum mechanics, quantum electrodynamics, and elementary particle physics. In this pedagogic review we present an integrated treatment of the symmetries of the Schrodinger hydrogen atom, including the classical atom, the SO(4) degeneracy group, the non-invariance group or spectrum generating group SO(4,1) and the expanded group SO(4,2). After giving a brief history of these discoveries, most of which took place from 1935-1975, we focus on the physics of the hydrogen atom, providing a background discussion of the symmetries, providing explicit expressions for all the manifestly Hermitian generators in terms of position and momenta operators in a Cartesian space, explaining the action of the generators on the basis states, and giving a unified treatment of the bound and continuum states in terms of eigenfunctions that have the same quantum numbers as the ordinary bound states. We present some new results from SO(4,2) group theory that are useful in a practical application, the computation of the first order Lamb shift in the hydrogen atom. By using SO(4,2) methods, we are able to obtain a generating function for the radiative shift for all levels. Students, non-experts and the new generation of scientists may find the clearer, integrated presentation of the symmetries of the hydrogen atom helpful and illuminating. Experts will find new perspectives, even some surprises.
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-hep-ph-0702263v1
 AU  - Ecker, Gerhard
 TI  - Chiral Low-Energy Constants ∗
@@ -4796,6 +4813,21 @@ AB  - We review and further develop the framework in [10] of the sta- tionary th
 ER  - 
 
 TY  - JOUR
+ID  - arxiv-physics-0406015v1
+AU  - Jentschura, Ulrich D.
+AU  - 1
+AU  - Bigot, 2 Eric-Olivier Le
+AU  - Evers, 3 Jörg
+AU  - Mohr, 2 Peter J.
+AU  - 4
+AU  - 1, Christoph H. Keitel
+AU  - 2
+TI  - Relativistic and Radiative Energy Shifts for Rydberg State s
+DA  - D:20220622
+UR  - https://arxiv.org/abs/physics/0406015
+ER  - 
+
+TY  - JOUR
 ID  - arxiv-0706.2213v3
 AU  - JÉR ÔME DUBOIS, VU HUYNH
 AU  - YAMAGUCHI, YOSHIKAZU
@@ -4848,6 +4880,16 @@ TY  - GEN
 ID  - joannopoulos2008
 TI  - joannopoulos2008
 DA  - D:20080225
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-2007.08280v4
+AU  - JOHAN COMMELIN, PHILIPP HABEGGER
+AU  - HUBER, ANNETTE
+TI  - EXPONENTIAL PERIODS AND O-MINIMALITY
+DA  - D:20250330
+UR  - https://arxiv.org/abs/2007.08280
+AB  - Let α ∈ C be an exponential period. This paper shows that the real and imaginary part of α are up to signs volumes of sets deﬁnable without parameters in the o-minimal structure gen erated by the real exponential function and sin |[0, 1]. This is a weaker analogue of the precise characterisation of ordinary periods as number s whose real and imaginary part are up to signs volumes of Q-semi-algebraic sets. Furthermore, we deﬁne a notion of naive exponential period and com- pare it to the existing notions using cohomological methods . In particu- lar, naive exponential periods are the same as periods of exponential Nori motives, which justiﬁes that the deﬁnition of naive exponen tial periods singles out the correct set of complex numbers to be called exponential periods.
 ER  - 
 
 TY  - JOUR
@@ -5344,6 +5386,15 @@ TY  - GEN
 ID  - 1172-2
 TI  - L^2-torsion of 3-manifolds
 DA  - D:20080313
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-1303.1856v6
+AU  - LAGARIAS, JEFFREY C.
+TI  - EULER’S CONSTANT: EULER’S WORK AND MODERN DEVELOPMENTS
+DA  - D:20131027
+UR  - https://arxiv.org/abs/1303.1856
+AB  - This paper has two parts. The ﬁrst part surveys Euler’s work o n the con- stant γ = 0 .57721... bearing his name, together with some of his related work on th e gamma function, values of the zeta function, and divergent s eries. The second part describes various mathematical developments involving Eu ler’s constant, as well as another constant, the Euler-Gompertz constant. These deve lopments include connec- tions with arithmetic functions and the Riemann hypothesis , and with sieve methods, random permutations, and random matrix products. It also in cludes recent results on Diophantine approximation and transcendence related to Eu ler’s constant.
 ER  - 
 
 TY  - JOUR
@@ -7871,6 +7922,14 @@ TI  - Asymptotics of characters of symmetric groups, genus expansion and free pr
 DA  - D:20210902
 UR  - https://arxiv.org/abs/math/0411647
 AB  - The convolution of indicators of two conjugacy classes on the symmetric group Sq is usually a complicated linear combination of indicators of many conjugacy classes. Similarly, a product of the mo- ments of the Jucys–Murphy element involves many conjugacy classes with complicated coefﬁcients. In this article we consider a combinato- rial setup which allows us to manipulate such products easily: to each conjugacy class we associate a two-dimensional surface and the asymp- totic properties of the conjugacy class depend only on the genus of the resulting surface. This construction closely resembles the genus expan- sion from the random matrix theory. As the main application we study irreducible representations of symmetric groups Sq for large q. We ﬁnd the asymptotic behavior of characters when the corresponding Young di- agram rescaled by a factor q−1/2 converge to a prescribed shape. The character formula (known as the Kerov polynomial) can be viewed as a power series, the terms of which correspond to two-dimensional surfaces with prescribed genus and we compute explicitly the ﬁrst two terms, thus we prove a conjecture of Biane. 1.1. Irreducible representations of large symmetric groups. Irreducible representations of symmetric groups are in the one-to-one correspondence with Young diagrams and due to algorithms such as Murnaghan–Nakayama rule or Robinson–Littlewood rule the essential questions concerning repre- sentations and characters of symmetric groups can be answered by a com- binatorial study of the corresponding Young diagrams [Ful97]. However, when one studies the asymptotic properties of large symmetric groups, the work with Young tableaux becomes cumbersome and one is in the need to ﬁnd another object which would encode the same information in a more convenient way. Alternatively, one can state the above problem as follows: a typical partition of a large number q (or equivalently, a Young diagram with q boxes) is a collection of at least √q numbers, hence
+ER  - 
+
+TY  - JOUR
+ID  - arxiv-2608.06005v2
+AU  - Snodgrass, Ben
+TI  - Periods of E-operators
+UR  - https://arxiv.org/abs/2608.06005
+AB  - We define an enlargement of the class of exponential periods by applying the rapid decay cohomology theory of Hien to a larger class of integrable connections on varieties than those twisted by a regular function. The main and motivating examples are given by those associated toE-operators. This delivers a method to realise a class of absolutely convergent integrals involvingE-functions as matrix elements of a period pairing, which we callE-periods. Furthermore, we generalise rapid decay cohomology to singular varieties and prove a version of Nori’s basic lemma in this setting.
 ER  - 
 
 TY  - JOUR

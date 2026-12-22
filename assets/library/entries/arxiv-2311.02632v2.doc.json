@@ -801,6 +801,10 @@
           "heading": false
         },
         {
+          "term": "findp",
+          "heading": false
+        },
+        {
           "term": "chi rangle",
           "heading": false
         },
@@ -818,10 +822,6 @@
         },
         {
           "term": "character table",
-          "heading": false
-        },
-        {
-          "term": "approximate values",
           "heading": false
         },
         {
@@ -932,11 +932,11 @@
           "heading": false
         },
         {
-          "term": "coxeter groups",
+          "term": "riemann surfaces",
           "heading": false
         },
         {
-          "term": "riemann surfaces",
+          "term": "coxeter groups",
           "heading": false
         },
         {

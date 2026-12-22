@@ -445,11 +445,11 @@
           "heading": false
         },
         {
-          "term": "principal g-bundle",
+          "term": "categorical group",
           "heading": false
         },
         {
-          "term": "categorical group",
+          "term": "principal g-bundle",
           "heading": false
         },
         {
@@ -457,7 +457,7 @@
           "heading": false
         },
         {
-          "term": "lie crossed",
+          "term": "two-dimensional holonomy",
           "heading": false
         }
       ],
@@ -1319,11 +1319,11 @@
           "heading": false
         },
         {
-          "term": "ccg",
+          "term": "crossed module",
           "heading": false
         },
         {
-          "term": "crossed module",
+          "term": "ccg",
           "heading": false
         },
         {

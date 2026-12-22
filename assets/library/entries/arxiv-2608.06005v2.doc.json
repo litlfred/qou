@@ -1,0 +1,1196 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2608.06005v2",
+  "title": "arxiv-2608.06005v2",
+  "variant": "pdf",
+  "pages": 23,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Overview of this article",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-overview-of-this-article"
+    },
+    {
+      "level": 2,
+      "title": "Comparison with previous work",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-comparison-with-previous-work"
+    },
+    {
+      "level": 1,
+      "title": "Connections of exponential type",
+      "number": null,
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-connections-of-exponential-type"
+    },
+    {
+      "level": 2,
+      "title": "Rapid decay cohomology",
+      "number": null,
+      "page": 6,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-rapid-decay-cohomology"
+    },
+    {
+      "level": 2,
+      "title": "Connections of exponential type",
+      "number": null,
+      "page": 7,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-connections-of-exponential-type"
+    },
+    {
+      "level": 2,
+      "title": "A simpler way to compute RD cohomology",
+      "number": null,
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-a-simpler-way-to-compute-rd-cohomology"
+    },
+    {
+      "level": 3,
+      "title": "Preliminaries",
+      "number": null,
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-preliminaries"
+    },
+    {
+      "level": 3,
+      "title": "Results",
+      "number": null,
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-results"
+    },
+    {
+      "level": 1,
+      "title": "Review of perverse sheaves on the affine line",
+      "number": null,
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-review-of-perverse-sheaves-on-the-affine-line"
+    },
+    {
+      "level": 1,
+      "title": "A vanishing result",
+      "number": null,
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-a-vanishing-result"
+    },
+    {
+      "level": 1,
+      "title": "Comparison to perverse cohomology",
+      "number": null,
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-comparison-to-perverse-cohomology"
+    },
+    {
+      "level": 2,
+      "title": "A basic lemma",
+      "number": null,
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-a-basic-lemma"
+    },
+    {
+      "level": 1,
+      "title": "Endowing RD cohomology with a rational structure",
+      "number": null,
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-endowing-rd-cohomology-with-a-rational-structure"
+    },
+    {
+      "level": 2,
+      "title": "Determining the Q()-structure",
+      "number": null,
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-determining-the-q-structure"
+    },
+    {
+      "level": 1,
+      "title": "Conclusion and outlook",
+      "number": null,
+      "page": 21,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-conclusion-and-outlook"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 95,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "decay cohomology",
+          "heading": false
+        },
+        {
+          "term": "ofe-operators",
+          "heading": false
+        }
+      ],
+      "extract": "Periods ofE-operators Ben Snodgrass Abstract We define an enlargement of the class of exponential periods by applying the rapid decay cohomology theory of Hien to a larger class of integrable connections on varieties than those twisted by a regular function. The main and motivating examples are given by those associated toE-operators. This delivers a method to realise a class of absolutely convergent integrals",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 3,
+      "labelStart": "1",
+      "labelEnd": "3",
+      "words": 1438,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "rham cohomology",
+          "heading": false
+        },
+        {
+          "term": "exponential motives",
+          "heading": false
+        },
+        {
+          "term": "singular cohomology",
+          "heading": false
+        },
+        {
+          "term": "and00a",
+          "heading": false
+        },
+        {
+          "term": "cohomology groups",
+          "heading": false
+        },
+        {
+          "term": "rham complex",
+          "heading": false
+        }
+      ],
+      "extract": "1.1 Overview of this article . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 1.2 Comparison with previous work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 2 Connections of exponential type 5 2.1 Rapid decay cohomology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.2 Connections of exponential type . . . . . . . . . . . . . . . .",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-overview-of-this-article",
+      "number": null,
+      "title": "Overview of this article",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 4,
+      "labelStart": "3",
+      "labelEnd": "4",
+      "words": 388,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "ofe-periods",
+          "heading": false
+        },
+        {
+          "term": "decay cohomology",
+          "heading": false
+        },
+        {
+          "term": "nori",
+          "heading": false
+        },
+        {
+          "term": "ane-operator",
+          "heading": false
+        },
+        {
+          "term": "rational structure",
+          "heading": false
+        },
+        {
+          "term": "motives",
+          "heading": false
+        }
+      ],
+      "extract": "In this paper, we consider a special case in which there is a natural way to choose a rational structure over a small field, namely some cyclotomic fieldQ(ζ), where we take a connectionEonGm ofexponential type, satisfying two additional mild conditions. The connection associated to anE-operator automatically satisfies two of the three conditions. Considered as meromorphic connections onP1, such objects have a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-comparison-with-previous-work",
+      "number": null,
+      "title": "Comparison with previous work",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": "4",
+      "labelEnd": "5",
+      "words": 939,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "decay cohomology",
+          "heading": false
+        },
+        {
+          "term": "stokes constants",
+          "heading": false
+        },
+        {
+          "term": "xis",
+          "heading": false
+        },
+        {
+          "term": "punctured disc",
+          "heading": false
+        },
+        {
+          "term": "cohomology groups",
+          "heading": false
+        },
+        {
+          "term": "normal crossings",
+          "heading": false
+        },
+        {
+          "term": "perverse",
+          "heading": false
+        }
+      ],
+      "extract": "The main inspiration for this article is the body of work on algebraic connections twisted by a regular function and the associated tools. In vague terms, what we show here is that some methods in the twisted case can be applied in a similar way to study a class of connections that are, on the face of it, significantly more complicated. The main obstruction is the Stokes phenomenon, which states that the behaviour",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-connections-of-exponential-type",
+      "number": null,
+      "title": "Connections of exponential type",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": "5",
+      "labelEnd": "6",
+      "words": 82,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "thateis",
+          "heading": false
+        },
+        {
+          "term": "ane-operator",
+          "heading": false
+        }
+      ],
+      "extract": "In this section, we recall Hien’s notion of rapid decay homology [Hie09] and give the definition of the dual cohomology theory along with its relative version. We then take a connection of exponential typeEon Gm satisfying a certain condition (see 2.12) and construct a new sheaf that also calculates rapid decay cohomology off∗E, wheref:X→G m is a morphism. In practice, we are interested in the case thatEis",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-rapid-decay-cohomology",
+      "number": null,
+      "title": "Rapid decay cohomology",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 7,
+      "labelStart": "6",
+      "labelEnd": "7",
+      "words": 563,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rapid decay",
+          "heading": true
+        },
+        {
+          "term": "eyc exc",
+          "heading": false
+        },
+        {
+          "term": "crd exc",
+          "heading": false
+        },
+        {
+          "term": "modd exc",
+          "heading": false
+        },
+        {
+          "term": "decay cohomology",
+          "heading": true
+        },
+        {
+          "term": "moderate growth",
+          "heading": false
+        },
+        {
+          "term": "rham complexes",
+          "heading": false
+        },
+        {
+          "term": "rham complex",
+          "heading": false
+        }
+      ],
+      "extract": "LetFbe an integrable connection on a smooth varietyXover a number fieldk, that is, aD X-module which is locally free as anOX-module. Hien [Hie09] defines certain so-calledrapid decay homologygroups Hrd i (X,F)which are constructed so that there is a canonical perfect pairing between them and the algebraic de Rham cohomology groups ofF. To the knowledge of the author, the definition of the dual rapid decay",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-connections-of-exponential-type",
+      "number": null,
+      "title": "Connections of exponential type",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 10,
+      "labelStart": "7",
+      "labelEnd": "10",
+      "words": 923,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sector centred",
+          "heading": false
+        },
+        {
+          "term": "anti-stokes line",
+          "heading": false
+        },
+        {
+          "term": "moderate growth",
+          "heading": false
+        },
+        {
+          "term": "eλiz",
+          "heading": false
+        },
+        {
+          "term": "analytic continuation",
+          "heading": false
+        },
+        {
+          "term": "pointσ",
+          "heading": false
+        },
+        {
+          "term": "bfb",
+          "heading": false
+        },
+        {
+          "term": "horizontal sections",
+          "heading": false
+        }
+      ],
+      "extract": "LetFbe a meromorphic connection overk(t). We may consider the formal completion over a ramified cover bFb :=k((t 1 b ))⊗k(t)F,b≥1. Recall the following well-known result of Levelt and Turrittin [Tur55, Lev75], see also [KW20]. For some (minimal)bthere exist regular singular connectionsRi overC(t 1 b )and distinct exponentsf i∈k((t 1 b ))/t−1k[[t 1 b ]]such that bFb≃ M i∈I Ri⊗k(t 1 b )k(t 1 b )efi,(2.11) whereIis an",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-a-simpler-way-to-compute-rd-cohomology",
+      "number": null,
+      "title": "A simpler way to compute RD cohomology",
+      "level": 2,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 129,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "decay cohomology",
+          "heading": false
+        },
+        {
+          "term": "connectionf",
+          "heading": false
+        },
+        {
+          "term": "satisfyinga",
+          "heading": false
+        }
+      ],
+      "extract": "We now wish to investigate the rapid decay cohomology of the pullback connectionf∗E, wheref:X→G m is a regular, non-vanishing function andE∈Mod(D Gm)satisfiesAas above. We construct in several steps a more tangible sheaf that also computes rapid decay cohomology of the triple(X,Y,f∗E), whereY⊂X is a closed subvariety. Put simply, we reduce rapid decay cohomology in this setting to relative cohomology with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-preliminaries",
+      "number": null,
+      "title": "Preliminaries",
+      "level": 3,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "11",
+      "words": 384,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exc",
+          "heading": false
+        },
+        {
+          "term": "lmod",
+          "heading": false
+        },
+        {
+          "term": "moderate growth",
+          "heading": false
+        },
+        {
+          "term": "obl",
+          "heading": false
+        },
+        {
+          "term": "chh",
+          "heading": false
+        },
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "eyc",
+          "heading": false
+        },
+        {
+          "term": "horizontal sections",
+          "heading": false
+        }
+      ],
+      "extract": "The expert and the uninterested reader may look at only (2.24), the statement of Lemma 2.10 and skip to Section 2.3.2. First, we note that as in the twisted case [CHH20, FJ20], we do not have to use the ‘full’ blow-up; we can safely discard parts of it without disturbing the cohomology groups of our sheaves. Take a compactification Xc ⊃XwithD:= Xc\\Xa divisor with simple normal crossings such thatfextends to a map fc",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-results",
+      "number": null,
+      "title": "Results",
+      "level": 3,
+      "pageStart": 11,
+      "pageEnd": 14,
+      "labelStart": "11",
+      "labelEnd": "14",
+      "words": 1439,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "growth λiz",
+          "heading": false
+        },
+        {
+          "term": "moderate growth",
+          "heading": false
+        },
+        {
+          "term": "ggm",
+          "heading": false
+        },
+        {
+          "term": "asymptotic growth",
+          "heading": false
+        },
+        {
+          "term": "normal crossings",
+          "heading": false
+        },
+        {
+          "term": "cri",
+          "heading": false
+        },
+        {
+          "term": "decay cohomology",
+          "heading": false
+        },
+        {
+          "term": "parallel transport",
+          "heading": false
+        }
+      ],
+      "extract": "We now begin the work that provides the foundations for the main results of this paper. From now on, Lmod is considered as a sheaf ongGm. Lemma 2.11.There is an isomorphism coker(Lmod ,→L)≃ M i (ιSi )∗Cri (2.28) whereι Si :Si ,→gGm is the inclusion. Proof.At each non-anti Stokes directionσ∈∂ gGm, we have the Stokes decomposition Lσ =⊕ i∈ISti σ (2.29) where Sti σ consists of sections ofLwhose analytic continuations",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-review-of-perverse-sheaves-on-the-affine-line",
+      "number": null,
+      "title": "Review of perverse sheaves on the affine line",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 16,
+      "labelStart": "14",
+      "labelEnd": "16",
+      "words": 538,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "anya perv",
+          "heading": false
+        },
+        {
+          "term": "constructible sheaf",
+          "heading": false
+        },
+        {
+          "term": "perverse sheaf",
+          "heading": false
+        },
+        {
+          "term": "vanishing cohomology",
+          "heading": false
+        },
+        {
+          "term": "decay cohomology",
+          "heading": false
+        },
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "additive convolution",
+          "heading": false
+        },
+        {
+          "term": "sheaves",
+          "heading": true
+        }
+      ],
+      "extract": "We briefly review some key results on perverse sheaves on the affine line. LetF •∈D b c(Q)be a complex ofQ-sheaves onA 1 such that the cohomology sheaves are constructible. ThenF • is a perverse sheaf if and only if the following conditions hold: •H i(F•) = 0unlessi∈{−1,0}. •H −1(F•)has no non-zero global sections with finite support. •H 0(F•)is a skyscraper sheaf. The full subcategory Perv0 ⊂Perv consisting of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-a-vanishing-result",
+      "number": null,
+      "title": "A vanishing result",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 17,
+      "labelStart": "16",
+      "labelEnd": "17",
+      "words": 656,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cohomology groups",
+          "heading": false
+        },
+        {
+          "term": "zero cohomology",
+          "heading": false
+        },
+        {
+          "term": "exact sequence",
+          "heading": false
+        },
+        {
+          "term": "induction hypothesis",
+          "heading": false
+        },
+        {
+          "term": "compact topological",
+          "heading": false
+        },
+        {
+          "term": "local system",
+          "heading": false
+        },
+        {
+          "term": "perv",
+          "heading": false
+        },
+        {
+          "term": "topological space",
+          "heading": false
+        }
+      ],
+      "extract": "In this section, we prove the vanishing of certain cohomology groups, which shall be used in the results of Section 5 on perverse sheaves and rapid decay cohomology (Proposition 5.1). The results in this section only depend of the structure of the varietyXas a topological space, so we can work over the category of locally compact topological spaces. In the following, we use the notationz a b Cto denote a rank 1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-comparison-to-perverse-cohomology",
+      "number": null,
+      "title": "Comparison to perverse cohomology",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 19,
+      "labelStart": "17",
+      "labelEnd": "19",
+      "words": 552,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "perv",
+          "heading": false
+        },
+        {
+          "term": "canonical isomorphism",
+          "heading": false
+        },
+        {
+          "term": "exact triangle",
+          "heading": false
+        },
+        {
+          "term": "sheafification",
+          "heading": false
+        },
+        {
+          "term": "corr",
+          "heading": false
+        },
+        {
+          "term": "perverse",
+          "heading": true
+        },
+        {
+          "term": "sheaves",
+          "heading": false
+        },
+        {
+          "term": "sheaf",
+          "heading": false
+        }
+      ],
+      "extract": "Now we follow arguments in [FJ20, §3.2, 3.3], adapted to our setting, that will lead us to a perverse sheaf associated to(X,Y,f,E)from which we can recover rapid decay cohomology, whereXis any variety overk, Ya closed subvariety,f:X→G m andE∈Mod(D Gm)satisfiesA qu + . The application is this paper is the basic lemma (Corollary 5.6). Recall thatp1 :X×A 1→Xandp 2 :X×A 1→A 1 denote the projections. Proposition",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-a-basic-lemma",
+      "number": null,
+      "title": "A basic lemma",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 19,
+      "labelStart": "19",
+      "labelEnd": "19",
+      "words": 124,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "basic lemma",
+          "heading": true
+        },
+        {
+          "term": "xsuch",
+          "heading": false
+        },
+        {
+          "term": "dimensiond",
+          "heading": false
+        },
+        {
+          "term": "letf",
+          "heading": false
+        }
+      ],
+      "extract": "Just as in the exponential case, the perverse realisation provides a quick proof of a basic lemma, with the help of Beilison’s famous result: Theorem 5.5(Beilinson’s basic lemma).Letf:X→Sbe a morphism of quasi-projective varieties and letFbe a perverse sheaf onX. Setd= dimX. Then there exists a dense open subsetj:U ,→Xsuch that pHi(Rf∗j!j−1F) = 0for alli<0.(5.19) Proposition 5.6(Basic lemma).LetXbe an affine variety",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-endowing-rd-cohomology-with-a-rational-structure",
+      "number": null,
+      "title": "Endowing RD cohomology with a rational structure",
+      "level": 1,
+      "pageStart": 19,
+      "pageEnd": 19,
+      "labelStart": "19",
+      "labelEnd": "19",
+      "words": 188,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "local system",
+          "heading": false
+        },
+        {
+          "term": "canonical isomorphism",
+          "heading": false
+        },
+        {
+          "term": "assumptiona",
+          "heading": false
+        },
+        {
+          "term": "eachi",
+          "heading": false
+        },
+        {
+          "term": "ofc-vector",
+          "heading": false
+        }
+      ],
+      "extract": "LetK⊂Cbe a subring of the complex numbers. In the following, we assume for ease of notation that Y=∅. Definition 6.1.AK-rational structure on a local system ofC-vector spacesLis a local system ofK- modulesL K together with an isomorphism of complex local systemsLK⊗K C ∼ − →L. We can now state the main result of this paper. Theorem 6.2.LetXbe a (smooth) variety overkand letY⊂Xbe a closed subvariety. We take E",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-determining-the-q-structure",
+      "number": null,
+      "title": "Determining the Q()-structure",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 21,
+      "labelStart": "19",
+      "labelEnd": "21",
+      "words": 584,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rapid decay",
+          "heading": false
+        },
+        {
+          "term": "jordan block",
+          "heading": false
+        },
+        {
+          "term": "entries inq",
+          "heading": false
+        },
+        {
+          "term": "e2πiq",
+          "heading": false
+        },
+        {
+          "term": "thee-periods",
+          "heading": false
+        },
+        {
+          "term": "decay direction",
+          "heading": false
+        },
+        {
+          "term": "logm",
+          "heading": false
+        },
+        {
+          "term": "cohomology groups",
+          "heading": false
+        }
+      ],
+      "extract": "Recall that any connection onGm of typeEhas a basis of solutions of the form \u0000F1 ... F n \u0001 zΓ0,(6.4) 19 withF i anE-function andΓ 0 an upper triangular matrix with entries inQ. More explicitly, assumingΓ0 to be in Jordan normal form and restricting attention to the top Jordan block of sizem>0and eigenvalue q∈Q, the solutions are of the form zq· \u0012 F1,F 2 +F 1 log(z),F 3 +F 2 log(z) +F 1 log2(z) 2! ,...,F m +Fm−1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-conclusion-and-outlook",
+      "number": null,
+      "title": "Conclusion and outlook",
+      "level": 1,
+      "pageStart": 21,
+      "pageEnd": 23,
+      "labelStart": "21",
+      "labelEnd": "23",
+      "words": 948,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "javier fresán",
+          "heading": false
+        },
+        {
+          "term": "exponential periods",
+          "heading": false
+        },
+        {
+          "term": "société mathématique",
+          "heading": false
+        },
+        {
+          "term": "tanguy rivoal",
+          "heading": false
+        },
+        {
+          "term": "yves andré",
+          "heading": false
+        },
+        {
+          "term": "arithmetic gevrey",
+          "heading": false
+        },
+        {
+          "term": "marco hien",
+          "heading": false
+        },
+        {
+          "term": "maxim kontsevich",
+          "heading": false
+        }
+      ],
+      "extract": "The broad goal of this paper is to define a generalisation of the exponential periods by considering a wider class of algebraicD-modules than the exponential twists of the structure sheaf. Our investigation has shone some light on the circumstances under which one can reasonably expect to be able to perform such a construction. In this setting, our version of rapid decay cohomology on singular varieties and Nori’s",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 1,
+        "items": [
+          "Introduction"
+        ]
+      },
+      "found_not_listed": {
+        "count": 0,
+        "items": []
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "rapid decay",
+      "heading": true
+    },
+    {
+      "term": "decay cohomology",
+      "heading": true
+    },
+    {
+      "term": "perverse cohomology",
+      "heading": true
+    },
+    {
+      "term": "calculates rapid",
+      "heading": false
+    },
+    {
+      "term": "singular cohomology",
+      "heading": false
+    },
+    {
+      "term": "dual rapid",
+      "heading": false
+    },
+    {
+      "term": "cohomology groups",
+      "heading": false
+    },
+    {
+      "term": "perverse sheaf",
+      "heading": false
+    },
+    {
+      "term": "rham cohomology",
+      "heading": false
+    },
+    {
+      "term": "relative cohomology",
+      "heading": false
+    },
+    {
+      "term": "decay homology",
+      "heading": false
+    },
+    {
+      "term": "exponential periods",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "A diagram of (cid:103)Gm",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 16,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 17,
+      "note": "3 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p21); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 17 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2608.06005v2"
+  }
+}

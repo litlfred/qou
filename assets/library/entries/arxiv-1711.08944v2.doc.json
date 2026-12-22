@@ -158,12 +158,12 @@
           "heading": false
         },
         {
-          "term": "largest eigenvalue",
-          "heading": true
-        },
-        {
           "term": "cdots vdots",
           "heading": false
+        },
+        {
+          "term": "largest eigenvalue",
+          "heading": true
         },
         {
           "term": "ddots vdots",
@@ -264,11 +264,11 @@
       "heading": false
     },
     {
-      "term": "ddots vdots",
+      "term": "mid leq",
       "heading": false
     },
     {
-      "term": "mid leq",
+      "term": "ddots vdots",
       "heading": false
     },
     {

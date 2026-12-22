@@ -333,11 +333,11 @@
           "heading": false
         },
         {
-          "term": "nonempty normal",
+          "term": "overline mathrm",
           "heading": false
         },
         {
-          "term": "overline mathrm",
+          "term": "nonempty normal",
           "heading": false
         }
       ],

@@ -243,11 +243,11 @@
           "heading": false
         },
         {
-          "term": "stokes factors",
+          "term": "roots supporting",
           "heading": false
         },
         {
-          "term": "roots supporting",
+          "term": "stokes factors",
           "heading": false
         },
         {
@@ -357,11 +357,11 @@
           "heading": false
         },
         {
-          "term": "vary",
+          "term": "g-bundles",
           "heading": false
         },
         {
-          "term": "g-bundles",
+          "term": "vary",
           "heading": false
         }
       ],
@@ -1033,7 +1033,7 @@
           "heading": false
         },
         {
-          "term": "levels",
+          "term": "diagonal",
           "heading": false
         }
       ],

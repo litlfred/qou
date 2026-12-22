@@ -542,15 +542,15 @@
           "heading": false
         },
         {
+          "term": "brother",
+          "heading": false
+        },
+        {
           "term": "rudenko",
           "heading": false
         },
         {
           "term": "professors",
-          "heading": false
-        },
-        {
-          "term": "patient",
           "heading": false
         }
       ],
@@ -649,11 +649,11 @@
           "heading": false
         },
         {
-          "term": "tangential base",
+          "term": "trivalent trees",
           "heading": false
         },
         {
-          "term": "trivalent trees",
+          "term": "tangential base",
           "heading": false
         },
         {
@@ -812,15 +812,15 @@
           "heading": false
         },
         {
-          "term": "tate motives",
-          "heading": false
-        },
-        {
           "term": "liemt der",
           "heading": false
         },
         {
           "term": "correlator coalgebra",
+          "heading": false
+        },
+        {
+          "term": "tate motives",
           "heading": false
         }
       ],
@@ -978,11 +978,11 @@
           "heading": false
         },
         {
-          "term": "double shuﬄe",
+          "term": "corh",
           "heading": false
         },
         {
-          "term": "corh",
+          "term": "double shuﬄe",
           "heading": false
         },
         {
@@ -1741,11 +1741,11 @@
           "heading": true
         },
         {
-          "term": "double shuﬄe",
+          "term": "shuﬄe relations",
           "heading": false
         },
         {
-          "term": "shuﬄe relations",
+          "term": "double shuﬄe",
           "heading": false
         },
         {
@@ -1912,11 +1912,11 @@
           "heading": false
         },
         {
-          "term": "tate type",
+          "term": "corhod",
           "heading": false
         },
         {
-          "term": "corhod",
+          "term": "tate type",
           "heading": false
         },
         {

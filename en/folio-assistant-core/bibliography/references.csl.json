@@ -1574,6 +1574,39 @@
     "note": "arXiv:1908.07065"
   },
   {
+    "id": "arxiv-2604.06806v1",
+    "type": "article-journal",
+    "title": "Perturbative hydrogenic Lamb shifts and radiative decay rates -- an so(4,2)-based algebraic approach",
+    "author": [
+      {
+        "family": "Alber",
+        "given": "G."
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2604.06806",
+    "note": "arXiv:2604.06806"
+  },
+  {
+    "id": "alber2026-so42-lamb-shifts-decay-rates",
+    "type": "article",
+    "title": "Perturbative hydrogenic Lamb shifts and radiative decay rates -- an so(4,2)-based algebraic approach",
+    "author": [
+      {
+        "family": "Alber",
+        "given": "Gernot"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "number": "arXiv:2604.06806",
+    "note": "ACCESS: arXiv open access; ingested to library/arxiv-2604.06806v1/ (owner upload 2026-12-19). Relevance: eqs. 23-37: integral representation for every (N,L); SU(1,1) matrix element as a Jacobi polynomial P^{(0,-1-2L)}_{N+L} (eq. 29); Table II gives gamma(N,0) = 2.98413, 2.81177, 2.76767, 2.74965."
+  },
+  {
     "id": "alberts2002",
     "type": "chapter",
     "title": "The Self-Assembly and Dynamic Structure of Cytoskeletal Filaments",
@@ -4170,6 +4203,31 @@
     "page": "849-868",
     "DOI": "10.1215/S0012-7094-86-05346-9",
     "note": "Divided-power coefficient modules for modular symbols. Bibliographic data from the standard citation; not re-checked online 2026-12-04."
+  },
+  {
+    "id": "ashcroft-mermin1976",
+    "type": "book",
+    "title": "Solid State Physics",
+    "author": [
+      {
+        "family": "Ashcroft",
+        "given": "Neil W."
+      },
+      {
+        "family": "Mermin",
+        "given": "N. David"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "publisher": "Holt, Rinehart and Winston",
+    "publisher-place": "New York",
+    "note": "Chapter 5 (the reciprocal lattice; the reciprocal of face-centred cubic is body-centred cubic) and Chapter 6 (Bragg and von Laue formulations, their equivalence, and the geometric structure factor with the FCC extinction rule)."
   },
   {
     "id": "ashtekar1986",
@@ -9188,6 +9246,29 @@
     "note": "Cited from mass-theory/term6-binding-density.ts beside [weizsacker1935]; that block's own authorNotes name the `five-parameter Bethe-Weizsacker SEMF`, which pins the pair. NOTE THE AUTHOR LIST: the key names only Bethe, but the 1936 Reviews of Modern Physics article standardly carries Bethe AND Bacher; both are recorded here so the entry is not narrower than the work. Year 1936 from the key. UNVERIFIED: volume and page range, plus DOI — omitted rather than guessed (egress closed, 2026-08-23). Registered by the dangling-citation drain, bean qou-ghy5. UPDATE 2026-12-04: Rev. Mod. Phys. 8, 82 (April 1936), DOI 10.1103/RevModPhys.8.82, confirmed by the NASA ADS and Caltech Authors records; page range left out. ACCESS: APS subscription. Bean qou-zghj."
   },
   {
+    "id": "bethe1947",
+    "type": "article-journal",
+    "title": "The Electromagnetic Shift of Energy Levels",
+    "author": [
+      {
+        "family": "Bethe",
+        "given": "H. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1947
+        ]
+      ]
+    },
+    "container-title": "Physical Review",
+    "volume": "72",
+    "issue": "4",
+    "page": "339-341",
+    "DOI": "10.1103/PhysRev.72.339"
+  },
+  {
     "id": "arxiv-1905.02045v3",
     "type": "article-journal",
     "title": "MODULARITY AND VALUE DISTRIBUTION OF QUANTUM INVARIANTS OF HYPERBOLIC KNOTS",
@@ -13468,6 +13549,34 @@
     "note": "arXiv:1802.00038. Added 2026-11-21 for the regularity-breakdown restatement (issue #8864)."
   },
   {
+    "id": "bragg-bragg1913",
+    "type": "article-journal",
+    "title": "The reflection of X-rays by crystals",
+    "author": [
+      {
+        "family": "Bragg",
+        "given": "William Henry"
+      },
+      {
+        "family": "Bragg",
+        "given": "William Lawrence"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1913
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the Royal Society of London. Series A",
+    "volume": "88",
+    "issue": "605",
+    "page": "428-438",
+    "DOI": "10.1098/rspa.1913.0040",
+    "note": "Bragg's law n lambda = 2 d sin theta for reflection from lattice planes of spacing d."
+  },
+  {
     "id": "mcmullen-braids-hodge-2013",
     "type": "document",
     "title": "Braiding of the attractor and the failure of iterative algorithms",
@@ -16016,6 +16125,32 @@
     "note": "arXiv:2408.15403. Theorem A: 1, zeta(2), L(2,chi_{-3}) linearly independent over Q."
   },
   {
+    "id": "calmet-fritzsch2002",
+    "type": "article",
+    "title": "Cosmological evolution of the unified gauge coupling constant",
+    "author": [
+      {
+        "family": "Calmet",
+        "given": "Xavier"
+      },
+      {
+        "family": "Fritzsch",
+        "given": "Harald"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": "European Physical Journal C",
+    "volume": "24",
+    "page": "639",
+    "note": "ACCESS: arXiv hep-ph/0112110 listing in search results 2026-12-22; paper not opened; UNVERIFIED: journal volume and page, DOI not checked. Prior art for a fixed ratio between drifts of the proton-electron mass ratio and alpha. Cited for conj:substrate-parameter-locality."
+  },
+  {
     "id": "arxiv-hep-ph-9806462v1",
     "type": "document",
     "title": "Can the QCD running coupling have a causal analyticity structure?"
@@ -17433,7 +17568,7 @@
   {
     "id": "chang-mohapatra-parida1984",
     "type": "article-journal",
-    "title": "Decoupling parity and SU(2)_R breaking scales: a new approach to left-right symmetric models",
+    "title": "Decoupling parity and $SU(2)_R$ breaking scales: a new approach to left-right symmetric models",
     "author": [
       {
         "family": "Chang",
@@ -20050,6 +20185,34 @@
     "note": "PDF library/arxiv-0910.5695v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
   },
   {
+    "id": "commelin-habegger-huber-exponential-periods",
+    "type": "article",
+    "title": "Exponential periods and o-minimality",
+    "author": [
+      {
+        "family": "Commelin",
+        "given": "Johan"
+      },
+      {
+        "family": "Habegger",
+        "given": "Philipp"
+      },
+      {
+        "family": "Huber",
+        "given": "Annette"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "number": "arXiv:2007.08280",
+    "note": "ACCESS: arXiv open access; ingested to library/arxiv-2007.08280v4/ (v4, 2025). Relevance: definition of (naive) exponential periods and their equality with periods of exponential Nori motives; the frame for placing ln k0 above the classical periods."
+  },
+  {
     "id": "gromada2020-thesis",
     "type": "document",
     "title": "Compact matrix quantum groups and their representation categories"
@@ -21703,6 +21866,87 @@
     "note": "arXiv:hep-ph/0210230"
   },
   {
+    "id": "czarnecki-marciano-sirlin2004",
+    "type": "article-journal",
+    "title": "Precision measurements and CKM unitarity",
+    "author": [
+      {
+        "literal": "Czarnecki"
+      },
+      {
+        "literal": "Marciano"
+      },
+      {
+        "literal": "Sirlin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "volume": "70",
+    "page": "093006",
+    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. hep-ph/0406324. Title confirmed from a search result; journal fields from memory, unverified."
+  },
+  {
+    "id": "czarnecki-marciano-sirlin2018",
+    "type": "article-journal",
+    "title": "Neutron lifetime and axial coupling connection",
+    "author": [
+      {
+        "literal": "Czarnecki"
+      },
+      {
+        "literal": "Marciano"
+      },
+      {
+        "literal": "Sirlin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "120",
+    "page": "202002",
+    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1802.01804. Title and journal fields are from memory and not verified (arXiv blocked in this container). Cited in neutron-phase-space-factor and tau-n-rc-ga-matrix for f = 1.6887 and the master formula."
+  },
+  {
+    "id": "czarnecki-marciano-sirlin2019",
+    "type": "article-journal",
+    "title": "Radiative corrections to neutron and nuclear beta decays revisited",
+    "author": [
+      {
+        "literal": "Czarnecki"
+      },
+      {
+        "literal": "Marciano"
+      },
+      {
+        "literal": "Sirlin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "volume": "100",
+    "page": "073008",
+    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1907.06737. Title confirmed from a search result; journal fields (PRD 100, 073008) from the corpus, not page-verified."
+  },
+  {
     "id": "czarnecki2019",
     "type": "article-journal",
     "title": "Radiative Corrections to Neutron and Nuclear Beta Decays Revisited",
@@ -21730,69 +21974,6 @@
     "DOI": "10.1103/PhysRevD.100.073008",
     "URL": "https://arxiv.org/abs/1907.06737",
     "note": "arXiv:1907.06737. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Phys. Rev. D 100, 073008 (inferred from DOI)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou."
-  },
-  {
-    "id": "czarnecki-marciano-sirlin2004",
-    "type": "article-journal",
-    "title": "Precision measurements and CKM unitarity",
-    "author": [
-      {
-        "literal": "Czarnecki, Marciano, Sirlin"
-      }
-    ],
-    "issued": {
-      "date-parts": [
-        [
-          2004
-        ]
-      ]
-    },
-    "container-title": "Physical Review D",
-    "volume": "70",
-    "page": "093006",
-    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. hep-ph/0406324. Title confirmed from a search result; journal fields from memory, unverified."
-  },
-  {
-    "id": "czarnecki-marciano-sirlin2018",
-    "type": "article-journal",
-    "title": "Neutron lifetime and axial coupling connection",
-    "author": [
-      {
-        "literal": "Czarnecki, Marciano, Sirlin"
-      }
-    ],
-    "issued": {
-      "date-parts": [
-        [
-          2018
-        ]
-      ]
-    },
-    "container-title": "Physical Review Letters",
-    "volume": "120",
-    "page": "202002",
-    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1802.01804. Title and journal fields are from memory and not verified (arXiv blocked in this container). Cited in neutron-phase-space-factor and tau-n-rc-ga-matrix for f = 1.6887 and the master formula."
-  },
-  {
-    "id": "czarnecki-marciano-sirlin2019",
-    "type": "article-journal",
-    "title": "Radiative corrections to neutron and nuclear beta decays revisited",
-    "author": [
-      {
-        "literal": "Czarnecki, Marciano, Sirlin"
-      }
-    ],
-    "issued": {
-      "date-parts": [
-        [
-          2019
-        ]
-      ]
-    },
-    "container-title": "Physical Review D",
-    "volume": "100",
-    "page": "073008",
-    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1907.06737. Title confirmed from a search result; journal fields (PRD 100, 073008) from the corpus, not page-verified."
   },
   {
     "id": "dandrea-martinetti2010",
@@ -22381,7 +22562,13 @@
     "title": "Spin-flavor structure of large $N$ baryons",
     "author": [
       {
-        "literal": "Dashen, Jenkins, Manohar"
+        "literal": "Dashen"
+      },
+      {
+        "literal": "Jenkins"
+      },
+      {
+        "literal": "Manohar"
       }
     ],
     "issued": {
@@ -22926,7 +23113,7 @@
   {
     "id": "degrassi-fanchiotti-sirlin1991",
     "type": "article-journal",
-    "title": "Relations between the on-shell and MS-bar frameworks and the M_W–M_Z interdependence",
+    "title": "Relations between the on-shell and MS-bar frameworks and the $M_W$–$M_Z$ interdependence",
     "author": [
       {
         "family": "Degrassi",
@@ -22958,7 +23145,7 @@
   {
     "id": "degrassi-gambino-sirlin1997",
     "type": "article-journal",
-    "title": "Precise calculation of M_W, sin²θ_W(M_Z), and sin²θ_eff^lept",
+    "title": "Precise calculation of $M_W$, $\\sin^2\\theta_W(M_Z)$, and $\\sin^2\\theta_{\\mathrm{eff}}^{\\mathrm{lept}}$",
     "author": [
       {
         "family": "Degrassi",
@@ -23039,7 +23226,7 @@
   {
     "id": "degrassi-gambino-giardino2015",
     "type": "article-journal",
-    "title": "The m_W–m_Z interdependence in the Standard Model: a new scrutiny",
+    "title": "The $m_W$–$m_Z$ interdependence in the Standard Model: a new scrutiny",
     "author": [
       {
         "family": "Degrassi",
@@ -24093,7 +24280,7 @@
   {
     "id": "deur-brodsky-deteramond2015-lfh",
     "type": "article",
-    "title": "The Relation between the Perturbative QCD Scale Λ_s and Hadronic Masses from Light-Front Holography",
+    "title": "The Relation between the Perturbative QCD Scale $\\Lambda_s$ and Hadronic Masses from Light-Front Holography",
     "author": [
       {
         "family": "Deur",
@@ -25096,6 +25283,28 @@
     "page": "416-418",
     "DOI": "10.1017/S0305004100021162",
     "URL": "https://doi.org/10.1017/S0305004100021162"
+  },
+  {
+    "id": "dirac1958",
+    "type": "book",
+    "title": "The Principles of Quantum Mechanics",
+    "author": [
+      {
+        "family": "Dirac",
+        "given": "P. A. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1958
+        ]
+      ]
+    },
+    "publisher": "Clarendon Press",
+    "edition": "4",
+    "publisher-place": "Oxford",
+    "note": "Section 34, the harmonic oscillator: ladder operators and the ground state."
   },
   {
     "id": "ito-terwilliger2006-drg",
@@ -27152,6 +27361,24 @@
     "note": "AMS Graduate Studies in Mathematics 200 (2019); author-hosted open-access final draft Version 1.0 (2022) held at library/dyatlov-zworski2019/dyatlov-zworski2019.pdf (text-extracted; PDF binary omitted per 2026-11-24 public-repo policy; bean qou-oars). Verified via Crossref (DOI 10.1090/gsm/200) and author page (2026-11-28)."
   },
   {
+    "id": "arxiv-2305.18229v1",
+    "type": "article-journal",
+    "title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+    "author": [
+      {
+        "family": "Dynamical Symmetries of the H Atom",
+        "given": "One of the"
+      }
+    ],
+    "issued": {
+      "raw": "D:20230530"
+    },
+    "DOI": "10.3390/sym00000000",
+    "URL": "https://arxiv.org/abs/2305.18229",
+    "abstract": "Understanding the hydrogen atom has been at the heart of modern physics. Exploring the symmetry of the most fundamental two body system has led to advances in atomic physics, quantum mechanics, quantum electrodynamics, and elementary particle physics. In this pedagogic review we present an integrated treatment of the symmetries of the Schrodinger hydrogen atom, including the classical atom, the SO(4) degeneracy group, the non-invariance group or spectrum generating group SO(4,1) and the expanded group SO(4,2). After giving a brief history of these discoveries, most of which took place from 1935-1975, we focus on the physics of the hydrogen atom, providing a background discussion of the symmetries, providing explicit expressions for all the manifestly Hermitian generators in terms of position and momenta operators in a Cartesian space, explaining the action of the generators on the basis states, and giving a unified treatment of the bound and continuum states in terms of eigenfunctions that have the same quantum numbers as the ordinary bound states. We present some new results from SO(4,2) group theory that are useful in a practical application, the computation of the first order Lamb shift in the hydrogen atom. By using SO(4,2) methods, we are able to obtain a generating function for the radiative shift for all levels. Students, non-experts and the new generation of scientists may find the clearer, integrated presentation of the symmetries of the hydrogen atom helpful and illuminating. Experts will find new perspectives, even some surprises.",
+    "note": "arXiv:2305.18229"
+  },
+  {
     "id": "earman1989",
     "type": "book",
     "title": "World Enough and Space-Time: Absolute versus Relational Theories of Space and Time",
@@ -27575,6 +27802,34 @@
     "DOI": "10.1103/PhysRevLett.121.151302",
     "URL": "https://doi.org/10.1103/PhysRevLett.121.151302",
     "note": "arXiv:1803.04027. Verified from arXiv abs 2026-12-18 (T6-lit); volume/article from DOI. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+  },
+  {
+    "id": "eides-grotch-shelyuto2001-light-hydrogenlike",
+    "type": "article-journal",
+    "title": "Theory of light hydrogenlike atoms",
+    "author": [
+      {
+        "family": "Eides",
+        "given": "Michael I."
+      },
+      {
+        "family": "Grotch",
+        "given": "Howard"
+      },
+      {
+        "family": "Shelyuto",
+        "given": "Valery A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "number": "arXiv:hep-ph/0002158",
+    "note": "ACCESS: arXiv open page; owner-supplied text copy 2026-12-13, not placed in library/ (reference only, per light-ingest ruling 2026-12-04). UNVERIFIED: recalled Phys. Rep. 342 (2001) 63-261. Relevance: review of hydrogen Lamb-shift theory; Bethe logarithm defined as a normalised infinite sum, values tabulated, no closed form."
   },
   {
     "id": "eides2001",
@@ -31884,6 +32139,29 @@
     "note": "Cited in QOU/Mathlib/QOper.lean. arXiv:2002.07344. The Lean's inline URL was arXiv:2007.11786, which is a DIFFERENT paper (Koroteev-Zeitlin, 'Toroidal q-Opers') -- the key 'frenkel2020' names the Frenkel-first-author q-Opers/QQ-system paper, so the URL was repointed to 2002.07344 in the same change (bib triage 2026-09-03). arXiv id from web search; JEMS DOI not verifiable this session, so omitted."
   },
   {
+    "id": "fresan-jossen-exponential-motives",
+    "type": "book",
+    "title": "Exponential motives",
+    "author": [
+      {
+        "family": "Fresán",
+        "given": "Javier"
+      },
+      {
+        "family": "Jossen",
+        "given": "Peter"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "note": "ACCESS: book manuscript distributed on the authors' web pages; not ingested (light ingest). Publication status and date UNVERIFIED. Relevance: standard reference for exponential periods (e.g. Euler's gamma) and their motivic Galois theory."
+  },
+  {
     "id": "freyd-etal1985",
     "type": "article-journal",
     "title": "A new polynomial invariant of knots and links",
@@ -31982,6 +32260,36 @@
     },
     "URL": "https://arxiv.org/abs/0905.0591",
     "note": "PDF library/arxiv-0905.0591v3/"
+  },
+  {
+    "id": "friedrich-knipping-laue1912",
+    "type": "article-journal",
+    "title": "Interferenz-Erscheinungen bei Röntgenstrahlen",
+    "author": [
+      {
+        "family": "Friedrich",
+        "given": "Walter"
+      },
+      {
+        "family": "Knipping",
+        "given": "Paul"
+      },
+      {
+        "family": "Laue",
+        "given": "Max"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1912
+        ]
+      ]
+    },
+    "container-title": "Sitzungsberichte der Königlich Bayerischen Akademie der Wissenschaften, Mathematisch-physikalische Klasse",
+    "page": "303-322",
+    "URL": "https://publikationen.badw.de/en/003395746",
+    "note": "X-ray diffraction by crystals and Laue's interference condition. Reprinted in Annalen der Physik 41 (1913) 971-988."
   },
   {
     "id": "0504116v2",
@@ -45711,6 +46019,42 @@
     "note": "Published in Perspectives in Operator Algebras and Mathematical Physics, Theta Ser. Adv. Math. 8, The Theta Foundation, Bucharest (2008), pp. 91-103 (Aalborg University VBN record); open-access 2006 preprint mp_arc 06-157 held at library/jensen-nenciu2006b/jensen-nenciu2006b.pdf (bean qou-oars)."
   },
   {
+    "id": "jentschura-etal2005-rydberg-shifts",
+    "type": "article-journal",
+    "title": "Relativistic and radiative energy shifts for Rydberg states",
+    "author": [
+      {
+        "family": "Jentschura",
+        "given": "U. D."
+      },
+      {
+        "family": "Le Bigot",
+        "given": "E.-O."
+      },
+      {
+        "family": "Evers",
+        "given": "J."
+      },
+      {
+        "family": "Mohr",
+        "given": "P. J."
+      },
+      {
+        "family": "Keitel",
+        "given": "C. H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "number": "arXiv:physics/0406015",
+    "note": "ACCESS: arXiv open access; ingested to library/arxiv-physics-0406015v1/ (owner upload 2026-12-19). Journal: J. Phys. B 38 (2005) S97-S105, doi 10.1088/0953-4075/38/2/008 (from the arXiv record). Relevance: large-n expansions of ln k0 for S, P and circular states (eqs. 9-11); fitted 1/n coefficient 0.000000(5) for S and P."
+  },
+  {
     "id": "jentschura-nandori2014",
     "type": "article-journal",
     "title": "Attempts at a determination of the fine-structure constant from first principles: A brief historical overview",
@@ -45738,6 +46082,71 @@
     "DOI": "10.1140/epjh/e2014-50044-7",
     "URL": "https://arxiv.org/abs/1411.4673",
     "note": "Fields verified 2026-12-18 against arXiv:1411.4673v1 and the INSPIRE record. Survey of failed first-principles alpha determinations; cited as prior art and caution."
+  },
+  {
+    "id": "arxiv-physics-0406015v1",
+    "type": "article-journal",
+    "title": "Relativistic and Radiative Energy Shifts for Rydberg State s",
+    "author": [
+      {
+        "family": "Jentschura",
+        "given": "Ulrich D."
+      },
+      {
+        "family": "1"
+      },
+      {
+        "family": "Bigot",
+        "given": "2 Eric-Olivier Le"
+      },
+      {
+        "family": "Evers",
+        "given": "3 Jörg"
+      },
+      {
+        "family": "Mohr",
+        "given": "2 Peter J."
+      },
+      {
+        "family": "4"
+      },
+      {
+        "family": "1",
+        "given": "Christoph H. Keitel"
+      },
+      {
+        "family": "2"
+      }
+    ],
+    "issued": {
+      "raw": "D:20220622"
+    },
+    "URL": "https://arxiv.org/abs/physics/0406015",
+    "note": "arXiv:physics/0406015"
+  },
+  {
+    "id": "jentschura-mohr2005-bethe-log-rydberg",
+    "type": "article-journal",
+    "title": "Calculation of hydrogenic Bethe logarithms for Rydberg states",
+    "author": [
+      {
+        "family": "Jentschura",
+        "given": "Ulrich D."
+      },
+      {
+        "family": "Mohr",
+        "given": "Peter J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "number": "arXiv:quant-ph/0504001",
+    "note": "ACCESS: arXiv open page; owner-supplied copy 2026-12-13, not placed in library/ (reference only, per light-ingest ruling 2026-12-04). UNVERIFIED: recalled Phys. Rev. A 72 (2005) 012110. Relevance: integral representation of ln k0(n,l) with Phi(n,t) = 2F1(1,-nt;1-nt;x^2), x=(1-t)/(1+t) (eq. 4-6); used by QOU/Observations/BetheLogSpectralChart.lean."
   },
   {
     "id": "jeong2014",
@@ -46030,6 +46439,27 @@
     "issued": {
       "raw": "D:20080225"
     }
+  },
+  {
+    "id": "arxiv-2007.08280v4",
+    "type": "article-journal",
+    "title": "EXPONENTIAL PERIODS AND O-MINIMALITY",
+    "author": [
+      {
+        "family": "JOHAN COMMELIN",
+        "given": "PHILIPP HABEGGER"
+      },
+      {
+        "family": "HUBER",
+        "given": "ANNETTE"
+      }
+    ],
+    "issued": {
+      "raw": "D:20250330"
+    },
+    "URL": "https://arxiv.org/abs/2007.08280",
+    "abstract": "Let α ∈ C be an exponential period. This paper shows that the real and imaginary part of α are up to signs volumes of sets deﬁnable without parameters in the o-minimal structure gen erated by the real exponential function and sin |[0, 1]. This is a weaker analogue of the precise characterisation of ordinary periods as number s whose real and imaginary part are up to signs volumes of Q-semi-algebraic sets. Furthermore, we deﬁne a notion of naive exponential period and com- pare it to the existing notions using cohomological methods . In particu- lar, naive exponential periods are the same as periods of exponential Nori motives, which justiﬁes that the deﬁnition of naive exponen tial periods singles out the correct set of complex numbers to be called exponential periods.",
+    "note": "arXiv:2007.08280"
   },
   {
     "id": "arxiv-math-9906120v3",
@@ -52092,7 +52522,7 @@
   {
     "id": "kyed2008",
     "type": "article",
-    "title": "L^2-Betti numbers of coamenable quantum groups",
+    "title": "$L^2$-Betti numbers of coamenable quantum groups",
     "author": [
       {
         "family": "Kyed",
@@ -52289,6 +52719,23 @@
     "URL": "https://doi.org/10.1016/S0022-4049(03)00069-0"
   },
   {
+    "id": "arxiv-1303.1856v6",
+    "type": "article-journal",
+    "title": "EULER’S CONSTANT: EULER’S WORK AND MODERN DEVELOPMENTS",
+    "author": [
+      {
+        "family": "LAGARIAS",
+        "given": "JEFFREY C."
+      }
+    ],
+    "issued": {
+      "raw": "D:20131027"
+    },
+    "URL": "https://arxiv.org/abs/1303.1856",
+    "abstract": "This paper has two parts. The ﬁrst part surveys Euler’s work o n the con- stant γ = 0 .57721... bearing his name, together with some of his related work on th e gamma function, values of the zeta function, and divergent s eries. The second part describes various mathematical developments involving Eu ler’s constant, as well as another constant, the Euler-Gompertz constant. These deve lopments include connec- tions with arithmetic functions and the Riemann hypothesis , and with sieve methods, random permutations, and random matrix products. It also in cludes recent results on Diophantine approximation and transcendence related to Eu ler’s constant.",
+    "note": "arXiv:1303.1856"
+  },
+  {
     "id": "lagarias2010",
     "type": "book",
     "title": "The Ultimate Challenge: The $3x+1$ Problem",
@@ -52308,6 +52755,26 @@
     "publisher": "American Mathematical Society",
     "DOI": "10.1090/mbk/078",
     "ISBN": "978-0-8218-4940-8"
+  },
+  {
+    "id": "lagarias2013-euler-constant",
+    "type": "article",
+    "title": "Euler's constant: Euler's work and modern developments",
+    "author": [
+      {
+        "family": "Lagarias",
+        "given": "Jeffrey C."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "number": "arXiv:1303.1856",
+    "note": "ACCESS: arXiv open access; ingested to library/arxiv-1303.1856v6/. Bull. Amer. Math. Soc. 50 (2013) 527-628 per the arXiv comments (UNVERIFIED here). Relevance: transcendence status of gamma; gamma as an exponential period, the class the Bethe log appears to sit in."
   },
   {
     "id": "lakshmibai-seshadri1991",
@@ -58600,6 +59067,26 @@
     "note": "Broken-bond surface energy of FCC and BCC crystals as a function of the surface normal. Cited by QOU/Nuclear/FCCMissingBondStiffness.lean. Light ingest: citation only."
   },
   {
+    "id": "maclay2023-hydrogen-so42-radiative-shifts",
+    "type": "article",
+    "title": "Dynamical Symmetries of the H Atom, One of the Most Important Tools of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts",
+    "author": [
+      {
+        "family": "Maclay",
+        "given": "G. Jordan"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "number": "arXiv:2305.18229",
+    "note": "ACCESS: arXiv open access; ingested to library/arxiv-2305.18229v1/ (owner upload 2026-12-19). Published in Symmetry (journal details as printed in the arXiv copy; UNVERIFIED). Relevance: Sec. 8, eqs. 285-329: Bethe log as an so(4,2) double integral with no intermediate states; SU(1,1) generating function (eq. 310) and the 1S tanh^2(phi/2) series (eq. 326, 328)."
+  },
+  {
     "id": "madelung1927",
     "type": "article-journal",
     "title": "Quantentheorie in hydrodynamischer Form",
@@ -59264,7 +59751,7 @@
   {
     "id": "marciano-sirlin1981",
     "type": "article-journal",
-    "title": "Precise SU(5) predictions for sin²θ_W, m_W and m_Z",
+    "title": "Precise SU(5) predictions for $\\sin^2\\theta_W$, $m_W$ and $m_Z$",
     "author": [
       {
         "family": "Marciano",
@@ -72714,6 +73201,33 @@
     "publisher-place": "Cambridge, UK"
   },
   {
+    "id": "rowell-stong-wang2009",
+    "type": "article-journal",
+    "title": "On classification of modular tensor categories",
+    "author": [
+      {
+        "literal": "Rowell"
+      },
+      {
+        "literal": "Stong"
+      },
+      {
+        "literal": "Wang"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "292",
+    "page": "343",
+    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:0712.1377. Title confirmed from a search result; journal fields from memory, unverified. Galois conjugates of Fibonacci/Yang-Lee."
+  },
+  {
     "id": "rowell2005-unitary-mtc",
     "type": "article",
     "title": "From quantum groups to unitary modular tensor categories",
@@ -72733,27 +73247,6 @@
     "container-title": "Contemporary Mathematics",
     "URL": "https://arxiv.org/abs/math/0503226",
     "note": "Referenced source (text withheld, fair use): library/rowell2005-unitary-mtc/. Uploaded copy: 0503226v3.pdf. ACCESS: licence unverified (publisher/arXiv, not fetched; container proxy blocks arxiv.org). PDF held in private litlfred/qou-private uploads only; no full text in public qou. Light ingest: citation only (owner 2026-12-04)."
-  },
-  {
-    "id": "rowell-stong-wang2009",
-    "type": "article-journal",
-    "title": "On classification of modular tensor categories",
-    "author": [
-      {
-        "literal": "Rowell, Stong, Wang"
-      }
-    ],
-    "issued": {
-      "date-parts": [
-        [
-          2009
-        ]
-      ]
-    },
-    "container-title": "Communications in Mathematical Physics",
-    "volume": "292",
-    "page": "343",
-    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:0712.1377. Title confirmed from a search result; journal fields from memory, unverified. Galois conjugates of Fibonacci/Yang-Lee."
   },
   {
     "id": "arxiv-0806.2317v1",
@@ -74902,6 +75395,65 @@
     }
   },
   {
+    "id": "seng-et-al2018",
+    "type": "article-journal",
+    "title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
+    "author": [
+      {
+        "literal": "Seng"
+      },
+      {
+        "literal": "Gorchtein"
+      },
+      {
+        "literal": "Patel"
+      },
+      {
+        "literal": "Ramsey-Musolf"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "121",
+    "page": "241804",
+    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1807.10197. Title confirmed from a search result; journal fields from memory, unverified. Inner gamma-W box Delta_R^V."
+  },
+  {
+    "id": "seng-gorchtein-ramsey-musolf2019",
+    "type": "article-journal",
+    "title": "Dispersive evaluation of the inner radiative correction in neutron and nuclear beta decay",
+    "author": [
+      {
+        "literal": "Seng"
+      },
+      {
+        "literal": "Gorchtein"
+      },
+      {
+        "literal": "Ramsey-Musolf"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "volume": "100",
+    "page": "013001",
+    "DOI": "10.1103/PhysRevD.100.013001",
+    "URL": "https://doi.org/10.1103/PhysRevD.100.013001",
+    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1812.03352. Title shortened in a search result; full title unverified. DOI from a search result URL."
+  },
+  {
     "id": "seng2018",
     "type": "article-journal",
     "title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
@@ -74955,50 +75507,6 @@
     },
     "URL": "https://arxiv.org/abs/2207.10492",
     "note": "VERIFIED 2026-12-18 by web search (SM-conditional S2 dossier docs/audits/2026-12-18-sm-conditional-vud-ga.md): title, author and arXiv id 2207.10492 from the arXiv abstract page (FPCP 2022 proceedings); no journal reference listed. First-row CKM unitarity deficit of about minus 0.0021, about 3 sigma. Light ingest: abstract read."
-  },
-  {
-    "id": "seng-et-al2018",
-    "type": "article-journal",
-    "title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
-    "author": [
-      {
-        "literal": "Seng, Gorchtein, Patel, Ramsey-Musolf"
-      }
-    ],
-    "issued": {
-      "date-parts": [
-        [
-          2018
-        ]
-      ]
-    },
-    "container-title": "Physical Review Letters",
-    "volume": "121",
-    "page": "241804",
-    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1807.10197. Title confirmed from a search result; journal fields from memory, unverified. Inner gamma-W box Delta_R^V."
-  },
-  {
-    "id": "seng-gorchtein-ramsey-musolf2019",
-    "type": "article-journal",
-    "title": "Dispersive evaluation of the inner radiative correction in neutron and nuclear beta decay",
-    "author": [
-      {
-        "literal": "Seng, Gorchtein, Ramsey-Musolf"
-      }
-    ],
-    "issued": {
-      "date-parts": [
-        [
-          2019
-        ]
-      ]
-    },
-    "container-title": "Physical Review D",
-    "volume": "100",
-    "page": "013001",
-    "DOI": "10.1103/PhysRevD.100.013001",
-    "URL": "https://doi.org/10.1103/PhysRevD.100.013001",
-    "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:1812.03352. Title shortened in a search result; full title unverified. DOI from a search result URL."
   },
   {
     "id": "senjanovic-mohapatra1975",
@@ -76296,6 +76804,40 @@
     "DOI": "10.1007/s00440-005-0483-y",
     "URL": "https://doi.org/10.1007/s00440-005-0483-y",
     "note": "arXiv:math/0501112 [math.CO]. Crossref-verified DOI 10.1007/s00440-005-0483-y. Held at library/arxiv-math-0501112v3/. Rated supporting in the bean qou-jl8h library relevance triage (Gaussian fluctuations of S_n characters)."
+  },
+  {
+    "id": "arxiv-2608.06005v2",
+    "type": "article-journal",
+    "title": "Periods of E-operators",
+    "author": [
+      {
+        "family": "Snodgrass",
+        "given": "Ben"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2608.06005",
+    "abstract": "We define an enlargement of the class of exponential periods by applying the rapid decay cohomology theory of Hien to a larger class of integrable connections on varieties than those twisted by a regular function. The main and motivating examples are given by those associated toE-operators. This delivers a method to realise a class of absolutely convergent integrals involvingE-functions as matrix elements of a period pairing, which we callE-periods. Furthermore, we generalise rapid decay cohomology to singular varieties and prove a version of Nori’s basic lemma in this setting.",
+    "note": "arXiv:2608.06005"
+  },
+  {
+    "id": "snodgrass2026-periods-e-operators",
+    "type": "article",
+    "title": "Periods of E-operators",
+    "author": [
+      {
+        "family": "Snodgrass",
+        "given": "Ben"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "number": "arXiv:2608.06005",
+    "note": "ACCESS: arXiv open access; ingested to library/arxiv-2608.06005v2/. Relevance: enlarges exponential periods to integrals of E-functions (E-periods); the Sommerfeld factor and Lerch integrand of the Bethe log are candidates for this class."
   },
   {
     "id": "snyder-tingley-2009-half-twist",
@@ -80793,6 +81335,29 @@
     },
     "DOI": "10.1088/1674-1137/abddae",
     "URL": "https://doi.org/10.1088/1674-1137/abddae"
+  },
+  {
+    "id": "uzan2011",
+    "type": "article",
+    "title": "Varying constants, gravitation and cosmology",
+    "author": [
+      {
+        "family": "Uzan",
+        "given": "Jean-Philippe"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Living Reviews in Relativity",
+    "volume": "14",
+    "page": "2",
+    "DOI": "10.12942/lrr-2011-2",
+    "note": "ACCESS: search result listing 2026-12-22 (title, journal, DOI, arXiv 1009.5514); paper not opened. Review of varying-constant searches. Cited for conj:substrate-parameter-locality."
   },
   {
     "id": "vafa-witten1984",

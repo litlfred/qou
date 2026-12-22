@@ -145,11 +145,11 @@
           "heading": false
         },
         {
-          "term": "integer variables",
+          "term": "rational polytope",
           "heading": false
         },
         {
-          "term": "rational polytope",
+          "term": "integer variables",
           "heading": false
         },
         {
@@ -157,7 +157,7 @@
           "heading": false
         },
         {
-          "term": "convex rational",
+          "term": "computational complexity",
           "heading": false
         }
       ],
@@ -335,11 +335,11 @@
       "heading": false
     },
     {
-      "term": "integer polynomial",
+      "term": "cap mathbb",
       "heading": false
     },
     {
-      "term": "cap mathbb",
+      "term": "integer polynomial",
       "heading": false
     },
     {

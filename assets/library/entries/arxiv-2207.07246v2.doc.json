@@ -1950,11 +1950,11 @@
           "heading": true
         },
         {
-          "term": "monte carlo",
+          "term": "fermion sign",
           "heading": false
         },
         {
-          "term": "fermion sign",
+          "term": "monte carlo",
           "heading": false
         },
         {
@@ -2033,11 +2033,11 @@
           "heading": false
         },
         {
-          "term": "proposed transition",
+          "term": "balance condition",
           "heading": false
         },
         {
-          "term": "balance condition",
+          "term": "proposed transition",
           "heading": false
         }
       ],
@@ -2257,11 +2257,11 @@
           "heading": true
         },
         {
-          "term": "textrm imp",
+          "term": "bead sampling",
           "heading": false
         },
         {
-          "term": "bead sampling",
+          "term": "textrm imp",
           "heading": false
         },
         {
@@ -2938,7 +2938,7 @@
           "heading": false
         },
         {
-          "term": "lowest energy",
+          "term": "hψt",
           "heading": false
         }
       ],
@@ -3318,7 +3318,7 @@
           "heading": true
         },
         {
-          "term": "time step",
+          "term": "drifted",
           "heading": false
         }
       ],

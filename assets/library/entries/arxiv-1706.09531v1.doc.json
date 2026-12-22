@@ -437,12 +437,12 @@
           "heading": false
         },
         {
-          "term": "coupling uniﬁcation",
-          "heading": false
-        },
-        {
           "term": "preview",
           "heading": true
+        },
+        {
+          "term": "coupling uniﬁcation",
+          "heading": false
         },
         {
           "term": "proton decay",
@@ -716,7 +716,7 @@
           "heading": false
         },
         {
-          "term": "gut-like symmetry",
+          "term": "electric charge",
           "heading": false
         }
       ],
@@ -804,11 +804,11 @@
           "heading": false
         },
         {
-          "term": "discrete symmetry",
+          "term": "l-r discrete",
           "heading": false
         },
         {
-          "term": "l-r discrete",
+          "term": "discrete symmetry",
           "heading": false
         },
         {
@@ -1163,7 +1163,7 @@
           "heading": false
         },
         {
-          "term": "dominant mode",
+          "term": "gut-scale threshold",
           "heading": false
         }
       ],
@@ -1211,7 +1211,7 @@
           "heading": false
         },
         {
-          "term": "proton decay",
+          "term": "d-t splitting",
           "heading": false
         }
       ],
@@ -1243,11 +1243,11 @@
           "heading": false
         },
         {
-          "term": "violating decay",
+          "term": "intact gut-symmetry",
           "heading": false
         },
         {
-          "term": "intact gut-symmetry",
+          "term": "violating decay",
           "heading": false
         },
         {

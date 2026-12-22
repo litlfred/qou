@@ -2552,7 +2552,7 @@
           "heading": false
         },
         {
-          "term": "period pairing",
+          "term": "ref sub-complex-integ",
           "heading": false
         }
       ],
@@ -3501,8 +3501,8 @@
           "heading": false
         },
         {
-          "term": "period",
-          "heading": true
+          "term": "etaleness",
+          "heading": false
         }
       ],
       "extract": "\\label{sec:6} \\begin{abst} Rapoport-Zink's period mapping as classifying map for the Hodge filtration in the Dieudonn\\'e module. Basic properties: equivariance, \\'etaleness. Its relation to the Gauss-Manin connection. Examples and formulas. \\end{abst}",
@@ -4541,11 +4541,11 @@
           "heading": false
         },
         {
-          "term": "repres bessel",
+          "term": "greatest slope",
           "heading": false
         },
         {
-          "term": "greatest slope",
+          "term": "end para",
           "heading": false
         },
         {
@@ -4553,7 +4553,7 @@
           "heading": false
         },
         {
-          "term": "end para",
+          "term": "repres bessel",
           "heading": false
         }
       ],
@@ -4593,16 +4593,16 @@
           "heading": false
         },
         {
+          "term": "quasi-unipotent",
+          "heading": false
+        },
+        {
           "term": "end para",
           "heading": false
         },
         {
           "term": "ell adic",
           "heading": false
-        },
-        {
-          "term": "galois",
-          "heading": true
         }
       ],
       "extract": "\\label{sub::3.3} \\begin{para}\\label{para::3.3.1} The differential sub-$K$-algebra \\begin{equation*} \\mathcal{E}^{\\dag} = \\{\\text{bounded $K$-analytic functions on some } \\mathcal{C}(]1,r[)\\} \\end{equation*} of bounded functions in $\\mathcal{R}$ is actually a field. With the $p$-adic sup-norm, it is even a henselian field, with residue field $k((\\frac{1}{z}))$ (where $k$ stands for the residue field of $K$). Hence",

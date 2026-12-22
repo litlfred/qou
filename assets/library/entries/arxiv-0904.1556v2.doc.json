@@ -384,11 +384,11 @@
           "heading": false
         },
         {
-          "term": "electromagnetic interactions",
+          "term": "gauge boson",
           "heading": false
         },
         {
-          "term": "gauge boson",
+          "term": "electromagnetic interactions",
           "heading": false
         },
         {
@@ -519,7 +519,7 @@
           "heading": false
         },
         {
-          "term": "isospin states",
+          "term": "cong mathbb",
           "heading": false
         }
       ],
@@ -543,11 +543,11 @@
           "heading": false
         },
         {
-          "term": "left-handed electron",
+          "term": "weak isospin",
           "heading": false
         },
         {
-          "term": "weak isospin",
+          "term": "left-handed electron",
           "heading": false
         },
         {
@@ -1134,11 +1134,11 @@
           "heading": false
         },
         {
-          "term": "cube commute",
+          "term": "lambda mathbb",
           "heading": false
         },
         {
-          "term": "lambda mathbb",
+          "term": "cube commute",
           "heading": false
         },
         {
@@ -1202,11 +1202,11 @@
           "heading": false
         },
         {
-          "term": "xymatrix mbox",
+          "term": "cong mathbb",
           "heading": false
         },
         {
-          "term": "cong mathbb",
+          "term": "xymatrix mbox",
           "heading": false
         }
       ],
@@ -1252,11 +1252,11 @@
       "heading": false
     },
     {
-      "term": "mathbb rep",
+      "term": "cong mathbb",
       "heading": false
     },
     {
-      "term": "cong mathbb",
+      "term": "mathbb rep",
       "heading": false
     },
     {

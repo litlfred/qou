@@ -382,11 +382,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dimensionless lagrangian",
+          "term": "cdot dagger",
           "heading": false
         },
         {
-          "term": "cdot dagger",
+          "term": "dimensionless lagrangian",
           "heading": false
         },
         {
@@ -454,11 +454,11 @@
           "heading": false
         },
         {
-          "term": "sin theta",
+          "term": "nonumber end",
           "heading": false
         },
         {
-          "term": "nonumber end",
+          "term": "sin theta",
           "heading": false
         }
       ],
@@ -882,7 +882,7 @@
           "heading": false
         },
         {
-          "term": "radial profiles",
+          "term": "permissible value",
           "heading": false
         }
       ],
@@ -1066,11 +1066,11 @@
           "heading": false
         },
         {
-          "term": "energy density",
+          "term": "q-shells",
           "heading": false
         },
         {
-          "term": "q-shells",
+          "term": "energy density",
           "heading": false
         },
         {
@@ -1160,11 +1160,11 @@
       "heading": false
     },
     {
-      "term": "smaller q-balls",
+      "term": "quartic interactions",
       "heading": false
     },
     {
-      "term": "quartic interactions",
+      "term": "smaller q-balls",
       "heading": false
     },
     {

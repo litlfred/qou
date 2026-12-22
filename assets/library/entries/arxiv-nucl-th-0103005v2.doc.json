@@ -711,11 +711,11 @@
           "heading": false
         },
         {
-          "term": "rev",
+          "term": "data nucl",
           "heading": false
         },
         {
-          "term": "data nucl",
+          "term": "rev",
           "heading": false
         },
         {
@@ -765,11 +765,11 @@
       "heading": true
     },
     {
-      "term": "gfmc energy",
+      "term": "s-shell nuclei",
       "heading": true
     },
     {
-      "term": "s-shell nuclei",
+      "term": "gfmc energy",
       "heading": true
     },
     {

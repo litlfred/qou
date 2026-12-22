@@ -632,11 +632,11 @@
           "heading": false
         },
         {
-          "term": "orientation changes",
+          "term": "star neighborhood",
           "heading": false
         },
         {
-          "term": "star neighborhood",
+          "term": "orientation changes",
           "heading": false
         },
         {
@@ -1214,11 +1214,11 @@
       "heading": false
     },
     {
-      "term": "simplices around",
+      "term": "ordered simplex",
       "heading": false
     },
     {
-      "term": "ordered simplex",
+      "term": "simplices around",
       "heading": false
     },
     {
@@ -1230,7 +1230,7 @@
       "heading": false
     },
     {
-      "term": "old simplices",
+      "term": "ﬂattening parameters",
       "heading": false
     }
   ],

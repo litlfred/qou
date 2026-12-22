@@ -536,11 +536,11 @@
           "heading": false
         },
         {
-          "term": "ﬁnite dimensional",
+          "term": "automorphism",
           "heading": false
         },
         {
-          "term": "automorphism",
+          "term": "ﬁnite dimensional",
           "heading": false
         },
         {
@@ -1064,12 +1064,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "xxsec",
-          "heading": false
-        },
-        {
           "term": "left adjoint",
           "heading": true
+        },
+        {
+          "term": "xxsec",
+          "heading": false
         },
         {
           "term": "mathop mathrm",

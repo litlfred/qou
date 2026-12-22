@@ -1,0 +1,16 @@
+[
+  {
+    "id": "arxiv-2608.06005v2",
+    "type": "article-journal",
+    "title": "Periods of E-operators",
+    "author": [
+      {
+        "family": "Snodgrass",
+        "given": "Ben"
+      }
+    ],
+    "URL": "https://arxiv.org/abs/2608.06005",
+    "abstract": "We define an enlargement of the class of exponential periods by applying the rapid decay cohomology theory of Hien to a larger class of integrable connections on varieties than those twisted by a regular function. The main and motivating examples are given by those associated toE-operators. This delivers a method to realise a class of absolutely convergent integrals involvingE-functions as matrix elements of a period pairing, which we callE-periods. Furthermore, we generalise rapid decay cohomology to singular varieties and prove a version of Nori’s basic lemma in this setting.",
+    "note": "arXiv:2608.06005"
+  }
+]

@@ -522,11 +522,11 @@
           "heading": false
         },
         {
-          "term": "magnetic ﬂux",
+          "term": "honeycomb lattice",
           "heading": false
         },
         {
-          "term": "honeycomb lattice",
+          "term": "magnetic ﬂux",
           "heading": false
         },
         {
@@ -1079,12 +1079,12 @@
       "heading": true
     },
     {
-      "term": "string-net con",
-      "heading": false
-    },
-    {
       "term": "string-net model",
       "heading": true
+    },
+    {
+      "term": "string-net con",
+      "heading": false
     },
     {
       "term": "string-net conﬁguration",

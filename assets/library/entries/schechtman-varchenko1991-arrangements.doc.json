@@ -100,7 +100,7 @@
           "heading": false
         },
         {
-          "term": "introduce",
+          "term": "collection",
           "heading": false
         }
       ],
@@ -245,11 +245,11 @@
           "heading": false
         },
         {
-          "term": "integrals",
+          "term": "affine",
           "heading": false
         },
         {
-          "term": "affine",
+          "term": "integrals",
           "heading": false
         }
       ],
@@ -372,11 +372,11 @@
           "heading": false
         },
         {
-          "term": "sup",
+          "term": "euler",
           "heading": false
         },
         {
-          "term": "euler",
+          "term": "sup",
           "heading": false
         }
       ],
@@ -1205,7 +1205,7 @@
           "heading": false
         },
         {
-          "term": "xef",
+          "term": "fpg",
           "heading": false
         }
       ],
@@ -1594,11 +1594,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "dsi",
+          "term": "smi",
           "heading": false
         },
         {
-          "term": "smi",
+          "term": "dsi",
           "heading": false
         },
         {
@@ -1935,11 +1935,11 @@
           "heading": false
         },
         {
-          "term": "put",
+          "term": "kja",
           "heading": false
         },
         {
-          "term": "kja",
+          "term": "zamolod",
           "heading": false
         }
       ],
@@ -2338,11 +2338,11 @@
       "heading": false
     },
     {
-      "term": "algebra homology",
+      "term": "we'll prove",
       "heading": false
     },
     {
-      "term": "we'll prove",
+      "term": "algebra homology",
       "heading": false
     },
     {

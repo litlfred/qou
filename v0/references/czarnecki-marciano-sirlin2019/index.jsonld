@@ -17,7 +17,9 @@
   ],
   "dcterms:title": "Radiative corrections to neutron and nuclear beta decays revisited",
   "dcterms:creator": [
-    "Czarnecki, Marciano, Sirlin"
+    "Czarnecki",
+    "Marciano",
+    "Sirlin"
   ],
   "dcterms:issued": "2019",
   "dcterms:isPartOf": "Physical Review D",

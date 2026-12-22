@@ -1285,12 +1285,12 @@
           "heading": false
         },
         {
-          "term": "kontsevich",
-          "heading": true
-        },
-        {
           "term": "weight system",
           "heading": false
+        },
+        {
+          "term": "kontsevich",
+          "heading": true
         },
         {
           "term": "contributions",
@@ -2277,11 +2277,11 @@
           "heading": false
         },
         {
-          "term": "knot theory",
+          "term": "theoretic interpretation",
           "heading": false
         },
         {
-          "term": "theoretic interpretation",
+          "term": "knot theory",
           "heading": false
         },
         {

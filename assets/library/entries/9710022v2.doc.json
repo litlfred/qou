@@ -25,11 +25,11 @@
           "heading": false
         },
         {
-          "term": "quantum lorentz",
+          "term": "roche",
           "heading": false
         },
         {
-          "term": "roche",
+          "term": "quantum lorentz",
           "heading": false
         },
         {
@@ -664,11 +664,11 @@
           "heading": false
         },
         {
-          "term": "dimensional representations",
+          "term": "finite dimensional",
           "heading": false
         },
         {
-          "term": "finite dimensional",
+          "term": "dimensional representations",
           "heading": false
         },
         {
@@ -1201,7 +1201,7 @@
           "heading": false
         },
         {
-          "term": "fun",
+          "term": "equiped",
           "heading": false
         }
       ],
@@ -1651,11 +1651,11 @@
           "heading": false
         },
         {
-          "term": "degree less",
+          "term": "hopf algebra",
           "heading": false
         },
         {
-          "term": "hopf algebra",
+          "term": "degree less",
           "heading": false
         },
         {
@@ -2536,11 +2536,11 @@
           "heading": false
         },
         {
-          "term": "combinatorial quantization",
+          "term": "chern-simons theory",
           "heading": false
         },
         {
-          "term": "chern-simons theory",
+          "term": "combinatorial quantization",
           "heading": false
         },
         {

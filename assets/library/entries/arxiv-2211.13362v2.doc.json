@@ -453,11 +453,11 @@
       "heading": false
     },
     {
-      "term": "bohmian trajectory",
+      "term": "detection screen",
       "heading": false
     },
     {
-      "term": "detection screen",
+      "term": "bohmian trajectory",
       "heading": false
     },
     {
@@ -469,15 +469,11 @@
       "heading": false
     },
     {
-      "term": "tof distribution",
-      "heading": false
-    },
-    {
       "term": "dynamic dse",
       "heading": true
     },
     {
-      "term": "kurtsiefer hist",
+      "term": "tof distribution",
       "heading": false
     },
     {
@@ -485,7 +481,11 @@
       "heading": false
     },
     {
-      "term": "detection time",
+      "term": "kurtsiefer hist",
+      "heading": false
+    },
+    {
+      "term": "smash hbar",
       "heading": false
     }
   ],

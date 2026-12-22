@@ -158,7 +158,7 @@
           "heading": false
         },
         {
-          "term": "ideal triangulation",
+          "term": "hyperbolic dehn",
           "heading": false
         }
       ],
@@ -286,11 +286,11 @@
           "heading": false
         },
         {
-          "term": "simplicial cycle",
+          "term": "alternating path",
           "heading": false
         },
         {
-          "term": "alternating path",
+          "term": "simplicial cycle",
           "heading": false
         },
         {
@@ -302,7 +302,7 @@
           "heading": false
         },
         {
-          "term": "every simplex",
+          "term": "maps ker",
           "heading": false
         }
       ],

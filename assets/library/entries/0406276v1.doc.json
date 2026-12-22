@@ -382,19 +382,15 @@
       "summary": null,
       "keywords": [
         {
-          "term": "helicity integrals",
-          "heading": false
-        },
-        {
           "term": "linking integrals",
           "heading": false
         },
         {
-          "term": "parsley",
+          "term": "helicity integrals",
           "heading": false
         },
         {
-          "term": "electrodynamics",
+          "term": "parsley",
           "heading": false
         },
         {
@@ -403,6 +399,10 @@
         },
         {
           "term": "subdomains",
+          "heading": false
+        },
+        {
+          "term": "electrodynamics",
           "heading": false
         },
         {
@@ -964,11 +964,11 @@
       "heading": false
     },
     {
-      "term": "transport format",
+      "term": "left-translation format",
       "heading": false
     },
     {
-      "term": "left-translation format",
+      "term": "transport format",
       "heading": false
     },
     {

@@ -587,7 +587,7 @@
           "heading": false
         },
         {
-          "term": "irreducible representations",
+          "term": "detects",
           "heading": false
         }
       ],
@@ -1483,7 +1483,7 @@
           "heading": true
         },
         {
-          "term": "variety",
+          "term": "transitive",
           "heading": true
         }
       ],
@@ -1611,11 +1611,11 @@
           "heading": false
         },
         {
-          "term": "degenerate faces",
+          "term": "let mathcal",
           "heading": false
         },
         {
-          "term": "let mathcal",
+          "term": "degenerate faces",
           "heading": false
         },
         {
@@ -1986,11 +1986,11 @@
           "heading": false
         },
         {
-          "term": "ptolemy relations",
+          "term": "end gathered",
           "heading": false
         },
         {
-          "term": "end gathered",
+          "term": "ptolemy relations",
           "heading": false
         }
       ],

@@ -1,0 +1,3512 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-2305.18229v1",
+  "title": "arxiv-2305.18229v1",
+  "variant": "pdf",
+  "pages": 68,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 2,
+      "title": "Objective of this paper",
+      "number": null,
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-objective-of-this-paper"
+    },
+    {
+      "level": 2,
+      "title": "Outline of this Paper",
+      "number": null,
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-outline-of-this-paper"
+    },
+    {
+      "level": 2,
+      "title": "Brief History of Symmetry in Quantum Mechanics and its Role in Understanding the Schrodinger Hydrogen Atom",
+      "number": null,
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-brief-history-of-symmetry-in-quantum-mechanics-a"
+    },
+    {
+      "level": 2,
+      "title": "The Dirac Hydrogen Atom",
+      "number": null,
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-the-dirac-hydrogen-atom"
+    },
+    {
+      "level": 1,
+      "title": "Background",
+      "number": null,
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-background"
+    },
+    {
+      "level": 2,
+      "title": "The Relationship between Symmetry and Conserved Quantities",
+      "number": null,
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-the-relationship-between-symmetry-and-conserved"
+    },
+    {
+      "level": 2,
+      "title": "Non-Invariance Groups and Spectrum Generating Group",
+      "number": null,
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-non-invariance-groups-and-spectrum-generating-gr"
+    },
+    {
+      "level": 2,
+      "title": "Basic Idea of Eigenstates of Z alpha-1",
+      "number": null,
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-basic-idea-of-eigenstates-of-z-alpha-1"
+    },
+    {
+      "level": 2,
+      "title": "Degeneracy Groups for Schrodinger, Dirac and Klein-Gordon Equations",
+      "number": null,
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-degeneracy-groups-for-schrodinger-dirac-and-klei"
+    },
+    {
+      "level": 1,
+      "title": "Classical Theory of the H Atom",
+      "number": null,
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-classical-theory-of-the-h-atom"
+    },
+    {
+      "level": 2,
+      "title": "Orbit in Configuration Space",
+      "number": null,
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-orbit-in-configuration-space"
+    },
+    {
+      "level": 2,
+      "title": "The Period",
+      "number": null,
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-the-period"
+    },
+    {
+      "level": 2,
+      "title": "Group Structure SO(4)",
+      "number": null,
+      "page": 18,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-group-structure-so4"
+    },
+    {
+      "level": 2,
+      "title": "The Classical Hydrogen Atom in Momentum Space",
+      "number": null,
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-the-classical-hydrogen-atom-in-momentum-space"
+    },
+    {
+      "level": 2,
+      "title": "Four-dimensional Stereographic Projection in Momentum Space",
+      "number": null,
+      "page": 21,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-four-dimensional-stereographic-projection-in-mom"
+    },
+    {
+      "level": 2,
+      "title": "Orbit in U space",
+      "number": null,
+      "page": 23,
+      "pageLabel": "23",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-orbit-in-u-space"
+    },
+    {
+      "level": 2,
+      "title": "Classical Time Dependence of Orbital Motion",
+      "number": null,
+      "page": 24,
+      "pageLabel": "24",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-classical-time-dependence-of-orbital-motion"
+    },
+    {
+      "level": 3,
+      "title": "Remark on Harmonic Oscillator",
+      "number": null,
+      "page": 26,
+      "pageLabel": "26",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-remark-on-harmonic-oscillator"
+    },
+    {
+      "level": 1,
+      "title": "The Hydrogenlike Atom in Quantum Mechanics; Eigenstates of the Inverse of the Coupling Constant",
+      "number": null,
+      "page": 26,
+      "pageLabel": "26",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-the-hydrogenlike-atom-in-quantum-mechanics-eigen"
+    },
+    {
+      "level": 2,
+      "title": "The Degeneracy Group SO(4)",
+      "number": null,
+      "page": 27,
+      "pageLabel": "27",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-the-degeneracy-group-so4"
+    },
+    {
+      "level": 2,
+      "title": "Derivation of the Energy Levels",
+      "number": null,
+      "page": 27,
+      "pageLabel": "27",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-derivation-of-the-energy-levels"
+    },
+    {
+      "level": 2,
+      "title": "Relativistic and Semi-relativistic Spinless Particles in the Coulomb Potential and Klein-Gordon Equation",
+      "number": null,
+      "page": 29,
+      "pageLabel": "29",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-relativistic-and-semi-relativistic-spinless-part"
+    },
+    {
+      "level": 2,
+      "title": "Eigenstates of the Inverse Coupling Constant Z alpha -1",
+      "number": null,
+      "page": 29,
+      "pageLabel": "29",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-eigenstates-of-the-inverse-coupling-constant-z-a"
+    },
+    {
+      "level": 2,
+      "title": "Another set of Eigenstates of Z alpha -1",
+      "number": null,
+      "page": 32,
+      "pageLabel": "32",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-another-set-of-eigenstates-of-z-alpha--1"
+    },
+    {
+      "level": 2,
+      "title": "Transformation of A and L to the New Basis States",
+      "number": null,
+      "page": 32,
+      "pageLabel": "32",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-025-transformation-of-a-and-l-to-the-new-basis-state"
+    },
+    {
+      "level": 2,
+      "title": "The <U'| Representation",
+      "number": null,
+      "page": 33,
+      "pageLabel": "33",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-026-the-u-representation"
+    },
+    {
+      "level": 3,
+      "title": "Action of A and L on <U'|",
+      "number": null,
+      "page": 34,
+      "pageLabel": "34",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-027-action-of-a-and-l-on-u"
+    },
+    {
+      "level": 1,
+      "title": "Wave Functions for the Hydrogenlike Atom",
+      "number": null,
+      "page": 35,
+      "pageLabel": "35",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-028-wave-functions-for-the-hydrogenlike-atom"
+    },
+    {
+      "level": 2,
+      "title": "Transformation Properties of the Wave Functions under the Symmetry Operations",
+      "number": null,
+      "page": 35,
+      "pageLabel": "35",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-029-transformation-properties-of-the-wave-functions"
+    },
+    {
+      "level": 2,
+      "title": "Differential equation for the Four Dimensional Spherical Harmonics Ynlm(U')",
+      "number": null,
+      "page": 36,
+      "pageLabel": "36",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-030-differential-equation-for-the-four-dimensional-s"
+    },
+    {
+      "level": 2,
+      "title": "Energy Eigenfunctions in Momentum Space",
+      "number": null,
+      "page": 36,
+      "pageLabel": "36",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-031-energy-eigenfunctions-in-momentum-space"
+    },
+    {
+      "level": 2,
+      "title": "Explicit Form for the Spherical Harmonics",
+      "number": null,
+      "page": 37,
+      "pageLabel": "37",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-032-explicit-form-for-the-spherical-harmonics"
+    },
+    {
+      "level": 2,
+      "title": "Wave Functions in the Classical Limit",
+      "number": null,
+      "page": 37,
+      "pageLabel": "37",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-033-wave-functions-in-the-classical-limit"
+    },
+    {
+      "level": 3,
+      "title": "Rydberg Atoms",
+      "number": null,
+      "page": 37,
+      "pageLabel": "37",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-034-rydberg-atoms"
+    },
+    {
+      "level": 3,
+      "title": "Wave functions in the Semi-classical Limit",
+      "number": null,
+      "page": 39,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-035-wave-functions-in-the-semi-classical-limit"
+    },
+    {
+      "level": 2,
+      "title": "Quantized Semiclassical Orbits",
+      "number": null,
+      "page": 42,
+      "pageLabel": "42",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-036-quantized-semiclassical-orbits"
+    },
+    {
+      "level": 2,
+      "title": "Four-dimensional Vector Model of the Atom",
+      "number": null,
+      "page": 44,
+      "pageLabel": "44",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-037-four-dimensional-vector-model-of-the-atom"
+    },
+    {
+      "level": 1,
+      "title": "The Spectrum Generating Group SO(4,1) for the Hydrogenlike Atom",
+      "number": null,
+      "page": 44,
+      "pageLabel": "44",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-038-the-spectrum-generating-group-so41-for-the-hydro"
+    },
+    {
+      "level": 2,
+      "title": "Motivation for Introducing the Spectrum Generating Group Group SO(4,1)",
+      "number": null,
+      "page": 44,
+      "pageLabel": "44",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-039-motivation-for-introducing-the-spectrum-generati"
+    },
+    {
+      "level": 2,
+      "title": "Casimir Operators",
+      "number": null,
+      "page": 46,
+      "pageLabel": "46",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-040-casimir-operators"
+    },
+    {
+      "level": 2,
+      "title": "Relationship of the Dynamical Group SO(4,1) to the Conformal Group in Momentum Space",
+      "number": null,
+      "page": 47,
+      "pageLabel": "47",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-041-relationship-of-the-dynamical-group-so41-to-the"
+    },
+    {
+      "level": 1,
+      "title": "The Group SO(4,2)",
+      "number": null,
+      "page": 49,
+      "pageLabel": "49",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-042-the-group-so42"
+    },
+    {
+      "level": 2,
+      "title": "Motivation for Introducing SO(4,2)",
+      "number": null,
+      "page": 49,
+      "pageLabel": "49",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-043-motivation-for-introducing-so42"
+    },
+    {
+      "level": 2,
+      "title": "Casimir Operators",
+      "number": null,
+      "page": 50,
+      "pageLabel": "50",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-044-casimir-operators"
+    },
+    {
+      "level": 2,
+      "title": "Some Group Theoretical Results",
+      "number": null,
+      "page": 53,
+      "pageLabel": "53",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-045-some-group-theoretical-results"
+    },
+    {
+      "level": 2,
+      "title": "Subgroups of SO(4,2)",
+      "number": null,
+      "page": 55,
+      "pageLabel": "55",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-046-subgroups-of-so42"
+    },
+    {
+      "level": 2,
+      "title": "Time Dependence of SO(4,2) Generators",
+      "number": null,
+      "page": 56,
+      "pageLabel": "56",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-047-time-dependence-of-so42-generators"
+    },
+    {
+      "level": 2,
+      "title": "Expressing the Schrodinger Equation in Terms of the Generators of SO(4,2)",
+      "number": null,
+      "page": 57,
+      "pageLabel": "57",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-048-expressing-the-schrodinger-equation-in-terms-of"
+    },
+    {
+      "level": 1,
+      "title": "SO(4,2) Calculation of the Radiative Shift for the Schrodinger Hydrogen Atom",
+      "number": null,
+      "page": 57,
+      "pageLabel": "57",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-049-so42-calculation-of-the-radiative-shift-for-the"
+    },
+    {
+      "level": 2,
+      "title": "Generating Function for the Shifts",
+      "number": null,
+      "page": 60,
+      "pageLabel": "60",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-050-generating-function-for-the-shifts"
+    },
+    {
+      "level": 2,
+      "title": "The Shift Between Degenerate Levels",
+      "number": null,
+      "page": 61,
+      "pageLabel": "61",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-051-the-shift-between-degenerate-levels"
+    },
+    {
+      "level": 1,
+      "title": "Conclusion and Future Research",
+      "number": null,
+      "page": 63,
+      "pageLabel": "63",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-052-conclusion-and-future-research"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 63,
+      "pageLabel": "63",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-053-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": "3",
+      "words": 2030,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "gid",
+          "heading": false
+        },
+        {
+          "term": "schrodinger hydrogen",
+          "heading": false
+        },
+        {
+          "term": "hydrogenlike atom",
+          "heading": false
+        },
+        {
+          "term": "non-invariance group",
+          "heading": false
+        },
+        {
+          "term": "radiative shift",
+          "heading": false
+        },
+        {
+          "term": "lamb shift",
+          "heading": false
+        },
+        {
+          "term": "spectrum generating",
+          "heading": false
+        }
+      ],
+      "extract": "symmetryS S Review Dynamical Symmetries of the H Atom, One of the Most Important Tools Of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts G. Jordan Maclay Quantum Fields LLC, St. Charles, IL 60174 USA; Emeritus, University of Illinois at Chicago, Chicago, IL 60607 jordanmaclay@quantumfields.com Received: 2020; Published: 2020; Updated 2023",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-001-objective-of-this-paper",
+      "number": null,
+      "title": "Objective of this paper",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 4,
+      "labelStart": "3",
+      "labelEnd": "4",
+      "words": 833,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "schrodinger hydrogen",
+          "heading": false
+        },
+        {
+          "term": "unified treatment",
+          "heading": false
+        },
+        {
+          "term": "bound states",
+          "heading": false
+        },
+        {
+          "term": "radiative shift",
+          "heading": false
+        },
+        {
+          "term": "scattering states",
+          "heading": false
+        },
+        {
+          "term": "separate treatment",
+          "heading": false
+        },
+        {
+          "term": "basis states",
+          "heading": false
+        }
+      ],
+      "extract": "This pedagogic review is focused on the symmetries of the Schrodinger nonrelativistic hydrogen atom exclusively to give it the attention we believe it deserves. The fundamental results of the early work are known and do not need to be derived again. But having this knowledge permits us to use the modern language of group theory to do a clearer, more focused presentation, and to use arguments from physics to develop",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-outline-of-this-paper",
+      "number": null,
+      "title": "Outline of this Paper",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": "4",
+      "labelEnd": "5",
+      "words": 401,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "dipole approximation",
+          "heading": false
+        },
+        {
+          "term": "quantum mechanics",
+          "heading": false
+        },
+        {
+          "term": "spectrum generating",
+          "heading": false
+        },
+        {
+          "term": "noninvariance",
+          "heading": false
+        },
+        {
+          "term": "generating group",
+          "heading": false
+        },
+        {
+          "term": "nonrelativistic",
+          "heading": false
+        },
+        {
+          "term": "physical meaning",
+          "heading": false
+        }
+      ],
+      "extract": "In the remainder of Section 1 we give a brief historical account of the role of symmetry in quantum mechanics and of the work done to explore the symmetries of the Schrodinger hydrogen atom. In Section 2, we provide some general background observations about symmetry groups and non-invariance groups and discuss the degeneracy groups for the Schrodinger, Dirac, and Klein-Gordon equations. We also introduce the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-brief-history-of-symmetry-in-quantum-mechanics-a",
+      "number": null,
+      "title": "Brief History of Symmetry in Quantum Mechanics and its Role in Understanding the Schrodinger Hydrogen Atom",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 9,
+      "labelStart": "5",
+      "labelEnd": "9",
+      "words": 3312,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogen atom",
+          "heading": true
+        },
+        {
+          "term": "quantum mechanics",
+          "heading": true
+        },
+        {
+          "term": "theoretical physicist",
+          "heading": false
+        },
+        {
+          "term": "american physicist",
+          "heading": false
+        },
+        {
+          "term": "schrodinger",
+          "heading": true
+        },
+        {
+          "term": "angular momentum",
+          "heading": false
+        },
+        {
+          "term": "published book",
+          "heading": false
+        },
+        {
+          "term": "symmetry",
+          "heading": true
+        }
+      ],
+      "extract": "Hydrogen Atom The hydrogen atom is the fundamental two-body system and perhaps the most important tool of atomic physics and the continual challenge is to continually improve our understanding of the hydrogen atom and to calculate its properties to the highest accuracy possible. The current QED theory is the most precise of any physical theory[2]: The study of the hydrogen atom has been at the heart of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-the-dirac-hydrogen-atom",
+      "number": null,
+      "title": "The Dirac Hydrogen Atom",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 10,
+      "labelStart": "9",
+      "labelEnd": "10",
+      "words": 435,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogen atom",
+          "heading": true
+        },
+        {
+          "term": "dirac atom",
+          "heading": true
+        },
+        {
+          "term": "angular momentum",
+          "heading": false
+        },
+        {
+          "term": "total angular",
+          "heading": false
+        },
+        {
+          "term": "dirac equation",
+          "heading": false
+        },
+        {
+          "term": "symmetry group",
+          "heading": false
+        },
+        {
+          "term": "parity",
+          "heading": false
+        },
+        {
+          "term": "schrodinger",
+          "heading": false
+        }
+      ],
+      "extract": "We have focused our discussion on the symmetries of the non-relativistic hydrogen atom described by the Schrodinger equation. Quantum mechanics also describes the hydrogen atom in terms of the relativistic Dirac equation, which we will discuss only briefly in this paper. The gradual understanding of the dynamical symmetry of the Dirac atom parallels that of the Schrodinger atom, but it has received much less",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-background",
+      "number": null,
+      "title": "Background",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-006-the-relationship-between-symmetry-and-conserved",
+      "number": null,
+      "title": "The Relationship between Symmetry and Conserved Quantities",
+      "level": 2,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "11",
+      "words": 677,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "casimir operators",
+          "heading": false
+        },
+        {
+          "term": "conserved",
+          "heading": true
+        },
+        {
+          "term": "conserved hermitian",
+          "heading": false
+        },
+        {
+          "term": "symmetry operators",
+          "heading": false
+        },
+        {
+          "term": "degenerate states",
+          "heading": false
+        },
+        {
+          "term": "time dependence",
+          "heading": false
+        },
+        {
+          "term": "energy eigenvalue",
+          "heading": false
+        },
+        {
+          "term": "commutator",
+          "heading": false
+        }
+      ],
+      "extract": "The nature of the relationship between symmetry, degeneracy, and conserved operators is implicit in the equation [H, S] = 0 (1) where H is the Hamiltonian of our system, S is a Hermitian operator, and the brackets signify a commutator if we are discussing a quantum mechanical system, or i times a Poisson bracket if we are discussing a classical system. If S is viewed as the generator of a transformation on H, then",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-non-invariance-groups-and-spectrum-generating-gr",
+      "number": null,
+      "title": "Non-Invariance Groups and Spectrum Generating Group",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 13,
+      "labelStart": "11",
+      "labelEnd": "13",
+      "words": 1043,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "non-invariance group",
+          "heading": true
+        },
+        {
+          "term": "spectrum generating",
+          "heading": true
+        },
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "energy eigenstates",
+          "heading": false
+        },
+        {
+          "term": "additional generators",
+          "heading": false
+        },
+        {
+          "term": "degeneracy group",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "generating algebra",
+          "heading": false
+        }
+      ],
+      "extract": "As we have discussed, the symmetry algebra contains conserved generators Si that transform one energy eigenstate into a linear combination of eigenstates all with the same energy. To illustrate with hydrogen atom eigenstates: Si|nlm⟩ = Snl′m′ nlm |nl′m′⟩ (12) where|nlm⟩ refers to a state with energy En, angular momentum l(l + 1) and lz = m. A non-invariance algebra contains generators Di that can be used to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-basic-idea-of-eigenstates-of-z-alpha-1",
+      "number": null,
+      "title": "Basic Idea of Eigenstates of Z alpha-1",
+      "level": 2,
+      "pageStart": 13,
+      "pageEnd": 14,
+      "labelStart": "13",
+      "labelEnd": "14",
+      "words": 283,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "schrodinger equation",
+          "heading": false
+        },
+        {
+          "term": "eigenstates",
+          "heading": true
+        },
+        {
+          "term": "eigenvalue equation",
+          "heading": false
+        },
+        {
+          "term": "mzα",
+          "heading": false
+        },
+        {
+          "term": "quantizing",
+          "heading": false
+        },
+        {
+          "term": "idea",
+          "heading": true
+        }
+      ],
+      "extract": "We briefly introduce the idea behind these states since they are unfamiliar[1]. The full derivation is given in Section 4. Schrodinger’s equation in momentum space for bound states can be written as \u0014 p2 + a2− 2mZα r \u0015 |a⟩ = 0. where a2 =−2mE > 0 and Zα is the coupling constant, which we will now view as a parameter. This equation has well behaved solutions for certain discrete eigenvalues of the energy or a2,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-degeneracy-groups-for-schrodinger-dirac-and-klei",
+      "number": null,
+      "title": "Degeneracy Groups for Schrodinger, Dirac and Klein-Gordon Equations",
+      "level": 2,
+      "pageStart": 14,
+      "pageEnd": 15,
+      "labelStart": "14",
+      "labelEnd": "15",
+      "words": 555,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "degeneracy groups",
+          "heading": true
+        },
+        {
+          "term": "schrodinger",
+          "heading": true
+        },
+        {
+          "term": "klein-gordon",
+          "heading": true
+        },
+        {
+          "term": "casimir operators",
+          "heading": false
+        },
+        {
+          "term": "angular momentum",
+          "heading": false
+        },
+        {
+          "term": "schrodinger equation",
+          "heading": false
+        },
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "runge-lenz vector",
+          "heading": false
+        }
+      ],
+      "extract": "The degeneracy groups for the bound states described by the different equations of the hydrogen atom are summarized in Table 1. The degeneracy (column 2) is due to the presence of conserved operators which are also symmetry operators (column 3), forming a degeneracy symmetry group (column 4). For example, The symmetry operators for the degeneracy group in the Schrodinger hydrogen atom are the angular momentum L and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-classical-theory-of-the-h-atom",
+      "number": null,
+      "title": "Classical Theory of the H Atom",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 394,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "angular momentum",
+          "heading": false
+        },
+        {
+          "term": "runge-lenz vector",
+          "heading": false
+        },
+        {
+          "term": "mzα",
+          "heading": false
+        },
+        {
+          "term": "quantum mechanics",
+          "heading": false
+        },
+        {
+          "term": "classical",
+          "heading": true
+        },
+        {
+          "term": "conserved",
+          "heading": false
+        },
+        {
+          "term": "orbits",
+          "heading": false
+        },
+        {
+          "term": "electron",
+          "heading": false
+        }
+      ],
+      "extract": "In order to discuss orbital motion and the continuous deformation or orbits we give this discussion in terms of classical mechanics, but much of it is valid in terms of the Heisenberg representation of quantum mechanics if the Poisson brackets are converted to commutators, as will be discussed in Section 4. For a charged particle in a Coulomb potential there are two classical conserved vectors: the angular momentum",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-orbit-in-configuration-space",
+      "number": null,
+      "title": "Orbit in Configuration Space",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 17,
+      "labelStart": "15",
+      "labelEnd": "17",
+      "words": 413,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mzα",
+          "heading": false
+        },
+        {
+          "term": "semi-major axis",
+          "heading": false
+        },
+        {
+          "term": "orbit",
+          "heading": true
+        },
+        {
+          "term": "orbit equation",
+          "heading": false
+        },
+        {
+          "term": "rca",
+          "heading": false
+        },
+        {
+          "term": "eccentricity",
+          "heading": false
+        },
+        {
+          "term": "cos",
+          "heading": false
+        }
+      ],
+      "extract": "To obtain the equation of the orbit one computes r· A = rAcos ϕr =−r mZα a + r· p× L. (22) Symmetry 2023, 00, 0 16 of 68 Noting that r· p× l = L2 we can solve for r r = L2/mZα (a/mZα)A cos ϕr + 1 . (23) This is the equation of an ellipse with eccentricity e = ( a/mZα)A and a focus at the origin (Fig. 1). To find e we calculate A· A using the identity p× L· p× L = p2L2 and obtain A2 = p2L2 a2 − 2mZα a2 L2 r + \u0012 mZα a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-the-period",
+      "number": null,
+      "title": "The Period",
+      "level": 2,
+      "pageStart": 17,
+      "pageEnd": 18,
+      "labelStart": "17",
+      "labelEnd": "18",
+      "words": 133,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "period",
+          "heading": true
+        },
+        {
+          "term": "mrc",
+          "heading": false
+        },
+        {
+          "term": "ωcl",
+          "heading": false
+        }
+      ],
+      "extract": "To obtain the period we use the geometrical definition of the eccentricity e = q 1− (b/rc)2 (34) where b is the semi-minor axis. Using e = sin ν we find b = rc cos ν (35) so from Eq.30 we obtain L = ab. (36) From classical mechanics we know the magnitude of the angular momentum is equal to twice the mass times the area swept out by the radius vector per unit time. The area of the ellipse is πbrc. It the period of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-group-structure-so4",
+      "number": null,
+      "title": "Group Structure SO(4)",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 19,
+      "labelStart": "18",
+      "labelEnd": "19",
+      "words": 706,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "semi-major axis",
+          "heading": false
+        },
+        {
+          "term": "elliptical orbit",
+          "heading": false
+        },
+        {
+          "term": "bold hypotenuse",
+          "heading": false
+        },
+        {
+          "term": "eccentricity sin",
+          "heading": false
+        },
+        {
+          "term": "poisson bracket",
+          "heading": false
+        },
+        {
+          "term": "bracket says",
+          "heading": false
+        },
+        {
+          "term": "angular momentum",
+          "heading": false
+        },
+        {
+          "term": "runge-lenz vector",
+          "heading": false
+        }
+      ],
+      "extract": "The generators of our symmetry operations form the closed Poisson bracket algebra of O(4): [Li, Lj] = iϵijk Lk , [Li, Aj] = iϵijk Ak , [Ai, Aj] = iϵijk Lk . (39) The brackets mean i times the Poisson bracket, which is the classical limit of a commutator. The first bracket says that the angular momentum generates rotations and forms a closed Lie algebra corresponding to O(3). The second bracket says that the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-the-classical-hydrogen-atom-in-momentum-space",
+      "number": null,
+      "title": "The Classical Hydrogen Atom in Momentum Space",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 21,
+      "labelStart": "19",
+      "labelEnd": "21",
+      "words": 511,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "momentum space",
+          "heading": true
+        },
+        {
+          "term": "circular orbit",
+          "heading": false
+        },
+        {
+          "term": "radius cos",
+          "heading": false
+        },
+        {
+          "term": "configuration space",
+          "heading": false
+        },
+        {
+          "term": "mzα",
+          "heading": false
+        },
+        {
+          "term": "tan",
+          "heading": false
+        },
+        {
+          "term": "axis",
+          "heading": false
+        },
+        {
+          "term": "kepler",
+          "heading": false
+        }
+      ],
+      "extract": "We can derive the equation for the classical orbit in momentum space of a particle bound in a Coulomb potential using the conserved operators L and A. For convenience we assume that we have rotated our axes so that L lies along the 3-axis and A the 1-axis as shown in Fig 1. We compute p· A = p1A =−mZα a p· r r≡−mZα a pr (44) and we employ Eq. 1.30, A = mZα a sin ν, to obtain[99] pr =− sin νp1 (45) Symmetry 2023, 00,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-four-dimensional-stereographic-projection-in-mom",
+      "number": null,
+      "title": "Four-dimensional Stereographic Projection in Momentum Space",
+      "level": 2,
+      "pageStart": 21,
+      "pageEnd": 23,
+      "labelStart": "21",
+      "labelEnd": "23",
+      "words": 352,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "stereographic projection",
+          "heading": true
+        },
+        {
+          "term": "momentum space",
+          "heading": true
+        },
+        {
+          "term": "sin cos",
+          "heading": false
+        },
+        {
+          "term": "four-dimensional",
+          "heading": true
+        },
+        {
+          "term": "hypersphere",
+          "heading": false
+        },
+        {
+          "term": "unit vector",
+          "heading": false
+        },
+        {
+          "term": "hyperplane",
+          "heading": false
+        }
+      ],
+      "extract": "It is interesting that in classical mechanics the bound state orbits in a Coulomb potential are simpler in momentum space than in configuration space. In quantum mechanics the momentum space Symmetry 2023, 00, 0 22 of 68 wave functions become simply four-dimensional spherical harmonics if one normalizes the momentum p by dividing by the RMS momentum a =√−2mE and performs a stereographic projection onto a unit",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-orbit-in-u-space",
+      "number": null,
+      "title": "Orbit in U space",
+      "level": 2,
+      "pageStart": 23,
+      "pageEnd": 24,
+      "labelStart": "23",
+      "labelEnd": "24",
+      "words": 914,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "orbit",
+          "heading": true
+        },
+        {
+          "term": "projected orbit",
+          "heading": false
+        },
+        {
+          "term": "hypersphere",
+          "heading": false
+        },
+        {
+          "term": "great circle",
+          "heading": false
+        },
+        {
+          "term": "a-space",
+          "heading": false
+        },
+        {
+          "term": "axis",
+          "heading": false
+        },
+        {
+          "term": "stereographic projection",
+          "heading": false
+        },
+        {
+          "term": "configuration space",
+          "heading": false
+        }
+      ],
+      "extract": "We want to find the trajectory of the particle on the surface of the hypersphere corresponding to the Kepler orbits in configuration space or the displaced circles in momentum space. We assume we have rotated the axes in configuration space so that L is along the 3-axis and A is along the 1-axis as shown in Fig. 1. The equation for the orbit in three-dimensional momentum space is given by Eqs. 48 or 50. Dividing Eq.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-classical-time-dependence-of-orbital-motion",
+      "number": null,
+      "title": "Classical Time Dependence of Orbital Motion",
+      "level": 2,
+      "pageStart": 24,
+      "pageEnd": 26,
+      "labelStart": "24",
+      "labelEnd": "26",
+      "words": 484,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ωclt sin",
+          "heading": false
+        },
+        {
+          "term": "cos sin",
+          "heading": false
+        },
+        {
+          "term": "time dependence",
+          "heading": true
+        },
+        {
+          "term": "orbit equation",
+          "heading": false
+        },
+        {
+          "term": "space orbit",
+          "heading": false
+        },
+        {
+          "term": "configuration space",
+          "heading": false
+        },
+        {
+          "term": "momentum space",
+          "heading": false
+        },
+        {
+          "term": "tan",
+          "heading": false
+        }
+      ],
+      "extract": "We can determine the time dependence of the orbital motion by integrating the expression for the angular momentum L = mr2dϕr/dt Z dt = Z mr2 L dϕr (66) Symmetry 2023, 00, 0 25 of 68 Figure 7. Model illustrating the stereographic projection from the 1-2 plane to a 4-d hypersphere. The pin represents the unit vector ˆn along the 4-axis, normal to the 1-2 plane. where r is given by the orbit equation Eq. 33 and we are",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-remark-on-harmonic-oscillator",
+      "number": null,
+      "title": "Remark on Harmonic Oscillator",
+      "level": 3,
+      "pageStart": 26,
+      "pageEnd": 26,
+      "labelStart": "26",
+      "labelEnd": "26",
+      "words": 252,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "harmonic oscillator",
+          "heading": true
+        },
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "precess",
+          "heading": false
+        },
+        {
+          "term": "tij",
+          "heading": false
+        },
+        {
+          "term": "dimensional harmonic",
+          "heading": false
+        },
+        {
+          "term": "elliptical",
+          "heading": false
+        }
+      ],
+      "extract": "We can find a conserved Runge-Lenz vector for the non-relativistic hydrogen atom because the elliptical orbit does not precess, as it does for the relativistic atom. The only central force laws which yield classical elliptical orbits that do not precess are the inverse Kepler force and the linear harmonic oscillator force[106]. Thus it seems reasonable that one could construct a constant vector similar to A for the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-the-hydrogenlike-atom-in-quantum-mechanics-eigen",
+      "number": null,
+      "title": "The Hydrogenlike Atom in Quantum Mechanics; Eigenstates of the Inverse of the Coupling Constant",
+      "level": 1,
+      "pageStart": 26,
+      "pageEnd": 27,
+      "labelStart": "26",
+      "labelEnd": "27",
+      "words": 89,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogenlike",
+          "heading": true
+        },
+        {
+          "term": "eigenstates",
+          "heading": true
+        },
+        {
+          "term": "atom",
+          "heading": true
+        }
+      ],
+      "extract": "Constant In this section we switch from classical dynamics to quantum mechanics and discuss the group structure and exploit it to determine the bound state energy spectrum directly, as Pauli and followers did almost a century ago [ 14] [16]. In Section 4.3 we introduce a new set of basis states for the Symmetry 2023, 00, 0 27 of 68 hydrogenlike atom, eigenstates of the coupling constant. Using these states allows us",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-the-degeneracy-group-so4",
+      "number": null,
+      "title": "The Degeneracy Group SO(4)",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 27,
+      "labelStart": "27",
+      "labelEnd": "27",
+      "words": 165,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "iϵijk",
+          "heading": false
+        },
+        {
+          "term": "commutation relations",
+          "heading": false
+        },
+        {
+          "term": "quantum mechanical",
+          "heading": false
+        }
+      ],
+      "extract": "The quantum mechanical Hamiltonian is H = p2 2m− Zα r = E. (76) The classical expression for the Runge-Lenz vector needs to be symmetrized to insure the corresponding quantum mechanical operator A is Hermitian: A = 1√−2mH \u0012 p× L− L× p 2 − mZα r r \u0013 . (77) We may verify that A and L = r× p both commute with the Hamiltonian H. The commutation relations of Li and Ai are the same as the corresponding classical Poisson",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-derivation-of-the-energy-levels",
+      "number": null,
+      "title": "Derivation of the Energy Levels",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 29,
+      "labelStart": "27",
+      "labelEnd": "29",
+      "words": 792,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "energy levels",
+          "heading": true
+        },
+        {
+          "term": "hydrogenlike atom",
+          "heading": false
+        },
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "casimir operators",
+          "heading": false
+        },
+        {
+          "term": "angular momentum",
+          "heading": false
+        },
+        {
+          "term": "ordinary angular",
+          "heading": false
+        },
+        {
+          "term": "mzα",
+          "heading": false
+        }
+      ],
+      "extract": "We can obtain the energy levels by determining which representations of the group SO(4) are realized by the degenerate eigenstates of the hydrogenlike atom[12][14][35]. The representations of SO(4) may be characterized by the numerical values of the two Casimir operators for SO(4): C1 = L· A C2 = L2 + A2 (81) Once we know the value of C2, then the eigenvalues of H follow from the quantum mechanical form of Eq. 31,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-relativistic-and-semi-relativistic-spinless-part",
+      "number": null,
+      "title": "Relativistic and Semi-relativistic Spinless Particles in the Coulomb Potential and Klein-Gordon Equation",
+      "level": 2,
+      "pageStart": 29,
+      "pageEnd": 29,
+      "labelStart": "29",
+      "labelEnd": "29",
+      "words": 200,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "klein-gordon equation",
+          "heading": true
+        },
+        {
+          "term": "relativistic",
+          "heading": true
+        },
+        {
+          "term": "dirac equation",
+          "heading": false
+        },
+        {
+          "term": "angular momentum",
+          "heading": false
+        }
+      ],
+      "extract": "The Klein-Gordon equation \u0010 p2− ( ˜E− V)2 + m2 \u0011 ˜ψ = 0 where ˜E is the relativistic total energy, may be solved exactly for a Coulomb potential,V =−(Zα)/r [121]. The energy levels depend on a principal quantum number and on the magnitude of the angular momentum but not its direction. The only degeneracy present is associated with the O(3) symmetry of the Hamilton. For a relativistic scalar particle there is no",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-eigenstates-of-the-inverse-coupling-constant-z-a",
+      "number": null,
+      "title": "Eigenstates of the Inverse Coupling Constant Z alpha -1",
+      "level": 2,
+      "pageStart": 29,
+      "pageEnd": 32,
+      "labelStart": "29",
+      "labelEnd": "32",
+      "words": 1016,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eigenstates nlm",
+          "heading": false
+        },
+        {
+          "term": "energy eigenstates",
+          "heading": false
+        },
+        {
+          "term": "corresponding eigenstates",
+          "heading": false
+        },
+        {
+          "term": "hydrogenlike atom",
+          "heading": false
+        },
+        {
+          "term": "mzα",
+          "heading": false
+        },
+        {
+          "term": "usual energy",
+          "heading": false
+        },
+        {
+          "term": "aeλ",
+          "heading": false
+        },
+        {
+          "term": "bound states",
+          "heading": false
+        }
+      ],
+      "extract": "Solutions to Schrodinger’s equation for a particle of energy E =− a2 2m in a Coulomb potential \u0014 p2 + a2− 2mZα r \u0015 |a⟩ = 0 (95) may be found for certain critical values of the energy En =− a2n 2m where an = mZα n . The corresponding eigenstates of the Hamiltonian are|nlm⟩ which satisfy Eq. 95 with a replaced by an. In addition to the bound states, because there is no upper bound on p2 in the Hamiltonian, we also",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-another-set-of-eigenstates-of-z-alpha--1",
+      "number": null,
+      "title": "Another set of Eigenstates of Z alpha -1",
+      "level": 2,
+      "pageStart": 32,
+      "pageEnd": 32,
+      "labelStart": "32",
+      "labelEnd": "32",
+      "words": 242,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eigenstates",
+          "heading": true
+        },
+        {
+          "term": "energy eigenstates",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "basis states",
+          "heading": false
+        },
+        {
+          "term": "schrodinger",
+          "heading": false
+        }
+      ],
+      "extract": "We may transform Schrodinger’s equation Eq. 95 to an eigenvalue equation for (Zα)−1 that differs from Eq. 96 by similar methods: \u0012 1 n− K1(a) \u0013 |nlm; a) = 0 (115) where K1(a) = 1√ar 2a2 p2 + a2 1√ar ρ(a) = n/ar q ρ(an)|nlm⟩ =|nlm; an) (116) This kernel, like K(a), is a bounded, positive definite, Hermitian operator so the eigenstates form a complete basis. The relationship of these basis states to the energy",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-transformation-of-a-and-l-to-the-new-basis-state",
+      "number": null,
+      "title": "Transformation of A and L to the New Basis States",
+      "level": 2,
+      "pageStart": 32,
+      "pageEnd": 33,
+      "labelStart": "32",
+      "labelEnd": "33",
+      "words": 367,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "energy eigenstates",
+          "heading": false
+        },
+        {
+          "term": "states",
+          "heading": true
+        },
+        {
+          "term": "alm",
+          "heading": false
+        },
+        {
+          "term": "p2r",
+          "heading": false
+        },
+        {
+          "term": "angular momentum",
+          "heading": false
+        },
+        {
+          "term": "momentum operator",
+          "heading": false
+        },
+        {
+          "term": "symmetry operator",
+          "heading": false
+        }
+      ],
+      "extract": "We must transform A as given in Eq. 89 and L = r× p when we change our basis states from eigenstates of the energy to eigenstates of the inverse coupling constant. The correct transformation may be derived by requiring that the transformed generators produce the same linear combination of new states as the original generators produced of the old states. Thus since A|nlm⟩ = ∑ l′,m′ |nl′m′⟩Alm l′m′ (117) where the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-026-the-u-representation",
+      "number": null,
+      "title": "The <U'| Representation",
+      "level": 2,
+      "pageStart": 33,
+      "pageEnd": 34,
+      "labelStart": "33",
+      "labelEnd": "34",
+      "words": 300,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "momentum eigenstate",
+          "heading": false
+        },
+        {
+          "term": "d3p",
+          "heading": false
+        },
+        {
+          "term": "representation",
+          "heading": true
+        },
+        {
+          "term": "hypersphere",
+          "heading": false
+        },
+        {
+          "term": "jacobian",
+          "heading": false
+        }
+      ],
+      "extract": "The U′ coordinates provide the natural representation for the investigation of the symmetries of the hydrogenlike atom in quantum mechanics, as in classical mechanics[ 123]. Therefore we briefly consider the relevant features of this representation and, in particular, its relationship to the momentum representation. The eigenstate < U′| of Ub, b = 1,2,3,4, is defined by ⟨U′| Ub = U′ b⟨U′| (122) These states are",
+      "extractCut": true
+    },
+    {
+      "id": "sec-027-action-of-a-and-l-on-u",
+      "number": null,
+      "title": "Action of A and L on <U'|",
+      "level": 3,
+      "pageStart": 34,
+      "pageEnd": 35,
+      "labelStart": "34",
+      "labelEnd": "35",
+      "words": 365,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eia",
+          "heading": false
+        },
+        {
+          "term": "cosν",
+          "heading": false
+        },
+        {
+          "term": "differential representation",
+          "heading": false
+        },
+        {
+          "term": "finite transformation",
+          "heading": false
+        },
+        {
+          "term": "four-vector",
+          "heading": false
+        },
+        {
+          "term": "rotations",
+          "heading": false
+        }
+      ],
+      "extract": "Using Eq. 133 for the action of r on⟨U′| and using the expression Eq 120 for a, we immediately find that when acting on⟨U′|, a has the differential representation a‘ = i 2a \u0010 (p‘2− a2)∇p‘− 2p‘p‘· ∇p‘ \u0011 (134) where ⟨U′|a = a′⟨U′|. (135) We can also write a′ in terms of the U′ variables by using the relationship Eq. 52 between the p and U variables: a′ = U′ 4i∇U′− U′i∂/∂′ 4 (136) where the spatial part of the four",
+      "extractCut": true
+    },
+    {
+      "id": "sec-028-wave-functions-for-the-hydrogenlike-atom",
+      "number": null,
+      "title": "Wave Functions for the Hydrogenlike Atom",
+      "level": 1,
+      "pageStart": 35,
+      "pageEnd": 35,
+      "labelStart": "35",
+      "labelEnd": "35",
+      "words": 70,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "wave functions",
+          "heading": true
+        },
+        {
+          "term": "spherical harmonics",
+          "heading": false
+        },
+        {
+          "term": "hydrogenlike",
+          "heading": true
+        }
+      ],
+      "extract": "In this section we analyze the wave functions of the hydrogenlike atom, working primarily in the⟨U′| representation and using eigenstates of the inverse of the coupling constant (Zα)−1 for the basis states. In this representation the wave functions are spherical harmonics in four dimensions. We derive the relationship of the usual energy eigenfunctions in momentum space to the spherical harmonics and discuss the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-029-transformation-properties-of-the-wave-functions",
+      "number": null,
+      "title": "Transformation Properties of the Wave Functions under the Symmetry Operations",
+      "level": 2,
+      "pageStart": 35,
+      "pageEnd": 36,
+      "labelStart": "35",
+      "labelEnd": "36",
+      "words": 366,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eiθ nlm",
+          "heading": false
+        },
+        {
+          "term": "wave functions",
+          "heading": true
+        },
+        {
+          "term": "four-dimensional spherical",
+          "heading": false
+        },
+        {
+          "term": "four-dimensional rotations",
+          "heading": false
+        },
+        {
+          "term": "eiθ act",
+          "heading": false
+        },
+        {
+          "term": "ynlm",
+          "heading": false
+        },
+        {
+          "term": "rnlm",
+          "heading": false
+        },
+        {
+          "term": "spherical harmonics",
+          "heading": false
+        }
+      ],
+      "extract": "We can show that the wave functions Ynlm (U′) in the⟨U′| representation with respect to the eigenstates of (Zα)−1 Ynlm (U′)≡⟨ U′|nlm ) (142) transform as four-dimensional spherical harmonics under the four-dimensional rotations generated by the Runge-Lenz vector a and the angular momentum L. We note that the quantity a is implicit in both the bra and the ket in Eq. 142. For our basis states we employ the set of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-030-differential-equation-for-the-four-dimensional-s",
+      "number": null,
+      "title": "Differential equation for the Four Dimensional Spherical Harmonics Ynlm(U')",
+      "level": 2,
+      "pageStart": 36,
+      "pageEnd": 36,
+      "labelStart": "36",
+      "labelEnd": "36",
+      "words": 117,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ynlm",
+          "heading": true
+        },
+        {
+          "term": "differential equation",
+          "heading": true
+        },
+        {
+          "term": "harmonics",
+          "heading": true
+        }
+      ],
+      "extract": "The differential equation for the Ynlm (U′) may be obtained from the equation (L′2 + a′2)Ynlm (U′) = ( n2− 1)Ynlm (U′) (147) which follows from C2 = n2− 1 and the definition of C2, Eq. 81. Substituting in the differential expressions Eq. 134 and 141 for a′ and L′ we find that L′2 + a′2 equals∇2 U′− (U′· ∇U′ )2, which is the angular part of the Laplacian operator in four dimensions (cf in three dimensions, L2/r2 =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-031-energy-eigenfunctions-in-momentum-space",
+      "number": null,
+      "title": "Energy Eigenfunctions in Momentum Space",
+      "level": 2,
+      "pageStart": 36,
+      "pageEnd": 37,
+      "labelStart": "36",
+      "labelEnd": "37",
+      "words": 229,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "momentum space",
+          "heading": true
+        },
+        {
+          "term": "eigenfunctions",
+          "heading": true
+        },
+        {
+          "term": "spherical harmonics",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "wave functions",
+          "heading": false
+        }
+      ],
+      "extract": "We want to determine the relationship between the usual energy eigenfunctions in momentum space ψnlm (p′)≡⟨ p′|nlm⟩ (with a = an) and the four-dimensional spherical harmonic eigenfunctions Ynlm (U′; a) =⟨U′|nlm; a). We choose the RMS momentum a to have the value an. If we use the expression Eq. 131 for⟨U′| in terms of⟨p′| ⟨U′| =⟨p′| \u0012 p2 + a2 n 2an \u00133/2 (148) and the expression Eq. 104 for the eigenstates of (Zα)−1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-032-explicit-form-for-the-spherical-harmonics",
+      "number": null,
+      "title": "Explicit Form for the Spherical Harmonics",
+      "level": 2,
+      "pageStart": 37,
+      "pageEnd": 37,
+      "labelStart": "37",
+      "labelEnd": "37",
+      "words": 172,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ynlm",
+          "heading": false
+        },
+        {
+          "term": "spherical",
+          "heading": true
+        },
+        {
+          "term": "harmonics",
+          "heading": true
+        }
+      ],
+      "extract": "The spherical harmonics in four dimensions can be expressed as[125]: Ynlm (Ω) = N1(n, l)(sin θ4)lCl+1 n−1−l(cos θ4)· \u0014 N2(l, m)(sin θ)mCm+1/2 l−m (cos θ) eimϕ √ 2π \u0015 . (151) The factor in brackets is equal to Ym l (θ, ϕ), the usual spherical harmonic in three-dimensions[125]. The Gegenbauer polynomials Cλ n of degree n and order λ are defined in terms of a generating function: 1 (1− 2tx + t2)λ = ∑ n=0 tnCλ n . (152)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-033-wave-functions-in-the-classical-limit",
+      "number": null,
+      "title": "Wave Functions in the Classical Limit",
+      "level": 2,
+      "pageStart": 37,
+      "pageEnd": 37,
+      "labelStart": "37",
+      "labelEnd": "37",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-034-rydberg-atoms",
+      "number": null,
+      "title": "Rydberg Atoms",
+      "level": 3,
+      "pageStart": 37,
+      "pageEnd": 39,
+      "labelStart": "37",
+      "labelEnd": "39",
+      "words": 1047,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rydberg",
+          "heading": true
+        },
+        {
+          "term": "wave packets",
+          "heading": false
+        },
+        {
+          "term": "rydberg states",
+          "heading": false
+        },
+        {
+          "term": "hydrogenlike atom",
+          "heading": false
+        },
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "elliptical orbit",
+          "heading": false
+        },
+        {
+          "term": "laser pulses",
+          "heading": false
+        },
+        {
+          "term": "wave functions",
+          "heading": false
+        }
+      ],
+      "extract": "Advances in quantum optics, such as the development of ultra short laser pulses, microwave spectroscopy, and atom interferometry, have opened new possibilities for experiments with atoms and Rydberg states, meaning hydrogenlike atoms in states with very large principal quantum numbers and correspondingly large diameter electron orbits. The pulsed electromagnetic fields can be used to modify the behavior of the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-035-wave-functions-in-the-semi-classical-limit",
+      "number": null,
+      "title": "Wave functions in the Semi-classical Limit",
+      "level": 3,
+      "pageStart": 39,
+      "pageEnd": 42,
+      "labelStart": "39",
+      "labelEnd": "42",
+      "words": 1789,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "wave functions",
+          "heading": true
+        },
+        {
+          "term": "circular wave",
+          "heading": false
+        },
+        {
+          "term": "dependent wavepacket",
+          "heading": false
+        },
+        {
+          "term": "circular orbit",
+          "heading": false
+        },
+        {
+          "term": "wave packet",
+          "heading": false
+        },
+        {
+          "term": "cos sin",
+          "heading": false
+        },
+        {
+          "term": "elliptical orbits",
+          "heading": false
+        },
+        {
+          "term": "form wavepacket",
+          "heading": false
+        }
+      ],
+      "extract": "We need to derive the semiclassical limit of the wave functions that correspond to circular orbits in configuration space. For this case, sin ν, which we interpret as the expectation value of the eccentricity, vanishes. We derive expressions for the wave functions in momentum space and then form a wavepacket. To obtain corresponding expressions for elliptical orbits, we perform a rotation by eia·ν which does not",
+      "extractCut": true
+    },
+    {
+      "id": "sec-036-quantized-semiclassical-orbits",
+      "number": null,
+      "title": "Quantized Semiclassical Orbits",
+      "level": 2,
+      "pageStart": 42,
+      "pageEnd": 44,
+      "labelStart": "42",
+      "labelEnd": "44",
+      "words": 682,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "circular orbit",
+          "heading": false
+        },
+        {
+          "term": "quantized",
+          "heading": true
+        },
+        {
+          "term": "semiclassical",
+          "heading": true
+        },
+        {
+          "term": "semiclassical elliptical",
+          "heading": false
+        },
+        {
+          "term": "hydrogenlike atom",
+          "heading": false
+        },
+        {
+          "term": "quantum mechanical",
+          "heading": false
+        },
+        {
+          "term": "quantized angle",
+          "heading": false
+        },
+        {
+          "term": "configuration space",
+          "heading": false
+        }
+      ],
+      "extract": "It is convenient at times to have a semiclassical model for the orbitals of the hydrogenlike atom. Historically this was first done by Pauling and Wilson[120]. We can obtain a model by interpreting the classical formulae for the geometrical properties of the orbits as corresponding to the expectation values of the appropriate quantum mechanical expressions. Thus when the energy E =−a2/2m appears in a classical",
+      "extractCut": true
+    },
+    {
+      "id": "sec-037-four-dimensional-vector-model-of-the-atom",
+      "number": null,
+      "title": "Four-dimensional Vector Model of the Atom",
+      "level": 2,
+      "pageStart": 44,
+      "pageEnd": 44,
+      "labelStart": "44",
+      "labelEnd": "44",
+      "words": 320,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "four-dimensional vector",
+          "heading": true
+        },
+        {
+          "term": "vector model",
+          "heading": true
+        },
+        {
+          "term": "precessing",
+          "heading": false
+        },
+        {
+          "term": "atom",
+          "heading": true
+        },
+        {
+          "term": "constant angle",
+          "heading": false
+        },
+        {
+          "term": "axis",
+          "heading": false
+        },
+        {
+          "term": "precession",
+          "heading": false
+        }
+      ],
+      "extract": "In configuration space or momentum space the angle between the classical plane of the orbit and the 3-axis is Θ which is usually interpreted in terms of the vector model of the atom in which we imagine L to be a vector of magnitude p l(l + 1) precessing about the 3 axis, with m as the component along the 3-axis. This precession may be linked to the ϕr independence of the probability and the absence of an orbital",
+      "extractCut": true
+    },
+    {
+      "id": "sec-038-the-spectrum-generating-group-so41-for-the-hydro",
+      "number": null,
+      "title": "The Spectrum Generating Group SO(4,1) for the Hydrogenlike Atom",
+      "level": 1,
+      "pageStart": 44,
+      "pageEnd": 44,
+      "labelStart": "44",
+      "labelEnd": "44",
+      "words": 285,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogenlike atom",
+          "heading": true
+        },
+        {
+          "term": "spectrum generating",
+          "heading": true
+        },
+        {
+          "term": "generating group",
+          "heading": true
+        },
+        {
+          "term": "noninvariance",
+          "heading": false
+        },
+        {
+          "term": "principal quantum",
+          "heading": false
+        },
+        {
+          "term": "eigenstates",
+          "heading": false
+        },
+        {
+          "term": "coupling constant",
+          "heading": false
+        }
+      ],
+      "extract": "We consider the Schrodinger hydrogen atom and its unitary \"noninvariance\" or spectrum generating operators eiDi βi where Di is a generator and βi is a real parameter, using eigenstates of (Zα)−1 for our basis of our representation. These operators transform an eigenstate of the kernel K with a definite value of the coupling constant (or principal quantum number) into a linear combination of eigenstates with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-039-motivation-for-introducing-the-spectrum-generati",
+      "number": null,
+      "title": "Motivation for Introducing the Spectrum Generating Group Group SO(4,1)",
+      "level": 2,
+      "pageStart": 44,
+      "pageEnd": 46,
+      "labelStart": "44",
+      "labelEnd": "46",
+      "words": 691,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogenlike atom",
+          "heading": false
+        },
+        {
+          "term": "symm tensor",
+          "heading": false
+        },
+        {
+          "term": "sab",
+          "heading": false
+        },
+        {
+          "term": "noninvariance group",
+          "heading": false
+        },
+        {
+          "term": "noncompact group",
+          "heading": false
+        },
+        {
+          "term": "commutation relations",
+          "heading": false
+        },
+        {
+          "term": "iϵijk",
+          "heading": false
+        },
+        {
+          "term": "irreducible representation",
+          "heading": false
+        }
+      ],
+      "extract": "We have examined the group structure for the degenerate eigenstates of (Zα)−1 for the Schrodinger hydrogenlike atom: the n2 degenerate states form an irreducible representation of SO(4). The next question we might ask is: Do all or some of the states with different principal quantum numbers form an irreducible representation of some larger group which is reducible into SO(4) subgroups? If such a group exists then it",
+      "extractCut": true
+    },
+    {
+      "id": "sec-040-casimir-operators",
+      "number": null,
+      "title": "Casimir Operators",
+      "level": 2,
+      "pageStart": 46,
+      "pageEnd": 47,
+      "labelStart": "46",
+      "labelEnd": "47",
+      "words": 595,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "energy eigenstates",
+          "heading": false
+        },
+        {
+          "term": "hydrogenlike atom",
+          "heading": false
+        },
+        {
+          "term": "casimir",
+          "heading": true
+        },
+        {
+          "term": "pseudovector",
+          "heading": false
+        },
+        {
+          "term": "class representations",
+          "heading": false
+        },
+        {
+          "term": "group structure",
+          "heading": false
+        },
+        {
+          "term": "realized",
+          "heading": false
+        },
+        {
+          "term": "quantum numbers",
+          "heading": false
+        }
+      ],
+      "extract": "The two Casimir operators of SO(4,1) are[118] Q2 =− 1 2 SABSAB = S2 + B2− A2− L2 (190) and Q4 =−wAwA = (SL− AxB)2− 1 4 [L· (A + B)− (A + B)· L]2 (191) where wA = 1 8 ϵABCDE SBCSDE . For SO(4), we recall that for the SO(4) representations the structure of the generators in terms of the canonical variables led to the vanishing of one Casimir operator C1 = L· A and consequently the appearance of only symmetrical tensor",
+      "extractCut": true
+    },
+    {
+      "id": "sec-041-relationship-of-the-dynamical-group-so41-to-the",
+      "number": null,
+      "title": "Relationship of the Dynamical Group SO(4,1) to the Conformal Group in Momentum Space",
+      "level": 2,
+      "pageStart": 47,
+      "pageEnd": 49,
+      "labelStart": "47",
+      "labelEnd": "49",
+      "words": 1002,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "conformal group",
+          "heading": true
+        },
+        {
+          "term": "momentum space",
+          "heading": true
+        },
+        {
+          "term": "conformal transformation",
+          "heading": false
+        },
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "commutation relations",
+          "heading": false
+        },
+        {
+          "term": "transformation generated",
+          "heading": false
+        },
+        {
+          "term": "additional generators",
+          "heading": false
+        },
+        {
+          "term": "δaj",
+          "heading": false
+        }
+      ],
+      "extract": "We can give a more complete analysis of the hydrogenlike atom in terms of SO(4,1) by considering the relationship between the four-dimensional rotations of the four-vector U′ a with a = l, 2, 3, 4, which we discussed in Section 4.6, and the group of conformal transformations in momentum space. Conformal transformations preserve the angles between directed curves, but not necessarily lengths. The rotations generated",
+      "extractCut": true
+    },
+    {
+      "id": "sec-042-the-group-so42",
+      "number": null,
+      "title": "The Group SO(4,2)",
+      "level": 1,
+      "pageStart": 49,
+      "pageEnd": 49,
+      "labelStart": "49",
+      "labelEnd": "49",
+      "words": 0,
+      "summary": null,
+      "keywords": [],
+      "extract": null,
+      "extractCut": false
+    },
+    {
+      "id": "sec-043-motivation-for-introducing-so42",
+      "number": null,
+      "title": "Motivation for Introducing SO(4,2)",
+      "level": 2,
+      "pageStart": 49,
+      "pageEnd": 50,
+      "labelStart": "49",
+      "labelEnd": "50",
+      "words": 504,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sab",
+          "heading": false
+        },
+        {
+          "term": "schrodinger equation",
+          "heading": false
+        },
+        {
+          "term": "five-vector",
+          "heading": false
+        },
+        {
+          "term": "iγi",
+          "heading": false
+        },
+        {
+          "term": "iϵijk",
+          "heading": false
+        },
+        {
+          "term": "generators",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "commutation",
+          "heading": false
+        }
+      ],
+      "extract": "We would like to express Schrodinger’s equation as an algebraic equation in the generators of some group[37][38]. As we are unable to do this with our SO(4,l) generators SAB we again expand the group. To guide us we recall that to expand SO(3) to SO(4) we added a three-vector of generators A, and to expand SO(4) to SO(4,1) we added a four-vector of generators (S, B). In both cases this type of expansion produced a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-044-casimir-operators",
+      "number": null,
+      "title": "Casimir Operators",
+      "level": 2,
+      "pageStart": 50,
+      "pageEnd": 53,
+      "labelStart": "50",
+      "labelEnd": "53",
+      "words": 860,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "casimir operators",
+          "heading": true
+        },
+        {
+          "term": "sab",
+          "heading": false
+        },
+        {
+          "term": "pseudovector",
+          "heading": false
+        },
+        {
+          "term": "evaluate",
+          "heading": false
+        },
+        {
+          "term": "atom",
+          "heading": false
+        },
+        {
+          "term": "nonvanishing",
+          "heading": false
+        },
+        {
+          "term": "eqs",
+          "heading": false
+        },
+        {
+          "term": "find",
+          "heading": false
+        }
+      ],
+      "extract": "The Lie algebra of SO(4,2) is rank three so it has three Casimir operators W2, W3, and W4[43]: W2 =− 1 2 SABSAB = Q2 + ΓAΓA (217) where Q2 is the nonvanishing SO(4,1) Casimir operator Eq. 190 and W3 = ϵABCDEF SABSCD SEF (218) W4 = SABSBC SCD SDA. (219) Symmetry 2023, 00, 0 51 of 68 Computation of W3 We can show that W3 = 0 from dynamical considerations similar to those used in the discussion of SO(4,1) Casimir",
+      "extractCut": true
+    },
+    {
+      "id": "sec-045-some-group-theoretical-results",
+      "number": null,
+      "title": "Some Group Theoretical Results",
+      "level": 2,
+      "pageStart": 53,
+      "pageEnd": 55,
+      "labelStart": "53",
+      "labelEnd": "55",
+      "words": 904,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sinh gaa",
+          "heading": false
+        },
+        {
+          "term": "cosh gaa",
+          "heading": false
+        },
+        {
+          "term": "generators sab",
+          "heading": false
+        },
+        {
+          "term": "eλa",
+          "heading": false
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "contraction formula",
+          "heading": false
+        },
+        {
+          "term": "commutation relations",
+          "heading": false
+        },
+        {
+          "term": "transformation properties",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we derive the transformation properties of the generators of SO(4,2) and then a novel contraction formula that will prove useful for situations in which we want to employ perturbation theory, for example, in our calculation of the radiative shift for the hydrogen atom in Section 8. We will work primarily with the SO(4,2) generators expressed as the combination of the SO(4,1) generators SAB and the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-046-subgroups-of-so42",
+      "number": null,
+      "title": "Subgroups of SO(4,2)",
+      "level": 2,
+      "pageStart": 55,
+      "pageEnd": 56,
+      "labelStart": "55",
+      "labelEnd": "56",
+      "words": 556,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "states nlm",
+          "heading": false
+        },
+        {
+          "term": "cosh sinh",
+          "heading": false
+        },
+        {
+          "term": "lowering operators",
+          "heading": false
+        },
+        {
+          "term": "casimir operator",
+          "heading": false
+        },
+        {
+          "term": "basis states",
+          "heading": false
+        },
+        {
+          "term": "raising",
+          "heading": false
+        },
+        {
+          "term": "subgroups",
+          "heading": true
+        }
+      ],
+      "extract": "The two most significant subgroups are generated by[52]: 1. Li, ai or Sjk, Si4, forming an SO(4) subgroup. These generators commute with Γ0 and therefore constitute the degeneracy group for states of energy−a2/(2m) and fixed principal quantum number n (or fixed coupling constant na/m). The Casimir operator for this subgroup is a2 + L2 = n2− 1 = Γ2 0− 1. (260) We discussed this subgroup in Section 4.2 in terms of L",
+      "extractCut": true
+    },
+    {
+      "id": "sec-047-time-dependence-of-so42-generators",
+      "number": null,
+      "title": "Time Dependence of SO(4,2) Generators",
+      "level": 2,
+      "pageStart": 56,
+      "pageEnd": 57,
+      "labelStart": "56",
+      "labelEnd": "57",
+      "words": 208,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "time dependence",
+          "heading": true
+        },
+        {
+          "term": "nlm",
+          "heading": false
+        },
+        {
+          "term": "exponential time",
+          "heading": false
+        },
+        {
+          "term": "cos sin",
+          "heading": false
+        },
+        {
+          "term": "non-invariance",
+          "heading": false
+        }
+      ],
+      "extract": "For a generator to be a constant it must commute with the Hamiltonian as discussed in Section 2.1. Since the SO(4,2) group is the non-invariance or spectrum generating group, the additional generators do not all commute with the Hamiltonian. It is notable that as far as we know only one paper considers the time dependence of the generators of non-invariance groups in general and one considers SO(4,2) Symmetry 2023,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-048-expressing-the-schrodinger-equation-in-terms-of",
+      "number": null,
+      "title": "Expressing the Schrodinger Equation in Terms of the Generators of SO(4,2)",
+      "level": 2,
+      "pageStart": 57,
+      "pageEnd": 57,
+      "labelStart": "57",
+      "labelEnd": "57",
+      "words": 189,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "schrodinger equation",
+          "heading": true
+        },
+        {
+          "term": "eigenstate nlm",
+          "heading": false
+        },
+        {
+          "term": "energy eigenstate",
+          "heading": false
+        },
+        {
+          "term": "aan",
+          "heading": false
+        }
+      ],
+      "extract": "We can write the Schrodinger equation for the energy eigenstate En of a particle in a Coulomb potential in terms of the SO(4,2) generators, which correspond to the energy−a2/2m, by making a scale change. From Section 4.3, Eq. 114, the relationship between the Schrodinger energy eigenstate |nlm⟩ and the eigenstate of (Zα)−1 is: |nlm; a) = e−iSλn q ρ(an)|nlm⟩ (280) where eλn = an a ρ(an) = n anr . (281) Substituting",
+      "extractCut": true
+    },
+    {
+      "id": "sec-049-so42-calculation-of-the-radiative-shift-for-the",
+      "number": null,
+      "title": "SO(4,2) Calculation of the Radiative Shift for the Schrodinger Hydrogen Atom",
+      "level": 1,
+      "pageStart": 57,
+      "pageEnd": 60,
+      "labelStart": "57",
+      "labelEnd": "60",
+      "words": 1097,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "radiative shift",
+          "heading": true
+        },
+        {
+          "term": "hydrogen atom",
+          "heading": true
+        },
+        {
+          "term": "sinh mnl",
+          "heading": false
+        },
+        {
+          "term": "bethe logarithm",
+          "heading": false
+        },
+        {
+          "term": "bethe log",
+          "heading": false
+        },
+        {
+          "term": "energy levels",
+          "heading": false
+        },
+        {
+          "term": "enl",
+          "heading": false
+        },
+        {
+          "term": "intermediate states",
+          "heading": false
+        }
+      ],
+      "extract": "In the 1930’s it was generally believed that the Dirac equation predicted the energy levels of the hydrogen atom with excellent accuracy, but there were some questions about the prediction that the energy levels for a given principal quantum number and given total angular momentum were independent of the orbital angular momentum. To finally resolve this issue, in 1947 Willis Lamb and his student Robert Retherford at",
+      "extractCut": true
+    },
+    {
+      "id": "sec-050-generating-function-for-the-shifts",
+      "number": null,
+      "title": "Generating Function for the Shifts",
+      "level": 2,
+      "pageStart": 60,
+      "pageEnd": 61,
+      "labelStart": "60",
+      "labelEnd": "61",
+      "words": 370,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cosh sinh",
+          "heading": false
+        },
+        {
+          "term": "mnl",
+          "heading": false
+        },
+        {
+          "term": "hand side",
+          "heading": false
+        },
+        {
+          "term": "right hand",
+          "heading": false
+        },
+        {
+          "term": "γ0ψ",
+          "heading": false
+        }
+      ],
+      "extract": "We can derive a generating function for the shifts for any eigenstate characterized by N and L if we multiply Eq. 297 by N4eβN and sum over all N, N≥ L + 1. To simplify the right side of the resulting equation we use the fact that the O(2,1) algebra of Γ0, Γ4, and S closes. We can compute the sum on the right hand side: ∞ ∑ N=L+1 e−βN MNL = ∞ ∑ N=L+1 (NL|e−j·ψ|NL ). (303) where e−j·ψ≡ e−βΓ0e−sΓn(ξ). (304) We perform",
+      "extractCut": true
+    },
+    {
+      "id": "sec-051-the-shift-between-degenerate-levels",
+      "number": null,
+      "title": "The Shift Between Degenerate Levels",
+      "level": 2,
+      "pageStart": 61,
+      "pageEnd": 63,
+      "labelStart": "61",
+      "labelEnd": "63",
+      "words": 836,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "coth cosh",
+          "heading": false
+        },
+        {
+          "term": "mnl",
+          "heading": false
+        },
+        {
+          "term": "shift",
+          "heading": true
+        },
+        {
+          "term": "dseνs",
+          "heading": false
+        },
+        {
+          "term": "sinh",
+          "heading": false
+        },
+        {
+          "term": "enl",
+          "heading": false
+        },
+        {
+          "term": "tanh",
+          "heading": false
+        },
+        {
+          "term": "huff",
+          "heading": false
+        }
+      ],
+      "extract": "Expressions for the energy shift between degenerate levels with the same value of N may be obtained directly from the generating function using Eqs. 297, 306 and 307. We find ∑ N=L+1 e−βN N4 Re ∆ENL− ∞ ∑ N=L′ +1 e−βN N4 Re ∆ENL′ = 4mα(Zα)4 3π Z ϕc 0 dϕeϕ sinh ϕ Z ∞ 0 dseνs d ds sinh2 s 2 e−ψ(L+1)− e−ψ(L′+1) 1− e−ψ ! . (315) For an example, consider L = 1, L′ = 0. For the shifts between levels we obtain ∞ ∑ N=2 e−βN",
+      "extractCut": true
+    },
+    {
+      "id": "sec-052-conclusion-and-future-research",
+      "number": null,
+      "title": "Conclusion and Future Research",
+      "level": 1,
+      "pageStart": 63,
+      "pageEnd": 63,
+      "labelStart": "63",
+      "labelEnd": "63",
+      "words": 308,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "energy levels",
+          "heading": false
+        },
+        {
+          "term": "funding",
+          "heading": false
+        },
+        {
+          "term": "symmetry",
+          "heading": false
+        },
+        {
+          "term": "research",
+          "heading": true
+        },
+        {
+          "term": "continue",
+          "heading": false
+        },
+        {
+          "term": "led",
+          "heading": false
+        },
+        {
+          "term": "physics",
+          "heading": false
+        }
+      ],
+      "extract": "Measuring and explaining the properties of the hydrogen atom has been central to the development of modern physics over the last century. One of the most useful and profound ways to understand its properties is through its symmetries, which we have explored in this paper, beginning with the symmetry of the Hamiltonian, which reflects the symmetry of the degenerate levels, then the larger non-invariance and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-053-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 63,
+      "pageEnd": 68,
+      "labelStart": "63",
+      "labelEnd": "68",
+      "words": 3482,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hydrogen atom",
+          "heading": false
+        },
+        {
+          "term": "atomic hydrogen",
+          "heading": false
+        },
+        {
+          "term": "relativistic kepler",
+          "heading": false
+        },
+        {
+          "term": "three-dimensional hydrogen",
+          "heading": false
+        },
+        {
+          "term": "emmy noether",
+          "heading": false
+        },
+        {
+          "term": "barut",
+          "heading": false
+        },
+        {
+          "term": "kepler problem",
+          "heading": false
+        },
+        {
+          "term": "classical kepler",
+          "heading": false
+        }
+      ],
+      "extract": "1. Brown, L. Bound on Screening Corrections in Beta Decay, Phys. Rev. 135, B314(1964). 2. Beyer, A. et al, The Rydberg constant and proton size from atomic hydrogen, Science 358, 89 (2017). 3. Mohr, P . D.B. Newell, and B.N. Taylor CODATA recommended values of the fundamental physical constants: 2014, Rev. Mod. Phys. 88, 035009 (2016). Arxiv:1507.07956 [physics.atom-ph]. 4. Rigden, J. Hydrogen, The Essential",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 0,
+        "items": []
+      },
+      "found_not_listed": {
+        "count": 16,
+        "items": [
+          "1 Introduction",
+          "2 Background",
+          "8 SO(4,2) Calculation of the Radiative Shift for the Schrodinger Hydrogen Atom",
+          "9 Conclusion and Future Research",
+          "1 Introduction",
+          "1.1 Objective of this paper",
+          "1.2 Outline of this Paper",
+          "1.3 Brief History of Symmetry in Quantum Mechanics and its Role in Understanding the Schrodinger",
+          "1.4 The Dirac Hydrogen Atom",
+          "2 Background",
+          "2.1 The Relationship between Symmetry and Conserved Quantities",
+          "2.2 Non-Invariance Groups and Spectrum Generating Group",
+          "8 SO(4,2) Calculation of the Radiative Shift for the Schrodinger Hydrogen Atom",
+          "8.1 Generating Function for the Shifts",
+          "8.2 The Shift Between Degenerate Levels",
+          "9 Conclusion and Future Research"
+        ]
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "hydrogen atom",
+      "heading": true
+    },
+    {
+      "term": "hydrogenlike atom",
+      "heading": true
+    },
+    {
+      "term": "eigenstates nlm",
+      "heading": false
+    },
+    {
+      "term": "classical atom",
+      "heading": true
+    },
+    {
+      "term": "states nlm",
+      "heading": false
+    },
+    {
+      "term": "schrodinger hydrogen",
+      "heading": true
+    },
+    {
+      "term": "energy eigenstates",
+      "heading": false
+    },
+    {
+      "term": "dirac atom",
+      "heading": true
+    },
+    {
+      "term": "angular momentum",
+      "heading": true
+    },
+    {
+      "term": "momentum quantum",
+      "heading": false
+    },
+    {
+      "term": "momentum operators",
+      "heading": false
+    },
+    {
+      "term": "momentum space",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "31",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 32,
+      "label": "32",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 33,
+      "label": "33",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 34,
+      "label": "34",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 35,
+      "label": "35",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 36,
+      "label": "36",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 37,
+      "label": "37",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 38,
+      "label": "38",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 39,
+      "label": "39",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 40,
+      "label": "40",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 41,
+      "label": "41",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 42,
+      "label": "42",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 43,
+      "label": "43",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 44,
+      "label": "44",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 45,
+      "label": "45",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 46,
+      "label": "46",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 47,
+      "label": "47",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 48,
+      "label": "48",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 49,
+      "label": "49",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 50,
+      "label": "50",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 51,
+      "label": "51",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 52,
+      "label": "52",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 53,
+      "label": "53",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 54,
+      "label": "54",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 55,
+      "label": "55",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 56,
+      "label": "56",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 57,
+      "label": "57",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 58,
+      "label": "58",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 59,
+      "label": "59",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 60,
+      "label": "60",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 61,
+      "label": "61",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 62,
+      "label": "62",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 63,
+      "label": "63",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 64,
+      "label": "64",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 65,
+      "label": "65",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 66,
+      "label": "66",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 67,
+      "label": "67",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 68,
+      "label": "68",
+      "source": "printed",
+      "confidence": 0.85
+    }
+  ],
+  "figures": [
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "In the table L=rxp is the orbital angular momentum; A is the Runge-Lenz vector; J=L+σ/2 is the total angular momentum; K is the generalized parity operator; Λ is the conserved pseudoscalar operator",
+      "page": 14,
+      "pageLabel": "14",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Classical Kepler orbit in configuration space. The orbit is in the 1-2 plane (plane of the paper). One focus, where the proton charge is located, is the origin. The semi-minor axis is b = rc sin ν. The semi-major axis is rc",
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Kepler bound state orbits in configuration space for a fixed energy and different values of the eccentricity e = sin ν. The bold hypotenuse is the semi-major axis rc which makes an angle ν with the vertical 2-axis",
+      "page": 19,
+      "pageLabel": "19",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Kepler orbit in momentum space of radius a/ cos ν, with its center at p2 = a tan ν, corresponding to the orbit in configuration space shown in Fig. 1. A circular orbit in configuration space corresponds to a circular orbit in momentum space centered on the origin with radius a",
+      "page": 20,
+      "pageLabel": "20",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "Kepler orbits in momentum space for a fixed energy and RMS momentum a with different values of the eccentricity e = sin ν corresponding to the orbits in configuration space shown in Fig. 2",
+      "page": 21,
+      "pageLabel": "21",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "Stereographic projection in momentum space for a fixed energy, mapping p/a into ˆU. The unit vector in the 4 direction is ˆn and ˆn · ˆU = cos Θ",
+      "page": 22,
+      "pageLabel": "22",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "6",
+      "title": "Shows the hyperplane which contains the orbit and makes an angle ν with the U2 plane. Notice tan ν = A/L as required by Eq. 30",
+      "page": 23,
+      "pageLabel": "23",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "7",
+      "title": "Model illustrating the stereographic projection from the 1-2 plane to a 4-d hypersphere. The pin represents the unit vector ˆn along the 4-axis, normal to the 1-2 plane",
+      "page": 25,
+      "pageLabel": "25",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "8",
+      "title": "Wave function probability distribution |Y′",
+      "page": 42,
+      "pageLabel": "42",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 54,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 55,
+      "note": "3 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "1 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p63); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 55 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-2305.18229v1"
+  }
+}

@@ -1423,11 +1423,11 @@
           "heading": false
         },
         {
-          "term": "okuda",
+          "term": "knots",
           "heading": false
         },
         {
-          "term": "knots",
+          "term": "okuda",
           "heading": false
         },
         {
@@ -1578,11 +1578,11 @@
           "heading": false
         },
         {
-          "term": "habegger",
+          "term": "local knots",
           "heading": false
         },
         {
-          "term": "local knots",
+          "term": "habegger",
           "heading": false
         },
         {
@@ -1707,7 +1707,7 @@
           "heading": false
         },
         {
-          "term": "bye",
+          "term": "dimensions",
           "heading": false
         }
       ],
@@ -1735,11 +1735,11 @@
           "heading": false
         },
         {
-          "term": "long virtual",
+          "term": "rightward map",
           "heading": false
         },
         {
-          "term": "rightward map",
+          "term": "long virtual",
           "heading": false
         },
         {
@@ -1834,11 +1834,11 @@
           "heading": false
         },
         {
-          "term": "crossing change",
+          "term": "finite type",
           "heading": false
         },
         {
-          "term": "finite type",
+          "term": "crossing change",
           "heading": false
         },
         {
@@ -2610,7 +2610,7 @@
           "heading": false
         },
         {
-          "term": "kontsevich",
+          "term": "gauss",
           "heading": false
         }
       ],
@@ -2921,11 +2921,11 @@
           "heading": false
         },
         {
-          "term": "configuration spaces",
+          "term": "lie algebras",
           "heading": false
         },
         {
-          "term": "lie algebras",
+          "term": "configuration spaces",
           "heading": false
         },
         {
@@ -2972,11 +2972,11 @@
           "heading": false
         },
         {
-          "term": "kontsevich invariant",
+          "term": "rational presentations",
           "heading": false
         },
         {
-          "term": "rational presentations",
+          "term": "kontsevich invariant",
           "heading": false
         },
         {
@@ -4136,11 +4136,11 @@
           "heading": false
         },
         {
-          "term": "subquandles",
+          "term": "ixa",
           "heading": false
         },
         {
-          "term": "dle",
+          "term": "subquandles",
           "heading": false
         }
       ],
@@ -4743,7 +4743,7 @@
           "heading": false
         },
         {
-          "term": "jeffrey",
+          "term": "volume element",
           "heading": false
         }
       ],
@@ -4869,11 +4869,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "flat connections",
+          "term": "asr",
           "heading": false
         },
         {
-          "term": "asr",
+          "term": "flat connections",
           "heading": false
         },
         {
@@ -6416,7 +6416,7 @@
           "heading": false
         },
         {
-          "term": "monoidal",
+          "term": "invariant",
           "heading": false
         }
       ],
@@ -6658,11 +6658,11 @@
           "heading": false
         },
         {
-          "term": "homology sphere",
+          "term": "acw",
           "heading": false
         },
         {
-          "term": "acw",
+          "term": "homology sphere",
           "heading": false
         },
         {
@@ -8301,7 +8301,7 @@
           "heading": false
         },
         {
-          "term": "duzhin",
+          "term": "knot invariants",
           "heading": false
         }
       ],
@@ -8352,7 +8352,7 @@
           "heading": false
         },
         {
-          "term": "quantum groups",
+          "term": "topol",
           "heading": false
         }
       ],
@@ -8497,11 +8497,11 @@
           "heading": false
         },
         {
-          "term": "type invariants",
+          "term": "skein module",
           "heading": false
         },
         {
-          "term": "skein module",
+          "term": "type invariants",
           "heading": false
         },
         {
@@ -8556,7 +8556,7 @@
           "heading": false
         },
         {
-          "term": "habegger",
+          "term": "math",
           "heading": false
         }
       ],
@@ -9011,11 +9011,11 @@
           "heading": false
         },
         {
-          "term": "ramifications",
+          "term": "math",
           "heading": false
         },
         {
-          "term": "math",
+          "term": "ramifications",
           "heading": false
         }
       ],

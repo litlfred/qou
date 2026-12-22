@@ -1172,11 +1172,11 @@
           "heading": false
         },
         {
-          "term": "oriented defect",
+          "term": "defect vertex",
           "heading": false
         },
         {
-          "term": "defect vertex",
+          "term": "oriented defect",
           "heading": false
         },
         {
@@ -1228,11 +1228,11 @@
           "heading": false
         },
         {
-          "term": "allow upside",
+          "term": "mad node",
           "heading": false
         },
         {
-          "term": "mad node",
+          "term": "allow upside",
           "heading": false
         }
       ],
@@ -1427,11 +1427,11 @@
           "heading": false
         },
         {
-          "term": "generic transversal",
+          "term": "bistellar moves",
           "heading": false
         },
         {
-          "term": "bistellar moves",
+          "term": "generic transversal",
           "heading": false
         },
         {
@@ -1713,11 +1713,11 @@
       "heading": false
     },
     {
-      "term": "line width",
+      "term": "scope draw",
       "heading": false
     },
     {
-      "term": "scope draw",
+      "term": "line width",
       "heading": false
     },
     {

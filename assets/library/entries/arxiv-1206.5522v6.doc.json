@@ -350,11 +350,11 @@
           "heading": false
         },
         {
-          "term": "xymatrix mathop",
+          "term": "simeq mathop",
           "heading": false
         },
         {
-          "term": "simeq mathop",
+          "term": "xymatrix mathop",
           "heading": false
         },
         {
@@ -1038,11 +1038,11 @@
           "heading": false
         },
         {
-          "term": "lecture notes",
+          "term": "koszul duality",
           "heading": false
         },
         {
-          "term": "koszul duality",
+          "term": "lecture notes",
           "heading": false
         },
         {

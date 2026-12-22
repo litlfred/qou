@@ -969,11 +969,11 @@
           "heading": false
         },
         {
-          "term": "cycle shape",
+          "term": "quantsymm",
           "heading": false
         },
         {
-          "term": "quantsymm",
+          "term": "cycle shape",
           "heading": false
         },
         {
@@ -1904,12 +1904,12 @@
       "heading": false
     },
     {
-      "term": "non-geometric chl",
-      "heading": true
-    },
-    {
       "term": "iia frac",
       "heading": false
+    },
+    {
+      "term": "non-geometric chl",
+      "heading": true
     },
     {
       "term": "same chl",

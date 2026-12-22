@@ -433,7 +433,7 @@
           "heading": false
         },
         {
-          "term": "transcendent",
+          "term": "lambda",
           "heading": false
         }
       ],
@@ -473,11 +473,11 @@
           "heading": true
         },
         {
-          "term": "zeta prime",
+          "term": "rightarrow infty",
           "heading": false
         },
         {
-          "term": "rightarrow infty",
+          "term": "zeta prime",
           "heading": false
         },
         {
@@ -608,11 +608,11 @@
           "heading": true
         },
         {
-          "term": "hamilton eqn",
+          "term": "label prime",
           "heading": false
         },
         {
-          "term": "label prime",
+          "term": "hamilton eqn",
           "heading": false
         },
         {

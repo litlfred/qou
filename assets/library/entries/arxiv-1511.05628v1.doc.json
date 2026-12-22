@@ -670,11 +670,11 @@
           "heading": false
         },
         {
-          "term": "unity zeta",
+          "term": "phi gamma",
           "heading": false
         },
         {
-          "term": "phi gamma",
+          "term": "unity zeta",
           "heading": false
         },
         {
@@ -1617,19 +1617,19 @@
           "heading": false
         },
         {
-          "term": "don zagier",
-          "heading": false
-        },
-        {
           "term": "nuclear phys",
           "heading": false
         },
         {
-          "term": "modern phys",
+          "term": "chern-simons theory",
           "heading": false
         },
         {
-          "term": "chern-simons theory",
+          "term": "don zagier",
+          "heading": false
+        },
+        {
+          "term": "modern phys",
           "heading": false
         }
       ],

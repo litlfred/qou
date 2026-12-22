@@ -671,11 +671,11 @@
           "heading": false
         },
         {
-          "term": "particle energy",
+          "term": "detection eﬃciency",
           "heading": false
         },
         {
-          "term": "detection eﬃciency",
+          "term": "particle energy",
           "heading": false
         },
         {
@@ -734,7 +734,7 @@
           "heading": false
         },
         {
-          "term": "inﬂuences",
+          "term": "nuclides",
           "heading": false
         }
       ],
@@ -914,11 +914,11 @@
           "heading": false
         },
         {
-          "term": "decay energy",
+          "term": "consistency factor",
           "heading": false
         },
         {
-          "term": "consistency factor",
+          "term": "decay energy",
           "heading": false
         },
         {
@@ -3054,7 +3054,7 @@
           "heading": false
         },
         {
-          "term": "lis",
+          "term": "bnl",
           "heading": false
         }
       ],
@@ -3206,11 +3206,11 @@
           "heading": false
         },
         {
-          "term": "cai",
+          "term": "sci",
           "heading": false
         },
         {
-          "term": "sci",
+          "term": "cai",
           "heading": false
         }
       ],
@@ -7992,11 +7992,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "irs",
+          "term": "kev",
           "heading": false
         },
         {
-          "term": "kev",
+          "term": "irs",
           "heading": false
         },
         {
@@ -9033,11 +9033,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "frequency ratio",
+          "term": "daa",
           "heading": false
         },
         {
-          "term": "daa",
+          "term": "frequency ratio",
           "heading": false
         },
         {
@@ -11729,11 +11729,11 @@
           "heading": false
         },
         {
-          "term": "ground state",
+          "term": "gsa",
           "heading": false
         },
         {
-          "term": "gsa",
+          "term": "ground state",
           "heading": false
         },
         {
@@ -12520,11 +12520,11 @@
           "heading": false
         },
         {
-          "term": "ground state",
+          "term": "amm",
           "heading": false
         },
         {
-          "term": "amm",
+          "term": "ground state",
           "heading": false
         },
         {
@@ -12880,11 +12880,11 @@
           "heading": false
         },
         {
-          "term": "ara",
+          "term": "kev",
           "heading": false
         },
         {
-          "term": "kev",
+          "term": "ara",
           "heading": false
         }
       ],
@@ -13193,11 +13193,11 @@
           "heading": false
         },
         {
-          "term": "kev levels",
+          "term": "srv",
           "heading": false
         },
         {
-          "term": "srv",
+          "term": "kev levels",
           "heading": false
         },
         {

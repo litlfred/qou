@@ -1547,11 +1547,11 @@
           "heading": false
         },
         {
-          "term": "cutoﬀ",
+          "term": "kaplan",
           "heading": false
         },
         {
-          "term": "kaplan",
+          "term": "cutoﬀ",
           "heading": false
         }
       ],
@@ -1814,15 +1814,15 @@
           "heading": true
         },
         {
-          "term": "coulomb interaction",
-          "heading": false
-        },
-        {
           "term": "mlo mhi",
           "heading": false
         },
         {
-          "term": "coulomb exchange",
+          "term": "coulomb interaction",
+          "heading": false
+        },
+        {
+          "term": "pionless eft",
           "heading": false
         },
         {
@@ -1830,7 +1830,7 @@
           "heading": false
         },
         {
-          "term": "pionless eft",
+          "term": "coulomb exchange",
           "heading": false
         },
         {
@@ -1862,11 +1862,11 @@
           "heading": false
         },
         {
-          "term": "textcite butler",
+          "term": "textcite ando",
           "heading": false
         },
         {
-          "term": "textcite ando",
+          "term": "textcite butler",
           "heading": false
         },
         {
@@ -2229,11 +2229,11 @@
           "heading": true
         },
         {
-          "term": "phillips",
+          "term": "bedaque",
           "heading": false
         },
         {
-          "term": "bedaque",
+          "term": "phillips",
           "heading": false
         },
         {
@@ -2629,7 +2629,7 @@
           "heading": false
         },
         {
-          "term": "iny",
+          "term": "threesone",
           "heading": false
         }
       ],

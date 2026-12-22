@@ -346,12 +346,12 @@
           "heading": false
         },
         {
-          "term": "thin line",
-          "heading": false
-        },
-        {
           "term": "lattices",
           "heading": true
+        },
+        {
+          "term": "thin line",
+          "heading": false
         }
       ],
       "extract": "2.1 Quadrilateral lattices Consider three-dimensional lattices, obtained by embeddi ngs of the integer cubic lattice Z3 into the N -dimensional Euclidean space RN , with N ≥ 3. Let x(m) ∈ RN , denote coordinates of the lattice vertices, labeled by the 3-dimensional integer vec tor m = m1e1 +m2e2 +m3e3 ∈ Z3, where e1 = (1 , 0, 0), e2 = (0 , 1, 0) and e3 = (0 , 0, 1). Further, for any given lattice vertex x0 = x(m),",
@@ -691,11 +691,11 @@
           "heading": false
         },
         {
-          "term": "addit",
+          "term": "λ1µ",
           "heading": false
         },
         {
-          "term": "λ1µ",
+          "term": "addit",
           "heading": false
         },
         {
@@ -799,11 +799,11 @@
           "heading": false
         },
         {
-          "term": "ees curvilignes",
+          "term": "doliwa",
           "heading": false
         },
         {
-          "term": "doliwa",
+          "term": "ees curvilignes",
           "heading": false
         },
         {

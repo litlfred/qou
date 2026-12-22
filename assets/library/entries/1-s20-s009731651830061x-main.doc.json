@@ -736,12 +736,12 @@
           "heading": false
         },
         {
-          "term": "bottom entries",
-          "heading": false
-        },
-        {
           "term": "constant term",
           "heading": true
+        },
+        {
+          "term": "bottom entries",
+          "heading": false
         }
       ],
       "extract": "trapezoids Using the terminology of the previous section, (m, n, k)-Gog trapezoids with bottom row b1, . . . , bk correspond to (s, t)-trees of order n, where s = ∅, t = (0, 1, . . . , n −k −1), such that (1) the bottom entries of the ﬁrst k NE-diagonals are b1, . . . , bk, (2) the bottom entries of the last n −k SE-diagonals are m + k + 1, . . . , m + n. In order to obtain the Gog trapezoid from the (s, t)-tree,",

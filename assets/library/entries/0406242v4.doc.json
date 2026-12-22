@@ -699,7 +699,7 @@
           "heading": false
         },
         {
-          "term": "sinx",
+          "term": "siny",
           "heading": false
         }
       ],
@@ -1572,12 +1572,12 @@
       "heading": false
     },
     {
-      "term": "ideal triangulations",
-      "heading": false
-    },
-    {
       "term": "hyperbolic volume",
       "heading": true
+    },
+    {
+      "term": "ideal triangulations",
+      "heading": false
     },
     {
       "term": "canonical triangulations",

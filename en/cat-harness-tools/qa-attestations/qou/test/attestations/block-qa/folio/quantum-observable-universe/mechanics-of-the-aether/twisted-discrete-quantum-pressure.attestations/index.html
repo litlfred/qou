@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-27f6to2p0ev.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+
+/* Tap targets on a phone: 44 x 44 px (WCAG 2.2 SC 2.5.5) — qou bean `uimb`,
+ * audit litlfred/qou docs/audits/2026-12-11-phone-width-audit.md.
+ *
+ * At 393 px (Pixel 5) the header buttons were 41 x 39, the rail's icon tray
+ * 28 x 28, the fold twisties 24 x 24, the translation chip 23 px tall, the
+ * block-actions trigger 20 x 20, and the contents card's rows 15-20 px tall
+ * with almost no gap. The owner reviews from an Android phone.
+ *
+ * Only for a touch screen (`pointer: coarse`) under the narrow breakpoint, so a
+ * narrow desktop window keeps its density. Links inside running text are left
+ * alone (SC 2.5.8 exempts inline targets). Each rule only raises a minimum: it
+ * never shrinks or hides anything. */
+@media (max-width: 799.98px) and (pointer: coarse) {
+  /* `html body` outranks the generators' inline <style> rules for the same
+   * class, which load after this file. */
+  html body .fa-bar-search-toggle,
+  html body .fa-page-lang-toggle,
+  html body .fa-nav-head-toggle,
+  html body button.fa-nav-icon,
+  html body .fa-nav-twisty,
+  html body .ba-trigger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The language bar sets its own min-height with `!important`. */
+  html body .fa-page-lang-toggle {
+    min-height: 44px !important;
+  }
+
+  html body .fa-chap-open {
+    min-height: 44px;
+  }
+
+  /* Fold summaries keep `display: list-item`, so their triangle stays; they
+   * grow by padding instead. */
+  html body .fa-contents-title,
+  html body .fa-contents-sub > summary,
+  html body .fa-contents-more > summary,
+  html body .fa-landing-type > summary,
+  html body .sv-qa-sec > summary,
+  html body details.fa-nav-group > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Rows that are a whole line: lists of links (the contents card, the rail,
+   * the landing page's lists). */
+  html body .fa-nav-row > a,
+  html body .fa-nav-sub > a,
+  html body li > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* The status chips under a title share one height, so the row stays even. */
+  html body .fa-translation-badges > * {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+
+  /* The PDF / Word / formats links: short words, so a width floor too. */
+  html body .fa-doc-formats > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
+</head>
+<body data-fa-node-kind-page><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-27f6to2p0ev","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ded533592c6e&quot;,
+        &quot;ts&quot;: &quot;d53e1d1d59eb&quot;,
+        &quot;lean&quot;: &quot;ddb173737968&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T12:21:03.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6446cd406f70d5b2efdb0d4383fefaf92b025f61&quot;,
+      &quot;agreement&quot;: &quot;disagree&quot;,
+      &quot;evidence&quot;: &quot;Cited decl QOU.FluidDynamics.TwistedQuantumPressure.twisted_quantum_pressure is a 5-conjunct bundle in item order, over [CommRing K][Fintype V], kappa, U : V-&gt;V-&gt;K, tlap = sum_B kappa_AB (U_AB a_B - a_A), tqp = -tlap * Ring.inverse(a_A) (definitions match the statement&#39;s displayed formulas; qp/lap in DiscreteQuantumPressure.lean are the untwisted ones). (a) pressure half = conjunct 1 (tqp_one); LAPLACIAN HALF (&#39;Delta_U ... [is] the Laplacian&#39;) is NOT in the bundle: it is tlap_one, proved in the same file but not cited. (b) &#39;leaves Q^U_A(a) unchanged&#39; = conjunct 2 (tqp_gauge, gaugeU g U = g_A U_AB g_B^-1, amplitude g*a); &#39;multiplies (Delta_U a)_A by g_A&#39; is NOT in the bundle: it is tlap_gauge, same file, not cited. (c) = conjunct 3 (tqp_pure_gauge, U_AB = g_A^-1 g_B, conclusion qp(g*a)). (d) = conjunct 4 (hol3_gauge, hol3 = U_AB U_BC U_CA). (e) = conjunct 5 (tqp_eq_of_stationary, IsUnit(a_A) hypothesis, -tlap + W a = E a =&gt; tqp = E - W). Lean is otherwise at least as general: (b),(c) need no unit hypothesis on a_A thanks to Ring.inverse. Non-vacuous: hypotheses satisfiable (any ring, any kappa, U, units g; (e) e.g. a=1, U=1, kappa=0, W=E). Narrative proof follows the Lean route: (a) termwise U=1 (simp tlap/lap); (b) per-edge cancellation g_B^-1 g_B (tlap_gauge&#39;s linear_combination with Units.inv_mul), then the ratio (Ring.mul_inverse_rev + g_A unit); (c) applies (b) to U=g^-1 g, transformed twist 1, then (a) (exactly the rw [&lt;- tqp_one, &lt;- hU, tqp_gauge] chain); (d) telescoping cancellation by commutativity (ring + Units.mul_inv/inv_mul); (e) divide by unit a_A (Ring.mul_inverse_cancel). Explanatory, opens with the ratio mechanism. Sorry/admit/axiom grep: none (only the docstring word &#39;sorry-free&#39;). Elaborated: scripts/lean-direct-cone.sh QOU.FluidDynamics.TwistedQuantumPressure -B -j2 -&gt; cone 2 modules, done ok=2.&quot;,
+      &quot;notes&quot;: &quot;Mismatch (minor): the cited lean.ref bundle omits the Laplacian claims of two items. Sentences: (a) &#39;With U_AB = 1 on every edge, Delta_U and Q^U are the Laplacian and the discrete quantum pressure&#39; -- only the Q^U part is in twisted_quantum_pressure; (b) &#39;... multiplies (Delta_U a)_A by g_A and leaves Q^U_A(a) unchanged&#39; -- only the Q^U part is in the bundle. Both omitted facts are proved sorry-free in the same file (tlap_one, tlap_gauge) and used to prove the bundled conjuncts, so the math is formalised; the fix is to add (forall a A, tlap kappa 1 a A = lap kappa a A) and (forall U a g A, tlap kappa (gaugeU g U) (g*a) A = g_A * tlap kappa U a A) as conjuncts of twisted_quantum_pressure, after which this criterion would pass. Advisory, not counted: the closing commentary &#39;every gauge transform of the trivial twist has all its holonomies equal to 1&#39; is an immediate corollary of hol3_gauge (hol3 of the constant-1 twist is 1) but is not stated in Lean; &#39;cannot be [removed]&#39; is informal and not formalised.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ded533592c6e&quot;,
+        &quot;ts&quot;: &quot;d53e1d1d59eb&quot;,
+        &quot;lean&quot;: &quot;9f42bec093fb&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-rereview-2026-12-22&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-22T12:23:41.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;4746cbcb2f17abec69ce78a0415dbeea79004ccb&quot;,
+      &quot;agreement&quot;: &quot;agree&quot;,
+      &quot;evidence&quot;: &quot;Cited decl twisted_quantum_pressure is now a 7-conjunct bundle over [CommRing K][Fintype V], kappa, U : V-&gt;V-&gt;K; tlap = sum_B kappa_AB (U_AB a_B - a_A), tqp = -tlap * Ring.inverse(a_A), matching the displayed formulas; lap/qp (DiscreteQuantumPressure.lean L68-72) are the untwisted ones. (a) Laplacian half = conjunct 1 (tlap_one), pressure half = conjunct 2 (tqp_one). (b) &#39;multiplies (Delta_U a)_A by g_A&#39; = conjunct 3 (tlap_gauge, gaugeU g U = g_A U_AB g_B^-1, amplitude g*a); &#39;leaves Q^U_A unchanged&#39; = conjunct 4 (tqp_gauge). (c) = conjunct 5 (tqp_pure_gauge: U_AB = g_A^-1 g_B =&gt; tqp U a = qp (g*a)). (d) = conjunct 6 (hol3_gauge, hol3 = U_AB U_BC U_CA). (e) = conjunct 7 (tqp_eq_of_stationary: IsUnit(a_A), -tlap + W a = E a =&gt; tqp = E - W). Scope not weaker: Lean is at least as general ((b),(c) need no unit hypothesis on a_A via Ring.inverse). Non-vacuous: hypotheses satisfiable (e.g. a=1,U=1,kappa=0,W=E for (e)). Narrative proof matches the Lean route: (a) termwise U=1 (simp); (b) per-edge g_B^-1 g_B cancellation then ratio (Units.inv_mul, Ring.mul_inverse_rev); (c) apply (b) to U=g^-1 g giving trivial twist then (a) (rw [&lt;-tqp_one, &lt;-hU, tqp_gauge]); (d) telescoping by commutativity (ring + Units.mul_inv/inv_mul); (e) divide by unit a_A (Ring.mul_inverse_cancel). sorry/admit/axiom grep: none (only docstring word &#39;sorry-free&#39;). Elaborated: scripts/lean-direct-cone.sh QOU.FluidDynamics.TwistedQuantumPressure -B -j2 -&gt; cone 2 modules, done ok=2.&quot;,
+      &quot;notes&quot;: &quot;The prior fail (tlap_one and tlap_gauge missing from the bundle) is fixed: both are now conjuncts 1 and 3. Advisory, not counted: the closing commentary &#39;every gauge transform of the trivial twist has all its holonomies equal to 1&#39; is an immediate corollary of hol3_gauge (hol3 of the constant-1 twist is 1) but is not a separate Lean statement; &#39;cannot be [removed]&#39; is informal commentary outside the proposition items.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

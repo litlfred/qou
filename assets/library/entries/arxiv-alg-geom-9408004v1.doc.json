@@ -283,6 +283,10 @@
           "heading": false
         },
         {
+          "term": "γ2g",
+          "heading": false
+        },
+        {
           "term": "aﬃne structure",
           "heading": false
         },
@@ -304,10 +308,6 @@
         },
         {
           "term": "vertical bundle",
-          "heading": false
-        },
-        {
-          "term": "marked",
           "heading": false
         }
       ],
@@ -431,11 +431,11 @@
           "heading": false
         },
         {
-          "term": "sheaf",
+          "term": "symplectic",
           "heading": false
         },
         {
-          "term": "symplectic",
+          "term": "sheaf",
           "heading": false
         },
         {
@@ -487,7 +487,7 @@
           "heading": false
         },
         {
-          "term": "complex",
+          "term": "map",
           "heading": false
         }
       ],
@@ -727,11 +727,11 @@
           "heading": false
         },
         {
-          "term": "multivalued",
+          "term": "isotropic",
           "heading": false
         },
         {
-          "term": "isotropic",
+          "term": "multivalued",
           "heading": false
         },
         {
@@ -1091,11 +1091,11 @@
           "heading": false
         },
         {
-          "term": "normal function",
+          "term": "gλg",
           "heading": false
         },
         {
-          "term": "gλg",
+          "term": "normal function",
           "heading": false
         },
         {
@@ -1329,11 +1329,11 @@
       "heading": false
     },
     {
-      "term": "aﬃne structure",
+      "term": "lagrangian basis",
       "heading": false
     },
     {
-      "term": "lagrangian basis",
+      "term": "aﬃne structure",
       "heading": false
     },
     {

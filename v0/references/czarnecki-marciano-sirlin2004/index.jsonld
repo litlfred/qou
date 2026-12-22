@@ -17,7 +17,9 @@
   ],
   "dcterms:title": "Precision measurements and CKM unitarity",
   "dcterms:creator": [
-    "Czarnecki, Marciano, Sirlin"
+    "Czarnecki",
+    "Marciano",
+    "Sirlin"
   ],
   "dcterms:issued": "2004",
   "dcterms:isPartOf": "Physical Review D",

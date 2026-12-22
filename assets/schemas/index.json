@@ -15218,6 +15218,17 @@
           }
         },
         {
+          "name": "partSummary",
+          "type": "z.string().trim().min(1).optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "string",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
           "name": "audience",
           "type": "z.array(z.string().min(1)).optional()",
           "optional": true,
@@ -96617,6 +96628,17 @@
             "string": "https://zod.dev/api#strings"
           },
           "doc": "Optional Part banner emitted before this chapter in the rendered"
+        },
+        {
+          "name": "partSummary",
+          "type": "string",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "One paragraph saying what the Part opened by this chapter covers: its"
         },
         {
           "name": "audience",

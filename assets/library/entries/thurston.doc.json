@@ -745,15 +745,15 @@
           "heading": false
         },
         {
+          "term": "euler characteristic",
+          "heading": false
+        },
+        {
           "term": "oriented surface",
           "heading": false
         },
         {
           "term": "polyhedra",
-          "heading": false
-        },
-        {
-          "term": "euler characteristic",
           "heading": false
         },
         {
@@ -2710,11 +2710,11 @@
           "heading": false
         },
         {
-          "term": "cone angles",
+          "term": "dehn surgery",
           "heading": false
         },
         {
-          "term": "dehn surgery",
+          "term": "cone angles",
           "heading": false
         },
         {
@@ -3538,11 +3538,11 @@
           "heading": false
         },
         {
-          "term": "opposite corners",
+          "term": "pushed down",
           "heading": false
         },
         {
-          "term": "pushed down",
+          "term": "opposite corners",
           "heading": false
         },
         {
@@ -3558,12 +3558,12 @@
           "heading": false
         },
         {
-          "term": "iii",
-          "heading": false
-        },
-        {
           "term": "thurston",
           "heading": true
+        },
+        {
+          "term": "iii",
+          "heading": false
         }
       ],
       "extract": "4. HYPERBOLIC DEHN SURGERY 4.49 This implies that II = I + III + II + I + IV, which is impossible since all four numbers are positive in this case. A similar argument also rules out the possibilities c-d, d-e, a-f, b-f, and c-e in hexagon, and h-i, i-j, k-l, g-l, g-k and h-j in hexagon B. The possibility a-c cannot occur since they are adjacent corners. For the same reason we can rule out a-e, b-d, d-f, g-i, i-k,",
@@ -4573,11 +4573,11 @@
           "heading": true
         },
         {
-          "term": "convex hull",
+          "term": "geodesic arc",
           "heading": false
         },
         {
-          "term": "geodesic arc",
+          "term": "convex hull",
           "heading": false
         },
         {
@@ -4689,7 +4689,7 @@
           "heading": false
         },
         {
-          "term": "kleinian groups",
+          "term": "euler characteristic",
           "heading": false
         }
       ],
@@ -5544,11 +5544,11 @@
           "heading": false
         },
         {
-          "term": "uncrumpled surface",
+          "term": "dehn ﬁlling",
           "heading": false
         },
         {
-          "term": "dehn ﬁlling",
+          "term": "uncrumpled surface",
           "heading": false
         }
       ],

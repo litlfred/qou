@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fai-projector-coadjoint-orbit-full</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fai-projector-coadjoint-orbit-full",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fai-projector-coadjoint-orbit-full",
+  "kind": "proof",
+  "title": "Proof of Rank-1 projectors identify $\\mathbb{P}(V) \\cong G/T$ with a closed coadjoint orbit",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-fai-projector-coadjoint-orbit-full"
+  ],
+  "text": "fai-projector-coadjoint-orbit-full-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-fai-projector-coadjoint-orbit-full/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fai-projector-coadjoint-orbit-full</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-fai-projector-coadjoint-orbit-full</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:fai-projector-coadjoint-orbit-full">en/quantum-observable-universe/#prf:fai-projector-coadjoint-orbit-full</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Rank-1 projectors identify <code class="language-math math-inline">\mathbb{P}(V) \cong G/T</code> with a closed coadjoint orbit.</strong> Write <code class="language-math math-inline">e_0, e_1</code> for the standard basis of <code class="language-math math-inline">V = \mathbb{C}^2</code> and <code class="language-math math-inline">v v^{\dagger}</code> for the operator <code class="language-math math-inline">x \mapsto \langle v, x\rangle\,v</code>, so that <code class="language-math math-inline">\mathrm{diag}(1, 0) = e_0 e_0^{\dagger}</code>. The key fact is that every rank-1 projector is <code class="language-math math-inline">u\,\mathrm{diag}(1, 0)\,u^{\dagger}</code> for some <code class="language-math math-inline">u \in \mathrm{SU}(2)</code>. It reduces to a statement about one unit vector: the projector is <code class="language-math math-inline">v v^{\dagger}</code> for a unit vector <code class="language-math math-inline">v</code>, and <code class="language-math math-inline">\mathrm{SU}(2)</code> carries <code class="language-math math-inline">e_0</code> to any unit vector. Transitivity, the orbit, the correspondence with lines and the quotient <code class="language-math math-inline">G/T</code> all follow from it.</p>
+<p><strong>A projector is a unit vector.</strong> Let <code class="language-math math-inline">\rho</code> be a rank-1 projector. Its trace is not zero, so <code class="language-math math-inline">\rho x \neq 0</code> for some <code class="language-math math-inline">x</code>, and since <code class="language-math math-inline">\rho^2 = \rho</code> the unit vector <code class="language-math math-inline">v</code> in the direction of <code class="language-math math-inline">\rho x</code> is fixed by <code class="language-math math-inline">\rho</code>. Complete <code class="language-math math-inline">v</code> to an orthonormal basis <code class="language-math math-inline">v, v'</code>. The trace in this basis is <code class="language-math math-inline">1 = \langle v, \rho v\rangle + \langle v', \rho v'\rangle = 1 + \lVert \rho v'\rVert^2</code>, because <code class="language-math math-inline">\rho = \rho^{\dagger}\rho</code>. Hence <code class="language-math math-inline">\rho v' = 0</code>, and <code class="language-math math-inline">\rho = v v^{\dagger}</code>. The argument shows more: a rank-1 projector that fixes a unit vector <code class="language-math math-inline">v</code> is <code class="language-math math-inline">v v^{\dagger}</code>.</p>
+<p><strong>Unit vectors form one orbit.</strong> Let <code class="language-math math-inline">v</code> and <code class="language-math math-inline">w</code> be unit vectors, completed to orthonormal bases <code class="language-math math-inline">v, v'</code> and <code class="language-math math-inline">w, w'</code>. The unitary map with <code class="language-math math-inline">v \mapsto w</code> and <code class="language-math math-inline">v' \mapsto w'</code> has a determinant <code class="language-math math-inline">\delta</code> with <code class="language-math math-inline">|\delta| = 1</code>. Sending <code class="language-math math-inline">v'</code> to <code class="language-math math-inline">\bar\delta\,w'</code> instead multiplies the determinant by <code class="language-math math-inline">\bar\delta</code>, so the new map lies in <code class="language-math math-inline">\mathrm{SU}(2)</code> and still carries <code class="language-math math-inline">v</code> to <code class="language-math math-inline">w</code>. Since <code class="language-math math-inline">u\,(v v^{\dagger})\,u^{\dagger} = (uv)(uv)^{\dagger}</code>, taking <code class="language-math math-inline">u e_0 = v</code> gives the key fact.</p>
+<p><strong>The bijection.</strong> Expanding the square, <code class="language-math math-inline">\sigma(\rho)^2 = \rho^2 - \rho + \tfrac14</code>. So <code class="language-math math-inline">\sigma(\rho)^2 = \tfrac14</code> exactly when <code class="language-math math-inline">\rho^2 = \rho</code>, and <code class="language-math math-inline">\sigma(\rho)</code> is self-adjoint, respectively traceless, exactly when <code class="language-math math-inline">\rho</code> is self-adjoint, respectively of trace one. Since <code class="language-math math-inline">\sigma</code> is a translation of <code class="language-math math-inline">\mathrm{End}(V)</code>, with inverse <code class="language-math math-inline">X \mapsto X + \tfrac12</code>, it restricts to a bijection from the rank-1 projectors onto <code class="language-math math-inline">\mathcal{O}</code>. It is equivariant because conjugation is linear and fixes the identity.</p>
+<p><strong>The orbit.</strong> Conjugation by <code class="language-math math-inline">u \in G</code> preserves the three conditions on a projector, and by the key fact the rank-1 projectors form the single orbit of <code class="language-math math-inline">\mathrm{diag}(1, 0)</code>. Applying the equivariant bijection <code class="language-math math-inline">\sigma</code>, <code class="language-math math-inline">\mathcal{O}</code> is the single orbit of <code class="language-math math-inline">\sigma_0</code>. The defining conditions of <code class="language-math math-inline">\mathcal{O}</code> are equalities between continuous functions of <code class="language-math math-inline">X</code>, so <code class="language-math math-inline">\mathcal{O}</code> is closed. A traceless self-adjoint matrix has the form displayed in item 2, and its square is <code class="language-math math-inline">(a^2 + |b|^2)\,\mathrm{id}_V</code>, which gives the equation of the sphere.</p>
+<p><strong>The trace form.</strong> Invariance is cyclicity of the trace together with <code class="language-math math-inline">u^{\dagger}u = 1</code>. If <code class="language-math math-inline">X</code> is traceless and self-adjoint and <code class="language-math math-inline">\operatorname{tr}(XY) = 0</code> for all such <code class="language-math math-inline">Y</code>, take <code class="language-math math-inline">Y = X</code>: then <code class="language-math math-inline">\operatorname{tr}(X^{\dagger}X) = 0</code>, which is <code class="language-math math-inline">\lVert X e_0\rVert^2 + \lVert X e_1\rVert^2</code>, so <code class="language-math math-inline">X = 0</code>.</p>
+<p><strong>Lines.</strong> Let <code class="language-math math-inline">\rho = v v^{\dagger}</code> with <code class="language-math math-inline">v</code> a unit vector. If <code class="language-math math-inline">\rho w = w</code> then <code class="language-math math-inline">w = \langle v, w\rangle\,v</code>, and conversely <code class="language-math math-inline">\rho</code> fixes every multiple of <code class="language-math math-inline">v</code>. So <code class="language-math math-inline">\rho</code> fixes exactly the line of <code class="language-math math-inline">v</code>. Conversely, a line is spanned by a unit vector <code class="language-math math-inline">v</code>. The projector <code class="language-math math-inline">v v^{\dagger}</code> fixes it, and by the first step it is the only rank-1 projector that does.</p>
+<p><strong>The quotient.</strong> For <code class="language-math math-inline">u \in G</code>, the condition <code class="language-math math-inline">u\,\mathrm{diag}(1, 0)\,u^{\dagger} = \mathrm{diag}(1, 0)</code> says <code class="language-math math-inline">(u e_0)(u e_0)^{\dagger} = e_0 e_0^{\dagger}</code>. Applied to <code class="language-math math-inline">u e_0</code> it gives <code class="language-math math-inline">u e_0 = c\,e_0</code> with <code class="language-math math-inline">|c| = 1</code>. Since <code class="language-math math-inline">u e_1</code> is orthogonal to <code class="language-math math-inline">u e_0</code>, it is then a multiple of <code class="language-math math-inline">e_1</code>, so <code class="language-math math-inline">u</code> is diagonal. Conversely, a diagonal <code class="language-math math-inline">u</code> has <code class="language-math math-inline">u e_0 = c\,e_0</code> with <code class="language-math math-inline">|c| = 1</code>, and <code class="language-math math-inline">(c e_0)(c e_0)^{\dagger} = |c|^2 e_0 e_0^{\dagger} = e_0 e_0^{\dagger}</code>. So the stabiliser is <code class="language-math math-inline">T</code>. The action is transitive, and the orbit map of a transitive action induces an equivariant bijection from <code class="language-math math-inline">G/T</code>. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit-full-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit-full-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fai-projector-coadjoint-orbit-full</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Rank-1 projectors identify $\mathbb{P}(V) \cong G/T$ with a closed coadjoint orbit</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/thm-fai-projector-coadjoint-orbit-full</dd>
+<dt>text</dt><dd>fai-projector-coadjoint-orbit-full-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

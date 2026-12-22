@@ -352,12 +352,12 @@
           "heading": true
         },
         {
-          "term": "meaning",
-          "heading": true
-        },
-        {
           "term": "beta",
           "heading": false
+        },
+        {
+          "term": "meaning",
+          "heading": true
         }
       ],
       "extract": "Now we give a geometric description of Dehornor ordering given in [@fgrrw]. Let $\\Gamma$ be a graph in $D_{n}$ consisting of horizontal line which connects puncture points. See figure [1](#fig:braidorder_meaning){reference-type=\"ref\" reference=\"fig:braidorder_meaning\"}. We identify braid groups as a relative mapping class group $MCG(D_{n},\\partial D_{n})$, which is a group of isotopy classes of homeomorphisms of",
@@ -520,11 +520,11 @@
           "heading": false
         },
         {
-          "term": "valance",
+          "term": "braid beta",
           "heading": false
         },
         {
-          "term": "braid beta",
+          "term": "valance",
           "heading": false
         },
         {

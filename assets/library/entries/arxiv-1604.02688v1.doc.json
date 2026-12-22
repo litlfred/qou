@@ -622,11 +622,11 @@
           "heading": false
         },
         {
-          "term": "label log",
+          "term": "thurston gluing",
           "heading": false
         },
         {
-          "term": "thurston gluing",
+          "term": "label log",
           "heading": false
         },
         {
@@ -718,11 +718,11 @@
           "heading": false
         },
         {
-          "term": "triangulation tri",
+          "term": "emph d-index",
           "heading": false
         },
         {
-          "term": "emph d-index",
+          "term": "triangulation tri",
           "heading": false
         },
         {
@@ -766,15 +766,15 @@
           "heading": false
         },
         {
-          "term": "normal disk",
-          "heading": false
-        },
-        {
           "term": "figures moves",
           "heading": false
         },
         {
           "term": "ghrs label",
+          "heading": false
+        },
+        {
+          "term": "normal disk",
           "heading": false
         }
       ],
@@ -1274,11 +1274,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "generalised normal",
+          "term": "generalised spun",
           "heading": true
         },
         {
-          "term": "generalised spun",
+          "term": "generalised normal",
           "heading": true
         },
         {
@@ -1330,11 +1330,11 @@
           "heading": false
         },
         {
-          "term": "generalised normal",
+          "term": "formal euler",
           "heading": false
         },
         {
-          "term": "formal euler",
+          "term": "generalised normal",
           "heading": false
         },
         {
@@ -1342,11 +1342,11 @@
           "heading": false
         },
         {
-          "term": "embedded generalised",
+          "term": "euler characteristic",
           "heading": false
         },
         {
-          "term": "euler characteristic",
+          "term": "embedded generalised",
           "heading": false
         },
         {
@@ -1378,15 +1378,15 @@
           "heading": false
         },
         {
+          "term": "surface tilde",
+          "heading": false
+        },
+        {
           "term": "non-peripheral normal",
           "heading": false
         },
         {
           "term": "spun normal",
-          "heading": false
-        },
-        {
-          "term": "surface tilde",
           "heading": false
         },
         {
@@ -1398,7 +1398,7 @@
           "heading": false
         },
         {
-          "term": "simple generalised",
+          "term": "contradict efficiency",
           "heading": false
         }
       ],
@@ -1797,7 +1797,7 @@
           "heading": false
         },
         {
-          "term": "normal arc",
+          "term": "euler characteristic",
           "heading": false
         }
       ],

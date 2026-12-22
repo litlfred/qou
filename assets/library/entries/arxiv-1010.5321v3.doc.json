@@ -457,11 +457,11 @@
           "heading": false
         },
         {
-          "term": "sin phi",
+          "term": "phi cdots",
           "heading": false
         },
         {
-          "term": "phi cdots",
+          "term": "sin phi",
           "heading": false
         }
       ],
@@ -536,11 +536,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "sinh cos",
+          "term": "tanh sinh",
           "heading": false
         },
         {
-          "term": "tanh sinh",
+          "term": "sinh cos",
           "heading": false
         },
         {
@@ -716,11 +716,11 @@
           "heading": false
         },
         {
-          "term": "cos beta",
+          "term": "mathrm frac",
           "heading": false
         },
         {
-          "term": "mathrm frac",
+          "term": "cos beta",
           "heading": false
         },
         {

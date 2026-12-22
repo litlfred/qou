@@ -531,10 +531,6 @@
       "heading": true
     },
     {
-      "term": "physical mass",
-      "heading": false
-    },
-    {
       "term": "physical masses",
       "heading": false
     },
@@ -544,6 +540,10 @@
     },
     {
       "term": "mass diﬀerence",
+      "heading": false
+    },
+    {
+      "term": "quark masses",
       "heading": false
     }
   ],

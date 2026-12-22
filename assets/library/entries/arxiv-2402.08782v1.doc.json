@@ -589,11 +589,11 @@
           "heading": false
         },
         {
-          "term": "period matrix",
+          "term": "ars",
           "heading": false
         },
         {
-          "term": "ars",
+          "term": "period matrix",
           "heading": false
         }
       ],
@@ -625,12 +625,12 @@
       "heading": false
     },
     {
-      "term": "farey coordinates",
-      "heading": true
-    },
-    {
       "term": "frac sqrt",
       "heading": false
+    },
+    {
+      "term": "farey coordinates",
+      "heading": true
     },
     {
       "term": "bring surface",

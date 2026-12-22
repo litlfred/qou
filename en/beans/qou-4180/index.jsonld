@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T17:13:56Z",
-  "dcterms:modified": "2026-12-13T02:42:31Z",
+  "dcterms:modified": "2026-12-22T11:00:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-mib7/",
     "dcterms:identifier": "qou-mib7",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4180--diatomic-lead-bond-length-unit-kappa-1-and-calibra.md"
   },
-  "dcterms:description": "Single-bond force constant unit has no corpus source (V(c) misses 8.5x); length calibration shares the open U-1 energy unit choice.\n\nNode spacing is in lattice steps; needs the calibrated length per sector. Unit label erratum: Hartree length.\n\nExtra 1/alpha: k=2 is an energy-set length choice (E_h=m v^2), not derived; P/alpha=1.493 vs 3/2 is a labelled observation (chance 2.5%). PR 13868.\n\nExtra 1/alpha: k=2 is an energy-set length choice, not derived; P/alpha=1.493 vs 3/2 labelled observation. Unit erratum: Hartree length.\n\n\n## 2026-12-13 — Extra 1/alpha\nk=2 is an energy-set length choice, not derived; P/alpha=1.493 vs 3/2 is a labelled observation (chance 2.5%)."
+  "dcterms:description": "Single-bond force constant unit has no corpus source (V(c) misses 8.5x); length calibration shares the open U-1 energy unit choice.\n\nNode spacing is in lattice steps; needs the calibrated length per sector. Unit label erratum: Hartree length.\n\nExtra 1/alpha: k=2 is an energy-set length choice (E_h=m v^2), not derived; P/alpha=1.493 vs 3/2 is a labelled observation (chance 2.5%). PR 13868.\n\nExtra 1/alpha: k=2 is an energy-set length choice, not derived; P/alpha=1.493 vs 3/2 labelled observation. Unit erratum: Hartree length.\n\n\n## 2026-12-13 — Extra 1/alpha\nk=2 is an energy-set length choice, not derived; P/alpha=1.493 vs 3/2 is a labelled observation (chance 2.5%).\n\n- 2026-12-22 triage: main has the preregistered kappa_1 unit coincidence test (commit 4f8d7248675, 2026-12-21; docs/audits/diatomic/2026-12-19-kappa1-unit-findings.md). Its findings say: 'Two of 210 candidates fall within 1 percent ... Null mean 0.61 hits, sd 1.42 ... No signal. Scope (a) negative: kappa_1 stays one declared datum'. Still open: a derived energy scale for the molecular sector (U-1)."
 }

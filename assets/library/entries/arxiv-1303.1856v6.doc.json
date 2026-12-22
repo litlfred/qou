@@ -1,0 +1,2307 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1303.1856v6",
+  "title": "arxiv-1303.1856v6",
+  "variant": "pdf",
+  "pages": 93,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Euler's work",
+      "number": "2",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-2-eulers-work"
+    },
+    {
+      "level": 2,
+      "title": "Background",
+      "number": "2.1",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-21-background"
+    },
+    {
+      "level": 2,
+      "title": "Harmonic series and Euler's constant",
+      "number": "2.2",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-22-harmonic-series-and-eulers-constant"
+    },
+    {
+      "level": 2,
+      "title": "The gamma function",
+      "number": "2.3",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-23-the-gamma-function"
+    },
+    {
+      "level": 2,
+      "title": "Zeta values",
+      "number": "2.4",
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-24-zeta-values"
+    },
+    {
+      "level": 2,
+      "title": "Summing divergent series: the Euler-Gompertz constant",
+      "number": "2.5",
+      "page": 22,
+      "pageLabel": "22",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-25-summing-divergent-series-the-euler-gompertz-c"
+    },
+    {
+      "level": 2,
+      "title": "Euler-Mascheroni constant; Euler's approach to research",
+      "number": "2.6",
+      "page": 27,
+      "pageLabel": "27",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-26-euler-mascheroni-constant-eulers-approach-to"
+    },
+    {
+      "level": 1,
+      "title": "Mathematical Developments",
+      "number": "3",
+      "page": 28,
+      "pageLabel": "28",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-3-mathematical-developments"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and the gamma function",
+      "number": "3.1",
+      "page": 28,
+      "pageLabel": "28",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-31-eulers-constant-and-the-gamma-function"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and the zeta function",
+      "number": "3.2",
+      "page": 32,
+      "pageLabel": "32",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-32-eulers-constant-and-the-zeta-function"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and prime numbers",
+      "number": "3.3",
+      "page": 35,
+      "pageLabel": "35",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-33-eulers-constant-and-prime-numbers"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and arithmetic functions",
+      "number": "3.4",
+      "page": 36,
+      "pageLabel": "36",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-34-eulers-constant-and-arithmetic-functions"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and sieve methods: the Dickman function",
+      "number": "3.5",
+      "page": 39,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-35-eulers-constant-and-sieve-methods-the-dickman"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and sieve methods: the Buchstab function",
+      "number": "3.6",
+      "page": 42,
+      "pageLabel": "42",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-36-eulers-constant-and-sieve-methods-the-buchsta"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and the Riemann hypothesis",
+      "number": "3.7",
+      "page": 44,
+      "pageLabel": "44",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-37-eulers-constant-and-the-riemann-hypothesis"
+    },
+    {
+      "level": 2,
+      "title": "Generalized Euler constants and the Riemann hypothesis",
+      "number": "3.8",
+      "page": 46,
+      "pageLabel": "46",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-38-generalized-euler-constants-and-the-riemann-h"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and extreme values of (1+it) and L(1, -d)",
+      "number": "3.9",
+      "page": 48,
+      "pageLabel": "48",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-39-eulers-constant-and-extreme-values-of-1it-and"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and random permutations: cycle structure",
+      "number": "3.10",
+      "page": 51,
+      "pageLabel": "51",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-310-eulers-constant-and-random-permutations-cycl"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and random permutations: shortest cycle",
+      "number": "3.11",
+      "page": 56,
+      "pageLabel": "56",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-311-eulers-constant-and-random-permutations-shor"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and random finite functions",
+      "number": "3.12",
+      "page": 59,
+      "pageLabel": "59",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-312-eulers-constant-and-random-finite-functions"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant as a Lyapunov exponent",
+      "number": "3.13",
+      "page": 60,
+      "pageLabel": "60",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-313-eulers-constant-as-a-lyapunov-exponent"
+    },
+    {
+      "level": 2,
+      "title": "Euler's constant and periods",
+      "number": "3.14",
+      "page": 63,
+      "pageLabel": "63",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "Diophantine approximations to Euler's constant",
+      "number": "3.15",
+      "page": 65,
+      "pageLabel": "65",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-315-diophantine-approximations-to-eulers-constan"
+    },
+    {
+      "level": 2,
+      "title": "Transcendence results related to Euler's constant",
+      "number": "3.16",
+      "page": 73,
+      "pageLabel": "73",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-316-transcendence-results-related-to-eulers-cons"
+    },
+    {
+      "level": 1,
+      "title": "Concluding remarks",
+      "number": "4",
+      "page": 77,
+      "pageLabel": "77",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-4-concluding-remarks"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 81,
+      "pageLabel": "81",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-025-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 349,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": false
+        },
+        {
+          "term": "euler work",
+          "heading": false
+        },
+        {
+          "term": "ler constant",
+          "heading": false
+        },
+        {
+          "term": "sieve methods",
+          "heading": false
+        },
+        {
+          "term": "random permutations",
+          "heading": false
+        },
+        {
+          "term": "mathematical developments",
+          "heading": false
+        },
+        {
+          "term": "riemann hypothesis",
+          "heading": false
+        },
+        {
+          "term": "zeta function",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:1303.1856v6 [math.NT] 25 Oct 2013 EULER’S CONST ANT: EULER’S WORK AND MODERN DEVELOPMENTS JEFFREY C. LAGARIAS Abstract. This paper has two parts. The ﬁrst part surveys Euler’s work o n the con- stant γ = 0 .57721... bearing his name, together with some of his related work on th e gamma function, values of the zeta function, and divergent s eries. The second part describes various mathematical developments",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 1043,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": false
+        },
+        {
+          "term": "euler work",
+          "heading": false
+        },
+        {
+          "term": "kontsevich-zagier period",
+          "heading": false
+        },
+        {
+          "term": "constant appears",
+          "heading": false
+        },
+        {
+          "term": "another constant",
+          "heading": false
+        },
+        {
+          "term": "zeta values",
+          "heading": false
+        },
+        {
+          "term": "finch",
+          "heading": false
+        },
+        {
+          "term": "subjects",
+          "heading": false
+        }
+      ],
+      "extract": "Euler discovered the constant γ, deﬁned by γ := lim n→∞   n∑ j=1 1 j − logn  . This is a fundamental constant, now called Euler’s constant. We give it to 50 decimal places as γ = 0.57721 56649 01532 86060 65120 90082 40243 10421 59335 93992 ... In this paper we shall describe Euler’s work on it, and its con nection with values of the gamma function and Riemann zeta function. We consider as well its close",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-eulers-work",
+      "number": "2",
+      "title": "Euler's work",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 370,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler",
+          "heading": true
+        },
+        {
+          "term": "sandifer",
+          "heading": false
+        },
+        {
+          "term": "johann",
+          "heading": false
+        },
+        {
+          "term": "basel",
+          "heading": false
+        },
+        {
+          "term": "decimal",
+          "heading": false
+        },
+        {
+          "term": "work",
+          "heading": true
+        },
+        {
+          "term": "chap",
+          "heading": false
+        },
+        {
+          "term": "him",
+          "heading": false
+        }
+      ],
+      "extract": "Euler (1707–1783) was born in Basel, and entered the Univers ity of Basel at age 13, to study theology. He also received private tutorials in mathematics from Johann Bernoulli (1667–1748), who was Professor of Mathematics at the University of Basel. Johann recognized his mathematical gift and convinced his f amily to let him switch to mathematics. Euler was excellent at computation and had an e ssentially",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-21-background",
+      "number": "2.1",
+      "title": "Background",
+      "level": 2,
+      "pageStart": 4,
+      "pageEnd": 5,
+      "labelStart": "4",
+      "labelEnd": "5",
+      "words": 395,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": false
+        },
+        {
+          "term": "zeta values",
+          "heading": false
+        },
+        {
+          "term": "odd zeta",
+          "heading": false
+        },
+        {
+          "term": "zeta function",
+          "heading": false
+        },
+        {
+          "term": "gamma function",
+          "heading": false
+        },
+        {
+          "term": "harmonic",
+          "heading": false
+        },
+        {
+          "term": "formulas",
+          "heading": false
+        },
+        {
+          "term": "numbers",
+          "heading": false
+        }
+      ],
+      "extract": "ζ(m) := ∞∑ j=1 1 jm. (2.1.1) for integer m ≥ 2. He obtained the formula ζ(2) = π2 6 , solving the “Basel problem,” as well as formulas for all even zeta values ζ(2n). He repeatedly tried to ﬁnd analogous formulas for the odd zeta values ζ(2n + 1) which would explain the nature of these numbers. Here he did not completely succeed, and the nature o f the odd zeta values remains unresolved to this day. Euler’s constant",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-22-harmonic-series-and-eulers-constant",
+      "number": "2.2",
+      "title": "Harmonic series and Euler's constant",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 11,
+      "labelStart": "5",
+      "labelEnd": "11",
+      "words": 2859,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "harmonic series",
+          "heading": true
+        },
+        {
+          "term": "bernoulli numbers",
+          "heading": false
+        },
+        {
+          "term": "euler work",
+          "heading": false
+        },
+        {
+          "term": "jordan bell",
+          "heading": false
+        },
+        {
+          "term": "summation formula",
+          "heading": false
+        },
+        {
+          "term": "modern developments",
+          "heading": false
+        },
+        {
+          "term": "ler constant",
+          "heading": false
+        }
+      ],
+      "extract": "volved ﬁnding continuous interpolations of various discre te sequences. For the sequence of factorials this led to the gamma function, discussed belo w. In the 1729 paper [90, E20] he notes that the harmonic numbers Hn =∑ n k=1 1 k are given by the integrals Hn := ∫ 1 0 1 −xn 1 −x dx. He proposes a function interpolating Hn by treating n as a continuous variable in this integral. The resulting interpolating",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-23-the-gamma-function",
+      "number": "2.3",
+      "title": "The gamma function",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 13,
+      "labelStart": "11",
+      "labelEnd": "13",
+      "words": 994,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "gamma function",
+          "heading": true
+        },
+        {
+          "term": "john wallis",
+          "heading": false
+        },
+        {
+          "term": "euler constant",
+          "heading": false
+        },
+        {
+          "term": "hypergeometric curve",
+          "heading": false
+        },
+        {
+          "term": "factorial function",
+          "heading": false
+        },
+        {
+          "term": "sect",
+          "heading": false
+        },
+        {
+          "term": "inﬁnite product",
+          "heading": false
+        },
+        {
+          "term": "ndx",
+          "heading": false
+        }
+      ],
+      "extract": "tion. This function was initially studied by John Wallis (16 16–1703), followed by Abra- ham de Moivre (1667–1754) and James Stirling (1692–1770). T heir work, together with work of Euler, Daniel Bernoulli (1700–1782) and Lagrange (1 736–1813) is reviewed in Dutka [79]. In 1729, in correspondence with Christian Goldbach, Euler d iscussed the problem of obtaining continuous interpolations of discrete series . He",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-24-zeta-values",
+      "number": "2.4",
+      "title": "Zeta values",
+      "level": 2,
+      "pageStart": 13,
+      "pageEnd": 22,
+      "labelStart": "13",
+      "labelEnd": "22",
+      "words": 5033,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "divergent series",
+          "heading": false
+        },
+        {
+          "term": "basel problem",
+          "heading": false
+        },
+        {
+          "term": "mengoli",
+          "heading": false
+        },
+        {
+          "term": "sinx",
+          "heading": false
+        },
+        {
+          "term": "zeta",
+          "heading": true
+        },
+        {
+          "term": "log",
+          "heading": false
+        },
+        {
+          "term": "functional equation",
+          "heading": false
+        },
+        {
+          "term": "euler",
+          "heading": false
+        }
+      ],
+      "extract": "1720’s Euler was shown problems on the summation of inﬁnite s eries of arithmetical func- tions, including in particular the sums of inverse k-th powers of integers. The problem of ﬁnding a closed form expression for this value, ζ(2), became a celebrated problem, called “The Basel Problem.” The Basel problem had been raised by Pie tro Mengoli (1628-1686) in his 1650 book on the arithmetical series arising in geomet",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-25-summing-divergent-series-the-euler-gompertz-c",
+      "number": "2.5",
+      "title": "Summing divergent series: the Euler-Gompertz constant",
+      "level": 2,
+      "pageStart": 22,
+      "pageEnd": 27,
+      "labelStart": "22",
+      "labelEnd": "27",
+      "words": 2474,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler-gompertz constant",
+          "heading": true
+        },
+        {
+          "term": "divergent series",
+          "heading": true
+        },
+        {
+          "term": "gompertz constant",
+          "heading": false
+        },
+        {
+          "term": "euler summation",
+          "heading": false
+        },
+        {
+          "term": "stirling book",
+          "heading": false
+        },
+        {
+          "term": "wallis series",
+          "heading": false
+        },
+        {
+          "term": "continued fraction",
+          "heading": false
+        },
+        {
+          "term": "euler work",
+          "heading": false
+        }
+      ],
+      "extract": "of his investigations Euler encountered many divergent ser ies. His work on divergent series was a by-product of his aim to obtain accurate numeric al estimates for the sum of various convergent series, and he learned and developed s ummability methods which could be applied to both convergent and divergent series. By cross-checking predictions of various summability methods he developed useful methods to sum",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-26-euler-mascheroni-constant-eulers-approach-to",
+      "number": "2.6",
+      "title": "Euler-Mascheroni constant; Euler's approach to research",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 28,
+      "labelStart": "27",
+      "labelEnd": "28",
+      "words": 406,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "von soldner",
+          "heading": false
+        },
+        {
+          "term": "mascheroni",
+          "heading": false
+        },
+        {
+          "term": "euler-mascheroni",
+          "heading": true
+        },
+        {
+          "term": "places",
+          "heading": false
+        },
+        {
+          "term": "decimal",
+          "heading": false
+        },
+        {
+          "term": "nicolai",
+          "heading": false
+        },
+        {
+          "term": "conﬂict",
+          "heading": false
+        }
+      ],
+      "extract": "is often called the Euler-Mascheroni constant, after later work of Lorenzo Mascheroni [213], [214]. In 1790, in a book proposing to answer some prob lems raised by Euler, Mascheroni [213] introduced the notation A for this constant. In 1792 Mascheroni [214, p.11] also reconsidered integrals in Euler’s paper [112, E6 29], using both the notations A and a for Euler’s constant. In his book, using an expansion of the l",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-31-eulers-constant-and-the-gamma-function",
+      "number": "3.1",
+      "title": "Euler's constant and the gamma function",
+      "level": 2,
+      "pageStart": 28,
+      "pageEnd": 28,
+      "labelStart": "28",
+      "labelEnd": "28",
+      "words": 254,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler",
+          "heading": true
+        },
+        {
+          "term": "euler work",
+          "heading": false
+        },
+        {
+          "term": "teacher",
+          "heading": false
+        },
+        {
+          "term": "key problem",
+          "heading": false
+        },
+        {
+          "term": "johann",
+          "heading": false
+        },
+        {
+          "term": "bernoulli",
+          "heading": false
+        },
+        {
+          "term": "solved",
+          "heading": false
+        }
+      ],
+      "extract": "To conclude our discussion of Euler’s work, it seems useful to contemplate the approach to research used by Euler in his long successful career. C. Tr uesdell [303, Essay 10], [304, pp. 91–92], makes the following observations about the meth ods used by Euler, his teacher Johann Bernoulli, and Johann’s teacher and brother Jacob Bernoulli. (1) Always attack a special problem. If possible solve the sp ecial problem in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-3-mathematical-developments",
+      "number": "3",
+      "title": "Mathematical Developments",
+      "level": 1,
+      "pageStart": 28,
+      "pageEnd": 32,
+      "labelStart": "28",
+      "labelEnd": "32",
+      "words": 1804,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "digamma function",
+          "heading": false
+        },
+        {
+          "term": "b2k",
+          "heading": false
+        },
+        {
+          "term": "euler constant",
+          "heading": false
+        },
+        {
+          "term": "loga log",
+          "heading": false
+        },
+        {
+          "term": "asymptotic expansion",
+          "heading": false
+        },
+        {
+          "term": "stieltjes",
+          "heading": false
+        },
+        {
+          "term": "euler work",
+          "heading": false
+        },
+        {
+          "term": "stirling expansion",
+          "heading": false
+        }
+      ],
+      "extract": "We now consider a collection of mathematical topics in which Euler’s constant appears. 3.1. Euler’s constant and the gamma function. Euler’s constant appears in several places in connection with the gamma function. Already Euler noted a basic occurrence of Euler’s constant with the gamma function, Γ ′(1) = −γ. (3.1.1) Thusγ appears in the Taylor series expansion of Γ( z) around the point z = 1. Further- more Euler’s",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-32-eulers-constant-and-the-zeta-function",
+      "number": "3.2",
+      "title": "Euler's constant and the zeta function",
+      "level": 2,
+      "pageStart": 32,
+      "pageEnd": 35,
+      "labelStart": "32",
+      "labelEnd": "35",
+      "words": 1426,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "letter stieltjes",
+          "heading": false
+        },
+        {
+          "term": "zeta function",
+          "heading": true
+        },
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "riemann zeta",
+          "heading": false
+        },
+        {
+          "term": "riemann hypothesis",
+          "heading": false
+        },
+        {
+          "term": "logk",
+          "heading": false
+        },
+        {
+          "term": "laurent expansion",
+          "heading": false
+        },
+        {
+          "term": "coﬀey",
+          "heading": false
+        }
+      ],
+      "extract": "length by Euler, but is named after Riemann [259], commemora ting his epoch-making 1859 paper. Riemann showed that ζ(s) extends to a meromorphic function in the plane with its only singularity being a simple pole at s = 1. Euler’s constant appears in the Laurent series expansion of ζ(s) around the point s = 1, as follows. Theorem 3.2.1. (Stieltjes 1885) The Laurent expansion of ζ(s) arounds = 1 has the form ζ(s) = 1",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-33-eulers-constant-and-prime-numbers",
+      "number": "3.3",
+      "title": "Euler's constant and prime numbers",
+      "level": 2,
+      "pageStart": 35,
+      "pageEnd": 36,
+      "labelStart": "35",
+      "labelEnd": "36",
+      "words": 668,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "prime numbers",
+          "heading": true
+        },
+        {
+          "term": "log logx",
+          "heading": false
+        },
+        {
+          "term": "mertens product",
+          "heading": false
+        },
+        {
+          "term": "prime smaller",
+          "heading": false
+        },
+        {
+          "term": "largest prime",
+          "heading": false
+        },
+        {
+          "term": "primes below",
+          "heading": false
+        },
+        {
+          "term": "wherep denotes",
+          "heading": false
+        },
+        {
+          "term": "euler",
+          "heading": true
+        }
+      ],
+      "extract": "tistics associated to prime numbers. In 1874 Franz Mertens [ 219] determined the growth behavior of the sum of reciprocals of prime numbers, as follo ws. Theorem 3.3.1. (Mertens’s Sum Theorem 1874) Forx ≥ 2, ∑ p≤x 1 p = log logx +B +R(x), with B being a constant B =γ + ∞∑ m=2 µ(m) logζ(m) m ≈ 0.26149 72129· · · (3.3.1) and with remainder term bounded by |R(x)| ≤ 4 log(P + 1) + 2 P logP, whereP denotes the largest",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-34-eulers-constant-and-arithmetic-functions",
+      "number": "3.4",
+      "title": "Euler's constant and arithmetic functions",
+      "level": 2,
+      "pageStart": 36,
+      "pageEnd": 39,
+      "labelStart": "36",
+      "labelEnd": "39",
+      "words": 1183,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "euler totient",
+          "heading": false
+        },
+        {
+          "term": "extremal behaviors",
+          "heading": false
+        },
+        {
+          "term": "gronwall theorem",
+          "heading": false
+        },
+        {
+          "term": "log logn",
+          "heading": false
+        },
+        {
+          "term": "extremal numbers",
+          "heading": false
+        },
+        {
+          "term": "totient function",
+          "heading": false
+        },
+        {
+          "term": "arithmetic progression",
+          "heading": false
+        }
+      ],
+      "extract": "the behavior of three basic arithmetic functions, the divis or functiond(n), Euler’s totient function φ(n) and the sum of divisors function σ(n). For the divisor function d(n) it arises in its average behavior, while for φ(n) and σ(n) it concerns extremal asymptotic behavior and there appears in the form eγ. These extremal behaviors can be deduced starting from Mertens’s results. A basic arithmetic function is the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-35-eulers-constant-and-sieve-methods-the-dickman",
+      "number": "3.5",
+      "title": "Euler's constant and sieve methods: the Dickman function",
+      "level": 2,
+      "pageStart": 39,
+      "pageEnd": 42,
+      "labelStart": "39",
+      "labelEnd": "42",
+      "words": 1164,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dickman function",
+          "heading": true
+        },
+        {
+          "term": "one-sided laplace",
+          "heading": false
+        },
+        {
+          "term": "laplace transform",
+          "heading": false
+        },
+        {
+          "term": "van lint",
+          "heading": false
+        },
+        {
+          "term": "tenenbaum",
+          "heading": false
+        },
+        {
+          "term": "euler-gompertz constant",
+          "heading": false
+        },
+        {
+          "term": "euler",
+          "heading": true
+        },
+        {
+          "term": "complementary exponential",
+          "heading": false
+        }
+      ],
+      "extract": "stant appears in connection with statistics on the sizes of p rime factors of general integers. Let Ψ( x,y ) count the number of integers n ≤ x having largest prime factor no larger thany. These are the numbers remaining if one sieves out all intege rs divisible by some prime exceeding y. The Dirichlet series associated to the set of integers havi ng no prime factor >y is the partial zeta function ζ(s;y) := ∏ p≤y (",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-36-eulers-constant-and-sieve-methods-the-buchsta",
+      "number": "3.6",
+      "title": "Euler's constant and sieve methods: the Buchstab function",
+      "level": 2,
+      "pageStart": 42,
+      "pageEnd": 44,
+      "labelStart": "42",
+      "labelEnd": "44",
+      "words": 867,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "buchstab function",
+          "heading": true
+        },
+        {
+          "term": "sieve methods",
+          "heading": true
+        },
+        {
+          "term": "logx logy",
+          "heading": false
+        },
+        {
+          "term": "bruijn",
+          "heading": false
+        },
+        {
+          "term": "laplace transforms",
+          "heading": false
+        },
+        {
+          "term": "diﬀerential-diﬀerence",
+          "heading": false
+        },
+        {
+          "term": "maier",
+          "heading": false
+        },
+        {
+          "term": "euler",
+          "heading": true
+        }
+      ],
+      "extract": "stant also arises in sieve methods in number theory in the com plementary problem where one removes integers having some small prime factor. Let Φ( x,y ) count the number of integers n ≤ x having no prime factor p ≤ y. In 1937 Buchstab [52] (see also [53]) established for u> 1 an asymptotic formula Φ(x,x 1 u ) ∼uω (u) x logx, for a certain function ω(u) named by de Bruijn [49] the Buchstab function. The Buchstab",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-37-eulers-constant-and-the-riemann-hypothesis",
+      "number": "3.7",
+      "title": "Euler's constant and the Riemann hypothesis",
+      "level": 2,
+      "pageStart": 44,
+      "pageEnd": 46,
+      "labelStart": "44",
+      "labelEnd": "46",
+      "words": 981,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "riemann hypothesis",
+          "heading": true
+        },
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "log logn",
+          "heading": false
+        },
+        {
+          "term": "primorial numbers",
+          "heading": false
+        },
+        {
+          "term": "euler totient",
+          "heading": false
+        },
+        {
+          "term": "hypothesis holds",
+          "heading": false
+        },
+        {
+          "term": "robin",
+          "heading": false
+        },
+        {
+          "term": "hypothesis implies",
+          "heading": false
+        }
+      ],
+      "extract": "Riemann hypothesis can be given in terms of Euler’s constant . Here we describe some that involve the approach towards the extremal behaviors of Euler’s totient functionφ(n) and the sum of divisors function σ(n) given in Section 3.4. The Riemann hypothesis is also related, in another way, to generalized Euler’s consta nts considered in Section 3.8. In 1981 J.-L. Nicolas ([236], [237]) proved that the Riemann",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-38-generalized-euler-constants-and-the-riemann-h",
+      "number": "3.8",
+      "title": "Generalized Euler constants and the Riemann hypothesis",
+      "level": 2,
+      "pageStart": 46,
+      "pageEnd": 48,
+      "labelStart": "46",
+      "labelEnd": "48",
+      "words": 938,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler-lehmer constants",
+          "heading": false
+        },
+        {
+          "term": "dilcher",
+          "heading": false
+        },
+        {
+          "term": "euler",
+          "heading": true
+        },
+        {
+          "term": "riemann",
+          "heading": true
+        },
+        {
+          "term": "inﬁmum",
+          "heading": false
+        },
+        {
+          "term": "attained",
+          "heading": false
+        }
+      ],
+      "extract": "Briggs [47] introduced the notion of an Euler constant associated to an arithmetic pro- gression of integers. This notion was studied in detail by D. H. Lehmer [201] in 1975. For the arithmetic progression h (mod k) with 0 ≤h<k we set γ(h,k ) := lim x→∞ ( ∑ 0<n≤x n≡h ( mod k) 1 n − logx k ) . These constants were later termed Euler-Lehmer constants by Murty and Saradha [228]. Here one has γ(0, 1) = γ, γ(1, 2) = 1 2",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-39-eulers-constant-and-extreme-values-of-1it-and",
+      "number": "3.9",
+      "title": "Euler's constant and extreme values of (1+it) and L(1, -d)",
+      "level": 2,
+      "pageStart": 48,
+      "pageEnd": 51,
+      "labelStart": "48",
+      "labelEnd": "51",
+      "words": 1809,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "log logd",
+          "heading": false
+        },
+        {
+          "term": "log logt",
+          "heading": false
+        },
+        {
+          "term": "extreme values",
+          "heading": true
+        },
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "littlewood",
+          "heading": false
+        },
+        {
+          "term": "least log",
+          "heading": false
+        },
+        {
+          "term": "riemann hypothesis",
+          "heading": false
+        },
+        {
+          "term": "riemann zeta",
+          "heading": false
+        }
+      ],
+      "extract": "deepest questions in number theory concern the distributio n of values of the Riemann zeta function and its generalizations, Dirichlet L-functions. In this section we consider such value distributions at the special point s = 1 and on the vertical line Re( s) = 1. Here Euler’s constant appears in connection with the size of extreme values of ζ(1 +it) as t → ∞ . It also appears in the same guise in connection with",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-310-eulers-constant-and-random-permutations-cycl",
+      "number": "3.10",
+      "title": "Euler's constant and random permutations: cycle structure",
+      "level": 2,
+      "pageStart": 51,
+      "pageEnd": 56,
+      "labelStart": "51",
+      "labelEnd": "56",
+      "words": 2075,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "golomb-dickman constant",
+          "heading": false
+        },
+        {
+          "term": "r-th longest",
+          "heading": false
+        },
+        {
+          "term": "cycle",
+          "heading": true
+        },
+        {
+          "term": "cycle lengths",
+          "heading": false
+        },
+        {
+          "term": "r-th shortest",
+          "heading": false
+        },
+        {
+          "term": "c12c ncn",
+          "heading": false
+        },
+        {
+          "term": "uniform distribution",
+          "heading": false
+        }
+      ],
+      "extract": "note the symmetric group of all permutations on [1 ,N ] := {1, 2, 3, · · ·,N }. By a random permutation we mean an element σ ∈ SN drawn with the uniform distribution, picked with probability 1 N ! . We view σ as a product of distinct cycles, and let cj(σ) count the 52 JEFFREY C. LAGARIAS number of cycles of length j in σ. Three interesting statistics on the cycle structure of a permutation σ ∈SN are its total number",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-311-eulers-constant-and-random-permutations-shor",
+      "number": "3.11",
+      "title": "Euler's constant and random permutations: shortest cycle",
+      "level": 2,
+      "pageStart": 56,
+      "pageEnd": 59,
+      "labelStart": "56",
+      "labelEnd": "59",
+      "words": 1540,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "shortest cycle",
+          "heading": true
+        },
+        {
+          "term": "random permutations",
+          "heading": true
+        },
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "buchstab function",
+          "heading": false
+        },
+        {
+          "term": "cycle lengths",
+          "heading": false
+        },
+        {
+          "term": "random variable",
+          "heading": false
+        },
+        {
+          "term": "tavar",
+          "heading": false
+        },
+        {
+          "term": "prime factors",
+          "heading": false
+        }
+      ],
+      "extract": "striking parallels between the distribution of cycles of ra ndom permutations of SN and the distributions of factorizations of random numbers in an interval [1,n ], particularly concerning the number of these having factorizations of res tricted types, allowing either factorizations with only small factors, treated in Section 3.5, or having only large prime factors, treated in Section 3.6, where we take N to be on",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-312-eulers-constant-and-random-finite-functions",
+      "number": "3.12",
+      "title": "Euler's constant and random finite functions",
+      "level": 2,
+      "pageStart": 59,
+      "pageEnd": 60,
+      "labelStart": "59",
+      "labelEnd": "60",
+      "words": 527,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "random",
+          "heading": true
+        },
+        {
+          "term": "longest cycle",
+          "heading": false
+        },
+        {
+          "term": "random permutations",
+          "heading": false
+        },
+        {
+          "term": "random ﬁnite",
+          "heading": false
+        },
+        {
+          "term": "ndom",
+          "heading": false
+        },
+        {
+          "term": "probability distribution",
+          "heading": false
+        },
+        {
+          "term": "williams",
+          "heading": false
+        },
+        {
+          "term": "logn",
+          "heading": false
+        }
+      ],
+      "extract": "in connection with the distribution of cycles in a random ﬁni te function F : [1,N ] → [1,N ]. Iteration of a ﬁnite function on a given initial seed leads to iterates of an element having a preperiodic part, followed by arrival at a cycle of t he function. Thus not every element of N belongs to a cycle. In 1968 Purdom and Williams [251] established results for ra ndom ﬁnite functions that are analogous to results",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-313-eulers-constant-as-a-lyapunov-exponent",
+      "number": "3.13",
+      "title": "Euler's constant as a Lyapunov exponent",
+      "level": 2,
+      "pageStart": 60,
+      "pageEnd": 65,
+      "labelStart": "60",
+      "labelEnd": "65",
+      "words": 2623,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "periods appear",
+          "heading": false
+        },
+        {
+          "term": "period integrals",
+          "heading": false
+        },
+        {
+          "term": "growth rates",
+          "heading": false
+        },
+        {
+          "term": "zeta values",
+          "heading": false
+        },
+        {
+          "term": "multiple zeta",
+          "heading": false
+        },
+        {
+          "term": "odd zeta",
+          "heading": false
+        },
+        {
+          "term": "irrationality",
+          "heading": false
+        }
+      ],
+      "extract": "stant have formal resemblance to properties of a dynamical e ntropy. More precisely, the quantityC =eγ might be interpretable as the growth rate of some dynamical q uantity, withγ = logC being the associated (topological or metric) entropy. Here we present re- sults about the growth rates of the size of products of random matrices having normally distributed entires. These growth rates naturally involve γ, together",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-315-diophantine-approximations-to-eulers-constan",
+      "number": "3.15",
+      "title": "Diophantine approximations to Euler's constant",
+      "level": 2,
+      "pageStart": 65,
+      "pageEnd": 73,
+      "labelStart": "65",
+      "labelEnd": "73",
+      "words": 3979,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "diophantine approximations",
+          "heading": true
+        },
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "ery approximations",
+          "heading": false
+        },
+        {
+          "term": "pad approximations",
+          "heading": false
+        },
+        {
+          "term": "hessami pilehrood",
+          "heading": false
+        },
+        {
+          "term": "rational approximations",
+          "heading": false
+        },
+        {
+          "term": "euler-gompertz constant",
+          "heading": false
+        },
+        {
+          "term": "prove irrationality",
+          "heading": false
+        }
+      ],
+      "extract": "nal or irrational? This is unknown. One can empirically test this possibility by obtaining good rational approximations to Euler’s constant. The early calculations of Euler’s cons tant were based on Euler- Maclaurin summation. In 1872 Glaisher [128] reviewed earli er work on Euler’s constant, which included his own 1871 calculation accurate to 100 plac es ([127]) and uncovered a mistake in an earlier calculation of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-316-transcendence-results-related-to-eulers-cons",
+      "number": "3.16",
+      "title": "Transcendence results related to Euler's constant",
+      "level": 2,
+      "pageStart": 73,
+      "pageEnd": 77,
+      "labelStart": "73",
+      "labelEnd": "77",
+      "words": 2101,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "transcendence",
+          "heading": true
+        },
+        {
+          "term": "euler constant",
+          "heading": true
+        },
+        {
+          "term": "transcendence degree",
+          "heading": false
+        },
+        {
+          "term": "shidlovskii",
+          "heading": false
+        },
+        {
+          "term": "e-functions",
+          "heading": false
+        },
+        {
+          "term": "euler-gompertz constant",
+          "heading": false
+        },
+        {
+          "term": "murty",
+          "heading": false
+        },
+        {
+          "term": "rivoal",
+          "heading": false
+        }
+      ],
+      "extract": "results for numbers involving Euler’s constant came from th e breakthrough of Shidlovskii [269], [270] in the 1950’s and 1960’s on transcendental valu es of E-functions, which is detailed in his book [271]. The class of E-functions was introduced in 1929 by Siegel [272, p. 223], consisting of those analytic functions F (z) = ∑ ∞ n=0cnzn n! whose power series expansions have the following properties: (1) The",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-4-concluding-remarks",
+      "number": "4",
+      "title": "Concluding remarks",
+      "level": 1,
+      "pageStart": 77,
+      "pageEnd": 81,
+      "labelStart": "77",
+      "labelEnd": "81",
+      "words": 2339,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "euler constant",
+          "heading": false
+        },
+        {
+          "term": "euler constan",
+          "heading": false
+        },
+        {
+          "term": "dedekind zeta",
+          "heading": false
+        },
+        {
+          "term": "riemann zeta",
+          "heading": false
+        },
+        {
+          "term": "sui generis",
+          "heading": false
+        },
+        {
+          "term": "involving euler",
+          "heading": false
+        },
+        {
+          "term": "euler work",
+          "heading": false
+        },
+        {
+          "term": "zeta function",
+          "heading": false
+        }
+      ],
+      "extract": "Euler’s constant appears sui generis . Despite three centuries of eﬀort, it seems unre- lated to other constants in any simple way. A ﬁrst consequence arising from this is: the appearance of Euler’s constant in osten- sibly unrelated ﬁelds of mathematics may signal some hidden relationship between these ﬁelds. A striking example is the analogy between results concernin g the structure of factorizations of random",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 81,
+      "pageEnd": 93,
+      "labelStart": "81",
+      "labelEnd": "93",
+      "words": 8221,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "opera omnia",
+          "heading": false
+        },
+        {
+          "term": "leonhard euler",
+          "heading": false
+        },
+        {
+          "term": "hessami pilehrood",
+          "heading": false
+        },
+        {
+          "term": "stieltjes constants",
+          "heading": false
+        },
+        {
+          "term": "acad sci",
+          "heading": false
+        },
+        {
+          "term": "euler archive",
+          "heading": false
+        },
+        {
+          "term": "london math",
+          "heading": false
+        },
+        {
+          "term": "ramanujan math",
+          "heading": false
+        }
+      ],
+      "extract": "thank the reviewers for many historical and mathematical su ggestions and corrections. References [1] M. Abramowitz and I. Stegun, Eds., Handbook of Mathematical Functions with Formulas, Graphs and Mathematical Tables, U.S. Govt. Printing Oﬃce, June 1964. (Reprint: Dover.) [2.5 , 3.1. 3.16] [2] J. C. Adams, Note on the Value of Euler’s Constant; likewise on the Values of the Napierian Logarithms of 2, 3, 5, 7 and",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 2,
+        "items": [
+          "a 2.1. Background",
+          "X 3.7. Euler’s constant and the Riemann hypothesis"
+        ]
+      },
+      "found_not_listed": {
+        "count": 1,
+        "items": [
+          "1 Under these conditions we have, for"
+        ]
+      },
+      "page_mismatch": {
+        "count": 1,
+        "items": [
+          "2.4. Zeta values: listed p13, found p2"
+        ]
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "euler constant",
+      "heading": true
+    },
+    {
+      "term": "euler work",
+      "heading": true
+    },
+    {
+      "term": "euler divergent",
+      "heading": false
+    },
+    {
+      "term": "euler integral",
+      "heading": false
+    },
+    {
+      "term": "euler summation",
+      "heading": false
+    },
+    {
+      "term": "euler constan",
+      "heading": false
+    },
+    {
+      "term": "euler continued",
+      "heading": false
+    },
+    {
+      "term": "euler obtained",
+      "heading": false
+    },
+    {
+      "term": "euler obtains",
+      "heading": false
+    },
+    {
+      "term": "involving euler",
+      "heading": false
+    },
+    {
+      "term": "euler con",
+      "heading": false
+    },
+    {
+      "term": "euler approach",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "18",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "19",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "20",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "21",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "22",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 23,
+      "label": "23",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "24",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "25",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "26",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "27",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 28,
+      "label": "28",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 29,
+      "label": "29",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 30,
+      "label": "30",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "31",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 32,
+      "label": "32",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 33,
+      "label": "33",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 34,
+      "label": "34",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 35,
+      "label": "35",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 36,
+      "label": "36",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 37,
+      "label": "37",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 38,
+      "label": "38",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 39,
+      "label": "39",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 40,
+      "label": "40",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 41,
+      "label": "41",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 42,
+      "label": "42",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 43,
+      "label": "43",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 44,
+      "label": "44",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 45,
+      "label": "45",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 46,
+      "label": "46",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 47,
+      "label": "47",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 48,
+      "label": "48",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 49,
+      "label": "49",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 50,
+      "label": "50",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 51,
+      "label": "51",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 52,
+      "label": "52",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 53,
+      "label": "53",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 54,
+      "label": "54",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 55,
+      "label": "55",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 56,
+      "label": "56",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 57,
+      "label": "57",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 58,
+      "label": "58",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 59,
+      "label": "59",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 60,
+      "label": "60",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 61,
+      "label": "61",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 62,
+      "label": "62",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 63,
+      "label": "63",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 64,
+      "label": "64",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 65,
+      "label": "65",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 66,
+      "label": "66",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 67,
+      "label": "67",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 68,
+      "label": "68",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 69,
+      "label": "69",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 70,
+      "label": "70",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 71,
+      "label": "71",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 72,
+      "label": "72",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 73,
+      "label": "73",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 74,
+      "label": "74",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 75,
+      "label": "75",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 76,
+      "label": "76",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 77,
+      "label": "77",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 78,
+      "label": "78",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 79,
+      "label": "79",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 80,
+      "label": "80",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 81,
+      "label": "81",
+      "source": "printed",
+      "confidence": 0.85
+    },
+    {
+      "physical": 82,
+      "label": "82",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 83,
+      "label": "83",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 84,
+      "label": "84",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 85,
+      "label": "85",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 86,
+      "label": "86",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 87,
+      "label": "87",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 88,
+      "label": "88",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 89,
+      "label": "89",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 90,
+      "label": "90",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 91,
+      "label": "91",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 92,
+      "label": "92",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 93,
+      "label": "93",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "Values for Stieltjes constants γn",
+      "page": 34,
+      "pageLabel": "34",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "title": "Approximants pn/qn and sn/qn to γ and δ, with Dn = l.c.m.[1, 2, ..., n]",
+      "page": 72,
+      "pageLabel": "72",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 27,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 27,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "2 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p81); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 27 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1303.1856v6"
+  }
+}

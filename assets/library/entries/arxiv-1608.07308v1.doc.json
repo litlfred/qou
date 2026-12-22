@@ -1945,6 +1945,10 @@
           "heading": false
         },
         {
+          "term": "soergel label",
+          "heading": false
+        },
+        {
           "term": "label eqn",
           "heading": false
         },
@@ -1962,10 +1966,6 @@
         },
         {
           "term": "graded",
-          "heading": false
-        },
-        {
-          "term": "grading",
           "heading": false
         }
       ],
@@ -3309,11 +3309,11 @@
           "heading": false
         },
         {
-          "term": "map iota",
+          "term": "longrightarrow mathrm",
           "heading": false
         },
         {
-          "term": "longrightarrow mathrm",
+          "term": "map iota",
           "heading": false
         }
       ],
@@ -3349,11 +3349,11 @@
           "heading": false
         },
         {
-          "term": "cat diag",
+          "term": "frac lambda",
           "heading": false
         },
         {
-          "term": "frac lambda",
+          "term": "cat diag",
           "heading": false
         },
         {
@@ -3572,12 +3572,12 @@
       "summary": null,
       "keywords": [
         {
-          "term": "charts",
-          "heading": true
-        },
-        {
           "term": "blacksquare square",
           "heading": false
+        },
+        {
+          "term": "charts",
+          "heading": true
         },
         {
           "term": "weight blacksquare",
@@ -4360,11 +4360,11 @@
       "heading": false
     },
     {
-      "term": "fhilb right",
+      "term": "bullet mathrm",
       "heading": false
     },
     {
-      "term": "bullet mathrm",
+      "term": "fhilb right",
       "heading": false
     }
   ],

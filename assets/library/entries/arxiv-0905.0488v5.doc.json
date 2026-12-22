@@ -220,11 +220,11 @@
           "heading": false
         },
         {
-          "term": "twocat assdef",
+          "term": "stack twocat",
           "heading": false
         },
         {
-          "term": "stack twocat",
+          "term": "twocat assdef",
           "heading": false
         },
         {
@@ -804,7 +804,7 @@
           "heading": false
         },
         {
-          "term": "van den",
+          "term": "deformation theory",
           "heading": false
         }
       ],
@@ -885,7 +885,7 @@
       "heading": false
     },
     {
-      "term": "sheaf mcal",
+      "term": "hot mcal",
       "heading": false
     }
   ],

@@ -426,12 +426,12 @@
           "heading": false
         },
         {
-          "term": "stokes discontinuity",
-          "heading": false
-        },
-        {
           "term": "complex chern-simons",
           "heading": true
+        },
+        {
+          "term": "stokes discontinuity",
+          "heading": false
         },
         {
           "term": "trans-series phi",

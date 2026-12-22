@@ -708,8 +708,8 @@
           "heading": false
         },
         {
-          "term": "stokes",
-          "heading": false
+          "term": "asymptotics",
+          "heading": true
         }
       ],
       "extract": "\\label{sec:asymp_state_int} We will now describe an algorithm to construct a combination of state integrals for each $e^{i\\vartheta}\\in\\BC\\backslash\\calS(V_0)$. This will be a locally constant assignment and have uniform asymptotics given by the saddle point approximation at a critical point $p_0$ for all $\\arg(-1/\\tau)=\\theta\\in[\\vartheta-\\tfrac{\\pi}{2},\\vartheta+\\tfrac{\\pi}{2}]$. When $\\vartheta$ crosses the",
@@ -1176,11 +1176,11 @@
       "heading": false
     },
     {
-      "term": "direction vartheta",
+      "term": "let vartheta",
       "heading": false
     },
     {
-      "term": "let vartheta",
+      "term": "direction vartheta",
       "heading": false
     },
     {

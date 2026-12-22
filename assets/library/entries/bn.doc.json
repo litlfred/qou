@@ -841,11 +841,11 @@
           "heading": true
         },
         {
-          "term": "artin groups",
+          "term": "braid groups",
           "heading": false
         },
         {
-          "term": "braid groups",
+          "term": "artin groups",
           "heading": false
         },
         {
@@ -917,12 +917,12 @@
       "heading": true
     },
     {
-      "term": "period map",
-      "heading": true
-    },
-    {
       "term": "complex teichm",
       "heading": false
+    },
+    {
+      "term": "period map",
+      "heading": true
     },
     {
       "term": "uller curves",
@@ -933,11 +933,11 @@
       "heading": false
     },
     {
-      "term": "mapping-class group",
+      "term": "reﬂection group",
       "heading": false
     },
     {
-      "term": "reﬂection group",
+      "term": "mapping-class group",
       "heading": false
     },
     {

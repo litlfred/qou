@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-weight-trace-charge-symmetric</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-weight-trace-charge-symmetric",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-weight-trace-charge-symmetric",
+  "kind": "proof",
+  "title": "Proof that Hecke weight-space traces are charge symmetric",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-weight-trace-charge-symmetric"
+  ],
+  "leanRef": "qou:QOU.Nuclear.HeckeWeightTraceMirror.jimbo_weight_trace_mirror_q",
+  "text": "hecke-weight-trace-charge-symmetric-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-weight-trace-charge-symmetric/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-weight-trace-charge-symmetric</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-weight-trace-charge-symmetric</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-weight-trace-charge-symmetric">en/quantum-observable-universe/#prf:hecke-weight-trace-charge-symmetric</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that Hecke weight-space traces are charge symmetric.</strong> The idea is to find one invertible matrix <code class="language-math math-inline">Y</code> that commutes with every generator and exchanges weight <code class="language-math math-inline">m</code> with weight <code class="language-math math-inline">-m</code>. Then <code class="language-math math-inline">Y</code> commutes with every <code class="language-math math-inline">X</code> in the generated algebra, and conjugating by <code class="language-math math-inline">Y</code> moves the trace from one weight space to the other.</p>
+<p><strong>A flip that reverses the generators.</strong> Let <code class="language-math math-inline">F</code> flip every spin and reverse the order of the strands. Flipping exchanges <code class="language-math math-inline">00</code> with <code class="language-math math-inline">11</code> and <code class="language-math math-inline">01</code> with <code class="language-math math-inline">10</code>, and on two strands the reversal undoes the swap of <code class="language-math math-inline">01</code> and <code class="language-math math-inline">10</code>, so <code class="language-math math-inline">F\check R F = \check R</code> on the local block, by checking it on the four basis vectors. Reversing the strands moves the block on strands <code class="language-math math-inline">i, i+1</code> to strands <code class="language-math math-inline">A-i, A-i+1</code>. Hence <code class="language-math math-inline">F g_i F = g_{A-i}</code>, and <code class="language-math math-inline">F^2 = 1</code>. Flipping every spin negates the weight, so <code class="language-math math-inline">F P_m F = P_{-m}</code>.</p>
+<p><strong>The half twist reverses them too.</strong> In any monoid where elements <code class="language-math math-inline">s_1, \dots, s_{k}</code> satisfy the braid relations, Garside's half twist <code class="language-math math-inline">\Delta</code> (the positive word of the longest permutation) satisfies <code class="language-math math-inline">\Delta s_i = s_{k+1-i} \Delta</code>. The proof builds <code class="language-math math-inline">\Delta</code> as a product of cycles <code class="language-math math-inline">s_1 s_2 \cdots s_j</code>, shows each cycle shifts the generators below it by one, and inducts on <code class="language-math math-inline">k</code>; the last generator, which the shift does not reach, is handled by the identity <code class="language-math math-inline">c_k^2 = s_1 c_k c_{k-1}</code> for the cycles <code class="language-math math-inline">c_j = s_1 s_2 \cdots s_j</code>, itself a consequence of the braid relations. It uses only the braid relations, so it holds for the Jimbo matrices once they satisfy them.</p>
+<p><strong>The Jimbo matrices are a representation.</strong> Each <code class="language-math math-inline">g_i</code> satisfies the Hecke relation <code class="language-math math-inline">(g_i - q)(g_i + q^{-1}) = 0</code>, since <code class="language-math math-inline">\check R</code> acts by <code class="language-math math-inline">q</code> on <code class="language-math math-inline">00</code> and <code class="language-math math-inline">11</code> and its <code class="language-math math-inline">01, 10</code> block has characteristic polynomial <code class="language-math math-inline">\lambda^2 - (q - q^{-1})\lambda - 1</code>. Each <code class="language-math math-inline">g_i</code> is invertible because <code class="language-math math-inline">\check R</code> is: its inverse is <code class="language-math math-inline">\check R - (q - q^{-1})</code> on the <code class="language-math math-inline">01, 10</code> block and <code class="language-math math-inline">q^{-1}</code> on <code class="language-math math-inline">00</code> and <code class="language-math math-inline">11</code>. Generators on disjoint pairs of strands commute, since they act on different tensor factors. The braid relation <code class="language-math math-inline">g_i g_{i+1} g_i = g_{i+1} g_i g_{i+1}</code> reduces to an identity of <code class="language-math math-inline">8 \times 8</code> matrices on three strands; each entry of the two sides differs by <code class="language-math math-inline">0</code> or by <code class="language-math math-inline">\pm(q - q^{-1})\bigl(q^2 - 1 - q(q - q^{-1})\bigr)</code>, which vanishes.</p>
+<p><strong>Putting it together.</strong> Set <code class="language-math math-inline">Y = \Delta^{-1} F</code>. Then <code class="language-math math-inline">Y g_i Y^{-1} = \Delta^{-1} g_{A-i} \Delta = g_i</code>, so <code class="language-math math-inline">Y</code> commutes with every generator and therefore with every <code class="language-math math-inline">X</code> in the algebra they generate. Each <code class="language-math math-inline">g_i</code> preserves weight, because <code class="language-math math-inline">\check R</code> never changes the number of 1s, so <code class="language-math math-inline">\Delta</code> commutes with every <code class="language-math math-inline">P_m</code> and <code class="language-math math-inline">Y P_m Y^{-1} = P_{-m}</code>. Finally</p>
+<pre><code class="language-math math-display">\operatorname{tr}(P_{-m} X) = \operatorname{tr}(Y P_m Y^{-1} X) = \operatorname{tr}(P_m Y^{-1} X Y) = \operatorname{tr}(P_m X).</code></pre>
+<p>No step divides by anything but <code class="language-math math-inline">q</code>, and no step uses semisimplicity, so the identity holds for every unit <code class="language-math math-inline">q</code> of every commutative ring. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/hecke-weight-trace-charge-symmetric-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/hecke-weight-trace-charge-symmetric-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-weight-trace-charge-symmetric</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that Hecke weight-space traces are charge symmetric</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-weight-trace-charge-symmetric</dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.HeckeWeightTraceMirror.jimbo_weight_trace_mirror_q</dd>
+<dt>text</dt><dd>hecke-weight-trace-charge-symmetric-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

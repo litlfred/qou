@@ -492,7 +492,7 @@
           "heading": false
         },
         {
-          "term": "calculate logn",
+          "term": "compute lin",
           "heading": false
         }
       ],
@@ -528,11 +528,11 @@
           "heading": false
         },
         {
-          "term": "logp",
+          "term": "divisions",
           "heading": false
         },
         {
-          "term": "divisions",
+          "term": "logp",
           "heading": false
         },
         {
@@ -656,12 +656,12 @@
       "heading": false
     },
     {
-      "term": "compute logn",
+      "term": "precision max",
       "heading": false
     },
     {
-      "term": "precision max",
-      "heading": false
+      "term": "residue disc",
+      "heading": true
     }
   ],
   "pageLabels": [

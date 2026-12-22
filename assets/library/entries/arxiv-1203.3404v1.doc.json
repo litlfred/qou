@@ -204,11 +204,11 @@
           "heading": false
         },
         {
-          "term": "airy put",
+          "term": "frac theta",
           "heading": false
         },
         {
-          "term": "frac theta",
+          "term": "airy put",
           "heading": false
         },
         {
@@ -714,11 +714,11 @@
       "heading": false
     },
     {
-      "term": "ramanujan equation",
+      "term": "frac lambda",
       "heading": false
     },
     {
-      "term": "frac lambda",
+      "term": "frac tau",
       "heading": false
     },
     {
@@ -726,7 +726,7 @@
       "heading": true
     },
     {
-      "term": "frac tau",
+      "term": "ramanujan equation",
       "heading": false
     }
   ],

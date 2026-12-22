@@ -2770,11 +2770,11 @@
           "heading": false
         },
         {
-          "term": "derived categories",
+          "term": "str",
           "heading": false
         },
         {
-          "term": "str",
+          "term": "derived categories",
           "heading": false
         },
         {
@@ -3657,11 +3657,11 @@
           "heading": false
         },
         {
-          "term": "loc",
+          "term": "single object",
           "heading": false
         },
         {
-          "term": "single object",
+          "term": "loc",
           "heading": false
         }
       ],
@@ -4788,11 +4788,11 @@
           "heading": false
         },
         {
-          "term": "mittag-leﬄer property",
+          "term": "inverse system",
           "heading": false
         },
         {
-          "term": "inverse system",
+          "term": "mittag-leﬄer property",
           "heading": false
         },
         {
@@ -6332,7 +6332,7 @@
           "heading": false
         },
         {
-          "term": "stable functor",
+          "term": "functor idm",
           "heading": false
         }
       ],
@@ -6692,11 +6692,11 @@
           "heading": false
         },
         {
-          "term": "isomorphism adcm",
+          "term": "quasi-inverse adcm",
           "heading": false
         },
         {
-          "term": "quasi-inverse adcm",
+          "term": "isomorphism adcm",
           "heading": false
         },
         {
@@ -6804,11 +6804,11 @@
           "heading": false
         },
         {
-          "term": "aen",
+          "term": "commutative dualizing",
           "heading": false
         },
         {
-          "term": "commutative dualizing",
+          "term": "aen",
           "heading": false
         }
       ],
@@ -7096,7 +7096,7 @@
           "heading": false
         },
         {
-          "term": "den bergh",
+          "term": "london math",
           "heading": false
         }
       ],

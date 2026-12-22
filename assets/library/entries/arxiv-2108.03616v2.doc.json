@@ -1040,11 +1040,11 @@
           "heading": false
         },
         {
-          "term": "kappa",
+          "term": "ref sec",
           "heading": false
         },
         {
-          "term": "ref sec",
+          "term": "kappa",
           "heading": false
         },
         {
@@ -1076,19 +1076,19 @@
           "heading": false
         },
         {
-          "term": "opt mathrm",
-          "heading": false
-        },
-        {
-          "term": "operatorname opt",
-          "heading": false
-        },
-        {
           "term": "feasibility algorithm",
           "heading": false
         },
         {
           "term": "kappa tilde",
+          "heading": false
+        },
+        {
+          "term": "opt mathrm",
+          "heading": false
+        },
+        {
+          "term": "operatorname opt",
           "heading": false
         },
         {
@@ -1726,12 +1726,12 @@
       "heading": false
     },
     {
-      "term": "circuit diameter",
-      "heading": true
-    },
-    {
       "term": "hat kappa",
       "heading": false
+    },
+    {
+      "term": "circuit diameter",
+      "heading": true
     }
   ],
   "pageLabels": [

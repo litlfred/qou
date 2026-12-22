@@ -902,11 +902,11 @@
           "heading": false
         },
         {
-          "term": "diﬀerential newton",
+          "term": "grid-based summation",
           "heading": false
         },
         {
-          "term": "grid-based summation",
+          "term": "diﬀerential newton",
           "heading": false
         },
         {
@@ -954,11 +954,11 @@
           "heading": false
         },
         {
-          "term": "lou van",
+          "term": "well-based setting",
           "heading": false
         },
         {
-          "term": "well-based setting",
+          "term": "linear diﬀerential",
           "heading": false
         }
       ],
@@ -1989,11 +1989,11 @@
           "heading": false
         },
         {
-          "term": "asymptotic basis",
+          "term": "dominant monomials",
           "heading": false
         },
         {
-          "term": "dominant monomials",
+          "term": "asymptotic basis",
           "heading": false
         }
       ],
@@ -2659,11 +2659,11 @@
           "heading": false
         },
         {
-          "term": "logn log",
+          "term": "ordered exp-log",
           "heading": false
         },
         {
-          "term": "ordered exp-log",
+          "term": "logn log",
           "heading": false
         },
         {
@@ -2947,11 +2947,11 @@
           "heading": false
         },
         {
-          "term": "strong exp-log",
+          "term": "m-linear grid-based",
           "heading": false
         },
         {
-          "term": "m-linear grid-based",
+          "term": "strong exp-log",
           "heading": false
         }
       ],

@@ -1253,7 +1253,7 @@
           "heading": false
         },
         {
-          "term": "electromagnetic excitation",
+          "term": "electromagnetic excitations",
           "heading": false
         },
         {
@@ -1297,11 +1297,11 @@
           "heading": false
         },
         {
-          "term": "momentum sectors",
+          "term": "scaling state",
           "heading": false
         },
         {
-          "term": "scaling state",
+          "term": "momentum sectors",
           "heading": false
         },
         {
@@ -1477,11 +1477,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "bethe",
+          "term": "spin-chain",
           "heading": false
         },
         {
-          "term": "spin-chain",
+          "term": "bethe",
           "heading": false
         },
         {
@@ -2184,7 +2184,7 @@
           "heading": false
         },
         {
-          "term": "forf",
+          "term": "fzz",
           "heading": false
         },
         {
@@ -2192,7 +2192,7 @@
           "heading": false
         },
         {
-          "term": "fzz",
+          "term": "forf",
           "heading": false
         },
         {
@@ -2544,11 +2544,11 @@
       "summary": null,
       "keywords": [
         {
-          "term": "excited energy",
+          "term": "size eﬀects",
           "heading": false
         },
         {
-          "term": "size eﬀects",
+          "term": "excited energy",
           "heading": false
         },
         {
@@ -2931,7 +2931,7 @@
       "heading": false
     },
     {
-      "term": "bethe roots",
+      "term": "virasoro algebra",
       "heading": true
     }
   ],

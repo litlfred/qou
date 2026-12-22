@@ -303,11 +303,11 @@
           "heading": false
         },
         {
-          "term": "application",
+          "term": "series",
           "heading": false
         },
         {
-          "term": "series",
+          "term": "application",
           "heading": false
         }
       ],
@@ -1359,11 +1359,11 @@
           "heading": false
         },
         {
-          "term": "quantum",
+          "term": "hand",
           "heading": false
         },
         {
-          "term": "hand",
+          "term": "quantum",
           "heading": false
         }
       ],
@@ -1430,19 +1430,19 @@
           "heading": false
         },
         {
-          "term": "contractible finite",
-          "heading": false
-        },
-        {
           "term": "euler characteristic",
           "heading": false
         },
         {
-          "term": "cohomological dimension",
+          "term": "contractible finite",
           "heading": false
         },
         {
           "term": "finite group",
+          "heading": false
+        },
+        {
+          "term": "cohomological dimension",
           "heading": false
         },
         {
@@ -2403,11 +2403,11 @@
           "heading": false
         },
         {
-          "term": "variables",
+          "term": "internal",
           "heading": false
         },
         {
-          "term": "internal",
+          "term": "variables",
           "heading": false
         },
         {
@@ -2596,11 +2596,11 @@
           "heading": false
         },
         {
-          "term": "circle",
+          "term": "zero maps",
           "heading": false
         },
         {
-          "term": "zero maps",
+          "term": "circle",
           "heading": false
         },
         {
@@ -3336,11 +3336,11 @@
           "heading": false
         },
         {
-          "term": "smooth",
+          "term": "coordinates",
           "heading": false
         },
         {
-          "term": "coordinates",
+          "term": "smooth",
           "heading": false
         }
       ],

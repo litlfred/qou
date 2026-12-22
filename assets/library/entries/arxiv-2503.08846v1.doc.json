@@ -1376,11 +1376,11 @@
       "heading": true
     },
     {
-      "term": "diagrammatic states",
+      "term": "bipartite entanglement",
       "heading": false
     },
     {
-      "term": "bipartite entanglement",
+      "term": "diagrammatic states",
       "heading": false
     },
     {
@@ -1388,12 +1388,12 @@
       "heading": false
     },
     {
-      "term": "entangled states",
-      "heading": false
-    },
-    {
       "term": "quantum mechanics",
       "heading": true
+    },
+    {
+      "term": "entangled states",
+      "heading": false
     }
   ],
   "pageLabels": [

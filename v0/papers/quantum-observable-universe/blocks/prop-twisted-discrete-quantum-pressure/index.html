@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:twisted-discrete-quantum-pressure</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-discrete-quantum-pressure",
+  "kind": "proposition",
+  "title": "Twisted discrete quantum pressure and gauge invariance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/def-categorical-module-connection"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-twisted-discrete-quantum-pressure"
+  ],
+  "cites": [
+    "references/madelung1927",
+    "references/bohm1952"
+  ],
+  "tags": [
+    "madelung",
+    "quantum-pressure",
+    "fluid-dynamics",
+    "gauge",
+    "twist",
+    "magnetic",
+    "discrete"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.TwistedQuantumPressure.twisted_quantum_pressure",
+  "text": "twisted-discrete-quantum-pressure.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:twisted-discrete-quantum-pressure</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:twisted-discrete-quantum-pressure">en/quantum-observable-universe/#prop:twisted-discrete-quantum-pressure</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.11.7</span> <strong>Twisted discrete quantum pressure and gauge invariance.</strong> Let <code class="language-math math-inline">V</code> be a finite set, <code class="language-math math-inline">K</code> a commutative ring, <code class="language-math math-inline">\kappa \colon V \times V \to K</code> edge weights, and <code class="language-math math-inline">U \colon V \times V \to K</code> a <em>twist</em>, one element <code class="language-math math-inline">U_{AB}</code> per edge. For an amplitude <code class="language-math math-inline">a \colon V \to K</code> with <code class="language-math math-inline">a_A</code> a unit, the <strong>twisted graph Laplacian</strong> and the <strong>twisted discrete quantum pressure</strong> are</p>
+<pre><code class="language-math math-display">  (\Delta_U a)_A = \sum_B \kappa_{AB}\,(U_{AB}\, a_B - a_A), \qquad Q^U_A(a) = -\frac{(\Delta_U a)_A}{a_A}.</code></pre>
+<p>On a lattice, <code class="language-math math-inline">U_{AB}</code> is the Peierls phase of a gauge field along the edge, and <code class="language-math math-inline">\Delta_U</code> is the magnetic Laplacian. The twist multiplies the whole amplitude <code class="language-math math-inline">a</code>, the section of a module in the sense of the <a href="../../../../../en/quantum-observable-universe/#def:categorical-module-connection">module connection</a>, and never a factor of it.</p>
+<p><strong>Proposition.</strong></p>
+<p><em>(a)</em> With <code class="language-math math-inline">U_{AB} = 1</code> on every edge, <code class="language-math math-inline">\Delta_U</code> and <code class="language-math math-inline">Q^U</code> are the Laplacian and the <a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">discrete quantum pressure</a>.</p>
+<p><em>(b)</em> (Gauge invariance.) For units <code class="language-math math-inline">g_A \in K^\times</code>, replacing <code class="language-math math-inline">a_A \mapsto g_A a_A</code> and <code class="language-math math-inline">U_{AB} \mapsto g_A\, U_{AB}\, g_B^{-1}</code> multiplies <code class="language-math math-inline">(\Delta_U a)_A</code> by <code class="language-math math-inline">g_A</code> and leaves <code class="language-math math-inline">Q^U_A(a)</code> unchanged.</p>
+<p><em>(c)</em> (A pure-gauge twist only relabels.) If <code class="language-math math-inline">U_{AB} = g_A^{-1} g_B</code> for units <code class="language-math math-inline">g_A</code>, then <code class="language-math math-inline">Q^U(a) = Q(g a)</code>, the untwisted pressure of the amplitude <code class="language-math math-inline">g a</code>.</p>
+<p><em>(d)</em> (Holonomy.) The holonomy <code class="language-math math-inline">U_{AB} U_{BC} U_{CA}</code> around a triangle is unchanged by the gauge transformation of (b).</p>
+<p><em>(e)</em> (Bohm's balance.) If <code class="language-math math-inline">-(\Delta_U a)_A + W_A\, a_A = E\, a_A</code>, then <code class="language-math math-inline">Q^U_A(a) = E - W_A</code>.</p>
+<p>So a pure-gauge twist is removed by (c), and a twist with a holonomy different from <code class="language-math math-inline">1</code> cannot be, since by (d) every gauge transform of the trivial twist has all its holonomies equal to <code class="language-math math-inline">1</code>. The <a href="../../../../../en/quantum-observable-universe/#prop:rydberg-scale-balance">pressure-balance reading of the hydrogen levels</a> uses the trivial twist, the case with no magnetic field. A magnetic field, which the Zeeman sector needs, is a twist with holonomies different from <code class="language-math math-inline">1</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:twisted-discrete-quantum-pressure</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Twisted discrete quantum pressure and gauge invariance</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/def-categorical-module-connection</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-twisted-discrete-quantum-pressure</dd>
+<dt>cites</dt><dd><ul><li>references/madelung1927</li><li>references/bohm1952</li></ul></dd>
+<dt>tags</dt><dd><ul><li>madelung</li><li>quantum-pressure</li><li>fluid-dynamics</li><li>gauge</li><li>twist</li><li>magnetic</li><li>discrete</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.FluidDynamics.TwistedQuantumPressure.twisted_quantum_pressure</dd>
+<dt>text</dt><dd>twisted-discrete-quantum-pressure.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

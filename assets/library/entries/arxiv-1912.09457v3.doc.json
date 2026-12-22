@@ -193,11 +193,11 @@
           "heading": false
         },
         {
-          "term": "negligible ideals",
+          "term": "ideals mathcal",
           "heading": false
         },
         {
-          "term": "ideals mathcal",
+          "term": "negligible ideals",
           "heading": false
         },
         {
@@ -253,7 +253,7 @@
           "heading": false
         },
         {
-          "term": "mathfrak hom",
+          "term": "hom mathcal",
           "heading": false
         },
         {
@@ -771,11 +771,11 @@
       "heading": false
     },
     {
-      "term": "define tilting",
+      "term": "maximal mathfrak",
       "heading": false
     },
     {
-      "term": "maximal mathfrak",
+      "term": "define tilting",
       "heading": false
     },
     {

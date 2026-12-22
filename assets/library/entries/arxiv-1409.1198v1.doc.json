@@ -506,11 +506,11 @@
           "heading": false
         },
         {
-          "term": "endomorphism phi",
+          "term": "traced euler",
           "heading": false
         },
         {
-          "term": "traced euler",
+          "term": "endomorphism phi",
           "heading": false
         },
         {
@@ -518,11 +518,11 @@
           "heading": false
         },
         {
-          "term": "sec trace",
+          "term": "euler characteristic",
           "heading": false
         },
         {
-          "term": "euler characteristic",
+          "term": "sec trace",
           "heading": false
         },
         {
@@ -997,15 +997,15 @@
           "heading": false
         },
         {
+          "term": "euler characteristic",
+          "heading": false
+        },
+        {
           "term": "kom",
           "heading": false
         },
         {
           "term": "bullet",
-          "heading": false
-        },
-        {
-          "term": "euler characteristic",
           "heading": false
         },
         {
@@ -1690,12 +1690,12 @@
       "heading": true
     },
     {
-      "term": "linear category",
-      "heading": true
-    },
-    {
       "term": "functor modc",
       "heading": false
+    },
+    {
+      "term": "linear category",
+      "heading": true
     },
     {
       "term": "fill blue",

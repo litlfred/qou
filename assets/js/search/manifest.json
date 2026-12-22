@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "db14b87d3b961b3387e478bb032a8cb97a12474eba0d520deffafbf8ae72001a",
-    "entries": 12822,
-    "bytes": 53593180
+    "sha256": "e1d6c5b24d7c034a46e524a21b844b7a184093069096df69c501d8bbde813b04",
+    "entries": 12826,
+    "bytes": 53695664
   },
   "scopes": [
     {
@@ -12,14 +12,14 @@
       "kind": "platform",
       "path": "assets/js/search/_platform.json",
       "entries": 28,
-      "bytes": 31829
+      "bytes": 31819
     },
     {
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 9653,
-      "bytes": 37125561
+      "bytes": 37129050
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -39,11 +39,11 @@
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
-      "entries": 479,
-      "bytes": 12488629,
+      "entries": 483,
+      "bytes": 12582552,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 36204164
+        "bytes": 36437107
       }
     },
     {
@@ -58,7 +58,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-unital-groebner-bases.json",
       "entries": 3,
-      "bytes": 38275
+      "bytes": 42314
     },
     {
       "id": "doc-en-visualizer",
@@ -72,10 +72,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2586,
-      "bytes": 3308393,
+      "bytes": 3309464,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 10071047
+        "bytes": 10073421
       }
     },
     {
@@ -103,5 +103,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/8d985a136cd25c546c97b6a428a2f2805871e311/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/802de3e6cc29334437809c9aa1b5f17d9b32f0b5/search-index/"
 }

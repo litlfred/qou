@@ -242,12 +242,12 @@
           "heading": false
         },
         {
-          "term": "effective",
-          "heading": true
-        },
-        {
           "term": "platter",
           "heading": false
+        },
+        {
+          "term": "effective",
+          "heading": true
         },
         {
           "term": "regularization scheme",
@@ -561,11 +561,11 @@
           "heading": false
         },
         {
-          "term": "effective theory",
+          "term": "tetramer",
           "heading": false
         },
         {
-          "term": "tetramer",
+          "term": "effective theory",
           "heading": false
         }
       ],
@@ -639,11 +639,11 @@
       "heading": false
     },
     {
-      "term": "four-body energy",
+      "term": "three-body binding",
       "heading": false
     },
     {
-      "term": "three-body binding",
+      "term": "four-body energy",
       "heading": false
     },
     {

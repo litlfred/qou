@@ -364,12 +364,12 @@
           "heading": false
         },
         {
-          "term": "containment",
-          "heading": true
-        },
-        {
           "term": "eta rangle",
           "heading": false
+        },
+        {
+          "term": "containment",
+          "heading": true
         },
         {
           "term": "langle eta",
@@ -755,11 +755,11 @@
           "heading": false
         },
         {
-          "term": "bounded ast",
+          "term": "circ varphi",
           "heading": false
         },
         {
-          "term": "circ varphi",
+          "term": "bounded ast",
           "heading": false
         },
         {

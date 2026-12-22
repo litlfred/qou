@@ -826,7 +826,7 @@
           "heading": false
         },
         {
-          "term": "mod-gaussian convergence",
+          "term": "residues psi",
           "heading": false
         }
       ],
@@ -954,12 +954,12 @@
           "heading": false
         },
         {
-          "term": "limit theorem",
-          "heading": true
-        },
-        {
           "term": "esper left",
           "heading": false
+        },
+        {
+          "term": "limit theorem",
+          "heading": true
         }
       ],
       "extract": "Combining Proposition \\ref{prop:sizefourier} with Theorem 5 in \\cite{DKN11} on local limit theorems for mod-$\\phi$ convergence, we obtain the following local limit theorem for the magnetization in the Curie-Weiss model: \\begin{theorem} In the Curie-Weiss model, if we note $M_n$ for the total magnetization, then we have: $$\\lim_{n\\to\\infty} n^{1/2}\\, \\proba[n^{-1/4} M_n\\in B]=\\frac{2}{12^{1/4} \\Gamma(\\frac{1}{4})}\\,",

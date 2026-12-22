@@ -256,7 +256,7 @@
           "heading": false
         },
         {
-          "term": "compact",
+          "term": "normalized",
           "heading": false
         }
       ],
@@ -383,7 +383,7 @@
           "heading": false
         },
         {
-          "term": "hermitian",
+          "term": "inﬁnite",
           "heading": false
         }
       ],

@@ -168,11 +168,11 @@
           "heading": false
         },
         {
-          "term": "continuous hermite",
+          "term": "align end",
           "heading": false
         },
         {
-          "term": "align end",
+          "term": "continuous hermite",
           "heading": false
         },
         {
@@ -496,11 +496,11 @@
       "heading": false
     },
     {
-      "term": "al-salam-chihara polynomials",
+      "term": "align frac",
       "heading": false
     },
     {
-      "term": "align frac",
+      "term": "al-salam-chihara polynomials",
       "heading": false
     },
     {
@@ -528,11 +528,11 @@
       "heading": false
     },
     {
-      "term": "orthogonal polynomials",
+      "term": "polynomials tilde",
       "heading": false
     },
     {
-      "term": "polynomials tilde",
+      "term": "orthogonal polynomials",
       "heading": false
     }
   ],

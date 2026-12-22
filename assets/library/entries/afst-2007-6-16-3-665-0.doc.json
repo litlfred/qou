@@ -393,11 +393,11 @@
           "heading": false
         },
         {
-          "term": "tate curve",
+          "term": "r-s-z",
           "heading": false
         },
         {
-          "term": "r-s-z",
+          "term": "tate curve",
           "heading": false
         },
         {
@@ -628,7 +628,7 @@
           "heading": false
         },
         {
-          "term": "open subgroup",
+          "term": "slope",
           "heading": false
         }
       ],
@@ -1123,11 +1123,11 @@
           "heading": false
         },
         {
-          "term": "reduced aﬃne",
+          "term": "galois group",
           "heading": false
         },
         {
-          "term": "galois group",
+          "term": "reduced aﬃne",
           "heading": false
         },
         {

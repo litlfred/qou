@@ -1390,12 +1390,12 @@
           "heading": false
         },
         {
-          "term": "dirac yukawa",
-          "heading": false
-        },
-        {
           "term": "fermions",
           "heading": true
+        },
+        {
+          "term": "dirac yukawa",
+          "heading": false
         },
         {
           "term": "right handed",
@@ -1636,7 +1636,7 @@
       "heading": false
     },
     {
-      "term": "marcolli",
+      "term": "tau neutrino",
       "heading": false
     }
   ],

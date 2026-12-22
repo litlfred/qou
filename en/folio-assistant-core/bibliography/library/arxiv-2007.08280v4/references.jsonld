@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-2007.08280v4",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "EXPONENTIAL PERIODS AND O-MINIMALITY",
+      "dcterms:creator": [
+        "JOHAN COMMELIN, PHILIPP HABEGGER",
+        "HUBER, ANNETTE"
+      ],
+      "dcterms:issued": "D:20250330",
+      "dcterms:identifier": "https://arxiv.org/abs/2007.08280",
+      "dcterms:abstract": "Let α ∈ C be an exponential period. This paper shows that the real and imaginary part of α are up to signs volumes of sets deﬁnable without parameters in the o-minimal structure gen erated by the real exponential function and sin |[0, 1]. This is a weaker analogue of the precise characterisation of ordinary periods as number s whose real and imaginary part are up to signs volumes of Q-semi-algebraic sets. Furthermore, we deﬁne a notion of naive exponential period and com- pare it to the existing notions using cohomological methods . In particu- lar, naive exponential periods are the same as periods of exponential Nori motives, which justiﬁes that the deﬁnition of naive exponen tial periods singles out the correct set of complex numbers to be called exponential periods.",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-2007.08280v4/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-2007.08280v4"
+    }
+  ]
+}

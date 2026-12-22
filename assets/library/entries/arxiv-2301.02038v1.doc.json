@@ -685,11 +685,11 @@
           "heading": false
         },
         {
-          "term": "mathscr",
+          "term": "boldsymbol infty",
           "heading": false
         },
         {
-          "term": "boldsymbol infty",
+          "term": "mathscr",
           "heading": false
         }
       ],

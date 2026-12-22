@@ -409,6 +409,14 @@ PY  - 1956
 DA  - 1956
 ER  - 
 
+TY  - JOUR
+ID  - alber2026-so42-lamb-shifts-decay-rates
+AU  - Alber, Gernot
+TI  - Perturbative hydrogenic Lamb shifts and radiative decay rates -- an so(4,2)-based algebraic approach
+PY  - 2026
+DA  - 2026
+ER  - 
+
 TY  - CHAP
 ID  - alberts2002
 AU  - Alberts, Bruce
@@ -1295,6 +1303,16 @@ IS  - 3
 SP  - 849
 EP  - 868
 DO  - 10.1215/S0012-7094-86-05346-9
+ER  - 
+
+TY  - BOOK
+ID  - ashcroft-mermin1976
+AU  - Ashcroft, Neil W.
+AU  - Mermin, N. David
+TI  - Solid State Physics
+PY  - 1976
+DA  - 1976
+PB  - Holt, Rinehart and Winston
 ER  - 
 
 TY  - JOUR
@@ -3172,6 +3190,20 @@ DO  - 10.1103/RevModPhys.8.82
 ER  - 
 
 TY  - JOUR
+ID  - bethe1947
+AU  - Bethe, H. A.
+TI  - The Electromagnetic Shift of Energy Levels
+T2  - Physical Review
+PY  - 1947
+DA  - 1947
+VL  - 72
+IS  - 4
+SP  - 339
+EP  - 341
+DO  - 10.1103/PhysRev.72.339
+ER  - 
+
+TY  - JOUR
 ID  - bettin-drappeau2019
 AU  - Bettin, S.
 AU  - Drappeau, S.
@@ -4896,6 +4928,21 @@ UR  - https://arxiv.org/abs/1802.00038
 ER  - 
 
 TY  - JOUR
+ID  - bragg-bragg1913
+AU  - Bragg, William Henry
+AU  - Bragg, William Lawrence
+TI  - The reflection of X-rays by crystals
+T2  - Proceedings of the Royal Society of London. Series A
+PY  - 1913
+DA  - 1913
+VL  - 88
+IS  - 605
+SP  - 428
+EP  - 438
+DO  - 10.1098/rspa.1913.0040
+ER  - 
+
+TY  - JOUR
 ID  - bralic1980
 AU  - Bralić, Ninoslav E.
 TI  - Exact computation of loop averages in two-dimensional Yang-Mills theory
@@ -5973,6 +6020,18 @@ UR  - https://arxiv.org/abs/2408.15403
 ER  - 
 
 TY  - JOUR
+ID  - calmet-fritzsch2002
+AU  - Calmet, Xavier
+AU  - Fritzsch, Harald
+TI  - Cosmological evolution of the unified gauge coupling constant
+T2  - European Physical Journal C
+PY  - 2002
+DA  - 2002
+VL  - 24
+SP  - 639
+ER  - 
+
+TY  - JOUR
 ID  - can-qcdsf-2025
 AU  - Can, K. U.
 AU  - Hannaford-Gunn, A.
@@ -6545,7 +6604,7 @@ ID  - chang-mohapatra-parida1984
 AU  - Chang, D.
 AU  - Mohapatra, R. N.
 AU  - Parida, M. K.
-TI  - Decoupling parity and SU(2)_R breaking scales: a new approach to left-right symmetric models
+TI  - Decoupling parity and $SU(2)_R$ breaking scales: a new approach to left-right symmetric models
 T2  - Physical Review Letters
 PY  - 1984
 DA  - 1984
@@ -7483,6 +7542,16 @@ TI  - ON BLOCKS OF DELIGNE’S CATEGORY Rep(St)
 UR  - https://arxiv.org/abs/0910.5695
 ER  - 
 
+TY  - JOUR
+ID  - commelin-habegger-huber-exponential-periods
+AU  - Commelin, Johan
+AU  - Habegger, Philipp
+AU  - Huber, Annette
+TI  - Exponential periods and o-minimality
+PY  - 2020
+DA  - 2020
+ER  - 
+
 TY  - BOOK
 ID  - condon-shortley1935
 AU  - Condon, E. U.
@@ -8142,20 +8211,10 @@ UR  - https://doi.org/10.1016/j.nuclphysb.2005.01.012
 ER  - 
 
 TY  - JOUR
-ID  - czarnecki2019
-AU  - Czarnecki, A.
-AU  - Marciano, W. J.
-AU  - Sirlin, A.
-TI  - Radiative Corrections to Neutron and Nuclear Beta Decays Revisited
-PY  - 2019
-DA  - 2019
-DO  - 10.1103/PhysRevD.100.073008
-UR  - https://arxiv.org/abs/1907.06737
-ER  - 
-
-TY  - JOUR
 ID  - czarnecki-marciano-sirlin2004
-AU  - Czarnecki, Marciano, Sirlin
+AU  - Czarnecki
+AU  - Marciano
+AU  - Sirlin
 TI  - Precision measurements and CKM unitarity
 T2  - Physical Review D
 PY  - 2004
@@ -8166,7 +8225,9 @@ ER  -
 
 TY  - JOUR
 ID  - czarnecki-marciano-sirlin2018
-AU  - Czarnecki, Marciano, Sirlin
+AU  - Czarnecki
+AU  - Marciano
+AU  - Sirlin
 TI  - Neutron lifetime and axial coupling connection
 T2  - Physical Review Letters
 PY  - 2018
@@ -8177,13 +8238,27 @@ ER  -
 
 TY  - JOUR
 ID  - czarnecki-marciano-sirlin2019
-AU  - Czarnecki, Marciano, Sirlin
+AU  - Czarnecki
+AU  - Marciano
+AU  - Sirlin
 TI  - Radiative corrections to neutron and nuclear beta decays revisited
 T2  - Physical Review D
 PY  - 2019
 DA  - 2019
 VL  - 100
 SP  - 073008
+ER  - 
+
+TY  - JOUR
+ID  - czarnecki2019
+AU  - Czarnecki, A.
+AU  - Marciano, W. J.
+AU  - Sirlin, A.
+TI  - Radiative Corrections to Neutron and Nuclear Beta Decays Revisited
+PY  - 2019
+DA  - 2019
+DO  - 10.1103/PhysRevD.100.073008
+UR  - https://arxiv.org/abs/1907.06737
 ER  - 
 
 TY  - JOUR
@@ -8398,7 +8473,9 @@ ER  -
 
 TY  - JOUR
 ID  - dashen-jenkins-manohar1995
-AU  - Dashen, Jenkins, Manohar
+AU  - Dashen
+AU  - Jenkins
+AU  - Manohar
 TI  - Spin-flavor structure of large $N$ baryons
 T2  - Physical Review D
 PY  - 1995
@@ -8615,7 +8692,7 @@ ID  - degrassi-fanchiotti-sirlin1991
 AU  - Degrassi, Giuseppe
 AU  - Fanchiotti, Sergio
 AU  - Sirlin, Alberto
-TI  - Relations between the on-shell and MS-bar frameworks and the M_W–M_Z interdependence
+TI  - Relations between the on-shell and MS-bar frameworks and the $M_W$–$M_Z$ interdependence
 T2  - Nuclear Physics B
 PY  - 1991
 DA  - 1991
@@ -8631,7 +8708,7 @@ ID  - degrassi-gambino-sirlin1997
 AU  - Degrassi, Giuseppe
 AU  - Gambino, Paolo
 AU  - Sirlin, Alberto
-TI  - Precise calculation of M_W, sin²θ_W(M_Z), and sin²θ_eff^lept
+TI  - Precise calculation of $M_W$, $\sin^2\theta_W(M_Z)$, and $\sin^2\theta_{\mathrm{eff}}^{\mathrm{lept}}$
 T2  - Physics Letters B
 PY  - 1997
 DA  - 1997
@@ -8667,7 +8744,7 @@ ID  - degrassi-gambino-giardino2015
 AU  - Degrassi, Giuseppe
 AU  - Gambino, Paolo
 AU  - Giardino, Pier Paolo
-TI  - The m_W–m_Z interdependence in the Standard Model: a new scrutiny
+TI  - The $m_W$–$m_Z$ interdependence in the Standard Model: a new scrutiny
 T2  - Journal of High Energy Physics
 PY  - 2015
 DA  - 2015
@@ -9035,7 +9112,7 @@ ID  - deur-brodsky-deteramond2015-lfh
 AU  - Deur, A.
 AU  - Brodsky, S. J.
 AU  - de Teramond, G. F.
-TI  - The Relation between the Perturbative QCD Scale Λ_s and Hadronic Masses from Light-Front Holography
+TI  - The Relation between the Perturbative QCD Scale $\Lambda_s$ and Hadronic Masses from Light-Front Holography
 PY  - 2015
 DA  - 2015
 UR  - https://arxiv.org/abs/1509.03112
@@ -9441,6 +9518,15 @@ SP  - 416
 EP  - 418
 DO  - 10.1017/S0305004100021162
 UR  - https://doi.org/10.1017/S0305004100021162
+ER  - 
+
+TY  - BOOK
+ID  - dirac1958
+AU  - Dirac, P. A. M.
+TI  - The Principles of Quantum Mechanics
+PY  - 1958
+DA  - 1958
+PB  - Clarendon Press
 ER  - 
 
 TY  - BOOK
@@ -10469,6 +10555,16 @@ VL  - 121
 SP  - 151302
 DO  - 10.1103/PhysRevLett.121.151302
 UR  - https://doi.org/10.1103/PhysRevLett.121.151302
+ER  - 
+
+TY  - JOUR
+ID  - eides-grotch-shelyuto2001-light-hydrogenlike
+AU  - Eides, Michael I.
+AU  - Grotch, Howard
+AU  - Shelyuto, Valery A.
+TI  - Theory of light hydrogenlike atoms
+PY  - 2001
+DA  - 2001
 ER  - 
 
 TY  - JOUR
@@ -12169,6 +12265,15 @@ DA  - 2020
 UR  - https://arxiv.org/abs/2002.07344
 ER  - 
 
+TY  - BOOK
+ID  - fresan-jossen-exponential-motives
+AU  - Fresán, Javier
+AU  - Jossen, Peter
+TI  - Exponential motives
+PY  - 2020
+DA  - 2020
+ER  - 
+
 TY  - JOUR
 ID  - freyd-etal1985
 AU  - Freyd, P.
@@ -12196,6 +12301,20 @@ TI  - A survey of twisted Alexander polynomials
 PY  - 2010
 DA  - 2010
 UR  - https://arxiv.org/abs/0905.0591
+ER  - 
+
+TY  - JOUR
+ID  - friedrich-knipping-laue1912
+AU  - Friedrich, Walter
+AU  - Knipping, Paul
+AU  - Laue, Max
+TI  - Interferenz-Erscheinungen bei Röntgenstrahlen
+T2  - Sitzungsberichte der Königlich Bayerischen Akademie der Wissenschaften, Mathematisch-physikalische Klasse
+PY  - 1912
+DA  - 1912
+SP  - 303
+EP  - 322
+UR  - https://publikationen.badw.de/en/003395746
 ER  - 
 
 TY  - JOUR
@@ -17402,6 +17521,18 @@ UR  - https://web.ma.utexas.edu/mp_arc-bin/mpa?yn=06-157
 ER  - 
 
 TY  - JOUR
+ID  - jentschura-etal2005-rydberg-shifts
+AU  - Jentschura, U. D.
+AU  - Le Bigot, E.-O.
+AU  - Evers, J.
+AU  - Mohr, P. J.
+AU  - Keitel, C. H.
+TI  - Relativistic and radiative energy shifts for Rydberg states
+PY  - 2005
+DA  - 2005
+ER  - 
+
+TY  - JOUR
 ID  - jentschura-nandori2014
 AU  - Jentschura, U. D.
 AU  - Nándori, I.
@@ -17415,6 +17546,15 @@ SP  - 591
 EP  - 613
 DO  - 10.1140/epjh/e2014-50044-7
 UR  - https://arxiv.org/abs/1411.4673
+ER  - 
+
+TY  - JOUR
+ID  - jentschura-mohr2005-bethe-log-rydberg
+AU  - Jentschura, Ulrich D.
+AU  - Mohr, Peter J.
+TI  - Calculation of hydrogenic Bethe logarithms for Rydberg states
+PY  - 2005
+DA  - 2005
 ER  - 
 
 TY  - JOUR
@@ -20083,7 +20223,7 @@ ER  -
 TY  - JOUR
 ID  - kyed2008
 AU  - Kyed, David
-TI  - L^2-Betti numbers of coamenable quantum groups
+TI  - $L^2$-Betti numbers of coamenable quantum groups
 PY  - 2008
 DA  - 2008
 UR  - https://arxiv.org/abs/0704.1582
@@ -20175,6 +20315,14 @@ DA  - 2010
 PB  - American Mathematical Society
 DO  - 10.1090/mbk/078
 SN  - 978-0-8218-4940-8
+ER  - 
+
+TY  - JOUR
+ID  - lagarias2013-euler-constant
+AU  - Lagarias, Jeffrey C.
+TI  - Euler's constant: Euler's work and modern developments
+PY  - 2013
+DA  - 2013
 ER  - 
 
 TY  - CHAP
@@ -22088,6 +22236,14 @@ EP  - 196
 ER  - 
 
 TY  - JOUR
+ID  - maclay2023-hydrogen-so42-radiative-shifts
+AU  - Maclay, G. Jordan
+TI  - Dynamical Symmetries of the H Atom, One of the Most Important Tools of Modern Physics: SO(4) to SO(4,2), Background, Theory, and Use in Calculating Radiative Shifts
+PY  - 2023
+DA  - 2023
+ER  - 
+
+TY  - JOUR
 ID  - madelung1927
 AU  - Madelung, Erwin
 TI  - Quantentheorie in hydrodynamischer Form
@@ -22386,7 +22542,7 @@ TY  - JOUR
 ID  - marciano-sirlin1981
 AU  - Marciano, William J.
 AU  - Sirlin, Alberto
-TI  - Precise SU(5) predictions for sin²θ_W, m_W and m_Z
+TI  - Precise SU(5) predictions for $\sin^2\theta_W$, $m_W$ and $m_Z$
 T2  - Physical Review Letters
 PY  - 1981
 DA  - 1981
@@ -27480,6 +27636,19 @@ DO  - 10.1017/CBO9780511755804
 ER  - 
 
 TY  - JOUR
+ID  - rowell-stong-wang2009
+AU  - Rowell
+AU  - Stong
+AU  - Wang
+TI  - On classification of modular tensor categories
+T2  - Communications in Mathematical Physics
+PY  - 2009
+DA  - 2009
+VL  - 292
+SP  - 343
+ER  - 
+
+TY  - JOUR
 ID  - rowell2005-unitary-mtc
 AU  - Rowell, Eric C.
 TI  - From quantum groups to unitary modular tensor categories
@@ -27487,17 +27656,6 @@ T2  - Contemporary Mathematics
 PY  - 2005
 DA  - 2005
 UR  - https://arxiv.org/abs/math/0503226
-ER  - 
-
-TY  - JOUR
-ID  - rowell-stong-wang2009
-AU  - Rowell, Stong, Wang
-TI  - On classification of modular tensor categories
-T2  - Communications in Mathematical Physics
-PY  - 2009
-DA  - 2009
-VL  - 292
-SP  - 343
 ER  - 
 
 TY  - JOUR
@@ -28273,6 +28431,35 @@ EP  - 1260
 ER  - 
 
 TY  - JOUR
+ID  - seng-et-al2018
+AU  - Seng
+AU  - Gorchtein
+AU  - Patel
+AU  - Ramsey-Musolf
+TI  - Reduced hadronic uncertainty in the determination of $V_{ud}$
+T2  - Physical Review Letters
+PY  - 2018
+DA  - 2018
+VL  - 121
+SP  - 241804
+ER  - 
+
+TY  - JOUR
+ID  - seng-gorchtein-ramsey-musolf2019
+AU  - Seng
+AU  - Gorchtein
+AU  - Ramsey-Musolf
+TI  - Dispersive evaluation of the inner radiative correction in neutron and nuclear beta decay
+T2  - Physical Review D
+PY  - 2019
+DA  - 2019
+VL  - 100
+SP  - 013001
+DO  - 10.1103/PhysRevD.100.013001
+UR  - https://doi.org/10.1103/PhysRevD.100.013001
+ER  - 
+
+TY  - JOUR
 ID  - seng2018
 AU  - Seng, C.-Y.
 AU  - Gorchtein, M.
@@ -28294,30 +28481,6 @@ TI  - First row CKM unitarity
 PY  - 2022
 DA  - 2022
 UR  - https://arxiv.org/abs/2207.10492
-ER  - 
-
-TY  - JOUR
-ID  - seng-et-al2018
-AU  - Seng, Gorchtein, Patel, Ramsey-Musolf
-TI  - Reduced hadronic uncertainty in the determination of $V_{ud}$
-T2  - Physical Review Letters
-PY  - 2018
-DA  - 2018
-VL  - 121
-SP  - 241804
-ER  - 
-
-TY  - JOUR
-ID  - seng-gorchtein-ramsey-musolf2019
-AU  - Seng, Gorchtein, Ramsey-Musolf
-TI  - Dispersive evaluation of the inner radiative correction in neutron and nuclear beta decay
-T2  - Physical Review D
-PY  - 2019
-DA  - 2019
-VL  - 100
-SP  - 013001
-DO  - 10.1103/PhysRevD.100.013001
-UR  - https://doi.org/10.1103/PhysRevD.100.013001
 ER  - 
 
 TY  - JOUR
@@ -28829,6 +28992,14 @@ SP  - 263
 EP  - 297
 DO  - 10.1007/s00440-005-0483-y
 UR  - https://doi.org/10.1007/s00440-005-0483-y
+ER  - 
+
+TY  - JOUR
+ID  - snodgrass2026-periods-e-operators
+AU  - Snodgrass, Ben
+TI  - Periods of E-operators
+PY  - 2026
+DA  - 2026
 ER  - 
 
 TY  - JOUR
@@ -30366,6 +30537,18 @@ VL  - 72
 SP  - 252
 EP  - 256
 DO  - 10.1007/BF02764622
+ER  - 
+
+TY  - JOUR
+ID  - uzan2011
+AU  - Uzan, Jean-Philippe
+TI  - Varying constants, gravitation and cosmology
+T2  - Living Reviews in Relativity
+PY  - 2011
+DA  - 2011
+VL  - 14
+SP  - 2
+DO  - 10.12942/lrr-2011-2
 ER  - 
 
 TY  - JOUR
