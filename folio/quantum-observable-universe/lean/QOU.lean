@@ -4032,6 +4032,9 @@ import QOU.Transcendental.Bridges.Exponential.Theta
 import QOU.Transcendental.Bridges.Exponential.Trig
 import QOU.Transcendental.Bridges.Gamma.GammaAtlas
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial
+import QOU.Transcendental.Bridges.Gamma.GammaMonomial.RealiseTuplePiGammaZero
+import QOU.Transcendental.Bridges.Gamma.GammaMonomial.RealiseTuplePiGammaSucc
+import QOU.Transcendental.Bridges.Gamma.GammaMonomial.GammaMonomialAlgebraicCutIff
 import QOU.Transcendental.Bridges.Gamma.GammaRat
 import QOU.Transcendental.Bridges.Liouville.CuspExcursion
 import QOU.Transcendental.Bridges.Liouville.DigitTowerValue
