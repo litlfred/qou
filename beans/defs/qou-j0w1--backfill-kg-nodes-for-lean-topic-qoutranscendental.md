@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Transcendental (392 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:26Z
-updated_at: 2026-12-22T17:13:50Z
+updated_at: 2026-12-22T18:49:05Z
 parent: qou-qm2d
 ---
 
@@ -43,3 +43,7 @@ Claimed by thread "Drain the exposition backlog lane" (issue comments and drafts
 
 ## 2026-12-22 drafts ready, waiting for the owner
 Drafts are in /mnt/project-files/exposition-lane/intro-wording/ (`intro-wording.patch` against main 893b683db6, `intro-wording.md` before/after list, `draft-blocks.md`). One card in thread "Drain the exposition backlog lane" asks about both this bean and its pair (qou-wwb2 wording, qou-j0w1 three blocks). Q5 with the draft applied: 1 hit left, a person's name (Kashaev) in finite-fields-intro. No pull request before the answer.
+
+## 2026-12-22T18:49Z thread "Drain the exposition backlog lane"
+
+2026-12-22 18:50Z: PR #17493 is open, draft, with the three blocks. Two independent agreement reads, the second passes all three on both criteria and is recorded in `test/attestations`. Graph nodes generated; KG check, preflight and result completeness pass at 568d7bef7c; ratchet comparison running. The merge waits for an owner card.

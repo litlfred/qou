@@ -9,7 +9,7 @@ tags:
     - content
     - needs-owner
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-22T17:13:50Z
+updated_at: 2026-12-22T18:49:05Z
 parent: qou-ufju
 ---
 
@@ -33,3 +33,7 @@ Claimed by thread "Drain the exposition backlog lane" (issue comments and drafts
 
 ## 2026-12-22 drafts ready, waiting for the owner
 Drafts are in /mnt/project-files/exposition-lane/intro-wording/ (`intro-wording.patch` against main 893b683db6, `intro-wording.md` before/after list, `draft-blocks.md`). One card in thread "Drain the exposition backlog lane" asks about both this bean and its pair (qou-wwb2 wording, qou-j0w1 three blocks). Q5 with the draft applied: 1 hit left, a person's name (Kashaev) in finite-fields-intro. No pull request before the answer.
+
+## 2026-12-22T18:49Z thread "Drain the exposition backlog lane"
+
+2026-12-22 18:50Z: PR #17492 (head cb0d5beca7) is open, draft. Main rewrote four of the introductions today; merged in, main's sentences kept. KG check passes on this head; preflight and ratchets are being re-run. Overlaps #17362, #17366 and #17370: only `predicted-spectra/chebyshev-intershell-torus-operators-intro.md` conflicts, with #17370, to resolve when that lands. The merge waits for an owner card.
