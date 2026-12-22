@@ -62,7 +62,7 @@ _COMP = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(_COMP), str(_COMP / "substrate"),
                 str(_COMP.parent / "tools" / "qou-substrate" / "python")]
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 
 def q0_mp() -> mp.mpf:
