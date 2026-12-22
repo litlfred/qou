@@ -242,4 +242,32 @@ theorem zigzag_gauge {K : Type*} [CommRing K] (lam mu e c : K) (h : lam * mu = 1
     (mu * e) * (lam * c) = e * c := by
   linear_combination (e * c) * h
 
+/-! ### The Coulomb gap as a charge premise (owner card 2026-12-22)
+
+Under the pressure–Green reading (`QOU.Observations.RydbergPressureGreen`, completing the square),
+the Coulomb coefficient is the squared source charge: `κ = e²`.  The Green function fixes the
+shape `1/r` and the quadratic dependence on the charge, not the size of `e²`.  The remaining open
+fact is the size: `e² = α₀ ħ_q c_q ħc`.  Under `κ = e²`, the Coulomb gap is equivalent to it. -/
+
+/-- **Open (the charge premise).**  The squared charge of the Green-function source is
+`α₀ ħ_q c_q ħc`, with `α₀ = ([9]_q[10]_q)⁻¹`, `ħ_q = 1 − q⁻¹` and `c_q = 1/(q − 1)`. -/
+def ChargeNormalisation {L : Type*} [CommRing L] [Algebra (Ks δ) L] (e2 α₀ c : L) (hbarc : k) :
+    Prop :=
+  e2 = α₀ * ((1 - algebraMap (Ks δ) L (qinv δ)) * c) * algebraMap (Ks δ) L (ι δ hbarc)
+
+/-- **The Coulomb gap is the charge premise.**  If the Coulomb coefficient is the squared source
+charge, `κ = e²`, and `[9]_q[10]_q` is not a zero divisor, then `CoulombScaleGap` for
+`α = q⁻¹/([9][10])` holds exactly when `e² = α₀ ħ_q c_q ħc`. -/
+theorem coulombScaleGap_iff_chargeNormalisation {L : Type*} [CommRing L] [Algebra (Ks δ) L]
+    (D : CoulombData δ) (e2 α α₀ c : L) (hκ : algebraMap (Ks δ) L D.κ = e2)
+    (hα : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α = algebraMap (Ks δ) L (qinv δ))
+    (hα₀ : algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * α₀ = 1)
+    (hc : c * (algebraMap (Ks δ) L (q δ) - 1) = 1)
+    (hreg : ∀ x : L, algebraMap (Ks δ) L (qint δ 9 * qint δ 10) * x = 0 → x = 0) :
+    CoulombScaleGap δ D α ↔ ChargeNormalisation δ e2 α₀ c D.hbarc := by
+  have hαeq : α = α₀ * ((1 - algebraMap (Ks δ) L (qinv δ)) * c) :=
+    sub_eq_zero.mp (hreg _ (alpha_eq_vacuum_mul_hbar_c_q δ α α₀ c hα hα₀ hc))
+  unfold CoulombScaleGap ChargeNormalisation
+  rw [hκ, hαeq]
+
 end QOU.Observations.CoulombReebReturn

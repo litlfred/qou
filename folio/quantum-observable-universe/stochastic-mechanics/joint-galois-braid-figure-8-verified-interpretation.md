@@ -2,4 +2,4 @@ The coefficient bar is semilinear. It changes the scalars by $q \mapsto q^{-1}$,
 
 The braid group also acts by conjugation, and it fixes the central idempotent $e_{(2,2)}$. Since $(2,2)$ is self-conjugate, the sign twist $\sigma_i \mapsto -\sigma_i^{-1}$ fixes $e_{(2,2)}$ as well. Those two facts concern the idempotent. The proposition is about the action on the cell itself.
 
-The identity holds on every cell of $H_4(q)$ of dimension greater than one, not only the self-conjugate one. So self-conjugacy is not what makes bar compatible with the braid action. The figure-8 row of [the depth correspondence](#conj:b1-figure-8-row-theorem) is a separate question.
+The identity holds on every cell of $H_4(q)$ of dimension greater than one, not only the self-conjugate one. So self-conjugacy is not what makes bar compatible with the braid action. The figure-8 row of [the depth correspondence](#rem:b1-figure-8-row-depth-reading) is a separate question.
