@@ -31,3 +31,7 @@ Lean proves the statement weibel1994 gives at the locator above, in the form the
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed, worked together with qou-tjpl.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Proved on the same branch for q not a root of unity: `hecke_generic_limit_page`. Still open: q a root of unity with [k]_q nonzero for all k <= n, which needs the seminormal representation with only the units it uses at size n.

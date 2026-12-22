@@ -32,3 +32,7 @@ Lean proves the statement weibel1994 gives at the locator above, in the form the
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed. Hochschild vanishing in the coordinates of the filtered complex, combined with `gb_spectral_sequence_converges`.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Proved on local branch lane2-markov-weights: `QOU.BraidKnot.FirstPage.PermLength.hecke_limit_page`, standard axioms. The statement is corrected: total degree 0 is the graded centre, spread over (p,-p). Close when its PR merges. Patch in /mnt/project-files/limit-page-2026-12-22/.
