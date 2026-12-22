@@ -17,7 +17,10 @@ here it is instantiated with the `S₅` multiplicity table `N = tripleMult`.
   `bring_selection`, proved, not assumed.
 * `spectral_sunset_statement_of_schur`: the statement of the block.
 
-What stays a hypothesis: the invariance of the integral (analytic: isometries preserve the area
+Both hypotheses below are proved for the integral itself in
+`QOU/Transcendental/BringsSurface/BringSunsetIntegral.lean` (bean `qou-vyjx`).
+
+What stays a hypothesis here: the invariance of the integral (analytic: isometries preserve the area
 form), and, for each of the `200` type triples with `N = 0`, that `ρ_a ⊗ ρ_b ⊗ ρ_c` has no nonzero
 invariants (the field `no_invariants`): the character formula `dim (ρ_a ⊗ ρ_b ⊗ ρ_c)^{S₅} = N`
 (`serre1977` §2.3; Mathlib's `FDRep.average_char_eq_finrank_invariants` over a field).
