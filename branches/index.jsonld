@@ -54,22 +54,6 @@
       "title": "Prove twenty-three cited or conjectured results in Lean"
     },
     {
-      "@id": "./claude-project-thread-6o5ijh/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-6o5ijh/_build-record.json"
-      },
-      "slug": "claude-project-thread-6o5ijh",
-      "branch": "claude/project-thread-6o5ijh",
-      "commit": "163f8017a8d2ec6e86dfe710d41d1b22f8a95fb6",
-      "builtAt": "2026-12-22T22:12:26Z",
-      "pr": 17623,
-      "title": "Prove Theorem 1.0.1 of the Leitner thesis in Lean; flatness, PBW freeness and Theorem 3.7 on letters"
-    },
-    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
