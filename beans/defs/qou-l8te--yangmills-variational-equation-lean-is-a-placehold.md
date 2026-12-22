@@ -2,7 +2,7 @@
 # qou-l8te
 $schema: bean/1.0.0
 title: 'Yang–Mills variational equation: Lean is a placeholder; abelian limit d⋆F = J (Ampère–Maxwell) not derived'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T17:29:32Z
@@ -20,3 +20,5 @@ Part (b) proved for the abelian case on a finite cochain complex in PR #10398: Q
 ## 2026-11-29 correction and new finding
 (a) is withdrawn: at q = 1 the graded commutator [F, ⋆F] = F∧⋆F − ⋆F∧F vanishes for any matrix-valued 2-form, because α∧⋆β = β∧⋆α, so the sentence 'it vanishes when q = 1' is correct.
 New point for the owner: with ⋆_q : Ω^k → Ω^{n−k} (def:q-hodge-star), ∇⋆_qF has degree n−1 while q[F,⋆_qF] has degree n, and J_ψ is defined as an endomorphism of A, not a form. Item (2) of prop:variational-equations is therefore not type-consistent as written. Not edited; needs an owner ruling on the intended grading.
+
+## 2026-12-22 claimed by the Bohr thread (https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), self-serve
