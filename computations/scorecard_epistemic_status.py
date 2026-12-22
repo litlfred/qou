@@ -468,7 +468,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                  "Selected, not Conditional",
                                  "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
-                                 "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
+                                 "the selected Weyl-balanced scale and the readout identification behind StrongChargeSymmetryK3 (chi_pp = chi_nn, proved for pair readouts, owner card 2026-12-13); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
                "conditional on ElectroweakVevFixedPointClass"),
     # Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option
@@ -736,9 +736,11 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."),
     "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
             "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-            "Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`). Wired in "
-            "production: `strong_contact_budget_mev` places min(Z, N) protons (PR #12717), so every row on the "
-            "production strong part rests on it."),
+            "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts "
+            "(`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) "
+            "and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: "
+            "`strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on "
+            "this identification and choice."),
     "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
             "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),
