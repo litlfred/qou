@@ -2,7 +2,7 @@
 # qou-7l5v
 $schema: bean/1.0.0
 title: 'O_q(SL3): minimal definition + PBW normal form in Lean (base for SU(3) Haar rows)'
-status: todo
+status: in-progress
 type: task
 parent: qou-rtxm
 priority: normal
@@ -29,3 +29,6 @@ Step 6: Delta3 (OqMatCopHom.lean, PR 14166). Next: Delta3(qdet3)=qdet3⊗qdet3 v
 ## Filed 2026-12-15
 
 Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## 2026-12-22 claimed
+Thread "Work the backlog, lane 1 of 3 (evening)": step 7, Delta3(qdet3) = qdet3 (x) qdet3, then the quotient O_q(SL3).
