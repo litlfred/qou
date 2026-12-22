@@ -1,4 +1,4 @@
-*Let $H$ run over the $19$ conjugacy classes of subgroups of $S_5$, and let $c$ be the central reflection of [the reflection parity](#prop:bring-reflection-parity).*
+*Every subgroup $H$ of $S_5$ is conjugate to exactly one of $19$ subgroups, and conjugate subgroups give isomorphic quotients. Let $c$ be the central reflection of [the reflection parity](#prop:bring-reflection-parity).*
 
 *(i) For every subgroup $H$ of $S_5$ the quotient $\mathcal{B}/H$ is a closed orientable orbifold whose cone points are determined by the class distribution of $H$. If $k_{(2)}, k_{(22)}, k_{(4)}, k_{(5)}$ count the transpositions, double transpositions, $4$-cycles and $5$-cycles of $H$, it has*
 
@@ -10,6 +10,6 @@ $$
 
 *(ii) For $g \in S_5$, the orientation-reversing element $(g, c)$ fixes a point of $\mathcal{B}$ if and only if $g$ is a transposition or a double transposition. A transposition fixes $6$ vertices and $6$ edges pointwise; a double transposition fixes $4$ vertices, reverses $4$ edges and maps $8$ faces to themselves.*
 
-*(iii) Each of the $19$ orientable quotients satisfies the orbifold Euler characteristic formula $\chi(X) - \sum(1 - 1/m) = \chi(\mathcal{B})/|H| = -6/|H|$.*
+*(iii) For every subgroup $H$ the quotient $X = \mathcal{B}/H$ satisfies the orbifold Euler characteristic formula $\chi(X) - \sum(1 - 1/m) = \chi(\mathcal{B})/|H| = -6/|H|$.*
 
 *The non-orientable quotients $\mathcal{B}/(H \times \langle c\rangle)$ are described in [the reflecting quotients](#rem:bring-orbifold-reflection-quotients).*
