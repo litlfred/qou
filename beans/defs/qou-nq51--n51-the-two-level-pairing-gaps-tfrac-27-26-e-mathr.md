@@ -2,7 +2,7 @@
 # qou-nq51
 $schema: bean/1.0.0
 title: "N51: The two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons, $2f_{7/2}$–$1h_{9/2}$) and…"
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -22,3 +22,5 @@ Register row: folio/quantum-observable-universe/introduction/intro-named-choices
 ## 2026-12-22 — claimed (drain round 4; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 
 - Derived in PR #17162 (owner taps 2026-12-15 "Adopt both", 2026-12-22 "Redo it on current main" and "Merge PR 17162"): the register row now reads "Derived, no longer a selected constant", and production reads it from the arm's own raw-Thomas spectrum (preregistered; results in computations/probes/nk51_nk54_arm_spectrum/RESULTS-2026-12-22-raw-thomas.md). This bean completes when #17162 merges. Not updated in that PR: the decision record (the register is not yet rendered from records; render --check already fails on main) and the five translations/*/introduction.po catalogues.
+
+Completed 2026-12-22: PR #17162 merged (11:20Z), deriving it from the production arm's own spectrum.
