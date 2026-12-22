@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-b1d7sm",
+    "sha": "97bc2480fb53d0aa16248441615a06e40076dd3f",
+    "pr": "claude/project-thread-b1d7sm",
+    "run": "51163292723"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof (folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

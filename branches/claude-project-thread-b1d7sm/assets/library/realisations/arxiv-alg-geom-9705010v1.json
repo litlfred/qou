@@ -1,0 +1,45 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-alg-geom-9705010v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-alg-geom-9705010v1#prop-sec-023-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "31-31",
+    "block": "prop-sec-023-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/brings-surface",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/brings-surface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Seiberg-Witten Integrable Systems",
+  "reference": "donagi1997",
+  "authors": [
+   "Ron Y. Donagi"
+  ],
+  "issued": "1997",
+  "url": "https://arxiv.org/abs/alg-geom/9705010"
+ }
+}

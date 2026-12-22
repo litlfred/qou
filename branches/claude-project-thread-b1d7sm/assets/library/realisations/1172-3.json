@@ -1,0 +1,115 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "1172-3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "1172-3#proposition:5.1",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.1",
+    "pages": "4-7",
+    "block": "prop-sec-001-01"
+   },
+   {
+    "claim": "1172-3#proposition:6.1",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "6.1",
+    "pages": "7-10",
+    "block": "prop-sec-002-01"
+   },
+   {
+    "claim": "1172-3#proposition:6.2",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "6.2",
+    "pages": "7-10",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "1172-3#proposition:7.1",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "7.1",
+    "pages": "7-10",
+    "block": "prop-sec-002-03"
+   },
+   {
+    "claim": "1172-3#proposition:8.2",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "8.2",
+    "pages": "7-10",
+    "block": "prop-sec-002-04"
+   }
+  ],
+  "tally": {
+   "paper-cited": 5
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 15,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/appendix-standard-model"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/lean/HeckeTemperleyLieb"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/97bc2480fb53d0aa16248441615a06e40076dd3f/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidsAndKnots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On the colored Jones polynomials of some simple links",
+  "reference": "habiro2000",
+  "authors": [
+   "Kazuo Habiro"
+  ],
+  "issued": "2000",
+  "container": "Recent progress towards the volume conjecture (RIMS Kokyuroku)"
+ }
+}
