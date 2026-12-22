@@ -1,7 +1,6 @@
 ---
 # qou-r4a5
-$schema: bean/1.0.0
-title: 'Formalise schrijver1986theory in Lean (prop:confinement-nf-partial-proof, provedIn)'
+title: Formalise schrijver1986theory in Lean (prop:confinement-nf-partial-proof, provedIn)
 status: completed
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T11:34:51Z
 parent: qou-pcit
 ---
 
@@ -31,3 +30,8 @@ Lean proves the statement schrijver1986theory gives at the locator above, in the
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Already met on main 2ac0bf9141 (read from the block, its authorNotes and the Lean source; not recompiled here). lean.ref `qou:QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof`, block status 2026-12-14: "Proved (bean qou-wsyv). All three parts are machine-checked"; part 3 keeps Sub-lemma 2.1 as a hypothesis, as the statement does.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Met on main (read in the source, not recompiled): lean.ref `QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof` states all three parts for the program indexed by the partitions of n, with b >= 0 the only hypothesis; part 3 keeps Sub-lemma 2.1 as a hypothesis, as the statement does. Block note 2026-12-14 (qou-wsyv): "All three parts are machine-checked"; provedIn was removed there.

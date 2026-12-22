@@ -1,7 +1,6 @@
 ---
 # qou-yhwl
-$schema: bean/1.0.0
-title: 'Formalise birman1974 in Lean (prop:closed-braid-connected-sum, provedIn)'
+title: Formalise birman1974 in Lean (prop:closed-braid-connected-sum, provedIn)
 status: todo
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-11T14:40:00Z
+updated_at: 2026-12-22T11:34:54Z
 parent: qou-pcit
 ---
 
@@ -28,3 +27,8 @@ The block's caveat already says "Tracked in bean yhwl", but no such bean existed
 ## Done when
 
 Lean proves the statement birman1974 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Checked, still open: the closure is the class of a braid under Markov moves; the connected sum of links in the 3-sphere is not defined.

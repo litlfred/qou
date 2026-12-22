@@ -1,7 +1,6 @@
 ---
 # qou-vunr
-$schema: bean/1.0.0
-title: 'Formalise kassel1995 in Lean (prop:bn-mtc-action, provedIn)'
+title: Formalise kassel1995 in Lean (prop:bn-mtc-action, provedIn)
 status: completed
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T11:34:52Z
 parent: qou-pcit
 ---
 
@@ -30,3 +29,8 @@ Lean proves the statement kassel1995 gives at the locator above, in the form the
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): duplicate of qou-d6of (same block, same source): proved on local branch lane2-cited-results (`braidAut_factors_iff`), issue #17098; qou-d6of carries the state.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Duplicate of qou-d6of (same block). The braid action on every tensor power is proved on local branch lane2-cited-results; qou-d6of carries the state.

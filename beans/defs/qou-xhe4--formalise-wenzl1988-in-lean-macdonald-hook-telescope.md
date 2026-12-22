@@ -1,7 +1,6 @@
 ---
 # qou-xhe4
-$schema: bean/1.0.0
-title: 'Formalise wenzl1988 in Lean (prop:macdonald-hook-telescope, provedIn)'
+title: Formalise wenzl1988 in Lean (prop:macdonald-hook-telescope, provedIn)
 status: completed
 type: task
 priority: normal
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: 2026-12-22T11:34:51Z
 parent: qou-pcit
 ---
 
@@ -29,3 +28,8 @@ Lean proves the statement wenzl1988 gives at the locator above, in the form the 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): duplicate of qou-vs34 (same block, same source): proved on local branch lane2-cited-results (`sum_dim_hookContent`), issue #17098; qou-vs34 carries the state.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Duplicate of qou-vs34 (same block). The two-variable telescope is proved on local branch lane2-cited-results; qou-vs34 carries the state.
