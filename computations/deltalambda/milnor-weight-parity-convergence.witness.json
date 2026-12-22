@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-01T19:18:52.858058+00:00",
-  "commitSha": "ed8bf52bfc69401c1bbfad0a89d73c2952cb2c9d",
+  "computedAt": "2026-12-22T18:06:13.902869+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "deficit_leading_is_h4_weight_h8_absent",
@@ -34,17 +34,31 @@
   "computation": "milnor-weight-parity-convergence",
   "scriptFile": "milnor_weight_parity_convergence_probe.py",
   "scriptHash": "a67e142abaf6",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/milnor_weight_parity_convergence_probe.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/milnor_weight_parity_convergence_probe.py"
   },
   "description": "The Milnor deficit sign (−1)^{A−1} (#4389) and the Ocneanu-weight bar-sign (−1)^{n-1} (#4399) agree in VALUE but not MECHANISM. The proved Borromean deficit h⁴(3+h²)/(h²+4) has leading order h⁴=h^{2(A−1)} with the weight prefactor h^{n-1}=h⁸ ABSENT (τ_A is a normalized ratio ⇒ the weight cancels), and is bar-even (sign is a coefficient effect). The weight order 3A−1 strictly exceeds the deficit order 2(A−1), so the (cancelled, subleading) weight parity CANNOT set the deficit sign. Hence the weight-parity ⇒ deficit-sign derivation route is REFUTED (scope-a); the (−1)^{A−1} match is a convergence via distinct mechanisms, not a derivation — sharpening #4399 Tie B and forbidding it being passed off as a derivation of the sign law #4389 leaves open. Lean-proved order/parity facts (MilnorWeightParityConvergence.lean). scope-(a), audit-only, nothing wired; no fit.",
   "contentBlock": "rem:ohtsuki-tower-bar-parity",

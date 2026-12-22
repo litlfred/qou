@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-11T19:29:03.082668+00:00",
-  "commitSha": "d2afbf0c25fe194857122f84e424546f5bd9dc6b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:54:09.012085+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "c8_superexp_lower_bound_proved",
@@ -14,23 +14,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 18,
   "computation": "keystone-c8-superexp-proof",
   "scriptFile": "keystone_c8_superexp_proof.py",
   "scriptHash": "a0b7601840c1",
-  "scriptCommitSha": "d2afbf0c25fe194857122f84e424546f5bd9dc6b",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/keystone_c8_superexp_proof.py"
+    ],
+    "reproduce": "python3 -u computations/keystone_c8_superexp_proof.py"
   },
   "description": "PROOF of s5-so3 keystone necessary-condition C8: the Plancherel-weighted branched sum w_std(k)=E_Planch[f^(λ/(2,1))] grows super-exponentially. Chain: (A) exact identity Σ f^λ f^(λ/(2,1))=k!/3; (B) Cauchy–Schwarz ⇒ w_std≥k!/(9Σf^(λ/(2,1))); (C) Σf^(λ/(2,1))≤I(k) ⇒ w_std≥k!/(9 I(k)), super-exp (I(k)=involution#=S(n)|q=1). Upgrades C8 from verified-k≤10 to proved growth class. No fit; adds a test-proof, does not construct geometric W_λ.",
   "data": {
