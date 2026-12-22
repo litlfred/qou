@@ -115,25 +115,25 @@ omit [CharZero k] in
 lemma exists_primitive {q : kˣ} {ρ : QWt q a d (Module.End k M)} {ht : (I → ℤ) →+ ℤ} (hht : ∀ i, 0 < ht (root a i)) {L : Submodule k M}
     (hL : ρ.Stable L) (h : L ≠ ⊥) :
     ∃ μ, ∃ w ∈ L, w ≠ 0 ∧ ρ.P μ w = w ∧ ∀ i, ρ.E i w = 0 := by
-  classical
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
-  let T := ρ.S.filter fun μ => ∃ w ∈ L, w ≠ 0 ∧ ρ.P μ w = w
+  let T : Set (I → ℤ) := {μ | ∃ w ∈ L, w ≠ 0 ∧ ρ.P μ w = w}
+  have hfin : T.Finite := ρ.S.finite_toSet.subset fun μ ⟨_, _, h0, h1⟩ => mem_S h1 h0
   have hT : T.Nonempty := by
     by_contra hT
     refine hx0 ?_
     have h1 := LinearMap.congr_fun ρ.P_sum x
     rw [LinearMap.sum_apply] at h1
-    refine h1.symm.trans (Finset.sum_eq_zero fun μ hμ => ?_)
+    refine h1.symm.trans (Finset.sum_eq_zero fun μ _ => ?_)
     by_contra h2
-    refine hT ⟨μ, Finset.mem_filter.mpr ⟨hμ, _, hL.P μ x hx, h2, ?_⟩⟩
+    refine hT ⟨μ, _, hL.P μ x hx, h2, ?_⟩
     rw [← Module.End.mul_apply, ρ.P_mul, if_pos rfl]
-  obtain ⟨μ, hμ, hmax⟩ := T.exists_max_image ht hT
-  obtain ⟨-, w, hw, hw0, hPw⟩ := Finset.mem_filter.mp hμ
+  obtain ⟨μ, hμ, hmax⟩ := Set.exists_max_image T ht hfin hT
+  obtain ⟨w, hw, hw0, hPw⟩ := hμ
   refine ⟨μ, w, hw, hw0, hPw, fun i => ?_⟩
   by_contra hne
   have h1 : ρ.P (μ + root a i) (ρ.E i w) = ρ.E i w := by
     rw [← Module.End.mul_apply, ← ρ.E_P, Module.End.mul_apply, hPw]
-  have h2 := hmax _ (Finset.mem_filter.mpr ⟨mem_S h1 hne, _, hL.E i w hw, hne, h1⟩)
+  have h2 := hmax _ ⟨_, hL.E i w hw, hne, h1⟩
   have := hht i
   rw [map_add] at h2
   omega
