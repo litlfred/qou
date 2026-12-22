@@ -7,7 +7,7 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T22:30:00Z
-updated_at: 2026-12-22T22:30:00Z
+updated_at: 2026-12-22T23:20:00Z
 parent: qou-8e6n
 ---
 
@@ -25,3 +25,9 @@ Entry into qou waits for PR #17603 and for the owner's answer on a card.
 ## 2026-12-22T22:30Z — claimed (session_01Qmmkt9Hvw5479z7icGKYB6, thread "Prove constant field extensions keep the genus")
 Files go to the project folder weil-riemann-roch/ as C*.lean. Results are stated as generally as they hold (owner, 2026-12-22: "Do everything as general as possible").
 Route: the integral closure commutes with separable algebraic base change (coordinates are traces), so both charts and H¹(0) base-change; places over v are the maximal ideals of k' ⊗ κ(v).
+
+## 2026-12-22 — proved (session_01Qmmkt9Hvw5479z7icGKYB6)
+C1.lean–C8.lean and C-README.md (theorem table, compile order) are in the project folder weil-riemann-roch/. No sorry; axioms propext, Classical.choice, Quot.sound; compiled lean-direct on the pinned toolchain.
+- K/k any separable algebraic extension: `ConstExt.exists_functionField`, `tensor_functionField`, `genus_eq` (needs no hypothesis on the constant field), `constants_closed`.
+- k finite, [K:k] = r: `ncard_places₁/₂` = gcd(d, r), `primeDeg_place₁/₂` = d / gcd(d, r); the general form is for a maximal ideal of any commutative k-algebra (`ncard_primesOver`, `finrank_of_mem_primesOver`).
+Left open: entry into qou, after PR #17603 merges and the owner says yes on a card.
