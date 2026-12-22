@@ -14,7 +14,7 @@ export default proposition({
   title:
     "Universal braid character formula via Young's lattice branching",
   lean: { ref: "qou:QOU.SchurWeyl.ThreeStrandCharacters.universal_braid_character",
-    validation: "not_checked",
+    validation: "leanok",
   },
   // rem:body-asymptotics-catalog is not in uses[]: the proof cites it only as a 'see also' pointer for the
   // surreal-valuation notation, and a remark carries no premise.

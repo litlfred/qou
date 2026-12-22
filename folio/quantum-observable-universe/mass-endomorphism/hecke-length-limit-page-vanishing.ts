@@ -16,7 +16,7 @@ export default corollary({
   },
   lean: {
     ref: "qou:QOU.BraidKnot.FirstPage.PermLength.hecke_generic_limit_page",
-    validation: "not_checked",
+    validation: "leanok",
   },
   tags: ["spectral-sequence", "hochschild", "coxeter-length", "shell-condensation"],
   authorNotes: [
