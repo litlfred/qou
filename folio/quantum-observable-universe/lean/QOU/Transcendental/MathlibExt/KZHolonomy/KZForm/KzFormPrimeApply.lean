@@ -16,7 +16,7 @@ variable {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
 lemma kzForm'_apply (Ω : Fin n → Fin n → A) (κ : ℂ) (z δ u : Fin n → ℂ) :
     kzForm'Of Ω κ z δ u =
       ∑ a, ∑ b, (kzCoeff' κ z a b * (δ a - δ b) * (u a - u b)) • Ω a b := by
-  -- At `δ`, `kzForm'` is the Arnold-class form with coefficients `kzCoeff'_ab (δ_a - δ_b)`.
+  -- At `δ`, `kzForm'Of` is the Arnold-class form with coefficients `kzCoeff'_ab (δ_a - δ_b)`.
   have hδ : kzForm'Of Ω κ z δ =
       ∑ a, ∑ b, (kzCoeff' κ z a b * (δ a - δ b)) • (pairDiff a b).smulRight (Ω a b) := by
     simp only [kzForm'Of, ContinuousLinearMap.coe_sum', Finset.sum_apply,
