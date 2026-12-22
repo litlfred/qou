@@ -508,6 +508,7 @@ import MathlibExt.RothSelection
 import MathlibExt.RothTaylorBound
 import MathlibExt.RothVariableSplit
 import MathlibExt.SL2ChebyshevTrace
+import MathlibExt.StephensonZhang
 import MathlibExt.SchenstedCascadeRightInverse
 import MathlibExt.SchenstedDescent
 import MathlibExt.SchenstedGrowth
