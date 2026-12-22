@@ -2,13 +2,13 @@
 # qou-gmfz
 $schema: bean/1.0.0
 title: 'Kazhdan-Lusztig classical limit: the KL-basis identification and monoidality are still unstated'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:39:51Z
-updated_at: 2026-11-29T10:23:46Z
+updated_at: 2026-12-22T15:55:00Z
 parent: qou-k4oq
 ---
 
@@ -211,3 +211,7 @@ Was in-progress with no bean update since 2026-09-13 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## 2026-12-22 — claimed (thread "Define and report the T3 braid conjectures", round-5 R5-N7 follow-on)
+Checked main and open PRs from both swarms: none cites this item.
