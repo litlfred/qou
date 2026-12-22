@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, \varTheta, G, \mathcal{S})$ be a QOU, let $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional divisor]{#exceptional-divisor} at a :refterm[brane]{#brane} point $p$, and let $\mathcal{R}_p$ be the :refterm[Reeb bundle]{#reeb-bundle} over $\mathcal{S}_p$.
+Let [$(\mathbf{C}, \varTheta, G, \mathcal{S})$](#ex:c-quantum-universe) be a QOU, let $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$ be the :refterm[exceptional divisor]{#exceptional-divisor} at a :refterm[brane]{#brane} point $p$, and let $\mathcal{R}_p$ be the :refterm[Reeb bundle]{#reeb-bundle} over $\mathcal{S}_p$.
 
 The **:defterm[vertex operator algebra]{#vertex-operator}** at $p$ is the triple $(V, Y, v_{\mathrm{vac}})$, with the vacuum vector $v_{\mathrm{vac}}$ in the weight-zero level $V_0 \subseteq V$. The $\mathbb{Z}_{\geq 0}$-graded state space is the Hecke tower on which the modes below act:
 

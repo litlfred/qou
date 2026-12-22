@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from fractions import Fraction as F
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 W = json.loads((HERE.parent / "master-atlas-80dps.witness.json").read_text())["data"]
@@ -49,6 +50,6 @@ out = dict(bean="qou-zf2a", preregistration="computations/benchmarks/PREREGISTRA
            inputs=dict(R_inf_QOU_formC_eV=str(R_QOU)[:40], alpha_inv_formC=str(1 / alpha)[:40]),
            rows=rows, O1_all_pass=all(r["O1_pass"] for r in rows), O2_all_pass=all(r["O2_pass"] for r in rows),
            O3_signs_positive=o3_pos, O3_increasing=o3_inc, O3_pass=o3_pos and o3_inc)
-(HERE / "hydrogenlike-ie-zf2a.witness.json").write_text(json.dumps(out, indent=2) + "\n")
+(HERE / "hydrogenlike-ie-zf2a.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
 for r in rows: print(r)
 print({k: out[k] for k in ("O1_all_pass", "O2_all_pass", "O3_signs_positive", "O3_increasing")})
