@@ -430,6 +430,11 @@ import HeckeTemperleyLieb.YoungTableaux
 import HeckeTemperleyLieb.q_oper_hecke
 import HeckeTemperleyLieb.SkeinModuleFree
 import HeckeTemperleyLieb.SkeinModuleSpanning
+import MathlibExt.AcyclicResolution
+import MathlibExt.SetAction
+import MathlibExt.StarConvexRay
+import MathlibExt.GroupCohomologyDuality
+import MathlibExt.GroupCohomologyResolution
 import MathlibExt.BarParityZeta4Swap
 import MathlibExt.BesselAiry
 import MathlibExt.BindingQHermiteOscillator
@@ -6944,6 +6949,13 @@ import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.KzIsFlatOnRegio
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.GenPathMem
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRep.ContinuousOnGenCoeff
 import QOU.Transcendental.MathlibExt.KZHolonomy.LinearODE.IsFundSolCommute
+import QOU.Transcendental.MathlibExt.ParametricIntegralSmooth
+import QOU.Transcendental.MathlibExt.PoincareLemma
+import QOU.Transcendental.MathlibExt.PullbackSmooth
+import QOU.Transcendental.MathlibExt.SmoothForms
+import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic
+import QOU.Transcendental.MathlibExt.CutoffExistence
+import QOU.Transcendental.MathlibExt.InvariantFormsComparison
 import QOU.Transcendental.HeckeTemperleyLieb.KZHolonomy.BraidRepBlockCorner
 import QOU.Confinement.SemidefiniteKKT
 import QOU.Confinement.PhaseBoundariesFinite

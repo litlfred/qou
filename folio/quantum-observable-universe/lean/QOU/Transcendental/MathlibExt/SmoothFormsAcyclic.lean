@@ -1,5 +1,4 @@
-import MathlibExt.GroupCohomologyResolution
-import QOU.Transcendental.MathlibExt.SmoothForms
+import QOU.Transcendental.MathlibExt.SmoothFormsAcyclic.ContDiffOnAverage
 
 /-!
 # Smooth forms with a group action are acyclic
@@ -31,94 +30,12 @@ open CategoryTheory CategoryTheory.Limits
 
 variable {Γ E : Type} [Group Γ] [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- An action of a group on an open set `U` by smooth maps.  The maps are given on all of `E`,
-and only their values on `U` matter. -/
-structure SmoothAction (Γ : Type) [Group Γ] (U : Opens E) where
-  /-- The map given by a group element. -/
-  act : Γ → E → E
-  contDiffOn (g : Γ) : ContDiffOn ℝ ∞ (act g) U
-  mapsTo (g : Γ) : MapsTo (act g) U U
-  one_act (x : E) : x ∈ U → act 1 x = x
-  mul_act (g h : Γ) (x : E) : x ∈ U → act (g * h) x = act g (act h x)
-
 variable {U : Opens E} (A : SmoothAction Γ U) {F : Type} [NormedAddCommGroup F]
   [NormedSpace ℝ F] (σ : Γ →* (F →L[ℝ] F))
-
-namespace SmoothAction
-
-/-- The action of `Γ` on smooth forms with values in a representation: `g` sends `η` to
-`σ(g) ∘ (g⁻¹)^* η`. -/
-noncomputable def formsρ (n : ℕ) : Representation ℝ Γ (smoothForms F U n) where
-  toFun g := postcomp (σ g) ∘ₗ pull (A.act g⁻¹) (A.contDiffOn _) (A.mapsTo _)
-  map_one' := LinearMap.ext fun η => by
-    refine (congrArg (postcomp (σ 1)) (pull_of_eqOn_id (A.contDiffOn 1⁻¹) (A.mapsTo 1⁻¹)
-      (fun x hx => by rw [inv_one, A.one_act x hx]) η)).trans ?_
-    refine ext fun x hx => ?_
-    rw [postcomp_apply _ _ hx, map_one]
-    rfl
-  map_mul' g h := LinearMap.ext fun η => by
-    refine (congrArg (postcomp (σ (g * h))) (pull_pull (A.contDiffOn g⁻¹) (A.mapsTo g⁻¹)
-      (A.contDiffOn h⁻¹) (A.mapsTo h⁻¹) (A.contDiffOn (g * h)⁻¹) (A.mapsTo (g * h)⁻¹)
-      (fun x hx => by rw [mul_inv_rev, A.mul_act _ _ x hx]) η).symm).trans ?_
-    refine Eq.trans ?_ (congrArg (postcomp (σ g))
-      (pull_postcomp (A.contDiffOn g⁻¹) (A.mapsTo g⁻¹) (σ h) _).symm)
-    refine ext fun x hx => ?_
-    rw [postcomp_apply _ _ hx, postcomp_apply _ _ hx, postcomp_apply _ _ hx, map_mul]
-    rfl
-
-/-- The representation of `Γ` on smooth forms of degree `n`. -/
-noncomputable abbrev formsRep (n : ℕ) : Rep ℝ Γ :=
-  Rep.of (A.formsρ σ n)
-
-theorem formsρ_apply {n : ℕ} (g : Γ) (η : smoothForms F U n) {x : E} (hx : x ∈ U) :
-    (A.formsρ σ n g η).1 x = (σ g).compContinuousAlternatingMap
-      ((η.1 (A.act g⁻¹ x)).compContinuousLinearMap (fderiv ℝ (A.act g⁻¹) x)) := by
-  refine (postcomp_apply _ _ hx).trans ?_
-  rw [pull_apply _ _ _ hx]
-
-end SmoothAction
-
-/-- A cutoff function for an action: a smooth function whose translates are locally finite and
-have sum `1`. -/
-structure Cutoff where
-  /-- The cutoff function. -/
-  χ : E → ℝ
-  contDiffOn : ContDiffOn ℝ ∞ χ U
-  locallyFinite (x : E) : x ∈ U →
-    ∃ V ∈ 𝓝 x, {g : Γ | ∃ y ∈ V, y ∈ U ∧ χ (A.act g⁻¹ y) ≠ 0}.Finite
-  sum_eq_one (x : E) : x ∈ U → ∑ᶠ g : Γ, χ (A.act g⁻¹ x) = 1
 
 namespace Cutoff
 
 variable {A} (c : Cutoff A) {n : ℕ}
-
-/-- The average of a family of forms with respect to a cutoff function. -/
-noncomputable def average (a : Γ → smoothForms F U n) (x : E) : E [⋀^Fin n]→L[ℝ] F :=
-  ∑ᶠ g : Γ, c.χ (A.act g⁻¹ x) • (a g).1 x
-
-theorem finite_support {x : E} (hx : x ∈ U) : {g : Γ | c.χ (A.act g⁻¹ x) ≠ 0}.Finite := by
-  obtain ⟨V, hV, h⟩ := c.locallyFinite x hx
-  exact h.subset fun g hg => ⟨x, mem_of_mem_nhds hV, hx, hg⟩
-
-theorem finite_support_smul (a : Γ → smoothForms F U n) {x : E} (hx : x ∈ U) :
-    (Function.support fun g : Γ => c.χ (A.act g⁻¹ x) • (a g).1 x).Finite :=
-  (c.finite_support hx).subset fun g hg h => hg (show c.χ (A.act g⁻¹ x) • (a g).1 x = 0 by
-    rw [h, zero_smul])
-
-theorem contDiffOn_average (a : Γ → smoothForms F U n) : ContDiffOn ℝ ∞ (c.average a) U := by
-  intro x hx
-  obtain ⟨V, hV, h⟩ := c.locallyFinite x hx
-  have hsum : ContDiffAt ℝ ∞
-      (fun y => ∑ g ∈ h.toFinset, c.χ (A.act g⁻¹ y) • (a g).1 y) x :=
-    ContDiffAt.sum fun g _ => ContDiffAt.smul
-      ((c.contDiffOn.comp (A.contDiffOn g⁻¹) (A.mapsTo g⁻¹)).contDiffAt (U.isOpen.mem_nhds hx))
-      (contDiffAt (a g) hx)
-  refine (hsum.congr_of_eventuallyEq ?_).contDiffWithinAt
-  filter_upwards [hV, U.isOpen.mem_nhds hx] with y hy hyU
-  refine finsum_eq_sum_of_support_subset _ fun g hg => ?_
-  rw [Finite.coe_toFinset]
-  exact ⟨y, hy, hyU, fun h => hg (show c.χ (A.act g⁻¹ y) • (a g).1 y = 0 by
-    rw [h, zero_smul])⟩
 
 variable (n) in
 /-- A cutoff function defines an averaging operator on the smooth forms of each degree. -/
