@@ -24,3 +24,5 @@ Candidates:
 - mass-theory/h3-character-sum-of-sigma-power (σ₁ acts by q, −q⁻¹ on the seminormal basis)
 - mass-endomorphism/markov-gram-star-positive (Hoefsmit model existence)
 Each: a Lean bridge lemma in the block's sibling if the statement needs it, then the note/proof text. Math PR: owner card first.
+
+2026-12-22 PROGRESS: prop:h3-character-sum-of-sigma-power done on branch claude/hc2l-h3-sigma-power-7rv0kw (no PR; owner card). New HeckeTemperleyLieb/SeminormalSigmaOnePower.lean (seminormalRepEndOf_σ_zero, trace_σ_zero_pow, h3_sigma_one_pow_characters); block lean.ref -> h3_character_sum_of_sigma_power_seminormal. All gates clean (strangler 14/14, preflight, KG, lean-verify). Checked and left: knot-indexed-convolution-grid-hoefsmit (ratData is a different seminormal framework, SeminormalGeneral; bridging to seminormalRepEndOf_surjective is its own task), wedderburn-mass-formula (cited items are in remarks, not the statement).
