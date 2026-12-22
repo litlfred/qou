@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-02T21:56:13Z
-updated_at: 2026-11-29T10:25:16Z
+updated_at: 2026-12-22T17:44:51Z
 parent: qou-v2om
 ---
 
@@ -439,3 +439,6 @@ Was in-progress with no bean update since 2026-09-06 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 — ceiling values refreshed (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+l1-ceiling-d-frame-remeasure.json re-run on main (PR litlfred/qou#17446). The D-frame ceilings quoted above (0.5661 / 0.3604 / 0.6925 / 0.4335) were stale: since the qou-92u9 chi-cache regen (0a03025fe44) they are deuteron 0.1469, tritium 0.0692, 3He 0.1037, 4He 0.0440 (C frame 0.147 / 0.064 / 0.092 / 0.053). The ceiling is still < 1 everywhere, with more margin.
