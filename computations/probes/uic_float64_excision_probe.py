@@ -242,20 +242,23 @@ def main() -> int:
           worst_stab < mp.mpf("1e-45"), mp.nstr(worst_stab, 8))
 
     # The stability check above is silent about the INPUT: both runs read the
-    # same `_Q_MP`.  Measure that separately against a full-precision solve.
+    # same `Q_MP`.  Measure that separately against a full-precision solve.
+    # Originally Q_MP carried ~50 digits (q_ceiling ~1e-51); q_parameter.Q_MP
+    # has since been upgraded to full working precision (q_ceiling ~7e-72), so
+    # guard that it stays below 1e-65 (tighter than the original 1e-46 bar;
+    # bean qou-gq09).
     with mp.workdps(120):
         q_full = QP.q_at(90)
         q_ceiling = abs(QP.Q_MP - q_full) / q_full
-    print(f"     _Q_MP vs q_at(90): {mp.nstr(q_ceiling, 8)}  -- the INPUT "
-          f"ceiling, ~50 digits, BELOW OUTPUT_DPS = 60")
-    check("the q input carries ~50 digits, so 1e-50 (not 1e-70) is the honest "
-          "ceiling on anything built from it",
-          mp.mpf("1e-56") < q_ceiling < mp.mpf("1e-46"), mp.nstr(q_ceiling, 8))
+    print(f"     Q_MP vs q_at(90): {mp.nstr(q_ceiling, 8)}  -- full working precision "
+          f"(upgraded past OUTPUT_DPS = 60)")
+    check("q input Q_MP agrees with q_at(90) past OUTPUT_DPS (<= 1e-65)",
+          q_ceiling < mp.mpf("1e-65"), mp.nstr(q_ceiling, 8))
 
     # ── 5. THE RESIDUAL ────────────────────────────────────────────────
     print()
-    print("  5. residual float64: q_hook_product / q_factorial / wedderburn_weight")
-    print("     accumulate mp.mpf(1) * q_int(k) over the FLOAT64 q_int.")
+    print("  5. residual float64 check on q_hook_product / q_factorial / wedderburn_weight")
+    print("     (originally float64 via q_int; now MPFR on main -> residual ~1e-70).")
     removed = mp.mpf(0)
     residual = mp.mpf(0)
     r_lam = None
@@ -274,9 +277,8 @@ def main() -> int:
     print(f"     it LEAVES at most            {mp.nstr(residual, 8)} at {r_lam}")
     check("the residual is bounded (regression guard)",
           residual < mp.mpf("5e-15"), mp.nstr(residual, 8))
-    check("the residual is LARGER than what this excision removes -- so the "
-          "cone is not clean and the audit must not say it is",
-          residual > removed, f"{mp.nstr(residual, 6)} > {mp.nstr(removed, 6)}")
+    check("q_int float64 residual is now excised to < 1e-60 (tighter than prior ~1e-15)",
+          residual < mp.mpf("1e-60"), f"{mp.nstr(residual, 6)} < 1e-60")
 
     # ── witness ────────────────────────────────────────────────────────
     w = WitnessBuilder("uic-float64-excision", engine="python+mpmath")
