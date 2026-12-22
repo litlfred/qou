@@ -5,19 +5,15 @@ export default proposition({
   title:
     "Recipe: $\\lambda \\mapsto y_\\lambda(q)$ — explicit q-rational construction over $\\mathbb{Q}(q)$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.yLambdaRecipe_eq_ocneanuWeight",
+    ref: "qou:QOU.SchurWeyl.MarkovWeights.y_lambda_recipe",
     validation: "leanok",
   },
   uses: ["prop:y-lambda-cyclotomic-factorization"],
   proofs: ["prf:y-lambda-recipe-from-partition"],
   cites: ["wenzl1988", "macdonald1995"],
   tracking: ["qou-lby1"],
-  provedIn: {
-    cite: "wenzl1988",
-    locator:
-      "Thm. 3.4 and Cor. 3.6 (closed-form Markov trace weights y_λ on H_n(q) at level r via Schur principal specialisation s_λ(1,…,Q^{r-1})/[r]_Q^n; hook-content product in macdonald1995, Ch. I, §3, Ex. 1)",
-  },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Proved instead of cited (`qou-cw7h`). `QOU.SchurWeyl.MarkovWeights.y_lambda_recipe` (`BraidKnotOctonion/SchurTwoBranching.lean`), over any commutative ring with $q$ not a root of unity (`GenericUnits`): every Markov trace at $z = q^3/(q^2+1)$ is $\\sum_\\lambda S_\\lambda/(1+q^2)^n\\, \\chi^\\lambda$ with $S_\\lambda = Q^{n(\\lambda)} \\prod (1 - Q^{2+c})/(1 - Q^h)$, $Q = q^2$; the normaliser is $\\sum_\\mu f^\\mu S_\\mu = (1+q^2)^n$; and $S_\\lambda = 0$ beyond two rows. The cyclotomic denominator of step 5 is `prop:y-lambda-cyclotomic-factorization`. The level computation of step 2 and the worked example are checked in the text only. `yLambdaRecipe_eq_ocneanuWeight` (sibling `.lean`) stays as the finite-$n$ companion." },
     { kind: "status", date: "2026-12-15", body: "`lean.ref` now points at `yLambdaRecipe_eq_ocneanuWeight` (sibling `.lean`): for $\\lambda \\vdash n$, $q \\neq 0$, $q^2 + 1 \\neq 0$ and $q^{2k} \\neq 1$ for $1 \\le k \\le n$, the recipe value $s_{\\lambda,2}(q^2)/Z_n$ equals the Ocneanu weight at $z = q^3/(q^2+1)$, which is the Markov-trace coefficient by `QOU.SchurWeyl.SeminormalRep.eq_wtrace_of_markov` when $q^2$ is not a root of unity at any order (that link needs more than this theorem's $q^{2k} \\neq 1$ for $k \\le n$). Steps 5 and 6 of the recipe (cyclotomic factoring, two-row vanishing) are not covered by this `lean.ref`. The previous `lean.ref` projected a class field, and the class `WenzlRecipeSpec` had no instance (`JonesMarkovCoefficient` was the constant 0); both are marked superseded (independent review 2026-12-15)." },
     {
       kind: "status",

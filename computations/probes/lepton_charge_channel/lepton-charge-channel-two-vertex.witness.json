@@ -32,5 +32,10 @@
  },
  "q0AnchorReason": "a(q0) evaluated at the proton-pinned q0 for display only; exact forms are in Q(q)",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:58:13.911838+00:00",
+ "scriptFile": "lepton_charge_channel_two_vertex_probe.py",
+ "scriptHash": "93cc054e92a3",
+ "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

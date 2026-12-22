@@ -48,11 +48,12 @@
     }
   ],
   "allPassed": true,
+  "scriptFile": "qbeta_c_vs_d_are_different_algebras_probe.py",
   "scriptHash": "770b429a7597",
-  "scriptCommitSha": "unknown",
-  "commitSha": "bfa317911859d6184c6474573c3dd0869bfe69b6",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
   "engine": "python+sympy",
-  "computedAt": "2026-09-06T09:03:32.623119+00:00",
+  "computedAt": "2026-12-22T19:00:54.731399+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
