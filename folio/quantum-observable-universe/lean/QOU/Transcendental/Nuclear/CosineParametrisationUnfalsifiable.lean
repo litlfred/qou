@@ -61,6 +61,9 @@ replacement, and does not derive `α`. It shows the cosine is not *tested* by th
 while the residual sits far above it. Branch 3 of the eigenphase trichotomy
 remains the only place a derivation of `α` could live, and a derivation there
 would justify the cosine independently of anything measured here.
+
+Archimedean step: T3 `cos_departure_le`. The remaining 2 statement(s) of this file are one per module in the `CosineParametrisationUnfalsifiable/` chain; import `QOU.Transcendental.Nuclear.CosineParametrisationUnfalsifiable.CosParametrisationNotInjective` for all of them.
+
 -/
 
 namespace QOU.QBeta
@@ -81,39 +84,5 @@ theorem cos_departure_le {θ : ℝ} (hθ : |θ| ≤ 3 / 50) :
   calc |θ| ^ 4 * (5 / 96) ≤ (3 / 50 : ℝ) ^ 4 * (5 / 96) := by gcongr
     _ ≤ 7 / 10 ^ 7 := by norm_num
 
-/-- **The `c_k` residual dominates it by two orders of magnitude.** With the
-physical phase and the measured residual `r ≥ 7e-5` that the ladder must absorb,
-the cosine's entire signature is at most `r/100`.
-
-This is the file's point: the `c_k` tower is not correcting a cosine, it is
-correcting a quadratic — and it would be the same tower for any function with
-the same second-order behaviour. -/
-theorem ck_residual_dominates_cos_departure {θ r : ℝ}
-    (hθ : |θ| ≤ 3 / 50) (hr : 7 / 10 ^ 5 ≤ r) :
-    100 * |Real.cos θ - (1 - θ ^ 2 / 2)| ≤ r := by
-  have h := cos_departure_le hθ
-  linarith
-
-/-- **The cosine parametrisation is 2-to-1.** Because `cos` is even, the two
-Markov parameters `z₁ ≠ z₂` symmetric about `1 + u/h` give the *same* N=1
-correction. The exact correction is affine in `z` (`traceDelta_cross_mul`) hence
-injective, so passing to the cosine discards a distinction the underlying object
-makes — the algebraic form of the branch ambiguity the corpus met as a
-"square-root branch point 0.062 % above q₀". -/
-theorem cos_parametrisation_not_injective {h u θ₀ : ℝ} (hh : h ≠ 0) (hθ : θ₀ ≠ 0) :
-    (1 + 2 * (u / 2 + θ₀) / h) ≠ (1 + 2 * (u / 2 - θ₀) / h) ∧
-      Real.cos ((1 + 2 * (u / 2 + θ₀) / h - 1) * h / 2 - u / 2)
-        = Real.cos ((1 + 2 * (u / 2 - θ₀) / h - 1) * h / 2 - u / 2) := by
-  constructor
-  · intro hEq
-    have : 2 * (u / 2 + θ₀) / h = 2 * (u / 2 - θ₀) / h := by linarith [hEq]
-    have h4 : 2 * (u / 2 + θ₀) = 2 * (u / 2 - θ₀) := by
-      field_simp at this; linarith
-    exact hθ (by linarith)
-  · have e₁ : (1 + 2 * (u / 2 + θ₀) / h - 1) * h / 2 - u / 2 = θ₀ := by
-      field_simp; ring
-    have e₂ : (1 + 2 * (u / 2 - θ₀) / h - 1) * h / 2 - u / 2 = -θ₀ := by
-      field_simp; ring
-    rw [e₁, e₂, Real.cos_neg]
 
 end QOU.QBeta
