@@ -183,6 +183,7 @@ import BraidKnotOctonion.SkewSYTMaxCorner
 import BraidKnotOctonion.Sl3AltBlockUnits
 import BraidKnotOctonion.Sl3JimboFaithful
 import BraidKnotOctonion.SnIsotypicSpechtSplitInstance
+import BraidKnotOctonion.PieceASpechtCharacter
 import BraidKnotOctonion.SortingInversionMinimality
 import BraidKnotOctonion.SpechtCentralC2Scalar
 import BraidKnotOctonion.SpechtWedderburnGeneral

@@ -14,16 +14,11 @@ export default lemma({
   title:
     "Trace of the central element $C_2 = \\sum_i L_i^2$ on $S^\\mu$ and on the regular representation",
   lean: {
-    ref: "qou:QOU.EightfoldWay.jucys_specht_and_regular_centralC2_trace",
-    validation: "leanok",
+    ref: "qou:QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular",
+    validation: "not_checked",
   },
   uses: ["prop:jucys-murphy-central-elements-qou"],
   cites: ["macdonald1995", "jucys1974", "murphy1992", "sagan2001", "serre1977"],
-  provedIn: {
-    cite: "jucys1974",
-    locator:
-      "symmetric polynomials in Jucys–Murphy elements act on S^μ by content symmetric functions (giving Tr_{S^μ}(Σ L_i²) = dim S^μ · Σ_{□∈μ} c(□)²); regular-representation trace via Artin–Wedderburn in sagan2001, Ch. 1–2",
-  },
   tags: [
     "piece-a",
     "jucys-murphy",
@@ -34,6 +29,11 @@ export default lemma({
     "cell-content",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Proved here, where it was cited to Jucys 1974 before. `lean.ref` now points at `QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular` (`BraidKnotOctonion/PieceASpechtCharacter.lean`), over any field of characteristic $0$: $C_2$ is central in $k[S_n]$; its trace on the Specht module $S^\\mu$, the span of the polytabloids, is $\\dim S^\\mu \\cdot \\sum_{\\square \\in \\mu} c(\\square)^2$; its trace on $k[S_n]$ by left multiplication is the displayed sum over $\\mu \\vdash n$. Axioms: propext, Classical.choice, Quot.sound. The earlier reference (next note) proves the two sums over tableaux but does not mention the module $S^\\mu$ or the operator $C_2$ on it. Bean qou-qmji.",
+    },
     {
       kind: "status",
       date: "2026-12-16",
