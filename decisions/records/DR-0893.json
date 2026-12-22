@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L958",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L958",
+      "ref": "docs/coordination/owner-rulings.md#L1157",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1157",
       "quote": "Keep, fund real Lean … oops. do as recommended … Keep, fund real Lean"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 958"
+      "note": "from owner-rulings.md line 1157"
     }
   ],
   "summary": "`atom-knot-exists` and `stable-atom-decidable` stay as stated, and real Lean is funded for both",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L958",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1157",
   "tags": {
     "roles": [
       "adjudicator",

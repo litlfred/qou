@@ -1736,7 +1736,7 @@ if __name__ == "__main__":
         description="H_{3A} Wedderburn-character binding (task-1 fix)")
     ap.add_argument("--max-A", type=int, default=6,
                     help="Max A to evaluate (p(3A) cost grows fast)")
-    ap.add_argument("--E0", type=float, default=E_0_CALIBRATION_MEV,
+    ap.add_argument("--E0", type=mpf, default=E_0_CALIBRATION_MEV,
                     help="Calibration E_0 in MeV "
                          "(default = β-decay Q = 0.78233356)")
     ap.add_argument("--verbose", "-v", action="store_true")
@@ -1780,7 +1780,7 @@ if __name__ == "__main__":
             print(f"  {name:>6} {A:>3} {3*A:>3} ERR: {e}")
             continue
         dt = time.time() - t0
-        M_total = A * float(M_P_MEV_VALIDATION)
+        M_total = A * M_P_MEV_VALIDATION
         dm = abs(r["B_MeV"] - B_AME) / M_total * 100
         print(f"  {name:>6} {A:>3} {3*A:>3} {r['n_partitions']:>6} "
               f"{float(abs(r['tr_M_atom'])):>14.6e} "
@@ -1807,7 +1807,7 @@ if __name__ == "__main__":
             print(f"  {name:>6} {A:>3} {3*A:>3} ERR: {e}")
             continue
         dt = time.time() - t0
-        M_total = A * float(M_P_MEV_VALIDATION)
+        M_total = A * M_P_MEV_VALIDATION
         dm = abs(r["B_MeV"] - B_AME) / M_total * 100
         print(f"  {name:>6} {A:>3} {3*A:>3} "
               f"{float(r['m_atom_tower_H3A']):>12.3e} "

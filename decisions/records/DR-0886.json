@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L951",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L951"
+      "ref": "docs/coordination/owner-rulings.md#L1148",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1148"
     },
     {
       "kind": "card",
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 951"
+      "note": "from owner-rulings.md line 1148"
     }
   ],
   "summary": "Fix the sim: blocks whose views do not match their pages, so every view opens the page as named (view parameters only; no prose or values)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L951",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1148",
   "tags": {
     "roles": [
       "adjudicator",

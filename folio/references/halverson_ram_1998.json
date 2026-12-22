@@ -5,9 +5,9 @@
     "docId": "9511222v1",
     "dir": "library/9511222v1",
     "pdf": "library/9511222v1/9511222v1.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 26,
-    "sections": 5
+    "sections": 26
   },
   "type": "article-journal",
   "title": "Murnaghan–Nakayama rules for characters of Iwahori–Hecke algebras of classical type",

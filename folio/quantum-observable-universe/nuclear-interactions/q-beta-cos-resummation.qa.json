@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8d30672ab04b",
+          "ts": "db95268dd09c",
+          "lean": "fd2a8578aa19",
+          "lean_statement": "d2f70bb0296c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:06:03.451Z",
+        "reviewed_sha": "8cc4edf9e3daee858a5e2e4db79c166a798be2fc",
+        "evidence": "Only change: removed a sentence linking the retired cos-resummation comparison block; statement, proof and Lean ref unchanged. Reviewed 2026-12-22."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:06:03.451Z"
+}

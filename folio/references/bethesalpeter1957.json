@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bethesalpeter1957",
+  "type": "book",
+  "title": "Quantum Mechanics of One- and Two-Electron Atoms",
+  "author": [
+    {
+      "family": "Bethe",
+      "given": "Hans A."
+    },
+    {
+      "family": "Salpeter",
+      "given": "Edwin E."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1957
+      ]
+    ]
+  },
+  "publisher": "Springer",
+  "publisher-place": "Berlin",
+  "DOI": "10.1007/978-3-662-12869-5"
+}

@@ -5,9 +5,9 @@
     "docId": "arxiv-math-0612592v1",
     "dir": "library/arxiv-math-0612592v1",
     "pdf": "library/arxiv-math-0612592v1/0612592v1.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 16,
-    "sections": 1,
+    "sections": 7,
     "arxiv": "math/0612592v1"
   },
   "type": "article",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L171",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L171",
+      "ref": "docs/coordination/owner-rulings.md#L361",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L361",
       "quote": "Yes, after #10156 merges"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 171"
+      "note": "from owner-rulings.md line 361"
     }
   ],
   "summary": "The S₅-module of H¹(Bring; ℝ) is 2(W⊗sgn), not 2W; the 13 blocks that write \"H¹ = 2W\" are corrected after PR #10156 merges",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L171",
+  "targetLabel": "docs/coordination/owner-rulings.md#L361",
   "tags": {
     "roles": [
       "adjudicator",

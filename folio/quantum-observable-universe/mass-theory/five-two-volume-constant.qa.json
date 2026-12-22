@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6425594a0a57",
+          "ts": "ddcd56470d09",
+          "lean": "a95fbb000720",
+          "lean_statement": "0f299c837f17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T00:46:10.920Z",
+        "reviewed_sha": "c9d78411f65b6e4f3687dd251a566fa98c2ccbed",
+        "evidence": "Statement and proof unchanged. lean.ref VOL_5_2_two_forms is item 1; items 2 to 4 are separate declarations, as before this edit. The edit is in the closing context paragraph: the volume of H^3/Gamma is proved by quotientVolume_fiveTwo_proved.",
+        "notes": "Reviewed by the session that made the edit; not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T00:46:10.920Z"
+}

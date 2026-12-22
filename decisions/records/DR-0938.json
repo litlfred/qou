@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L975",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L975",
+      "ref": "docs/coordination/owner-rulings.md#L1176",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1176",
       "quote": "What's all of these results and the reorg lands do a merge train and site and PDF republish."
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 975"
+      "note": "from owner-rulings.md line 1176"
     }
   ],
   "summary": "Run a merge train for today's results and the reorganisation, then republish the site and the PDF",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L975",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1176",
   "tags": {
     "roles": [
       "adjudicator",

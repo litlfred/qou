@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1328",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the…",
+  "decides": "Adopt the trace-based crossing energy in the paper?",
+  "statement": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the general bound `d ≤ p + m` with equality on homogeneous words is cited (Morton–Franks–Williams), and the cases the corpus uses are proved in Lean.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Derive sinh part from a trace",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1297",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1297",
+      "quote": "Derive sinh part from a trace … Adopt, citing MFW … lean prove"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14190",
+      "url": "https://github.com/litlfred/qou/pull/14190"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1297"
+    }
+  ],
+  "summary": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1297",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14190",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
