@@ -1,4 +1,3 @@
-**Archimedean specialisation.** **Conditional on the standard dilogarithm functional equations and on the dilogarithm closed form of $\int_0^{a}\ln(1-e^{-2s})\,ds$.**
 Let $S(q) = \sum_{n\ge 0} \prod_{j=1}^{n}(1-q^{j})(1-q^{-j})$ be the $4_1$
 Kashaev–Habiro cyclotomic tail, evaluated at real $q = e^{t}$ (the archimedean
 $\rho_\infty$ face). Then:
