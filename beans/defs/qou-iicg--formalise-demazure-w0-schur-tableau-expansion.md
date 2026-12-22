@@ -1,6 +1,5 @@
 ---
 # qou-iicg
-$schema: bean/1.0.0
 title: Formalise in Lean D_{w0}(lambda) = s_lambda and its tableau expansion at the principal specialisation (prop:demazure-fiber-markov-trace, cited fulton-harris1991/macdonald1995)
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T17:00:00Z
-updated_at: 2026-12-22T15:33:44Z
+updated_at: 2026-12-22T15:45:13Z
 parent: qou-rtxm
 ---
 
@@ -31,3 +30,8 @@ RESEARCH: Mathlib has no Schur polynomials, Demazure or divided-difference opera
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed by backlog lane 2. First step: isobaric divided differences on MvPolynomial and the tableau sum at w0.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Proved: Demazure.fiber_trace (HeckeTemperleyLieb/DemazureFiberTrace.lean) on DemazureCharacter.lean and MathlibExt/DemazureOperator.lean. Demazure operators on MvPolynomial (Fin (n+1)) Z, braid relations, independence of the reduced word (Matsumoto), Weyl character formula at w0, and the sum over semistandard tableaux; axioms propext, Classical.choice, Quot.sound. Text of prop:demazure-fiber-markov-trace updated; fulton-harris1991 is no longer cited there, so its locators need no check. Local branch lane2-demazure (31c0a93ee7), waiting for the owner card.
