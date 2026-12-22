@@ -1,0 +1,87 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-hep-th-9310070v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-hep-th-9310070v1#thm-page-006-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "6-6",
+    "block": "thm-page-006-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 18,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/quantum-observable-universes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/speculative-open-problems/q-geometric-langlands",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/speculative-open-problems/q-geometric-langlands"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus/BraidKnot",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/lean/QCalculus/BraidKnot"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/lean/QOU/Transcendental/QCalculus"
+    },
+    {
+     "path": "folio/speculative-open-problems/vol41-transcendence-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/speculative-open-problems/vol41-transcendence-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Quantum dilogarithm",
+  "reference": "faddeev_kashaev1994",
+  "authors": [
+   "Ludwig D. Faddeev",
+   "Rinat M. Kashaev"
+  ],
+  "issued": "1994",
+  "container": "Modern Physics Letters A",
+  "url": "https://arxiv.org/abs/hep-th/9310070"
+ }
+}

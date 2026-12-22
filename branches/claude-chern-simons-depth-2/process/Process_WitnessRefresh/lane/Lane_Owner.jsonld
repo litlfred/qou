@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/process/Process_WitnessRefresh/lane/Lane_Owner.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/chern-simons-depth-2",
+    "sha": "1732a23f9364e54b0c81f188809dfc9cb5f45c55",
+    "pr": "claude/chern-simons-depth-2",
+    "run": "51097035473"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/process/Process_WitnessRefresh/lane/Lane_Owner",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/Lane",
+      "name": "Owner (the paper's author)",
+      "partOf": "https://litlfred.github.io/qou/process/Process_WitnessRefresh",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
+    }
+  ]
+}

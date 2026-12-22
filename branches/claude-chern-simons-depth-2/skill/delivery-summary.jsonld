@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/delivery-summary.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/chern-simons-depth-2",
+    "sha": "1732a23f9364e54b0c81f188809dfc9cb5f45c55",
+    "pr": "claude/chern-simons-depth-2",
+    "run": "51097035473"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/delivery-summary",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "delivery-summary",
+      "title": "Delivery Summary",
+      "description": "Post-delivery summary with server restart command and viewer links",
+      "instructionsPath": "skills/local/delivery-summary.md",
+      "instructionLines": 182,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

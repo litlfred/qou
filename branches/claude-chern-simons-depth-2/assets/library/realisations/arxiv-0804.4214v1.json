@@ -1,0 +1,91 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0804.4214v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0804.4214v1#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "4-8"
+   },
+   {
+    "claim": "arxiv-0804.4214v1#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "4-8"
+   },
+   {
+    "claim": "arxiv-0804.4214v1#theorem:3.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.3",
+    "pages": "4-8"
+   },
+   {
+    "claim": "arxiv-0804.4214v1#lemma:3.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.2",
+    "pages": "4-8"
+   },
+   {
+    "claim": "arxiv-0804.4214v1#example:3.4",
+    "kind": "example",
+    "status": "none",
+    "number": "3.4",
+    "pages": "4-8"
+   },
+   {
+    "claim": "arxiv-0804.4214v1#example:3.5",
+    "kind": "example",
+    "status": "none",
+    "number": "3.5",
+    "pages": "4-8"
+   },
+   {
+    "claim": "arxiv-0804.4214v1#proposition:4.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.2",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-0804.4214v1#corollary:4.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.4",
+    "pages": "8-11"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/1732a23f9364e54b0c81f188809dfc9cb5f45c55/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On the idempotents of Hecke algebras",
+  "reference": "isaev-ogievetsky2008",
+  "authors": [
+   "A. P. Isaev",
+   "O. V. Ogievetsky"
+  ],
+  "issued": "2008",
+  "container": "Letters in Mathematical Physics",
+  "url": "https://arxiv.org/abs/0804.4214"
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/symbiotic-interaction.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/chern-simons-depth-2",
+    "sha": "1732a23f9364e54b0c81f188809dfc9cb5f45c55",
+    "pr": "claude/chern-simons-depth-2",
+    "run": "51097035473"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/symbiotic-interaction",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "symbiotic-interaction",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/symbiotic-interaction.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}

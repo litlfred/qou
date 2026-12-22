@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/rendering-auditor.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/chern-simons-depth-2",
+    "sha": "1732a23f9364e54b0c81f188809dfc9cb5f45c55",
+    "pr": "claude/chern-simons-depth-2",
+    "run": "51097035473"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/rendering-auditor",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "rendering-auditor",
+      "title": "Rendering Auditor (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `rendering-auditor` skill (multi-pass rendering auditor for content blocks). Holds only qou's notation-register rows for Pass 2; read the sci skill first.",
+      "instructionsPath": "skills/local/rendering-auditor.md",
+      "instructionLines": 56,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/dashboard-low.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/chern-simons-depth-2",
+    "sha": "1732a23f9364e54b0c81f188809dfc9cb5f45c55",
+    "pr": "claude/chern-simons-depth-2",
+    "run": "51097035473"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/dashboard-low",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "dashboard-low",
+      "title": "/dashboard-low",
+      "description": "Mass-binding dashboard for the LOW isotopes (²H–⁷Li). Prints binding B, error (B_AME/B), and mass M for the forms the producer actually reports (B_can⁰ / B_sym / B_tetra / B_qCLT_fac / E_C) against AME2020, from the one canonical Jones–Markov trace at α = E₀. No args.",
+      "instructionsPath": "skills/local/dashboard-low.md",
+      "instructionLines": 17,
+      "inputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}
