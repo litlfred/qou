@@ -2,7 +2,7 @@
 # qou-slck
 $schema: bean/1.0.0
 title: '#7705 dispatch B: GL_n vector rep K^n with the Hecke R-matrix as a nondegenerate OS(z,t) datum; go to the trace'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-10-12T18:13:10Z
@@ -45,3 +45,5 @@ OS faithfulness is closed for m+1 ≤ n. **Still open:** m+1 > n. This bean now 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-22 (thread "Prove cited descent and Bring results in Lean"): claimed. Target: the case m+1 > n (the action is not injective; the q-antisymmetriser is in the kernel).

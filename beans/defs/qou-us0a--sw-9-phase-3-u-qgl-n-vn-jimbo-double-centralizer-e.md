@@ -75,3 +75,5 @@ Generic q over an ordered field is done: `range_jimbo_eq_commutant` / `_cartan` 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-22: checked; the remaining any-field case is covered by `QuantumGL.quantum_schur_weyl_duality` (any field, q nonzero and not a root of unity) of bean qou-qy9v, waiting for its PR. Close when that merges; a root of unity stays open.
