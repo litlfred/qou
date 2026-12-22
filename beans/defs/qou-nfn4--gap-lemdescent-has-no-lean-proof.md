@@ -2,7 +2,7 @@
 # qou-nfn4
 $schema: bean/1.0.0
 title: 'GAP: lem:descent has no Lean proof'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -28,3 +28,5 @@ STILL OPEN (keep this bean open): (1) J¹(A) is not defined in Lean, and the cla
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-22 (thread "Prove cited descent and Bring results in Lean"): claimed. Target: T(A) = Sym_A(Omega^1) of a commutative Hopf algebra is a Hopf algebra over any commutative ring, with l and r Hopf maps, and the tower at every level (proof Step 1).
