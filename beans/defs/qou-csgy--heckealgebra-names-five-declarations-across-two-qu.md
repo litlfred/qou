@@ -2,7 +2,7 @@
 # qou-csgy
 $schema: bean/1.0.0
 title: HeckeAlgebra names five declarations across two quadratic conventions
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -87,3 +87,5 @@ where the near-miss actually happened.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8402, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+- 2026-12-22 claimed by thread "Build knot-theory Lean layer" (lane A drain): re-measured on main, 4 declarations remain (HeckeTemperleyLieb/{Algebra,MarkovTraceOnHecke,IwahoriHeckeAlgebra}.lean); doing option 1 (qualify citation sites).
