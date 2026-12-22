@@ -2,7 +2,7 @@
 # qou-wkgp
 $schema: bean/1.0.0
 title: 'GAP: conj:gram-determinant-plancherel-ratio has no well-typed statement — Plancherel product vs det G_cl/det G_q'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean
     - alpha-em
 created_at: 2026-11-20T16:00:00Z
-updated_at: 2026-12-22T10:33:58Z
+updated_at: 2026-12-22T10:38:36Z
 parent: qou-3l2l
 ---
 
@@ -38,3 +38,7 @@ here would be a trap.
 Does NOT affect any scored row: m_K/m_pi's alpha uses det G_cl/det G_q directly.
 
 _2026-12-22T10:33:58Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Completed: subject retired.** `conj:gram-determinant-plancherel-ratio` was moved to the recycle bin in commit `c82a1f42e19` ("Retire conj:gram-determinant-plancherel-ratio and its interpretation remark to fsh-guts"); `git grep` finds it in `folio/` only as a stale generated row of `notation/definition-index.md` (line 1161), which the next `bun scripts/gen-volume-indices.ts` drops. There is no live statement left to type.
+Checked against qou `main` at `9f00384e0b`.
