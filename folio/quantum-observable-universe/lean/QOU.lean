@@ -2706,6 +2706,7 @@ import QOU.Nuclear.UnifiedHamiltonianDifferenceLaws
 import QOU.Nuclear.UnifiedTopologicalAtlasWeld
 import QOU.Nuclear.UniversalScaleMinimax
 import QOU.Nuclear.WignerCoefficientFromChannelSplit
+import QOU.Nuclear.NucleonPairSums
 import QOU.Nuclear.QHaarChannelSplit
 import QOU.Nuclear.UqSU4CasimirContentIdentity
 import QOU.Nuclear.UqSU4CasimirFromFullTwist

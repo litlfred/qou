@@ -14,8 +14,8 @@ A state is a function of the `A` spins and the `A` isospins. The spin operators 
 operators, written without complex numbers: `σ_x` flips a spin, `σ_z` multiplies by its sign, and
 `σ_y σ_y'` of two particles is `−W W'` with `W = σ_z σ_x`.
 
-1. **Dirac's exchange identity** (`pauliDot_eq`): `σ_i · σ_j = 2 P_ij − 1`, `P_ij` the exchange of the
-   two spins. If the spins agree, `σ_z σ_z'` gives `1` and the flips cancel. If they differ,
+1. **Dirac's exchange identity** (`pauliDot_eq`): `σ_i · σ_j = 2 P_ij − 1`, `P_ij` the exchange of
+   the two spins. If the spins agree, `σ_z σ_z'` gives `1` and the flips cancel. If they differ,
    `σ_z σ_z'` gives `−1` and flipping both is the exchange.
 2. **Spin and isospin pair sums** (`four_smul_sum_exchange`): `(Σ_i σ_i)²` has `A` diagonal terms,
    each `3`, and every pair twice, so `4 Σ_{i<j} P_ij = 4S² + A(A − 4)`.
@@ -89,7 +89,8 @@ theorem flip_flip_eq_swap {i j : Fin A} (hij : i ≠ j) (x : Fin A → Bool) (h 
     revert h; cases x i <;> cases x k <;> simp
   · by_cases h2 : k = i
     · subst h2
-      simp only [flip, Function.update_self, Function.comp, swap_apply_left, Function.update_of_ne h1]
+      simp only [flip, Function.update_self, Function.comp, swap_apply_left,
+        Function.update_of_ne h1]
       revert h; cases x k <;> cases x j <;> simp
     · simp [flip, Function.update_of_ne h1, Function.update_of_ne h2, swap_apply_of_ne_of_ne h2 h1]
 
@@ -98,7 +99,8 @@ theorem pauliDot_eq {i j : Fin A} (hij : i ≠ j) (f : (Fin A → Bool) → M) :
     pauliDot i j f = (2 : ℤ) • permute (swap i j) f - f := by
   funext x
   have e2 : flip i x j = x j := by simp [flip, Function.update_of_ne hij.symm]
-  simp only [pauliDot, pauliX, pauliW, pauliZ, permute, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, e2]
+  simp only [pauliDot, pauliX, pauliW, pauliZ, permute, Pi.add_apply, Pi.sub_apply, Pi.smul_apply,
+    e2]
   by_cases h : x i = x j
   · have e : x ∘ swap i j = x := by
       funext k
@@ -113,7 +115,8 @@ theorem pauliDot_eq {i j : Fin A} (hij : i ≠ j) (f : (Fin A → Bool) → M) :
     revert h
     cases x i <;> cases x j <;> simp [sg, two_smul] <;> abel
 
-theorem sum_sum_eq {N : Type*} [AddCommGroup N] (g : Fin A → Fin A → N) (hg : ∀ i j, g i j = g j i) :
+theorem sum_sum_eq {N : Type*} [AddCommGroup N] (g : Fin A → Fin A → N)
+    (hg : ∀ i j, g i j = g j i) :
     ∑ i, ∑ j, g i j = ∑ i, g i i + (2 : ℤ) • ∑ p ∈ pairs A, g p.1 p.2 := by
   have h0 : ∑ i, ∑ j, g i j = ∑ p : Fin A × Fin A, g p.1 p.2 := (Fintype.sum_prod_type' g).symm
   have h1 : ∑ p ∈ univ.filter (fun p : Fin A × Fin A => p.2 < p.1), g p.1 p.2
@@ -130,8 +133,8 @@ theorem sum_sum_eq {N : Type*} [AddCommGroup N] (g : Fin A → Fin A → N) (hg 
     · simp [h, h.ne, h.le.not_gt]
     · simp [h]
     · simp [h, h.ne', h.le.not_gt]
-  rw [h0, sum_congr rfl fun p _ => h3 p, sum_add_distrib, sum_add_distrib, ← sum_filter, ← sum_filter,
-    ← sum_filter, h1, h2, two_smul]
+  rw [h0, sum_congr rfl fun p _ => h3 p, sum_add_distrib, sum_add_distrib, ← sum_filter,
+    ← sum_filter, ← sum_filter, h1, h2, two_smul]
   simp only [pairs]
   abel
 
@@ -206,8 +209,8 @@ theorem four_smul_sum_isoEx (ψ : State A M) :
   rw [Pi.smul_apply, sum_apply, Pi.add_apply, Pi.smul_apply]
   exact h
 
-/-- **Fermions**: if exchanging two nucleons completely (position, spin and isospin) changes the sign
-of the state, then the exchange of their positions is `r_ij = −(st)_ij`. -/
+/-- **Fermions**: if exchanging two nucleons completely (position, spin and isospin) changes the
+sign of the state, then the exchange of their positions is `r_ij = −(st)_ij`. -/
 theorem position_exchange {Q N : Type*} [AddCommGroup N] {ψ : State A ((Fin A → Q) → N)}
     (i j : Fin A)
     (hψ : ∀ x y r, ψ (x ∘ swap i j) (y ∘ swap i j) (r ∘ swap i j) = -ψ x y r) :
@@ -220,8 +223,8 @@ theorem position_exchange {Q N : Type*} [AddCommGroup N] {ψ : State A ((Fin A �
 
 variable {R : Type*} [CommRing R] [Module R M]
 
-/-- A state with definite total spin, isospin and spin–isospin shape: `4S² = S2`, `4T² = T2`, and the
-sum of all transpositions of the spin–isospin labels is `c`. -/
+/-- A state with definite total spin, isospin and spin–isospin shape: `4S² = S2`, `4T² = T2`, and
+the sum of all transpositions of the spin–isospin labels is `c`. -/
 structure IsLevel (S2 T2 c : R) (ψ : State A M) : Prop where
   spin : fourS ψ = S2 • ψ
   iso : fourT ψ = T2 • ψ
@@ -261,8 +264,8 @@ theorem pairSums_of_state [NoZeroSMulDivisors R M] {S2 T2 c sumS sumT sumST nEve
 def force4 (Sig Del : R) (p : Fin A × Fin A) (ψ : State A M) : State A M :=
   Sig • (ψ - spinEx p (isoEx p ψ)) + Del • (spinEx p ψ - isoEx p ψ)
 
-/-- **The even-pair sum of the force.** `(1 − st)/2` projects on the even pairs; twice the sum of the
-projected forces is `2(2Σ N_even + Δ(sumS − sumT))`. -/
+/-- **The even-pair sum of the force.** `(1 − st)/2` projects on the even pairs; twice the sum of
+the projected forces is `2(2Σ N_even + Δ(sumS − sumT))`. -/
 theorem sum_even_force4 {sumS sumT nEven : R} (Sig Del : R) {ψ : State A M}
     (hS : ∑ p ∈ pairs A, spinEx p ψ = sumS • ψ) (hT : ∑ p ∈ pairs A, isoEx p ψ = sumT • ψ)
     (hN : ∑ p ∈ pairs A, (ψ - spinEx p (isoEx p ψ)) = (2 * nEven) • ψ) :
@@ -276,8 +279,8 @@ theorem sum_even_force4 {sumS sumT nEven : R} (Sig Del : R) {ψ : State A M}
     funext x y
     simp only [force4, spinEx, isoEx, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, inv]
     module
-  rw [sum_congr rfl fun p _ => e p, sum_add_distrib, ← smul_sum, ← smul_sum, hN, sum_sub_distrib, hS,
-    hT]
+  rw [sum_congr rfl fun p _ => e p, sum_add_distrib, ← smul_sum, ← smul_sum, hN, sum_sub_distrib,
+    hS, hT]
   module
 
 /-- **The contact energy of a nucleus, on its states.** `ψ` is a state of `A` nucleons with
@@ -293,8 +296,8 @@ theorem contact_energy_of_state [NoZeroSMulDivisors R M] (h2 : IsLeftRegular (2 
       (2 * evenSumF4) • ψ)
     (hContact : 8 * nEven * E = z * A * evenSumF4) :
     32 * nEven * E = 8 * z * A * Sig * nEven + z * A * Del * (S2 - T2) := by
-  refine WignerCoefficientFromChannelSplit.contact_energy (A : R) S2 T2 c sumS sumT c nEven z Sig Del
-    E evenSumF4 (pairSums_of_state h0 h hS hT h.shape hN) (h2 ?_) hContact
+  refine WignerCoefficientFromChannelSplit.contact_energy (A : R) S2 T2 c sumS sumT c nEven z Sig
+    Del E evenSumF4 (pairSums_of_state h0 h hS hT h.shape hN) (h2 ?_) hContact
   obtain ⟨x, hx⟩ := Function.ne_iff.1 h0
   obtain ⟨y, hy⟩ := Function.ne_iff.1 hx
   have e := congrFun (congrFun (hF.symm.trans (sum_even_force4 Sig Del hS hT hN)) x) y
