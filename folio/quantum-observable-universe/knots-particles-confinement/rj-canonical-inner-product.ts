@@ -31,11 +31,11 @@ export default proposition({
       date: "2026-12-22",
       body:
         "Proved instead of cited (`qou-q425`). `QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form` " +
-        "(`BraidKnotOctonion/RossoJonesForm.lean`) states all three parts for every $r = n + 1$, over a field of " +
+        "(`BraidKnotOctonion/RossoJonesForm.lean`) states the three parts for every $r = n + 1$, except the topological identifications (the full twist, the closure of $\\gamma^s$, the Jones polynomial as a link invariant) and the Adams-operation reading of the signs, over a field of " +
         "characteristic zero with $q \\neq 0$ not a root of unity: existence and uniqueness of the Markov trace at " +
         "$z = q^3/(q^2+1) = q^2/[2]_q$; $[2]_q^r\\,\\mathrm{tr}_M = \\sum_\\lambda d_\\lambda \\chi_\\lambda$; the values " +
         "$d_\\lambda \\delta_{\\lambda\\mu}$ for any choice of minimal idempotents; the radical; that diagonality with the value " +
-        "at $1$ leaves the form undetermined once there are two two-row classes; the full twist scalar; and for " +
+        "at $1$ leaves the form undetermined once there are two classes with at most two rows; the full twist scalar; and for " +
         "$\\gcd(r, s) = 1$ the signed hook sum, its closed form and the Jones polynomial of $\\tau(r, s)$ at $t = q^{-2}$ in " +
         "closed form. Rosso--Jones, Wenzl and Jones stay in `cites` as the original sources.",
     },
@@ -55,7 +55,7 @@ export default proposition({
       kind: "status",
       date: "2026-10-10",
       body:
-        "**Lean status on 2026-10-10.** `QOU/Archimedean/rj_canonical_inner_product.lean` " +
+        "**Lean status on 2026-10-10.** `QOU/MassTheory/rj_canonical_inner_product.lean` " +
         "no longer carries the self-assuming `HeckeRepRingContext` (its fields " +
         "`claim_unique_up_to_scalar`, false, and `jonesPoly_eq_eval`, the convention-C sum, were " +
         "projected out as theorems). Proved over a generic field: `z = q^2/[2] = z_D`; the " +
@@ -65,11 +65,11 @@ export default proposition({
         "computed in `H_3(q)` from the Hecke, braid and Markov relations (`h3Trace_rossoJones`, " +
         "`h3Trace_rossoJones_coprime`, `h3_markov_rossoJones`), and Markov uniqueness on `H_3` is " +
         "proved (`H3.markov3_unique_adjoin`). Part (iii) at `r = 4` for every `s` and every " +
-        "Markov trace is in `QOU/Archimedean/RossoJonesH4.lean` (`h4_markov_rossoJones`): " +
+        "Markov trace is in `QOU/MassTheory/RossoJonesH4.lean` (`h4_markov_rossoJones`): " +
         "`[2]^4 tr((s1 s2 s3)^s) = [5] q^(3s) + [3] q^s chi4(s) + chi2(s)`, `chi4 = 3` if `4 | s` " +
         "else `-1`, `chi2 = 2` if `2 | s` else `0`; for odd `s` this is `[5] q^(3s) - [3] q^s`. " +
-        "Markov uniqueness holds for every `r` (`QOU/IwahoriHecke/JonesNormalForm.lean`), and " +
-        "`QOU/IwahoriHecke/MarkovTransfer.lean` shows the torus-braid trace is the same in every " +
+        "Markov uniqueness holds for every `r` (`HeckeTemperleyLieb/JonesNormalForm.lean`), and " +
+        "`HeckeTemperleyLieb/MarkovTransfer.lean` shows the torus-braid trace is the same in every " +
         "Hecke-family algebra, so a closed form at a given `r` needs one model with a Markov " +
         "trace. Part (iii) for general `r` is proved since 2026-12-22 (note above); it was also checked in " +
         "exact arithmetic for `r = 2, 3, 4` by `computations/probes/rj_inner_product_conventionD_torus_probe.py`. " +
