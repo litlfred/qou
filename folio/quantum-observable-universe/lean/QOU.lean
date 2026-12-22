@@ -383,6 +383,7 @@ import MathlibExt.BoundedOrderWronskian
 import MathlibExt.CategoricalPolyJets
 import MathlibExt.CauchyBinet
 import MathlibExt.CechH2ColimitAndBundleClassification
+import MathlibExt.CellularEulerFibration
 import MathlibExt.ColourCubicDiscriminant
 import MathlibExt.CombinatorialMapEuler
 import MathlibExt.CombinatorialMapQuotient
@@ -495,6 +496,7 @@ import MathlibExt.SeparatedHeight
 import MathlibExt.SeparatedIndex
 import MathlibExt.SeparatedRepresentation
 import MathlibExt.SeparatedWronskian
+import MathlibExt.SheafCohomologyVanishing
 import MathlibExt.Sl2Classification
 import MathlibExt.Sl2ClebschGordan
 import MathlibExt.Sl2HighestWeight
@@ -4140,9 +4142,12 @@ import QOU.Transcendental.BringsSurface.BringUTContactChirality.IotaPullbackAlph
 import QOU.Transcendental.BringsSurface.BringUTContactChirality.LegendrianDuality
 import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebContractionZero
 import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebPositivelyTransverse
+import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit
+import QOU.Transcendental.BringsSurface.CartanOrderedProductLimit
 import QOU.Transcendental.BringsSurface.ChartStep
 import QOU.Transcendental.BringsSurface.ChartStep.SymmZero
 import QOU.Transcendental.BringsSurface.ChartStep.IsCyclicStabilizerOfChart
+import QOU.Transcendental.BringsSurface.CirclePeriodResidue
 import QOU.Transcendental.BringsSurface.ConditionalClasses
 import QOU.Transcendental.BringsSurface.ConditionalCorollaries
 import QOU.Transcendental.BringsSurface.IdentityTheorem
@@ -6523,6 +6528,8 @@ import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.HopfCubicOddCarrier
 import TwistedFrobeniusHopf.PairingGaugeFluctuation
+import TwistedFrobeniusHopf.TangentHopf
+import TwistedFrobeniusHopf.TangentHopfNoIntegral
 import TwistedFrobeniusHopf.TwistedAmbidextrousAdjunction
 import TwistedFrobeniusHopf.frobenius_dagger_positive_definite
 import TwistedFrobeniusHopf.frobenius_relation
