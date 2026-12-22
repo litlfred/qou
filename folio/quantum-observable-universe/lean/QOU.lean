@@ -2754,6 +2754,7 @@ import QOU.PreTranscription.T2FureyTrioOfTrialities
 import QOU.PreTranscription.T2FureyRoadmapCore
 import QOU.PreTranscription.T2FureyRoadmapElectroweak
 import QOU.PreTranscription.T2FureySuperalgebraPeirce
+import QOU.StandardModel.ConjugateSectorMassAllN
 import QOU.StandardModel.FureySuperalgebraQ
 import QOU.StandardModel.FureySuperalgebraTrace
 import QOU.StandardModel.FureySuperalgebra
