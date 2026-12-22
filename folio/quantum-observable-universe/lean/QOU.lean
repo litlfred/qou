@@ -56,6 +56,7 @@ import BraidKnotOctonion.HeckeWedderburnGeneral
 import BraidKnotOctonion.SeminormalIrreducibles
 import BraidKnotOctonion.HomflySkeinReference
 import BraidKnotOctonion.HookContentTelescope
+import BraidKnotOctonion.HookProductAddBox
 import BraidKnotOctonion.HookLengthFormula
 import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
 import BraidKnotOctonion.IdentityIHLFBridge
