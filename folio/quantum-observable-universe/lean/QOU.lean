@@ -697,6 +697,12 @@ import QOU.BraidsAndKnots.IsospinMurphyOctet
 import QOU.BraidsAndKnots.IsotopeWord
 import QOU.BraidsAndKnots.KLRAlgebraBasic
 import QOU.BraidsAndKnots.AssociatorLaws
+import QOU.BraidsAndKnots.AssociatorLaws.BlockEnd
+import QOU.BraidsAndKnots.AssociatorLaws.BraidedCategory
+import QOU.BraidsAndKnots.AssociatorLaws.FourStrand
+import QOU.BraidsAndKnots.AssociatorLaws.Hexagon
+import QOU.BraidsAndKnots.AssociatorLaws.InfinitesimalBraiding
+import QOU.BraidsAndKnots.AssociatorLaws.Nilpotent
 import QOU.BraidsAndKnots.KZResidues
 import QOU.BraidsAndKnots.KZShiftFormal
 import QOU.BraidsAndKnots.KashiwaraCrystalBasicInstances
@@ -3883,6 +3889,7 @@ import QOU.Transcendental.BraidsAndKnots.Drinfeld.Natural
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Pentagon
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Transport
 import QOU.Transcendental.BraidsAndKnots.Drinfeld.Whisker
+import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteCategory
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteClass
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FiniteNorm
 import QOU.Transcendental.BraidsAndKnots.AssociatorLaws.FinitePhi
