@@ -133,21 +133,30 @@ def main():
                     "qbk2_peak": list(qbk2_peak), "shadow_price_peak": list(sp_peak)})
 
     all_passed = all(ok for _, ok in asserts)
+    # The verdict follows the checks above (bean qou-ncyx, 2026-12-22). It used
+    # to be one fixed string that called [5,1] active whatever the LP said;
+    # after the exact deuteron LP (63f7ab425b) [5,1] is the only inactive
+    # block and that string contradicted this witness's own data.
+    support = w_in_active > mpf("0.85")
+    head = (
+        "SUPPORTED (multi-channel)" if support else "NOT SUPPORTED") + (
+        "; the [5,1] reading holds" if five_one_active else
+        "; the [5,1] reading does NOT hold")
     verdict = (
-        "CONFIRMED (multi-channel). Deuteron binding is genuinely MULTI-CHANNEL — the "
-        f"LP-dual has {len(active)} active blocks, not one — so the right test is "
-        "multi-channel SUPPORT, not a single dominant channel. [5,1] IS one of the "
-        f"active channels (y_star={ymap[five_one]:.3f}>0), and {w_in_active*100:.0f}% of "
-        "the qbk2 +1/2 form-B correction is supported on the active set; the inactive "
-        f"blocks (including the LARGEST, {list(largest_block)} dim "
-        f"{oj.dim_sn(list(largest_block))}) carry only {w_in_inactive*100:.1f}% — so the "
-        "qbk2 correction lives on the active binding manifold and is NOT merely tracking "
-        "dimension. The qbk2 propagator and the LP shadow prices weight that shared "
-        f"manifold differently (qbk2 peaks {list(qbk2_peak)}; shadow price peaks "
-        f"{list(sp_peak)} where y_λ is tiny), as expected for two distinct quantities on "
-        "a multi-channel state. So the [5,1]-concentration is NOT a fragile artifact: it "
-        "is the qbk2 correction sitting on the multi-channel active binding manifold. No "
-        "fit; canonical duals consumed, not re-solved."
+        f"{head}. The deuteron LP-dual has {len(active)} active blocks, so the test "
+        "is multi-channel SUPPORT, not one dominant channel. "
+        f"{w_in_active*100:.1f}% of the qbk2 +1/2 form-B correction lies on the active "
+        f"set and {w_in_inactive*100:.1f}% on the inactive blocks "
+        f"{sorted([list(a) for a in inactive])}; the correction peaks on "
+        f"{list(qbk2_peak)} ({'active' if qbk2_peak in active else 'inactive'}). "
+        f"[5,1] has y_star = {_d(mpf(str(ymap[five_one]))):.4f} and is "
+        f"{'ACTIVE' if five_one_active else 'INACTIVE'}, carrying "
+        f"{_d(fabs(qbk2[five_one]) / qtot * 100):.1f}% of the correction. The largest "
+        f"block {list(largest_block)} (dim {oj.dim_sn(list(largest_block))}) is "
+        f"{'active' if largest_block in active else 'inactive'} and carries "
+        f"{_d(largest_share * 100):.1f}%, so the correction does not track dimension. "
+        f"Shadow prices peak on {list(sp_peak)}. No fit; canonical duals consumed, not "
+        "re-solved."
     )
     print("\n" + ("ALL PASSED" if all_passed else "SOME FAILED (note (3) is a ~~ diagnostic, not a gate)"))
     print("VERDICT:", verdict)
@@ -156,7 +165,8 @@ def main():
         "computation": "qbk2_reeb_vs_lp_dual_active_channel",
         "description": ("Cross-tabulate the qbk2 +1/2 form-B per-block binding correction "
                         "against the canonical deuteron operator-selection LP-dual active set "
-                        "(shadow prices). Tests whether [5,1] (72% of the qbk2 correction) is "
+                        "(shadow prices). Tests whether [5,1] (72% of the qbk2 correction on the "
+                        "pre-2026-12-15 LP inputs) is "
                         "an active binding channel."),
         "discipline": "no fit; consumes canonical deuteron LP duals (no re-solve); audit-only",
         "consumes_witness": "computations/deuteron-real-sdp.witness.json",

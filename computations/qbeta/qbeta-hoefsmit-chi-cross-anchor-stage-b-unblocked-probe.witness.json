@@ -1,40 +1,64 @@
 {
-  "engine": "python+numpy+scipy+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T20:28:05.523580+00:00",
-  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "engine": "python+sympy+pyhecke_native+mpmath",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T11:44:13.867228+00:00",
+  "commitSha": "f43ffba5521c40251b0c84e6ccaab7a1f98f4f7b",
   "assertions": [
     {
-      "name": "stage_b_pass_regression_and_q_stability",
+      "name": "exact_characters_are_q3_0_minus_qinv3",
       "computed": 1,
       "expected": 1,
       "passed": true,
       "tolerance": 0,
-      "source": "Stage B dual gate: (i) regression — chi at q_p must match PR #1851's published values to 8 dps after the chi_lambda_braid fix (pass q_value through to build_seminormal_matrices); (ii) cross-anchor — all 3 Wedderburn blocks must swing < 1e-6 across q_p/q_μ (substrate scale ~1e-8). PASS unblocks Stage C N=k extraction; the operator-level F(u) is q-stable per block (finer-grained confirmation of PR #1836's scalar q-stability)."
+      "source": "symbolic Hoefsmit characters of sigma_0 sigma_1 sigma_0 on H_3(q)"
+    },
+    {
+      "name": "numeric_kernel_agrees_with_closed_forms",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "60-digit native kernel at both anchors, within 1e-45"
+    },
+    {
+      "name": "swing_is_three_dq_over_q",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "first-order expansion of q^3 and q^-3, second order bounded by 10 (dq/q)^2"
+    },
+    {
+      "name": "out_of_range_generator_is_refused",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "generator 0 is outside 1..2 for n = 3 (Python fallback)"
     }
   ],
   "allPassed": true,
-  "durationMs": 369,
+  "durationMs": 729,
   "computation": "qbeta-hoefsmit-chi-cross-anchor-stage-b-unblocked-probe",
   "scriptFile": "qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py",
-  "scriptHash": "487a85335f58",
-  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "scriptHash": "84e3d29b6ce6",
+  "scriptCommitSha": "74a6a295f3b6576e8005c3d65449be4b294d340a",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
-    "guard_digits": 10,
+    "guard_digits": 15,
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -42,48 +66,51 @@
     ],
     "reproduce": "python3 -u computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py"
   },
-  "description": "Stage B test, NOW UNBLOCKED via PR #1856 path C. The chi_lambda_braid Python fallback now passes q_value through to build_seminormal_matrices(q=...). Regression at q_p matches PR #1851 published values exactly. All 3 Wedderburn blocks PASS the q-stability gate (swings at Δq/q level); Stage C (N=k extraction) unblocked.",
+  "description": "Characters of the electron sigma_0 sigma_1 sigma_0 on the three Wedderburn blocks of H_3(q): exactly (q^3, 0, -q^-3), evaluated at the proton and muon anchors. The relative swing is 3 dq/q on the two one-dimensional blocks; the (2,1) block is identically zero.",
   "contentBlock": "prop:q-beta-c-k-recursion-from-habiro-q-difference",
   "data": {
     "anchors": {
       "q_proton": "1.1099785827513808075916690956107688798744991218736",
       "q_muon": "1.109978595642739046681795129380001752700065561029",
       "delta_q_over_q": "1.161406034261978578800469e-8",
-      "delta_q_over_q_ppb": "11.6140603426",
-      "chi_is_float64_by_engine_contract": "chi_lambda_braid takes a float q_value, so every chi below is float64 and the cast is written out at each call site. The anchors and Delta-q/q are exact; the chi comparison is not, and agrees only to the limit of that arithmetic."
+      "delta_q_over_q_ppb": "11.6140603426"
     },
-    "regression_at_q_proton": {
-      "pr_1851_published": {
-        "(3,)": 1.10997858,
-        "(2, 1)": 0.2090603,
-        "(1, 1, 1)": -0.90091828
-      },
-      "now": {
-        "(3,)": 1.109978582751381,
-        "(2, 1)": 0.20906029879563925,
-        "(1, 1, 1)": -0.9009182839557418
-      },
-      "ok": true
+    "braid_word": {
+      "electron": "sigma_0 sigma_1 sigma_0",
+      "engine_word_1_based": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
     },
     "per_block_cross_anchor": [
       {
         "lambda": [
           3
         ],
-        "chi_at_q_proton": "1.109978582751381",
-        "chi_at_q_muon": "1.109978595642739",
-        "relative_swing": 1.1614060397494602e-08,
-        "q_stable": true
+        "chi_exact": "q**3",
+        "chi_at_q_proton": "1.3675518369513851879667240299093610007110975207728",
+        "chi_at_q_muon": "1.3675518845998744094009150568573330311860808713961",
+        "relative_swing": "3.484218143251855185663369e-8"
       },
       {
         "lambda": [
           2,
           1
         ],
-        "chi_at_q_proton": "0.2090602987956392",
-        "chi_at_q_muon": "0.2090603221503169",
-        "relative_swing": 1.1171263881541506e-07,
-        "q_stable": true
+        "chi_exact": "0",
+        "chi_at_q_proton": "0",
+        "chi_at_q_muon": "0",
+        "relative_swing": null
       },
       {
         "lambda": [
@@ -91,25 +118,18 @@
           1,
           1
         ],
-        "chi_at_q_proton": "-0.9009182839557418",
-        "chi_at_q_muon": "-0.9009182734924224",
-        "relative_swing": 1.1614060438487025e-08,
-        "q_stable": true
+        "chi_exact": "-1/q**3",
+        "chi_at_q_proton": "-0.73123370754943367404135278109510642676398980932948",
+        "chi_at_q_muon": "-0.73123368207165705373208950660772603639142101735749",
+        "relative_swing": "-3.484218021854098717771972e-8"
       }
     ],
-    "swing_threshold": 1e-06,
-    "verdict": {
-      "stage_b_status": "PASS — UNBLOCKED",
-      "all_blocks_q_stable": true,
-      "regression_ok": true,
-      "stage_c_unblocked": true,
-      "interpretation": "Operator-level F(u) is q-stable per Wedderburn block; Stage C N=k extraction is unblocked."
-    }
+    "scope": "Any Laurent polynomial in q moves by O(dq/q) between two nearby anchors, so this checks the engine against closed forms; it is not evidence about a level-by-level extraction."
   },
   "q0Anchor": "comparison",
   "q0Values": {
     "muon": "1.1099785956427390466817951293800017527000655610290",
     "proton": "1.1099785827513808075916690956107688798744991218736"
   },
-  "q0AnchorReason": "Cross-anchor stability test: evaluates per-block Hoefsmit chi at both the experimental proton pin (Q_MP) and the ideal CAL-2 muon pin (q_muon_at) to verify operator-level q-stability."
+  "q0AnchorReason": "evaluates the electron's per-block Hoefsmit characters at the proton pin (Q_MP) and the CAL-2 muon pin (q_muon_at)"
 }
