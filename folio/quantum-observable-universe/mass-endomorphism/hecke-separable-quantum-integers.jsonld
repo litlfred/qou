@@ -12,7 +12,7 @@
   ],
   "label": "prop:hecke-separable-quantum-integers",
   "kind": "proposition",
-  "title": "Centre and separability of $H_n(R, q)$ over a commutative ring",
+  "title": "Centre, separability and splitting of $H_n(R, q)$ over a commutative ring",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
   ],
@@ -27,7 +27,7 @@
     "separable",
     "jucys-murphy"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.HeckeSeparable.hecke_centre_and_separability",
+  "leanRef": "qou:QOU.SchurWeyl.HeckeSplit.hecke_centre_separability_split",
   "text": "hecke-separable-quantum-integers.md",
   "provenance": "authored"
 }
