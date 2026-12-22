@@ -212,12 +212,11 @@
         &quot;model&quot;: &quot;claude-opus-4-7&quot;
       },
       &quot;fixes_applied&quot;: 0,
-      &quot;note&quot;: &quot;Confirmed paper is &#39;Surreal numbers, derivations and transseries&#39; by Berarducci &amp; Mantova (arXiv:1503.00315). PolynomialEval.lean:202 cites §2 — §2 (subsections 2.1 Order and simplicity, 2.2 Field operations, ...) is where the surreal field structure + polynomial extensions are developed. Cited scope matches.&quot;,
+      &quot;note&quot;: &quot;Confirmed paper is &#39;Surreal numbers, derivations and transseries&#39; by Berarducci &amp; Mantova (arXiv:1503.00315). PolynomialEval.lean:202 cites §2 — §2 (subsections 2.1 Order and simplicity, 2.2 Field operations, ...) is where the surreal field structure + polynomial extensions are developed. Cited scope matches. | UPDATE 2026-12-22: uploads/berarducci-mantova-2018-surreal-derivations.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:1503.00315v3); the paper&#39;s contents were not re-read.&quot;,
       &quot;source&quot;: {
-        &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/berarducci-mantova-2018-surreal-derivations.pdf&quot;
+        &quot;kind&quot;: &quot;external&quot;,
+        &quot;url&quot;: &quot;https://arxiv.org/abs/1503.00315&quot;
       },
-      &quot;local_pdf&quot;: &quot;uploads/berarducci-mantova-2018-surreal-derivations.pdf&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;undetermined&quot;,
         &quot;rationale&quot;: &quot;FILE ABSENT: the ledger row points at this path but the file does not exist anywhere in the working tree (verified by find over the whole repo; uploads/ holds 294 files and this is not one of them). The prior 2026-05-19 verification row therefore cannot be re-checked, and I could not confirm the seeded join against the document&#39;s own front matter. The verdict is undetermined on that ground alone. The corpus-side citation audit below did not need the document and is reported in full. CITATION AUDIT: two Lean sites, QOU/AppendixSurreals/PolynomialEval.lean:52 (a joint -- Ref: with [conway1976] for the real subfield of No) and :205 (a bare &#39;-- Ref: [key] section 2&#39;). Both are section-level pointers into a surreal-numbers source attached to surreal polynomial-evaluation material, which is a coherent pairing on its face; the registered entry&#39;s subject is the right area for that file. I cannot check that section 2 carries the specific content the declaration needs without the document. Note that nothing physical rests on this: the corpus records all surreal narrowings as Language-tier bookkeeping (AGENTS.md section 7ab; the 2026-06-08 transcendental-surreal narrowing ledger).&quot;,

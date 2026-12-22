@@ -8742,6 +8742,36 @@
     "note": "Section 9.2: Carlson's theorem. Cited by QOU.Transcendental.Zeta.CarlsonReduction (2026-12-04)."
   },
   {
+    "id": "bochnak-coste-roy1998",
+    "type": "book",
+    "title": "Real Algebraic Geometry",
+    "author": [
+      {
+        "family": "Bochnak",
+        "given": "Jacek"
+      },
+      {
+        "family": "Coste",
+        "given": "Michel"
+      },
+      {
+        "family": "Roy",
+        "given": "Marie-Françoise"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "publisher": "Springer",
+    "volume": "36",
+    "DOI": "10.1007/978-3-662-03718-8",
+    "collection-title": "Ergebnisse der Mathematik und ihrer Grenzgebiete (3)"
+  },
+  {
     "id": "boden-shimoda2023",
     "type": "article-journal",
     "title": "Braid representatives minimizing the number of simple walks",
@@ -12807,6 +12837,40 @@
     "page": "031038",
     "DOI": "10.1103/y7sy-3by1",
     "URL": "https://journals.aps.org/prx/abstract/10.1103/y7sy-3by1"
+  },
+  {
+    "id": "carpi-gaudio-giorgetti-hillier2023",
+    "type": "article",
+    "title": "Haploid algebras in C*-tensor categories and the Schellekens list",
+    "author": [
+      {
+        "family": "Carpi",
+        "given": "Sebastiano"
+      },
+      {
+        "family": "Gaudio",
+        "given": "Tiziano"
+      },
+      {
+        "family": "Giorgetti",
+        "given": "Luca"
+      },
+      {
+        "family": "Hillier",
+        "given": "Robin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "DOI": "10.1007/s00220-023-04722-9",
+    "URL": "https://arxiv.org/abs/2211.12790",
+    "number": "arXiv:2211.12790"
   },
   {
     "id": "cartan1956",
@@ -29380,6 +29444,36 @@
     "issue": "1",
     "page": "179-198",
     "note": "The cohomology of the small quantum group u_q at an odd root of unity is the coordinate ring of the nilpotent cone; in particular Ext^1 is nonzero, unlike generic q. Cited by rem:rh-cech-patching (2026-12-04)."
+  },
+  {
+    "id": "giorgetti-yuan-zhao2024",
+    "type": "article",
+    "title": "Separable algebras in multitensor C*-categories are unitarizable",
+    "author": [
+      {
+        "family": "Giorgetti",
+        "given": "Luca"
+      },
+      {
+        "family": "Yuan",
+        "given": "Wei"
+      },
+      {
+        "family": "Zhao",
+        "given": "XuRui"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "container-title": "AIMS Mathematics",
+    "DOI": "10.3934/math.2024555",
+    "URL": "https://arxiv.org/abs/2312.12019",
+    "number": "arXiv:2312.12019"
   },
   {
     "id": "giotopoulos2026",

@@ -5425,6 +5425,23 @@
       "dcterms:publisher": "Academic Press"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bochnak-coste-roy1998",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Real Algebraic Geometry",
+      "dcterms:creator": [
+        "Bochnak, Jacek",
+        "Coste, Michel",
+        "Roy, Marie-Françoise"
+      ],
+      "dcterms:issued": "1998",
+      "dcterms:publisher": "Springer",
+      "bibo:volume": "36",
+      "bibo:doi": "10.1007/978-3-662-03718-8"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/boden-shimoda2023",
       "@type": [
         "fabio:Work",
@@ -7900,6 +7917,24 @@
       "bibo:pages": "031038",
       "bibo:doi": "10.1103/y7sy-3by1",
       "dcterms:identifier": "https://journals.aps.org/prx/abstract/10.1103/y7sy-3by1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/carpi-gaudio-giorgetti-hillier2023",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Haploid algebras in C*-tensor categories and the Schellekens list",
+      "dcterms:creator": [
+        "Carpi, Sebastiano",
+        "Gaudio, Tiziano",
+        "Giorgetti, Luca",
+        "Hillier, Robin"
+      ],
+      "dcterms:issued": "2023",
+      "dcterms:isPartOf": "Communications in Mathematical Physics",
+      "bibo:doi": "10.1007/s00220-023-04722-9",
+      "dcterms:identifier": "https://arxiv.org/abs/2211.12790"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/cartan1956",
@@ -18059,6 +18094,23 @@
       "bibo:volume": "69",
       "bibo:issue": "1",
       "bibo:pages": "179-198"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/giorgetti-yuan-zhao2024",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Separable algebras in multitensor C*-categories are unitarizable",
+      "dcterms:creator": [
+        "Giorgetti, Luca",
+        "Yuan, Wei",
+        "Zhao, XuRui"
+      ],
+      "dcterms:issued": "2024",
+      "dcterms:isPartOf": "AIMS Mathematics",
+      "bibo:doi": "10.3934/math.2024555",
+      "dcterms:identifier": "https://arxiv.org/abs/2312.12019"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/giotopoulos2026",

@@ -213,12 +213,11 @@
       },
       &quot;fixes_applied&quot;: 3,
       &quot;fix_commit&quot;: null,
-      &quot;note&quot;: &quot;PDF verified: &#39;On the Classification of Topological Field Theories (Draft)&#39; by Jacob Lurie, arXiv:0905.0465. Matches references.ts metadata. Cited in QOU for Lurie&#39;s TQFT classification.&quot;,
+      &quot;note&quot;: &quot;PDF verified: &#39;On the Classification of Topological Field Theories (Draft)&#39; by Jacob Lurie, arXiv:0905.0465. Matches references.ts metadata. Cited in QOU for Lurie&#39;s TQFT classification. | UPDATE 2026-12-22: uploads/lurie2009.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:0905.0465v1); the paper&#39;s contents were not re-read.&quot;,
       &quot;source&quot;: {
-        &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/lurie2009.pdf&quot;
+        &quot;kind&quot;: &quot;external&quot;,
+        &quot;url&quot;: &quot;https://arxiv.org/abs/0905.0465&quot;
       },
-      &quot;local_pdf&quot;: &quot;uploads/lurie2009.pdf&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;supporting&quot;,
         &quot;rationale&quot;: &quot;Join CORRECT (arXiv:0905.0465v1, &#39;On the Classification of Topological Field Theories (Draft)&#39;, matching the registered entry). Not in the working tree on this branch; recovered from intake commit 8093f698c4, sha matches. Cited at folio/quantum-observable-universe/quantum-observable-universes/tqft-context.ts:6 (a cites array alongside atiyah1988, baez1995, freed2010, kock2004, turaev2010, witten1988 - appropriate background for a TQFT-context block) and at glossary-descent.lean:17 plus lean/QOU/Glossary.lean:136,149. The glossary sites are the weak ones: the DescentData structure they annotate carries a level and a restriction_exists : Prop and is explicitly mapped to CategoryTheory.EffectiveEpiFamily / descent data in a fibered category. That is ordinary descent, not the cobordism hypothesis; this document is an expository account of the cobordism hypothesis and does not supply the descent-data notion being glossed. Supporting, not core: the folio consumes it as background for &#39;TQFT and higher categories&#39;, and no result of it (the cobordism hypothesis, the (infinity,n)-categorical framework, complete Segal spaces) is used.&quot;,

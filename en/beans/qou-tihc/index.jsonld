@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-tihc",
   "dcterms:title": "Result completeness: lem:nsi-q-deformed-kernel (unreviewed)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-07T23:30:15Z",
-  "dcterms:modified": "2026-12-07T23:30:15Z",
+  "dcterms:modified": "2026-12-22T16:45:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-snrz/",
     "dcterms:identifier": "qou-snrz",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tihc--result-completeness-lemnsi-q-deformed-kernel-unrev.md"
   },
-  "dcterms:description": "Finding `unreviewed` for `folio/quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.ts` in the result-completeness baseline. Claimed by claude/project-thread-l94mr9 on 2026-12-07. Done when scripts/result-completeness-ratchet.py --paths folio/quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.ts reports no finding."
+  "dcterms:description": "Finding `unreviewed` for `folio/quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.ts` in the result-completeness baseline. Claimed by claude/project-thread-l94mr9 on 2026-12-07. Done when scripts/result-completeness-ratchet.py --paths folio/quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.ts reports no finding.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22 claimed (lane R5-F2)\n\nClaimed by project thread \"Complete the lifting and climax-volume results\".\n\n## 2026-12-22 (lane R5-F2, thread \"Complete the lifting and climax-volume results\")\n\nComplete on main 8e2a805994. `scripts/result-completeness-ratchet.py --report` gives no finding for `folio/quantum-observable-universe/climax-volume-mass/nsi-q-deformed-kernel.ts`. Linked Lean `QOU.BraidsAndKnots.nsi_q_deformed_kernel` compiled directly today, exit 0, no sorry, axioms within propext, Classical.choice, Quot.sound. Statement, narrative proof and Lean read together: they agree."
 }

@@ -213,12 +213,11 @@
       },
       &quot;fixes_applied&quot;: 7,
       &quot;fix_commit&quot;: &quot;(this commit)&quot;,
-      &quot;note&quot;: &quot;Diaconis &amp; Ram, IHA Metropolis algorithms (Ann. Appl. Probab. 2000, arXiv:math/0401318). 7 bare-URL Refs upgraded with title+publisher form. No local PDF. | PDF verified: Diaconis &amp; Ram, \&quot;Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques,\&quot; arXiv:math/0401318. Verified.&quot;,
+      &quot;note&quot;: &quot;Diaconis &amp; Ram, IHA Metropolis algorithms (Ann. Appl. Probab. 2000, arXiv:math/0401318). 7 bare-URL Refs upgraded with title+publisher form. No local PDF. | PDF verified: Diaconis &amp; Ram, \&quot;Analysis of systematic scan Metropolis algorithms using Iwahori-Hecke algebra techniques,\&quot; arXiv:math/0401318. Verified. | UPDATE 2026-12-22: uploads/diaconis-ram2000.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:math/0401318v1); the paper&#39;s contents were not re-read.&quot;,
       &quot;source&quot;: {
-        &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/diaconis-ram2000.pdf&quot;
+        &quot;kind&quot;: &quot;external&quot;,
+        &quot;url&quot;: &quot;https://arxiv.org/abs/math/0401318&quot;
       },
-      &quot;local_pdf&quot;: &quot;uploads/diaconis-ram2000.pdf&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;undetermined&quot;,
         &quot;rationale&quot;: &quot;BROKEN SOURCE JOIN: the named file does not exist, so no citation-support check against the text was possible. The citation is clearly load-bearing where it appears: mass-theory/hecke-markov-transition-proof.md:19 asserts that the systematic-scan Metropolis algorithm on S_n targeting the Mallows measure pi(sigma) proportional to q^inv(sigma) has transition operator K = K_1 K_2 ... K_{n-1}, a product of Hecke algebra elements, and attributes it wholesale to this reference — i.e. step (ii) of the proof is discharged by citation, not by argument. Seven further sites in mass-theory/hecke-markov-transition.lean (lines 27, 46, 87, 111, 182, 224, 257, 269). VENUE CONTRADICTION INSIDE THE CORPUS: folio/schema/references.ts records one journal for this id while all seven Lean &#39;-- Ref:&#39; strings name a different journal (both strings are given in the triage summary). Those are different periodicals; at most one is right, and a reader following either pointer may not land on the work that supports the proof step.&quot;,

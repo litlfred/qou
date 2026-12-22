@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k7vm",
+  "dcterms:title": "RC drain: the eleven remaining stale or unreviewed agreements (no earlier bean)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T16:25:27Z",
+  "dcterms:modified": "2026-12-22T16:25:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u3jb/",
+    "dcterms:identifier": "qou-u3jb",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks a–m"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k7vm--rc-drain-eleven-remaining-stale-or-unreviewed-agr.md"
+  },
+  "dcterms:description": "`scripts/result-completeness-ratchet.py` on main 63191e01e9 lists 16 agreement findings. Four are in PR #17393 (drum thread) and one is qou-122b. The other eleven had no bean:\n\n- dynamics-of-the-vacuum: categorical-action-jet-sequence, lagrangian-degree-split, transfer-element-identities (unreviewed); transfer-matrix-difference-equation (stale)\n- lifting-and-descent: categorical-jet-prolongation, qu-to-qou (stale)\n- mass-theory: transfer-matrix-identities (stale)\n- quantum-universes: categorical-hodge-star-exists, frobenius-pairing-exists, frobenius-pairing-unique, frobenius-relation (stale)\n\nClaimed by thread \"Complete the universe chapter, blocks A–M\" (session_01Qmmkt4rWNKiWgFepCMM6CW), 2026-12-22.\n\n## Done when\nEach block has a current independent narrative–Lean agreement verdict, or its disagreement is on a card to the owner.\n\n## 2026-12-22 progress\nNine of the eleven reviewed, all pass: PR #17402 (with qou-122b's block). The other two are on an owner card: categorical-action-jet-sequence (the categorical Lean proof is written; it needs an independent review, since the reviewer here wrote it) and categorical-jet-prolongation (the text needs ⊗ right exact for (A⊗A)/I² to be an algebra). Patch: /mnt/project-files/universe-chapter-am-2026-12-22/jet-changes.patch. Tracking issue #17400."
+}

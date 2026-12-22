@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/bochnak-coste-roy1998",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Real Algebraic Geometry",
+  "dcterms:creator": [
+    "Bochnak, Jacek",
+    "Coste, Michel",
+    "Roy, Marie-Françoise"
+  ],
+  "dcterms:issued": "1998",
+  "dcterms:publisher": "Springer",
+  "bibo:volume": "36",
+  "bibo:doi": "10.1007/978-3-662-03718-8"
+}

@@ -213,12 +213,11 @@
       },
       &quot;fixes_applied&quot;: 2,
       &quot;fix_commit&quot;: &quot;(this commit)&quot;,
-      &quot;note&quot;: &quot;2 bare-URL Refs upgraded with title+publisher form. | PDF verified: Frenkel, \&quot;Vertex Algebras and Algebraic Curves,\&quot; Séminaire Bourbaki 875, 2000 (arXiv:math/0007054). Verified.&quot;,
+      &quot;note&quot;: &quot;2 bare-URL Refs upgraded with title+publisher form. | PDF verified: Frenkel, \&quot;Vertex Algebras and Algebraic Curves,\&quot; Séminaire Bourbaki 875, 2000 (arXiv:math/0007054). Verified. | UPDATE 2026-12-22: uploads/frenkel2004.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:math/0007054v4); the paper&#39;s contents were not re-read.&quot;,
       &quot;source&quot;: {
-        &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/frenkel2004.pdf&quot;
+        &quot;kind&quot;: &quot;external&quot;,
+        &quot;url&quot;: &quot;https://arxiv.org/abs/math/0007054&quot;
       },
-      &quot;local_pdf&quot;: &quot;uploads/frenkel2004.pdf&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;tangential&quot;,
         &quot;rationale&quot;: &quot;JOIN IS ONLY HALF RIGHT, and the key conflates three distinct works. The uploaded PDF is arXiv:math/0007054v4, Seminaire Bourbaki 52eme annee 1999-2000 no. 875, &#39;Vertex Algebras and Algebraic Curves&#39;, by Edward Frenkel ALONE (a survey exposé). The registered frenkel2004 entry is the BOOK of the same title by Frenkel and Ben-Zvi (DOI 10.1090/surv/088), whose URL field however points at math/0007054 - i.e. the entry&#39;s own metadata already mixes the book with the Bourbaki survey. Third work in the mix: the citing Lean docstrings at folio/quantum-observable-universe/mass-theory/vertex-operator.lean:39 and categorical-transfer-matrix.lean:57 read &#39;-- Ref: [frenkel2004] Frenkel, \&quot;Lectures on the Langlands program and conformal field theory,\&quot; arXiv:hep-th/0512172 (related: 0007054)&#39; - that is a fourth-and-different Frenkel work (the 2005 Langlands lectures), neither the book nor this upload. Not in the working tree on this branch; recovered from intake commit c27c967c9d, sha matches. Load-bearing assessment: the citation is background only. The Lean structures it annotates (VertexOperator, carrying a ReebBundle and a natural-number weight; OPE, carrying two operators and two Hecke eigenvalues) are QOU-specific scaffolding; nothing from a vertex-algebra source is derived, and the .ts sites (vertex-operator.ts:19, vertex-operator-dictionary.ts:16) are cites arrays. Scope-(a): this document, as read, is standard vertex-algebra background and supplies no result the folio consumes.&quot;,

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tj1x",
+  "dcterms:title": "Example blocks still use the old jet tower and contradict prop:jet-prolongation",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T16:45:00Z",
+  "dcterms:modified": "2026-12-22T16:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uwyf/",
+    "dcterms:identifier": "qou-uwyf",
+    "dcterms:title": "Lean audit snapshot gaps (2026-11-21 regeneration)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tj1x--stale-jet-examples-contradict-tangent-tower.md"
+  },
+  "dcterms:description": "Found by the independent reviews for qou-nfn4 (2026-12-22). Since the owner ruling of 2026-11-22 the tower is A_{n+1} = T(A_n) = Sym(Omega^1), and J^1(A) carries no compatible Hopf structure in characteristic zero. Three blocks still say otherwise:\n\n- `lifting-and-descent/prolongation-categorical.md`, items 2 and 3: \"the prolonged object inherits the full Hopf algebra structure\" and non-degeneracy passes to J^1(A).\n- `lifting-and-descent/recursive-brane-tower-su2.md`: A_1 = A_0 tensor Omega^1(A_0), dimension 3^n dim A_0.\n- `lifting-and-descent/descent-lemma-su2.md`: descent from End(J^1 O(SU(2))), \"domain has 6 dimensions\" for an infinite-dimensional algebra.\n- `lifting-and-descent/jet-prolongation-su2.md`: \"contains the vector group\" should read \"contains it as a normal subgroup\" (SL_2 contains G_a and has an integral).\n\nContent change: needs the owner's yes before editing."
+}

@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-gucy",
   "dcterms:title": "Conjecture qou-canonical-action-unique: fix the sense in which S_q is unique up to λ ∈ R×, then prove or refute",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-07T23:56:49Z",
   "dcterms:modified": "2026-12-07T23:56:49Z",
   "dcterms:isPartOf": {
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gucy--conjecture-qou-canonical-action-unique-fix-the-sen.md"
   },
-  "dcterms:description": "Tracks conj:qou-canonical-action-unique (folio/quantum-observable-universe/quantum-observable-universes/qou-canonical-action-unique.ts). The three summands need a joint normalisation (tr(D²) does not scale with ∫_A). Related: qou-nt08. Done when: uniqueness is stated precisely and proved in Lean, or refuted."
+  "dcterms:description": "Tracks conj:qou-canonical-action-unique (folio/quantum-observable-universe/quantum-observable-universes/qou-canonical-action-unique.ts). The three summands need a joint normalisation (tr(D²) does not scale with ∫_A). Related: qou-nt08. Done when: uniqueness is stated precisely and proved in Lean, or refuted.\n\n## 2026-12-22 claimed\nThread \"Work the backlog, lane 1 of 3 (evening)\".\n\n### Result\nThe uniqueness fails: rescaling the Frobenius form by lam scales the coupling only. Exact condition proved in Lean (`QOU.CanonicalAction.proportional_iff`, `not_unique_up_to_scalar`), draft text on local branch wip-cau, patch in /mnt/project-files/backlog-lanes-2026-12-20/lane1-canonical-action.patch. Owner card asks whether to replace the conjecture."
 }

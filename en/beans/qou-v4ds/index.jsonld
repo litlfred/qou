@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-v4ds",
   "dcterms:title": "Formalise Leitner Ch. 6 propositions in Lean (6.2.5, 6.2.9, 6.3.1-6.3.3)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-12T12:07:59Z",
-  "dcterms:modified": "2026-12-15T16:00:00Z",
+  "dcterms:modified": "2026-12-22T15:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-rtxm/",
     "dcterms:identifier": "qou-rtxm",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v4ds--formalise-leitner-ch-6-propositions-in-lean-625-62.md"
   },
-  "dcterms:description": "Blocks classified provedIn leitner2005 (thesis) in the result-completeness drain; narrative proofs exist, no Lean. Tracks the Lean formalisation each citation needs.\n\n## Filed 2026-12-15\n\nFiled under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread \"Drain figure and chore backlogs\")."
+  "dcterms:description": "Blocks classified provedIn leitner2005 (thesis) in the result-completeness drain; narrative proofs exist, no Lean. Tracks the Lean formalisation each citation needs.\n\n## Filed 2026-12-15\n\nFiled under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread \"Drain figure and chore backlogs\").\n\n## Claimed 2026-12-22\n\nClaimed by thread \"Prove cited formal-group results in Lean\" (round-5 lane R5-N3): umbrella for the five Chapter 6 propositions qou-l625, l629, l631, l632, l633, all in this lane."
 }

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-tx5g",
   "dcterms:title": "Formalise the exponential- and Kummer-sequence identifications of thm:qu-to-qou items 2–3 in Lean",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T21:30:00Z",
-  "dcterms:modified": "2026-12-14T23:39:27Z",
+  "dcterms:modified": "2026-12-22T15:11:57Z",
   "dcterms:isPartOf": {
     "@id": "../qou-rtxm/",
     "dcterms:identifier": "qou-rtxm",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tx5g--formalise-exponential-and-kummer-connecting-maps-for-qu-to-qou.md"
   },
-  "dcterms:description": "thm:qu-to-qou (folio/quantum-observable-universe/lifting-and-descent/qu-to-qou.ts) has lean.ref QOU.LiftingDescent.QuToQou.qu_to_qou_items, which proves item 1, the arithmetic of item 3 (χ ∈ nℤ ⇔ χ = 0 in ℤ/n ⇔ n ∣ χ; finitely many n for χ ≠ 0) and the lifting criterion (item 5, exists_lift_iff). Not formalised, proved in the narrative prf:qu-to-qou only: (a) the obstruction to lifting a U(1)-torsor along ℤ → ℝ → U(1) is the connecting map δ = c₁, and H¹(S, U(1)) ≅ H²(S, ℤ) since the sheaf of smooth real functions is fine; (b) H²(S, μₙ) ≅ ℤ/n, the cokernel of multiplication by n, from the Kummer sequence on a closed surface. Owner card 2026-12-11 (\"Split: prove, cite, remark\"). If formalisation stays out of reach, the alternative is a citation (provedIn) of a textbook statement of these facts in a separate lemma block.\n\n## Done when\n\nEither Lean derives (a) and (b) (sheaf cohomology of a smooth surface, connecting maps) and qu_to_qou_items gains them, or each is split into a cited lemma with provedIn and its own Lean bean."
+  "dcterms:description": "thm:qu-to-qou (folio/quantum-observable-universe/lifting-and-descent/qu-to-qou.ts) has lean.ref QOU.LiftingDescent.QuToQou.qu_to_qou_items, which proves item 1, the arithmetic of item 3 (χ ∈ nℤ ⇔ χ = 0 in ℤ/n ⇔ n ∣ χ; finitely many n for χ ≠ 0) and the lifting criterion (item 5, exists_lift_iff). Not formalised, proved in the narrative prf:qu-to-qou only: (a) the obstruction to lifting a U(1)-torsor along ℤ → ℝ → U(1) is the connecting map δ = c₁, and H¹(S, U(1)) ≅ H²(S, ℤ) since the sheaf of smooth real functions is fine; (b) H²(S, μₙ) ≅ ℤ/n, the cokernel of multiplication by n, from the Kummer sequence on a closed surface. Owner card 2026-12-11 (\"Split: prove, cite, remark\"). If formalisation stays out of reach, the alternative is a citation (provedIn) of a textbook statement of these facts in a separate lemma block.\n\n## Done when\n\nEither Lean derives (a) and (b) (sheaf cohomology of a smooth surface, connecting maps) and qu_to_qou_items gains them, or each is split into a cited lemma with provedIn and its own Lean bean.\n\n## 2026-12-22T15:11:57Z (thread \"Work the backlog, lane 3 of 3 (evening)\", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)\n\nClaimed (round 5, lane R5-N2).\n\n## 2026-12-22T15:58:04Z (thread \"Work the backlog, lane 3 of 3 (evening)\", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)\n\nDone on a local branch: QU-to-QOU items 1, 2, 3 and 5 as one theorem, QOU.LiftingDescent.QuToQou.qu_to_qou (exponential sequence on paracompact Hausdorff spaces; Ȟ²(S; μₙ) ≅ ℤ/n and obstruction e mod n on closed oriented triangulated surfaces). Item 3 was false as stated (Hopf bundle: e = ±1, χ = 2, n = 2); the corrected criterion is n ∣ e. Waiting for the owner's card to open the PR (not on main yet)."
 }

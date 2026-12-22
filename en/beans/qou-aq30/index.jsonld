@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-aq30",
+  "dcterms:title": "vacuum-aether axiom audit red on main: 67 new or grown over-hypothesis findings",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-22T17:20:28Z",
+  "dcterms:modified": "2026-12-22T17:20:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-aq30--vacuum-aether-axiom-audit-red-on-main-67-new-or-gr.md"
+  },
+  "dcterms:description": "Gate re-measure 2026-12-22 on main 44cb18e907: `python3 scripts/vacuum-aether-axiom-audit.py --check` reports FAIL (67 new/grown over-hypothesis debt findings), spread one or two per block across the .md narratives (for example dynamics-of-the-vacuum/braiding-eigenvalue-extraction.md field_on_ring_algebra 1 -> 2). Full list: re-run the command. Done when: each finding is restated on the vacuum ring, or recorded as a field-bound exception with its reason, and --check is green. Content change; owner card first."
+}

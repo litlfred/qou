@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-j7bh",
   "dcterms:title": "RC drain: fibre-functor-atlas (agreement unreviewed)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-07T23:42:04Z",
-  "dcterms:modified": "2026-12-07T23:42:04Z",
+  "dcterms:modified": "2026-12-22T16:25:10Z",
   "dcterms:isPartOf": {
     "@id": "../qou-u3jb/",
     "dcterms:identifier": "qou-u3jb",
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j7bh--rc-drain-fibre-functor-atlas-agreement-unreviewed.md"
   },
-  "dcterms:description": "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, first half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking work item, a provedIn citation, or an owner-approved restatement."
+  "dcterms:description": "folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, first half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking work item, a provedIn citation, or an owner-approved restatement.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22 completed\nClosed by thread \"Complete the universe chapter, blocks A–M\" (session_01Qmmkt4rWNKiWgFepCMM6CW). On main 63191e01e9 the block folio/quantum-observable-universe/quantum-observable-universes/fibre-functor-atlas.ts (prop:fibre-functor-atlas) is proved here, case (a): Lean `qou:QOU.QuantumObservableUniverse.fibre_functor_atlas_torsor`, agreement pass by agent:rc-drain-qou-universes-review-2026-12-07 on 2026-12-08 (md hash d35fbf0c05c7). `scripts/result-completeness-ratchet.py --json` lists no finding for it."
 }

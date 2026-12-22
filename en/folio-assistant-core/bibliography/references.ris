@@ -5828,6 +5828,19 @@ DO  - 10.3150/10-BEJ254
 UR  - https://doi.org/10.3150/10-BEJ254
 ER  - 
 
+TY  - BOOK
+ID  - bochnak-coste-roy1998
+AU  - Bochnak, Jacek
+AU  - Coste, Michel
+AU  - Roy, Marie-Françoise
+TI  - Real Algebraic Geometry
+PY  - 1998
+DA  - 1998
+PB  - Springer
+VL  - 36
+DO  - 10.1007/978-3-662-03718-8
+ER  - 
+
 TY  - JOUR
 ID  - boden-shimoda2023
 AU  - Boden, Hans U.
@@ -8106,6 +8119,20 @@ TI  - LARGEST HYPERBOLIC ACTIONS OF 3–MANIFOLD GROUPS
 DA  - D:20230514
 UR  - https://arxiv.org/abs/2305.07425
 AB  - The set of equivalence classes of cobounded actions of a group G on diﬀerent hyperbolic metric spaces carries a natural partial order. Following Abbott–Balasubramanya– Osin, the group G is H–accessible if the resulting poset has a largest element. In this paper, we prove that every non-geometric 3-manifold has a ﬁnite cover with H–inaccessible fundamental group and give conditions under which the fundamental group of the original manifold is H– inaccessible. We also prove that every Croke-Kleiner admissible group (a class of graphs of groups that generalizes fundamental groups of 3–dimensional graph manifolds) has a ﬁnite index subgroup that is H–inaccessible.
+ER  - 
+
+TY  - JOUR
+ID  - carpi-gaudio-giorgetti-hillier2023
+AU  - Carpi, Sebastiano
+AU  - Gaudio, Tiziano
+AU  - Giorgetti, Luca
+AU  - Hillier, Robin
+TI  - Haploid algebras in C*-tensor categories and the Schellekens list
+T2  - Communications in Mathematical Physics
+PY  - 2023
+DA  - 2023
+DO  - 10.1007/s00220-023-04722-9
+UR  - https://arxiv.org/abs/2211.12790
 ER  - 
 
 TY  - BOOK
@@ -18064,6 +18091,19 @@ VL  - 69
 IS  - 1
 SP  - 179
 EP  - 198
+ER  - 
+
+TY  - JOUR
+ID  - giorgetti-yuan-zhao2024
+AU  - Giorgetti, Luca
+AU  - Yuan, Wei
+AU  - Zhao, XuRui
+TI  - Separable algebras in multitensor C*-categories are unitarizable
+T2  - AIMS Mathematics
+PY  - 2024
+DA  - 2024
+DO  - 10.3934/math.2024555
+UR  - https://arxiv.org/abs/2312.12019
 ER  - 
 
 TY  - JOUR

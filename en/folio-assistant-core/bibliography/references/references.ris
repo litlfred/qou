@@ -4250,6 +4250,19 @@ DA  - 1954
 PB  - Academic Press
 ER  - 
 
+TY  - BOOK
+ID  - bochnak-coste-roy1998
+AU  - Bochnak, Jacek
+AU  - Coste, Michel
+AU  - Roy, Marie-Françoise
+TI  - Real Algebraic Geometry
+PY  - 1998
+DA  - 1998
+PB  - Springer
+VL  - 36
+DO  - 10.1007/978-3-662-03718-8
+ER  - 
+
 TY  - JOUR
 ID  - boden-shimoda2023
 AU  - Boden, Hans U.
@@ -6192,6 +6205,20 @@ IS  - 3
 SP  - 031038
 DO  - 10.1103/y7sy-3by1
 UR  - https://journals.aps.org/prx/abstract/10.1103/y7sy-3by1
+ER  - 
+
+TY  - JOUR
+ID  - carpi-gaudio-giorgetti-hillier2023
+AU  - Carpi, Sebastiano
+AU  - Gaudio, Tiziano
+AU  - Giorgetti, Luca
+AU  - Hillier, Robin
+TI  - Haploid algebras in C*-tensor categories and the Schellekens list
+T2  - Communications in Mathematical Physics
+PY  - 2023
+DA  - 2023
+DO  - 10.1007/s00220-023-04722-9
+UR  - https://arxiv.org/abs/2211.12790
 ER  - 
 
 TY  - BOOK
@@ -14138,6 +14165,19 @@ VL  - 69
 IS  - 1
 SP  - 179
 EP  - 198
+ER  - 
+
+TY  - JOUR
+ID  - giorgetti-yuan-zhao2024
+AU  - Giorgetti, Luca
+AU  - Yuan, Wei
+AU  - Zhao, XuRui
+TI  - Separable algebras in multitensor C*-categories are unitarizable
+T2  - AIMS Mathematics
+PY  - 2024
+DA  - 2024
+DO  - 10.3934/math.2024555
+UR  - https://arxiv.org/abs/2312.12019
 ER  - 
 
 TY  - JOUR

@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-spin-not-from-so3-frame",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:spin-not-from-so3-frame",
+  "kind": "proposition",
+  "title": "Spin one half is not produced by the $\\mathrm{SO}(3)$ action on the colour sheets",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-inter-nucleon-channel-color-tube",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-spin-not-from-so3-frame"
+  ],
+  "cites": [
+    "references/klein1888",
+    "references/kashiwara1991",
+    "references/khovanovlauda2009",
+    "references/wigner1937"
+  ],
+  "tags": [
+    "spin",
+    "duality-d10",
+    "so3-fiber",
+    "color-tube",
+    "spherical-harmonic-h4",
+    "bring-surface",
+    "negative-result"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.equivariant_zero_of_central_sign",
+  "text": "spin-from-so3-fiber.md",
+  "leanSource": "spin-from-so3-fiber.lean",
+  "provenance": "authored"
+}

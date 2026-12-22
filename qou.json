@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/b128e17bdfb8bd1d3e668425f4d3e0da3020ccc7",
-  "sourceCommitSha": "b128e17bdfb8bd1d3e668425f4d3e0da3020ccc7",
-  "sourceTree": "21b3add0f11fd8f69c8ef70640ddd023cbe066d4",
-  "sourceCommitAt": "2026-12-22T09:16:51-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/0db4d45d6736b28dd64be96ec3b80245cec08b8a",
+  "sourceCommitSha": "0db4d45d6736b28dd64be96ec3b80245cec08b8a",
+  "sourceTree": "da3c3cba5b2d88e0f262e2126483ffcaa60a4f1a",
+  "sourceCommitAt": "2026-12-22T16:12:44Z",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 63,
     "TranslationSource": 214,
     "GraphTypology": 24,
-    "QaAttestation": 4505,
+    "QaAttestation": 4504,
     "Subgraph": 27,
     "Asset": 14,
     "Tool": 357
@@ -39502,15 +39502,6 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/observations/unified-iterative-correction-table-data",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/observations/unified-iterative-correction-table-data",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/observations/unified-iterative-correction-table-data (folio/quantum-observable-universe/observations/unified-iterative-correction-table-data), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/observations/unified-iterative-correction-table-data.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/observations/vacuum-polarization-virtual-pairs-table-data",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/observations/vacuum-polarization-virtual-pairs-table-data",
@@ -46750,7 +46741,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 36025,
+      "fileCount": 36141,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -46782,7 +46773,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
       ],
       "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
-      "fileCount": 2583,
+      "fileCount": 2586,
       "inSubgraph": "https://litlfred.github.io/qou/directory/references"
     },
     {
@@ -46913,7 +46904,7 @@
       ],
       "description": "The decision log: one decision-record/1.0.0 file per decision (records/DR-0042.json), open and closed items in one list, and the viewer index.html over index.json. A decision record is a todo kind, so anything that reads todos reads these. Contract and process: cat-harness skill decision-log, Process_DecisionLog.",
       "readmePath": "decisions/README.md",
-      "fileCount": 1176,
+      "fileCount": 1177,
       "inSubgraph": "https://litlfred.github.io/qou/directory/decision-log"
     },
     {
@@ -46948,7 +46939,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4505,
+      "fileCount": 4504,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -47122,7 +47113,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 13316,
+      "fileCount": 13408,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {

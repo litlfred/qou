@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pr5b",
+  "dcterms:title": "Witness sweep shard-02: 5 producers refuse to run on purpose (convention-C inputs or unresolved c_k)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T17:20:00Z",
+  "dcterms:modified": "2026-12-22T17:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5glq/",
+    "dcterms:identifier": "qou-5glq",
+    "dcterms:title": "Witness staleness sweep on main (2026-12-22): refresh mechanical drift, bean every producer that fails"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pr5b--witness-sweep-shard02-refuse.md"
+  },
+  "dcterms:description": "Witness sweep shard-02, main 8e2a805994. Each prints a REFUSED / BLOCKED / DASHBOARD MOVED guard and exits 1 by design, because its inputs are convention-C rungs or the c_2..c_10 rungs are recorded unresolved. The committed witness stays as the historical run. Done when each is either re-derived under convention D once its inputs exist (see qou-cds1) or retired to fsh-guts.\n\n- `computations/probes/qbeta_braid_nf_sdp_offset_probe.py`: `     numbers. See gram_mp_path_convention_d_migration_probe.py.`\n- `computations/probes/qbeta_closed_form_wiring_n4_to_n10.py`: `REFUSED: no valid input. q-beta-operator-valued-N3.witness.json is now a proton-pinned, z_D-substituted ladder, and the closed-form c_k below are convention-C r`\n- `computations/qbeta/qbeta_ck_q_difference_kernel_on_corrected_probe.py`: `BLOCKED: qbeta-decay-sdp-extended-ck.witness.json has no extracted value for c_2, c_3, c_4, c_5, c_6, c_7, c_8, c_9, c_10 — those rungs are recorded unresolved.`\n- `computations/qbeta/qbeta_ck_recurrence_first_cut.py`: `BLOCKED: qbeta-decay-sdp-extended-ck.witness.json has no extracted value for c_2, c_3, c_4, c_5, c_6, c_7, c_8, c_9, c_10 — 9 rungs are recorded unresolved. The`\n- `computations/qbeta/qbeta_constant_residue_character_doubling_probe.py`: `DASHBOARD MOVED: witness Q_beta = 0.349878974933203847104572759489618059110582176494603761111911, this probe's prose was written against 0.651856310060. Re-read`"
+}

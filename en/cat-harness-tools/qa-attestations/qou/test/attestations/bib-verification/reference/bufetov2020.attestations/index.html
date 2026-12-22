@@ -212,12 +212,11 @@
         &quot;model&quot;: &quot;claude-opus-4-7&quot;
       },
       &quot;fixes_applied&quot;: 0,
-      &quot;note&quot;: &quot;Confirmed paper is &#39;Interacting Particle Systems and Random Walks on Hecke Algebras&#39; by Alexey Bufetov (arXiv:2003.02730). QOU .md citation in hecke-markov-interpretation.md cites it for &#39;Bufetov showed that the ASEP generator is a sum of Hecke algebra elements&#39; — paper title and abstract confirm this is the central content. Scope match.&quot;,
+      &quot;note&quot;: &quot;Confirmed paper is &#39;Interacting Particle Systems and Random Walks on Hecke Algebras&#39; by Alexey Bufetov (arXiv:2003.02730). QOU .md citation in hecke-markov-interpretation.md cites it for &#39;Bufetov showed that the ASEP generator is a sum of Hecke algebra elements&#39; — paper title and abstract confirm this is the central content. Scope match. | UPDATE 2026-12-22: uploads/bufetov2020.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:2003.02730v1); the paper&#39;s contents were not re-read.&quot;,
       &quot;source&quot;: {
-        &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/bufetov2020.pdf&quot;
+        &quot;kind&quot;: &quot;external&quot;,
+        &quot;url&quot;: &quot;https://arxiv.org/abs/2003.02730&quot;
       },
-      &quot;local_pdf&quot;: &quot;uploads/bufetov2020.pdf&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;core&quot;,
         &quot;rationale&quot;: &quot;Join CORRECT (arXiv:2003.02730v1, matching the registered entry). Not in the working tree on this branch; recovered from intake commit 98ee815675, sha matches. Cited at folio/quantum-observable-universe/mass-theory/hecke-markov-transition.ts:16 and hecke-markov-interpretation.ts:20, plus a References mention in hecke-markov-transition.lean:29. The citation IS load-bearing: prop:hecke-markov-transition asserts that Hecke generators act as stochastic transition operators with p_+ = q^2/(q^2+1), p_- = 1/(q^2+1), and that the Markov trace factorises as independent one-step expectations; rem:hecke-markov-interpretation asserts the resulting stochastic operator K_i &#39;targets the Mallows measure&#39;. This document supplies exactly that: it recasts ASEP, M-exclusion TASEP, ASEP(q,j) and stochastic vertex models as random walks on Hecke algebras, and Proposition 2.3 (Section 2.3) states that the Mallows measure is a reversible stationary measure of any such walk. One hypothesis needs checking before the folio leans on Prop 2.3 quantitatively: the paper&#39;s Section 2.3 introduces the Mallows measure under the convergence assumption on sum_w q^{-l(w)}, while later sections fix q in [0,1) - two conventions appear in the same paper, and the QOU substrate sits at q_0 ~ 1.11 &gt; 1. This is a convention check, not a defect found.&quot;,

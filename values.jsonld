@@ -691,12 +691,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/sm-params-gauge-couplings.md"
    ],
-   "formatted": "137.035999084",
-   "value": "137.035999084",
+   "formatted": "137.035999177",
+   "value": "137.035999177",
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.CODATA_alpha_inv",
-    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "commitSha": "cc85f16cc6e40140662906d9f144a76ad844f4ee",
     "scriptHash": "01111f66f19b"
    }
   },
@@ -712,7 +712,7 @@
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.experimental_sigma_ppb",
-    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "commitSha": "cc85f16cc6e40140662906d9f144a76ad844f4ee",
     "scriptHash": "01111f66f19b"
    }
   },
@@ -723,12 +723,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/sm-params-gauge-couplings.md"
    ],
-   "formatted": "1.67",
-   "value": 1.6723270456964245,
+   "formatted": "0.994",
+   "value": 0.993673256078671,
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.forms_solved.A_quadratic.residual_ppb",
-    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "commitSha": "cc85f16cc6e40140662906d9f144a76ad844f4ee",
     "scriptHash": "01111f66f19b"
    }
   },
@@ -739,12 +739,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/sm-params-gauge-couplings.md"
    ],
-   "formatted": "2.1",
-   "value": 2.089519674016205,
+   "formatted": "2.4",
+   "value": 2.434838917287339,
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.forms_solved.B_cubic_schwinger.ratio_to_sigma",
-    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "commitSha": "cc85f16cc6e40140662906d9f144a76ad844f4ee",
     "scriptHash": "01111f66f19b"
    }
   },
@@ -755,12 +755,12 @@
    "usedIn": [
     "folio/quantum-observable-universe/appendix-standard-model/sm-params-gauge-couplings.md"
    ],
-   "formatted": "0.313",
-   "value": 0.31342795110243077,
+   "formatted": "-0.365",
+   "value": -0.36522583759310084,
    "provenance": {
     "file": "computations/alpha-em-4pi-fixed-point-solve.witness.json",
     "path": "data.forms_solved.B_cubic_schwinger.residual_ppb",
-    "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+    "commitSha": "cc85f16cc6e40140662906d9f144a76ad844f4ee",
     "scriptHash": "01111f66f19b"
    }
   },
@@ -2680,22 +2680,6 @@
    "provenance": {
     "file": "computations/per-observable-100x-status.witness.json",
     "path": "data.qbeta_ruled_base.err_pct",
-    "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
-    "scriptHash": "60b42527ad81"
-   }
-  },
-  {
-   "key": "qou.computations.per-observable-100x-status.data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S",
-   "reference": "qou.computations.per-observable-100x-status.data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S | precision: 4",
-   "state": "resolved",
-   "usedIn": [
-    "folio/quantum-observable-universe/observations/mass-comparison-table.md"
-   ],
-   "formatted": "0.4828",
-   "value": "0.482844357523662174962186509693064777538695492048792476250128",
-   "provenance": {
-    "file": "computations/per-observable-100x-status.witness.json",
-    "path": "data.qbeta_ruled_base.Q_beta_MeV_on_superseded_delta_S",
     "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
     "scriptHash": "60b42527ad81"
    }

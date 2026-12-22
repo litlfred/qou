@@ -213,12 +213,11 @@
       },
       &quot;fixes_applied&quot;: 0,
       &quot;fix_commit&quot;: null,
-      &quot;note&quot;: &quot;PDF verified: Freedman, Kitaev, Larsen, Wang, \&quot;Topological Quantum Computation,\&quot; Bull. AMS 40 (2003), arXiv:quant-ph/0101025. Verified.&quot;,
+      &quot;note&quot;: &quot;PDF verified: Freedman, Kitaev, Larsen, Wang, \&quot;Topological Quantum Computation,\&quot; Bull. AMS 40 (2003), arXiv:quant-ph/0101025. Verified. | UPDATE 2026-12-22: uploads/freedman2003.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:quant-ph/0101025v2); the paper&#39;s contents were not re-read.&quot;,
       &quot;source&quot;: {
-        &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/freedman2003.pdf&quot;
+        &quot;kind&quot;: &quot;external&quot;,
+        &quot;url&quot;: &quot;https://arxiv.org/abs/quant-ph/0101025&quot;
       },
-      &quot;local_pdf&quot;: &quot;uploads/freedman2003.pdf&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;supporting&quot;,
         &quot;rationale&quot;: &quot;Join CORRECT (arXiv:quant-ph/0101025v2, Freedman-Kitaev-Larsen-Wang, matching the registered entry&#39;s authors and DOI). Not in the working tree on this branch; recovered from intake commit 955885756c, sha matches. Six .ts cites sites and eight Lean sites. Load-bearing at the two that matter, with one scope slip. (a) information-theory/quantum-computational-universality.lean:30,59 cites it on the opaque Prop QuantumUniversalityHolds whose docstring says &#39;At level k &gt;= 3, the braiding representation is dense in SU(2^n)&#39;. This document does state that result - but with an exception the docstring drops: its text reads &#39;matrices have been shown to be universal for k &gt;= 3, k != 4&#39;, and it attributes the proof to its own refs [8],[9] (Freedman-Larsen-Wang, Comm. Math. Phys. 227 (2002)), so it is a survey citation, not the primary source. (b) information-theory/qou-p-neq-np.md attributes &#39;additive approximation is BQP-complete at a primitive root of unity of order n does not divide 6&#39; jointly to Aharonov-Jones-Landau and FKLW; this document supports the BQP side (it defines BQP and states the TQC-BQP equivalence) but the root-of-unity stratification itself comes from the AJL/JVW side, which the block also cites. (c) The remaining sites (p-vs-np-boundary.lean:30, PvsNPQou.lean:23,51, appendix-surreals cites arrays, skein-filtration-trichotomy.ts:15) are References-block mentions, background not load-bearing. Notably the block prose is scrupulous about labelling the P != NP step an analogy rather than a theorem, so nothing is being laundered here.&quot;,

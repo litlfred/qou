@@ -212,12 +212,11 @@
         &quot;model&quot;: &quot;claude-opus-4-7&quot;
       },
       &quot;fixes_applied&quot;: 0,
-      &quot;note&quot;: &quot;Confirmed paper is &#39;Graded Induction for Specht Modules&#39; by Hu &amp; Mathas (arXiv:1008.1462). StructuralRank.lean:84 cites it for &#39;graded induction for Specht modules&#39; — title is the citation text, exact match. (Bib key has &#39;2012&#39; but arXiv is 2010-08; the paper was published 2012 — version mismatch is acceptable.)&quot;,
+      &quot;note&quot;: &quot;Confirmed paper is &#39;Graded Induction for Specht Modules&#39; by Hu &amp; Mathas (arXiv:1008.1462). StructuralRank.lean:84 cites it for &#39;graded induction for Specht modules&#39; — title is the citation text, exact match. (Bib key has &#39;2012&#39; but arXiv is 2010-08; the paper was published 2012 — version mismatch is acceptable.) | UPDATE 2026-12-22: uploads/hu-mathas2012graded.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:1008.1462v1); the paper&#39;s contents were not re-read.&quot;,
       &quot;source&quot;: {
-        &quot;kind&quot;: &quot;upload&quot;,
-        &quot;file&quot;: &quot;uploads/hu-mathas2012graded.pdf&quot;
+        &quot;kind&quot;: &quot;external&quot;,
+        &quot;url&quot;: &quot;https://arxiv.org/abs/1008.1462&quot;
       },
-      &quot;local_pdf&quot;: &quot;uploads/hu-mathas2012graded.pdf&quot;,
       &quot;relevance&quot;: {
         &quot;verdict&quot;: &quot;undetermined&quot;,
         &quot;rationale&quot;: &quot;FILE ABSENT. The path recorded in the ledger&#39;s source/local_pdf fields does not exist in this checkout: `ls uploads/` has 294 entries with no match, and `git ls-files uploads` shows no such blob, so the PDF was never committed despite an existing ledger row asserting the document was confirmed. I cannot verify identity from front matter and decline to inherit that claim. CORPUS-SIDE AUDIT (which I could do): exactly two citation sites, both Lean docstrings — folio/quantum-observable-universe/lean/QOU/BraidKnot/StructuralRank.lean:87 and :221, on the classes PanelRankDecomposition and PanelImageStructure. Both are honestly scoped: the docstring at :78-85 says the within-mu nesting is &#39;Not explicitly stated in the published literature for the fitting-matrix / column-rank shape used here, but mechanically a corollary of those filtration results&#39;. That is the correct register for an indicative citation and does not over-claim. No key-spelling variants found.&quot;,

@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-gf81",
   "dcterms:title": "Speculative: feasibility of Kron/admittance d-d electron screening in PdD",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "dcterms:created": "2026-12-22T11:22:26Z",
   "dcterms:modified": "2026-12-22T11:22:26Z",
   "dcterms:isPartOf": {
@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gf81--speculative-feasibility-of-kronadmittance-d-d-elec.md"
   },
-  "dcterms:description": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/11849 (#11849). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence."
+  "dcterms:description": "Mirrors GitHub issue https://github.com/litlfred/qou/issues/11849 (#11849). Filed 2026-12-22 when the owner chose \"File all of them\" for open research with no bean. Read the issue for its current state before working; if it is already done, close both with quoted evidence.\n\n## 2026-12-22 — landed (thread \"Probe lattice stiffness and anisotropy\", landed sweep)\nThe issue asked whether a PdD screening paper is feasible; merged PRs #11850 and #11864 deliver the feasibility note and its follow-up (doc only, as the issue scoped). Issue #11849 closed with this evidence."
 }

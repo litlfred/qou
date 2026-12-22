@@ -8,9 +8,10 @@
   "dcterms:identifier": "qou-lgm5",
   "dcterms:title": "RC drain: categorical-q-ext-deriv-unique (agreement stale)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:42:02Z",
-  "dcterms:modified": "2026-12-07T23:42:02Z",
+  "dcterms:modified": "2026-12-22T16:51:51Z",
   "dcterms:isPartOf": {
     "@id": "../qou-u3jb/",
     "dcterms:identifier": "qou-u3jb",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lgm5--rc-drain-categorical-q-ext-deriv-unique-agreement.md"
   },
-  "dcterms:description": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, first half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking work item, a provedIn citation, or an owner-approved restatement."
+  "dcterms:description": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, first half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking work item, a provedIn citation, or an owner-approved restatement.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n\n- 2026-12-22: claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR). Re-measured on main 8e2a805994a: agreement:stale (the block now lives in dynamics-of-the-vacuum/). Running the independent agreement review.\n\n- 2026-12-22 drum thread: closed. PR #17393 (merged) records an independent proof-narrative-lean-equiv pass on the live statement, and result-completeness-ratchet now shows no finding for this block."
 }

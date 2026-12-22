@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-iehn",
   "dcterms:title": "Result-completeness: Lean for UGB thm:buchberger (S-polynomial criterion) and Leitner prop:integration (SPL1 hypotheses)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T12:13:38Z",
-  "dcterms:modified": "2026-12-14T23:39:30Z",
+  "dcterms:modified": "2026-12-22T16:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-1o8n/",
     "dcterms:identifier": "qou-1o8n",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-iehn--result-completeness-lean-for-ugb-thmbuchberger-s-p.md"
   },
-  "dcterms:description": "Lean refs prove related statements: compositionDiamond_of_unit_lc (GS <-> NF basis) and preprint Thm 3.7 (different hypotheses). Formalise the S-polynomial remainder criterion and the SPL1 integration, or show the hypotheses equivalent. Related: QOU prop:skew-poisson-integration.\n\n2026-12-15: `prop:integration` (`folio/leitner2005-formal-groups/commutative-approximation/integration.ts`) wired with `provedIn: { cite: \"leitner2005\", locator: \"§6.2, Prop. 6.2.13\" }` and `tracking: [\"qou-iehn\"]` (2026-12-11 `provedIn` Lean-formalisation rule, epic `qou-pcit`).\n\n## 2026-12-22\nBuchberger half: the forward direction is linked (`buchberger_forward`), the converse is qou-bk8c. Left here: Leitner `prop:integration` under the SPL1 hypotheses. Released."
+  "dcterms:description": "Lean refs prove related statements: compositionDiamond_of_unit_lc (GS <-> NF basis) and preprint Thm 3.7 (different hypotheses). Formalise the S-polynomial remainder criterion and the SPL1 integration, or show the hypotheses equivalent. Related: QOU prop:skew-poisson-integration.\n\n2026-12-15: `prop:integration` (`folio/leitner2005-formal-groups/commutative-approximation/integration.ts`) wired with `provedIn: { cite: \"leitner2005\", locator: \"§6.2, Prop. 6.2.13\" }` and `tracking: [\"qou-iehn\"]` (2026-12-11 `provedIn` Lean-formalisation rule, epic `qou-pcit`).\n\n## 2026-12-22\nBuchberger half: the forward direction is linked (`buchberger_forward`), the converse is qou-bk8c. Left here: Leitner `prop:integration` under the SPL1 hypotheses. Released.\n\n## 2026-12-22\nLeitner half claimed and proved: `prop:integration` = `DistIntegration.integration` under the SPL1 hypotheses (https://github.com/litlfred/qou/blob/55e652866a/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/DistIntegration.lean). Branch `claude/project-thread-6o5ijh` at 55e652866a, no sorry, axioms propext/Classical.choice/Quot.sound only. The math PR waits for the owner's card. Thread \"Prove cited formal-group results in Lean\"."
 }

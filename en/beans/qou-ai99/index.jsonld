@@ -8,7 +8,7 @@
   "dcterms:identifier": "qou-ai99",
   "dcterms:title": "Formalise kassel1995 in Lean (prop:r-matrix-braiding-structure, provedIn)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "scrapped",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T14:40:00Z",
   "dcterms:modified": "2026-12-11T14:40:00Z",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ai99--formalise-kassel1995-in-lean-r-matrix-braiding-structure.md"
   },
-  "dcterms:description": "`prop:r-matrix-braiding-structure` (`folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts`) is provedIn **kassel1995**: §VIII.2 (Yang–Baxter equation for a universal R-matrix, braid-group action on tensor products); Ch. XVII (universal R-matrix of U_h(sl2)).\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- lean.ref: `qou:BraidKnotOctonion.r_matrix_braiding_structure`\n\nBeans the block already names: qou-x60n (completed), qou-z9ws (completed); none of them is an open bean for this formalisation.\n\n## Done when\n\nLean proves the statement kassel1995 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat."
+  "dcterms:description": "`prop:r-matrix-braiding-structure` (`folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure.ts`) is provedIn **kassel1995**: §VIII.2 (Yang–Baxter equation for a universal R-matrix, braid-group action on tensor products); Ch. XVII (universal R-matrix of U_h(sl2)).\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- lean.ref: `qou:BraidKnotOctonion.r_matrix_braiding_structure`\n\nBeans the block already names: qou-x60n (completed), qou-z9ws (completed); none of them is an open bean for this formalisation.\n\n## Done when\n\nLean proves the statement kassel1995 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n## 2026-12-22 — scrapped as a duplicate of qou-saiv (same block prop:r-matrix-braiding-structure, same source kassel1995); work continues there."
 }

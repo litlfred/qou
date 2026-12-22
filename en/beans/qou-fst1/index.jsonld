@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-fst1",
   "dcterms:title": "PR #15416: Borromean braid in the h-adic Hecke filtration, all-length induction, probe and audit",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:medium",
   "dcterms:created": "2026-12-17T13:37:44Z",
-  "dcterms:modified": "2026-12-17T13:37:44Z",
+  "dcterms:modified": "2026-12-22T16:04:24Z",
   "dcterms:isPartOf": {
     "@id": "../qou-fst0/",
     "dcterms:identifier": "qou-fst0",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fst1--pr-15416-borromean-h-adic-expansion-all-length-induction.md"
   },
-  "dcterms:description": "Draft PR #15416, branch claude/filtration-story-augmentation-brunnian-2026-12-17. Lean (sorry-free, generic ring): QOU/BraidsAndKnots/HeckeAugmentationFiltrationBorromean.lean, QOU/BraidsAndKnots/HeckeWordTransferAllLengths.lean. Probe: computations/probes/filtration_story/ (T1-T9, preregistered). No paper block changed. Waits on merge."
+  "dcterms:description": "Draft PR #15416, branch claude/filtration-story-augmentation-brunnian-2026-12-17. Lean (sorry-free, generic ring): QOU/BraidsAndKnots/HeckeAugmentationFiltrationBorromean.lean, QOU/BraidsAndKnots/HeckeWordTransferAllLengths.lean. Probe: computations/probes/filtration_story/ (T1-T9, preregistered). No paper block changed. Waits on merge.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22T16:04:24Z (\"Complete the Standard Model and isotope results\", round-5 lane F5)\nDone. PR #15416 merged 2026-12-17T23:09Z; the bean was only waiting on that merge. On main, both files sorry-free: QOU/BraidsAndKnots/HeckeAugmentationFiltrationBorromean.lean and HeckeWordTransferAllLengths.lean. Further filtration work is under epic qou-fst0."
 }
