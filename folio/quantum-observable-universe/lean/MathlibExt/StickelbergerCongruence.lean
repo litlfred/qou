@@ -9,19 +9,26 @@ import Mathlib.Tactic.LinearCombination
 
 Let `p` be a prime, `λ` an element of a commutative ring `A`, and `ω : ℕ → A` a function that
 agrees with the identity modulo an ideal `I`, on `0, …, p - 1`. If `p ∈ I` and `λ^(a+1) ∈ I`, with
-`a ≤ p - 2`, then
+`a ≤ p - 1`, then
 
   `a! · Σ_{x < p} ω(x)^(p-1-a) (1 + λ)^x ≡ -λ^a  (mod I)`  (`gaussSum_congr`).
 
-With `A = ℤ[ζ_p, ζ_{p-1}]`, `λ = ζ_p - 1`, `ω` the Teichmüller character and `I = 𝔓^(a+1)` for
-the prime `𝔓` above `p`, the sum is the Gauss sum `g(ω^{-a})`, and the congruence is
+The bound `a ≤ p - 1` is sharp: for `a ≥ p`, `a!` is divisible by `p`, and the congruence
+would say `λ^a ∈ I`.
+
+Take `A = ℤ[ζ_p, ζ_{p-1}]`, `λ = ζ_p - 1`, `I = 𝔓^(a+1)` for the prime `𝔓` above `p`, and `ω`
+the Teichmüller character, read on `ℕ` through `ℕ → 𝔽_p` with `ω(0) = 0`. Since `ℚ(ζ_p)/ℚ` is
+totally ramified at `p`, `p ∈ 𝔓^(p-1)` and `ω(x) ≡ x` modulo `𝔓^(p-1)`, so the hypotheses hold
+for `a ≤ p - 2`. On `𝔽_p^×`, `ω^{-a} = ω^(p-1-a)`, and the `x = 0` term vanishes, so the sum is
+the Gauss sum `g(ω^{-a})`. As `a!` is a unit modulo `𝔓^(a+1)`, the congruence is
 Stickelberger's: `g(ω^{-a}) ≡ -λ^a / a!` modulo `𝔓^(a+1)` (Stickelberger 1890; Washington,
-*Introduction to Cyclotomic Fields*, Prop. 6.13; Berndt–Evans–Williams, Thm. 11.2.10). The
+*Introduction to Cyclotomic Fields*, §6.2; Berndt–Evans–Williams, *Gauss and Jacobi Sums*,
+Ch. 11). The form proved here multiplies through by `a!`, so it holds in any ring. The
 statement here needs no root of unity, no prime ideal and no number field: only the three
 memberships.
 
 The one arithmetic input is the sum of powers over `𝔽_p`: `Σ_x x^i = 0` for `i < p - 1` and
-`Σ_x x^(p-1) = -1` (`FiniteField.sum_pow_lt_card_sub_one`).
+`Σ_x x^(p-1) = -1` (`FiniteField.sum_pow_lt_card_sub_one` and `sum_pow_card_sub_one` below).
 -/
 
 namespace Stickelberger
@@ -49,10 +56,10 @@ theorem sum_pow_card_sub_one : ∑ x : ZMod p, x ^ (p - 1) = -1 := by
 theorem sum_pow_lt (i : ℕ) (h : i < p - 1) : ∑ x : ZMod p, x ^ i = 0 :=
   FiniteField.sum_pow_lt_card_sub_one (ZMod p) i (by rwa [ZMod.card])
 
-/-- **The power sums of a falling factorial.** For `k ≤ a ≤ p - 2` and `b = p - 1 - a`,
+/-- **The power sums of a falling factorial.** For `k ≤ a ≤ p - 1` and `b = p - 1 - a`,
 `Σ_{x ∈ 𝔽_p} x^b · x(x - 1)⋯(x - k + 1)` is `-1` when `k = a` and `0` when `k < a`: the
 polynomial `x^b (x)_k` has degree `b + k ≤ p - 1`, with equality only when `k = a`, and it is monic. -/
-theorem sum_pow_mul_descPochhammer (a k : ℕ) (hk : k ≤ a) (ha : a + 2 ≤ p) :
+theorem sum_pow_mul_descPochhammer (a k : ℕ) (hk : k ≤ a) (ha : a + 1 ≤ p) :
     ∑ x : ZMod p, x ^ (p - 1 - a) * (descPochhammer (ZMod p) k).eval x =
       if k = a then -1 else 0 := by
   have hdeg : (descPochhammer (ZMod p) k).natDegree < k + 1 := by
@@ -78,7 +85,7 @@ theorem sum_pow_mul_descPochhammer (a k : ℕ) (hk : k ≤ a) (ha : a + 2 ≤ p)
 /-- The same power sums with binomial coefficients, as natural numbers reduced modulo `p`:
 `Σ_{x<p} x^b · a! C(x, k) ≡ -1` if `k = a`, and `≡ 0` if `k < a`. Here `a! C(x, k)` is
 `(k+1)(k+2)⋯a` times the falling factorial `x(x - 1)⋯(x - k + 1)`. -/
-theorem natSum_choose (a k : ℕ) (hk : k ≤ a) (ha : a + 2 ≤ p) :
+theorem natSum_choose (a k : ℕ) (hk : k ≤ a) (ha : a + 1 ≤ p) :
     ((∑ x ∈ range p, x ^ (p - 1 - a) * (a ! * x.choose k) : ℕ) : ZMod p) =
       if k = a then -1 else 0 := by
   set c := (k + 1).ascFactorial (a - k) with hc
@@ -100,10 +107,10 @@ theorem natSum_choose (a k : ℕ) (hk : k ≤ a) (ha : a + 2 ≤ p) :
 
 /-- **Stickelberger's congruence for Gauss sums over `𝔽_p`.** Let `I` be an ideal of a
 commutative ring `A`, `λ ∈ A` with `λ^(a+1) ∈ I`, `p ∈ I`, and `ω(x) ≡ x (mod I)` for `x < p`.
-Then for `a ≤ p - 2`,
+Then for `a ≤ p - 1`,
 `a! · Σ_{x<p} ω(x)^(p-1-a) (1 + λ)^x + λ^a ∈ I`. -/
 theorem gaussSum_congr {A : Type*} [CommRing A] (I : Ideal A) (lam : A) (ω : ℕ → A) (a : ℕ)
-    (ha : a + 2 ≤ p) (hlam : lam ^ (a + 1) ∈ I) (hpI : (p : A) ∈ I)
+    (ha : a + 1 ≤ p) (hlam : lam ^ (a + 1) ∈ I) (hpI : (p : A) ∈ I)
     (hω : ∀ x < p, ω x - x ∈ I) :
     (a ! : A) * ∑ x ∈ range p, ω x ^ (p - 1 - a) * (1 + lam) ^ x + lam ^ a ∈ I := by
   rw [← Ideal.Quotient.eq_zero_iff_mem]
