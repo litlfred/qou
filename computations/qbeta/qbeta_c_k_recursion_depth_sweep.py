@@ -169,7 +169,6 @@ def main() -> int:
         engine="python+mpmath",
         start_time=t0,
     )
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Depth-d sweep on the Q_β c_k constant-kernel recurrence "
         "test. Extends qbeta_habiro_q_difference_recurrence_probe "
@@ -339,6 +338,7 @@ def main() -> int:
                 "assertions."),
     )
 
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
     print(f"\n  Witness: qbeta-c-k-recursion-depth-sweep.witness.json")
     print(f"  Holding depths: {holding_depths or '(none)'}")

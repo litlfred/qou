@@ -4717,7 +4717,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "chhaibi-etal2020" },
   { id: "duppala-etal2026" },
   { id: "elias-etal2020" },
-  // Entries main held only in references.bib (2026-12-22).
   { id: "virelizier2003-kirby-elements" },
   { id: "hylleraas1929" },
   { id: "pekeris1959" },

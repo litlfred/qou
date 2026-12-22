@@ -21,7 +21,6 @@
       "given": "Ting-Yun"
     }
   ],
-  "container-title": "arXiv",
   "issued": {
     "date-parts": [
       [
@@ -29,7 +28,5 @@
       ]
     ]
   },
-  "number": "arXiv:2301.05442",
-  "URL": "https://arxiv.org/abs/2301.05442",
-  "note": "Moved from references.bib, which held it without a source file; title, authors and year checked against the arXiv abstract page on 2026-12-22."
+  "URL": "https://arxiv.org/abs/2301.05442"
 }

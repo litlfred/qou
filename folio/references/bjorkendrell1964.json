@@ -13,8 +13,6 @@
       "given": "Sidney D."
     }
   ],
-  "publisher": "McGraw-Hill",
-  "publisher-place": "New York",
   "issued": {
     "date-parts": [
       [
@@ -22,5 +20,6 @@
       ]
     ]
   },
-  "note": "Moved from references.bib, which held it without a source file; details carried over as written, not re-checked."
+  "publisher": "McGraw-Hill",
+  "publisher-place": "New York"
 }

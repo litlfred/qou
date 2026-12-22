@@ -10,8 +10,6 @@
     }
   ],
   "container-title": "Physical Review",
-  "volume": "115",
-  "page": "1216-1221",
   "issued": {
     "date-parts": [
       [
@@ -19,7 +17,7 @@
       ]
     ]
   },
-  "DOI": "10.1103/PhysRev.115.1216",
-  "URL": "https://doi.org/10.1103/PhysRev.115.1216",
-  "note": "Moved from references.bib, which held it without a source file; details carried over as written, not re-checked."
+  "volume": "115",
+  "page": "1216-1221",
+  "DOI": "10.1103/PhysRev.115.1216"
 }

@@ -13,8 +13,6 @@
       "given": "Edwin E."
     }
   ],
-  "publisher": "Springer",
-  "publisher-place": "Berlin",
   "issued": {
     "date-parts": [
       [
@@ -22,7 +20,7 @@
       ]
     ]
   },
-  "DOI": "10.1007/978-3-662-12869-5",
-  "URL": "https://doi.org/10.1007/978-3-662-12869-5",
-  "note": "Moved from references.bib, which held it without a source file; details carried over as written, not re-checked."
+  "publisher": "Springer",
+  "publisher-place": "Berlin",
+  "DOI": "10.1007/978-3-662-12869-5"
 }

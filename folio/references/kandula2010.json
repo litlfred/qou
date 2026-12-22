@@ -26,8 +26,6 @@
     }
   ],
   "container-title": "Physical Review Letters",
-  "volume": "105",
-  "page": "063001",
   "issued": {
     "date-parts": [
       [
@@ -35,7 +33,7 @@
       ]
     ]
   },
-  "DOI": "10.1103/PhysRevLett.105.063001",
-  "URL": "https://doi.org/10.1103/PhysRevLett.105.063001",
-  "note": "Moved from references.bib, which held it without a source file; details carried over as written, not re-checked."
+  "volume": "105",
+  "page": "063001",
+  "DOI": "10.1103/PhysRevLett.105.063001"
 }
