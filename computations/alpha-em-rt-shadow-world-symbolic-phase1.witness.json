@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:39.195944+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:40.787692+00:00",
+  "commitSha": "0c554c6a36395a1572cab4be949eaca66597bf0a",
   "assertions": [
     {
       "name": "phase_1_symbolic_identity_confirmed",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 203,
+  "durationMs": 236,
   "computation": "alpha-em-rt-shadow-world-symbolic-phase1",
   "scriptFile": "alpha_em_rt_shadow_world_symbolic_phase1.py",
   "scriptHash": "f3da2e3b3ed2",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptCommitSha": "e7c023e129114e999008d56ac08bccaad36d55a4",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,7 +27,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -53,9 +53,9 @@
     },
     "numerical_verification_at_q0": {
       "q_0": "1.1099785827513808076",
-      "predicted_val_at_q0_alpha_CODATA": "0.00058368257931721517008",
-      "predicted_times_8pi_div_alpha": "2.010255512038413512",
-      "bra2_times_schwinger": "2.010255512038413512"
+      "predicted_val_at_q0_alpha_CODATA": "0.00058368257892122315451",
+      "predicted_times_8pi_div_alpha": "2.0102555120388487698",
+      "bra2_times_schwinger": "2.0102555120388487698"
     },
     "phase_1_status": "ESTABLISHED — symbolic identity confirmed",
     "remaining_phases": [
