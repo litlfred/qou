@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-12T13:51:15Z
-updated_at: 2026-12-22T10:35:16Z
+updated_at: 2026-12-22T10:41:04Z
 parent: b9cj
 ---
 
@@ -18,3 +18,6 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
 Re-measuring on current main.
+
+## 2026-12-22 — formalised (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Branch claude/vacuum-ring-sqrt-q-2026-12-22 @ 983dea45c1, lean/QOU/Observations/VacuumRingSqrtQCriterion.lean, sorry-free, axioms propext/choice/Quot.sound: (1+q)^2 = (δ+2)q; unit square root of δ+2 or δ−2 gives u; converse over a domain with 1, q independent; Kauffman δ±2 = −(A∓A^{-1})^2; at A = 2 over ℚ the aether ring has no u (`not_vacuumRingSqrtQ_at_A_two`). Owner card posted (PR and narrow / PR and mark refuted / leave). No PR until the tap.

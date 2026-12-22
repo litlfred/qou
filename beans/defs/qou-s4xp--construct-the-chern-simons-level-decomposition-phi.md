@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-11T20:30:00Z
-updated_at: 2026-12-22T10:35:16Z
+updated_at: 2026-12-22T10:41:04Z
 parent: b9cj
 ---
 
@@ -25,3 +25,6 @@ Out of library scope (the library is the Poincare polyhedron theorem for ideal t
 
 ## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
 Re-measuring on current main.
+
+## 2026-12-22 — re-measured (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Main 8149dbf: volumeTowerDecomp_4_1/5_2/B3 are now `geometricDecomposition` (Φ_n = (vol/2)(1/2)^n, HyperbolicVolumeTranscendence.lean:336), and `csFaithfulOfGeometric` fills CSEvaluationFaithful for any positive volume. That split is not built from Chern–Simons integrals, so it inhabits conj:cs-evaluation-faithfulness with no content (the qou-ffwk defect shape). VolumeTowerDecomposition itself still assumes the sum (block note 2026-12-11) and no Φ_n is defined from the CS form (qou-s4xp). Owner card posted: move the made-up split and its instances to fsh-guts. TowerHeightAttack.lean:57 still describes the old baseline split.

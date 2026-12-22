@@ -2,14 +2,14 @@
 # qou-6l9x
 $schema: bean/1.0.0
 title: 'Macdonald hook telescope: prove the integer-level identity Z_n(Q^r) = ((1-Q^r)/(1-Q))^n'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T20:59:29Z
-updated_at: 2026-12-22T10:35:16Z
+updated_at: 2026-12-22T10:41:04Z
 parent: b9cj
 ---
 
@@ -21,3 +21,6 @@ Theme: Δ_λ / Plancherel and hook combinatorics (card G3, park).
 
 ## 2026-12-22 — claimed (milestone drain round 4, lane B2; thread "Prove the Wulff stiffness limit", https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
 Re-measuring on current main.
+
+## 2026-12-22 — completed (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measured on main 8149dbf. The integer-level identity this bean asks for is proved: `macdonald_hook_telescope_lattice` (folio/quantum-observable-universe/mass-theory/macdonald-hook-telescope.lean:226), and the block's lean.ref points at it (block note 2026-12-15: "$Z_n = [r]_Q^{\,n}$ at every integer Wenzl level $X = Q^r$"). Beyond it, `telescope_generalX` (lean/BraidKnotOctonion/MacdonaldTelescopeGeneralX.lean:199) proves the telescope for every X at real Q > 1. The block note still says general X is unformalised; that note fix is on the owner card in thread "Prove the Wulff stiffness limit" (cleanup card, item 3).
