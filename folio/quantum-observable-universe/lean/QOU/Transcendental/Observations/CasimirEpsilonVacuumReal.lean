@@ -10,6 +10,9 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 
 Proves `energyPerArea_deriv` (`∂_d (-p²/(720 d³)) = p²/(240 d⁴)`) and its specialization at
 `p = Real.pi` (`energyPerArea_deriv_pi`, `force_per_area_of_functor`).
+
+Archimedean step: T3 `energyPerArea_deriv`. The remaining 2 statement(s) of this file are one per module in the `CasimirEpsilonVacuumReal/` chain; import `QOU.Transcendental.Observations.CasimirEpsilonVacuumReal.ForcePerAreaOfFunctor` for all of them.
+
 -/
 
 set_option autoImplicit false
@@ -56,19 +59,5 @@ theorem energyPerArea_deriv (p : ℝ)
   field_simp
   ring
 
-/-- Archimedean specialization of `energyPerArea_deriv` at `p = Real.pi`. -/
-theorem energyPerArea_deriv_pi
-    [VacuumEpsilon] [CasimirEpsilonVacuum Real.pi]
-    (d : ℝ) (hd : 0 < d) :
-    deriv (CasimirEpsilonVacuum.energyPerArea (p := Real.pi)) d =
-      Real.pi ^ 2 / (240 * d ^ 4) :=
-  energyPerArea_deriv Real.pi d hd
-
-/-- Force per unit area from `PlateModeCountFunctor Real.pi`. -/
-theorem force_per_area_of_functor [VacuumEpsilon] [PlateModeCountFunctor Real.pi]
-    (d : ℝ) (hd : 0 < d) :
-    deriv (CasimirEpsilonVacuum.energyPerArea (p := Real.pi)) d =
-      Real.pi ^ 2 / (240 * d ^ 4) :=
-  energyPerArea_deriv Real.pi d hd
 
 end QOU.AppendixSurreals
