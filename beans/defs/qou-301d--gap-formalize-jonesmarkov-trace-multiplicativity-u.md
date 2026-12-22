@@ -2,7 +2,7 @@
 # qou-301d
 $schema: bean/1.0.0
 title: 'GAP: formalize Jones/Markov-trace multiplicativity under connected sum (discharge the ArchimedeanTraceBridge multiplicativity hypothesis)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -554,3 +554,5 @@ session `3a18ea13`, archiving). No claim taken on this bean.
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
 Not closable: connected-sum multiplicativity of the Markov trace is still a hypothesis of the ArchimedeanTraceBridge. Stays open.
+
+- 2026-12-22 claimed by thread "Work the backlog, lane 3 of 3 (evening)": combine `disjointBlock_heckeColimit` with shift invariance into the connected-sum law tr(b1 # b2) = tr b1 tr b2 for braid words on the Hecke tower, then the free-energy form. No PR before an owner card.
