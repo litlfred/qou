@@ -497,6 +497,7 @@ import MathlibExt.MultilinearBundleCore
 import MathlibExt.MultipleZeta
 import MathlibExt.MvGenWronskian
 import MathlibExt.MvPolynomialHeight
+import MathlibExt.MirrorComplex
 import MathlibExt.NegligibleMorphisms
 import MathlibExt.OfModuleAsModule
 import MathlibExt.PhiQPiece
@@ -842,6 +843,7 @@ import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
 import QOU.BringsSurface.BringConePoints
 import QOU.BringsSurface.BringQuotientClassification
+import QOU.BringsSurface.BringReflectingQuotients
 import QOU.BringsSurface.BringConeReebTwist
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringConeTwoIAction
