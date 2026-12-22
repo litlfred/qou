@@ -3,7 +3,7 @@
   "engine": "python",
   "auditOnly": "docs/audits/2026-05-05-nv-categorical-impasse.md",
   "computation": "t35-weak-vertex",
-  "timestamp": "2026-09-05T05:53:57.190903+00:00",
+  "timestamp": "2026-12-22T17:10:55.566631+00:00",
   "description": "T_{3,5} weak vertex form factor W(q) = tr_Markov((\u03c3\u2081\u03c3\u2082)\u2075) in H\u2083(q). The torus knot T_{3,5} with 10 crossings mediates the weak force. Beta decay inserts T_{3,5} at the converting quark; the 10 crossings partition into electron (3) + neutrino (0) + re-reduction (7).",
   "parameters": {
     "q": 1.1099785827513808,
@@ -119,10 +119,10 @@
       "new_ratio": 9.727869198074142e-05
     }
   ],
-  "scriptHash": "a14001e04cde",
-  "scriptCommitSha": "07d770562504da5354ea152463ef3ae0d32d043b",
-  "commitSha": "868820902aa742950d0564a80e9c522ccdafcf2c",
-  "computedAt": "2026-09-05T05:53:58.175210+00:00",
+  "scriptHash": "10a15096feb4",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-22T17:10:55.851607+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

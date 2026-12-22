@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general",
+  "cites": [
+    "references/neumann2004"
+  ],
   "text": "two-filtration-bridge-general-proof.md",
   "provenance": "authored"
 }

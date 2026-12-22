@@ -53,6 +53,7 @@ def main():
     parts = [tuple(int(x) for x in p.strip("()").rstrip(",").split(",") if x.strip())
              for p in W["data"]["partitions"]]
     ystar = W["data"]["lp"]["y_star"]
+    ystar_str = W["data"]["lp"].get("y_star_str") or [None] * len(ystar)
     active = set(W["data"]["lp"]["active_set"])
     dgap = W["data"]["lp"].get("duality_gap")
 
@@ -63,7 +64,8 @@ def main():
         chir = (-1) ** (n % 2)
         act = i in active
         rows_data.append({"block": list(lam), "rows": r, "cols": c, "n_lambda": n,
-                          "chirality": chir, "y_star": ystar[i], "active": act,
+                          "chirality": chir, "y_star": ystar[i],
+                          "y_star_str": ystar_str[i], "active": act,
                           "self_conjugate": lam == conj(lam)})
         print(f"{str(list(lam)):<16}{r:>4}{c:>5}{n:>5}{chir:>+5}{ystar[i]:>9.3f}"
               f"{'YES' if act else 'no':>7}")

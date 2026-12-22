@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-26T03:06:22.829173+00:00",
-  "commitSha": "9e141311c1bb22fb01bc01171e480b056af6778c",
+  "computedAt": "2026-12-22T17:09:11.020973+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "relative_shift_on_pn_coefficient_is_delta_over_2",
@@ -63,11 +63,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1029,
+  "durationMs": 1232,
   "computation": "knot-operator-transition-convention-robustness",
   "scriptFile": "knot_operator_transition_convention_robustness_probe.py",
-  "scriptHash": "38f03ae11349",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "7808f1e125db",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -75,12 +75,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "c85ef99ee89ce1c3"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

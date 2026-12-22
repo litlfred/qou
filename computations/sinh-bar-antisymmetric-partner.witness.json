@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-07-07T13:43:45.236288+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T16:56:57.514643+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "sinh_bar_antisymmetric_partner_verified",
@@ -11,15 +11,15 @@
       "passed": true,
       "tolerance": 0.0,
       "unit": "dimensionless (binary)",
-      "source": "Symbolic verification (sympy) that P_m bar-symmetric + Q_m bar-anti-symmetric + P_m \u00b1 Q_m = q^{\u00b1(2m+1)}/[2]_q across m=1..9 (54 sympy cells).  Numerical verification (50-dps mpmath) that sinh((2m+1) \u03b7_0) / (2 cosh \u03b7_0) matches (q_0^{2m+1} - q_0^{-(2m+1)}) / (2 [2]_q_0) for m=0..6 (7 cells; agreement < 1e-30)."
+      "source": "Symbolic verification (sympy) that P_m bar-symmetric + Q_m bar-anti-symmetric + P_m ± Q_m = q^{±(2m+1)}/[2]_q across m=1..9 (54 sympy cells).  Numerical verification (50-dps mpmath) that sinh((2m+1) η_0) / (2 cosh η_0) matches (q_0^{2m+1} - q_0^{-(2m+1)}) / (2 [2]_q_0) for m=0..6 (7 cells; agreement < 1e-30)."
     }
   ],
   "allPassed": true,
-  "durationMs": 707,
+  "durationMs": 1542,
   "computation": "sinh-bar-antisymmetric-partner",
   "scriptFile": "sinh_bar_antisymmetric_partner.py",
-  "scriptHash": "c4d9184712be",
-  "scriptCommitSha": "d27b00274555af33d374d2929cab883aa273ee9d",
+  "scriptHash": "6b7b176d1fce",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,14 +27,23 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
-  "description": "Bar-ANTI-symmetric partner Q_m(h) = (q^{2m+1} - q^{-(2m+1)}) / (2 [2]_q) of the bar-symmetric P_m from PR #1125/#1129.  At substrate Q_m(h_0) = sinh((2m+1) \u03b7_0) / (2 cosh \u03b7_0).  Verified symbolically (sympy-exact across m=1..9) that P_m is bar-symmetric, Q_m is bar-anti-symmetric, and P_m \u00b1 Q_m = q^{\u00b1(2m+1)}/[2]_q.  Verified numerically (50-dps mpmath) that the sinh form matches the direct evaluation at substrate.  Documents the role of Q as the Coulomb / EM / charge-distinguishing channel that the canonical P_avg projection discards (per bar-involution.md + crossing-energy-interpretation.md).  EXPLORATORY: structural characterization, NOT a derivation of \u0394m_{n-p}.",
+  "invocation": {
+    "argv": [
+      "computations/sinh_bar_antisymmetric_partner.py"
+    ],
+    "reproduce": "python3 -u computations/sinh_bar_antisymmetric_partner.py"
+  },
+  "description": "Bar-ANTI-symmetric partner Q_m(h) = (q^{2m+1} - q^{-(2m+1)}) / (2 [2]_q) of the bar-symmetric P_m from PR #1125/#1129.  At substrate Q_m(h_0) = sinh((2m+1) η_0) / (2 cosh η_0).  Verified symbolically (sympy-exact across m=1..9) that P_m is bar-symmetric, Q_m is bar-anti-symmetric, and P_m ± Q_m = q^{±(2m+1)}/[2]_q.  Verified numerically (50-dps mpmath) that the sinh form matches the direct evaluation at substrate.  Documents the role of Q as the Coulomb / EM / charge-distinguishing channel that the canonical P_avg projection discards (per bar-involution.md + crossing-energy-interpretation.md).  EXPLORATORY: structural characterization, NOT a derivation of Δm_{n-p}.",
   "auditOnly": "docs/audits/2026-05-24-sinh-bar-antisymmetric-partner-probe.md",
   "parameters": {
     "dps": 70,
@@ -304,7 +313,7 @@
     ],
     "ew_triplet_Q_values": [
       {
-        "particle": "W\u00b1 (T(2,4))",
+        "particle": "W± (T(2,4))",
         "m": 2,
         "two_m_plus_1": 5,
         "P_m_at_q0": 0.5665144291309271,

@@ -112,7 +112,6 @@ theorem sl2Model_invariant : (sl2Model q).Invariant (q ^ 2) where
   r2par := sl2Model_r2par q
   r2anti := sl2Model_r2anti q
   r3 := sl2Model_r3 q
-  slide := sl2Model_slide q
 
 /-- **A circle with one full turn has value `q + q⁻¹`**, the quantum dimension of `V`. Without the
 turn the same circle has value `2`; this is why codes carry turn numbers. -/

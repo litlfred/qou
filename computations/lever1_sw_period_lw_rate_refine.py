@@ -115,24 +115,33 @@ def lw(c):
 
 
 def branch_points():
-    """The 6 branch points (disc_X = 0) of the color cubic, via deg-6 interpolation (no sympy)."""
-    def bcd(z):
-        return (z + 1, z ** 2 + z + 1, z ** 3 + z ** 2 + z + 1)
+    """The 6 branch points (disc_X = 0) of the color cubic.
+
+    disc_X is a degree-6 Z-polynomial in z; its coefficients are recovered
+    EXACTLY by interpolation through the integer nodes -3..3 in Fractions (was a
+    float Vandermonde solve), and its roots are exact CRootOf cuts with rational
+    isolating rectangles (exact_algebraic, bean qou-y3xi; was mp.polyroots)."""
+    from fractions import Fraction
+    from exact_algebraic import all_roots_mp
 
     def disc(z):
-        b, c, d = bcd(z)
-        a = mp.mpf(1)
-        return 18 * a * b * c * d - 4 * b ** 3 * d + b ** 2 * c ** 2 - 4 * a * c ** 3 - 27 * a ** 2 * d ** 2
+        b, c, d = z + 1, z ** 2 + z + 1, z ** 3 + z ** 2 + z + 1
+        return 18 * b * c * d - 4 * b ** 3 * d + b ** 2 * c ** 2 - 4 * c ** 3 - 27 * d ** 2
 
-    nodes = [mp.mpf(k) - 3 for k in range(7)]
-    V = mp.matrix(7, 7)
-    rhs = mp.matrix(7, 1)
-    for i, zn in enumerate(nodes):
-        for j in range(7):
-            V[i, j] = zn ** j
-        rhs[i, 0] = disc(zn)
-    coef = mp.lu_solve(V, rhs)
-    return mp.polyroots([coef[6 - k, 0] for k in range(7)])
+    nodes = [k - 3 for k in range(7)]
+    # Lagrange interpolation over Q: coefficients low degree first.
+    coef = [Fraction(0)] * 7
+    for i, zi in enumerate(nodes):
+        basis = [Fraction(1)]  # prod_{j != i} (z - z_j) / (z_i - z_j)
+        for j, zj in enumerate(nodes):
+            if j == i:
+                continue
+            basis = [(basis[k - 1] if k else 0) - zj * (basis[k] if k < len(basis) else 0)
+                     for k in range(len(basis) + 1)]
+            basis = [v / (zi - zj) for v in basis]
+        coef = [a + disc(zi) * b for a, b in zip(coef, basis)]
+    assert all(c.denominator == 1 for c in coef)
+    return all_roots_mp([int(c) for c in reversed(coef)])
 
 
 def main() -> int:
