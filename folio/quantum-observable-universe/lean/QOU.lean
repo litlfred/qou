@@ -158,6 +158,7 @@ import BraidKnotOctonion.SchenstedRecordingOfSYT
 import BraidKnotOctonion.SchenstedRecordingTrunc
 import BraidKnotOctonion.SchenstedReinsertRow
 import BraidKnotOctonion.SchenstedSYTRoundTrip
+import BraidKnotOctonion.SchurWeylMarkovWeights
 import BraidKnotOctonion.SchenstedShapeOfPositions
 import BraidKnotOctonion.SchenstedShapeRun
 import BraidKnotOctonion.SchenstedStandardCount
