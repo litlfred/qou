@@ -12,7 +12,7 @@ $$
   H^2(\mathcal{S}, \mathbb{Z}) \cong \mathbb{Z},
 $$
 
-whose degree is the Euler characteristic $\deg e(\xi) = \mathrm{tr}(\kappa_0) = \chi(A)$ ([QU-to-QOU](#thm:qu-to-qou), item 2).
+where $\xi$ is assumed to be the unit tangent bundle of $\mathcal{S}$, so that the degree is the Euler characteristic $\deg e(\xi) = \mathrm{tr}(\kappa_0) = \chi(A)$ ([QU-to-QOU](#thm:qu-to-qou), item 2).
 
 Then $(\mathbf{C}, A, \tau)$ is classified as:
 

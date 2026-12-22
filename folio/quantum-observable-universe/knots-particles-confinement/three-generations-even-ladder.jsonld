@@ -22,7 +22,8 @@
     "generations",
     "s5",
     "torus-link",
-    "conditional"
+    "conditional",
+    "key-result"
   ],
   "leanRef": "qou:QOU.BringsSurface.EvenLadderEssentialCurves.three_generations_even_ladder",
   "text": "three-generations-even-ladder.md",

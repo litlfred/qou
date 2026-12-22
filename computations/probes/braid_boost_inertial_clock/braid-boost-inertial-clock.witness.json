@@ -128,5 +128,10 @@
       "m_clock_at_q1": "0",
       "ratio_at_q0": "0.0144804240632323448947682509933"
     }
-  ]
+  ],
+  "engine": "python",
+  "computedAt": "2026-12-22T18:55:39.419344+00:00",
+  "scriptFile": "braid_boost_inertial_clock_probe.py",
+  "scriptHash": "c5481c24a04f",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }
