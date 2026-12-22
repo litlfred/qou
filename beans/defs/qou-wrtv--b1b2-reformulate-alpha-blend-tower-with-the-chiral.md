@@ -1,5 +1,6 @@
 ---
 # qou-wrtv
+$schema: bean/1.0.0
 title: 'B1/B2: reformulate alpha_blend_tower with the chirality term H_A^2 Phi_3 and excise the fitted alpha*'
 status: todo
 type: task

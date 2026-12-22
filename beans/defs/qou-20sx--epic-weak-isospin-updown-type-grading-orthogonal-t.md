@@ -83,3 +83,5 @@ Branch `claude/braid-word-per-chiral-fermion-2026-12-15`, audit `docs/audits/202
 - **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15239` (`origin/main @ 9f251112c28`, owner Option 1 approval).
 
 - 2026-12-22 09:20Z claimed by thread "Find a braid word per chiral fermion" (owner: "Keep sibling queues filled"): Lean lemma for the half-twist doublet no-go on branch claude/braid-word-per-chiral-fermion-2026-12-15; PR still waits on the owner card.
+
+- 2026-12-22 part 3 (owner tap "Probe doublet words first"): spectator word Δ₃ ⊔ 1 is the shortest L_L word with the electron colour part, unique up to colour-strand conjugation, weak strand free; not forced (linked words from length 5; σ₁^{2m} for Q_L). D3 failed as written (word list missed conjugates). Lean no-go HalfTwistWeakDoubletNoGo.lean on the branch. Owner card on PR pending.

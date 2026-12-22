@@ -1,5 +1,6 @@
 ---
 # qou-cvst
+$schema: bean/1.0.0
 title: Does the 4_1 character variety carry the odd-odd Behrend stratum the parity obstruction demands?
 status: todo
 type: task

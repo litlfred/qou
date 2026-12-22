@@ -1,5 +1,6 @@
 ---
 # qou-ratf
+$schema: bean/1.0.0
 title: 'W2b: derive g2 — cosh/BCH per-crossing coefficient prediction + 0.87% residual parity puzzle + Bonatsos q-rotor lit verification'
 status: todo
 type: task
