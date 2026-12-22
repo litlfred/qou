@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L722",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L722",
+      "ref": "docs/coordination/owner-rulings.md#L724",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L724",
       "quote": "lean prove asertions. merge to main. update beans...."
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 722"
+      "note": "from owner-rulings.md line 724"
     }
   ],
   "summary": "Lean-prove the assertions, merge to main, update beans",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L722",
+  "targetLabel": "docs/coordination/owner-rulings.md#L724",
   "tags": {
     "roles": [
       "adjudicator",

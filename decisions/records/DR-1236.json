@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1206",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1206",
+      "ref": "docs/coordination/owner-rulings.md#L1210",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1210",
       "quote": "Label it fitted + research Dirac route"
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1206"
+      "note": "from owner-rulings.md line 1210"
     }
   ],
   "summary": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1206",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1210",
   "tags": {
     "roles": [
       "adjudicator",

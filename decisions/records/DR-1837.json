@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1655",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1655",
+      "ref": "docs/coordination/owner-rulings.md#L1674",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1674",
       "quote": "What blocks actually use yhat tuple definition? … Yeah, let's get rid of the tuple and just reference what's actually needed."
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1655"
+      "note": "from owner-rulings.md line 1674"
     }
   ],
   "summary": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1655",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1674",
   "tags": {
     "roles": [
       "adjudicator",

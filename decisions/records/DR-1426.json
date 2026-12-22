@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L106",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L106",
+      "ref": "docs/coordination/owner-rulings.md#L108",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L108",
       "quote": "is ooption 2 was deriveable do it"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 106"
+      "note": "from owner-rulings.md line 108"
     }
   ],
   "summary": "The production nuclear deformed-shell + Bohr–Wheeler term enforces the zero-parameter spherical variational floor $\\delta B_{\\mathrm{def}+\\mathrm{shell}}(\\beta^*) = \\max(\\delta…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L106",
+  "targetLabel": "docs/coordination/owner-rulings.md#L108",
   "tags": {
     "roles": [
       "adjudicator",

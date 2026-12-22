@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L577",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L577",
+      "ref": "docs/coordination/owner-rulings.md#L579",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L579",
       "quote": "merge 9406 and rebuild pdf, extend grant 12 hrs"
     }
   ],
@@ -67,7 +67,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 577"
+      "note": "from owner-rulings.md line 579"
     },
     {
       "at": "2026-12-11",
@@ -80,7 +80,7 @@
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L577",
+  "targetLabel": "docs/coordination/owner-rulings.md#L579",
   "tags": {
     "roles": [
       "adjudicator",

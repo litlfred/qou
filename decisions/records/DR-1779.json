@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L23",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L23",
+      "ref": "docs/coordination/owner-rulings.md#L25",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L25",
       "quote": "Fix the three defects, keep rest"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 23"
+      "note": "from owner-rulings.md line 25"
     }
   ],
   "summary": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L23",
+  "targetLabel": "docs/coordination/owner-rulings.md#L25",
   "tags": {
     "roles": [
       "adjudicator",

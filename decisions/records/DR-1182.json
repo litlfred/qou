@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L188",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L188",
+      "ref": "docs/coordination/owner-rulings.md#L190",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L190",
       "quote": "Bean them, edit nothing … Fix them"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 188"
+      "note": "from owner-rulings.md line 190"
     }
   ],
   "summary": "The 7 blocks that used Re_q = 2/(q−1) are drafted with the single-chart flow-scale Reynolds number Re(N) = 2N (q enters only through log_q), on PR #13091 for review; tracked by…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L188",
+  "targetLabel": "docs/coordination/owner-rulings.md#L190",
   "tags": {
     "roles": [
       "adjudicator",

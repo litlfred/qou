@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L130",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L130",
+      "ref": "docs/coordination/owner-rulings.md#L132",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L132",
       "quote": "Record the tau bound, then search … can we write that rule in terms of cap/cup/vacuum ring? … lean prove all you can"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 130"
+      "note": "from owner-rulings.md line 132"
     }
   ],
   "summary": "Record the tau bound as a negative, write the lepton rule in vacuum-ring (cup/cap) form, then preregister a search for a single rule with a trace weight like F_Bor",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L130",
+  "targetLabel": "docs/coordination/owner-rulings.md#L132",
   "tags": {
     "roles": [
       "adjudicator",

@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1388",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1388"
+      "ref": "docs/coordination/owner-rulings.md#L1392",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1392"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1388"
+      "note": "from owner-rulings.md line 1392"
     }
   ],
   "summary": "The colour tube's branch-point monodromy is defined as the monodromy of the sl_3 Casimir connection, pulled back along the sheet map; it is a quantum Weyl operator up to…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1388",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1392",
   "tags": {
     "roles": [
       "adjudicator",

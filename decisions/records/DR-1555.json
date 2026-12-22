@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1432",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1432",
+      "ref": "docs/coordination/owner-rulings.md#L1445",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1445",
       "quote": "Restate on 3 strands, integer exponents"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1432"
+      "note": "from owner-rulings.md line 1445"
     }
   ],
   "summary": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1432",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1445",
   "tags": {
     "roles": [
       "adjudicator",

@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1501",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1501",
+      "ref": "docs/coordination/owner-rulings.md#L1514",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1514",
       "quote": "Yes, H5(q) replaces S5"
     },
     {
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1501"
+      "note": "from owner-rulings.md line 1514"
     }
   ],
   "summary": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1501",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1514",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,119 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1909",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Three newly proved cited results open as a pull request (tensor-power braid action, two-variable hook telescope, normal-form reference)",
+  "decides": "Three newly proved cited results open as a pull request (tensor-power braid action, two-variable hook telescope, normal-form reference)",
+  "statement": "Three newly proved cited results open as a pull request (tensor-power braid action, two-variable hook telescope, normal-form reference).",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1641",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1641",
+      "quote": "Open it"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XZ1UPCrA25tea1Xgkv1An"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#17098",
+      "url": "https://github.com/litlfred/qou/pull/17098"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-d6of"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vs34"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-s7qb"
+    },
+    {
+      "kind": "file",
+      "ref": "`lean/HeckeTemperleyLieb/BraidedTensorPowerAction.lean`; `lean/BraidKnotOctonion/HookContentTelescope.lean`; `groebner-shirshov-bases/division-theorem.ts`"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1641"
+    }
+  ],
+  "summary": "Three newly proved cited results open as a pull request (tensor-power braid action, two-variable hook telescope, normal-form reference)",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1641",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17098",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

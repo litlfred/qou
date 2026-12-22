@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1471",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1471",
+      "ref": "docs/coordination/owner-rulings.md#L1484",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1484",
       "quote": "Name it as a hypothesis, adopt none"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1471"
+      "note": "from owner-rulings.md line 1484"
     }
   ],
   "summary": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1471",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1484",
   "tags": {
     "roles": [
       "adjudicator",

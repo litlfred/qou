@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1628",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1628",
+      "ref": "docs/coordination/owner-rulings.md#L1645",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1645",
       "quote": "Draft PR with the sentence"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1628"
+      "note": "from owner-rulings.md line 1645"
     }
   ],
   "summary": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1628",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1645",
   "tags": {
     "roles": [
       "adjudicator",

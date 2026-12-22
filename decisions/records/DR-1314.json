@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1282",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1282",
+      "ref": "docs/coordination/owner-rulings.md#L1286",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1286",
       "quote": "Try it, report either way"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1282"
+      "note": "from owner-rulings.md line 1286"
     }
   ],
   "summary": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1282",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1286",
   "tags": {
     "roles": [
       "adjudicator",

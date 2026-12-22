@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1296",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1296",
+      "ref": "docs/coordination/owner-rulings.md#L1300",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1300",
       "quote": "should not depend on using shortest weught words... means computing in wrong place"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1296"
+      "note": "from owner-rulings.md line 1300"
     }
   ],
   "summary": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1296",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1300",
   "tags": {
     "roles": [
       "adjudicator",

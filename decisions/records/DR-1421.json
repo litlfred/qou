@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L33",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L33",
+      "ref": "docs/coordination/owner-rulings.md#L35",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L35",
       "quote": "Definition, then the sites"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 33"
+      "note": "from owner-rulings.md line 35"
     }
   ],
   "summary": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L33",
+  "targetLabel": "docs/coordination/owner-rulings.md#L35",
   "tags": {
     "roles": [
       "adjudicator",

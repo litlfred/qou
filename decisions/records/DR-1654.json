@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1489",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1489",
+      "ref": "docs/coordination/owner-rulings.md#L1502",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1502",
       "quote": "PR and reword N12 … and pursue this. collapse rulings if nothing else. try to derive."
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1489"
+      "note": "from owner-rulings.md line 1502"
     }
   ],
   "summary": "N12: the H-even / B-odd bar split is derived from N32 and the antiparticle ruling (Route A)",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1489",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1502",
   "tags": {
     "roles": [
       "adjudicator",

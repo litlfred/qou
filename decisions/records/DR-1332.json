@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1507",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1507",
+      "ref": "docs/coordination/owner-rulings.md#L1520",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1520",
       "quote": "Y3 sandwich + JM element"
     },
     {
@@ -85,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1507"
+      "note": "from owner-rulings.md line 1520"
     }
   ],
   "summary": "The Yukawa vertex word is the Y3 chirality sandwich Π_L(σ₀)·σ₁⁸·Π_R(σ₀) (Higgs word T(2,8) between the corpus left and right line projectors), and the covariant-derivative word is…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1507",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1520",
   "tags": {
     "roles": [
       "adjudicator",

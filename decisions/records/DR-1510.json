@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1387",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1387"
+      "ref": "docs/coordination/owner-rulings.md#L1391",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1391"
     }
   ],
   "effects": [
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1387"
+      "note": "from owner-rulings.md line 1391"
     }
   ],
   "summary": "Fix mislabels in the paper",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1387",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1391",
   "tags": {
     "roles": [
       "adjudicator",

@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L61",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L61",
+      "ref": "docs/coordination/owner-rulings.md#L63",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L63",
       "quote": "Rebaseline existing files only"
     },
     {
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 61"
+      "note": "from owner-rulings.md line 63"
     }
   ],
   "summary": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L61",
+  "targetLabel": "docs/coordination/owner-rulings.md#L63",
   "tags": {
     "roles": [
       "adjudicator",

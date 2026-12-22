@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1314",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1314",
+      "ref": "docs/coordination/owner-rulings.md#L1318",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1318",
       "quote": "Yes, insert both"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1314"
+      "note": "from owner-rulings.md line 1318"
     }
   ],
   "summary": "The annex grid and the linking-number ladder go into the paper now (annex grid in the annex, ladder in the particle chapter); this lifts the 2026-11-29 \"Not yet\" for these two…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1314",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1318",
   "tags": {
     "roles": [
       "adjudicator",

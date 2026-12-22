@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L624",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L624",
+      "ref": "docs/coordination/owner-rulings.md#L626",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L626",
       "quote": "Choose how the Hecke q maps to the period domain (milestone M4) … Keep Φ open, try the germ route"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 624"
+      "note": "from owner-rulings.md line 626"
     }
   ],
   "summary": "Epic `08a2` M4: keep the period map Φ an open hypothesis and try the germ route; no core definition changes",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L624",
+  "targetLabel": "docs/coordination/owner-rulings.md#L626",
   "tags": {
     "roles": [
       "adjudicator",

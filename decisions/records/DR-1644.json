@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1522",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1522",
+      "ref": "docs/coordination/owner-rulings.md#L1535",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1535",
       "quote": "Lean PR plus reword N28 and N44"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1522"
+      "note": "from owner-rulings.md line 1535"
     }
   ],
   "summary": "N28 and N44 are narrowed to what remains chosen",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1522",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1535",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1643",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1643",
+      "ref": "docs/coordination/owner-rulings.md#L1660",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1660",
       "quote": "Finish the proof first"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1643"
+      "note": "from owner-rulings.md line 1660"
     }
   ],
   "summary": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1643",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1660",
   "tags": {
     "roles": [
       "adjudicator",

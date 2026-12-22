@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1581",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1581",
+      "ref": "docs/coordination/owner-rulings.md#L1594",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1594",
       "quote": "Apply both edits"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1581"
+      "note": "from owner-rulings.md line 1594"
     }
   ],
   "summary": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1581",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1594",
   "tags": {
     "roles": [
       "adjudicator",

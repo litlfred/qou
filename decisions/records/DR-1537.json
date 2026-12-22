@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1414",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1414"
+      "ref": "docs/coordination/owner-rulings.md#L1427",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1427"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1414"
+      "note": "from owner-rulings.md line 1427"
     }
   ],
   "summary": "Helicity uses classical linking, writhe and twist, with q only in the circulations; the link-independent exp formula goes to fsh-guts",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1414",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1427",
   "tags": {
     "roles": [
       "adjudicator",

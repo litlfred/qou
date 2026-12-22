@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L579",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L579",
+      "ref": "docs/coordination/owner-rulings.md#L581",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L581",
       "quote": "1+2 together"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 579"
+      "note": "from owner-rulings.md line 581"
     }
   ],
   "summary": "probe-d: withdraw the deuteron binding match, keep the exact identities",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L579",
+  "targetLabel": "docs/coordination/owner-rulings.md#L581",
   "tags": {
     "roles": [
       "adjudicator",

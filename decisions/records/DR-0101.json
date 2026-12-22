@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L540",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L540",
+      "ref": "docs/coordination/owner-rulings.md#L542",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L542",
       "quote": "2.... Restate"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 540"
+      "note": "from owner-rulings.md line 542"
     }
   ],
   "summary": "Round-trip pass 3: restate the 7 undisclosed blocks and the Class-A theorem to what their Lean proves",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L540",
+  "targetLabel": "docs/coordination/owner-rulings.md#L542",
   "tags": {
     "roles": [
       "adjudicator",

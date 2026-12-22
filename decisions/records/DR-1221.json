@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L231",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L231",
+      "ref": "docs/coordination/owner-rulings.md#L233",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L233",
       "quote": "Option A: shape theorem, G a labelled reading (Recommended)"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 231"
+      "note": "from owner-rulings.md line 233"
     }
   ],
   "summary": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L231",
+  "targetLabel": "docs/coordination/owner-rulings.md#L233",
   "tags": {
     "roles": [
       "adjudicator",

@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1227",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1227",
+      "ref": "docs/coordination/owner-rulings.md#L1231",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1231",
       "quote": "Keep open; list 4 candidates, none selected (Recommended)"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1227"
+      "note": "from owner-rulings.md line 1231"
     }
   ],
   "summary": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1227",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1231",
   "tags": {
     "roles": [
       "adjudicator",

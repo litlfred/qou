@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L853",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L853",
+      "ref": "docs/coordination/owner-rulings.md#L855",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L855",
       "quote": "Approve all (Rec.) … Yes, as read (Rec.) … Align as proposed (Rec.)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 853"
+      "note": "from owner-rulings.md line 855"
     }
   ],
   "summary": "F9's content plan for the #10666 feedback: approved",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L853",
+  "targetLabel": "docs/coordination/owner-rulings.md#L855",
   "tags": {
     "roles": [
       "adjudicator",

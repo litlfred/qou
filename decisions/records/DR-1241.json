@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1228",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1228",
+      "ref": "docs/coordination/owner-rulings.md#L1232",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1232",
       "quote": "Admit as a cited transcription"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1228"
+      "note": "from owner-rulings.md line 1232"
     }
   ],
   "summary": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1228",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1232",
   "tags": {
     "roles": [
       "adjudicator",

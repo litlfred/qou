@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1239",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1239",
+      "ref": "docs/coordination/owner-rulings.md#L1243",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1243",
       "quote": "Port edits back (Recommended)"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1239"
+      "note": "from owner-rulings.md line 1243"
     }
   ],
   "summary": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1239",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1243",
   "tags": {
     "roles": [
       "adjudicator",

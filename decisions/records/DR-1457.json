@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L140",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L140",
+      "ref": "docs/coordination/owner-rulings.md#L142",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L142",
       "quote": "Also add a proposition block"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 140"
+      "note": "from owner-rulings.md line 142"
     }
   ],
   "summary": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L140",
+  "targetLabel": "docs/coordination/owner-rulings.md#L142",
   "tags": {
     "roles": [
       "adjudicator",

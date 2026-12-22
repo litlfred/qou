@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L240",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L240",
+      "ref": "docs/coordination/owner-rulings.md#L242",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L242",
       "quote": "Merge all three, update wording … The steward merges 13013, then 13126, then 13069; a small follow-up PR says Vol(4_1), Vol(5_2) are conditional on Poincare's polyhedron theorem, and adds a plumbing-tree sentence to the Kirby remark."
     }
   ],
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 240"
+      "note": "from owner-rulings.md line 242"
     }
   ],
   "summary": "Merge #13013, #13126 and #13069; Vol(4₁) and Vol(5₂) are worded as conditional only on Poincaré's polyhedron theorem (triangulations in Riley's coordinates, face pairings, edge…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L240",
+  "targetLabel": "docs/coordination/owner-rulings.md#L242",
   "tags": {
     "roles": [
       "adjudicator",

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1045",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1045",
+      "ref": "docs/coordination/owner-rulings.md#L1047",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1047",
       "quote": "Keep Derived, add the caveat"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1045"
+      "note": "from owner-rulings.md line 1047"
     }
   ],
   "summary": "m_τ/m_e row keeps its Derived label, with the selection-history and Koide-priority caveat added",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1045",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1047",
   "tags": {
     "roles": [
       "adjudicator",

@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L260",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L260",
+      "ref": "docs/coordination/owner-rulings.md#L262",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L262",
       "quote": "Make it a definition"
     },
     {
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 260"
+      "note": "from owner-rulings.md line 262"
     }
   ],
   "summary": "`conj:six-term-mass-formula-complete` is restated as `def:six-term-mass-expression`: it names the six-term sum $\\mathfrak{m}_6(\\varrho)$ and claims no equality with the…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L260",
+  "targetLabel": "docs/coordination/owner-rulings.md#L262",
   "tags": {
     "roles": [
       "adjudicator",

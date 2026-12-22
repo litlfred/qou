@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1360",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1360"
+      "ref": "docs/coordination/owner-rulings.md#L1364",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1364"
     }
   ],
   "effects": [
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1360"
+      "note": "from owner-rulings.md line 1364"
     }
   ],
   "summary": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1360",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1364",
   "tags": {
     "roles": [
       "adjudicator",

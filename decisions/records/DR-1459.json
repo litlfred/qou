@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L142",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L142",
+      "ref": "docs/coordination/owner-rulings.md#L144",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L144",
       "quote": "Close 4, make the 3 edits … Leave both parked … Confirm, repoint 2 if safe, close … Repoint 13, record 6 dangling … Attach 4, recycle 5, keep 4 … Yes, recycle 7, keep 6 … Keep it committed, regenerate"
     }
   ],
@@ -79,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 142"
+      "note": "from owner-rulings.md line 144"
     }
   ],
   "summary": "The four short lists from card R, settled",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L142",
+  "targetLabel": "docs/coordination/owner-rulings.md#L144",
   "tags": {
     "roles": [
       "adjudicator",

@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L272",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L272",
+      "ref": "docs/coordination/owner-rulings.md#L274",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L274",
       "quote": "Make it a definition plus a remark"
     },
     {
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 272"
+      "note": "from owner-rulings.md line 274"
     }
   ],
   "summary": "`conj:weak-symmetric-normalization` is restated as `def:weak-symmetric-normalization` (the polynomial $(q^4+q^6+q^8)/3$, unconditional algebra) plus…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L272",
+  "targetLabel": "docs/coordination/owner-rulings.md#L274",
   "tags": {
     "roles": [
       "adjudicator",

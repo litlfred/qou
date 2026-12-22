@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L271",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L271",
+      "ref": "docs/coordination/owner-rulings.md#L273",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L273",
       "quote": "We don't need things in the paper that were historical only relative to the construction of the paper itself. Those are more like audit logs. It's only historical if it's referencing external as prior art or something like that"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 271"
+      "note": "from owner-rulings.md line 273"
     }
   ],
   "summary": "Applied here: `rem:weak-symmetric-normalization-reading` (row below) is retired to fsh-guts, since it recorded only the paper's own earlier reading; later superseded-block cards…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L271",
+  "targetLabel": "docs/coordination/owner-rulings.md#L273",
   "tags": {
     "roles": [
       "adjudicator",

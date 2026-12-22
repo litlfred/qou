@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1547",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1547",
+      "ref": "docs/coordination/owner-rulings.md#L1560",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1560",
       "quote": "PR plus A=6 (6He to 6Li)"
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1547"
+      "note": "from owner-rulings.md line 1560"
     }
   ],
   "summary": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1547",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1560",
   "tags": {
     "roles": [
       "adjudicator",

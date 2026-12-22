@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1520",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1520"
+      "ref": "docs/coordination/owner-rulings.md#L1533",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1533"
     },
     {
       "kind": "card",
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1520"
+      "note": "from owner-rulings.md line 1533"
     }
   ],
   "summary": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1520",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1533",
   "tags": {
     "roles": [
       "adjudicator",

@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1190",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1190",
+      "ref": "docs/coordination/owner-rulings.md#L1194",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1194",
       "quote": "Shape test on N=Z double differences (Recommended), Derive spin–isospin channel split in Lean (Recommended)"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1190"
+      "note": "from owner-rulings.md line 1194"
     }
   ],
   "summary": "Wigner coefficient: shape test first, then the channel split in Lean; not `κ_W = 4·a_bond`",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1190",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1194",
   "tags": {
     "roles": [
       "adjudicator",

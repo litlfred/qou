@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L606",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L606",
+      "ref": "docs/coordination/owner-rulings.md#L608",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L608",
       "quote": "Modal triad model + Parseval … And also the deck to Infinity"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 606"
+      "note": "from owner-rulings.md line 608"
     }
   ],
   "summary": "Part A of `conj:regularity-breakdown` gets a real nonlinearity model: modal triads with Parseval, plus the DEC model as N → ∞",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L606",
+  "targetLabel": "docs/coordination/owner-rulings.md#L608",
   "tags": {
     "roles": [
       "adjudicator",

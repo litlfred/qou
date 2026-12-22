@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L640",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L640",
+      "ref": "docs/coordination/owner-rulings.md#L642",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L642",
       "quote": "Reset quiet >3h (rec.)"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 640"
+      "note": "from owner-rulings.md line 642"
     }
   ],
   "summary": "Bean claims quiet for more than 3 hours are released to todo",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L640",
+  "targetLabel": "docs/coordination/owner-rulings.md#L642",
   "tags": {
     "roles": [
       "adjudicator",

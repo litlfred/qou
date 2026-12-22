@@ -1,0 +1,99 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1906",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The two April 2026 LaTeX-era indexes, `proof-objects.json` and `mapping.json`, move to the Recycle Bin; the 17 proof-object statements with no block in the paper stay readable…",
+  "decides": "Move the two April 2026 indexes to the Recycle Bin?",
+  "statement": "The two April 2026 LaTeX-era indexes, `proof-objects.json` and `mapping.json`, move to the Recycle Bin; the 17 proof-object statements with no block in the paper stay readable there and get no per-statement review.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Retire both to the bin",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1065",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1065",
+      "quote": "Retire both to the bin"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3CDP8JSQxkF85DzDfWDPuZ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-pasb"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1065"
+    }
+  ],
+  "summary": "The two April 2026 LaTeX-era indexes, `proof-objects.json` and `mapping.json`, move to the Recycle Bin; the 17 proof-object statements with no block in the paper stay readable…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1065",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

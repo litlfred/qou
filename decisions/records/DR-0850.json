@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1110",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1110",
+      "ref": "docs/coordination/owner-rulings.md#L1114",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1114",
       "quote": "naro n18 … Do all of these"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1110"
+      "note": "from owner-rulings.md line 1114"
     }
   ],
   "summary": "N18 narrowed: on pieces glued along one-row or one-column colour cables the trace factorisation is a theorem; N18 still chooses extensivity across mixed-shape cables and on slot…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1110",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1114",
   "tags": {
     "roles": [
       "adjudicator",

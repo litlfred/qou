@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1467",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1467",
+      "ref": "docs/coordination/owner-rulings.md#L1480",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1480",
       "quote": "Fix the 20 link paths (Recommended)"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1467"
+      "note": "from owner-rulings.md line 1480"
     }
   ],
   "summary": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1467",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1480",
   "tags": {
     "roles": [
       "adjudicator",

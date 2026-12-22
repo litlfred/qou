@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L119",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L119",
+      "ref": "docs/coordination/owner-rulings.md#L121",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L121",
       "quote": "Cube cross in Lean and prose"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 119"
+      "note": "from owner-rulings.md line 121"
     }
   ],
   "summary": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L119",
+  "targetLabel": "docs/coordination/owner-rulings.md#L121",
   "tags": {
     "roles": [
       "adjudicator",

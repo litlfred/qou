@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1043",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1043",
+      "ref": "docs/coordination/owner-rulings.md#L1045",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1045",
       "quote": "Correct the wording"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1043"
+      "note": "from owner-rulings.md line 1045"
     }
   ],
   "summary": "`neutrino-knot.md`: the gravitational-anomaly argument for Q(ν) = 0 is scoped to Standard Model content without a right-handed neutrino; on Λ^even(V ⊕ W*) every anomaly cancels…",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1043",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1045",
   "tags": {
     "roles": [
       "adjudicator",

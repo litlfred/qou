@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1524",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1524",
+      "ref": "docs/coordination/owner-rulings.md#L1537",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1537",
       "quote": "Yes, add the rank-2 wording"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1524"
+      "note": "from owner-rulings.md line 1537"
     }
   ],
   "summary": "Item 7 of `prop:vacuum-loop-extension` spells out the rank-2 freeness that the bundled Lean proves: after \"one quadratic step above $S$\" it reads \": $S[A]/(A^2+q)$ is free of rank…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1524",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1537",
   "tags": {
     "roles": [
       "adjudicator",

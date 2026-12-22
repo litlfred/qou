@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1624",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1624",
+      "ref": "docs/coordination/owner-rulings.md#L1639",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1639",
       "quote": "Open it, bin the old file"
     },
     {
@@ -91,14 +91,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1624"
+      "note": "from owner-rulings.md line 1639"
     }
   ],
   "summary": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1624",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1639",
   "tags": {
     "roles": [
       "adjudicator",

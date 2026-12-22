@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L510",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L510"
+      "ref": "docs/coordination/owner-rulings.md#L512",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L512"
     }
   ],
   "effects": [
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 510"
+      "note": "from owner-rulings.md line 512"
     }
   ],
   "summary": "The type-B fold is P in role only",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L510",
+  "targetLabel": "docs/coordination/owner-rulings.md#L512",
   "tags": {
     "roles": [
       "adjudicator",

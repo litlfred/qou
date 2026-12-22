@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L192",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L192",
+      "ref": "docs/coordination/owner-rulings.md#L194",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L194",
       "quote": "Fix the typed production cells"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 192"
+      "note": "from owner-rulings.md line 194"
     }
   ],
   "summary": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L192",
+  "targetLabel": "docs/coordination/owner-rulings.md#L194",
   "tags": {
     "roles": [
       "adjudicator",

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1288",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1288",
+      "ref": "docs/coordination/owner-rulings.md#L1292",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1292",
       "quote": "A: hypercubic"
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1288"
+      "note": "from owner-rulings.md line 1292"
     }
   ],
   "summary": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1288",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1292",
   "tags": {
     "roles": [
       "adjudicator",

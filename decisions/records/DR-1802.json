@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1617",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1617",
+      "ref": "docs/coordination/owner-rulings.md#L1631",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1631",
       "quote": "A. Regenerate, old copies to the bin"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1617"
+      "note": "from owner-rulings.md line 1631"
     }
   ],
   "summary": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1617",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1631",
   "tags": {
     "roles": [
       "adjudicator",

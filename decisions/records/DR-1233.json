@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1200",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1200",
+      "ref": "docs/coordination/owner-rulings.md#L1204",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1204",
       "quote": "Redo 3 sweeps, hand-merge 5"
     },
     {
@@ -106,14 +106,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1200"
+      "note": "from owner-rulings.md line 1204"
     }
   ],
   "summary": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1200",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1204",
   "tags": {
     "roles": [
       "adjudicator",

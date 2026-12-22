@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L44",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L44",
+      "ref": "docs/coordination/owner-rulings.md#L46",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L46",
       "quote": "Can we use the antipode to deal with the coulomb charge? Negative weight? … Quantum Taurus weights should come from the cartons of algebra and looking at shur-weyll and taking advantage of the frobenius duality and the qou axioms … Use unit enco unit and Eve and coeave to nail down scaling together with the length scaling that was already proved"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 44"
+      "note": "from owner-rulings.md line 46"
     }
   ],
   "summary": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L44",
+  "targetLabel": "docs/coordination/owner-rulings.md#L46",
   "tags": {
     "roles": [
       "adjudicator",

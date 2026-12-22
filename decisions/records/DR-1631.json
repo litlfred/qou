@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1502",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1502",
+      "ref": "docs/coordination/owner-rulings.md#L1515",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1515",
       "quote": "One PR: swap + remark"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1502"
+      "note": "from owner-rulings.md line 1515"
     }
   ],
   "summary": "Item 5 (slot totality) is recorded as one sign: the bosonic slot at q is the exclusion slot at −q; item 5 stays assumed",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1502",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1515",
   "tags": {
     "roles": [
       "adjudicator",

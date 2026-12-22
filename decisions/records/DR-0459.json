@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L825",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L825",
+      "ref": "docs/coordination/owner-rulings.md#L827",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L827",
       "quote": "B′ relabel (Recommended) … q-version of 2/3 we can prove? … impact on mass formula -- ordinary trace on the open three-strand space, not the closed-link Markov trace. or is mass sum of two traces?"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 825"
+      "note": "from owner-rulings.md line 827"
     }
   ],
   "summary": "Q_β: relabel (B′)",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L825",
+  "targetLabel": "docs/coordination/owner-rulings.md#L827",
   "tags": {
     "roles": [
       "adjudicator",

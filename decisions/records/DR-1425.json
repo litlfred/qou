@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L105",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L105",
+      "ref": "docs/coordination/owner-rulings.md#L107",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L107",
       "quote": "so when it is an identification, we should move them away from Conejcture or Conditional to \\\"Idenification\\\" … work newly tractable. … New kind, ident: labels"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 105"
+      "note": "from owner-rulings.md line 107"
     }
   ],
   "summary": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L105",
+  "targetLabel": "docs/coordination/owner-rulings.md#L107",
   "tags": {
     "roles": [
       "adjudicator",

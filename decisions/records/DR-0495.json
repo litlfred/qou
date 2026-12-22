@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L861",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L861",
+      "ref": "docs/coordination/owner-rulings.md#L863",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L863",
       "quote": "y … Both + unify on 26 (Rec.)"
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 861"
+      "note": "from owner-rulings.md line 863"
     }
   ],
   "summary": "Standard Model comparison: merge the duplicated subsections into one narrative; unify the parameter count on 26",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L861",
+  "targetLabel": "docs/coordination/owner-rulings.md#L863",
   "tags": {
     "roles": [
       "adjudicator",

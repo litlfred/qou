@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1562",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1562",
+      "ref": "docs/coordination/owner-rulings.md#L1575",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1575",
       "quote": "Build the q-Clifford spin lift first … New thread to construct the spin lift on SU_q(2). This may take days and may not exist (no bicovariant q-Levi-Civita). D3 waits for it."
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1562"
+      "note": "from owner-rulings.md line 1575"
     }
   ],
   "summary": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1562",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1575",
   "tags": {
     "roles": [
       "adjudicator",

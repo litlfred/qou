@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L175",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L175",
+      "ref": "docs/coordination/owner-rulings.md#L177",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L177",
       "quote": "Massless Bose line, E = \\ | p\\ | … Which premise should produce the two-loop alpha coefficient c₂? … why we need dispersion? we are essentially in a QOU modified pilot wave theory... photon is the tangent of the wave I guess? dispersion is wave dispersion .. whcih is the aether... which is quantum pressure and backscatter/frame coaction"
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 175"
+      "note": "from owner-rulings.md line 177"
     }
   ],
   "summary": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L175",
+  "targetLabel": "docs/coordination/owner-rulings.md#L177",
   "tags": {
     "roles": [
       "adjudicator",

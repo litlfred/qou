@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1620",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1620",
+      "ref": "docs/coordination/owner-rulings.md#L1634",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1634",
       "quote": "Restate it"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1620"
+      "note": "from owner-rulings.md line 1634"
     }
   ],
   "summary": "Restate the Higgs linking conjecture (`conj:categorical-higgs-mechanism`) to fit the 2026-12-15 photon ruling",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1620",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1634",
   "tags": {
     "roles": [
       "adjudicator",

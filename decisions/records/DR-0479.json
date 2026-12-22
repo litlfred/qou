@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L845",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L845",
+      "ref": "docs/coordination/owner-rulings.md#L847",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L847",
       "quote": "Relabel + Lean the sum"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 845"
+      "note": "from owner-rulings.md line 847"
     }
   ],
   "summary": "Colour weights w_k: relabel derived, after the sum is in Lean",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L845",
+  "targetLabel": "docs/coordination/owner-rulings.md#L847",
   "tags": {
     "roles": [
       "adjudicator",

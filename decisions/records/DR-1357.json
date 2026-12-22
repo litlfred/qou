@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L169",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L169",
+      "ref": "docs/coordination/owner-rulings.md#L171",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L171",
       "quote": "All four, in order … Constraints plus twist cost … Add proposition. … Try twist exponent."
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 169"
+      "note": "from owner-rulings.md line 171"
     }
   ],
   "summary": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L169",
+  "targetLabel": "docs/coordination/owner-rulings.md#L171",
   "tags": {
     "roles": [
       "adjudicator",

@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1318",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1318",
+      "ref": "docs/coordination/owner-rulings.md#L1322",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1322",
       "quote": "Approve, add generator"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1318"
+      "note": "from owner-rulings.md line 1322"
     }
   ],
   "summary": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1318",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1322",
   "tags": {
     "roles": [
       "adjudicator",

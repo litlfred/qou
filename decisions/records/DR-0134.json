@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L393",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L393",
+      "ref": "docs/coordination/owner-rulings.md#L395",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L395",
       "quote": "Fix - no lean model of H₃(q), only abstract algebras satisfying its relations."
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 393"
+      "note": "from owner-rulings.md line 395"
     }
   ],
   "summary": "Build a concrete Lean model of H₃(q)",
   "createdAt": "2026-11-25",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L393",
+  "targetLabel": "docs/coordination/owner-rulings.md#L395",
   "tags": {
     "roles": [
       "adjudicator",

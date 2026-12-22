@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1270",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1270",
+      "ref": "docs/coordination/owner-rulings.md#L1274",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1274",
       "quote": "Add all six"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1270"
+      "note": "from owner-rulings.md line 1274"
     }
   ],
   "summary": "The six continuum and scale premises from PR #14091 (audit `2026-12-13-continuum-limits-and-scale-origins.md` §3) go into the N-table: P-eff (long-wavelength effective action…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1270",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1274",
   "tags": {
     "roles": [
       "adjudicator",

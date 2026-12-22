@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L374",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L374",
+      "ref": "docs/coordination/owner-rulings.md#L376",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L376",
       "quote": "make sure you are working proton pin... no longer muon (on hold, until rederivation)"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 374"
+      "note": "from owner-rulings.md line 376"
     }
   ],
   "summary": "Work the proton pin only; the muon pin is on hold until rederivation",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L374",
+  "targetLabel": "docs/coordination/owner-rulings.md#L376",
   "tags": {
     "roles": [
       "adjudicator",

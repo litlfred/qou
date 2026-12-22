@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1427",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1427",
+      "ref": "docs/coordination/owner-rulings.md#L1440",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1440",
       "quote": "Use the unique normal form instead"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1427"
+      "note": "from owner-rulings.md line 1440"
     }
   ],
   "summary": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1427",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1440",
   "tags": {
     "roles": [
       "adjudicator",

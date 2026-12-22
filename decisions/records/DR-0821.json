@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1057",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1057",
+      "ref": "docs/coordination/owner-rulings.md#L1059",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1059",
       "quote": "Do all of these … Which follow-ups should I run next on the colour A2 spider result?"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1057"
+      "note": "from owner-rulings.md line 1059"
     }
   ],
   "summary": "Colour A₂ spider follow-ups: run all four (two-trace test, ingest CKM and Evans–Pugh, Bring S₃ check, a card to restate N34)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1057",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1059",
   "tags": {
     "roles": [
       "adjudicator",

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1335",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1335",
+      "ref": "docs/coordination/owner-rulings.md#L1339",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1339",
       "quote": "Fold it into the hyperbolic library"
     }
   ],
@@ -99,14 +99,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1335"
+      "note": "from owner-rulings.md line 1339"
     }
   ],
   "summary": "The hyperbolic-library thread owns that work: discharging `IdealPoincarePolyhedron` for D41 and D52 is folded into its plan (milestones P1–P5), not done as a separate drain task",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1335",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1339",
   "tags": {
     "roles": [
       "adjudicator",

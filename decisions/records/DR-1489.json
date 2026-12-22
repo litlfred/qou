@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1365",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1365",
+      "ref": "docs/coordination/owner-rulings.md#L1369",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1369",
       "quote": "A: both, build U_q layer"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1365"
+      "note": "from owner-rulings.md line 1369"
     }
   ],
   "summary": "Spin labels (`prop:spin-labels`, bean qou-kd9k) are formalised exactly as cited, in both settings: the classification of simple finite-dimensional modules at q = 1 (Kassel Ch",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1365",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1369",
   "tags": {
     "roles": [
       "adjudicator",

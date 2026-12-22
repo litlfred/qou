@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1258",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1258",
+      "ref": "docs/coordination/owner-rulings.md#L1262",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1262",
       "quote": "A. Class in B_n, joint conjugation … maybe define photon up to these conjugattions? what is impact downstream (e.g. on DEFINTION of particple is up to these conjugations?)"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1258"
+      "note": "from owner-rulings.md line 1262"
     }
   ],
   "summary": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1258",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1262",
   "tags": {
     "roles": [
       "adjudicator",

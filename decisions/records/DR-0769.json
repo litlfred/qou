@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L267",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L267",
+      "ref": "docs/coordination/owner-rulings.md#L269",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L269",
       "quote": "Approve all 28 as drafted"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 267"
+      "note": "from owner-rulings.md line 269"
     }
   ],
   "summary": "The 28 corrected mass-theory statements in #12946 are approved as drafted: each statement is narrowed to what its proof shows or gains its missing hypothesis, and unproved…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L267",
+  "targetLabel": "docs/coordination/owner-rulings.md#L269",
   "tags": {
     "roles": [
       "adjudicator",

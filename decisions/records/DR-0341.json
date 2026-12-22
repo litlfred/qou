@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L707",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L707",
+      "ref": "docs/coordination/owner-rulings.md#L709",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L709",
       "quote": "Chain + C1 Lean (Recommended)"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 707"
+      "note": "from owner-rulings.md line 709"
     }
   ],
   "summary": "Nucleus bond graph: keep the chain, record that graph topology is not the ⁴He lever (refuted-(a)), Lean-prove the C1 Kron identity, and probe the k = 3 leakage",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L707",
+  "targetLabel": "docs/coordination/owner-rulings.md#L709",
   "tags": {
     "roles": [
       "adjudicator",

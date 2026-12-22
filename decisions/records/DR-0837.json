@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1097",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1097",
+      "ref": "docs/coordination/owner-rulings.md#L1101",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1101",
       "quote": "Open PR: results + Lean"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1097"
+      "note": "from owner-rulings.md line 1101"
     }
   ],
   "summary": "Open a PR for the two-row k_λ depth results (preregistered no-go falsified): prereg, probes, witnesses, results doc and the Lean tail bound `TwoRowDepth`",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1097",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1101",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1556",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1556",
+      "ref": "docs/coordination/owner-rulings.md#L1569",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1569",
       "quote": "Split everything now … I split into one archimedean statement per module now (~25 modules), then build the identity on top."
     },
     {
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1556"
+      "note": "from owner-rulings.md line 1569"
     }
   ],
   "summary": "PR 14119: split BetheLogSeries now",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1556",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1569",
   "tags": {
     "roles": [
       "adjudicator",

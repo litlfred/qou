@@ -50,8 +50,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L253",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L253",
+      "ref": "docs/coordination/owner-rulings.md#L255",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L255",
       "quote": "Do all of these"
     },
     {
@@ -79,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 253"
+      "note": "from owner-rulings.md line 255"
     }
   ],
   "summary": "Nuclear length (structural gap 3): open the PR with the one-length reduction, the no-tower-length bound and the Planck-step conjecture; put m_π as the nuclear length on the…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L253",
+  "targetLabel": "docs/coordination/owner-rulings.md#L255",
   "tags": {
     "roles": [
       "adjudicator",

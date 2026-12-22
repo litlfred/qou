@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L151",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L151",
+      "ref": "docs/coordination/owner-rulings.md#L153",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L153",
       "quote": "Wait for the full basis … PR plus a theorem block"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 151"
+      "note": "from owner-rulings.md line 153"
     }
   ],
   "summary": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L151",
+  "targetLabel": "docs/coordination/owner-rulings.md#L153",
   "tags": {
     "roles": [
       "adjudicator",

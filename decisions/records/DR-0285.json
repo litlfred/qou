@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L340",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L340",
+      "ref": "docs/coordination/owner-rulings.md#L342",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L342",
       "quote": "𝔖_q zero point ... Which fix should I draft? … Excess over vacuum"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 340"
+      "note": "from owner-rulings.md line 342"
     }
   ],
   "summary": "𝔖_q zero point: the ideal-gas boundary correction uses the excess action over the vacuum, ⟨tr_M(ρ(β))⟩ − 1 (the unknot/unlink trace)",
   "createdAt": "2026-11-30",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L340",
+  "targetLabel": "docs/coordination/owner-rulings.md#L342",
   "tags": {
     "roles": [
       "adjudicator",

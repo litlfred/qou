@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L319",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L319",
+      "ref": "docs/coordination/owner-rulings.md#L321",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L321",
       "quote": "Confirm c = q₀²"
     }
   ],
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 319"
+      "note": "from owner-rulings.md line 321"
     }
   ],
   "summary": "Confirmed: the Coulomb cell radius is c = q₀² with the Z(Z−1) charge count (unsigned holonomy)",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L319",
+  "targetLabel": "docs/coordination/owner-rulings.md#L321",
   "tags": {
     "roles": [
       "adjudicator",

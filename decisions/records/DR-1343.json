@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L155",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L155",
+      "ref": "docs/coordination/owner-rulings.md#L157",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L157",
       "quote": "Admit them (exclusion lines)"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 155"
+      "note": "from owner-rulings.md line 157"
     }
   ],
   "summary": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L155",
+  "targetLabel": "docs/coordination/owner-rulings.md#L157",
   "tags": {
     "roles": [
       "adjudicator",

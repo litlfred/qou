@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L408",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L408",
+      "ref": "docs/coordination/owner-rulings.md#L410",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L410",
       "quote": "Merge and try all"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 408"
+      "note": "from owner-rulings.md line 410"
     }
   ],
   "summary": "Proton `/q³`: merge #8964 and try every follow-up",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L408",
+  "targetLabel": "docs/coordination/owner-rulings.md#L410",
   "tags": {
     "roles": [
       "adjudicator",

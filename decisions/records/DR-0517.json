@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L883",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L883",
+      "ref": "docs/coordination/owner-rulings.md#L885",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L885",
       "quote": "Migrate now (Recommended) … R-A move to MathlibExt (Recommended)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 883"
+      "note": "from owner-rulings.md line 885"
     }
   ],
   "summary": "One q-step definition for every Lean library: `QStep` moves to `MathlibExt`; the 7 in-`QOU` and 11 lower-library copies point at it",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L883",
+  "targetLabel": "docs/coordination/owner-rulings.md#L885",
   "tags": {
     "roles": [
       "adjudicator",

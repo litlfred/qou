@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L964",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L964",
+      "ref": "docs/coordination/owner-rulings.md#L966",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L966",
       "quote": "do it … One bit, plus Lean PR"
     },
     {
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 964"
+      "note": "from owner-rulings.md line 966"
     }
   ],
   "summary": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L964",
+  "targetLabel": "docs/coordination/owner-rulings.md#L966",
   "tags": {
     "roles": [
       "adjudicator",

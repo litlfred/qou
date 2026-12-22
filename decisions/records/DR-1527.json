@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1404",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1404"
+      "ref": "docs/coordination/owner-rulings.md#L1408",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1408"
     }
   ],
   "effects": [
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1404"
+      "note": "from owner-rulings.md line 1408"
     }
   ],
   "summary": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1404",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1408",
   "tags": {
     "roles": [
       "adjudicator",

@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L201",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L201",
+      "ref": "docs/coordination/owner-rulings.md#L203",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L203",
       "quote": "Revive 3 drafts, then drain 194 (Recommended) … send agent to drain backlog"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 201"
+      "note": "from owner-rulings.md line 203"
     }
   ],
   "summary": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L201",
+  "targetLabel": "docs/coordination/owner-rulings.md#L203",
   "tags": {
     "roles": [
       "adjudicator",

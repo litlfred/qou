@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L172",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L172",
+      "ref": "docs/coordination/owner-rulings.md#L174",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L174",
       "quote": "q is (point in) in quadratic extension of vacuum ring. ;;see corpus … You got it. I meant x² − δx+1 … All six, including Lean closure … Separate follow-up PR"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 172"
+      "note": "from owner-rulings.md line 174"
     }
   ],
   "summary": "The aether parameter q is a point of the quadratic extension k′ = k[x]/(x² − δx + 1) of the vacuum ring k = End(𝟙), with δ the loop value; the braiding (so H₃(q) and the photon)…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L172",
+  "targetLabel": "docs/coordination/owner-rulings.md#L174",
   "tags": {
     "roles": [
       "adjudicator",

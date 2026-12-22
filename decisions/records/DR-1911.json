@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1911",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Replace conj:q-dilogarithm-unique (the five-term relation has a rank-one module of solutions) by its refutation, prop:five-term-not-rank-one; the q-dilogarithm is no longer called…",
+  "decides": "Replace conj:q-dilogarithm-unique (the five-term relation has a rank-one module of solutions) by its refutation, prop:five-term-not-rank-one; the q-dilogarithm is no longer called…",
+  "statement": "Replace conj:q-dilogarithm-unique (the five-term relation has a rank-one module of solutions) by its refutation, prop:five-term-not-rank-one; the q-dilogarithm is no longer called unique; the old conjecture and its sketch are in fsh-guts.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "conjectures",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1663",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1663",
+      "quote": "Replace it with the refutation"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4WzyLGRYFQf1UXAy1WUBJJ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-4vnx"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1663"
+    }
+  ],
+  "summary": "Replace conj:q-dilogarithm-unique (the five-term relation has a rank-one module of solutions) by its refutation, prop:five-term-not-rank-one; the q-dilogarithm is no longer called…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1663",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

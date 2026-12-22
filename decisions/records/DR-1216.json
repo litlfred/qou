@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L199",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L199",
+      "ref": "docs/coordination/owner-rulings.md#L201",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L201",
       "quote": "Whole prop → conjecture; bean to fix def via mirror (Recommended) … Yes, full conjectures (Recommended)"
     }
   ],
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 199"
+      "note": "from owner-rulings.md line 201"
     }
   ],
   "summary": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L199",
+  "targetLabel": "docs/coordination/owner-rulings.md#L201",
   "tags": {
     "roles": [
       "adjudicator",

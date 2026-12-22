@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L58",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L58",
+      "ref": "docs/coordination/owner-rulings.md#L60",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L60",
       "quote": "relatavistic comes in where under QOU? … ok... so traditional physics says \"this is the non-relativistic correction term\" and we show in QOU that comes from twiterd Dirac? … y … Separate draft PR"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 58"
+      "note": "from owner-rulings.md line 60"
     }
   ],
   "summary": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L58",
+  "targetLabel": "docs/coordination/owner-rulings.md#L60",
   "tags": {
     "roles": [
       "adjudicator",

@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L49",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L49",
+      "ref": "docs/coordination/owner-rulings.md#L51",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L51",
       "quote": "Record and test both"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 49"
+      "note": "from owner-rulings.md line 51"
     }
   ],
   "summary": "Record the proved Coulomb no-go in the Bohr closure (κ = αħc is not an identity of the vacuum ring when ħc and δ are non-zero-divisors) and test the round-trip reading κκ̄ by a…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L49",
+  "targetLabel": "docs/coordination/owner-rulings.md#L51",
   "tags": {
     "roles": [
       "adjudicator",

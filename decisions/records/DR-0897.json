@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1162",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1162",
+      "ref": "docs/coordination/owner-rulings.md#L1166",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1166",
       "quote": "Move numbers to a q₀ remark … Theorems stay symbolic in q; the bounds like 1954 < M₁ < 1955 move to a remark labelled as evaluation at the input q₀, no Lean."
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1162"
+      "note": "from owner-rulings.md line 1166"
     }
   ],
   "summary": "The three network theorems (tetrahedron-plaquette-hinge-spectral-bridge, spectral-loop-current-scale-bridge, tetrahedral-simplicial-network-saturation) stay symbolic in q; the…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1162",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1166",
   "tags": {
     "roles": [
       "adjudicator",

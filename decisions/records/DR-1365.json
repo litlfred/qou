@@ -51,8 +51,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1269",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1269",
+      "ref": "docs/coordination/owner-rulings.md#L1273",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1273",
       "quote": "Live Borromean word (Rec.)"
     },
     {
@@ -89,14 +89,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1269"
+      "note": "from owner-rulings.md line 1273"
     }
   ],
   "summary": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1269",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1273",
   "tags": {
     "roles": [
       "adjudicator",

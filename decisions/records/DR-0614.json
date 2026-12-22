@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L945",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L945",
+      "ref": "docs/coordination/owner-rulings.md#L947",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L947",
       "quote": "document process on handling erratum on document ingestintion of lean. should do a \"lean statment as is w/ sorry\" and updatd \"erratum statemetn\" that is sorry free/proved … updates skills/KG"
     }
   ],
@@ -48,14 +48,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 945"
+      "note": "from owner-rulings.md line 947"
     }
   ],
   "summary": "An erratum found while a paper is ingested into Lean is a pair: the statement as printed, kept with a cited `sorry`, and the corrected statement, proved",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L945",
+  "targetLabel": "docs/coordination/owner-rulings.md#L947",
   "tags": {
     "roles": [
       "adjudicator",

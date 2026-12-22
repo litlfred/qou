@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1223",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1223",
+      "ref": "docs/coordination/owner-rulings.md#L1227",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1227",
       "quote": "All fixes, rely on the N46 link"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1223"
+      "note": "from owner-rulings.md line 1227"
     }
   ],
   "summary": "Apply every rank-two labelling fix (R1 to R12 required, C1 to C5 recommended, Lean repoints L1 to L3) in one PR; the downstream cone is labelled through its `uses` link to…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1223",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1227",
   "tags": {
     "roles": [
       "adjudicator",

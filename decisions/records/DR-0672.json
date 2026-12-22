@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1007",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1007",
+      "ref": "docs/coordination/owner-rulings.md#L1009",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1009",
       "quote": "Yes, common strand space (b = L) … Add as a Conditional row only … Keep per-piece reading"
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1007"
+      "note": "from owner-rulings.md line 1009"
     }
   ],
   "summary": "Bond terms are read on a common strand space (b = L)",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1007",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1009",
   "tags": {
     "roles": [
       "adjudicator",

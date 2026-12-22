@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L666",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L666",
+      "ref": "docs/coordination/owner-rulings.md#L668",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L668",
       "quote": "Use Σ f(R_k) --> we do some avergaigng already... is there a dual for the functional side?"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 666"
+      "note": "from owner-rulings.md line 668"
     }
   ],
   "summary": "M_tower single-slot sum: use Σ f(R_k) (the telescoping conditional-expectation ratios); this supersedes \"try all\" from minutes earlier",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L666",
+  "targetLabel": "docs/coordination/owner-rulings.md#L668",
   "tags": {
     "roles": [
       "adjudicator",

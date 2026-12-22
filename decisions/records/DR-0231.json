@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L629",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L629",
+      "ref": "docs/coordination/owner-rulings.md#L631",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L631",
       "quote": "i owuld have hope lean rendering linked back to paper refernces. also why so many empty modules? and why modules organized by chapter (e.g. intro)? it should be more aout semanatic/topics … also shoul dbe localied under en/ … there needs to be the qou specific lirbary and the the \"mathlib-contrib\" library that builds on mathlib4. … Approve all, render fixes first"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 629"
+      "note": "from owner-rulings.md line 631"
     }
   ],
   "summary": "Organize the Lean code by mathematical topic, the way Mathlib is, not by paper chapter",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L629",
+  "targetLabel": "docs/coordination/owner-rulings.md#L631",
   "tags": {
     "roles": [
       "adjudicator",

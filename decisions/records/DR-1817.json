@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1635",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1635",
+      "ref": "docs/coordination/owner-rulings.md#L1652",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1652",
       "quote": "Hold, investigate first"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1635"
+      "note": "from owner-rulings.md line 1652"
     }
   ],
   "summary": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1635",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1652",
   "tags": {
     "roles": [
       "adjudicator",

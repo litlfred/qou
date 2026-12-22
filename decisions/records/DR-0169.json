@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L385",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L385",
+      "ref": "docs/coordination/owner-rulings.md#L387",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L387",
       "quote": "i dont wnat to make use of any of the openAI announced work on NS. keep it only what is fomalized in QOU. … Yes, re-scope both … Yes, small PR"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 385"
+      "note": "from owner-rulings.md line 387"
     }
   ],
   "summary": "q-NS work uses only what is formalized in QOU; no OpenAI-announced Navier–Stokes work",
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L385",
+  "targetLabel": "docs/coordination/owner-rulings.md#L387",
   "tags": {
     "roles": [
       "adjudicator",

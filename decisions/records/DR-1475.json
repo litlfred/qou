@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1351",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1351",
+      "ref": "docs/coordination/owner-rulings.md#L1355",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1355",
       "quote": "Label both Conditional"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1351"
+      "note": "from owner-rulings.md line 1355"
     }
   ],
   "summary": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1351",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1355",
   "tags": {
     "roles": [
       "adjudicator",

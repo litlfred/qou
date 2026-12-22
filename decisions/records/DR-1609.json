@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1477",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1477",
+      "ref": "docs/coordination/owner-rulings.md#L1490",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1490",
       "quote": "Add that as the axiom. that is PERFECT!! the vacuum ring R⟨τ(V)⟩/(τ(coev)) is Noetherian. … thats an observaibility axiom … make sure though that statements in QU (w/o observability) are stated in the vacuum ring fomalism."
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1477"
+      "note": "from owner-rulings.md line 1490"
     }
   ],
   "summary": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1477",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1490",
   "tags": {
     "roles": [
       "adjudicator",

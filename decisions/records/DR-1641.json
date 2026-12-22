@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1518",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1518",
+      "ref": "docs/coordination/owner-rulings.md#L1531",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1531",
       "quote": "PR plus reword both rows"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1518"
+      "note": "from owner-rulings.md line 1531"
     }
   ],
   "summary": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1518",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1531",
   "tags": {
     "roles": [
       "adjudicator",

@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1652",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1652",
+      "ref": "docs/coordination/owner-rulings.md#L1671",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1671",
       "quote": "Open one PR with both"
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1652"
+      "note": "from owner-rulings.md line 1671"
     }
   ],
   "summary": "The braiding Hecke conjecture and the Dirac uniqueness conjecture become proved results in one draft PR; the clause that a braiding with square the identity has q = 1 is false and…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1652",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1671",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L89",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L89",
+      "ref": "docs/coordination/owner-rulings.md#L91",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L91",
       "quote": "try"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 89"
+      "note": "from owner-rulings.md line 91"
     }
   ],
   "summary": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L89",
+  "targetLabel": "docs/coordination/owner-rulings.md#L91",
   "tags": {
     "roles": [
       "adjudicator",

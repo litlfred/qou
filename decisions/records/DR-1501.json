@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1377",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1377",
+      "ref": "docs/coordination/owner-rulings.md#L1381",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1381",
       "quote": "Restate basis-free first"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1377"
+      "note": "from owner-rulings.md line 1381"
     }
   ],
   "summary": "The Lean proof of the polarised Compton trace (PHV 2004 Eq",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1377",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1381",
   "tags": {
     "roles": [
       "adjudicator",

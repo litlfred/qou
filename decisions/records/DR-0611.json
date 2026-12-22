@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L942",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L942",
+      "ref": "docs/coordination/owner-rulings.md#L944",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L944",
       "quote": "i want the letinerfoth arxiv ingested fully. i as author ok for PDF to be put in litlfred/qou. i want to try ingestion skills (improces processes along the way as needeD) to take paper and full turn it into lean. external citations are sorrys/cites properly accoutned for... lean generated gets added to aprporpatie repos/KG (sub)Graphs...... may need human adjudicaiton. … Restore it in qou (Rec.)"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 942"
+      "note": "from owner-rulings.md line 944"
     }
   ],
   "summary": "Ingest Foth–Leitner (arXiv math/0104104) fully into Lean; its PDF goes back into public qou with the author's permission",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L942",
+  "targetLabel": "docs/coordination/owner-rulings.md#L944",
   "tags": {
     "roles": [
       "adjudicator",

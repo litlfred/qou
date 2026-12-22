@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1493",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1493",
+      "ref": "docs/coordination/owner-rulings.md#L1506",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1506",
       "quote": "PR plus content fixes"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1493"
+      "note": "from owner-rulings.md line 1506"
     }
   ],
   "summary": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1493",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1506",
   "tags": {
     "roles": [
       "adjudicator",

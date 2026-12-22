@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1600",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1600",
+      "ref": "docs/coordination/owner-rulings.md#L1613",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1613",
       "quote": "Restate for current word"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1600"
+      "note": "from owner-rulings.md line 1613"
     }
   ],
   "summary": "The V_(2,1) per-irrep character difference is restated for the canonical alternating-core words: χ_(2,1)(𝓑_n) − χ_(2,1)(𝓑_p) = (q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2)/(4q⁹) (it…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1600",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1613",
   "tags": {
     "roles": [
       "adjudicator",

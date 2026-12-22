@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L62",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L62",
+      "ref": "docs/coordination/owner-rulings.md#L64",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L64",
       "quote": "Use h² everywhere"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 62"
+      "note": "from owner-rulings.md line 64"
     }
   ],
   "summary": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
   "createdAt": "2026-12-19",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L62",
+  "targetLabel": "docs/coordination/owner-rulings.md#L64",
   "tags": {
     "roles": [
       "adjudicator",

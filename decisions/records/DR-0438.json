@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L802",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L802",
+      "ref": "docs/coordination/owner-rulings.md#L804",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L804",
       "quote": "Keep alternatives as backups in flagged in audit"
     }
   ],
@@ -46,14 +46,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 802"
+      "note": "from owner-rulings.md line 804"
     }
   ],
   "summary": "Keep alternatives as backups, flagged in the audit",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L802",
+  "targetLabel": "docs/coordination/owner-rulings.md#L804",
   "tags": {
     "roles": [
       "adjudicator",

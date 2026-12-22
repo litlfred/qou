@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L611",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L611"
+      "ref": "docs/coordination/owner-rulings.md#L613",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L613"
     }
   ],
   "effects": [
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 611"
+      "note": "from owner-rulings.md line 613"
     }
   ],
   "summary": "Mass-table β-decay binding: free baseline subtracted (the 2026-11-25 log law) and the pp/nn bond letter replaced by its T_z-even part `z_D − h/2`; pn unchanged",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L611",
+  "targetLabel": "docs/coordination/owner-rulings.md#L613",
   "tags": {
     "roles": [
       "adjudicator",

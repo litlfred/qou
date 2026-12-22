@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1409",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1409"
+      "ref": "docs/coordination/owner-rulings.md#L1413",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1413"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1409"
+      "note": "from owner-rulings.md line 1413"
     }
   ],
   "summary": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1409",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1413",
   "tags": {
     "roles": [
       "adjudicator",

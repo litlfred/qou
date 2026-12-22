@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1163",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1163",
+      "ref": "docs/coordination/owner-rulings.md#L1167",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1167",
       "quote": "Narrow to q = 1 (cited) … geometry-of-incompleteness claims Gödel-expressiveness via universal gates only at q = 1, citing the classical result; q ≠ 1 is no longer claimed."
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1163"
+      "note": "from owner-rulings.md line 1167"
     }
   ],
   "summary": "geometry-of-incompleteness claims Gödel-expressiveness through universal Toffoli gates only at q = 1 (cited), matching q-game-of-life item 2",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1163",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1167",
   "tags": {
     "roles": [
       "adjudicator",

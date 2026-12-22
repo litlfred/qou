@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1273",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1273",
+      "ref": "docs/coordination/owner-rulings.md#L1277",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1277",
       "quote": "Add them and rewrite all three 127s"
     },
     {
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1273"
+      "note": "from owner-rulings.md line 1277"
     }
   ],
   "summary": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1273",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1277",
   "tags": {
     "roles": [
       "adjudicator",

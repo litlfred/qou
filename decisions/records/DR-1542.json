@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1419",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1419",
+      "ref": "docs/coordination/owner-rulings.md#L1432",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1432",
       "quote": "also need to add the GS bases and non-abelain stokes and q-tetrahedal Geomtry used to give explict compute observables such as mass and bindgin"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1419"
+      "note": "from owner-rulings.md line 1432"
     }
   ],
   "summary": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1419",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1432",
   "tags": {
     "roles": [
       "adjudicator",

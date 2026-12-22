@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L974",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L974",
+      "ref": "docs/coordination/owner-rulings.md#L976",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L976",
       "quote": "want propoer attribution... this is not fothleitner where we can have full paper in KG. only fair use for lean w/ links back to source"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 974"
+      "note": "from owner-rulings.md line 976"
     }
   ],
   "summary": "Library sources that are not openly licensed are recorded by reference, not copied: fair use for Lean, with attribution and links back to the source",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L974",
+  "targetLabel": "docs/coordination/owner-rulings.md#L976",
   "tags": {
     "roles": [
       "adjudicator",

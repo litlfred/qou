@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L47",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L47",
+      "ref": "docs/coordination/owner-rulings.md#L49",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L49",
       "quote": "Square root is the quadratic extension of the vacuum ring. Need two steps to get back down to an observable. … Check The quadratic extension. One step takes you outside of observables. The second step takes you back … Record it, keep α"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 47"
+      "note": "from owner-rulings.md line 49"
     }
   ],
   "summary": "α_EM is recorded as a chiral element of the aether ring: with s = q^{1/2}, its numerator q⁻¹ = s⁻² is two same-direction square-root steps and is not bar-invariant, while [9][10]…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L47",
+  "targetLabel": "docs/coordination/owner-rulings.md#L49",
   "tags": {
     "roles": [
       "adjudicator",

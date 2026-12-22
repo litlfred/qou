@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1285",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1285",
+      "ref": "docs/coordination/owner-rulings.md#L1289",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1289",
       "quote": "B but try othres"
     },
     {
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1285"
+      "note": "from owner-rulings.md line 1289"
     }
   ],
   "summary": "The Higgs \"weird duality\" is read as \"the Higgs is its own antiparticle\"; the other readings (H and B share the σ⁸ slot; doublet vs singlet 1 + 3) are tried as backups and…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1285",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1289",
   "tags": {
     "roles": [
       "adjudicator",

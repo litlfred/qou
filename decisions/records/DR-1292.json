@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1259",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1259",
+      "ref": "docs/coordination/owner-rulings.md#L1263",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1263",
       "quote": "Label α1 = α2 at M_U as an identification (a definition of M_U)? … Identification … we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1259"
+      "note": "from owner-rulings.md line 1263"
     }
   ],
   "summary": "α₁ = α₂ at M_U is an identification (a term definition of M_U), not a conditional premise",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1259",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1263",
   "tags": {
     "roles": [
       "adjudicator",

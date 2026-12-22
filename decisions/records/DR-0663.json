@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L995",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L995",
+      "ref": "docs/coordination/owner-rulings.md#L997",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L997",
       "quote": "Apply both rewordings"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 995"
+      "note": "from owner-rulings.md line 997"
     }
   ],
   "summary": "Register: N13 reworded as \"the centre state is Markov\" and N25 as \"the slot fugacity is the channel fidelity x_k = cos²θ_k ∈ (0,1]\"; count unchanged (20)",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L995",
+  "targetLabel": "docs/coordination/owner-rulings.md#L997",
   "tags": {
     "roles": [
       "adjudicator",

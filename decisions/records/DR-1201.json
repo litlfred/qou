@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1221",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1221",
+      "ref": "docs/coordination/owner-rulings.md#L1225",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1225",
       "quote": "All three … One PR rewords the three rows and 4 blocks. N13 becomes Markov stabilisation, N24 the attractive-tower sign, N33 equal weight per state (with your m_n - m_p ruling). No number changes."
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1221"
+      "note": "from owner-rulings.md line 1225"
     }
   ],
   "summary": "Apply the drafted rewordings of N13, N24 and N33; this card changes no count",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1221",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1225",
   "tags": {
     "roles": [
       "adjudicator",

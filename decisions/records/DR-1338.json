@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L150",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L150",
+      "ref": "docs/coordination/owner-rulings.md#L152",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L152",
       "quote": "rederive terms … Do both derivations"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 150"
+      "note": "from owner-rulings.md line 152"
     }
   ],
   "summary": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L150",
+  "targetLabel": "docs/coordination/owner-rulings.md#L152",
   "tags": {
     "roles": [
       "adjudicator",

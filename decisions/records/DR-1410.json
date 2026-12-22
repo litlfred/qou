@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1447",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1447",
+      "ref": "docs/coordination/owner-rulings.md#L1460",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1460",
       "quote": "StandardModel.Particles only"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1447"
+      "note": "from owner-rulings.md line 1460"
     }
   ],
   "summary": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1447",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1460",
   "tags": {
     "roles": [
       "adjudicator",

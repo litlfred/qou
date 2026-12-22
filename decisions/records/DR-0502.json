@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L868",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L868",
+      "ref": "docs/coordination/owner-rulings.md#L870",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L870",
       "quote": "Test derived 1/A (Rec.)"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 868"
+      "note": "from owner-rulings.md line 870"
     }
   ],
   "summary": "β-stability line: test the derived 1/A twist coefficient, as a diagnostic",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L868",
+  "targetLabel": "docs/coordination/owner-rulings.md#L870",
   "tags": {
     "roles": [
       "adjudicator",

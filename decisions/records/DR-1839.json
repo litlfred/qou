@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1657",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1657",
+      "ref": "docs/coordination/owner-rulings.md#L1677",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1677",
       "quote": "PR with a block sentence (Rec.)"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1657"
+      "note": "from owner-rulings.md line 1677"
     }
   ],
   "summary": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1657",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1677",
   "tags": {
     "roles": [
       "adjudicator",

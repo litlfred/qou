@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L521",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L521",
+      "ref": "docs/coordination/owner-rulings.md#L523",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L523",
       "quote": "\\frakE is categorical energy. Needs scaling (coming form CAL123 hopefully)"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 521"
+      "note": "from owner-rulings.md line 523"
     }
   ],
   "summary": "𝔈 is a categorical energy, and its scale to physical energy is still to be derived, hopefully from CAL-1/2/3",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L521",
+  "targetLabel": "docs/coordination/owner-rulings.md#L523",
   "tags": {
     "roles": [
       "adjudicator",

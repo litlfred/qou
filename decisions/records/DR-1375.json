@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1307",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1307",
+      "ref": "docs/coordination/owner-rulings.md#L1311",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1311",
       "quote": "This thread"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1307"
+      "note": "from owner-rulings.md line 1311"
     }
   ],
   "summary": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1307",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1311",
   "tags": {
     "roles": [
       "adjudicator",

@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L930",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L930",
+      "ref": "docs/coordination/owner-rulings.md#L932",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L932",
       "quote": "if junk goes to fsh-guts repo branch, if slvagablke, do a light clean up put in speculations"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 930"
+      "note": "from owner-rulings.md line 932"
     }
   ],
   "summary": "Retired blocks: junk goes to the fsh-guts branch; salvageable blocks get a light clean-up and move to the speculations paper",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L930",
+  "targetLabel": "docs/coordination/owner-rulings.md#L932",
   "tags": {
     "roles": [
       "adjudicator",

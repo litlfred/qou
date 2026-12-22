@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1531",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1531",
+      "ref": "docs/coordination/owner-rulings.md#L1544",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1544",
       "quote": "Reword N5 and ledger"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1531"
+      "note": "from owner-rulings.md line 1544"
     }
   ],
   "summary": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1531",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1544",
   "tags": {
     "roles": [
       "adjudicator",

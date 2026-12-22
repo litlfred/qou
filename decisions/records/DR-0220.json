@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L484",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L484",
+      "ref": "docs/coordination/owner-rulings.md#L486",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L486",
       "quote": "things like \"Author's Note\" and otehr internal refefrnece sshould be linked"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 484"
+      "note": "from owner-rulings.md line 486"
     }
   ],
   "summary": "Internal references in prose are linked",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L484",
+  "targetLabel": "docs/coordination/owner-rulings.md#L486",
   "tags": {
     "roles": [
       "adjudicator",

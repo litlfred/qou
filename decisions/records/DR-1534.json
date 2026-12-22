@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1411",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1411"
+      "ref": "docs/coordination/owner-rulings.md#L1424",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1424"
     }
   ],
   "effects": [
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1411"
+      "note": "from owner-rulings.md line 1424"
     }
   ],
   "summary": "The reverse crystal is the bar image of Kashiwara's crystal base; it is a crystal with the same graph, and arrows keep their colour",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1411",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1424",
   "tags": {
     "roles": [
       "adjudicator",

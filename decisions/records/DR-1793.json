@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L42",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L42",
+      "ref": "docs/coordination/owner-rulings.md#L44",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L44",
       "quote": "Restate as charge premise … Merge now, then attack κ"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 42"
+      "note": "from owner-rulings.md line 44"
     }
   ],
   "summary": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L42",
+  "targetLabel": "docs/coordination/owner-rulings.md#L44",
   "tags": {
     "roles": [
       "adjudicator",

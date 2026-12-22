@@ -1,0 +1,106 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1910",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
+  "decides": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
+  "statement": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1642",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1642",
+      "quote": "Add all fourteen"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgANQZcQ8hiNuteLF2TLAxg3"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#17098",
+      "url": "https://github.com/litlfred/qou/pull/17098"
+    },
+    {
+      "kind": "file",
+      "ref": "list and statement changes: https://github.com/litlfred/qou/issues/17098#issuecomment-7953429562"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1642"
+    }
+  ],
+  "summary": "Fourteen more proved results join that pull request, seventeen in all, with their changed statements and the base-ring exception for the genus-2 curves with a symmetry of order 5",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1642",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17098",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

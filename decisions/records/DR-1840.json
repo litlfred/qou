@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1658",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1658",
+      "ref": "docs/coordination/owner-rulings.md#L1678",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1678",
       "quote": "Use published line tables … Use the publish line tables for now and then we can follow up later with more integrated connections"
     },
     {
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1658"
+      "note": "from owner-rulings.md line 1678"
     }
   ],
   "summary": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1658",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1678",
   "tags": {
     "roles": [
       "adjudicator",

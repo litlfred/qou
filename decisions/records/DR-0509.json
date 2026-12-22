@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L875",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L875",
+      "ref": "docs/coordination/owner-rulings.md#L877",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L877",
       "quote": "can we derive it? … Bianchi route (Rec.),Keep N26 meanwhile (Rec.),Try Palatini = tr(q·R_∫)"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 875"
+      "note": "from owner-rulings.md line 877"
     }
   ],
   "summary": "Derive the Einstein trace-reversal coefficient −½ rather than choose it: pursue all three routes, and keep the Palatini choice (N26) registered meanwhile",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L875",
+  "targetLabel": "docs/coordination/owner-rulings.md#L877",
   "tags": {
     "roles": [
       "adjudicator",

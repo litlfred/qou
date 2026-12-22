@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L769",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L769",
+      "ref": "docs/coordination/owner-rulings.md#L771",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L771",
       "quote": "ealier ruings sobject to review if ahrd blocker on otherwise consistent."
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 769"
+      "note": "from owner-rulings.md line 771"
     }
   ],
   "summary": "Earlier rulings are open to review when one is a hard blocker for an otherwise consistent derivation",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L769",
+  "targetLabel": "docs/coordination/owner-rulings.md#L771",
   "tags": {
     "roles": [
       "adjudicator",

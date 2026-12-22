@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L365",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L365",
+      "ref": "docs/coordination/owner-rulings.md#L367",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L367",
       "quote": "Fix all three, Lean too"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 365"
+      "note": "from owner-rulings.md line 367"
     }
   ],
   "summary": "Fix the three source-definition slips the introduction inherits, in the prose and in the Lean",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L365",
+  "targetLabel": "docs/coordination/owner-rulings.md#L367",
   "tags": {
     "roles": [
       "adjudicator",

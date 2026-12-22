@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L635",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L635",
+      "ref": "docs/coordination/owner-rulings.md#L637",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L637",
       "quote": "i only want sumulation. we should not represent the paper - only what we need from the KG of ingested paper … I want the the double slit quantum photon simulator. 2. Reference the buck paper and show the extracted figures side by side with predicted figures both in table and visual format."
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 635"
+      "note": "from owner-rulings.md line 637"
     }
   ],
   "summary": "Double-slit (Bach 2013): publish a simulation, not the paper, built only from what the KG holds",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L635",
+  "targetLabel": "docs/coordination/owner-rulings.md#L637",
   "tags": {
     "roles": [
       "adjudicator",

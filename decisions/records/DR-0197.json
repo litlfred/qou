@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L614",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L614"
+      "ref": "docs/coordination/owner-rulings.md#L616",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L616"
     }
   ],
   "effects": [
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 614"
+      "note": "from owner-rulings.md line 616"
     }
   ],
   "summary": "`prop:yekutieli-lifting`: retire the self-assuming carrier with a conditional restatement now, and keep building stack-level Yekutieli Thm 4.17",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L614",
+  "targetLabel": "docs/coordination/owner-rulings.md#L616",
   "tags": {
     "roles": [
       "adjudicator",

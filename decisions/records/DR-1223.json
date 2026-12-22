@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1178",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1178",
+      "ref": "docs/coordination/owner-rulings.md#L1182",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1182",
       "quote": "Yes, standing rule (Recommended)"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1178"
+      "note": "from owner-rulings.md line 1182"
     }
   ],
   "summary": "Result-completeness drain: standing rule for statement fixes",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1178",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1182",
   "tags": {
     "roles": [
       "adjudicator",

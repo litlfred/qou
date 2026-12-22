@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L104",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L104",
+      "ref": "docs/coordination/owner-rulings.md#L106",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L106",
       "quote": "+12 hrs merge + reping window … work more beans milestonses epics /launch sibings"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 104"
+      "note": "from owner-rulings.md line 106"
     }
   ],
   "summary": "Merge steward and platform-repin standing grant, 11:09Z 2026-12-16 to about 23:10Z 2026-12-16: keep merging every green, ready qou PR as it comes in, move a sibling's draft PR to…",
   "createdAt": "2026-12-16",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L104",
+  "targetLabel": "docs/coordination/owner-rulings.md#L106",
   "tags": {
     "roles": [
       "adjudicator",

@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1571",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1571",
+      "ref": "docs/coordination/owner-rulings.md#L1584",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1584",
       "quote": "A (no relink) + B in QOU"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1571"
+      "note": "from owner-rulings.md line 1584"
     }
   ],
   "summary": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1571",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1584",
   "tags": {
     "roles": [
       "adjudicator",

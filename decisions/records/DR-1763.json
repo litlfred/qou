@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L57",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L57",
+      "ref": "docs/coordination/owner-rulings.md#L59",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L59",
       "quote": "Mass is Cal_e; research κ"
     }
   ],
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 57"
+      "note": "from owner-rulings.md line 59"
     }
   ],
   "summary": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L57",
+  "targetLabel": "docs/coordination/owner-rulings.md#L59",
   "tags": {
     "roles": [
       "adjudicator",

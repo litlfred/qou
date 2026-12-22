@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L542",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L542"
+      "ref": "docs/coordination/owner-rulings.md#L544",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L544"
     }
   ],
   "effects": [
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 542"
+      "note": "from owner-rulings.md line 544"
     }
   ],
   "summary": "The REV_n arc is kept as standalone combinatorics; its link to the binding epic is dropped",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L542",
+  "targetLabel": "docs/coordination/owner-rulings.md#L544",
   "tags": {
     "roles": [
       "adjudicator",

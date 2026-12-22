@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1558",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1558",
+      "ref": "docs/coordination/owner-rulings.md#L1571",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1571",
       "quote": "Admit at T4, temporarily … Then keep strangling on top … Rewrite as End, admit T3"
     },
     {
@@ -83,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1558"
+      "note": "from owner-rulings.md line 1571"
     }
   ],
   "summary": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1558",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1571",
   "tags": {
     "roles": [
       "adjudicator",

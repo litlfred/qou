@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1552",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1552",
+      "ref": "docs/coordination/owner-rulings.md#L1565",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1565",
       "quote": "Ok"
     },
     {
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1552"
+      "note": "from owner-rulings.md line 1565"
     }
   ],
   "summary": "N44 row says the tetrahedron/octahedron split is provably free",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1552",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1565",
   "tags": {
     "roles": [
       "adjudicator",

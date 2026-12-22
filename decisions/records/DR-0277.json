@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L658",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L658",
+      "ref": "docs/coordination/owner-rulings.md#L660",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L660",
       "quote": "For the next 12 hours you are allowed to open up the PRS automatically. This is a user author preference and should be determined. My preference is to open PRS. Others want to wait for comfortation"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 658"
+      "note": "from owner-rulings.md line 660"
     }
   ],
   "summary": "For 12 hours (until 2026-11-30 03:20Z), agents open maths PRs in qou without asking first",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L658",
+  "targetLabel": "docs/coordination/owner-rulings.md#L660",
   "tags": {
     "roles": [
       "adjudicator",

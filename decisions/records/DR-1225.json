@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1180",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1180",
+      "ref": "docs/coordination/owner-rulings.md#L1184",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1184",
       "quote": "external citation counts as a proof.... but then needs bean to formalize in lean"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1180"
+      "note": "from owner-rulings.md line 1184"
     }
   ],
   "summary": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1180",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1184",
   "tags": {
     "roles": [
       "adjudicator",

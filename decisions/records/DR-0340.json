@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L706",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L706",
+      "ref": "docs/coordination/owner-rulings.md#L708",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L708",
       "quote": "can we get the values of conducive from transfer matices somewhow? should be an egiencalue somewhere"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 706"
+      "note": "from owner-rulings.md line 708"
     }
   ],
   "summary": "Get the conductance values from transfer matrices, as an eigenvalue",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L706",
+  "targetLabel": "docs/coordination/owner-rulings.md#L708",
   "tags": {
     "roles": [
       "adjudicator",

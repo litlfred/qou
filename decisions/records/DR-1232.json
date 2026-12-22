@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1199",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1199",
+      "ref": "docs/coordination/owner-rulings.md#L1203",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1203",
       "quote": "Evaluate the product (PR 13453)"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1199"
+      "note": "from owner-rulings.md line 1203"
     }
   ],
   "summary": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1199",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1203",
   "tags": {
     "roles": [
       "adjudicator",

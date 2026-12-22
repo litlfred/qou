@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1459",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1459",
+      "ref": "docs/coordination/owner-rulings.md#L1472",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1472",
       "quote": "Relax: electron stays in B3"
     },
     {
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1459"
+      "note": "from owner-rulings.md line 1472"
     }
   ],
   "summary": "N26 is relaxed for the electron: the electron stays the non-pure word σ₀σ₁σ₀ ∈ B₃ (the positive stabilisation of the σ₀² class, coarse strand count n₀ = 3), as a stated exception…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1459",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1472",
   "tags": {
     "roles": [
       "adjudicator",

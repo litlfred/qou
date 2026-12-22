@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L660",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L660",
+      "ref": "docs/coordination/owner-rulings.md#L662",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L662",
       "quote": "Land them with merge commits … How should taken-over PRs that now include a main merge land?"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 660"
+      "note": "from owner-rulings.md line 662"
     }
   ],
   "summary": "A taken-over agent PR that already has `main` merged into it lands with a merge commit (`merge_method: merge`, never squash); the taking-over agent does not force-push a linear…",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L660",
+  "targetLabel": "docs/coordination/owner-rulings.md#L662",
   "tags": {
     "roles": [
       "adjudicator",

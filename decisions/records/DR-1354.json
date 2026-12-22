@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L166",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L166",
+      "ref": "docs/coordination/owner-rulings.md#L168",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L168",
       "quote": "Label as derived leading order … merge and continuea … other orders?"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 166"
+      "note": "from owner-rulings.md line 168"
     }
   ],
   "summary": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L166",
+  "targetLabel": "docs/coordination/owner-rulings.md#L168",
   "tags": {
     "roles": [
       "adjudicator",

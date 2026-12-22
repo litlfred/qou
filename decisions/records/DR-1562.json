@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1440",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1440"
+      "ref": "docs/coordination/owner-rulings.md#L1453",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1453"
     }
   ],
   "effects": [
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1440"
+      "note": "from owner-rulings.md line 1453"
     }
   ],
   "summary": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1440",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1453",
   "tags": {
     "roles": [
       "adjudicator",

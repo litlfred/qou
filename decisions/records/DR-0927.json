@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L222",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L222",
+      "ref": "docs/coordination/owner-rulings.md#L224",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L224",
       "quote": "merge all green and ready/repin as neeeded. + 12hrs window"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 222"
+      "note": "from owner-rulings.md line 224"
     }
   ],
   "summary": "Merge every open PR that is ready (not draft) and green, repinning as needed, for a 12-hour window (to 2026-12-11 07:00Z)",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L222",
+  "targetLabel": "docs/coordination/owner-rulings.md#L224",
   "tags": {
     "roles": [
       "adjudicator",

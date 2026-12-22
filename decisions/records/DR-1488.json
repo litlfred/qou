@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1364",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1364",
+      "ref": "docs/coordination/owner-rulings.md#L1368",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1368",
       "quote": "Rewrite with exact intervals"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1364"
+      "note": "from owner-rulings.md line 1368"
     }
   ],
   "summary": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1364",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1368",
   "tags": {
     "roles": [
       "adjudicator",

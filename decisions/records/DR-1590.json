@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L79",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L79",
+      "ref": "docs/coordination/owner-rulings.md#L81",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L81",
       "quote": "then the paper title become \\\"The Mechanics, Elements, and Empirical Evidence of Quantum Observable Universes\\\" better single world term starting with E for \\\"Empirical Evidence\\\"? … Empirics"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 79"
+      "note": "from owner-rulings.md line 81"
     }
   ],
   "summary": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L79",
+  "targetLabel": "docs/coordination/owner-rulings.md#L81",
   "tags": {
     "roles": [
       "adjudicator",

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L64",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L64",
+      "ref": "docs/coordination/owner-rulings.md#L66",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L66",
       "quote": "Erratum E5.3 with Lean pair"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 64"
+      "note": "from owner-rulings.md line 66"
     }
   ],
   "summary": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
   "createdAt": "2026-12-19",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L64",
+  "targetLabel": "docs/coordination/owner-rulings.md#L66",
   "tags": {
     "roles": [
       "adjudicator",

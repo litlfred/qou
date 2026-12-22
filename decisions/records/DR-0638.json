@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L970",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L970",
+      "ref": "docs/coordination/owner-rulings.md#L972",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L972",
       "quote": "Yes, antiparticles read at 1/q … Keep; antiparticles differ … Record only, research more"
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 970"
+      "note": "from owner-rulings.md line 972"
     }
   ],
   "summary": "Antiparticles are read at q⁻¹ (named choice N32), so every antiparticle has its particle's mass",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L970",
+  "targetLabel": "docs/coordination/owner-rulings.md#L972",
   "tags": {
     "roles": [
       "adjudicator",

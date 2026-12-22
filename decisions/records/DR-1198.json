@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1218",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1218",
+      "ref": "docs/coordination/owner-rulings.md#L1222",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1222",
       "quote": "Approve"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1218"
+      "note": "from owner-rulings.md line 1222"
     }
   ],
   "summary": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1218",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1222",
   "tags": {
     "roles": [
       "adjudicator",

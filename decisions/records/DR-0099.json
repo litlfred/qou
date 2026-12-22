@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L538",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L538",
+      "ref": "docs/coordination/owner-rulings.md#L540",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L540",
       "quote": "I want true Hopf color out generic q and the way that you recommended above"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 538"
+      "note": "from owner-rulings.md line 540"
     }
   ],
   "summary": "Colour braiding: true Hopf U_q(gl₃) colour at generic q, by the tensor braiding Ř_colour ⊗ Ř_flavour, with the gl₆ coideal as cross-check",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L538",
+  "targetLabel": "docs/coordination/owner-rulings.md#L540",
   "tags": {
     "roles": [
       "adjudicator",

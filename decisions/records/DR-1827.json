@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1645",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1645",
+      "ref": "docs/coordination/owner-rulings.md#L1662",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1662",
       "quote": "Open one PR with all seven"
     },
     {
@@ -94,14 +94,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1645"
+      "note": "from owner-rulings.md line 1662"
     }
   ],
   "summary": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1645",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1662",
   "tags": {
     "roles": [
       "adjudicator",

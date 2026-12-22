@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L302",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L302",
+      "ref": "docs/coordination/owner-rulings.md#L304",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L304",
       "quote": "i want to get hte filtered anyltic contiation domains setup properly. once all this is in place, i want to use it to understnad functional equaions better. why do these wotk, what's special, are there others/do they exhaust what allowed on a surface? can we see functional eqn pre=archimedan etc … this is meta stratewgy for strangulation.... see whats really trnacencental … riemman zeta and Gamma anyltic contunation as sinlge stmt on adeles or so?"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 302"
+      "note": "from owner-rulings.md line 304"
     }
   ],
   "summary": "Analytic continuation is set up as filtered domains, and functional equations are studied through them; this is the meta-strategy of the transcendental strangler",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L302",
+  "targetLabel": "docs/coordination/owner-rulings.md#L304",
   "tags": {
     "roles": [
       "adjudicator",

@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1616",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1616",
+      "ref": "docs/coordination/owner-rulings.md#L1629",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1629",
       "quote": "Keep pushing … Quantum Taurus weights should come from the cartons of algebra and looking at shur-weyll and taking advantage of the frobenius duality and the qou axioms"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1616"
+      "note": "from owner-rulings.md line 1629"
     }
   ],
   "summary": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the…",
   "createdAt": "2026-12-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1616",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1629",
   "tags": {
     "roles": [
       "adjudicator",

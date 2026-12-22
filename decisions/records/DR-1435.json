@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L115",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L115",
+      "ref": "docs/coordination/owner-rulings.md#L117",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L117",
       "quote": "Bin HeckeInf now, S later"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 115"
+      "note": "from owner-rulings.md line 117"
     }
   ],
   "summary": "Move the two-parameter ℕ-indexed Hecke presentation `HeckeInf` (I) to the Recycle Bin now; the sector tower S waits until the Hn port that shares its file lands",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L115",
+  "targetLabel": "docs/coordination/owner-rulings.md#L117",
   "tags": {
     "roles": [
       "adjudicator",

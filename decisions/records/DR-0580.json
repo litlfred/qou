@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L932",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L932",
+      "ref": "docs/coordination/owner-rulings.md#L934",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L934",
       "quote": "A. Port hypermap genus to Lean"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 932"
+      "note": "from owner-rulings.md line 934"
     }
   ],
   "summary": "Step (iii) of the several-orbit existence step (the planar product-one relation) is to be proved by porting hypermap genus theory to Lean, not named as a Conditional class",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L932",
+  "targetLabel": "docs/coordination/owner-rulings.md#L934",
   "tags": {
     "roles": [
       "adjudicator",

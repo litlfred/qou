@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L221",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L221",
+      "ref": "docs/coordination/owner-rulings.md#L223",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L223",
       "quote": "make suse, site, pdf, accuracy.md updated with improved #'s. as new #'s wired up republish"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 221"
+      "note": "from owner-rulings.md line 223"
     }
   ],
   "summary": "Keep the site, the PDF and ACCURACY.md current with the improved numbers: as new numbers are wired, regenerate and republish",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L221",
+  "targetLabel": "docs/coordination/owner-rulings.md#L223",
   "tags": {
     "roles": [
       "adjudicator",

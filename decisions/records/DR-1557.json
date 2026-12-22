@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1435",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1435"
+      "ref": "docs/coordination/owner-rulings.md#L1448",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1448"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1435"
+      "note": "from owner-rulings.md line 1448"
     }
   ],
   "summary": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1435",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1448",
   "tags": {
     "roles": [
       "adjudicator",

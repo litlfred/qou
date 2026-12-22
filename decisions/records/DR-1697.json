@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1567",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1567",
+      "ref": "docs/coordination/owner-rulings.md#L1580",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1580",
       "quote": "Lean PR + restate bridge 2"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1567"
+      "note": "from owner-rulings.md line 1580"
     }
   ],
   "summary": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1567",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1580",
   "tags": {
     "roles": [
       "adjudicator",

@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1539",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1539",
+      "ref": "docs/coordination/owner-rulings.md#L1552",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1552",
       "quote": "Admit the coordinate files … I add Strangler-admit lines for the five thin coordinate files, open a bean for the tensor-power build, and hand both PRs to the merge steward."
     },
     {
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1539"
+      "note": "from owner-rulings.md line 1552"
     }
   ],
   "summary": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1539",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1552",
   "tags": {
     "roles": [
       "adjudicator",

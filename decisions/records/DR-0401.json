@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L767",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L767",
+      "ref": "docs/coordination/owner-rulings.md#L769",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L769",
       "quote": "1A Hide lsi link (Rec), 2A Publish ref pages (Rec), 3A Lean IRI → page (Rec)"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 767"
+      "note": "from owner-rulings.md line 769"
     }
   ],
   "summary": "Site link and IRI fixes: 1A, 2A, 3A",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L767",
+  "targetLabel": "docs/coordination/owner-rulings.md#L769",
   "tags": {
     "roles": [
       "adjudicator",

@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L92",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L92",
+      "ref": "docs/coordination/owner-rulings.md#L94",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L94",
       "quote": "B Narrow, keep counted (Recommended) … work snake identity"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 92"
+      "note": "from owner-rulings.md line 94"
     }
   ],
   "summary": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged)",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L92",
+  "targetLabel": "docs/coordination/owner-rulings.md#L94",
   "tags": {
     "roles": [
       "adjudicator",

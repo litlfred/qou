@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L799",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L799",
+      "ref": "docs/coordination/owner-rulings.md#L801",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L801",
       "quote": "Keep, flag presentation-dependent (Recommended)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 799"
+      "note": "from owner-rulings.md line 801"
     }
   ],
   "summary": "Fidelity chart: keep, flag presentation-dependent",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L799",
+  "targetLabel": "docs/coordination/owner-rulings.md#L801",
   "tags": {
     "roles": [
       "adjudicator",

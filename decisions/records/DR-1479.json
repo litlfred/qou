@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1355",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1355"
+      "ref": "docs/coordination/owner-rulings.md#L1359",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1359"
     }
   ],
   "effects": [
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1355"
+      "note": "from owner-rulings.md line 1359"
     }
   ],
   "summary": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1355",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1359",
   "tags": {
     "roles": [
       "adjudicator",

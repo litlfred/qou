@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1015",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1015",
+      "ref": "docs/coordination/owner-rulings.md#L1017",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1017",
       "quote": "D: skew form B̃"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1015"
+      "note": "from owner-rulings.md line 1017"
     }
   ],
   "summary": "q-NS Part A studies the cascade of Temam's skew-symmetrised advection B̃, defined beside the corpus B of def:q-navier-stokes (unchanged); B − B̃ is kept as a separate dissipative…",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1015",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1017",
   "tags": {
     "roles": [
       "adjudicator",

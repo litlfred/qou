@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1202",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1202",
+      "ref": "docs/coordination/owner-rulings.md#L1206",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1206",
       "quote": "Admit it at T3"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1202"
+      "note": "from owner-rulings.md line 1206"
     }
   ],
   "summary": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1202",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1206",
   "tags": {
     "roles": [
       "adjudicator",

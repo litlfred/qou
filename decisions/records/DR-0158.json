@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L589",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L589",
+      "ref": "docs/coordination/owner-rulings.md#L591",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L591",
       "quote": "pdfs stay in qou-private, derived KG is fair use"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 589"
+      "note": "from owner-rulings.md line 591"
     }
   ],
   "summary": "PDFs stay in qou-private; the derived knowledge graph is fair use",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L589",
+  "targetLabel": "docs/coordination/owner-rulings.md#L591",
   "tags": {
     "roles": [
       "adjudicator",

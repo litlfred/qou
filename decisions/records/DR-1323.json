@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1292",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1292",
+      "ref": "docs/coordination/owner-rulings.md#L1296",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1296",
       "quote": "Leave N43 counted"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1292"
+      "note": "from owner-rulings.md line 1296"
     }
   ],
   "summary": "N43 stays counted; no new vector field is added",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1292",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1296",
   "tags": {
     "roles": [
       "adjudicator",

@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1593",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1593",
+      "ref": "docs/coordination/owner-rulings.md#L1606",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1606",
       "quote": "Merge it"
     },
     {
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1593"
+      "note": "from owner-rulings.md line 1606"
     }
   ],
   "summary": "PR 15472 approved to merge",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1593",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1606",
   "tags": {
     "roles": [
       "adjudicator",

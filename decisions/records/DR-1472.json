@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1348",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1348"
+      "ref": "docs/coordination/owner-rulings.md#L1352",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1352"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1348"
+      "note": "from owner-rulings.md line 1352"
     }
   ],
   "summary": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1348",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1352",
   "tags": {
     "roles": [
       "adjudicator",

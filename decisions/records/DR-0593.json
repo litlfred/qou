@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L320",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L320",
+      "ref": "docs/coordination/owner-rulings.md#L322",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L322",
       "quote": "Production model, both labelled"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 320"
+      "note": "from owner-rulings.md line 322"
     }
   ],
   "summary": "The composite β⁻ scorecard row uses the production binding (corpus Coulomb); the earlier lattice-Coulomb row stays as a labelled comparison",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L320",
+  "targetLabel": "docs/coordination/owner-rulings.md#L322",
   "tags": {
     "roles": [
       "adjudicator",

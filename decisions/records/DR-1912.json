@@ -1,0 +1,95 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1912",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Chern–Simons invariants have depth 2, not 3, everywhere in the paper: Vol + i CS is one dilogarithm value (Neumann 2004)",
+  "decides": "Chern–Simons invariants have depth 2, not 3, everywhere in the paper: Vol + i CS is one dilogarithm value (Neumann 2004)",
+  "statement": "Chern–Simons invariants have depth 2, not 3, everywhere in the paper: Vol + i CS is one dilogarithm value (Neumann 2004). They no longer count as evidence for depth 3 on chiral pairs (two-filtration bridge), for Goncharov at zeta_5, or as a realisation of Cl_3(2 pi/5).",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "paper",
+    "rh",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1666",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1666",
+      "quote": "Correct it everywhere"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3y9YhigJeJ33QiXPt2V8mk"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-k63a"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1666"
+    }
+  ],
+  "summary": "Chern–Simons invariants have depth 2, not 3, everywhere in the paper: Vol + i CS is one dilogarithm value (Neumann 2004)",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1666",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

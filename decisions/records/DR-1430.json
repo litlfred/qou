@@ -49,8 +49,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L110",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L110",
+      "ref": "docs/coordination/owner-rulings.md#L112",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L112",
       "quote": "Split: proved + W6 choice (Rec.)"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 110"
+      "note": "from owner-rulings.md line 112"
     }
   ],
   "summary": "`conj:bond-share-is-contact-count` is split: the trace part becomes a proved proposition (a bond joining a fresh strand multiplies the Markov trace by z whichever strand it joins…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L110",
+  "targetLabel": "docs/coordination/owner-rulings.md#L112",
   "tags": {
     "roles": [
       "adjudicator",

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L167",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L167",
+      "ref": "docs/coordination/owner-rulings.md#L169",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L169",
       "quote": "Apply all 13 as drafted"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 167"
+      "note": "from owner-rulings.md line 169"
     }
   ],
   "summary": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L167",
+  "targetLabel": "docs/coordination/owner-rulings.md#L169",
   "tags": {
     "roles": [
       "adjudicator",

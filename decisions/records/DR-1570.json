@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L88",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L88",
+      "ref": "docs/coordination/owner-rulings.md#L90",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L90",
       "quote": "A: Inherited → Selected (Recommended) … Rows built on a selected row become Selected (about 10); overturns the 12-12 Type-B muon card."
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 88"
+      "note": "from owner-rulings.md line 90"
     }
   ],
   "summary": "Accuracy page: rows built on a selected row become Selected",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L88",
+  "targetLabel": "docs/coordination/owner-rulings.md#L90",
   "tags": {
     "roles": [
       "adjudicator",

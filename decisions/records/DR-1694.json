@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1564",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1564",
+      "ref": "docs/coordination/owner-rulings.md#L1577",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1577",
       "quote": "Admit the six probes with reason"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1564"
+      "note": "from owner-rulings.md line 1577"
     }
   ],
   "summary": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1564",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1577",
   "tags": {
     "roles": [
       "adjudicator",

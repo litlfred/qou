@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L230",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L230",
+      "ref": "docs/coordination/owner-rulings.md#L232",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L232",
       "quote": "A: relabel arm_4 row honestly (Recommended), B: derive G·A from V₀₁ like-pair edges (Recommended), C: add Δ = GΩ/2 proposition (Recommended)"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 230"
+      "note": "from owner-rulings.md line 232"
     }
   ],
   "summary": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L230",
+  "targetLabel": "docs/coordination/owner-rulings.md#L232",
   "tags": {
     "roles": [
       "adjudicator",

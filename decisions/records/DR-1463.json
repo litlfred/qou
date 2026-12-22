@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L146",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L146",
+      "ref": "docs/coordination/owner-rulings.md#L148",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L148",
       "quote": "Fix at the record, plus a ratchet"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 146"
+      "note": "from owner-rulings.md line 148"
     }
   ],
   "summary": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L146",
+  "targetLabel": "docs/coordination/owner-rulings.md#L148",
   "tags": {
     "roles": [
       "adjudicator",

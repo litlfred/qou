@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L17",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L17",
+      "ref": "docs/coordination/owner-rulings.md#L19",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L19",
       "quote": "Rename those uses to h"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 17"
+      "note": "from owner-rulings.md line 19"
     }
   ],
   "summary": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "targetLabel": "docs/coordination/owner-rulings.md#L19",
   "tags": {
     "roles": [
       "adjudicator",

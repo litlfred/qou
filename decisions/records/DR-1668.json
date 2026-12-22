@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1534",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1534",
+      "ref": "docs/coordination/owner-rulings.md#L1547",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1547",
       "quote": "Full t2 rewrite … Admit the three files as T3"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1534"
+      "note": "from owner-rulings.md line 1547"
     }
   ],
   "summary": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1534",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1547",
   "tags": {
     "roles": [
       "adjudicator",

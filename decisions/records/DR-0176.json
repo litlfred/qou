@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L593",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L593",
+      "ref": "docs/coordination/owner-rulings.md#L595",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L595",
       "quote": "Yes, and plan full merge guard … Publish the QOU site automatically on every merge to main? … but C -- i dont want to have slow merge times, no red gates (excpet json(ld) KG publication). all QA runs after. can be agent, does not need to be github action w/ runner queue issues. … current harness merge/CI workflow WAY TOO SLOW"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 593"
+      "note": "from owner-rulings.md line 595"
     }
   ],
   "summary": "The site publishes itself on every merge to main, through the harness's canonical `site-publish.yml`",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L593",
+  "targetLabel": "docs/coordination/owner-rulings.md#L595",
   "tags": {
     "roles": [
       "adjudicator",

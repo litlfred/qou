@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1368",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1368"
+      "ref": "docs/coordination/owner-rulings.md#L1372",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1372"
     }
   ],
   "effects": [
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1368"
+      "note": "from owner-rulings.md line 1372"
     }
   ],
   "summary": "The general analytic toolkit for 5M/3 (van der Corput, Euler–Maclaurin with real endpoints, B₂ truncation, row equidistribution, row lemma, second differences) lands first as its…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1368",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1372",
   "tags": {
     "roles": [
       "adjudicator",

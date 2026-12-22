@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L884",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L884"
+      "ref": "docs/coordination/owner-rulings.md#L886",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L886"
     }
   ],
   "decidedAt": "2026-12-01",
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 884"
+      "note": "from owner-rulings.md line 886"
     }
   ],
   "summary": "Foundational QU / QOU functorial semantics, Ruling A (`HopfHaarData` vs finite-rank `FrobeniusHopfData`), clean light `QUModel R` / `QOUModel R`, rational emergent unitarity (`0…",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L884",
+  "targetLabel": "docs/coordination/owner-rulings.md#L886",
   "tags": {
     "roles": [
       "adjudicator",

@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1392",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1392"
+      "ref": "docs/coordination/owner-rulings.md#L1396",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1396"
     }
   ],
   "effects": [
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1392"
+      "note": "from owner-rulings.md line 1396"
     }
   ],
   "summary": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1392",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1396",
   "tags": {
     "roles": [
       "adjudicator",

@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L972",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L972",
+      "ref": "docs/coordination/owner-rulings.md#L974",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L974",
       "quote": "In the mass tower, averaging the braid words---> is it better? is. idea obserable is poretnialyl many states, and we are seeing average across these heck classes? … so we are missing like an \"averaging\" operation (divided powers friendly) that says ... potential q^k k>=1 states, mixed down into observable... all processes are 'averaged' out … update this way, especially if fixes compute. fits in with phislopcial ramblings..."
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 972"
+      "note": "from owner-rulings.md line 974"
     }
   ],
   "summary": "The mass-tower chart is evaluated on the conjugation average of the word; N23 retired as derived",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L972",
+  "targetLabel": "docs/coordination/owner-rulings.md#L974",
   "tags": {
     "roles": [
       "adjudicator",

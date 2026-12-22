@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1476",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1476"
+      "ref": "docs/coordination/owner-rulings.md#L1489",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1489"
     }
   ],
   "effects": [
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1476"
+      "note": "from owner-rulings.md line 1489"
     }
   ],
   "summary": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1476",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1489",
   "tags": {
     "roles": [
       "adjudicator",

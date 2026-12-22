@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1132",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1132",
+      "ref": "docs/coordination/owner-rulings.md#L1136",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1136",
       "quote": "Restate it … Can't you do all of those?"
     },
     {
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1132"
+      "note": "from owner-rulings.md line 1136"
     }
   ],
   "summary": "Restate `conj:gravitational-coupling-fefferman` with a fibre-coupled source `T^fib`; close beans `qou-kl39` and `qou-wqto`",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1132",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1136",
   "tags": {
     "roles": [
       "adjudicator",

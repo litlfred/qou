@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L963",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L963",
+      "ref": "docs/coordination/owner-rulings.md#L965",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L965",
       "quote": "Two bits, record both, adopt none"
     },
     {
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 963"
+      "note": "from owner-rulings.md line 965"
     }
   ],
   "summary": "Open ± signs depend on two bits, recorded and not adopted: time χ (ε/GMO and Λ–Σ⁰, Gm orientation, crossing) and complex C (chirality, Bring orientation, Stokes ±i, Y with the T₃…",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L963",
+  "targetLabel": "docs/coordination/owner-rulings.md#L965",
   "tags": {
     "roles": [
       "adjudicator",

@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L141",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L141",
+      "ref": "docs/coordination/owner-rulings.md#L143",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L143",
       "quote": "Draw all nine, insert after preview … Draw a labelled schematic … q-exponential e_q, q = 3/2 … Compute a true branch point … Hyperbolic triangle of V orbit … Yes, insert it"
     }
   ],
@@ -87,14 +87,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 141"
+      "note": "from owner-rulings.md line 143"
     }
   ],
   "summary": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L141",
+  "targetLabel": "docs/coordination/owner-rulings.md#L143",
   "tags": {
     "roles": [
       "adjudicator",

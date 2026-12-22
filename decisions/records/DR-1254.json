@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1468",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1468",
+      "ref": "docs/coordination/owner-rulings.md#L1481",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1481",
       "quote": "Platform CSS PR + re-pin (Recommended)"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1468"
+      "note": "from owner-rulings.md line 1481"
     }
   ],
   "summary": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1468",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1481",
   "tags": {
     "roles": [
       "adjudicator",

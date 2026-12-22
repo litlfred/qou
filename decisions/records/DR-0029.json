@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L430",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L430"
+      "ref": "docs/coordination/owner-rulings.md#L432",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L432"
     }
   ],
   "effects": [
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 430"
+      "note": "from owner-rulings.md line 432"
     }
   ],
   "summary": "Regularity breakdown and the Leray profile restated (card on issue #8864: \"Full restatement plus Lean\")",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L430",
+  "targetLabel": "docs/coordination/owner-rulings.md#L432",
   "tags": {
     "roles": [
       "adjudicator",

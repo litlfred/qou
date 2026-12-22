@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L18",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L18",
+      "ref": "docs/coordination/owner-rulings.md#L20",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L20",
       "quote": "Restate at level 4"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 18"
+      "note": "from owner-rulings.md line 20"
     }
   ],
   "summary": "The winding-lattice Pell paragraph is restated at norm level 4: its lattice classes are (m, ℓ) = ±(xₙ − yₙ, 2yₙ), twice the Pell units, matching the boost hyperbola barEven² −…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L18",
+  "targetLabel": "docs/coordination/owner-rulings.md#L20",
   "tags": {
     "roles": [
       "adjudicator",

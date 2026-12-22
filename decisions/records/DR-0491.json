@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L857",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L857",
+      "ref": "docs/coordination/owner-rulings.md#L859",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L859",
       "quote": "Add register (Rec.) … q-6j tetrahedral (Rec.) … Both + unify on 26 (Rec.) … No, keep link class (Rec.) … Stay Conditional, name it (Recommended)"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 857"
+      "note": "from owner-rulings.md line 859"
     }
   ],
   "summary": "Named-choice register; face-weight route; SM comparison; τ selector; Koide layering",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L857",
+  "targetLabel": "docs/coordination/owner-rulings.md#L859",
   "tags": {
     "roles": [
       "adjudicator",

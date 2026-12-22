@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1325",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1325",
+      "ref": "docs/coordination/owner-rulings.md#L1329",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1329",
       "quote": "Restate Matrix parts first … Admit thin file, open PR, merge"
     },
     {
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1325"
+      "note": "from owner-rulings.md line 1329"
     }
   ],
   "summary": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1325",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1329",
   "tags": {
     "roles": [
       "adjudicator",

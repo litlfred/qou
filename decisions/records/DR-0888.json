@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1150",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1150"
+      "ref": "docs/coordination/owner-rulings.md#L1154",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1154"
     }
   ],
   "effects": [
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1150"
+      "note": "from owner-rulings.md line 1154"
     }
   ],
   "summary": "Retire `rem:alpha-shift-torus-knot-maximality` (it called column maximality open) to fsh-guts: `prop:alpha-shift-torus-knot` and Lean `alpha_shift_torus_knot_seminormal` prove it…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1150",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1154",
   "tags": {
     "roles": [
       "adjudicator",

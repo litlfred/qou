@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1444",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1444",
+      "ref": "docs/coordination/owner-rulings.md#L1457",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1457",
       "quote": "Publish result, Lean and prose"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1444"
+      "note": "from owner-rulings.md line 1457"
     }
   ],
   "summary": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q >…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1444",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1457",
   "tags": {
     "roles": [
       "adjudicator",

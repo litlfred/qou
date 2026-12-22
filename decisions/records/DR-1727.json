@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1589",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1589",
+      "ref": "docs/coordination/owner-rulings.md#L1602",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1602",
       "quote": "Merge after the review"
     },
     {
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1589"
+      "note": "from owner-rulings.md line 1602"
     }
   ],
   "summary": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1589",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1602",
   "tags": {
     "roles": [
       "adjudicator",

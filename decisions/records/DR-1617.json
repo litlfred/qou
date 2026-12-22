@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1485",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1485",
+      "ref": "docs/coordination/owner-rulings.md#L1498",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1498",
       "quote": "Colour ring Noetherian + Koszul … Extend 3(b), retire rank clause"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1485"
+      "note": "from owner-rulings.md line 1498"
     }
   ],
   "summary": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1485",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1498",
   "tags": {
     "roles": [
       "adjudicator",

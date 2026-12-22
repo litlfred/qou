@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1246",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1246",
+      "ref": "docs/coordination/owner-rulings.md#L1250",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1250",
       "quote": "Relabel N52–N54 (Recommended)"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1246"
+      "note": "from owner-rulings.md line 1250"
     }
   ],
   "summary": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519)",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1246",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1250",
   "tags": {
     "roles": [
       "adjudicator",

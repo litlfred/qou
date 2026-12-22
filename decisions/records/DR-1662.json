@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1528",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1528",
+      "ref": "docs/coordination/owner-rulings.md#L1541",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1541",
       "quote": "Permanent T3 for these 8"
     },
     {
@@ -90,14 +90,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1528"
+      "note": "from owner-rulings.md line 1541"
     }
   ],
   "summary": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1528",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1541",
   "tags": {
     "roles": [
       "adjudicator",

@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1461",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1461",
+      "ref": "docs/coordination/owner-rulings.md#L1474",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1474",
       "quote": "Look for a selection rule first"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1461"
+      "note": "from owner-rulings.md line 1474"
     }
   ],
   "summary": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1461",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1474",
   "tags": {
     "roles": [
       "adjudicator",

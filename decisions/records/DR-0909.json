@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1169",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1169",
+      "ref": "docs/coordination/owner-rulings.md#L1173",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1173",
       "quote": "Apply all 9"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1169"
+      "note": "from owner-rulings.md line 1173"
     }
   ],
   "summary": "Nine mass-theory blocks (i–p) get the recommended fix each: `provedIn` citations for nucleon-borromean-topology (Thurston), jonquiere-cyclotomic-tate-rationality (Lewin) and…",
   "createdAt": "2026-12-08",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1169",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1173",
   "tags": {
     "roles": [
       "adjudicator",

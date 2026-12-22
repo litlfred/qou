@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L189",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L189",
+      "ref": "docs/coordination/owner-rulings.md#L191",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L191",
       "quote": "q-connection: Reeb step weight ħ_q"
     }
   ],
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 189"
+      "note": "from owner-rulings.md line 191"
     }
   ],
   "summary": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L189",
+  "targetLabel": "docs/coordination/owner-rulings.md#L191",
   "tags": {
     "roles": [
       "adjudicator",

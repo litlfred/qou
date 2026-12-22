@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1359",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1359",
+      "ref": "docs/coordination/owner-rulings.md#L1363",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1363",
       "quote": "Retire the old class"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1359"
+      "note": "from owner-rulings.md line 1363"
     }
   ],
   "summary": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1359",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1363",
   "tags": {
     "roles": [
       "adjudicator",

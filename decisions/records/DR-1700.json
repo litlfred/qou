@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1570",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1570",
+      "ref": "docs/coordination/owner-rulings.md#L1583",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1583",
       "quote": "Open the PR"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1570"
+      "note": "from owner-rulings.md line 1583"
     }
   ],
   "summary": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1570",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1583",
   "tags": {
     "roles": [
       "adjudicator",

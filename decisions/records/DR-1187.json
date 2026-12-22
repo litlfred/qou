@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1152",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1152",
+      "ref": "docs/coordination/owner-rulings.md#L1156",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1156",
       "quote": "Derive the share, then PR"
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1152"
+      "note": "from owner-rulings.md line 1156"
     }
   ],
   "summary": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1152",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1156",
   "tags": {
     "roles": [
       "adjudicator",

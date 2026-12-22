@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L604",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L604",
+      "ref": "docs/coordination/owner-rulings.md#L606",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L606",
       "quote": "i dont wnat to make use of any of the openAI announced work on NS. keep it only what is fomalized in QOU. since this PR started, there has been much new work landing on main, interms of enegy definitions for example, thatmay give some more precise attack vectors for q-NS. please explore deeply."
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 604"
+      "note": "from owner-rulings.md line 606"
     }
   ],
   "summary": "q-NS work uses only what is formalized in QOU; the OpenAI-announced Navier–Stokes work is not used",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L604",
+  "targetLabel": "docs/coordination/owner-rulings.md#L606",
   "tags": {
     "roles": [
       "adjudicator",

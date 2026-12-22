@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1475",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1475"
+      "ref": "docs/coordination/owner-rulings.md#L1488",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1488"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1475"
+      "note": "from owner-rulings.md line 1488"
     }
   ],
   "summary": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1475",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1488",
   "tags": {
     "roles": [
       "adjudicator",

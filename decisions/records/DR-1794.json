@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L46",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L46",
+      "ref": "docs/coordination/owner-rulings.md#L48",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L48",
       "quote": "Adopt both … Redo it on current main"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 46"
+      "note": "from owner-rulings.md line 48"
     }
   ],
   "summary": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L46",
+  "targetLabel": "docs/coordination/owner-rulings.md#L48",
   "tags": {
     "roles": [
       "adjudicator",

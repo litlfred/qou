@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1914",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open the Hopf-volume PR and merge it: Lean derives Vol(S³ ∖ L_Hopf) = 0 for every volume invariant under homeomorphism and multiplicative under finite covers (Gromov's property, a…",
+  "decides": "Open the Hopf-volume PR and merge it: Lean derives Vol(S³ ∖ L_Hopf) = 0 for every volume invariant under homeomorphism and multiplicative under finite covers (Gromov's property, a…",
+  "statement": "Open the Hopf-volume PR and merge it: Lean derives Vol(S³ ∖ L_Hopf) = 0 for every volume invariant under homeomorphism and multiplicative under finite covers (Gromov's property, a stated hypothesis citing gromov1982), and `lem:nucleon-borromean-topology` points its Lean reference at `nucleon_borromean_topology_of_volume`.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1681",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1681",
+      "quote": "Open it and merge"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgP7ZiB5bwrXTs7bn2z2GNGR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-xx66"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-xx66"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1681"
+    }
+  ],
+  "summary": "Open the Hopf-volume PR and merge it: Lean derives Vol(S³ ∖ L_Hopf) = 0 for every volume invariant under homeomorphism and multiplicative under finite covers (Gromov's property, a…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1681",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

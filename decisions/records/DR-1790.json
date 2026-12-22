@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L39",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L39",
+      "ref": "docs/coordination/owner-rulings.md#L41",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L41",
       "quote": "Admit all three at T3"
     }
   ],
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 39"
+      "note": "from owner-rulings.md line 41"
     }
   ],
   "summary": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L39",
+  "targetLabel": "docs/coordination/owner-rulings.md#L41",
   "tags": {
     "roles": [
       "adjudicator",

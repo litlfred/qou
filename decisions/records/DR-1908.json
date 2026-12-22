@@ -1,0 +1,119 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1908",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The discrete energy and circulation laws join the fluid chapter, and `def:q-navier-stokes` takes δ_q as minus the adjoint of d_q",
+  "decides": "Fix the friction sign when I add the energy result?",
+  "statement": "The discrete energy and circulation laws join the fluid chapter, and `def:q-navier-stokes` takes δ_q as minus the adjoint of d_q.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add it and fix the sign",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1636",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1636",
+      "quote": "Add it and fix the sign"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgNHi2CCFXHDj7JFSZPraKjB"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-lke8"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-9lxj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dvfy"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ep3y"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Keep working the backlog\""
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1636"
+    }
+  ],
+  "summary": "The discrete energy and circulation laws join the fluid chapter, and `def:q-navier-stokes` takes δ_q as minus the adjoint of d_q",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1636",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

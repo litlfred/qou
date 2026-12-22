@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L87",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L87",
+      "ref": "docs/coordination/owner-rulings.md#L89",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L89",
       "quote": "PR #15427: approve the drafted chart sentences? … madelung-fluid … hamilton-jacobi-phase … Say what it is (Rec.)"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 87"
+      "note": "from owner-rulings.md line 89"
     }
   ],
   "summary": "ν_q chart sentences approved (both blocks), and `def:q-heat-equation` is labelled as the normalised heat flow, not the Nelson diffusion",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L87",
+  "targetLabel": "docs/coordination/owner-rulings.md#L89",
   "tags": {
     "roles": [
       "adjudicator",

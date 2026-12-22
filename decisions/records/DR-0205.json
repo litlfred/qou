@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L364",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L364",
+      "ref": "docs/coordination/owner-rulings.md#L366",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L366",
       "quote": "Restore to paper, move extras"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 364"
+      "note": "from owner-rulings.md line 366"
     }
   ],
   "summary": "Restore `unital-groebner-bases` to the paper, and move the extras into QOU",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L364",
+  "targetLabel": "docs/coordination/owner-rulings.md#L366",
   "tags": {
     "roles": [
       "adjudicator",

@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L367",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L367",
+      "ref": "docs/coordination/owner-rulings.md#L369",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L369",
       "quote": "Need to change title MEQOW to MEQOU and U=universes … (with a preceding 'The' to)"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 367"
+      "note": "from owner-rulings.md line 369"
     }
   ],
   "summary": "The title is The Mechanics and Elements of Quantum Observable Universes (MEQOU), not MEQOW",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L367",
+  "targetLabel": "docs/coordination/owner-rulings.md#L369",
   "tags": {
     "roles": [
       "adjudicator",

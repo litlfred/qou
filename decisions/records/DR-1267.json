@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L173",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L173",
+      "ref": "docs/coordination/owner-rulings.md#L175",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L175",
       "quote": "Add N54 after 14046 merges"
     }
   ],
@@ -80,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 173"
+      "note": "from owner-rulings.md line 175"
     }
   ],
   "summary": "The C2 electron-vertex criterion (charge part of a vertex = centre projection in $H_3$ of its Markov conditional expectation) is a counted named choice, N69, added to the N-table…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L173",
+  "targetLabel": "docs/coordination/owner-rulings.md#L175",
   "tags": {
     "roles": [
       "adjudicator",

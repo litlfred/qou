@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L421",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L421"
+      "ref": "docs/coordination/owner-rulings.md#L423",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L423"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 421"
+      "note": "from owner-rulings.md line 423"
     }
   ],
   "summary": "`prop:fermion-boson-knot-link` is scoped to the T(2,n) family; the electron σ₀σ₁σ₀ (Hopf-link closure) has open statistics",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L421",
+  "targetLabel": "docs/coordination/owner-rulings.md#L423",
   "tags": {
     "roles": [
       "adjudicator",

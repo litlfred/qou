@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1490",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1490",
+      "ref": "docs/coordination/owner-rulings.md#L1503",
+      "url": "https://github.com/litlfred/qou/blob/e7ede1c4b/docs/coordination/owner-rulings.md#L1503",
       "quote": "Collapse into the λ premise"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1490"
+      "note": "from owner-rulings.md line 1503"
     }
   ],
   "summary": "N12: the H/Z ordering collapses into the quartic premise",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1490",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1503",
   "tags": {
     "roles": [
       "adjudicator",
