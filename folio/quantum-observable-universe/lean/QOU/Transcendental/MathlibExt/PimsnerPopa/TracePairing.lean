@@ -14,8 +14,8 @@ namespace MathlibExt.PimsnerPopa
 
 open Finset
 
-/-- **`tr(X Yᵀ)² ≤ min(a, n) · ‖X Yᵀ‖²`** for real `a × n` matrices. The trace of `X Yᵀ` only sees the
-column space of `X`, whose dimension is at most `min(a, n)`: it is the sum of the diagonal entries
+/-- **`tr(X Yᵀ)² ≤ min(a, n) · ‖X Yᵀ‖²`** for real `a × n` matrices. The trace of `X Yᵀ` only sees
+the column space of `X`, whose dimension is at most `min(a, n)`: it is the sum of the diagonal entries
 of `X Yᵀ` over an orthonormal basis of that space, so Cauchy–Schwarz and Bessel give the bound. -/
 theorem sq_trace_pairing_le (a n : ℕ) (X Y : Fin a → Fin n → ℝ) :
     (∑ j, ∑ x, X j x * Y j x) ^ 2
@@ -34,7 +34,8 @@ theorem sq_trace_pairing_le (a n : ℕ) (X Y : Fin a → Fin n → ℝ) :
   have hexp : ∀ x j, X j x = ∑ r, (∑ k, (b r : EuclideanSpace ℝ (Fin a)) k * X k x)
       * (b r : EuclideanSpace ℝ (Fin a)) j := fun x j => by
     have h := b.sum_repr ⟨C x, Submodule.subset_span ⟨x, rfl⟩⟩
-    have h2 := congrArg (fun v : S => EuclideanSpace.proj (𝕜 := ℝ) j (v : EuclideanSpace ℝ (Fin a))) h
+    have h2 := congrArg (fun v : S =>
+      EuclideanSpace.proj (𝕜 := ℝ) j (v : EuclideanSpace ℝ (Fin a))) h
     simp only [b.repr_apply_apply, Submodule.coe_sum, Submodule.coe_smul, Submodule.coe_inner,
       map_sum, map_smul, smul_eq_mul] at h2
     refine Eq.trans h2.symm ?_
@@ -42,7 +43,8 @@ theorem sq_trace_pairing_le (a n : ℕ) (X Y : Fin a → Fin n → ℝ) :
     refine congrArg₂ (· * ·) ?_ rfl
     simp [PiLp.inner_apply, C, mul_comm]
   have hpair : ∑ j, ∑ x, X j x * Y j x
-      = ∑ r, ∑ k, (b r : EuclideanSpace ℝ (Fin a)) k * inner ℝ (b r : EuclideanSpace ℝ (Fin a)) (W k) := by
+      = ∑ r, ∑ k, (b r : EuclideanSpace ℝ (Fin a)) k
+          * inner ℝ (b r : EuclideanSpace ℝ (Fin a)) (W k) := by
     have : ∀ r k, inner ℝ (b r : EuclideanSpace ℝ (Fin a)) (W k)
         = ∑ j, ∑ x, (b r : EuclideanSpace ℝ (Fin a)) j * (X k x * Y j x) := fun r k => by
       simp [PiLp.inner_apply, W, mul_sum, mul_comm]

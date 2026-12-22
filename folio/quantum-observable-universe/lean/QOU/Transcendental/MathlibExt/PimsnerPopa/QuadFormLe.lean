@@ -18,8 +18,8 @@ open Finset
 variable {L K : Type*} [Fintype L] [Fintype K] [DecidableEq L] [DecidableEq K]
   {a : K → L → ℕ} {n : K → ℕ}
 
-/-- **`λ ⟨y, Z y⟩ ≤ ⟨y, E(Z) y⟩`** for `Z = Σ_c B_c B_cᵀ` block-diagonal over the large algebra, when
-`λ Σ_k min(a_kl, n_k) s_k ≤ t_l` for every block `l`. -/
+/-- **`λ ⟨y, Z y⟩ ≤ ⟨y, E(Z) y⟩`** for `Z = Σ_c B_c B_cᵀ` block-diagonal over the large algebra,
+when `λ Σ_k min(a_kl, n_k) s_k ≤ t_l` for every block `l`. -/
 theorem quadForm_le {lam : ℝ} {t : L → ℝ} {s : K → ℝ} (ht : ∀ l, 0 < t l) (hs : ∀ k, 0 < s k)
     (hlam : 0 ≤ lam)
     (h : ∀ l, lam * ∑ k, ((min (a k l) (n k) : ℕ) : ℝ) * s k ≤ t l)
