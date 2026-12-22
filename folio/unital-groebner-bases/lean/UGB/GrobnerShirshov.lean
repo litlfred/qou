@@ -1,4 +1,5 @@
 import UGB.GrobnerShirshov.Basic
+import UGB.GrobnerShirshov.QuasiZeros
 import UGB.GrobnerShirshov.CompositionLemma
 import UGB.GrobnerShirshov.NormalForms
 import UGB.GrobnerShirshov.Quotient
@@ -15,6 +16,7 @@ provides the algebraic engine behind the QOU lifting mechanism.
 | File | Contents |
 |------|----------|
 | `Basic` | Monomial orders, rewriting systems, S-polynomials |
+| `QuasiZeros` | a ring with 1 has a quasi-zero exactly when it is `ZMod 2` |
 | `CompositionLemma` | Diamond lemma / confluence proof |
 | `NormalForms` | PBW-type bases for `U_q(sl₂)` and `Dist(G)` |
 | `Quotient` | the quotient algebra `k⟨G⟩ / (Σ)` and `NormalFormBasis` |
