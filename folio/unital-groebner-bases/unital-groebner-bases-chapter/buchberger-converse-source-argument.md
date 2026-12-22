@@ -1,8 +1,8 @@
-The source's proof of Theorem 8, which argues the direction of
-[Conjecture](#conj:buchberger-converse): if all $S$-polynomials reduce to zero,
-every element of $I$ has a Gröbner representation. It is kept as printed, with
-the editorial notes of the restoration; it is not machine-checked, and
-[Theorem 8](#thm:buchberger) does not rely on it.
+The source's proof of [Theorem 8](#thm:buchberger), which argues its converse
+direction: if all $S$-polynomials reduce to zero, every element of $I$ has a
+Gröbner representation. It is kept as printed, with the editorial notes of the
+restoration. The [proof of Theorem 8](#prf:buchberger) proves that direction by
+the same descent on the top monomial, organised without Proposition 7.
 
 We show that if all $S$-polynomials reduce to zero and $f \in I$ then $f$ has a
 Gröbner basis representation — i.e. a representation satisfying
@@ -74,4 +74,8 @@ $\alpha$, our desired contradiction.
 as "$h_i = \sum_{k' \in K'} c'_{k'} \beta'_{k'}$"; it is $h_i'$. (b) In the
 second term of $S_{i,j}$ the source writes $\LM(h_i) \cdot g_j \cdot \LM(h'_j)$;
 it is $\LM(h_j)$. (c) The source repeats "the the" before "$S$-polynomials";
-one is written. (d) As in the source, $g_i$ abbreviates $g_{\gamma_i}$.
+one is written. (d) As in the source, $g_i$ abbreviates $g_{\gamma_i}$. (e) The step "the $S_{i,j}$'s are also $S$-polynomials about $g_i$ and
+$g_j$" holds only when $\LT(\LM(h_i) \cdot g_i \cdot \LM(h'_i))$ equals
+$\LT(\LM(h_i) \cdot \LT(g_i) \cdot \LM(h'_i))$, which can fail when a product of
+basis elements vanishes; this is where the argument needs the correction stated
+in the editorial note of [Theorem 8](#thm:buchberger).

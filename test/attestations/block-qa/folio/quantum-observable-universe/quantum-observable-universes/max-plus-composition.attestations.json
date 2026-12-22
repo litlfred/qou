@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/max-plus-composition",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/max-plus-composition"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3e731caab160",
+          "ts": "06f14cc47c4a",
+          "lean": "17a0ad5b9024",
+          "lean_statement": "f531d8797762"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-max-plus",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T17:11:42.462Z",
+        "reviewed_sha": "df7f240e139f36e4b5c27e34fd58d0c3506b6b7c",
+        "evidence": "Independent review at df7f240e13. lean -DautoImplicit=false compiles clean; #print axioms on posOrZero_mul, pos_of_posOrZero_ne, natDegree_sum_of_pos, mul_entry_maxPlus, trace_maxPlus = [propext, Classical.choice, Quot.sound]; no sorry. Items 1-3 = the three conjuncts of mul_entry_maxPlus (PosOrZero (comp A B i j); pathSupport = ∅ → comp = 0; natDegree = sup over pathSupport of natDegree A i k + natDegree B k j), hypotheses hA/hB = every entry 0 or positive leading coeff, S_ij = pathSupport; item 4 = trace_maxPlus with diagonal-only PosOrZero and nonempty nonzero-diagonal filter, exactly as stated. Ring hypotheses CommRing+LinearOrder+IsStrictOrderedRing = linearly ordered commutative ring. deg vs natDegree agree since all compared entries are nonzero. Narrative proof follows the Lean: drop zero terms (hsum via sum_filter), positive leading coeff of products (leadingCoeff_mul), finite-sum part of lem:degree-max-plus-homomorphism (item 3 there; natDegree_sum_of_pos here); trace the same. Non-vacuity over Z, n = Fin 2: A = X on diagonal, 1 off, B = X^2 everywhere gives deg (AB)_01 = 3 via mul_entry_maxPlus; diag(X^5,0) gives deg tr = 5 via trace_maxPlus; both examples compile."
+      }
+    ]
+  }
+}

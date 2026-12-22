@@ -251,6 +251,8 @@ export default chapter({
         "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof",
         "site-packed-charge",
         "strong-charge-symmetric",
+        "hecke-weight-trace-charge-symmetric",
+        "hecke-weight-trace-charge-symmetric-proof",
         "framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture",
         "yukawa-resolvent-formfactor-a3-coulomb-shape",
         "yukawa-resolvent-formfactor-a3-coulomb-shape-proof",

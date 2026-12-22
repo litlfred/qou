@@ -10,6 +10,9 @@ declaration names). This file keeps what needs the real place.
 The real place enters through `alternatingTower_hasSum` (kept with it, because their statements or proofs are analytic or use it: `resolventMode_sub_le`, `plusTower_not_summable`). Every declaration whose statement and proof are algebraic lives in Core.
 
 Archimedean step: T2 alternatingTower_hasSum
+
+Archimedean step: T3 `alternatingTower_hasSum`. The remaining 1 statement(s) of this file are one per module in the `BraneTowerResolvent/` chain; import `QOU.Transcendental.Observations.BraneTowerResolvent.PlusTowerNotSummable` for all of them.
+
 -/
 namespace QOU.Observations.BraneTowerResolvent
 
@@ -39,10 +42,5 @@ theorem alternatingTower_hasSum (x : ℝ) (hx : 0 ≤ x) (hx1 : x < 1) :
     rw [sub_neg_eq_add, div_eq_mul_inv]
   rwa [hval] at hg
 
-/-- With all-plus signs the tower on a mode with `x ≥ 1` does not converge. -/
-theorem plusTower_not_summable (x : ℝ) (hx : 1 ≤ x) :
-    ¬ Summable (fun n : ℕ => x ^ n) := by
-  rw [summable_geometric_iff_norm_lt_one, Real.norm_eq_abs, abs_of_nonneg (by linarith)]
-  linarith
 
 end QOU.Observations.BraneTowerResolvent

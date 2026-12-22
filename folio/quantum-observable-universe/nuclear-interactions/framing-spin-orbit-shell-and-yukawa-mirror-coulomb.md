@@ -12,7 +12,7 @@ g_+\,L_4(N, \ell, +) + g_-\,L_4(N, \ell, -) = 0.
 $$
 Setting $E_{\mathrm{TD}} := \mathfrak{m}_N\,\eta_{\mathrm{TD}} \in R$ satisfies $2\,\mathfrak{m}_N\,\bar\lambda_\pi^2\,E_{\mathrm{TD}} = \hbar_q^2\,\hbar_c^2$ and $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} = \hbar_q^2\,\mathfrak{m}_\pi^2\,\bar\lambda_\pi^2$.
 
-2. *Universal closed-shell zero drift, intruder closure peaks, and seven-closure linear distance decay.* For every harmonic-oscillator principal quantum number $N \in \mathbb{N}$, summing $g(s)\,L_4(s)$ across all subshells $s$ of oscillator shell $N$ vanishes identically in $R$. Along the $30$-subshell Mayer--Jensen energy ladder (`cum` $\le 184$), the sequential fermion-filling accumulator $\Sigma_{\mathrm{SO},4}(n) := \sum_{i = 1}^{n} L_{4,i} \in \mathbb{Z}$ vanishes on closed harmonic-oscillator shells,
+2. *Universal closed-shell zero drift, intruder closure peaks, and seven-closure linear distance decay.* For every harmonic-oscillator principal quantum number $N \in \mathbb{N}$, summing $g(s)\,L_4(s)$ across all subshells $s$ of oscillator shell $N$ vanishes identically in $R$. Along the $29$-subshell Mayer--Jensen energy ladder (`cum` $\le 184$), the sequential fermion-filling accumulator $\Sigma_{\mathrm{SO},4}(n) := \sum_{i = 1}^{n} L_{4,i} \in \mathbb{Z}$ vanishes on closed harmonic-oscillator shells,
 $$
 \bigl(\Sigma_{\mathrm{SO},4}(0), \Sigma_{\mathrm{SO},4}(2), \Sigma_{\mathrm{SO},4}(8), \Sigma_{\mathrm{SO},4}(20), \Sigma_{\mathrm{SO},4}(40), \Sigma_{\mathrm{SO},4}(70)\bigr) = (0, 0, 0, 0, 0, 0),
 $$

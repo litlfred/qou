@@ -197,6 +197,7 @@ export default chapter({
         "beta-transfer-matrix-per-quark-scale",
         "fcc-gamow-teller-halflife-selection",
         "inner-gamma-w-radiative-box-beta-shift-conjecture",
+        "substrate-parameter-locality",
       ],
     }),
     section({
@@ -214,7 +215,6 @@ export default chapter({
         "mass-formula-validation-table2-data",
         "mass-formula-validation-table3-data",
         "mass-formula-validation-table4-data",
-        "mass-formula-validation-table5-data",
         "mass-formula-validation-table6-data",
         "mass-formula-validation-table7-data",
         "mass-formula-validation-table8-data",
@@ -453,6 +453,8 @@ export default chapter({
       label: "sec:crystal-resonance",
       blocks: [
         "crystal-resonance-intro",
+        "fcc-bragg-reflection",
+        "fcc-bragg-reflection-proof",
         "crystal-probe-q",
         "substrate-telescope",
         "lattice-layout",

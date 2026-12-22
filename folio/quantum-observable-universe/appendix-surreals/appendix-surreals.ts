@@ -45,6 +45,7 @@ export default chapter({
             "b1-soft-sharpness-theorem-proof",
             "b1-figure-8-row-theorem",
             "b1-figure-8-row-theorem-proof",
+            "b1-figure-8-row-depth-reading",
             "b1-torus-knot-rows-theorem",
             "b1-torus-knot-rows-theorem-proof",
             "b1-torus-knot-rows-theorem-table-data",
