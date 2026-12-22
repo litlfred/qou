@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:37Z
-updated_at: 2026-12-22T10:58:56Z
+updated_at: 2026-12-22T11:21:27Z
 parent: qou-i6e2
 ---
 
@@ -17,3 +17,7 @@ RESUME STATE 2026-11-25T16:30Z: generic Lean already proved in QOU/FluidDynamics
 ## 2026-12-22T10:58:56Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 Claimed: checking the existing Lean against the literature and drafting the content block. Adding the block needs the owner's card.
+
+## 2026-12-22T11:21:27Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Written as part of prop:discrete-energy-circulation (statement, proof, remark, Lean `Complex2.discrete_energy_circulation`), independently reviewed. Owner card 2026-12-22 11:04:33Z, "Add it and fix the sign" (DR-1171). PR follows #17180.
