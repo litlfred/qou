@@ -57,7 +57,7 @@ class HabiroFlowSolution (q : ℚ) where
   expQ_solves_base_reeb : ∀ n : ℕ,
     (1 - q ^ (n + 1)) * expQ_coeff (n + 1) = (1 - q) * expQ_coeff n
   /-- Peter–Weyl $q$-heat eigenvalue sequence $\lambda_j$ on
-      $\mathbf{Rep}(\mathrm{SU}_q(2))$. -/
+      $\mathrm{Rep}(\mathrm{SU}_q(2))$. -/
   fourier_eigenvalue : ℕ → ℚ
   /-- Categorical Fourier diagonalises $\Delta_q$ with Laurent-symmetric
       eigenvalues $\lambda_j = q^j + q^{-j}$. -/

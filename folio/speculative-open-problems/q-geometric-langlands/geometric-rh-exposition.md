@@ -1,7 +1,7 @@
 The Frobenius eigenvalues must satisfy $|\alpha_i| = q^{1/2}$. The geometric origin of this constraint is as follows.
 
 **Concrete example: $\mathrm{SU}(2)$.** In the archimedean
-realisation $\mathbf{C} = \mathbf{Rep}(\mathrm{SU}(2))$, the
+realisation $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}(2))$, the
 adjoint representation $\mathrm{Ad}(A)$ is the 3-dimensional real
 representation on $\mathfrak{su}(2)$. The Frobenius form
 $\lambda = \mathrm{tr}$ gives the Killing inner product, and the
