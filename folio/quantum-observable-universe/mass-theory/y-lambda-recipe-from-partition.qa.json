@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5933c8f15904",
+          "ts": "0a96846ed191",
+          "lean": "03ac5295953f",
+          "lean_statement": "1125b9ea5d35"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:10:24.630Z",
+        "reviewed_sha": "cda3c58ecd3237219727f6b3035a693e41b418cb",
+        "evidence": "y_lambda_recipe states: Markov trace = sum of S_lambda/(1+q^2)^n chi^lambda, normaliser (1+q^2)^n, vanishing beyond two rows, for q not a root of unity; the text proves the same by the Schur polynomial at (1, Q). The level computation in step 2 and the n = 2 example are elementary and in the text only.",
+        "notes": "Author's own reading, not an independent review."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T18:10:24.630Z"
+}

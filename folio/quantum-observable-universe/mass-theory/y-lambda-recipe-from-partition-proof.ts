@@ -6,6 +6,7 @@ export default proof({
   uses: [
     "prop:y-lambda-recipe-from-partition",
     "thm:jones-markov-trace",
+    "prop:wedderburn-trace-identity",
     "prop:markov-branching-three-term",
   ],
   cites: ["wenzl1988", "macdonald1995"],
