@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-52pj",
+  "dcterms:title": "Formalise geckpfeiffer2000 in Lean (prop:plancherel-weight-boundedness, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-21T22:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-52pj--formalise-geckpfeiffer2000-in-lean-plancherel-weight-bou.md"
+  },
+  "dcterms:description": "`prop:plancherel-weight-boundedness` (`folio/quantum-observable-universe/mass-theory/plancherel-weight-boundedness.ts`) is provedIn **geckpfeiffer2000**: Tits deformation theorem: split semisimple H_n has irreducibles V_λ with Σ_λ (dim V_λ)² = dim H_n = n!.\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- lean.ref: `qou:QOU.BraidKnot.plancherel_weight_boundedness`\n- Block caveat: The Lean declaration `plancherel_weight_boundedness` returns non-negativity, the bound $\\leq 1$ and the normalisation as fields of an assumed `PlancherelDistribution`; that $w_\\lambda(1) = (\\dim V_\\lambda)^2/n!$ satisfies them, i.e. $\\sum_{\\lambda \\vdash n} (\\dim V_\\lambda)^2 = n!$, is not formalised by it.\n\n## Done when\n\nLean proves the statement geckpfeiffer2000 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n## 2026-12-21, backlog lane 2 (evening)\n\n2026-12-22 (thread \"Work the backlog, lane 2 of 3 (evening)\"): Already met on main 2ac0bf9141 (read from the block, its authorNotes and the Lean source; not recompiled here). lean.ref `qou:QOU.SchurWeyl.plancherel_weight_boundedness_hecke`, block note 2026-12-15: \"d^2 <= n! and sum d^2 = n!\"; \"This supersedes the 2026-11-29 caveat\"."
+}

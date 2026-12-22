@@ -1,0 +1,26 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/latex-validation.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/collision-figure-placement-2026-12-22",
+    "sha": "8de17eefbd33d0907f9c0b85fc9750552ba29dd9",
+    "pr": "claude/collision-figure-placement-2026-12-22",
+    "run": "51034656242"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/latex-validation",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "latex-validation",
+      "title": "LaTeX Validation (qou overlay)",
+      "instructionsPath": "skills/local/latex-validation.md",
+      "instructionLines": 43,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/findings.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fbqu",
+  "dcterms:title": "GAP: arm_4 deformation source (FCC polarisation beta2) disagrees with the shell's own beta* (rho 0.53)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-14T21:09:00Z",
+  "dcterms:modified": "2026-12-22T10:37:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2tzh/",
+    "dcterms:identifier": "qou-2tzh",
+    "dcterms:title": "Campaign 2026-12-04: strangle the accuracy and beta-decay unknowns"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-hgo4/",
+      "dcterms:identifier": "qou-hgo4",
+      "dcterms:title": "GAP: derive a deformation stiffness (surface + Coulomb) so the deformed shell energy can be minimised"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fbqu--gap-arm-4-deformation-source-fcc-polarisation-beta.md"
+  },
+  "dcterms:description": "T16: rare earths median beta2 0.256 vs beta* 0.35, actinides 0.20 vs 0.25, Pb 0.02 vs 0.10. T7: Z=82 step excess follows exp(-theta^2) damping of Hg/Po (r = 0.991); T12: no single damping exponent serves binding and decays. Blocked on the stiffness bean. PR #14257, computations/probes/heavy_overbinding_macroscopic/ (PREREGISTRATION.md, RESULTS.md). Thread 'Pinpoint outstanding decay, binding and mass errors', 2026-12-14. Owner card 21:05Z 'Both: file beans, then stiffness'.\n\n## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)\nChecked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T3-binding-decay-residuals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).\n\nClaimed 2026-12-22 by thread \"Prove Bragg spacing for crystals\" (milestone drain round 4, FCC slice).\n\n## 2026-12-22 re-measured on main (thread \"Prove Bragg spacing for crystals\", drain round 4)\n\nNo main commit since 2026-12-15 changes the arm_4 FCC polarisation β2 or the shell's β*. Related main work: dn2m stages 10, 11 and 17 (e5b8406538, 8751885385, 5b112495ac: arm_4 k_skew = 4 is not derived; the q-CG quadrupole split is inert in arm_4) and the chiral-OPE tensor stiffness on the readout (04cd46f1f0, b4b158c4fb), which partly closes a different gap (G-arm asymmetry). The bean is still blocked on the stiffness bean, as noted on 2026-12-14. Released to todo."
+}

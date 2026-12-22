@@ -1,0 +1,162 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-2307.13670v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-2307.13670v1#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "2-4"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "5-6"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#lemma:2.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.3",
+    "pages": "5-6"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#proposition:2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#proposition:2.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.4",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#proposition:3.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.1",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#lemma:4.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.5",
+    "pages": "11-13"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#lemma:5.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.1",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#proposition:5.2",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.2",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "13-17"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#lemma:6.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.1",
+    "pages": "17-23"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "17-23"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#lemma:6.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.4",
+    "pages": "17-23"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#proposition:6.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.5",
+    "pages": "17-23"
+   },
+   {
+    "claim": "arxiv-2307.13670v1#theorem:6.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.6",
+    "pages": "17-23"
+   }
+  ],
+  "tally": {
+   "none": 18
+  },
+  "notListed": {
+   "remark": 6
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/8de17eefbd33d0907f9c0b85fc9750552ba29dd9/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity $e^{2\\pi i/(N+1/M)}$ and $e^{2\\pi i/N}$",
+  "reference": "chen-zhu-twist-knots-ii-2023",
+  "authors": [
+   "Qingtao Chen",
+   "Shengmao Zhu"
+  ],
+  "issued": "2023",
+  "url": "https://arxiv.org/abs/2307.13670"
+ }
+}
