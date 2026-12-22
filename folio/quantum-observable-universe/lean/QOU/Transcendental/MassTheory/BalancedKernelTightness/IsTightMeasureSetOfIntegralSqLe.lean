@@ -13,7 +13,6 @@ namespace QOU.Archimedean.BalancedKernelTightness
 
 open MeasureTheory Filter Topology
 open QOU.MathlibExt.FrechetShohat
-open QOU.Archimedean.BalancedKernelConfluence
 
 /-- **Uniform second moment ⇒ tight.** A family of Borel probability
 measures on `ℝ` with a single bound `∫ s² ∂(μs i) ≤ C` for every `i` is

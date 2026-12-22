@@ -39,10 +39,10 @@
    "in-paper": 13
   },
   "by_lean_status": {
-   "doc-cited-in-lean-unlinked-claim": 21,
-   "proved-here": 5
+   "doc-cited-in-lean-unlinked-claim": 25,
+   "stated": 1
   },
-  "needs_lean_proof": 21
+  "needs_lean_proof": 26
  },
  "candidates": [
   {
@@ -286,11 +286,11 @@
    "block_id": "thm-sec-006-02",
    "block_iri": "library/s40879-023-00706-0/blocks/thm-sec-006-02",
    "claim_id": "s40879-023-00706-0#theorem:2.12",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `std_S4_fixed_is_one_dimensional`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -388,11 +388,14 @@
    "block_id": "prop-sec-008-01",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-008-01",
    "claim_id": "s40879-023-00706-0#proposition:3.3",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/BranchPointSixNotForced.lean:neg_six_admissible"
+    "folio/quantum-observable-universe/lean/QOU/EightfoldWay/StateSumLatticeGaugeFrobeniusAndBringWeierstrass.lean:bring_transposition_fixed_point_weierstrass_cubic",
+    "folio/quantum-observable-universe/lean/QOU/EightfoldWay/StateSumLatticeGaugeFrobeniusAndBringWeierstrass.lean:bring_weierstrass_60_constructive_subgroup_orbits"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the cubic, and that S_5 acts transitively on a list of 60 symbols W_ijk. Not proved: that these are the Weierstrass points of the curve. Earlier link withdrawn, not this result: `neg_six_admissible`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -417,12 +420,11 @@
    "block_id": "thm-sec-008-02",
    "block_iri": "library/s40879-023-00706-0/blocks/thm-sec-008-02",
    "claim_id": "s40879-023-00706-0#theorem:3.4",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/BranchPointSixNotForced.lean:neg_six_admissible",
-    "folio/quantum-observable-universe/lean/QOU/BringsSurface/WeierstrassTransitivityNotForced.lean:weight_constant_of_transitive"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier links withdrawn, not this result: `neg_six_admissible`, `weight_constant_of_transitive`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "remark",
@@ -553,11 +555,11 @@
    "block_id": "prop-sec-009-02",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-009-02",
    "claim_id": "s40879-023-00706-0#proposition:3.9",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/SigmaJGeometricCarrier.lean:i_sq_eq_neg_one"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `i_sq_eq_neg_one`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "proposition",
@@ -696,11 +698,11 @@
    "block_id": "prop-sec-016-02",
    "block_iri": "library/s40879-023-00706-0/blocks/prop-sec-016-02",
    "claim_id": "s40879-023-00706-0#proposition:4.6",
-   "lean_status": "proved-here",
-   "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/BringEllipticFactor.lean:std_S4_fixed_is_one_dimensional"
-   ],
-   "needs_lean_proof": false
+   "lean_status": "doc-cited-in-lean-unlinked-claim",
+   "lean_decls": [],
+   "needs_lean_proof": true,
+   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `std_S4_fixed_is_one_dimensional`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "lemma",

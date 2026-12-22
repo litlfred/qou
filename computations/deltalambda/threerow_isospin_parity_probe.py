@@ -78,12 +78,14 @@ probe that could would have to be built on an object D does not annihilate.
 Measurement only.  Nothing is fitted, nothing is wired, AME is never used.
 """
 from __future__ import annotations
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 
 import os, sys, math, time, warnings
 from pathlib import Path
 
-for _p in ("/home/user/qou/computations", "/home/user/qou/computations/substrate",
-           "/home/user/qou/computations/hecke", "/home/user/qou/computations/deltalambda"):
+for _p in (_os_rr.path.join(_REPO, "computations"), _os_rr.path.join(_REPO, "computations/substrate"),
+           _os_rr.path.join(_REPO, "computations/hecke"), _os_rr.path.join(_REPO, "computations/deltalambda")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent),

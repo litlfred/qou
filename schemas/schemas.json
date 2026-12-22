@@ -1,0 +1,5 @@
+{
+  "$schema": "concern-groups/v1",
+  "_comment": "No concern group: qou's schema folders are named after their subject, not after a code of code-lists/concern-group.json. Bean qou-pjfi.",
+  "groups": []
+}

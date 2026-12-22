@@ -183,7 +183,7 @@ def main() -> int:
                  f"#3818) is the lever where the swing (in D(u)) lives. No c_k; no "
                  f"fit; scope-(a)."
                  if ok else "INCONCLUSIVE — an assertion failed; inspect output."))
-    wb.save()
+    wb.save({"q0Anchor": "proton"})
     print(f"\n  assertions passed: {ok}")
     print("  witness -> computations/probes/qbeta-substrate-meridian-branchpoint.witness.json")
     return 0 if ok else 1

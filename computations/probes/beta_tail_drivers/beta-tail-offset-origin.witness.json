@@ -6,17 +6,22 @@
   },
   "data": {
     "n": 1009,
-    "mean_ddb": "-5.82535",
+    "mean_ddb": "-9.19251",
     "mean_d_strong": "7.72678",
-    "mean_d_Ec": "9.05275",
-    "mean_d_shell": "0.24192",
+    "mean_d_Ec": "12.3839",
+    "mean_d_shell": "0.205953",
     "mean_d_B_AME": "4.74131",
-    "mean_AME_charge_corrected_step": "13.7941",
-    "ratio_Ec_AME_to_ddb": "2.3679",
+    "mean_AME_charge_corrected_step": "17.1252",
+    "ratio_Ec_AME_to_ddb": "1.863",
     "P14_confirmed": false,
     "P15_confirmed": false,
     "P16_confirmed": true
   },
   "q0Anchor": "independent",
-  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only"
+  "q0AnchorReason": "producer reads no q0: closed-form AME/SEMF arithmetic only",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:17.373566+00:00",
+  "scriptFile": "beta_tail_offset_origin_probe.py",
+  "scriptHash": "d8b63387f168",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

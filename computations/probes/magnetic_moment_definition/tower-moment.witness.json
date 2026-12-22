@@ -15,5 +15,10 @@
  },
  "conclusion": "rank-one parts of the nucleon operators are level-independent; S', G', mu_p/mu_n and g_A equal probe A at n = 4, 5",
  "q0Anchor": "independent",
- "q0AnchorReason": "exact over Q at the test point q^(1/2) = 21/20; never reads q0"
+ "q0AnchorReason": "exact over Q at the test point q^(1/2) = 21/20; never reads q0",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:58:59.527638+00:00",
+ "scriptFile": "tower_moment_probe.py",
+ "scriptHash": "0a18bcf89234",
+ "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }

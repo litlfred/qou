@@ -66,7 +66,8 @@ noncomputable def spider {K : Type*} [CommRing K] (W : Kˣ) (W₁ W₂ W₃ W₄
 
 /-- **GK Thm. 4.7: the spider mutation preserves the product of the face weights**, for a unit
 `W` with `1 + W` a unit (over a field: `W ≠ 0`, `1 + W ≠ 0`).
-Cited result: arxiv-1107.5588v2#theorem:4.7 -/
+Cited result: arxiv-1107.5588v2#theorem:4.7 (part; missing:
+invariance of the partition function, and uniqueness) -/
 theorem spider_prod {K : Type*} [CommRing K] (W : Kˣ) (W₁ W₂ W₃ W₄ : K)
     (h1 : IsUnit (1 + (W : K))) :
     let w := spider W W₁ W₂ W₃ W₄
@@ -88,7 +89,8 @@ theorem spider_prod {K : Type*} [CommRing K] (W : Kˣ) (W₁ W₂ W₃ W₄ : K)
 `x_{m−1}x_{m+1} = 1 + x_m` has period `h + 2 = 5`.** Starting from units `x₁, x₂`:
 `x₃ = (1+x₂)/x₁`, `x₄ = (1+x₁+x₂)/(x₁x₂)`, `x₅ = (1+x₁)/x₂`, then `x₆ = x₁`, `x₇ = x₂`, when
 `1 + x₁`, `1 + x₂`, `1 + x₁ + x₂` are units (over a field: non-zero). Division is
-`Ring.inverse`. Cited result: arxiv-math-0311245v7#lemma:3.9 -/
+`Ring.inverse`. Cited result: arxiv-math-0311245v7#lemma:3.9 (part; missing:
+the quantum recursion, and the types other than A2) -/
 theorem a2_period_five {K : Type*} [CommRing K] (x₁ x₂ : Kˣ)
     (h₁₂ : IsUnit (1 + (x₁ : K) + x₂)) (h₁' : IsUnit (1 + (x₁ : K)))
     (h₂' : IsUnit (1 + (x₂ : K))) :
@@ -140,7 +142,8 @@ def psiTrunc {R : Type*} [CommRing R] (q x : R) (N : ℕ) : R :=
 
 /-- **FG (52), finite form:** `(1+qx)·D_N(q²x) = D_N(x)·(1 + q^{2N+1}x)`. As `N → ∞` (`|q| < 1`) the
 last factor tends to `1` and this is `Ψ_q(q²x) = (1+qx)Ψ_q(x)`.
-Cited result: arxiv-math-0311245v7#equation:51 -/
+Cited result: arxiv-math-0311245v7#equation:51 (part; missing:
+eq. 53, the logarithm, and the asymptotics in eq. 54) -/
 theorem psiTrunc_shift {R : Type*} [CommRing R] (q x : R) (N : ℕ) :
     (1 + q * x) * psiTrunc q (q ^ 2 * x) N = psiTrunc q x N * (1 + q ^ (2 * N + 1) * x) := by
   induction N with

@@ -111,6 +111,10 @@
   ],
   "all_passed": true,
   "scope": "a",
-  "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:38:35.969762+00:00",
+  "scriptFile": "extensive_carrier_scale_inversion_probe.py",
+  "scriptHash": "8668cc413760",
+  "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }
