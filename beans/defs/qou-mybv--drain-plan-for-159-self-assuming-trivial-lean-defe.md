@@ -2,7 +2,7 @@
 # qou-mybv
 $schema: bean/1.0.0
 title: Drain plan for 159 self-assuming / trivial Lean defects (3 batches)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -30,3 +30,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed: batch PR #8481 closed unmerged. On main, self-assuming candidates are 39 (from 159 when the plan was written).
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-22 19:46Z claimed by thread "Complete the mass theory results, I–P"
+(https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p) Taking the first batch, mass-theory files first. Re-measuring on main c7b77f9d95.
