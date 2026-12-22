@@ -92,8 +92,9 @@ import mpmath as mp  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
-TOL = mp.mpf(10) ** -35
+_WORK_DPS = 50
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    TOL = mp.mpf(10) ** -35
 
 
 def _walk():
@@ -117,6 +118,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     m = _walk()
     q0 = Q_MP
     hq = q0 - 1 / q0

@@ -46,7 +46,7 @@ from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  #
 import json, subprocess, hashlib, datetime, os
 import mpmath as mp
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 # ---------------------------------------------------------------------------
 # Inputs (documented pins — NOT fitted here; from the corpus).
@@ -63,16 +63,18 @@ mp.mp.dps = 60
 # revision with no digit edited by hand.
 from qou_substrate.witness import _q0_value_for_anchor as _q0_pin  # noqa: E402
 
-Q0_MUON = mp.mpf(_q0_pin("muon"))
-Q0_PROTON = mp.mpf(_q0_pin("proton"))
-MU_P_GAP_PPB = mp.mpf("11.5")  # the tension to be adjudicated
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q0_MUON = mp.mpf(_q0_pin("muon"))
+    Q0_PROTON = mp.mpf(_q0_pin("proton"))
+    MU_P_GAP_PPB = mp.mpf("11.5")  # the tension to be adjudicated
 
 # Vol(4₁) = 2·Cl₂(π/3), the COMPLETE-structure volume (the α=1, u=0 limit).
 def vol_41() -> mp.mpf:
     # Cl₂(θ) = Im Li₂(e^{iθ}); Vol(4₁) = 2 Cl₂(π/3).
     return 2 * mp.im(mp.polylog(2, mp.e ** (1j * mp.pi / 3)))
 
-VOL41 = vol_41()
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    VOL41 = vol_41()
 
 # ---------------------------------------------------------------------------
 # Branch B1 — the complete-structure volume is q-independent.
@@ -180,6 +182,11 @@ def file_hash() -> str:
         return hashlib.sha256(f.read()).hexdigest()[:16]
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        _main()
+
+
+def _main() -> None:
     result = {
         "description": ("Murakami deformed-VC route to an anchor-free q0: "
                         "categorical N-selection analysis. Scope-(a) negative — "

@@ -76,7 +76,7 @@ def parse_rows(chi_data):
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 80
+set_compute_dps(80)
 
 # AME binding energies (MeV)
 AME_MeV = {
@@ -111,7 +111,6 @@ def evaluate_rule_per_atom(atom_name, rows, rule_fn):
 
 def main() -> int:
     set_compute_dps(80)
-    mp.dps = 80
     repo_root = Path(__file__).resolve().parent.parent
 
     atom_data = {

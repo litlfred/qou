@@ -211,7 +211,7 @@ def xi_q(q: mpf) -> mpf:
 
 if __name__ == "__main__":
     print("=" * 100)
-    print(f"HIGH-PRECISION SUBSTRATE PINNING — mp.dps = {mp.dps} digits")
+    print(f"HIGH-PRECISION SUBSTRATE PINNING — working precision = {mp.dps} digits")
     print("=" * 100)
 
     print(f"\nInputs (calibration anchor = m_p/m_e via proton identity):")

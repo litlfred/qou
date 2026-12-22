@@ -55,7 +55,7 @@ for p in (HERE, HERE / "substrate"):
 import _path_bridge  # noqa: F401,E402
 from mpmath import mp, mpf  # noqa: E402
 
-mp.dps = 60
+_WORK_DPS = 60
 
 from q_parameter import vol_4_1_at  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
@@ -75,8 +75,9 @@ from experimental_constants import M_E_MEV  # noqa: E402
 # should instead be proton is the `q0Anchor: independent` disposition
 # question owned by bean `qou-324i`, and is deliberately not decided here.
 from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
-Q0_MUON = mpf(mp.nstr(_q_muon_at(50), 50))     # ideal CAL-2 pin (muon ratio)
-Q0_PROTON = mpf("1.1099785827513808075916690956107688798744991218736")  # proton pin
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    Q0_MUON = mpf(mp.nstr(_q_muon_at(50), 50))     # ideal CAL-2 pin (muon ratio)
+    Q0_PROTON = mpf("1.1099785827513808075916690956107688798744991218736")  # proton pin
 
 
 # ── the chain, as pure functions of q (m_e held fixed) ──────────────────────
@@ -154,8 +155,10 @@ def m_n(q, m_e):
 
 
 # ── relative pin-sensitivity S(O) = dlogO/dlogq via central difference ──────
-def sensitivity(f, q, rel_h=mpf(10) ** (-25)):
+def sensitivity(f, q, rel_h=None):
     """S = d(log f)/d(log q) = (q/f)·df/dq via 4th-order central difference."""
+    if rel_h is None:
+        rel_h = mpf(10) ** (-25)
     h = q * rel_h
     f0 = f(q)
     fp1 = f(q + h)
@@ -209,6 +212,11 @@ def run(q0, label):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     t0 = time.time()
     print("μ–p pin-sensitivity map — S(O) = dlog O / dlog q₀ (central diff, 60 dps)")
     print("Claim: sensitivity concentrates in ℏ_q² (abs anchor m_μ); ratios pin-robust.")

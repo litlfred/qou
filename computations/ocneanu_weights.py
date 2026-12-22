@@ -525,10 +525,9 @@ def canonical_markov_trace_via_ocneanu(elem, n: int, *, q_val=None,
         return +total
 
 
-if __name__ == "__main__":
+def _run_self_check() -> None:
     import time as _time
     from hecke_characters import partitions_of
-    mp.dps = COMPUTE_DPS
     print("=" * 80)
     print("OCNEANU WEIGHTS ω_λ(q, z) — symmetric Hecke convention (mpf)")
     # Convention-D banner (bean qou-pc7l): z_num has always been q³/(q²+1).
@@ -577,3 +576,8 @@ if __name__ == "__main__":
                canonical_markov_trace_via_ocneanu({word: 1}, n))
         print(f"  {name:>24} {mp.nstr(via, 20):>26} |Δ| = "
               f"{mp.nstr(abs(via - expected), 3)}")
+
+
+if __name__ == "__main__":
+    with mp.workdps(max(COMPUTE_DPS, mp.dps)):
+        _run_self_check()
