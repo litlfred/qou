@@ -6,7 +6,7 @@ status: completed
 type: task
 priority: normal
 created_at: 2026-12-22T15:08:24Z
-updated_at: 2026-12-22T23:20:24Z
+updated_at: 2026-12-23T00:05:00Z
 parent: qou-da6d
 ---
 
@@ -24,3 +24,5 @@ Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)".
 ## Completed 2026-12-22T23:20:24Z
 
 Merged in PR #17611 (thread "Work the backlog, lane 1 of 3 (evening)").
+
+2026-12-22: Lawvere's fixed-point theorem, in any category with binary products and a terminal object and for types, added in PR litlfred/qou#17809 (owner card 23:06Z); clause 1's diagonal obstruction is derived from it. Lane 1 had landed clause 5 in #17611.
