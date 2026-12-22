@@ -147,3 +147,34 @@ Every readout here is a function of the label counts `(a, b)` of a labelled clos
 ### Lean (2026-12-22)
 
 `QOU/StandardModel/HalfTwistWeakDoubletNoGo.lean` proves the doublet no-go for every `k`, not only the probed `k ≤ 7`: for a labelling constant on the reversal's cycles, each label count has the parity of its fixed strands (`count_modEq_fixed`, via `Equiv.Perm.card_fixedPoints_modEq` at `p = 2`), at most one label count is odd (`at_most_one_odd`), so the sectors `(1, 1)` and `(3, 1)` never occur (`no_quark_doublet`, `no_lepton_doublet`), with any number of unit strands. Non-vacuity: the electron labelling and the right-handed doublet `(2, 1)` on `Δ₃` are admissible. The half twist inducing the reversal is cited (Garside; Kassel–Turaev §1.3), not formalised. `lean -DautoImplicit=false` exit 0; `#print axioms`: `propext`, `Classical.choice`, `Quot.sound`; negative control (sector `(2, 2)`, which `Δ₄` does carry) fails to prove, as it should.
+
+## Part 3 — is the spectator word forced for the left-handed doublets? (preregistered 2026-12-22, before the third probe runs)
+
+Owner card tap 2026-12-22 09:47Z, verbatim option *"Probe doublet words first"* on "Open a qou PR for the half-twist braid word result?".
+
+### Question
+
+Part 2 gave `L_L` the word `Δ₃ ⊔ 1` and `Q_L` the word `1 ⊔ 1`: a free weak strand beside the colour block. Is that word forced by anything already on main, or is it one of many words that carry the doublet sector?
+
+### Setting
+
+All positive braid words in `B_2` up to length 6 and in `B_4` up to length 6 (`3⁶ = 729` words). For each word and each labelling constant on closure components with sector `(1, 1)` (in `B_2`) or `(3, 1)` (in `B_4`), compute exactly: the components, the pairwise linking numbers (half the signed crossings between two components), `lk(V, rest)`, and the writhe of the `W*` sub-braid (the word with the `V` strand's crossings deleted, read as a braid on the three colour strands).
+
+"Carries the electron's colour part" means: the `W*` strands close to two components with linking number 1 and the `W*` sub-braid has writhe 3, the closure data of the ruled electron `σ₀σ₁σ₀`.
+
+### Claims
+
+| # | Claim | Expected |
+|---|---|---|
+| D1 | `Q_L`: in `B_2` the word `σ₁ⁿ` carries `(1, 1)` iff `n` is even, with `lk(W*, V) = n/2`. Every `n = 2m` gives one doublet word; `m = 0` is the spectator. | holds |
+| D2 | `L_L`: in `B_4` there are words of length ≤ 6 that carry `(3, 1)`, carry the electron's colour part, and have `lk(V, rest) ≠ 0`. So the spectator word is not the only word with the electron's colour part. | holds |
+| D3 | Among the words of D2's kind, the minimum length is 3, and every word of length 3 has `lk(V, rest) = 0`: the spectator `Δ₃ ⊔ 1` (or its image `1 ⊔ Δ₃` under the flip `σᵢ ↦ σ₄₋ᵢ`, which moves the free strand to the other end). | holds |
+| D4 | `Y`, `T₃` and chirality take one value on every word of a sector, so the readout cannot choose among D1/D2's words. | holds (by construction; recorded) |
+
+### Outcomes
+
+- All hold: the spectator word is the *shortest* word for the doublet that carries the electron's colour part, and the only short one with a free weak strand. It is not forced: a linked weak strand carries the same sector with the same `Y` and `T₃`. Choosing the spectator is then the named choice "the weak strand of a left-handed doublet is unlinked" (equivalently, minimal length). That goes to the owner.
+- D3 fails (a length-3 word links the weak strand): report it; the spectator is then not even the unique minimum.
+- D2 fails (no linked word with the electron's colour part up to length 6): within that bound the spectator is forced; report the bound.
+
+Exact integer arithmetic; no measured value; nothing fitted.
