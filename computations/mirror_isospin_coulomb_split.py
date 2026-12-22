@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "substrate"))
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 from experimental_constants import M_E_MEV  # noqa: E402
 
 # The categorical comparison needs the canonical Markov trace, which transitively
@@ -61,11 +61,12 @@ except ImportError:
 # adopted exactly that as its default R0 on 2026-08-09. This file's conclusion
 # is upstream of that module's implementation - they agree, and the fallback
 # below only exists so the symbolic proof still runs without the substrate.
-try:
-    from coulomb_energy import alpha_em_hbar_c_mev_fm as _ahc  # noqa: E402
-    AHC = mp.mpf(str(_ahc()))
-except ImportError:  # substrate absent (see the _HAS_SUBSTRATE note above)
-    AHC = mp.mpf("1.4399652199")  # derived value, hard-copied for the no-substrate path
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    try:
+        from coulomb_energy import alpha_em_hbar_c_mev_fm as _ahc  # noqa: E402
+        AHC = mp.mpf(str(_ahc()))
+    except ImportError:  # substrate absent (see the _HAS_SUBSTRATE note above)
+        AHC = mp.mpf("1.4399652199")  # derived value, hard-copied for the no-substrate path
 
 # mirror pairs as ((Z,N) of the n-rich member, (Z,N) of the p-rich member, A, name)
 PAIRS = [((1, 2), (2, 1), 3, "3H/3He"), ((3, 4), (4, 3), 7, "7Li/7Be"),
@@ -169,6 +170,11 @@ def categorical_comparison(ame):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     symbolic_proof()
     ame = _ame()
     coulomb_validation(ame)

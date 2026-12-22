@@ -95,11 +95,12 @@ import mpmath as mp  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 # The corpus's live values, for reference only.
-RHO_STRONG_3 = mp.mpf("3.8128")
-RHO_STRONG_4 = mp.mpf("13.0316")
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    RHO_STRONG_3 = mp.mpf("3.8128")
+    RHO_STRONG_4 = mp.mpf("13.0316")
 
 
 def q_int(n: int, q):
@@ -132,6 +133,11 @@ def fmt(x, n=8):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = Q_MP
     print("mu2_vanishing_is_a_normalisation_identity_probe")
     print("=" * 78)

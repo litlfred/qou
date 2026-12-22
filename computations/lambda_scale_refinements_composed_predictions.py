@@ -64,10 +64,15 @@ from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV  # CODATA-2022 full precision
 
-mp.mp.dps = 80
+_WORK_DPS = 80
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     Q0 = mp.mpf(Q_50_DIGIT_STR)
     h_q = Q0 - 1 / Q0
     h2 = h_q * h_q
