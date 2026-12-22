@@ -7,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-27T19:01:13Z
-updated_at: 2026-12-22T10:50:39Z
+updated_at: 2026-12-22T10:51:50Z
 parent: qou-dk7p
 ---
 
@@ -61,3 +61,6 @@ Plan, in Lean, generic ring, then the Laurent transfer as in HabiroTrefoilUniver
 2. Identity: Masbaum's c'_{n,p} (times a^{n(n+3)/2}, Thm 5.1) equals the chain-sum coefficient C_p(n) of HabiroDoubleTwist, via the one-step recursion in p (creative telescoping in k, as for the trefoil).
 3. Theorem 5.1 itself (the skein computation: e_{N−1} in the R_n basis, eq. (47), and the orthogonality <R_n, R'_k> = 0 for k ≠ n) stays cited; it needs the Kauffman-bracket skein module of the solid torus, which is not in the repo.
 Steps 1–2 are finite and ring-first; step 3 is the long pole. Shown to the owner before any math PR.
+
+## 2026-12-22 11:00Z — preregistered check (before it runs)
+Claim to be checked by exact integer-polynomial arithmetic, n ≤ 6, p ≤ 4, before any Lean: with M_p(n) = Σ_{k≤n} (−1)^k q^{k(k−1)/2 + p(k²+k)} (1 − q^{2k+1}) [2n+1; n−k]_q (Masbaum (35) cleared of denominators; derivation in the coming audit), (H1) M_0(n) = δ_{n0}(1 − q); (H2) M_p(n) = C_p(n)·(q^{n+1};q)_{n+1} for p ≥ 1, with C_p = chainPos (p−1) of HabiroDoubleTwist. Any mismatch is reported as a mismatch; nothing is adjusted.
