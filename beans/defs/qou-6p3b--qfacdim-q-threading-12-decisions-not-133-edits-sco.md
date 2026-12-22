@@ -2,13 +2,13 @@
 # qou-6p3b
 $schema: bean/1.0.0
 title: 'qfac/dim_q threading: 12 decisions, not 133 edits (scoped)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:15:32Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T11:14:37Z
 parent: qou-4cu3
 ---
 
@@ -424,3 +424,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8292, closed o
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+_2026-12-22T11:14:37Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
