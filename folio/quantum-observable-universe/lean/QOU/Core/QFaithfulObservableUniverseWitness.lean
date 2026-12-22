@@ -64,11 +64,16 @@ open _root_.MathlibExt
 
 open QOU.FreeFin
 
-/-- Weight lattice `ℤ × ℤ` with signature `(1, 1)` Lorentzian Cartan pairing. -/
-abbrev Wt : Type := ℤ × ℤ
+/-- Weight lattice `(ℤ × ℤ) × (ℤ × ℤ)`: the signature `(1, 1)` Lorentzian Cartan plane, in which `V` and `A`
+live, and an orthogonal colour plane carrying the `A₂` Cartan form, in which the colour fundamental `W`
+lives (`QOU.FlavouredWitness`). -/
+abbrev Wt : Type := (ℤ × ℤ) × (ℤ × ℤ)
 
-/-- Lorentzian bi-additive pairing `B((a₁, a₂), (b₁, b₂)) = a₁ b₁ - a₂ b₂`. -/
-def lorentzForm (a b : Wt) : ℤ := a.1 * b.1 - a.2 * b.2
+/-- Bi-additive pairing: Lorentzian `a₁ b₁ - a₂ b₂` on the first plane plus the `A₂` Cartan form
+`2a₃b₃ - a₃b₄ - a₄b₃ + 2a₄b₄` on the colour plane. -/
+def lorentzForm (a b : Wt) : ℤ :=
+  a.1.1 * b.1.1 - a.1.2 * b.1.2 +
+    (2 * a.2.1 * b.2.1 - a.2.1 * b.2.2 - a.2.2 * b.2.1 + 2 * a.2.2 * b.2.2)
 
 /-- Associated quadratic twist exponent `Q(a) = B(a, a) = a₁² - a₂²`. -/
 def quadForm (a : Wt) : ℤ := lorentzForm a a
@@ -1535,7 +1540,7 @@ def mkHomUnitTo (u : Rˣ) (Y : CartanCat R u) (L : R →ₗ[R] Y.V.obj)
 abbrev F4 (R : Type w) := Fin 4 → R
 
 /-- Null-cone weights for `(E_{00}, E_{01}, E_{10}, E_{11})` from `U = R_{(1,1)} ⊕ R_{(-1,-1)}`. -/
-def wtA : Fin 4 → Wt := ![(0, 0), (2, 2), (-2, -2), (0, 0)]
+def wtA : Fin 4 → Wt := ![((0, 0), (0, 0)), ((2, 2), (0, 0)), ((-2, -2), (0, 0)), ((0, 0), (0, 0))]
 
 /-- All pairwise Lorentzian pairings among `wtA` vanish (`B(±(2,2), ±(2,2)) = 0`). -/
 lemma lorentzForm_wtA_zero (i j : Fin 4) : lorentzForm (wtA i) (wtA j) = 0 := by
@@ -2203,7 +2208,7 @@ noncomputable def kernelForkM2_isLimit (u : Rˣ) : Limits.IsLimit (kernelForkM2 
 /-! ### Reduced Root-Space Adjoint `Ad(A) = R E_{01} ⊕ R E_{10}` & Observability -/
 
 /-- Root-space weights `[(2, 2), (-2, -2)]` of `Ad(A)`. -/
-def wtAd : Fin 2 → Wt := ![(2, 2), (-2, -2)]
+def wtAd : Fin 2 → Wt := ![((2, 2), (0, 0)), ((-2, -2), (0, 0))]
 
 /-- Reduced adjoint object `Ad(A)` in `CartanCat R u`. -/
 abbrev adObj (u : Rˣ) : CartanCat R u := mkBasisObj (R := R) u wtAd
@@ -2265,7 +2270,7 @@ lemma unit_to_adObj_subsingleton (u : Rˣ) :
 /-! ### Spin-`1/2` Fundamental Doublet `Vf = R_{(1,0)} ⊕ R_{(-1,0)}` & `q`-Volume Constraint -/
 
 /-- Spin-`1/2` Cartan weights `[(1, 0), (-1, 0)]`. -/
-def wtV : Fin 2 → Wt := ![(1, 0), (-1, 0)]
+def wtV : Fin 2 → Wt := ![((1, 0), (0, 0)), ((-1, 0), (0, 0))]
 
 /-- Fundamental rank-2 object `Vf` in `CartanCat R u`. -/
 abbrev objVf (u : Rˣ) : CartanCat R u := mkBasisObj (R := R) u wtV
