@@ -58,7 +58,7 @@ same `−t`-on-log's-cut phenomenon that produced corrections 5 and 6 in the
 transport lane. Here it is harmless, and *because* the partner factor is real —
 not because the cut was avoided.
 
-## Scope — what this closes, and what it does NOT
+## Scope
 
 **Closed:** `qou-rstq` item 4. `extended_sum` is stated for the piecewise
 `extend`; the level-7 bridge computes with the analytic `Re L`. This is the
@@ -68,7 +68,7 @@ argument either of them uses.
 **Proved in other modules:**
 
 * the **5₂ sum rule** itself, `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`;
-* **Gap A**, the globally differentiable root labelling (`qou-glbl`), in
+* **Gap A**, the root labelling that carries `S(0)` to `S(π)` (`qou-glbl`), in
   `FiveTwoRootLabelling` and `FiveTwoEnvelopeInstance`;
 * **assembling** `S(π)` from `corr_sum_eq_neg_pi_sq` and `extended_sum`
   (`qou-asem`), in `FiveTwoLevelSevenAssembly`.

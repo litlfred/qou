@@ -44,7 +44,7 @@ So the entire correction is **one argument at one root** — the same `−t`-on-
 cut that produced corrections 5 and 6 in this branch. Third appearance, and this
 time it is not a defect but the answer.
 
-## What this does and does not close
+## What this closes
 
 It closes the arithmetic between `S(π)` and `extended_sum`. `extended_sum` is
 stated for the corpus's piecewise `extend`; its identification with `Re` of the
