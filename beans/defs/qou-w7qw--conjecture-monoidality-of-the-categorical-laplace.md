@@ -1,6 +1,5 @@
 ---
 # qou-w7qw
-$schema: bean/1.0.0
 title: 'Conjecture: monoidality of the categorical Laplace transform'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-08T00:28:48Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:01:02Z
 parent: qou-u3jb
 ---
 
@@ -20,3 +19,6 @@ Block conj:categorical-laplace-monoidal. Would prove it: fix the product ast_q o
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+
+- 2026-12-22 drum thread: left open on purpose. This is the tracking item a case-(b) conjecture block names in `tracking:` (kdos for conj:categorical-fourier-exists, w7qw for conj:categorical-laplace-monoidal), not a result-completeness finding. Closing it would make the conjecture untracked.

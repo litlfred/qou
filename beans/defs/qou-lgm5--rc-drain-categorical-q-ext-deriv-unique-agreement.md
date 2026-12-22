@@ -1,13 +1,13 @@
 ---
 # qou-lgm5
-$schema: bean/1.0.0
 title: 'RC drain: categorical-q-ext-deriv-unique (agreement stale)'
-status: todo
+status: in-progress
 type: task
+priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-07T23:42:02Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:01:01Z
 parent: qou-u3jb
 ---
 
@@ -18,3 +18,6 @@ The block leaves the result-completeness findings (baseline entry drained), via 
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+
+- 2026-12-22: claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR). Re-measured on main 8e2a805994a: agreement:stale (the block now lives in dynamics-of-the-vacuum/). Running the independent agreement review.
