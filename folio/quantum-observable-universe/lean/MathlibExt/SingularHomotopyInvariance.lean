@@ -106,7 +106,6 @@ theorem toTopMap_id (a : SimplexCategory) (x : a.toTopObj) : toTopMap (𝟙 a) x
 /-- The time coordinate `t ↦ t_0` of `Δ¹ ≅ I`, applied to the vertex `1`, is `0`. -/
 theorem time_const_one (m : ℕ) (x : ⦋m⦌.toTopObj) :
     toTopObjOneHomeo (toTopMap (const ⦋m⦌ ⦋1⦌ 1) x) = 0 := by
-  classical
   apply Subtype.ext
   simp only [toTopObjOneHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, coe_toTopMap,
     Set.Icc.coe_zero, NNReal.coe_eq_zero]
@@ -119,7 +118,6 @@ theorem time_const_one (m : ℕ) (x : ⦋m⦌.toTopObj) :
 /-- The time coordinate of the vertex `0` is `1`. -/
 theorem time_const_zero (m : ℕ) (x : ⦋m⦌.toTopObj) :
     toTopObjOneHomeo (toTopMap (const ⦋m⦌ ⦋1⦌ 0) x) = 1 := by
-  classical
   apply Subtype.ext
   simp only [toTopObjOneHomeo, Homeomorph.homeomorph_mk_coe, Equiv.coe_fn_mk, coe_toTopMap,
     Set.Icc.coe_one]

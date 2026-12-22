@@ -34,14 +34,13 @@ variable {k : Type*} [CommRing k]
 
 section support
 
-variable {P : Type*}
+variable {P : Type*} [DecidableEq P]
 
 /-- The support of a linear image lies in the union of the supports of the images of the
 basis vectors in the support. -/
 theorem support_map_subset {m m' : ℕ} (L : Ch k P m →ₗ[k] Ch k P m') (y : Ch k P m)
     {v : Fin (m' + 1) → P} (hv : v ∈ (L y).support) :
     ∃ u ∈ y.support, v ∈ (L (single u 1)).support := by
-  classical
   have hy : y = ∑ u ∈ y.support, y u • single u (1 : k) := by
     conv_lhs => rw [← Finsupp.sum_single y]
     simp [Finsupp.sum]
@@ -52,7 +51,6 @@ theorem support_map_subset {m m' : ℕ} (L : Ch k P m →ₗ[k] Ch k P m') (y : 
 
 theorem mem_support_cone {b : P} {m : ℕ} (y : Ch k P m) {v : Fin (m + 2) → P}
     (hv : v ∈ (cone b m y).support) : ∃ u ∈ y.support, v = Fin.cons b u := by
-  classical
   have := Finsupp.mapDomain_support hv
   simp only [Finset.mem_image] at this
   obtain ⟨u, hu, rfl⟩ := this
@@ -60,7 +58,6 @@ theorem mem_support_cone {b : P} {m : ℕ} (y : Ch k P m) {v : Fin (m + 2) → P
 
 theorem mem_support_bd_single {m : ℕ} (w : Fin (m + 2) → P) {v : Fin (m + 1) → P}
     (hv : v ∈ (bd m (single w (1 : k))).support) : ∃ i : Fin (m + 2), v = w ∘ i.succAbove := by
-  classical
   rw [bd_single] at hv
   obtain ⟨i, -, hv⟩ := Finset.mem_biUnion.1 (Finsupp.support_finset_sum hv)
   exact ⟨i, Finset.mem_singleton.1 (Finsupp.support_single_subset (Finsupp.support_smul hv))⟩
@@ -88,7 +85,6 @@ theorem dist_le_diam {m : ℕ} (w : Fin (m + 1) → E) (i j : Fin (m + 1)) :
 /-- A vertex is at distance at most `m/(m+1) · diam w` from the barycentre. -/
 theorem dist_vertex_bary_le {m : ℕ} (w : Fin (m + 1) → E) (j : Fin (m + 1)) :
     dist (w j) (bary m w) ≤ m / (m + 1) * diam (range w) := by
-  classical
   have hm : (0 : ℝ) < m + 1 := by positivity
   have key : w j - bary m w = ((m : ℝ) + 1)⁻¹ • ∑ i, (w j - w i) := by
     rw [bary_eq, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
@@ -123,7 +119,7 @@ theorem diam_face_le {m : ℕ} (w : Fin (m + 2) → E) (i : Fin (m + 2)) :
   diam_mono (range_comp_subset_range _ _) (finite_range w).isBounded
 
 /-- One subdivision is `m/(m+1)`-small. -/
-theorem small_S : ∀ (m : ℕ) (w : Fin (m + 1) → E) (v : Fin (m + 1) → E),
+theorem small_S [DecidableEq E] : ∀ (m : ℕ) (w : Fin (m + 1) → E) (v : Fin (m + 1) → E),
     v ∈ (S (k := k) bary m (single w 1)).support → Small (m / (m + 1)) w v
   | 0, w, v, hv => by
     have : v = w := Finset.mem_singleton.1 (Finsupp.support_single_subset hv)
@@ -177,7 +173,7 @@ theorem Small.trans {m : ℕ} {c c' : ℝ} (hc' : 0 ≤ c') {w u v : Fin (m + 1)
     exact mul_le_mul_of_nonneg_left h₁.2 hc'
 
 /-- `r` subdivisions are `(m/(m+1))^r`-small. -/
-theorem small_S_pow (m : ℕ) (w : Fin (m + 1) → E) :
+theorem small_S_pow [DecidableEq E] (m : ℕ) (w : Fin (m + 1) → E) :
     ∀ (r : ℕ) (v : Fin (m + 1) → E),
       v ∈ (((S (k := k) bary m) ^ r) (single w 1)).support → Small ((m / (m + 1)) ^ r) w v
   | 0, v, hv => by

@@ -75,7 +75,6 @@ theorem lin_comp_vert {m n p : ℕ} (w : Fin (n + 1) → Δ p) (g : Fin (m + 1) 
 /-- The maps of the simplex category are linear. -/
 theorem toTopMap_eq_lin {m p : ℕ} (φ : ⦋m⦌ ⟶ ⦋p⦌) (t : Δ m) :
     toTopMap φ t = lin (fun k => vert p (φ k)) t := by
-  classical
   apply Subtype.ext; funext j
   simp only [coe_toTopMap, lin_apply, vert, Pi.single_apply, mul_ite, mul_one, mul_zero]
   rw [Finset.sum_filter]

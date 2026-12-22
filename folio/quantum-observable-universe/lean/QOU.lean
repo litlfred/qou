@@ -431,6 +431,7 @@ import HeckeTemperleyLieb.q_oper_hecke
 import HeckeTemperleyLieb.SkeinModuleFree
 import HeckeTemperleyLieb.SkeinModuleSpanning
 import MathlibExt.BarParityZeta4Swap
+import MathlibExt.BarycentricSubdivisionDiameter
 import MathlibExt.BesselAiry
 import MathlibExt.BindingQHermiteOscillator
 import MathlibExt.BlochSuslinAndGoncharovB3
@@ -446,10 +447,12 @@ import MathlibExt.CombinatorialMapEuler
 import MathlibExt.BranchedCoverRiemannHurwitz
 import MathlibExt.CombinatorialMapQuotient
 import MathlibExt.ConcentratedColumnCollapse
+import MathlibExt.ConeSubdivisionChains
 import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.LinearSimplices
 import MathlibExt.SimplicialHomotopyChain
 import MathlibExt.SingularHomotopyInvariance
 import MathlibExt.SubgroupsS5
