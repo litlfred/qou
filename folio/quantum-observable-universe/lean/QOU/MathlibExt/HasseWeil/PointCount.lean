@@ -15,7 +15,7 @@ set_option autoImplicit false
 
 open Polynomial
 
-namespace QOU.HasseWeil
+namespace WeierstrassCurve.Manin
 
 variable {F : Type*} [Field F]
 
@@ -63,9 +63,8 @@ theorem formC_natDegree (W : WeierstrassCurve F) {q : ℕ} (hq : 2 ≤ q) :
 
 variable [Fintype F]
 
-theorem X_pow_card_sub_X_eq_prod :
+theorem X_pow_card_sub_X_eq_prod [DecidableEq F] :
     (Polynomial.X ^ Fintype.card F - Polynomial.X : F[X]) = ∏ a : F, (Polynomial.X - C a) := by
-  classical
   have hq := Fintype.one_lt_card (α := F)
   have hm : (Polynomial.X ^ Fintype.card F - Polynomial.X : F[X]).Monic :=
     monic_X_pow_sub (by rw [degree_X]; exact_mod_cast hq)
@@ -81,7 +80,7 @@ theorem X_pow_card_sub_X_eq_prod :
   simp
 
 /-- Cancelling the common factor of the numerator and the denominator of `x(Frob - 1)`. -/
-theorem count_reduce (W : WeierstrassCurve F) (hW : W.Δ ≠ 0) (M M' : F[X]) (n : F → ℕ)
+theorem count_reduce [DecidableEq F] (W : WeierstrassCurve F) (hW : W.Δ ≠ 0) (M M' : F[X]) (n : F → ℕ)
     (hsum : M + M' = formB W (Polynomial.X ^ Fintype.card F) 1)
     (hmul : M * M' = (Polynomial.X ^ Fintype.card F - Polynomial.X) ^ 2
       * formC W (Polynomial.X ^ Fintype.card F) 1)
@@ -91,7 +90,6 @@ theorem count_reduce (W : WeierstrassCurve F) (hW : W.Δ ≠ 0) (M M' : F[X]) (n
     ∃ X' Z' : F[X], IsCoprime X' Z' ∧
       M * Z' = X' * (Polynomial.X ^ Fintype.card F - Polynomial.X) ^ 2 ∧
       IsDeg X' Z' (1 + ∑ a, n a) := by
-  classical
   have hq := Fintype.one_lt_card (α := F)
   set q := Fintype.card F with hqdef
   set D : F[X] := Polynomial.X ^ q - Polynomial.X with hDdef
@@ -199,4 +197,4 @@ theorem count_reduce (W : WeierstrassCurve F) (hW : W.Δ ≠ 0) (M M' : F[X]) (n
   · refine ⟨hXd.le, by omega, Or.inl ?_⟩
     rw [← hXd]; exact leadingCoeff_ne_zero.2 hX0
 
-end QOU.HasseWeil
+end WeierstrassCurve.Manin

@@ -22,7 +22,7 @@ set_option autoImplicit false
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine
 
-namespace QOU.HasseWeil
+namespace WeierstrassCurve.Manin
 
 section field
 variable {L : Type*} [Field L] [DecidableEq L] {V : Affine L}
@@ -172,7 +172,7 @@ theorem minors {t y : L} (hQ : V.Nonsingular t y) {P : V.Point} {X Z X₁ Z₁ X
 end field
 
 section seq
-variable {F : Type*} [Field F] {L : Type*} [Field L] [DecidableEq L] (W : WeierstrassCurve F)
+variable {F : Type*} [Field F] [DecidableEq F] {L : Type*} [Field L] [DecidableEq L] (W : WeierstrassCurve F)
   (φ : F[X] →+* L)
 
 /-- A coprime pair of polynomials representing `x(P)`. -/
@@ -181,10 +181,11 @@ def Rep (P : (W.map (φ.comp C)).toAffine.Point) (X Z : F[X]) : Prop :=
 
 variable {W φ}
 
-omit [DecidableEq L] in
+omit [DecidableEq F] [DecidableEq L] in
 theorem Rep.neg {P : (W.map (φ.comp C)).toAffine.Point} {X Z : F[X]} (h : Rep W φ P X Z) :
     Rep W φ (-P) X Z := ⟨h.1, h.2.neg⟩
 
+omit [DecidableEq F] in
 theorem rep_minors (hφ : Function.Injective φ) {y : L}
     (hQ : (W.map (φ.comp C)).toAffine.Nonsingular (φ Polynomial.X) y)
     {P : (W.map (φ.comp C)).toAffine.Point} {X Z X₁ Z₁ X₂ Z₂ : F[X]}
@@ -201,7 +202,6 @@ theorem rep_minors (hφ : Function.Injective φ) {y : L}
 omit [DecidableEq L] in
 theorem rep_of_frac (hφ : Function.Injective φ) {P : (W.map (φ.comp C)).toAffine.Point}
     {p r : F[X]} (hr : r ≠ 0) (h : XRel P (φ p) (φ r)) : ∃ X Z, Rep W φ P X Z := by
-  classical
   have hg : EuclideanDomain.gcd p r ≠ 0 := fun h0 => hr (EuclideanDomain.gcd_eq_zero_iff.1 h0).2
   obtain ⟨p', hp'⟩ := EuclideanDomain.gcd_dvd_left p r
   obtain ⟨r', hr'⟩ := EuclideanDomain.gcd_dvd_right p r
@@ -332,4 +332,4 @@ theorem exists_degree (hW : W.Δ ≠ 0) (hφ : Function.Injective φ) {y : L}
   exact parallelogram W hW (hR n).1 (hR (n - 1)).1 (hR (n + 1)).1 (hd n) (hd _) (hd _) e1 e2 e3
 end seq
 
-end QOU.HasseWeil
+end WeierstrassCurve.Manin

@@ -12,7 +12,7 @@ and `1 ≤ N ≤ 2 q + 1`, then `a ^ 2 ≤ 4 q`. The only case that needs the pr
 
 set_option autoImplicit false
 
-namespace QOU.HasseWeil
+namespace WeierstrassCurve.Manin
 
 /-- An integer sequence with second difference `2` is a monic quadratic. -/
 theorem quadratic_of_recurrence (d : ℤ → ℤ) (h : ∀ n, d (n + 1) + d (n - 1) = 2 * d n + 2) (n : ℤ) :
@@ -101,4 +101,4 @@ theorem trace_bound {q N : ℕ} (hq : IsPrimePow q) (hN : 1 ≤ N) (hN' : N ≤ 
     have : m = 0 ∨ m = -1 := by omega
     rcases this with rfl | rfl <;> simp at e
 
-end QOU.HasseWeil
+end WeierstrassCurve.Manin

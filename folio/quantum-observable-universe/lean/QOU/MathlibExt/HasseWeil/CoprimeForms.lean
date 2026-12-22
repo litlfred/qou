@@ -19,7 +19,7 @@ set_option autoImplicit false
 
 open Polynomial
 
-namespace QOU.HasseWeil
+namespace WeierstrassCurve.Manin
 
 variable {F : Type*} [Field F]
 
@@ -277,4 +277,4 @@ theorem isDeg_unique {X Z X' Z' : F[X]} {d d' : ℕ} (h : IsCoprime X Z) (h' : I
     · exact (le_natDegree_of_ne_zero (right_ne_zero_of_mul b3)).trans a1
     · exact (le_natDegree_of_ne_zero (right_ne_zero_of_mul b3)).trans a2
 
-end QOU.HasseWeil
+end WeierstrassCurve.Manin

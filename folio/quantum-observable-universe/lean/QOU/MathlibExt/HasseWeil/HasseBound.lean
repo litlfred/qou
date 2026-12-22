@@ -31,7 +31,7 @@ set_option autoImplicit false
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine
 
-namespace QOU.HasseWeil
+namespace WeierstrassCurve.Manin
 
 variable {F : Type*} [Field F] [Fintype F] (W : WeierstrassCurve F)
 
@@ -122,7 +122,6 @@ theorem disc_ne_zero : W.Δ ≠ 0 := W.isUnit_Δ.ne_zero
 noncomputable def fibre (a : F) : ℕ := Nat.card {b : F // W.toAffine.Equation a b}
 
 theorem card_point : Nat.card W.toAffine.Point = 1 + ∑ a, fibre W a := by
-  classical
   let e : W.toAffine.Point ≃ Option (Σ a : F, {b : F // W.toAffine.Equation a b}) :=
     { toFun := fun P => match P with
         | .zero => none
@@ -137,7 +136,7 @@ theorem card_point : Nat.card W.toAffine.Point = 1 + ∑ a, fibre W a := by
 
 omit [W.IsElliptic] in
 /-- The trichotomy for the fibre above `a`, read off the value of the numerator at `a`. -/
-theorem fibre_cases (M : F[X]) (hM : ι M =
+theorem fibre_cases [DecidableEq F] (M : F[X]) (hM : ι M =
     ((𝐲 : R) ^ q + 𝐲 + ι (C W.a₁) * ι Polynomial.X + ι (C W.a₃)) ^ 2
       + ι (C W.a₁) * (ι Polynomial.X ^ q - ι Polynomial.X)
         * ((𝐲 : R) ^ q + 𝐲 + ι (C W.a₁) * ι Polynomial.X + ι (C W.a₃))
@@ -146,7 +145,6 @@ theorem fibre_cases (M : F[X]) (hM : ι M =
     (4 * a ^ 3 + W.b₂ * a ^ 2 + 2 * W.b₄ * a + W.b₆ = 0 ∧ fibre W a = 1) ∨
       (4 * a ^ 3 + W.b₂ * a ^ 2 + 2 * W.b₄ * a + W.b₆ ≠ 0 ∧ fibre W a = 2 ∧ M.eval a ≠ 0) ∨
       (4 * a ^ 3 + W.b₂ * a ^ 2 + 2 * W.b₄ * a + W.b₆ ≠ 0 ∧ fibre W a = 0 ∧ M.eval a = 0) := by
-  classical
   let K := AlgebraicClosure F
   let j : F →+* K := algebraMap F K
   have hj : Function.Injective j := j.injective
@@ -198,21 +196,22 @@ theorem fibre_cases (M : F[X]) (hM : ι M =
   have hrange : ∀ z : K, z ^ q = z → ∃ c : F, j c = z := by
     intro z hz
     have hs := FiniteField.X_pow_card_sub_X_ne_zero K (Fintype.one_lt_card (α := F))
-    have hinj : (Finset.univ.image j).card = q := by
-      rw [Finset.card_image_of_injective _ hj, Finset.card_univ]
-    have hsub : Finset.univ.image j ⊆ (Polynomial.X ^ q - Polynomial.X : K[X]).roots.toFinset := by
-      intro z hz
-      obtain ⟨c, -, rfl⟩ := Finset.mem_image.1 hz
-      rw [Multiset.mem_toFinset, mem_roots hs]
+    let S : Multiset K := (Finset.univ : Finset F).val.map j
+    have hnd : S.Nodup := Multiset.Nodup.map hj Finset.univ.nodup
+    have hsub : S ≤ (Polynomial.X ^ q - Polynomial.X : K[X]).roots := by
+      refine (Multiset.le_iff_subset hnd).2 fun w hw => ?_
+      obtain ⟨c, -, rfl⟩ := Multiset.mem_map.1 hw
+      rw [mem_roots hs]
       simp [hpow]
-    have hle : (Polynomial.X ^ q - Polynomial.X : K[X]).roots.toFinset.card ≤ q :=
-      (Multiset.toFinset_card_le _).trans ((card_roots' _).trans
-        (FiniteField.X_pow_card_sub_X_natDegree_eq K (Fintype.one_lt_card (α := F))).le)
-    have heq := Finset.eq_of_subset_of_card_le hsub (by rw [hinj]; exact hle)
-    have : z ∈ Finset.univ.image j := by
-      rw [heq, Multiset.mem_toFinset, mem_roots hs]
+    have hcard : (Polynomial.X ^ q - Polynomial.X : K[X]).roots.card ≤ S.card := by
+      rw [Multiset.card_map, Finset.card_val, Finset.card_univ]
+      exact (card_roots' _).trans
+        (FiniteField.X_pow_card_sub_X_natDegree_eq K (Fintype.one_lt_card (α := F))).le
+    have heq := Multiset.eq_of_le_of_card_le hsub hcard
+    have : z ∈ S := by
+      rw [heq, mem_roots hs]
       simp [hz]
-    obtain ⟨c, -, h⟩ := Finset.mem_image.1 this
+    obtain ⟨c, -, h⟩ := Multiset.mem_map.1 this
     exact ⟨c, h⟩
   by_cases h0 : 4 * a ^ 3 + W.b₂ * a ^ 2 + 2 * W.b₄ * a + W.b₆ = 0
   · left
@@ -265,10 +264,9 @@ theorem fibre_cases (M : F[X]) (hM : ι M =
         exact hev
 
 /-- Hasse's bound, given an embedding of the coordinate ring into a field. -/
-theorem hasse_bound_aux {L : Type*} [Field L] (κ : R →+* L) (φ : F[X] →+* L)
+theorem hasse_bound_aux [DecidableEq F] {L : Type*} [Field L] [DecidableEq L] (κ : R →+* L) (φ : F[X] →+* L)
     (he : ∀ p, φ p = κ (ι p)) (hφ : Function.Injective φ) :
     ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 4 * q := by
-  classical
   have hW := disc_ne_zero W
   obtain ⟨M, hM⟩ := exists_numer W
   let V : Affine L := (W.map (φ.comp C)).toAffine
@@ -381,8 +379,11 @@ theorem hasse_bound_aux {L : Type*} [Field L] (κ : R →+* L) (φ : F[X] →+* 
   · rw [← hquad n]; positivity
 
 /-- **Hasse's bound** for an elliptic curve over a finite field with `q` elements:
-`|#E(F_q) - q - 1| ≤ 2 √q`, stated without square roots. -/
-theorem hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 4 * q := by
+`|#E(F_q) - q - 1| ≤ 2 √q`, stated without square roots.
+
+The two `DecidableEq` hypotheses are used only to compute in the group of points over the
+function field; the statement does not depend on them. -/
+theorem hasse_bound [DecidableEq F] [DecidableEq W.toAffine.FunctionField] : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 4 * q := by
   have hκ := IsFractionRing.injective R W.toAffine.FunctionField
   have hι : Function.Injective ι := by
     rw [injective_iff_map_eq_zero]
@@ -393,4 +394,4 @@ theorem hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 4 * q 
   exact hasse_bound_aux W (algebraMap R W.toAffine.FunctionField)
     ((algebraMap R W.toAffine.FunctionField).comp ι) (fun _ => rfl) (hκ.comp hι)
 
-end QOU.HasseWeil
+end WeierstrassCurve.Manin
