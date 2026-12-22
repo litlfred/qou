@@ -22,7 +22,7 @@
     "nuclear-shell",
     "borromean",
     "shell-transition",
-    "crossing-number",
+    "strand-count",
     "spin-orbit"
   ],
   "text": "shell-transition-knot-interpretation.md",
