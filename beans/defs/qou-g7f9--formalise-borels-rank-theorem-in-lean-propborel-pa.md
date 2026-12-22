@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T18:15:55Z
+updated_at: 2026-12-22T18:39:01Z
 parent: qou-pcit
 ---
 
@@ -45,3 +45,9 @@ Shorter route: DEFINE the rational K-group as the primitive part of H_*(GL(R); Q
 - M3d (years, a separate library): the hypothesis of c, i.e. Borel's theorem proper. Needs reduction theory for SL_N(O_F), growth estimates or the Borel-Serre compactification, de Rham cohomology of the symmetric space quotient, van Est, and cohomology of the compact duals.
 - M3e: from O_F to F (Quillen localisation, finite fields torsion), or restate the block for O_F.
 The "Done when" of this bean needs M3a to M3d. Until then provedIn borel1974 stays.
+
+## 2026-12-22T18:39:01Z — M3a proved on branch claude/whitehead-lemma-k1-2026-12-22, no PR yet
+- MathlibExt/AlgebraicKOne.lean: GL(R) and E(R) as units of End(N ->0 R) (no Matrix, per the matrix-use rule), Whitehead's lemma `commutator_stableGL`, `KOne`, `kOneEquivAbelianization`.
+- MathlibExt/AlgebraicKOneEuclidean.lean: R^x embeds in K_1(R) for every commutative ring; `kOneEquivUnits` is an isomorphism for a Euclidean domain (fields, Z).
+- No sorry; axioms propext, Classical.choice, Quot.sound. The PR waits for an owner card.
+- Not covered: K_1(O_F) = O_F^x for a general number field (Bass-Milnor-Serre) is a much deeper theorem. M3b (homology of GL(R)) is next.
