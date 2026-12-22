@@ -212,7 +212,7 @@ def main() -> int:
         ("σ_1²",                        3, [1, 1],                  h0 * z0 + 1,  "Hecke quadratic: h z + 1"),
         ("σ_1σ_2",                      3, [1, 2],                  z0 ** 2,      "tr_M = z²"),
         ("σ_1σ_2σ_1 (w_0)",             3, [1, 2, 1],               z0 + h0 * z0 ** 2, "z + h z²"),
-        ("σ_1^7 σ_2^4 (proton)",        3, [1] * 7 + [2] * 4,       None,         "no independent closed form — see note below"),
+        ("σ_1^7 σ_2^4 (grouped, superseded)",        3, [1] * 7 + [2] * 4,       None,         "no independent closed form — see note below"),
         ("σ_1^6 σ_2^4 σ_1^{-1} (neutron-like)", 3, [1] * 6 + [2] * 4 + [-1], None, "Markov 11-cross with inverse"),
         # H_4
         ("σ_1σ_2σ_3 (H_4)",             4, [1, 2, 3],               z0 ** 3,      "tr_M = z³"),

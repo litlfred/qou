@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under MIT license. Authors: Claude (Anthropic).
 
 # Closed form for the canonical Markov trace of σ_1² (Hopf+ braid)
