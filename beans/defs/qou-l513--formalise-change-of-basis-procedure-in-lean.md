@@ -24,3 +24,7 @@ A sorry-free ring-first Lean declaration (`-DautoImplicit=false`, exit 0) formal
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed; formalising the reduction as a terminating Lean procedure beside `multiplicativeBasis`.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved: `Leitner2005.Thesis.ChangeOfBasis.change_of_basis` (standard axioms only). Also found: the thesis Lean files that opened `QOU.FormalGroups` had not compiled since the namespace rename of 2026-12-05 (6592ea867); repaired in the same local branch lane2-change-of-basis, patch in /mnt/project-files/change-of-basis-2026-12-22/. Needs an owner card before a PR.
