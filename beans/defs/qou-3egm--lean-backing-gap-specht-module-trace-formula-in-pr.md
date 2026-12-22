@@ -38,3 +38,7 @@ Scope caveats: x must lie in the parabolic subalgebra; the statement fails at sm
 ## 2026-12-22 claim (thread "Prove the 3D binding network conjectures")
 
 Claimed from the gap queue G-gaps-recent.tsv. Plan: the narrowing of 2026-12-19, steps 2-4 over a generic ring with step 1 (Hecke restriction to the parabolic H_3^{⊗A}, Mathas 1999 / Geck-Pfeiffer 2000) as a cited hypothesis; owner card before any PR.
+
+## 2026-12-22 steps 2-4 done as a draft (thread "Prove the 3D binding network conjectures")
+
+Draft `/mnt/project-files/drain-d3-2026-12-22/qou-3egm/NucleonBlockBranching.lean` (no sorry, standard axioms): `branching_eq_blockTrace` proves the block formula from a cited two-row branching recursion (`TwoRowNucleonBranching`), `coup_perm` proves the coupling count is order-independent, `twoRowNucleonBranching_branchChar` shows the hypothesis is satisfiable. Owner card posted for the PR. Still open: the cited branching rule itself.
