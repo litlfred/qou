@@ -1,12 +1,11 @@
 ---
 # qou-hpwf
-$schema: bean/1.0.0
 title: Why does the short-model Δ_S match Q_β(n) when the 11-crossing production Δ misses by 21.5%?
 status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T10:20:15Z
+updated_at: 2026-12-22T10:23:36Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -71,3 +70,23 @@ Reading 2 is tested on a closed list of functionals, fixed now. Each is already 
 Verbatim: "We need to derive the gloun from all stands \g\g production". Working reading: the production gluon σ₀² is a gg pair on strand pair (0,1) only. A σ_i² is the pure-braid generator A_ij, a full wrap of two strands. Taking gg on every strand pair gives A₁₂·A₁₃·A₂₃ = the full twist Δ² = (σ₀σ₁)³ = σ₀²·σ₁σ₀²σ₁, which is the product of the Jucys–Murphy elements L₂L₃ (checked exactly in H₃(q)). It is central, so where it sits in the word does not matter. Literature: Drinfeld–Kohno, where the full twist acts by q to the Casimir (Kassel, *Quantum Groups*, ch. XIX). It has 6 crossings, so the nucleon word has 15.
 
 Exact result (one run, nothing tuned): ε(Δ) = (q−1)(q+1)(q¹²+q¹¹−6q¹⁰−10q⁹+6q⁸+15q⁷−6q⁶−15q⁵+6q⁴+10q³−6q²−q+1)/(4q⁷) ≈ −0.34125 at q₀, against −0.22716 for σ₀² and −0.18721 for Δ_S. Added as a fourth word to the preregistered eight-functional probe; the functional list is unchanged.
+
+
+## Result of the preregistered probe (2026-12-22, one run)
+
+8 functionals × 4 words = 32 tests; **32 misses, 0 passes**. No functional on the list sends any 11-crossing word, or the all-strand full-twist word, to ε(Δ_S) = h²/2 − h as an identity in ℚ(q). Script: `/mnt/project-files/proton-delta/qbeta_gluon_word_functional_probe.py` (exact sympy; z_C = √q/(q+1) as in the fork-pricing probe).
+
+At q₀ (Δ_S under the same functional in brackets):
+
+| functional | pyhecke σ₀² | properties L₋ | hecke_core | full twist |
+|---|---|---|---|---|
+| 1 ε (−0.18721) | −0.22716 | −0.21376 | −0.23320 | −0.34125 |
+| 2 σ→q (−0.21020) | −0.26039 | −0.26039 | −0.26039 | −0.39526 |
+| 3 σ→−q⁻¹ (+0.21020) | −0.17154 | −0.17154 | −0.17154 | −0.11301 |
+| 4 χ^(2,1) (0) | −0.09136 | +0.18200 | −0.10681 | −0.09002 |
+| 5 tr_M z_D (−0.10624) | −0.15419 | −0.08659 | −0.15802 | −0.22203 |
+| 6 tr_M z_C (−0.08253) | −0.13773 | −0.06094 | −0.14207 | −0.19205 |
+| 7 γ coeff (+0.02185) | −0.09945 | −0.00964 | −0.10453 | −0.10205 |
+| 8 ε∘bar (+0.18721) | +0.15798 | +0.13383 | +0.15407 | +0.10956 |
+
+Side observations (not tested, so not claims): the three 11-crossing words agree under both one-dimensional representations (2, 3), as they must, since those see only crossing count and shifts. Δ_S has augmentation = −sign and χ^(2,1) = 0, i.e. it is bar-odd (the bar-parity probe), and no long word shares that. Reading 2 is refuted on this list. Readings 1 (a leading-term filtration) and 3 (coincidence) remain.
