@@ -40,9 +40,10 @@
    "both": 1
   },
   "by_lean_status": {
-   "unformalized": 5
+   "proved-here": 2,
+   "unformalized": 3
   },
-  "needs_lean_proof": 5
+  "needs_lean_proof": 3
  },
  "candidates": [
   {
@@ -66,9 +67,14 @@
    "block_id": "thm-page-004-01",
    "block_iri": "library/arxiv-math-0006111v2/blocks/thm-page-004-01",
    "claim_id": "arxiv-math-0006111v2#theorem:1",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration.lean:BianeTheorem1",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration/MomentsConcentrate.lean:bianeTheorem1"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Deduced from Theorem 2: the moments of the transition measure are sums of characters with the coefficients of powers of the last Jucys-Murphy element, and Kerov's formula follows from the hook length formula.",
+   "lean_updated": "2026-12-22"
   },
   {
    "kind": "corollary",
@@ -116,9 +122,14 @@
    "block_id": "thm-page-004-03",
    "block_iri": "library/arxiv-math-0006111v2/blocks/thm-page-004-03",
    "claim_id": "arxiv-math-0006111v2#theorem:2",
-   "lean_status": "unformalized",
-   "lean_decls": [],
-   "needs_lean_proof": true
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration.lean:BianeTheorem2",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration/CharactersConcentrate.lean:bianeTheorem2"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved by a second-moment estimate for characters (Schur's lemma) and Chebyshev's inequality for each cycle type, not by the transition-measure route of the paper.",
+   "lean_updated": "2026-12-22"
   },
   {
    "kind": "theorem",

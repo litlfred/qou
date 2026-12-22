@@ -1,9 +1,12 @@
 import { proposition } from "../../schema/builders";
 
 export default proposition({
+  authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "A non-trivial witness is proved (bean qou-tbas): `QOU.QuantumUniverse.exists_with_nontrivial` adds the group algebra $R[G]$ as aether object, against the full model structure `QUModel` with its Hopf, Haar, frame and causal axioms (`QOU/Core/GroupAlgebraQuantumUniverse.lean`). The scope sentence and the narrower title of the same day are no longer needed." },
+  ],
   label: "prop:quantum-universe-exists",
-  title: "Existence of quantum universes (trivial witness)",
-  lean: { ref: "qou:QOU.QuantumUniverse.exists_instance",
+  title: "Existence of quantum universes",
+  lean: { ref: "qou:QOU.QuantumUniverse.exists_with_nontrivial",
     validation: "not_checked",
   },
   uses: [

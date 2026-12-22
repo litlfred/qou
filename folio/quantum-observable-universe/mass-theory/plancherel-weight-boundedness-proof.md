@@ -1,17 +1,12 @@
-The classical Plancherel identity for the symmetric-group regular
-representation, lifted to the Hecke algebra via the Wedderburn--Artin
-decomposition
-([Wedderburn trace](#prop:wedderburn-trace-identity)):
+**Idea.** Both conditions are one count of the dimension of $A$, done in two ways.
 
+The algebra $A = H_n(R, q)$ has the basis $\{T_w\}_{w \in S_n}$ for every $q$, so $\dim A = n!$. On the other side, $A \cong \bigoplus_\lambda \mathrm{End}(V_\lambda)$ has dimension $\sum_\lambda (\dim V_\lambda)^2$. Therefore
 $$
-  \dim_\mathbb{Q} A \;=\; n!
-  \;=\; \sum_{\lambda \,\vdash\, n} (\dim V_\lambda)^2.
+  \sum_{\lambda} (\dim V_\lambda)^2 = n! .
 $$
+Dividing by $n!$ proves (2). Each term $(\dim V_\lambda)^2$ is a natural number, and it is at most the sum of all of them, which is $n!$. Dividing by $n!$ proves (1).
 
-(The Hecke irrep dimensions $\dim V_\lambda$ are $q$-independent for
-generic $q$ — they coincide with the symmetric-group irrep
-dimensions $f_\lambda$.)  Dividing by $n!$ proves (2).  Each summand
-is a non-negative ratio bounded by the total sum, proving (1).
+The count uses the splitting and nothing else about $q$. When $q$ is not a root of unity the blocks are labelled by the partitions $\lambda \vdash n$, and $\dim V_\lambda = f^\lambda$ does not depend on $q$.
 
 **Conditional on the [unified mass formula](#conj:unified-curvature-rank-mass-formula).** The bound below concerns the defined strata sum only; it does not use, and does not establish, the conjectured decomposition of the mass into those strata.
 
