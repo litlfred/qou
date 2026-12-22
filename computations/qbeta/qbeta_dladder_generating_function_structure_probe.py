@@ -80,6 +80,7 @@ import json  # noqa: E402
 import sympy as sp  # noqa: E402
 import mpmath as mp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 
 import qbeta_ck_sseries_exact_rational as core  # noqa: E402
 core.ORD = int(sys.argv[1]) if len(sys.argv) > 1 else 43
@@ -293,7 +294,8 @@ def main() -> int:
             acc = acc * x + c
         return acc
 
-    q_star_rho = mp.findroot(_qb_deg12, mp.mpf("1.49"))   # real root > 1
+    # the unique real root > 1, isolated exactly in [7/5, 8/5] (CRootOf), no seed
+    q_star_rho = real_root_in(QB_POLY, "7/5", "8/5").approx()
     u_qb = abs(u_of_q(q_star_rho))
     rho_published = mp.mpf("0.142799996644689688905720885779")
     rho_rel = abs(u_qb - rho_published) / rho_published

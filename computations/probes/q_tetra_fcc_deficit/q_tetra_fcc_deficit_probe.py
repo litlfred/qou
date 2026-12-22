@@ -50,8 +50,14 @@ def klein_dist(a, b):
 def solve_r(verts_unit, edge_pair, ell):
     """Find Klein scale r with distance between scaled vertices = ell."""
     i, j = edge_pair
-    f = lambda r: klein_dist([r * t for t in verts_unit[i]], [r * t for t in verts_unit[j]]) - ell
-    return mp.findroot(f, (mpf("1e-30"), mpf("0.999999")), solver="anderson")
+    # Closed form (milestone qou-sdx0): for unit u_i, u_j with c = u_i.u_j, the scaled
+    # points r u_i, r u_j have cosh d = (1 - r^2 c) / (1 - r^2), so
+    # r^2 = (cosh ell - 1) / (cosh ell - c); no root find.
+    ui, uj = verts_unit[i], verts_unit[j]
+    assert all(abs(sum(t * t for t in u) - 1) < mpf(10) ** (-mp.dps + 5) for u in (ui, uj))
+    c = sum(a * b for a, b in zip(ui, uj))
+    C = cosh(ell)
+    return sqrt((C - 1) / (C - c))
 
 def tetra_theta(ell):
     u = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]
