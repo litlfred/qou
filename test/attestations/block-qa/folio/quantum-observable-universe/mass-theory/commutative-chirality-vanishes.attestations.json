@@ -302,6 +302,23 @@
         "reviewed_at": "2026-12-11T16:27:20.197Z",
         "reviewed_sha": "f03c166e2fdaef35e7e676d1192788aa0812f410",
         "evidence": "round 2: (H) .md:7 is the punctured limit q->1, q!=1; Lean commutative_chirality_vanishes .lean:54-62 now takes h_lim and concludes along nhdsWithin 1 {1}ᶜ (H_A^2 -> 0 transported by mono_left nhdsWithin_le_nhds); compiled lean-direct, axioms propext/choice/Quot.sound; -proof.md:17-21 explains the punctured approach"
+      },
+      {
+        "field_hash": {
+          "md": "ca2093fc2f44",
+          "ts": "54bd0fc54d85",
+          "lean": "803dababa9d2"
+        },
+        "result": "pass",
+        "evidence": "QOU.WedderburnMass.commutative_chirality_vanishes: for Phi3 : R -> R with finite punctured limit L at 1, (q - q^-1)^2 * Phi3 -> 0 along the punctured filter. This is hypothesis (H) and the displayed limit; the proof is the same product of limits. The text still says Phi3 is read as a real function of q.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1326,6 +1343,25 @@
         "reviewed_at": "2026-08-21T14:57:50.860Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
         "evidence": "Full read of the corollary (chirality term vanishes in the q->1 limit), two displays plus the full-form archimedean-wall note. prose parses aloud; noun chains stay within technical necessity."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "ca2093fc2f44",
+          "ts": "54bd0fc54d85",
+          "lean": "803dababa9d2"
+        },
+        "result": "pass",
+        "evidence": "QOU.WedderburnMass.commutative_chirality_vanishes: for Phi3 : R -> R with finite punctured limit L at 1, (q - q^-1)^2 * Phi3 -> 0 along the punctured filter. This is hypothesis (H) and the displayed limit; the proof is the same product of limits. The text still says Phi3 is read as a real function of q.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

@@ -1,15 +1,58 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:25:50.635545+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-  "assertions": [],
+  "computedAt": "2026-12-22T18:26:38.119352+00:00",
+  "commitSha": "5aeaa30991501e94ed89612acd7d6c11db077e15",
+  "assertions": [
+    {
+      "name": "S1_ratio_identity_all",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "S1_mode_iff_first_step_falls",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "S1_light_valley_not_lowest_3A",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "S1_208Pb_lowest_is_mode_3A",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "S2_always_lowest",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "S3_bstar_14N_gt_1",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "S3_b1_14N_not_T0",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 4,
   "computation": "isospin-ground-block",
   "scriptFile": "isospin_ground_block_probe.py",
-  "scriptHash": "5d1573d2bae3",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "b508c13e2d33",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -22,8 +65,7 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
-    "cvxpy": "1.10.0"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

@@ -16,7 +16,7 @@
    "200": "0.843209578",
    "250": "0.8544590621"
   },
-  "a_eff_mean_MeV": "9.274712981",
+  "a_eff_mean_MeV": "9.275618087",
   "SSE": {
    "L_H": "13880.164",
    "K1_fcc": "20537.138",
@@ -35,5 +35,10 @@
  "inputs_note": "per_row.json float64 comparison rows; g(A) by certified ball integration (python-flint acb.integral, 280 bits); scoring at 80 dps",
  "scope": "(a) diagnostic; nothing wired",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-22T22:09:33.790001+00:00",
+ "scriptFile": "law_h_ladder_probe.py",
+ "scriptHash": "f41d12f71df5",
+ "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

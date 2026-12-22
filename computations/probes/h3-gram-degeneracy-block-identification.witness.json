@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy(exact over Q(q))",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-24T08:35:41.070415+00:00",
-  "commitSha": "9e354a93168c2dc5e8fb6943a74144c185903147",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:54:24.423970+00:00",
+  "commitSha": "bc76c05861cdfb70baf665f7beab3baeaf1c4486",
   "assertions": [
     {
       "name": "transcription_matches_lean_closed_form",
@@ -57,23 +57,25 @@
   "durationMs": 0,
   "computation": "h3-gram-degeneracy-block-identification",
   "scriptFile": "h3_gram_degeneracy_block_identification_probe.py",
-  "scriptHash": "fb50aa120fd9",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "ff70e14b74b3",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -82,7 +84,7 @@
     "reproduce": "python3 -u computations/probes/h3_gram_degeneracy_block_identification_probe.py"
   },
   "description": "Corank and Wedderburn-block identification at each of the four degeneracy points excluded by QOU.Machinery.H3.gramMatrix_det_ne_zero. The theorem is true; its docstring misattributes the two quadratic zeros to the (2,1) block, which has dimension 2 and would therefore cost corank 4. Measured corank is 1 at each, and the radicals are the q-antisymmetriser (sign, at z_D) and the q-symmetriser (trivial).",
-  "lean": "content/quantum-observable-universe/lean/QOU/Machinery/HeckeH3GramNondegeneracy.lean",
+  "lean": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeH3GramNondegeneracy.lean",
   "general_determinant": "-(z^2 - h z - 1)^5 * ((h^2+4) z^2 - (h^3+4h) z - 1)",
   "hecke_specialisation": "h = q - 1/q",
   "points": [

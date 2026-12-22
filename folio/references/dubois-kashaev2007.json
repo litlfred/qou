@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dubois-kashaev2007",
+  "type": "article-journal",
+  "title": "On the asymptotic expansion of the colored Jones polynomial for torus knots",
+  "author": [
+    {
+      "family": "Dubois",
+      "given": "Jérôme"
+    },
+    {
+      "family": "Kashaev",
+      "given": "Rinat"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "container-title": "Mathematische Annalen",
+  "volume": "339",
+  "page": "757-782",
+  "DOI": "10.1007/s00208-007-0109-z",
+  "URL": "https://arxiv.org/abs/math/0510607",
+  "note": "arXiv:math/0510607. Corollary 9 gives the Chern-Simons invariant of a torus knot at the irreducible SL(2,C)-characters of meridian trace 2 and -2; the sign printed at trace -2 looks like a slip (recomputed from Proposition 8 and Remark 10)."
+}

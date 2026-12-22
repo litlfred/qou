@@ -267,7 +267,7 @@ def main() -> int:
         ),
     )
 
-    out = w.set_content_block("prop:li2q-phiq-bar-symmetrization").save()
+    out = w.set_content_block("prop:li2q-phiq-bar-symmetrization").save({"q0Anchor": "proton"})
     print(f"\n→ wrote {out}")
     print(f"  max rel diff (correct DIFFERENCE identity): "
           f"{mp.nstr(max_rel_diff_correct, 6)}")

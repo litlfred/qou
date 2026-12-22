@@ -14,3 +14,9 @@ This skill is the declaration behind the hand-written command
 [`.claude/commands/prepare-merge.md`](../../.claude/commands/prepare-merge.md). The procedure lives in that
 command and nowhere else. Run `/prepare-merge` and follow the command file; this file does
 not restate it.
+
+Its executable shape is the BPMN model
+[`processes/tools/prepare-merge.bpmn`](../../processes/tools/prepare-merge.bpmn): one activity per
+numbered section of the command, each bound to the skill that runs it.
+`python3 scripts/check-prepare-merge-bpmn.py` fails when the command's sections and the model's
+activities stop matching; change both in the same PR.

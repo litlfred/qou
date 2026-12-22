@@ -5,7 +5,7 @@
     "script": "qbeta/c1_determinant_end_consistency_probe.py"
   },
   "witness": {
-    "scriptCommitSha": "uncommitted"
+    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77"
   },
   "setup": {
     "operator": "L1 = (q^2 x - 1) s^2 - (q-1) s - (q-1)",
@@ -107,5 +107,14 @@
   },
   "verdict": "Both ends agree with det A at every tested q, including q<0. The two exponent pairs were computed from different data (coefficients at x=0 versus the Newton polygon at infinity), so this is a genuine consistency check, not a restatement. It settles that C1's infinity EXPONENT data is fully determined (+-sqrt(q-1)/q). It does NOT compute the Stokes multiplier, which is off-diagonal connection data and invisible to any determinant or Vieta relation.",
   "wired_to_production": false,
-  "is_fit": false
+  "is_fit": false,
+  "scriptFile": "c1_determinant_end_consistency_probe.py",
+  "scriptHash": "2a8d0ffc7606",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:50.720732+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

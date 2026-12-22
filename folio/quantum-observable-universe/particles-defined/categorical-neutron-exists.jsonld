@@ -12,7 +12,7 @@
   ],
   "label": "prop:categorical-neutron-exists",
   "kind": "proposition",
-  "title": "Existence of the categorical neutron's Hecke word",
+  "title": "Existence of the categorical neutron",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-categorical-neutron",
     "papers/quantum-observable-universe/blocks/prop-categorical-proton-exists"
@@ -25,7 +25,7 @@
     "neutron",
     "baryon"
   ],
-  "leanRef": "qou:QOU.CategoricalNeutron.exists_in_hecke",
+  "leanRef": "qou:QOU.CategoricalNeutron.exists_labelled",
   "text": "categorical-neutron-exists.md",
   "leanSource": "categorical-neutron-exists.lean",
   "provenance": "authored"
