@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T19:11:30Z
+updated_at: 2026-12-22T19:14:51Z
 parent: qou-swrm
 ---
 
@@ -598,3 +598,5 @@ PRs #17375 and #17409 merged; #17535 (batch 3: s12u, 7aum, zymu, h0v1, w3dm, c3 
 
 
 2026-12-22 19:12Z heartbeat: 1,734 open; stabilization tree 143; open cited-result Lean beans 45 (67 at 15:15Z). The other swarm (antigravity/ branches) has 8 new ready PRs: 17558, 17557, 17556, 17544, 17543, 17541, 17538, 17528. Several work qou-sdx8 slices, which overlaps the compute thread's sdx8 slice. Flagged for the steward via my thread, since my thread-message budget is spent until 09:18Z.
+
+## 2026-12-22 — R5-N1: quantum Weyl element = R-matrix for 2 x 2 (Toledano Laredo, Thm 6.5, two rows) proved (local)

@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-22T18:25:38Z
+updated_at: 2026-12-22T19:14:51Z
 parent: qou-pcit
 ---
 
@@ -82,3 +82,9 @@ Gap items 2 (Kohno-Drinfeld, qou-86jb) and 3 (quantum dual pair, Theorem 6.5) st
 - `Osc.quasiR_eq`: the series `sum_n c_n E^n (x) F^n` of the two actions are the same operator, term by term. The paper instead compares both sides on singular vectors (Prop. 6.2, 6.4).
 Left for Theorem 6.5 with two rows: (a) the Cartan factor and the signs on monomials; (b) the coproduct of the quantum Weyl element, `Delta(S) = quasi-R (S (x) S)` up to convention [Kirillov-Reshetikhin, Levendorskii-Soibelman], which is not in the repo. Left for k rows: the universal R-matrix of gl_k as a product over positive roots.
 Checks at `ddd13bf76f4` (local): 14 strangler ratchets clean, KG check pass.
+
+## 2026-12-22 — Theorem 6.5 for two rows and two columns: proved (local, commit f9023d848e7)
+`BraidKnotOctonion/QuantumWeylEqRMatrix.lean`, theorem `weylOp_eq_rMatrix`: on every monomial of a quantum 2 x 2 matrix, Lusztig's triple sum `sum (-1)^j q^(j-ik) E^(i) F^(j) E^(k)` for the action on the rows equals `(-q)^(a+c) flip q^(ab+cd) sum_n c_n E^n (x) F^n` for the action on the columns. Base: any commutative ring where q and all [n], n >= 1, are units. Axioms: propext, Classical.choice, Quot.sound.
+Layer size: 1171 lines in 5 files (`QuantumDualPairDet`, `QuantumBinomialSums`, `QuantumBraidCoefficients`, `QuantumWeylOnMonomials`, `QuantumWeylEqRMatrix`).
+The proof is shorter than the paper's: both sides commute with the quantum determinant and with F of the columns, and agree on one column. No singular vectors and no coproduct formula for the Weyl element are needed.
+Consequence to use next: the space of two columns is the sum of all V_p (x) V_r, so this theorem is the coproduct formula `Delta(S) = R-part (S (x) S)` on simple modules. Iterating it over k columns, with `r13_mul_r23` (already proved), gives Theorem 6.5 for k. After that Theorem 7.1 needs qou-86jb (Kohno-Drinfeld).
