@@ -463,6 +463,7 @@ import MathlibExt.GermStabiliserCyclic
 import MathlibExt.GramNondegenerate
 import MathlibExt.GridNonabelianStokes
 import MathlibExt.GroupAlgebraCenter
+import MathlibExt.HadamardRecurrence
 import MathlibExt.H4VertexEnergy
 import MathlibExt.HbarQCanonical
 import MathlibExt.HochschildChainComplexAndHKR
@@ -612,6 +613,7 @@ import QOU.BraidsAndKnots.BlockResiduesAlgebra
 import QOU.BraidsAndKnots.BorromeanPairwiseLinking
 import QOU.BraidsAndKnots.BoundedDegreeCoulomb
 import QOU.BraidsAndKnots.BraidKnot
+import QOU.BraidsAndKnots.ConnectedSumRecurrence
 import QOU.BraidsAndKnots.BraidPrimeTestsRingFirst
 import QOU.BraidsAndKnots.BraidTwistFlip
 import QOU.BraidsAndKnots.BraidWordOnShellAndMagicReadout
@@ -1710,6 +1712,7 @@ import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
 import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
 import QOU.FluidDynamics.AetherFusionCited
+import QOU.FluidDynamics.BackwardDSS
 import QOU.FluidDynamics.AetherFusionSl3
 import QOU.FluidDynamics.AetherJonesTrace
 import QOU.FluidDynamics.AetherNetworkShunt
@@ -4410,6 +4413,20 @@ import QOU.Transcendental.FluidDynamics.DSSObstructions
 import QOU.Transcendental.FluidDynamics.DSSObstructions.QKappaIsRootOfUnity
 import QOU.Transcendental.FluidDynamics.DSSObstructions.LerayEnstrophyBlowup
 import QOU.Transcendental.FluidDynamics.DSSObstructions.DssL3NormNotTendstoAtTop
+import QOU.Transcendental.FluidDynamics.HydrodynamicScaling
+import QOU.Transcendental.FluidDynamics.HydrodynamicScaling.Defs
+import QOU.Transcendental.FluidDynamics.HydrodynamicScaling.PdScale
+import QOU.Transcendental.FluidDynamics.HydrodynamicScaling.ResidualDil
+import QOU.Transcendental.FluidDynamics.HorizonViscosity
+import QOU.Transcendental.FluidDynamics.DSSSingularSet
+import QOU.Transcendental.FluidDynamics.DSSSingularSet.Defs
+import QOU.Transcendental.FluidDynamics.DSSSingularSet.ProfileBoundEq
+import QOU.Transcendental.FluidDynamics.DSSSingularSet.SubsetOfBound
+import QOU.Transcendental.FluidDynamics.DSSSingularSet.MemSingularSet
+import QOU.Transcendental.FluidDynamics.DSSSingularSet.BoundOfSubset
+import QOU.Transcendental.FluidDynamics.DSSSingularSet.RadialDSS
+import QOU.Transcendental.FluidDynamics.DSSSingularSet.RadialBound
+import QOU.Transcendental.FluidDynamics.DSSSingularSet.NotScaleCritical
 import QOU.Transcendental.FluidDynamics.DSSObstructions.SupUnboundedWithoutFiniteTimeBlowup
 import QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckR3.HelicityBound
@@ -5600,6 +5617,9 @@ import QOU.Transcendental.MathlibExt.GaussianThetaBound
 import QOU.Transcendental.MathlibExt.GaussianThetaBound.HasSumIntGeometricNeZero
 import QOU.Transcendental.MathlibExt.GaussianThetaBound.NormJacobiTheta₂SubOneLe
 import QOU.Transcendental.MathlibExt.GaussianThetaBound.AbsTsumGaussianSubSqrtLe
+import QOU.Transcendental.MathlibExt.GaussianSaddle
+import QOU.Transcendental.MathlibExt.GaussianSaddle.HalfLine
+import QOU.Transcendental.MathlibExt.GaussianSaddle.Primitive
 import QOU.Transcendental.MathlibExt.GaussianThetaSum
 import QOU.Transcendental.MathlibExt.GaussianThetaSum.JacobiThetaTermGaussian
 import QOU.Transcendental.MathlibExt.GaussianThetaSum.ImIMulDivPiPos
