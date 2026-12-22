@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-08T22:23:14.303769+00:00",
-  "commitSha": "a81910b3106b92b801084468069521a531e31d3b",
+  "computedAt": "2026-12-22T18:09:39.128016+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "at_least_one_categorical_weight_passes_1ppm",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 28,
   "computation": "m-p-linking-weight-operator-valued-probe",
   "scriptFile": "m_p_linking_weight_operator_valued_probe.py",
   "scriptHash": "2a8d55eba315",
-  "scriptCommitSha": "cd848e8020f857e259b8d626c8fedf6f7d33f4b9",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/m_p_linking_weight_operator_valued_probe.py"
+    ],
+    "reproduce": "python3 -u computations/m_p_linking_weight_operator_valued_probe.py"
   },
   "description": "Topic 2 of PR #1712: tests operator-valued linking_weight at H_3/H_4/H_5 against the CODATA-implied target 2.461648. Weights tested are pre-existing canonical categorical objects (uniform, dim_q, dim_q², 1/dim_q, q-hook density, Wenzl y_λ, abs_content); no fits. Reports tiered (PROVED <1ppm / NEAR-MATCH <1000ppm / WEAK / REFUTED). Also runs a mixed-H_n sweep (6 categorically-motivated α values for α·Family_A(H_3) + (1−α)·Family_A(H_4)).",
   "data": {
@@ -60,7 +68,7 @@
     "lean_uniqueness_ref": {
       "nucleus": "proton",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   }

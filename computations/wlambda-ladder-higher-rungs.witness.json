@@ -103,11 +103,13 @@
     "lean_anchor": "QOU.BraidKnot.WLambdaDefectClosedForm.n144C_closed_form",
     "keystone_bean": "s5bb"
   },
+  "scriptFile": "keystone_wlambda_ladder_higher_rungs.py",
   "scriptHash": "9d25a8a5182d",
-  "scriptCommitSha": "c790dd29fe3c151500e51500414ca4efd38d2fa9",
-  "commitSha": "498a08c2c47e80c1dd49553ac9fe8c73e96e0b8b",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "engine": "python",
-  "computedAt": "2026-07-18T17:06:08.383433+00:00",
+  "computedAt": "2026-12-22T18:01:03.434795+00:00",
   "durationMs": 0,
-  "scriptFile": "keystone_wlambda_ladder_higher_rungs.py"
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

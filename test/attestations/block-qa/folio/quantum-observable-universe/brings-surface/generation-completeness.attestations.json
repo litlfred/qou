@@ -103,6 +103,23 @@
         "reviewed_at": "2026-12-11T16:27:11.610Z",
         "reviewed_sha": "f8b689380cd70e5c42675d4989f283d198000003",
         "evidence": "round 2 (f8b689380): case (c); placeholder lean field dropped from generation-completeness.ts (the previous fail's reason), so no Lean claims more or less than the statement; provedIn lickorish1997 with locator, Lean bean qou-76q6 exists on cat/cat-harness/beans; steps argued in the proof are named in the locator; sibling .lean kept as a partial model, not referenced"
+      },
+      {
+        "field_hash": {
+          "md": "51f3aaf71b24",
+          "ts": "dcac8999fd7f",
+          "lean": "8805243360d2",
+          "lean_statement": "73f0a069587b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:unknotting-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:20:10.133Z",
+        "reviewed_sha": "02a5b1b65ab55c1e315aa8fee729b7a055b90f5d",
+        "notes": "Read the statement and the proof against QOU.BraidsAndKnots.UnknottingByCrossingChanges.isKnot_iff_reachable (the library declaration that lean.ref names, not the older sibling file). The Lean says that a Markov class of braids has one component exactly when a finite sequence of crossing changes leads to it from the closure of one strand; the direction from left to right is the block's claim, and the unknot is the generator T_{1,0}. The passage from Markov classes to links up to isotopy is Alexander's and Markov's theorems, which the proof cites and links. The steps match: crossings_of_perm_eq, OneComponent.crossings_conj, close_staircase, LinkCrossing.symm, oneComponent_of_crossings."
       }
     ],
     "milnor-amalgamated-flow": [

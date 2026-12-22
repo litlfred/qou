@@ -7,6 +7,16 @@ deriving, or a residual-DECOMPOSITION ARTIFACT whose value drifts under reasonab
 re-choices of (a) which A=3 isotope + isospin correction, (b) the subtracted
 "model" ladder ρ_grad convention, (c) the moment-extraction method?
 
+TRACE OBJECT AND CONVENTION (owner ruling 2026-12-22, "Signed cyclic, rerun under D",
+bean qou-8jq2; preregistered in `mu3-signed-trace-rerun.prereg.md`).  μ₃ involves no
+trace.  The denominator c₃ of r* = μ₃/c₃ does: it used to be the literal 0.297 MeV
+(#4364; |χ| per-block sum, convention-C-era weights, float64).  c₃ is now computed LIVE as
+the H₉ cabled-Borromean cluster on the **signed cyclic Markov trace**
+tr_M = Σ_λ y_λ χ_λ with **convention-D** weights (z = z_D = q³/(q²+1)), at the muon pin of
+the canonical μ₃ here, gated against the production tr_M (`_mu3_signed_trace`).  So the
+"r* ≈ 1.585" above and the [1.50, 1.71] band below are LEGACY; the live r* and band are
+computed, printed and recorded, and the legacy values are kept as `legacy_*`.
+
 This probe DERIVES nothing new and wires nothing.  It only re-runs the canonical
 μ₃ recipe under a matrix of defensible convention choices and reports the SPREAD.
 A structural constant is stable under such re-choices; an artifact drifts.
@@ -43,6 +53,8 @@ from codata_constants import (  # noqa: E402
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_at, q_muon_at  # noqa: E402
+from codata_constants import M_E_MEV  # noqa: E402
+import _mu3_signed_trace as ST  # noqa: E402
 
 set_compute_dps(85)
 
@@ -103,8 +115,13 @@ def rho_grad3(q, conv):
 rho_strong3_canonical = B_AME["3H"] / B_D                    # triton, "Coulomb-free mirror"
 rho_grad3_canonical = rho_grad3(Q0_MUON, qint_unbalanced)    # unbalanced [3]_q
 mu3_canonical = rho_strong3_canonical - rho_grad3_canonical
-C3_borromean = mp.mpf("0.297")                               # #4364 derived c₃ (H₉ lift)
+C3_LEGACY = mp.mpf("0.297")      # #4364 literal: |χ| sum, convention-C era, float64 -- LEGACY
+_E0_MUON = mp.mpf(str(M_E_MEV)) / (Q0_MUON * (Q0_MUON - 1))
+_BORR = ST.borromean_c3(Q0_MUON, _E0_MUON, ST.chis_at(Q0_MUON))  # signed cyclic tr_M, conv. D
+assert _BORR["prod_ok"], "signed-D c₃ must match the production tr_M on every word"
+C3_borromean = _BORR["mean_signed"]                          # canonical c₃ (MeV), live, 0-fit
 r_star_canonical = mu3_canonical / C3_borromean
+r_star_legacy = mu3_canonical / C3_LEGACY
 
 # ============================================================================
 # AXIS (a): which A=3 "strong binding" enters ρ_strong(3)?
@@ -134,6 +151,10 @@ strong_family = ["triton_3H_direct (canonical)", "3He + E_C(sphere)", "3He + E_C
                  "mean(3H, 3He+E_C_sphere)"]
 mu3_family = [Bstrong3_choices[n] / B_D - rho_grad3_canonical for n in strong_family]
 axis_a_family_spread = max(mu3_family) / min(mu3_family)
+r_band = (min(mu3_family) / C3_borromean, max(mu3_family) / C3_borromean)
+r_band_legacy = (min(mu3_family) / C3_LEGACY, max(mu3_family) / C3_LEGACY)
+_band = f"[{mp.nstr(r_band[0], 3)},{mp.nstr(r_band[1], 3)}]"
+_rs = mp.nstr(r_star_canonical, 4)
 
 # ============================================================================
 # AXIS (b): the subtracted "model" ladder ρ_grad(3) convention.
@@ -212,8 +233,18 @@ results = {
         "rho_strong3_triton": mp.nstr(rho_strong3_canonical, 8),
         "rho_grad3_unbalanced": mp.nstr(rho_grad3_canonical, 8),
         "mu3": mp.nstr(mu3_canonical, 8),
-        "c3_borromean_4364": mp.nstr(C3_borromean, 6),
+        "c3_borromean_signed_D_MeV": mp.nstr(C3_borromean, 20),
+        "c3_borromean_by_isotope_MeV": {k: mp.nstr(_BORR[k]["c3_signed"], 20)
+                                        for k in ("T", "3He")},
+        "c3_borromean_abs_D_reference_MeV": mp.nstr(_BORR["mean_abs_D"], 20),
+        "c3_production_tr_M_ok": bool(_BORR["prod_ok"]),
+        "c3_pin": "muon (same pin as the canonical mu3 here)",
         "r_star": mp.nstr(r_star_canonical, 6),
+        "r_star_band_isospin_family": [mp.nstr(r_band[0], 6), mp.nstr(r_band[1], 6)],
+        "legacy_c3_borromean_4364": mp.nstr(C3_LEGACY, 6),
+        "legacy_r_star": mp.nstr(r_star_legacy, 6),
+        "legacy_r_star_band_isospin_family": [mp.nstr(r_band_legacy[0], 6),
+                                              mp.nstr(r_band_legacy[1], 6)],
         "condition_number_mu3": mp.nstr(condition_number, 5),
     },
     "axis_a_isotope_isospin": axis_a,
@@ -236,22 +267,24 @@ results = {
             "(identical to 7 sf; swing 1.0000001x -- and that is measured against the "
             "REAL proton pin, where the superseded 1.10997859 literal gave "
             "1.00000004x); (iv) within the isospin-corrected-strong isotope "
-            "family μ₃ varies only ~±8% (0.445–0.509 ⇒ r* ∈ [1.50,1.71]). What is NOT "
+            f"family μ₃ varies only ~±8% (0.445–0.509 ⇒ r* ∈ {_band} on the signed-D c₃; "
+            "legacy [1.50,1.71] on c₃ = 0.297). What is NOT "
             "well-posed is the 3-sig-fig VALUE: μ₃ is a condition-number-≈8 residual "
             "(12% of two O(3.4) operands), so the ±8% isospin-correction band is "
             "irreducible and 0.4708 over-states precision — the honest target is "
-            "r* ≈ 1.6 ± ~0.1.",
+            f"r* ≈ {mp.nstr(r_star_canonical, 3)} ± ~{mp.nstr((r_band[1] - r_band[0]) / 2, 1)} "
+            "(legacy 1.6 ± 0.1 on c₃ = 0.297).",
         "what_IS_robust": "μ₂ = 0 (FORCED, deuteron self-reference, Lean-proved); "
             "sign(μ₃)=+ and sign(μ₄)=− (corpus-proved, raw+corrected); the ≥3-body "
             "purity; the unbalanced graded-dimension convention; order-of-magnitude "
             "μ₃ ≈ 0.47 ± 0.04.",
-        "what_is_soft": "the 3-sig-fig value 0.4708 and hence r*=1.585 to 4 sf — a "
+        "what_is_soft": f"the 3-sig-fig value 0.4708 and hence r*={_rs} to 4 sf — a "
             "condition-number-8 residual with an irreducible ~±8% isospin-correction "
             "band; NOT a high-precision (sub-%) target and never will be.",
         "advice_to_siblings": "The cross-channel hunt IS justified — the target (sign + "
-            "O(1.6) magnitude) is a real structural fact, not an artifact. BUT: score a "
-            "derived c₃ by SIGN and by landing r* within the [1.50,1.71] band (~±8%), "
-            "NOT by matching 1.585 to 3 sig figs. A mechanism tuned to reproduce 1.585 "
+            "O(1) magnitude) is a real structural fact, not an artifact. BUT: score a "
+            f"derived c₃ by SIGN and by landing r* within the {_band} band (~±8%), "
+            f"NOT by matching {_rs} to 3 sig figs. A mechanism tuned to reproduce {_rs} "
             "exactly would be over-fitting the isospin-correction convention inside a "
             "12%-residual — the residual simply cannot carry 3 sig figs of meaning.",
     },
@@ -261,6 +294,8 @@ results = {
 print("=== μ₃ TARGET ROBUSTNESS AUDIT (ROUTE 5, red-team) ===")
 print(f"canonical: μ₃ = ρ_strong(3) − ρ_grad(3) = {mp.nstr(rho_strong3_canonical,7)} "
       f"− {mp.nstr(rho_grad3_canonical,7)} = {mp.nstr(mu3_canonical,6)}")
+print(f"           c₃ = {mp.nstr(C3_borromean, 10)} MeV (signed cyclic tr_M, convention D, live;"
+      f" legacy |χ| literal 0.297 gave r* = {mp.nstr(r_star_legacy, 5)})")
 print(f"           r* = μ₃/c₃ = {mp.nstr(mu3_canonical,6)}/{mp.nstr(C3_borromean,4)} "
       f"= {mp.nstr(r_star_canonical,5)}")
 print(f"           condition number ≈ {mp.nstr(condition_number,4)} "
@@ -293,12 +328,14 @@ witness = {
     "schema": "witness/v1",
     "producer": str(this.relative_to(this.parents[2])),
     "description": "RED-TEAM robustness audit of the A=3 magnitude target μ₃≈+0.4708 "
-        "(numerator of r*=μ₃/c₃≈1.585). μ₃ = ρ_strong(3) − ρ_grad(3) = B(³H)/B(²H) − "
+        f"(numerator of r*=μ₃/c₃≈{_rs}, with c₃={mp.nstr(C3_borromean, 5)} MeV computed live on "
+        "the signed cyclic Markov trace tr_M = Σ y_λ χ_λ, convention D; legacy r*≈1.585 on "
+        "the |χ| literal c₃=0.297). μ₃ = ρ_strong(3) − ρ_grad(3) = B(³H)/B(²H) − "
         "[3]_q is a ~12% residual of two O(3.4) numbers (condition number ≈8), and μ₃ "
         "= M(3) EXACTLY (unit-triangular 3×3 solve, μ₂=0 forced) — NOT a statistical "
         "moment, so there is no raw/Richardson/cumulant method freedom. FINDINGS after "
         "fairness checks: (a) within the isospin-corrected-strong isotope family μ₃ is "
-        "stable ±~8% (0.445–0.509 ⇒ r*∈[1.50,1.71]); it only collapses to 0.127 under "
+        f"stable ±~8% (0.445–0.509 ⇒ r*∈{_band}); it only collapses to 0.127 under "
         "the physically-inconsistent raw-³He (no-Coulomb) choice, which is not "
         "defensible. (b) the q-integer convention is PINNED: ρ_grad=[A]_q! is the "
         "coinvariant graded dimension ⇒ Gaussian/unbalanced is forced by Chevalley, so "
@@ -306,14 +343,18 @@ witness = {
         "proton) is not a lever (identical to 7sf, swing 1.0000001x). (c) sign(μ₃)=+/sign(μ₄)=− are "
         "corpus-PROVED robust (#4300 / DampingNonMonotoneWall — holds raw+corrected, "
         "non-monotone ⇒ not a damping). VERDICT scope-(a): μ₃ is NOT a decomposition "
-        "artifact — its sign, ≥3-body purity, and O(1.6) magnitude are well-posed "
+        "artifact — its sign, ≥3-body purity, and O(1) magnitude are well-posed "
         "structural facts and the cross-channel hunt is JUSTIFIED. What is NOT well-"
-        "posed is the 3-sig-fig VALUE 0.4708 / r*=1.585: a condition-number-8 residual "
-        "with an irreducible ±8% isospin-correction band, honest target r*≈1.6±0.1. "
-        "Siblings should score by sign + landing in [1.50,1.71], NOT by matching 1.585 "
+        f"posed is the 3-sig-fig VALUE 0.4708 / r*={_rs}: a condition-number-8 residual "
+        f"with an irreducible ±8% isospin-correction band, honest target r*≈"
+        f"{mp.nstr(r_star_canonical, 3)}±{mp.nstr((r_band[1] - r_band[0]) / 2, 1)}. "
+        f"Siblings should score by sign + landing in {_band}, NOT by matching {_rs} "
         "to 3 sf (that would over-fit the isospin convention). Nothing wired.",
     "scriptHash": hashlib.sha256(this.read_bytes()).hexdigest()[:16],
     "results": results,
+    "trace_object": ST.TRACE_OBJECT,
+    "trace_convention": ST.TRACE_CONVENTION,
+    "trace": ST.stamp(Q0_MUON),
 }
 try:
     witness["scriptCommitSha"] = subprocess.check_output(

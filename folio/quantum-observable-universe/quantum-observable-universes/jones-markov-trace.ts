@@ -7,7 +7,7 @@ export default theorem({
     validation: "leanok",
   },
   title: "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
-  tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof"],
+  tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof", "key-result"],
   cites: [
     "jones1987",
     "kimlee2018",

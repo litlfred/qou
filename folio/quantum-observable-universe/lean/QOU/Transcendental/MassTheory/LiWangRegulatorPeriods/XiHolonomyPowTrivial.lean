@@ -33,11 +33,22 @@ noncomputable def etaPeriod (L M : ℝ → ℂ) : ℝ :=
   ∫ t in (0 : ℝ)..1,
     (Real.log ‖L t‖ * (deriv M t / M t).im - Real.log ‖M t‖ * (deriv L t / L t).im)
 
-/-- The period of `log|m| d log|l| + arg l d arg m` along the loop with images `L, M`, with the
-source's branch `argLW` of `arg l`. -/
+/-- The argument of `L` continued along the path from the value `argLW (L 0)`:
+`argLW (L 0) + ∫₀ᵗ Im(L'/L)`. -/
+noncomputable def argCont (L : ℝ → ℂ) (t : ℝ) : ℝ :=
+  argLW (L 0) + ∫ s in (0 : ℝ)..t, (deriv L s / L s).im
+
+/-- The period of `log|m| d log|l| + arg l d arg m` along the loop with images `L, M`, where
+`arg l` starts at the source's branch `argLW` and is continued along the loop (`argCont`).
+
+*Reading.* The source fixes `0 ≤ arg < 2π` (§3.2) and proves clause (ii) from its (3.8), in which
+`log l` is continued along the loop. With the fixed branch the clause is false: each time `l`
+crosses the positive real axis the integrand jumps by `2π d arg m`, so a contractible loop that
+crosses at two points with different `arg m` has a non-zero period that varies continuously with
+the loop. This happens for the knot `5₂` (numerically, `arg m` varies along `l > 0`). -/
 noncomputable def xiPeriod (L M : ℝ → ℂ) : ℝ :=
   ∫ t in (0 : ℝ)..1,
-    (Real.log ‖M t‖ * (deriv L t / L t).re + argLW (L t) * (deriv M t / M t).im)
+    (Real.log ‖M t‖ * (deriv L t / L t).re + argCont L t * (deriv M t / M t).im)
 
 /-- **Foundation: an irreducible component of the A-polynomial curve through the discrete
 faithful character, with its smooth projective model punctured at the zeros and poles of
