@@ -96,3 +96,6 @@ Exact roots in oscillator_ladder, sm8w 5_2 cubic, light_hadron Form B (schwinger
 
 ## 2026-12-22 batches 2b and 2c (PR 17512, head 24ed10dd983)
 Closed-form Klein scale (q_tetra_fcc_deficit), exact census roots (gap2), reasoned exclusion for the j-inversion (gap3), exact eliminant roots (photon_weights_forced exact_elimination). No value moves. Still to do: gg_four_strand and qbeta_lepton_strand charpoly fallbacks (real coefficients at q0), mtower, colour_weights, borromean_extra, six_strand_pair, w10, weaving_kashaev, energy_scale_bridge, six_weight, proton normalisers, proton_q3 krawczyk and probe, mn_d2 and mn_vertex, and the float LP and MILP probes.
+
+## 2026-12-22 18:5xZ the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR) takes the rest
+The Bohr thread has handed it over. Batch 3 is on branch claude/sdx8-k455-batch3, stacked on PR 17512 (5881a9b05cf). It covers the 49 files still counted there.
