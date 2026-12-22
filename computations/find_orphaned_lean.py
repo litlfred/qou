@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 1))
 import os
 
-repo_root = '/home/litlfred/space_cats/qou'
+repo_root = _REPO
 content_root = os.path.join(repo_root, 'folio/quantum-observable-universe')
 lean_root = os.path.join(content_root, 'lean')
 

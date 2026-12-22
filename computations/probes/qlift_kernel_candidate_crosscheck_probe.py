@@ -358,7 +358,10 @@ def main():
         "t3_c2_kernel_bar",
         computed=bool(t3["c2_kernel_bar"]["pass"]), expected=True,
         source="C2 kernel bar-symmetry under q -> 1/q, to TOL_EXACT")
-    out = _bldr.save()
+    out = _bldr.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "evaluated on a fixed grid of sample q; 1.10998 is a sample point, no pinned q0 is read",
+    })
     print(f"witness written: {out}")
 
 

@@ -3,6 +3,7 @@ import sys, os, json, time
 from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 HERE = os.path.dirname(os.path.abspath(__file__)); COMPD = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, COMPD); sys.path.insert(0, os.path.join(HERE, "..", "composite_beta_error_split"))
+import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path; qou-pa02)
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)

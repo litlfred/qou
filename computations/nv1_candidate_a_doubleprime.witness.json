@@ -1,7 +1,4 @@
 {
-  "scriptFile": "nv1_candidate_a_doubleprime.py",
-  "engine": "python",
-  "auditOnly": "docs/audits/2026-05-03-nv1-candidate-a-doubleprime-test.md",
   "name": "nv1_candidate_a_doubleprime",
   "description": "Test of the q-deformed Plancherel sum hypothesis N_v = sum_{lambda |- 9} dim_q V_lambda * f_lambda |_{q=q_0} vs the CODATA-G_F-back-solved value N_v = 1,445,519. Source: docs/audits/2026-05-02-nv-frob-filter-conjectures.md lines 129-159.",
   "computation": "nv1_candidate_a_doubleprime",
@@ -415,5 +412,15 @@
   },
   "verdict": "fail",
   "verdict_note": "Relative deviation -0.662 exceeds CODATA precision substantially; q-deformed Plancherel sum is falsified.",
-  "timing_seconds": 0.013695478439331055
+  "timing_seconds": 0.013256311416625977,
+  "auditOnly": "docs/audits/2026-05-03-nv1-candidate-a-doubleprime-test.md",
+  "scriptFile": "nv1_candidate_a_doubleprime.py",
+  "scriptHash": "85c2e907a689",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "commitSha": "1ac8f40324822557babb3fe5e9b068dde06da249",
+  "engine": "python",
+  "computedAt": "2026-12-22T17:43:56.201911+00:00",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
