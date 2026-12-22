@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.Lie.Subalgebra
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import QOU.Core.KohnoThm128Algebra
+import QOU.Core.KohnoThm128Tq
 
 /-!
 # Kohno, Theorem 1.2.8: KZ monodromy is Jimbo's R-matrix representation
@@ -87,9 +88,10 @@ all solutions (they exist and are unique; not re-proved here).
 ## Where the proofs live
 
 Archimedean step: T2 `qK_zero`. The abstract two-strand intertwiner (`invol`, `invol_sq`,
-`intertwine`) is in `QOU.Core.KohnoThm128Algebra`, and so is Kohno's `T(q)` with its coordinate
+`intertwine`) is in `QOU.Core.KohnoThm128Algebra`. Kohno's `T(q)` with its coordinate
 lemmas (`kohnoT`, `K0`–`K2`, `kohnoT_lin`, `rev2`, `kohnoT_eq_rCheckN`, `kohnoT_sq`, `kohnoT_one`,
-`siteProd`, `multiDiag`, `cartanK`, `Tsite`, `Tsite_lin`; owner card 2026-12-22). The remaining five analytic statements are
+`siteProd`, `multiDiag`, `cartanK`, `Tsite`, `Tsite_lin`) is in `QOU.Core.KohnoThm128Tq`
+(owner card 2026-12-22). The remaining five analytic statements are
 one per module in the `KohnoThm128/` chain, ending at `kohnoTypeA_two`; import
 `QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeATwo` for all of them.
 -/
