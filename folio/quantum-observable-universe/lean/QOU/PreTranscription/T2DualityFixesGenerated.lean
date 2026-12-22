@@ -14,7 +14,7 @@ import Mathlib.RingTheory.Adjoin.Basic
 
 set_option autoImplicit false
 
-namespace QOU.PreTranscription.T0DualityFixesGenerated
+namespace QOU.PreTranscription.T2DualityFixesGenerated
 
 theorem duality_eq_id {K : Type*} [CommRing K] (D : K →+* K) (S : Set K)
     (hS : Algebra.adjoin ℤ S = ⊤) (hD : ∀ s ∈ S, D s = s) : D = RingHom.id K := by
@@ -28,4 +28,4 @@ theorem fixed_of_generated {K : Type*} [CommRing K] (D : K →+* K) (S : Set K)
     (hS : Algebra.adjoin ℤ S = ⊤) (hD : ∀ s ∈ S, D s = s) (x : K) : D x = x := by
   rw [duality_eq_id D S hS hD]; rfl
 
-end QOU.PreTranscription.T0DualityFixesGenerated
+end QOU.PreTranscription.T2DualityFixesGenerated
