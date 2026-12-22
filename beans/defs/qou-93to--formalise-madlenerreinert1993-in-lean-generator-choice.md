@@ -1,5 +1,6 @@
 ---
 # qou-93to
+$schema: bean/1.0.0
 title: Formalise madlenerreinert1993 in Lean (lem:generator-choice, provedIn)
 status: completed
 type: task

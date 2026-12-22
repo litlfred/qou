@@ -1,5 +1,6 @@
 ---
 # qou-jyax
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:hoefsmit-seminormal-form (provedIn hoefsmit1974)
 status: completed
 type: task
