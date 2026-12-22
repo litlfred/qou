@@ -10,7 +10,7 @@ tags:
     - cited-result
     - muon
 created_at: 2026-12-18T18:00:00Z
-updated_at: 2026-12-22T15:20:08Z
+updated_at: 2026-12-22T15:39:23Z
 parent: qou-sd9s
 ---
 
@@ -22,3 +22,8 @@ Citation-to-formalise bean (owner, 2026-12-11: "external citation counts as a pr
 2. The peripheral signs (meridian trace ±2, longitude trace −2, both checked in Lean) are Park's spin-structure labels (ε_m, ε_ℓ). J. Park, *Reidemeister torsion, complex volume and Zograf infinite product for hyperbolic 3-manifolds*, Geom. Topol. 23 (2019) 3687–3734, arXiv:1712.08270, §5.
 
 Done when: a Lean statement over a commutative ring (Kern operators, no Matrix, no ℝ) identifies the Wada quotient of a two-generator one-relator presentation with the torsion of the presentation 2-complex, and Fig8ExactTorsion uses it.
+
+
+## Design (2026-12-22, proton-mass thread)
+Basis-free layer, no Matrix: M free finite over a commutative ring, d1 : M -> M x M, m |-> ((X-1)m, (Z-1)m); d2 : M x M -> M, (u,v) |-> A u + B v with A = Phi(dr/dx), B = Phi(dr/dz); d2 d1 = 0 is the Fox fundamental formula. For any section S (d2 S = id) the Milnor torsion is tau_S = det(d1.coprod S). Key identity, no invertibility or exactness needed: [[A,B],[0,1]] * [[X-1,S1],[Z-1,S2]] = [[0,1],[Z-1,S2]], so det A * tau_S = (-1)^n det(Z-1). Hence tau is independent of S when det A is a nonzerodivisor, and the Wada quotient det A / det(Z-1) = (-1)^n / tau (Kitano).
+Blocker found: Mathlib has no basis-free block-triangular det on M x M (only det_prodMap, det_comp). Proving det[[A,B],[0,1]] = det A and det[[0,1],[C,D]] = (-1)^n det C needs a Matrix bridge (fromBlocks), and a new file using the identifier Matrix fails matrix-use --check (NEW). Options: a MathlibExt helper allowed by the matrix-to-end skill item 4 (needs a baseline decision), or prove the two block lemmas on Kern directly (needs Kern det multiplicativity, not yet in Fig8ExactTorsion). Owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqg5x8tiph2wjuNimWC284ju3 pending.
