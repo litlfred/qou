@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1042",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1042",
+      "ref": "docs/coordination/owner-rulings.md#L1047",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1047",
       "quote": "State all three, derive blind … Which strong-volume assertions should be stated first?"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1042"
+      "note": "from owner-rulings.md line 1047"
     }
   ],
   "summary": "Strong-volume deficit: state all three candidate assertions as Lean classes (no instances), derive each weight blind, compare with the fitted constant only afterwards",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1042",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1047",
   "tags": {
     "roles": [
       "adjudicator",

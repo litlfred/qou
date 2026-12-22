@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2180",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
+  "decides": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
+  "statement": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop holonomies as ordered products of face curvatures, and evaluating the action through that product is stated as a reading, not a theorem; the Gröbner–Shirshov normal form reduces the product of a nucleus's crossing factors to an exact normal form whose trace gives the mass. The defined term \"crossing energy\" (writhe and trace degree) is not used for the GS step, since it names a different quantity.",
+  "topics": [
+    "mass",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1415",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1415",
+      "quote": "abstract missing .. categatio action calculated as tracece via non-abela stokes....., where GS caculcatiosn are the calulcation of crossing energys (or whatever correct languages is)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14882"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1415"
+    }
+  ],
+  "summary": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1415",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

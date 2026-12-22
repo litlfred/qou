@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L466",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L466",
+      "ref": "docs/coordination/owner-rulings.md#L471",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L471",
       "quote": "Hard to read table, different units on different columns, unexplained notatons. How is it orh … Percent, like −2.4 × 10−9 % … Also unclear what derived vs conditiknal from table"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 466"
+      "note": "from owner-rulings.md line 471"
     }
   ],
   "summary": "The accuracy page shows every relative error in percent, written with a power of ten (e.g",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L466",
+  "targetLabel": "docs/coordination/owner-rulings.md#L471",
   "tags": {
     "roles": [
       "adjudicator",

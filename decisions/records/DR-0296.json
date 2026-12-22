@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L571",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L571",
+      "ref": "docs/coordination/owner-rulings.md#L576",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L576",
       "quote": "single photon in what is otherwise a vacuum, what happens? no longer a vacuum b/c of that photon. compute pressure? … one computational step is one q level, photon as tangent in Dist … P1, P2"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 571"
+      "note": "from owner-rulings.md line 576"
     }
   ],
   "summary": "Quantum pressure of a world holding a single photon: derive `P_qV_q = T_q` for one knot (P1), then a radiation-pressure reading with the photon as a tangent vector in the contact…",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L571",
+  "targetLabel": "docs/coordination/owner-rulings.md#L576",
   "tags": {
     "roles": [
       "adjudicator",

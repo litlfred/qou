@@ -1,0 +1,136 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2464",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
+  "decides": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
+  "statement": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional gauge inheritance of the q-connection) get corrected statements.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1640",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1640",
+      "quote": "Open one PR with all seven"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2bhHKqoTaQh8o7WJ1GskHZ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#17141",
+      "url": "https://github.com/litlfred/qou/pull/17141"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-pbgp"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-1byl"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3e6u"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fps7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-m3ui"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vor4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3ovr"
+    },
+    {
+      "kind": "file",
+      "ref": "`quantum-observable-universes/`; old wording in fsh-guts `superseded-wording/2026-12-22-seven-qou-conjectures/`; decision record DR-1172"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1640"
+    }
+  ],
+  "summary": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1640",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17141",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

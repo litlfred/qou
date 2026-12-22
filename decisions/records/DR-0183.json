@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L595",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L595",
+      "ref": "docs/coordination/owner-rulings.md#L600",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L600",
       "quote": "Also fix baryon mass class"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 595"
+      "note": "from owner-rulings.md line 600"
     }
   ],
   "summary": "No CODATA literal inside a formal Lean class: `codata_consistent` (α_EM fixed point) and `proton_matches_codata` / `neutron_matches_codata` (Borromean baryon mass) are removed…",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L595",
+  "targetLabel": "docs/coordination/owner-rulings.md#L600",
   "tags": {
     "roles": [
       "adjudicator",

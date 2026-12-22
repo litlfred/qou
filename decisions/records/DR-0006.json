@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L488",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L488"
+      "ref": "docs/coordination/owner-rulings.md#L493",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L493"
     }
   ],
   "decidedAt": "2026-11-20",
@@ -45,14 +45,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 488"
+      "note": "from owner-rulings.md line 493"
     }
   ],
   "summary": "No phone / push notifications",
   "createdAt": "2026-11-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L488",
+  "targetLabel": "docs/coordination/owner-rulings.md#L493",
   "tags": {
     "roles": [
       "adjudicator",

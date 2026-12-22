@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1192",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1192",
+      "ref": "docs/coordination/owner-rulings.md#L1197",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1197",
       "quote": "Steward full-history clone (Recommended)"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1192"
+      "note": "from owner-rulings.md line 1197"
     }
   ],
   "summary": "Main is merged into conflicted PRs from one full-history steward clone (merge commits, no rebase), deleted afterwards",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1192",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1197",
   "tags": {
     "roles": [
       "adjudicator",

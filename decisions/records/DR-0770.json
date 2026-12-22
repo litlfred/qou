@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L263",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L263",
+      "ref": "docs/coordination/owner-rulings.md#L268",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L268",
       "quote": "Reclassify 12, bean the other 11"
     }
   ],
@@ -85,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 263"
+      "note": "from owner-rulings.md line 268"
     }
   ],
   "summary": "Mass-theory results with no possible proof: the 12 whose only support is a fit, a data match or a benchmark become remarks; each of the 11 ill-posed statements gets a bean",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L263",
+  "targetLabel": "docs/coordination/owner-rulings.md#L268",
   "tags": {
     "roles": [
       "adjudicator",

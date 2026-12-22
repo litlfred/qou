@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L882",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L882",
+      "ref": "docs/coordination/owner-rulings.md#L887",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L887",
       "quote": "where exactrly did this come from? should be credited to me i dont think... these are traditional results? why spearate paper? needs to be in mathlib-contrib or so? ... where did this come from = https://litlfred.github.io/qou/en/pl-knot-topology/index.html … Remove pl-knot-topology from 'litlfred's Papers' in folio.ts & package/export it for separate mathlib-contrib / upstream Mathlib (fixing any <=5 QOU cross-paper citations to Reidemeister 1932 / Alexander 1923 + direct Lean refs)"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 882"
+      "note": "from owner-rulings.md line 887"
     }
   ],
   "summary": "Remove `folio/pl-knot-topology/` from `litlfred's Papers` (`folio/folio.ts`) and stage it on a standalone `mathlib-contrib` export branch (`Option 1`)",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L882",
+  "targetLabel": "docs/coordination/owner-rulings.md#L887",
   "tags": {
     "roles": [
       "adjudicator",

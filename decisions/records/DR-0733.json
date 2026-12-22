@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1049",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1049",
+      "ref": "docs/coordination/owner-rulings.md#L1054",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1054",
       "quote": "Us government is open access when published on the website … Just need to make sure US government has attribution"
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1049"
+      "note": "from owner-rulings.md line 1054"
     }
   ],
   "summary": "U.S. government works are open access when published on the agency's website; they need attribution to the agency",
   "createdAt": "2026-12-06",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1049",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1054",
   "tags": {
     "roles": [
       "adjudicator",

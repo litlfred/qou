@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L917",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L917",
+      "ref": "docs/coordination/owner-rulings.md#L922",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L922",
       "quote": "Test spin reading on 14C"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 917"
+      "note": "from owner-rulings.md line 922"
     }
   ],
   "summary": "The bond letter's exchange sign: test the spin reading (letter deforms spin, isospin fixed by Pauli antisymmetry) on ¹⁴C and ¹⁴N before any ruling; nothing is wired until the…",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L917",
+  "targetLabel": "docs/coordination/owner-rulings.md#L922",
   "tags": {
     "roles": [
       "adjudicator",

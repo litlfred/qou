@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1198",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1198",
+      "ref": "docs/coordination/owner-rulings.md#L1203",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1203",
       "quote": "Named choices, no number change … try derive fitted … make sure tracked"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1198"
+      "note": "from owner-rulings.md line 1203"
     }
   ],
   "summary": "The typed constants of the production nuclear arm (#13354 arm_4) are registered as named choices N50–N54 (Nilsson l² coefficient 11/500; chamber point (400, 26, 10) with gaps…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1198",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1203",
   "tags": {
     "roles": [
       "adjudicator",

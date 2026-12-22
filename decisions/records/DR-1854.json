@@ -1,0 +1,146 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1854",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "decides": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "statement": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent narrative–Lean review), then drain the result-completeness backlog (baseline 194) in draft PRs of at most 15 blocks, Vol I–II first; a result that cannot be proved is reclassified to a conjecture with a tracking bean only after a corpus grep, and statement changes go back to the owner as card questions.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Revive 3 drafts, then drain 194 (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1231",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1231",
+      "quote": "Revive 3 drafts, then drain 194 (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13037",
+      "url": "https://github.com/litlfred/qou/pull/13037"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13059",
+      "url": "https://github.com/litlfred/qou/pull/13059"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13103",
+      "url": "https://github.com/litlfred/qou/pull/13103"
+    },
+    {
+      "kind": "file",
+      "ref": "`skills/local/result-completeness.md`; PRs #13037, #13059, #13103"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1231"
+    }
+  ],
+  "summary": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1231",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13037",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13059",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13103",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

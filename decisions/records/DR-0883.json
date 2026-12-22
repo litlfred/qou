@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1140",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1140",
+      "ref": "docs/coordination/owner-rulings.md#L1145",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1145",
       "quote": "Apply all 18"
     },
     {
@@ -79,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1140"
+      "note": "from owner-rulings.md line 1145"
     }
   ],
   "summary": "Apply all 18 statement fixes from the 51-proof QA rerun: restate, narrow or reclassify each statement so it claims only what its proof proves; no number moves",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1140",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1145",
   "tags": {
     "roles": [
       "adjudicator",

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L901",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L901",
+      "ref": "docs/coordination/owner-rulings.md#L906",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L906",
       "quote": "can we make all of this explict and lean prove? … Only a reading: that a physical collision is this gluing of q-spheres. --> not physcial, but you can talk abuot electrical networks and activation/rebound enegy etc. everything but making the claim in the physcial realm. just make sure all terms exist in math ontology,"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 901"
+      "note": "from owner-rulings.md line 906"
     }
   ],
   "summary": "Knot operators on the graph tower: state the interaction as gluing of electrical networks (activation / rebound energy) in mathematical terms only, and Lean-prove it explicitly",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L901",
+  "targetLabel": "docs/coordination/owner-rulings.md#L906",
   "tags": {
     "roles": [
       "adjudicator",

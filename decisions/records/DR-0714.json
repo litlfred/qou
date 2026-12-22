@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1029",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1029",
+      "ref": "docs/coordination/owner-rulings.md#L1034",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1034",
       "quote": "A: convention tied to crossings"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1029"
+      "note": "from owner-rulings.md line 1034"
     }
   ],
   "summary": "The sign of hypercharge is a convention, recorded as named choice N41: the electron (σ₀σ₁σ₀ with primal weights) has charge −1",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1029",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1034",
   "tags": {
     "roles": [
       "adjudicator",

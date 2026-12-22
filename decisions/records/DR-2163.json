@@ -1,0 +1,94 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2163",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Add both true versions of Foth–Leitner Lemma 3.6 beside erratum E3.1: the pointwise statement (the rank of a nonzero 4-vector is 4 or at least 6, never 1, 2, 3 or 5), with Lean…",
+  "decides": "Add both true versions of Foth–Leitner Lemma 3.6 beside erratum E3.1: the pointwise statement (the rank of a nonzero 4-vector is 4 or at least 6, never 1, 2, 3 or 5), with Lean…",
+  "statement": "Add both true versions of Foth–Leitner Lemma 3.6 beside erratum E3.1: the pointwise statement (the rank of a nonzero 4-vector is 4 or at least 6, never 1, 2, 3 or 5), with Lean, and the Nambu–Poisson version (rank 0 or 4), cited.",
+  "topics": [
+    "lean",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Both true versions, with Lean",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1398",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1398",
+      "quote": "Both true versions, with Lean"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Show the full Foth–Leitner paper on its page\""
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1398"
+    }
+  ],
+  "summary": "Add both true versions of Foth–Leitner Lemma 3.6 beside erratum E3.1: the pointwise statement (the rank of a nonzero 4-vector is 4 or at least 6, never 1, 2, 3 or 5), with Lean…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1398",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

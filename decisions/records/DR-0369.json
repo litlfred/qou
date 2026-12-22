@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L730",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L730",
+      "ref": "docs/coordination/owner-rulings.md#L735",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L735",
       "quote": "make sure written up in apper what is proeved/conjecrueded. merge them"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 730"
+      "note": "from owner-rulings.md line 735"
     }
   ],
   "summary": "Write up in the paper what the M_tower work has proved and what it has conjectured, then merge",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L730",
+  "targetLabel": "docs/coordination/owner-rulings.md#L735",
   "tags": {
     "roles": [
       "adjudicator",

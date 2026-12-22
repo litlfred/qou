@@ -1,0 +1,108 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2435",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it",
+  "decides": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it",
+  "statement": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "site",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1079",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1079",
+      "quote": "Merge, then re-pin"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7SnGeUSiZts7CDwWjvPxG8"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#17225",
+      "url": "https://github.com/litlfred/qou/pull/17225"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #17225"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1079"
+    }
+  ],
+  "summary": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1079",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17225",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

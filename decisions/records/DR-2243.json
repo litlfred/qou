@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2243",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
+  "decides": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
+  "statement": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch.",
+  "topics": [
+    "lean",
+    "knowledge-graph",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1461",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1461",
+      "quote": "for the KG node for a theorem/proof/lean, we should really add a fourth markdown component \"proof sketch\" which is indicates : nor intended to be full human narrative proof. existing proofs blocks that should be reviewed to see if the are only sketches and QA warn should be set. write Proof(sketch) if a proof full lean formalization. then write Proof( lean verified)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#324",
+      "url": "https://github.com/litlfred/qou/pull/324"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#2693",
+      "url": "https://github.com/litlfred/qou/pull/2693"
+    },
+    {
+      "kind": "file",
+      "ref": "folio-assistant-sci #324, cat-harness-tools #2693, this PR"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1461"
+    }
+  ],
+  "summary": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1461",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "324",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "2693",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

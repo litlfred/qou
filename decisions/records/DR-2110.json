@@ -1,0 +1,129 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2110",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The four results conj:q-logarithm-exists, conj:q-logarithm-unique, conj:q-heat-equation-exists and conj:q-heat-equation-unique get ring-first Lean proofs (divided powers, no…",
+  "decides": "The four results conj:q-logarithm-exists, conj:q-logarithm-unique, conj:q-heat-equation-exists and conj:q-heat-equation-unique get ring-first Lean proofs (divided powers, no…",
+  "statement": "The four results conj:q-logarithm-exists, conj:q-logarithm-unique, conj:q-heat-equation-exists and conj:q-heat-equation-unique get ring-first Lean proofs (divided powers, no fractions, no new axioms) and return to propositions with explanatory narrative proofs.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1344",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1344"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14544",
+      "url": "https://github.com/litlfred/qou/pull/14544"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-6o9r"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-y3q5"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-q8wh"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mpxa"
+    },
+    {
+      "kind": "file",
+      "ref": "Issue #14544; beans qou-6o9r, qou-y3q5, qou-q8wh, qou-mpxa"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1344"
+    }
+  ],
+  "summary": "The four results conj:q-logarithm-exists, conj:q-logarithm-unique, conj:q-heat-equation-exists and conj:q-heat-equation-unique get ring-first Lean proofs (divided powers, no…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1344",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14544",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2318",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
+  "decides": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
+  "statement": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean docstring Reading follows the 2026-12-05 label (d on K = q); (3) the n–p traced volume is to be restated on the fibre weights (new math, numbers may move).",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Fix the sentence",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1546",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1546",
+      "quote": "Fix the sentence … Update the explanation … Restate on weights … lean prove all"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuSQwZ8YKaKg58K69EiirRe8"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu71NUb4iuZbT3AnggNtjkzd"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHb1P59kA46FBojn7a6KBHj"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-q1a4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-juqp"
+    },
+    {
+      "kind": "file",
+      "ref": "PR 15808; beans qou-q1a4, qou-juqp"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1546"
+    }
+  ],
+  "summary": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1546",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1869",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "decides": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "statement": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit.",
+  "topics": [
+    "decision-cards",
+    "accuracy",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Test all three as arms",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1182",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1182",
+      "quote": "Test all three as arms … Yes, that reading (Recommended) … Yes, derive κ_W then 3 arms (Recommended) … derive. not fit … B: derive G·A from V₀₁ like-pair edges (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13413",
+      "url": "https://github.com/litlfred/qou/pull/13413"
+    },
+    {
+      "kind": "file",
+      "ref": "coordinator thread; #13413"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1182"
+    }
+  ],
+  "summary": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1182",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13413",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

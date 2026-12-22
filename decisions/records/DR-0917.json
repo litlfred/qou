@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L205",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L205",
+      "ref": "docs/coordination/owner-rulings.md#L210",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L210",
       "quote": "G09 chirality self-pairing … Move after rewording; its light-isotope table stays behind as a remark … G28 bond order ≤ 3 … Move to braids, reworded without chemistry terms … Split Frobenius-selection table … Its proton/neutron/deuteron witness table becomes a remark that stays in mass-theory … Re-home physical-elaborations … Its 5 unrelated results each go to their own topic"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 205"
+      "note": "from owner-rulings.md line 210"
     }
   ],
   "summary": "Held-back structural-move groups: move all four",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L205",
+  "targetLabel": "docs/coordination/owner-rulings.md#L210",
   "tags": {
     "roles": [
       "adjudicator",

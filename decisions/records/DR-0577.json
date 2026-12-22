@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L923",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L923",
+      "ref": "docs/coordination/owner-rulings.md#L928",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L928",
       "quote": "Search 7-8 vertices first … Keep V(2)3, search 9-10 first"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 923"
+      "note": "from owner-rulings.md line 928"
     }
   ],
   "summary": "The bond letter stays V(2)³; junction words were searched to 10 vertices first",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L923",
+  "targetLabel": "docs/coordination/owner-rulings.md#L928",
   "tags": {
     "roles": [
       "adjudicator",

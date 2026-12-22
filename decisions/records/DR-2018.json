@@ -1,0 +1,88 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2018",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "A handover (swarm work item, steward or sibling section file) older than 2 hours means its agent has stalled; another manager may take over its role and queue",
+  "decides": "A handover (swarm work item, steward or sibling section file) older than 2 hours means its agent has stalled; another manager may take over its role and queue",
+  "statement": "A handover (swarm work item, steward or sibling section file) older than 2 hours means its agent has stalled; another manager may take over its role and queue.",
+  "topics": [
+    "merge",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1308",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1308",
+      "quote": "The skills and processes should say that handovers are updated every 30 minutes, so if you see something that's been more than an hour or two you know it's installed. … Let's say anything over 2 hrs counts as stalled"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "skills swarm-sibling-launch §1, epic-continuity-and-stall-handover §2"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1308"
+    }
+  ],
+  "summary": "A handover (swarm work item, steward or sibling section file) older than 2 hours means its agent has stalled; another manager may take over its role and queue",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1308",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

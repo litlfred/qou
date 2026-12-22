@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2342",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
+  "decides": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
+  "statement": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the Lean-proved `lem:degree-max-plus-homomorphism`, and `conj:least-action-principle` (tracking bean qou-0fgy), stated on positive (Frobenius-feasible) word sets only, after the preregistered H₃ test (positive words pass 511/511, mixed words fail).",
+  "topics": [
+    "lean",
+    "beans",
+    "decision-cards",
+    "named-choices",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Definition, lemma, conjecture",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L66",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L66",
+      "quote": "Definition, lemma, conjecture … What is the 6th? … N12 fix/resolve? … Are shortest words also minimal once quantum pressure positive?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-0fgy"
+    },
+    {
+      "kind": "file",
+      "ref": "`def:dequantised-action`, `lem:degree-max-plus-homomorphism`, `conj:least-action-principle`"
+    }
+  ],
+  "decidedAt": "2026-12-20",
+  "raisedAt": "2026-12-20",
+  "history": [
+    {
+      "at": "2026-12-20",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 66"
+    }
+  ],
+  "summary": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
+  "createdAt": "2026-12-20",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L66",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

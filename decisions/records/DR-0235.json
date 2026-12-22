@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L628",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L628",
+      "ref": "docs/coordination/owner-rulings.md#L633",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L633",
       "quote": "or maybe q direction is backwards? commutativiy is future state = heat death? … align to aeon unless downstream impacts... maybe time direction defintion needs realginment... … time diretion = cauasal pressure.... how does that align to CCC needs? … Adopt it, draft edits"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 628"
+      "note": "from owner-rulings.md line 633"
     }
   ],
   "summary": "Cosmological direction of q: the Big Bang is q → ∞ and heat death is q → 1⁺, aligned to conformal cyclic cosmology",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L628",
+  "targetLabel": "docs/coordination/owner-rulings.md#L633",
   "tags": {
     "roles": [
       "adjudicator",

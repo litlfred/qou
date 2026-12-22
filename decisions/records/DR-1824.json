@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1824",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The 7 blocks that used Re_q = 2/(q−1) are drafted with the single-chart flow-scale Reynolds number Re(N) = 2N (q enters only through log_q), on PR #13091 for review; tracked by…",
+  "decides": "How should the 7 blocks still using Re_q = 2/(q−1) be handled?",
+  "statement": "The 7 blocks that used Re_q = 2/(q−1) are drafted with the single-chart flow-scale Reynolds number Re(N) = 2N (q enters only through log_q), on PR #13091 for review; tracked by bean `qou-jwjg`.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Bean them, edit nothing",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L188",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L188",
+      "quote": "Bean them, edit nothing … Fix them"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13091",
+      "url": "https://github.com/litlfred/qou/pull/13091"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jwjg"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-jwjg`; `docs/audits/2026-12-07-nu-q-which-half.md` §10; PR #13091"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 188"
+    }
+  ],
+  "summary": "The 7 blocks that used Re_q = 2/(q−1) are drafted with the single-chart flow-scale Reynolds number Re(N) = 2N (q enters only through log_q), on PR #13091 for review; tracked by…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L188",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13091",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

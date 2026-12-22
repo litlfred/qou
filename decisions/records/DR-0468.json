@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L829",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L829",
+      "ref": "docs/coordination/owner-rulings.md#L834",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L834",
       "quote": "Record derived (Recommended)"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 829"
+      "note": "from owner-rulings.md line 834"
     }
   ],
   "summary": "The braid relation derives the cable coefficients of (a-0)",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L829",
+  "targetLabel": "docs/coordination/owner-rulings.md#L834",
   "tags": {
     "roles": [
       "adjudicator",

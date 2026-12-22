@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L604",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L604"
+      "ref": "docs/coordination/owner-rulings.md#L609",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L609"
     }
   ],
   "effects": [
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 604"
+      "note": "from owner-rulings.md line 609"
     }
   ],
   "summary": "α_EM: keep both q pins with the ≈80 ppb proton/muon spread shown on every α row; keep the canonical α_EM form open with labelled arms (qou-aemx unchanged)",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L604",
+  "targetLabel": "docs/coordination/owner-rulings.md#L609",
   "tags": {
     "roles": [
       "adjudicator",

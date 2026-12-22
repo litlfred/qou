@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L778",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L778",
+      "ref": "docs/coordination/owner-rulings.md#L783",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L783",
       "quote": "review discussion for applicability … Run cable probe (Recommended)"
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 778"
+      "note": "from owner-rulings.md line 783"
     }
   ],
   "summary": "Binding: run the 3-cable exchange probe (F10j(b)); pasted discussion reviewed for applicability",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L778",
+  "targetLabel": "docs/coordination/owner-rulings.md#L783",
   "tags": {
     "roles": [
       "adjudicator",

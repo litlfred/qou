@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1106",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1106",
+      "ref": "docs/coordination/owner-rulings.md#L1111",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1111",
       "quote": "Close all five"
     },
     {
@@ -128,14 +128,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1106"
+      "note": "from owner-rulings.md line 1111"
     }
   ],
   "summary": "Five beans answered by the q-Borel no-gos are closed: `qou-hok7`, `qou-ix0x`, `qou-mbz4`, `qou-p443`, `qou-gh6m`",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1106",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1111",
   "tags": {
     "roles": [
       "adjudicator",

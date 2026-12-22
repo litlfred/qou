@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2008",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
+  "decides": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
+  "statement": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1291",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1291",
+      "quote": "That seems that we should put the block in conjecturally. … Open the PR now"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHqkri5Fmwwnzwrka9AymWD"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14235",
+      "url": "https://github.com/litlfred/qou/pull/14235"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-60sp"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14235, bean `qou-60sp`"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1291"
+    }
+  ],
+  "summary": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1291",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14235",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

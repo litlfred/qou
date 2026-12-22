@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L775",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L775",
+      "ref": "docs/coordination/owner-rulings.md#L780",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L780",
       "quote": "I expected the accuracy tables to update cause I thought there would be a new formula so please let us figure out what we need to do to get there … keep researcing even though adopted... it is provisiional"
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 775"
+      "note": "from owner-rulings.md line 780"
     }
   ],
   "summary": "Derived mass tower adopted PROVISIONALLY for production; keep researching",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L775",
+  "targetLabel": "docs/coordination/owner-rulings.md#L780",
   "tags": {
     "roles": [
       "adjudicator",

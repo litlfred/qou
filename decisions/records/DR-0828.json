@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1083",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1083",
+      "ref": "docs/coordination/owner-rulings.md#L1088",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1088",
       "quote": "Retire N25 … Apply both"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1083"
+      "note": "from owner-rulings.md line 1088"
     }
   ],
   "summary": "Register: N25 retired as derived from N20, with N20 reworded as totality (the mass formula is defined at every fugacity x ≥ 0 and every q > 1); N17 merged into N18, with N18…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1083",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1088",
   "tags": {
     "roles": [
       "adjudicator",

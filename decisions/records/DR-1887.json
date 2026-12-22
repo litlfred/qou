@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1887",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
+  "decides": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
+  "statement": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and since E = b_σ(1+2w_⊥) ≤ 3b_σ < D₀ for every w_⊥ ≤ 1 no lateral weight closes the gap. The embeddable-knot-operator witness is re-stamped and the two sentences that said \"overbinds / 1.42× / w_⊥ ∈ [0.3, 0.7] brackets it\" and \"the energy is an upper bound\" are rewritten to say the energy is open.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Re-stamp + fix text (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1237",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1237",
+      "quote": "Re-stamp + fix text (Recommended)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13529",
+      "url": "https://github.com/litlfred/qou/pull/13529"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-c45y"
+    },
+    {
+      "kind": "file",
+      "ref": "qou-c45y; PR #13529"
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1237"
+    }
+  ],
+  "summary": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1237",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13529",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

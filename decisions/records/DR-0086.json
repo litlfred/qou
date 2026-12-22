@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L518",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L518"
+      "ref": "docs/coordination/owner-rulings.md#L523",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L523"
     }
   ],
   "effects": [
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 518"
+      "note": "from owner-rulings.md line 523"
     }
   ],
   "summary": "`rem:torus-knot-generators-interpretation` updated to the 11-21 electron",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L518",
+  "targetLabel": "docs/coordination/owner-rulings.md#L523",
   "tags": {
     "roles": [
       "adjudicator",

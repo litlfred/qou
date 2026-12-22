@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1150",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1150",
+      "ref": "docs/coordination/owner-rulings.md#L1155",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1155",
       "quote": "Split it"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1150"
+      "note": "from owner-rulings.md line 1155"
     }
   ],
   "summary": "`prop:fermion-boson-knot-link` is split: the proposition keeps the proved topological part (the closure of σ₀ⁿ ∈ B₂ is a knot iff n is odd, a two-component link iff n is even…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1150",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1155",
   "tags": {
     "roles": [
       "adjudicator",

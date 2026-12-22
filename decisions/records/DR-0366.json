@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L727",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L727",
+      "ref": "docs/coordination/owner-rulings.md#L732",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L732",
       "quote": "Conditional on P (Recommended)"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 727"
+      "note": "from owner-rulings.md line 732"
     }
   ],
   "summary": "The tower-term proposition is stated \"proved, conditional on P (bar covariance of the tower functional)\", replacing \"conditional on the symmetric [n]_q\"",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L727",
+  "targetLabel": "docs/coordination/owner-rulings.md#L732",
   "tags": {
     "roles": [
       "adjudicator",

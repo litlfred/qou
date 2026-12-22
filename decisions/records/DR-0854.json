@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1109",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1109",
+      "ref": "docs/coordination/owner-rulings.md#L1114",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1114",
       "quote": "Score on differences now"
     },
     {
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1109"
+      "note": "from owner-rulings.md line 1114"
     }
   ],
   "summary": "The SU(4) P-label ladder step is judged on finite-difference statistics (four-point Δ, isobaric cusp), which cancel the smooth strong-volume deficit; it passed (V1–V3) and is…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1109",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1114",
   "tags": {
     "roles": [
       "adjudicator",

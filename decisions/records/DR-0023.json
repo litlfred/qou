@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L418",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L418"
+      "ref": "docs/coordination/owner-rulings.md#L423",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L423"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 418"
+      "note": "from owner-rulings.md line 423"
     }
   ],
   "summary": "Spin-involution LP-dual statement corrected (card: \"Correct the conclusion\")",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L418",
+  "targetLabel": "docs/coordination/owner-rulings.md#L423",
   "tags": {
     "roles": [
       "adjudicator",

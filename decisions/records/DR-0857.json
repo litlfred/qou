@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1118",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1118",
+      "ref": "docs/coordination/owner-rulings.md#L1123",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1123",
       "quote": "Merge 12866, extend 12 hours"
     }
   ],
@@ -64,7 +64,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1118"
+      "note": "from owner-rulings.md line 1123"
     }
   ],
   "duplicateOf": "DR-0857",
@@ -72,7 +72,7 @@
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1118",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1123",
   "tags": {
     "roles": [
       "adjudicator",

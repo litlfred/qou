@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L902",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L902",
+      "ref": "docs/coordination/owner-rulings.md#L907",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L907",
       "quote": "note by glossary rules, we need things like photon, electron. etc to be defined in lean and index."
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 902"
+      "note": "from owner-rulings.md line 907"
     }
   ],
   "summary": "Physical names (photon, electron, ...) are defined in Lean and indexed: each names a definition block with a Lean declaration, listed in the index of definitions, that `defines`…",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L902",
+  "targetLabel": "docs/coordination/owner-rulings.md#L907",
   "tags": {
     "roles": [
       "adjudicator",

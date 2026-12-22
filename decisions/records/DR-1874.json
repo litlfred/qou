@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1874",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
+  "decides": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
+  "statement": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Evaluate the product (PR 13453)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1199",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1199",
+      "quote": "Evaluate the product (PR 13453)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMDZ7dbJyPa6WvJUboKZESR1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13410",
+      "url": "https://github.com/litlfred/qou/pull/13410"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Finish producer PRs and triage stale drafts\""
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1199"
+    }
+  ],
+  "summary": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1199",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13410",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

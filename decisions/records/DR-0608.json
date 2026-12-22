@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L934",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L934",
+      "ref": "docs/coordination/owner-rulings.md#L939",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L939",
       "quote": "A. Few shared cores, extend … for default, baisc agent/human IO discussion contract should be alsmost scheam freee (e.g. markdown)... everyintn enriches … system-system does scheam contracts do need to have markdown. system-agentic should follow himan-agentic pattern. markdwon + enrichment"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 934"
+      "note": "from owner-rulings.md line 939"
     }
   ],
   "summary": "Few shared contract cores, extended rather than re-invented; the agent/human contract is almost schema-free markdown and everything else enriches it",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L934",
+  "targetLabel": "docs/coordination/owner-rulings.md#L939",
   "tags": {
     "roles": [
       "adjudicator",

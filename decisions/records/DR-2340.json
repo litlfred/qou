@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2340",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has…",
+  "decides": "Record the axiom route to exclusion on V under N20?",
+  "statement": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has $\\psi_0^2 = \\psi_1^2 = 0$); the N20 row gains one sentence saying so, and N20 still chooses the exterior reading on the levels of a slot. Count unchanged (14).",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Lean + one-sentence N20 note",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L45",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L45",
+      "quote": "Lean + one-sentence N20 note"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "Lean `QOU/PreTranscription/T2VacuumKoszulExclusion.lean`; `introduction/intro-named-choices.md` (row N20)"
+    }
+  ],
+  "decidedAt": "2026-12-20",
+  "raisedAt": "2026-12-20",
+  "history": [
+    {
+      "at": "2026-12-20",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 45"
+    }
+  ],
+  "summary": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has…",
+  "createdAt": "2026-12-20",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L45",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2063",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
+  "decides": "How should the dropped Dirac twist be repaired?",
+  "statement": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in Lean), then the sites of the ranked audit on top of it.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Definition, then the sites",
+      "chosen": true
+    },
+    {
+      "label": "Fix the definition first",
+      "chosen": false
+    },
+    {
+      "label": "Fix the high-rank sites only",
+      "chosen": false
+    },
+    {
+      "label": "Record only",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L33",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L33",
+      "quote": "Definition, then the sites"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "audit `/mnt/project-files/dirac-twist-audit-2026-12-15/audit.md`; `def:categorical-module-connection`, `prop:module-connection-twist`; Lean `MathlibExt/CategoryTheory/ModuleConnection.lean`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 33"
+    }
+  ],
+  "summary": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L33",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

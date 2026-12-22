@@ -1,0 +1,120 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1961",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "No ruling on a second Higgs doublet: all options stay open",
+  "decides": "No ruling on a second Higgs doublet: all options stay open",
+  "statement": "No ruling on a second Higgs doublet: all options stay open.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1287",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1287",
+      "quote": "keep all options open. no ruling.."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuTCYHquzHLdnYWfU4wFDiKd"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNaUEHHuDMBrrBxcrnNGBAm"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14160",
+      "url": "https://github.com/litlfred/qou/pull/14160"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-odi6"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14160, bean `qou-odi6`"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1287"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "note": "ledger marks this superseded; successor not resolved automatically"
+    }
+  ],
+  "summary": "No ruling on a second Higgs doublet: all options stay open",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1287",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14160",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L210",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L210"
+      "ref": "docs/coordination/owner-rulings.md#L215",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L215"
     },
     {
       "kind": "card",
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 210"
+      "note": "from owner-rulings.md line 215"
     }
   ],
   "summary": "PR #13227 (Karoubi(TL): TL category, TL ≃ End, fusion, n strands ≅ ⊕ p_k with ballot multiplicities) goes to review now; the quantum-group side (M7 to M9) continues on a new…",
   "createdAt": "2026-12-08",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L210",
+  "targetLabel": "docs/coordination/owner-rulings.md#L215",
   "tags": {
     "roles": [
       "adjudicator",

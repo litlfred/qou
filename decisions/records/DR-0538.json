@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L471",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L471",
+      "ref": "docs/coordination/owner-rulings.md#L476",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L476",
       "quote": "deletion is an auditable event. need that as a formal reusable process in the KG for lots of things."
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 471"
+      "note": "from owner-rulings.md line 476"
     }
   ],
   "summary": "Deletion is an auditable event, as a formal reusable KG process",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L471",
+  "targetLabel": "docs/coordination/owner-rulings.md#L476",
   "tags": {
     "roles": [
       "adjudicator",

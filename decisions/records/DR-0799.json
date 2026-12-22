@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L294",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L294",
+      "ref": "docs/coordination/owner-rulings.md#L299",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L299",
       "quote": "Do all of these"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 294"
+      "note": "from owner-rulings.md line 299"
     }
   ],
   "summary": "Site spacing and Fermi spacing reductions go in by PR, and the five binding conditional classes (`SitePackedCharge`, `OneDensity`, `FermiSpacing`, `ShellTerm`, `PairBonus`) are…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L294",
+  "targetLabel": "docs/coordination/owner-rulings.md#L299",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L796",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L796",
+      "ref": "docs/coordination/owner-rulings.md#L801",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L801",
       "quote": "D = −S, masses ≥ 0 (Recommended)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 796"
+      "note": "from owner-rulings.md line 801"
     }
   ],
   "summary": "Vacuum form D = −S (masses ≥ 0) for the provisional row",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L796",
+  "targetLabel": "docs/coordination/owner-rulings.md#L801",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,99 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2286",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
+  "decides": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
+  "statement": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)².",
+  "topics": [
+    "decision-cards",
+    "alpha-em",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Use h² everywhere",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L62",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L62",
+      "quote": "Use h² everywhere"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9UXAtLRtMA4ciccx9qdeeF"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-19-form-b-alpha-cubic-h-vs-hbar.md`"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 62"
+    }
+  ],
+  "summary": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
+  "createdAt": "2026-12-19",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L62",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

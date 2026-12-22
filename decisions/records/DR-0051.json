@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L504",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L504",
+      "ref": "docs/coordination/owner-rulings.md#L509",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L509",
       "quote": "The statement says the Weyl group and Hecke algebra fold to type B for all n; the Cartan-datum wording goes. Plus the docstring and heading fixes."
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 504"
+      "note": "from owner-rulings.md line 509"
     }
   ],
   "summary": "The type-B folding conjecture is stated at the Coxeter/Hecke level for every n",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L504",
+  "targetLabel": "docs/coordination/owner-rulings.md#L509",
   "tags": {
     "roles": [
       "adjudicator",

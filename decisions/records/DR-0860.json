@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1115",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1115",
+      "ref": "docs/coordination/owner-rulings.md#L1120",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1120",
       "quote": "Restate on real definitions … How should the last 9 content-file axioms be removed?"
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1115"
+      "note": "from owner-rulings.md line 1120"
     }
   ],
   "summary": "The last 9 content-block sibling axioms (the \"degenerate\" group of the 2026-12-05 triage) are removed by restating each on real definitions and proving it; a statement that turns…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1115",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1120",
   "tags": {
     "roles": [
       "adjudicator",

@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L339",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L339",
+      "ref": "docs/coordination/owner-rulings.md#L344",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L344",
       "quote": "Brane-fluid mass ... How do we settle it? … Let B* decide … it m=1 is result---- warn me … q-PV = NT kinetic route -- lets figure that out. need something more inntrisic"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 339"
+      "note": "from owner-rulings.md line 344"
     }
   ],
   "summary": "Brane-fluid mass normalisation (m = 1 in Q_q vs m = ℏ_q in `rem:schrodinger-jet-coaction` vs the q-energy readings): no ruling; let the intrinsic kinetic route B* derive it",
   "createdAt": "2026-11-30",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L339",
+  "targetLabel": "docs/coordination/owner-rulings.md#L344",
   "tags": {
     "roles": [
       "adjudicator",

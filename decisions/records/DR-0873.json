@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1130",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1130",
+      "ref": "docs/coordination/owner-rulings.md#L1135",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1135",
       "quote": "PR plus trace-chart probe"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1130"
+      "note": "from owner-rulings.md line 1135"
     }
   ],
   "summary": "Open a draft PR with the chart-trace (B1/B5) and β-average results, and preregister a search for a chart that is both a class function and obeys the cut law",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1130",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1135",
   "tags": {
     "roles": [
       "adjudicator",

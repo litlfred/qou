@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L766",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L766",
+      "ref": "docs/coordination/owner-rulings.md#L771",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L771",
       "quote": "1\\n2"
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 766"
+      "note": "from owner-rulings.md line 771"
     }
   ],
   "summary": "Orientation: record it as open for r̃_k, and probe the per-colour fidelity chart R̂_k",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L766",
+  "targetLabel": "docs/coordination/owner-rulings.md#L771",
   "tags": {
     "roles": [
       "adjudicator",

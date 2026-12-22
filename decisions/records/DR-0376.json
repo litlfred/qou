@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L737",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L737",
+      "ref": "docs/coordination/owner-rulings.md#L742",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L742",
       "quote": "make this an epic under a miletone - to fix mass formulat."
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 737"
+      "note": "from owner-rulings.md line 742"
     }
   ],
   "summary": "Milestone \"Fix the mass formula\" with an epic for the def → polylog work",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L737",
+  "targetLabel": "docs/coordination/owner-rulings.md#L742",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1023",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1023"
+      "ref": "docs/coordination/owner-rulings.md#L1028",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1028"
     }
   ],
   "effects": [
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1023"
+      "note": "from owner-rulings.md line 1028"
     }
   ],
   "summary": "PR #11748 (outside-swarm handover notes, 147k deletions) is closed without merging; its branch is kept",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1023",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1028",
   "tags": {
     "roles": [
       "adjudicator",

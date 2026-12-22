@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L626",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L626",
+      "ref": "docs/coordination/owner-rulings.md#L631",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L631",
       "quote": "Not every step of a normal form calculation needs to be confined, think of quantum tunneling and such. It's only the inputs and outputs should be in confined States … Like a local minimum of an ILP or sdp problem … during a particle collision, the momentum/energy of that collision allows larger jumps between confined States during the unconfined state in the reflow in the exceptional divisor … What we need to do is look all of the local minimum States/ solutions. There will be some energy Gap that may or may not be accommodated by the collision"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 626"
+      "note": "from owner-rulings.md line 631"
     }
   ],
   "summary": "Only the inputs and outputs of a normal-form calculation need be confined; the interior may be unconfined (tunnelling)",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L626",
+  "targetLabel": "docs/coordination/owner-rulings.md#L631",
   "tags": {
     "roles": [
       "adjudicator",

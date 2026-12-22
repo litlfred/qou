@@ -1,0 +1,126 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2122",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
+  "decides": "Extend your typed-Prop carrier ruling to the last 4 carrier beans?",
+  "statement": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … : Prop` over corpus objects with a non-vacuity witness, or the missing object is recorded; one PR, no narrative change.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, finish all four",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1356",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1356",
+      "quote": "Yes, finish all four"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-hprp"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ffwk"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-7yj0"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vkv7"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Make the conjecture carriers honest statements\"; `docs/audits/2026-12-15-typed-carriers-final-four.md`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1356"
+    }
+  ],
+  "summary": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1356",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

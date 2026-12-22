@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L582",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L582",
+      "ref": "docs/coordination/owner-rulings.md#L587",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L587",
       "quote": "full texts stay in qou-private."
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 582"
+      "note": "from owner-rulings.md line 587"
     }
   ],
   "summary": "Full texts of ingested papers stay in qou-private",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L582",
+  "targetLabel": "docs/coordination/owner-rulings.md#L587",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2057",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "decides": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "statement": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs included, restated through y_λ χ_λ; numbers and results may change).",
+  "topics": [
+    "decision-cards",
+    "named-choices"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1451",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1451"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Derive N26 one strand per constituent\""
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1451"
+    }
+  ],
+  "summary": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1451",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L845",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L845",
+      "ref": "docs/coordination/owner-rulings.md#L850",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L850",
       "quote": "loading... … done need #s and letters … put abstract as full width.. put TOC cards with paper author, language PDF intro jun … i want langrania formula in abstract … also , dirac opeators and others are not said where they live … table 4 5 is heavy to lead.. put in \"for phsyciscs\". put AFTER table 6 … titles like \"Why this universe\" are bad... need QA check for agetnic title names. … dont need bukllets when have triangles/arrows … Shuold have a back up way to see source ifload failes.. each content block has an IRI and should have its own visdualiser/page … another bad title Why Vol(4_1) appea"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 845"
+      "note": "from owner-rulings.md line 850"
     }
   ],
   "summary": "Site and paper presentation feedback (screenshots), with QA to catch it across all blocks",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L845",
+  "targetLabel": "docs/coordination/owner-rulings.md#L850",
   "tags": {
     "roles": [
       "adjudicator",

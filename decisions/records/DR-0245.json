@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L343",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L343",
+      "ref": "docs/coordination/owner-rulings.md#L348",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L348",
       "quote": "Open PR's merge when green and ready for anything that is incoming … Merged train so things don't collide. Okay to suspend checks briefly"
     },
     {
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 343"
+      "note": "from owner-rulings.md line 348"
     }
   ],
   "summary": "Incoming work: threads open PRs without asking, and the single merge train merges each one once it is green and ready",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L343",
+  "targetLabel": "docs/coordination/owner-rulings.md#L348",
   "tags": {
     "roles": [
       "adjudicator",

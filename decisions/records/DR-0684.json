@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L446",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L446",
+      "ref": "docs/coordination/owner-rulings.md#L451",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L451",
       "quote": "Switch label to d, e− on K = q"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 446"
+      "note": "from owner-rulings.md line 451"
     }
   ],
   "summary": "The flavour label of the convention-D pivotal line is switched: `d` and `e⁻` sit on the `K = q` line (`e₁`), `u` and `ν` on `K = q⁻¹`; equivalently the dictionary is `K =…",
   "createdAt": "2026-12-05",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L446",
+  "targetLabel": "docs/coordination/owner-rulings.md#L451",
   "tags": {
     "roles": [
       "adjudicator",

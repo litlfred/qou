@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2231",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
+  "decides": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
+  "statement": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e. m_s/m̂ = 2[3]_q[4]_q − 1, is a Conditional theorem on N40 (the (3,4) kaon–pion core, Selected) + leading-order GMOR (external) + the named identification bare core = QCD (EM-free) mass ratio, read on the isospin-averaged kaon (the charged-pair reading adds (m_d − m_u)). The postulate 2m_s = 3[3]_q²(m_u + m_d) is retired.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "q0",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Replace with derived m_s",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L83",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L83",
+      "quote": "Replace with derived m_s"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15476",
+      "url": "https://github.com/litlfred/qou/pull/15476"
+    },
+    {
+      "kind": "file",
+      "ref": "`appendix-standard-model/strange-ratio-from-kaon-pion-core.md` (prop + proof); Lean `QOU/StandardModel/StrangeRatioFromKaonPionCore.lean`; `weinberg-dim5-rg-and-chiral-ckm-alpha-comparison.md`; heavy-quark comparison P7; ledger rows 25/26; `computations/standard_model/weinberg_dim5_rg_and_chiral_ckm"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 83"
+    }
+  ],
+  "summary": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
+  "createdAt": "2026-12-18",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L83",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15476",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2125",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
+  "decides": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
+  "statement": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a lemma about any Lie hom (`q_eq_one_of_primDelta_commute`: a non-abelian colour algebra forces q = 1), the colour block is repointed, and `ColourBridgeQ` is the only colour bridge class.",
+  "topics": [
+    "decision-cards",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1359",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1359",
+      "quote": "Retire the old class"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14669",
+      "url": "https://github.com/litlfred/qou/pull/14669"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14638",
+      "url": "https://github.com/litlfred/qou/pull/14638"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14669, issue #14638"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1359"
+    }
+  ],
+  "summary": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1359",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14669",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14638",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1041",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1041",
+      "ref": "docs/coordination/owner-rulings.md#L1046",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1046",
       "quote": "Restate over t = √q"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1041"
+      "note": "from owner-rulings.md line 1046"
     }
   ],
   "summary": "JonesMarkovWenzl is restated over the half-power variable `t` with `q = t²`; the q-integer and `MarkovTrace` take `t`; the name `JonesMarkovCoefficient` and the reader-facing…",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1041",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1046",
   "tags": {
     "roles": [
       "adjudicator",

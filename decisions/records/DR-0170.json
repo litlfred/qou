@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L381",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L381",
+      "ref": "docs/coordination/owner-rulings.md#L386",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L386",
       "quote": "Substrate layer … Research a derivation"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 381"
+      "note": "from owner-rulings.md line 386"
     }
   ],
   "summary": "Part A of `conj:regularity-breakdown` holds its data fixed in the substrate layer",
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L381",
+  "targetLabel": "docs/coordination/owner-rulings.md#L386",
   "tags": {
     "roles": [
       "adjudicator",

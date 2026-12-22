@@ -1,0 +1,106 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1823",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
+  "decides": "How should the entropy and phase-transition formulas be fixed?",
+  "statement": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition −tr_Ad∮ω_F∧*η_q and its surface-independence remark go to fsh-guts; the phase-transition boundary action is written with tr_M and labelled an ansatz whose integrand is not constructed.",
+  "topics": [
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Thermodynamic entropy; flag boundary",
+      "chosen": true
+    },
+    {
+      "label": "Swap to tr_M, add caveats",
+      "chosen": false
+    },
+    {
+      "label": "Keep tr_Ad, add caveats",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L187",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L187",
+      "quote": "Thermodynamic entropy; flag boundary"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`information-theory/quantum-entropy.md`, `phase-transition-boundary.md`; Lean `QOU/Transcendental/Information/QuantumEntropyThermo.lean`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 187"
+    }
+  ],
+  "summary": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L187",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

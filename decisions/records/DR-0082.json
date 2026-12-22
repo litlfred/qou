@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L513",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L513",
+      "ref": "docs/coordination/owner-rulings.md#L518",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L518",
       "quote": "Keep the photon as one fixed"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 513"
+      "note": "from owner-rulings.md line 518"
     }
   ],
   "summary": "The photon keeps the fixed constant term 1; it is not moved to a norm-one definition",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L513",
+  "targetLabel": "docs/coordination/owner-rulings.md#L518",
   "tags": {
     "roles": [
       "adjudicator",

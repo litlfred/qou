@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1047",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1047",
+      "ref": "docs/coordination/owner-rulings.md#L1052",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1052",
       "quote": "A: minimal gate, QA after merge … Which CI design should the platform repos and qou move to?"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1047"
+      "note": "from owner-rulings.md line 1052"
     }
   ],
   "summary": "CI design A: only the merge guard and the index.json/jsonld publish check block a merge; all other tests and gates run after merge on main as one actionable QA report",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1047",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1052",
   "tags": {
     "roles": [
       "adjudicator",

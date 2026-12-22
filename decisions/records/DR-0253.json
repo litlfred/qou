@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L351",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L351",
+      "ref": "docs/coordination/owner-rulings.md#L356",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L356",
       "quote": "AGENTS.md needs cleanup. some should be put into KG as best practices and skills. right now large long mess, needs to be broken up … some are author preferences, some are qou paper preferences, some are math-sci guiance … then makje agents.md lean with reference to rleevnate skills/processes … A. All to final homes at once"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 351"
+      "note": "from owner-rulings.md line 356"
     }
   ],
   "summary": "AGENTS.md is a lean index; its rules live in skills, processes and KG nodes, each in its final home",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L351",
+  "targetLabel": "docs/coordination/owner-rulings.md#L356",
   "tags": {
     "roles": [
       "adjudicator",

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L236",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L236",
+      "ref": "docs/coordination/owner-rulings.md#L241",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L241",
       "quote": "Wire K2, quantum [2]2"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 236"
+      "note": "from owner-rulings.md line 241"
     }
   ],
   "summary": "Wire the per-state electron count `[2]²` (K2: the quantum count on braid index 2, confirmed by the aether network count `[1]+[3] = [2]²`) into the scored n–p rows: the covariant…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L236",
+  "targetLabel": "docs/coordination/owner-rulings.md#L241",
   "tags": {
     "roles": [
       "adjudicator",

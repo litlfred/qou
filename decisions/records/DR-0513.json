@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L874",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L874",
+      "ref": "docs/coordination/owner-rulings.md#L879",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L879",
       "quote": "Rewrite all (Rec.)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 874"
+      "note": "from owner-rulings.md line 879"
     }
   ],
   "summary": "Rewrite every user of the old meson word to the Hopf word, reporting values before and after",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L874",
+  "targetLabel": "docs/coordination/owner-rulings.md#L879",
   "tags": {
     "roles": [
       "adjudicator",

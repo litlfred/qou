@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L199",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L199",
+      "ref": "docs/coordination/owner-rulings.md#L204",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L204",
       "quote": "Prove (𝒟^q)² for central q (Recommended) … Add ι A-linear hypothesis + generalise Lean (Recommended)"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 199"
+      "note": "from owner-rulings.md line 204"
     }
   ],
   "summary": "Compute the square of the categorical Dirac operator q⁻¹N + (1−q⁻¹)P when the parameter is a central unit section of the aether, exactly, at ring level",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L199",
+  "targetLabel": "docs/coordination/owner-rulings.md#L204",
   "tags": {
     "roles": [
       "adjudicator",

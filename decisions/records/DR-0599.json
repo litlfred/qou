@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L330",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L330",
+      "ref": "docs/coordination/owner-rulings.md#L335",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L335",
       "quote": "Record both, adopt neither … Keep forward σ, record negative … Adopt reversed σ⁻¹ … but nothing fixes the sign of ε yet. --> dlex/time?"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 330"
+      "note": "from owner-rulings.md line 335"
     }
   ],
   "summary": "Murphy mass operator, GMO and Λ–Σ⁰: record both time orientations, adopt neither",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L330",
+  "targetLabel": "docs/coordination/owner-rulings.md#L335",
   "tags": {
     "roles": [
       "adjudicator",

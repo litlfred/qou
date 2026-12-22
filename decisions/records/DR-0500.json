@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L861",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L861",
+      "ref": "docs/coordination/owner-rulings.md#L866",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L866",
       "quote": "go ahead and flip all th ecojectures according to dependent. need to be honest. update process - - if conjecture proved, refview/flip downstream"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 861"
+      "note": "from owner-rulings.md line 866"
     }
   ],
   "summary": "Flip conjectures by dependency, honestly, both ways",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L861",
+  "targetLabel": "docs/coordination/owner-rulings.md#L866",
   "tags": {
     "roles": [
       "adjudicator",

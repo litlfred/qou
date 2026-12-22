@@ -1,0 +1,92 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2265",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
+  "decides": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
+  "statement": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters.",
+  "topics": [
+    "decision-cards",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Hecke half here, duality in Models",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1494",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1494",
+      "quote": "Hecke half here, duality in Models"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6BzDH3VcimX9FSNbTBHLud"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1494"
+    }
+  ],
+  "summary": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1494",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

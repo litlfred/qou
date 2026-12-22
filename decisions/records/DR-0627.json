@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L953",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L953",
+      "ref": "docs/coordination/owner-rulings.md#L958",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L958",
       "quote": "wire up whats proven/derived/choice free. wire up CONDOITIONAL too if improves (or w/in same scale) … condtional needs conjecture in a paper and llinked in things like accuracy dashboard... conditonallity should be clear"
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 953"
+      "note": "from owner-rulings.md line 958"
     }
   ],
   "summary": "Wire into compute what is proven, derived or choice-free; wire a Conditional result too when it improves the score or lands at the same scale",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L953",
+  "targetLabel": "docs/coordination/owner-rulings.md#L958",
   "tags": {
     "roles": [
       "adjudicator",

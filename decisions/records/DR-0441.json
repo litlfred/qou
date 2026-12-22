@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L800",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L800",
+      "ref": "docs/coordination/owner-rulings.md#L805",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L805",
       "quote": "Is finding energy the complexity of the intertwining knot so has something to do with the conductivity and the resistance of the free versus bound? … It's supposed to say is conductivity the.."
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 800"
+      "note": "from owner-rulings.md line 805"
     }
   ],
   "summary": "Question: is conductivity the complexity of the intertwining knot?",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L800",
+  "targetLabel": "docs/coordination/owner-rulings.md#L805",
   "tags": {
     "roles": [
       "adjudicator",

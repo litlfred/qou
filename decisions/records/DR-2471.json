@@ -1,0 +1,88 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2471",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
+  "decides": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
+  "statement": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G, state bundle 𝒮, or the category 𝐂), linking `ex:c-quantum-universe` where the piece is defined; blocks that used none of them just say \"a quantum observable universe\". `ex:c-quantum-universe` defines the pieces without the tuple notation; the remark `rem:brings-qou-4tuple` keeps its label and is retitled \"QOU data for Bring's surface\".",
+  "topics": [
+    "transcendental",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1647",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1647",
+      "quote": "What blocks actually use yhat tuple definition? … Yeah, let's get rid of the tuple and just reference what's actually needed."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "PR (drop the tuple)"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1647"
+    }
+  ],
+  "summary": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1647",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

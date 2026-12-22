@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L596",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L596",
+      "ref": "docs/coordination/owner-rulings.md#L601",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L601",
       "quote": "worry about MI... how do we do know finite (or finite growth at least) … so MI does not seem right. KZ-h-adic approach is bettetr"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 596"
+      "note": "from owner-rulings.md line 601"
     }
   ],
   "summary": "Goal #1 goes through the h-adic KZ connection with a rational associator over ℚ[[h]], not the multiplicative integral at a complex coupling",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L596",
+  "targetLabel": "docs/coordination/owner-rulings.md#L601",
   "tags": {
     "roles": [
       "adjudicator",

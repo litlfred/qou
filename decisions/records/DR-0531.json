@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L324",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L324",
+      "ref": "docs/coordination/owner-rulings.md#L329",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L329",
       "quote": "three should be LOTS of lean audits... vacuity, axioms, etc. … add QA checsks these to skills/process tools for atuthoring and QA on publish. also review these tools for incpopration and QA sidecars/usage as MCP skills/tools … make sure the QA report shows the agentic reviews (e.g. narrative proof <--> lean rountripd, narrative stmt and narratiove proof roundtrip), one voice, not exposition, etc.... also on interactive site for paper, make sure QA report for content blocks are abaialbe"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 324"
+      "note": "from owner-rulings.md line 329"
     }
   ],
   "summary": "Every Lean audit is a published QA record and the strict ones run before commit; the per-block agent reviews are published and shown on the paper site",
   "createdAt": "2026-12-03",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L324",
+  "targetLabel": "docs/coordination/owner-rulings.md#L329",
   "tags": {
     "roles": [
       "adjudicator",

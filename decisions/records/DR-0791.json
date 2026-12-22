@@ -52,8 +52,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L286",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L286",
+      "ref": "docs/coordination/owner-rulings.md#L291",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L291",
       "quote": "Draft all fixes as PRs"
     },
     {
@@ -106,14 +106,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 286"
+      "note": "from owner-rulings.md line 291"
     }
   ],
   "summary": "Statement problems found while writing the group C narrative proofs (about 45: false statements, imprecise ones, Lean that assumes the claim, data-only results) are drafted as…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L286",
+  "targetLabel": "docs/coordination/owner-rulings.md#L291",
   "tags": {
     "roles": [
       "adjudicator",

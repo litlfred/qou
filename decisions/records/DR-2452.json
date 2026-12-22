@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2452",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
+  "decides": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
+  "statement": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the crossing count it proves (`crossing_count_mirror`).",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1627",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1627",
+      "quote": "Correct both"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFawtq7W8DfMivduGkLqG39"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#17111",
+      "url": "https://github.com/litlfred/qou/pull/17111"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-hfs0"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-tknh"
+    },
+    {
+      "kind": "file",
+      "ref": "`lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean`; `knots-particles-confinement/antiparticle-crossing-reversal.lean`"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1627"
+    }
+  ],
+  "summary": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1627",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17111",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

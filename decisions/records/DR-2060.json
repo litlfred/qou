@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2060",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the…",
+  "decides": "Should def:bar-involution be a ring involution or an anti-involution?",
+  "statement": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the framework \"retains\" the bar-symmetric part and \"projects away\" the bar-anti-symmetric part.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1569",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1569",
+      "quote": "I meant A … Ring involution (Kazhdan–Lusztig)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "def:bar-involution"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1569"
+    }
+  ],
+  "summary": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1569",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

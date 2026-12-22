@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L237",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L237",
+      "ref": "docs/coordination/owner-rulings.md#L242",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L242",
       "quote": "Adopt H, then derive the count 4"
     },
     {
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 237"
+      "note": "from owner-rulings.md line 242"
     }
   ],
   "summary": "Premise H adopted: a ratio of two physical masses is a ratio of class masses, homogeneous of degree 0, so it does not depend on how the trace is normalised",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L237",
+  "targetLabel": "docs/coordination/owner-rulings.md#L242",
   "tags": {
     "roles": [
       "adjudicator",

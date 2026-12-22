@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1024",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1024"
+      "ref": "docs/coordination/owner-rulings.md#L1029",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1029"
     }
   ],
   "effects": [
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1024"
+      "note": "from owner-rulings.md line 1029"
     }
   ],
   "summary": "`conj:p-from-braid-mirror` is reworded to Route A (antiparticle = dual strand weights); the quark rows stay flagged",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1024",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1029",
   "tags": {
     "roles": [
       "adjudicator",

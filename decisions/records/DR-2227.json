@@ -1,0 +1,99 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2227",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
+  "decides": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
+  "statement": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons).",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Empirics",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L79",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L79",
+      "quote": "then the paper title become \\\"The Mechanics, Elements, and Empirical Evidence of Quantum Observable Universes\\\" better single world term starting with E for \\\"Empirical Evidence\\\"? … Empirics"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMRD31X8oWdWss7aaTpd39JC"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`folio/quantum-observable-universe/identity.ts`; `meqou-volumes.ts` (Volume III title); manifest Part banner Empirics"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 79"
+    }
+  ],
+  "summary": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
+  "createdAt": "2026-12-18",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L79",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

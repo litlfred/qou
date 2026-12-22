@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L888",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L888",
+      "ref": "docs/coordination/owner-rulings.md#L893",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L893",
       "quote": "add lean conecjture... that is a requriemetn before wiring in"
     }
   ],
@@ -48,14 +48,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 888"
+      "note": "from owner-rulings.md line 893"
     }
   ],
   "summary": "A Lean conjecture class is required before any Conditional row is wired into the scorecard",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L888",
+  "targetLabel": "docs/coordination/owner-rulings.md#L893",
   "tags": {
     "roles": [
       "adjudicator",

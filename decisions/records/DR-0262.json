@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L477",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L477",
+      "ref": "docs/coordination/owner-rulings.md#L482",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L482",
       "quote": "For the next 12 hours you are allowed to open up the PRS automatically. This is a user author preference and should be determined. My preference is to open PRS. Others want to wait for comfortation"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 477"
+      "note": "from owner-rulings.md line 482"
     }
   ],
   "summary": "Agents may open PRs in this repository without asking until 2026-11-30 03:20Z; the ask-before-PR rule stands otherwise",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L477",
+  "targetLabel": "docs/coordination/owner-rulings.md#L482",
   "tags": {
     "roles": [
       "adjudicator",

@@ -51,8 +51,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L244",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L244",
+      "ref": "docs/coordination/owner-rulings.md#L249",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L249",
       "quote": "A: Growth (G) named choice, PR"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 244"
+      "note": "from owner-rulings.md line 249"
     }
   ],
   "summary": "Rank two is carried by named choice N46, polynomial growth of the fibre ranks of the simple objects (equivalently finite GK dimension of τ(A)); the axioms do not force the rank",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L244",
+  "targetLabel": "docs/coordination/owner-rulings.md#L249",
   "tags": {
     "roles": [
       "adjudicator",

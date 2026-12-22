@@ -1,0 +1,107 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2112",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
+  "decides": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
+  "statement": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together with the witness-substitution audit's example literal. No count in the benchmark moves, because `q` enters only through the coefficient `q − q⁻¹`.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "paper",
+    "mass",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1346",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1346"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14571",
+      "url": "https://github.com/litlfred/qou/pull/14571"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-q0lp"
+    },
+    {
+      "kind": "file",
+      "ref": "Issue #14571"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1346"
+    }
+  ],
+  "summary": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1346",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14571",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

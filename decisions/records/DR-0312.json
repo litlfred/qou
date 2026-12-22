@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L673",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L673",
+      "ref": "docs/coordination/owner-rulings.md#L678",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L678",
       "quote": "Record, wait F6 (Recommended)"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 673"
+      "note": "from owner-rulings.md line 678"
     }
   ],
   "summary": "Ordered-word pair term: record and wait for F6",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L673",
+  "targetLabel": "docs/coordination/owner-rulings.md#L678",
   "tags": {
     "roles": [
       "adjudicator",

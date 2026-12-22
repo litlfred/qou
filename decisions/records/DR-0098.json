@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L532",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L532",
+      "ref": "docs/coordination/owner-rulings.md#L537",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L537",
       "quote": "Barry and traces D up to the mirror. … Let's go with Barry and traces D up to the mirror"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 532"
+      "note": "from owner-rulings.md line 537"
     }
   ],
   "summary": "\"Barry and traces D up to the mirror.\"",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L532",
+  "targetLabel": "docs/coordination/owner-rulings.md#L537",
   "tags": {
     "roles": [
       "adjudicator",

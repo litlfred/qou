@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L860",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L860",
+      "ref": "docs/coordination/owner-rulings.md#L865",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L865",
       "quote": "Mark now, build later (Rec.)"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 860"
+      "note": "from owner-rulings.md line 865"
     }
   ],
   "summary": "Classical results without Lean types: mark now, build later",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L860",
+  "targetLabel": "docs/coordination/owner-rulings.md#L865",
   "tags": {
     "roles": [
       "adjudicator",

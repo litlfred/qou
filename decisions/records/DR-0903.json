@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L228",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L228",
+      "ref": "docs/coordination/owner-rulings.md#L233",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L233",
       "quote": "Lean first, narrow if stuck … Add the missing Lean where possible, narrow the text where not; draft PRs in batches of about 8."
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 228"
+      "note": "from owner-rulings.md line 233"
     }
   ],
   "summary": "The 34 mass-theory results (names a to h) whose Lean proves less than the text are fixed Lean first: add the missing Lean (ring-first, no fractions) so it proves what the text…",
   "createdAt": "2026-12-08",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L228",
+  "targetLabel": "docs/coordination/owner-rulings.md#L233",
   "tags": {
     "roles": [
       "adjudicator",

@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L331",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L331",
+      "ref": "docs/coordination/owner-rulings.md#L336",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L336",
       "quote": "Keep as a lead, W stays postulated … Explore it in a probe only … Rule flavour 3 = that block … try prove"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 331"
+      "note": "from owner-rulings.md line 336"
     }
   ],
   "summary": "N = 3: the spin-1 multiplicity space of V^{⊗4} (the gluon block (3,1)) stays a lead; the flavour W stays postulated",
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L331",
+  "targetLabel": "docs/coordination/owner-rulings.md#L336",
   "tags": {
     "roles": [
       "adjudicator",

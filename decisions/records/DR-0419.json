@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L780",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L780",
+      "ref": "docs/coordination/owner-rulings.md#L785",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L785",
       "quote": "Show some of the other options as well"
     }
   ],
@@ -46,14 +46,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 780"
+      "note": "from owner-rulings.md line 785"
     }
   ],
   "summary": "Show the other unit options as well",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L780",
+  "targetLabel": "docs/coordination/owner-rulings.md#L785",
   "tags": {
     "roles": [
       "adjudicator",

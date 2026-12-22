@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L843",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L843",
+      "ref": "docs/coordination/owner-rulings.md#L848",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L848",
       "quote": "Open front, formalise first (Recommended) … Yes, one content pass (Recommended) … coroindate w/ cooridnator"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 843"
+      "note": "from owner-rulings.md line 848"
     }
   ],
   "summary": "F3c's parallel cards on the cushion and the intros; coordinate through the coordinator",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L843",
+  "targetLabel": "docs/coordination/owner-rulings.md#L848",
   "tags": {
     "roles": [
       "adjudicator",

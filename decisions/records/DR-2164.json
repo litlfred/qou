@@ -1,0 +1,111 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2164",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition",
+  "decides": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition",
+  "statement": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1399",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1399"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14954",
+      "url": "https://github.com/litlfred/qou/pull/14954"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14953",
+      "url": "https://github.com/litlfred/qou/pull/14953"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Pull back the SM and eightfold-way conjectures\""
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1399"
+    }
+  ],
+  "summary": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1399",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14954",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14953",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

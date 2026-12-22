@@ -1,0 +1,190 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1875",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "decides": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "statement": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language sweep) and close the old PRs; hand-merge #10117, #13223, #13181, #13027, #11832.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Redo 3 sweeps, hand-merge 5",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1200",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1200",
+      "quote": "Redo 3 sweeps, hand-merge 5"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8znAuqKMYASAwL9KAZks22"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9400",
+      "url": "https://github.com/litlfred/qou/pull/9400"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10305",
+      "url": "https://github.com/litlfred/qou/pull/10305"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11106",
+      "url": "https://github.com/litlfred/qou/pull/11106"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10117",
+      "url": "https://github.com/litlfred/qou/pull/10117"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13223",
+      "url": "https://github.com/litlfred/qou/pull/13223"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13181",
+      "url": "https://github.com/litlfred/qou/pull/13181"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13027",
+      "url": "https://github.com/litlfred/qou/pull/13027"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11832",
+      "url": "https://github.com/litlfred/qou/pull/11832"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Finish producer PRs and triage stale drafts\""
+    }
+  ],
+  "decidedAt": "2026-12-11",
+  "raisedAt": "2026-12-11",
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1200"
+    }
+  ],
+  "summary": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "createdAt": "2026-12-11",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1200",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9400",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10305",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11106",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13223",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13181",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13027",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11832",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

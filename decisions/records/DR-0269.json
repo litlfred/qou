@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L644",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L644",
+      "ref": "docs/coordination/owner-rulings.md#L649",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L649",
       "quote": "Also keep the muon original option as an illustrated braid and say that it's still an open question that these are two candidates and why … I meant tau two version side by side sorry"
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 644"
+      "note": "from owner-rulings.md line 649"
     }
   ],
   "summary": "The two τ candidates are illustrated side by side, and the paper says which one is τ is still open, and why",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L644",
+  "targetLabel": "docs/coordination/owner-rulings.md#L649",
   "tags": {
     "roles": [
       "adjudicator",

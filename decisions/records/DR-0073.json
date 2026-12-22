@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L485",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L485"
+      "ref": "docs/coordination/owner-rulings.md#L490",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L490"
     }
   ],
   "effects": [
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 485"
+      "note": "from owner-rulings.md line 490"
     }
   ],
   "summary": "A witness computed at a retired pin whose producer cannot be re-run is retired, not re-pinned by hand",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L485",
+  "targetLabel": "docs/coordination/owner-rulings.md#L490",
   "tags": {
     "roles": [
       "adjudicator",

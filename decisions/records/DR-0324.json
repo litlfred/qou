@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L685",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L685",
+      "ref": "docs/coordination/owner-rulings.md#L690",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L690",
       "quote": "keep others as backup … , so pp/nn/pn bonds give identical values. --> not good... unless the real mass is this trace and another trace/invaraint that pivks up single bond? options? … 1. Revisit the bonds first. Since single-crossing bonds are invisible, decide the bond topology before the stopping rule. … also look at work on networks/graphs and resistance etc for stopping rules maybe … so weights are the resistance weights of travsersing the graph somehow? … explore Framed (ribbon) mass w/ others as backip"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 685"
+      "note": "from owner-rulings.md line 690"
     }
   ],
   "summary": "Bond topology before stopping rule; framed (ribbon) mass explored, others kept as backup; look at networks/resistance for stopping rules",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L685",
+  "targetLabel": "docs/coordination/owner-rulings.md#L690",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,124 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2041",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
+  "decides": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
+  "statement": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507).",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Re-pin both, then merge",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1331",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1331",
+      "quote": "merge triangle prs … Re-pin both, then merge"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#2666",
+      "url": "https://github.com/litlfred/qou/pull/2666"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#1507",
+      "url": "https://github.com/litlfred/qou/pull/1507"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ufju"
+    },
+    {
+      "kind": "file",
+      "ref": "qou-ufju"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1331"
+    }
+  ],
+  "summary": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1331",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "2666",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "1507",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

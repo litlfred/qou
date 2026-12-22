@@ -1,0 +1,115 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1831",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
+  "decides": "How should I land the proton, density and cleanup results?",
+  "statement": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup).",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "One draft PR per bean",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1168",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1168",
+      "quote": "One draft PR per bean"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg34oC7axnFfbAeMjwRxkmoj"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-kpja"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-djv9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fjpw"
+    },
+    {
+      "kind": "file",
+      "ref": "beans qou-kpja, qou-djv9, qou-fjpw"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1168"
+    }
+  ],
+  "summary": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1168",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1012",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1012",
+      "ref": "docs/coordination/owner-rulings.md#L1017",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1017",
       "quote": "Restore the top row"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1012"
+      "note": "from owner-rulings.md line 1017"
     }
   ],
   "summary": "The top quark row is restored in Table 4; this replaces the 2026-12-03 \"keep top deprecated\" answer",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1012",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1017",
   "tags": {
     "roles": [
       "adjudicator",

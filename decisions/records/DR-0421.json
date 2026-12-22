@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L782",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L782",
+      "ref": "docs/coordination/owner-rulings.md#L787",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L787",
       "quote": "Stay paused (Recommended) … Apply sharpening (Recommended)"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 782"
+      "note": "from owner-rulings.md line 787"
     }
   ],
   "summary": "Binding stays paused after F10j(b); sharpen premise P to P_f",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L782",
+  "targetLabel": "docs/coordination/owner-rulings.md#L787",
   "tags": {
     "roles": [
       "adjudicator",

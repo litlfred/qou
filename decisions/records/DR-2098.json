@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2098",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "decides": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "statement": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f straddle, the two lever1 anchor flips, the three float64 q0 probes, the muon-pin probes read against proton inputs), the ~840-record muon-q0 → proton-anchor migration, and every record that still carries a convention-C trace. Each re-run lists its moved digits in its PR; small PRs, exact arithmetic, generated files regenerated, every PR through an issue, the gates and the merge steward.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "q0",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Everything, including migrations",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L139",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L139",
+      "quote": "Everything, including migrations"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-sfms"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-15/batch-accuracy-witness-cards/card-R-reruns.json`; triage `batch-accuracy-witness-triage.tsv`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 139"
+    }
+  ],
+  "summary": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L139",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

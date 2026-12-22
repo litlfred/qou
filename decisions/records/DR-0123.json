@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L555",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L555",
+      "ref": "docs/coordination/owner-rulings.md#L560",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L560",
       "quote": "D2 commit all 42"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 555"
+      "note": "from owner-rulings.md line 560"
     }
   ],
   "summary": "Compute: commit all 42",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L555",
+  "targetLabel": "docs/coordination/owner-rulings.md#L560",
   "tags": {
     "roles": [
       "adjudicator",

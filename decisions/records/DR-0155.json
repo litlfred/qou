@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L581",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L581",
+      "ref": "docs/coordination/owner-rulings.md#L586",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L586",
       "quote": "Review the discussion below for incorporation. Critical analysis. Lean prove and formalize all assertions. Please give an assessment of what we can take and what remains. ... Send to appropriate siblings and have them respond there and incorporate them into their existing work plan."
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 581"
+      "note": "from owner-rulings.md line 586"
     }
   ],
   "summary": "Review the external holography / q-Navier–Stokes / Hecke essay for incorporation, critically, with Lean proofs",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L581",
+  "targetLabel": "docs/coordination/owner-rulings.md#L586",
   "tags": {
     "roles": [
       "adjudicator",

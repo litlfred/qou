@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L640",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L640",
+      "ref": "docs/coordination/owner-rulings.md#L645",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L645",
       "quote": "Decide after the energy map"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 640"
+      "note": "from owner-rulings.md line 645"
     }
   ],
   "summary": "Whether the 0.325 MeV nucleon cell is Q_β or m_n − m_p is decided after the energy map (`qou-91w7`); the 2026-11-20 reading stands until then",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L640",
+  "targetLabel": "docs/coordination/owner-rulings.md#L645",
   "tags": {
     "roles": [
       "adjudicator",

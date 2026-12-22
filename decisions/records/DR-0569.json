@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L914",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L914",
+      "ref": "docs/coordination/owner-rulings.md#L919",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L919",
       "quote": "Keep q0^2, record readings"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 914"
+      "note": "from owner-rulings.md line 919"
     }
   ],
   "summary": "The Coulomb cell radius stays c = q₀² with the Z(Z−1) charge count; the screened-ball (Thomas–Fermi–Dirac), touching-ball packing and bar-even readings are recorded only",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L914",
+  "targetLabel": "docs/coordination/owner-rulings.md#L919",
   "tags": {
     "roles": [
       "adjudicator",

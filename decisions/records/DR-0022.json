@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L417",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L417"
+      "ref": "docs/coordination/owner-rulings.md#L422",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L422"
     }
   ],
   "effects": [
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 417"
+      "note": "from owner-rulings.md line 422"
     }
   ],
   "summary": "Nuclear Regime-I shell-size rule T(2,n_s) withdrawn",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L417",
+  "targetLabel": "docs/coordination/owner-rulings.md#L422",
   "tags": {
     "roles": [
       "adjudicator",

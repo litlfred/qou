@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L580",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L580",
+      "ref": "docs/coordination/owner-rulings.md#L585",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L585",
       "quote": "2 then 1"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 580"
+      "note": "from owner-rulings.md line 585"
     }
   ],
   "summary": "Accuracy dashboard Table 3.2a carries a scope note: the K_A rows are not the ruled binding pipeline",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L580",
+  "targetLabel": "docs/coordination/owner-rulings.md#L585",
   "tags": {
     "roles": [
       "adjudicator",

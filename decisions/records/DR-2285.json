@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2285",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
+  "decides": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
+  "statement": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module, `QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean`, admitted to the pre-transcription baseline at stage T3; `QOU/BraidsAndKnots/ColourFlavourMirror.lean` stays as on main and §1 (`QOU/StandardModel/RankTwoColourJunction.lean`) stays at T2.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "conjectures",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Own module, admit at T3",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1532",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1532",
+      "quote": "Own module, admit at T3"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMJ33kcVa5bj9BJS1fagA6se"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15575",
+      "url": "https://github.com/litlfred/qou/pull/15575"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #15575"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1532"
+    }
+  ],
+  "summary": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1532",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15575",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

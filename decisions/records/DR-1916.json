@@ -1,0 +1,123 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1916",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Fourth merge-queue block: the paper preflight",
+  "decides": "Fourth merge-queue block: the paper preflight",
+  "statement": "Fourth merge-queue block: the paper preflight. A PR touching the paper or its bibliography runs `scripts/paper-preflight.sh --base <PR base>` (`.github/workflows/paper-preflight.yml`, a `pull_request` workflow); the merge steward does not merge a PR whose preflight adds references.bib drift, an undefined citation key or an undefined reference target. Drift or undefined keys already on main are carried, never blocking.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "knowledge-graph",
+    "paper",
+    "site",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A: PR check, blocks new breakage",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L180",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L180",
+      "quote": "A: PR check, blocks new breakage … How should the paper preflight check run on PRs? … we need better way to catch these errors..."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu4Q6gR1BLKNBvoiR85APVTQ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14147",
+      "url": "https://github.com/litlfred/qou/pull/14147"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14150",
+      "url": "https://github.com/litlfred/qou/pull/14150"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 180"
+    }
+  ],
+  "summary": "Fourth merge-queue block: the paper preflight",
+  "createdAt": "2026-12-13",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L180",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14147",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14150",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

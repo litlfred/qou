@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2030",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
+  "decides": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
+  "statement": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank count, T3) and `QOU/MathlibExt/MolienDiagonal.lean` (trace, T3, now matrix-free); `QOU/Nuclear/NPHookProjection.lean` (2×2 coordinate tables, case 3, T4); the 23 `QOU/Transcendental/MassTheory/KohnoAssembly/*` step modules (matrix-valued KZ holonomy; 17 need the matrix operator norm, 6 keep only Matrix types after dropping the unused norm instance).",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Admit them, record each reason",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1320",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1320",
+      "quote": "Admit them, record each reason … Admit the files that can't drain, or restate them?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgX969pcYPGQ2VBaSmS2hetR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14324",
+      "url": "https://github.com/litlfred/qou/pull/14324"
+    },
+    {
+      "kind": "file",
+      "ref": "#14324, `Strangler-admit:` lines in its body"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1320"
+    }
+  ],
+  "summary": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1320",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14324",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

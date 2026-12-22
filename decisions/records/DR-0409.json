@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L770",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L770",
+      "ref": "docs/coordination/owner-rulings.md#L775",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L775",
       "quote": "lit needed for planar graph? can we use su_q(2)? … Check these assertions and prove them and lean and put them in the paper to help explain things. This should put a big dent in the eight-fold way and standard model explanations and derivations … Bean up the following for potential exploration for simulators later, do not do … I do want you to work on a simulation for this one for any given braid word from a particle and make sure you can improve everything and formalize it and put it into the paper. … Critically review this one and if the simulator visualizer makes sense for the lies to the r"
     }
   ],
@@ -50,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 770"
+      "note": "from owner-rulings.md line 775"
     }
   ],
   "summary": "Evening paste (external-assistant transcript): owner instructions inside it",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L770",
+  "targetLabel": "docs/coordination/owner-rulings.md#L775",
   "tags": {
     "roles": [
       "adjudicator",

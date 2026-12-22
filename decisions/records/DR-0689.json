@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L451",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L451",
+      "ref": "docs/coordination/owner-rulings.md#L456",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L456",
       "quote": "B: W is colour, flavour derived"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 451"
+      "note": "from owner-rulings.md line 456"
     }
   ],
   "summary": "W is the colour fundamental; flavour is derived (u, d = the two weights of V, s = the generation-two down strand), and flavour SU(3) is approximate",
   "createdAt": "2026-12-05",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L451",
+  "targetLabel": "docs/coordination/owner-rulings.md#L456",
   "tags": {
     "roles": [
       "adjudicator",

@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L318",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L318",
+      "ref": "docs/coordination/owner-rulings.md#L323",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L323",
       "quote": "Keep U-1, derive the braid first"
     }
   ],
@@ -65,7 +65,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 318"
+      "note": "from owner-rulings.md line 323"
     }
   ],
   "duplicateOf": "DR-0594",
@@ -73,7 +73,7 @@
   "createdAt": "2026-12-04",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L318",
+  "targetLabel": "docs/coordination/owner-rulings.md#L323",
   "tags": {
     "roles": [
       "adjudicator",

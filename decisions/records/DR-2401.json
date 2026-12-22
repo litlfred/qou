@@ -1,0 +1,128 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2401",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named…",
+  "decides": "Revive draft PR 14740, which already proves a0 under four premises?",
+  "statement": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named `BohrScaleHypotheses`), then derive the kinetic scale 2m_eτ = ħ².",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Revive 14740, then derive τ",
+      "chosen": true
+    },
+    {
+      "label": "Attack κ = αħc first",
+      "chosen": false
+    },
+    {
+      "label": "Record findings only",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L59",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L59",
+      "quote": "Revive 14740, then derive τ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14740",
+      "url": "https://github.com/litlfred/qou/pull/14740"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-x0k9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cis9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5cni"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14740; `predicted-spectra/bohr-radius-categorical.md`; beans qou-x0k9, qou-cis9, qou-5cni"
+    }
+  ],
+  "decidedAt": "2026-12-21",
+  "raisedAt": "2026-12-21",
+  "history": [
+    {
+      "at": "2026-12-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 59"
+    }
+  ],
+  "summary": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named…",
+  "createdAt": "2026-12-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L59",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14740",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L463",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L463",
+      "ref": "docs/coordination/owner-rulings.md#L468",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L468",
       "quote": "Can you have an agent take a critical review after the realizations have been drafted to see if they are actually illustrating the intended concept. You need to make sure that you have strong requirements of what it's supposed to be in illustration before doing it so that the agent can check. It needs to be a blind check so that we can do a feedback cycle. Due to rounds of iterations and provide mock-ups for me for each of the illustrations as and give me cards to choose from … Please update the knowledge graph on the processes. This is a specific example of a generalized process that should a"
     }
   ],
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 463"
+      "note": "from owner-rulings.md line 468"
     }
   ],
   "summary": "Illustrations are one content type in the general authoring, review and adjudication process, not a process of their own: strong written requirements before drawing, a blind…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L463",
+  "targetLabel": "docs/coordination/owner-rulings.md#L468",
   "tags": {
     "roles": [
       "adjudicator",

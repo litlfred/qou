@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L627",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L627",
+      "ref": "docs/coordination/owner-rulings.md#L632",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L632",
       "quote": "litlfred/clarabel.rs … fix issues there … NO FLOAT / NO FLOAT / NO FLOAT / NO FLOAT … did i say no float? ;-)"
     }
   ],
@@ -46,14 +46,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 627"
+      "note": "from owner-rulings.md line 632"
     }
   ],
   "summary": "No float in solvers either: an LP or SDP used to locate a dual point must run in MPFR, not float64, and the MPFR SDP route is the litlfred/clarabel.rs fork, fixed where needed",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L627",
+  "targetLabel": "docs/coordination/owner-rulings.md#L632",
   "tags": {
     "roles": [
       "adjudicator",

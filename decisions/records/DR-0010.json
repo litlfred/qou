@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L399",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L399"
+      "ref": "docs/coordination/owner-rulings.md#L404",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L404"
     }
   ],
   "effects": [
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 399"
+      "note": "from owner-rulings.md line 404"
     }
   ],
   "summary": "The α_em dashboard row reports the CS tower and the additive (A, B) forms as labelled arms; no canonical form is chosen",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L399",
+  "targetLabel": "docs/coordination/owner-rulings.md#L404",
   "tags": {
     "roles": [
       "adjudicator",

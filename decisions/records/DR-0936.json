@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1169",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1169",
+      "ref": "docs/coordination/owner-rulings.md#L1174",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1174",
       "quote": "Corollary: closed diagrams frame-coinvariant (Recommended) … Notation remark: frame vs framing (Recommended) … Haar integral remark, with hypotheses … Cited proposition + update frame/framing remark (Recommended)"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1169"
+      "note": "from owner-rulings.md line 1174"
     }
   ],
   "summary": "Three small Vol I items beside the closed-diagram and full-twist blocks: a corollary that closed diagrams are frame-coinvariant (frame coaction natural for all morphisms + unit…",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1169",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1174",
   "tags": {
     "roles": [
       "adjudicator",

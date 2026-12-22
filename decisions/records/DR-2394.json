@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2394",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
+  "decides": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
+  "statement": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's q⁻¹ from the chiral aether element).",
+  "topics": [
+    "lean",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L51",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L51",
+      "quote": "1 2 … Formalize gap on lean so we can track. … Round trip \\kappa\\bar(kappa) wrong scaling factor? Using reeb or wick time step?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-okca"
+    },
+    {
+      "kind": "file",
+      "ref": "`AetherQuadraticExtension.lean` (`CoulombScaleGap`); `predicted-spectra/bohr-model-closure.ts`; PR #16848; bean qou-okca"
+    }
+  ],
+  "decidedAt": "2026-12-21",
+  "raisedAt": "2026-12-21",
+  "history": [
+    {
+      "at": "2026-12-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 51"
+    }
+  ],
+  "summary": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
+  "createdAt": "2026-12-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L51",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

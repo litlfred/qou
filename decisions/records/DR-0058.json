@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L392",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L392",
+      "ref": "docs/coordination/owner-rulings.md#L397",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L397",
       "quote": "Keep as comparison"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 392"
+      "note": "from owner-rulings.md line 397"
     }
   ],
   "summary": "`fits_AME` in `QIntegerMassFormula` is kept as a comparison with measured values, never a prediction",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L392",
+  "targetLabel": "docs/coordination/owner-rulings.md#L397",
   "tags": {
     "roles": [
       "adjudicator",

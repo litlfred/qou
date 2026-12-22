@@ -1,0 +1,124 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1849",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and…",
+  "decides": "Which way should the Reeb lift for the Dirac definition be settled?",
+  "statement": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and Kosmann (m = 0) lifts.",
+  "topics": [
+    "decision-cards",
+    "named-choices",
+    "q0",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Derive it from a q-Levi-Civita",
+      "chosen": true
+    },
+    {
+      "label": "Fix Kosmann (m = 0) by symmetry",
+      "chosen": false
+    },
+    {
+      "label": "Fix orbital (m = 1), literal",
+      "chosen": false
+    },
+    {
+      "label": "Leave open, record as a named choice",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1235",
+      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1235",
+      "quote": "Derive it from a q-Levi-Civita"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTUVpPccMe4aeokjDJ1r1Gx"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12905",
+      "url": "https://github.com/litlfred/qou/pull/12905"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §7–§8; PR #12905"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1235"
+    }
+  ],
+  "summary": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1235",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12905",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
