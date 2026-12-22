@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-chern-simons-depth-2",
+  "branch": "claude/chern-simons-depth-2",
+  "pr": 17335,
+  "prClosedAt": "2026-12-22T18:32:55Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:54:46Z",
+    "commit": "1732a23f9364e54b0c81f188809dfc9cb5f45c55",
+    "base": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+    "builder": "agent"
+  }
+}

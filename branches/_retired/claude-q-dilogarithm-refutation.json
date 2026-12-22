@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-q-dilogarithm-refutation",
+  "branch": "claude/q-dilogarithm-refutation",
+  "pr": 17326,
+  "prClosedAt": "2026-12-22T18:32:52Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T17:32:39Z",
+    "commit": "7eb1a2d51e2204683ab26b9e7372e804e7b9cab9",
+    "base": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+    "builder": "agent"
+  }
+}

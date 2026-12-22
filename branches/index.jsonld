@@ -22,22 +22,6 @@
       "title": "docs(measurement-observation): prose without Lean names or \"we\""
     },
     {
-      "@id": "./claude-q-dilogarithm-refutation/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-q-dilogarithm-refutation/_build-record.json"
-      },
-      "slug": "claude-q-dilogarithm-refutation",
-      "branch": "claude/q-dilogarithm-refutation",
-      "commit": "7eb1a2d51e2204683ab26b9e7372e804e7b9cab9",
-      "builtAt": "2026-12-22T17:32:39Z",
-      "pr": 17326,
-      "title": "Replace the q-dilogarithm uniqueness conjecture by its refutation"
-    },
-    {
       "@id": "./claude-voice-particles-defined/",
       "@type": [
         "prov:Entity",
@@ -180,22 +164,6 @@
       "builtAt": "2026-12-22T16:56:54Z",
       "pr": 17367,
       "title": "docs(nuclear-interactions): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-chern-simons-depth-2/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-chern-simons-depth-2/_build-record.json"
-      },
-      "slug": "claude-chern-simons-depth-2",
-      "branch": "claude/chern-simons-depth-2",
-      "commit": "1732a23f9364e54b0c81f188809dfc9cb5f45c55",
-      "builtAt": "2026-12-22T16:54:46Z",
-      "pr": 17335,
-      "title": "Chern\u2013Simons has depth 2, not 3: correct it across the paper"
     },
     {
       "@id": "./claude-voice-predicted-spectra/",
@@ -404,22 +372,6 @@
       "builtAt": "2026-12-22T16:32:32Z",
       "pr": 17350,
       "title": "docs(appendix-knot-periodic-table): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-project-thread-7qhxct/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-7qhxct/_build-record.json"
-      },
-      "slug": "claude-project-thread-7qhxct",
-      "branch": "claude/project-thread-7qhxct",
-      "commit": "dbb1e3a6554f31644bf90e9277efe109c8afef58",
-      "builtAt": "2026-12-22T15:57:22Z",
-      "pr": 17382,
-      "title": "Prove seventeen cited results in Lean"
     },
     {
       "@id": "./claude-slim-preview-test-uipv/",
