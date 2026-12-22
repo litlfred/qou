@@ -2,7 +2,7 @@
 # qou-7gei
 $schema: bean/1.0.0
 title: 'GAP: vanishing_step''s combinatorial input is a HYPOTHESIS, not a proved Young-diagram fact -- discharge it with the repo''s own eraseCorner'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -429,3 +429,6 @@ Unchanged. Items 1-5 are done on main. Item 6 (y = Markov-trace Wedderburn weigh
 ## 2026-12-19 correction (thread "Show Wenzl weights equal y_λ", PR #15917)
 
 The two-row closed form `[m−k+1]_q / [2]_q^{m+k}` at z_D was NOT new in PR #15917: it was already proved as `QOU.Mass.TwoRowBratteliWeights.twoRow_weight_eq_y` (balanced-bracket `y`, over a ring) and `QOU.BraidsAndKnots.jonesWeightD_eq_ocneanuWeight`. `ocneanuWeight_twoRow_eq_yw` only bridges it to `TemperleyLiebTower.yw`. Item 3's indexing half is done by that bridge; this note corrects the earlier note that called the closed form new. Bean stays todo (hpos3 is still a hypothesis).
+
+## 2026-12-22 claim
+Claimed by thread "Strengthen seven QOU-chapter Lean proofs" (owner: "Keep sibling queues filled"). Checking item 6 against main: OcneanuWeight/OcneanuWeightWenzl now give a derived y (ocneanuWeight) with a proved three-row vanishing; uer7 completed. Next: decide whether vanishing_all_levels_dom can be instantiated on ocneanuWeight.
