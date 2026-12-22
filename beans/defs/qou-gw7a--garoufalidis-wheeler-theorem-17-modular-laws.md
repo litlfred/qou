@@ -18,7 +18,7 @@ Thread "Complete the universe chapter, blocks A–M", session_01Qmmkt4rWNKiWgFep
 
 - [x] The laws (32) for STS and TST, and M₂₁ odd in (z, u).
 - [x] Av(M) modular for all of SL(2, Z); Ω_{Av(U)} = Ω_V.
-- [ ] Merge `claude/gw-theorem17-modular` (commit d7eb56894404939225a7f8404409c93c1f12e790; needs an owner card).
+- [x] Merged `claude/gw-theorem17-modular` as PR litlfred/qou#17655 (e279a1d3e1).
 - [ ] Still cited: the connection formula V⁻¹U = M (`GWTheorem17a_iff_monodromy`), and modularity of the cocycle of V (`GWTheorem17b_iff_isModular_V`).
 - [x] Same branch: `youngSym3_eigenvalue` proved for every representation of H_3(q); the typeclass `YoungSym3Eigenvalue` is gone.
 
@@ -30,3 +30,5 @@ Branch `claude/gw-theorem14-monodromy-modular`, head 8222aa1798 (contains `claud
 - 2026-12-22T21:46Z Theorem 1.4 branch head 48905bd531: per-theorem and matrix-use ratchets add nothing new; the one finding of the full ratchet (hecke-branching-trace-decomposition 19 -> 20) is main's own later drain, gone once main is merged in. Owner card out. Still to log in owner-rulings.md + decisions/: the 21:25:04Z tap on card cmsg_01H9cBvdoT3vcjHkS7QAyTqgVgboWJLP2F3fszXb1MKfHU (PR 17655); batch it with the answers on the universe-definitions card and the Theorem 1.4 card.
 
 - 2026-12-22T22:07Z owner tapped "Open it, merge when checks pass" on Theorem 1.4. Draft PR litlfred/qou#17686, head 48905bd531; undraft after 17655 and 17615 merge: merge main, rerun ratchets and KG check, hand to the steward. The three approvals are logged in PR #17692 (DR-2051..2053).
+
+- 2026-12-22T22:21Z PR #17655 merged. PR #17686 (Theorem 1.4) now waits on #17615 only.
