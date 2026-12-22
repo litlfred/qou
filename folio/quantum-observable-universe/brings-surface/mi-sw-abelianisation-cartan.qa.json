@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "eabd48f2be5c",
+          "ts": "604270011742",
+          "lean": "4d8d0f9ff840",
+          "lean_statement": "d26d84e4a728"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:14:11.205Z",
+        "reviewed_sha": "2c1a1b1bc7956617875c66370a8ae98d94a50eb9",
+        "evidence": "Independent review 2026-12-22 (second pass): hypotheses, conclusion and proof steps match the Lean; requested wording fixes applied."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:14:11.205Z"
+}
