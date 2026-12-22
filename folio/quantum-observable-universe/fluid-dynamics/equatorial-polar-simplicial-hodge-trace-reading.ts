@@ -9,6 +9,7 @@ export default remark({
   tags: ["simplicial-hodge", "fluid-dynamics"],
   lean: { ref: "qou:MathlibExt.SimplicialHodgeLaplacian.trace_laplacian_succ" },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: The trace identities are cited here and are not part of the Lean formalisation, which proves the linear identities under the incidence relations only." },
     {
       kind: "status",
       date: "2026-12-22",

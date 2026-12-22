@@ -23,7 +23,7 @@
     "commutative",
     "inverse"
   ],
-  "leanRef": "qou:QOU.FormalGroups.FormalGroupLaw",
+  "leanRef": "qou:FormalGroups.FormalGroupLaw",
   "text": "formal-group-law.md",
   "leanSource": "formal-group-law.lean",
   "provenance": "authored"

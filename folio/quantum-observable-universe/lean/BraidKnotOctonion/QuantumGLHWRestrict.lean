@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.JimboGL
 import BraidKnotOctonion.QuantumGLHWBranching
-import BraidKnotOctonion.QuantumGLHWDim
+import BraidKnotOctonion.QuantumGLHWDimEq
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Projection
 
@@ -35,8 +35,8 @@ character branching rule
 
 ## Base ring (§7c)
 
-Steps A and B up to `finrank_ker_peelSlice`: any field, `q ≠ 0`.  The equality and
-surjectivity use `dim HW = f`, so they need a linearly ordered field and `q` not a root of unity.
+Any field, `q ≠ 0`.  The equality and surjectivity use `dim HW = f`, so they need `q` not a root of
+unity.
 -/
 
 namespace QOU.SchurWeyl.QuantumGL
@@ -244,7 +244,7 @@ end HWTrace
 
 section Generic
 
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
+variable {L : Type*} [Field L] {d : ℕ} [NeZero d]
 
 /-- **Branching is an equality**: `dim HW_μ(m+1) = Σ_x dim HW_{μ − e_x}(m)` for dominant `μ` of
 total weight `m + 2`. -/

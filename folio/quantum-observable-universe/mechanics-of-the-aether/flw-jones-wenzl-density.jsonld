@@ -29,6 +29,7 @@
     "FKLW",
     "classical"
   ],
+  "leanRef": "qou:QOU.FLWJonesWenzlDensity.not_braidDense_two_strands",
   "text": "flw-jones-wenzl-density.md",
   "provenance": "authored"
 }

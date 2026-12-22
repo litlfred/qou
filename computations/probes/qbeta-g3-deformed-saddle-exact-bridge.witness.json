@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-18T13:29:03.722448+00:00",
-  "commitSha": "20dfbade848ea9a991f017ec115d7d260dac4ac6",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T17:08:58.784392+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "curve_and_u0_controls_exact",
@@ -22,24 +22,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 7,
   "computation": "qbeta-g3-deformed-saddle-exact-bridge",
   "scriptFile": "qbeta_g3_deformed_saddle_exact_bridge.py",
-  "scriptHash": "50681cd1c941",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "ddc35d6a516a",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_g3_deformed_saddle_exact_bridge.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_g3_deformed_saddle_exact_bridge.py"
   },
   "description": "A_omega tranche B part 1: closed-form deformed Borel singularity iota~(u) = (V_sigma1 - V_sigma2)/(2 pi i) from the GGM sec-5.1 saddle data (curve re-derived from (115) with self-checks), compared against the corpus's measured deformed-meridian Borel-Pade pole and resummed Im V_b (#3819 witness, loaded).",
   "contentBlock": "conj:im-q-physical-role",
