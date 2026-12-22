@@ -454,7 +454,7 @@
   "QOU/Transcendental/Observations/QCltMarkovJonesSymmetric.lean": 12,
   "QOU/Transcendental/Observations/QCltMarkovSpectralMeasure.lean": 5,
   "QOU/Transcendental/Observations/QVolumeCarrier.lean": 1,
-  "QOU/Transcendental/Observations/collatz_three_forms_bridge.lean": 2,
+  "QOU/Transcendental/Observations/collatz_three_forms_bridge.lean": 0,
   "QOU/Transcendental/QCalculus/BraidKnot/TowerRatioSign.lean": 3,
   "QOU/Transcendental/QCalculus/CanonicalProductGrowth.lean": 1,
   "QOU/Transcendental/QCalculus/ComplexDilogarithm.lean": 4,
