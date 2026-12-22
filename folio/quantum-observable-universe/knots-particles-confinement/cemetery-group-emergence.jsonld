@@ -5,22 +5,19 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-cemetery-group-emergence",
+  "@id": "papers/quantum-observable-universe/blocks/prop-cemetery-group-emergence",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:cemetery-group-emergence",
-  "kind": "conjecture",
-  "title": "Cemetery group as the kernel of the observation functor",
+  "label": "prop:cemetery-group-emergence",
+  "kind": "proposition",
+  "title": "The cemetery group is closed under induction",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-cemetery-group",
-    "papers/quantum-observable-universe/blocks/conj-crystal-graph-realization",
-    "papers/quantum-observable-universe/blocks/conj-gs-spectral-sum-finite"
+    "papers/quantum-observable-universe/blocks/def-cemetery-group"
   ],
   "cites": [
-    "references/khovanovlauda2009",
-    "references/brundankleshchev2009"
+    "references/khovanovlauda2009"
   ],
   "tags": [
     "tier:S",
@@ -30,7 +27,7 @@
     "kill-switch",
     "computational-shortcut"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.CemeteryGroupEmergence",
+  "leanRef": "qou:QOU.BraidsAndKnots.CemeteryGroupInduction.cemetery_ind_left",
   "text": "cemetery-group-emergence.md",
   "provenance": "authored"
 }
