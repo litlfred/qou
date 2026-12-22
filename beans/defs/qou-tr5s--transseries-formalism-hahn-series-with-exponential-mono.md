@@ -81,3 +81,7 @@ Start the Lean transseries library: Hahn series with exponential monomials, ring
 
 ## 2026-12-22 — stage 2 built (branch claude/transseries-stage2-2026-12-22 @ 4467088c72)
 QOU/Observations/TransseriesDerivation.lean: grading derivations gradDeriv (χ : Γ →+ R) on HahnSeries, gradDeriv_comm; euler (h d/dh) and ddh (d/dh) on Trans with euler_mono, ddh_mono; transBridge : AlienBridge.BridgeSystem R (Trans V R) V (bridge equation holds with weight act ω), transBridge_alien_ne_zero. Generic CommRing, no sorry, standard axioms, T2 (no LinearMap). Strangler clean, KG PASS. Owner card posted before the PR; option to add log monomials (needed for the c2 term ½x² log x).
+
+## 2026-12-22 12:40Z stage 2 merged
+
+PR #17185 merged (TransseriesDerivation.lean: Écalle dotted/undotted alien derivations per Sauzin (139), bridge equation with σ in the coefficients).
