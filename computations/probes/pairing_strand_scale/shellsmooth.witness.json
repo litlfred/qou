@@ -59,8 +59,8 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "exact rational arithmetic on AME2020 binding energies; no q pin is read",
  "engine": "python",
- "computedAt": "2026-12-22T18:59:46.337897+00:00",
+ "computedAt": "2026-12-22T17:44:52.409259+00:00",
  "scriptFile": "shellsmooth_probe.py",
  "scriptHash": "d0ac41a5e5da",
- "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+ "commitSha": "cc3b747a5d397ddf3ceb0dd8bc15dbdc48388066"
 }

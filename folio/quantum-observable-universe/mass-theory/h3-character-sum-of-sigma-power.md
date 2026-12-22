@@ -1,4 +1,4 @@
-*Let $R$ be a commutative ring, $q \in R$ a unit and $h = q - q^{-1}$, and let $H_3$ be the Iwahori–Hecke algebra over $R$ with $\sigma_i^2 = h\sigma_i + 1$. For $n \ge 0$ write $\sigma_1^n = a_n \sigma_1 + b_n$, where $a_0 = 0$, $b_0 = 1$ and $(a_{n+1}, b_{n+1}) = (a_n h + b_n,\, a_n)$.*
+*Let $R$ be a commutative ring, $q \in R$ a unit with $1 - q^{2k}$ a unit for every $k \neq 0$ (so that the seminormal representations exist), and $h = q - q^{-1}$, and let $H_3$ be the Iwahori–Hecke algebra over $R$ with $\sigma_i^2 = h\sigma_i + 1$. For $n \ge 0$ write $\sigma_1^n = a_n \sigma_1 + b_n$, where $a_0 = 0$, $b_0 = 1$ and $(a_{n+1}, b_{n+1}) = (a_n h + b_n,\, a_n)$.*
 
 1. *On the three seminormal blocks $(3)$, $(2,1)$ and $(1,1,1)$ of $H_3$, the character of $\sigma_1^n$ is*
 $$

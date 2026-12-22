@@ -20,6 +20,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "7241aa31464c",
+          "ts": "7e6867149a5e",
+          "lean": "516d0853f8a4"
+        },
+        "result": "pass",
+        "evidence": "adjoin_singleton_mul_comm, card_subsets_eq_choose and card_le_of_no_consecutive give the commutative and counting parts; the remaining parts are proved in the text and were re-checked, including q = 0.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -862,6 +879,25 @@
         "reviewed_at": "2026-08-21T14:57:54.615Z",
         "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
         "evidence": "Full read of the conjecture (atom-braid exterior-algebra structure), the filtration display and the three prose paragraphs; the 4He dimension arithmetic recomputed. prose parses aloud; noun chains stay within technical necessity."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7241aa31464c",
+          "ts": "7e6867149a5e",
+          "lean": "516d0853f8a4"
+        },
+        "result": "pass",
+        "evidence": "adjoin_singleton_mul_comm, card_subsets_eq_choose and card_le_of_no_consecutive give the commutative and counting parts; the remaining parts are proved in the text and were re-checked, including q = 0.",
+        "notes": "Independent read by a reviewer agent that did not write the text, at 1bd763b99b; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T19:45:09.000Z",
+        "reviewed_sha": "7b70121787c828b58c12687cd5b061b2fef5e2fa",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

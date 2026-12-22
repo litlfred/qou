@@ -2,7 +2,7 @@
   "computation": "sigma-f-electron-shell-chain",
   "auditOnly": true,
   "engine": "mpmath",
-  "timestamp": "2026-08-21T21:05:01.187812+00:00",
+  "timestamp": "2026-12-22T17:41:06.781653+00:00",
   "parameters": {
     "q_0": "1.1099785827513808075916690956107688798744991218736",
     "compute_dps": 60,

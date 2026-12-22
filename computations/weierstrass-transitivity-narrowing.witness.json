@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:31:24.909609+00:00",
-  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "computedAt": "2026-12-22T22:08:49.047478+00:00",
+  "commitSha": "e64d79c0eec8c7baece2e3fecb01ee2a9e613175",
   "assertions": [
     {
       "name": "T1_total_weight_factors",
@@ -118,7 +118,7 @@
   "computation": "weierstrass-transitivity-narrowing",
   "scriptFile": "weierstrass_transitivity_narrowing_probe.py",
   "scriptHash": "3b9e1642f651",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptCommitSha": "ebc54e2d66f07091ad4aee0919debb04660cb465",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -132,8 +132,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [

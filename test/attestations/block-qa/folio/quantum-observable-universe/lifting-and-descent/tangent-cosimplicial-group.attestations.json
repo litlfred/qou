@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/lifting-and-descent/tangent-cosimplicial-group",
+    "path": "folio/quantum-observable-universe/lifting-and-descent/tangent-cosimplicial-group"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2c63319c83ed",
+          "ts": "7aa054d903d4",
+          "lean": "8260b9101544",
+          "lean_statement": "bf49ce5450f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:17:10.076Z",
+        "reviewed_sha": "27f08c311b95345de58953e81074833811823c96",
+        "evidence": "Counit laws, coassociativity, all index cases, the coaugmentation and part 3 rechecked against tangentComonad, tangentGroup_cosimplicial, tangentGroup_coaugmentation and tower_mixed_identity_iff. The reading on points is disclosed as argued in the proof only."
+      }
+    ]
+  }
+}
