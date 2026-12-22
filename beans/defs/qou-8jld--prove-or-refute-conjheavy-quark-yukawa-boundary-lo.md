@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - sm-26
 created_at: 2026-12-18T18:30:00Z
-updated_at: 2026-12-22T16:04:25Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-8lxd
 ---
 
@@ -34,3 +34,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:04:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Status check on main: the q-Clebsch branch merged as PR #15909 on 2026-12-21 (QTracelessBLClebsch.lean). Still open: hypothesis (H) that colour is the standard quantum Levi, why B−L is the Clebsch, and the locks.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** a derivation of hypothesis (H) that colour is the standard quantum Levi, a reason why B-L is the Clebsch, and the five locks themselves.

@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-22T16:45:18Z
+updated_at: 2026-12-22T16:47:03Z
 parent: qou-v2om
 ---
 
@@ -2069,3 +2069,6 @@ The all-A cycle-count statement is proved in Lean for any number of nucleons, wi
 
 ## 2026-12-22T16:45:18Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Pushed: commit 81793316f7 on claude/project-thread-khtbm3 now has the all-A Lean proof. It is on the owner card with the other four results.
+
+## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** the first non-zero order of the bond term at A = 2, and the q = 1 Markov trace identification, which is cited.

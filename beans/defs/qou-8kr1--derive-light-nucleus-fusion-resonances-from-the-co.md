@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-28T21:18:54Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-v2om
 ---
 
@@ -29,3 +29,6 @@ Owner 2026-11-28 (thread Derive light-nucleus fusion resonances, not for paper).
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** trace terms of three or more rows in the collision height; without them the mass-5 gap is lost.

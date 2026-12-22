@@ -9,7 +9,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:41Z
-updated_at: 2026-12-22T16:32:46Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -46,3 +46,6 @@ Claimed. qou-faa1 closed 2026-12-16, but its Z word is still the single-pair wor
 
 ## 2026-12-22T16:32:46Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 GaugeSelfCouplingValue.lean (branch claude/project-thread-khtbm3, commit a124211726) proves the values that were only computed: for every cyclic trace on the three-strand Hecke relations, WWgamma = f4^2 Theta, WWWW and gggg = 2 (f_m f_n)^2 Theta, WWZ sandwich = -f6 f4^2 (q+1/q)^3 Theta, with Theta = tau(st) - h tau(s) - tau(1), equal to -(q^2+1+q^-2) on the two-dimensional block. lean-direct clean, core axioms only. The PR waits on an owner card (posted 2026-12-22).
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** after the PR: a rule that turns the word value into the measured coupling, and the Z word still being the single-pair word.

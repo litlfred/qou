@@ -8,7 +8,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-12-22T16:32:47Z
+updated_at: 2026-12-22T16:47:03Z
 parent: qou-dk7p
 ---
 
@@ -51,3 +51,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:32:47Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 FigureEightStokesDeterminant.lean (commit dcab23379c): S+ and S- exist over any commutative ring, the three-term recursion holds from the row m = -1, det W_{-1} = 2, and det S+ = det S- = 1 where 2 can be cancelled, all to every order in q. The m >= 0 case of GGM Theorem 9 was already on main (GGMFigureEight.det_WR). Plan step 3: StokesDTBPSBridge already reads its value 3 from StokesQZeroDTCount, not from a literal. Still open: the DGG tetrahedral index as a Laurent series in q^(1/2), its equality with S+ to all orders, and stokesDesc in StokesConstantQDimCategoricity, which is a truncated literal. The PR waits on an owner card.
+
+## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** equality of the figure-eight 3D index with S+ to all orders; it is checked to q^12 only.

@@ -9,7 +9,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:42Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -43,3 +43,6 @@ PR #14082, issue #14080 (2026-12-13).
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** a derivation of the covariance and grading premises behind the Yukawa sandwich word, and the identification of that word with the coupling.

@@ -11,7 +11,7 @@ tags:
     - vacuum-ring
     - pre-transcription
 created_at: 2026-12-17T12:29:16Z
-updated_at: 2026-12-22T16:35:03Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-dq3c
 ---
 
@@ -43,3 +43,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:35:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Measured on main: the content of Master Theorem I is already there over a commutative ring. AnomalyFreeHyperchargeUniqueness (four anomaly conditions force the charges, neutral lepton, 3/8), OddExteriorAnomalyFreedom (gravitational and cubic anomaly of the even exterior algebra) and VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog (2i + 2j is never 5). What is left for I is only that NeutralLeptonFixesCharges still assumes a field. Not claimed here; II to V not looked at.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** Master Theorems II to V in the vacuum ring, and the field hypothesis still in NeutralLeptonFixesCharges.

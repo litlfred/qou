@@ -6,7 +6,7 @@ status: in-progress
 type: feature
 priority: normal
 created_at: 2026-12-05T00:40:00Z
-updated_at: 2026-12-22T16:46:26Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-3fdg
 ---
 
@@ -24,3 +24,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:46:26Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Claimed. Working on step 1, the degree-8 Lean certificate.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** the pentagon, hexagon, inversion and group-likeness in Lean in degrees 7 and 8; degree 6 has only the pentagon, in a harness outside the library.

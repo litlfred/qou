@@ -9,7 +9,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:43Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -38,3 +38,6 @@ Six words built under the chain Reading (k-leg vertex = leg words on consecutive
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** a rule that turns a vertex word into a coupling number, and a derivation of the two premises behind the Higgs prefactor 1/6.

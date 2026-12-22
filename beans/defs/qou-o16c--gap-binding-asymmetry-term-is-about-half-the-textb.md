@@ -5,7 +5,7 @@ title: 'GAP: binding asymmetry term is about half the textbook size in the 3D te
 status: todo
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-v2om
 ---
 
@@ -27,3 +27,6 @@ Had no parent (orphan). Parent set to `qou-v2om` by the owner-approved 2026-11-2
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** a derivation of the missing symmetry-energy curvature (about 8.30 MeV per (N-Z)^2/A); the ladder spacing that supplies it rests on an underived radius law.

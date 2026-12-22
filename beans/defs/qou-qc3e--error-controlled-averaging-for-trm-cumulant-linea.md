@@ -8,7 +8,7 @@ priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-12-22T16:32:47Z
+updated_at: 2026-12-22T16:47:03Z
 parent: qou-dk7p
 ---
 
@@ -90,3 +90,6 @@ Claimed. Working on item (D): N_k = k·T_{2k−1}/2^{k−1} (tangent numbers), b
 
 ## 2026-12-22T16:32:47Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 (D) is proved: crossChain_tangent, 2^(k-1) N_k = k T_(2k-1) for every k >= 1 (TangentNumberChordRecursion.lean, CrossingChainTangentNumbers.lean, commit a124211726), so conjecture C1 is a theorem (topWindow_tangent). Still open: C2 (odd windows) and FMN Corollary 30 as stated (cited; a proved replacement exists). The PR waits on an owner card.
+
+## 2026-12-22T16:47:03Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** conjecture C2 (odd windows), and FMN Corollary 30 as stated, which is cited.

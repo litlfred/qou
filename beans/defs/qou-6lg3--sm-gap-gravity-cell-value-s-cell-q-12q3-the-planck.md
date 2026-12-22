@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:45Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-4iop
 ---
 
@@ -33,3 +33,6 @@ Audit docs/audits/2026-12-13-gravity-gaps-graviton-idempotent.md (branch claude/
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** a derivation of S_cell = (q-1)^2/q^3 from the axioms; today it is the named premise S-cell.

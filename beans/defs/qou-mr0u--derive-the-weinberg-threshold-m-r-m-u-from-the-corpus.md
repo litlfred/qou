@@ -10,7 +10,7 @@ tags:
     - electroweak
     - zero-fit
 created_at: 2026-12-11T00:30:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:47:02Z
 parent: qou-d69e
 ---
 
@@ -28,3 +28,6 @@ Opened 2026-12-11 by the producers/B4/C5 sibling on the owner card 2026-12-10 (v
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+**Missing before this can close:** a derivation of premise P-gen (running length = q-dimension of H^{1,0} of Bring's curve), or a proof that no candidate threshold is forced.
