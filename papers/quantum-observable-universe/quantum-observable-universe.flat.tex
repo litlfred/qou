@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/fc5c65dad101c392c13524ebc3dc8b85ae421ee8}{\texttt{fc5c65dad}})}
+\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/63191e01e9c280664670a65a72d6d838552c2d84}{\texttt{63191e01e}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/fc5c65dad101c392c13524ebc3dc8b85ae421ee8}{\texttt{fc5c65dad}})}
+{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/63191e01e9c280664670a65a72d6d838552c2d84}{\texttt{63191e01e}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2595,11 +2595,13 @@ a join of $p - 1$ pieces. On each piece $u_i \wedge u_p$, $x_a$ restricts to $x_
 The induction uses the hypothesis twice: at the join $a$ of the old pieces, and at their overlap $a \wedge u_p$ with the new one. This is why binary gluing is needed for all pairs of prefixes, not only for single letters. The overlap $a \wedge u_p$ is in general not a letter. The equivalence holds for presheaves of types on any distributive lattice with a least element: the induction runs over finite index sets and adds one piece at a time, using the same distributive identity $a \wedge \bigvee_i u_i =\allowbreak{} \bigvee_i (a \wedge u_i)$. Applied to $\downarrow w$, with Part 2 supplying the lattice, it gives Part 4. The unique initial state is the case $p = 0$. $\blacksquare$
 \end{proof}
 
-\phantomsection\label{rem:trace-monoid-braid-words}\phantomsection\label{rem:haar-integral-hypotheses}\begin{proposition}[{Existence of quantum universes}]
+\phantomsection\label{rem:trace-monoid-braid-words}\phantomsection\label{rem:haar-integral-hypotheses}\begin{proposition}[{Existence of quantum universes (trivial witness)}]
   \label{prop:quantum-universe-exists}
   \blockannot[compiled]{prop:quantum-universe-exists}{QOU.QuantumUniverse.exists_instance}{quantum-observable-universe/quantum-universes/quantum-universe-exists.md}
   \uses{def:quantum-universe, def:quantum-universe-model, ex:rigid-monoidal-vect}
 The three \hyperref[def:quantum-universe]{quantum universe} axioms are jointly satisfiable: over every commutative ring $R$, there exists a triple $(\mathbf{C}, A, \tau)$ satisfying them.
+
+\textbf{Scope.} The Lean witness is the trivial one: $R$-modules with $A = \mathbb{1}$. It shows the axioms are consistent, not that a non-trivial quantum universe exists, and it does not extend to a \hyperref[def:quantum-observable-universe]{quantum observable universe}, whose augmentation ideal must be non-zero.
 \end{proposition}
 
 \begin{proof}[{Proof of existence of quantum universes}]
@@ -10457,7 +10459,7 @@ For a unit $q \in R$, the archimedean specialisation $d_q = q^{-1} d + (1 - q^{-
   d_q^2 = q^{-1}(1 - q^{-1})\; d\varTheta \wedge \mathcal{L}_\xi .
 \]
 
-Hence $d_q^2 = 0$ when $q = 1$, and $d_q^2\alpha = 0$ for every $q$ when $\alpha$ is Reeb-invariant, $\mathcal{L}_\xi\alpha = 0$. Conversely, if $R$ is a domain, the forms have no $R$-torsion, $q \neq 1$, and wedging with $d\varTheta$ is injective on $\mathcal{L}_\xi\alpha$ (that is, $d\varTheta \wedge \mathcal{L}_\xi\alpha =\allowbreak{} 0$ implies $\mathcal{L}_\xi\alpha = 0$), then $d_q^2\alpha = 0$ forces $\mathcal{L}_\xi\alpha = 0$.
+Hence $d_q^2 = 0$ when $q = 1$, and $d_q^2\alpha = 0$ for every $q$ when $\alpha$ is Reeb-invariant, $\mathcal{L}_\xi\alpha = 0$. Conversely, if $R$ is a domain, the forms have no $R$-torsion, $q \neq 1$, and wedging with $d\varTheta$ is injective on $\mathcal{L}_\xi\alpha$ (that is, $d\varTheta \wedge \mathcal{L}_\xi\alpha =\allowbreak{} 0$ implies $\mathcal{L}_\xi\alpha = 0$), then $d_q^2\alpha = 0$ forces $\mathcal{L}_\xi\alpha = 0$. This injectivity is automatic in low degree. Suppose $\mathbb{Q} \subseteq R$, the horizontal covectors have a frame $e_1, f_1, \dots, e_n, f_n$ with $d\varTheta = \sum_i e_i \wedge f_i$, and $\mathcal{L}_\xi\alpha$ is horizontal of degree $k <\allowbreak{} n =\allowbreak{} \tfrac12 \operatorname{rank} H$. Then wedging with $d\varTheta$ is injective on $\mathcal{L}_\xi\alpha$.
 \end{proposition}
 
 \begin{proof}[{Proof of $d_q^2$ does not vanish}]
@@ -10479,7 +10481,18 @@ The first term vanishes because $d^2 = 0$. In the last, $L$ commutes past $e$ (t
 
 \emph{Converse.} Suppose $q \neq 1$ and $d_q^2\alpha = 0$, so $ab\,(d\varTheta \wedge \mathcal{L}_\xi\alpha) =\allowbreak{} 0$. The coefficient is nonzero: $a = q^{-1}$ is a unit, and $b = 1 - q^{-1} = 0$ would give $q^{-1} = 1$, hence $q = 1$. In a domain a product of nonzero elements is nonzero, and since the forms have no $R$-torsion, a nonzero scalar can annihilate only the zero form. Therefore $d\varTheta \wedge \mathcal{L}_\xi\alpha =\allowbreak{} 0$, and the injectivity hypothesis gives $\mathcal{L}_\xi\alpha = 0$.
 
-\emph{When the injectivity holds.} By the Lefschetz property of the symplectic form $d\varTheta$ on the horizontal distribution $H$ \cite{huybrechts2005-complex-geometry}, wedging with $d\varTheta$ is injective on horizontal forms of degree less than $\tfrac12 \operatorname{rank} H$, so the converse applies whenever $\mathcal{L}_\xi\alpha$ is such a form. In higher degrees it can fail: on $\mathbb{R}^3$ with $\varTheta = dz - y\,dx$ and $\alpha = z\,dx$, one has $\mathcal{L}_\xi\alpha = dx \neq 0$ but $d\varTheta \wedge dx =\allowbreak{} dx \wedge dy \wedge dx =\allowbreak{} 0$. $\square$
+\emph{Injectivity in low degree.} This is the Lefschetz property of a symplectic form \cite{huybrechts2005-complex-geometry}, and it follows from one commutator. Write $\omega = \sum_i e_i \wedge f_i$ for $d\varTheta$ in the given frame, and let $\Lambda$ be the operator that contracts a horizontal form with each dual pair $e_i^*, f_i^*$ and adds the results. It lowers the degree by two. Contraction is an antiderivation, so moving $\Lambda$ past $\omega$ leaves one copy of the form for each $i$, less the operator $\sum_i (e_i \wedge \iota_{e_i^*} +\allowbreak{} f_i \wedge \iota_{f_i^*})$, which only counts the degree. Hence, for $\beta$ of degree $k$,
+
+\[
+  \Lambda(\omega \wedge \beta) = \omega \wedge \Lambda\beta + (n - k)\,\beta ,
+  \qquad
+  \Lambda(\omega^{j} \wedge \beta) = \omega^{j} \wedge \Lambda\beta + j\,(n - k - j + 1)\;\omega^{j-1} \wedge \beta ,
+\]
+the second formula by applying the first $j$ times.
+
+The claim is that $\omega^j \wedge \beta = 0$ forces $\beta = 0$ whenever $k + j \le n$. The case $j = 0$ is trivial, and the proof is by induction on $k$, and for each $k$ on $j$. Suppose $\omega^j \wedge \beta = 0$ with $j \ge 1$. The left side of the second formula is zero, and wedging the right side with $\omega$ removes its last term, so $\omega^{j+1} \wedge \Lambda\beta =\allowbreak{} 0$. The form $\Lambda\beta$ has degree $k - 2$, and $(k-2) + (j+1) \le n$, so $\Lambda\beta = 0$ by induction on the degree; for $k < 2$ it is zero already. What remains is $j\,(n-\allowbreak{}k-\allowbreak{}j+\allowbreak{}1)\;\omega^{j-1} \wedge \beta =\allowbreak{} 0$. The coefficient is a positive integer, so it can be cancelled over $\mathbb{Q}$, and induction on $j$ gives $\beta = 0$. The case $j = 1$ is the injectivity stated: a form of degree $k < n$ has too few factors to absorb $\omega$.
+
+The bound on the degree cannot be dropped: on $\mathbb{R}^3$ with $\varTheta = dz - y\,dx$ and $\alpha = z\,dx$, one has $n = 1$ and $\mathcal{L}_\xi\alpha = dx \neq 0$, but $d\varTheta \wedge dx =\allowbreak{} dx \wedge dy \wedge dx =\allowbreak{} 0$. $\square$
 \end{proof}
 
 \begin{proposition}[{Jacobiator of the q-Lie bracket}]
@@ -17280,7 +17293,7 @@ so the \emph{sign} of $\mathrm{Im}\,\mathfrak{V}_{4_1}$ is a discrete arithmetic
 
 Two consequences are immediate. First, because $\sqrt3$ is irrational the form never vanishes on a nonzero lattice class: every geodesic is strictly boost-dominated $(>0)$ or spin-dominated $(<0)$, never null. The spin-dominated sector is the winding-slope window $m/\ell \in \bigl(-\tfrac12 -\allowbreak{} \tfrac{\sqrt{3}}{2},\, -\allowbreak{}\tfrac12 +\allowbreak{} \tfrac{\sqrt{3}}{2}\bigr)$, containing exactly the integer slopes $0$ and $-1$ — the longitude-dominated directions. The meridian $(1,0)$ gives $+4$ and the longitude $(0,1)$ gives $-2$.
 
-Second, the level set $(2m+\ell)^2 - 3\ell^2 = 1$ is Pell's equation, whose solutions are the units $(2+\sqrt3)^n$. Writing $x_n + y_n\sqrt3 = (2+\sqrt3)^n$ gives $x_n = \cosh(n\rho)$ and $\sqrt3\,y_n = \sinh(n\rho)$ with $\rho =\allowbreak{} \mathrm{arccosh}\,2 =\allowbreak{} \ln(2+\allowbreak{}\sqrt{3})$, and under $(\mathrm{barEven}, \mathrm{barOdd}) =\allowbreak{} (2x_n, 2\sqrt{3}\,y_n)$ this is exactly the boost hyperbola $\mathrm{barEven}^2 -\allowbreak{} \mathrm{barOdd}^2 =\allowbreak{} 4$ of \href{meridian-holonomy-boost.md}{Meridian holonomy is a boost: $\mathrm{barEven}(q)^2 -\allowbreak{} \mathrm{barOdd}(q)^2 =\allowbreak{} 4$}. The boost identity and Pell's equation are the same statement, and the integer solutions form a discrete boost subgroup of rapidity $n\,\rho$.
+Second, the level set $(2m+\ell)^2 - 3\ell^2 = 4$ is twice Pell's equation. Put $x = 2m+\ell$ and $y = \ell$. These have the same parity, and if both were odd then $x^2 -\allowbreak{} 3y^2 \equiv\allowbreak{} 1 -\allowbreak{} 3 \equiv\allowbreak{} 6 \pmod 8$, so on this level set both are even and $(x/2)^2 - 3(y/2)^2 = 1$. The lattice classes on it are therefore exactly $(m, \ell) = \pm(x_n - y_n,\, 2y_n)$, $n \in \mathbb{Z}$, where $x_n + y_n\sqrt3 = (2+\sqrt3)^n$ are the Pell units; $n = 0$ is the meridian $(1, 0)$. (The same parity argument shows that the level $1$ itself contains no lattice class.) Writing $x_n + y_n\sqrt3 = (2+\sqrt3)^n$ gives $x_n = \cosh(n\rho)$ and $\sqrt3\,y_n = \sinh(n\rho)$ with $\rho =\allowbreak{} \mathrm{arccosh}\,2 =\allowbreak{} \ln(2+\allowbreak{}\sqrt{3})$, and under $(\mathrm{barEven}, \mathrm{barOdd}) =\allowbreak{} (2x_n, 2\sqrt{3}\,y_n) =\allowbreak{} (2m+\allowbreak{}\ell,\, \sqrt{3}\,\ell)$ the level-$4$ set is exactly the boost hyperbola $\mathrm{barEven}^2 -\allowbreak{} \mathrm{barOdd}^2 =\allowbreak{} 4$ of \href{meridian-holonomy-boost.md}{Meridian holonomy is a boost: $\mathrm{barEven}(q)^2 -\allowbreak{} \mathrm{barOdd}(q)^2 =\allowbreak{} 4$}. The boost identity and Pell's equation are the same statement, and the integer solutions form a discrete boost subgroup of rapidity $n\,\rho$.
 
 The contrast in items 1 and 2 is what distinguishes the two orders. The silver recursion $(a,b) \mapsto (2a+3b,\, a+2b)$ \emph{preserves} $a^2 - 3b^2$; the golden recursion $(a,b) \mapsto (b,\, a+b)$ \emph{negates} $a^2 + ab - b^2$. Each is a single polynomial identity. Hence a sign alternating with a winding exponent is structurally unavailable on the cusp-torus order and available on the golden order carried by \refterm{brings-surface}{Bring's surface}.
 
@@ -34954,7 +34967,7 @@ Existence is a matter of construction: the proton is built from finitely many el
 \textbf{LP stability at $z = q^3/(q^2+1)$.} Write $x$ for the coordinate vector just computed and $G$ for the Gram matrix $G_{ij} = \mathrm{tr}_M(b_i b_j)$ of the normal-form basis, at $z = q^3/(q^2+1)$ and $h = q - q^{-1}$. At this value of $z$ the Gram matrix is singular (it has rank $5$), so the pairing is degenerate; the stability condition is still the sign condition $Gx \ge 0$. Each of the six channels of $Gx$ is then an explicit rational function of $q$, so stability is a question about the signs of six functions of one variable. At $q = 11/10$ all six channels are positive. At $q = 2$, where $z = 8/5$ and $h = 3/2$, the channels of $1$ and $\sigma_0$ are $-1301/400$ and $-6091/800$, so stability fails there, and it cannot hold for every $q > 1$. Following the $\sigma_0$ channel down from $q = 2$, it first vanishes at $q^* \approx 1.5548$, the only root greater than $1$ of its numerator $P(q) =\allowbreak{} q^{14} -\allowbreak{} 3q^{12} +\allowbreak{} 3q^{10} -\allowbreak{} 5q^8 +\allowbreak{} 4q^6 -\allowbreak{} 4q^4 +\allowbreak{} 3q^2 -\allowbreak{} 1$; the channel of $1$ vanishes at $q \approx 1.6588$, above $q^*$. The whole answer is the sign of $P$. Multiplying each channel by a positive factor $q^{d}(q^2+1)^2$ turns it into a polynomial in $q$. The $\sigma_0$ channel becomes $-P(q)$. The channels of $\sigma_1$, $\sigma_0\sigma_1$, $\sigma_1\sigma_0$ and $\sigma_0\sigma_1\sigma_0$ become polynomials that are positive for every $q > 1$; for example the $\sigma_0\sigma_1$ channel becomes $q^6 + q^2 - 1$. The channel of $1$, multiplied once more by $q^2$, becomes $B(q) - P(q)$, where $B(q) =\allowbreak{} q^8(q^2-\allowbreak{}1) +\allowbreak{} q^4(2q^2-\allowbreak{}1) +\allowbreak{} 2q^2 -\allowbreak{} 1 >\allowbreak{} 0$; so it is positive whenever $P(q) \le 0$. So for every $q > 1$, the element is LP-stable exactly when $P(q) \le 0$. In the variable $s = q^2 - 1 > 0$, $P =\allowbreak{} s^5(s^2 +\allowbreak{} 4s +\allowbreak{} 6) -\allowbreak{} (11s^3 +\allowbreak{} 16s^2 +\allowbreak{} 9s +\allowbreak{} 2)$, so $P/s^3 =\allowbreak{} s^2(s^2 +\allowbreak{} 4s +\allowbreak{} 6) -\allowbreak{} (11 +\allowbreak{} 16/s +\allowbreak{} 9/s^2 +\allowbreak{} 2/s^3)$ is strictly increasing in $s$. If $P \le 0$ at some $s$, it is therefore $< 0$ at every smaller $s' > 0$, and $P$ has at most one root with $q > 1$. Since $P$ is negative at $31/20$ and positive at $311/200$, it has a root $q^*$ between them by the intermediate value theorem, and the stable values of $q > 1$ form the interval $1 < q \le q^*$. The strand weights do not enter this computation, because they do not change the word; a stability condition that uses strand-weighted traces would need a weighted Gram matrix, which is not defined. $\square$
 \end{proof}
 
-\begin{proposition}[{Existence of the categorical neutron}]
+\begin{proposition}[{Existence of the categorical neutron's Hecke word}]
   \label{prop:categorical-neutron-exists}
   \blockannot[compiled]{prop:categorical-neutron-exists}{QOU.CategoricalNeutron.exists_in_hecke}{quantum-observable-universe/particles-defined/categorical-neutron-exists.md}
   \uses{def:categorical-neutron, prop:categorical-proton-exists}
@@ -34969,6 +34982,8 @@ Here the underlying element is the Borromean word $\mathcal{B}_3 =\allowbreak{} 
 As elements of $H_3(q)$, $\mathfrak{n}$ and the \hyperref[prop:categorical-proton-exists]{categorical proton} are the same, so they have the same LP stability; a stability condition that could tell them apart would have to use the strand weights, and none is defined. At the Markov parameter $z = q^3/(q^2+1)$, with $h = q - q^{-1}$, whether $\mathfrak{n}$ is \refterm{lp-stable}{LP-stable} depends on $q$. It is LP-stable at $q = 11/10$, and it is not LP-stable for every $q > 1$: at $q = 2$ it is not LP-stable. It is LP-stable exactly for $1 < q \le q^*$, where $q^*$, which lies between $31/20$ and $311/200$ (numerically $q^* \approx 1.5548$), is the only root greater than $1$ of $q^{14} -\allowbreak{} 3q^{12} +\allowbreak{} 3q^{10} -\allowbreak{} 5q^8 +\allowbreak{} 4q^6 -\allowbreak{} 4q^4 +\allowbreak{} 3q^2 -\allowbreak{} 1$.
 
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. The categorical identities hold over an abstract coefficient ring. Only the archimedean realization requires specialization.
+
+\textbf{Scope.} The Lean result proves that the Borromean word $(\sigma_0\sigma_1^{-1})^3$ has one normal-form coordinate vector in every algebra satisfying the Hecke and braid relations, and that $\sigma_1$ is invertible there. Nothing in it refers to the strand weights, so it does not distinguish $\mathfrak{n}$ from $\mathfrak{p}$.
 \end{proposition}
 
 \begin{proof}[{Proof of existence of the categorical neutron}]
@@ -44136,28 +44151,27 @@ the Standard Model are collected in
 \begin{proposition}[{The three calibration lengths: $\lambda_C$, the width length $L_\beta$, and $\bar\lambda_\pi$}]
   \label{prop:calibration-lengths}
   \blockannot[compiled]{prop:calibration-lengths}{QOU.FluidDynamics.CalibrationLengths.calibration_lengths_statement}{quantum-observable-universe/mass-theory/calibration-lengths.md}
-  \uses{rem:calibration-inputs, thm:jones-markov-trace, rem:energy-scale-planck}
+  \uses{rem:calibration-inputs, thm:jones-markov-trace, prop:qbeta-counit-closed-form, rem:energy-scale-planck}
 *Let $\hbar$, $c$, $m_e$ ($\mathrm{Cal}_e$) and $m_\pi$ ($\mathrm{Cal}_\pi$) carry their dimensions, and let $q > 1$ be the aether parameter fixed by $\mathrm{Cal}_q$, with $h = q - q^{-1}$ and the two-row Markov parameter $z_0 = q^3/(q^2+1)$. Write $\lambda_C = \hbar/(m_e c)$ and $\bar\lambda_\pi = \hbar/(m_\pi c)$, and define the \textbf{\defterm{width-length}{width length}}
 
 \[
-  L_\beta \;=\; \frac{\hbar c}{Q_\beta}, \qquad Q_\beta = \bigl|\mathrm{tr}_M^{z_0}(\Delta_S)\bigr|\,E_0, \qquad E_0 = \frac{m_e c^2}{q(q-1)},
+  L_\beta \;=\; \frac{\hbar c}{Q_\beta}, \qquad Q_\beta = \bigl|\mathrm{tr}_M^{z_0}(\Delta)\bigr|\,E_0, \qquad E_0 = \frac{m_e c^2}{q(q-1)},
 \]
-where $\mathrm{tr}_M^{z}(\Delta_S) =\allowbreak{} h^2/2 -\allowbreak{} h z$ is the \hyperref[thm:jones-markov-trace]{Jones–Markov trace} of the short nucleon difference. Then:*
+where $\Delta$ is the neutron–proton difference of the full-twist nucleon words of \hyperref[prop:qbeta-counit-closed-form]{the counit closed form} and $\mathrm{tr}_M^{z}(\Delta)$ is its \hyperref[thm:jones-markov-trace]{Jones–Markov trace}. Then:*
 
 \begin{enumerate}
   \item \emph{A monomial $\hbar^a c^b m_e^d m_\pi^e$ is a length exactly when $a = 1$, $b = -1$ and $d + e = -1$; the lengths are $\lambda_C\,(m_\pi/m_e)^e$. The calibration masses give two length units and no third.}
-  \item \emph{$2q^2(q^2+\allowbreak{}1)\,\mathrm{tr}_M^{z_0}(\Delta_S) =\allowbreak{} -(q^2-\allowbreak{}1)(q^4+\allowbreak{}1)$, and the $\mathrm{Cal}_q$ length is $\lambda_C$ times a rational function of $q$:}
+  \item \emph{$4q^5(q^2+\allowbreak{}1)^2\,\mathrm{tr}_M^{z_0}(\Delta) =\allowbreak{} -(q^2-\allowbreak{}1)\,S_{16}(q)$ with $S_{16}(q) =\allowbreak{} q^{16} +\allowbreak{} 2q^{14} +\allowbreak{} 6q^{10} -\allowbreak{} 3q^8 +\allowbreak{} 6q^6 -\allowbreak{} 4q^4 +\allowbreak{} 4q^2 -\allowbreak{} 2$, and the $\mathrm{Cal}_q$ length is $\lambda_C$ times a rational function of $q$:}
 \end{enumerate}
 
 \[
-  \frac{L_\beta}{\lambda_C} \;=\; f_\beta(q) \;=\; \frac{2q^3(q^2+1)}{(q+1)(q^4+1)}, \qquad f_\beta(q)\,\bigl|\mathrm{tr}_M^{z_0}(\Delta_S)\bigr| = q(q-1).
+  \frac{L_\beta}{\lambda_C} \;=\; f_\beta(q) \;=\; \frac{4q^6(q^2+1)^2}{(q+1)\,S_{16}(q)}, \qquad f_\beta(q)\,\bigl|\mathrm{tr}_M^{z_0}(\Delta)\bigr| = q(q-1).
 \]
 
 \emph{So $L_\beta$ is the length $\hbar c/E_0$ divided by one Markov trace.}
 
 \begin{enumerate}
-  \item \emph{(Classical point.) $f_\beta(q) -\allowbreak{} 1 =\allowbreak{} (q-\allowbreak{}1)\,(q^4+\allowbreak{}2q^2+\allowbreak{}2q+\allowbreak{}1)/\bigl((q+\allowbreak{}1)(q^4+\allowbreak{}1)\bigr)$, so $f_\beta(1) = 1$: at $q = 1$ the $\mathrm{Cal}_q$ length coincides with $\lambda_C$. In the coordinate $\hbar_q = 1 - q^{-1}$ of the formal group $\widehat{\mathbb G}_m$, $f_\beta =\allowbreak{} 1 +\allowbreak{} \tfrac32\,\hbar_q +\allowbreak{} O(\hbar_q^2)$.}
-  \item \emph{(Bar weight.) $f_\beta(q^{-1}) = q^{-3} f_\beta(q)$.}
+  \item \emph{(Classical point.) $5f_\beta(q) -\allowbreak{} 4 =\allowbreak{} (q-\allowbreak{}1)\,C(q)/\bigl((q+\allowbreak{}1)S_{16}(q)\bigr)$ for a polynomial $C$ with $C(1) = -264$, so $f_\beta(1) = 4/5$: at $q = 1$ the $\mathrm{Cal}_q$ length is $\tfrac45\lambda_C$. To first order, $f_\beta =\allowbreak{} \tfrac45 -\allowbreak{} \tfrac{66}{25}(q -\allowbreak{} 1) +\allowbreak{} O\bigl((q-\allowbreak{}1)^2\bigr)$, and the same coefficient holds in the coordinate $\hbar_q = 1 - q^{-1}$ of $\widehat{\mathbb G}_m$.}
 \end{enumerate}
 \end{proposition}
 
@@ -44165,17 +44179,15 @@ where $\mathrm{tr}_M^{z}(\Delta_S) =\allowbreak{} h^2/2 -\allowbreak{} h z$ is t
   \label{prf:calibration-lengths}
   \blockannot[drafted]{prf:calibration-lengths}{}{quantum-observable-universe/mass-theory/calibration-lengths-proof.md}
   \uses{prop:calibration-lengths}
-The idea is that every length in the model is built from the same few ingredients, so a dimension count decides how many independent lengths there can be, and the $\mathrm{Cal}_q$ length then reduces to a rational function of $q$ that can be examined at its two natural points, $q = 1$ and $q \mapsto q^{-1}$.
+The idea is that every length in the model is built from the same few ingredients, so a dimension count decides how many independent lengths there can be, and the $\mathrm{Cal}_q$ length then reduces to a rational function of $q$ that can be examined at its classical point $q = 1$.
 
 \textbf{Item 1.} Mass, length and time exponents of $\hbar^a c^b m_e^d m_\pi^e$ are $a + d + e$, $2a + b$ and $-a - b$. A length needs $(0, 1, 0)$, so $a = -b$, then $a = 1$, $b = -1$, and $d + e = -1$. Both masses enter only through their sum of exponents, which is why the pair $(m_e, m_\pi)$ yields the one-parameter family $\lambda_C (m_\pi/m_e)^e$ and nothing else. $\mathrm{Cal}_q$ contributes the pure number $q$, which can rescale a length but cannot supply one.
 
-\textbf{Item 2.} Substitute $z(q^2+1) = q^3$ and $hq = q^2 - 1$ into $h^2 - 2hz$. Multiplying by $q^2(q^2+1)$ turns $q^2h^2$ into $(q^2-1)^2$ and $2hzq^2(q^2+1)$ into $2q^4(q^2-1)$, so the product is $(q^2-\allowbreak{}1)\bigl((q^2-\allowbreak{}1)(q^2+\allowbreak{}1) -\allowbreak{} 2q^4\bigr) =\allowbreak{} -(q^2-\allowbreak{}1)(q^4+\allowbreak{}1)$. For $q > 1$ this gives $\vert \mathrm{tr}\vert =\allowbreak{} (q^2-\allowbreak{}1)(q^4+\allowbreak{}1)/\bigl(2q^2(q^2+\allowbreak{}1)\bigr)$. Since $L_\beta/\lambda_C =\allowbreak{} m_e c^2/Q_\beta =\allowbreak{} q(q-\allowbreak{}1)/\vert \mathrm{tr}\vert$, cancelling the common factor $q - 1$ leaves $f_\beta =\allowbreak{} 2q^3(q^2+\allowbreak{}1)/\bigl((q+\allowbreak{}1)(q^4+\allowbreak{}1)\bigr)$, and $f_\beta\,\vert \mathrm{tr}\vert =\allowbreak{} q(q-\allowbreak{}1)$ is the same equation read backwards: the width length is the length of the scale $E_0$, cut down by one trace.
+\textbf{Item 2.} Write $t =\allowbreak{} 4\,\mathrm{tr}_M^{z}(\Delta) =\allowbreak{} h\bigl(2h^4 +\allowbreak{} h^2 -\allowbreak{} 2 +\allowbreak{} (h^5 -\allowbreak{} 5h^3 -\allowbreak{} 10h)z -\allowbreak{} (h^6 +\allowbreak{} 9h^4 +\allowbreak{} 14h^2 +\allowbreak{} 2)z^2\bigr)$, the Markov trace of \hyperref[prop:qbeta-counit-closed-form]{the counit closed form}. Each monomial $h^a z^b$ has $a \le 7$ and $b \le 2$, so multiplying by $q^7(q^2+1)^2$ lets every factor $hq$ be replaced by $q^2 - 1$ and every factor $z(q^2+1)$ by $q^3$. After these substitutions the product is the polynomial $-q^2(q^2-1)S_{16}(q)$, which is the stated identity times $q^2$. For $q > 1$ the trace is negative, so $\vert \mathrm{tr}\vert =\allowbreak{} (q^2-\allowbreak{}1)S_{16}(q)/\bigl(4q^5(q^2+\allowbreak{}1)^2\bigr)$. Since $L_\beta/\lambda_C =\allowbreak{} m_e c^2/Q_\beta =\allowbreak{} q(q-\allowbreak{}1)/\vert \mathrm{tr}\vert$, cancelling the common factor $q - 1$ leaves $f_\beta =\allowbreak{} 4q^6(q^2+\allowbreak{}1)^2/\bigl((q+\allowbreak{}1)S_{16}(q)\bigr)$. Read backwards, $f_\beta\,\vert \mathrm{tr}\vert =\allowbreak{} q(q-\allowbreak{}1)$ says that the width length is the length of the scale $E_0$, cut down by one trace.
 
-\textbf{Item 3.} The difference $2q^3(q^2+1) - (q+1)(q^4+1)$ vanishes at $q = 1$ (both sides are $4$), so it carries the factor $q - 1$; dividing gives the cofactor $q^4 + 2q^2 + 2q + 1$, which equals $6$ at $q = 1$ while the denominator equals $4$. Hence $f_\beta(1) = 1$ and the first-order coefficient is $6/4 = 3/2$. Writing $q = 1/(1 - \hbar_q)$ makes the defining equation polynomial in $\hbar_q$, $f_\beta\,(2 -\allowbreak{} \hbar_q)\bigl((1-\allowbreak{}\hbar_q)^4 +\allowbreak{} 1\bigr) =\allowbreak{} 2\bigl((1-\allowbreak{}\hbar_q)^2 +\allowbreak{} 1\bigr)$, and the remainder after $1 + \tfrac32\hbar_q$ is divisible by $\hbar_q^2$.
+\textbf{Item 3.} At $q = 1$ the numerator $4q^6(q^2+1)^2$ equals $16$ and the denominator $(q+1)S_{16}(q)$ equals $2 \cdot 10 = 20$, so $f_\beta(1) = 4/5$. The difference $5 \cdot 4q^6(q^2+\allowbreak{}1)^2 -\allowbreak{} 4(q+\allowbreak{}1)S_{16}(q)$ therefore vanishes at $q = 1$ and carries the factor $q - 1$. Its cofactor $C(q)$ takes the value $-264$ at $q = 1$, so the first-order coefficient of $f_\beta$ is $-264/(5 \cdot 20) = -66/25$. The coordinate $\hbar_q = 1 - q^{-1}$ agrees with $q - 1$ to first order, so the coefficient is the same there.
 
-\textbf{Item 4.} Replacing $q$ by $q^{-1}$ and clearing denominators with $q^5$ maps $(q^{-1}+1)(q^{-4}+1)$ to $q^{-5}(q+1)(q^4+1)$ and $2q^{-3}(q^{-2}+1)$ to $2q^{-5}(q^2+1)$; the ratio is $2(q^2+\allowbreak{}1)/\bigl((q+\allowbreak{}1)(q^4+\allowbreak{}1)\bigr) =\allowbreak{} q^{-3}f_\beta(q)$.
-
-All four items are polynomial identities in $q$, $q^{-1}$, $h$ and $z$ subject to the stated relations, valid over an arbitrary commutative ring with no division (\hyperref[prop:calibration-lengths]{the proposition}); the absolute value and $q > 1$ enter only when reading item 2 as a statement about lengths. $\square$
+The first item is an integer linear system, and the other two are polynomial identities in $q$, $h$ and $z$ subject to the stated relations. They hold over an arbitrary commutative ring with no division (\hyperref[prop:calibration-lengths]{the proposition}). The absolute value and $q > 1$ enter only when item 2 is read as a statement about lengths. $\square$
 \end{proof}
 
 \begin{proposition}[{No free scale: one residual unit, rigid generator scalings, and thermal time from the Reeb pressure}]
@@ -61853,7 +61865,7 @@ Volume-Conjecture limit (\hyperref[rem:kashaev-volume-density]{Kashaev volume de
   \frac{\Phi_1(\beta)}{\hbar_q^{2}}
 \]
 
-\emph{is the unique element $\mathfrak{m}$ with $\mathfrak{m}\,\hbar_q^{2} =\allowbreak{} \Phi_1(\beta)$. At the archimedean place, when $\mathrm{Vol}_{q_0}(\beta) \neq 0$, its input is $\Phi_1(\beta) =\allowbreak{} \tau_{\mathrm{arch}}\bigl(\mathrm{Vol}_q(\beta)\bigr) =\allowbreak{} \ln\bigl\lvert\mathrm{Vol}_{q_0}(\beta)\bigr\rvert$.}
+\emph{is the unique element $\mathfrak{m}$ with $\mathfrak{m}\,\hbar_q^{2} =\allowbreak{} \Phi_1(\beta)$. At the archimedean place, when $\mathrm{Vol}_{q_0}(\beta) \neq 0$, its input is $\Phi_1(\beta) =\allowbreak{} \tau_{\mathrm{arch}}\bigl(\mathrm{Vol}_q(\beta)\bigr)$, the regulator readout of the Bloch class of $\beta$ (for $4_1$, $\mathrm{Vol}(4_1)$); no logarithm is taken.}
 
 \emph{Both items are unconditional; item 1 rests on the proved \hyperref[prop:full-pole-structure-mass-trace]{cleared mass trace}, item 1. The absolute value and the logarithm are archimedean operations and are applied only after the specialisation $q \mapsto q_0$.}
 
@@ -62353,8 +62365,8 @@ $d_n = 4u^{18}$.
 Under the archimedean evaluation $u \mapsto u_0 = 1 + \varepsilon$ with
 $\varepsilon > 0$ small, $(u_0;\,u_0)_m =\allowbreak{} (-1)^m\, m!\,\varepsilon^m\bigl(1 +\allowbreak{} O(m^2\varepsilon)\bigr)$,
 so each $(u_0;\,u_0)_m$ with $m \ll 1/\varepsilon$ contributes a factor that
-shrinks like $\sim \hbar_q^m$, where $\hbar_q =\allowbreak{} q -\allowbreak{} q^{-1} =\allowbreak{} 4\varepsilon +\allowbreak{} O(\varepsilon^2)$
-is the universal aether Planck quantum.
+shrinks like $\sim h^m$, where $h =\allowbreak{} q -\allowbreak{} q^{-1} =\allowbreak{} 4\varepsilon +\allowbreak{} O(\varepsilon^2)$
+is the skein step.
 
 At the \refterm{aether} square-root $u_0$ the range is
 $m \ll 1/(u_0 - 1) \approx 19$; the exact algebraic values at the aether
@@ -67325,8 +67337,10 @@ $z = q^3 u^{-1}$ because $u z = q^3$, and $h = q - q^{-1}$; so each term $c\,z^k
 the subring, and the sum does too, by induction over the sum.
   \item \textbf{The specialisation.} $\tau_{\mathrm{arch}}$ evaluates this element at
 $q = q_0$, which is defined because $q_0^{2} + 1 \neq 0$. Only then are the
-archimedean operations applied: the absolute value and, since $\mathrm{Vol}_{q_0}(\beta)\neq0$ by hypothesis, the logarithm give
-$\Phi_1(\beta) =\allowbreak{} \ln\lvert\mathrm{Vol}_{q_0}(\beta)\rvert$, and dividing by
+archimedean readout applied: $\Phi_1(\beta)$ is the regulator readout of the
+Bloch class of $\beta$ (for $4_1$ the class $2[\zeta]$, which reads out
+$\mathrm{Vol}(4_1)$, as in the \hyperref[prop:muon-lepton-relation-pre-archimedean]{muon premise});
+no absolute value or logarithm is taken. Dividing by
 $\hbar_{q_0}^{2}$ gives $\mathfrak{m}_{\mathrm{alg}}(\beta)$.
 \end{enumerate}
 
@@ -71736,8 +71750,6 @@ The transfer matrix $M_\beta$ is posited to have spectrum $\{e^{+i\alpha},\, e^{
   \cos\!\bigl(\tfrac{(z-1)\,h}{2}\bigr).
 \]
 
-Its numerical evaluation at the proton-anchored $q_0$ and comparison with CODATA \cite{codata2022} are recorded in \hyperref[rem:q-beta-cos-resummation-comparison]{the comparison remark}.
-
 \textbf{Non-invariance under the \refterm{bar-involution}{bar involution}.} Deriving an even resummation factor from $q \mapsto q^{-1}$ would require $z(q^{-1}) = z(q)$ so that $\alpha \mapsto -\alpha$. For $z(q) = q^3/(q^2+1)$, however, $z(q^{-1}) = 1/(q^3+q) \neq z(q)$ whenever $q \neq 1$ (unlike bar-symmetric expressions such as $1/(q^{1/2}+q^{-1/2})$). Consequently, the bar involution does not negate $\alpha$ at $z = q^3/(q^2+1)$, and the cosine factor is stated as a tested definition rather than a consequence of bar symmetry.
 \end{proposition}
 
@@ -73423,10 +73435,10 @@ Across major shells $k = 0, \dots, 6$, the Mayer--Jensen cumulative subshell occ
   \label{prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb}
   \blockannot[compiled]{prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb}{QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package}{quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.md}
   \uses{def:aether-parameter, prop:framing-spin-orbit-belt-scale, conj:strong-charge-symmetric, conj:site-packed-charge}
-Let $R$ be a strict linearly ordered commutative ring, let $q \in R^\times$ be an invertible \refterm{aether-parameter}{aether parameter} (\hyperref[def:aether-parameter]{aether parameter}) with balanced skein step $\hbar_q := q - q^{-1} \in R$ and quantum-two scalar $[2]_q := q + q^{-1} \in R$, and let $\mathfrak{m}_N, \mathfrak{m}_\pi, \bar\lambda_\pi, a, d, \mu, \hbar_c, \eta_{\mathrm{TD}} \in R$ satisfy the division-free framing Thomas--Dirac spin--orbit relation $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} \hbar_q^2\,\hbar_c^2$, the pion Compton identity $\mathfrak{m}_\pi\,\bar\lambda_\pi =\allowbreak{} \hbar_c$, the two-strand Yukawa range law $2a = \bar\lambda_\pi$ with $\mu\,a = 1$, and the packed-site spacing $2d = 3\bar\lambda_\pi$:
+Let $R$ be a strict linearly ordered commutative ring, let $q \in R^\times$ be an invertible \refterm{aether-parameter}{aether parameter} (\hyperref[def:aether-parameter]{aether parameter}) with balanced skein step $h := q - q^{-1} \in R$ and quantum-two scalar $[2]_q := q + q^{-1} \in R$, and let $\mathfrak{m}_N, \mathfrak{m}_\pi, \bar\lambda_\pi, a, d, \mu, \hbar_c, \eta_{\mathrm{TD}} \in R$ satisfy the division-free framing Thomas--Dirac spin--orbit relation $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} h^2\,\hbar_c^2$, the pion Compton identity $\mathfrak{m}_\pi\,\bar\lambda_\pi =\allowbreak{} \hbar_c$, the two-strand Yukawa range law $2a = \bar\lambda_\pi$ with $\mu\,a = 1$, and the packed-site spacing $2d = 3\bar\lambda_\pi$:
 
 \begin{enumerate}
-  \item \emph{Cleared Landé spin--orbit doublet splitting, multiplet trace cancellation, and framing Thomas--Dirac scale.} The skein scalars satisfy $[2]_q^2 - \hbar_q^2 = 4$. For every harmonic-oscillator shell $N \in \mathbb{N}$ and orbital angular momentum $\ell \ge 1$ (\hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon spin--orbit shape}) [@wenzl1988; @reshetikhin-turaev1990], the spin-$\tfrac{1}{2}$ Landé expectation $\langle \boldsymbol{\ell}\cdot\mathbf{s}\rangle =\allowbreak{} \tfrac{1}{2}\bigl(j(j +\allowbreak{} 1) -\allowbreak{} \ell(\ell +\allowbreak{} 1) -\allowbreak{} \tfrac{3}{4}\bigr)$ cleared by $4$ takes values
+  \item \emph{Cleared Landé spin--orbit doublet splitting, multiplet trace cancellation, and framing Thomas--Dirac scale.} The skein scalars satisfy $[2]_q^2 - h^2 = 4$. For every harmonic-oscillator shell $N \in \mathbb{N}$ and orbital angular momentum $\ell \ge 1$ (\hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon spin--orbit shape}) [@wenzl1988; @reshetikhin-turaev1990], the spin-$\tfrac{1}{2}$ Landé expectation $\langle \boldsymbol{\ell}\cdot\mathbf{s}\rangle =\allowbreak{} \tfrac{1}{2}\bigl(j(j +\allowbreak{} 1) -\allowbreak{} \ell(\ell +\allowbreak{} 1) -\allowbreak{} \tfrac{3}{4}\bigr)$ cleared by $4$ takes values
 \end{enumerate}
 
 \[
@@ -73440,7 +73452,7 @@ with $L_4(N, 0, +) = 0$ on $s_{1/2}$, parameter-free doublet splitting $L_4(N, \
 g_+\,L_4(N, \ell, +) + g_-\,L_4(N, \ell, -) = 0.
 \]
 
-Setting $E_{\mathrm{TD}} :=\allowbreak{} \mathfrak{m}_N\,\eta_{\mathrm{TD}} \in R$ satisfies $2\,\mathfrak{m}_N\,\bar\lambda_\pi^2\,E_{\mathrm{TD}} =\allowbreak{} \hbar_q^2\,\hbar_c^2$ and $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} \hbar_q^2\,\mathfrak{m}_\pi^2\,\bar\lambda_\pi^2$.
+Setting $E_{\mathrm{TD}} :=\allowbreak{} \mathfrak{m}_N\,\eta_{\mathrm{TD}} \in R$ satisfies $2\,\mathfrak{m}_N\,\bar\lambda_\pi^2\,E_{\mathrm{TD}} =\allowbreak{} h^2\,\hbar_c^2$ and $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} h^2\,\mathfrak{m}_\pi^2\,\bar\lambda_\pi^2$.
 
 \begin{enumerate}
   \item \emph{Universal closed-shell zero drift, intruder closure peaks, and seven-closure linear distance decay.} For every harmonic-oscillator principal quantum number $N \in \mathbb{N}$, summing $g(s)\,L_4(s)$ across all subshells $s$ of oscillator shell $N$ vanishes identically in $R$. Along the $29$-subshell Mayer--Jensen energy ladder (\texttt{cum} $\le 184$), the sequential fermion-filling accumulator $\Sigma_{\mathrm{SO},4}(n) :=\allowbreak{} \sum_{i = 1}^{n} L_{4,i} \in \mathbb{Z}$ vanishes on closed harmonic-oscillator shells,
@@ -73472,13 +73484,13 @@ F_{\mathrm{YY},2}(e_{\mu r}, u) < 2\,F_{\mathrm{Y1}}(e_{\mu r}) < 2.
   \uses{prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb, def:aether-parameter, prop:framing-spin-orbit-belt-scale, conj:strong-charge-symmetric, conj:site-packed-charge}
 The three claims connect through division-free denominator clearing over $R$: clearing the half-integer spin--orbit eigenvalues by $4$ exposes an exact polynomial cancellation $(2\ell +\allowbreak{} 2)(2\ell) +\allowbreak{} (2\ell)(-2\ell -\allowbreak{} 2) =\allowbreak{} 0$ across every closed spin--orbit partner doublet while isolating $4\ell(\ell + 1)$ on unpaired high-$j$ intruder shells; symmetrizing strong placement via $\min(Z, N)$ removes strong and shared-well asymmetry from isospin-mirror differences; and combining the two-strand Yukawa range $2a = \bar\lambda_\pi$ with packed-site spacing $2d = 3\bar\lambda_\pi$ locks the dimensionless nearest-neighbour screening exponent to $\mu d = 3$ while placing single-Yukawa convolution strictly between double-folded and bare point-charge repulsion.
 
-\emph{Item 1.} Because $q \in R^\times$ satisfies $q\,q^{-1} = 1$, expanding $[2]_q^2 -\allowbreak{} \hbar_q^2 =\allowbreak{} (q +\allowbreak{} q^{-1})^2 -\allowbreak{} (q -\allowbreak{} q^{-1})^2 =\allowbreak{} 4\,q\,q^{-1}$ gives $4$ in $R$. Writing $2j \in \mathbb{N}$ for doubled total angular momentum, clearing $j(j +\allowbreak{} 1) -\allowbreak{} \ell(\ell +\allowbreak{} 1) -\allowbreak{} \tfrac{3}{4}$ by $4$ yields $(2j)(2j + 2) - 4\ell(\ell + 1) - 3$. At $\ell = 0$ and $2j = 1$, this gives $1\cdot 3 -\allowbreak{} 0 -\allowbreak{} 3 =\allowbreak{} 0 =\allowbreak{} 2\,L_4(N, 0, +)$. For $\ell \ge 1$, substituting $2j_+ = 2\ell + 1$ gives $(2\ell +\allowbreak{} 1)(2\ell +\allowbreak{} 3) -\allowbreak{} 4\ell(\ell +\allowbreak{} 1) -\allowbreak{} 3 =\allowbreak{} 4\ell^2 +\allowbreak{} 8\ell +\allowbreak{} 3 -\allowbreak{} 4\ell^2 -\allowbreak{} 4\ell -\allowbreak{} 3 =\allowbreak{} 4\ell =\allowbreak{} 2\,L_4(N, \ell, +)$ with $L_4(N, \ell, +) = 2\ell$, while substituting $2j_- = 2\ell - 1$ ($\ell = k + 1$) gives $(2k +\allowbreak{} 1)(2k +\allowbreak{} 3) -\allowbreak{} 4(k +\allowbreak{} 1)(k +\allowbreak{} 2) -\allowbreak{} 3 =\allowbreak{} -4(k +\allowbreak{} 2) =\allowbreak{} -4(\ell +\allowbreak{} 1) =\allowbreak{} 2\,L_4(N, \ell, -)$ with $L_4(N, \ell, -) = -2(\ell + 1)$. Subtracting the two values yields $2\ell -\allowbreak{} \bigl(-2(\ell +\allowbreak{} 1)\bigr) =\allowbreak{} 4\ell +\allowbreak{} 2 =\allowbreak{} 2(2\ell +\allowbreak{} 1)$, matching twice the exponent $2\ell + 1$ of the \hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon-twist ratio}. Weighting by the subshell degeneracies $g_+ = 2j_+ + 1 = 2\ell + 2$ and $g_- = 2j_- + 1 = 2\ell$ gives
+\emph{Item 1.} Because $q \in R^\times$ satisfies $q\,q^{-1} = 1$, expanding $[2]_q^2 -\allowbreak{} h^2 =\allowbreak{} (q +\allowbreak{} q^{-1})^2 -\allowbreak{} (q -\allowbreak{} q^{-1})^2 =\allowbreak{} 4\,q\,q^{-1}$ gives $4$ in $R$. Writing $2j \in \mathbb{N}$ for doubled total angular momentum, clearing $j(j +\allowbreak{} 1) -\allowbreak{} \ell(\ell +\allowbreak{} 1) -\allowbreak{} \tfrac{3}{4}$ by $4$ yields $(2j)(2j + 2) - 4\ell(\ell + 1) - 3$. At $\ell = 0$ and $2j = 1$, this gives $1\cdot 3 -\allowbreak{} 0 -\allowbreak{} 3 =\allowbreak{} 0 =\allowbreak{} 2\,L_4(N, 0, +)$. For $\ell \ge 1$, substituting $2j_+ = 2\ell + 1$ gives $(2\ell +\allowbreak{} 1)(2\ell +\allowbreak{} 3) -\allowbreak{} 4\ell(\ell +\allowbreak{} 1) -\allowbreak{} 3 =\allowbreak{} 4\ell^2 +\allowbreak{} 8\ell +\allowbreak{} 3 -\allowbreak{} 4\ell^2 -\allowbreak{} 4\ell -\allowbreak{} 3 =\allowbreak{} 4\ell =\allowbreak{} 2\,L_4(N, \ell, +)$ with $L_4(N, \ell, +) = 2\ell$, while substituting $2j_- = 2\ell - 1$ ($\ell = k + 1$) gives $(2k +\allowbreak{} 1)(2k +\allowbreak{} 3) -\allowbreak{} 4(k +\allowbreak{} 1)(k +\allowbreak{} 2) -\allowbreak{} 3 =\allowbreak{} -4(k +\allowbreak{} 2) =\allowbreak{} -4(\ell +\allowbreak{} 1) =\allowbreak{} 2\,L_4(N, \ell, -)$ with $L_4(N, \ell, -) = -2(\ell + 1)$. Subtracting the two values yields $2\ell -\allowbreak{} \bigl(-2(\ell +\allowbreak{} 1)\bigr) =\allowbreak{} 4\ell +\allowbreak{} 2 =\allowbreak{} 2(2\ell +\allowbreak{} 1)$, matching twice the exponent $2\ell + 1$ of the \hyperref[prop:framing-spin-orbit-belt-scale]{Jones--Wenzl ribbon-twist ratio}. Weighting by the subshell degeneracies $g_+ = 2j_+ + 1 = 2\ell + 2$ and $g_- = 2j_- + 1 = 2\ell$ gives
 
 \[
 (2\ell + 2)(2\ell) + (2\ell)\bigl(-2(\ell + 1)\bigr) = 4\ell(\ell + 1) - 4\ell(\ell + 1) = 0.
 \]
 
-Finally, regrouping $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} \hbar_q^2\,\hbar_c^2$ as $2\,\mathfrak{m}_N\,\bar\lambda_\pi^2\,(\mathfrak{m}_N\,\eta_{\mathrm{TD}}) =\allowbreak{} \hbar_q^2\,\hbar_c^2$ establishes the $E_{\mathrm{TD}}$ identity, and substituting $\hbar_c =\allowbreak{} \mathfrak{m}_\pi\,\bar\lambda_\pi$ on the right-hand side yields $\hbar_q^2\,\mathfrak{m}_\pi^2\,\bar\lambda_\pi^2$.
+Finally, regrouping $2\,\mathfrak{m}_N^2\,\bar\lambda_\pi^2\,\eta_{\mathrm{TD}} =\allowbreak{} h^2\,\hbar_c^2$ as $2\,\mathfrak{m}_N\,\bar\lambda_\pi^2\,(\mathfrak{m}_N\,\eta_{\mathrm{TD}}) =\allowbreak{} h^2\,\hbar_c^2$ establishes the $E_{\mathrm{TD}}$ identity, and substituting $\hbar_c =\allowbreak{} \mathfrak{m}_\pi\,\bar\lambda_\pi$ on the right-hand side yields $h^2\,\mathfrak{m}_\pi^2\,\bar\lambda_\pi^2$.
 
 \emph{Item 2.} The subshells of harmonic-oscillator shell $N$ are generated recursively by two-step parity descent $m \mapsto m - 2$ down to $m = 0$ (even $N$, single $s_{1/2}$ subshell with $2\cdot 0 = 0$) or $m = 1$ (odd $N$, $(p_{3/2}, p_{1/2})$ doublet with $4\cdot 2 + 2\cdot(-4) = 0$); at each step $m = k + 2 \ge 2$, the pair of spin--orbit partners $(j_+, j_-)$ contributes $(2m + 2)(2m) + (2m)(-2m - 2) = 0$ in $\mathbb{Z}$, so induction on the descent parameter shows that the total cleared Landé sum of oscillator shell $N$ vanishes in $\mathbb{Z}$ and hence, by ring homomorphism $\mathbb{Z} \to R$, in every commutative ring $R$ for all $N \in \mathbb{N}$. Finite evaluation of the sequential fermion-filling accumulator $\Sigma_{\mathrm{SO},4}(n)$ along the $29$-subshell Mayer--Jensen ladder verifies $\Sigma_{\mathrm{SO},4}(n) = 0$ at each closed harmonic-oscillator occupancy $n \in \{0, 2, 8, 20, 40, 70\}$, where every occupied $(j_+, j_-)$ partner pair is complete, and verifies $\Sigma_{\mathrm{SO},4}(M) =\allowbreak{} (2\ell +\allowbreak{} 2)(2\ell) =\allowbreak{} 4\ell(\ell +\allowbreak{} 1) \in \{48, 80, 120, 168, 224\}$ at the five intruder magic closures $M \in \{28, 50, 82, 126, 184\}$ ($\ell \in \{3, 4, 5, 6, 7\}$), where all lower harmonic shells are closed and a single aligned intruder $j_+ = \ell + \tfrac{1}{2}$ sits below the magic gap. On the open hexagonal zero-false-positive chamber, global gap dominance ensures that every magic step gap $\Delta_k$ ($k \in \{0, 2, 5, 6, 10, 15, 21\}$, occupancies $2, 8, 20, 28, 50, 82, 126$) satisfies $\Delta_k > 0$, whence $\Phi_k(P, \delta) -\allowbreak{} \Phi_k(P, \delta +\allowbreak{} 1) =\allowbreak{} \bigl(P -\allowbreak{} \delta\Delta_k\bigr) -\allowbreak{} \bigl(P -\allowbreak{} (\delta +\allowbreak{} 1)\Delta_k\bigr) =\allowbreak{} \Delta_k >\allowbreak{} 0$.
 
@@ -74450,10 +74462,14 @@ valid for $q \neq 0, 1$. This is the stated identity.
   \;=\;
   \varepsilon(\Delta)\cdot\mathfrak{E}_0
   \;=\;
-  \frac{m_e\,(q+1)(q^2 - 2q - 1)}{2q^3}.
+  \frac{m_e\,(q+1)\,P_{12}(q)}{4q^8},
 \]
 
+\emph{where $\Delta$ is the full-twist neutron−proton difference of \hyperref[prop:qbeta-counit-closed-form]{the counit closed form} and $P_{12}(q) =\allowbreak{} q^{12} +\allowbreak{} q^{11} -\allowbreak{} 6q^{10} -\allowbreak{} 10q^9 +\allowbreak{} 6q^8 +\allowbreak{} 15q^7 -\allowbreak{} 6q^6 -\allowbreak{} 15q^5 +\allowbreak{} 6q^4 +\allowbreak{} 10q^3 -\allowbreak{} 6q^2 -\allowbreak{} q +\allowbreak{} 1$.}
+
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, and numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+
+\textbf{Status of the evidence.} At $q_0$ the counit side is $1.4285$ MeV and the tower-summed Markov-trace side is $0.9386$ MeV, so the two sides differ by about $52\%$. No computation currently supports the identity; it is kept as an open question about whether the trace and counit functionals agree on $\Delta$ after summing the tower.
 \end{conjecture}
 
 \begin{proposition}[{Difference observables are formed pre-archimedean: fold commutes with the delta, the archimedean realisation does not}]
@@ -74661,11 +74677,11 @@ $\hbar_q = (q - 1)/q$ & $0.099081726507578$ \\
 $1 + \hbar_q^2$ & $1.009817188527722$ \\
 $E_{0, N=0}$ (MeV) & $4.18598082$ \\
 $E_{0, N=1}$ (MeV) & $4.22707538$ \\
-$\mathfrak{Q}_\beta^{A, N=0}$ (MeV) & $0.78364580$ \\
-$\mathfrak{Q}_\beta^{A, N=1}$ (MeV) & $0.79133900$ \\
+$\mathfrak{Q}_\beta^{A, N=0}$ (MeV) & $1.42845430$ \\
+$\mathfrak{Q}_\beta^{A, N=1}$ (MeV) & $1.44247770$ \\
 $\mathfrak{Q}_\beta^{\mathrm{CODATA}}$ (MeV) & $0.78233341$ \\
-$N=0$ residual & $+1.31$ keV ($+0.168\%$) \\
-$N=1$ residual & $+9.01$ keV ($+1.151\%$) \\
+$N=0$ residual & $+646.1$ keV ($+82.59\%$) \\
+$N=1$ residual & $+660.1$ keV ($+84.38\%$) \\
 Per-braid $N=1$ ceiling & $\hbar_q^4 / (1 - \hbar_q^2) = 97.3$ ppm \\
 \bottomrule
 \end{tabular}
@@ -81860,7 +81876,7 @@ The answer is \hyperref[thm:graded-observational-completeness-and-inner-outer-ca
 
 The limit is where an inaccessible part remains. \hyperref[prop:incompleteness-implies-horizon]{The horizon proposition} proves, by diagonalisation \cite{turing1936}, that a Turing-complete system of countably many braid programs leaves functions $\mathbb{N} \to \mathbb{N}$ outside its computable fragment, a non-empty computational horizon; a remark makes explicit the arithmetic non-triviality its hypothesis needs. A closing remark reads time as counted relative to an observer, which is the reading the rest of the chapter uses.
 
-\begin{theorem}[{Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded Gödel completeness across accuracy orders}]
+\begin{theorem}[{Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded completeness over finite admissible sets across accuracy orders}]
   \label{thm:graded-observational-completeness-and-inner-outer-ca}
   \blockannot[compiled]{thm:graded-observational-completeness-and-inner-outer-ca}{QOU.Information.graded_observational_completeness}{quantum-observable-universe/information-theory/graded-observational-completeness.md}
   \uses{prop:q-game-of-life, def:computational-horizon, thm:geometry-of-incompleteness, prop:incompleteness-implies-horizon, def:jet-horizon, def:observable-subcategory, def:horizon-functor}
@@ -81878,6 +81894,8 @@ The limit is where an inaccessible part remains. \hyperref[prop:incompleteness-i
   \item \emph{\textbf{Degree-$0$ jet-horizon vanishing from frontier alternation.}} \emph{On the boolean jet tower $\mathrm{Stage}_N = \{0,1\}^{N+1}$ under negated diagonal feedback $g_N(f) = (f,\, \neg f_N)$, the unique coherent jet section $x^*$ has alternating frontier bit $x^*_N(N) = (\neg)^{[N]}(b_0)$ and admits no stabilizing degree-$0$ limit $L \in \{0,1\}$, realizing a jet horizon on which degree-$0$ sections vanish ($\Gamma(\mathcal{H}, A_0) = 0$) while finite-order jets ($k \ge 1$) remain non-zero outside the degree-$0$ observable subcategory.}
   \item \emph{\textbf{Graded Gödel completeness and stratified consistency reflection.}} \emph{For every finite admissible stage $\mathrm{Adm}_N \subseteq \mathrm{Stage}_N$, let $\mathcal{L}_N$ denote the bounded observational predicate calculus with atomic tests, $\bot$, $\Rightarrow$, and stage-bounded quantifiers $\forall_N, \exists_N$. Constructive signed-tableau Hilbert derivability $\vdash_N \varphi$ is sound and complete for stage-$N$ semantic validity $\mathrm{Valid}_N(\varphi)$ [@goedel1930], pullback $\pi_N^*$ along surjective coarse-graining $\pi_N(\mathrm{Adm}_{N+1}) =\allowbreak{} \mathrm{Adm}_N$ is a conservative extension ($\vdash_{N+1} \pi_N^*\varphi \iff \vdash_N \varphi$), and any inhabited stage-$(N+1)$ lift $\pi_N(s_{N+1}) \in \mathrm{Adm}_N$ both certifies $\not\vdash_N \bot$ and syntactically proves the consistency reflection sentence $\mathrm{Con}_N :=\allowbreak{} \exists_{N+1} s,\, \pi_N^*(\neg\bot)(s)$ inside $\mathcal{L}_{N+1}$ [@goedel1931; @pudlak1986].}
 \end{enumerate}
+
+\textbf{Scope.} The completeness proved is for a finite admissible set of sentences with Boolean evaluation at each accuracy order; "consistency" means that $\bot$ is not provable over finite models, and the jet fixed point is the recursive section. No incompleteness result for arithmetic is claimed or proved.
 \end{theorem}
 
 \begin{proof}[{Proof (Lean verified): Proof of inner versus outer cellular-automaton decidability and graded Gödel completeness}]
@@ -82654,7 +82672,7 @@ establishing $M \circ Q_u = M$ and hence $\bigl(M \circ (Q_u -\allowbreak{} \mat
 Each image element $\mathrm{ad}_x(a) = xa - ax$ is a commutator generator in $[A, A]$, so Clause 1 yields $\tau(\mathrm{ad}_x(a)) = 0$ for every cyclic functional $\tau$. Because a split semisimple Iwahori--Hecke algebra $H_n(q)$ at generic real $q > 1$ has vanishing first Hochschild cohomology $HH^1(H_n(q)) = 0$ \cite{weibel1994,geckpfeiffer2000} (complementing central-idempotent annihilation in \hyperref[prop:block-rigidity]{Wedderburn block rigidity}), non-zero outer derivations arise only at non-semisimple root-of-unity specializations $H_n(\zeta_r)$ or through outer algebra involutions permuting blocks. $\square$
 \end{proof}
 
-\begin{proposition}[{Transseries grade separation on length-filtered skein systems, logical independence of the Toda transfer, and independence of Kummer specializations}]
+\begin{proposition}[{Transseries grade separation on length-filtered skein systems, logical independence of the Toda transfer in a propositional model, and independence of Kummer specializations}]
   \label{prop:skein-transseries-grade-and-counting-decision-barrier}
   \blockannot[compiled]{prop:skein-transseries-grade-and-counting-decision-barrier}{QOU.Information.skein_transseries_grade_and_counting_decision_barrier}{quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.md}
   \uses{prop:bounded-width-trace-cost, prop:jvw-tractable-orders, def:computational-horizon, thm:geometry-of-incompleteness, prop:cocenter-trace-and-outer-derivation-wall}
@@ -82666,6 +82684,8 @@ Each image element $\mathrm{ad}_x(a) = xa - ax$ is a commutator generator in $[A
   \item \emph{\textbf{(Tractable-order mismatch with Kummer divisibility and Zariski genericity.)}} \emph{The Bring--Euler residue $\chi = -6$ is non-zero in every characteristic-zero commutative ring; neither the $t = q$ \hyperref[prop:jvw-tractable-orders]{Jaeger--Vertigan--Welsh tractable order set} $\{1, 2, 3, 4\}$ nor the $t = q^{\pm 2}$ order set $\{1, 2, 3, 4, 6, 8\}$ equals the positive Kummer divisor set $\{1, 2, 3, 6\}$ of $-6$; and over every infinite integral domain $R$, the non-vanishing locus $\{q \in R \mid f(q) \neq 0\}$ of any non-zero polynomial $f \in R[X]$ is infinite (cofinite).}
   \item \emph{\textbf{(Independence of Kummer and non-torsion specializations of a shared generator.)}} \emph{For any three restriction verdicts $(V_C, V_{\mathrm{NS}}, V_R)$ of a single cohomology class, whenever one specialization vanishes ($V_C$, realized at $\chi = -6$ by level-$2$ Kummer divisibility $2 \mid -6$) while another is non-vanishing ($\neg V_R$, realized at any non-torsion real parameter $q > 1$, locally $q_0$ in the ambient patch, by $\chi \neq 0$), the single-verdict coupling hypothesis $(V_C \leftrightarrow V_{\mathrm{NS}}) \wedge (V_C \leftrightarrow V_R)$ is refuted, so sharing a one-dimensional source class transfers no verdict across distinct target problems.}
 \end{enumerate}
+
+\textbf{Scope.} Items 2 to 4 are statements about the propositional model $W =\allowbreak{} (\mathrm{PEqNP}, \mathrm{FPEqSharpP}, \mathrm{toda})$ defined in item 2, not about the complexity classes themselves; the Lean result proves them in that model. The second half of the last conjunct restates its hypotheses $V_C$ and $\neg V_R$.
 \end{proposition}
 
 \begin{proof}[{Proof (Lean verified): Proof of transseries grade separation, logical independence of the Toda transfer, and independence of Kummer specializations}]
@@ -90898,14 +90918,14 @@ $^{4}\mathrm{He}$ & 3755.675023 & 3727.379412 & $+28.2956$ & $+0.759$ \% & 28.29
   \caption{Character channels of the neutron–proton difference $\Delta$ and their Markov-weighted energy contributions}
   \label{tbl:recomputed-low-isotope-mass-table-table3-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.138\linewidth}c>{\raggedright\arraybackslash}p{0.138\linewidth}c>{\raggedright\arraybackslash}p{0.138\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.165\linewidth}c>{\raggedright\arraybackslash}p{0.165\linewidth}c>{\raggedright\arraybackslash}p{0.165\linewidth}}
 \toprule
 Channel $\lambda$ & $y_\lambda$ at $z = q_0^3/(q_0^2+1)$ & $\chi_\lambda(\Delta)$ & $y_\lambda\,\chi_\lambda(\Delta)$ & $y_\lambda\,\chi_\lambda(\Delta) \cdot E_0$ (MeV) \\
 \midrule
-$(3)$, symmetric & $(q^4+1)/(q^2+1)^2 \approx 0.50540$ & $-\tfrac{h}{q}\cdot\tfrac{q^2+1}{2} \approx\allowbreak{} -0.21020$ & $\approx -0.10624$ & $-0.4447$ \\
-$(2,1)$, mixed & $q^2/(q^2+1)^2 \approx 0.24730$ & $0$ & $0$ & $0$ \\
-$(1,1,1)$, antisymmetric & $0$ & $hq\,\chi_{(1,1,1)}(\mathfrak{p}) \approx\allowbreak{} +0.21020$ & $0$ & $0$ \\
-\textbf{Total} $\mathrm{tr}_M(\Delta)$ &  &  & $h^2/2 - hz \approx -0.10624$ & \textbf{$-0.4447$}, so $\lvert\cdot\rvert = 0.4447$ \\
+$(3)$, symmetric & $(q^4+1)/(q^2+1)^2 \approx 0.50540$ & $-\tfrac{q^3(q^2-1)(q^2+1)^2}{4} \approx\allowbreak{} -0.39526$ & $\approx -0.19976$ & $-0.8362$ \\
+$(2,1)$, mixed & $q^2/(q^2+1)^2 \approx 0.24730$ & $\approx -0.09002$ & $\approx -0.02226$ & $-0.0932$ \\
+$(1,1,1)$, antisymmetric & $0$ & $-\tfrac{(q^2-1)(q^2+1)^2}{4q^9} \approx\allowbreak{} -0.11301$ & $0$ & $0$ \\
+\textbf{Total} $\mathrm{tr}_M(\Delta)$ &  &  & $\approx -0.22203$ & \textbf{$-0.9294$}, so $\lvert\cdot\rvert = 0.9294$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -91001,34 +91021,7 @@ The section goes from small systems to large, in six steps.
   \item Decay systematics: isobaric parabolas, $\alpha$ preformation and WKB half-lives, and composite $\beta^-$ half-lives.
 \end{enumerate}
 
-\phantomsection\label{rem:inner-gamma-w-radiative-box-beta-shift-comparison}\phantomsection\label{rem:cabibbo-flavor-breaking-and-exchange-moment-comparison}\phantomsection\label{rem:fcc-gamow-teller-halflife-benchmarks}\phantomsection\label{rem:electroweak-unitarity-triangle-comparison}\phantomsection\label{rem:borromean-diquark-quadrupole-split-comparison}\phantomsection\label{rem:cottingham-np-split-comparison}\phantomsection\label{rem:neutron-proton-cottingham-kms-comparison}\phantomsection\label{rem:type-b-higgs-pole-split-comparison}\phantomsection\label{rem:q-beta-cos-resummation-comparison}\begin{table}[htbp]
-  \centering
-  \caption{Numerical parameters and single-wrap eigenphase of the $\mathfrak{Q}_\beta$ cosine resummation at $q_0$}
-  \label{tbl:q-beta-cos-resummation-table-data}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.305\linewidth}r>{\raggedright\arraybackslash}p{0.399\linewidth}}
-\toprule
-quantity & $q_0$ value & role \\
-\midrule
-$z = q^3/(q^2+1)$ & $0.6126880371$ & Markov parameter \\
-$h = q - q^{-1}$ & $0.2090602988$ & quantum-integer differential \\
-$\alpha = (z-1)h/2$ & $-0.0404857773$ & single-wrap eigenphase \\
-$\cos\alpha$ & $0.9991805629$ & resummation factor \\
-$\mathfrak{Q}_\beta^{\Delta}$ & $0.4447004085$ MeV & Markov-trace $\Delta$ base \\
-$\mathfrak{Q}_\beta^{\Delta,\cos}$ & $0.4443360045$ MeV & Markov-trace $\Delta$ base, cos-dressed \\
-$\mathfrak{Q}_\beta^A$ & $0.7836458274$ MeV & Form A ($z = 1$ coordinate sum) \\
-$\mathfrak{Q}_\beta^{A,\cos}$ & $0.7830036789$ MeV & Form A, cos-dressed at $z = q^3/(q^2+1)$ \\
-CODATA 2022 \cite{codata2022} $\mathfrak{Q}_\beta$ & $0.78233355931$ MeV & comparison value \\
-residual ($\Delta$ base) & $-431571.9$ ppm & — \\
-residual ($\Delta$ base, cos) & $-432037.7$ ppm & moves away from zero \\
-residual (Form A) & $+1677.4$ ppm & — \\
-residual (Form A, cos) & $+856.6$ ppm & $1.96\times$ smaller \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\phantomsection\label{rem:qbeta-counit-descending-comparison}\phantomsection\label{rem:few-body-tensor-hall-post-comparison}\phantomsection\label{rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison}\phantomsection\label{rem:triton-axial-mec-and-zerofit-h2o-lvap-comparison}\phantomsection\label{rem:fujita-miyazawa-3n-bbn-qvalues-comparison}\phantomsection\label{rem:alpha-cluster-dumbbell-and-halo-geometry-comparison}\phantomsection\label{rem:simplicial-jm4-topological-regime-splice-comparison}\phantomsection\label{rem:color-tube-extensive-channel-and-spectral-pair-weight-comparison}\phantomsection\label{rem:fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison}\phantomsection\label{rem:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark}\phantomsection\label{rem:unified-2548-nuclide-topological-atlas-weld-comparison}\phantomsection\label{rem:unified-bstarstar-comparison}\phantomsection\label{rem:jucys-murphy-four-row-wigner-cusp-benchmark}\phantomsection\label{rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison}\phantomsection\label{rem:nilsson-deformed-shell-and-oddodd-pairing-comparison}\phantomsection\label{rem:otsuka-monopole-tensor-iron-peak-comparison}\phantomsection\label{rem:level-3a-two-row-isobaric-parabola-benchmark}\phantomsection\label{rem:isobaric-perturbation-wigner-and-atomic-rearrangement-comparison}\phantomsection\label{rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison}\phantomsection\label{rem:droplet-isobaric-and-davies-nix-slope-comparison}\phantomsection\label{rem:seniority-alpha-preformation-and-qalpha-split-benchmark}\phantomsection\label{rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark}\phantomsection\label{rem:shared-cluster-octupole-alpha-and-spin-projected-beta-comparison}\phantomsection\label{rem:composite-beta-shape-and-benchmark-upgrade-comparison}\section{Comparisons: Molecular Construction from Nucleon Braids}
+\phantomsection\label{rem:inner-gamma-w-radiative-box-beta-shift-comparison}\phantomsection\label{rem:cabibbo-flavor-breaking-and-exchange-moment-comparison}\phantomsection\label{rem:fcc-gamow-teller-halflife-benchmarks}\phantomsection\label{rem:electroweak-unitarity-triangle-comparison}\phantomsection\label{rem:borromean-diquark-quadrupole-split-comparison}\phantomsection\label{rem:cottingham-np-split-comparison}\phantomsection\label{rem:neutron-proton-cottingham-kms-comparison}\phantomsection\label{rem:type-b-higgs-pole-split-comparison}\phantomsection\label{rem:qbeta-counit-descending-comparison}\phantomsection\label{rem:few-body-tensor-hall-post-comparison}\phantomsection\label{rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison}\phantomsection\label{rem:triton-axial-mec-and-zerofit-h2o-lvap-comparison}\phantomsection\label{rem:fujita-miyazawa-3n-bbn-qvalues-comparison}\phantomsection\label{rem:alpha-cluster-dumbbell-and-halo-geometry-comparison}\phantomsection\label{rem:simplicial-jm4-topological-regime-splice-comparison}\phantomsection\label{rem:color-tube-extensive-channel-and-spectral-pair-weight-comparison}\phantomsection\label{rem:fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison}\phantomsection\label{rem:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark}\phantomsection\label{rem:unified-2548-nuclide-topological-atlas-weld-comparison}\phantomsection\label{rem:unified-bstarstar-comparison}\phantomsection\label{rem:jucys-murphy-four-row-wigner-cusp-benchmark}\phantomsection\label{rem:framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison}\phantomsection\label{rem:nilsson-deformed-shell-and-oddodd-pairing-comparison}\phantomsection\label{rem:otsuka-monopole-tensor-iron-peak-comparison}\phantomsection\label{rem:level-3a-two-row-isobaric-parabola-benchmark}\phantomsection\label{rem:isobaric-perturbation-wigner-and-atomic-rearrangement-comparison}\phantomsection\label{rem:lipkin-nogami-shared-core-qbeta-qalpha-comparison}\phantomsection\label{rem:droplet-isobaric-and-davies-nix-slope-comparison}\phantomsection\label{rem:seniority-alpha-preformation-and-qalpha-split-benchmark}\phantomsection\label{rem:radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark}\phantomsection\label{rem:shared-cluster-octupole-alpha-and-spin-projected-beta-comparison}\phantomsection\label{rem:composite-beta-shape-and-benchmark-upgrade-comparison}\section{Comparisons: Molecular Construction from Nucleon Braids}
 \label{sec:comparisons-molecular-construction}
 \sectionannot{sec:comparisons-molecular-construction}
 \phantomsection\label{sec:comparisons-molecular-construction-intro}
