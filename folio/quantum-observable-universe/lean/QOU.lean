@@ -1389,6 +1389,7 @@ import QOU.Core.QHankelWindowCut
 import QOU.Core.QIntegerConventionBridge
 import QOU.Core.QIntegralTransforms
 import QOU.Core.QLiouville
+import QOU.Core.QPochhammerConvolution
 import QOU.Core.QPochhammerHornSplit
 import QOU.Core.QPochhammerQDifference
 import QOU.Core.QPochhammerThetaTerm
@@ -6502,6 +6503,7 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.SumCLiTwoExtClosed
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRule
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSumV
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRuleHolds
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerConnection
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal
