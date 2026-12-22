@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-12T12:13:38Z
-updated_at: 2026-12-22T17:15:00Z
+updated_at: 2026-12-22T17:10:00Z
 parent: qou-rtxm
 ---
 
@@ -16,3 +16,5 @@ Erratum E1.3: thesis gives no proof. Needs narrative proof of FGL1->SPL1->FGL1 a
 
 ## 2026-12-22
 Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822gyrRKyTarTKy9o). Plan: the functor FGL1 -> SPL1 is full (6.3.2), faithful and essentially surjective (6.2.13), so an equivalence.
+
+2026-12-22: Theorem 1.0.1 proved in `Leitner2005.Thesis.DistEquivalence` (`toSPL1_isEquivalence`, `fgl1_equivalent_spl1`): the functor FGL1 -> SPL1 is full, faithful and essentially surjective. No sorry; axioms propext, Classical.choice, Quot.sound. Written proof prf:main-equivalence done, block changed from conjecture to theorem. Not yet on GitHub: local commits on claude/project-thread-6o5ijh, saved in /mnt/project-files/leitner-lean-2026-12-22/next.bundle; the PR waits for the owner's card.

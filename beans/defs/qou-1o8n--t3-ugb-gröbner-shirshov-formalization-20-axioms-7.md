@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: normal
 created_at: 2026-08-03T15:06:36Z
-updated_at: 2026-12-22T16:35:00Z
+updated_at: 2026-12-22T17:10:00Z
 parent: qou-rtxm
 ---
 
@@ -43,3 +43,5 @@ Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25
 
 ## 2026-12-22
 Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822gyrRKyTarTKy9o).
+
+2026-12-22 check: the library has no `axiom` and no `sorry` left; the remaining text matches are docstrings. Open children: qou-iehn (Prop. 6.2.13 proved in Lean, waits for the owner's card) and qou-sfpq (another lane). Close this epic when those two close. Theorem 2 stays linked to `theorem2_free` (owner ruling 2026-12-19).
