@@ -24,3 +24,5 @@ parent: qou-c8p8
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): `MathlibExt/GridNonabelianStokes.lean` on branch `claude/project-thread-r08moh` proves the lattice form of non-abelian Stokes in any group, with no hypothesis: the holonomy around an m x n grid is the ordered product of the cell holonomies carried to the origin (`GridStokes.boundary_eq_surface`); flat cells give trivial boundary; in a commutative group it is the plain product (`boundary_eq_prod`). The earlier grid lemmas in YekutieliIntegration.lean cover only pure-gauge edges. Open: the continuum limit, still assumed in the class `NonAbelianStokes`. Not claimed; status unchanged.
