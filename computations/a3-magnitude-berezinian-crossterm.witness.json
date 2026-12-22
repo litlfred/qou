@@ -1,129 +1,129 @@
 {
   "computation": "a3-magnitude-berezinian-crossterm",
   "scriptFile": "a3_magnitude_berezinian_crossterm_probe.py",
-  "computedAt": "2026-12-20T21:32:30.327857+00:00",
-  "engine": "python-float (demonstration; no high-precision needed \u2014 structural, 0 free params)",
+  "computedAt": "2026-12-22T12:06:48.686003+00:00",
+  "engine": "mpmath (dps 50; inputs mu3, c3 are 4-digit ledger values)",
   "free_parameters": 0,
   "inputs": {
-    "q0": 1.1099785827513808,
-    "h": 0.10997858275138084,
-    "hbar_q": 0.09908171604425853,
-    "mu3_MeV": 0.4708,
-    "c3_single_trace_MeV": 0.297,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "h": "0.1099785827513808075916690956107688798744991218736",
+    "hbar_q": "0.099081716044258507839177117518906063985258373389462",
+    "mu3_MeV": "0.4708",
+    "c3_single_trace_MeV": "0.297",
     "mu3_source": "additive-residual-simplex #4320",
     "c3_source": "borromean-H9-magnitude-lift #4364"
   },
   "results": {
-    "r_star": 1.5851851851851853,
-    "log2_3": 1.584962500721156,
+    "r_star": "1.5851851851851851851851851851851851851851851851852",
+    "log2_3": "1.5849625007211561814537389439478165087598144076925",
     "r_star_is_log2_3_coincidence": true,
-    "rho_needed_for_fit": -0.5851851851851853,
-    "correction_no_mixing": 1.0,
+    "rho_needed_for_fit": "-0.58518518518518518518518518518518518518518518518518",
+    "correction_no_mixing": "1.0",
     "natural_readings_scatter": [
       {
         "reading": "\u210f_q",
-        "rho": 0.09908171604425853,
-        "correction": 0.9009182839557415,
-        "abs_err_vs_rstar": 0.6842669012294438,
+        "rho": "0.099081716044258507839177117518906063985258373389462",
+        "correction": "0.90091828395574149216082288248109393601474162661054",
+        "abs_err_vs_rstar": "0.68426690122944369302436230270409124917044355857465",
         "lands_rstar": false
       },
       {
         "reading": "-\u210f_q",
-        "rho": -0.09908171604425853,
-        "correction": 1.0990817160442585,
-        "abs_err_vs_rstar": 0.4861034691409267,
+        "rho": "-0.099081716044258507839177117518906063985258373389462",
+        "correction": "1.0990817160442585078391771175189060639852583733895",
+        "abs_err_vs_rstar": "0.48610346914092667734600806766627912119992681179572",
         "lands_rstar": false
       },
       {
         "reading": "h",
-        "rho": 0.10997858275138084,
-        "correction": 0.8900214172486192,
-        "abs_err_vs_rstar": 0.6951637679365661,
+        "rho": "0.1099785827513808075916690956107688798744991218736",
+        "correction": "0.8900214172486191924083309043892311201255008781264",
+        "abs_err_vs_rstar": "0.69516376793656599277685428079595406505968430705878",
         "lands_rstar": false
       },
       {
         "reading": "-h",
-        "rho": -0.10997858275138084,
-        "correction": 1.1099785827513808,
-        "abs_err_vs_rstar": 0.4752066024338044,
+        "rho": "-0.1099785827513808075916690956107688798744991218736",
+        "correction": "1.1099785827513808075916690956107688798744991218736",
+        "abs_err_vs_rstar": "0.47520660243380437759351608957441630531068606331159",
         "lands_rstar": false
       },
       {
         "reading": "h^2",
-        "rho": 0.012095288664002323,
-        "correction": 0.9879047113359977,
-        "abs_err_vs_rstar": 0.5972804738491876,
+        "rho": "0.012095288664002316086466322314098425100683179169847",
+        "correction": "0.98790471133599768391353367768590157489931682083015",
+        "abs_err_vs_rstar": "0.59728047384918750127165150749928361028586836435503",
         "lands_rstar": false
       },
       {
         "reading": "-h^2",
-        "rho": -0.012095288664002323,
-        "correction": 1.0120952886640022,
-        "abs_err_vs_rstar": 0.573089896521183,
+        "rho": "-0.012095288664002316086466322314098425100683179169847",
+        "correction": "1.0120952886640023160864663223140984251006831791698",
+        "abs_err_vs_rstar": "0.57308989652118286909871886287108676008450200601534",
         "lands_rstar": false
       },
       {
         "reading": "(1+q)/2 - 1",
-        "rho": 0.05498929137569042,
-        "correction": 0.9450107086243096,
-        "abs_err_vs_rstar": 0.6401744765608757,
+        "rho": "0.0549892913756904037958345478053844399372495609368",
+        "correction": "0.9450107086243095962041654521946155600627504390632",
+        "abs_err_vs_rstar": "0.64017447656087558898101973299056962512243474612198",
         "lands_rstar": false
       },
       {
         "reading": "odd/even ratio",
-        "rho": 0.6308411214953271,
-        "correction": 0.3691588785046729,
-        "abs_err_vs_rstar": 1.2160263066805124,
+        "rho": "0.63084112149532710280373831775700934579439252336449",
+        "correction": "0.36915887850467289719626168224299065420560747663551",
+        "abs_err_vs_rstar": "1.2160263066805122879889235029421945309795777085497",
         "lands_rstar": false
       },
       {
         "reading": "-odd/even ratio",
-        "rho": -0.6308411214953271,
-        "correction": 1.6308411214953271,
-        "abs_err_vs_rstar": 0.045655936310141865,
+        "rho": "-0.63084112149532710280373831775700934579439252336449",
+        "correction": "1.6308411214953271028037383177570093457943925233645",
+        "abs_err_vs_rstar": "0.045655936310141917618553132571824160609207338179301",
         "lands_rstar": false
       },
       {
         "reading": "+1",
-        "rho": 1.0,
-        "correction": 0.0,
-        "abs_err_vs_rstar": 1.5851851851851853,
+        "rho": "1.0",
+        "correction": "0.0",
+        "abs_err_vs_rstar": "1.5851851851851851851851851851851851851851851851852",
         "lands_rstar": false
       },
       {
         "reading": "-1",
-        "rho": -1.0,
-        "correction": 2.0,
-        "abs_err_vs_rstar": 0.41481481481481475,
+        "rho": "-1.0",
+        "correction": "2.0",
+        "abs_err_vs_rstar": "0.41481481481481481481481481481481481481481481481482",
         "lands_rstar": false
       },
       {
         "reading": "+2",
-        "rho": 2.0,
-        "correction": -1.0,
-        "abs_err_vs_rstar": 2.5851851851851855,
+        "rho": "2.0",
+        "correction": "-1.0",
+        "abs_err_vs_rstar": "2.5851851851851851851851851851851851851851851851852",
         "lands_rstar": false
       },
       {
         "reading": "-2",
-        "rho": -2.0,
-        "correction": 3.0,
-        "abs_err_vs_rstar": 1.4148148148148147,
+        "rho": "-2.0",
+        "correction": "3.0",
+        "abs_err_vs_rstar": "1.4148148148148148148148148148148148148148148148148",
         "lands_rstar": false
       }
     ],
     "n_natural_readings_landing_rstar": 0,
-    "fit_witness_B_star": -0.5851851851851853,
-    "fit_witness_correction": 1.5851851851851853
+    "fit_witness_B_star": "-0.58518518518518518518518518518518518518518518518518",
+    "fit_witness_correction": "1.5851851851851851851851851851851851851851851851852"
   },
   "verdict": "scope-(a): the Berezinian cross-term does NOT derive r*. Its magnitude (A\u2212t)/A is a free parameter of the off-block B (Lean crossTerm_magnitude_surjective); no natural parameter-free substrate reading lands r* \u2014 matching it pins B to the target (a fit). The route is NOT excluded (unlike the bracketed single-trace family it CAN reach O(1)), but it relocates the wall to deriving B,C from the DM q-cubic (qou-jqof, open). r* \u2248 log2 3 is a flagged coincidence.",
   "scope": "(a) scope-limited: magnitude underdetermined (free off-block), not a structural exclusion",
   "lean": "QOU.QBeta.SuperBerezinianA3Magnitude.crossTerm_magnitude_surjective (sorry-free)",
   "wired": false,
   "notes": "\u03bc3/c3 never inverted to derive a substrate constant; DEMONSTRATES the free-parameter structure, does not fit-to-close. Closure needs the DM-cubic-derived off-block (qou-jqof).",
-  "scriptHash": "95cb16ca6d5d",
+  "scriptHash": "15b92e5dce2a",
   "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "commitSha": "6395eb2455d1c381e2086d27faa9d5049cb0029e",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
