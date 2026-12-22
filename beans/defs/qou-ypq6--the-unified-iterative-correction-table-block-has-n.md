@@ -2,7 +2,7 @@
 # qou-ypq6
 $schema: bean/1.0.0
 title: The unified-iterative-correction table block has no live producer -- its numbers reproduce from nothing in the tree
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -92,3 +92,6 @@ The producer is `folio-assistant/computations/mass_qvalue_by_level.py`, which wr
 All 21 model cells match to display rounding. The run used the muon pin 1.1099785955541805, K_PARTITION_MAX = 6, before the sign gate. B_unif is a separate route, not B_dedi + Σ, so that identity was never expected to hold. The B_AME column is not from the witness (C-14 is mistyped).
 
 PR #15848 corrects the author note and puts one owner question: retire the block to fsh-guts (recommended) or keep it. The bean stays open until the owner answers.
+
+## 2026-12-22 — done: owner card "Bin the table" (PR #17317)
+Retired to fsh-guts retired-blocks/observations/2026-12-22-unified-iterative-table; owner-rulings row added.
