@@ -2,7 +2,7 @@
 # qou-o7c0
 $schema: bean/1.0.0
 title: 'A2: G1 (Xbot(s) <= Xblock(s)) is OPEN — and no enumeration can ever settle it'
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
@@ -98,3 +98,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## claim 2026-12-22
 
 Claimed by thread "Prove the 3D binding network conjectures" (drain lane D3, qou-10v9 part 2).
+
+## Re-measured 2026-12-22: still open, left unstaffed (claim released)
+
+No change on main. PR #8393 merged but adds only capped tables, which cannot prove G1 (see above). Parent `qou-3e6w` records the owner ruling of 2026-11-22 (owner-rulings.md row 503, "Keep as math, drop the link"): the REV_n arc is standalone combinatorics with no downstream row, "left unstaffed on purpose (low priority); revisit only if the owner asks". Drain lane D3 therefore releases the claim without work. Do not close.

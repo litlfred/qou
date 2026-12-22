@@ -26,3 +26,7 @@ Verified on `origin/main` (`dc12b128cc`):
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Re-measured 2026-12-22: still paused by owner ruling, claim not taken
+
+Paused by the owner ruling of 2026-08-26 (fitted calibration on hold until the missing binding term exists); `computations/fitted_ideal_low_isotope_calibration.py` still carries the PAUSED banner and `is_a_fit: true`. Drain lane D3 leaves it as is.

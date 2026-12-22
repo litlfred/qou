@@ -25,3 +25,7 @@ parent: qou-2002
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Re-measured 2026-12-22 on main (34df18fb90d)
+
+The Lean landed on main without PR #8158 (closed unmerged): `QOU/Observations/SubstrateParameterLocality.lean`, 0 `sorry` (`kappaMu_eq_neg_two_cq`, `linear_response_covariation_eliminates_dq`, ...). No content block cites it: `grep` for `parameter-locality` over `folio/**/*.ts` finds nothing, so the title's "NOT yet in corpus" still holds. Adding the conjecture block is a content change: offered on an owner card from drain lane D3 (thread "Prove the 3D binding network conjectures"). Name it with *aether*, not substrate (owner ruling).
