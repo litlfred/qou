@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/63191e01e9c280664670a65a72d6d838552c2d84}{\texttt{63191e01e}})}
+\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3}{\texttt{599fcbdcc}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/63191e01e9c280664670a65a72d6d838552c2d84}{\texttt{63191e01e}})}
+{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3}{\texttt{599fcbdcc}})}
 \end{center}
 
 \vspace{0.8em}
@@ -3893,7 +3893,7 @@ Everything comes from the quadratic $f(t) = t^2 - d\,t + 1$ and its derivative $
 \label{sec:vacuum-braid-relations}
 \sectionannot{sec:vacuum-braid-relations}
 \phantomsection\label{sec:vacuum-braid-relations-intro}
-The aether parameter was defined from the loop value; this section connects it to the braiding, the structure that carries the dynamics. The \hyperref[prop:hecke-relations-from-braiding]{Hecke relations from the braiding} are the central result: in a braided category linear over the aether ring, a self-braiding with $c \circ c = h\,c + \mathrm{id}$, $h = q - q^{-1}$, gives the relations of the Hecke algebra $H_3(q)$ on three strands, with no transcription functor. The quadratic relation is a hypothesis of that statement. The \hyperref[prop:braiding-eigenvalue-extraction]{eigenvalue extraction} explains where it comes from: when $\mathrm{End}(V \otimes V)$ is two-dimensional and the braiding is not a scalar, the braiding satisfies a unique quadratic relation, and in the Hecke normalisation its eigenvalues are $q$ and $-q^{-1}$. That the braiding of a quantum observable universe meets these hypotheses is the \hyperref[conj:braiding-eigenvalue-extraction-conjecture]{braiding Hecke conjecture}, stated in \hyperref[chap:qou]{Quantum Observable Universes}. The universal $R$-matrix and Jimbo's matrices are images of this relation under a transcription functor and are not treated here.
+The aether parameter was defined from the loop value; this section connects it to the braiding, the structure that carries the dynamics. The \hyperref[prop:hecke-relations-from-braiding]{Hecke relations from the braiding} are the central result: in a braided category linear over the aether ring, a self-braiding with $c \circ c = h\,c + \mathrm{id}$, $h = q - q^{-1}$, gives the relations of the Hecke algebra $H_3(q)$ on three strands, with no transcription functor. The quadratic relation is a hypothesis of that statement. The \hyperref[prop:braiding-eigenvalue-extraction]{eigenvalue extraction} explains where it comes from: when $\mathrm{End}(V \otimes V)$ is two-dimensional and the braiding is not a scalar, the braiding satisfies a unique quadratic relation, and in the Hecke normalisation its eigenvalues are $q$ and $-q^{-1}$. When $V \otimes V$ is the sum of its symmetric and exterior squares, with scalar endomorphisms and no morphisms between them, the braiding acts by two scalars; if their product is $-1$ it satisfies the Hecke relation. This is the \hyperref[prop:braiding-hecke-relation]{Hecke relation for the braiding}, proved in \hyperref[chap:qou]{Quantum Observable Universes}. The universal $R$-matrix and Jimbo's matrices are images of this relation under a transcription functor and are not treated here.
 
 \begin{proposition}[{A Hecke self-braiding gives the relations of $H_3(q)$, with $q$ in a quadratic extension of the vacuum ring}]
   \label{prop:hecke-relations-from-braiding}
@@ -3921,22 +3921,22 @@ Two points of the statement carry weight. The loop value $\delta = [2]_q$ alread
   \label{prop:braiding-eigenvalue-extraction}
   \blockannot[compiled]{prop:braiding-eigenvalue-extraction}{QOU.BraidingHecke.braiding_hecke_extraction}{quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction.md}
   \uses{def:fundamental-object, def:aether-parameter}
-Let $R$ be a field and let $A = \mathrm{End}(V \otimes V)$, for the \refterm{fundamental-object}{fundamental object} $V$, be two-dimensional over $R$, as it is when $V \otimes V =\allowbreak{} S^2 V \oplus\allowbreak{} \Lambda^2 V$ with two non-isomorphic simple summands. Let the braiding $\beta = c_{V,V} \in A$ be non-symmetric, that is, not a scalar. Then $\beta$ satisfies a quadratic relation $\beta^2 = a\beta + b$ with $a, b \in R$, and these coefficients are unique; assume the Hecke normalisation $b = 1$. Let $q$ be an eigenvalue of $\beta$, a point of its spectrum, and call it the \refterm{aether-parameter}{aether parameter}. Then:
+Let $R$ be a field and let $A = \mathrm{End}(V \otimes V)$, for the \refterm{fundamental-object}{fundamental object} $V$, be two-dimensional over $R$, as it is when $V \otimes V =\allowbreak{} S^2 V \oplus\allowbreak{} \Lambda^2 V$ with both summands non-zero, scalar endomorphisms and no morphisms between them. Suppose the braiding $\beta = c_{V,V} \in A$ is not a scalar. Then $\beta$ satisfies a quadratic relation $\beta^2 = a\beta + b$ with $a, b \in R$, and these coefficients are unique; assume the Hecke normalisation $b = 1$. Let $q$ be an eigenvalue of $\beta$, a point of its spectrum, and call it the \refterm{aether-parameter}{aether parameter}. Then:
 
 \begin{enumerate}
   \item $q$ is a unit, with inverse $q^{-1} = q - a$, so the relation reads $\beta^2 = (q - q^{-1})\beta + 1$.
-  \item The spectrum of $\beta$ is exactly $\{q, -q^{-1}\}$: these are the two eigenvalues of the braiding.
+  \item The spectrum of $\beta$ is exactly $\{q, -q^{-1}\}$: these are the eigenvalues of the braiding, and they coincide exactly when $q^2 = -1$.
   \item The braiding satisfies the Hecke relation $(\beta - q)(\beta + q^{-1}) = 0$ in $A$.
 \end{enumerate}
 
-Items 1 and 3, and the inclusion of $\{q, -q^{-1}\}$ in the spectrum of a non-scalar $\beta$, hold over any commutative ring $R$ once $\beta^2 = a\beta + 1$ and $q^2 = aq + 1$. That the qou braiding meets the hypotheses, a two-dimensional $\mathrm{End}(V \otimes V)$ in the Hecke normalisation, is the \hyperref[conj:braiding-eigenvalue-extraction-conjecture]{braiding Hecke conjecture}.
+Items 1 and 3, and the inclusion of $\{q, -q^{-1}\}$ in the spectrum of a non-scalar $\beta$, hold over any commutative ring $R$ once $\beta^2 = a\beta + 1$ and $q^2 = aq + 1$. Over a field, suppose $V \otimes V =\allowbreak{} S^2 V \oplus\allowbreak{} \Lambda^2 V$ with both summands non-zero, scalar endomorphisms and no morphisms between them. Then $\mathrm{End}(V \otimes V)$ is two-dimensional and, by the \hyperref[prop:braiding-hecke-relation]{Hecke relation for the braiding}, the braiding acts by scalars $\lambda_\pm$. If $\lambda_+\lambda_- = -1$ and $\lambda_+^2 \neq -1$, it is not a scalar and the hypotheses hold with $b = 1$.
 \end{proposition}
 
 \begin{proof}[{Proof of the extraction of $q$ from the braiding eigenvalues}]
   \label{prf:braiding-eigenvalue-extraction}
   \blockannot[drafted]{prf:braiding-eigenvalue-extraction}{}{quantum-observable-universe/dynamics-of-the-vacuum/braiding-eigenvalue-extraction-proof.md}
   \uses{prop:braiding-eigenvalue-extraction, def:aether-parameter}
-The eigenvalues are read off the braiding through the one relation it satisfies. In a two-dimensional algebra the elements $1, \beta, \beta^2$ are dependent, so a non-scalar $\beta$ satisfies $\beta^2 = a\beta + b$; with $b = 1$ the scalar polynomial $X^2 - aX - 1$ controls everything. Its roots are exactly the eigenvalues, because $\beta - \lambda$ multiplied by $\beta + (\lambda - a)$ is the scalar $\lambda^2 - a\lambda - 1$; and a root is automatically invertible, because its constant term is $-1$.
+The eigenvalues are read off the braiding through the one relation it satisfies. In a two-dimensional algebra the elements $1, \beta, \beta^2$ are dependent, so a non-scalar $\beta$ satisfies $\beta^2 = a\beta + b$; with $b = 1$ the scalar polynomial $X^2 - aX - 1$ controls everything. Its roots are exactly the eigenvalues, because $\lambda - \beta$ multiplied by $\beta + (\lambda - a)$ is the scalar $\lambda^2 - a\lambda - 1$; and a root is automatically invertible, because its constant term is $-1$.
 
 \emph{The relation.} The elements $1$ and $\beta$ are linearly independent since $\beta$ is not a scalar, and $A$ has dimension $2$, so they form a basis and $\beta^2 = a\beta + b$ for unique $a, b \in R$ (\cite{kassel1995}, Ch. VIII). The normalisation sets $b = 1$.
 
@@ -6346,23 +6346,44 @@ Both items use only the symmetry. An invariant form turns the action on vectors 
 \phantomsection\label{sec:substrate-parameter-preamble}
 The \hyperref[def:aether-parameter]{aether parameter} is defined from the loop value of the vacuum. This section connects it to the braiding of the \refterm{fundamental-object}{fundamental object} and to the quantum gauge group, and fixes the global object over which $q$ varies.
 
-The starting point is the \hyperref[conj:braiding-eigenvalue-extraction-conjecture]{eigenvalue-extraction conjecture}: when $V \otimes V =\allowbreak{} S^2 V \oplus\allowbreak{} \Lambda^2 V$, the braiding acts on the two channels by scalars $q$ and $-q^{-1}$ and satisfies the Hecke relation, with $q = 1$ at a symmetric braiding. The scalar algebra is proved; that the braiding acts by scalars is the conjectural part. The quantum-plane relation $xy = q\,yx$ that this dictates is the hypothesis of the \hyperref[prop:spectral-chart-correspondence]{spectral--chart correspondence}, which shows that the two affine charts of the quantum projective line glue by $zw = q^{-1}$, deforming the classical inversion. The gauge group deforms with it: after the \hyperref[def:quantum-su2]{definition} of $\mathcal{U}_q(\mathfrak{su}(2))$, \hyperref[prop:tannaka-krein-reconstruction]{Tannaka--Krein reconstruction} builds a bialgebra from the matrices of any family of morphisms, so that the coordinate algebra of the gauge group is read off the braiding data.
+The starting point is the \hyperref[prop:braiding-hecke-relation]{Hecke relation for the braiding}: when $V \otimes V =\allowbreak{} S^2 V \oplus\allowbreak{} \Lambda^2 V$, with scalar endomorphisms and no morphisms between the summands, Schur's lemma makes the braiding act on the two channels by scalars, in the Hecke normalisation $q$ and $-q^{-1}$, and the Hecke relation follows. At a symmetric braiding $q^2 = 1$, provided no non-zero scalar annihilates $S^2 V$. The quantum-plane relation $xy = q\,yx$ is the hypothesis of the \hyperref[prop:spectral-chart-correspondence]{spectral--chart correspondence}, which shows that the two affine charts of the quantum projective line glue by $zw = q^{-1}$, deforming the classical inversion. The gauge group deforms with it: after the \hyperref[def:quantum-su2]{definition} of $\mathcal{U}_q(\mathfrak{su}(2))$, \hyperref[prop:tannaka-krein-reconstruction]{Tannaka--Krein reconstruction} builds a bialgebra from the matrices of any family of morphisms, so that the coordinate algebra of the gauge group is read off the braiding data.
 
 Two conjectures and a remark mark what is not proved here: the \hyperref[conj:hilbert-series-vertex-weight]{vertex weight as a Hilbert series}, the \hyperref[conj:fundamental-object-simple]{simplicity of the fundamental object}, and the \hyperref[rem:q-chiral-root-of-vacuum-loop]{reading of $q$ as a chiral root of the loop equation}. The \hyperref[prop:q-gaussian-obstruction-at-q0]{$q$-Gaussian obstruction} shows that at the aether value $q_0 > 1$ no Bożejko--Speicher Fock realisation exists, although positive moment measures do. Finally the \hyperref[def:aether-line-bundle]{aether line bundle} packages the values of $q$ as sections of a trivial $\mathbb{G}_m$-torsor, compactified to $\mathbb{P}^1$ in a \hyperref[rem:aether-line-bundle-remark]{remark}, and the \hyperref[conj:observability-q-independent]{section-independence conjecture} asserts that observability does not depend on the section.
 
-\begin{conjecture}[{The braiding acts by scalars and satisfies the Hecke relation}]
-  \label{conj:braiding-eigenvalue-extraction-conjecture}
-  \blockannot[drafted]{conj:braiding-eigenvalue-extraction-conjecture}{}{quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-conjecture.md}
-  \uses{prop:braiding-eigenvalue-extraction, thm:su2-emergence, def:aether-parameter}
-Let $V$ be the \refterm{fundamental-object}{fundamental object}, in the semisimple setting of \hyperref[thm:su2-emergence]{SU(2) emergence} in which $V \otimes V =\allowbreak{} S^2 V \oplus\allowbreak{} \Lambda^2 V$ with $\Lambda^2 V \cong \mathbf{1}$. Then the braiding $c_{V,V}$ acts on $S^2 V$ by a scalar $\lambda_+$ and on $\Lambda^2 V$ by a scalar $\lambda_-$; in the Hecke normalisation $\lambda_+\lambda_- = -1$, with $q := \lambda_+$, the operator $T = \tau(c_{V,V})$ satisfies the Hecke relation
+\begin{proposition}[{The braiding acts by scalars and satisfies the Hecke relation}]
+  \label{prop:braiding-hecke-relation}
+  \blockannot[compiled]{prop:braiding-hecke-relation}{QOU.BraidingHeckeCat.braiding_hecke}{quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation.md}
+  \uses{def:aether-parameter}
+Let $V$ be the \refterm{fundamental-object}{fundamental object}, and suppose that $V \otimes V =\allowbreak{} S^2 V \oplus\allowbreak{} \Lambda^2 V$, that the endomorphisms of $S^2 V$ and of $\Lambda^2 V$ are the scalars in $R$, and that there are no non-zero morphisms between the two.
+
+\begin{enumerate}
+  \item \emph{Scalars.} The braiding $c_{V,V}$ acts on $S^2 V$ by a scalar $\lambda_+$ and on $\Lambda^2 V$ by a scalar $\lambda_-$.
+  \item \emph{Hecke relation.} If the scalars are in the Hecke normalisation $\lambda_+\lambda_- = -1$, the scalar $q := \lambda_+$ is a unit with $\lambda_- = -q^{-1}$, and for every additive $R$-linear functor $\tau$ the operator $T = \tau(c_{V,V})$ satisfies
+\end{enumerate}
 
 \[
-  (T - q)(T + q^{-1}) = 0 ;
+  (T - q)(T + q^{-1}) = 0 .
 \]
-and $c_{V,V}^2 = \mathrm{id}$ forces $q = 1$.
 
-The scalar half, that such $\lambda_\pm$ make $q$ a unit with $\lambda_- = -q^{-1}$ and are the roots of the Hecke polynomial, is \hyperref[prop:braiding-eigenvalue-extraction]{braiding eigenvalue extraction}. The expected route is Schur's lemma: $S^2 V$ and $\Lambda^2 V$ are non-isomorphic simple objects, so $\mathrm{End}(V \otimes V)$ is two-dimensional and every endomorphism, $c_{V,V}$ included, acts on each summand by a scalar. For the fundamental representation of $U_q(\mathfrak{sl}_2)$ this is the standard computation of the $R$-matrix on $V_1 \otimes V_1$ \cite{kassel1995}.
-\end{conjecture}
+\begin{enumerate}
+  \item \emph{Symmetric case.} If in addition $c_{V,V}^2 = \mathrm{id}$ and no non-zero scalar annihilates $S^2 V$, then $q^2 = 1$.
+\end{enumerate}
+
+In item 3 the value $q = 1$ is not forced. The endomorphism that is $-1$ on $S^2 V$ and $+1$ on $\Lambda^2 V$ squares to the identity and has $\lambda_+\lambda_- = -1$, with $q = -1$. Over a ring with zero divisors $q^2 = 1$ may have further solutions.
+\end{proposition}
+
+\begin{proof}[{Proof that the braiding acts by scalars and satisfies the Hecke relation}]
+  \label{prf:braiding-hecke-relation}
+  \blockannot[drafted]{prf:braiding-hecke-relation}{}{quantum-observable-universe/quantum-observable-universes/braiding-hecke-relation-proof.md}
+  \uses{prop:braiding-hecke-relation}
+Only the shape of $V \otimes V$ enters, not the hexagon or naturality of the braiding: any endomorphism of a sum of two objects with scalar endomorphisms and no morphisms between them is a pair of scalars.
+
+\textbf{Scalars.} Write $c = c_{V,V}$ as a $2 \times 2$ array of morphisms between the summands $S^2 V$ and $\Lambda^2 V$. The two off-diagonal components are morphisms between $S^2 V$ and $\Lambda^2 V$, so they vanish. The diagonal components are endomorphisms of $S^2 V$ and of $\Lambda^2 V$, so they are scalars $\lambda_+$ and $\lambda_-$. This is Schur's lemma in the form of the hypotheses.
+
+\textbf{Hecke relation.} If $\lambda_+\lambda_- = -1$, then $\lambda_+ \cdot (-\lambda_-) = 1$, so $q = \lambda_+$ is a unit with inverse $-\lambda_-$. Now $c - q$ is zero on $S^2 V$ and $c + q^{-1} = c - \lambda_-$ is zero on $\Lambda^2 V$. Both act by scalars on each summand, so their composite is zero on both, that is $(c - q)(c + q^{-1}) = 0$. An additive $R$-linear functor preserves composition, sums and scalars, and carries this to the relation for $T$.
+
+\textbf{Symmetric case.} If $c^2 = \mathrm{id}$, its component on $S^2 V$ gives $q^2 \cdot \mathrm{id} = \mathrm{id}$, so $q^2 - 1$ annihilates $S^2 V$ and is zero. The endomorphism named after the statement has square the identity because $(-1)^2 = 1^2 = 1$, and the product of its scalars is $-1$. $\square$
+\end{proof}
 
 \begin{proposition}[{Spectral--chart correspondence: the chart transition of $\mathbb{P}_q(V)$}]
   \label{prop:spectral-chart-correspondence}
@@ -8166,14 +8187,31 @@ These analytic conditions are the archimedean realisation of the categorical obs
 \phantomsection\label{sec:categorical-dirac-operator-intro}
 This section builds the Dirac operator at the level of the ring, before any transcription functor is chosen. The basic object is an \refterm{odd-pair}{odd pair}: two morphisms running back and forth between two objects of an $R$-linear category. Its \refterm{odd-dirac-operator}{odd Dirac operator} is the block matrix that exchanges the two summands of their biproduct, and its square is the pair of Laplacians of the two composites. Two sources of odd pairs recur. A complex with a codifferential gives the operator $d + \delta$, whose square is the Hodge Laplacian; on the cochains of a cell complex this is the graph and cell Laplacian of an electrical network. The braiding gives an operator whose square is the monodromy, which the twist measures. The \refterm{categorical-dirac-operator}{categorical Dirac operator} of a connection then interpolates, with weights $q^{-1}$ and $1 - q^{-1}$, between the connection and its Reeb term, the Laplacian of the odd pair formed by the connection and an interior product. The central results are that the \hyperref[thm:odd-dirac-square-laplacian]{odd Dirac operator squares to the Laplacian}, that the \hyperref[prop:braiding-dirac-twist-defect]{braiding Dirac operator squares to the twist defect}, and that the categorical Dirac operator \hyperref[prop:categorical-dirac-operator-exists]{exists}; when $q$ varies as a central unit of $A$, its \hyperref[prop:dirac-square-varying-parameter]{square} acquires a single commutator correction. The construction is algebraic, not an analytic Connes spectral triple of the type constructed on $\mathrm{SU}_q(2)$ by Partha Sarathi Chakraborty and Arupkumar Pal \cite{chakraborty-pal2003} and by Ludwik Dąbrowski, Giovanni Landi, Andrzej Sitarz, Walter van Suijlekom, and Joseph C. Várilly \cite{dabrowski-landi-sitarz-vansuijlekom-varilly2005}.
 
-\begin{conjecture}[{Uniqueness of the categorical Dirac operator}]
-  \label{conj:categorical-dirac-operator-unique}
-  \blockannot[drafted]{conj:categorical-dirac-operator-unique}{}{quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.md}
+\begin{proposition}[{Uniqueness of the categorical Dirac operator}]
+  \label{prop:categorical-dirac-operator-unique}
+  \blockannot[compiled]{prop:categorical-dirac-operator-unique}{QOU.CategoricalDirac.unique_of_contraction}{quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.md}
   \uses{prop:categorical-dirac-operator-exists, def:categorical-dirac-operator}
-Let $\nabla \colon A \to\allowbreak{} A \otimes \Omega^1(A)$ be a \refterm{categorical-connection}{categorical connection}, $q \in R$ a unit, and $\iota_\xi \colon \Omega^1(A) \to A$ the interior product with the Reeb derivation $\xi$. Then the \refterm{categorical-dirac-operator}{categorical Dirac operator} is determined by $(\nabla, q, \xi)$ alone: any two categorical Dirac operators with connection $\nabla$ and parameter $q$ whose Reeb term is $\iota_\xi\nabla =\allowbreak{} \mu \circ (1_A \otimes \iota_\xi) \circ \nabla$ and whose connection term is the endomorphism representative of $\nabla$ coincide, and in particular have the same Dirac morphism $\mathcal{D}_\nabla =\allowbreak{} q^{-1}\nabla +\allowbreak{} (1 -\allowbreak{} q^{-1})\,\iota_\xi\nabla$.
+Let $\nabla \colon A \to\allowbreak{} A \otimes \Omega^1(A)$ be a \refterm{categorical-connection}{categorical connection}, $q \in R$ a unit, and $\iota_\xi \colon \Omega^1(A) \to A$ the interior product with the Reeb derivation $\xi$. Let $N$ be the connection term, the endomorphism that represents $\nabla$ in the defining formula. Two \refterm{categorical-dirac-operator}{categorical Dirac operators} with the same $\nabla$, $N$, $q$ and $\iota_\xi$, whose Reeb term is $\iota_\xi\nabla =\allowbreak{} \mu \circ (1_A \otimes \iota_\xi) \circ \nabla$, are equal. In particular they have the same Dirac morphism
 
-The inverse $q^{-1}$ is not extra data, since inverses in a commutative ring are unique. What remains is that the connection term and the Reeb term are functions of $\nabla$ and $\xi$ rather than independent choices; once they are, the Dirac morphism is fixed by its defining formula. The existence of an operator with any prescribed connection and Reeb terms is \hyperref[prop:categorical-dirac-operator-exists]{existence of the categorical Dirac operator}.
-\end{conjecture}
+\[
+  \mathcal{D}_\nabla = q^{-1} N + (1 - q^{-1})\,\iota_\xi\nabla .
+\]
+
+The inverse $q^{-1}$, the Reeb term and the Dirac morphism are not further data. The connection term $N$ is: the definition does not construct it from $\nabla$. The existence of an operator with any prescribed connection term and interior product is \hyperref[prop:categorical-dirac-operator-exists]{existence of the categorical Dirac operator}.
+\end{proposition}
+
+\begin{proof}[{Proof of uniqueness of the categorical Dirac operator}]
+  \label{prf:categorical-dirac-operator-unique}
+  \blockannot[drafted]{prf:categorical-dirac-operator-unique}{}{quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique-proof.md}
+  \uses{prop:categorical-dirac-operator-unique}
+Each entry of a categorical Dirac operator beyond the shared data is forced, one after the other.
+
+\textbf{The inverse.} If $p$ and $p'$ are both inverse to $q$, then $p = p\,(q\,p') = (q\,p)\,p' = p'$.
+
+\textbf{The Reeb term.} It equals $\mu \circ (1_A \otimes \iota_\xi) \circ \nabla$ in both operators, and $\nabla$ and $\iota_\xi$ are shared.
+
+\textbf{The Dirac morphism.} The defining formula expresses it through $q^{-1}$, $N$ and the Reeb term, which now agree. The remaining entries of the definition are equations between these data, not data, so the two operators are equal. $\square$
+\end{proof}
 
 \phantomsection\label{rem:rieffel-metric-quotient-faithfulness}\section{Uniqueness of the Lagrangian}
 \label{sec:categorical-lagrangian}
@@ -8847,8 +8885,8 @@ Part (2) uses the $C^{1,1}$ hypothesis only through its consequence, the chord-s
 \phantomsection\label{rem:two-observer-parallelogram}\begin{proposition}[{Germ-commutator of two observations equals the $q$-curvature on the loop}]
   \label{prop:germ-commutator-q-curvature}
   \blockannot[compiled]{prop:germ-commutator-q-curvature}{QOU.LocalQ.ObservationParallelogram.commutator_eq_qflat_curvature}{quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature.md}
-  \uses{def:observation, def:q-flat-connection, rem:two-observer-parallelogram}
-\emph{Let $S$ be a ring, possibly non-commutative, such as a ring of matrix-valued functions or the Hecke algebra $H_n(R[[h]], q)$, and let $M$ be an $S$-module of sections. Two observation directions carry \hyperref[def:q-flat-connection]{$q$-flat connections} $\nabla_i = \tau_i - A_i$ ($i = 1, 2$): $\tau_i \colon M \to M$ is an additive shift, semilinear over a ring endomorphism $\sigma_i$ of $S$ ($\tau_i(a s) =\allowbreak{} \sigma_i(a)\,\tau_i(s)$), the two shifts commute, and $A_i \in S$ acts by left multiplication. Their curvature is}
+  \uses{def:observation, speculative-open-problems:def:q-flat-connection, rem:two-observer-parallelogram}
+\emph{Let $S$ be a ring, possibly non-commutative, such as a ring of matrix-valued functions or the Hecke algebra $H_n(R[[h]], q)$, and let $M$ be an $S$-module of sections. Two observation directions carry $q$-flat connections $\nabla_i = \tau_i - A_i$ ($i = 1, 2$): $\tau_i \colon M \to M$ is an additive shift, semilinear over a ring endomorphism $\sigma_i$ of $S$ ($\tau_i(a s) =\allowbreak{} \sigma_i(a)\,\tau_i(s)$), the two shifts commute, and $A_i \in S$ acts by left multiplication. Their curvature is}
 
 \[
   K = \sigma_2(A_1)\,A_2 - \sigma_1(A_2)\,A_1 \in S .
@@ -8888,7 +8926,7 @@ Whether the non-cocommutativity of the Hopf structure generically forces $F_q \n
 \begin{proof}[{Proof that the germ commutator is the q-curvature}]
   \label{prf:germ-commutator-q-curvature}
   \blockannot[drafted]{prf:germ-commutator-q-curvature}{}{quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature-proof.md}
-  \uses{prop:germ-commutator-q-curvature, rem:two-observer-parallelogram, def:observation, def:q-flat-connection}
+  \uses{prop:germ-commutator-q-curvature, rem:two-observer-parallelogram, def:observation, speculative-open-problems:def:q-flat-connection}
 Curvature is the failure of the two covariant shifts to commute. The plain shifts of sections do commute, so when the mixed covariant shift $\tau_1\nabla_2 - \tau_2\nabla_1$ is expanded, the double shifts cancel and what is left is the connection matrices, shifted in two different orders. For the germ connection the shifts fix the increments, so the two orders differ only by the order of the factors $1 + \delta q_i$, and the first-order terms cancel to leave the commutator.
 
 \emph{(a) The structure equation.} Expand the left side with $\nabla_i s = \tau_i s - A_i s$ and semilinearity, $\tau_1(A_2 s) =\allowbreak{} \sigma_1(A_2)\,\tau_1 s$:
@@ -31101,10 +31139,10 @@ Consider a \hyperref[def:quantum-observable-universe]{QOU} governed by \refterm{
   v \cdot \omega\,ds
   + 
   2\sum_{i < j}
-  \mathrm{lk}_q(\varrho_i, \varrho_j)
+  \mathrm{lk}(\varrho_i, \varrho_j)
   \Gamma_i^{(q)}\Gamma_j^{(q)},
 \]
-where $\mathrm{lk}_q(\varrho_i, \varrho_j)$ specifies the $q$-deformed linking number and $\Gamma_i^{(q)} = [j_i]_q[j_i + 1]_q$ indicates the quantised circulation of filament $\varrho_i$ at intensity level $j_i$.
+where $\mathrm{lk}(\varrho_i, \varrho_j) \in \mathbb{Z}$ is the Gauss linking number of the two filaments and $\Gamma_i^{(q)} = [j_i]_q[j_i + 1]_q$ indicates the quantised circulation of filament $\varrho_i$ at intensity level $j_i$.
 
 Then:
 
@@ -31114,27 +31152,18 @@ Then:
 \[
   \mathcal{H}_q
   = 
-  \underbrace{\sum_i \mathrm{Wr}_q(\varrho_i)
+  \underbrace{\sum_i \mathrm{Wr}(\varrho_i)
     (\Gamma_i^{(q)})^2}_{\text{writhe}}
   + 
-  \underbrace{\sum_i \mathrm{Tw}_q(\varrho_i)
+  \underbrace{\sum_i \mathrm{Tw}(\varrho_i)
     (\Gamma_i^{(q)})^2}_{\text{twist}}
   + 
   \underbrace{2\sum_{i<j}
-    \mathrm{lk}_q(\varrho_i,\varrho_j)
+    \mathrm{lk}(\varrho_i,\varrho_j)
     \Gamma_i^{(q)}\Gamma_j^{(q)}}_{\text{linking}},
 \]
-where $\mathrm{Wr}_q$ and $\mathrm{Tw}_q$ denote the $q$-deformed writhe and twist obeying the Călugăreanu--White--Fuller relation $\mathrm{Wr}_q +\allowbreak{} \mathrm{Tw}_q =\allowbreak{} \mathrm{Lk}_q$.
-  \item \textbf{Jones polynomial refinement.} Classical helicity does not separate knot types. For a single thin tube of flux $\Gamma$ it equals $\Gamma^2(\mathrm{Wr} +\allowbreak{} \mathrm{Tw}) =\allowbreak{} \Gamma^2\,\mathrm{Lk}$, the flux squared times the framing number \cite{moffatt-ricca-helicity}. The value therefore depends on the framing of the tube, not on its knot type: it vanishes exactly for a zero-framed tube, and the unknot and the trefoil both admit zero-framed and non-zero-framed tubes. The Jones polynomial $J_L(q) =\allowbreak{} \mathrm{tr}_M(\rho(\beta_L))$, computed via the \hyperref[thm:jones-markov-trace]{Markov trace} on the Iwahori--Hecke algebra, acts as a \textbf{finer invariant}. In the brane fluid, it evaluates to:
-\[
-  J_L(q) =  \exp\!\Bigl(
-    \sum_{n=1}^{\infty}
-    \frac{1}{n}
-    \mathrm{tr}\bigl((\check{R})^n\bigr)
-    \cdot (q - q^{-1})^n
-  \Bigr),
-\]
-capturing the full topological structure of the vortex tangle missed by $\mathcal{H}_q$.
+where $\mathrm{Wr}(\varrho_i)$ and $\mathrm{Tw}(\varrho_i)$ are the classical writhe and twist of the framed filament, obeying the Călugăreanu--White--Fuller relation $\mathrm{Wr} +\allowbreak{} \mathrm{Tw} =\allowbreak{} \mathrm{Lk}$, with $\mathrm{Lk}$ the integer self-linking of the framing. The parameter $q$ enters only through the circulations $\Gamma_i^{(q)}$.
+  \item \textbf{Jones polynomial refinement.} Classical helicity does not separate knot types. For a single thin tube of flux $\Gamma$ it equals $\Gamma^2(\mathrm{Wr} +\allowbreak{} \mathrm{Tw}) =\allowbreak{} \Gamma^2\,\mathrm{Lk}$, the flux squared times the framing number \cite{moffatt-ricca-helicity}. The value therefore depends on the framing of the tube, not on its knot type: it vanishes exactly for a zero-framed tube, and the unknot and the trefoil both admit zero-framed and non-zero-framed tubes. The Jones polynomial $J_L(q) =\allowbreak{} \mathrm{tr}_M(\rho(\beta_L))$, computed via the \hyperref[thm:jones-markov-trace]{Markov trace} on the Iwahori--Hecke algebra, acts as an \textbf{invariant of knot type}: it separates knot types that $\mathcal{H}_q$ does not, for instance the unknot and the trefoil.
 \emph{Where the closure enters, and what is conserved.} $J_L$ is a value of the tangle's braid word
 $\beta$ only after the strands are closed: a cup below and a cap above each strand, the return
 arcs adding no crossing (\hyperref[prop:closure-unseen-subword]{closure}). Closure is a trace, so it
@@ -31160,7 +31189,7 @@ The two inputs to the isotopy statement are frozen-in vortex lines, which are ci
 \hyperref[prop:markov-theorem]{Markov's theorem}. The classical counterpart of closing the strands is the asymptotic linking
 number, where long orbit segments are closed by short paths whose contribution vanishes in the
 limit \cite{komendarczyk2008}.
-  \item \textbf{\refterm{classical-limit-functor}{Classical limit}.} As $q \to 1$, the representations collapse ($[j]_q[j+1]_q \to j(j+1)$), linking reduces to Gauss linking ($\mathrm{lk}_q \to \mathrm{lk}$), and $\mathcal{H}_q$ simplifies to classical Moffatt helicity $H = \int v \cdot \omega\,dV$.
+  \item \textbf{\refterm{classical-limit-functor}{Classical limit}.} As $q \to 1$, the circulations collapse ($[j]_q[j+1]_q \to j(j+1)$), the linking, writhe and twist are unchanged, and $\mathcal{H}_q$ simplifies to classical Moffatt helicity $H = \int v \cdot \omega\,dV$.
 \end{enumerate}
 
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the \refterm{aether-parameter}{aether parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
@@ -31717,11 +31746,76 @@ and bound by the continuous energy inequality
 for all $t \geq 0$.
 \end{conjecture}
 
-\phantomsection\label{rem:q-ns-proof-strategy}\begin{conjecture}[{Spectral theory and Sobolev embedding for the $q$-Laplacian on $\Omega^1(A)$}]
+\phantomsection\label{rem:q-ns-proof-strategy}\begin{definition}[{The $q$-Fourier model of the $q$-Laplacian on the circle}]
+  \label{def:q-fourier-model}
+  \blockannot[compiled]{def:q-fourier-model}{QOU.QFourierModel}{quantum-observable-universe/mechanics-of-the-aether/q-fourier-model.md}
+  \uses{rem:q-laplacian-interpretation, prop:kelvin-dispersion-derivation}
+Fix $q > 0$ and a period $L > 0$, and write $z = e^{2\pi i s/L}$ for $s \in \mathbb{R}$. For $k \in \mathbb{Z}$ put
+
+\[
+  [k]_q \;=\; \sum_{j=0}^{|k|-1} q^{\,|k|-1-2j},
+\]
+so $[0]_q = 0$, $[k]_q = [-k]_q$, and $[k]_q = (q^k - q^{-k})/(q - q^{-1})$ for $k \ge 1$ and $q \ne 1$.
+
+The \textbf{\defterm{q-fourier-model}{$q$-Fourier model}} is the following data.
+
+\begin{enumerate}
+  \item The Hilbert space $\mathcal{H} = \ell^2(\mathbb{Z})$ of coefficient sequences $\hat v =\allowbreak{} (\hat v_k)_{k \in \mathbb{Z}}$ with $\sum_k \vert \hat v_k\vert ^2 <\allowbreak{} \infty$, realised as $L$-periodic functions $v(s) = \sum_k \hat v_k z^k$.
+  \item The $q$-Laplacian $\Delta_q$, the diagonal operator $(\Delta_q \hat v)_k =\allowbreak{} [k]_q^2\,\hat v_k$ on the domain $\{\hat v : \sum_k [k]_q^4 \vert \hat v_k\vert ^2 <\allowbreak{} \infty\}$.
+  \item The $q$-Sobolev space $H^1_q =\allowbreak{} \{\hat v : \lVert v \rVert_{H^1_q}^2 =\allowbreak{} \sum_k (1 +\allowbreak{} [k]_q^2)\,\vert \hat v_k\vert ^2 <\allowbreak{} \infty\}$.
+\end{enumerate}
+
+The eigenvalue $[k]_q^2$ on the mode $z^k$ is the one computed from the $q$-derivative $D_q(z^k) = [k]_q z^{k-1}$ in the \hyperref[prop:kelvin-dispersion-derivation]{Kelvin dispersion derivation}.
+\end{definition}
+
+\begin{proposition}[{Discrete spectrum and Sobolev embedding in the $q$-Fourier model}]
+  \label{prop:q-fourier-model-spectral-sobolev}
+  \blockannot[drafted]{prop:q-fourier-model-spectral-sobolev}{QOU.FluidDynamics.QFourierModel.q_fourier_model_spectral_sobolev}{quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev.md}
+  \uses{def:q-fourier-model}
+\textbf{Proposition.} \emph{(Parts labelled as in \hyperref[conj:q-spectral-sobolev]{the $q$-spectral Sobolev conjecture}.) In the \hyperref[def:q-fourier-model]{$q$-Fourier model} with $q > 1$:}
+
+\emph{(a) $\Delta_q$ is self-adjoint and non-negative, and its resolvent $(\lambda - \Delta_q)^{-1}$ is compact for every $\lambda \notin \mathrm{spec}(\Delta_q)$. The spectrum is $\{[k]_q^2 : k \ge 0\}$, the eigenvalue $0$ is simple, and each eigenvalue $[k]_q^2$ with $k \ge 1$ has multiplicity two, with eigenvectors $z^k$ and $z^{-k}$.}
+
+\emph{(c) Every $v \in H^1_q$ is a bounded continuous function, and}
+
+\[
+  \sup_s |v(s)| \;\le\; C_q\,\lVert v \rVert_{H^1_q},
+  \qquad
+  C_q^2 \;=\; \sum_{k \in \mathbb{Z}} \frac{1}{1 + [k]_q^2}
+        \;=\; 1 + 2\sum_{k=1}^{\infty} \frac{1}{1 + [k]_q^2} \;<\; \infty .
+\]
+
+Listed with multiplicity, the eigenvalues are $0, [1]_q^2, [1]_q^2, [2]_q^2, [2]_q^2, \dots$, so for $n = 0, 1, 2, \dots$ the $n$-th eigenvalue in increasing order is $[\lceil n/2 \rceil]_q^2$ and not $[n]_q^2$.
+\end{proposition}
+
+\begin{proof}[{Proof of the discrete spectrum and Sobolev embedding in the $q$-Fourier model}]
+  \label{prf:q-fourier-model-spectral-sobolev}
+  \blockannot[drafted]{prf:q-fourier-model-spectral-sobolev}{}{quantum-observable-universe/mechanics-of-the-aether/q-fourier-model-spectral-sobolev-proof.md}
+  \uses{prop:q-fourier-model-spectral-sobolev, def:q-fourier-model}
+Everything follows from one fact about the sequence $[k]_q$: it grows at least geometrically. For $k \ge 1$ the sum defining $[k]_q$ has non-negative terms and its top term is $q^{k-1}$, so $[k]_q \ge q^{k-1}$. Moreover $[k+1]_q = q\,[k]_q + q^{-k} > [k]_q$, so the values $[k]_q^2$, $k \ge 0$, are distinct and increase to infinity.
+
+\emph{(a)} A diagonal operator with real entries is self-adjoint on its maximal domain, and it is non-negative because its entries $[k]_q^2$ are. Its spectrum is the closure of the set of entries, which is the set $\{[k]_q^2 : k \ge 0\}$ itself, because that set has no finite accumulation point. Since $[k]_q = [-k]_q$ and the values for $k \ge 0$ are distinct, the eigenspace of $[k]_q^2$ is spanned by $z^k$ and $z^{-k}$ when $k \ge 1$, and by $z^0$ when $k = 0$. For $\lambda$ off the spectrum the resolvent is diagonal with entries $(\lambda - [k]_q^2)^{-1}$. These tend to $0$ as $\vert k\vert  \to \infty$, so the resolvent is the norm limit of its finite-rank truncations, and it is compact.
+
+\emph{(c)} Let $v \in H^1_q$. Writing $\vert \hat v_k\vert =\allowbreak{} (1 +\allowbreak{} [k]_q^2)^{-1/2} \cdot (1 +\allowbreak{} [k]_q^2)^{1/2} \vert \hat v_k\vert$ and applying Cauchy--Schwarz to the sum over $k$ gives
+
+\[
+  \sum_k |\hat v_k|
+  \;\le\;
+  \Bigl(\sum_k \frac{1}{1 + [k]_q^2}\Bigr)^{1/2}
+  \Bigl(\sum_k (1 + [k]_q^2)\,|\hat v_k|^2\Bigr)^{1/2}
+  \;=\; C_q\,\lVert v \rVert_{H^1_q}.
+\]
+
+The first factor is finite: for $k \ge 1$, $(1 + [k]_q^2)^{-1} \le q^{-2(k-1)}$, a convergent geometric series. So the Fourier series $\sum_k \hat v_k z^k$ converges absolutely and uniformly in $s$, its sum is continuous, and $\vert v(s)\vert \le\allowbreak{} \sum_k \vert \hat v_k\vert \le\allowbreak{} C_q \lVert v \rVert_{H^1_q}$ for every $s$. $\square$
+
+\textbf{What the Lean covers.} \texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}QFourier\allowbreak{}Model.\allowbreak{}q\_\allowbreak{}fourier\_\allowbreak{}model\_\allowbreak{}spectral\_\allowbreak{}sobolev} proves, for real $q > 1$: that $[k]_q^2 \to \infty$, from the bound $q^{k-1} \le [k]_q$ (\texttt{q\allowbreak{}Int\_\allowbreak{}ge\_\allowbreak{}pow}); that $\sum_{k \ge 0} (1 + [k]_q^2)^{-1}$ converges; and the Cauchy--Schwarz inequality of part (c) on every finite set of modes. In the Lean, $[k]_q$ is the ring-first sum $\sum_{j<k} q^j p^{k-1-j}$ over $k \in \mathbb{N}$, with $p$ standing for $q^{-1}$; the theorems hold for every $p \ge 0$, and the case $pq = 1$ is the one used here. Not formalised, and argued only in the prose above: that this sum equals $[k]_q$ for $p = q^{-1}$; the negative modes, which enter through $[k]_q = [-k]_q$; the recursion $[k+1]_q = q[k]_q + q^{-k}$ and the monotonicity it gives; self-adjointness, non-negativity, the spectrum and the multiplicities; compactness of the resolvent of a diagonal operator whose entries tend to infinity; and the passage from finite sums to the full series, with continuity of the sum.
+\end{proof}
+
+\begin{conjecture}[{Spectral theory and Sobolev embedding for the $q$-Laplacian on $\Omega^1(A)$}]
   \label{conj:q-spectral-sobolev}
   \blockannot[spec]{conj:q-spectral-sobolev}{QOU.FluidDynamics.p1_spectral_sobolev}{quantum-observable-universe/mechanics-of-the-aether/p1-spectral-sobolev.md}
-  \uses{rem:hodge-laplacian-relation, prop:kelvin-dispersion-derivation, rem:q-laplacian-interpretation}
-Parts (a) and (c) assume the completeness of the quantum Peter–Weyl theorem, which holds at generic $q$, and a Fourier model in which the eigenforms of $\Delta_q$ are indexed by $k \in \mathbb{Z}$ with eigenvalue $[k]_q^2$; that model is used in the argument sketch and not yet constructed in $\Omega^1(A)$. The bounds in (b) on $[k]_q^2$ are elementary and hold for every $q > 1$.
+  \uses{rem:hodge-laplacian-relation, prop:kelvin-dispersion-derivation, rem:q-laplacian-interpretation, def:q-fourier-model, prop:q-fourier-model-spectral-sobolev, prop:quantum-peter-weyl}
+Parts (a) and (c) hold in the \hyperref[def:q-fourier-model]{$q$-Fourier model}, where the eigenforms of $\Delta_q$ are indexed by $k \in \mathbb{Z}$ with eigenvalue $[k]_q^2$: this is \hyperref[prop:q-fourier-model-spectral-sobolev]{Discrete spectrum and Sobolev embedding in the $q$-Fourier model}. What stays open is that $\overline{\Omega^1(A)}$, with $\Delta_q$ and the Tanaka--Webster inner product, is unitarily equivalent to that model. The completeness in the \hyperref[prop:quantum-peter-weyl]{quantum Peter--Weyl theorem} holds at generic $q$, but it does not by itself give this equivalence. In the model each non-zero eigenvalue $[k]_q^2$ has multiplicity two, so $\mu_k^{(q)}$ below indexes distinct eigenvalues. The bounds in (b) on $[k]_q^2$ are elementary and hold for every $q > 1$.
 
 Let $(\mathbf{C}, A, \tau)$ define a \hyperref[def:quantum-observable-universe]{QOU} carrying \hyperref[def:aether-parameter]{aether parameter} $q > 1$. Let $\Delta_q =\allowbreak{} d_q\delta_q +\allowbreak{} \delta_q d_q$ be the \hyperref[rem:q-laplacian-interpretation]{$q$-Laplacian} operating on $\Omega^1(A)$, and let $\langle \cdot, \cdot \rangle_\varTheta$ supply the \hyperref[rem:hodge-laplacian-relation]{Tanaka–Webster inner product}.
 
@@ -36881,16 +36975,16 @@ $T_{3,5}$ & $10_{124}$ & $4$ & $10$ & Weak force ($\beta$-decay) \\
 \phantomsection\label{rem:knot-operator-energy-consumers}\begin{conjecture}[{Quantum numbers from Fourier decomposition of normal-bundle sections}]
   \label{conj:orbital-fourier-decomposition}
   \blockannot[spec]{conj:orbital-fourier-decomposition}{QOU.Core.orbital_fourier_decomposition}{quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.md}
-Let $\varrho: S^1 \hookrightarrow \Sigma_4$ be the trefoil $T_{2,3}$ embedded in \refterm{brings-surface}{Bring's surface}, and let $N = N_{\varrho/\Sigma_4}$ be the normal bundle. The four quantum numbers $(n, \ell, m, s)$ arise directly from the Fourier decomposition of sections $\sigma \in \Gamma(N)$.
+Let $M = T^1\Sigma_4$ be the unit tangent bundle of \refterm{brings-surface}{Bring's surface}, an orientable closed 3-manifold that fibres over $\Sigma_4$ with circle fibres. Let $\varrho: S^1 \hookrightarrow M$ be a knot that lies in an embedded 3-ball $B \subset M$ and is the trefoil $T_{2,3}$ in $B \cong D^3$. Its normal bundle $N = N_{\varrho/M}$ has rank two, and it is trivial because $M$ is orientable; fix a framing, that is, a trivialisation by an orthonormal frame $\hat n_1, \hat n_2$. The four quantum numbers $(n, \ell, m, s)$ arise from the Fourier decomposition of sections $\sigma \in \Gamma(N)$.
 
-At each point of the trefoil, $N_p \cong \mathbb{R}^2$. Let $\varTheta \in [0, 2\pi)$ parametrise the trefoil. A section decomposes into orthogonal modes:
+At each point of the trefoil, $N_p \cong \mathbb{R}^2$ through the frame. Let $\varTheta \in [0, 2\pi)$ parametrise the trefoil. A section decomposes into orthogonal modes:
 
 \[
   \sigma(\varTheta)
   = \sum_{\ell=0}^{\infty} \bigl(a_\ell \cos(\ell\varTheta) + b_\ell \sin(\ell\varTheta)\bigr) \hat{n}_1(\varTheta) +
   \sum_{\ell=0}^{\infty} \bigl(c_\ell \cos(\ell\varTheta) + d_\ell \sin(\ell\varTheta)\bigr) \hat{n}_2(\varTheta)
 \]
-where $\hat{n}_1, \hat{n}_2$ form an orthonormal frame for $N$.
+where $\hat{n}_1, \hat{n}_2$ is the chosen frame of $N$.
 
 \textbf{(1) Principal quantum number $n$.}
 The total twist $k = 2(n-1)$ constrains the total energy $E_n = -E_{\mathrm{ion}}/n^2$. The twist equates to the $L^2$ norm-squared of $\sigma$. At fixed $k$, only finitely many Fourier modes can be nonzero.
@@ -36917,7 +37011,16 @@ $s$ & Fiber adjoint involution eigenvalue & Spin $\pm 1/2$ \\
 \end{tabular}
 \end{adjustbox}
 
-\textbf{Scope relative to the two-component electron closure.} This Fourier parametrisation uses a single-circle embedding $\varrho \colon S^1 \hookrightarrow \Sigma_4$ corresponding to the alternative trefoil model $T_{2,3}$. For the primary three-strand electron braid $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the two-component positive Hopf link $T(2,2)$, a coupled two-component Fourier decomposition reproducing the $(n, \ell, m, s)$ shell multiplicities remains open.
+\textbf{What holds in this setting.} The decomposition displayed above is well defined: the frame identifies $\Gamma(N)$ with pairs of functions on the circle, and $\{\cos \ell\varTheta, \sin \ell\varTheta\}$ is an orthogonal basis of each. Items (1)--(4) are claims about this decomposition, and as stated they do not follow from it.
+
+\begin{itemize}
+  \item \emph{(1)} The framing twist is an integer attached to the frame, while $\lVert \sigma \rVert_{L^2}^2$ is a non-negative real number attached to a section, so "the twist equals the $L^2$ norm squared" needs a map from sections to framings that is not given.
+  \item \emph{(2)} Mode $\ell \ge 1$ contributes four real dimensions, two per normal direction, and mode $\ell = 0$ contributes two. That is not the $2\ell + 1$ of the table.
+  \item \emph{(3)} The isometries of $M$ (with the Sasaki metric) that come from Bring's surface are the rotation of the fibre circles, an $\mathrm{SO}(2)$, and the lifts of the finite isometry group of $\Sigma_4$. As $M =\allowbreak{} \Gamma\backslash\mathrm{PSL}(2,\mathbb{R})$ it also carries the geodesic and horocycle flows, which are not isometries. None of these fixes $\varrho$, and none is an $\mathrm{SO}(3)$ action. An $\mathrm{SO}(3)$ action on $\Gamma(N)$ under which mode $\ell$ is the irreducible $V_\ell$ has to be defined separately.
+  \item \emph{(4)} The involution $\sigma \mapsto -\sigma$ is $-\mathrm{id}$ on $\Gamma(N)$, which has the single eigenvalue $-1$; it does not split an orbital into two eigenspaces.
+\end{itemize}
+
+\textbf{Scope relative to the two-component electron closure.} This Fourier parametrisation uses a single-circle embedding $\varrho \colon S^1 \hookrightarrow M$ corresponding to the alternative trefoil model $T_{2,3}$. For the primary three-strand electron braid $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the two-component positive Hopf link $T(2,2)$, a coupled two-component Fourier decomposition reproducing the $(n, \ell, m, s)$ shell multiplicities remains open.
 \end{conjecture}
 
 \subsection{Prime-Knot Particle Dictionary and Schur–Weyl Correspondence}
@@ -37376,7 +37479,7 @@ This establishes the topological confinement mechanism. Removing any single comp
 \begin{definition}[{Typed crossing operator}]
   \label{def:typed-crossing-operator}
   \blockannot[compiled]{def:typed-crossing-operator}{TypedCrossingOperator}{quantum-observable-universe/knots-particles-confinement/typed-crossing-operator.md}
-  \uses{prop:pairwise-interaction-decomposition, def:borromean-baryon, rem:hecke-algebra-from-braiding}
+  \uses{prop:pairwise-interaction-decomposition, def:borromean-baryon, rem:hecke-algebra-from-braiding, def:down-quark, def:up-quark}
 Let the three quark strands of the \refterm{borromean-baryon}{Borromean baryon} form a $3$-strand braid in $B_3$, and let $f_i, f_j \in \{\mathfrak{u}, \mathfrak{d}\}$ be the \textbf{flavors} of the quarks at positions $i$ and $j$. The \textbf{\defterm{typed-crossing-operator}{typed crossing operator}} of the pair at generator $\sigma_k$ is the element $C(f_i, f_j; \sigma_k) \in H_3(R, q)$:
 
 \[
@@ -37575,7 +37678,7 @@ Read through spin--statistics, the rule becomes topological: a knot (one compone
 \begin{proposition}[{Nuclear spin is integral for even $A$ and half-integral for odd $A$}]
   \label{prop:nuclear-spin-parity}
   \blockannot[compiled]{prop:nuclear-spin-parity}{QOU.Archimedean.nuclear_spin_parity_clebsch_gordan_complete}{quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.md}
-  \uses{prop:fermion-boson-knot-link, conj:fermion-boson-weight}
+  \uses{prop:fermion-boson-knot-link, conj:fermion-boson-weight, def:stable-nucleus}
 The nuclear spin quantum number $J$ is integral when $A$ is even and half-integral when $A$ is odd.
 
 This follows topologically from the braid representation. Each nucleon is a spin-$\tfrac{1}{2}$ fermion. It is a single-component knot. The tensor product of $A$ such representations dictates a spin parity determined by $A \bmod 2$.
@@ -45010,6 +45113,7 @@ The four steps hold over any commutative ring in which $2$ is invertible, and th
 \begin{definition}[{Transfer Matrix Operator for Nuclear Braid Interactions}]
   \label{def:transfer-matrix-operator}
   \blockannot[compiled]{def:transfer-matrix-operator}{QOU.MassTheory.TransferMatrixOperator}{quantum-observable-universe/mass-theory/transfer-matrix-operator.md}
+  \uses{rem:building-block-knots}
 Every particle interaction in the Descartes universe encodes as a \defterm{transfer-matrix-operator}{transfer matrix} $T_{K_1, K_2}(q) \in \mathrm{M}_2(\mathbb{Z}[q^{\pm 1/2}])$ acting on the Gröbner–Shirshov ideal of the Iwahori–Hecke algebra, with entries that are polynomials in $q$.
 
 Let $K_1, K_2$ be two building block knots meeting at a
@@ -45681,7 +45785,7 @@ These steps hold over any commutative ring: in any algebra with $\sigma^2 = h\si
 \begin{proposition}[{Beta decay as a universal matrix-valued polynomial in $q$}]
   \label{prop:beta-decay-transfer-matrix}
   \blockannot[compiled]{prop:beta-decay-transfer-matrix}{QOU.Archimedean.BetaDecayTransfer.beta_decay_transfer_matrix}{quantum-observable-universe/mass-theory/beta-decay-transfer-matrix.md}
-  \uses{prop:skein-polynomial-transfer-matrix}
+  \uses{prop:skein-polynomial-transfer-matrix, def:beta-decay-skein}
 \refterm{beta-decay-skein}{Beta decay} is mediated by the $T_{3,5}$ torus knot with $10$ crossings. The $T_{3,5}$ insertion at the converting quark produces a universal 2$\times$2 matrix-valued polynomial $\Delta_\beta(q)$ that governs every beta transition in every \refterm{stable-nucleus}{nucleus}. The \refterm{transfer-matrix-operator}{transfer matrix} captures the effect of the $10$-crossing weak vertex on each nucleon pair.
 
 \textbf{The three crossing transfer matrices}
@@ -58519,7 +58623,7 @@ The proved half starts from \hyperref[thm:centre-cocentre-descent]{centre–coce
 \begin{conjecture}[{Crossing-graded expansion of the categorical mass endomorphism}]
   \label{conj:crossing-graded-mass-expansion}
   \blockannot[spec]{conj:crossing-graded-mass-expansion}{QOU.ParticleInteractions.CrossingGradedMassExpansion}{quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.md}
-  \uses{def:crossing-energy, prop:descartes-elliptic-curve}
+  \uses{def:crossing-energy, prop:descartes-elliptic-curve, prop:thurston-volume-additivity}
 \textbf{Crossing-graded mass expansion}
 
 \emph{Let $\mathcal{K}$ be an atomic braid of $c$ crossings. Fix the universal shape parameter $z_q$ from the Descartes elliptic curve and define the depth scalar $\xi(q) = D(z_q)/\hbar_q^2$. The categorical mass endomorphism admits the crossing-graded expansion:}
@@ -58791,7 +58895,7 @@ At the level of pairs of crossings, two facts make the pair sum computable. \hyp
 \begin{proposition}[{Geometric-series tail bound for the $\hbar_q^2$ brane-tower sum}]
   \label{prop:jet-tower-convergence}
   \blockannot[compiled]{prop:jet-tower-convergence}{QOU.MassEndomorphism.jet_tower_convergence}{quantum-observable-universe/mass-theory/jet-tower-convergence.md}
-  \uses{prop:confinement-sdp}
+  \uses{prop:confinement-sdp, rem:mass-endomorphism-jet-tower}
 Let $(\mathbf{C}, A, \tau)$ be a \refterm{quantum-observable-universe}{quantum observable universe} with
 \refterm{aether-parameter}{aether parameter} $q$ and Planck-$q$ constant
 $\hbar_q = (q-1)/q$.  For a vortex $\varrho$ with braid
@@ -59282,7 +59386,7 @@ controls $R_N$.
 \begin{proposition}[{Uniform bound on the per-level jet residual $|\Delta^{(n)}|$}]
   \label{prop:delta-max-uniform-bound}
   \blockannot[compiled]{prop:delta-max-uniform-bound}{QOU.Transcendental.MassTheory.Backing.DeltaMaxUniformBound.delta_max_uniform_bound}{quantum-observable-universe/mass-theory/delta-max-uniform-bound.md}
-  \uses{prop:jet-tower-convergence, prop:descent-eigenspaces, thm:markov-trace-factorization}
+  \uses{prop:jet-tower-convergence, prop:descent-eigenspaces, thm:markov-trace-factorization, rem:mass-endomorphism-jet-tower}
 Let $\varrho$ have braid representative
 $\beta \in B_n$ with Hecke image $\rho(\beta) \in H_n(R, q)$ in
 the standard representation, acting on a Jones--Wenzl module $W$,
@@ -75534,7 +75638,7 @@ At the proton-calibrated parameter $q_0$ (\hyperref[thm:triton-axial-mec-and-zer
 \begin{remark}[{Beta decay as $T_{3,5}$ braid insertion: crossing budget and transfer matrices}]
   \label{sim:beta-decay-braid}
   \blockannot{sim:beta-decay-braid}{}{quantum-observable-universe/nuclear-interactions/beta-decay-braid-visualizer.md}
-  \uses{def:categorical-neutron, def:transfer-matrix-operator}
+  \uses{def:categorical-neutron, def:transfer-matrix-operator, rem:force-knot-identification}
 Interactive visualization of \refterm{beta-decay-skein}{beta decay} as a $T_{3,5}$ braid insertion on the nuclear braid word.
 
 \textbf{The $T_{3,5}$ weak vertex}
@@ -81680,12 +81784,12 @@ The same three steps apply on the cells $(3,1)$ and $(2,1,1)$. There the inverse
 \phantomsection\label{prose:canonical-basis-reverse-limits-intro}
 The bar involution $q \mapsto q^{-1}$ of the previous section fixes $q = 1$ and exchanges $q \to 0$ with $q \to \infty$. This section uses that pairing to pose conjectures on the boundary values of $q$, complementing the proved \hyperref[prop:adelic-reeb-restricted-product]{adelic Reeb restricted-product assembly} at $q \to 1$. Every statement here is conjectural.
 
-At $q = 1$, \hyperref[conj:lusztig-canonical-basis-q-eq-1]{the canonical-basis conjecture}, conditional on the Kazhdan–Lusztig classical limit, says that Kashiwara's crystal decategorifies to the Lusztig canonical basis of $\mathbb{Z}[S_n]$. \hyperref[conj:phi-q-aj-machinery-identification]{The AJ identification}, conditional on bar-involution folding and the Ding–Iohara–Miki pentagon, identifies the Faddeev and Rogers dilogarithm asymptotics with the saddle equations of the quantum $A$-polynomial; a remark spells out its saddle regimes. Applying bar to the crystal limit at $q \to 0$ gives \hyperref[conj:reverse-limit-q-to-infinity]{the reverse limit}, a reverse crystal at $q \to \infty$. The last conjecture, \hyperref[conj:graded-baer-star-Hq]{graded Baer-$*$}, asks that each depth-filtration piece of $\mathcal{H}_q$ be a Baer-$*$-ring under bar with Baer-$*$ inclusions.
+At $q = 1$, \hyperref[conj:lusztig-canonical-basis-q-eq-1]{the canonical-basis conjecture}, conditional on the Kazhdan–Lusztig classical limit, says that Kashiwara's crystal decategorifies to the Lusztig canonical basis of $\mathbb{Z}[S_n]$. \hyperref[conj:phi-q-aj-machinery-identification]{The AJ identification}, conditional on bar-involution folding and the Ding–Iohara–Miki pentagon, identifies the Faddeev and Rogers dilogarithm asymptotics with the saddle equations of the quantum $A$-polynomial; a remark spells out its saddle regimes. Applying bar to the crystal limit at $q \to 0$ gives \hyperref[prop:reverse-crystal-bar-image]{the reverse limit}, a reverse crystal at $q \to \infty$ with the same crystal graph. The last conjecture, \hyperref[conj:graded-baer-star-Hq]{graded Baer-$*$}, asks that each depth-filtration piece of $\mathcal{H}_q$ be a Baer-$*$-ring under bar with Baer-$*$ inclusions.
 
 \begin{conjecture}[{Lusztig canonical basis at $q = 1$ — decategorification of Kashiwara crystal via Kazhdan–Lusztig polynomials}]
   \label{conj:lusztig-canonical-basis-q-eq-1}
   \blockannot[spec]{conj:lusztig-canonical-basis-q-eq-1}{QOU.BraidsAndKnots.LusztigCanonicalBasisQEq1}{quantum-observable-universe/stochastic-mechanics/lusztig-canonical-basis-q-eq-1.md}
-  \uses{conj:reverse-limit-q-to-infinity, conj:kazhdan-lusztig-classical-limit}
+  \uses{prop:reverse-crystal-bar-image, conj:kazhdan-lusztig-classical-limit}
 \textbf{Conditional on \hyperref[conj:kazhdan-lusztig-classical-limit]{Kazhdan–Lusztig classical limit}.}
 
 \emph{At the \refterm{classical-limit-functor}{classical limit} $q = 1$, the Kashiwara crystal of $H_n(q)$ (\hyperref[conj:crystal-graph-realization]{the crystal-graph realization}, at $q \to 0$) \textbf{decategorifies} to the Lusztig canonical basis of the group algebra $\mathbb{Z}[S_n]$. The Kazhdan–Lusztig basis polynomials $\{P_{y, w}(q)\}$ are the structure constants of this decategorification. At $q = 1$, they reduce to integer multiplicities of canonical-basis elements.}
@@ -81756,13 +81860,31 @@ The full AJ-conjecture statement, the significance of the unified context-sortin
 \textbf{Sources for the two readings.} The Chern--Simons reading of the root-of-unity saddle comes from Gukov, who identifies the zero locus of the A-polynomial with a Lagrangian submanifold of the $\mathrm{SL}(2,\mathbb{C})$ Chern--Simons phase space \cite[§3.1]{arxiv-hep-th-0306165v1} and states the generalised volume conjecture: a one-parameter family of colored-Jones asymptotics $\mathrm{Vol}(l,m) +\allowbreak{} i\,2\pi^2\,\mathrm{CS}(l,m)$ on that zero locus, which contains the volume conjecture at $m = 1$ \cite[§5.2, eq. (5.12)]{arxiv-hep-th-0306165v1}; for $4_1$ the source checks the real part \cite[§5.3]{arxiv-hep-th-0306165v1}. Dimofte and Gukov extend the leading term to the full expansion in $\hbar = i\pi/k$ \cite[§2.2, eqs. (2.15)--(2.17)]{dimofte-gukov2010} and treat $\hat A_K$ as the quantisation of the A-polynomial \cite[§3.2]{dimofte-gukov2010}. Hikami assigns Faddeev's quantum dilogarithm to each ideal tetrahedron of a cusped hyperbolic manifold, shows that the \refterm{classical-limit-functor}{classical limit} of the resulting invariant is the Neumann--Zagier potential, and derives the A-polynomial from that potential \cite[Abstract and §1]{hikami2006}. On the algebraic side, Takata proves that for every twist knot the A-polynomial is recovered from the $q = 1$ specialisation of the recurrences satisfied by the summand of Masbaum's colored-Jones formula \cite[Thm. 2.2]{takata2004}, and relates this to the AJ conjecture, recording a computer-algebra observation of the same for $5_2$ and $6_1$ \cite[§4]{takata2004}. These sources give the setting of the conditional inputs; none of them discharges those inputs.
 \end{conjecture}
 
-\phantomsection\label{rem:phi-q-aj-machinery-identification-details}\begin{conjecture}[{Reverse limit $q \to \infty$ — symmetric counterpart of Kashiwara crystal $q \to 0$ via bar involution (algebraic fragment)}]
-  \label{conj:reverse-limit-q-to-infinity}
-  \blockannot[spec]{conj:reverse-limit-q-to-infinity}{HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA}{quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.md}
+\phantomsection\label{rem:phi-q-aj-machinery-identification-details}\begin{proposition}[{The reverse crystal at $q \to \infty$ is the bar image of the Kashiwara crystal}]
+  \label{prop:reverse-crystal-bar-image}
+  \blockannot[compiled]{prop:reverse-crystal-bar-image}{QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute}{quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.md}
   \uses{def:bar-involution, conj:crystal-graph-realization}
-\emph{The Kashiwara crystal limit $q \to 0$ (\hyperref[conj:crystal-graph-realization]{the crystal-graph realization}) has a structural counterpart at $q \to \infty$, related to the $q \to 0$ limit by the bar involution $q \mapsto q^{-1}$ (\hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}, D1).}
+The Kashiwara crystal limit $q \to 0$ (\hyperref[conj:crystal-graph-realization]{the crystal-graph realization}) has a counterpart at $q \to \infty$, obtained from it by the bar involution $q \mapsto q^{-1}$ (\hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}, D1). This block defines that counterpart and proves that it is a crystal with the same graph.
 
-\emph{The $q \to \infty$ limit produces a "reverse crystal" whose combinatorial structure is the bar-image of the Kashiwara crystal, with the same combinatorial invariants but inverted $q$-character orderings. Together, the pair $(q \to 0, q \to \infty)$ + the \refterm{classical-limit-functor}{classical limit} $q = 1$ + the \refterm{aether} $q = q_0$ form the complete picture of limit dualities on $H_n(q)$.}
+\textbf{Setting.} Let $U_q(\mathfrak{g})$ be the quantised enveloping algebra of a symmetrisable Kac--Moody algebra over $\mathbb{Q}(q)$, with generators $E_i, F_i, K_i$. Its bar involution is the ring automorphism with $\bar q = q^{-1}$, $\bar E_i = E_i$, $\bar F_i = F_i$, $\bar K_i = K_i^{-1}$. For a dominant integral weight $\lambda$, the irreducible module $V(\lambda)$ with highest-weight vector $v_\lambda$ carries the bar involution $\psi(u\,v_\lambda) =\allowbreak{} \bar u\,v_\lambda$ \cite{lusztig1990}, \cite{kashiwara1991}. Write $A_0$ and $A_\infty$ for the rational functions in $q$ regular at $0$ and at $\infty$. The field map $f \mapsto \bar f$ sends $A_0$ onto $A_\infty$ and $qA_0$ onto $q^{-1}A_\infty$. Let $(L(\lambda), B(\lambda))$ be Kashiwara's crystal base of $V(\lambda)$ at $q = 0$, with Kashiwara operators $\tilde e_i, \tilde f_i$ \cite{kashiwara1991}.
+
+\textbf{Definition.} The \textbf{reverse crystal} of $V(\lambda)$ is the pair $\bigl(L^\infty(\lambda), B^\infty(\lambda)\bigr) =\allowbreak{} \bigl(\psi L(\lambda),\, \psi B(\lambda)\bigr)$, where $\psi B(\lambda)$ is read in $\psi L(\lambda) / q^{-1}\psi L(\lambda)$.
+
+\textbf{Proposition (the reverse crystal is the bar image).} \emph{$L^\infty(\lambda)$ is a free $A_\infty$-lattice in $V(\lambda)$ stable under $\tilde e_i$ and $\tilde f_i$, and $B^\infty(\lambda)$ is a basis of $L^\infty(\lambda)/q^{-1}L^\infty(\lambda)$, so the pair is a crystal base at $q = \infty$. The map $b \mapsto \psi(b)$ is a bijection $B(\lambda) \to B^\infty(\lambda)$ that commutes with every $\tilde e_i$ and $\tilde f_i$ and preserves weights. So the reverse crystal graph is isomorphic to the Kashiwara crystal graph, with the same arrow colours and the same weights.}
+
+\emph{Proof.} Three facts about $\psi$ do the work.
+
+First, $\psi$ is additive and bar-semilinear, $\psi(f v) = \bar f\,\psi(v)$. So for $a \in A_0$ and $x \in L(\lambda)$, $\bar a\,\psi(x) =\allowbreak{} \psi(a x) \in \psi L(\lambda)$: the image of an $A_0$-lattice is an $A_\infty$-lattice, free on the image of a basis, and $\psi(qL) = q^{-1}\psi(L)$. Hence $\psi$ induces a $\mathbb{Q}$-linear isomorphism $L/qL \to \psi L / q^{-1} \psi L$, which carries the basis $B(\lambda)$ to a basis.
+
+Second, $\psi$ preserves weights. If $K_i v = q^{n} v$, then $K_i^{-1}\psi(v) =\allowbreak{} \psi(K_i v) =\allowbreak{} q^{-n}\psi(v)$, so $K_i\,\psi(v) = q^{n}\psi(v)$.
+
+Third, $\psi$ commutes with the Kashiwara operators. Every weight vector has a unique decomposition $v = \sum_n F_i^{(n)} u_n$ with $E_i u_n = 0$, and $\tilde f_i v =\allowbreak{} \sum_n F_i^{(n+1)} u_n$, $\tilde e_i v =\allowbreak{} \sum_n F_i^{(n-1)} u_n$. The divided powers $F_i^{(n)} = F_i^n/[n]_i!$ are bar-invariant, since $[n]_i!$ is, so $\psi(v) =\allowbreak{} \sum_n F_i^{(n)} \psi(u_n)$ with $E_i\,\psi(u_n) = \psi(E_i u_n) = 0$. By uniqueness this is the decomposition of $\psi(v)$, and $\tilde f_i\,\psi(v) =\allowbreak{} \psi(\tilde f_i v)$, $\tilde e_i\,\psi(v) =\allowbreak{} \psi(\tilde e_i v)$.
+
+By the first and third facts, $L^\infty(\lambda)$ is stable under $\tilde e_i, \tilde f_i$, and the operators act on $B^\infty(\lambda) \cup \{0\}$ exactly as they act on $B(\lambda) \cup \{0\}$ under $\psi$. By the second, weights match. $\square$
+
+\textbf{Arrow colours.} The bar involution keeps weights, so an arrow of colour $i$ in the crystal graph goes to an arrow of colour $i$ in the reverse crystal, not of colour $-i$. What the bar involution reverses is the parameter, $q \to 0$ against $q \to \infty$, not the root data. The lattice $L^\infty(\lambda)$ is the $L_\infty$ member of Kashiwara's balanced triple $(V_{\mathbb{Q}}(\lambda), L(\lambda), \psi L(\lambda))$ \cite{kashiwara1991}, which is how the two conventions meet in the global basis.
+
+\textbf{What the Lean covers.} \texttt{QOU.\allowbreak{}Stochastic\allowbreak{}Mechanics.\allowbreak{}Reverse\allowbreak{}Crystal} proves the three facts for an abstract module with a semilinear $\psi$: \texttt{smul\_\allowbreak{}mem\_\allowbreak{}image} ($\psi L$ is stable under $A_\infty$), \texttt{weight\_\allowbreak{}preserved} (weights) and \texttt{kashiwara\_\allowbreak{}commute} ($\tilde f_i$; the same argument for $\tilde e_i$, which needs the string decomposition restricted to non-zero terms, is in the prose only). The existence of the crystal base, the bar involution of $V(\lambda)$ and the uniqueness of the string decomposition are the cited inputs. Freeness of $\psi L$, the identity $\psi(qL) = q^{-1}\psi L$ and the induced isomorphism $L/qL \to \psi L/q^{-1}\psi L$ are argued in the prose only. The Hecke-algebra fragment of the same duality, the isomorphism intertwining the $q \to 0$ and $q \to \infty$ $0$-Hecke specialisations, is \texttt{Hecke\allowbreak{}Temperley\allowbreak{}Lieb.\allowbreak{}Hecke\allowbreak{}Reverse\allowbreak{}Limit\allowbreak{}Canonical.\allowbreak{}eval\allowbreak{}At\allowbreak{}Infty\_\allowbreak{}comp\_\allowbreak{}poly\allowbreak{}To\allowbreak{}Inv\allowbreak{}Poly\allowbreak{}Hom\allowbreak{}A}.
 
 \textbf{The four canonical limits of $H_n(q)$}
 
@@ -81773,22 +81895,11 @@ Limit & Categorical content & Pairing via bar \\
 \midrule
 \textbf{$q = 1$} (classical) & Lusztig canonical basis / KL polynomials & self-paired (bar fixes $q = 1$) \\
 \textbf{$q = q_0$} (aether) & full Hecke at the framework's calibration point & bar-paired with $q = q_0^{-1}$ \\
-\textbf{$q \to 0$} (Kashiwara) & crystal basis, 0-Hecke quotient & bar-paired with $q \to \infty$ (this conjecture) \\
+\textbf{$q \to 0$} (Kashiwara) & crystal basis, 0-Hecke quotient & bar-paired with $q \to \infty$ (this proposition) \\
 \textbf{$q \to \infty$} (reverse limit) & reverse crystal & bar-paired with $q \to 0$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-
-\textbf{The structural content}
-
-Per \hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}, $q \mapsto q^{-1}$ swaps $q = 0$ with $q = \infty$. The Kashiwara crystal structure at $q \to 0$ has a mirror at $q \to \infty$:
-
-\begin{itemize}
-  \item Crystal nodes $\leftrightarrow$ reverse-crystal nodes.
-  \item Crystal arrows of weight $i$ $\leftrightarrow$ reverse-crystal arrows of weight $-i$.
-\end{itemize}
-
-The conjecture is that this is a true categorical duality. Every Kashiwara crystal construction has a reverse-crystal analogue at $q \to \infty$, related by bar.
 
 \textbf{Significance}
 
@@ -81801,7 +81912,7 @@ If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), anti
   \item \textbf{Jet order}: $h^0$.
   \item \textbf{Bar-symmetry status}: bar-paired by construction.
 \end{itemize}
-\end{conjecture}
+\end{proposition}
 
 \begin{conjecture}[{Graded Baer-* on $\mathcal{H}_q$ across the depth filtration}]
   \label{conj:graded-baer-star-Hq}
@@ -101845,7 +101956,7 @@ Brauer characters & not needed & needed (replace ordinary characters) \\
 \label{sec:surreals-archimedean-positivity}
 \sectionannot{sec:surreals-archimedean-positivity}
 \phantomsection\label{prose:intro-surreals-archimedean-positivity}
-A physical reading at $q_0$ needs positive inner products, and the surreal lift says nothing about positivity, so this last section of the main line states what is expected. Both statements are conjectures: \hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity} from the $\mathbb{Z}_2$ orientation reversal of the Reeb flow, and the implication from \hyperref[conj:wenzl-positivity-implies-aether-positivity]{Wenzl positivity at $q_0$ to $C^*$-Frobenius positivity} of the aether. The closing block lists the open questions of the appendix: a surreal measure, a surreal substitute for Hilbert space, size bounds for proper classes, and volume-conjecture limits.
+A physical reading at $q_0$ needs positive inner products, and the surreal lift says nothing about positivity, so this last section of the main line states what is expected and what is known. \hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity} from the $\mathbb{Z}_2$ orientation reversal of the Reeb flow is a conjecture. For positivity of the aether itself, \hyperref[prop:haploid-aether-q-system]{a cited proposition} shows that a haploid aether in $\mathrm{Rep}\,\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system; that the aether is haploid stays open. The closing block lists the open questions of the appendix: a surreal measure, a surreal substitute for Hilbert space, size bounds for proper classes, and volume-conjecture limits.
 
 \begin{conjecture}[{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$}]
   \label{conj:os-reflection-positivity-from-reeb}
@@ -101928,116 +102039,30 @@ The Euclidean reflection-positivity condition in the QOU model reduces to struct
 In the split of the Reeb step into two named specialisations, this antipodal $\mathbb{Z}_2$ acts on the \hyperref[def:reeb-thermal-circle]{thermal circle}, the circle closed by Wick rotation, and not on the \hyperref[def:reeb-charge-circle]{charge circle} (\hyperref[rem:reeb-u1-five-roles]{five roles of the Reeb $U(1)$}).
 \end{conjecture}
 
-\begin{conjecture}[{Wenzl positivity at $q_0$ implies aether $C^*$-Frobenius positivity}]
-  \label{conj:wenzl-positivity-implies-aether-positivity}
-  \blockannot[spec]{conj:wenzl-positivity-implies-aether-positivity}{QOU.AppendixSurreals.WenzlPositivityImpliesSubstratePositivity}{quantum-observable-universe/appendix-surreals/wenzl-positivity-implies-substrate-positivity.md}
-  \uses{conj:os-reflection-positivity-from-reeb, def:frobenius-hopf-aether, def:archimedean-realization-functor, def:adelic-base-ring}
-\textbf{Archimedean specialisation.} The companion conjecture \hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$} isolates a single \refterm{aether} hypothesis for Euclidean reflection positivity: $C^*$-Frobenius positivity of the QOU Frobenius--Hopf aether at $q = q_0$. This conjecture posits that this hypothesis is \textbf{derivable} from Wenzl's positivity criterion for $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$ at $q_0 \in \mathbb{R}_{>1}$.
+\begin{proposition}[{A haploid aether in $\mathrm{Rep}\,\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system}]
+  \label{prop:haploid-aether-q-system}
+  \blockannot[drafted]{prop:haploid-aether-q-system}{}{quantum-observable-universe/appendix-surreals/wenzl-positivity-implies-substrate-positivity.md}
+  \uses{def:frobenius-hopf-aether, conj:os-reflection-positivity-from-reeb}
+\textbf{Archimedean specialisation.} The conjecture \hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$} reduces Euclidean reflection positivity to one input: that the \refterm{aether} carries a positive $C^*$-Frobenius structure at real $q$. This proposition supplies that input for the algebra, up to equivalence, under one structural hypothesis.
 
-\textbf{Conjecture (Wenzl positivity at $q_0$ implies aether
-$C^*$-Frobenius positivity).} \emph{Wenzl's positivity criterion for the
-representation category $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$ at
-$q = q_0 \in \mathbb{R}_{>1}$ — the criterion that picks out unitary
-fusion categories among the q-deformed semisimple ones — implies the
-aether $C^*$-Frobenius positivity axiom of}
-\hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$}.
-\emph{Equivalently, the Müger $C^*$-norm on the
-\hyperref[def:frobenius-hopf-aether]{Frobenius–Hopf aether}
-$A$ at $q_0$, induced by the categorical trace of $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$,
-makes the antipode-twisted \refterm{frobenius-pairing}{Frobenius pairing} $\langle\theta(\cdot),
-\cdot\rangle_F$ positive-definite on the positive-time Reeb half.}
+Fix $q \in \mathbb{R}_{>0}$ and let $\mathbf{C}_q =\allowbreak{} \mathrm{Rep}\,\mathrm{SU}_q(2)$ be the category of finite-dimensional unitary representations of Woronowicz's compact quantum group \cite{woronowicz1988}, for $0 < q \le 1$, and of $\mathrm{SU}_{q^{-1}}(2)$ for $q > 1$. It is a rigid $C^*$-tensor category with simple tensor unit, and as a $\mathbb{C}$-linear tensor category it is $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$; this is the unitary structure that Wenzl's criterion \cite{wenzl1988} provides on the whole real positive range.
 
-Here $\theta$ is the Reeb reflection (the antipodal
-$\mathbb{Z}_2 \subset U(1)$ of
-\hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$})
-and $\langle\cdot,\cdot\rangle_F$ the Frobenius form of $A$.
+An algebra $(X, m, \iota)$ in $\mathbf{C}_q$ is \textbf{haploid} if $\mathrm{Hom}(\mathbf{1}, X) =\allowbreak{} \mathbb{C}\,\iota$. A \textbf{Q-system} is an algebra whose multiplication satisfies $m\,m^* = \gamma\,\mathrm{id}_X$ for a scalar $\gamma > 0$; it is then a $C^*$-Frobenius algebra, with comultiplication $m^*$ and counit $\iota^*$.
 
-\textbf{The natural follow-up}
+\textbf{Proposition.} \emph{Let $(A, \mu, \eta, \Delta, \varepsilon, S)$ be a \hyperref[def:frobenius-hopf-aether]{Frobenius--Hopf aether} in $\mathbf{C}_q$, $q \in \mathbb{R}_{>0}$, whose underlying algebra $(A, \mu, \eta)$ is haploid. Then there is a strictly positive isomorphism $T \in \mathrm{End}(A)$ such that}
 
-The OS-reflection-positivity conjecture \hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$} leaves the aether $C^*$-Frobenius positivity axiom as the sole genuinely new input. That axiom has three free parameters:
+\[
+  A_T = \bigl(A,\; T^{-1}\mu\,(T \otimes T),\; T^{-1}\eta\bigr)
+\]
 
-\begin{enumerate}
-  \item \textbf{Choice of $C^*$-norm} on $A$ at $q_0$. The aether algebra
-$A$ at $q_0 \in \mathbb{R}_{>1}$ admits several candidate
-$C^*$-completions:
-\begin{itemize}
-  \item the universal $C^*$-norm of $A$ as a $*$-algebra;
-  \item the GNS norm with respect to the Frobenius pairing;
-  \item the Müger norm built from the categorical trace of the ambient
-tensor category.
-\end{itemize}
-  \item \textbf{Positivity of the antipode-twisted pairing} in the chosen norm.
-  \item \textbf{Compatibility with the antipode $S$.}
-\end{enumerate}
+\emph{is a normalised, standard Q-system, and $T^{-1}$ is an algebra isomorphism from $(A, \mu, \eta)$ to $A_T$. In particular $A_T$ is a $C^*$-Frobenius algebra: its comultiplication is $\mu_T^*$, its counit is $\eta_T^*$, and its pairing $e = \eta_T^*\,\mu_T$ has coevaluation $e^* = \mu_T^*\,\eta_T$, a standard solution of the conjugate equations.}
 
-The Müger norm has properties (2) and (3) \emph{by construction} for
-\emph{any} unitary $C^*$-tensor category $\mathbf{C}$ in the BKLR sense
-(Müger 2003, Bischoff–Kawahigashi–Longo–Rehren). The only open
-question is therefore whether $\mathrm{Rep}(U_q(\mathfrak{sl}_2))$
-at $q_0 \in \mathbb{R}_{>1}$ is unitary as a $C^*$-tensor category.
-That is exactly the content of Wenzl's positivity criterion.
+\emph{Proof.} Haploidy gives $\mathrm{Hom}(\mathbf{1}, A) =\allowbreak{} \mathbb{C}\,\eta$, and the adjoint $f \mapsto f^*$ is an antilinear bijection $\mathrm{Hom}(A, \mathbf{1}) \to\allowbreak{} \mathrm{Hom}(\mathbf{1}, A)$, so $\mathrm{Hom}(A, \mathbf{1})$ is one-dimensional too. Let $\epsilon_A$ be its element with $\epsilon_A\,\eta =\allowbreak{} \mathrm{id}_{\mathbf{1}}$. The aether's Frobenius form is then $\lambda = c\,\epsilon_A$ for a scalar $c$, and $c \ne 0$ because the pairing $\lambda\,\mu$ is non-degenerate (axiom 4 of the \hyperref[def:frobenius-hopf-aether]{Frobenius--Hopf aether}). Rescaling the coevaluation of axiom 4 by $c$ gives a coevaluation for $\epsilon_A\,\mu$ satisfying both snake identities. That is the definition of a rigid haploid algebra \cite[Definition 2.14]{carpi-gaudio-giorgetti-hillier2023}. A haploid rigid algebra in a $C^*$-tensor category with simple unit is equivalent to a Q-system $A_T$ for a strictly positive $T$, which can be taken normalised and is standard in either case \cite[Theorem 3.2]{carpi-gaudio-giorgetti-hillier2023}. A Q-system is $C^*$-Frobenius by definition, and its pairing and coevaluation are adjoint to each other \cite[Remark 2.15]{carpi-gaudio-giorgetti-hillier2023}; standardness is part of Theorem 3.2. $\square$
 
-\textbf{Wenzl's criterion (recall)}
+\textbf{What this does not give.} The proposition changes the algebra by $T$; it does not say that the aether's own comultiplication $\Delta$, counit $\varepsilon$ or antipode $S$ are the Q-system ones. Two inputs of the reflection-positivity conjecture therefore stay open. First, haploidy of the aether at $q_0$ is a hypothesis here, not a result. Second, the positive form above is not yet identified with the Reeb-reflection form $\langle \theta(\cdot), \cdot \rangle_F$ of \hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$}. Without haploidy the conclusion can fail: \cite[Example 3.11]{carpi-gaudio-giorgetti-hillier2023} gives a non-haploid Frobenius algebra equivalent to no Q-system, and \cite[Example 3.12]{carpi-gaudio-giorgetti-hillier2023} shows that haploidy alone does not give rigidity. Giorgetti--Yuan--Zhao prove that separable algebras in multitensor $C^*$-categories are unitarizable \cite{giorgetti-yuan-zhao2024}; whether their hypotheses cover $\mathbf{C}_q$, which would replace haploidy by separability, is not settled here.
 
-Wenzl proved (\cite{wenzl1988}, \cite{wenzl1990}, with the
-$\mathrm{SU}(N)$ generalisation by Wenzl and the
-$\mathfrak{sl}_n$-equivariant version by Kazhdan–Wenzl
-\cite{kazhdanwenzl1993}): the representation category
-$\mathrm{Rep}(U_q(\mathfrak{sl}_2))$ admits a unitary structure
-(positive $C^*$-trace + positive inner product on each Hom space)
-iff $q$ lies in either:
-
-\begin{itemize}
-  \item $\{q = e^{i\pi / N} : N \geq 3\}$ (the roots-of-unity range
-yielding the modular tensor categories at level $N - 2$); or
-  \item $\{q \in \mathbb{R}_{>0}\}$ (the real positive range, in
-particular $q_0 \approx 1.10998$).
-\end{itemize}
-
-The criterion is sharp: outside these two regions, the categorical
-trace fails to be positive, and no $C^*$-completion of the underlying
-algebra makes $\mathrm{Rep}$ a $C^*$-tensor category.
-
-The QOU aether parameter $q_0 \approx 1.10998$ lies in the second
-region (real positive). Wenzl's criterion therefore applies, and
-$\mathrm{Rep}(U_{q_0}(\mathfrak{sl}_2))$ is unitary. By the standard
-Müger / BKLR theory, \emph{every} Frobenius algebra in a unitary
-$C^*$-tensor category is automatically a positive Frobenius algebra
-(in the sense of the aether axiom of
-\hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$}).
-
-\textbf{The conjecture's actual claim}
-
-The conjecture is therefore the \textbf{identification step} between two
-positivity notions:
-
-(a) Wenzl-positivity of $\mathrm{Rep}(U_{q_0}(\mathfrak{sl}_2))$ as
-a $C^*$-tensor category — established.
-(b) Aether $C^*$-Frobenius positivity of $(A, \mu, \eta, \Delta,
-    \varepsilon)$ as a Frobenius algebra in
-$\mathrm{Rep}(U_{q_0}(\mathfrak{sl}_2))$ — needed by
-\hyperref[conj:os-reflection-positivity-from-reeb]{Osterwalder--Schrader reflection positivity from the Reeb $\mathbb{Z}_2$}.
-
-(a) is a theorem; (b) is the aether axiom, so the conjecture is
-exactly the claim that (a) implies (b) via the categorical
-Frobenius–algebra theory of Müger / BKLR.
-
-\textbf{Structural role}
-
-If this conjecture holds, Euclidean reflection positivity of the categorical Frobenius pairing at $q_0$ follows from:
-
-\begin{itemize}
-  \item \hyperref[conj:reeb-u1-chart-swap]{Chart-swap $U(1)$ equals the Reeb $U(1)$ as subgroups of $\mathrm{Aut}(\mathbb{P}(V))$} — chart-swap $U(1)$ is the Reeb $U(1)$;
-  \item Wenzl positivity at $q_0 \in \mathbb{R}_{>1}$ \cite{wenzl1988};
-  \item Müger / BKLR positive-Frobenius theory;
-  \item This bridge conjecture identifying the induced $C^*$-Frobenius structure on $A$.
-\end{itemize}
-
-Unitarity is compatible with $q = q_0$, but it does not single
-$q_0$ out. Wenzl's unitarity range is the whole real positive line,
-so every $q \in \mathbb{R}_{>0}$ satisfies it equally. The value of
-$q_0$ is fixed by the weak-modulus aether calibration, not by unitarity.
-\end{conjecture}
+Unitarity does not single out a value of $q$: every $q \in \mathbb{R}_{>0}$ satisfies Wenzl's criterion equally, and $q_0$ is fixed elsewhere by the aether calibration.
+\end{proposition}
 
 \phantomsection\label{sec:surreal-appendix-conclusion}
 The surreal-number lift of QOU raises several questions:
@@ -102083,7 +102108,7 @@ These notes surround the birthday grading, the surreal blow-up and the rate calc
 \label{sec:lean-dag-trust-boundary}
 \sectionannot{sec:lean-dag-trust-boundary}
 \phantomsection\label{prose:formalisation-coverage}
-Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. \textbf{904 of 920 (98.3\%) provable claims} (theorems, lemmas, propositions, corollaries) carry \textbf{full Lean proofs}; the remainder bear the \texttt{sorry} marker against an explicit bibliographic reference. The paper poses \textbf{205 primary open conjectures} of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which \textbf{120 (58.5\%) are class-axiomatised in Lean} using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at \href{https://github.com/litlfred/qou}{https://github.com/litlfred/qou}.
+Every proof in this paper possesses a corresponding Lean 4 formalisation, except where explicitly citing external references for large prior results. \textbf{904 of 920 (98.3\%) provable claims} (theorems, lemmas, propositions, corollaries) carry \textbf{full Lean proofs}; the remainder bear the \texttt{sorry} marker against an explicit bibliographic reference. The paper poses \textbf{205 primary open conjectures} of its own—famous external open problems it connects to, and conjectures conditional on those primaries, are tallied separately—of which \textbf{120 (58.5\%) are class-axiomatised in Lean} using the conditional-class convention. This allows downstream results to persist as fully verified conditional theorems. The Lean sources reside at \href{https://github.com/litlfred/qou}{https://github.com/litlfred/qou}. The Lean modules that no part of this paper names are listed, by subject, at \href{https://litlfred.github.io/qou/en/lean/without-blocks/}{https://litlfred.github.io/qou/en/lean/without-blocks/}.
 
 \textbf{Four-tier knowledge-graph directed acyclic graph}
 
@@ -104792,7 +104817,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:categorical-q-connection-unique]{prop} & Uniqueness of the categorical $q$-connection & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/DynamicsOfTheVacuum.CategoricalQConnectionUnique/QOU.CategoricalQConnection.unique}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}QConnection.\allowbreak{}unique}} \\
 \hyperref[prop:categorical-q-ext-deriv-unique]{prop} & Uniqueness of the categorical $q$-exterior derivative & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.ContactProjection/QOU.ContactProjection.q_ext_deriv_unique}{\texttt{QOU.\allowbreak{}Contact\allowbreak{}Projection.\allowbreak{}q\_\allowbreak{}ext\_\allowbreak{}deriv\_\allowbreak{}unique}} \\
 \hyperref[prop:categorical-action-unique]{prop} & Uniqueness of the categorical action (given $\Phi$) & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalActionUnique/QOU.CategoricalAction.unique}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Action.\allowbreak{}unique}} \\
-\hyperref[prop:categorical-dirac-operator-unique]{prop} & Uniqueness of the categorical Dirac operator & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalDiracOperatorUnique/QOU.CategoricalDirac.unique}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Dirac.\allowbreak{}unique}} \\
+\hyperref[prop:categorical-dirac-operator-unique]{prop} & Uniqueness of the categorical Dirac operator & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalDiracOperatorUnique/QOU.CategoricalDirac.unique_of_contraction}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Dirac.\allowbreak{}unique\_\allowbreak{}of\_\allowbreak{}contraction}} \\
 \hyperref[prop:categorical-fourier-unique]{prop} & Uniqueness of the categorical Fourier transform & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalFourierTransformUnique/QOU.CategoricalFourier.unique}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Fourier.\allowbreak{}unique}} \\
 \hyperref[prop:categorical-hodge-star-unique]{prop} & Uniqueness of the categorical Hodge star & Ch 2 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumUniverses.CategoricalHodgeStarUnique/QOU.CategoricalHodgeStar.unique_of_nondegenerate}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Hodge\allowbreak{}Star.\allowbreak{}unique\_\allowbreak{}of\_\allowbreak{}nondegenerate}} \\
 \hyperref[prop:categorical-lagrangian-unique]{prop} & Uniqueness of the categorical Lagrangian & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalLagrangianUnique/QOU.CategoricalLagrangian.unique}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Lagrangian.\allowbreak{}unique}} \\
@@ -104816,7 +104841,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:vdw-pskew-isolation]{prop} & Van der Waals as the bar-odd ($P_{\mathrm{skew}}$, sinh) channel & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.VdwPskewIsolation/QOU.VdwPskew.hopf_bar_even_odd_decomposition}{\texttt{QOU.\allowbreak{}Vdw\allowbreak{}Pskew.\allowbreak{}hopf\_\allowbreak{}bar\_\allowbreak{}even\_\allowbreak{}odd\_\allowbreak{}decomposition}} \\
 \hyperref[prop:variational-equations]{prop} & Variational equations of the categorical action & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.VariationalEquations/QOU.VariationalEquations.variational_equations}{\texttt{QOU.\allowbreak{}Variational\allowbreak{}Equations.\allowbreak{}variational\_\allowbreak{}equations}} \\
 \hyperref[conj:vertex-is-exceptional-divisor]{conj} & Vertex operators factor through the exceptional divisor & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidsAndKnots.VertexIsExceptionalDivisor/QOU.vertex_is_exceptional_divisor}{\texttt{QOU.\allowbreak{}vertex\_\allowbreak{}is\_\allowbreak{}exceptional\_\allowbreak{}divisor}} \\
-\hyperref[rem:volume-perturbation-formula]{rem} & Volume perturbation: $\delta\Phi_k =\allowbreak{} z^2 \cdot \mathrm{Vol}(4_1) \cdot [k{-}3]_q$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.volume_perturbation}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}volume\_\allowbreak{}perturbation}} \\
+\hyperref[rem:volume-perturbation-formula]{rem} & Volume perturbation: $\delta\Phi_k =\allowbreak{} z^2 \cdot \mathrm{Vol}(4_1) \cdot [k{-}3]_q$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.volume_perturbation/QOU.BraidKnot.volume_perturbation}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}volume\_\allowbreak{}perturbation}} \\
 \hyperref[prop:weak-equiv-invariance]{prop} & Weak equivalence invariance of physical states & Ch 5 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.weak_equiv_invariance/QOU.Torsion.WeakEquiv.weak_equiv_invariance_of_descent}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}Weak\allowbreak{}Equiv.\allowbreak{}weak\_\allowbreak{}equiv\_\allowbreak{}invariance\_\allowbreak{}of\_\allowbreak{}descent}} \\
 \hyperref[prop:wenzl-qmn-synergy]{prop} & Wenzl-bridge + q-Murnaghan-Nakayama synergy: $\mathrm{tr}_M$ on canonical braids in $O(p(n)(\max\text{hooks} + n^2))$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.WenzlQmnSynergy/QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Wenzl\allowbreak{}Qmn\allowbreak{}Synergy.\allowbreak{}markov\_\allowbreak{}trace\_\allowbreak{}character\_\allowbreak{}expansion}} \\
 \hyperref[prop:complex-volume-sign-placement]{prop} & Where the complex volume can carry the hypercharge sign & Standard Model Parameter and Categorical Gauge Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.ComplexVolumeSignPlacement/QOU.StandardModel.ComplexVolumeSign.mirror_flips_readout}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Complex\allowbreak{}Volume\allowbreak{}Sign.\allowbreak{}mirror\_\allowbreak{}flips\_\allowbreak{}readout}} \\
@@ -104825,6 +104850,8 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:torus-knot-delta-q-writhe]{prop} & Writhe exponent of the torus-knot $\delta_q$ decoration: $\delta^{\mathrm{top}}_q(T_{m,p}) =\allowbreak{} h\,[(m-\allowbreak{}1)p]_q$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.TorusKnotDeltaQWrithe/QOU.TorusKnotDeltaQ.torus_deltaQ_eq_h_qbracket}{\texttt{QOU.\allowbreak{}Torus\allowbreak{}Knot\allowbreak{}Delta\allowbreak{}Q.\allowbreak{}torus\_\allowbreak{}delta\allowbreak{}Q\_\allowbreak{}eq\_\allowbreak{}h\_\allowbreak{}qbracket}} \\
 \hyperref[prop:r-matrix-braiding-structure]{prop} & Yang--Baxter equation and braid operator from the $R$-matrix & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.QuasitriangularYangBaxter/Quasitriangular.braid_relation}{\texttt{Quasitriangular.\allowbreak{}braid\_\allowbreak{}relation}} \\
 \hyperref[prop:alpha-decay-gamow-tunneling]{prop} & Zero-parameter Gamow--Gurney--Condon $\alpha$-decay tunneling and the $N=126$ shell-closure hindrance & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.AlphaDecayGamowTunneling/QOU.Observations.alpha_decay_gamow_tunneling}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}alpha\_\allowbreak{}decay\_\allowbreak{}gamow\_\allowbreak{}tunneling}} \\
+\hyperref[prop:reverse-crystal-bar-image]{prop} & The reverse crystal at $q \to \infty$ is the bar image of the Kashiwara crystal & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/StochasticMechanics.ReverseLimitQToInfinity/QOU.StochasticMechanics.ReverseCrystal.kashiwara_commute}{\texttt{QOU.\allowbreak{}Stochastic\allowbreak{}Mechanics.\allowbreak{}Reverse\allowbreak{}Crystal.\allowbreak{}kashiwara\_\allowbreak{}commute}} \\
+\hyperref[prop:haploid-aether-q-system]{prop} & A haploid aether in $\mathrm{Rep}\,\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & — \\
 \hyperref[prop:mirror-conjugation-unit-circle]{prop} & On the unit circle, the mirror is complex conjugation & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.ComplexChiralityRotation/QOU.Observations.MirrorConjugation.eval_invert_unit_circle}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}Mirror\allowbreak{}Conjugation.\allowbreak{}eval\_\allowbreak{}invert\_\allowbreak{}unit\_\allowbreak{}circle}} \\
 \hyperref[prop:spin-not-from-so3-frame]{prop} & Spin one half is not produced by the $\mathrm{SO}(3)$ action on the colour sheets & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.SpinFromSo3Fiber/QOU.BraidsAndKnots.equivariant_zero_of_central_sign}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}equivariant\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}central\_\allowbreak{}sign}} \\
 \bottomrule
@@ -105087,7 +105114,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:reidemeister-mass-invariance]{conj} & Reidemeister invariance of mass and binding energy & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.ReidemeisterMassInvariance/identity_preserved_by_shell_transition}{\texttt{identity\_\allowbreak{}preserved\_\allowbreak{}by\_\allowbreak{}shell\_\allowbreak{}transition}} \\
 \hyperref[conj:root-of-unity-truncation]{conj} & Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.FluidDynamics.root_of_unity_truncation/QOU.FluidDynamics.root_of_unity_truncation_conditional}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}root\_\allowbreak{}of\_\allowbreak{}unity\_\allowbreak{}truncation\_\allowbreak{}conditional}} \\
 \hyperref[conj:stokes-dt-bps-bridge]{conj} & Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV) & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.StokesDTBPSBridge}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Stokes\allowbreak{}DTBPSBridge}} \\
-\hyperref[conj:reverse-limit-q-to-infinity]{conj} & Reverse limit $q \to \infty$ — symmetric counterpart of Kashiwara crystal $q \to 0$ via bar involution (algebraic fragment) & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.HeckeReverseLimitCanonical/HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA}{\texttt{Hecke\allowbreak{}Temperley\allowbreak{}Lieb.\allowbreak{}Hecke\allowbreak{}Reverse\allowbreak{}Limit\allowbreak{}Canonical.\allowbreak{}eval\allowbreak{}At\allowbreak{}Infty\_\allowbreak{}comp\_\allowbreak{}poly\allowbreak{}To\allowbreak{}Inv\allowbreak{}Poly\allowbreak{}Hom\allowbreak{}A}} \\
 \hyperref[conj:ring-closure-barrier]{conj} & Ring-closure energy barrier from braid rearrangement & Ch 18 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/OrganicChemistry.ChainRingComparison/QOU.Organic.alexanderWeightDifference}{\texttt{QOU.\allowbreak{}Organic.\allowbreak{}alexander\allowbreak{}Weight\allowbreak{}Difference}} \\
 \hyperref[conj:q-integer-mass-formula]{conj} & Seven-term atomic mass formula with $q$-integer coefficients & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Confinement.QIntegerMassFormula/QOU.Interactions.QIntegerMassFormula}{\texttt{QOU.\allowbreak{}Interactions.\allowbreak{}QInteger\allowbreak{}Mass\allowbreak{}Formula}} \\
 \hyperref[conj:shared-denominator-cusp-holonomy]{conj} & Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.SharedDenominatorCuspHolonomy/QOU.QPochhammer.shared_denominator_cusp_holonomy}{\texttt{QOU.\allowbreak{}QPochhammer.\allowbreak{}shared\_\allowbreak{}denominator\_\allowbreak{}cusp\_\allowbreak{}holonomy}} \\
@@ -105136,7 +105162,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:vorticity-lower-bound]{conj} & Vorticity lower bound for anti-parallel filament collision as $q \to 1$ & Ch 19 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/FluidDynamics.VorticityLowerBound/QOU.FluidDynamics.vorticity_lower_bound_conditional}{\texttt{QOU.\allowbreak{}Fluid\allowbreak{}Dynamics.\allowbreak{}vorticity\_\allowbreak{}lower\_\allowbreak{}bound\_\allowbreak{}conditional}} \\
 \hyperref[prop:wedderburn-bratteli-recursion]{prop} & Wedderburn--Bratteli recursion for Jones--Markov weights $y_\lambda$ at $H_n(R, q)$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.WedderburnBratteliRecursion/QOU.MassTheory.Backing.WedderburnBratteliRecursion.wedderburn_bratteli_recursion_full}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Wedderburn\allowbreak{}Bratteli\allowbreak{}Recursion.\allowbreak{}wedderburn\_\allowbreak{}bratteli\_\allowbreak{}recursion\_\allowbreak{}full}} \\
 \hyperref[conj:weinberg-angle-categorical]{conj} & Weinberg angle $\theta_W$ as Hecke-eigenvalue ratio on the EW Hoefsmit projectors & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.CategoricalHiggsMechanism/QOU.BraidsAndKnots.WeinbergAngleCategorical}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Weinberg\allowbreak{}Angle\allowbreak{}Categorical}} \\
-\hyperref[conj:wenzl-positivity-implies-aether-positivity]{conj} & Wenzl positivity at $q_0$ implies aether $C^*$-Frobenius positivity & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixSurreals.WenzlPositivityImpliesSubstratePositivity/QOU.AppendixSurreals.WenzlPositivityImpliesSubstratePositivity}{\texttt{QOU.\allowbreak{}Appendix\allowbreak{}Surreals.\allowbreak{}Wenzl\allowbreak{}Positivity\allowbreak{}Implies\allowbreak{}Substrate\allowbreak{}Positivity}} \\
 \hyperref[conj:whipple-rotation-intertwining]{conj} & Whipple–rotation intertwining: the channel rotation acts on the toroidal family as the degree–order (winding) exchange & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.WhippleRotationIntertwining/QOU.MassEndomorphism.WhippleRotationIntertwining}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Endomorphism.\allowbreak{}Whipple\allowbreak{}Rotation\allowbreak{}Intertwining}} \\
 \hyperref[conj:wigner-su4-from-spin-isospin]{conj} & Wigner $\mathrm{SU}(4) =\allowbreak{} \mathrm{SU}(2)_S \times \mathrm{SU}(2)_I$ as the categorical source for nuclear-shell binding & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.WignerSU4FromSpinIsospin}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Wigner\allowbreak{}SU4\allowbreak{}From\allowbreak{}Spin\allowbreak{}Isospin}} \\
 \hyperref[conj:wigner-coefficient-derivation]{conj} & Wigner coefficient $[5]_q! \cdot m_e$ from Frobenius reciprocity & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.WignerCoefficientDerivation/QOU.BraidKnot.wigner_coefficient}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}wigner\_\allowbreak{}coefficient}} \\
@@ -105261,7 +105286,7 @@ Label & Title & Chapter & Lean \\
 \end{adjustbox}
 
 \phantomsection\label{prose:volume-index-i}
-This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:dynamics-of-the-vacuum]{Dynamics of the Vacuum}, \hyperref[chap:qou]{Quantum Observable Universes}, \hyperref[chap:models-qou]{Models of QOUs}, \hyperref[chap:torsion]{Lifting and Descent}, \hyperref[chap:path-integrals-braiding]{Braids and Knots}, \hyperref[chap:quantum-networks-entanglement]{Quantum Networks and Entanglement}, \hyperref[chap:brings-surface]{Bring's Surface}, \hyperref[chap:mass-endomorphism]{The Mass Endomorphism}, \hyperref[chap:climax-volume-mass]{q-Hyperbolic Geometry}, \hyperref[chap:mechanics-of-the-aether]{Mechanics of the Aether}, \hyperref[app:surreals]{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations}. It has 172 definitions and 18 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
+This volume covers \hyperref[chap:qu]{Quantum Universes}, \hyperref[chap:dynamics-of-the-vacuum]{Dynamics of the Vacuum}, \hyperref[chap:qou]{Quantum Observable Universes}, \hyperref[chap:models-qou]{Models of QOUs}, \hyperref[chap:torsion]{Lifting and Descent}, \hyperref[chap:path-integrals-braiding]{Braids and Knots}, \hyperref[chap:quantum-networks-entanglement]{Quantum Networks and Entanglement}, \hyperref[chap:brings-surface]{Bring's Surface}, \hyperref[chap:mass-endomorphism]{The Mass Endomorphism}, \hyperref[chap:climax-volume-mass]{q-Hyperbolic Geometry}, \hyperref[chap:mechanics-of-the-aether]{Mechanics of the Aether}, \hyperref[app:surreals]{Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations}. It has 173 definitions and 18 notation blocks. The \hyperref[sec:glossary-monoidal]{glossary} and the \hyperref[sec:definition-index]{index of definitions} cover the whole paper.
 
 \subparagraph{Definitions}\mbox{}\par
 
@@ -105416,6 +105441,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:two-q-adic-valuation]{def} & The $[2]_q$-adic valuation on the Skein module & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/AppendixSurreals.TwoQAdicValuation/QOU.AlgebraicSubstrate.TwoQAdicValuation}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Two\allowbreak{}QAdic\allowbreak{}Valuation}} \\
 \hyperref[def:kz-connection-sl2]{def} & The $\mathfrak{sl}_2$ Knizhnik--Zamolodchikov connection and its flatness & The Mass Endomorphism & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.KzConnectionSl2/QOU.Mass.KZConnectionSl2.kzResidue}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}KZConnection\allowbreak{}Sl2.\allowbreak{}kz\allowbreak{}Residue}} \\
 \hyperref[def:q-casimir]{def} & The $q$-Casimir element of $\mathcal{U}_q(\mathfrak{su}(2))$ & Braids and Knots & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.CasimirShared/QOU.QCasimir}{\texttt{QOU.\allowbreak{}QCasimir}} \\
+\hyperref[def:q-fourier-model]{def} & The $q$-Fourier model of the $q$-Laplacian on the circle & Mechanics of the Aether & \texttt{QOU.\allowbreak{}QFourier\allowbreak{}Model} \\
 \hyperref[def:q-reeb-flow-on-color-coords]{def} & The $q$-Reeb flow in color-sector coordinates & Bring's Surface & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.QReebFlowOnColorCoords}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}QReeb\allowbreak{}Flow\allowbreak{}On\allowbreak{}Color\allowbreak{}Coords}} \\
 \hyperref[def:q-step]{def} & The $q$-Steps & Dynamics of the Vacuum & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.QStep/QStep.stepTwo}{\texttt{QStep.\allowbreak{}step\allowbreak{}Two}} \\
 \hyperref[def:aether-line-bundle]{def} & The aether line bundle and the $\mathbb{G}_m$-family of differentials & Quantum Observable Universes & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.SubstrateLineBundle/SubstrateLineBundle}{\texttt{Substrate\allowbreak{}Line\allowbreak{}Bundle}} \\
@@ -105716,7 +105742,7 @@ Two kinds of classical mathematics appear in this paper. Results that a derivati
 
 \textbf{Hyperbolisation and rigidity.} A hyperbolic knot complement carries a unique complete hyperbolic structure, so its volume is a topological invariant \cite{thurston1978, mostow1968, prasad1973}. The paper uses this whenever a hyperbolic volume is treated as an invariant of the knot rather than of a chosen geometry, for instance near the exceptional divisor (\hyperref[sec:approach-to-exceptional-divisor]{approach to the exceptional divisor}) and in the depth-$\omega$ obstruction (\hyperref[rem:perpetual-obstruction-depth-omega]{perpetual obstruction}).
 
-\textbf{Kazhdan–Lusztig theory.} The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, and the positivity of its structure constants \cite{kazhdan-lusztig1979}, are used for the Borromean observable (\hyperref[def:f-bor-borromean-observable]{Borromean observable}) and in the modular and positivity conjectures (\hyperref[conj:on-p-modular-hecke]{p-modular Hecke}, \hyperref[conj:wenzl-positivity-implies-aether-positivity]{Wenzl positivity}).
+\textbf{Kazhdan–Lusztig theory.} The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, and the positivity of its structure constants \cite{kazhdan-lusztig1979}, are used for the Borromean observable (\hyperref[def:f-bor-borromean-observable]{Borromean observable}) and in the modular and positivity conjectures (\hyperref[conj:on-p-modular-hecke]{p-modular Hecke}, \hyperref[prop:haploid-aether-q-system]{haploid aether as a Q-system}).
 
 \textbf{The Littlewood–Richardson rule.} Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities \cite{macdonald1995}. The fusion process uses the rule in this form (\hyperref[def:fusion-process]{fusion process}, \hyperref[rem:diagrammatic-double-magic-lr-fusion-context]{double-magic fusion}).
 
@@ -106552,6 +106578,11 @@ Robert Cardona, Eva Miranda, Daniel Peralta-Salas, and Francisco Presas.
 \newblock {Constructing Turing complete Euler flows in dimension 3}.
 \newblock {\em Proceedings of the National Academy of Sciences},
   118(19):e2026818118, 2021.
+
+\bibitem{carpi-gaudio-giorgetti-hillier2023}
+Sebastiano Carpi, Tiziano Gaudio, Luca Giorgetti, and Robin Hillier.
+\newblock {Haploid algebras in C*-tensor categories and the Schellekens list}.
+\newblock {\em Communications in Mathematical Physics}, 2023.
 
 \bibitem{cartier-foata1969}
 Pierre Cartier and Dominique Foata.
@@ -107687,6 +107718,11 @@ Flaminia Giacomini, Esteban Castro-Ruiz, and Časlav Brukner.
 \newblock {Quantum mechanics and the covariance of physical laws in quantum
   reference frames}.
 \newblock {\em Nature Communications}, 10:494, 2019.
+
+\bibitem{giorgetti-yuan-zhao2024}
+Luca Giorgetti, Wei Yuan, and XuRui Zhao.
+\newblock {Separable algebras in multitensor C*-categories are unitarizable}.
+\newblock {\em AIMS Mathematics}, 2024.
 
 \bibitem{giunti-kim-lee1991}
 Carlo Giunti, C.~W. Kim, and U.~W. Lee.
@@ -108852,6 +108888,12 @@ George Lusztig.
 \newblock In {\em Classical Groups and Related Topics (Beijing, 1987)},
   number~82 in Contemporary Mathematics, pages 59--77. American Mathematical
   Society, 1989.
+
+\bibitem{lusztig1990}
+George Lusztig.
+\newblock {Canonical bases arising from quantized enveloping algebras}.
+\newblock {\em Journal of the American Mathematical Society}, 3(2):447--498,
+  1990.
 
 \bibitem{lusztig1993}
 George Lusztig.
@@ -110158,11 +110200,6 @@ Hans Wenzl.
 \newblock {Wenzl 1988c — placeholder (title/venue/pages to be verified)}.
 \newblock 1988.
 
-\bibitem{wenzl1990}
-Hans Wenzl.
-\newblock {Quantum groups and subfactors of type B, C, and D}.
-\newblock {\em Communications in Mathematical Physics}, 133:383--432, 1990.
-
 \bibitem{weyl1923}
 Hermann Weyl.
 \newblock {Repartición de corriente en una red conductora}.
@@ -110374,7 +110411,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (348 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (349 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:adelic-base-ring]{Adelic base ring $\mathbb{A}$}\dotfill\ref{def:adelic-base-ring}, p.\,\pageref{def:adelic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.AdelicBaseRing}{$\forall$}\par
@@ -110709,6 +110746,7 @@ Every definition in the text, alphabetically (348 entries). Each term links to i
 \hangindent=1em\hyperref[def:motivic-base-ring]{The motivic base ring $(K_0(\mathrm{Var}_k), \mathbb{L}, \{\rho_v\})$}\dotfill\ref{def:motivic-base-ring}, p.\,\pageref{def:motivic-base-ring}\,\folioleanhref{QOU.AlgebraicSubstrate.MotivicBaseRing}{$\forall$}\par
 \hangindent=1em\hyperref[def:octonion-algebra]{The octonion algebra $\mathbb{O}$}\dotfill\ref{def:octonion-algebra}, p.\,\pageref{def:octonion-algebra}\,\folioleanhref{QOU.MathlibExt.OctonionDerivations.octMul}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-casimir]{The $q$-Casimir element of $\mathcal{U}_q(\mathfrak{su}(2))$}\dotfill\ref{def:q-casimir}, p.\,\pageref{def:q-casimir}\,\folioleanhref{QOU.QCasimir}{$\forall$}\par
+\hangindent=1em\hyperref[def:q-fourier-model]{The $q$-Fourier model of the $q$-Laplacian on the circle}\dotfill\ref{def:q-fourier-model}, p.\,\pageref{def:q-fourier-model}\par
 \hangindent=1em\hyperref[def:q-normal]{The q-normal of the photon vertex}\dotfill\ref{def:q-normal}, p.\,\pageref{def:q-normal}\,\folioleanhref{QOU.Confinement.PhotonPairPolygon.qNormal}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-reeb-flow-on-color-coords]{The $q$-Reeb flow in color-sector coordinates}\dotfill\ref{def:q-reeb-flow-on-color-coords}, p.\,\pageref{def:q-reeb-flow-on-color-coords}\,\folioleanhref{QOU.Core.QReebFlowOnColorCoords}{$\forall$}\par
 \hangindent=1em\hyperref[def:q-step]{The $q$-Steps}\dotfill\ref{def:q-step}, p.\,\pageref{def:q-step}\,\folioleanhref{QStep.stepTwo}{$\forall$}\par
