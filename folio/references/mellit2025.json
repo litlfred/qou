@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mellit2025",
+  "library": {
+    "docId": "arxiv-2507.12454v1",
+    "dir": "library/arxiv-2507.12454v1",
+    "pdf": "library/arxiv-2507.12454v1/2507.12454v1.pdf",
+    "stage": "candidates",
+    "pages": 23,
+    "sections": 10,
+    "arxiv": "2507.12454v1"
+  },
+  "type": "article",
+  "title": "Cohomology rings of character varieties",
+  "author": [
+    {
+      "family": "Mellit",
+      "given": "Anton"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "number": "arXiv:2507.12454",
+  "URL": "https://arxiv.org/abs/2507.12454",
+  "note": "PDF library/arxiv-2507.12454v1/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

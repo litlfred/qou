@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "furusho2010",
+  "library": {
+    "docId": "arxiv-math-0702128v3",
+    "dir": "library/arxiv-math-0702128v3",
+    "pdf": "library/arxiv-math-0702128v3/arxiv-math-0702128v3.pdf",
+    "stage": "candidates",
+    "pages": 10,
+    "sections": 6,
+    "arxiv": "math/0702128v3"
+  },
   "type": "article-journal",
   "title": "Pentagon and hexagon equations",
   "author": [
@@ -22,5 +31,5 @@
   },
   "DOI": "10.4007/annals.2010.171.545",
   "URL": "https://arxiv.org/abs/math/0702128",
-  "note": "arXiv:math/0702128 (v3 ingested as library/arxiv-math-0702128v3). The arXiv text is verified against the owner's upload; the journal volume, pages and DOI were not checkable from the sandbox."
+  "note": "arXiv:math/0702128 (v3 ingested as library/arxiv-math-0702128v3). The arXiv text is verified against the owner's upload; the journal volume, pages and DOI were not checkable from the sandbox. PDF library/arxiv-math-0702128v3/."
 }

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:qbeta-c-k-closed-forms",
+  tracking: ["qou-t3ck"],
   lean: {
     ref: "qou:QOU.BraidKnot.QBetaCKClosedForms",
     validation: "not_checked",
@@ -34,6 +35,7 @@ export default conjecture({
     status: "experimental",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Owner card tap 17:27:23Z 2026-12-15, option \"Define canonical ladder\" (thread \"Define and report the T3 braid conjectures\", issue #14939): the ladder is to be defined at the canonical Markov parameter z = q^3/(q^2+1), from the series itself with no matching to measured values, and the coefficients recomputed exactly. Done on 2026-12-19 as def:qbeta-d-frame-ck-ladder (qou-t3ck); see the caveat below." },
     { kind: "status", date: "2026-12-19", body: "Scope sentence corrected on owner card 2026-12-19 15:38:50Z (card cmsg_011bkBLBMGfXd4kzKFRJBWKuSQwZ8YKaKg58K69EiirRe8), verbatim option \"Fix the sentence\" on \"Fix the c_k closed-forms scope sentence to point to the new ladder?\". It now points to def:qbeta-d-frame-ck-ladder; status and numbers unchanged. PR 15808." },
     {
       kind: "caveat",

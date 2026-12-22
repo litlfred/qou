@@ -1,0 +1,47 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "damgaard-etal2000",
+  "library": {
+    "docId": "arxiv-hep-lat-0003021v3",
+    "dir": "library/arxiv-hep-lat-0003021v3",
+    "pdf": "library/arxiv-hep-lat-0003021v3/0003021v3.pdf",
+    "stage": "candidates",
+    "pages": 21,
+    "sections": 6,
+    "arxiv": "hep-lat/0003021v3"
+  },
+  "type": "article-journal",
+  "title": "Low-lying Eigenvalues of the QCD Dirac Operator at Finite Temperature",
+  "author": [
+    {
+      "family": "Damgaard",
+      "given": "P. H."
+    },
+    {
+      "family": "Heller",
+      "given": "U. M."
+    },
+    {
+      "family": "Niclasen",
+      "given": "R."
+    },
+    {
+      "family": "Rummukainen",
+      "given": "K."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "583",
+  "page": "347-367",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "number": "arXiv:hep-lat/0003021",
+  "DOI": "10.1016/S0550-3213(00)00345-X",
+  "URL": "https://arxiv.org/abs/hep-lat/0003021",
+  "note": "PDF library/arxiv-hep-lat-0003021v3/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. Journal volume, pages and year from the INSPIRE record."
+}

@@ -27,6 +27,7 @@
     "coxeter-length",
     "shell-condensation"
   ],
+  "leanRef": "qou:QOU.BraidKnot.FirstPage.PermLength.hecke_generic_limit_page",
   "text": "hecke-length-limit-page-vanishing.md",
   "provenance": "authored"
 }

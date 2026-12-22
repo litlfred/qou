@@ -3,7 +3,7 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.QuantumGLHWSpecht
-import BraidKnotOctonion.QuantumGLHWDim
+import BraidKnotOctonion.QuantumGLHWDimEq
 
 /-!
 # `HW_μ` carries the Specht character of `λ(μ)`
@@ -22,7 +22,8 @@ test elements `W⁻¹(1_ν)`.
 
 ## Base ring (§7c)
 
-A linearly ordered field, `q` not a root of unity.
+A field of characteristic `0`, `q ≠ 0` not a root of unity. Characteristic `0` because modules are
+compared by their traces.
 -/
 
 namespace QOU.SchurWeyl.QuantumGL
@@ -32,9 +33,9 @@ open QOU.SchurWeyl.SeminormalRep
 
 section Test
 
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L]
+variable {L : Type*} [Field L] [CharZero L]
 
-omit [LinearOrder L] [IsStrictOrderedRing L] in
+omit [CharZero L] in
 /-- The seminormal character depends only on the diagram. -/
 theorem trace_seminormalRep_congr (q : L) (hq : q ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) {D D' : YoungDiagram} (h : D = D')
@@ -225,7 +226,7 @@ end Reconstruct
 
 section Count
 
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
+variable {L : Type*} [Field L] [CharZero L] {d : ℕ} [NeZero d]
 
 omit [NeZero d] in
 theorem sum_sub_single {μ : Fin d → ℕ} {x : Fin d} (hx : 0 < μ x) :
@@ -238,13 +239,13 @@ theorem sum_sub_single {μ : Fin d → ℕ} {x : Fin d} (hx : 0 < μ x) :
       simp [Pi.single_eq_of_ne (Finset.ne_of_mem_erase hy)]
   rw [this]; simp only [Pi.sub_apply, Pi.single_eq_same]; omega
 
-omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+omit [CharZero L] [NeZero d] in
 theorem hwTrace_eq_zero_of_eq_bot {q : L} (hq : q ≠ 0) {m : ℕ} {μ : Fin d → ℕ}
     (h : hwSpace q m μ = ⊥) (z : Hecke L q q⁻¹ m) : hwTrace q hq m μ z = 0 := by
   haveI : Subsingleton (hwSpace q m μ) := by rw [h]; infer_instance
   rw [hwTrace_eq_trace_hwAct, Subsingleton.elim (hwAct q hq m μ z) 0, map_zero]
 
-omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+omit [CharZero L] [NeZero d] in
 /-- A removed box that is not a removable row end kills the highest-weight space. -/
 theorem hwSpace_sub_eq_bot (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q)
     (m : ℕ) {μ : Fin d → ℕ} (hsum : ∑ y, μ y = m + 2) {x : Fin d}
@@ -467,14 +468,14 @@ section Base
 
 open scoped Matrix
 
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
+variable {L : Type*} [Field L] [CharZero L] {d : ℕ} [NeZero d]
 
-omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+omit [CharZero L] [NeZero d] in
 theorem hwTrace_one (q : L) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) :
     hwTrace q hq m μ 1 = (Module.finrank L (hwSpace q m μ) : L) := by
   rw [hwTrace_eq_trace_hwAct, map_one, LinearMap.trace_one]
 
-omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+omit [CharZero L] [NeZero d] in
 theorem hwTrace_σ_zero_of_double (q : L) (hq : q ≠ 0) {μ : Fin d → ℕ} {t : Fin d}
     (ht : μ t = 2) :
     hwTrace q hq 1 μ (Hecke.σ L q q⁻¹ 1 0) = q * (Module.finrank L (hwSpace q 1 μ) : L) := by
@@ -483,6 +484,7 @@ theorem hwTrace_σ_zero_of_double (q : L) (hq : q ≠ 0) {μ : Fin d → ℕ} {t
     LinearMap.ext fun v => Subtype.ext (jimbo_σ_zero_mulVec_of_double q hq ht v.2)
   rw [h, map_smul, LinearMap.trace_one, smul_eq_mul]
 
+omit [CharZero L] in
 theorem hwSpace_ne_bot_of_dom (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q)
     (m : ℕ) {μ : Fin d → ℕ} (hμ : IsDom μ) (hs : ∑ y, μ y = m + 1) : hwSpace q m μ ≠ ⊥ := by
   intro h
@@ -536,14 +538,14 @@ theorem cells_ne_col_of_double (q : L) (hq : q ≠ 0) (hgen : GenericParameter.N
       hwSpace_ne_bot_of_dom q hq hgen 1 hμ hs (Submodule.finrank_eq_zero.mp h)
   have h' := mul_right_cancel₀ hn (eσ.trans (mul_comm _ _))
   field_simp at h'
-  nlinarith [sq_nonneg q]
+  exact hgen 4 (by omega) (by linear_combination (q ^ 2 - 1) * h')
 
 end Base
 
 
 section Ident
 
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
+variable {L : Type*} [Field L] [CharZero L] {d : ℕ} [NeZero d]
 
 /-- The statement at level `m`: every dominant `μ ⊨ m + 1` carries `χ^{λ(μ)}`. -/
 def HWCharStatement (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) :
@@ -551,7 +553,7 @@ def HWCharStatement (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUni
   ∀ (μ : Fin d → ℕ) (hμ : IsDom μ) (hs : ∑ y, μ y = m + 1) (z : Hecke L q q⁻¹ m),
     hwTrace q hq m μ z = (seminormalRep q hq hgen m ((card_rowDiagram μ hμ).trans hs) z).trace
 
-omit [LinearOrder L] [IsStrictOrderedRing L] [NeZero d] in
+omit [CharZero L] [NeZero d] in
 theorem hwCharStatement_of_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q)
     (m : ℕ) {μ : Fin d → ℕ} (hμ : IsDom μ) (hs : ∑ y, μ y = m + 1) (P : YoungDiagram)
     (hP : P.cells.card = m + 1)
@@ -763,7 +765,7 @@ section ModuleIso
 open QOU.Mathlib _root_.LagrangeCoeffSum _root_.VandermondeUpdateRatio _root_.PermInversion QOU.SchurWeyl.SeminormalRep
 open scoped Matrix
 
-variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] {d : ℕ} [NeZero d]
+variable {L : Type*} [Field L] [CharZero L] {d : ℕ} [NeZero d]
 
 /-- **`HW_μ ≅ S_{λ(μ)}` as `H_{m+1}(q)`-modules.**  For a dominant weight `μ` of total weight
 `m + 1`, the highest-weight space `HW_μ` is isomorphic, as a module over the Hecke algebra, to the

@@ -377,7 +377,9 @@ def main() -> int:
     for e in entries:
         if e.get("title"):
             existing_titles.setdefault(norm_title(e["title"]), e["id"])
+    # A second copy is recorded in `alternates`: its work is registered too.
     registered = {(e.get("library") or {}).get("docId") for e in entries} - {None}
+    registered |= {a for e in entries for a in (e.get("library") or {}).get("alternates") or []}
     existing_ids = {e["id"] for e in entries}
 
     rows = []

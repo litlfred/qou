@@ -77,6 +77,7 @@ import mpmath as mp  # noqa: E402
 from hoefsmit_mpmath import BlockCacheMP, seminormal_matrices_mp  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from exact_algebraic import certified_real_root  # noqa: E402
 from y_lambda_su_n import partitions_of, y_lambda_su_n  # noqa: E402
 
 COMPUTE_DPS = 60
@@ -989,7 +990,9 @@ def verify_part_e_rebound_and_fusion(q: mp.mpf, a2_res: dict):
     # Solve exact equilibrium y_eq > 0 where F_rebound(y_eq) = rho * y_eq - kappa * alpha / (1 + beta * y_eq)^2 = 0
     f_reb = lambda y: rho * y - kappa * alpha / ((1 + beta * y) ** 2)
     u_eff = lambda y: mp.mpf("0.5") * rho * y * y - kappa * alpha * y / (1 + beta * y)
-    y_eq = mp.findroot(f_reb, y_sat_bound / 2)
+    # rho y (1 + beta y)^2 - kappa alpha = 0 is a cubic, strictly increasing for y >= 0; its unique
+    # positive root lies in [0, y_sat_bound] (certified sign change and monotonicity, exact_algebraic, sdx8)
+    y_eq = certified_real_root([rho * beta ** 2, 2 * rho * beta, rho, -kappa * alpha], 0, y_sat_bound)
     eq_residual = abs(f_reb(y_eq))
     u_eq = u_eff(y_eq)
     f_at_2ysat = f_reb(2 * y_sat_bound)

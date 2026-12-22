@@ -22,6 +22,7 @@ export default conjecture({
     "bloch2000",
     "suslin1991",
     "kashaev1997",
+    "neumann2004",
   ],
   tags: [
     "depth-2",
