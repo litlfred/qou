@@ -2,12 +2,12 @@
 # qou-evbr
 $schema: bean/1.0.0
 title: 'TL premise: does the braiding-natural coform force the standard (even) fibre braiding?'
-status: in-progress
+status: completed
 type: task
 priority: normal
 parent: qou-v2om
 created_at: 2026-12-21T13:30:00Z
-updated_at: 2026-12-22T09:40:00Z
+updated_at: 2026-12-22T10:58:56Z
 ---
 
 Raised by the round-3 agreement review of PR #16862 (work item qou-3qrv, backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN).
@@ -26,3 +26,7 @@ The Hecke relation stays a premise: a diagonal rank-two crossing with eigenvalue
 ## 2026-12-22: PR #16993 ready for merge (issue #16992, DR-1161)
 Independent agreement review passed (round four). Close this bean when it merges. The Hecke relation is tracked by qou-x09d item 2.
 Review notes left open on `prop:h3-markov-wenzl-weights` (statement text, needs the owner): `c` in `[2]_q^{c-1}` is undefined (strand number); the Archimedean paragraph is boilerplate that does not fit; the context file reads as if the parameter were forced without the Hecke premise.
+
+## 2026-12-22T10:58:56Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+PR #16993 merged as c935969e09: both Lean files and the proof wording are on main. Done.

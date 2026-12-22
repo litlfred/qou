@@ -2,11 +2,11 @@
 # qou-dvfy
 $schema: bean/1.0.0
 title: 'Lit-formalise: discrete Kelvin circulation (total + harmonic) as content block'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:37Z
-updated_at: 2026-11-25T16:27:53Z
+updated_at: 2026-12-22T10:58:56Z
 parent: qou-i6e2
 ---
 
@@ -16,3 +16,7 @@ RESUME STATE 2026-11-25T16:30Z: generic Lean already proved in QOU/FluidDynamics
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22T10:58:56Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Claimed: checking the existing Lean against the literature and drafting the content block. Adding the block needs the owner's card.

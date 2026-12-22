@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T11:29:23Z
-updated_at: 2026-12-22T09:40:00Z
+updated_at: 2026-12-22T10:58:56Z
 parent: qou-mub3
 ---
 
@@ -5142,3 +5142,7 @@ The five platform render checks (render-value-resolves, -value-outside-math, -te
 
 ## 2026-12-22 (backlog lane 3, https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 Re-measured the eight author decisions on main 9676a20141. Already fixed there: L-V14, L-V18, L-V28 (meson word replaced), L-V46b and q-collatz (text gone), L-V44 (intro text gone). L-V39 (Borromean "crossing number 3"): owner card 09:17:58Z "Restate it honestly"; restated, PR to follow #16993. L-V45b ("Bring's quintic" in three blocks) and c_q = 9.12 / 83.2 (1.1097 contamination) fixed in the same PR. L-V64: the remaining 1.1099785955541805 in derived-mass-formula-light-isotopes-comparison is labelled CODATA-2018 there. Close this bean when that PR merges.
+
+## 2026-12-22T10:58:56Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+PR #17180 open (issue #17179), checks clean, waiting for the owner's merge card.
