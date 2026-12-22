@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T20:08:03.930746+00:00",
-  "commitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T22:11:48.832178+00:00",
+  "commitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
   "assertions": [
     {
       "name": "atoms_processed_match_table",
@@ -15,20 +15,22 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 16,
   "computation": "prototype-gs-nf-shell-binding",
   "scriptFile": "prototype_gs_nf_shell_binding.py",
-  "scriptHash": "0f657ec49bfb",
-  "scriptCommitSha": "8378de9cf40bceafd811716f2e796aaa054940d9",
+  "scriptHash": "9508d4e445c7",
+  "scriptCommitSha": "4a93fb55fc364963cd53e4a413190449235d3edf",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
@@ -57,11 +59,11 @@
         "shell_regime": "s-shell-opening",
         "epsilon_shell_MeV": 0.0,
         "B_AME_MeV": 2.2245662,
-        "B_pred_Kashaev_MeV": 2.2488207948647343,
-        "kashaev_residual_MeV": -0.024254594864734358,
-        "B_pred_L3_corrected_MeV": 2.2488207948647343,
-        "l3_residual_MeV": -0.024254594864734358,
-        "l3_residual_pct": -1.0903067242833393
+        "B_pred_Kashaev_MeV": 2.248820797901309,
+        "kashaev_residual_MeV": -0.024254597901308905,
+        "B_pred_L3_corrected_MeV": 2.248820797901309,
+        "l3_residual_MeV": -0.024254597901308905,
+        "l3_residual_pct": -1.090306860785213
       },
       {
         "atom": "3H",
@@ -71,11 +73,11 @@
         "shell_regime": "s-shell-mid",
         "epsilon_shell_MeV": 0.0,
         "B_AME_MeV": 8.4817962,
-        "B_pred_Kashaev_MeV": 8.46859838653302,
-        "kashaev_residual_MeV": 0.013197813466979014,
-        "B_pred_L3_corrected_MeV": 8.46859838653302,
-        "l3_residual_MeV": 0.013197813466979014,
-        "l3_residual_pct": 0.15560163384943174
+        "B_pred_Kashaev_MeV": 8.468598397968137,
+        "kashaev_residual_MeV": 0.013197802031863048,
+        "B_pred_L3_corrected_MeV": 8.468598397968137,
+        "l3_residual_MeV": 0.013197802031863048,
+        "l3_residual_pct": 0.15560149902992304
       },
       {
         "atom": "3He",
@@ -85,11 +87,11 @@
         "shell_regime": "s-shell-mid",
         "epsilon_shell_MeV": 0.0,
         "B_AME_MeV": 7.71804132,
-        "B_pred_Kashaev_MeV": 7.48891930977096,
-        "kashaev_residual_MeV": 0.2291220102290401,
-        "B_pred_L3_corrected_MeV": 7.48891930977096,
-        "l3_residual_MeV": 0.2291220102290401,
-        "l3_residual_pct": 2.9686548792542626
+        "B_pred_Kashaev_MeV": 7.4889193198832205,
+        "kashaev_residual_MeV": 0.22912200011677974,
+        "B_pred_L3_corrected_MeV": 7.4889193198832205,
+        "l3_residual_MeV": 0.22912200011677974,
+        "l3_residual_pct": 2.968654748233192
       },
       {
         "atom": "4He",
@@ -99,11 +101,11 @@
         "shell_regime": "s-shell-closure",
         "epsilon_shell_MeV": -1.66,
         "B_AME_MeV": 28.2956624,
-        "B_pred_Kashaev_MeV": 29.95567723908384,
-        "kashaev_residual_MeV": -1.6600148390838392,
-        "B_pred_L3_corrected_MeV": 28.29567723908384,
-        "l3_residual_MeV": -1.4839083839035538e-05,
-        "l3_residual_pct": -5.2442963268587545e-05
+        "B_pred_Kashaev_MeV": 29.955677279532882,
+        "kashaev_residual_MeV": -1.6600148795328806,
+        "B_pred_L3_corrected_MeV": 28.29567727953288,
+        "l3_residual_MeV": -1.4879532880485158e-05,
+        "l3_residual_pct": -5.258591465413143e-05
       },
       {
         "atom": "6Li",
@@ -182,7 +184,7 @@
         "A": 20,
         "shell_regime": "alpha-cluster-5",
         "epsilon_shell_MeV": 0.0,
-        "B_AME_MeV": 160.64482400000003,
+        "B_AME_MeV": 160.644824,
         "B_pred_Kashaev_MeV": null,
         "kashaev_residual_MeV": null,
         "B_pred_L3_corrected_MeV": null,
@@ -213,8 +215,8 @@
       ]
     },
     "headline_test": {
-      "4He_kashaev_residual_pct": -5.866676014214247,
-      "4He_l3_corrected_residual_pct": -5.2442963268587545e-05,
+      "4He_kashaev_residual_pct": -5.866676157165632,
+      "4He_l3_corrected_residual_pct": -5.258591465413143e-05,
       "interpretation": "Production Kashaev law over-predicts ⁴He by +5.87%; the prototype L3 correction ε_shell(⁴He) = -1.66 MeV brings the prediction to within <0.1% of AME at A=4.  This is the saturated-shell signature.  For A=5,6,7 (sub-shell opening regime, ε_shell currently None), the production Kashaev law gives no prediction at all — L3 is the only available wiring path."
     }
   },
