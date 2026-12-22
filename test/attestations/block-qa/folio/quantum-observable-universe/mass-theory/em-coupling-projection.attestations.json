@@ -90,6 +90,23 @@
         "reviewed_at": "2026-12-08T00:17:43.631Z",
         "reviewed_sha": "a535903b36b72697ba864c73eb0ed5b20fc15ce2",
         "evidence": "em-coupling-projection.lean now proves real content: the singlet scalar from idempotent algebra (:41), existence and uniqueness in FractionRing via IsLocalization (:118), non-unit of [9][10] in Z[q^+-1] via evaluation at q=1 (:108) and in the localised R via a ring map to Z/37 (:191). No Iff.rfl restatement remains in the ref."
+      },
+      {
+        "field_hash": {
+          "md": "fe0cfa023e86",
+          "ts": "63c38979b955",
+          "lean": "0b767ef72fd5"
+        },
+        "result": "pass",
+        "evidence": "Statement, proof and em_coupling_projection_statement agree on the singlet scalar, the crossing numbers 9 and 10, [9][10] nonzero and a non-unit, and the unique solution in the fraction field; the closing remark matches AetherQuadraticExtension.lean.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The reviewer failed one older sentence, which called alpha_EM an element of the aether ring; its replacement was applied verbatim after the review, approved by the owner (card 2026-12-22).",
+        "reviewed_at": "2026-12-22T15:14:54.000Z",
+        "reviewed_sha": "f78ac8e1ec002a0dd0abb182469cd09b1059a22f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a76c259a",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -223,6 +240,23 @@
         "reviewed_at": "2026-12-21T22:06:46.647Z",
         "reviewed_sha": "5eebdfbed4d39e13140a75a8feeb1c2e69a9315a",
         "notes": "Independent review of PR 16965 head 5eebdfbed4 (read em-coupling-projection.md, -proof.md, em-coupling-projection.lean, rem-em-spectral-singlet-unit-object.md/.ts, lean/QOU/PreTranscription/T2SingletUnitObject.lean, def quantum-observable-universe condition 5). The only change: tr_tau(e-)=1 / V- ~ 1 is no longer flagged pending but attributed to the singlet remark (e- = coev.ev/[2]_q from the volume pairing of condition 5). The block's own Lean (em_coupling_projection_statement) is unchanged and still proves every assertion it proved before (c^2 e- = q^-1 e- in any algebra; trace q^-1 in the rank-2 model where the rank-one singlet diag(0,1) is built in; crossing numbers 9/10; [9][10] nonzero non-unit in Z[q^+-1] and in R; unique solution in FractionRing R_q; specialisation). The rank-one input is a cited step, discharged by trace_singlet_eq_one in the remark's Lean, whose hypotheses (cup-cap in the antisymmetric channel T P = P T = -sbar P; End(V-)=R corner e P e = rho e; loop P^2 = lam P, tr P = lam != 0; R-homogeneous trace; domain, no zero smul divisors) are exactly what the narrative names as resting on condition 5 and item 2. Non-vacuous: hypotheses satisfied by B=R^2 diagonal, T=diag(s,-sbar), e=(0,1), P=(0,lam). No measured values. Non-blocking notes: (1) condition 5 gives the braiding scalar on the volume quotient (cap side); the cup side and 'ev_A is the volume quotient map' are identifications taken as Lean hypotheses, as the remark's authorNote records; (2) Lean not compiled by this reviewer (no toolchain in container); (3) earlier minor notes on FractionRing R_q vs Frac(R) still apply."
+      },
+      {
+        "field_hash": {
+          "md": "fe0cfa023e86",
+          "ts": "63c38979b955",
+          "lean": "0b767ef72fd5"
+        },
+        "result": "pass",
+        "evidence": "Statement, proof and em_coupling_projection_statement agree on the singlet scalar, the crossing numbers 9 and 10, [9][10] nonzero and a non-unit, and the unique solution in the fraction field; the closing remark matches AetherQuadraticExtension.lean.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The reviewer failed one older sentence, which called alpha_EM an element of the aether ring; its replacement was applied verbatim after the review, approved by the owner (card 2026-12-22).",
+        "reviewed_at": "2026-12-22T15:14:54.000Z",
+        "reviewed_sha": "f78ac8e1ec002a0dd0abb182469cd09b1059a22f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a76c259a",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
