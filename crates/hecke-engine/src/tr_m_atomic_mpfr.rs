@@ -36,7 +36,8 @@ use rug::Float;
 /// `6`, but `⌈2 · log₂10⌉ = 7`).  `ceil()` enforces the
 /// documented bound at every `dps`.
 fn dps_to_prec(dps: u32) -> u32 {
-    ((dps as f64 * 3.4).ceil() as u32) + 32
+    // Exact integer ceiling of dps * 17/5 (= dps * 3.4) plus 32 guard bits.
+    ((dps as u64 * 17 + 4) / 5) as u32 + 32
 }
 
 /// **Tier 1.A entry point — full pipeline in Rust + MPFR.**
@@ -517,9 +518,9 @@ mod tests {
         let parsed = Float::parse(&result_str).unwrap();
         let v = Float::with_val(180, parsed);
         let one = Float::with_val(180, 1);
-        let diff = Float::with_val(180, &v - &one);
-        let diff_f64: f64 = diff.to_f64().abs();
-        assert!(diff_f64 < 1e-40, "tr_M(identity) should be 1, got {}", result_str);
+        let diff = Float::with_val(180, &v - &one).abs();
+        let tol = Float::with_val(180, Float::parse("1e-40").unwrap());
+        assert!(diff < tol, "tr_M(identity) should be 1, got {}", result_str);
     }
 
     #[test]
@@ -543,10 +544,10 @@ mod tests {
                 + Float::with_val(180, 1) / 2
                 + Float::with_val(180, &q_inv_sq / 4),
         );
-        let diff = Float::with_val(180, &v - &expected);
-        let diff_f64: f64 = diff.to_f64().abs();
+        let diff = Float::with_val(180, &v - &expected).abs();
+        let tol = Float::with_val(180, Float::parse("1e-40").unwrap());
         assert!(
-            diff_f64 < 1e-40,
+            diff < tol,
             "averaged-squared mismatch at q₀: got {}, expected {}",
             result_str,
             expected.to_string_radix(10, Some(55))

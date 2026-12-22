@@ -156,7 +156,7 @@ mod tests {
     use super::*;
     use crate::seminormal_mpfr::dps_to_bits;
 
-    fn float(prec: u32, v: f64) -> Float {
+    fn exact_int(prec: u32, v: i64) -> Float {
         Float::with_val(prec, v)
     }
 
@@ -164,17 +164,17 @@ mod tests {
     fn sparse_to_dense_mpfr_basic() {
         let prec = dps_to_bits(50);
         let sparse: Vec<Vec<(usize, Float)>> = vec![
-            vec![(0, float(prec, 1.0)), (2, float(prec, 3.0))],
-            vec![(1, float(prec, 2.0))],
+            vec![(0, exact_int(prec, 1)), (2, exact_int(prec, 3))],
+            vec![(1, exact_int(prec, 2))],
             vec![],
         ];
         let dense = sparse_to_dense_mpfr(&sparse, 3, prec);
         assert_eq!(dense.len(), 3);
-        assert_eq!(dense[0][0].to_f64(), 1.0);
-        assert_eq!(dense[0][1].to_f64(), 0.0);
-        assert_eq!(dense[0][2].to_f64(), 3.0);
-        assert_eq!(dense[1][1].to_f64(), 2.0);
-        assert_eq!(dense[2][0].to_f64(), 0.0);
+        assert_eq!(dense[0][0], exact_int(prec, 1));
+        assert_eq!(dense[0][1], exact_int(prec, 0));
+        assert_eq!(dense[0][2], exact_int(prec, 3));
+        assert_eq!(dense[1][1], exact_int(prec, 2));
+        assert_eq!(dense[2][0], exact_int(prec, 0));
     }
 
     #[test]
@@ -182,33 +182,33 @@ mod tests {
         let prec = dps_to_bits(50);
         // A · I = A
         let a = vec![
-            vec![float(prec, 1.0), float(prec, 2.0)],
-            vec![float(prec, 3.0), float(prec, 4.0)],
+            vec![exact_int(prec, 1), exact_int(prec, 2)],
+            vec![exact_int(prec, 3), exact_int(prec, 4)],
         ];
         let id: Vec<Vec<Float>> = vec![
-            vec![float(prec, 1.0), float(prec, 0.0)],
-            vec![float(prec, 0.0), float(prec, 1.0)],
+            vec![exact_int(prec, 1), exact_int(prec, 0)],
+            vec![exact_int(prec, 0), exact_int(prec, 1)],
         ];
         let prod = dense_dense_mul_mpfr(&a, &id, prec);
-        assert_eq!(prod[0][0].to_f64(), 1.0);
-        assert_eq!(prod[0][1].to_f64(), 2.0);
-        assert_eq!(prod[1][0].to_f64(), 3.0);
-        assert_eq!(prod[1][1].to_f64(), 4.0);
+        assert_eq!(prod[0][0], exact_int(prec, 1));
+        assert_eq!(prod[0][1], exact_int(prec, 2));
+        assert_eq!(prod[1][0], exact_int(prec, 3));
+        assert_eq!(prod[1][1], exact_int(prec, 4));
     }
 
     #[test]
     fn invert_matrix_h_mpfr_subtracts_diagonal() {
         let prec = dps_to_bits(50);
         let m = vec![
-            vec![float(prec, 5.0), float(prec, 1.0)],
-            vec![float(prec, 1.0), float(prec, 7.0)],
+            vec![exact_int(prec, 5), exact_int(prec, 1)],
+            vec![exact_int(prec, 1), exact_int(prec, 7)],
         ];
-        let h = float(prec, 2.0);
+        let h = exact_int(prec, 2);
         let out = invert_matrix_h_mpfr(&m, &h, prec);
-        assert_eq!(out[0][0].to_f64(), 3.0); // 5 - 2
-        assert_eq!(out[0][1].to_f64(), 1.0);
-        assert_eq!(out[1][0].to_f64(), 1.0);
-        assert_eq!(out[1][1].to_f64(), 5.0); // 7 - 2
+        assert_eq!(out[0][0], exact_int(prec, 3)); // 5 - 2
+        assert_eq!(out[0][1], exact_int(prec, 1));
+        assert_eq!(out[1][0], exact_int(prec, 1));
+        assert_eq!(out[1][1], exact_int(prec, 5)); // 7 - 2
     }
 
     #[test]
@@ -216,14 +216,14 @@ mod tests {
         let prec = dps_to_bits(50);
         // [[1, 4], [2, 3]] → [[1, 3], [3, 3]]
         let m = vec![
-            vec![float(prec, 1.0), float(prec, 4.0)],
-            vec![float(prec, 2.0), float(prec, 3.0)],
+            vec![exact_int(prec, 1), exact_int(prec, 4)],
+            vec![exact_int(prec, 2), exact_int(prec, 3)],
         ];
         let s = symmetrize_mpfr(&m, prec);
-        assert_eq!(s[0][0].to_f64(), 1.0);
-        assert_eq!(s[0][1].to_f64(), 3.0); // (4 + 2) / 2
-        assert_eq!(s[1][0].to_f64(), 3.0);
-        assert_eq!(s[1][1].to_f64(), 3.0);
+        assert_eq!(s[0][0], exact_int(prec, 1));
+        assert_eq!(s[0][1], exact_int(prec, 3)); // (4 + 2) / 2
+        assert_eq!(s[1][0], exact_int(prec, 3));
+        assert_eq!(s[1][1], exact_int(prec, 3));
     }
 
     #[test]
@@ -238,19 +238,20 @@ mod tests {
         //   col 1 row 0: √2 ·   2  ;  col 1 row 1: 3
         //   col 2 row 0: √2 ·   4  ;  col 2 row 1: √2·5  ;  col 2 row 2: 6
         let m = vec![
-            vec![float(prec, 1.0), float(prec, 2.0), float(prec, 4.0)],
-            vec![float(prec, 2.0), float(prec, 3.0), float(prec, 5.0)],
-            vec![float(prec, 4.0), float(prec, 5.0), float(prec, 6.0)],
+            vec![exact_int(prec, 1), exact_int(prec, 2), exact_int(prec, 4)],
+            vec![exact_int(prec, 2), exact_int(prec, 3), exact_int(prec, 5)],
+            vec![exact_int(prec, 4), exact_int(prec, 5), exact_int(prec, 6)],
         ];
         let v = svec_pack_mpfr(&m, prec);
         assert_eq!(v.len(), 6);
-        let sqrt2: f64 = 2f64.sqrt();
-        assert!((v[0].to_f64() - 1.0).abs() < 1e-15);
-        assert!((v[1].to_f64() - sqrt2 * 2.0).abs() < 1e-15);
-        assert!((v[2].to_f64() - 3.0).abs() < 1e-15);
-        assert!((v[3].to_f64() - sqrt2 * 4.0).abs() < 1e-15);
-        assert!((v[4].to_f64() - sqrt2 * 5.0).abs() < 1e-15);
-        assert!((v[5].to_f64() - 6.0).abs() < 1e-15);
+        let sqrt2 = Float::with_val(prec, 2).sqrt();
+        let tol = Float::with_val(prec, Float::parse("1e-40").unwrap());
+        assert!(Float::with_val(prec, &v[0] - 1).abs() < tol);
+        assert!(Float::with_val(prec, &v[1] - Float::with_val(prec, &sqrt2 * 2)).abs() < tol);
+        assert!(Float::with_val(prec, &v[2] - 3).abs() < tol);
+        assert!(Float::with_val(prec, &v[3] - Float::with_val(prec, &sqrt2 * 4)).abs() < tol);
+        assert!(Float::with_val(prec, &v[4] - Float::with_val(prec, &sqrt2 * 5)).abs() < tol);
+        assert!(Float::with_val(prec, &v[5] - 6).abs() < tol);
     }
 
     #[test]
@@ -259,15 +260,16 @@ mod tests {
         // Asymmetric 2×2:  [[1, 4], [2, 3]]
         // ½·(4+2) = 3, then × √2 = 3√2
         let m = vec![
-            vec![float(prec, 1.0), float(prec, 4.0)],
-            vec![float(prec, 2.0), float(prec, 3.0)],
+            vec![exact_int(prec, 1), exact_int(prec, 4)],
+            vec![exact_int(prec, 2), exact_int(prec, 3)],
         ];
         let v = svec_pack_mpfr(&m, prec);
         assert_eq!(v.len(), 3);
-        let sqrt2: f64 = 2f64.sqrt();
-        assert!((v[0].to_f64() - 1.0).abs() < 1e-15);
-        assert!((v[1].to_f64() - sqrt2 * 3.0).abs() < 1e-15);
-        assert!((v[2].to_f64() - 3.0).abs() < 1e-15);
+        let sqrt2 = Float::with_val(prec, 2).sqrt();
+        let tol = Float::with_val(prec, Float::parse("1e-40").unwrap());
+        assert!(Float::with_val(prec, &v[0] - 1).abs() < tol);
+        assert!(Float::with_val(prec, &v[1] - Float::with_val(prec, &sqrt2 * 3)).abs() < tol);
+        assert!(Float::with_val(prec, &v[2] - 3).abs() < tol);
     }
 }
 

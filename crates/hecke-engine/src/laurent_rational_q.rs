@@ -169,17 +169,17 @@ impl LaurentRationalQ {
             let d_str = c.denom().to_str_radix(10);
             let n_f = rug::Float::with_val(
                 prec,
-                rug::Float::parse(&n_str).expect(
-                    "LaurentRationalQ::evaluate_mpfr: BigInt numerator → \
-                     decimal string parse failed; this is a bug",
-                ),
+                rug::Float::parse(&n_str).expect(concat!(
+                    "LaurentRationalQ::evaluate_mpfr: BigInt numerator → ",
+                    "decimal string parse failed; this is a bug",
+                )),
             );
             let d_f = rug::Float::with_val(
                 prec,
-                rug::Float::parse(&d_str).expect(
-                    "LaurentRationalQ::evaluate_mpfr: BigInt denominator \
-                     → decimal string parse failed; this is a bug",
-                ),
+                rug::Float::parse(&d_str).expect(concat!(
+                    "LaurentRationalQ::evaluate_mpfr: BigInt denominator ",
+                    "→ decimal string parse failed; this is a bug",
+                )),
             );
             let c_f = rug::Float::with_val(prec, &n_f / &d_f);
             total += rug::Float::with_val(prec, &c_f * &monomial);
@@ -621,27 +621,34 @@ mod tests {
         let q_str = "1.10997859555418057528159407960950937799328227995870";
         let q = rug::Float::with_val(180, rug::Float::parse(q_str).unwrap());
         let val = h.evaluate_mpfr(&q);
-        let v_f64: f64 = val.to_f64();
+        let expected = rug::Float::with_val(180, &q - rug::Float::with_val(180, 1) / &q);
+        let diff = rug::Float::with_val(180, &val - &expected).abs();
+        let tol = rug::Float::with_val(180, rug::Float::parse("1e-45").unwrap());
         assert!(
-            (v_f64 - 0.20906).abs() < 1e-4,
-            "h at q_0 ≈ 0.20906, got {v_f64}"
+            diff < tol,
+            "h at q_0 mismatch: got {}, expected {}",
+            val.to_string_radix(10, Some(30)),
+            expected.to_string_radix(10, Some(30))
         );
     }
 
     #[test]
     fn evaluate_mpfr_rational_coefficient() {
-        // (q/2 + q⁻¹/3) at q = 6 → 6/2 + 1/(6·3) = 3 + 1/18 ≈ 3.05555…
+        // (q/2 + q⁻¹/3) at q = 6 → 6/2 + 1/(6·3) = 3 + 1/18 = 55/18.
         let p = LaurentRationalQ::from_terms(vec![
             (1, br(1, 2)),
             (-1, br(1, 3)),
         ]);
         let q = rug::Float::with_val(180, 6);
         let v = p.evaluate_mpfr(&q);
-        let expected = 3.0 + 1.0 / 18.0;
-        let v_f64: f64 = v.to_f64();
+        let expected = rug::Float::with_val(180, rug::Rational::from((55, 18)));
+        let diff = rug::Float::with_val(180, &v - &expected).abs();
+        let tol = rug::Float::with_val(180, rug::Float::parse("1e-45").unwrap());
         assert!(
-            (v_f64 - expected).abs() < 1e-12,
-            "(q/2 + q⁻¹/3) at q=6 expected {expected}, got {v_f64}"
+            diff < tol,
+            "(q/2 + q⁻¹/3) at q=6 expected {}, got {}",
+            expected.to_string_radix(10, Some(30)),
+            v.to_string_radix(10, Some(30))
         );
     }
 

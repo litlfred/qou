@@ -247,7 +247,7 @@ def test_rescue_rejects_a_wrong_answer_it_would_otherwise_return():
     d = 3
     # A cost vector with the shape that breaks it: one entry ~1, one at the
     # 1e-15-floor reciprocal, i.e. 15 orders of dynamic range.
-    t = np.array([1.112, 5.0, 1e15])
+    t = np.array([1112 / 1000, 5.0, 1e15])
     got = solve_operator_selection_lp(t, np.eye(d), 1.0, backend="clarabel")
     if got.feasible:
         # If it IS returned, it must at least be dual-feasible in the real t.
