@@ -4040,6 +4040,8 @@ import QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy
 import QOU.Transcendental.Bridges.Liouville.OpenProblemDichotomies
 import QOU.Transcendental.Bridges.Periods.Arctan
 import QOU.Transcendental.Bridges.Periods.BaezDuarte
+import QOU.Transcendental.Bridges.Periods.BaezDuarte.BaezDuarteCEq
+import QOU.Transcendental.Bridges.Periods.BaezDuarte.RhIffBdTowerDecay
 import QOU.Transcendental.Bridges.Periods.Catalan
 import QOU.Transcendental.Bridges.Periods.ClausenPiThird
 import QOU.Transcendental.Bridges.Periods.ComplexLog
