@@ -3,6 +3,7 @@ Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import MathlibExt.HorizontalContour
+import MathlibExt.LeftSteps
 import QOU.Transcendental.MathlibExt.RamanujanMaster.ExpDecay
 import QOU.Transcendental.MathlibExt.VerticalLineShift
 import Mathlib.Analysis.Calculus.MeanValue
@@ -97,9 +98,6 @@ def shear (r : ℂ) (p : ℂ × ℂ) : ℂ × ℂ := (p.1 + r * p.2, p.2)
 /-- `m` steps to the left -/
 noncomputable def shiftLeft (m : ℕ) (b w : ℂ) : ℂ :=
   halfPlaneValue b (w + m * b) / ∏ j ∈ Finset.range m, (1 - expMul b (w + j * b))
-
-/-- The least `m` with `0 < Re (w + m b)` when `0 < Re b` -/
-noncomputable def leftSteps (b w : ℂ) : ℕ := (⌊-w.re / b.re⌋ + 1).toNat
 
 /-- **The extension**: the least number of steps to the left -/
 noncomputable def extension (b w : ℂ) : ℂ := shiftLeft (leftSteps b w) b w

@@ -2,7 +2,7 @@
 Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import QOU.Transcendental.MathlibExt.FaddeevIntegral.LeftStepsLe
+import MathlibExt.LeftSteps
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.Defs
 
 /-!

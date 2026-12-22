@@ -4,7 +4,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.Defs
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.ExpMulEqOneOfMulEqInt
-import QOU.Transcendental.MathlibExt.FaddeevIntegral.LeftStepsLe
+import MathlibExt.LeftSteps
 
 /-!
 # Faddeev's integral: shift equations of the extension

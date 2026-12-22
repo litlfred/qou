@@ -2,19 +2,22 @@
 Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import QOU.Transcendental.MathlibExt.FaddeevIntegral.Defs
+import Mathlib.Data.Complex.Basic
+import Mathlib.Data.Real.Archimedean
 
 /-!
-# Faddeev's integral: the least number of steps to the left
+# The least number of translates that enters the right half plane
 
-Archimedean step: T3 `leftSteps_le_iff`
+For `Re b > 0`, `leftSteps b w` is the least natural number `m` with `Re (w + m b) > 0`. It is given
+by a formula, so no choice is made. Faddeev's integral uses it to leave its half plane.
 -/
 
 set_option autoImplicit false
 
-open MeasureTheory Set Filter Topology Metric
-
 namespace Complex.Faddeev
+
+/-- The least `m` with `0 < Re (w + m b)` when `0 < Re b` -/
+noncomputable def leftSteps (b w : ℂ) : ℕ := (⌊-w.re / b.re⌋ + 1).toNat
 
 /-- `leftSteps b w` is the least `m` with `0 < Re (w + m b)`. -/
 theorem leftSteps_le_iff {b w : ℂ} (hb : 0 < b.re) (m : ℕ) : leftSteps b w ≤ m ↔ 0 < (w + m * b).re := by

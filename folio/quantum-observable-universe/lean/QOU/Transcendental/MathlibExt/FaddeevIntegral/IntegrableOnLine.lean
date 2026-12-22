@@ -5,7 +5,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.AxisDefs
-import QOU.Transcendental.MathlibExt.FaddeevIntegral.LineNeZero
+import MathlibExt.HorizontalLineNeZero
 
 /-!
 # Faddeev's integral on the axis

@@ -9,7 +9,7 @@ import QOU.Transcendental.MathlibExt.FaddeevIntegral.AxisIntegrandBound
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.AxisIntegrandLaurent
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.IntegralEqIntegralIoiAddNeg
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.IntegralShiftToReal
-import QOU.Transcendental.MathlibExt.FaddeevIntegral.LineNeZero
+import MathlibExt.HorizontalLineNeZero
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.LinePolarParts
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.SinhOfRealMulNeZero
 import QOU.Transcendental.QCalculus.FaddeevPhiBRealIntegral

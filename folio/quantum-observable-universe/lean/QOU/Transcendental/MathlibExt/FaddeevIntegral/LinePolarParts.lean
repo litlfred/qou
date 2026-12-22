@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.AxisDefs
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.IntegrableOnLine
-import QOU.Transcendental.MathlibExt.FaddeevIntegral.LineNeZero
+import MathlibExt.HorizontalLineNeZero
 import QOU.Transcendental.MathlibExt.FaddeevIntegral.TendstoLineInv
 
 /-!

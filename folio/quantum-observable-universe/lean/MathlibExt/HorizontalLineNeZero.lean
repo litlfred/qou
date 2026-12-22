@@ -2,19 +2,14 @@
 Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import QOU.Transcendental.MathlibExt.FaddeevIntegral.AxisDefs
+import Mathlib.Data.Complex.Basic
+import Mathlib.Tactic.Linarith
 
 /-!
-# Faddeev's integral on the axis
-
-Archimedean step: T3 `line_ne_zero`
+# A horizontal line off the real axis misses the origin
 -/
 
 set_option autoImplicit false
-
-open MeasureTheory Set Filter Topology Metric
 
 namespace Complex.Faddeev
 
