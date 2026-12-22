@@ -1110,9 +1110,9 @@ Per prepared PR:
    through `Process_MergeTrain` (`merge-overlap` batching) /
    `Process_MergeToMain`. See:
    - [`.claude/skills/local/prepare-merge-auto.md`](prepare-merge-auto.md)
-   - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md` (`merge-steward`)
-   - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-queue.md` (`Process_MergeTrain` + `merge-overlap`)
-   - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-to-main.md` (`Process_MergeToMain` + mandatory post-merge bean closure)
+   - `cat-harness:sdlc/skills/sdlc-core/merge-manager-watcher.md` (`merge-steward`)
+   - `cat-harness:sdlc/skills/sdlc-core/merge-queue.md` (`Process_MergeTrain` + `merge-overlap`)
+   - `cat-harness:sdlc/skills/sdlc-core/merge-to-main.md` (`Process_MergeToMain` + mandatory post-merge bean closure)
 6. **Reconcile beans & stop on merge (MANDATORY).** Because `beans`
    lives on orphan branch `origin/cat/cat-harness/beans` rather than
    `origin/main`, merging a PR to `main` does **not** automatically close
@@ -1642,9 +1642,9 @@ queues the violation as `critical`, and asks the author.
   `local/coordinate` (PR triage helpers),
   `local/bean-coordination` + [`scripts/close-merged-pr-beans.py`](../../scripts/close-merged-pr-beans.py) (post-merge bean closure on `origin/cat/cat-harness/beans`).
 - **Merge & Sibling Stewardship (`cat-harness/sdlc` upstream)**:
-  - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md` (`merge-steward` lane)
-  - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-queue.md` (`Process_MergeTrain` + `merge-overlap`)
-  - `folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-to-main.md` (`Process_MergeToMain` + work-item closure)
+  - `cat-harness:sdlc/skills/sdlc-core/merge-manager-watcher.md` (`merge-steward` lane)
+  - `cat-harness:sdlc/skills/sdlc-core/merge-queue.md` (`Process_MergeTrain` + `merge-overlap`)
+  - `cat-harness:sdlc/skills/sdlc-core/merge-to-main.md` (`Process_MergeToMain` + work-item closure)
   - `local/swarm-sibling-launch` (mandatory Turn-0 sibling launch briefing & fence/CPU hygiene when spawning workers)
 - **Dispatches**: see each child's Slot C.
 - **Produces**: `.beans/${NAME}-queue.json` (live state) +
