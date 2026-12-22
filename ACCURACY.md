@@ -1088,7 +1088,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 
 | Upstream Witness / Dataset | SHA-256 (`[:12]`) | Gate Status | Scorecard Sections Fed |
 |---|---:|---|---|
-| [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `e72e9797d90e` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
+| [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `44b4ce322514` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
 | [`computations/per-observable-100x-status.witness.json`](computations/per-observable-100x-status.witness.json) | `d87b9e877d47` | `allPassed: true` | §2, §3.1a, §3.2a (tower E_0), §3.4a |
 | [`computations/alpha-em-schwinger-ladder.witness.json`](computations/alpha-em-schwinger-ladder.witness.json) | `dfd8ef9bbd5d` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json`](computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json) | `305079c4bb1b` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
@@ -1116,7 +1116,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `69690fa1c8d2` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
 | [`computations/binding-qhamiltonian-rotational-scale.witness.json`](computations/binding-qhamiltonian-rotational-scale.witness.json) | `506c726b1700` | `allPassed: true` | §3.2a (deuteron on the counit skein, conditional) |
 | [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `798fe061e864` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
-| [`computations/obs/collision_and_network_predictions_scorecard.witness.json`](computations/obs/collision_and_network_predictions_scorecard.witness.json) | `b47535656a48` | `allPassed: true` | §2, §3.7a–c |
+| [`computations/obs/collision_and_network_predictions_scorecard.witness.json`](computations/obs/collision_and_network_predictions_scorecard.witness.json) | `1468242bf797` | `allPassed: true` | §2, §3.7a–c |
 | [`computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json`](computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json) | `2d985758cad9` | `allPassed: true` | §3.7c (sin²θ_W candidate RG periods) |
 | [`computations/probes/high-energy-folding-rebound.witness.json`](computations/probes/high-energy-folding-rebound.witness.json) | `78a8a96fd52d` | `allPassed: true` | §2, §3.7b |
 | [`computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json`](computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json) | `f9546d7d9b09` | `allPassed: true` | §2, §3.2c, §3.4b, §3.5b, §3.7a, §4, §5.1 |
