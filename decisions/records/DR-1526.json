@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1403",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1403"
+      "ref": "docs/coordination/owner-rulings.md#L1409",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1409"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1403"
+      "note": "from owner-rulings.md line 1409"
     }
   ],
   "summary": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1403",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1409",
   "tags": {
     "roles": [
       "adjudicator",

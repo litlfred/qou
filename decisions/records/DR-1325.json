@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1294",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1294",
+      "ref": "docs/coordination/owner-rulings.md#L1300",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1300",
       "quote": "3: Full tower, HOMFLY skein"
     },
     {
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1294"
+      "note": "from owner-rulings.md line 1300"
     }
   ],
   "summary": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1294",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1300",
   "tags": {
     "roles": [
       "adjudicator",

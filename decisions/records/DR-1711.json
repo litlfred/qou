@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1572",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1572",
+      "ref": "docs/coordination/owner-rulings.md#L1587",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1587",
       "quote": "Replace with the true statement … Keep g(L0) ≤ max g(L±), cite Scharlemann–Thompson, add the 6₂ counterexample. Old text to fsh-guts."
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1572"
+      "note": "from owner-rulings.md line 1587"
     }
   ],
   "summary": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1572",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1587",
   "tags": {
     "roles": [
       "adjudicator",

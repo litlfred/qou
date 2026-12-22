@@ -52,8 +52,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1225",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1225",
+      "ref": "docs/coordination/owner-rulings.md#L1231",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1231",
       "quote": "Apply all 7 as a draft PR"
     },
     {
@@ -91,14 +91,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1225"
+      "note": "from owner-rulings.md line 1231"
     }
   ],
   "summary": "Nuclear-interactions statements are narrowed to what their Lean proves: groebner-shirshov-energy Part 1 holds for isolated terms only and Part 2 cites confluence (bergman1978)…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1225",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1231",
   "tags": {
     "roles": [
       "adjudicator",

@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1277",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1277"
+      "ref": "docs/coordination/owner-rulings.md#L1283",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1283"
     },
     {
       "kind": "message",
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1277"
+      "note": "from owner-rulings.md line 1283"
     }
   ],
   "summary": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1277",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1283",
   "tags": {
     "roles": [
       "adjudicator",
