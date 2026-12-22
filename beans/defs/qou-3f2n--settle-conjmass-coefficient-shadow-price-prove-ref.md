@@ -2,14 +2,14 @@
 # qou-3f2n
 $schema: bean/1.0.0
 title: 'Settle conj:mass-coefficient-shadow-price: prove, refute, or narrow'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - conjecture
     - mass-theory
 created_at: 2026-12-07T23:39:37Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T17:08:28Z
 parent: b9cj
 ---
 
@@ -27,3 +27,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-15 — not a finite check (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Read for the "finite ones first" pass and found it is not finite as it stands: the statement rests on objects with no derivation on main (the coefficients are extracted or interpreted, not defined from the trace), so there is nothing exact to compute until those are defined. Left todo; no narrowing made without the owner.
+
+## 2026-12-22: claimed by thread "Complete the mass theory results, I–P" (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p)
+The partition-indexed program in the block's Evidence paragraph is explicit, so its optimal duals can be computed exactly for every finite index set and every nonnegative weight. Formalising that in Lean over an ordered commutative ring; it decides whether the duals can carry a nuclear datum (Z, N, A). An owner card follows before any PR.
