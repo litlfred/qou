@@ -2,10 +2,10 @@
 # qou-8wbk
 $schema: bean/1.0.0
 title: 'GAP: q-NS item 6, DSS singular set inside CKN parabolic dimension <= 1'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-27T17:26:53Z
-updated_at: 2026-12-22T21:33:00Z
+updated_at: 2026-12-22T23:31:00Z
 parent: qou-a3n3
 ---
 
@@ -20,3 +20,7 @@ _2026-12-22T21:11:56Z_ — Claimed by pr5-next — pushed to cat/cat-harness/bea
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PROVED in Lean, issue #17669, owner card posted 2026-12-22. IsBackwardDSS.singularSet_eq_singleton_iff: a nonzero backward DSS field (factor L > 1, finite-dimensional space) has singular set {(x0,T)} iff (|y|^2+(T-t))|u|^2 is bounded, i.e. |V| <= C/(1+|y|). So in Part B's decay class item 6 holds, no literature hypothesis needed; without the decay the singular set is larger than a point (dss_not_scaleCritical shows symmetry alone does not give the decay). Patch: /mnt/project-files/open-conjectures-lane/dss-singular-set-and-gaussian-saddle.patch. Complete when merged.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done: on main through PR #17739 (merged 2026-12-22 23:27 UTC, issue #17669, DR-1916).

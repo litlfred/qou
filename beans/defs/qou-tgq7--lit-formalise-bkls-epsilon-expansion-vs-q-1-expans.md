@@ -2,11 +2,11 @@
 # qou-tgq7
 $schema: bean/1.0.0
 title: 'Lit-formalise: BKLS epsilon-expansion vs q-1 expansion (Euler at leading order) as content block'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:38Z
-updated_at: 2026-12-22T21:52:00Z
+updated_at: 2026-12-22T23:31:00Z
 parent: qou-i6e2
 ---
 
@@ -19,3 +19,7 @@ _2026-12-22T21:44:18Z_ — Claimed by claude/project-thread-b1d7sm — pushed to
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PROVED in Lean, issue #17669: QOU/Transcendental/FluidDynamics/HydrodynamicScaling.lean. nsResidual_dil = the paper's scaling identity (BKLS section 3, eq. 4): residual(v^eps,P^eps) = eps^3 residual(v,P) at fixed viscosity. nsResidual_qstep: at q = 1+eps with viscosity nu_q the residual is eps^3 times the EULER residual up to (eps^4/2)|Laplacian v|. The conclusion is already in the paper in def:qns-unit-layers (algebraic layer: Euler-type limit). Complete when merged.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Done: on main through PR #17739 (merged 2026-12-22 23:27 UTC, issue #17669, DR-1916).
