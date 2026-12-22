@@ -568,3 +568,5 @@ PR 17305 (warn on new Lean names, ids and first person; rulings DR-1176 and DR-1
 
 ## 2026-12-22 — R5-N1: PR #17416 opened
 Handed to the merge steward at `40db9f875`. The follow-up set for qou-07pq is local (bundle); qou-t3cm (monodromy) is next.
+
+2026-12-22, descent/Bring thread: draft PR #17438 opened (owner card). qou-6w0j Lean and wording ready, card out. Pool checked again: w8es, khmu, gu23, q4yr, tmeq need an owner choice, open research, or another PR first; left todo.
