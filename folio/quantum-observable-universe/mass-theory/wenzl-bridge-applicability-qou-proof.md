@@ -9,7 +9,7 @@ Step 3 gives uniqueness, Step 4 the closed form.
 $\mathbf{C}$ give a braided monoidal action of the
 :refterm[braid group]{#braid-group} $B_n$ on $V^{\otimes n}$,
 $V = \tau(A)$. Tannaka--Krein reconstruction realises
-$\mathbf{C} \simeq \mathbf{Rep}(H)$, and the braiding commutes with the
+$\mathbf{C} \simeq \mathrm{Rep}(H)$, and the braiding commutes with the
 diagonal $H$-action, so the action factors through a surjection of the
 Hecke algebra of type $A_{n-1}$ onto the centraliser:
 
