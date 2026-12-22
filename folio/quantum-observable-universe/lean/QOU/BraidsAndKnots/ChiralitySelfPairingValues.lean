@@ -1,7 +1,6 @@
 import HeckeTemperleyLieb.MarkovTraceUnique
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
 
 /-!
 # Values of the braid self-pairing on the trefoil and the figure-eight
@@ -15,8 +14,9 @@ The self-pairing of a braid `β` in the Hecke algebra `H_3` is `τ(β β*)`, for
   same knot as the closure of `σ₁³σ₂` on three strands. So the mirror pairing is not a function of
   the knot. `figureEight_mirror` gives that same second value for the figure-eight;
 * `β*` the reversed word, order reversed and letters kept: `trefoil_reverse` and
-  `figureEight_reverse`. For `h > 0` and `0 ≤ z ≤ 1` the figure-eight value is at least `1`
-  (`one_le_figureEight_reverse`), so it is not `1 - h²`.
+  `figureEight_reverse`. The first differs from `1 + 3h` by `3(z - 1)h` to first order
+  (`trefoil_reverse_sub`), and the second from `1 - h²` by `h²` times a factor that is `2 - z²`
+  at `h = 0` (`figureEight_reverse_sub`).
 
 `borromean_mirror` and `borromean_reverse` give the values on the Borromean braid `(σ₁σ₂⁻¹)³`;
 neither has a term in `h²`.
@@ -125,25 +125,22 @@ theorem borromean_reverse (H : TracedHecke3 h z s₁ s₂ τ) :
     τ ((s₁ * (s₂ - h • 1)) ^ 3 * ((s₂ - h • 1) * s₁) ^ 3) =
       1 + (1 + z * h - z ^ 2) * h ^ 6 * (2 + h ^ 2) ^ 2 := by hecke_eval H
 
-/-! ### Comparison with `1 - h²` and `1 + w h` -/
+/-! ### Comparison with `1 - h²` and `1 + 3h` -/
 
-/-- For `h > 0` and `0 ≤ z ≤ 1` the reversal pairing of the figure-eight is at least `1`. -/
-theorem one_le_figureEight_reverse [LinearOrder R] [IsStrictOrderedRing R]
-    (H : TracedHecke3 h z s₁ s₂ τ) (hh : 0 < h) (hz : 0 ≤ z) (hz1 : z ≤ 1) :
-    1 ≤ τ ((s₁ * (s₂ - h • 1)) ^ 2 * ((s₂ - h • 1) * s₁) ^ 2) := by
+/-- The reversal pairing of the figure-eight differs from `1 - h²` by `h²` times a factor whose
+value at `h = 0` is `2 - z²`. -/
+theorem figureEight_reverse_sub (H : TracedHecke3 h z s₁ s₂ τ) :
+    τ ((s₁ * (s₂ - h • 1)) ^ 2 * ((s₂ - h • 1) * s₁) ^ 2) - (1 - h ^ 2) =
+      h ^ 2 * (1 + (1 + z * h - z ^ 2) * (1 + h ^ 2) ^ 2) := by
   rw [figureEight_reverse H]
-  have h1 : 0 ≤ 1 + z * h - z ^ 2 := by nlinarith [mul_nonneg hz hh.le]
-  have h2 : 0 ≤ (1 + z * h - z ^ 2) * h ^ 2 * (1 + h ^ 2) ^ 2 := by positivity
-  linarith
+  ring
 
-/-- So it is not `1 - h²`. -/
-theorem figureEight_reverse_ne [LinearOrder R] [IsStrictOrderedRing R]
-    (H : TracedHecke3 h z s₁ s₂ τ) (hh : 0 < h) (hz : 0 ≤ z) (hz1 : z ≤ 1) :
-    τ ((s₁ * (s₂ - h • 1)) ^ 2 * ((s₂ - h • 1) * s₁) ^ 2) ≠ 1 - h ^ 2 := by
-  have h1 := one_le_figureEight_reverse H hh hz hz1
-  have h2 : 0 < h ^ 2 := by positivity
-  intro e
-  linarith
+/-- The reversal pairing of the trefoil differs from `1 + 3h` by `3(z - 1)h` to first order. -/
+theorem trefoil_reverse_sub (H : TracedHecke3 h z s₁ s₂ τ) :
+    τ (s₁ ^ 3 * s₁ ^ 3) - (1 + 3 * h) =
+      3 * (z - 1) * h + h ^ 2 * (3 + 4 * z * h + h ^ 2 + z * h ^ 3) := by
+  rw [trefoil_reverse H]
+  ring
 
 /-! ### The Markov traces of the Hecke tower satisfy the hypotheses -/
 
