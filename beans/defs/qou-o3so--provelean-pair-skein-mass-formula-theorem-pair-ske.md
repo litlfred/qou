@@ -1,8 +1,7 @@
 ---
 # qou-o3so
-$schema: bean/1.0.0
 title: 'PROVE(lean): pair_skein_mass_formula — theorem pair_skein_mass_formula : ∀ a b : ℕ, S_ab a b = (q * μ a + q⁻¹ * μ b) / (Real.sqrt [cited jones1987,manuscript]'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -13,7 +12,7 @@ tags:
     - cite-jones1987
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:05Z
-updated_at: 2026-11-20T09:30:00Z
+updated_at: 2026-12-22T15:55:40Z
 parent: qou-aabg
 ---
 
@@ -37,3 +36,7 @@ parent: qou-aabg
 ## 2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)
 
 Claim released (stalled since 2026-10-04). The PROVE task cannot be done as titled. `pair_skein_mass_formula` is now a Prop-valued definition over caller data. With `S_ab` free the identity is refutable (`not_pair_skein_mass_formula_of_free_data`). Its normaliser `1/(q^{1/2}+q^{-1/2})` is z_C, so it is convention C; disposition by `qou-z9ws`. Re-derivation under D is `qou-cds1`'s, not a z-swap. Open batch PR #8377 (W4's queue) claims this bean but adds only Int ring identities on a cleared-denominator numerator. That does not prove the formula. Not closed: the D-frame pair-Skein mass is open (rule 13a).
+
+
+## Closed 2026-12-22 with evidence (origin/main 8e2a805994a)
+Landed. QOU/MassTheory/pair_skein_mass_formula.lean header: 'The convention-C form (q μ_a + q⁻¹ μ_b)/(q^{1/2} + q^{-1/2}) ... is retired. Its denominator was never derived ... Its square-root variable and its archimedean companion ... are removed with it.' Ring-first: 'Base ring (§7c): any commutative ring, with Ring.inverse for ⁻¹'. The block's lean.ref qou:QOU.MassTheory.Backing.PairSkeinMassFormula.pair_skein_mass_formula resolves to Backing/PairSkeinMassFormula.lean:57, theorem over a commutative ring with IsUnit q, IsUnit (q^2+1). No sorry, no Real.sqrt in either file.

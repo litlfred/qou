@@ -1,8 +1,7 @@
 ---
 # qou-kr8a
-$schema: bean/1.0.0
 title: 'PROVE(lean): mass_categorical_descent — theorem mass_categorical_descent [ctx : MassCategoricalDescentContext] : ctx.B = ctx.B_des [cited manuscript]'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +11,7 @@ tags:
     - repo-infra
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:07Z
-updated_at: 2026-11-29T10:23:54Z
+updated_at: 2026-12-22T15:55:40Z
 parent: qou-aabg
 ---
 
@@ -36,3 +35,7 @@ parent: qou-aabg
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## Closed 2026-12-22 with evidence (origin/main 8e2a805994a)
+Landed. QOU/Confinement/mass_categorical_descent.lean: the flat context form is proved refutable (mass_categorical_descent_unconstrained_false: '¬ ∀ ctx : MassCategoricalDescentContext, ctx.B = ctx.B_desc + ctx.B_trans'), and the statement is restated over MassDescentChannels with 'theorem descent_decomposition : B_total = B_desc + B_trans' proved by Finset.sum_filter_add_sum_filter_not. Docstring: 'Open (the physics, named): instantiating Channel/contrib/isCentral with the corpus objects ... it lives in the instance, which this file honestly does not provide.' 'The file is sorry-free.' The class fields are data (Channel, contrib, isCentral), none is the conclusion.

@@ -1,8 +1,7 @@
 ---
 # qou-brt1
-$schema: bean/1.0.0
 title: 'PROVE(lean): volume_perturbation — theorem volume_perturbation [ctx : VolumePerturbationContext] : ∀ k : ℕ, 4 ≤ k → ctx.δΦ k  [cited manuscript]'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -12,7 +11,7 @@ tags:
     - repo-infra
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:04Z
-updated_at: 2026-11-29T10:26:49Z
+updated_at: 2026-12-22T15:55:41Z
 parent: qou-t5uj
 ---
 
