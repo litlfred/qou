@@ -15,6 +15,7 @@ import Leitner2005.Thesis.DistCommutativeModel
 import Leitner2005.Thesis.DistCommutator
 import Leitner2005.Thesis.DistDvps
 import Leitner2005.Thesis.DistFiltration
+import Leitner2005.Thesis.DistFlatness
 import Leitner2005.Thesis.DistHom
 import Leitner2005.Thesis.DistIntegration
 import Leitner2005.Thesis.DistMorphism
@@ -89,7 +90,9 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.BiderivationRigidity`: a bi-derivation of a non-commutative algebra is tied to the
   commutator (why Prop. 6.2.13 gives the bracket on letters);
 * `Thesis.DistAffineTorsion` (imports `QOU`): `B_λ` has no first order data for the affine group
-  (errata E6.18, E2.6).
+  (errata E6.18, E2.6);
+* `Thesis.DistFlatness` (imports `QOU`): `Dist(G)` commutes with change of base ring, and `B_λ` is
+  flat exactly when its relations form a Gröbner–Shirshov basis.
 
 -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, hdl:10150/193802.
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138.

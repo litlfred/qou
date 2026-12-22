@@ -26,12 +26,11 @@
     "freeness",
     "main-result"
   ],
-  "leanRef": "ugb:UGB.UnitalGroebner.MainTheorem.theorem2_free",
+  "leanRef": "ugb:UGB.UnitalGroebner.NormalFormsRing.theorem2_unital",
   "text": "ugb-main-theorem-statement.md",
   "meta": {
     "paperNumber": "2",
-    "paperLocation": "§1, p. 2",
-    "formalStatus": "related-different-statement"
+    "paperLocation": "§1, p. 2"
   },
   "provenance": "authored"
 }
