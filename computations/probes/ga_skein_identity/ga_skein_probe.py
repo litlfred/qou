@@ -1,6 +1,8 @@
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 3))
 import sys, json
 from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
-sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
+sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 import sympy as sp
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps; set_compute_dps()

@@ -122,6 +122,23 @@
         "reviewed_at": "2026-12-08T00:35:58.152Z",
         "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
         "notes": "Compared .md item 1 (g ↦ η0∘g bijection Aut(τ') -> Iso(τ',τ'') in any category) and item 2 (cocycle g_ik = g_jk g_ij gives g_ii=1, g_ji=g_ij^-1) with fibre_functor_atlas_torsor = ⟨iso_torsor η₀, fibre_functor_atlas.1, .2.1⟩: exact match, cocycle is a class hypothesis not a conclusion. Proof explains both steps. Notes: the result is generic category/group theory; the QOU (C,A,τ) and G = Aut⊗(τ) framing is not used by the Lean (monoidality not modelled); 2026-11-29 caveat text is stale."
+      },
+      {
+        "field_hash": {
+          "md": "742d3078031c",
+          "ts": "25b95641052e",
+          "lean": "b2fe6013b6bb",
+          "lean_statement": "5893a859b9ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:16:32.447Z",
+        "reviewed_sha": "2a406f89017a8e3b4373de40c7bebfea7b51fb69",
+        "evidence": "Only the closing paragraph changed; it matches transition_cocycle_iff and fibreFunctors_gerbe_iff. The torsor and cocycle parts match fibre_functor_atlas_torsor."
       }
     ],
     "proof-statement-integrity": [

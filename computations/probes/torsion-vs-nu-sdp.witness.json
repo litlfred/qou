@@ -1,7 +1,7 @@
 {
   "schema": "qou-probe/torsion-vs-nu-sdp/v1",
   "bean": "qou-r307",
-  "generated": "2026-08-02T13:47:13.585369Z",
+  "generated": "2026-12-22T19:00:38.564515Z",
   "conjecture": "conj:kashaev-density-equals-sdp-multiplicity",
   "literature": {
     "garoufalidis_yoon": "arXiv:2411.03801 (1-loop = adjoint torsion, two-bridge)",
@@ -242,5 +242,14 @@
     "  8_11: \ud835\udd4b_\u03bc \u2248 -27.7238-1.3134i  (|\ud835\udd4b_\u03bc|=27.7548); \u03bd_SDP=2; |\ud835\udd4b_\u03bc\u2212\u03bd_SDP|=29.7528; Im\u22600 \u21d2 \ud835\udd4b_\u03bc\u2209\u2124: YES; equals \u03bd_SDP: NO",
     "  \u21d2 adjoint Reidemeister torsion (= NZ 1-loop) is NOT \u03bd_SDP for 6_2, 8_11: both are complex trace-field numbers of modulus \u226b {1,2}. The literal 'topological density = \u03bd_SDP integer' reading is refuted (scope-a). \u03bd_SDP\u2208{1,2} is a distinct, normalization-free object."
   ],
-  "discipline": "Evidence, not derivation. Does NOT prove the conjecture, does NOT close the Lean class-instance sorry, NOT wired to production."
+  "discipline": "Evidence, not derivation. Does NOT prove the conjecture, does NOT close the Lean class-instance sorry, NOT wired to production.",
+  "scriptFile": "torsion_nu_sdp_probe.py",
+  "scriptHash": "8df7b05edf68",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:38.870806+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
