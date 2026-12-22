@@ -25,9 +25,9 @@ The foundations the statement needs, none of which Mathlib or the corpus had as 
 * `IsNormalizedCentralPosDef`, `InF` (Biane Def. 1.3), `IsCharExpansion` (the Fourier expansion
   `ψ = Σ_λ p_λ χ^λ` of §1.2), `planchMass` (`Π_ψ(V)`).
 
-Theorem 2 is **proved** in `BianeConcentration/CharactersConcentrate.lean` (`bianeTheorem2`). Theorem 1
-is **stated, not proved**: the proof bounds the variance of `Γ(ψ)` through [B, §4] (Lemma 2.1 and the
-non-commutative moment estimates). So `BianeTheorem1` is a named hypothesis, never an axiom or `sorry`.
+Both are **proved**: Theorem 2 in `BianeConcentration/CharactersConcentrate.lean` (`bianeTheorem2`), and
+Theorem 1 from it in `BianeConcentration/MomentsConcentrate.lean` (`bianeTheorem1`). The proofs use
+characters and Jucys–Murphy elements, not the variance of `Γ(ψ)` in [B, §4].
 
 **Which theorem the corpus cites.** `observations/q-plancherel-asymptotic-skeleton.md:55` quotes the
 bound `|χ^λ(ρ) − ψ(ρ)| ≤ K(δ + q^{−1})^{1/4} q^{−l/2}`, which is **Theorem 2**, not Theorem 1
@@ -99,7 +99,7 @@ noncomputable def psiMoment (p : YoungDiagram →₀ ℝ) (l : ℕ) : ℝ :=
 
 /-! ## The two theorems -/
 
-/-- **Biane, Theorem 1** (moments concentrate). Named hypothesis.
+/-- **Biane, Theorem 1** (moments concentrate). Proved as `bianeTheorem1`.
 
 Cited result: arxiv-math-0006111v2#theorem:1 -/
 def BianeTheorem1 : Prop :=
