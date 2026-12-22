@@ -238,10 +238,12 @@
    "claim_id": "s0273-0979-1985-15304-2#theorem:6",
    "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CitedBorromeanConnectedSumAndCoendRibbon.lean:jones_connected_sum_multiplicative"
+    "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/CitedBorromeanConnectedSumAndCoendRibbon.lean:jones_connected_sum_multiplicative",
+    "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SingleCrossingChainFactorizes.lean:singleCrossingJoin_of_disjointBlock",
+    "folio/quantum-observable-universe/lean/BraidKnotOctonion/HeckeColimitMarkovTrace.lean:disjointBlock_heckeColimit"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Proved on an abstract skein carrier. Not proved: the statement for the Jones polynomial of links. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
+   "lean_note": "Proved on an abstract skein carrier, and for braids in the Iwahori-Hecke tower: tr(a g_m b) = z tr(a) tr(b) for a below level m and b above it, which is the braid form of the connected sum. Not proved: the statement for the Jones polynomial of links, which needs Markov's theorem. Earlier link withdrawn, not this result: `delta_V9_factors_via_habiroT25`.",
    "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
