@@ -1,0 +1,69 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0812.2426v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0812.2426v1#theorem:4.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.1",
+    "pages": "14-16",
+    "block": "thm-sec-025-01"
+   },
+   {
+    "claim": "arxiv-0812.2426v1#theorem:4.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.2",
+    "pages": "14-16",
+    "block": "thm-sec-025-02"
+   },
+   {
+    "claim": "arxiv-0812.2426v1#example:4.4",
+    "kind": "example",
+    "status": "none",
+    "number": "4.4",
+    "pages": "14-16",
+    "block": "ex-sec-025-04"
+   }
+  ],
+  "tally": {
+   "none": 3
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/introduction",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/856e77722501e0547183ec0c214540d3e1cedbb4/folio/quantum-observable-universe/introduction"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/856e77722501e0547183ec0c214540d3e1cedbb4/folio/quantum-observable-universe/appendix-formalisation-notes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/fluid-dynamics",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/856e77722501e0547183ec0c214540d3e1cedbb4/folio/quantum-observable-universe/fluid-dynamics"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "CATEGORICAL CENTERS AND RESHETIKHIN-TURAEV INVARIANTS",
+  "reference": "bruguieres-virelizier2008",
+  "authors": [
+   "Alain Bruguières",
+   "Alexis Virelizier"
+  ],
+  "url": "https://arxiv.org/abs/0812.2426"
+ }
+}

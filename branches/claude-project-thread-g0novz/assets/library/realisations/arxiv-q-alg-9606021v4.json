@@ -1,0 +1,133 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-q-alg-9606021v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-q-alg-9606021v4#proposition:2.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.6",
+    "pages": "4-8"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#proposition:2.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.16",
+    "pages": "8-11"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#proposition:3.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.6",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "11-15"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "15-15"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#corollary:4.1",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.1",
+    "pages": "15-15"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#corollary:4.2",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.2",
+    "pages": "15-15"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#lemma:4.4",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.4",
+    "pages": "15-15"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#lemma:3.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.5",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#proposition:5.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "15-18"
+   },
+   {
+    "claim": "arxiv-q-alg-9606021v4#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "18-19"
+   }
+  ],
+  "tally": {
+   "none": 14
+  },
+  "notListed": {
+   "remark": 10
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/856e77722501e0547183ec0c214540d3e1cedbb4/folio/quantum-observable-universe/braids-and-knots"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On associators and the Grothendieck–Teichmuller group, I",
+  "reference": "barnatan1998-associators",
+  "authors": [
+   "Dror Bar-Natan"
+  ],
+  "issued": "1998",
+  "container": "Selecta Mathematica, New Series",
+  "url": "https://arxiv.org/abs/q-alg/9606021"
+ }
+}

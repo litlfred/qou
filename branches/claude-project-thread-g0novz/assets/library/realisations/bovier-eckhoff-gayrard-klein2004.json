@@ -1,0 +1,45 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bovier-eckhoff-gayrard-klein2004",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bovier-eckhoff-gayrard-klein2004#theorem:3.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.2",
+    "pages": "407-408",
+    "block": "thm-cited-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/856e77722501e0547183ec0c214540d3e1cedbb4/folio/quantum-observable-universe/lean/ToricConicOpt"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Metastability in reversible diffusion processes I: Sharp asymptotics for capacities and exit times",
+  "reference": "bovier-eckhoff-gayrard-klein2004",
+  "authors": [
+   "Anton Bovier",
+   "Michael Eckhoff",
+   "Véronique Gayrard",
+   "Markus Klein"
+  ],
+  "issued": "2004",
+  "container": "Journal of the European Mathematical Society",
+  "url": "https://doi.org/10.4171/JEMS/14"
+ }
+}

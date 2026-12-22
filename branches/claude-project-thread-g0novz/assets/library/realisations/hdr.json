@@ -1,0 +1,435 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "hdr",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "hdr#example:1.1",
+    "kind": "example",
+    "status": "none",
+    "number": "1.1",
+    "pages": "16-16",
+    "block": "ex-sec-001-01"
+   },
+   {
+    "claim": "hdr#example:1.2",
+    "kind": "example",
+    "status": "none",
+    "number": "1.2",
+    "pages": "16-17",
+    "block": "ex-sec-002-01"
+   },
+   {
+    "claim": "hdr#example:1.3",
+    "kind": "example",
+    "status": "none",
+    "number": "1.3",
+    "pages": "16-17",
+    "block": "ex-sec-002-02"
+   },
+   {
+    "claim": "hdr#proposition:1.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "1.4",
+    "pages": "16-17",
+    "block": "prop-sec-002-03"
+   },
+   {
+    "claim": "hdr#theorem:1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5",
+    "pages": "17-20",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "hdr#theorem:1.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.6",
+    "pages": "17-20",
+    "block": "thm-sec-003-02"
+   },
+   {
+    "claim": "hdr#theorem:1.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.7",
+    "pages": "17-20",
+    "block": "thm-sec-003-03"
+   },
+   {
+    "claim": "hdr#example:2.2",
+    "kind": "example",
+    "status": "none",
+    "number": "2.2",
+    "pages": "20-21",
+    "block": "ex-sec-005-01"
+   },
+   {
+    "claim": "hdr#example:2.3",
+    "kind": "example",
+    "status": "none",
+    "number": "2.3",
+    "pages": "20-21",
+    "block": "ex-sec-005-02"
+   },
+   {
+    "claim": "hdr#example:2.4",
+    "kind": "example",
+    "status": "none",
+    "number": "2.4",
+    "pages": "21-23",
+    "block": "ex-sec-006-01"
+   },
+   {
+    "claim": "hdr#example:2.5",
+    "kind": "example",
+    "status": "none",
+    "number": "2.5",
+    "pages": "21-23",
+    "block": "ex-sec-006-02"
+   },
+   {
+    "claim": "hdr#example:2.6",
+    "kind": "example",
+    "status": "none",
+    "number": "2.6",
+    "pages": "21-23",
+    "block": "ex-sec-006-03"
+   },
+   {
+    "claim": "hdr#theorem:2.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.9",
+    "pages": "23-24",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "hdr#example:2.10",
+    "kind": "example",
+    "status": "none",
+    "number": "2.10",
+    "pages": "23-24",
+    "block": "ex-sec-007-02"
+   },
+   {
+    "claim": "hdr#theorem:2.11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.11",
+    "pages": "23-24",
+    "block": "thm-sec-007-03"
+   },
+   {
+    "claim": "hdr#example:2.12",
+    "kind": "example",
+    "status": "none",
+    "number": "2.12",
+    "pages": "24-26",
+    "block": "ex-sec-008-01"
+   },
+   {
+    "claim": "hdr#theorem:3.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.7",
+    "pages": "28-29",
+    "block": "thm-sec-011-01"
+   },
+   {
+    "claim": "hdr#example:3.9",
+    "kind": "example",
+    "status": "none",
+    "number": "3.9",
+    "pages": "28-29",
+    "block": "ex-sec-011-03"
+   },
+   {
+    "claim": "hdr#theorem:3.10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.10",
+    "pages": "29-30",
+    "block": "thm-sec-012-01"
+   },
+   {
+    "claim": "hdr#example:3.11",
+    "kind": "example",
+    "status": "none",
+    "number": "3.11",
+    "pages": "29-30",
+    "block": "ex-sec-012-02"
+   },
+   {
+    "claim": "hdr#proposition:3.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.12",
+    "pages": "29-30",
+    "block": "prop-sec-012-03"
+   },
+   {
+    "claim": "hdr#example:4.2",
+    "kind": "example",
+    "status": "none",
+    "number": "4.2",
+    "pages": "32-34",
+    "block": "ex-sec-015-01"
+   },
+   {
+    "claim": "hdr#proposition:4.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.4",
+    "pages": "34-35",
+    "block": "prop-sec-016-01"
+   },
+   {
+    "claim": "hdr#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "35-36",
+    "block": "prop-sec-017-01"
+   },
+   {
+    "claim": "hdr#proposition:4.7",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.7",
+    "pages": "35-36",
+    "block": "prop-sec-017-03"
+   },
+   {
+    "claim": "hdr#theorem:5.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.3",
+    "pages": "38-39",
+    "block": "thm-sec-019-02"
+   },
+   {
+    "claim": "hdr#proposition:5.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.6",
+    "pages": "39-41",
+    "block": "prop-sec-020-02"
+   },
+   {
+    "claim": "hdr#proposition:5.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.9",
+    "pages": "39-41",
+    "block": "prop-sec-020-05"
+   },
+   {
+    "claim": "hdr#proposition:5.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.11",
+    "pages": "41-44",
+    "block": "prop-sec-021-02"
+   },
+   {
+    "claim": "hdr#proposition:5.12",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.12",
+    "pages": "41-44",
+    "block": "prop-sec-021-03"
+   },
+   {
+    "claim": "hdr#example:5.14",
+    "kind": "example",
+    "status": "none",
+    "number": "5.14",
+    "pages": "41-44",
+    "block": "ex-sec-021-05"
+   },
+   {
+    "claim": "hdr#proposition:5.16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.16",
+    "pages": "41-44",
+    "block": "prop-sec-021-06"
+   },
+   {
+    "claim": "hdr#proposition:5.19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5.19",
+    "pages": "44-45",
+    "block": "prop-sec-022-01"
+   },
+   {
+    "claim": "hdr#theorem:5.20",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.20",
+    "pages": "45-48",
+    "block": "thm-sec-023-01"
+   },
+   {
+    "claim": "hdr#conjecture:5.22",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "5.22",
+    "pages": "45-48",
+    "block": "conj-sec-023-03"
+   },
+   {
+    "claim": "hdr#proposition:5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "5",
+    "pages": "49-51",
+    "block": "prop-sec-025-01"
+   },
+   {
+    "claim": "hdr#proposition:6.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.3",
+    "pages": "49-51",
+    "block": "prop-sec-025-02"
+   },
+   {
+    "claim": "hdr#theorem:6.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.7",
+    "pages": "51-54",
+    "block": "thm-sec-026-03"
+   },
+   {
+    "claim": "hdr#proposition:6.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.10",
+    "pages": "51-54",
+    "block": "prop-sec-026-05"
+   },
+   {
+    "claim": "hdr#theorem:6.23",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.23",
+    "pages": "57-68",
+    "block": "thm-sec-028-02"
+   },
+   {
+    "claim": "hdr#corollary:6.31",
+    "kind": "corollary",
+    "status": "none",
+    "number": "6.31",
+    "pages": "57-68",
+    "block": "cor-sec-028-08"
+   },
+   {
+    "claim": "hdr#proposition:6.33",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.33",
+    "pages": "57-68",
+    "block": "prop-sec-028-10"
+   },
+   {
+    "claim": "hdr#theorem:6.34",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.34",
+    "pages": "57-68",
+    "block": "thm-sec-028-11"
+   },
+   {
+    "claim": "hdr#theorem:6.35",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.35",
+    "pages": "57-68",
+    "block": "thm-sec-028-12"
+   },
+   {
+    "claim": "hdr#theorem:6.37",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.37",
+    "pages": "57-68",
+    "block": "thm-sec-028-14"
+   },
+   {
+    "claim": "hdr#theorem:6.38",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.38",
+    "pages": "57-68",
+    "block": "thm-sec-028-15"
+   },
+   {
+    "claim": "hdr#theorem:6.41",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.41",
+    "pages": "57-68",
+    "block": "thm-sec-028-17"
+   },
+   {
+    "claim": "hdr#proposition:6.46",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.46",
+    "pages": "57-68",
+    "block": "prop-sec-028-19"
+   },
+   {
+    "claim": "hdr#proposition:6.47",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.47",
+    "pages": "57-68",
+    "block": "prop-sec-028-20"
+   },
+   {
+    "claim": "hdr#proposition:6.49",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.49",
+    "pages": "57-68",
+    "block": "prop-sec-028-21"
+   }
+  ],
+  "tally": {
+   "none": 50
+  },
+  "notListed": {
+   "remark": 28
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/856e77722501e0547183ec0c214540d3e1cedbb4/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Hecke algebras, generalisations and representation theory",
+  "reference": "chlouveraki2016-hdr",
+  "authors": [
+   "Maria Chlouveraki"
+  ],
+  "issued": "2016",
+  "url": "https://theses.hal.science/tel-01411063"
+ }
+}
