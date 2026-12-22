@@ -5,12 +5,12 @@
     "script": "qbeta/qborel_growth_budget_probe.py"
   },
   "witness": {
-    "scriptCommitSha": "6cd4f956722fd6c66df4f585ddcf5a19d544fef0"
+    "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77"
   },
   "inputs": {
     "kernel_recurrence": "t_n = q^{n-d} * t_{n-d}, t_0..t_{d-1} = 1 (RSZ 3.3)",
     "coefficient_growth": "deg_q(c_n) = n^2",
-    "coefficient_growth_status": "PROVED sorry-free: QOU.QBeta.cCoeff_natDegree (content/quantum-observable-universe/lean/QOU/QBeta/C1InfDegreeLaw.lean)",
+    "coefficient_growth_status": "PROVED sorry-free: QOU.QBeta.cCoeff_natDegree (folio/quantum-observable-universe/lean/QOU/QBeta/C1InfDegreeLaw.lean)",
     "n_asymptotic": 400,
     "d_values": [
       1,
@@ -258,5 +258,14 @@
   },
   "verdict": "scope-(a): the UNRAMIFIED B_{q,d} applied directly to sum c_n x^{-n} cannot converge for any tested d. This is a degree-consistency computation, not a theorem about RSZ. Candidate resolutions (ramification forced / normalization mismatch / slope-to-level convention) are stage S1, bean qou-qbg2.",
   "wired_to_production": false,
-  "is_fit": false
+  "is_fit": false,
+  "scriptFile": "qborel_growth_budget_probe.py",
+  "scriptHash": "7948ce011425",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:01:30.101853+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -4,7 +4,7 @@ export default remark({
   label: "rem:swampland-no-global-symmetry",
   title: "Swampland correspondence: observability and the absence of global symmetries",
   interprets: "def:quantum-observable-universe",
-  uses: ["def:quantum-observable-universe"],
+  uses: ["def:quantum-observable-universe", "rem:fibre-functor-rigidity"],
   tags: [
     "swampland",
     "global-symmetry",
