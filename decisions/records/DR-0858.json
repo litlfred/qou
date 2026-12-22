@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1118",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1118",
+      "ref": "docs/coordination/owner-rulings.md#L1124",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1124",
       "quote": "We don't need things in the paper that were historical only relative to the construction of the paper itself. Those are more like audit logs. It's only historical if it's referencing external as prior art or something like that"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1118"
+      "note": "from owner-rulings.md line 1124"
     }
   ],
   "summary": "The paper keeps no history of its own construction",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1118",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1124",
   "tags": {
     "roles": [
       "adjudicator",

@@ -103,7 +103,7 @@ theorem knot_operator_product_collapse
 
     where:
     (i)   P(q) = Π V̂_j(q) is the Skein polynomial in Gröbner normal form
-    (ii)  log_q is the q-natural logarithm counting exceptional divisor levels
+    (ii)  log_q is the base-q logarithm counting exceptional divisor levels
     (iii) F(τ(r,s), N) is the knot operator (Markov trace of τ·T_β on active shells)
     (iv)  The product collapses to a single term (shell cancellation)
     (v)   The decomposition is exact — terminates at degree 2 on Σ₄

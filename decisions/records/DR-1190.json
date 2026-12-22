@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1209",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1209",
+      "ref": "docs/coordination/owner-rulings.md#L1215",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1215",
       "quote": "Yes, where digits match"
     },
     {
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1209"
+      "note": "from owner-rulings.md line 1215"
     }
   ],
   "summary": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1209",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1215",
   "tags": {
     "roles": [
       "adjudicator",

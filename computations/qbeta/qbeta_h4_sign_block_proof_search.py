@@ -69,7 +69,7 @@ logs = [mp.log(abs(v)) for v in basis_vals]
 try:
     rel = mp.pslq(logs, tol=1e-15, maxcoeff=100)
     if rel:
-        print("Found relation!")
+        print("Found relation! (numerically identified by PSLQ at tol 1e-15, not proved)")
         print(f"Relation coefficients: {rel}")
         a0 = rel[0]
         if a0 != 0:
@@ -89,7 +89,7 @@ print("\nRunning Additive PSLQ search...")
 try:
     rel2 = mp.pslq(basis_vals, tol=1e-15, maxcoeff=100)
     if rel2:
-        print("Found relation!")
+        print("Found relation! (numerically identified by PSLQ at tol 1e-15, not proved)")
         print(f"Relation coefficients: {rel2}")
         a0 = rel2[0]
         if a0 != 0:

@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1345",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1345",
+      "ref": "docs/coordination/owner-rulings.md#L1351",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1351",
       "quote": "Fix all 30 in batches now"
     }
   ],
@@ -81,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1345"
+      "note": "from owner-rulings.md line 1351"
     }
   ],
   "summary": "All 30 remaining vacuous Lean theorems are restated as honest statements now, in about four PRs and with no further card: the Gram–Plancherel existential (bean qou-ekga), the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1345",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1351",
   "tags": {
     "roles": [
       "adjudicator",

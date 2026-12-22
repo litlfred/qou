@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1316",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1316",
+      "ref": "docs/coordination/owner-rulings.md#L1322",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1322",
       "quote": "All three, as a sequence"
     },
     {
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1316"
+      "note": "from owner-rulings.md line 1322"
     }
   ],
   "summary": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1316",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1322",
   "tags": {
     "roles": [
       "adjudicator",

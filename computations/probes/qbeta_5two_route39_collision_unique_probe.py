@@ -40,8 +40,7 @@ would be proving something false. G4 measures it rather than assuming it away.
 import json
 import pathlib
 
-from mpmath import (cos, fabs, findroot, mp, mpf, nstr, pi, polyroots, re, sin,
-                    sqrt)
+from mpmath import (acos, cos, fabs, mp, mpf, nstr, pi, re, sin, sqrt)
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -49,13 +48,14 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots, real_root_in  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 def real_root(c):
     """The unique root of `unitCubic c t = t^3 - 2ct^2 + (2c+1)t - 1` in (0,1)."""
-    rs = polyroots([1, -2 * c, 2 * c + 1, -1], maxsteps=200, extraprec=200)
+    rs = certified_poly_roots([1, -2 * c, 2 * c + 1, -1])
     cands = [re(r) for r in rs if fabs(r.imag) < mpf(10) ** -25 and 0 < re(r) < 1]
     assert len(cands) == 1, f"c={c}: {len(cands)} roots in (0,1)"
     return cands[0]
@@ -152,7 +152,7 @@ def main() -> int:
     })
 
     # ---- G4: E HAS A SECOND ROOT, and it is out of range --------------------
-    roots = [re(r) for r in polyroots([1, -2, 7, -6, 1], maxsteps=200, extraprec=200)
+    roots = [re(r) for r in certified_poly_roots([1, -2, 7, -6, 1])
              if fabs(r.imag) < mpf(10) ** -25]
     in01 = sorted(r for r in roots if 0 < r < 1)
     t_lo = min(real_root(cos(pi * mpf(i + 1) / (N + 1))) for i in range(N))
@@ -194,10 +194,9 @@ def main() -> int:
     })
 
     # ---- G6: the crossing itself, and its t --------------------------------
-    def d_of(ph):
-        return pair_disc(ph)[0]
-
-    phi0 = findroot(d_of, mpf("2.4"))
+    # cos(phi_0) is the root in [-1, 0] of disc_y(unitCubic c y) = 16c^4 - 48c^3 + 28c^2
+    # + 12c - 31: an exact algebraic number (minimal polynomial + isolating interval).
+    phi0 = acos(real_root_in([16, -48, 28, 12, -31], -1, 0).approx())
     t0 = real_root(cos(phi0))
     c0 = cos(phi0)
     _r36_doc = json.loads(

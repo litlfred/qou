@@ -71,6 +71,10 @@ from qbeta_ck_sseries_exact_rational import (  # noqa: E402
     q, simp, ser_add, ser_mul, ser_scale, ser_inv, ser_sqrt,
     ser_log1, ser_cos0, rat_series, load_net_symbolic, ser_div,
 )
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 mp.mp.dps = 60
 HERE = Path(__file__).resolve().parent
@@ -194,7 +198,7 @@ def main() -> int:
             V = mp.mpf("nan"); vlerr = str(e)
         # Padé poles = Borel-plane singularities (roots of denominator)
         try:
-            pd_roots = mp.polyroots(pden[::-1], maxsteps=200, extraprec=200) if len(pden) > 1 else []
+            pd_roots = poly_roots(pden[::-1]) if len(pden) > 1 else []
         except Exception:
             pd_roots = []
         pd_roots = [r for r in pd_roots if abs(r) > mp.mpf("1e-9")]

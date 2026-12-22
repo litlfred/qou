@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L407",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L407",
+      "ref": "docs/coordination/owner-rulings.md#L411",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L411",
       "quote": "Explore schur.tension … 2 … 1 2 … Prove they are units... … 1 can you derive ? … 1 2 in audit … Keep pushing … 1 2 … 1 / Try more on derivarion … All"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 407"
+      "note": "from owner-rulings.md line 411"
     }
   ],
   "summary": "F_Bor text: state the proton's `/q³` as asserted, not derived",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L407",
+  "targetLabel": "docs/coordination/owner-rulings.md#L411",
   "tags": {
     "roles": [
       "adjudicator",

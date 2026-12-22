@@ -23,73 +23,13 @@ mass") is **not** a result of this module. It is the remark
 tracked by bean `qou-y6b1`: it needs hypothesis (D) to be derived and a
 comparison of `𝔪(ϱ₀) = ∫_A ∘ Ψ ∘ ϱ₀ ∈ R` (no trace, no norm) with a norm of
 a trace, which `R` does not carry.
-
-## Legacy declarations
-
-The first section (`alpha`, `tauHat`, `trFrob`, `mnorm`, `baseTrace`,
-`baseMass` as `opaque` reals, the class `CatDescendedInputs` and the theorem
-`cat_descended_is_base_mass`) is the older encoding of that reading. Its two
-steps are fields of `CatDescendedInputs`, so it proves nothing about the mass;
-it is no longer any block's `lean.ref` and is kept only until it is retired
-(bean `qou-y6b1`).
 -/
 
 namespace QOU.TopologicalMass
 
-namespace CatDescended
-
-/-- Categorical mass integrand `α = (∫_A ⊗ id) ∘ Δ ∘ ϱ` at level
-    `n + 1` (modelled in the observation algebra, here `ℝ`). -/
-opaque alpha : ℝ
-
-/-- Descent projection `τ̂ₙ` on the level-`(n+1)` integrand. -/
-opaque tauHat : ℝ → ℝ
-
-/-- Frobenius categorical trace `tr` at level `n + 1`. -/
-opaque trFrob : ℝ → ℝ
-
-/-- Mass norm `‖·‖` (archimedean). -/
-opaque mnorm : ℝ → ℝ
-
-/-- The base-level trace `tr₀(α₀)` of the descended cycle `ϱ₀`. -/
-opaque baseTrace : ℝ
-
-/-- The base-level mass `𝔪(ϱ₀)`. -/
-opaque baseMass : ℝ
-
-class CatDescendedInputs : Prop where
-  /-- Open input 1 -/
-  trace_compat : trFrob (tauHat alpha) = baseTrace
-  /-- Open input 2 -/
-  base_norm : mnorm baseTrace = baseMass
-
--- `descended_trace_is_base_trace` restated the hypothesis `CatDescendedInputs.trace_compat` as a theorem and derived nothing;
--- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
--- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CatDescendedInputs.trace_compat`.
-
--- `base_mass_is_norm_of_base_trace` restated the hypothesis `CatDescendedInputs.base_norm` as a theorem and derived nothing;
--- retired to fsh-guts/retired-lean/vacuous-batch3/ on 2026-12-15 (owner card
--- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CatDescendedInputs.base_norm`.
-
-end CatDescended
-
-open CatDescended in
-/-- **Descended term equals the base-level mass**
-    ([`lem:topological-mass-cat-descended`]).
-
-`‖tr(τ̂ₙ(α))‖ = 𝔪(ϱ₀)`.  *Derived* (not assumed): rewrite the trace of
-the descended integrand to the base-level trace (open input 1), then
-identify its mass norm with the base-level mass (open input 2). -/
-theorem cat_descended_is_base_mass [CatDescendedInputs] :
-    mnorm (trFrob (tauHat alpha)) = baseMass := by
-  rw [CatDescendedInputs.trace_compat]
-  exact CatDescendedInputs.base_norm
-
 /-! ## The trace identity of the proof, over a generic commutative ring
 
-The declarations above carry every operator as an `opaque` real and both steps
-of the narrative as fields of `CatDescendedInputs`, so they prove nothing about
-the mass.  The theorems below state what the narrative proof actually proves,
+The theorems below state what the narrative proof actually proves,
 with the operators as linear maps of finite free modules over a generic
 commutative ring `R` (§7c):
 

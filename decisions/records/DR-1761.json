@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L55",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L55",
+      "ref": "docs/coordination/owner-rulings.md#L59",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L59",
       "quote": "q factor form QO and Qou axioms on jet … One forward jet step"
     }
   ],
@@ -74,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 55"
+      "note": "from owner-rulings.md line 59"
     }
   ],
   "summary": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L55",
+  "targetLabel": "docs/coordination/owner-rulings.md#L59",
   "tags": {
     "roles": [
       "adjudicator",
