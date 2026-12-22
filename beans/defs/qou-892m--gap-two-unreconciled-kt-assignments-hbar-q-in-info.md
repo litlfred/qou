@@ -2,14 +2,14 @@
 # qou-892m
 $schema: bean/1.0.0
 title: 'GAP: two unreconciled kT assignments -- hbar_q in information-theory vs E_0 in the binding law'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-19T17:31:15Z
-updated_at: 2026-11-27T14:18:22Z
+updated_at: 2026-12-22T11:39:47Z
 parent: qou-v2om
 ---
 
@@ -56,3 +56,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: GAP: two unreconciled kT assignments -- hbar_q in information-theory vs E_0 in the binding law. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+_2026-12-22T11:39:47Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
