@@ -26,3 +26,8 @@ Z^(1/3) retired: fails held-out chalcogen (13.6 %) and pnictogen (18.8 %) series
 - q-root per CAL (588 formulas r*q^(j/n)): chance level in all three units; CAL-2 has no corpus length target.
 - 3A-strand bound-state search (A=2,3,4, full-twist-power proxy): no root, all channel contents positive (scope a). Another crossing-to-volume map is not excluded.
 - Open: Lean for "3 CAL = 3 length units" is definitional (L_i E_i = hbar c), judged notation, not written.
+
+## 2026-12-22 — two open notes answered on main (PR 14249)
+- "Lean for 3 CAL = 3 length units ... not written": now written, QOU/FluidDynamics/CalibrationLengths.lean (prop:calibration-lengths), and it shows the calibration masses give two length units, not three; the Cal_q length is L_beta = f_beta(q) lambda_C.
+- "CAL-2 has no corpus length target": L_beta is that target. The q-root search could be re-run against L_beta (preregister first).
+Source: thread "Find open derivations the length scale closes", https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCvJrPWRLBAuNwt7puBLHLm.

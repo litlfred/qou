@@ -18,3 +18,6 @@ blocked_by:
 Open question DR-1111 in the decision log (decisions/records/DR-1111.json): can named choice N47 be derived, merged or retired, or must it stay a choice?
 
 Register row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group "Nuclear length and conventions"). Rests on: N46. Changing or retiring the choice needs the owner's card.
+
+## 2026-12-22 — narrowed by prop:calibration-lengths (PR 14249)
+Clause 1 proves every length monomial in hbar, c, m_e, m_pi is lambda_C (m_pi/m_e)^e, so lambda-bar_pi is the only hadronic length unit the calibrations give. N47's remaining content is the pure numbers d = (3/2) lambda-bar_pi and a/d = 1/3. Narrowing the row is a content change: offered to the owner on a card in thread "Find open derivations the length scale closes", https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCvJrPWRLBAuNwt7puBLHLm. Not done without the owner's answer.
