@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "buras-ellis-gaillard-nanopoulos1978",
+  "type": "article-journal",
+  "title": "Aspects of the grand unification of strong, weak and electromagnetic interactions",
+  "author": [
+    {
+      "family": "Buras",
+      "given": "A. J."
+    },
+    {
+      "family": "Ellis",
+      "given": "J."
+    },
+    {
+      "family": "Gaillard",
+      "given": "M. K."
+    },
+    {
+      "family": "Nanopoulos",
+      "given": "D. V."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "135",
+  "issue": "1",
+  "page": "66-92",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "DOI": "10.1016/0550-3213(78)90214-6",
+  "URL": "https://doi.org/10.1016/0550-3213(78)90214-6",
+  "note": "Verified from scilit record 2026-12-18 (T6-lit). b-tau unification with running (P2, P6). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

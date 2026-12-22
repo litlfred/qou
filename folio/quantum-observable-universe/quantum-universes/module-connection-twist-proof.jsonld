@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/def-categorical-connection"
   ],
   "leanRef": "qou:MathlibExt.ModuleConnection.module_connection_twist",
+  "leanVerified": true,
   "text": "module-connection-twist-proof.md",
   "provenance": "authored"
 }

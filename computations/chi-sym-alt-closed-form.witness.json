@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T17:24:13.939157+00:00",
-  "commitSha": "4ea4510900645c35f8cb194cb739a14dbeddc262",
+  "computedAt": "2026-12-20T21:47:28.432708+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "D: n_ud(atom_braid_word_3A) = 2A",
@@ -134,11 +134,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 20,
   "computation": "chi-sym-alt-closed-form",
   "scriptFile": "chi_sym_alt_closed_form.py",
-  "scriptHash": "14c7fc8c120c",
-  "scriptCommitSha": "4ea4510900645c35f8cb194cb739a14dbeddc262",
+  "scriptHash": "cc28124c5931",
+  "scriptCommitSha": "212613cdb4fa4de977bf3761198a80a6efd8a80e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -147,13 +147,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {

@@ -1,9 +1,9 @@
 {
   "description": "Derived p-shell Coulomb shape factor f(Z), 3 <= Z <= 8 (0s^2 0p^(Z-2) charge filling, nu = l + 1/2, step 1/q0, n = 0). Read by coulomb_energy.shape_factor(A, 'derived', Z) for 5 <= A <= 16.",
-  "producer": "computations/probes/coulomb_pshell_shape/coulomb_pshell_shape_probe.py",
+  "scriptFile": "computations/probes/coulomb_pshell_shape/coulomb_pshell_shape_probe.py",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "mp_dps": 60,
+  "mp_dps": 70,
   "data": {
     "selected": "primary n_p = 0",
     "f_s_shell": "0.52001056299485086246584010722661692367767289983174",

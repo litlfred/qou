@@ -2,10 +2,12 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:cyclotomic-dimension-synthesis-all-depths",
+  proofs: ["prf:cyclotomic-dimension-synthesis-all-depths-sketch"],
   title:
     "Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even",
-  uses: ["conj:cyclotomic-depth3-dimension-synthesis"],
+  uses: ["conj:cyclotomic-depth3-dimension-synthesis", "prop:cyclotomic-dimension-upper-bound"],
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "Split (bean qou-skf0): the upper bound, for the real realisation (span of Re and Im of Li_n at the K-th roots modulo Q pi^n + Q zeta(n)), is now `prop:cyclotomic-dimension-upper-bound` with Lean. Missing step: Q-linear independence of the surviving right-parity values modulo that line, which is open. Correction: the sketch claim that n = 2 equality is an unconditional theorem (Bloch-Suslin) is wrong. Borel and Bloch-Suslin give the rank of the regulator lattice, not Q-independence of the individual Clausen values, so n = 2 is open too." },
     {
       kind: "status",
       date: "2026-11-21",

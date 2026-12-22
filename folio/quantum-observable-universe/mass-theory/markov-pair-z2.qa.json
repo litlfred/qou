@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c4ca6f64b441",
+          "ts": "4bfb6fd1c98e",
+          "lean": "a6885af24407",
+          "lean_statement": "de048112e5ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-session_0151ZZJyjnZMK9NuavehPVTU",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T04:05:53.919Z",
+        "reviewed_sha": "f3320bb83d0db1962eaf504304f8f3537e2347b7",
+        "evidence": "Statement (md lines 1-15): tr_M(σ_i σ_j) = z² for 0 ≤ i < j in H_n, n > j. Lean QOU.Hecke.markov_pair_z2_of_lt (HeckeTemperleyLieb/MarkovPairZ2.lean:68) proves T.tr (T.g i * T.g j) = T.z * T.z for i < j for any Markov trace T, so it covers the stated z = q³/(q²+1) and agrees with the md's convention-independence paragraph. Proof is two Markov-axiom steps, sorry-free.",
+        "notes": "Re-check after prose edit at md line 120 (sanity-check rows sentence); statement and Lean unchanged."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T04:05:53.919Z"
+}

@@ -4,7 +4,6 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.JimboGL
 import BraidKnotOctonion.QuantumGLHWBranching
-import BraidKnotOctonion.QuantumGLCommutant
 import BraidKnotOctonion.QuantumGLHWDim
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.Projection
@@ -73,7 +72,11 @@ theorem slice_jimbo_heckeIncl (q : K) (hq : q ≠ 0) (m : ℕ) (x : Hecke K q q�
 theorem jimbo_heckeIncl_mem_peelSpace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) (x : ℕ)
     (z : Hecke K q q⁻¹ m) {v : (Fin (m + 2) → Fin d) → K} (hv : v ∈ peelSpace q m μ x) :
     jimbo d q hq (m + 1) (heckeIncl K q q⁻¹ m z) *ᵥ v ∈ peelSpace q m μ x :=
-  ⟨mulVec_mem_hwSpace (jimbo_mem_commutant q hq (m + 1) _) hv.1, fun y hy => by
+  ⟨by
+    have h := QuantumGLRing.apply_mem_hwSpaceOf (QuantumGLRing.rhoGL_mem_commutant q q⁻¹
+      (mul_inv_cancel₀ hq) (m + 1) (heckeIncl K q q⁻¹ m z)) hv.1
+    rw [rhoGL_inv_eq] at h
+    exact h, fun y hy => by
     rw [slice_jimbo_heckeIncl, hv.2 y hy, mulVec_zero]⟩
 
 omit [NeZero d] in
@@ -95,7 +98,7 @@ omit [NeZero d] in
 /-- The `x`-slice of `P_x`, landing in `HW_{μ − e_x}`. -/
 def peelSlice (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) (x : Fin d) :
     peelSpace q m μ x →ₗ[K] hwSpace q m (μ - Pi.single x 1) where
-  toFun v := ⟨slice v.1 x, slice_mem_hwSpace q hq m μ v.2⟩
+  toFun v := ⟨slice v.1 x, hwSpaceOf_inv_eq q m (μ - Pi.single x 1) ▸ slice_mem_hwSpace q hq m μ v.2⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -212,7 +215,7 @@ noncomputable def hwTrace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ)
     (z : Hecke K q q⁻¹ m) : K :=
   LinearMap.trace K (hwSpace q m μ)
     ((Matrix.mulVecLin (jimbo d q hq m z)).restrict fun _ hv =>
-      mulVec_mem_hwSpace (jimbo_mem_commutant q hq m z) hv)
+      endOf_jimbo_mem_hwSpace q hq m z hv)
 
 /-- The trace of the restricted action `ι z` (`z ∈ H_{m+1}`) on the peel piece `P_k`. -/
 noncomputable def peelTrace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ)
@@ -224,7 +227,7 @@ noncomputable def peelTrace (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ
 theorem peelTrace_zero (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) (z : Hecke K q q⁻¹ m) :
     peelTrace q hq m μ z 0 = hwTrace q hq (m + 1) μ (heckeIncl K q q⁻¹ m z) := by
   unfold peelTrace hwTrace
-  exact trace_restrict_congr _ (peelSpace_zero q m μ) _ _
+  exact trace_restrict_congr _ ((peelSpace_zero q m μ).trans (hwSpaceOf_inv_eq q (m + 1) μ)) _ _
 
 theorem peelTrace_d (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) (z : Hecke K q q⁻¹ m) :
     peelTrace q hq m μ z d = 0 := by
@@ -250,10 +253,14 @@ theorem finrank_hwSpace_succ_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter.
     Module.finrank L (hwSpace q (m + 1) μ)
       = ∑ x : Fin d, Module.finrank L (hwSpace q m (μ - Pi.single x 1)) := by
   have hq2 := sub_inv_ne_zero_of_notRootOfUnity hq hgen
-  refine le_antisymm (finrank_hwSpace_succ_le q hq m μ) ?_
-  rw [finrank_hwSpace_eq_numSYT q hq hgen (m + 1) μ hμ hsum]
-  exact sum_finrank_hwSpace_sub_le_numSYT q hq hq2 hgen m μ hμ hsum
-    (finrank_hwSpace_le_numSYT q hq hq2 hgen m)
+  have hof : Module.finrank L (QuantumGLRing.hwSpaceOf q q⁻¹ (m + 1) μ)
+      = ∑ x : Fin d, Module.finrank L (QuantumGLRing.hwSpaceOf q q⁻¹ m (μ - Pi.single x 1)) := by
+    refine le_antisymm (finrank_hwSpace_succ_le q hq m μ) ?_
+    rw [finrank_hwSpace_eq_numSYT q hq hgen (m + 1) μ hμ hsum]
+    exact sum_finrank_hwSpace_sub_le_numSYT q hq hq2 hgen m μ hμ hsum
+      (finrank_hwSpace_le_numSYT q hq hq2 hgen m)
+  rw [← hwSpaceOf_inv_eq, hof]
+  exact Finset.sum_congr rfl fun x _ => by rw [hwSpaceOf_inv_eq]
 
 theorem sum_fin_add_last {M : Type*} [AddCommMonoid M] (g : ℕ → M) (n : ℕ) :
     ∑ x : Fin n, g x + g n = g 0 + ∑ x : Fin n, g ((x : ℕ) + 1) := by
@@ -277,7 +284,7 @@ theorem peelSlice_surjective (q : L) (hq : q ≠ 0) (hgen : GenericParameter.Not
   have hrb : ∀ x : Fin d, r x ≤ b x := fun x => Submodule.finrank_le _
   have h0 : a 0 = ∑ x, b x := by
     simp only [ha, hb]
-    rw [peelSpace_zero]; exact finrank_hwSpace_succ_eq q hq hgen m μ hμ hsum
+    rw [peelSpace_zero, hwSpaceOf_inv_eq]; exact finrank_hwSpace_succ_eq q hq hgen m μ hμ hsum
   have hd : a d = 0 := by simp only [ha]; rw [peelSpace_d, finrank_bot]
   have htel := sum_fin_add_last a d
   have hle : ∀ x ∈ (Finset.univ : Finset (Fin d)), a x ≤ a ((x : ℕ) + 1) + b x := fun x _ => by

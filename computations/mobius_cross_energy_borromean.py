@@ -156,10 +156,11 @@ def main() -> None:
         source=(f"At a = b the three orthogonal circles TOUCH: min separation "
                 f"squared = {mp.nstr(mind_equal, 6)}. Measured, not assumed -- "
                 f"it is why the family needs a != b at all."))
-    wb.add_assertion(
-        name="TOPOLOGY_NOT_VERIFIED_across_the_scan",
-        computed=0, expected=0, tolerance=0, unit="boolean",
-        source=(
+    # A recorded gap, not a check: it was an assertion comparing 0 with 0, which
+    # passes by construction (work item qou-26f2). Kept as data, same wording.
+    wb.add_data("topology_verified_across_the_scan", {
+        "verified": False,
+        "reason": (
             "DELIBERATE ZERO, recording a known gap rather than a result. "
             "Nothing here checks that the configuration stays BORROMEAN as a/b "
             "varies -- only that the components do not touch. The Hopf "
@@ -172,7 +173,8 @@ def main() -> None:
             "carrier, so there is no linking-number guard to write. But less "
             "likely is not verified. The family minimum above must NOT be "
             "cited as the Borromean energy minimum until the topology is "
-            "checked."))
+            "checked."),
+    })
     out = wb.save()
 
     print(f"10*pi^2                    = {mp.nstr(ten_pi2, 20)}")

@@ -1,5 +1,7 @@
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDistinct
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
+import QOU.Transcendental.Realisation.OldVolumeDecimalRealisation
 
 /-!
 # The decimal-literal volume carriers cannot hold (conjecture audit, chunk C follow-up)
@@ -32,8 +34,7 @@ theorem vol_4_1_eq_rat : vol_4_1 = ((2029883212819307250042405 / 10 ^ 24 : ℚ) 
   simp only [QOU.KnotTheory.vol_figure_eight]
   push_cast; norm_num
 
-theorem vol_5_2_eq_rat : vol_5_2 = ((282812208833078 / 10 ^ 14 : ℚ) : ℝ) := by
-  unfold vol_5_2
-  push_cast; norm_num
+/- `vol_5_2_eq_rat` is proved in `QOU.Core.OldVolumeDecimalCarriers` (same namespace,
+re-exported via `HyperbolicVolumeTranscendence`). -/
 
 end QOU.Audit.ChunkC

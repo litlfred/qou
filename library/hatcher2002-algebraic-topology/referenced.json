@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Algebraic Topology",
+    "version": "2002 (author's free online edition)",
+    "document_number": "Hatcher AT, author's online edition (ATpage)",
+    "date": "2002",
+    "publisher": "Allen Hatcher; Cambridge University Press (author's free online edition)"
+  },
+  "source": {
+    "file": "Hatcher_Allen_-_Algebraic_Topology.pdf",
+    "sha256": "6807776e7ba6d864aa5415592702e0ecfb9fba3765005882b46b32fc5131e6be",
+    "bytes": 3676434,
+    "mtime": "2026-12-18T21:27:30Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record and the excerpts below."
+  },
+  "withheld": {
+    "what": "all text, figures and tables except the short excerpts below",
+    "why": "Owner fair-use ruling (Carl, 2026-12-04; 2026-12-18 21:28Z 'update KG w/ fair use example of good intro/exposition'). Short quotations for commentary on expository practice, attributed and linked back to the source."
+  }
+}

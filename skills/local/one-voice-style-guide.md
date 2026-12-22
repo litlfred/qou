@@ -101,6 +101,25 @@ dimension of the `expo-milnor-clarity` QA param (below):
    as "clearly"). Over-explaining the obvious and hand-waving the hard
    part are the same defect: both waste the reader's attention.
 
+### Three exemplars: Milnor, Hatcher, Vakil (owner, 2026-12-19)
+
+The exposition audit reads every block against three authors, not one.
+Owner, verbatim: *"milnor audit = milnor + hatcher + the third person"*,
+the third being Vakil, the other exemplar already held for overviews
+([`section-overview`](section-overview.md) §Exemplars; excerpts in
+[`docs/exposition-exemplars/`](../../docs/exposition-exemplars/)).
+
+| Exemplar | What a block takes from it | Hallmarks it sharpens |
+|---|---|---|
+| **Milnor** (*Morse Theory*, *Characteristic Classes*) | Economy: short declarative sentences, no wasted words, heavy tools framed as the exact tool. | H1, H4, H6, H7 |
+| **Hatcher** (*Algebraic Topology*, Ch. 1 opening) | The problem first, in one sentence, then one guiding image or example before the formal definition ("let us look at a few preliminary examples before giving the formal definitions"). | H2, H3 |
+| **Vakil** (*The Rising Sea*, §1.1) | Motivation that names the bottleneck the new object removes, built from things the reader already knows; a forward reference states a logical dependency, never a table of contents. | H3, H5, H8 |
+
+A block passes the audit when it reads as economical as Milnor, opens on
+its problem and a concrete anchor as Hatcher does, and motivates each new
+object by the obstacle it clears as Vakil does. Short attributed quotes
+only; the books stay in qou-private (light-ingest rule, 2026-12-04).
+
 These are enforced two ways: (a) as **author guidance** here in the
 one-voice profile — write to them from the first draft; and (b) as an
 explicit **agentic-QA sidecar param**, `expo-milnor-clarity`, an
@@ -237,6 +256,16 @@ Chapter openings (`lead: true`) and overview / key-results sections are the cold
 2. **Zero `Status:` / `Class:` audit-log fragments.** Weave derivation status (*proved from the axioms*, *conditional on named premises*, *selected across a finite scan*, *still open*) naturally into complete English sentences.
 3. **Zero undefined forward glyphs or internal slang.** Do not drop raw symbols (`\dim\tau(V) = 2`, `Q = 2/3`, `\tau_0(T_i) = 0`, `z_D`) or internal shorthand (`a selected cell`, `the derived mass tower`) ahead of their definitions.
 4. **Unit-free human context alongside precision figures.** Pair parts-per-million / parts-per-billion figures with plain percentages or experimental standard-deviation context so a mathematician or general scientific reader can gauge every comparison immediately.
+
+### Section and chapter overview rule (STRICT, owner 2026-12-18)
+
+Every chapter and every section opens with a narrative overview block:
+hook, central goal, local roadmap with logical dependencies (no empty
+signposting), optional standing conventions; about 100 to 250 words for a
+section. Every chapter also carries a `prose:<chapter>-chapter-thread`
+block that walks its sections. The overview must match what the section
+actually proves. Full rule and review procedure:
+[`section-overview`](section-overview.md).
 
 ## Title Conventions (chapter / section / subsection)
 

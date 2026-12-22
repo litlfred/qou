@@ -7,12 +7,18 @@ import Mathlib.RingTheory.Adjoin.Basic
 /-!
 # QOU.Archimedean.rj_canonical_inner_product — Rosso–Jones inner product, convention D
 
-**Proposition** ([`prop:rj-canonical-inner-product`](../../../predicted-spectra/rj-canonical-inner-product.md)).
+**Proposition** ([`prop:rj-canonical-inner-product`](../../../knots-particles-confinement/rj-canonical-inner-product.md)).
 
 Hecke relation `(σ − q)(σ + q⁻¹) = 0`, `[n] = (qⁿ − q⁻ⁿ)/(q − q⁻¹)` (`qIntBal`),
 Markov parameter `z = q³/(q² + 1) = q²/[2]` (convention D).
 
-## What this file proves (sorry-free, over a generic field `R`)
+## What this file proves (sorry-free, over a generic commutative ring `R`)
+
+Base ring (§7c): `q⁻¹` is `Ring.inverse q`, and the conditions `q ≠ 0`, `q² ≠ 1`, `q² + 1 ≠ 0`
+are "`q`, `q² − 1`, `q² + 1` are units" (the same conditions over a field). The field forms of
+the headline results (`h2Trace_rossoJones_field`, `h3_markov_rossoJones_field`,
+`rj_canonical_inner_product_field`, `markovZD_eq_div`) are corollaries at the end.
+
 
 * `markovZD_eq` — the block's `z = q²/[2]` is `z_D = q³/(q²+1)`.
 * `hookContent_row` — the hook-content product of the one-row shape `(r)`:
@@ -84,44 +90,62 @@ namespace QOU.Archimedean
 
 open QOU.QInteger Finset
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-! ### Small quantum integers -/
 
-theorem qIntBal_one (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) : qIntBal q 1 = 1 := by
-  have h : q - q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
-  simp [qIntBal_def, h]
+/-- `q − q⁻¹ = (q² − 1) q⁻¹` is a unit. -/
+theorem isUnit_sub_ri (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) : IsUnit (q - ri q) := by
+  have e := Ring.mul_inverse_cancel q hq
+  rw [show q - ri q = (q ^ 2 - 1) * ri q by linear_combination (-q) * e]
+  exact hq2.mul hq.ringInverse
 
-theorem qIntBal_two (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    qIntBal q 2 = q + q⁻¹ := by
-  have h : q - q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
-  rw [qIntBal_def, div_eq_iff h]; ring
+theorem qIntBal_unfold (q : R) (n : ℕ) : qIntBal q n = (q ^ n - ri q ^ n) * ri (q - ri q) := rfl
 
-theorem qIntBal_three (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    qIntBal q 3 = q ^ 2 + 1 + q⁻¹ ^ 2 := by
-  have h : q - q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
-  rw [qIntBal_def, div_eq_iff h]; field_simp; ring
+theorem qIntBal_one (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) : qIntBal q 1 = 1 := by
+  have d := Ring.mul_inverse_cancel _ (isUnit_sub_ri q hq hq2)
+  rw [qIntBal_unfold]; linear_combination d
+
+theorem qIntBal_two (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
+    qIntBal q 2 = q + ri q := by
+  have d := Ring.mul_inverse_cancel _ (isUnit_sub_ri q hq hq2)
+  rw [qIntBal_unfold]; linear_combination (q + ri q) * d
+
+theorem qIntBal_three (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
+    qIntBal q 3 = q ^ 2 + 1 + ri q ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have d := Ring.mul_inverse_cancel _ (isUnit_sub_ri q hq hq2)
+  rw [qIntBal_unfold]; linear_combination (q ^ 2 + q * ri q + ri q ^ 2) * d + e
 
 /-! ### The Markov parameter -/
 
-/-- Convention-D Markov parameter `z_D = q³/(q²+1)`. -/
-def markovZD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+/-- Convention-D Markov parameter `z_D = q³/(q²+1)` (ring inverse). -/
+noncomputable def markovZD (q : R) : R := q ^ 3 * ri (q ^ 2 + 1)
+
+private theorem ri_eq_of_mul {a b : R} (h : a * b = 1) : ri a = b := by
+  have ha : IsUnit a := isUnit_of_mul_eq_one a b h
+  calc ri a = ri a * (a * b) := by rw [h, mul_one]
+    _ = b := by rw [← mul_assoc, Ring.inverse_mul_cancel a ha, one_mul]
+
+/-- `[2]⁻¹ = q / (q² + 1)`. -/
+theorem ri_qIntBal_two (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (hq1 : IsUnit (q ^ 2 + 1)) : ri (qIntBal q 2) = q * ri (q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  have eR := Ring.mul_inverse_cancel _ hq1
+  rw [qIntBal_two q hq hq2]
+  exact ri_eq_of_mul (by linear_combination eR + ri (q ^ 2 + 1) * e)
 
 /-- The block's `z = q²/[2]` is `z_D`. -/
-theorem markovZD_eq (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0) :
-    markovZD q = q ^ 2 / qIntBal q 2 := by
-  rw [qIntBal_two q hq hq2, markovZD]
-  have : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq1; field_simp at h; linear_combination h
-  field_simp
+theorem markovZD_eq (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (hq1 : IsUnit (q ^ 2 + 1)) :
+    markovZD q = q ^ 2 * ri (qIntBal q 2) := by
+  rw [ri_qIntBal_two q hq hq2 hq1, markovZD]; ring
 
 /-! ### Hook-content dimensions `d_λ = ∏ [2 + c(□)] / [h(□)]` of the surviving hooks -/
 
 /-- Telescoping core: `∏_{i<r} [i+2] = [r+1] · ∏_{i<r} [i+1]`. -/
-theorem prod_shift (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (r : ℕ) :
+theorem prod_shift (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (r : ℕ) :
     ∏ i ∈ range r, qIntBal q (i + 2) = qIntBal q (r + 1) * ∏ i ∈ range r, qIntBal q (i + 1) := by
   induction r with
   | zero => rw [range_zero, prod_empty, prod_empty, mul_one, zero_add, qIntBal_one q hq hq2]
@@ -131,7 +155,7 @@ theorem prod_shift (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (r : ℕ) :
 
 /-- **One-row shape `(r)`**: contents `0,…,r−1`, hooks `r,…,1`. The hook-content
 product, denominators cleared, gives `d_(r) = [r+1]`. -/
-theorem hookContent_row (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (r : ℕ) :
+theorem hookContent_row (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (r : ℕ) :
     ∏ i ∈ range r, qIntBal q (2 + i) = qIntBal q (r + 1) * ∏ i ∈ range r, qIntBal q (r - i) := by
   have hrefl : ∏ i ∈ range r, qIntBal q (r - i) = ∏ i ∈ range r, qIntBal q (i + 1) := by
     rw [← prod_range_reflect]
@@ -145,7 +169,7 @@ theorem hookContent_row (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (r : ℕ) :
 /-- **Two-row hook `(m,1)`, `m ≥ 1`** (so `r = m+1`): first-row cells have
 contents `0,…,m−1` and hooks `m+1` (corner) then `m−1,…,1`; the second-row cell
 has content `−1` and hook `1`. Denominators cleared, `d_(m,1) = [m]`. -/
-theorem hookContent_hook (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (m : ℕ) (hm : 1 ≤ m) :
+theorem hookContent_hook (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (m : ℕ) (hm : 1 ≤ m) :
     qIntBal q 1 * ∏ j ∈ range m, qIntBal q (2 + j)
       = qIntBal q m *
         (qIntBal q (m + 1) * qIntBal q 1 * ∏ j ∈ range (m - 1), qIntBal q (m - 1 - j)) := by
@@ -169,43 +193,45 @@ theorem hookContent_hook (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (m : ℕ) (h
 /-! ### Part (iii) at `r = 2`, computed in `H₂(q)` -/
 
 /-- Coordinates `(a, b)` of `σˢ = a + bσ` in `H₂(q)`, basis `{1, σ}`.
-Multiplying `a + bσ` by `σ` and using `σ² = (q − q⁻¹)σ + 1` gives
-`b + (a + (q − q⁻¹) b) σ`. -/
-def h2Pow (q : R) : ℕ → R × R
+Multiplying `a + bσ` by `σ` and using `σ² = (q − ri q)σ + 1` gives
+`b + (a + (q − ri q) b) σ`. -/
+noncomputable def h2Pow (q : R) : ℕ → R × R
   | 0 => (1, 0)
-  | s + 1 => ((h2Pow q s).2, (h2Pow q s).1 + (q - q⁻¹) * (h2Pow q s).2)
+  | s + 1 => ((h2Pow q s).2, (h2Pow q s).1 + (q - ri q) * (h2Pow q s).2)
 
 /-- The Markov trace on `H₂(q)`: `tr(1) = 1`, `tr(σ) = z_D`. -/
-def h2Trace (q : R) (s : ℕ) : R := (h2Pow q s).1 + (h2Pow q s).2 * markovZD q
+noncomputable def h2Trace (q : R) (s : ℕ) : R := (h2Pow q s).1 + (h2Pow q s).2 * markovZD q
 
-/-- `σ` acts on its two eigenlines by `q` and `−q⁻¹`. -/
-theorem h2Pow_eigen (q : R) (hq : q ≠ 0) (s : ℕ) :
+/-- `σ` acts on its two eigenlines by `q` and `−ri q`. -/
+theorem h2Pow_eigen (q : R) (hq : IsUnit q) (s : ℕ) :
     (h2Pow q s).1 + (h2Pow q s).2 * q = q ^ s ∧
-      (h2Pow q s).1 + (h2Pow q s).2 * (-q⁻¹) = (-q⁻¹) ^ s := by
+      (h2Pow q s).1 + (h2Pow q s).2 * (-ri q) = (-ri q) ^ s := by
+  have e := Ring.mul_inverse_cancel q hq
   induction s with
   | zero => simp [h2Pow]
   | succ n ih =>
     obtain ⟨h1, h2⟩ := ih
     simp only [h2Pow]
     constructor
-    · rw [pow_succ, ← h1]; field_simp; ring
-    · rw [pow_succ, ← h2]; field_simp; ring
+    · rw [pow_succ, ← h1]; linear_combination (-(h2Pow q n).2) * e
+    · rw [pow_succ, ← h2]; linear_combination (-(h2Pow q n).2) * e
 
-/-- **Rosso–Jones at `r = 2`, every `s`**: `[2]² · tr_M(σˢ) = [3] qˢ + (−q⁻¹)ˢ`.
+/-- **Rosso–Jones at `r = 2`, every `s`**: `[2]² · tr_M(σˢ) = [3] qˢ + (−ri q)ˢ`.
 The weights are `d_(2)/[2]² = [3]/[2]²` and `d_(1,1)/[2]² = [1]/[2]²`. -/
-theorem h2Trace_rossoJones (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0)
+theorem h2Trace_rossoJones (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (hq1 : IsUnit (q ^ 2 + 1))
     (s : ℕ) :
-    qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-q⁻¹) ^ s := by
+    qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-ri q) ^ s := by
   obtain ⟨h1, h2⟩ := h2Pow_eigen q hq s
+  have e := Ring.mul_inverse_cancel q hq
+  have eR := Ring.mul_inverse_cancel _ hq1
   rw [← h1, ← h2, qIntBal_two q hq hq2, qIntBal_three q hq hq2, h2Trace, markovZD]
-  field_simp
-  ring
+  linear_combination ((ri (q ^ 2 + 1))*(2*(h2Pow q s).1*q^2 + 2*(h2Pow q s).1 + 2*(h2Pow q s).2*q^3 + (h2Pow q s).2*q - (h2Pow q s).2*(ri q))) * e + (-2*(h2Pow q s).1*q*(ri q) + 2*(h2Pow q s).1 + (h2Pow q s).2*q^3 + (h2Pow q s).2*q*(ri q)^2 + (h2Pow q s).2*q - (h2Pow q s).2*(ri q)) * eR
 
 /-- **Torus knots `τ(2, s)`, `s` odd**: the block's formula
 `[r+1] q^{s(r−1)} − [r−1] q^{s(r−3)}` at `r = 2`. -/
-theorem h2Trace_rossoJones_odd (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
-    (hq1 : q ^ 2 + 1 ≠ 0) (s : ℕ) (hs : Odd s) :
-    qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s - qIntBal q 1 * q⁻¹ ^ s := by
+theorem h2Trace_rossoJones_odd (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (hq1 : IsUnit (q ^ 2 + 1)) (s : ℕ) (hs : Odd s) :
+    qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s - qIntBal q 1 * ri q ^ s := by
   rw [h2Trace_rossoJones q hq hq2 hq1, qIntBal_one q hq hq2, neg_pow, hs.neg_one_pow]
   ring
 
@@ -216,7 +242,7 @@ form normalised at the trivial class is a scalar multiple of `d_λ` — fails at
 `r = 2` (classes `(2) ↦ 0`, `(1,1) ↦ 1`, `d = ([3], [1])`): the diagonal form
 `diag(1, 0)` is not a multiple of it. A diagonal form has one free entry per
 two-row class; only the Markov trace (unique for given `z`) fixes the form. -/
-theorem old_form_ii_false_r2 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
+theorem old_form_ii_false_r2 [Nontrivial R] (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
     ¬ ∀ φ : Fin 2 → Fin 2 → R, (∀ i j, i ≠ j → φ i j = 0) → φ 0 0 = 1 →
         ∃ c : R, ∀ i, φ i i = c * ![qIntBal q 3, qIntBal q 1] i := by
   intro h
@@ -237,12 +263,12 @@ theorem old_form_ii_false_r2 (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
 /-- **Top-level bundle** for `prop:rj-canonical-inner-product`, the part that is
 formalised: the Markov parameter is `z_D`, the surviving hook dimensions are
 `[r+1]` and `[r−1]`, and part (iii) holds at `r = 2` for every `s`. -/
-theorem rj_canonical_inner_product (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
-    (hq1 : q ^ 2 + 1 ≠ 0) :
-    markovZD q = q ^ 2 / qIntBal q 2 ∧
+theorem rj_canonical_inner_product (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (hq1 : IsUnit (q ^ 2 + 1)) :
+    markovZD q = q ^ 2 * ri (qIntBal q 2) ∧
     (∀ r : ℕ, ∏ i ∈ range r, qIntBal q (2 + i)
         = qIntBal q (r + 1) * ∏ i ∈ range r, qIntBal q (r - i)) ∧
-    (∀ s : ℕ, qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-q⁻¹) ^ s) :=
+    (∀ s : ℕ, qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-ri q) ^ s) :=
   ⟨markovZD_eq q hq hq2 hq1, hookContent_row q hq hq2, h2Trace_rossoJones q hq hq2 hq1⟩
 
 
@@ -250,7 +276,7 @@ theorem rj_canonical_inner_product (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
 
 `H₃(q)` has the standard basis `{1, σ₁, σ₂, σ₁σ₂, σ₂σ₁, σ₁σ₂σ₁}`. Right
 multiplication by `σ₁`, `σ₂` on these coordinates is derived from the Hecke
-relation `σᵢ² = (q − q⁻¹)σᵢ + 1` and the braid relation `σ₁σ₂σ₁ = σ₂σ₁σ₂`
+relation `σᵢ² = (q − ri q)σᵢ + 1` and the braid relation `σ₁σ₂σ₁ = σ₂σ₁σ₂`
 (`H3.eval_rs1`, `H3.eval_rs2` prove the derivation in any `R`-algebra carrying
 such generators). The Markov trace on the basis is then **forced** by
 `tr(1) = 1`, `tr(σ₁) = z`, cyclicity and the Markov property on
@@ -271,32 +297,32 @@ structure H3 (R : Type*) where
 
 namespace H3
 
-/-- Right multiplication by `σ₁`: `σ₁·σ₁ = (q−q⁻¹)σ₁ + 1`,
-`σ₂σ₁·σ₁ = (q−q⁻¹)σ₂σ₁ + σ₂`, `σ₁σ₂σ₁·σ₁ = (q−q⁻¹)σ₁σ₂σ₁ + σ₁σ₂`. -/
-def rs1 (q : R) (v : H3 R) : H3 R :=
-  ⟨v.a, v.e + (q - q⁻¹) * v.a, v.ba, v.aba, v.b + (q - q⁻¹) * v.ba,
-    v.ab + (q - q⁻¹) * v.aba⟩
+/-- Right multiplication by `σ₁`: `σ₁·σ₁ = (q−ri q)σ₁ + 1`,
+`σ₂σ₁·σ₁ = (q−ri q)σ₂σ₁ + σ₂`, `σ₁σ₂σ₁·σ₁ = (q−ri q)σ₁σ₂σ₁ + σ₁σ₂`. -/
+noncomputable def rs1 (q : R) (v : H3 R) : H3 R :=
+  ⟨v.a, v.e + (q - ri q) * v.a, v.ba, v.aba, v.b + (q - ri q) * v.ba,
+    v.ab + (q - ri q) * v.aba⟩
 
-/-- Right multiplication by `σ₂`: `σ₂·σ₂ = (q−q⁻¹)σ₂ + 1`,
-`σ₁σ₂·σ₂ = (q−q⁻¹)σ₁σ₂ + σ₁`, `σ₂σ₁·σ₂ = σ₁σ₂σ₁` (braid),
-`σ₁σ₂σ₁·σ₂ = (q−q⁻¹)σ₁σ₂σ₁ + σ₂σ₁`. -/
-def rs2 (q : R) (v : H3 R) : H3 R :=
-  ⟨v.b, v.ab, v.e + (q - q⁻¹) * v.b, v.a + (q - q⁻¹) * v.ab, v.aba,
-    v.ba + (q - q⁻¹) * v.aba⟩
+/-- Right multiplication by `σ₂`: `σ₂·σ₂ = (q−ri q)σ₂ + 1`,
+`σ₁σ₂·σ₂ = (q−ri q)σ₁σ₂ + σ₁`, `σ₂σ₁·σ₂ = σ₁σ₂σ₁` (braid),
+`σ₁σ₂σ₁·σ₂ = (q−ri q)σ₁σ₂σ₁ + σ₂σ₁`. -/
+noncomputable def rs2 (q : R) (v : H3 R) : H3 R :=
+  ⟨v.b, v.ab, v.e + (q - ri q) * v.b, v.a + (q - ri q) * v.ab, v.aba,
+    v.ba + (q - ri q) * v.aba⟩
 
 /-- The unit `1 ∈ H₃(q)`. -/
 def one : H3 R := ⟨1, 0, 0, 0, 0, 0⟩
 
 /-- Coordinates of `γˢ`, `γ = σ₁σ₂` (the `(3, s)` torus braid). -/
-def gammaPow (q : R) : ℕ → H3 R
+noncomputable def gammaPow (q : R) : ℕ → H3 R
   | 0 => one
   | s + 1 => rs2 q (rs1 q (gammaPow q s))
 
 /-- The Markov trace on the basis, as forced by the Markov conditions
 (`markov3_unique`): `tr(1) = 1`, `tr(σᵢ) = z`, `tr(σ₁σ₂) = tr(σ₂σ₁) = z²`,
-`tr(σ₁σ₂σ₁) = z·(1 + (q − q⁻¹) z)`. -/
-def markovTr (q z : R) (v : H3 R) : R :=
-  v.e + z * (v.a + v.b) + z ^ 2 * (v.ab + v.ba) + z * (1 + (q - q⁻¹) * z) * v.aba
+`tr(σ₁σ₂σ₁) = z·(1 + (q − ri q) z)`. -/
+noncomputable def markovTr (q z : R) (v : H3 R) : R :=
+  v.e + z * (v.a + v.b) + z ^ 2 * (v.ab + v.ba) + z * (1 + (q - ri q) * z) * v.aba
 
 /-- The trivial character `σᵢ ↦ q`, read on coordinates. -/
 def triv (q : R) (v : H3 R) : R :=
@@ -312,14 +338,14 @@ def eval (s1 s2 : A) (v : H3 R) : A :=
     + v.aba • (s1 * s2 * s1)
 
 variable (q : R) (s1 s2 : A)
-  (h1 : s1 * s1 = (q - q⁻¹) • s1 + 1) (h2 : s2 * s2 = (q - q⁻¹) • s2 + 1)
+  (h1 : s1 * s1 = (q - ri q) • s1 + 1) (h2 : s2 * s2 = (q - ri q) • s2 + 1)
   (hbr : s1 * s2 * s1 = s2 * s1 * s2)
 include h1
 
 theorem eval_rs1 (v : H3 R) : eval s1 s2 (rs1 q v) = eval s1 s2 v * s1 := by
-  have k1 : s2 * s1 * s1 = (q - q⁻¹) • (s2 * s1) + s2 := by
+  have k1 : s2 * s1 * s1 = (q - ri q) • (s2 * s1) + s2 := by
     rw [mul_assoc, h1, mul_add, mul_smul_comm, mul_one]
-  have k2 : s1 * s2 * s1 * s1 = (q - q⁻¹) • (s1 * s2 * s1) + s1 * s2 := by
+  have k2 : s1 * s2 * s1 * s1 = (q - ri q) • (s1 * s2 * s1) + s1 * s2 := by
     rw [mul_assoc, h1, mul_add, mul_smul_comm, mul_one]
   simp only [eval, rs1, add_mul, smul_mul_assoc, one_mul, h1, k1, k2]
   simp only [smul_add, add_smul, mul_smul]
@@ -329,9 +355,9 @@ include h2 hbr
 
 omit h1 in
 theorem eval_rs2 (v : H3 R) : eval s1 s2 (rs2 q v) = eval s1 s2 v * s2 := by
-  have k1 : s1 * s2 * s2 = (q - q⁻¹) • (s1 * s2) + s1 := by
+  have k1 : s1 * s2 * s2 = (q - ri q) • (s1 * s2) + s1 := by
     rw [mul_assoc, h2, mul_add, mul_smul_comm, mul_one]
-  have k2 : s1 * s2 * s1 * s2 = (q - q⁻¹) • (s1 * s2 * s1) + s2 * s1 := by
+  have k2 : s1 * s2 * s1 * s2 = (q - ri q) • (s1 * s2 * s1) + s2 * s1 := by
     rw [hbr, mul_assoc, h2, mul_add, mul_smul_comm, mul_one]
   simp only [eval, rs2, add_mul, smul_mul_assoc, one_mul, k1, k2, ← hbr]
   simp only [h2, smul_add, add_smul, mul_smul]
@@ -361,9 +387,9 @@ theorem markov3_unique (z : R) (t : A →ₗ[R] R) (ht1 : t 1 = 1) (hts1 : t s1 
     simp only [zero_smul, zero_add, one_smul] at this
     rw [this, hts1]; ring
   have ts21 : t (s2 * s1) = z ^ 2 := by rw [hcyc, ts12]
-  have ts121 : t (s1 * s2 * s1) = z * (1 + (q - q⁻¹) * z) := by
+  have ts121 : t (s1 * s2 * s1) = z * (1 + (q - ri q) * z) := by
     rw [hcyc, ← mul_assoc, h1]
-    have := hmark 1 (q - q⁻¹)
+    have := hmark 1 (q - ri q)
     rw [one_smul, add_comm] at this
     rw [this, map_add, map_smul, ht1, hts1, smul_eq_mul]
     ring
@@ -373,14 +399,16 @@ theorem markov3_unique (z : R) (t : A →ₗ[R] R) (ht1 : t 1 = 1) (hts1 : t s1 
 end Embed
 
 /-- The trivial character is multiplicative along `σ₁`. -/
-theorem triv_rs1 (q : R) (hq : q ≠ 0) (v : H3 R) : triv q (rs1 q v) = q * triv q v := by
-  simp only [triv, rs1]; field_simp; ring
+theorem triv_rs1 (q : R) (hq : IsUnit q) (v : H3 R) : triv q (rs1 q v) = q * triv q v := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [triv, rs1]; linear_combination (-q^2*v.aba - q*v.ba - v.a) * e
 
 /-- The trivial character is multiplicative along `σ₂`. -/
-theorem triv_rs2 (q : R) (hq : q ≠ 0) (v : H3 R) : triv q (rs2 q v) = q * triv q v := by
-  simp only [triv, rs2]; field_simp; ring
+theorem triv_rs2 (q : R) (hq : IsUnit q) (v : H3 R) : triv q (rs2 q v) = q * triv q v := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp only [triv, rs2]; linear_combination (-q^2*v.aba - q*v.ab - v.b) * e
 
-theorem triv_gammaPow (q : R) (hq : q ≠ 0) (s : ℕ) : triv q (gammaPow q s) = q ^ (2 * s) := by
+theorem triv_gammaPow (q : R) (hq : IsUnit q) (s : ℕ) : triv q (gammaPow q s) = q ^ (2 * s) := by
   induction s with
   | zero => simp [triv, gammaPow, one]
   | succ n ih =>
@@ -388,26 +416,28 @@ theorem triv_gammaPow (q : R) (hq : q ≠ 0) (s : ℕ) : triv q (gammaPow q s) =
 
 end H3
 
-theorem qIntBal_four (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
-    qIntBal q 4 = q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 := by
-  have h : q - q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
-  rw [qIntBal_def, div_eq_iff h]; field_simp; ring
+theorem qIntBal_four (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) :
+    qIntBal q 4 = q ^ 3 + q + ri q + ri q ^ 3 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have d := Ring.mul_inverse_cancel _ (isUnit_sub_ri q hq hq2)
+  rw [qIntBal_unfold]; linear_combination ((ri (q - ri q))*(q - (ri q))*(q + (ri q))) * e + ((q + (ri q))*(q^2 - q*(ri q) + (ri q)^2 + 1)) * d
 
+set_option maxHeartbeats 1600000 in
 open H3 in
 /-- The residual `g = [2]³·tr_M − [4]·triv` is invariant under the full twist
 `γ³ = Δ²`: `Δ²` acts by `1` on the two-row block `(2,1)` and the Ocneanu weight
 of the three-row block `(1³)` is `0` under convention D. Proved as an identity
 in the six coordinates. -/
-theorem h3_residual_fullTwist (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0)
+theorem h3_residual_fullTwist (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (hq1 : IsUnit (q ^ 2 + 1))
     (v : H3 R) :
     let st := fun w : H3 R => rs2 q (rs1 q w)
     qIntBal q 2 ^ 3 * markovTr q (markovZD q) (st (st (st v)))
         - qIntBal q 4 * triv q (st (st (st v)))
       = qIntBal q 2 ^ 3 * markovTr q (markovZD q) v - qIntBal q 4 * triv q v := by
+  have e := Ring.mul_inverse_cancel q hq
+  have eR := Ring.mul_inverse_cancel _ hq1
   simp only [rs1, rs2, markovTr, triv, markovZD, qIntBal_two q hq hq2, qIntBal_four q hq hq2]
-  field_simp
-  ring
+  linear_combination ((ri (q ^ 2 + 1))^2*(q - (ri q))*(q + (ri q))*(2*q^12*v.aba - 12*q^11*(ri q)*v.aba + 2*q^11*v.ab + 2*q^11*v.ba + 29*q^10*(ri q)^2*v.aba - 10*q^10*(ri q)*v.ab - 10*q^10*(ri q)*v.ba + 2*q^10*v.a + 16*q^10*v.aba + 2*q^10*v.b - 35*q^9*(ri q)^3*v.aba + 19*q^9*(ri q)^2*v.ab + 19*q^9*(ri q)^2*v.ba - 8*q^9*(ri q)*v.a - 68*q^9*(ri q)*v.aba - 8*q^9*(ri q)*v.b + 14*q^9*v.ab + 14*q^9*v.ba + 2*q^9*v.e + 20*q^8*(ri q)^4*v.aba - 16*q^8*(ri q)^3*v.ab - 16*q^8*(ri q)^3*v.ba + 11*q^8*(ri q)^2*v.a + 110*q^8*(ri q)^2*v.aba + 11*q^8*(ri q)^2*v.b - 46*q^8*(ri q)*v.ab - 46*q^8*(ri q)*v.ba - 6*q^8*(ri q)*v.e + 12*q^8*v.a + 43*q^8*v.aba + 12*q^8*v.b - 2*q^7*(ri q)^5*v.aba + 4*q^7*(ri q)^4*v.ab + 4*q^7*(ri q)^4*v.ba - 5*q^7*(ri q)^3*v.a - 84*q^7*(ri q)^3*v.aba - 5*q^7*(ri q)^3*v.b + 53*q^7*(ri q)^2*v.ab + 53*q^7*(ri q)^2*v.ba + 5*q^7*(ri q)^2*v.e - 28*q^7*(ri q)*v.a - 123*q^7*(ri q)*v.aba - 28*q^7*(ri q)*v.b + 31*q^7*v.ab + 31*q^7*v.ba + 10*q^7*v.e - 3*q^6*(ri q)^6*v.aba + 2*q^6*(ri q)^5*v.ab + 2*q^6*(ri q)^5*v.ba - q^6*(ri q)^4*v.a + 32*q^6*(ri q)^4*v.aba - q^6*(ri q)^4*v.b - 26*q^6*(ri q)^3*v.ab - 26*q^6*(ri q)^3*v.ba + 20*q^6*(ri q)^2*v.a + 137*q^6*(ri q)^2*v.aba + 20*q^6*(ri q)^2*v.b - 64*q^6*(ri q)*v.ab - 64*q^6*(ri q)*v.ba - 14*q^6*(ri q)*v.e + 21*q^6*v.a + 51*q^6*v.aba + 21*q^6*v.b + q^5*(ri q)^7*v.aba - q^5*(ri q)^6*v.ab - q^5*(ri q)^6*v.ba + q^5*(ri q)^5*v.a - 8*q^5*(ri q)^5*v.aba + q^5*(ri q)^5*v.b + 7*q^5*(ri q)^4*v.ab + 7*q^5*(ri q)^4*v.ba - q^5*(ri q)^4*v.e - 6*q^5*(ri q)^3*v.a - 85*q^5*(ri q)^3*v.aba - 6*q^5*(ri q)^3*v.b + 53*q^5*(ri q)^2*v.ab + 53*q^5*(ri q)^2*v.ba + 5*q^5*(ri q)^2*v.e - 29*q^5*(ri q)*v.a - 104*q^5*(ri q)*v.aba - 29*q^5*(ri q)*v.b + 30*q^5*v.ab + 30*q^5*v.ba + 13*q^5*v.e + 2*q^4*(ri q)^6*v.aba - 2*q^4*(ri q)^5*v.ab - 2*q^4*(ri q)^5*v.ba + 2*q^4*(ri q)^4*v.a + 33*q^4*(ri q)^4*v.aba + 2*q^4*(ri q)^4*v.b - 26*q^4*(ri q)^3*v.ab - 26*q^4*(ri q)^3*v.ba - 2*q^4*(ri q)^3*v.e + 19*q^4*(ri q)^2*v.a + 89*q^4*(ri q)^2*v.aba + 19*q^4*(ri q)^2*v.b - 45*q^4*(ri q)*v.ab - 45*q^4*(ri q)*v.ba - 12*q^4*(ri q)*v.e + 17*q^4*v.a + 32*q^4*v.aba + 17*q^4*v.b - 5*q^3*(ri q)^5*v.aba + 5*q^3*(ri q)^4*v.ab + 5*q^3*(ri q)^4*v.ba - 5*q^3*(ri q)^3*v.a - 36*q^3*(ri q)^3*v.aba - 5*q^3*(ri q)^3*v.b + 25*q^3*(ri q)^2*v.ab + 25*q^3*(ri q)^2*v.ba + 5*q^3*(ri q)^2*v.e - 16*q^3*(ri q)*v.a - 43*q^3*(ri q)*v.aba - 16*q^3*(ri q)*v.b + 15*q^3*v.ab + 15*q^3*v.ba + 9*q^3*v.e + 8*q^2*(ri q)^4*v.aba - 6*q^2*(ri q)^3*v.ab - 6*q^2*(ri q)^3*v.ba + 4*q^2*(ri q)^2*v.a + 22*q^2*(ri q)^2*v.aba + 4*q^2*(ri q)^2*v.b - 12*q^2*(ri q)*v.ab - 12*q^2*(ri q)*v.ba - 2*q^2*(ri q)*v.e + 6*q^2*v.a + 9*q^2*v.aba + 6*q^2*v.b - 2*q*(ri q)^5*v.aba + 2*q*(ri q)^4*v.ab + 2*q*(ri q)^4*v.ba - 2*q*(ri q)^3*v.a - 8*q*(ri q)^3*v.aba - 2*q*(ri q)^3*v.b + 6*q*(ri q)^2*v.ab + 6*q*(ri q)^2*v.ba + 2*q*(ri q)^2*v.e - 4*q*(ri q)*v.a - 8*q*(ri q)*v.aba - 4*q*(ri q)*v.b + 3*q*v.ab + 3*q*v.ba + 2*q*v.e + (ri q)^2*v.aba - (ri q)*v.ab - (ri q)*v.ba + v.a + v.aba + v.b)) * e + ((q - (ri q))*(q + (ri q))*((ri (q ^ 2 + 1))*q^12*v.aba - 6*(ri (q ^ 2 + 1))*q^11*(ri q)*v.aba + (ri (q ^ 2 + 1))*q^11*v.ab + (ri (q ^ 2 + 1))*q^11*v.ba + 16*(ri (q ^ 2 + 1))*q^10*(ri q)^2*v.aba - 5*(ri (q ^ 2 + 1))*q^10*(ri q)*v.ab - 5*(ri (q ^ 2 + 1))*q^10*(ri q)*v.ba + (ri (q ^ 2 + 1))*q^10*v.a + 7*(ri (q ^ 2 + 1))*q^10*v.aba + (ri (q ^ 2 + 1))*q^10*v.b - 25*(ri (q ^ 2 + 1))*q^9*(ri q)^3*v.aba + 11*(ri (q ^ 2 + 1))*q^9*(ri q)^2*v.ab + 11*(ri (q ^ 2 + 1))*q^9*(ri q)^2*v.ba - 4*(ri (q ^ 2 + 1))*q^9*(ri q)*v.a - 34*(ri (q ^ 2 + 1))*q^9*(ri q)*v.aba - 4*(ri (q ^ 2 + 1))*q^9*(ri q)*v.b + 6*(ri (q ^ 2 + 1))*q^9*v.ab + 6*(ri (q ^ 2 + 1))*q^9*v.ba + (ri (q ^ 2 + 1))*q^9*v.e + 25*(ri (q ^ 2 + 1))*q^8*(ri q)^4*v.aba - 14*(ri (q ^ 2 + 1))*q^8*(ri q)^3*v.ab - 14*(ri (q ^ 2 + 1))*q^8*(ri q)^3*v.ba + 7*(ri (q ^ 2 + 1))*q^8*(ri q)^2*v.a + 75*(ri (q ^ 2 + 1))*q^8*(ri q)^2*v.aba + 7*(ri (q ^ 2 + 1))*q^8*(ri q)^2*v.b - 24*(ri (q ^ 2 + 1))*q^8*(ri q)*v.ab - 24*(ri (q ^ 2 + 1))*q^8*(ri q)*v.ba - 3*(ri (q ^ 2 + 1))*q^8*(ri q)*v.e + 5*(ri (q ^ 2 + 1))*q^8*v.a + 18*(ri (q ^ 2 + 1))*q^8*v.aba + 5*(ri (q ^ 2 + 1))*q^8*v.b - 16*(ri (q ^ 2 + 1))*q^7*(ri q)^5*v.aba + 11*(ri (q ^ 2 + 1))*q^7*(ri q)^4*v.ab + 11*(ri (q ^ 2 + 1))*q^7*(ri q)^4*v.ba - 7*(ri (q ^ 2 + 1))*q^7*(ri q)^3*v.a - 96*(ri (q ^ 2 + 1))*q^7*(ri q)^3*v.aba - 7*(ri (q ^ 2 + 1))*q^7*(ri q)^3*v.b + 44*(ri (q ^ 2 + 1))*q^7*(ri q)^2*v.ab + 44*(ri (q ^ 2 + 1))*q^7*(ri q)^2*v.ba + 4*(ri (q ^ 2 + 1))*q^7*(ri q)^2*v.e - 16*(ri (q ^ 2 + 1))*q^7*(ri q)*v.a - 77*(ri (q ^ 2 + 1))*q^7*(ri q)*v.aba - 16*(ri (q ^ 2 + 1))*q^7*(ri q)*v.b + 13*(ri (q ^ 2 + 1))*q^7*v.ab + 13*(ri (q ^ 2 + 1))*q^7*v.ba + 4*(ri (q ^ 2 + 1))*q^7*v.e + 6*(ri (q ^ 2 + 1))*q^6*(ri q)^6*v.aba - 5*(ri (q ^ 2 + 1))*q^6*(ri q)^5*v.ab - 5*(ri (q ^ 2 + 1))*q^6*(ri q)^5*v.ba + 4*(ri (q ^ 2 + 1))*q^6*(ri q)^4*v.a + 73*(ri (q ^ 2 + 1))*q^6*(ri q)^4*v.aba + 4*(ri (q ^ 2 + 1))*q^6*(ri q)^4*v.b - 45*(ri (q ^ 2 + 1))*q^6*(ri q)^3*v.ab - 45*(ri (q ^ 2 + 1))*q^6*(ri q)^3*v.ba - 3*(ri (q ^ 2 + 1))*q^6*(ri q)^3*v.e + 24*(ri (q ^ 2 + 1))*q^6*(ri q)^2*v.a + 140*(ri (q ^ 2 + 1))*q^6*(ri q)^2*v.aba + 24*(ri (q ^ 2 + 1))*q^6*(ri q)^2*v.b - 48*(ri (q ^ 2 + 1))*q^6*(ri q)*v.ab - 48*(ri (q ^ 2 + 1))*q^6*(ri q)*v.ba - 10*(ri (q ^ 2 + 1))*q^6*(ri q)*v.e + 9*(ri (q ^ 2 + 1))*q^6*v.a + 27*(ri (q ^ 2 + 1))*q^6*v.aba + 9*(ri (q ^ 2 + 1))*q^6*v.b - (ri (q ^ 2 + 1))*q^5*(ri q)^7*v.aba + (ri (q ^ 2 + 1))*q^5*(ri q)^6*v.ab + (ri (q ^ 2 + 1))*q^5*(ri q)^6*v.ba - (ri (q ^ 2 + 1))*q^5*(ri q)^5*v.a - 30*(ri (q ^ 2 + 1))*q^5*(ri q)^5*v.aba - (ri (q ^ 2 + 1))*q^5*(ri q)^5*v.b + 24*(ri (q ^ 2 + 1))*q^5*(ri q)^4*v.ab + 24*(ri (q ^ 2 + 1))*q^5*(ri q)^4*v.ba + (ri (q ^ 2 + 1))*q^5*(ri q)^4*v.e - 18*(ri (q ^ 2 + 1))*q^5*(ri q)^3*v.a - 125*(ri (q ^ 2 + 1))*q^5*(ri q)^3*v.aba - 18*(ri (q ^ 2 + 1))*q^5*(ri q)^3*v.b + 68*(ri (q ^ 2 + 1))*q^5*(ri q)^2*v.ab + 68*(ri (q ^ 2 + 1))*q^5*(ri q)^2*v.ba + 12*(ri (q ^ 2 + 1))*q^5*(ri q)^2*v.e - 29*(ri (q ^ 2 + 1))*q^5*(ri q)*v.a - 93*(ri (q ^ 2 + 1))*q^5*(ri q)*v.aba - 29*(ri (q ^ 2 + 1))*q^5*(ri q)*v.b + 18*(ri (q ^ 2 + 1))*q^5*v.ab + 18*(ri (q ^ 2 + 1))*q^5*v.ba + 6*(ri (q ^ 2 + 1))*q^5*v.e + 5*(ri (q ^ 2 + 1))*q^4*(ri q)^6*v.aba - 5*(ri (q ^ 2 + 1))*q^4*(ri q)^5*v.ab - 5*(ri (q ^ 2 + 1))*q^4*(ri q)^5*v.ba + 5*(ri (q ^ 2 + 1))*q^4*(ri q)^4*v.a + 53*(ri (q ^ 2 + 1))*q^4*(ri q)^4*v.aba + 5*(ri (q ^ 2 + 1))*q^4*(ri q)^4*v.b - 39*(ri (q ^ 2 + 1))*q^4*(ri q)^3*v.ab - 39*(ri (q ^ 2 + 1))*q^4*(ri q)^3*v.ba - 5*(ri (q ^ 2 + 1))*q^4*(ri q)^3*v.e + 27*(ri (q ^ 2 + 1))*q^4*(ri q)^2*v.a + 103*(ri (q ^ 2 + 1))*q^4*(ri q)^2*v.aba + 27*(ri (q ^ 2 + 1))*q^4*(ri q)^2*v.b - 46*(ri (q ^ 2 + 1))*q^4*(ri q)*v.ab - 46*(ri (q ^ 2 + 1))*q^4*(ri q)*v.ba - 17*(ri (q ^ 2 + 1))*q^4*(ri q)*v.e + 12*(ri (q ^ 2 + 1))*q^4*v.a + 24*(ri (q ^ 2 + 1))*q^4*v.aba + 12*(ri (q ^ 2 + 1))*q^4*v.b - 11*(ri (q ^ 2 + 1))*q^3*(ri q)^5*v.aba + 9*(ri (q ^ 2 + 1))*q^3*(ri q)^4*v.ab + 9*(ri (q ^ 2 + 1))*q^3*(ri q)^4*v.ba - 7*(ri (q ^ 2 + 1))*q^3*(ri q)^3*v.a - 49*(ri (q ^ 2 + 1))*q^3*(ri q)^3*v.aba - 7*(ri (q ^ 2 + 1))*q^3*(ri q)^3*v.b + 30*(ri (q ^ 2 + 1))*q^3*(ri q)^2*v.ab + 30*(ri (q ^ 2 + 1))*q^3*(ri q)^2*v.ba + 5*(ri (q ^ 2 + 1))*q^3*(ri q)^2*v.e - 17*(ri (q ^ 2 + 1))*q^3*(ri q)*v.a - 43*(ri (q ^ 2 + 1))*q^3*(ri q)*v.aba - 17*(ri (q ^ 2 + 1))*q^3*(ri q)*v.b + 12*(ri (q ^ 2 + 1))*q^3*v.ab + 12*(ri (q ^ 2 + 1))*q^3*v.ba + 7*(ri (q ^ 2 + 1))*q^3*v.e + 2*(ri (q ^ 2 + 1))*q^2*(ri q)^6*v.aba - 2*(ri (q ^ 2 + 1))*q^2*(ri q)^5*v.ab - 2*(ri (q ^ 2 + 1))*q^2*(ri q)^5*v.ba + 2*(ri (q ^ 2 + 1))*q^2*(ri q)^4*v.a + 16*(ri (q ^ 2 + 1))*q^2*(ri q)^4*v.aba + 2*(ri (q ^ 2 + 1))*q^2*(ri q)^4*v.b - 12*(ri (q ^ 2 + 1))*q^2*(ri q)^3*v.ab - 12*(ri (q ^ 2 + 1))*q^2*(ri q)^3*v.ba - 2*(ri (q ^ 2 + 1))*q^2*(ri q)^3*v.e + 8*(ri (q ^ 2 + 1))*q^2*(ri q)^2*v.a + 29*(ri (q ^ 2 + 1))*q^2*(ri q)^2*v.aba + 8*(ri (q ^ 2 + 1))*q^2*(ri q)^2*v.b - 14*(ri (q ^ 2 + 1))*q^2*(ri q)*v.ab - 14*(ri (q ^ 2 + 1))*q^2*(ri q)*v.ba - 4*(ri (q ^ 2 + 1))*q^2*(ri q)*v.e + 5*(ri (q ^ 2 + 1))*q^2*v.a + 8*(ri (q ^ 2 + 1))*q^2*v.aba + 5*(ri (q ^ 2 + 1))*q^2*v.b - 2*(ri (q ^ 2 + 1))*q*(ri q)^5*v.aba + 2*(ri (q ^ 2 + 1))*q*(ri q)^4*v.ab + 2*(ri (q ^ 2 + 1))*q*(ri q)^4*v.ba - 2*(ri (q ^ 2 + 1))*q*(ri q)^3*v.a - 9*(ri (q ^ 2 + 1))*q*(ri q)^3*v.aba - 2*(ri (q ^ 2 + 1))*q*(ri q)^3*v.b + 7*(ri (q ^ 2 + 1))*q*(ri q)^2*v.ab + 7*(ri (q ^ 2 + 1))*q*(ri q)^2*v.ba + 2*(ri (q ^ 2 + 1))*q*(ri q)^2*v.e - 5*(ri (q ^ 2 + 1))*q*(ri q)*v.a - 9*(ri (q ^ 2 + 1))*q*(ri q)*v.aba - 5*(ri (q ^ 2 + 1))*q*(ri q)*v.b + 3*(ri (q ^ 2 + 1))*q*v.ab + 3*(ri (q ^ 2 + 1))*q*v.ba + 2*(ri (q ^ 2 + 1))*q*v.e + (ri (q ^ 2 + 1))*(ri q)^2*v.aba - (ri (q ^ 2 + 1))*(ri q)*v.ab - (ri (q ^ 2 + 1))*(ri q)*v.ba + (ri (q ^ 2 + 1))*v.a + (ri (q ^ 2 + 1))*v.aba + (ri (q ^ 2 + 1))*v.b + q^10*v.aba - 6*q^9*(ri q)*v.aba + q^9*v.ab + q^9*v.ba + 16*q^8*(ri q)^2*v.aba - 5*q^8*(ri q)*v.ab - 5*q^8*(ri q)*v.ba + q^8*v.a + 7*q^8*v.aba + q^8*v.b - 25*q^7*(ri q)^3*v.aba + 11*q^7*(ri q)^2*v.ab + 11*q^7*(ri q)^2*v.ba - 4*q^7*(ri q)*v.a - 31*q^7*(ri q)*v.aba - 4*q^7*(ri q)*v.b + 6*q^7*v.ab + 6*q^7*v.ba + q^7*v.e + 25*q^6*(ri q)^4*v.aba - 14*q^6*(ri q)^3*v.ab - 14*q^6*(ri q)^3*v.ba + 7*q^6*(ri q)^2*v.a + 60*q^6*(ri q)^2*v.aba + 7*q^6*(ri q)^2*v.b - 21*q^6*(ri q)*v.ab - 21*q^6*(ri q)*v.ba - 3*q^6*(ri q)*v.e + 5*q^6*v.a + 17*q^6*v.aba + 5*q^6*v.b - 16*q^5*(ri q)^5*v.aba + 11*q^5*(ri q)^4*v.ab + 11*q^5*(ri q)^4*v.ba - 7*q^5*(ri q)^3*v.a - 66*q^5*(ri q)^3*v.aba - 7*q^5*(ri q)^3*v.b + 32*q^5*(ri q)^2*v.ab + 32*q^5*(ri q)^2*v.ba + 4*q^5*(ri q)^2*v.e - 13*q^5*(ri q)*v.a - 52*q^5*(ri q)*v.aba - 13*q^5*(ri q)*v.b + 12*q^5*v.ab + 12*q^5*v.ba + 4*q^5*v.e + 6*q^4*(ri q)^6*v.aba - 5*q^4*(ri q)^5*v.ab - 5*q^4*(ri q)^5*v.ba + 4*q^4*(ri q)^4*v.a + 43*q^4*(ri q)^4*v.aba + 4*q^4*(ri q)^4*v.b - 27*q^4*(ri q)^3*v.ab - 27*q^4*(ri q)^3*v.ba - 3*q^4*(ri q)^3*v.e + 15*q^4*(ri q)^2*v.a + 68*q^4*(ri q)^2*v.aba + 15*q^4*(ri q)^2*v.b - 27*q^4*(ri q)*v.ab - 27*q^4*(ri q)*v.ba - 7*q^4*(ri q)*v.e + 8*q^4*v.a + 17*q^4*v.aba + 8*q^4*v.b - q^3*(ri q)^7*v.aba + q^3*(ri q)^6*v.ab + q^3*(ri q)^6*v.ba - q^3*(ri q)^5*v.a - 15*q^3*(ri q)^5*v.aba - q^3*(ri q)^5*v.b + 12*q^3*(ri q)^4*v.ab + 12*q^3*(ri q)^4*v.ba + q^3*(ri q)^4*v.e - 9*q^3*(ri q)^3*v.a - 47*q^3*(ri q)^3*v.aba - 9*q^3*(ri q)^3*v.b + 26*q^3*(ri q)^2*v.ab + 26*q^3*(ri q)^2*v.ba + 6*q^3*(ri q)^2*v.e - 12*q^3*(ri q)*v.a - 34*q^3*(ri q)*v.aba - 12*q^3*(ri q)*v.b + 9*q^3*v.ab + 9*q^3*v.ba + 5*q^3*v.e + 2*q^2*(ri q)^6*v.aba - 2*q^2*(ri q)^5*v.ab - 2*q^2*(ri q)^5*v.ba + 2*q^2*(ri q)^4*v.a + 16*q^2*(ri q)^4*v.aba + 2*q^2*(ri q)^4*v.b - 12*q^2*(ri q)^3*v.ab - 12*q^2*(ri q)^3*v.ba - 2*q^2*(ri q)^3*v.e + 8*q^2*(ri q)^2*v.a + 28*q^2*(ri q)^2*v.aba + 8*q^2*(ri q)^2*v.b - 13*q^2*(ri q)*v.ab - 13*q^2*(ri q)*v.ba - 4*q^2*(ri q)*v.e + 4*q^2*v.a + 7*q^2*v.aba + 4*q^2*v.b - 2*q*(ri q)^5*v.aba + 2*q*(ri q)^4*v.ab + 2*q*(ri q)^4*v.ba - 2*q*(ri q)^3*v.a - 9*q*(ri q)^3*v.aba - 2*q*(ri q)^3*v.b + 7*q*(ri q)^2*v.ab + 7*q*(ri q)^2*v.ba + 2*q*(ri q)^2*v.e - 5*q*(ri q)*v.a - 9*q*(ri q)*v.aba - 5*q*(ri q)*v.b + 3*q*v.ab + 3*q*v.ba + 2*q*v.e + (ri q)^2*v.aba - (ri q)*v.ab - (ri q)*v.ba + v.a + v.aba + v.b)) * eR
 
 open H3 in
 /-- **Rosso–Jones at `r = 3`, every `s`**, in `H₃(q)` with the convention-D
@@ -415,7 +445,7 @@ Markov trace: `[2]³ · tr_M((σ₁σ₂)ˢ) = [4] q^{2s} + [2] · χ(s)`, where
 `χ(s) = 2` if `3 ∣ s` and `−1` otherwise (the character of `γˢ` on the
 two-row block `(2,1)`, whose sl₂ dimension is `[2]`; the `(1³)` block carries
 weight `0`). -/
-theorem h3Trace_rossoJones (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0)
+theorem h3Trace_rossoJones (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (hq1 : IsUnit (q ^ 2 + 1))
     (s : ℕ) :
     qIntBal q 2 ^ 3 * markovTr q (markovZD q) (gammaPow q s)
       = qIntBal q 4 * q ^ (2 * s) + qIntBal q 2 * (if s % 3 = 0 then 2 else -1) := by
@@ -423,6 +453,8 @@ theorem h3Trace_rossoJones (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^
   suffices H : ∀ s, qIntBal q 2 ^ 3 * markovTr q (markovZD q) (gammaPow q s)
       - qIntBal q 4 * triv q (gammaPow q s) = qIntBal q 2 * (if s % 3 = 0 then 2 else -1) by
     rw [← H s]; ring
+  have e := Ring.mul_inverse_cancel q hq
+  have eR := Ring.mul_inverse_cancel _ hq1
   intro s
   induction s using Nat.strong_induction_on with
   | _ s ih =>
@@ -430,21 +462,18 @@ theorem h3Trace_rossoJones (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^
     | 0, _ =>
       simp only [gammaPow, one, markovTr, triv, markovZD, qIntBal_two q hq hq2,
         qIntBal_four q hq hq2]
-      norm_num
-      field_simp
-      ring
+      rw [if_pos (by decide)]
+      linear_combination (3*(q + (ri q))) * e
     | 1, _ =>
       simp only [gammaPow, one, rs1, rs2, markovTr, triv, markovZD, qIntBal_two q hq hq2,
         qIntBal_four q hq hq2]
-      norm_num
-      field_simp
-      ring
+      rw [if_neg (by decide)]
+      linear_combination ((ri (q ^ 2 + 1))^2*(q + (ri q))*(3*q^6 + 2*q^4 - 2*q^3*(ri q) - q^2 - q*(ri q) - 1)) * e + ((q + (ri q))*((ri (q ^ 2 + 1))*q^2 + (ri (q ^ 2 + 1)) + 1)*(q^4 - q^3*(ri q) + q^2*(ri q)^2 + q^2 - 1)) * eR
     | 2, _ =>
       simp only [gammaPow, one, rs1, rs2, markovTr, triv, markovZD, qIntBal_two q hq hq2,
         qIntBal_four q hq hq2]
-      norm_num
-      field_simp
-      ring
+      rw [if_neg (by decide)]
+      linear_combination ((ri (q ^ 2 + 1))^2*(q + (ri q))*(2*q^8 - 4*q^7*(ri q) + q^6*(ri q)^2 + 5*q^6 + q^5*(ri q)^3 - 4*q^5*(ri q) + 2*q^4*(ri q)^2 + 3*q^4 - 3*q^3*(ri q) - q^2 - q*(ri q) - 1)) * e + ((q + (ri q))*((ri (q ^ 2 + 1))*q^8 - 2*(ri (q ^ 2 + 1))*q^7*(ri q) + 2*(ri (q ^ 2 + 1))*q^6*(ri q)^2 + 2*(ri (q ^ 2 + 1))*q^6 - (ri (q ^ 2 + 1))*q^5*(ri q)^3 - 5*(ri (q ^ 2 + 1))*q^5*(ri q) + 4*(ri (q ^ 2 + 1))*q^4*(ri q)^2 + 3*(ri (q ^ 2 + 1))*q^4 - 2*(ri (q ^ 2 + 1))*q^3*(ri q) + (ri (q ^ 2 + 1))*q^2*(ri q)^2 - (ri (q ^ 2 + 1)) + q^6 - 2*q^5*(ri q) + 2*q^4*(ri q)^2 + 2*q^4 - q^3*(ri q)^3 - 2*q^3*(ri q) + q^2*(ri q)^2 + q^2 - 1)) * eR
     | n + 3, ih =>
       have hp := h3_residual_fullTwist q hq hq2 hq1 (gammaPow q n)
       simp only at hp
@@ -455,8 +484,8 @@ theorem h3Trace_rossoJones (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^
 open H3 in
 /-- **Torus knots `τ(3, s)`, `3 ∤ s`**: the block's formula
 `[r+1] q^{s(r−1)} − [r−1] q^{s(r−3)}` at `r = 3`. -/
-theorem h3Trace_rossoJones_coprime (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
-    (hq1 : q ^ 2 + 1 ≠ 0) (s : ℕ) (hs : ¬ 3 ∣ s) :
+theorem h3Trace_rossoJones_coprime (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (hq1 : IsUnit (q ^ 2 + 1)) (s : ℕ) (hs : ¬ 3 ∣ s) :
     qIntBal q 2 ^ 3 * markovTr q (markovZD q) (gammaPow q s)
       = qIntBal q 4 * q ^ (s * 2) - qIntBal q 2 * q ^ (s * 0) := by
   rw [h3Trace_rossoJones q hq hq2 hq1, if_neg (by omega)]
@@ -468,8 +497,8 @@ with `s₁, s₂` satisfying the Hecke and braid relations, any linear functiona
 satisfying the convention-D Markov conditions has
 `[2]³ · t((s₁s₂)ˢ) = [4] q^{2s} + [2]·χ(s)`. -/
 theorem h3_markov_rossoJones {A : Type*} [Ring A] [Algebra R A] (q : R)
-    (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0) (s1 s2 : A)
-    (h1 : s1 * s1 = (q - q⁻¹) • s1 + 1) (h2 : s2 * s2 = (q - q⁻¹) • s2 + 1)
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1)) (hq1 : IsUnit (q ^ 2 + 1)) (s1 s2 : A)
+    (h1 : s1 * s1 = (q - ri q) • s1 + 1) (h2 : s2 * s2 = (q - ri q) • s2 + 1)
     (hbr : s1 * s2 * s1 = s2 * s1 * s2) (t : A →ₗ[R] R) (ht1 : t 1 = 1)
     (hts1 : t s1 = markovZD q) (hcyc : ∀ x y : A, t (x * y) = t (y * x))
     (hmark : ∀ c d : R,
@@ -505,7 +534,7 @@ theorem eval_smul (c : R) (v : H3 R) : eval s1 s2 (smul c v) = c • eval s1 s2 
 /-- Every element of the subalgebra generated by `s₁, s₂` is the evaluation of
 some coordinate vector, i.e. `{1, s₁, s₂, s₁s₂, s₂s₁, s₁s₂s₁}` spans it. -/
 theorem exists_eval_of_mem_adjoin (q : R)
-    (h1 : s1 * s1 = (q - q⁻¹) • s1 + 1) (h2 : s2 * s2 = (q - q⁻¹) • s2 + 1)
+    (h1 : s1 * s1 = (q - ri q) • s1 + 1) (h2 : s2 * s2 = (q - ri q) • s2 + 1)
     (hbr : s1 * s2 * s1 = s2 * s1 * s2) {x : A}
     (hx : x ∈ Algebra.adjoin R ({s1, s2} : Set A)) : ∃ v : H3 R, eval s1 s2 v = x := by
   have r1 := eval_rs1 q s1 s2 h1
@@ -535,7 +564,7 @@ theorem exists_eval_of_mem_adjoin (q : R)
 functionals satisfying the Markov conditions for the same `z` agree on every
 element of the subalgebra generated by `s₁, s₂`. -/
 theorem markov3_unique_adjoin (q z : R)
-    (h1 : s1 * s1 = (q - q⁻¹) • s1 + 1) (h2 : s2 * s2 = (q - q⁻¹) • s2 + 1)
+    (h1 : s1 * s1 = (q - ri q) • s1 + 1) (h2 : s2 * s2 = (q - ri q) • s2 + 1)
     (hbr : s1 * s2 * s1 = s2 * s1 * s2) (t t' : A →ₗ[R] R)
     (ht1 : t 1 = 1) (hts1 : t s1 = z) (hcyc : ∀ x y : A, t (x * y) = t (y * x))
     (hmark : ∀ c d : R, t ((c • (1 : A) + d • s1) * s2) = z * t (c • (1 : A) + d • s1))
@@ -549,5 +578,55 @@ theorem markov3_unique_adjoin (q z : R)
 end Span
 
 end H3
+
+/-! ### Field forms
+
+Over a field, `Ring.inverse q = q⁻¹` and "`q`, `q² − 1`, `q² + 1` units" is
+`q ≠ 0`, `q² ≠ 1`, `q² + 1 ≠ 0`. -/
+
+section FieldForms
+
+variable {F : Type*} [Field F]
+
+theorem markovZD_eq_div (q : F) : markovZD q = q ^ 3 / (q ^ 2 + 1) := by
+  rw [markovZD, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+/-- **Rosso–Jones at `r = 2`, every `s`, field form.** -/
+theorem h2Trace_rossoJones_field (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0)
+    (s : ℕ) :
+    qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-q⁻¹) ^ s := by
+  simpa only [Ring.inverse_eq_inv] using
+    h2Trace_rossoJones q hq.isUnit (sub_ne_zero.2 hq2).isUnit hq1.isUnit s
+
+open H3 in
+/-- **Part (iii) at `r = 3` for every Markov trace, field form.** -/
+theorem h3_markov_rossoJones_field {A : Type*} [Ring A] [Algebra F A] (q : F)
+    (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0) (s1 s2 : A)
+    (h1 : s1 * s1 = (q - q⁻¹) • s1 + 1) (h2 : s2 * s2 = (q - q⁻¹) • s2 + 1)
+    (hbr : s1 * s2 * s1 = s2 * s1 * s2) (t : A →ₗ[F] F) (ht1 : t 1 = 1)
+    (hts1 : t s1 = q ^ 3 / (q ^ 2 + 1)) (hcyc : ∀ x y : A, t (x * y) = t (y * x))
+    (hmark : ∀ c d : F,
+      t ((c • (1 : A) + d • s1) * s2) = q ^ 3 / (q ^ 2 + 1) * t (c • (1 : A) + d • s1))
+    (s : ℕ) :
+    qIntBal q 2 ^ 3 * t ((s1 * s2) ^ s)
+      = qIntBal q 4 * q ^ (2 * s) + qIntBal q 2 * (if s % 3 = 0 then 2 else -1) := by
+  rw [← Ring.inverse_eq_inv] at h1 h2
+  rw [← markovZD_eq_div] at hts1 hmark
+  exact h3_markov_rossoJones q hq.isUnit (sub_ne_zero.2 hq2).isUnit hq1.isUnit s1 s2 h1 h2 hbr t
+    ht1 hts1 hcyc hmark s
+
+/-- **Top-level bundle, field form.** -/
+theorem rj_canonical_inner_product_field (q : F) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
+    (hq1 : q ^ 2 + 1 ≠ 0) :
+    q ^ 3 / (q ^ 2 + 1) = q ^ 2 / qIntBal q 2 ∧
+    (∀ r : ℕ, ∏ i ∈ range r, qIntBal q (2 + i)
+        = qIntBal q (r + 1) * ∏ i ∈ range r, qIntBal q (r - i)) ∧
+    (∀ s : ℕ, qIntBal q 2 ^ 2 * h2Trace q s = qIntBal q 3 * q ^ s + (-q⁻¹) ^ s) := by
+  obtain ⟨h1, h2, _⟩ :=
+    rj_canonical_inner_product q hq.isUnit (sub_ne_zero.2 hq2).isUnit hq1.isUnit
+  refine ⟨?_, h2, h2Trace_rossoJones_field q hq hq2 hq1⟩
+  rw [← markovZD_eq_div, h1, Ring.inverse_eq_inv, div_eq_mul_inv]
+
+end FieldForms
 
 end QOU.Archimedean

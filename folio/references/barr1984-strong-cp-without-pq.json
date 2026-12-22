@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "barr1984-strong-cp-without-pq",
+  "type": "article-journal",
+  "title": "Solving the strong CP problem without the Peccei-Quinn symmetry",
+  "author": [
+    {
+      "family": "Barr",
+      "given": "S. M."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "volume": "53",
+  "page": "329",
+  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). UNVERIFIED: DOI and last page. Verdict: general Nelson-Barr conditions; a block-triangular mass matrix gives a real determinant. Prior art for quark-word-mass-determinant. Not used by QOU; nothing wired."
+}

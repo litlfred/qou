@@ -92,6 +92,24 @@
         "reviewed_at": "2026-12-14T21:13:54.136Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 changed only the last sentence of 'The input' paragraph at .md:11: 'The trace formula and the Hodge splitting are cited; their Lean statements are pending' became 'cited and used as inputs, not reproved'; old wording kept as a .ts authorNote. The inputs remain marked as cited inputs, not proved. Statement, proof, lean.ref h0K_is_signed_strand_charges (lean/QOU/StandardModel/StrandChargesAreHolomorphicDifferentials.lean) unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "c57c87a70468",
+          "ts": "1663a0b0e2ce",
+          "lean": "b805e6e8a92a",
+          "lean_statement": "710ac90225c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:36:34.089Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

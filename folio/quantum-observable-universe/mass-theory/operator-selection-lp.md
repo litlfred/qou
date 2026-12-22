@@ -34,7 +34,7 @@ $$
 
 *Items 1–4 use only that the basis contains the identity, $b_1 = \mathbf{1}$, and they hold with the reals replaced by any ordered commutative ring.*
 
-## Dual program (demand pricing)
+**Dual program (demand pricing)**
 
 The primal variable $x$ is free apart from the box $x_i \ge -M$, so the
 dual constraints are equalities. With multipliers $y_0$ (free) for the

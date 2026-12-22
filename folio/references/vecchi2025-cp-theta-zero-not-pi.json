@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "vecchi2025-cp-theta-zero-not-pi",
+  "type": "article",
+  "title": "When CP requires $\\bar\\theta=0$, not $\\bar\\theta=\\pi$",
+  "author": [
+    {
+      "family": "Vecchi",
+      "given": "Luca"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2025
+      ]
+    ]
+  },
+  "number": "arXiv:2507.10680",
+  "URL": "https://arxiv.org/abs/2507.10680",
+  "note": "ACCESS: arXiv open page; arXiv licence CC BY 4.0 (open licence; a snapshot is allowed if a result is later relied on), read from the arXiv abstract page 2026-12-18. Full text not read; not placed in library/ or redistributed (light ingest, owner 2026-12-04). Verified 2026-12-18 from https://arxiv.org/abs/2507.10680 (curl) and the arXiv API: title, authors, year, arXiv number; no journal reference or DOI shown there. UNVERIFIED: journal venue, volume, pages and DOI. Depth: abstract only (v1). Verdict: CP or P alone forces theta-bar to 0 or pi, so neither alone solves strong CP; theta-bar = 0 is selected when CP is combined with embedding the SM in a suitable gauge group. Bears on the QOU claims theta in {0, pi} (sm-params-theta-qcd) and 'det > 0 excludes pi' (quark-word-mass-determinant item 3). Not used by QOU; nothing wired."
+}

@@ -126,6 +126,7 @@ if __name__ == "__main__":
         if not r["X_zero"] and not r["P2"]:
             print("MISS", r)
     with open(os.path.join(HERE, "sequential-capture-variance.witness.json"), "w") as fh:
-        json.dump({"q0Anchor": "proton", "q0Source": q0src,
+        from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+        json.dump(_WB_prov.stamp_staleness_metadata({"q0Anchor": "proton", "q0Source": q0src,
                    "description": __doc__.strip(), "engine": "python-flint exact Q[h, z]",
-                   "exploratory": True, "checks": checks, "rows": rows}, fh, indent=1)
+                   "exploratory": True, "checks": checks, "rows": rows}, script_path=__file__, engine=None), fh, indent=1)

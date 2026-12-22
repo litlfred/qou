@@ -1,10 +1,4 @@
-import QOU.Core.LieDerivativeFunctionLinear
-import Mathlib.Analysis.Calculus.VectorField
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.DifferentialForm.Basic
-import Mathlib.Analysis.NormedSpace.Alternating.Curry
-import Mathlib.Analysis.NormedSpace.Alternating.Uncurry.Fin
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+import QOU.Transcendental.Calculus.SmoothVectorFields.Definitions
 
 /-!
 # Smooth vector fields on a normed space as a Lie–Rinehart pair
@@ -31,6 +25,13 @@ there is nothing here for the `Coev` locatedness class to take over.
 
 Behind the transcendental/analytic boundary (owner ruling 2026-11-27, bean `qou-dk7p`).
 Sorry-free; no empirical value. Bean `qou-pn77`.
+
+This file is split into a chain under `SmoothVectorFields/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 SVF.differentiable
 -/
 
 open scoped ContDiff
@@ -48,22 +49,6 @@ lemma top_add_one_le : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by simp
 lemma minSmoothness_two_le : minSmoothness 𝕜 2 ≤ (∞ : WithTop ℕ∞) := by
   simp; exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ ⊤)
 
-variable (𝕜 E) in
-/-- Smooth scalar functions on `E`. -/
-def smoothAlg : Subalgebra 𝕜 (E → 𝕜) where
-  carrier := {f | ContDiff 𝕜 ∞ f}
-  mul_mem' {f g} hf hg := by simp only [Set.mem_setOf_eq] at *; exact hf.mul hg
-  add_mem' {f g} hf hg := by simp only [Set.mem_setOf_eq] at *; exact hf.add hg
-  algebraMap_mem' r := by simp only [Set.mem_setOf_eq]; exact contDiff_const
-
-variable (𝕜 E) in
-/-- The algebra of smooth functions. -/
-def SFun : Type _ := smoothAlg 𝕜 E
-
-instance : CommRing (SFun 𝕜 E) := inferInstanceAs (CommRing (smoothAlg 𝕜 E))
-instance : Algebra 𝕜 (SFun 𝕜 E) := inferInstanceAs (Algebra 𝕜 (smoothAlg 𝕜 E))
-instance : CoeFun (SFun 𝕜 E) (fun _ => E → 𝕜) := ⟨fun f => (f : smoothAlg 𝕜 E).1⟩
-
 @[ext] lemma SFun.ext {f g : SFun 𝕜 E} (h : ∀ y, f y = g y) : f = g :=
   Subtype.ext (funext h)
 
@@ -72,22 +57,6 @@ instance : CoeFun (SFun 𝕜 E) (fun _ => E → 𝕜) := ⟨fun f => (f : smooth
 @[simp] lemma SFun.one_apply (y : E) : (1 : SFun 𝕜 E) y = 1 := rfl
 @[simp] lemma SFun.zero_apply (y : E) : (0 : SFun 𝕜 E) y = 0 := rfl
 @[simp] lemma SFun.smul_apply' (c : 𝕜) (f : SFun 𝕜 E) (y : E) : (c • f) y = c • f y := rfl
-
-variable (𝕜 E) in
-/-- Smooth vector fields on `E`, as a submodule. -/
-def svfSub : Submodule 𝕜 (E → E) where
-  carrier := {X | ContDiff 𝕜 ∞ X}
-  add_mem' {f g} hf hg := by simp only [Set.mem_setOf_eq] at *; exact hf.add hg
-  zero_mem' := by simp only [Set.mem_setOf_eq]; exact contDiff_const
-  smul_mem' c f hf := by simp only [Set.mem_setOf_eq] at *; exact hf.const_smul c
-
-variable (𝕜 E) in
-/-- Smooth vector fields. -/
-def SVF : Type _ := svfSub 𝕜 E
-
-instance : AddCommGroup (SVF 𝕜 E) := inferInstanceAs (AddCommGroup (svfSub 𝕜 E))
-
-instance : CoeFun (SVF 𝕜 E) (fun _ => E → E) := ⟨fun X => (X : svfSub 𝕜 E).1⟩
 
 lemma SVF.contDiff (X : SVF 𝕜 E) : ContDiff 𝕜 ∞ X := (X : svfSub 𝕜 E).2
 
@@ -185,9 +154,6 @@ instance : LieRingModule (SVF 𝕜 E) (SFun 𝕜 E) where
       (f.contDiff.contDiffAt.isSymmSndFDerivAt minSmoothness_two_le) (X y) (Y y)]
     abel
 
-@[simp] lemma SVF.lie_fn_apply (X : SVF 𝕜 E) (f : SFun 𝕜 E) (y : E) :
-    ((⁅X, f⁆ : SFun 𝕜 E) : E → 𝕜) y = fderiv 𝕜 (f : E → 𝕜) y (X y) := rfl
-
 instance : LieModule 𝕜 (SVF 𝕜 E) (SFun 𝕜 E) where
   smul_lie c X f := SFun.ext fun y => map_smul (fderiv 𝕜 (f : E → 𝕜) y) c (X y)
   lie_smul c X f := SFun.ext fun y => by
@@ -256,60 +222,6 @@ lemma eval_cons (X : SVF 𝕜 E) (v : Fin n → SVF 𝕜 E) (y : E) :
       Fin.cons (X y) (fun j => v j y) := by
   funext j; refine Fin.cases ?_ (fun j => ?_) j <;> simp
 
-/-- Currying a smooth form against a smooth field is smooth. -/
-lemma contDiff_curryLeft_gen {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {m : ℕ}
-    {φ : E → E [⋀^Fin (m + 1)]→L[𝕜] F} (hφ : ContDiff 𝕜 ∞ φ) {X : E → E}
-    (hX : ContDiff 𝕜 ∞ X) : ContDiff 𝕜 ∞ (fun z => (φ z).curryLeft (X z)) := by
-  -- elaborated without an expected type: with one, the normed instances on the codomain of
-  -- `curryLeftLI` are not found
-  have h0 := ((ContinuousAlternatingMap.curryLeftLI (𝕜 := 𝕜) (E := E) (F := F)
-    (n := m)).contDiff.comp hφ).clm_apply hX
-  exact h0
-
-/-- A smooth form applied to smooth vector fields is a smooth function. -/
-lemma contDiff_apply_fields : ∀ {n : ℕ} {φ : E → E [⋀^Fin n]→L[𝕜] 𝕜},
-    ContDiff 𝕜 ∞ φ → ∀ (v : Fin n → SVF 𝕜 E), ContDiff 𝕜 ∞ (fun y => φ y (fun i => v i y))
-  | 0, φ, hφ, v => by
-    have e : (fun y => φ y (fun i => v i y)) = fun y => φ y Fin.elim0 := by
-      funext y; congr 1; funext i; exact i.elim0
-    rw [e]; exact (ContinuousAlternatingMap.apply 𝕜 E 𝕜 Fin.elim0).contDiff.comp hφ
-  | m + 1, φ, hφ, v => by
-    have hψ : ContDiff 𝕜 ∞ (fun y => (φ y).curryLeft (v 0 y)) :=
-      contDiff_curryLeft_gen hφ (v 0).contDiff
-    have := contDiff_apply_fields hψ (Fin.tail v)
-    convert this using 2 with y
-    rw [ContinuousAlternatingMap.curryLeft_apply_apply]
-    congr 1; funext i; refine Fin.cases ?_ (fun i => ?_) i <;> simp [Fin.tail]
-
-/-- A smooth scalar form `φ : E → E [⋀^Fin n]→L[𝕜] 𝕜` as a cochain on smooth vector fields:
-`v ↦ (y ↦ φ y (v₀ y, …, vₙ₋₁ y))`. -/
-def toCEv (φ : E → E [⋀^Fin n]→L[𝕜] 𝕜) (hφ : ContDiff 𝕜 ∞ φ) :
-    SVF 𝕜 E [⋀^Fin n]→ₗ[𝕜] SFun 𝕜 E where
-  toFun v := (⟨fun y => φ y (fun i => v i y), contDiff_apply_fields hφ v⟩ : smoothAlg 𝕜 E)
-  map_update_add' v i X Y := SFun.ext fun y => by
-    change φ y _ = φ y _ + φ y _
-    rw [eval_update, eval_update, eval_update, SVF.add_apply, (φ y).map_update_add]
-  map_update_smul' v i c X := SFun.ext fun y => by
-    change φ y _ = c • φ y _
-    rw [eval_update, eval_update, SVF.const_smul_apply, (φ y).map_update_smul]
-  map_eq_zero_of_eq' v i j h hij := SFun.ext fun y =>
-    (φ y).map_eq_zero_of_eq (fun k => v k y) (congrArg (fun X : SVF 𝕜 E => X y) h) hij
-
-@[simp] lemma toCEv_apply (φ : E → E [⋀^Fin n]→L[𝕜] 𝕜) (hφ : ContDiff 𝕜 ∞ φ)
-    (v : Fin n → SVF 𝕜 E) (y : E) : toCEv φ hφ v y = φ y (fun i => v i y) := rfl
-
-/-- Cochains coming from forms are function-linear (tensors). -/
-lemma funLinear_toCEv (φ : E → E [⋀^Fin n]→L[𝕜] 𝕜) (hφ : ContDiff 𝕜 ∞ φ) :
-    FunLinear (toCEv φ hφ) := fun v i f X => SFun.ext fun y => by
-  change φ y _ = f y * φ y _
-  rw [eval_update, eval_update, SVF.smul_apply, (φ y).map_update_smul, smul_eq_mul]
-
-lemma contDiff_extDeriv {φ : E → E [⋀^Fin n]→L[𝕜] 𝕜} (hφ : ContDiff 𝕜 ∞ φ) :
-    ContDiff 𝕜 ∞ (extDeriv φ) := by
-  have := (ContinuousAlternatingMap.alternatizeUncurryFinCLM 𝕜 E 𝕜).contDiff.comp
-    (hφ.fderiv_right (m := ∞) top_add_one_le)
-  convert this using 1
-
 /-- In finite dimension the constant fields span the smooth fields over the smooth functions:
 `X = Σⱼ (coordⱼ ∘ X) • bⱼ`. -/
 lemma span_const [FiniteDimensional 𝕜 E] :
@@ -336,68 +248,5 @@ lemma bracketPart_eq_zero (η : SVF 𝕜 E [⋀^Fin n]→ₗ[𝕜] SFun 𝕜 E) 
     split_ifs
     · rw [h, η.map_coord_zero 0 (by simp), smul_zero]
     · rfl
-
-/-- On constant fields the Koszul differential is `extDeriv`. -/
-lemma ceDAlt_toCEv_const (φ : E → E [⋀^Fin n]→L[𝕜] 𝕜) (hφ : ContDiff 𝕜 ∞ φ)
-    (c : Fin (n + 1) → E) (y : E) :
-    ceDAlt (toCEv φ hφ) (fun i => SVF.const (c i)) y = extDeriv φ y c := by
-  rw [ceDAlt_apply, ceD_eq, bracketPart_eq_zero _ _ fun i j => SVF.lie_const _ _, add_zero,
-    extDeriv_apply ((hφ.differentiable (by simp)) y)]
-  rw [show firstSum (toCEv φ hφ) (fun i => SVF.const (c i)) y =
-    SFun.evalHom y (firstSum (toCEv φ hφ) (fun i => SVF.const (c i))) from rfl]
-  simp only [firstSum, map_sum, map_zsmul]
-  rfl
-
-/-- **Bridge to Mathlib's exterior derivative, for arbitrary smooth vector fields.** On a
-finite-dimensional normed space, the Chevalley–Eilenberg differential of the cochain of a
-smooth form `φ` is the cochain of `extDeriv φ`. The bracket terms of the Koszul formula are
-the ones that make this hold for non-constant fields. -/
-theorem ceDAlt_toCEv [FiniteDimensional 𝕜 E] (φ : E → E [⋀^Fin n]→L[𝕜] 𝕜)
-    (hφ : ContDiff 𝕜 ∞ φ) :
-    ceDAlt (toCEv φ hφ) = toCEv (extDeriv φ) (contDiff_extDeriv hφ) := by
-  refine FunLinear.eq_of_span (funLinear_ceDAlt (funLinear_toCEv φ hφ))
-    (funLinear_toCEv _ _) span_const fun v hv => ?_
-  -- a constant field is determined by its value at `0`, so no choice is needed here
-  have hv' : v = fun i => SVF.const (v i 0) := funext fun i => by
-    obtain ⟨c, hc⟩ := hv i
-    rw [← hc]; rfl
-  rw [hv']
-  exact SFun.ext fun y => ceDAlt_toCEv_const φ hφ (fun i => v i 0) y
-
-/-- Pointwise form of `ceDAlt_toCEv`. -/
-theorem ceDAlt_toCEv_apply [FiniteDimensional 𝕜 E] (φ : E → E [⋀^Fin n]→L[𝕜] 𝕜)
-    (hφ : ContDiff 𝕜 ∞ φ) (v : Fin (n + 1) → SVF 𝕜 E) (y : E) :
-    ceDAlt (toCEv φ hφ) v y = extDeriv φ y (fun i => v i y) := by
-  rw [ceDAlt_toCEv]; rfl
-
-lemma contDiff_curryLeft_field {φ : E → E [⋀^Fin (n + 1)]→L[𝕜] 𝕜} (hφ : ContDiff 𝕜 ∞ φ)
-    (X : SVF 𝕜 E) : ContDiff 𝕜 ∞ (fun z => (φ z).curryLeft (X z)) :=
-  contDiff_curryLeft_gen hφ X.contDiff
-
-lemma toCEv_curryLeft (φ : E → E [⋀^Fin (n + 1)]→L[𝕜] 𝕜) (hφ : ContDiff 𝕜 ∞ φ)
-    (X : SVF 𝕜 E) :
-    toCEv (fun z => (φ z).curryLeft (X z)) (contDiff_curryLeft_field hφ X) =
-      (toCEv φ hφ).curryLeft X := by
-  ext v y
-  change (φ y).curryLeft (X y) (fun i => v i y) = φ y _
-  rw [ContinuousAlternatingMap.curryLeft_apply_apply]
-  congr 1; funext i; refine Fin.cases ?_ (fun i => ?_) i <;> simp
-
-/-- **Cartan's magic formula for arbitrary smooth vector fields on a finite-dimensional
-normed space**, with Mathlib's `extDeriv` and `curryLeft`:
-`(L_X φ)(v) = d(ι_X φ)(v) + (dφ)(X, v)`, where `L_X φ` is the algebraic Lie derivative
-`X(φ(v)) - Σᵢ φ(…, ⁅X, vᵢ⁆, …)` and `⁅X, vᵢ⁆` is Mathlib's `VectorField.lieBracket`. -/
-theorem cartan_smoothField [FiniteDimensional 𝕜 E] (X : SVF 𝕜 E)
-    (φ : E → E [⋀^Fin (n + 1)]→L[𝕜] 𝕜) (hφ : ContDiff 𝕜 ∞ φ) (v : Fin (n + 1) → SVF 𝕜 E)
-    (y : E) :
-    lieDerivAlt X (toCEv φ hφ) v y =
-      extDeriv (fun z => (φ z).curryLeft (X z)) y (fun i => v i y) +
-        extDeriv φ y (Fin.cons (X y) (fun i => v i y)) := by
-  rw [← ceDAlt_toCEv_apply _ (contDiff_curryLeft_field hφ X), ← eval_cons,
-    ← ceDAlt_toCEv_apply φ hφ, toCEv_curryLeft, ceDAlt_apply, ceDAlt_apply, lieDerivAlt_apply,
-    ← cartan_formula X (toCEv φ hφ) v]
-  rfl
-
 end QOU.Transcendental.SmoothVectorFields
-
 end

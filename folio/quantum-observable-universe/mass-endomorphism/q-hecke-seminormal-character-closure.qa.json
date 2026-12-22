@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ec24ff31cd6a",
+          "ts": "12a34d820e0d",
+          "lean": "01707f3bcda9",
+          "lean_statement": "00b06e21f101"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol-i-particle-names-restamp-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:26:04.225Z",
+        "reviewed_sha": "6e76091b73f47ebaecf582871c51999e145e56bc",
+        "notes": "[re-stamp 2026-12-18] Diff read: particle names in the statement prose replaced by algebraic names (block, three-strand block, calibrated q_0, standard-tableau channels) for the three-volume reorg, on Carl's tap 'Yes, reword and re-attest'. No change to hypotheses, conclusions, formulas or the Lean, so the previous pass verdict stands."
+      },
+      {
+        "field_hash": {
+          "md": "f64421acdc6c",
+          "ts": "8b9c835785c0",
+          "lean": "01707f3bcda9",
+          "lean_statement": "00b06e21f101"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-5-reorg",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T02:00:36.555Z",
+        "reviewed_sha": "a2a1a4112d3a9d41324f3331a5a334af0b67f927",
+        "notes": "[re-stamp] 2026-12-19: per-atom numerical table at calibrated q0 removed (moved concern: Vol III rem:recomputed-low-isotope-mass-table table 1); q0 mentions dropped. Statement and proof still match the Lean q_hecke_seminormal_character_closure: exact identity for every element of H_n(q), generic q, three-row weights vanish."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T02:00:36.555Z"
+}

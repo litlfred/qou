@@ -22,28 +22,12 @@ export default chapter({
       label: "sec:rigid-monoidal",
       blocks: [
         "quantum-universes-intro",
+        "quantum-universes-chapter-thread",
         "scheme-notation",
         "rigid-monoidal-intro",
         "snake-identity",
         "rigid-monoidal-category",
         "rigid-monoidal-vect",
-      ],
-    }),
-
-    // ── The aether parameter ──────────────────────────────────────────
-    // Moved here from quantum-observable-universes (reading-order drain,
-    // owner card 2026-12-14 "Reorder blocks, one PR per chapter"): the
-    // ring-level definition needs only an R-linear category, and it now
-    // precedes the first block that uses q (sec:closed-diagrams). The QU
-    // and QOU axioms do not use it. The braiding-eigenvalue extraction and
-    // the rest of the former section stay in Chapter 2
-    // (sec:aether-braiding-eigenvalues).
-    section({
-      title: "The aether parameter",
-      label: "sec:aether-parameter",
-      renamedFrom: ["sec:substrate-parameter"],
-      blocks: [
-        "substrate-parameter",
       ],
     }),
 
@@ -68,7 +52,6 @@ export default chapter({
         "markov-moves-trace-identities-proof",
         "markov-curl-twist",
         "universal-temperley-lieb-vacuum-ring",
-        "vacuum-ring-sqrt-q",
         "self-dual-loop-sign",
         "self-dual-loop-sign-proof",
         "full-twist-twists",
@@ -85,6 +68,7 @@ export default chapter({
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
         "quantum-universe",
+        "quantum-universe-model",
         "qu-axioms-as-diagrams",
         "closed-diagram-frame-coinvariant",
         "closed-diagram-frame-coinvariant-proof",
@@ -169,8 +153,10 @@ export default chapter({
       title: "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$",
       label: "sec:qu-zadachi",
       blocks: [
+        "qu-zadachi-intro",
         "higher-forms-su2",
         "fundamental-object-su2",
+        "vacuum-algebra-quantum-plane",
         "tannaka-dual-su2",
         "frobenius-relation-su2",
         "involutive-structure-example",
@@ -184,6 +170,7 @@ export default chapter({
       title: "Notes et remarques: the axioms and Tannaka--Krein duality",
       label: "sec:qu-complements",
       blocks: [
+        "qu-complements-intro",
         "monoidal-justification",
         "frobenius-hopf-two-coproducts",
         "quantum-universe-axiom-motivation",

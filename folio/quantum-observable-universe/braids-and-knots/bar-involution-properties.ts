@@ -8,7 +8,6 @@ export default remark({
   uses: [
     "def:bar-involution",
     "prop:c5-involution-leibniz-decomposition",
-    "prop:silver-ratio-beta-decay-null",
     "def:categorical-q-reeb-flow",
     "conj:chirality-residue-mass-term",
   ],

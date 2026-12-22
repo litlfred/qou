@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "85a8b060942f",
+          "ts": "171215ea085e",
+          "lean": "127172a2dd4e",
+          "lean_statement": "955c499c8bbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:15.804Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "Statement equals casimir_isEndo (commutes with E,F,Kp,Km for any RepIn, q*qi=1) plus IsEndo.commute_casimir and commute_casimir_of_mem_adjoin (centralizer subalgebra). Proof's E-commutator coefficients match the linear_combination in casimir_comm_E; K case matches hFE."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "85a8b060942f",
+          "ts": "171215ea085e",
+          "lean": "127172a2dd4e",
+          "lean_statement": "955c499c8bbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:19.829Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "casimir_comm_E/F are genuine ring computations using the EF and KE/KF relations; casimir is the explicit cleared Casimir, not a tautology."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T20:12:19.829Z"
+}

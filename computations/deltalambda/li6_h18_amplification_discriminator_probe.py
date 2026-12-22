@@ -121,7 +121,7 @@ try:
     from substrate.knot_volumes import VOL_BORROMEAN_MPF
     VOL_B3 = VOL_BORROMEAN_MPF
 except ImportError:
-    VOL_B3 = mp.mpf("7.3277248")
+    VOL_B3 = 8 * mp.catalan  # Vol(Borromean) = 8G (bean qou-q5pf)
 
 CHI_WITNESS = {
     "D":   "chi-deuteron-h6-at-q0-50dps.witness.json",

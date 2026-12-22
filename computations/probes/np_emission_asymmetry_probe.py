@@ -66,7 +66,7 @@ def main():
                     "ratio_at_q0": str(sp.N(ratio.subs(q, Q0), 12)),
                 })
             rows.append(row)
-    res = {"producer": "computations/probes/np_emission_asymmetry_probe.py", "bean": "qou-99qc",
+    res = {"scriptFile": "computations/probes/np_emission_asymmetry_probe.py", "bean": "qou-99qc",
            "preregistration": "ε-NP1", "arithmetic": "exact (sympy over Q(q)); q0 only for display",
            "q0_anchor": "proton (display only)",
            "q0Anchor": "proton", "q0Value": Q0_STR,

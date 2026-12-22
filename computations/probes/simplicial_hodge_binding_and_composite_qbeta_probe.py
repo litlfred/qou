@@ -65,7 +65,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -766,10 +766,10 @@ def main() -> int:
         "q0": fmt(q0),
         "ln_q0": fmt(u0),
         "z_markov_q0": fmt(z_markov),
-        "m_e_MeV": fmt(m_e),
+        "m_e_MeV": fmt_datum(m_e, 11),  # CODATA datum, qou-rj7d
         "m_p_pred_MeV": fmt(m_p_pred),
         "m_n_pred_MeV": fmt(m_n_pred),
-        "m_pi_pm_MeV": fmt(m_pi),
+        "m_pi_pm_MeV": fmt_datum(m_pi, 8),
         "qn_t3_MeV": fmt(qn_t3_mev),
         "precompute_ms": fmt(precomp_ms),
         "o1_sweep_eval_ms": fmt(sweep_eval_ms),

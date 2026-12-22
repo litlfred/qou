@@ -727,11 +727,14 @@ def main() -> int:
         y1_5_2 = [r for r in roots_5_2 if mp.im(r) > mp.mpf("0.1")][0]
         cubic_5_2_res = abs(y1_5_2 ** 3 - mp.mpf(2) * y1_5_2 ** 2 + mp.mpf(3) * y1_5_2 - mp.mpf(1))
         vol_5_2 = mp.mpf(3) * bloch_wigner_d(y1_5_2)
+        # witness-copy-intentional: the SnapPy literature value of Vol(5_2) to 16 digits,
+        # an independent cross-check target (hence the 1e-14 tolerance), not a producer output.
+        vol_5_2_snappy = "2.828122088330783"
         check(
             "five_two_hyperbolic_volume_80dps",
-            cubic_5_2_res < mp.mpf("1e-75") and abs(vol_5_2 - mp.mpf("2.828122088330783")) < mp.mpf("1e-14"),
+            cubic_5_2_res < mp.mpf("1e-75") and abs(vol_5_2 - mp.mpf(vol_5_2_snappy)) < mp.mpf("1e-14"),
             nstr50(vol_5_2),
-            "2.828122088330783",
+            vol_5_2_snappy,
             "1e-14",
             "Vol(5_2) = 3 D(y_1) on X^3 - 2 X^2 + 3 X - 1 = 0 at 80 dps",
         )

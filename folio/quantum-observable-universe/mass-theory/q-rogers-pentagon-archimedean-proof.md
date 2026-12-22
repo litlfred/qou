@@ -1,4 +1,4 @@
-**Proof.** At $q = 1$ the identity is exact: it is the Rogers–Abel five-term relation. So it is enough to show that each $q$-deformed series moves away from its classical value only at second order in $\log q$, with constants that are uniform in the summation index and in $(u, v) \in K$. Write $h = \log q$.
+At $q = 1$ the identity is exact: it is the Rogers–Abel five-term relation. So it is enough to show that each $q$-deformed series moves away from its classical value only at second order in $\log q$, with constants that are uniform in the summation index and in $(u, v) \in K$. Write $h = \log q$.
 
 *The classical relation.* With the Rogers dilogarithm $L(x) = \mathrm{Li}_2(x) + \tfrac12 \log x \log(1-x)$, Abel's relation \cite{rogers1907, abel1826} reads $L(u) + L(v) - L(uv) - L(\alpha) - L(\beta) = 0$ on $(0,1)^2$. Since $1 - \alpha = (1-u)/(1-uv)$ and $1 - \beta = (1-v)/(1-uv)$, each logarithm in the five half-products splits into $\log u$, $\log v$, $A = \log(1-u)$, $B = \log(1-v)$ and $C = \log(1-uv)$. The $\log u$ and $\log v$ terms cancel, and what remains is $(A - C)(B - C)$. This gives the $\mathrm{Li}_2$ form
 

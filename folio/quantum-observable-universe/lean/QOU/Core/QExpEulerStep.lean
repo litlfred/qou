@@ -21,7 +21,8 @@ dominated by those of `e_q`.
 * **The real place** (`eulerStep`): on `|w| < 1 − q`, `|c_k wᵏ| ≤ |w|ᵏ/(q;q)_k`, so the
   q-exponential rate `qRate q w` bounds the tail.
 * **On cuts** (`euler_fe_agree`): `E_q(w) = (1 − w)·E_q(qw)`, as `Agree` of the realised
-  stages. This is the cut form of `QHankelReal.qExpEuler_qdiff`.
+  stages. This is the cut form of the real q-difference of `qExpEuler` (stage 1 of the
+  QHankel cut chain).
 * **The whole line** (`eulerStepAll`, `euler_fe_agree_all`): the Gaussian factor makes the
   terms halve past an index `N` with `q^N |w| ≤ (1 − q)/2`, so every rational `w` gives a
   located cut and the q-difference equation holds there.

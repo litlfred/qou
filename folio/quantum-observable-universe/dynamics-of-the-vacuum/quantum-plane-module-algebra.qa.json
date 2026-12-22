@@ -1,0 +1,44 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "56fb9d299a8f",
+          "ts": "5a2fb3452ded",
+          "lean": "6d864bac71d0",
+          "lean_statement": "958f7672bc3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:07.086Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "Statement matches planeRep/KEK/KFK/EF_rel/E_mul/F_mul (generators Ku=qi u, Kv=q v, Eu=v, Fv=u; Leibniz rules = RepIn.tensor coproduct; any CommRing, q*qi=1). Proof faithfully explains liftP, the triangular tri/triE/triF algebra maps, and twisted_eq_zero with the correct twists (Kp,id),(id,Km),(Kp,Km)."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "56fb9d299a8f",
+          "ts": "5a2fb3452ded",
+          "lean": "6d864bac71d0",
+          "lean_statement": "958f7672bc3b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T20:12:11.842Z",
+        "reviewed_sha": "7b0eb5f2889e03c4ced3cfdf7ab27c64d175f11a",
+        "evidence": "planeRep is a RepIn structure whose fields KE, KF, EF, Kp_Km are proved via twisted-derivation uniqueness; E,F are built by lifting, not by assumption; no sorry."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T20:12:11.842Z"
+}

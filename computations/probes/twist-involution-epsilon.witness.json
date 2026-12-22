@@ -1,5 +1,5 @@
 {
- "producer": "computations/probes/twist_involution_epsilon_probe.py",
+ "scriptFile": "computations/probes/twist_involution_epsilon_probe.py",
  "bean": "qou-99qc",
  "preregistration": "ε-TW1",
  "arithmetic": "exact (sympy over Q(q)); q0 only for display",

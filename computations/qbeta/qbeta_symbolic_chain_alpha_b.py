@@ -53,6 +53,19 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+
+
+def _n3_alpha():
+    """alpha as recorded in q-beta-operator-valued-N3.witness.json."""
+    import json
+    w = HERE.parent / "q-beta-operator-valued-N3.witness.json"
+    return mp.mpf(json.loads(w.read_text())["data"]["alpha"])
+
+
+def _n3_field(key):
+    import json
+    w = HERE.parent / "q-beta-operator-valued-N3.witness.json"
+    return mp.mpf(json.loads(w.read_text())["data"][key])
 # `_path_bridge` (imported above) already inserts the computations/ dir
 # on sys.path, so the `_precision` / `witness_base` imports below resolve
 # without a second `sys.path.insert(0, HERE.parent)`. Single
@@ -74,7 +87,8 @@ from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
 Q0_MP_PIN = Q_50_DIGIT_STR
 Q_BETA_CODATA_MEV = mp.mpf("0.78233")  # CODATA Q_β = m_n - m_p - m_e
-M_E_MEV = mp.mpf("0.51099895069")  # CODATA m_e
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E  # CODATA m_e
 
 
 def main() -> int:
@@ -176,12 +190,12 @@ def main() -> int:
 
     print("  NUMERICAL VERIFICATION at q_0")
     print(f"    α(q_0)      = {mp.nstr(alpha_q0, 15)}")
-    print(f"      witness   = -0.052336120268228838798864526889... (probe_q_beta_operator_valued_N3)")
+    print(f"      witness   = {mp.nstr(_n3_alpha(), 30)} (probe_q_beta_operator_valued_N3)")
     print(f"    b(q_0)      = {mp.nstr(b_q0, 15)}")
     print(f"      witness   =  0.867584066965251155651162891536...")
     print(f"    ℏ_q²(q_0)   = {mp.nstr(hbar_q_sq_q0, 15)}")
     print(f"    α_eff(q_0)  = {mp.nstr(alpha_eff_q0, 15)}")
-    print(f"      witness   = -0.056594737543306909893492313691... (alpha_N1)")
+    print(f"      witness   = {mp.nstr(_n3_field('alpha_N1'), 30)} (alpha_N1)")
     print(f"    Q_A(q_0)    = {mp.nstr(Q_A_q0, 15)} MeV")
     print(f"      witness   =  0.783645827374621213074939751341... MeV")
     print(f"    CODATA Q_β  = {mp.nstr(Q_BETA_CODATA_MEV, 15)} MeV")
@@ -291,7 +305,11 @@ def main() -> int:
                 "of the difference is recorded as data for inspection."),
     )
     # Sanity: alpha numerical match against probe_q_beta_operator_valued_N3
-    alpha_witness = mp.mpf("-0.052336120268228838798864526889934170613048317006391339462842709574")
+    # Read the value from the witness this assertion names. The literal that
+    # stood here (-0.0523361202682...) was alpha under convention C; the N3
+    # producer and this file both use z_D = q^3/(q^2+1) since the 2026-08-09
+    # excision, so the stale literal made the check fail by 0.0119.
+    alpha_witness = _n3_alpha()
     builder.add_assertion(
         "alpha_q0_matches_probe_n3_witness",
         computed=abs(alpha_q0 - alpha_witness),

@@ -1220,9 +1220,9 @@ def _mk_over_mpi_at(qq: mpf) -> mpf:
 
     Strong core [3]_q·[4]_q: Lean `qou:QOU.BraidKnot.meson_qCG_3x4`. EM factor is
     the FULL sinh-channel series (the (3q²−1)/(2q²) truncation was removed
-    2026-08-22 as a data-selected stopping point). α_em is DERIVED at the same q
-    by `_alpha_em_inv_form_b_at` (the Form B cubic, the one-loop truncation of
-    the Form C conjecture, owner card 2026-12-04 16:53Z). The legacy Witten CS
+    2026-08-22 as a data-selected stopping point). α_em is evaluated at the same q
+    by `_alpha_em_inv_form_c_at` (the Form C two-loop cubic, the canonical form
+    by owner card 2026-12-15; before that the Form B cubic). The legacy Witten CS
     tower is a retired labelled backup and does not reach this row. Previously
     this was inline in main(); lifted out unchanged (2026-11-21) so the
     two-term block evaluates the identical form at the covariant two-term q₀ pin.
@@ -1240,7 +1240,7 @@ def _mk_over_mpi_at(qq: mpf) -> mpf:
     _qcg_strong = (qq ** 2 + 1 + qq ** -2) * (
         (qq ** 4 - qq ** -4) / (qq - qq ** -1)
     )  # [3]_q · [4]_q
-    _alpha_em_inv = _alpha_em_inv_form_b_at(qq)
+    _alpha_em_inv = _alpha_em_inv_form_c_at(qq)
     return mp.sqrt(_qcg_strong + (1 / _alpha_em_inv) / mp.pi * _hbar_factor)
 
 
@@ -1265,6 +1265,27 @@ def _alpha_em_inv_form_b_at(qq: mpf) -> mpf:
     aB = schwinger_branch(T, H, h2)
     return 1 / aB
 
+
+
+def _alpha_em_inv_form_c_at(qq: mpf) -> mpf:
+    """Form-C α_em⁻¹ at the given q, the canonical form (owner card 2026-12-15,
+    bean qou-aemx): 1/α = T + α·H·(1 − h²α) + c₂α², c₂ = H·Δ_B3/(8π),
+    Δ_B3 = ζ(3) − Li₃(q⁻²) (conj:alpha-em-two-loop-bloch-schwinger).
+
+    The c₂α² term folds into the Form B cubic's α² coefficient:
+    1/α = T + α·H·(1 − (h² − Δ_B3/(8π))·α), so the same certified perturbative
+    branch is used with h² replaced by h² − Δ_B3/(8π).
+    """
+    def _qb(n):
+        return (qq ** n - qq ** (-n)) / (qq - qq ** (-1))
+    h2 = (qq - 1 / qq) ** 2
+    T = qq * _qb(9) * _qb(10) + mpf(8) / (12 * mp.pi)
+    H = _qb(2) / (8 * mp.pi)
+    delta_b3 = mp.zeta(3) - mp.polylog(3, qq ** (-2))
+    import sys as _sx; from pathlib import Path as _Px  # noqa: E401
+    _sx.path.insert(0, str(_Px(__file__).resolve().parents[0]))
+    from exact_algebraic import schwinger_branch  # certified cut, perturbative branch
+    return 1 / schwinger_branch(T, H, h2 - delta_b3 / (8 * mp.pi))
 
 def main() -> dict:
     rows = []
@@ -1693,19 +1714,21 @@ def main() -> dict:
     # fitted knob.
     try:
         _alpha_w = load_witness("alpha-em-schwinger-ladder.witness.json")
-        _alpha_inv_pred = _alpha_w["data"]["ladder_proton"].get("form_B_alpha_inv")
+        _alpha_inv_pred = _alpha_w["data"]["ladder_proton"].get("form_C_alpha_inv")
     except Exception:
         _alpha_inv_pred = None
     if _alpha_inv_pred is not None:
         _row = _row_for(
             "alpha_em_inv", mpf(str(_alpha_inv_pred)),
-            "alpha-em-schwinger-ladder.witness.json :: data.ladder_proton.form_B_alpha_inv "
-            "(cubic form with the derived Schwinger factor (1-h^2 alpha), proton pin)",
+            "alpha-em-schwinger-ladder.witness.json :: data.ladder_proton.form_C_alpha_inv "
+            "(Form C two-loop cubic, the canonical form by owner card 2026-12-15, proton pin)",
         )
         _row["note"] = (
-            "CANONICAL FORM OPEN (qou-aemx): see `arms` for the CS tower, 8x8 "
-            "Seifert CS, Form A, Form B, and conditional two-loop Bloch-B_3 Form C "
-            "arms. 1-LOOP SCHWINGER FACTOR NOW DERIVED (#9360, `0 sorry`): "
+            "CANONICAL FORM: Form C (owner card 2026-12-15, bean qou-aemx), the "
+            "two-loop conjecture conj:alpha-em-two-loop-bloch-schwinger. Form B is "
+            "kept beside it as the rival zero-defect statement (the same equation "
+            "with nothing added at order alpha^2); see `arms` for it, Form A and "
+            "the retired CS tower backup. 1-LOOP SCHWINGER FACTOR NOW DERIVED (#9360, `0 sorry`): "
             "`QOU.Archimedean.EmFermionLoopFourTopology` proves symbolically over "
             "Q(q) that summing all 4 signed chiral 2-vertex crossing topologies "
             "(eps1, eps2) in {+,-}^2 on U_q(sl_2) `EmFermionLoop` cancels the "
@@ -1729,7 +1752,7 @@ def main() -> dict:
                          "meson_em_sinh_closed_form.alpha_em_inv_derived (legacy Witten 2x2 CS resummation)"),
             "additive_A_c0": (_alpha_w["data"]["ladder_proton"].get("form_A_alpha_inv"),
                               "alpha-em-schwinger-ladder.witness.json :: form_A_alpha_inv"),
-            "additive_B_c1": (_alpha_inv_pred,
+            "additive_B_c1": (_alpha_w["data"]["ladder_proton"].get("form_B_alpha_inv"),
                               "alpha-em-schwinger-ladder.witness.json :: form_B_alpha_inv "
                               "(4-topology EmFermionLoopFourTopology -1*h^2 proved, #9360)"),
             "additive_C_bloch_b3": (_alpha_w["data"]["ladder_proton"].get("form_C_alpha_inv"),
@@ -1744,9 +1767,9 @@ def main() -> dict:
             _row["arms"][_k] = {f: _ar[f] for f in (
                 "pred_MeV", "err_ppb", "target_100x_ppb", "miss_factor",
                 "beats_1x", "beats_100x", "source_witness") if f in _ar}
-        _row["headline_arm"] = "additive_B_c1"
-        _row["canonical_form"] = "OPEN (qou-aemx); arms reported side by side"
-        _row["consumer_arm"] = "cs_tower"
+        _row["headline_arm"] = "additive_C_bloch_b3"
+        _row["canonical_form"] = "Form C (owner card 2026-12-15, qou-aemx); Form B kept beside as the rival zero-defect statement"
+        _row["consumer_arm"] = "additive_C_bloch_b3"
         rows.append(_row)
     else:
         rows.append({"obs": "alpha_em_inv", "status": "NO-WITNESS"})
@@ -1793,10 +1816,10 @@ def main() -> dict:
     #   ONLY order below the limit — a non-monotonic dip. Every further
     #   term walks away from the data. A stopping point that beats the
     #   series it approximates was chosen against the data.
-    # - α_em from the Form B cubic `_alpha_em_inv_form_b_at` (one-loop
-    #   truncation of the Form C conjecture, owner card 2026-12-04 16:53Z;
-    #   the Witten CS tower and the Seifert arm are retired labelled backups).
-    #   Form C instead of Form B moves this row by −3.5e-5 ppb.
+    # - α_em from the Form C cubic `_alpha_em_inv_form_c_at` (the canonical
+    #   form, owner card 2026-12-15, bean qou-aemx; the Witten CS tower and the
+    #   Seifert arm are retired labelled backups). Form C instead of Form B
+    #   moved this row by −3.5e-5 ppb.
     #
     # Conditional on conj:alpha-em-two-loop-bloch-schwinger through α_em; the
     # (3,4) pair and the EM addend are Selected (qou-mk34, qou-mkem). Both the
@@ -1811,7 +1834,7 @@ def main() -> dict:
     q0 = mpf(Q_50_DIGIT_STR)
     # The closed form is evaluated by `_mk_over_mpi_at(q)` (module level) so the
     # two-term block below can evaluate it at the covariant two-term pin with the
-    # identical expression. The α_em input there is `_alpha_em_inv_form_b_at(q)`,
+    # identical expression. The α_em input there is `_alpha_em_inv_form_c_at(q)`,
     # DERIVED at the same q, never a literal (history in that function's docstring).
     mk_pred = _mk_over_mpi_at(q0)
     rows.append(_row_for(
@@ -2120,16 +2143,16 @@ def main() -> dict:
                      "alpha_em(q0) inside the closed form)."),
     }
 
-    # One-term recomputation check for alpha_em: the inline form-B cubic must
+    # One-term recomputation check for alpha_em: the inline Form C cubic must
     # reproduce the ladder witness it replaces at the one-term pin.
-    _alpha_1t_recomp = _alpha_em_inv_form_b_at(_q_one)
+    _alpha_1t_recomp = _alpha_em_inv_form_c_at(_q_one)
     if _alpha_inv_pred is not None:
         _alpha_w_val = mpf(str(_alpha_inv_pred))
         assert abs(_alpha_1t_recomp - _alpha_w_val) / _alpha_w_val < mpf(10) ** -25, (
-            f"form-B alpha drift vs ladder witness: {_alpha_1t_recomp - _alpha_w_val}")
+            f"form-C alpha drift vs ladder witness: {_alpha_1t_recomp - _alpha_w_val}")
 
     _pin_eval = {
-        "alpha_em_inv": _alpha_em_inv_form_b_at,
+        "alpha_em_inv": _alpha_em_inv_form_c_at,
         "m_K/m_pi": _mk_over_mpi_at,
     }
     _pin_alts = {

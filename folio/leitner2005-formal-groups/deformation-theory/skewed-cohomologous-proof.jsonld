@@ -14,11 +14,14 @@
   "kind": "proof",
   "title": "Proof of Lemma 2.2.4",
   "uses": [
-    "papers/leitner2005-formal-groups/blocks/lem-skewed-cohomologous"
+    "papers/leitner2005-formal-groups/blocks/lem-skewed-cohomologous",
+    "papers/leitner2005-formal-groups/blocks/rem-hochschild",
+    "papers/leitner2005-formal-groups/blocks/prop-skewed-biderivation"
   ],
   "cites": [
     "references/leitner2005"
   ],
+  "leanVerified": true,
   "text": "skewed-cohomologous-proof.md",
   "provenance": "authored"
 }

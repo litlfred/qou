@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron
+import QOU.Transcendental.BraidKnotOctonion.CechNerveTetrahedron.DegH2Injective
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Convex.Topology
 
@@ -151,7 +152,7 @@ theorem ne3_hemi (i j k : Fin 4) :
 theorem tetCover_hemi : TetCover hemi := ⟨ne3_hemi, pre3_hemi, pre2_hemi⟩
 
 /-- The four hemispheres cover the sphere. -/
-theorem hemi_isOpenCover : IsOpenCover (tetCover hemi) := by
+theorem hemi_isOpenCover : SupForm.IsOpenCover (tetCover hemi) := by
   intro p _
   refine Opens.mem_iSup.2 ?_
   by_contra h

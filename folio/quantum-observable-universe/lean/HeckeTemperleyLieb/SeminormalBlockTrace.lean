@@ -94,7 +94,6 @@ theorem genMat_eq_zero_of_cellOf_succ_eq (q : K) {k : ℕ} (hk : 1 ≤ k)
     (hkn : k + 1 ≤ μ.cells.card) {T T' : StandardYoungTableau μ} (hne : T' ≠ T)
     (hcell : cellOf T' (k + 1) = cellOf T (k + 1)) :
     genMat q k hk hkn T' T = 0 := by
-  classical
   by_cases hadm : SwapAdmissible T k
   · by_cases hsw : T' = swapTableau T k hk hkn hadm
     · exfalso
@@ -110,7 +109,6 @@ theorem cellOf_eq_of_genMat_ne_zero (q : K) {l N : ℕ} (hl : 1 ≤ l)
     (hln : l + 1 ≤ μ.cells.card) (hN : N ∈ Set.Icc 1 μ.cells.card) (hlN : l + 1 < N)
     {T T' : StandardYoungTableau μ} (h : genMat q l hl hln T' T ≠ 0) :
     cellOf T' N = cellOf T N := by
-  classical
   by_cases hne : T' = T
   · rw [hne]
   · by_cases hadm : SwapAdmissible T l
@@ -132,7 +130,6 @@ theorem trace_mul_genMat (q : K) {k : ℕ} (hk : 1 ≤ k) (hkn : k + 1 ≤ μ.ce
     (hX : ∀ T S, cellOf T (k + 1) ≠ cellOf S (k + 1) → X T S = 0) :
     (X * genMat q k hk hkn).trace
       = ∑ T : StandardYoungTableau μ, X T T * seminormalParam q (axialDist T k) := by
-  classical
   rw [Matrix.trace]
   simp only [Matrix.diag_apply, Matrix.mul_apply]
   refine Finset.sum_congr rfl fun T _ => ?_

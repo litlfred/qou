@@ -155,7 +155,9 @@ theorem borromean_channelClosure_eq_c3 (h : ℝ) :
   rw [brunnian_channelClosureMul_eq_triple]
   unfold deficit
   have hd : h ^ 2 + 4 ≠ 0 := by positivity
-  field_simp; ring
+  rw [one_sub_div hd]
+  congr 1
+  ring
 
 /-- **Concrete refutation.**  In the physical regime (`h ≠ 0`, so `c₃ > 0`) the
 Brunnian channel closure `= c₃` never equals `r*·c₃` for the derived

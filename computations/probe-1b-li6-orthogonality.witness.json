@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-15T00:37:38.933433+00:00",
-  "commitSha": "4d2ef6d14023955f9d3103fb06ce1395b8fcfd2c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T20:11:16.969613+00:00",
+  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
   "assertions": [
     {
       "name": "orthogonality_holds_at_a6_with_8plus_order_separation",
@@ -14,33 +14,45 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 7,
   "computation": "probe-1b-li6-orthogonality",
   "scriptFile": "probe_1b_li6_orthogonality.py",
-  "scriptHash": "c971033baf33",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "4d7c08631aa1",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probe_1b_li6_orthogonality.py"
+    ],
+    "reproduce": "python3 -u computations/probe_1b_li6_orthogonality.py"
   },
   "description": "Tests PSD-dominance vs trace-dominance orthogonality at A=6. Mirrors Probe (1) at A=4, which under convention C found PSD-dominant blocks contributing <0.03% of |tr_M|. UNDER CONVENTION D THE RESULT SHARPENS TO AN EXACT ONE: every PSD-dominant shape here has 3 or more rows, and Schur-Weyl on the two-dimensional fibre sends y_lambda to exactly 0 for ell(lambda) >= 3. So the PSD-dominant family contributes IDENTICALLY ZERO, not a small residue, and the separation from the trace-dominant family (1- and 2-row, y ~ 1e-4) is total rather than 9 orders of magnitude. The orthogonality claim survives the convention change and strengthens; it does not dissolve.",
   "contentBlock": "conj:atom-braid-exterior-algebra",
   "auditOnly": "docs/audits/2026-05-25-dominant-partition-nucleon-structure.md",
   "data": {
+    "weight_family": "markov_y_lambda_convention_D",
     "trace_dominant_top10": [
       {
         "partition": [
           18
         ],
-        "y_lambda": "0.00011786155801416",
+        "y_lambda": "0.000117861558014160278822200929879732264967010206120957681601228",
         "n_rows": 1
       },
       {
@@ -48,7 +60,7 @@
           17,
           1
         ],
-        "y_lambda": "9.4704708660204e-5",
+        "y_lambda": "0.0000947047086602039633507011609698157424023550726652983095028028",
         "n_rows": 2
       },
       {
@@ -56,7 +68,7 @@
           16,
           2
         ],
-        "y_lambda": "7.56870430519622e-5",
+        "y_lambda": "0.0000756870430519622490516253261407406417247152127998811939376397",
         "n_rows": 2
       },
       {
@@ -64,7 +76,7 @@
           15,
           3
         ],
-        "y_lambda": "5.99773711305596e-5",
+        "y_lambda": "0.0000599773711305595693257086534566808140745977853454667692009143",
         "n_rows": 2
       },
       {
@@ -72,7 +84,7 @@
           14,
           4
         ],
-        "y_lambda": "4.68890826990216e-5",
+        "y_lambda": "0.0000468890826990216004015702253292335212437441895162787641518087",
         "n_rows": 2
       },
       {
@@ -80,7 +92,7 @@
           13,
           5
         ],
-        "y_lambda": "3.58501382938257e-5",
+        "y_lambda": "0.0000358501382938257350863009823607737696063017148438592354868798",
         "n_rows": 2
       },
       {
@@ -88,7 +100,7 @@
           12,
           6
         ],
-        "y_lambda": "2.63780675088196e-5",
+        "y_lambda": "0.0000263780675088195656864176373838115105049433089324471304608285",
         "n_rows": 2
       },
       {
@@ -96,7 +108,7 @@
           11,
           7
         ],
-        "y_lambda": "1.80588820430388e-5",
+        "y_lambda": "0.0000180588820430388077102405424305584868107847055858277534241923",
         "n_rows": 2
       },
       {
@@ -104,7 +116,7 @@
           10,
           8
         ],
-        "y_lambda": "1.05289818416953e-5",
+        "y_lambda": "0.0000105289818416953248946193338696608613793097776581985380524871",
         "n_rows": 2
       },
       {
@@ -112,7 +124,7 @@
           9,
           9
         ],
-        "y_lambda": "3.45926351636012e-6",
+        "y_lambda": "0.00000345926351636011476166696837980131124399935474748569446052207",
         "n_rows": 2
       }
     ],
@@ -127,7 +139,7 @@
           2,
           2
         ],
-        "min_eig": "-116.71",
+        "min_eig": "-116.710000000000000000000000000000000000000000000000000000000",
         "y_lambda": "0.0",
         "n_rows": 7,
         "max_row": 3,
@@ -140,7 +152,7 @@
           5,
           3
         ],
-        "min_eig": "-110.31",
+        "min_eig": "-110.310000000000000000000000000000000000000000000000000000000",
         "y_lambda": "0.0",
         "n_rows": 4,
         "max_row": 5,
@@ -154,7 +166,7 @@
           3,
           3
         ],
-        "min_eig": "-109.81",
+        "min_eig": "-109.810000000000000000000000000000000000000000000000000000000",
         "y_lambda": "0.0",
         "n_rows": 5,
         "max_row": 4,
@@ -169,7 +181,7 @@
           3,
           3
         ],
-        "min_eig": "-96.52",
+        "min_eig": "-96.5200000000000000000000000000000000000000000000000000000000",
         "y_lambda": "0.0",
         "n_rows": 6,
         "max_row": 3,
@@ -181,7 +193,7 @@
           6,
           6
         ],
-        "min_eig": "-95.72",
+        "min_eig": "-95.7200000000000000000000000000000000000000000000000000000000",
         "y_lambda": "0.0",
         "n_rows": 3,
         "max_row": 6,
@@ -193,7 +205,7 @@
           8,
           2
         ],
-        "min_eig": "-88.95",
+        "min_eig": "-88.9500000000000000000000000000000000000000000000000000000000",
         "y_lambda": "0.0",
         "n_rows": 3,
         "max_row": 8,
@@ -205,7 +217,7 @@
           4,
           4
         ],
-        "min_eig": "-80.67",
+        "min_eig": "-80.6700000000000000000000000000000000000000000000000000000000",
         "y_lambda": "0.0",
         "n_rows": 3,
         "max_row": 10,
@@ -213,7 +225,7 @@
       }
     ],
     "magnitude_separation": {
-      "top_trace_abs_y": "0.00011786155801416",
+      "top_trace_abs_y": "0.000117861558014160278822200929879732264967010206120957681601228",
       "deepest_psd_abs_y": "0.0",
       "ratio_trace_over_psd": null,
       "log10_ratio": null,
@@ -223,7 +235,7 @@
     "lean_uniqueness_ref": {
       "nucleus": "⁶Li",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },

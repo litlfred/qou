@@ -14,8 +14,7 @@
   "kind": "example",
   "title": "$q$-Momentum of the building-block knots",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-q-momentum",
-    "papers/quantum-observable-universe/blocks/rem-building-block-knots"
+    "papers/quantum-observable-universe/blocks/def-q-momentum"
   ],
   "tags": [
     "momentum",

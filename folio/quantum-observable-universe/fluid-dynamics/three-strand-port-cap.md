@@ -1,0 +1,18 @@
+In the production binding network a nucleon of degree $d$ places its quark strand pairs on its bonds, at most one pair on each bond and $\min(3, d)$ pairs in all, and the share it gives a bond is that bond's occupancy: the total weight of the placements that put a pair on it.
+
+What the conjecture asserts is the placement: one pair per bond (P1) and three pairs, or all $d$ when $d < 3$ (P2). The three comes from the corpus. The density operator is a $(3,3)$-web with six ports. If $^4\mathrm{He} = K_4$ uses all six ports of each of its degree-three nucleons, a bond uses $6/3 = 2$ ports, which is one strand pair, and a nucleon has three pairs. Reading W6, one port per bond, would give a budget of six instead. Everything below is stated for a budget $b$, so both readings are covered and they differ only in $b$.
+
+**What follows from the placement, for any budget $b$.** Take any placement weights that are nonnegative and total $1$, with at most one pair per bond and at most $b$ pairs in all. Then:
+
+- every bond's share lies between $0$ and $1$, because a bond is occupied at most once in each placement;
+- the shares add up to at most $\min(b, d)$;
+- they add up to exactly $b$ precisely when every placement of positive weight uses all $b$ pairs;
+- under that saturation the total is $\min(b, d)$, and a nucleon with at most $b$ bonds gives every bond share $1$.
+
+No symmetry between the bonds is used, and the weights can be anything nonnegative. So the statements hold when the bonds have different isospin channel energies, and under the pivotal Hecke weights. With $b = 3$, a nucleon with one to three bonds gives each bond its full weight, and no nucleon hands out more than three bonds' worth.
+
+*Proof.* Count the pairs two ways. Summing the occupancies over the bonds counts each placement once for every bond it occupies, so the total share is the weighted average of the number of pairs placed. That number is at most $b$, and at most $d$ because there are only $d$ bonds. So the total is at most $\min(b, d)$ times the total weight. The gap between $b$ and the total share is a sum of terms, each the weight of a placement times the number of pairs it leaves unused. Every term is nonnegative, so the gap is zero exactly when every placement of positive weight leaves no pair unused, which is saturation. A bond's share is a sum of some of the weights, so it lies between $0$ and the total weight $1$. Finally, if $d \le b$ and the placement is saturated, the $d$ shares are each at most $1$ and add up to $d$, so each one is $1$. $\square$
+
+**What the placement does not fix.** The placement fixes each nucleon's total, $\min(3, d)$, but not how that total is split among its bonds. The even split $\min(1, 3/d)$ holds exactly when all bonds have equal occupancy. Invariance under permutations of the bonds is one sufficient condition. That condition fails in two settings. With unequal channel energies, every ground state that uses a bond also uses every stronger bond. Under the pivotal weights with $q > 1$, the shares strictly decrease along the bonds. The even split is therefore a separate premise, and it holds where the bonds are equivalent.
+
+Nor does the placement give a simplex weight. A bond is used when both of its ends hold a pair on it. Under any joint placement, that joint weight lies between $\max(0, c_u + c_v - 1)$ and $\min(c_u, c_v)$. These are the Fréchet–Hoeffding bounds. The geometric mean $\sqrt{c_u c_v}$ of two unequal shares lies strictly above $\min(c_u, c_v)$, so it is not the weight of any joint placement. Two rules do fit: the largest value, $\min(c_u, c_v)$, and the product $c_u c_v$ of independent ends. Which joint placement the strand dynamics selects is open.

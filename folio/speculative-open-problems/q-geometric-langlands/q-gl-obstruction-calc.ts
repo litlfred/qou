@@ -1,21 +1,24 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default proposition({
-  label: "prop:q-gl-obstruction-calc",
+export default conjecture({
+  label: "conj:q-gl-obstruction-calc",
+  proofs: ["prf:q-gl-obstruction-calc-sketch"],
+  renamedFrom: ["prop:q-gl-obstruction-calc"],
   lean: { ref: "qou:QOU.InformationTheory.q_gl_obstruction_calc", validation: "not_checked" },
   title: "Obstruction to $q$-flatness",
-  proofs: ["prf:q-gl-obstruction-calc"],
-  // The flatness condition the obstruction is an obstruction TO.
-  // def:quantum-characteristic-classes, fixed in the same statement
-  // (kappa_0 = e(xi) in H^2(S, G_m)), is omitted: it is already reached
-  // through this cone.
   uses: ["def:q-flat-connection"],
+  cites: ["yekutieli2015", "frenkel2007"],
   tags: ["geometric-langlands", "yekutieli", "obstruction"],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-16",
+      body: "Restated as a conjecture per q-geometric-langlands.ts:19 ('Nothing in this chapter is a proved Langlands result') and result-completeness.md after independent review (agent:research-64af9829): items 1 and 2 of QGlObstructionCalcContext project assumed context fields intrinsic_curvature_nonzero and q_flatness_equiv directly, while (H-HKR), (H-tr), and the brane-tower lifting criterion are unformalised.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-29",
-      body: "The Lean declaration q_gl_obstruction_calc takes the Kummer bridge $\\kappa_0 \\bmod n = 0 \\iff \\chi(A) \\equiv 0 \\pmod n$ as a field of its context and derives items 1 and 3 from it; the hypotheses (H-HKR) and (H-tr) and the bridge itself are not formalised.",
+      body: "The Lean declaration q_gl_obstruction_calc takes the Kummer bridge $\\kappa_0 \\bmod n = 0 \\iff \\chi(A) \\equiv 0 \\pmod n$ as a field of its context and derives items 3 and 4 from it; the hypotheses (H-HKR) and (H-tr) and the bridge itself are not formalised.",
     },
     {
       kind: "refined-framing",

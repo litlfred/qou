@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.NormedGeometricMajorantLocatedCut
 import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic
+import QOU.Transcendental.BraidsAndKnots.FuchsianAnalytic.KzHasDerivAt
 import QOU.Transcendental.BraidsAndKnots.KZComplex
 
 /-!

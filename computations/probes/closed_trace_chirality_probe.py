@@ -67,7 +67,7 @@ def main():
                                              and sp.simplify(out[True][0, 0] - out[True][1, 1]) == 0),
                      "emission_corpus": str(tc), "emission_mirror": str(tm),
                      "abs_ratio_sq_corpus_over_mirror": str(ratio)})
-    res = {"producer": "computations/probes/closed_trace_chirality_probe.py", "bean": "qou-g0jn",
+    res = {"scriptFile": "computations/probes/closed_trace_chirality_probe.py", "bean": "qou-g0jn",
            "arithmetic": "exact (sympy over Q(q)); no floats", "q0_anchor": "none (symbolic in q)",
            "q0Anchor": "independent",
            "q0AnchorReason": "exact sympy arithmetic over Q(q) with q a free symbol; no substrate q0 is read or substituted",

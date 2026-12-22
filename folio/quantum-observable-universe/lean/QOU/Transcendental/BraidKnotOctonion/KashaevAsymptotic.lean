@@ -55,6 +55,7 @@
 Archimedean step: T2 kashaev_log_sum_asymptotic (Euler–Maclaurin remainder of the log-sine sum, O(1/N²)).
 -/
 import QOU.Transcendental.BraidKnotOctonion.LobNearZero
+import QOU.Transcendental.BraidKnotOctonion.LobNearZero.AbsLobSubNearZero
 import QOU.Transcendental.MathlibExt.StirlingRobbins
 import QOU.Core.KashaevLevelProduct
 

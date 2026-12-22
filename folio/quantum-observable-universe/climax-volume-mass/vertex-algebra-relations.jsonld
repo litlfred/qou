@@ -12,7 +12,7 @@
   ],
   "label": "prop:vertex-algebra-relations",
   "kind": "proposition",
-  "title": "Observability and skein balance on Hecke generators",
+  "title": "Centre and skein balance on Hecke generators",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
   ],

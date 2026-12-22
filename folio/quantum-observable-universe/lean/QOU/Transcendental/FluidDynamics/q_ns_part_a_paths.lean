@@ -61,6 +61,8 @@ section is a combinatorial fact about the braid side only.
   `H² ≤ E·Ω`. So nonzero helicity gives a **floor** `Ω ≥ H²/E`, not a
   ceiling. This is a scope-(a) negative for the idea that helicity
   conservation bounds Part A growth: it bounds the wrong side.
+
+The remaining 1 archimedean statement(s) of this file are one per module in the `q_ns_part_a_paths/` chain (one archimedean step per module, per the precedent of #16146); import `QOU.Transcendental.FluidDynamics.q_ns_part_a_paths.QuadraticDecayLeInitial` for all of them.
 -/
 
 namespace QOU.FluidDynamics.PartAPaths
@@ -181,30 +183,6 @@ theorem hecke_threshold_tendsto :
   exact hecke_threshold_ge (show (1 : ℝ) < q from hq)
 
 /-! ## V4 — exclusions and the helicity floor -/
-
-/-- **V4, exact exponential decay.** If a quadratic functional `Q`
-    (enstrophy, energy, ...) scales as `Q(s·u) = s²·Q(u)` and the flow is
-    the exact rescaling `U(t) = e^{−νμt}·u` with `νμ ≥ 0` (the Beltrami
-    eigen-solution `beltrami_eigen_ns`), then `Q(U(t)) ≤ Q(u)` for every
-    `t ≥ 0`. So the supremum over time is attained at `t = 0`, and
-    Beltrami eigen-data held fixed in the substrate layer are not Part A
-    data. -/
-theorem quadratic_decay_le_initial {V : Type*} [SMul ℝ V] (Q : V → ℝ)
-    (hQ : ∀ (s : ℝ) (u : V), Q (s • u) = s ^ 2 * Q u)
-    (hQnn : ∀ u, 0 ≤ Q u) (u : V) {νμ t : ℝ} (hνμ : 0 ≤ νμ) (ht : 0 ≤ t) :
-    Q (Real.exp (-(νμ * t)) • u) ≤ Q u := by
-  rw [hQ]
-  have he : Real.exp (-(νμ * t)) ≤ 1 := by
-    apply Real.exp_le_one_iff.mpr
-    have : 0 ≤ νμ * t := mul_nonneg hνμ ht
-    linarith
-  have he0 : 0 ≤ Real.exp (-(νμ * t)) := (Real.exp_pos _).le
-  have hsq : Real.exp (-(νμ * t)) ^ 2 ≤ 1 := by
-    calc Real.exp (-(νμ * t)) ^ 2 ≤ 1 ^ 2 := pow_le_pow_left₀ he0 he 2
-      _ = 1 := one_pow 2
-  calc Real.exp (-(νμ * t)) ^ 2 * Q u ≤ 1 * Q u :=
-        mul_le_mul_of_nonneg_right hsq (hQnn u)
-    _ = Q u := one_mul _
 
 /-- **V4, helicity gives a floor, not a ceiling.** On a finite set of
     modes with energies `a_k²`, wavenumbers `w_k` (e.g. `[k]_q`) and

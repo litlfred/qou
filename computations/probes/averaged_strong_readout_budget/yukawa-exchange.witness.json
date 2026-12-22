@@ -1,0 +1,38 @@
+{
+ "schema": "yukawa-exchange-probe/v1",
+ "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 11)",
+ "eps_F_MeV": "35.0230565345144006942386110526",
+ "a_vol_MeV": "12.97454000",
+ "lambda_bar_pi_fm": "1.41381693076",
+ "c_total_need_MeV": "30.2960",
+ "c_L1_MeV": "23.0030",
+ "arms": {
+  "contact_check": {
+   "t0_MeV_fm3": "-611.2761248",
+   "S_HF_MeV": "23.00381015",
+   "k_F_fm-1": "1.299623523"
+  },
+  "primary_a_lambda_pi": {
+   "t0_MeV_fm3": "-492.0210176",
+   "S_HF_MeV": "12.75742073",
+   "k_F_fm-1": "1.299623523",
+   "mstar_over_m": "1.1413500",
+   "hvh_mass_term_MeV": "-1.4458055"
+  },
+  "secondary_a_lambda_pi_over_2": {
+   "t0_MeV_fm3": "-531.8176722",
+   "S_HF_MeV": "14.96037314",
+   "k_F_fm-1": "1.299623523",
+   "mstar_over_m": "1.2126734",
+   "hvh_mass_term_MeV": "-2.0473976"
+  },
+  "diag_primary_a_vol_15p8": {
+   "t0_MeV_fm3": "-532.9228186",
+   "S_HF_MeV": "12.84745643",
+   "k_F_fm-1": "1.299623523",
+   "mstar_over_m": "1.1549209",
+   "hvh_mass_term_MeV": "-1.5659956"
+  }
+ },
+ "verdict_primary": "NO GAIN"
+}

@@ -16,7 +16,7 @@ $$
   \;=\;
   \frac{q^2}{[2]_q},
 $$
-giving $z_{\mathrm{m}} \approx 0.6127$ at the proton-anchored $q_0$.
+giving $z_{\mathrm{m}} \approx 0.6127$ at the calibrated $q_0$.
 
 **Relation to the half-argument loop reciprocal.** Writing $z_{1/2} := 1/(q^{1/2} + q^{-1/2}) = 1/[2]_{\sqrt q}$, the writhe-prefactor scalar $z_{\mathrm{J}}$ satisfies
 $$

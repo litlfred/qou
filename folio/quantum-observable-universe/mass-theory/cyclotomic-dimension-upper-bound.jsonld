@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cyclotomic-dimension-upper-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cyclotomic-dimension-upper-bound",
+  "kind": "proposition",
+  "title": "Upper bound for the cyclotomic polylogarithm dimension count at a prime",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jonquiere-cyclotomic-tate-rationality",
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-orbit-sum-all-depths"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cyclotomic-dimension-upper-bound"
+  ],
+  "cites": [
+    "references/lewin1981"
+  ],
+  "tags": [
+    "cyclotomic",
+    "dimension-synthesis",
+    "upper-bound",
+    "polylogarithm"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.CyclotomicDimensionUpperBound.finrank_newSpan_le_pred",
+  "text": "cyclotomic-dimension-upper-bound.md",
+  "provenance": "authored"
+}

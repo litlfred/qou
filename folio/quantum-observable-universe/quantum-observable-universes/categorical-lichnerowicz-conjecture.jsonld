@@ -15,6 +15,7 @@
   "title": "Categorical Lichnerowicz conjecture: $\\Delta_\\nabla^q = \\mathfrak{D}_\\nabla^2 - c(R^q_\\nabla)$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-module-connection-twist",
+    "papers/quantum-observable-universe/blocks/prop-dirac-square-spin-factor",
     "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-reduction",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
     "papers/quantum-observable-universe/blocks/def-q-hodge-star",

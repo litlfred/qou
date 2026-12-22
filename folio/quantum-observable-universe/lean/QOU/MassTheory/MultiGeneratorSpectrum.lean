@@ -35,7 +35,6 @@ is what produces the axial coupling suppression `g_A < 5/3`.
 
 namespace QOU.Archimedean
 
-open Matrix
 
 /-! ## §1  Multi-generator eigenvalue products -/
 

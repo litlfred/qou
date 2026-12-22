@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "scrucca-serone-silvestrini2003",
+  "type": "article-journal",
+  "title": "Electroweak symmetry breaking and fermion masses from extra dimensions",
+  "author": [
+    {
+      "family": "Scrucca",
+      "given": "C. A."
+    },
+    {
+      "family": "Serone",
+      "given": "M."
+    },
+    {
+      "family": "Silvestrini",
+      "given": "L."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "URL": "https://doi.org/10.1016/j.nuclphysb.2003.07.013",
+  "DOI": "10.1016/j.nuclphysb.2003.07.013",
+  "note": "arXiv:hep-ph/0304220. Title, authors and arXiv id from the arXiv abstract page opened in the gauge-Higgs prior-art search (R3-gaugehiggs, 2026-12-18); journal volume and pages not verified there, so omitted. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

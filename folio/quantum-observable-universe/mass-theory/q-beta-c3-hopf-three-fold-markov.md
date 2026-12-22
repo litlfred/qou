@@ -4,7 +4,7 @@ This proposition **proves** the
 categorical identification $c_3 = J_{\text{Hopf}}(q=1) = -2$ in the
 $\mathfrak{Q}_\beta$ precision ladder, not just observing it empirically.
 
-## Structural claim
+**Structural claim**
 
 For typed-$B_3$ braids of the form arising in the QOU β-decay
 single-wrap construction (proton uud / neutron udd, both 11

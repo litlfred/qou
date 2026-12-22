@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ym-quantum-pressure-and-bogomolny",
+  "kind": "remark",
+  "title": "Ordered-patch monotonicity, $n = 1$ versus $n \\ge 2$ Temperley--Lieb shift, Bogomolny flatness, and simplicial $2$-Stokes",
+  "uses": [
+    "papers/speculative-open-problems/blocks/prop-ym-two-strand-quantum-pressure-gap",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/quantum-observable-universe/blocks/prop-crossing-energy-gap",
+    "papers/quantum-observable-universe/blocks/prop-vacuum-state",
+    "papers/quantum-observable-universe/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/prop-ym-two-strand-quantum-pressure-gap",
+  "tags": [
+    "yang-mills",
+    "quantum-pressure",
+    "bogomolny",
+    "non-abelian-stokes",
+    "rung-3a"
+  ],
+  "leanRef": "qou:QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.local_patch_quantum_pressure_and_gap_monotone",
+  "text": "ym-quantum-pressure-and-bogomolny.md",
+  "provenance": "authored"
+}

@@ -12,10 +12,13 @@
   ],
   "label": "conj:fundamental-object-simple",
   "kind": "conjecture",
-  "title": "The fundamental object is simple (named choice N68)",
+  "title": "The fundamental object is simple (former named choice N68)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/def-fundamental-object"
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
+    "papers/quantum-observable-universe/blocks/thm-braiding-naturality-simplicity-and-euler-divided-powers"
   ],
   "cites": [
     "references/wigner1939"

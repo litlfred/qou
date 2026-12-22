@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/edge_share_triangle_count/capped_probe.py",
+ "scriptFile": "computations/probes/edge_share_triangle_count/capped_probe.py",
  "audit_only": true,
  "free_parameters": 0,
  "result": {

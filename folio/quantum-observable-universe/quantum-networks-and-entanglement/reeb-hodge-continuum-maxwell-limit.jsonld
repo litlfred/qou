@@ -15,8 +15,7 @@
   "title": "Discrete exterior Maxwell laws on cell complexes and the $O(a^2)$ Reeb--Hodge continuum limit",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-twisted-discrete-quantum-pressure",
-    "papers/quantum-observable-universe/blocks/def-electrical-network",
-    "papers/quantum-observable-universe/blocks/thm-qem-cartan-line-projection"
+    "papers/quantum-observable-universe/blocks/def-electrical-network"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-reeb-hodge-continuum-maxwell-limit"

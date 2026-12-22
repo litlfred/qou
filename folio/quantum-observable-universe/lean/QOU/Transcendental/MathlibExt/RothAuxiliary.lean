@@ -61,7 +61,6 @@ theorem exists_auxiliary_polynomial {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r
             (Fintype.card {i // i ∈ (idxBoxF r).filter
               (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))})
             (Fintype.card {n // n ∈ idxBoxF r}) A := by
-  classical
   set μ : ℚ := (m : ℚ) / 2 - ε * (m : ℚ) with hμ
   set Efin : Finset (Fin m →₀ ℕ) := (idxBoxF r).filter (fun i => idxWeight r i ≤ μ) with hE
   have hmQ : (0 : ℚ) < (m : ℚ) := by nlinarith [sq_nonneg ε]

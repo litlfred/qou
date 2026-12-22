@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fb7099143e72",
+          "ts": "09629f976d00"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:tau-sweep-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T05:01:05.212Z",
+        "reviewed_sha": "16199cacef47ba8c80ec4d878b3541b02f1a64b4",
+        "notes": "Lean QOU.BringsSurface.LeptonColouredBurau: colouring_closes, minor_e/mu/tau (M00 = 1-t1, s2(1-t1)(1+t1t2), s2(1-t1)(1+t1t2+(t1t2)^2) with s2=t2^-1) match the .md minors for e, mu=s0^4 s1^-1, tau=s0^6 s1^-1; crossing-matrix conventions and minor00 match; tabulated_delta_of_burau derives Delta_e/mu/tau under class BurauAlexanderHypothesis (=H5, stated as hypothesis in .md) with 1-t1 cancellable (.md: t1!=1). Non-vacuous: H5 is satisfiable and minors are computed, not assumed."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T05:01:05.212Z"
+}

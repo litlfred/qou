@@ -82,7 +82,7 @@ has length 6, which step 8 established.
 **The placement being underived is the corpus's own position, not a new finding here.**
 `docs/coordination/2026-05-24-low-isotope-mass-anatomy-ledger.md` records the `pp ↦ σ`,
 `nn ↦ σ⁻¹`, `pn ↦ σ_avg` rule as *asserted without a `prop:` block*, a Rule-14 escalation
-candidate, since 2026-05-24; `brings-surface/inter-nucleon-channel-color-tube.md` carries a live
+candidate, since 2026-05-24; `knots-particles-confinement/inter-nucleon-channel-color-tube.md` carries a live
 conjectural derivation route for it. Because that route exists, this stays **scope-(a)** —
 "this construction, at these placements, against these words" — and excludes no ingredient.
 

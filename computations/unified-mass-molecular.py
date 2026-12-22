@@ -37,6 +37,9 @@ Usage:
 import math, sys
 from pathlib import Path
 from mpmath import mp
+from _precision import set_compute_dps
+
+set_compute_dps()  # pin working precision; do not inherit mpmath's 15-digit default
 sys.path.insert(0, str(Path(__file__).parent))
 from q_parameter import Q as q0, Q_INV as qi, HA as h, q_int
 from experimental_constants import M_E_MEV, M_P_MEV, M_N_MEV

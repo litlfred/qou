@@ -10,6 +10,8 @@ Pure algebraic core (§7c / `qou-dk7p`) of `QCalculus.GaroufalidisWheelerSlash`,
 complex-analytic or transcendental imports (`0` `Complex.exp`, `0` `Real.pi`, `0` `MeromorphicOn`,
 `0` `AnalyticAt`):
 
+* Over any `Monoid`: `cocycle_eq_monoid`, the associativity core of eq. (72), from which both
+  matrix forms below follow.
 * Over `[CommRing R]`: automorphy factor `jfac γ τ = cτ + d`, unit diagonal weights
   `diagonal_zpow_neg_mul_unit`, and the pointwise matrix cocycle identity `cocycle_eq_matrix_unit`
   for `j : Rˣ` and invertible `V`, `M`.
@@ -28,6 +30,26 @@ set_option autoImplicit false
 namespace QOU.QCalculus.GaroufalidisWheelerSlash
 
 open Matrix
+
+section MonoidCore
+
+variable {A : Type*} [Monoid A]
+
+/-- **Equation (72), monoid core.** The cocycle identity uses only associativity: if
+`U' = V' M'`, `d⁻_V d⁺_V = 1`, `d⁺_V (M' d⁻_U) = M`, `M M⁻ = 1` and `U⁻ = M⁻ V⁻`, then
+`U' d⁻_U U⁻ = V' d⁻_V V⁻`. The matrix forms below instantiate it with diagonal weights and
+`Matrix` inverses. -/
+theorem cocycle_eq_monoid {U' V' M' M dU dVn dVp Ui Mi Vi : A} (hU' : U' = V' * M')
+    (hcancel : dVn * dVp = 1) (hmod : dVp * (M' * dU) = M) (hM : M * Mi = 1)
+    (hUi : Ui = Mi * Vi) :
+    U' * dU * Ui = V' * dVn * Vi := by
+  subst hU' hUi
+  calc V' * M' * dU * (Mi * Vi)
+      = V' * ((dVn * dVp) * (M' * dU)) * (Mi * Vi) := by rw [hcancel, one_mul, mul_assoc V']
+    _ = V' * dVn * (dVp * (M' * dU) * Mi) * Vi := by simp only [mul_assoc]
+    _ = V' * dVn * Vi := by rw [hmod, hM, mul_one]
+
+end MonoidCore
 
 section CommRingCore
 
@@ -53,20 +75,8 @@ theorem cocycle_eq_matrix_unit (κU κV : Fin r → ℤ) (j : Rˣ)
     (_hV : IsUnit V.det) (hM : IsUnit M.det) :
     U' * (diagonal fun i => ((j ^ (-κU i) : Rˣ) : R)) * U⁻¹ =
       V' * (diagonal fun i => ((j ^ (-κV i) : Rˣ) : R)) * V⁻¹ := by
-  have h1 : U' * (diagonal fun i => ((j ^ (-κU i) : Rˣ) : R)) =
-      V' * (diagonal fun i => ((j ^ (-κV i) : Rˣ) : R)) * M := by
-    calc U' * (diagonal fun i => ((j ^ (-κU i) : Rˣ) : R))
-        = V' * (((diagonal fun i => ((j ^ (-κV i) : Rˣ) : R)) *
-            (diagonal fun i => ((j ^ κV i : Rˣ) : R))) *
-            (M' * diagonal fun i => ((j ^ (-κU i) : Rˣ) : R))) := by
-          rw [diagonal_zpow_neg_mul_unit j κV, Matrix.one_mul, hU', Matrix.mul_assoc]
-      _ = V' * (diagonal fun i => ((j ^ (-κV i) : Rˣ) : R)) *
-            ((diagonal fun i => ((j ^ κV i : Rˣ) : R)) *
-              (M' * diagonal fun i => ((j ^ (-κU i) : Rˣ) : R))) := by
-          simp only [Matrix.mul_assoc]
-      _ = _ := by rw [hmod]
-  rw [h1, hU, Matrix.mul_inv_rev, Matrix.mul_assoc, ← Matrix.mul_assoc M,
-    mul_nonsing_inv _ hM, Matrix.one_mul]
+  exact cocycle_eq_monoid hU' (diagonal_zpow_neg_mul_unit j κV) hmod (mul_nonsing_inv _ hM)
+    (by rw [hU, Matrix.mul_inv_rev])
 
 end CommRingCore
 
@@ -114,17 +124,8 @@ theorem cocycle_eq_matrix (κU κV : Fin r → ℤ) {j : K} (hj : j ≠ 0)
     (hmod : (diagonal fun i => j ^ κV i) * (M' * diagonal fun i => j ^ (-κU i)) = M)
     (_hV : IsUnit V.det) (hM : IsUnit M.det) :
     U' * (diagonal fun i => j ^ (-κU i)) * U⁻¹ = V' * (diagonal fun i => j ^ (-κV i)) * V⁻¹ := by
-  have h1 : U' * (diagonal fun i => j ^ (-κU i)) = V' * (diagonal fun i => j ^ (-κV i)) * M := by
-    calc U' * (diagonal fun i => j ^ (-κU i))
-        = V' * (((diagonal fun i => j ^ (-κV i)) * (diagonal fun i => j ^ κV i)) *
-            (M' * diagonal fun i => j ^ (-κU i))) := by
-          rw [diagonal_zpow_neg_mul hj, Matrix.one_mul, hU', Matrix.mul_assoc]
-      _ = V' * (diagonal fun i => j ^ (-κV i)) *
-            ((diagonal fun i => j ^ κV i) * (M' * diagonal fun i => j ^ (-κU i))) := by
-          simp only [Matrix.mul_assoc]
-      _ = _ := by rw [hmod]
-  rw [h1, hU, Matrix.mul_inv_rev, Matrix.mul_assoc, ← Matrix.mul_assoc M,
-    mul_nonsing_inv _ hM, Matrix.one_mul]
+  exact cocycle_eq_monoid hU' (diagonal_zpow_neg_mul hj κV) hmod (mul_nonsing_inv _ hM)
+    (by rw [hU, Matrix.mul_inv_rev])
 
 /-- **Equation (72)** for functions over `[Field K]`. -/
 theorem cocycle_eq_of_monodromy_modular (κU κV : Fin r → ℤ)

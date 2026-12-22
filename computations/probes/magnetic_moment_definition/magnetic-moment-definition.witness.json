@@ -1,19 +1,19 @@
 {
   "engine": "mpmath 50 dps",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T19:13:31.935075+00:00",
-  "commitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "computedAt": "2026-12-19T05:14:23.080930+00:00",
+  "commitSha": "748937efa2d85f0abec00ec3718f68fcce810b8c",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 3,
   "computation": "magnetic-moment-definition",
   "scriptFile": "magnetic_moment_definition_probe.py",
-  "scriptHash": "e9d8afd70c21",
-  "scriptCommitSha": "7c4d12169a2858dc90d6d673cd5ff85f914566b7",
+  "scriptHash": "2c3deb8dfb6a",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -21,8 +21,7 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "clarabel": "0.11.1",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
@@ -49,6 +48,6 @@
     }
   },
   "q0Anchor": "proton",
-  "q0AnchorReason": "evaluates [3]_q at the proton pin",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluates [3]_q at the proton pin"
 }

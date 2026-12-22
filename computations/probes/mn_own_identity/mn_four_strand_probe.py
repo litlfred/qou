@@ -10,6 +10,13 @@ CODATA m_p, m_n in comparison rows only. Nothing fitted.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import itertools
 import json
 import sys
@@ -22,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 COMP = HERE.parent.parent
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: E402,F401
-from q_parameter import Q_50_DIGIT_STR, MASS_RATIO_MU_E_STR  # noqa: E402
+from q_parameter import MASS_RATIO_MU_E_STR, Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 
@@ -147,7 +154,7 @@ vol = 2 * clsin(2, pi / 3)
 me = mpf(M_E_MEV)
 mp_cod, mn_cod = mpf(M_P_MEV_VALIDATION), mpf(M_N_MEV_VALIDATION)
 q_mu = 1 / (1 - sqrt(vol / mpf(MASS_RATIO_MU_E_STR)))
-q_p = mpf(Q_50_DIGIT_STR)
+q_p = Q_MP
 
 
 def ev(expr, qq):
@@ -184,12 +191,14 @@ for nm, c in checks:
     print(("PASS " if c else "FAIL ") + nm)
 print("amp <P|s1 s3^-1|N> =", amp.tolist())
 print("L-A raw two-term:", {k: str(v[0]) for k, v in conn.items()})
-print(json.dumps(rows, indent=1, ensure_ascii=False))
+print(json.dumps(rows, indent=1, ensure_ascii=False, default=_mpf_strict_json_default))
 out = {"probe": "mn_four_strand_probe", "preregistration": "PREREGISTRATION-four-strand.md",
        "checks": {n: c for n, c in checks}, "all_pass": ok,
        "LA_two_term_raw": {k: str(v[0]) for k, v in conn.items()},
        "amp_P_s1s3inv_N": [[str(x) for x in row] for row in amp.tolist()],
        "values": rows,
+       "q0Anchor": "comparison",
+       "q0AnchorReason": "evaluates and compares both proton and CAL-2 muon q_0 pins",
        "note": "CODATA m_p, m_n in comparison rows only; m_mu/m_e (CAL-2) fixes the muon pin."}
-(HERE / "mn_four_strand_probe.out.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+atomic_write_json(HERE / "mn_four_strand_probe.out.json", out, indent=1, ensure_ascii=False)
 sys.exit(0 if ok else 1)

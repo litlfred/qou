@@ -53,7 +53,7 @@ def main():
         "description": "neutrino_mass_volume_exclusion: min-hyperbolic-volume "
                        "theorem excludes the volume-density chain at the neutrino "
                        "mass scale.",
-        "producer": "computations/neutrino_mass_volume_exclusion.py",
+        "scriptFile": "computations/neutrino_mass_volume_exclusion.py",
         "consumes": ["def:neutrino-knot"],
         "results": {
             "vol_min_hyperbolic_knot_4_1": v41,
