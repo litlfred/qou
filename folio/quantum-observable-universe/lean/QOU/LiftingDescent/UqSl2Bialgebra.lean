@@ -581,6 +581,99 @@ theorem rep_surjective (hc : c * (qz q 1 - qz q (-1)) = 1)
   exact this
 
 
+/-! ## The `q`-Casimir element (Kassel VI.4)
+
+`C_q = F E + c² (q K + q⁻¹ K⁻¹ − (q + q⁻¹))`, with `c = (q − q⁻¹)⁻¹`, is central in `U_q(sl₂)` over
+any commutative ring in which `c (q − q⁻¹) = 1` (`Uq.casimir_central`). It is checked on the four
+generators, where it reduces to the scalar identities `c² (q − q⁻¹) = c` and `q q⁻¹ = 1`.
+-/
+
+section Casimir
+
+theorem q2_eq_qz : q2 q = qz q 2 := by
+  simp only [q2, qz]; rw [zpow_two, pow_two]
+
+theorem q2i_eq_qz : q2i q = qz q (-2) := by
+  simp only [q2i, qz]; rw [zpow_neg, zpow_two, pow_two]
+
+theorem E_K : E q c * K q c = qz q (-2) • (K q c * E q c) := by
+  rw [K_E, smul_smul, ← q2i_eq_qz, q2i_mul_q2, one_smul]
+
+theorem F_K : F q c * K q c = qz q 2 • (K q c * F q c) := by
+  rw [K_F, smul_smul, ← q2_eq_qz, q2_mul_q2i, one_smul]
+
+theorem F_Kinv : F q c * Kinv q c = qz q (-2) • (Kinv q c * F q c) := by
+  have h : Kinv q c * (K q c * F q c) * Kinv q c = F q c * Kinv q c := by
+    rw [← mul_assoc, Kinv_K, one_mul]
+  rw [← h, K_F, ← q2i_eq_qz, mul_smul_comm, smul_mul_assoc, mul_assoc, mul_assoc, K_Kinv, mul_one]
+
+theorem E_Kinv' : E q c * Kinv q c = qz q 2 • (Kinv q c * E q c) := by
+  rw [E_Kinv, q2_eq_qz]
+
+/-- The `q`-Casimir element `C_q = F E + c² (q K + q⁻¹ K⁻¹ − (q + q⁻¹))`, with `c = (q − q⁻¹)⁻¹`. -/
+def casimir : Uq q c :=
+  F q c * E q c + (c ^ 2) • (qz q 1 • K q c + qz q (-1) • Kinv q c - (qz q 1 + qz q (-1)) • 1)
+
+theorem casimir_K : casimir q c * K q c = K q c * casimir q c := by
+  have hKKi : Kinv q c * K q c = K q c * Kinv q c := by rw [Kinv_K, K_Kinv]
+  have hFEK : F q c * E q c * K q c = K q c * (F q c * E q c) := by
+    rw [mul_assoc, E_K, mul_smul_comm, ← mul_assoc, F_K, smul_mul_assoc, smul_smul, ← qz_add]
+    norm_num [qz_zero, mul_assoc]
+  simp only [casimir, add_mul, mul_add, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul,
+    mul_one, hFEK, hKKi]
+
+theorem qz_two : qz q 2 = qz q 1 * qz q 1 := by rw [← qz_add]; norm_num
+theorem qz_neg_two : qz q (-2) = qz q (-1) * qz q (-1) := by rw [← qz_add]; norm_num
+
+theorem casimir_Kinv : casimir q c * Kinv q c = Kinv q c * casimir q c := by
+  have hKKi : Kinv q c * K q c = K q c * Kinv q c := by rw [Kinv_K, K_Kinv]
+  have hFEK : F q c * E q c * Kinv q c = Kinv q c * (F q c * E q c) := by
+    rw [mul_assoc, E_Kinv', mul_smul_comm, ← mul_assoc, F_Kinv, smul_mul_assoc, smul_smul, ← qz_add]
+    norm_num [qz_zero, mul_assoc]
+  simp only [casimir, add_mul, mul_add, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul,
+    mul_one, hFEK, hKKi]
+
+theorem casimir_E (hc : c * (qz q 1 - qz q (-1)) = 1) :
+    casimir q c * E q c = E q c * casimir q c := by
+  have hxy : qz q 1 * qz q (-1) = 1 := qz_mul_neg q 1
+  have h1 : E q c * (F q c * E q c)
+      = F q c * (E q c * E q c) + c • (K q c * E q c) - c • (Kinv q c * E q c) := by
+    rw [← mul_assoc, E_F, add_mul, smul_mul_assoc, sub_mul, smul_sub, mul_assoc]; abel
+  simp only [casimir, add_mul, mul_add, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul,
+    mul_one, h1, E_K, E_Kinv', smul_smul, mul_assoc, qz_two, qz_neg_two]
+  linear_combination (norm := module) hc • (c • (K q c * E q c) - c • (Kinv q c * E q c))
+    - hxy • ((c ^ 2 * qz q (-1)) • (K q c * E q c) + (c ^ 2 * qz q 1) • (Kinv q c * E q c))
+
+theorem casimir_F (hc : c * (qz q 1 - qz q (-1)) = 1) :
+    casimir q c * F q c = F q c * casimir q c := by
+  have hxy : qz q 1 * qz q (-1) = 1 := qz_mul_neg q 1
+  have h1 : F q c * (E q c * F q c)
+      = F q c * (F q c * E q c) + c • (F q c * K q c) - c • (F q c * Kinv q c) := by
+    rw [E_F, mul_add, mul_smul_comm, mul_sub, smul_sub]; abel
+  simp only [casimir, add_mul, mul_add, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul,
+    mul_one, mul_assoc, h1, F_K, F_Kinv, smul_smul, qz_two, qz_neg_two]
+  linear_combination (norm := module)
+    hc • ((-(c * qz q 1 * qz q 1)) • (K q c * F q c) + (c * qz q (-1) * qz q (-1)) • (Kinv q c * F q c))
+    + hxy • ((-(c ^ 2 * qz q 1)) • (K q c * F q c) + (-(c ^ 2 * qz q (-1))) • (Kinv q c * F q c))
+
+/-- **The `q`-Casimir is central** in `U_q(sl₂)` over any commutative ring with `c (q − q⁻¹) = 1`
+(Kassel VI.4). -/
+theorem Uq.casimir_central (hc : c * (qz q 1 - qz q (-1)) = 1) (a : Uq q c) :
+    casimir q c * a = a * casimir q c := by
+  obtain ⟨a, rfl⟩ := RingQuot.mkAlgHom_surjective R (Rel q c) a
+  induction a using FreeAlgebra.induction with
+  | grade0 r => rw [AlgHom.commutes, Algebra.commutes]
+  | grade1 g =>
+    cases g
+    · exact casimir_E q c hc
+    · exact casimir_F q c hc
+    · exact casimir_K q c
+    · exact casimir_Kinv q c
+  | mul a b ha hb => rw [map_mul, ← mul_assoc, ha, mul_assoc, hb, mul_assoc]
+  | add a b ha hb => rw [map_add, mul_add, add_mul, ha, hb]
+
+end Casimir
+
 /-! ## The bridge to operator data `UqSl2Mod.QRep`
 
 An algebra map `U_q(sl₂) → End_R(M)` is the same thing as operator data `e, f, k, k⁻¹` on `M`
