@@ -98,10 +98,10 @@ theorem hwTrace_unitA (lam : Nat.Partition (m + 1))
       have h1 : partitionShape mu = partitionShape lam := hmu.trans h
       exact (partitionShapeEquiv (m + 1)).injective (Subtype.ext h1)
     rw [Pi.single_eq_same]
-    simp [Matrix.trace_single_eq_same]
+    simp
   · have hne : mu ≠ lam := fun e => h (by rw [← hmu, e])
     rw [Pi.single_eq_of_ne hne]
-    exact Matrix.trace_zero _ _
+    simp
 
 omit [CharZero K] [NeZero d] in
 /-- `dim (M_λ ∩ HW_ν)` is the trace of `E^λ_{bb}` on `HW_ν`. -/
@@ -136,7 +136,6 @@ theorem mult_highestWeight (lam : Nat.Partition (m + 1))
       v ∈ hwSpaceOf q q⁻¹ m (rowWeight d (partitionShape lam)) ∧
       ∀ ν, ∀ w ∈ mult d q hq hq2 m lam, w ≠ 0 → w ∈ hwSpaceOf q q⁻¹ m ν →
         ν = rowWeight d (partitionShape lam) ∧ ∃ c : K, w = c • v := by
-  classical
   set μ := rowWeight d (partitionShape lam)
   have hμ : IsDom μ := isDom_rowWeight d _
   have hD : rowDiagram μ hμ = partitionShape lam := rowDiagram_rowWeight h

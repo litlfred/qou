@@ -52,11 +52,11 @@ theorem finrank_hwSpace_eq_numSYT (q : L) (hq : q ≠ 0)
     (hgen : GenericParameter.NotRootOfUnity q) (m : ℕ) (μ₀ : Fin d → ℕ) (hμ₀ : IsDom μ₀)
     (hs₀ : ∑ y, μ₀ y = m + 1) :
     Module.finrank L (hwSpaceOf q q⁻¹ m μ₀) = numStandardYoungTableaux (rowDiagram μ₀ hμ₀) := by
-  classical
   have hq2 := sub_inv_ne_zero_of_notRootOfUnity hq hgen
   set S := occWeights d m
   set S' := insert μ₀ S
   let P : (Fin d → ℕ) → Prop := fun μ => IsDom μ ∧ ∑ y, μ y = m + 1
+  haveI : DecidablePred P := fun μ => by unfold P IsDom; infer_instance
   let a : (Fin d → ℕ) → ℕ := fun μ => Module.finrank L (hwSpaceOf q q⁻¹ m μ) ^ 2
   let b : (Fin d → ℕ) → ℕ := fun μ =>
     if h : P μ then numStandardYoungTableaux (rowDiagram μ h.1) ^ 2 else 0

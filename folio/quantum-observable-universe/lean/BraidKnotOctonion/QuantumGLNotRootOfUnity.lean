@@ -301,9 +301,8 @@ theorem mult_eq_bot_iff_notRoot (lam : Nat.Partition (m + 1)) :
 
 omit [NeZero d] in
 /-- A linear functional on `V` is a dot product. -/
-theorem exists_dot_eq {ι : Type*} [Fintype ι] (φ : (ι → K) →ₗ[K] K) :
+theorem exists_dot_eq {ι : Type*} [Fintype ι] [DecidableEq ι] (φ : (ι → K) →ₗ[K] K) :
     ∃ y : ι → K, ∀ u, y ⬝ᵥ u = φ u := by
-  classical
   refine ⟨fun i => φ fun j => if i = j then 1 else 0, fun u => ?_⟩
   rw [LinearMap.pi_apply_eq_sum_univ φ u]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
@@ -315,7 +314,6 @@ theorem exists_hwProj (μ : Fin d → ℕ) :
     ∃ P ∈ commutant (uqGens (d := d) q q⁻¹ m), (∀ v, P (P v) = P v) ∧
       (∀ v ∈ hwSpaceOf q q⁻¹ m μ, P v = v) ∧
       ∀ ν, ν ≠ μ → ∀ v ∈ hwSpaceOf q q⁻¹ m ν, P v = 0 := by
-  classical
   by_cases hμ : μ ∈ occWeights d m
   swap
   · refine ⟨0, zero_mem _, fun v => rfl, fun v hv => ?_, fun ν _ v _ => rfl⟩
@@ -374,7 +372,6 @@ include hq hq2 in
 theorem exists_dot_ne_zero {μ : Fin d → ℕ} {v : TensorSpace K d m}
     (hv : v ∈ hwSpaceOf q q⁻¹ m μ) (hv0 : v ≠ 0) :
     ∃ y ∈ hwSpaceOf q q⁻¹ m μ, y ⬝ᵥ v ≠ 0 := by
-  classical
   obtain ⟨P, hP, hPP, h1, h2⟩ := exists_hwProj (d := d) q hq hq2 m μ
   obtain ⟨a, ha⟩ := Function.ne_iff.mp hv0
   set y0 : TensorSpace K d m := weightEnd μ (Pi.single a 1) with hy0
@@ -461,7 +458,6 @@ include hq hq2 in
 theorem isAtom_span_hw {μ : Fin d → ℕ} {v : TensorSpace K d m}
     (hv : v ∈ hwSpaceOf q q⁻¹ m μ) (hv0 : v ≠ 0) :
     IsAtom (Submodule.span (Algebra.adjoin K (uqGens (d := d) q q⁻¹ m)) {v}) := by
-  classical
   set B := Algebra.adjoin K (uqGens (d := d) q q⁻¹ m)
   refine ⟨fun h => hv0 (Submodule.span_singleton_eq_bot.mp h), fun N hN => ?_⟩
   by_contra hne
