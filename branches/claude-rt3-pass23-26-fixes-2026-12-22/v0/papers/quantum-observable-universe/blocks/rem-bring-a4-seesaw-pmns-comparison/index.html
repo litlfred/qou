@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:bring-a4-seesaw-pmns-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-bring-a4-seesaw-pmns-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bring-a4-seesaw-pmns-comparison",
+  "kind": "remark",
+  "title": "Weinberg-locked Type-I seesaw neutrino mass splittings $(\\Delta m_{31}^2, \\Delta m_{21}^2)$ and charged-lepton Clebsch-arm reactor--solar--CP PMNS mixing against NuFIT 6.0 and PDG 2024",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger",
+    "papers/quantum-observable-universe/blocks/conj-majorana-condensate-scale"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
+  "cites": [
+    "references/minkowski1977",
+    "references/harrison2002",
+    "references/altarelli-feruglio2006",
+    "references/albright-rodejohann2009",
+    "references/lam2008-horizontal-symmetry",
+    "references/antusch-king2005-charged-lepton",
+    "references/king2012-tbc",
+    "references/antusch-maurer2011",
+    "references/esteban-nufit2024",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "neutrino",
+    "seesaw",
+    "pmns-mixing",
+    "comparison-boundary"
+  ],
+  "text": "bring-a4-seesaw-pmns-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-bring-a4-seesaw-pmns-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:bring-a4-seesaw-pmns-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-bring-a4-seesaw-pmns-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:bring-a4-seesaw-pmns-comparison">en/quantum-observable-universe/#rem:bring-a4-seesaw-pmns-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark C.47</span> <strong>Weinberg-locked Type-I seesaw neutrino mass splittings <code class="language-math math-inline">(\Delta m_{31}^2, \Delta m_{21}^2)</code> and charged-lepton Clebsch-arm reactor--solar--CP PMNS mixing against NuFIT 6.0 and PDG 2024.</strong> <a href="../../../../../en/quantum-observable-universe/#thm:bring-a4-seesaw-pmns-weinberg-lock">The pre-fibre <code class="language-math math-inline">\Lambda^0 K^5</code> seesaw and Bring-<code class="language-math math-inline">A_4</code> PMNS transfer theorem</a> links sub-eV neutrino mass splittings and large leptonic mixing angles directly to the chiral <code class="language-math math-inline">B - L</code> threshold and charged-lepton mass hierarchy of <a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">the sixteen-state exterior generation module</a> and <a href="../../../../../en/quantum-observable-universe/#rem:lepton-word-gauge-ledger">the lepton-word gauge ledger</a> without irrational projector entries. The Majorana scale itself is the open premise of <a href="../../../../../en/quantum-observable-universe/#conj:majorana-condensate-scale">the full-twist condensate scale</a>, and the exponent <code class="language-math math-inline">k = 14</code> used below is a fit:</p>
+<ol>
+<li><em>Cross-sector Weinberg--seesaw scale lock.</em> By Item 1 of <a href="../../../../../en/quantum-observable-universe/#thm:bring-a4-seesaw-pmns-weinberg-lock">the <code class="language-math math-inline">\Lambda^0 K^5</code> seesaw and Bring-<code class="language-math math-inline">A_4</code> theorem</a>, <code class="language-math math-inline">\nu_R = \Lambda^0 K^5</code> is the unique zero-strand Standard Model singlet carrying <code class="language-math math-inline">B - L = -1</code>, so its right-handed Majorana mass <code class="language-math math-inline">M_R</code>, carried by the full-twist condensate <code class="language-math math-inline">\Delta^2 = \sigma_1^2</code>, is forbidden above the <code class="language-math math-inline">\mathrm{SU}(2)_R \times \mathrm{U}(1)_{B-L} \to \mathrm{U}(1)_Y</code> breaking threshold and generated at that scale <span class="cite" data-keys="minkowski1977">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/minkowski1977/">Minkowski 1977</a>]</span>; its value is not derived.</li>
+<li><em>Trimaximal column versus charged-lepton skew-Cayley dressing.</em> The residual <code class="language-math math-inline">\mathbb{Z}_2</code> of <code class="language-math math-inline">A_4 \subset \mathrm{Aut}(\Sigma_4)</code> fixes only the democratic column <code class="language-math math-inline">(1, 1, 1)^{\mathsf{T}}/\sqrt{3}</code> (<code class="language-math math-inline">\mathrm{TM}_2</code>) <span class="cite" data-keys="albright-rodejohann2009">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/albright-rodejohann2009/">Albright and Rodejohann 2009</a>]</span>; the tribimaximal frame used below as a reference point needs the <code class="language-math math-inline">\mu\text{--}\tau</code> element of <code class="language-math math-inline">S_4</code>, outside <code class="language-math math-inline">A_4</code> <span class="cite" data-keys="lam2008-horizontal-symmetry harrison2002">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/lam2008-horizontal-symmetry/">Lam 2008</a>; <a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/harrison2002/">Harrison et al. 2002</a>]</span>. Left-handed charged leptons sit in <code class="language-math math-inline">\Lambda^4 K^5 \cong \bar{\mathbf{5}}</code>, and a <code class="language-math math-inline">1\text{--}2</code> skew-Cayley rotation <code class="language-math math-inline">U_e</code> of that reference frame lifts <code class="language-math math-inline">\sin^2\theta_{13}^{\mathrm{PMNS}} = \frac{1}{2}\sin^2\theta_{12}^e</code> <span class="cite" data-keys="antusch-king2005-charged-lepton">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/antusch-king2005-charged-lepton/">Antusch and King 2005</a>]</span> and induces <code class="language-math math-inline">J_{\mathrm{CP}}^{\mathrm{PMNS}} = \pm t_2(1 - |z|^2) / (3 D_e^2)</code> by Items 3 and 4.</li>
+</ol>
+<p><strong>Empirical comparison against NuFIT 6.0 and PDG 2024 (comparison only; no arm below is derived, and none is part of any statement)</strong></p>
+<p>At the proton-pinned modulus <code class="language-math math-inline">q_0 \approx 1.109978583</code>, taking <code class="language-math math-inline">M_R(q_0)</code> at the two-stage Weinberg <code class="language-math math-inline">B - L</code> threshold with the fitted exponent <code class="language-math math-inline">k = 14</code> <code class="language-math math-inline">M_R^{(k=14)}(q_0) = M_Z(q_0)(q_0^2 - 1)^{-14} \approx 69360000000\;\mathrm{GeV}</code> (where one-loop <code class="language-math math-inline">\sin^2\theta_W(M_Z)_{\overline{\mathrm{MS}}} \approx 0.231142</code>) and comparing against the NuFIT 6.0 global three-flavour oscillation analysis <span class="cite" data-keys="esteban-nufit2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/esteban-nufit2024/">Esteban et al. 2024</a>]</span> and the Particle Data Group <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span> (<code>selected = none</code> across candidate arms) yields:</p>
+<ul>
+<li><em>Weinberg-locked Type-I seesaw splittings and cosmological mass sum:</em> With the <code class="language-math math-inline">q_0^{1/2}</code>-framed Left--Right lepton-doublet Dirac lock <code class="language-math math-inline">m_{D,3}(q_0) = \sqrt{q_0}\,m_\tau(q_0)</code> and balanced Hecke four-hop generation step <code class="language-math math-inline">m_{\nu_2} / m_{\nu_3} = 4 h_0^2</code>, Type-I seesaw suppression at <code class="language-math math-inline">M_R^{(k=14)}(q_0)</code> gives <code class="language-math math-inline">\sqrt{\Delta m_{31}^2} \approx 0.050532\;\mathrm{eV}</code> (<code class="language-math math-inline">0.045526\;\mathrm{eV}</code> at bare <code class="language-math math-inline">m_{D,3} = m_\tau(q_0)</code>), atmospheric splitting <code class="language-math math-inline">\Delta m_{31}^2 \approx 0.0025535\;\mathrm{eV}^2</code> (<code class="language-math math-inline">+1.61\%</code> against NuFIT 6.0 normal ordering <code class="language-math math-inline">2.513(21) \times 10^{-3}\;\mathrm{eV}^2</code> <span class="cite" data-keys="esteban-nufit2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/esteban-nufit2024/">Esteban et al. 2024</a>]</span>), solar splitting <code class="language-math math-inline">\Delta m_{21}^2 \approx 0.00007805\;\mathrm{eV}^2</code> with ratio <code class="language-math math-inline">\Delta m_{21}^2 / \Delta m_{31}^2 = 16 h_0^4 \approx 0.030564</code> (against <code class="language-math math-inline">0.02981</code>), and normal-ordering total mass <code class="language-math math-inline">\sum m_\nu \approx 0.05937\;\mathrm{eV} &#x3C; 0.120\;\mathrm{eV}</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span> (whereas the lower <code class="language-math math-inline">k_R = 12</code> scale <code class="language-math math-inline">3735000000\;\mathrm{GeV}</code> at bare <code class="language-math math-inline">m_\tau</code> exceeds the cosmological bound and is excluded).</li>
+<li><em>Charged-lepton Clebsch arms of the reference factorization <code class="language-math math-inline">U_e^\dagger U_{\mathrm{TBM}}</code> (comparison only):</em> Bare <code class="language-math math-inline">1\times</code> Fritzsch <code class="language-math math-inline">\sin\theta_{12}^e = \sqrt{m_e / m_\mu(q_0)}</code> gives <code class="language-math math-inline">\theta_{13} \approx 2.819^\circ</code> and single-sided <code class="language-math math-inline">\sqrt{3 m_e / m_\mu(q_0)}</code> gives <code class="language-math math-inline">4.886^\circ</code>, while arm C3, <code class="language-math math-inline">\sin\theta_{12}^e = 3\sqrt{m_e / m_\mu(q_0)}</code>, is listed because it lies closest to the data: that is a choice by fit, not a derivation. Through <code class="language-math math-inline">m_\mu / m_e = 9\,m_s / m_d</code> it equals <code class="language-math math-inline">\sqrt{m_d / m_s}</code>, i.e. <code class="language-math math-inline">\theta_{12}^e \approx \theta_C</code>, which is King's tri-bimaximal--Cabibbo pattern <code class="language-math math-inline">\sin\theta_{13} = \sin\theta_C / \sqrt{2}</code> <span class="cite" data-keys="king2012-tbc">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/king2012-tbc/">King 2012</a>]</span>; the Georgi--Jarlskog Clebsch itself points the other way, <code class="language-math math-inline">\theta_{12}^e \approx \theta_C / 3</code> and <code class="language-math math-inline">\theta_{13} \approx 3^\circ</code> <span class="cite" data-keys="antusch-maurer2011">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/antusch-maurer2011/">Antusch and Maurer 2011</a>]</span>. Arm C3 gives <code class="language-math math-inline">\sin^2\theta_{13} \approx 0.021763</code>, <code class="language-math math-inline">\theta_{13} \approx 8.483^\circ</code> (<code class="language-math math-inline">-0.358\sigma</code> against PDG <code class="language-math math-inline">8.53(13)^\circ</code> <span class="cite" data-keys="pdg2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span> and NuFIT <code class="language-math math-inline">8.56(11)^\circ</code> <span class="cite" data-keys="esteban-nufit2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/esteban-nufit2024/">Esteban et al. 2024</a>]</span>; <code class="language-math math-inline">8.501^\circ</code> on the direct Hecke skein arm <code class="language-math math-inline">\sin\theta_{12}^e = h_0</code>). Simultaneously, the atmospheric angle splits to <code class="language-math math-inline">44.36^\circ</code> (lower octant, against NuFIT <code class="language-math math-inline">43.3(9)^\circ</code>) or <code class="language-math math-inline">45.64^\circ</code> (upper octant, which needs a <code class="language-math math-inline">1\text{--}3</code> rather than a <code class="language-math math-inline">1\text{--}2</code> charged-lepton rotation), the solar mixing equals <code class="language-math math-inline">\sin^2\theta_{12} \approx 0.34075</code> on the orthogonal <code class="language-math math-inline">\mathrm{TM}_2</code> slice (<code class="language-math math-inline">\varphi_e = \pi/2</code>, <code class="language-math math-inline">\delta_{\mathrm{CP}}^{\mathrm{PMNS}} = 270^\circ</code>, <code class="language-math math-inline">J_{\mathrm{CP}}^{\mathrm{PMNS}} \approx -0.034007</code>) and <code class="language-math math-inline">0.29778</code> at Bring's <code class="language-math math-inline">\mathbb{Z}_5</code> pentagonal automorphism phase <code class="language-math math-inline">\varphi_e = 2\pi / 5</code> against <code class="language-math math-inline">0.308(12)</code> <span class="cite" data-keys="esteban-nufit2024">[<a href="https://litlfred.github.io/folio-assistant/en/folio-assistant-core/bibliography/references/esteban-nufit2024/">Esteban et al. 2024</a>]</span>.</li>
+</ul>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:bring-a4-seesaw-pmns-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Weinberg-locked Type-I seesaw neutrino mass splittings $(\Delta m_{31}^2, \Delta m_{21}^2)$ and charged-lepton Clebsch-arm reactor--solar--CP PMNS mixing against NuFIT 6.0 and PDG 2024</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/rem-lepton-word-gauge-ledger</li><li>papers/quantum-observable-universe/blocks/conj-majorana-condensate-scale</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock</dd>
+<dt>cites</dt><dd><ul><li>references/minkowski1977</li><li>references/harrison2002</li><li>references/altarelli-feruglio2006</li><li>references/albright-rodejohann2009</li><li>references/lam2008-horizontal-symmetry</li><li>references/antusch-king2005-charged-lepton</li><li>references/king2012-tbc</li><li>references/antusch-maurer2011</li><li>references/esteban-nufit2024</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>neutrino</li><li>seesaw</li><li>pmns-mixing</li><li>comparison-boundary</li></ul></dd>
+<dt>text</dt><dd>bring-a4-seesaw-pmns-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
