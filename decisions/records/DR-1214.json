@@ -3,16 +3,15 @@
   "id": "DR-1214",
   "status": "decided",
   "kind": "ruling",
-  "title": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
-  "decides": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
-  "statement": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly broken → keep the proved part, move the rest into a conjecture with a bean. Drain agents apply these without new cards and list every statement change in the PR body; only genuinely novel cases come back as cards.",
+  "title": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}",
+  "decides": "Merge the neutrino N8 into the lepton ladder N5 as rung g = 0?",
+  "statement": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}. The Dec 7 neutrino reading (unknot, framing ±1; antineutrino as CP image) is kept unchanged.",
   "topics": [
-    "pull-requests",
-    "beans",
+    "merge",
     "decision-cards",
-    "paper",
     "mass",
-    "conjectures",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -23,12 +22,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -37,28 +30,27 @@
   ],
   "options": [
     {
-      "label": "Yes (Recommended)",
+      "label": "Merge: one lepton rule",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L200",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L200",
-      "quote": "Yes (Recommended) … Yes, both (Recommended) … Narrow + conjecture the rest (Recommended) … Yes, standing rule (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L195",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L195",
+      "quote": "Merge: one lepton rule"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMC38Sny8eoMxV5jxJcKKJaf"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13403",
-      "url": "https://github.com/litlfred/qou/pull/13403"
-    },
-    {
       "kind": "file",
-      "ref": "`skills/local/result-completeness.md`; drain batches #13403 and later"
+      "ref": "`intro-named-choices.md` N5, N8; audit `docs/audits/2026-12-11-n-table-relabel-recount.md`"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -75,19 +67,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 200"
+      "note": "from owner-rulings.md line 195"
     }
   ],
-  "summary": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
+  "summary": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L200",
+  "targetLabel": "docs/coordination/owner-rulings.md#L195",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -101,23 +92,11 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13403",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -3,14 +3,15 @@
   "id": "DR-1289",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "α₁ = α₂ at M_U is an identification (a term definition of M_U), not a conditional premise",
-  "decides": "α₁ = α₂ at M_U is an identification (a term definition of M_U), not a conditional premise",
-  "statement": "α₁ = α₂ at M_U is an identification (a term definition of M_U), not a conditional premise. 3/8 at M_U is Derived at that defined scale; the sin²θ_W comparison at M_Z stays Open.",
+  "title": "Add an Identification estimate status; `g_a_zero` becomes Identification, `v_ud_cayley` stays Conditional on the named coefficient 4",
+  "decides": "Which follow-up should the flavour thread do next while PR 14089 waits?",
+  "statement": "Add an Identification estimate status; `g_a_zero` becomes Identification, `v_ud_cayley` stays Conditional on the named coefficient 4.",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
+    "named-choices",
     "conjectures",
-    "terminology"
+    "swarm"
   ],
   "participants": [
     {
@@ -26,28 +27,39 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Both",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1259",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1259",
-      "quote": "Label α1 = α2 at M_U as an identification (a definition of M_U)? … Identification … we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion"
+      "ref": "docs/coordination/owner-rulings.md#L1256",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1256",
+      "quote": "Both … Ask the status-vocabulary thread (PR 14074) to add the identification label to these two rows. Status words change, numbers do not. … we need to be careful"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3mS8QtzDTHsrxX3SQtEKZf"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBLm9s4EvUCAkygk7VJoxxP"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14065",
-      "url": "https://github.com/litlfred/qou/pull/14065"
+      "ref": "#14074",
+      "url": "https://github.com/litlfred/qou/pull/14074"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14089",
+      "url": "https://github.com/litlfred/qou/pull/14089"
     },
     {
       "kind": "file",
-      "ref": "thread \"Derive weak-mixing running period (Opus)\", PR #14065, audit 2026-12-13-weinberg-threshold-class-premise-ledger, `boundary_crossing_unique`"
+      "ref": "PR #14074; `docs/audits/2026-12-13-flavour-texture-derivation-results.md` (PR #14089)"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -64,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1259"
+      "note": "from owner-rulings.md line 1256"
     }
   ],
-  "summary": "α₁ = α₂ at M_U is an identification (a term definition of M_U), not a conditional premise",
+  "summary": "Add an Identification estimate status; `g_a_zero` becomes Identification, `v_ud_cayley` stays Conditional on the named coefficient 4",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1259",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1256",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,7 +109,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14065",
+        "id": "14074",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14089",
         "provider": "github",
         "repo": "litlfred/qou"
       }

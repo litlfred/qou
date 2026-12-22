@@ -3,14 +3,16 @@
   "id": "DR-1431",
   "status": "decided",
   "kind": "ruling",
-  "title": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule…",
-  "decides": "Should the lepton masses use two rules or one?",
-  "statement": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule search stays open as research.",
+  "title": "The class-B (rest) braid pullback lands as one math PR: Lean plus narrative for four braid-side lemmas (the CP ratio depends only on the writhe, the Hoefsmit seminormal characters…",
+  "decides": "Open a draft math PR proving the four new braid lemmas from the table?",
+  "statement": "The class-B (rest) braid pullback lands as one math PR: Lean plus narrative for four braid-side lemmas (the CP ratio depends only on the writhe, the Hoefsmit seminormal characters lie in Q(q), the active-set Kostka bound, the q = 1 classical Markov trace with z = ½), the CP block restated as that proposition; and the four blocks the 2026-11-28 audit found false go to the Recycle Bin, with three open-question blocks relabelled as remarks.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
     "paper",
-    "mass",
-    "named-choices",
+    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -29,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Split now, keep searching",
+      "label": "That, plus bin refuted blocks",
       "chosen": true
     }
   ],
@@ -37,15 +39,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L114",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L114",
-      "quote": "Split now, keep searching … The volume rule gives μ and Koide gives τ, stated as a named reading. The τ label becomes Derived given CAL-1/2 and N46. A one-rule search stays open as research."
+      "ref": "docs/coordination/owner-rulings.md#L111",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L111",
+      "quote": "That, plus bin refuted blocks"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14945",
+      "url": "https://github.com/litlfred/qou/pull/14945"
+    },
+    {
       "kind": "file",
-      "ref": "`introduction/intro-named-choices.md` (N5 row), `computations/scorecard_epistemic_status.py` (`m_tau_over_m_e`), `QOU.Observations.TauConnectorMonodromy.tau_le_two_mu`"
+      "ref": "issue #14945; branch `claude/project-thread-mixydy`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -62,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 114"
+      "note": "from owner-rulings.md line 111"
     }
   ],
-  "summary": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule…",
+  "summary": "The class-B (rest) braid pullback lands as one math PR: Lean plus narrative for four braid-side lemmas (the CP ratio depends only on the writhe, the Hoefsmit seminormal characters…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L114",
+  "targetLabel": "docs/coordination/owner-rulings.md#L111",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14945",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,9 +3,9 @@
   "id": "DR-1752",
   "status": "decided",
   "kind": "ruling",
-  "title": "Keep going: prove in Lean every assertion of this work that can be proved",
-  "decides": "Keep going: prove in Lean every assertion of this work that can be proved",
-  "statement": "Keep going: prove in Lean every assertion of this work that can be proved.",
+  "title": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part…",
+  "decides": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part…",
+  "statement": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part, Schur–Weyl and Frobenius duality and the QOU axioms; use unit/counit and ev/coev with the proved length scaling to fix the scale.",
   "topics": [
     "lean",
     "swarm"
@@ -28,20 +28,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L54",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L54",
-      "quote": "Keep going. Try to prove all the assertions that you can"
+      "ref": "docs/coordination/owner-rulings.md#L44",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L44",
+      "quote": "Can we use the antipode to deal with the coulomb charge? Negative weight? … Quantum Taurus weights should come from the cartons of algebra and looking at shur-weyll and taking advantage of the frobenius duality and the qou axioms … Use unit enco unit and Eve and coeave to nail down scaling together with the length scaling that was already proved"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16848",
-      "url": "https://github.com/litlfred/qou/pull/16848"
+      "kind": "bean",
+      "ref": "qou-okca"
     },
     {
       "kind": "file",
-      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean`; PR #16848"
+      "ref": "`lean/QOU/Core/ReebStepReadings.lean`; `lean/QOU/Observations/CoulombAntipodeCharge.lean`; bean qou-okca"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -58,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 54"
+      "note": "from owner-rulings.md line 44"
     }
   ],
-  "summary": "Keep going: prove in Lean every assertion of this work that can be proved",
+  "summary": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L54",
+  "targetLabel": "docs/coordination/owner-rulings.md#L44",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,13 +87,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16848",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

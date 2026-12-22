@@ -3,12 +3,13 @@
   "id": "DR-1412",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
-  "decides": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
-  "statement": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs included, restated through y_λ χ_λ; numbers and results may change).",
+  "title": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
+  "decides": "Which file should be the one source for particle data everywhere?",
+  "statement": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary fields live in it, and the figures, `DictionaryChecks.lean`, the simulator presets and the Rust, Python and JS catalogues all generate from it. `particle-dictionary.json` is retired to fsh-guts.",
   "topics": [
+    "lean",
     "decision-cards",
-    "named-choices"
+    "knots"
   ],
   "participants": [
     {
@@ -24,18 +25,29 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Catalogue, with a JSON Schema",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1451",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1451"
+      "ref": "docs/coordination/owner-rulings.md#L1449",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1449",
+      "quote": "Catalogue, with a JSON Schema … Fix all the issues you can. How do you propose to resolve?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8J3LFsLtjuPqwS1vP4zBbM"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Derive N26 one strand per constituent\""
+      "ref": "thread \"Plan the paper's illustrations\"; audit /mnt/project-files/illustrations-plan-2026-12-07/particle-audit-2026-12-14/findings.md"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -52,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1451"
+      "note": "from owner-rulings.md line 1449"
     }
   ],
-  "summary": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "summary": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1451",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1449",
   "tags": {
     "roles": [
       "adjudicator",

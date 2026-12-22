@@ -3,13 +3,14 @@
   "id": "DR-1249",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
-  "decides": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
-  "statement": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power ratchet only shrinks.",
+  "title": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
+  "decides": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
+  "statement": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work to it.",
   "topics": [
-    "beans",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "transcendental"
+    "swarm"
   ],
   "participants": [
     {
@@ -25,27 +26,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "I'll merge it (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1338",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1338",
-      "quote": "add to comm ring R/divided poweere strangulation milestone - where can restate w/o q^½ do so."
+      "ref": "docs/coordination/owner-rulings.md#L1241",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1241",
+      "quote": "I'll merge it (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ifwe"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ewqp"
+      "kind": "pull-request",
+      "ref": "#13529",
+      "url": "https://github.com/litlfred/qou/pull/13529"
     },
     {
       "kind": "file",
-      "ref": "`scripts/half-power-audit.py`; `docs/audits/2026-12-11-half-power-survey.md`; bean qou-ewqp"
+      "ref": "PR #13529"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -62,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1338"
+      "note": "from owner-rulings.md line 1241"
     }
   ],
-  "summary": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
+  "summary": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1338",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1241",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,6 +96,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13529",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

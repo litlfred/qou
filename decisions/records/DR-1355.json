@@ -3,11 +3,15 @@
   "id": "DR-1355",
   "status": "decided",
   "kind": "ruling",
-  "title": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
-  "decides": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
-  "statement": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself (`cor:photon-response-hears-chirality`). The \"must hear the bar-symmetrised spectrum\" claim goes to fsh-guts.",
+  "title": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
+  "decides": "Rename the 13 new question-style titles as drafted?",
+  "statement": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted.",
   "topics": [
-    "decision-cards"
+    "decision-cards",
+    "paper",
+    "site",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Split into two proved facts",
+      "label": "Apply all 13 as drafted",
       "chosen": true
     }
   ],
@@ -33,15 +37,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L170",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L170",
-      "quote": "Split into two proved facts"
+      "ref": "docs/coordination/owner-rulings.md#L167",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L167",
+      "quote": "Apply all 13 as drafted"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "same thread; step 3 of the drum restatement"
+      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §E"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -58,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 170"
+      "note": "from owner-rulings.md line 167"
     }
   ],
-  "summary": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
+  "summary": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L170",
+  "targetLabel": "docs/coordination/owner-rulings.md#L167",
   "tags": {
     "roles": [
       "adjudicator",

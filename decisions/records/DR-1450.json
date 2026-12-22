@@ -3,9 +3,9 @@
   "id": "DR-1450",
   "status": "decided",
   "kind": "ruling",
-  "title": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
-  "decides": "Keep building the rest of P4 without waiting for review?",
-  "statement": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR #14587.",
+  "title": "The Poincaré polyhedron proof for the hyperbolic library starts with milestones P1+P2 (the face and edge steps), ahead of the covering step P4 and the cusp algebra A2",
+  "decides": "Start the Poincaré polyhedron proof with which math PR?",
+  "statement": "The Poincaré polyhedron proof for the hyperbolic library starts with milestones P1+P2 (the face and edge steps), ahead of the covering step P4 and the cusp algebra A2.",
   "topics": [
     "lean",
     "pull-requests",
@@ -28,11 +28,15 @@
   ],
   "options": [
     {
-      "label": "Keep going on P4",
+      "label": "P1+P2: face and edge steps",
       "chosen": true
     },
     {
-      "label": "Pause for my review",
+      "label": "P4 first: the covering step",
+      "chosen": false
+    },
+    {
+      "label": "A2: cusp rows first",
       "chosen": false
     }
   ],
@@ -40,21 +44,16 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L135",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L135",
-      "quote": "Keep going on P4"
+      "ref": "docs/coordination/owner-rulings.md#L132",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L132",
+      "quote": "P1+P2: face and edge steps"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSCs7itLeTQ598wcQnXrQrr"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTdQxeKJbNubepR4KQhqB8H"
     }
   ],
   "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#14587",
-      "url": "https://github.com/litlfred/qou/pull/14587"
-    },
     {
       "kind": "pull-request",
       "ref": "#14395",
@@ -62,12 +61,12 @@
     },
     {
       "kind": "pull-request",
-      "ref": "#14576",
-      "url": "https://github.com/litlfred/qou/pull/14576"
+      "ref": "#14409",
+      "url": "https://github.com/litlfred/qou/pull/14409"
     },
     {
       "kind": "file",
-      "ref": "issue #14395; PRs #14576, #14587"
+      "ref": "issue #14395; plan §4 (PR #14409)"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -84,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 135"
+      "note": "from owner-rulings.md line 132"
     }
   ],
-  "summary": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
+  "summary": "The Poincaré polyhedron proof for the hyperbolic library starts with milestones P1+P2 (the face and edge steps), ahead of the covering step P4 and the cusp algebra A2",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L135",
+  "targetLabel": "docs/coordination/owner-rulings.md#L132",
   "tags": {
     "roles": [
       "adjudicator",
@@ -117,19 +116,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14587",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
         "id": "14395",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "14576",
+        "id": "14409",
         "provider": "github",
         "repo": "litlfred/qou"
       }

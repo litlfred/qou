@@ -3,12 +3,14 @@
   "id": "DR-1714",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
-  "decides": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
-  "statement": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint.",
+  "title": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
+  "decides": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
+  "statement": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts.",
   "topics": [
+    "lean",
     "decision-cards",
-    "paper"
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,19 +30,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1579",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1579",
-      "quote": "Reatat with End? … Module.End with adjoint"
+      "ref": "docs/coordination/owner-rulings.md#L1576",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1576",
+      "quote": "State it, bin the table"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQmmHtZA4yYrdeQXTaDmuza"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3i2jaVeHE21sP5WVnQeKDe"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`QOU/MassTheory/NeumannZagierBloch.lean` (`ent`, `adj`, `NZSymm`); `QOU/MassTheory/RaLSymplectic.lean` (`raAE`, `raBE`, `ra_nzSymm`); `QOU/Transcendental/MassTheory/NZVolumeCritical*`"
+      "kind": "bean",
+      "ref": "qou-pz4m"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -57,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1579"
+      "note": "from owner-rulings.md line 1576"
     }
   ],
-  "summary": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
+  "summary": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1579",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1576",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,16 +3,14 @@
   "id": "DR-1780",
   "status": "decided",
   "kind": "ruling",
-  "title": "The τ row stays Conditional (the 2026-12-13 relabel stands over the 2026-12-15 card's \"Derived given CAL-1/2 and N46\"), and PR #14903 merges",
-  "decides": "Which τ label should PR 14903 carry, and should it merge?",
-  "statement": "The τ row stays Conditional (the 2026-12-13 relabel stands over the 2026-12-15 card's \"Derived given CAL-1/2 and N46\"), and PR #14903 merges.",
+  "title": "Three stale Lean carriers cleaned up: conj:vacuum-epsilon points at `VacuumEpsilon'` and the residual = 0 placeholder goes to the Recycle Bin; the made-up volume split Φ_n =…",
+  "decides": "Which stale Lean carriers should I clean up?",
+  "statement": "Three stale Lean carriers cleaned up: conj:vacuum-epsilon points at `VacuumEpsilon'` and the residual = 0 placeholder goes to the Recycle Bin; the made-up volume split Φ_n = (vol/2)(1/2)^n and the `CSEvaluationFaithful` witnesses built on it go to the Recycle Bin (the conjecture has no instance again); the hook-telescope note records the general-X proof for real Q > 1.",
   "topics": [
-    "merge",
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "named-choices",
-    "conjectures",
-    "swarm"
+    "paper",
+    "conjectures"
   ],
   "participants": [
     {
@@ -30,28 +28,27 @@
   ],
   "options": [
     {
-      "label": "Keep Conditional, merge",
+      "label": "All three",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L36",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L36",
-      "quote": "Keep Conditional, merge"
+      "ref": "docs/coordination/owner-rulings.md#L24",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L24",
+      "quote": "All three"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgANCNPktFCcVP39PfKziR6v"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14903",
-      "url": "https://github.com/litlfred/qou/pull/14903"
-    },
-    {
       "kind": "file",
-      "ref": "`computations/scorecard_epistemic_status.py` (`m_tau_over_m_e`), PR #14903"
+      "ref": "thread \"Prove the Wulff stiffness limit\", session_01Qmmkt8B5tfg6onU4LmB8aA"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -68,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 36"
+      "note": "from owner-rulings.md line 24"
     }
   ],
-  "summary": "The τ row stays Conditional (the 2026-12-13 relabel stands over the 2026-12-15 card's \"Derived given CAL-1/2 and N46\"), and PR #14903 merges",
+  "summary": "Three stale Lean carriers cleaned up: conj:vacuum-epsilon points at `VacuumEpsilon'` and the residual = 0 placeholder goes to the Recycle Bin; the made-up volume split Φ_n =…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L36",
+  "targetLabel": "docs/coordination/owner-rulings.md#L24",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,13 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14903",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

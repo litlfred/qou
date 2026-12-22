@@ -3,13 +3,13 @@
   "id": "DR-1315",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
-  "decides": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
-  "statement": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a narrative proof and a sorry-free Lean bundle), plus the reading `rem:higgs-field-boson-frobenius-reading`, which labels the particle matchings as identifications.",
+  "title": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
+  "decides": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
+  "statement": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net chirality; the `q⁻¹` reading of the kinetic term is the particle-hole map `H(k) ↦ −H(−k)`). Neither row is retired; N32's mass clause is unchanged.",
   "topics": [
-    "lean",
-    "paper",
-    "knots",
+    "mass",
+    "named-choices",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -30,20 +30,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1286",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1286",
-      "quote": "lean prove all. add to paper .... keep working"
+      "ref": "docs/coordination/owner-rulings.md#L1283",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1283",
+      "quote": "approved. keep going"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14160",
-      "url": "https://github.com/litlfred/qou/pull/14160"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14160"
+      "ref": "audit `2026-12-13-p-chiral-vs-root-choice.md`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -60,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1286"
+      "note": "from owner-rulings.md line 1283"
     }
   ],
-  "summary": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
+  "summary": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1286",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1283",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,13 +85,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14160",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

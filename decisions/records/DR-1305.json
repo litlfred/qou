@@ -3,13 +3,15 @@
   "id": "DR-1305",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
-  "decides": "Retire N67 as derived given N64?",
-  "statement": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64 (PR 14191); count 18, six roots.",
+  "title": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
+  "decides": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
+  "statement": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹ ≥ 10900`, `23862 α_EM⁻¹ > 2943000 · scale`), and parametric forms with free window edge and target are added.",
   "topics": [
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "named-choices"
+    "site",
+    "alpha-em",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,22 +27,37 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Add them and rewrite all three 127s",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1276",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1276"
+      "ref": "docs/coordination/owner-rulings.md#L1273",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1273",
+      "quote": "Add them and rewrite all three 127s"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj"
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuVf5bazhCa9PVUtoRG4HMgv"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-r127"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-4iop"
+    },
+    {
       "kind": "file",
-      "ref": "N-table thread"
+      "ref": "bean `qou-r127`, epic `qou-4iop`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -57,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1276"
+      "note": "from owner-rulings.md line 1273"
     }
   ],
-  "summary": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
+  "summary": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1276",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1273",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,16 +3,15 @@
   "id": "DR-1298",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
-  "decides": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
-  "statement": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations (Ellis–Gaillard loop estimate; 't Hooft ΔB ∈ 3ℤ), and only genuine model premises stay Conditional (Borromean split G1; baryon spectral bounds).",
+  "title": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
+  "decides": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
+  "statement": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived).",
   "topics": [
     "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "site",
-    "conjectures",
-    "knots",
-    "terminology"
+    "swarm"
   ],
   "participants": [
     {
@@ -30,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Split the labels",
+      "label": "The 5 = V ⊕ W* (a = 3/4)",
       "chosen": true
     }
   ],
@@ -38,29 +37,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1268",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1268",
-      "quote": "Split the labels … we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
+      "ref": "docs/coordination/owner-rulings.md#L1265",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1265",
+      "quote": "The 5 = V ⊕ W* (a = 3/4)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMSETRBiMM8wFJ9iCWRjYEE"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuP7vr5F3B6scF5hWUCeKnvR"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14115",
-      "url": "https://github.com/litlfred/qou/pull/14115"
+      "ref": "#14098",
+      "url": "https://github.com/litlfred/qou/pull/14098"
     },
     {
-      "kind": "pull-request",
-      "ref": "#14074",
-      "url": "https://github.com/litlfred/qou/pull/14074"
+      "kind": "bean",
+      "ref": "qou-ov94"
     },
     {
       "kind": "file",
-      "ref": "PR #14115, audit 2026-12-13-derived-vs-conditional (PR #14074, G10)"
+      "ref": "thread \"Settle weak carrier and EM exponent\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -77,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1268"
+      "note": "from owner-rulings.md line 1265"
     }
   ],
-  "summary": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
+  "summary": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1268",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1265",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,13 +108,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14115",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14074",
+        "id": "14098",
         "provider": "github",
         "repo": "litlfred/qou"
       }

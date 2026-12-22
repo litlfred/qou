@@ -3,15 +3,13 @@
   "id": "DR-1467",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
-  "decides": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
-  "statement": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together with the witness-substitution audit's example literal. No count in the benchmark moves, because `q` enters only through the coefficient `q − q⁻¹`.",
+  "title": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
+  "decides": "How far should the sl3 any-ring faithfulness proof go in this thread?",
+  "statement": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is not split off as a tracked bean.",
   "topics": [
+    "pull-requests",
     "beans",
     "decision-cards",
-    "paper",
-    "mass",
-    "q0",
     "swarm"
   ],
   "participants": [
@@ -28,27 +26,40 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Keep going to the full proof",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1346",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1346"
+      "ref": "docs/coordination/owner-rulings.md#L1343",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1343",
+      "quote": "Keep going to the full proof"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14571",
-      "url": "https://github.com/litlfred/qou/pull/14571"
+      "ref": "#14408",
+      "url": "https://github.com/litlfred/qou/pull/14408"
     },
     {
-      "kind": "bean",
-      "ref": "qou-q0lp"
+      "kind": "pull-request",
+      "ref": "#14505",
+      "url": "https://github.com/litlfred/qou/pull/14505"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13014",
+      "url": "https://github.com/litlfred/qou/pull/13014"
     },
     {
       "kind": "file",
-      "ref": "Issue #14571"
+      "ref": "Sl3JimboFaithful, MurphyFirstRowIdeal"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -65,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1346"
+      "note": "from owner-rulings.md line 1343"
     }
   ],
-  "summary": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
+  "summary": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1346",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1343",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +109,19 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14571",
+        "id": "14408",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14505",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13014",
         "provider": "github",
         "repo": "litlfred/qou"
       }

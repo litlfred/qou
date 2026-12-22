@@ -3,13 +3,11 @@
   "id": "DR-1195",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
-  "decides": "Approve the two-nucleon landscape figure (108 states, barriers)?",
-  "statement": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot at the calibrated pin q₀, the confined and metastable states, the two unconfined minima, and the minimax barrier tree.",
+  "title": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
+  "decides": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
+  "statement": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the q-sphere; neither the network-only draft nor the tetrahedral proton/neutron draft is used.",
   "topics": [
-    "decision-cards",
-    "paper",
-    "q0"
+    "mass"
   ],
   "participants": [
     {
@@ -25,37 +23,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Approve",
-      "chosen": true
-    },
-    {
-      "label": "Add the q-spheres",
-      "chosen": false
-    },
-    {
-      "label": "Drop it",
-      "chosen": false
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1218",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1218",
-      "quote": "Approve"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4nDfn5V1KW5y1utLedMc2P"
+      "ref": "docs/coordination/owner-rulings.md#L1215",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1215",
+      "quote": "neiher.,. see sibgling work on aethwer as colimit of netwoerks. lets suppose we are doing a 3 strand calcualtion, say for making a neutron, which goes to q^3 i guess level..... we can build q^3-tetrahredra packing of the q-sphere … (see corputs) … BAD ANGle. not sure what level 0 is supposed to show... is this collision? so why not two q-spheres? i want neutron formation"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; `vd/collision-landscape/r2/`"
+      "ref": "thread \"Plan the paper's illustrations\"; mockup `vd/neutron-formation/`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -72,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1218"
+      "note": "from owner-rulings.md line 1215"
     }
   ],
-  "summary": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
+  "summary": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1218",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1215",
   "tags": {
     "roles": [
       "adjudicator",

@@ -2,19 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1789",
   "status": "decided",
-  "kind": "working-instruction",
-  "title": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
-  "decides": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
-  "statement": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics: Standard Model and named choices (`qou-0uga`), Compute & accuracy (`qou-10v9`), and Stability, platform & swarm (`qou-5vkl`). No milestone sits inside another; a new subject is an epic under one of these. Stability holds tooling, migration and process only. EGA/SGA (Éléments / Séminaire style) exposition is the epic `qou-eg00` under Exposition.",
+  "kind": "ruling",
+  "title": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved",
+  "decides": "Add a Lean statement of the two-rule lepton split to the PR?",
+  "statement": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved.",
   "topics": [
     "lean",
-    "merge",
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "named-choices",
-    "accuracy",
-    "conjectures",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -31,47 +27,30 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Yes, add Lean reading class",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L463",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L463",
-      "quote": "thre is milestone for expostion. put EGA/SGA as epic under there. see if we can consolidate milestone hierarchy a bit … aim for 7 milestones … Merge to 7 and re-home epics"
+      "ref": "docs/coordination/owner-rulings.md#L37",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L37",
+      "quote": "Yes, add Lean reading class"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-lpep"
+      "kind": "pull-request",
+      "ref": "#14903",
+      "url": "https://github.com/litlfred/qou/pull/14903"
     },
     {
-      "kind": "bean",
-      "ref": "qou-rtxm"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-stm0"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-0uga"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-10v9"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-5vkl"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-eg00"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ftqw"
+      "kind": "file",
+      "ref": "`QOU.MassTheory.LeptonReading.LeptonTwoRuleReading` (`lean/QOU/MassTheory/LeptonTwoRuleReading.lean`), PR #14903"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -88,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 463"
+      "note": "from owner-rulings.md line 37"
     }
   ],
-  "summary": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
+  "summary": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L463",
+  "targetLabel": "docs/coordination/owner-rulings.md#L37",
   "tags": {
     "roles": [
       "adjudicator",
@@ -118,6 +97,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14903",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,13 +3,13 @@
   "id": "DR-1245",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old…",
-  "decides": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old…",
-  "statement": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old numbers are now computed from it: \"Calibration cross-check, fails ×1.023\" (was ×2.404) and the neutron row \"residual (−18.35 ppm)\" (was −486.3 ppm).",
+  "title": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
+  "decides": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
+  "statement": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and since E = b_σ(1+2w_⊥) ≤ 3b_σ < D₀ for every w_⊥ ≤ 1 no lateral weight closes the gap. The embeddable-knot-operator witness is re-stamped and the two sentences that said \"overbinds / 1.42× / w_⊥ ∈ [0.3, 0.7] brackets it\" and \"the energy is an upper bound\" are rewritten to say the energy is open.",
   "topics": [
     "decision-cards",
     "nuclear",
-    "mass",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Regenerate + fix labels (Recommended)",
+      "label": "Re-stamp + fix text (Recommended)",
       "chosen": true
     }
   ],
@@ -36,19 +36,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1240",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1240",
-      "quote": "Regenerate + fix labels (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1237",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1237",
+      "quote": "Re-stamp + fix text (Recommended)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13529",
+      "url": "https://github.com/litlfred/qou/pull/13529"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-afvn"
+      "ref": "qou-c45y"
     },
     {
       "kind": "file",
-      "ref": "bean qou-afvn; Annex A tables"
+      "ref": "qou-c45y; PR #13529"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -65,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1240"
+      "note": "from owner-rulings.md line 1237"
     }
   ],
-  "summary": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old…",
+  "summary": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1240",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1237",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,6 +100,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13529",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

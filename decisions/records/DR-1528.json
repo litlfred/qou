@@ -3,11 +3,12 @@
   "id": "DR-1528",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
-  "decides": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
-  "statement": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves.",
+  "title": "Split the six proved ring packages: no change needed, they were already split into a proved proposition plus a reading-only conjecture",
+  "decides": "Split the six proved ring packages: no change needed, they were already split into a proved proposition plus a reading-only conjecture",
+  "statement": "Split the six proved ring packages: no change needed, they were already split into a proved proposition plus a reading-only conjecture.",
   "topics": [
-    "decision-cards"
+    "decision-cards",
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,19 +28,14 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1408",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1408"
+      "ref": "docs/coordination/owner-rulings.md#L1405",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1405"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14936",
-      "url": "https://github.com/litlfred/qou/pull/14936"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
+      "ref": "thread \"Pull back the SM and eightfold-way conjectures\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -56,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1408"
+      "note": "from owner-rulings.md line 1405"
     }
   ],
-  "summary": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
+  "summary": "Split the six proved ring packages: no change needed, they were already split into a proved proposition plus a reading-only conjecture",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1408",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1405",
   "tags": {
     "roles": [
       "adjudicator",
@@ -86,13 +82,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14936",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

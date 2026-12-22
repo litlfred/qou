@@ -3,12 +3,14 @@
   "id": "DR-1347",
   "status": "decided",
   "kind": "ruling",
-  "title": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review…",
-  "decides": "Which route should I try for the dressing (zero mode and loop)?",
-  "statement": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review now.",
+  "title": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
+  "decides": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
+  "statement": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the Mathlib infrastructure needed to prove the citations that remain (C2, C5, and that the layered complex triangulates its bundle).",
   "topics": [
+    "lean",
     "pull-requests",
     "decision-cards",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -25,34 +27,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Yes, as a separate PR",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L162",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L162",
-      "quote": "Yes, as a separate PR … A: twist as a real rotation … try all l... see what you can derive"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8L6kvSuRi74cu3M454TdmQ"
+      "ref": "docs/coordination/owner-rulings.md#L159",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L159",
+      "quote": "go. add needed mathlib"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14271",
-      "url": "https://github.com/litlfred/qou/pull/14271"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14271; `QOU/StandardModel/ElectroweakCarrierBarParts.lean`"
+      "ref": "branch `claude/project-thread-wl6rw6`; `QOU/Observations/MappingTorus.lean`, `LayeredTriangulation.lean`; `QOU/Transcendental/Observations/MappingTorusHomeomorph.lean`, `LayeredRLSliceMax.lean`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -69,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 162"
+      "note": "from owner-rulings.md line 159"
     }
   ],
-  "summary": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review…",
+  "summary": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L162",
+  "targetLabel": "docs/coordination/owner-rulings.md#L159",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14271",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

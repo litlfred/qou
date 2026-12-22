@@ -3,14 +3,14 @@
   "id": "DR-1223",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
-  "decides": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
-  "statement": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route.",
+  "title": "Result-completeness drain: standing rule for statement fixes",
+  "decides": "Result-completeness drain: standing rule for statement fixes",
+  "statement": "Result-completeness drain: standing rule for statement fixes.",
   "topics": [
-    "lean",
+    "pull-requests",
     "beans",
     "decision-cards",
-    "terminology"
+    "conjectures"
   ],
   "participants": [
     {
@@ -20,41 +20,30 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Label \\\"Reading (virial)\\\" now + bean for a route (Recommended)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1181",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1181",
-      "quote": "Label \\\"Reading (virial)\\\" now + bean for a route (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1178",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1178",
+      "quote": "Yes, standing rule (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-8d6i"
+      "kind": "pull-request",
+      "ref": "#13419",
+      "url": "https://github.com/litlfred/qou/pull/13419"
     },
     {
       "kind": "file",
-      "ref": "coordinator thread; bean qou-8d6i"
+      "ref": "`result-completeness`"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -71,19 +60,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1181"
+      "note": "from owner-rulings.md line 1178"
     }
   ],
-  "summary": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
+  "summary": "Result-completeness drain: standing rule for statement fixes",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1181",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1178",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -97,16 +85,18 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13419",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

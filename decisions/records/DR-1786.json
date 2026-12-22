@@ -3,12 +3,15 @@
   "id": "DR-1786",
   "status": "decided",
   "kind": "ruling",
-  "title": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and…",
-  "decides": "Redo the N51/N54 production change on current main?",
-  "statement": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and N = 126 parents use the same BCS rule once each level set includes the closure's hole level. The production selected constants are now N52 and N53. Only the α half-life check moves (six-emitter median 1.348 → 0.842 dex).",
+  "title": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link",
+  "decides": "Redraw the light-atom knot diagrams with today's particle words?",
+  "statement": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link.",
   "topics": [
     "decision-cards",
-    "named-choices"
+    "paper",
+    "mass",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,34 +27,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Adopt both",
-      "chosen": true
-    },
-    {
-      "label": "Redo it on current main",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L46",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L46",
-      "quote": "Adopt both … Redo it on current main"
+      "ref": "docs/coordination/owner-rulings.md#L32",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L32",
+      "quote": "Yes, simulator and remark"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBZpjUonaDUNodWZYhgvSVz"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14615",
-      "url": "https://github.com/litlfred/qou/pull/14615"
-    },
-    {
       "kind": "file",
-      "ref": "`intro-named-choices.md` N51, N54; `lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `computations/probes/nk51_nk54_arm_spectrum/`; issue #14615"
+      "ref": "`simulators/knot_atom_diagrams.html`; `appendix-knot-periodic-table/knot-atom-diagrams.md`, `knot-atom-diagrams-sim.md`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -68,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 46"
+      "note": "from owner-rulings.md line 32"
     }
   ],
-  "summary": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and…",
+  "summary": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L46",
+  "targetLabel": "docs/coordination/owner-rulings.md#L32",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,13 +90,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14615",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

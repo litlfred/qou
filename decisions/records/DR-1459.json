@@ -3,12 +3,15 @@
   "id": "DR-1459",
   "status": "decided",
   "kind": "ruling",
-  "title": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte…",
-  "decides": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte…",
-  "statement": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte before anything leaves main, one PR per story); the `:val` value directive stays (story C6, qou-6q4e, closed); the stories that waited on a ruling are re-checked against today's platform, the overtaken ones closed with evidence, and the few left come back for a ruling.",
+  "title": "The four short lists from card R, settled",
+  "decides": "The four short lists from card R, settled",
+  "statement": "The four short lists from card R, settled.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
+    "paper",
+    "conjectures",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Move files, keep :val, re-scope rest",
+      "label": "Close 4, make the 3 edits",
       "chosen": true
     }
   ],
@@ -35,28 +38,31 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L145",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L145",
-      "quote": "Move files, keep :val, re-scope rest"
+      "ref": "docs/coordination/owner-rulings.md#L142",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L142",
+      "quote": "Close 4, make the 3 edits … Leave both parked … Confirm, repoint 2 if safe, close … Repoint 13, record 6 dangling … Attach 4, recycle 5, keep 4 … Yes, recycle 7, keep 6 … Keep it committed, regenerate"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14503",
-      "url": "https://github.com/litlfred/qou/pull/14503"
+      "kind": "bean",
+      "ref": "qou-f2ri"
     },
     {
       "kind": "bean",
-      "ref": "qou-6q4e"
+      "ref": "qou-fsw2"
     },
     {
       "kind": "bean",
-      "ref": "qou-sfms"
+      "ref": "qou-193h"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-8tlx"
     },
     {
       "kind": "file",
-      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-M-migration-rest.json`; issue #14503"
+      "ref": "beans qou-f2ri, qou-fsw2, qou-193h, qou-8tlx; `/mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-R1*`, `card-R2*`, `card-R3*`, `card-R4*`, `l4-ledger.tsv`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -73,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 145"
+      "note": "from owner-rulings.md line 142"
     }
   ],
-  "summary": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte…",
+  "summary": "The four short lists from card R, settled",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L145",
+  "targetLabel": "docs/coordination/owner-rulings.md#L142",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,13 +109,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14503",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

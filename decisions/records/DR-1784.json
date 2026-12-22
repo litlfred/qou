@@ -3,12 +3,13 @@
   "id": "DR-1784",
   "status": "decided",
   "kind": "ruling",
-  "title": "Build the Mathlib infrastructure the Hopf-pairing route needs, so the antipode compatibility is proved, not assumed",
-  "decides": "Build the Mathlib infrastructure the Hopf-pairing route needs, so the antipode compatibility is proved, not assumed",
-  "statement": "Build the Mathlib infrastructure the Hopf-pairing route needs, so the antipode compatibility is proved, not assumed.",
+  "title": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own…",
+  "decides": "Place the signed collision-network figure in the paper?",
+  "statement": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own PR.",
   "topics": [
-    "lean",
-    "knots",
+    "pull-requests",
+    "decision-cards",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -25,24 +26,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Place after that result",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L41",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L41",
-      "quote": "Build all mathlib infra you need"
+      "ref": "docs/coordination/owner-rulings.md#L30",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L30",
+      "quote": "Place after that result"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16963",
-      "url": "https://github.com/litlfred/qou/pull/16963"
-    },
-    {
       "kind": "file",
-      "ref": "`lean/QOU/MathlibExt/Antipode.lean`; `lean/QOU/Core/ReebStepReadings.lean`; PR #16963"
+      "ref": "`fig:collision-network-class` (`quantum-networks-and-entanglement/collision-network-class-figure.ts`); `figures/collision-network-class.provenance.json`; generator `computations/figures/collision_network_class/`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -59,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 41"
+      "note": "from owner-rulings.md line 30"
     }
   ],
-  "summary": "Build the Mathlib infrastructure the Hopf-pairing route needs, so the antipode compatibility is proved, not assumed",
+  "summary": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L41",
+  "targetLabel": "docs/coordination/owner-rulings.md#L30",
   "tags": {
     "roles": [
       "adjudicator",
@@ -89,13 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16963",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

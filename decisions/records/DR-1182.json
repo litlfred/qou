@@ -3,15 +3,13 @@
   "id": "DR-1182",
   "status": "decided",
   "kind": "ruling",
-  "title": "Production Coulomb moves to the FCC site sum for A ≥ 5 (Conditional on `SitePackedCharge`, spacing (3/2)λ̄_π not derived); A ≤ 4 keeps the 0s q-Hankel ball at c = q₀²; the binding…",
-  "decides": "How should production Coulomb move to the site-sum calculation?",
-  "statement": "Production Coulomb moves to the FCC site sum for A ≥ 5 (Conditional on `SitePackedCharge`, spacing (3/2)λ̄_π not derived); A ≤ 4 keeps the 0s q-Hankel ball at c = q₀²; the binding cost is shown, not hidden.",
+  "title": "The 7 blocks that used Re_q = 2/(q−1) are drafted with the single-chart flow-scale Reynolds number Re(N) = 2N (q enters only through log_q), on PR #13091 for review; tracked by…",
+  "decides": "How should the 7 blocks still using Re_q = 2/(q−1) be handled?",
+  "statement": "The 7 blocks that used Re_q = 2/(q−1) are drafted with the single-chart flow-scale Reynolds number Re(N) = 2N (q enters only through log_q), on PR #13091 for review; tracked by bean `qou-jwjg`.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "site",
-    "nuclear",
-    "q0",
-    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -30,40 +28,32 @@
   ],
   "options": [
     {
-      "label": "Coulomb only, show binding cost",
+      "label": "Bean them, edit nothing",
       "chosen": true
-    },
-    {
-      "label": "Keep Conditional row, wait",
-      "chosen": false
-    },
-    {
-      "label": "Mirror rows only",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L203",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L203",
-      "quote": "Coulomb only, show binding cost … Try all"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3dYVsmUNap8mzjhaFyh2TZ"
+      "ref": "docs/coordination/owner-rulings.md#L188",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L188",
+      "quote": "Bean them, edit nothing … Fix them"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#12889",
-      "url": "https://github.com/litlfred/qou/pull/12889"
+      "ref": "#13091",
+      "url": "https://github.com/litlfred/qou/pull/13091"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jwjg"
     },
     {
       "kind": "file",
-      "ref": "issue #12889; `computations/coulomb_energy.py`; `docs/audits/2026-12-07-one-density-three-radii.md` (V5)"
+      "ref": "bean `qou-jwjg`; `docs/audits/2026-12-07-nu-q-which-half.md` §10; PR #13091"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -80,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 203"
+      "note": "from owner-rulings.md line 188"
     }
   ],
-  "summary": "Production Coulomb moves to the FCC site sum for A ≥ 5 (Conditional on `SitePackedCharge`, spacing (3/2)λ̄_π not derived); A ≤ 4 keeps the 0s q-Hankel ball at c = q₀²; the binding…",
+  "summary": "The 7 blocks that used Re_q = 2/(q−1) are drafted with the single-chart flow-scale Reynolds number Re(N) = 2N (q enters only through log_q), on PR #13091 for review; tracked by…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L203",
+  "targetLabel": "docs/coordination/owner-rulings.md#L188",
   "tags": {
     "roles": [
       "adjudicator",
@@ -113,7 +103,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "12889",
+        "id": "13091",
         "provider": "github",
         "repo": "litlfred/qou"
       }

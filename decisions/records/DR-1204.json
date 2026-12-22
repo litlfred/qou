@@ -3,13 +3,17 @@
   "id": "DR-1204",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and…",
-  "decides": "Which way should the Reeb lift for the Dirac definition be settled?",
-  "statement": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and Kosmann (m = 0) lifts.",
+  "title": "Nuclear-interactions statements are narrowed to what their Lean proves: groebner-shirshov-energy Part 1 holds for isolated terms only and Part 2 cites confluence (bergman1978)…",
+  "decides": "Apply the 7 recommended nuclear statement fixes from the Lean pass?",
+  "statement": "Nuclear-interactions statements are narrowed to what their Lean proves: groebner-shirshov-energy Part 1 holds for isolated terms only and Part 2 cites confluence (bergman1978); nuclear-chamber-groebner-basis rests the reduced-basis identification on its witness and says \"never blocked\" for \"globally confluent\"; box-braid-irreducibility cites murasugi1996, morton1986, franks1987; tritium-qvalue-symbolic states its parity-offset hypothesis; the q₀ interval numerics of nine-strand-conditional-discharge item 5 and ckm-web-port-cap-and-mode-sum item 3 move to comparison remarks.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "named-choices",
+    "nuclear",
     "q0",
+    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,19 +32,19 @@
   ],
   "options": [
     {
-      "label": "Derive it from a q-Levi-Civita",
+      "label": "Apply all 7 as a draft PR",
       "chosen": true
     },
     {
-      "label": "Fix Kosmann (m = 0) by symmetry",
+      "label": "Only fix the false one",
       "chosen": false
     },
     {
-      "label": "Fix orbital (m = 1), literal",
+      "label": "Make them conjectures instead",
       "chosen": false
     },
     {
-      "label": "Leave open, record as a named choice",
+      "label": "Change nothing now",
       "chosen": false
     }
   ],
@@ -48,24 +52,29 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1235",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1235",
-      "quote": "Derive it from a q-Levi-Civita"
+      "ref": "docs/coordination/owner-rulings.md#L1225",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1225",
+      "quote": "Apply all 7 as a draft PR"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTUVpPccMe4aeokjDJ1r1Gx"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJ85GSn2ntN3UzTcQvccLyt"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#12905",
-      "url": "https://github.com/litlfred/qou/pull/12905"
+      "ref": "#13103",
+      "url": "https://github.com/litlfred/qou/pull/13103"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13102",
+      "url": "https://github.com/litlfred/qou/pull/13102"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §7–§8; PR #12905"
+      "ref": "PR #13103; issue #13102"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -82,14 +91,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1235"
+      "note": "from owner-rulings.md line 1225"
     }
   ],
-  "summary": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and…",
+  "summary": "Nuclear-interactions statements are narrowed to what their Lean proves: groebner-shirshov-energy Part 1 holds for isolated terms only and Part 2 cites confluence (bergman1978)…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1235",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1225",
   "tags": {
     "roles": [
       "adjudicator",
@@ -115,7 +124,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "12905",
+        "id": "13103",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13102",
         "provider": "github",
         "repo": "litlfred/qou"
       }

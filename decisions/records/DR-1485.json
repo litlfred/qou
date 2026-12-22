@@ -3,14 +3,11 @@
   "id": "DR-1485",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
-  "decides": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
-  "statement": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube roots and π; no exclusion line, no baseline change.",
+  "title": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
+  "decides": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
+  "statement": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j = 1728 (its maximum) and r = 0 at the golden point; physical readings stay, re-anchored on r = 0 and its sign change.",
   "topics": [
-    "merge",
-    "decision-cards",
-    "terminology",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,24 +23,23 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1364",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1364",
-      "quote": "Rewrite with exact intervals"
+      "ref": "docs/coordination/owner-rulings.md#L1361",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1361"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14466",
-      "url": "https://github.com/litlfred/qou/pull/14466"
+      "ref": "#14699",
+      "url": "https://github.com/litlfred/qou/pull/14699"
     },
     {
       "kind": "file",
-      "ref": "Issue #14466"
+      "ref": "thread \"File and reconcile unfiled and exposition beans\"; follows PR #14699"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -60,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1364"
+      "note": "from owner-rulings.md line 1361"
     }
   ],
-  "summary": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
+  "summary": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1364",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1361",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,7 +89,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14466",
+        "id": "14699",
         "provider": "github",
         "repo": "litlfred/qou"
       }

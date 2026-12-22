@@ -3,13 +3,11 @@
   "id": "DR-1514",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
-  "decides": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
-  "statement": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items.",
+  "title": "The false phase law goes to fsh-guts; the block becomes the proved statement that the mirror is complex conjugation on the unit circle",
+  "decides": "The false phase law goes to fsh-guts; the block becomes the proved statement that the mirror is complex conjugation on the unit circle",
+  "statement": "The false phase law goes to fsh-guts; the block becomes the proved statement that the mirror is complex conjugation on the unit circle.",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "mass"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1394",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1394"
+      "ref": "docs/coordination/owner-rulings.md#L1391",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1391"
     }
   ],
   "effects": [
@@ -58,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1394"
+      "note": "from owner-rulings.md line 1391"
     }
   ],
-  "summary": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
+  "summary": "The false phase law goes to fsh-guts; the block becomes the proved statement that the mirror is complex conjugation on the unit circle",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1394",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1391",
   "tags": {
     "roles": [
       "adjudicator",

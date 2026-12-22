@@ -3,16 +3,14 @@
   "id": "DR-1588",
   "status": "decided",
   "kind": "ruling",
-  "title": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
-  "decides": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
-  "statement": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks.",
+  "title": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
+  "decides": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
+  "statement": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7 grown `fit` counts); nothing the PR itself adds or edits is admitted.",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices",
+    "transcendental",
     "accuracy",
-    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -23,6 +21,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -31,7 +35,7 @@
   ],
   "options": [
     {
-      "label": "Fixes, citations and restatements",
+      "label": "Rebaseline existing files only",
       "chosen": true
     }
   ],
@@ -39,19 +43,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L85",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L85",
-      "quote": "Fixes, citations and restatements"
+      "ref": "docs/coordination/owner-rulings.md#L61",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L61",
+      "quote": "Rebaseline existing files only"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFtk1qkaRam5Jm5cS9LMvUp"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCuYZGjNFC2F4sXvkNmXaQE"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13529",
+      "url": "https://github.com/litlfred/qou/pull/13529"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-9l34"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-quark-mass-premise-attacks.md`; heavy-quark block triple; `scripts/generate-accuracy-scorecard.py`; ACCURACY.md; `intro-sm-26-parameters.md` rows 25/26; `intro-named-choices.md` F2/F11/F19"
+      "ref": "PR #13529 merge of main"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -68,18 +81,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 85"
+      "note": "from owner-rulings.md line 61"
     }
   ],
-  "summary": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
+  "summary": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L85",
+  "targetLabel": "docs/coordination/owner-rulings.md#L61",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -93,11 +107,23 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13529",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

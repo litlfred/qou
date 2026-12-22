@@ -3,14 +3,14 @@
   "id": "DR-1202",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
-  "decides": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
-  "statement": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart.",
+  "title": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49…",
+  "decides": "Declare the undeclared nuclear choices honestly (register 19 to 21)?",
+  "statement": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49 (production's contact locality of the strong part, with cell locality recorded as the alternative); restate N43(a) as the multiplier $m$ of the spinor lift of $\\iota_\\xi$, $w = m$ in $C = -(q-1)w$, with production using the orbital lift $m = 1$ and the Levi-Civita $\\tfrac12$ and $q$-Levi-Civita $1/(1+q^2)$ named as readings. N47's FCC spacing now rests on N48. Register 19 → 21, admitted on this card.",
   "topics": [
     "decision-cards",
-    "paper",
-    "mass",
-    "swarm"
+    "nuclear",
+    "named-choices",
+    "q0"
   ],
   "participants": [
     {
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "All three, in that order",
+      "label": "All three as recommended",
       "chosen": true
     }
   ],
@@ -36,20 +36,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1232",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1232",
-      "quote": "All three, in that order … Which gap should the quantum-volume result go after next?"
+      "ref": "docs/coordination/owner-rulings.md#L1222",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1222",
+      "quote": "All three as recommended … Add N48, FCC placement, which cannot be derived (FCC and HCP tie). Add N49, contact locality. Restate N43(a) as the Dirac-lift multiplier, with production using m = 1. Register 19 to 21."
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13044",
-      "url": "https://github.com/litlfred/qou/pull/13044"
+      "kind": "bean",
+      "ref": "qou-d2cu"
     },
     {
       "kind": "file",
-      "ref": "PR #13044"
+      "ref": "`docs/audits/2026-12-07-qou-d2cu-undeclared-choices.md` items 1–4, option A; bean `qou-d2cu`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -66,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1232"
+      "note": "from owner-rulings.md line 1222"
     }
   ],
-  "summary": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
+  "summary": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1232",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1222",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,13 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13044",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

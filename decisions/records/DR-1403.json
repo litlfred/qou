@@ -3,16 +3,15 @@
   "id": "DR-1403",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Every conjecture carrier that asserts nothing, or asserts its claim only of caller-supplied objects, is rewritten as a typed `def … : Prop` over the corpus objects, kept a…",
-  "decides": "Rewrite the Lean conjecture carriers that assert nothing as typed statements?",
-  "statement": "Every conjecture carrier that asserts nothing, or asserts its claim only of caller-supplied objects, is rewritten as a typed `def … : Prop` over the corpus objects, kept a conjecture, with a non-vacuity witness; one PR per wave, each with its issue, and no narrative change.",
+  "title": "The hyperbolic-library thread owns that work: discharging `IdealPoincarePolyhedron` for D41 and D52 is folded into its plan (milestones P1–P5), not done as a separate drain task",
+  "decides": "Who should make the 4₁/5₂ volumes unconditional, given the hyperbolic library already plans it?",
+  "statement": "The hyperbolic-library thread owns that work: discharging `IdealPoincarePolyhedron` for D41 and D52 is folded into its plan (milestones P1–P5), not done as a separate drain task.",
   "topics": [
-    "lean",
-    "pull-requests",
     "beans",
     "decision-cards",
     "paper",
     "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -23,12 +22,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -37,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Typed Prop + non-vacuity witness",
+      "label": "Fold it into the hyperbolic library",
       "chosen": true
     }
   ],
@@ -45,61 +38,51 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1339",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1339",
-      "quote": "Typed Prop + non-vacuity witness"
+      "ref": "docs/coordination/owner-rulings.md#L1335",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1335",
+      "quote": "Fold it into the hyperbolic library"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14496",
-      "url": "https://github.com/litlfred/qou/pull/14496"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14498",
-      "url": "https://github.com/litlfred/qou/pull/14498"
+      "kind": "bean",
+      "ref": "qou-5gai"
     },
     {
       "kind": "bean",
-      "ref": "qou-hprp"
+      "ref": "qou-8mtd"
     },
     {
       "kind": "bean",
-      "ref": "qou-k7ra"
+      "ref": "qou-b84o"
     },
     {
       "kind": "bean",
-      "ref": "qou-k7rb"
+      "ref": "qou-w3eg"
     },
     {
       "kind": "bean",
-      "ref": "qou-27ys"
+      "ref": "qou-ct0m"
     },
     {
       "kind": "bean",
-      "ref": "qou-cj01"
+      "ref": "qou-p494"
     },
     {
       "kind": "bean",
-      "ref": "qou-cj07"
+      "ref": "qou-sd8y"
     },
     {
       "kind": "bean",
-      "ref": "qou-ewc4"
+      "ref": "qou-1vu3"
     },
     {
       "kind": "bean",
-      "ref": "qou-n2un"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-fpjy"
+      "ref": "qou-w61k"
     },
     {
       "kind": "file",
-      "ref": "thread \"Make the conjecture carriers honest statements\"; #14496, PR #14498"
+      "ref": "IdealPoincarePolyhedron"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -116,19 +99,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1339"
+      "note": "from owner-rulings.md line 1335"
     }
   ],
-  "summary": "Every conjecture carrier that asserts nothing, or asserts its claim only of caller-supplied objects, is rewritten as a typed `def … : Prop` over the corpus objects, kept a…",
+  "summary": "The hyperbolic-library thread owns that work: discharging `IdealPoincarePolyhedron` for D41 and D52 is folded into its plan (milestones P1–P5), not done as a separate drain task",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1339",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1335",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -142,29 +124,11 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14496",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14498",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

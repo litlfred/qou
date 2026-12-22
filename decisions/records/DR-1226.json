@@ -3,13 +3,14 @@
   "id": "DR-1226",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
-  "decides": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
-  "statement": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission.",
+  "title": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
+  "decides": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
+  "statement": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route.",
   "topics": [
+    "lean",
+    "beans",
     "decision-cards",
-    "q0",
-    "swarm"
+    "terminology"
   ],
   "participants": [
     {
@@ -33,7 +34,7 @@
   ],
   "options": [
     {
-      "label": "Restate, no Matrix (Recommended)",
+      "label": "Label \\\"Reading (virial)\\\" now + bean for a route (Recommended)",
       "chosen": true
     }
   ],
@@ -41,20 +42,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1184",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1184",
-      "quote": "Restate, no Matrix (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1181",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1181",
+      "quote": "Label \\\"Reading (virial)\\\" now + bean for a route (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13407",
-      "url": "https://github.com/litlfred/qou/pull/13407"
+      "kind": "bean",
+      "ref": "qou-8d6i"
     },
     {
       "kind": "file",
-      "ref": "coordinator"
+      "ref": "coordinator thread; bean qou-8d6i"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1184"
+      "note": "from owner-rulings.md line 1181"
     }
   ],
-  "summary": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
+  "summary": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1184",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1181",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,13 +107,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13407",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

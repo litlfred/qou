@@ -3,16 +3,15 @@
   "id": "DR-1813",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Keep the four α_EM-linked Bring beans (qou-l1je, qou-m117, qou-jlto, qou-x581) as tracked conjectures for the α lane, with no Lean or content work until a derivation route is…",
-  "decides": "Keep the four α_EM-linked Bring beans (qou-l1je, qou-m117, qou-jlto, qou-x581) as tracked conjectures for the α lane, with no Lean or content work until a derivation route is…",
-  "statement": "Keep the four α_EM-linked Bring beans (qou-l1je, qou-m117, qou-jlto, qou-x581) as tracked conjectures for the α lane, with no Lean or content work until a derivation route is ruled in.",
+  "title": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription…",
+  "decides": "Admit the restated charge-symmetry Lean at T3, temporarily?",
+  "statement": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription ratchet at T3, TEMPORARILY; the abstract step stays ring-only (T2) in `HeckeWeightTraceMirror.lean`.",
   "topics": [
     "lean",
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "alpha-em",
+    "nuclear",
     "conjectures",
-    "rh",
     "swarm"
   ],
   "participants": [
@@ -33,30 +32,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1634",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1634"
+      "ref": "docs/coordination/owner-rulings.md#L1629",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1629",
+      "quote": "Admit the concrete file at T3 (Rec.)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFuRcT2DP3baHni2jCQ2q6Q"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTZuesrVNAW8FSEEiWmuaLQ"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-l1je"
+      "kind": "pull-request",
+      "ref": "#14961",
+      "url": "https://github.com/litlfred/qou/pull/14961"
     },
     {
-      "kind": "bean",
-      "ref": "qou-m117"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-jlto"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-x581"
+      "kind": "file",
+      "ref": "PR #14961"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -73,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1634"
+      "note": "from owner-rulings.md line 1629"
     }
   ],
-  "summary": "Keep the four α_EM-linked Bring beans (qou-l1je, qou-m117, qou-jlto, qou-x581) as tracked conjectures for the α lane, with no Lean or content work until a derivation route is…",
+  "summary": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1634",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1629",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,6 +96,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14961",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

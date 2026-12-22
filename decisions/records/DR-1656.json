@@ -3,14 +3,16 @@
   "id": "DR-1656",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root",
-  "decides": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root",
-  "statement": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root.",
+  "title": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED…",
+  "decides": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED…",
+  "statement": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED baseline).",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "named-choices"
+    "nuclear",
+    "mass",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,29 +28,20 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "PR: Lean + reword N66",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1525",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1525",
-      "quote": "PR: Lean + reword N66"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8gjkJwuQykunNZZS72PWE4"
+      "ref": "docs/coordination/owner-rulings.md#L1506",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1506",
+      "quote": "all."
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "N66; audit docs/audits/2026-12-19-n66-domain-wall.md"
+      "kind": "pull-request",
+      "ref": "#14119",
+      "url": "https://github.com/litlfred/qou/pull/14119"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1525"
+      "note": "from owner-rulings.md line 1506"
     }
   ],
-  "summary": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root",
+  "summary": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1525",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1506",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,6 +88,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14119",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

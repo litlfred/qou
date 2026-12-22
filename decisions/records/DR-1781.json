@@ -3,15 +3,13 @@
   "id": "DR-1781",
   "status": "decided",
   "kind": "ruling",
-  "title": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved",
-  "decides": "Add a Lean statement of the two-rule lepton split to the PR?",
-  "statement": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved.",
+  "title": "Work over the quadratic extension of the vacuum ring with q: the square-root-of-q conjecture is narrowed to a condition on the vacuum ring, proved equivalent, over any commutative…",
+  "decides": "Open a math PR for the square-root-of-q criterion?",
+  "statement": "Work over the quadratic extension of the vacuum ring with q: the square-root-of-q conjecture is narrowed to a condition on the vacuum ring, proved equivalent, over any commutative ring, to a square root of q in the aether ring `AetherExt K δ` (ε² = 1 and a unit t with t² = δ + 2ε; over a domain, δ + 2 or δ − 2 a unit square).",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "mass",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -29,28 +27,32 @@
   ],
   "options": [
     {
-      "label": "Yes, add Lean reading class",
+      "label": "PR and narrow the conjecture",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L37",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L37",
-      "quote": "Yes, add Lean reading class"
+      "ref": "docs/coordination/owner-rulings.md#L25",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L25",
+      "quote": "PR and narrow the conjecture … We are supposed to work over quadratic extension of vacuum ring with q … And what not commring R?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2LihdNExRoiMc6R7ET8r91"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14903",
-      "url": "https://github.com/litlfred/qou/pull/14903"
+      "ref": "#17190",
+      "url": "https://github.com/litlfred/qou/pull/17190"
     },
     {
       "kind": "file",
-      "ref": "`QOU.MassTheory.LeptonReading.LeptonTwoRuleReading` (`lean/QOU/MassTheory/LeptonTwoRuleReading.lean`), PR #14903"
+      "ref": "thread \"Prove the Wulff stiffness limit\", session_01Qmmkt8B5tfg6onU4LmB8aA"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -67,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 37"
+      "note": "from owner-rulings.md line 25"
     }
   ],
-  "summary": "The two-rule lepton reading is stated in Lean as a class with no instance, with its consequences proved",
+  "summary": "Work over the quadratic extension of the vacuum ring with q: the square-root-of-q conjecture is narrowed to a condition on the vacuum ring, proved equivalent, over any commutative…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L37",
+  "targetLabel": "docs/coordination/owner-rulings.md#L25",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14903",
+        "id": "17190",
         "provider": "github",
         "repo": "litlfred/qou"
       }

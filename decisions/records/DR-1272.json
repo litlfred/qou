@@ -3,13 +3,12 @@
   "id": "DR-1272",
   "status": "decided",
   "kind": "ruling",
-  "title": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
-  "decides": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
-  "statement": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean `card_mul_phi_eq_trace`); the premise left in N18 is classical rather than quantum invariance. Count unchanged.",
+  "title": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
+  "decides": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
+  "statement": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks. Lean code keeps Mathlib's `≫` operator.",
   "topics": [
     "lean",
-    "decision-cards",
-    "named-choices"
+    "terminology"
   ],
   "participants": [
     {
@@ -25,34 +24,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Reword N18",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L181",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L181",
-      "quote": "Reword N18"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuN17HVZ8aHr8hKWPHhzRRxV"
+      "ref": "docs/coordination/owner-rulings.md#L178",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L178",
+      "quote": "dont use ≫ notation pls"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14117"
+      "ref": "thread \"Solve global inverse problem on aether filtrations\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -69,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 181"
+      "note": "from owner-rulings.md line 178"
     }
   ],
-  "summary": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
+  "summary": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L181",
+  "targetLabel": "docs/coordination/owner-rulings.md#L178",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +83,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

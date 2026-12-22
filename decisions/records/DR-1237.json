@@ -3,12 +3,15 @@
   "id": "DR-1237",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:vertex-operator-tower-graph` is promoted to `prop:vertex-operator-tower-graph`, conditional on matrix units on each block of H_n (the block is End(V_μ) on the path module)…",
-  "decides": "`conj:vertex-operator-tower-graph` is promoted to `prop:vertex-operator-tower-graph`, conditional on matrix units on each block of H_n (the block is End(V_μ) on the path module)…",
-  "statement": "`conj:vertex-operator-tower-graph` is promoted to `prop:vertex-operator-tower-graph`, conditional on matrix units on each block of H_n (the block is End(V_μ) on the path module), a trace-compatible conditional expectation and the Markov values on blocks.",
+  "title": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
+  "decides": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
+  "statement": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean.",
   "topics": [
+    "lean",
+    "beans",
     "decision-cards",
-    "conjectures",
+    "transcendental",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -27,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Promote, conditional on matrix units",
+      "label": "Yes, admit it tied to bean hkmt",
       "chosen": true
     }
   ],
@@ -35,24 +38,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1226",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1226",
-      "quote": "Promote, conditional on matrix units … how reoslve matrix units? can we do in End()?"
+      "ref": "docs/coordination/owner-rulings.md#L1207",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1207",
+      "quote": "Yes, admit it tied to bean hkmt … Let a new Lean file built on an already field-only stack pass the base-ring check?"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSBYrAJkRjdZNVfrtQpKdTf"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMN4GcCAXXP9tnmPQYAfhAwW"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13570",
-      "url": "https://github.com/litlfred/qou/pull/13570"
+      "ref": "#13460",
+      "url": "https://github.com/litlfred/qou/pull/13460"
     },
     {
       "kind": "file",
-      "ref": "#13570"
+      "ref": "skill `strangler-guard`; #13460"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1226"
+      "note": "from owner-rulings.md line 1207"
     }
   ],
-  "summary": "`conj:vertex-operator-tower-graph` is promoted to `prop:vertex-operator-tower-graph`, conditional on matrix units on each block of H_n (the block is End(V_μ) on the path module)…",
+  "summary": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1226",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1207",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +105,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13570",
+        "id": "13460",
         "provider": "github",
         "repo": "litlfred/qou"
       }

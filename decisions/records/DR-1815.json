@@ -3,15 +3,17 @@
   "id": "DR-1815",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open one PR with four Lean results and merge it when checked; no paper text changes",
-  "decides": "Open one PR with four Lean results and merge it when checked; no paper text changes",
-  "statement": "Open one PR with four Lean results and merge it when checked; no paper text changes.",
+  "title": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
+  "decides": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
+  "statement": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the crossing count it proves (`crossing_count_mirror`).",
   "topics": [
     "lean",
     "merge",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "paper"
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,53 +29,36 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Same, then draft paper text",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1636",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1636",
-      "quote": "Open it, merge when checked"
+      "ref": "docs/coordination/owner-rulings.md#L1632",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1632",
+      "quote": "Correct both"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBienKr7SxbN3G97x8NGKBs"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFawtq7W8DfMivduGkLqG39"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-p6tm"
+      "kind": "pull-request",
+      "ref": "#17111",
+      "url": "https://github.com/litlfred/qou/pull/17111"
     },
     {
       "kind": "bean",
-      "ref": "qou-hr80"
+      "ref": "qou-hfs0"
     },
     {
       "kind": "bean",
-      "ref": "qou-asp7"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ikc9"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-rgmv"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-lpl9"
+      "ref": "qou-tknh"
     },
     {
       "kind": "file",
-      "ref": "beans qou-p6tm, qou-hr80, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9; DR-1171"
+      "ref": "`lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean`; `knots-particles-confinement/antiparticle-crossing-reversal.lean`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -90,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1636"
+      "note": "from owner-rulings.md line 1632"
     }
   ],
-  "summary": "Open one PR with four Lean results and merge it when checked; no paper text changes",
+  "summary": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1636",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1632",
   "tags": {
     "roles": [
       "adjudicator",
@@ -120,6 +105,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17111",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

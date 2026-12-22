@@ -3,14 +3,16 @@
   "id": "DR-1808",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
-  "decides": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
-  "statement": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing model Δ_S; `qbeta-counit-closed-form` is to be restated on it.",
+  "title": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
+  "decides": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
+  "statement": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin.",
   "topics": [
+    "lean",
+    "pull-requests",
     "beans",
     "decision-cards",
-    "mass",
-    "knots",
+    "paper",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -31,31 +33,48 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1629",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1629",
-      "quote": "9-crossing canonical word … 11-crossing production word"
+      "ref": "docs/coordination/owner-rulings.md#L1624",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1624",
+      "quote": "Open it, bin the old file"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7hcDgr42u4emFWQvfrnh9h"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg6Mz4zH3vQ9HcKov3C2PLvb"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAefHoafCXC2ptyUTxaJUvp"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-1qsw"
+      "kind": "pull-request",
+      "ref": "#17001",
+      "url": "https://github.com/litlfred/qou/pull/17001"
     },
     {
       "kind": "bean",
-      "ref": "qou-bg3w"
+      "ref": "qou-6cbt"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-730x"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-qek8"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-7cll"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-4jgs"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sz0i"
     },
     {
       "kind": "file",
-      "ref": "`nuclear-interactions/qbeta-counit-closed-form.*`; `lean/QOU/Confinement/qbeta_energy_scale.lean` (`epsNPq`)"
+      "ref": "`mass-theory/thurston-volume-additivity.lean` (to fsh-guts `retired-blocks/mass-theory/`); `lean/QOU/Transcendental/MassTheory/ThurstonVolumeAdditivity.lean`; `lean/QOU/BraidsAndKnots/GBSpectralSequenceConvergence.lean`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -72,14 +91,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1629"
+      "note": "from owner-rulings.md line 1624"
     }
   ],
-  "summary": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
+  "summary": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1629",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1624",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,6 +121,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17001",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

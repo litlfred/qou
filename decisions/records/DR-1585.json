@@ -2,14 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1585",
   "status": "decided",
-  "kind": "ruling",
-  "title": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
-  "decides": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
-  "statement": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation) in place of c = ℏ_q² (ℏ_q = 1 − q⁻¹); the attack's compiled Lean, references, ingest entries and doc fixes land in one PR.",
+  "kind": "standing-rule",
+  "title": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
+  "decides": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
+  "statement": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field.",
   "topics": [
     "lean",
     "pull-requests",
-    "decision-cards",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -20,41 +20,37 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L82",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L82"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMGLsLejG3ScD2TnZv1EWLvZ"
+      "ref": "docs/coordination/owner-rulings.md#L1451",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1451",
+      "quote": "Do you want me to change that statement to \\\"units of a commutative ring\\\" in a follow-up PR? … y … and keep going"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15414",
+      "url": "https://github.com/litlfred/qou/pull/15414"
+    },
+    {
       "kind": "file",
-      "ref": "`ident:electroweak-vev-fixed-point` (`observations/electroweak-vev-fixed-point.md`), `ewLoopContraction` in `QOU/StandardModel/ElectroweakBringSchwingerBridge.lean`, `docs/audits/2026-12-18-ew-vev-attack.md`"
+      "ref": "thread \"vacuum strangler worker (W8 takeover)\", session_01EucfRoSvKFzH2GwGT1vKdZ"
     }
   ],
-  "decidedAt": "2026-12-18",
-  "raisedAt": "2026-12-18",
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
   "history": [
     {
-      "at": "2026-12-18",
+      "at": "2026-12-17",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -64,19 +60,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 82"
+      "note": "from owner-rulings.md line 1451"
     }
   ],
-  "summary": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
-  "createdAt": "2026-12-18",
-  "priority": "high",
+  "summary": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
+  "createdAt": "2026-12-17",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L82",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1451",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -90,16 +85,18 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15414",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,14 +3,13 @@
   "id": "DR-1488",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
-  "decides": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
-  "statement": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean qou-5m3c.",
+  "title": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
+  "decides": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
+  "statement": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube roots and π; no exclusion line, no baseline change.",
   "topics": [
-    "lean",
-    "beans",
+    "merge",
     "decision-cards",
-    "site",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -31,18 +30,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1367",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1367"
+      "ref": "docs/coordination/owner-rulings.md#L1364",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1364",
+      "quote": "Rewrite with exact intervals"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-5m3c"
+      "kind": "pull-request",
+      "ref": "#14466",
+      "url": "https://github.com/litlfred/qou/pull/14466"
     },
     {
       "kind": "file",
-      "ref": "thread \"Prove the c_fcc error bound\""
+      "ref": "Issue #14466"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -59,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1367"
+      "note": "from owner-rulings.md line 1364"
     }
   ],
-  "summary": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
+  "summary": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1367",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1364",
   "tags": {
     "roles": [
       "adjudicator",
@@ -89,6 +90,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14466",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,14 +3,12 @@
   "id": "DR-1756",
   "status": "decided",
   "kind": "ruling",
-  "title": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named…",
-  "decides": "Revive draft PR 14740, which already proves a0 under four premises?",
-  "statement": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named `BohrScaleHypotheses`), then derive the kinetic scale 2m_eτ = ħ².",
+  "title": "Add a bar-parity column to the forces table, prove the weak result in Lean (h = q − q⁻¹ bar-odd, h² in the vacuum ring), then preregister and run a colour probe",
+  "decides": "Use the observable-or-chiral test on the forces table?",
+  "statement": "Add a bar-parity column to the forces table, prove the weak result in Lean (h = q − q⁻¹ bar-odd, h² in the vacuum ring), then preregister and run a colour probe.",
   "topics": [
-    "merge",
-    "pull-requests",
-    "decision-cards",
-    "swarm"
+    "lean",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,48 +26,28 @@
   ],
   "options": [
     {
-      "label": "Revive 14740, then derive τ",
+      "label": "Lean weak, then colour probe",
       "chosen": true
-    },
-    {
-      "label": "Attack κ = αħc first",
-      "chosen": false
-    },
-    {
-      "label": "Record findings only",
-      "chosen": false
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L59",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L59",
-      "quote": "Revive 14740, then derive τ"
+      "ref": "docs/coordination/owner-rulings.md#L50",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L50",
+      "quote": "Lean weak, then colour probe"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14740",
-      "url": "https://github.com/litlfred/qou/pull/14740"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-x0k9"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-cis9"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-5cni"
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
     },
     {
       "kind": "file",
-      "ref": "PR #14740; `predicted-spectra/bohr-radius-categorical.md`; beans qou-x0k9, qou-cis9, qou-5cni"
+      "ref": "`knots-particles-confinement/forces-as-double-braid-channels-table-data.md`; `AetherQuadraticExtension.lean`; PR #16848; project files `bohr-kappa-2026-12-21/` (PREREG-colour, RESULTS-colour)"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -86,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 59"
+      "note": "from owner-rulings.md line 50"
     }
   ],
-  "summary": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named…",
+  "summary": "Add a bar-parity column to the forces table, prove the weak result in Lean (h = q − q⁻¹ bar-odd, h² in the vacuum ring), then preregister and run a colour probe",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L59",
+  "targetLabel": "docs/coordination/owner-rulings.md#L50",
   "tags": {
     "roles": [
       "adjudicator",
@@ -119,7 +97,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14740",
+        "id": "16848",
         "provider": "github",
         "repo": "litlfred/qou"
       }

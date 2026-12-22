@@ -3,14 +3,16 @@
   "id": "DR-1407",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
-  "decides": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
-  "statement": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to fsh-guts, nothing deleted.",
+  "title": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
+  "decides": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
+  "statement": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them.",
   "topics": [
-    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "transcendental",
+    "paper",
+    "site",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -29,27 +31,37 @@
   ],
   "options": [
     {
-      "label": "StandardModel.Particles only",
+      "label": "Merge both and re-pin",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1442",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1442",
-      "quote": "StandardModel.Particles only"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQsjHkvm5vSaqUCUnuqU5AB"
+      "ref": "docs/coordination/owner-rulings.md#L1441",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1441",
+      "quote": "Merge both and re-pin"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#2669",
+      "url": "https://github.com/litlfred/qou/pull/2669"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#982",
+      "url": "https://github.com/litlfred/qou/pull/982"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-uimb"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "ref": "qou-uimb"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -66,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1442"
+      "note": "from owner-rulings.md line 1441"
     }
   ],
-  "summary": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
+  "summary": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1442",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1441",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +108,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "2669",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "982",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

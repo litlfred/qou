@@ -3,13 +3,17 @@
   "id": "DR-1290",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale…",
-  "decides": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale…",
-  "statement": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale, 𝔇_π (f_π) ↔ strong scale. It is a reading, not derived; the strong leg needs a derived Λ_QCD/f_π.",
+  "title": "Three new named choices N59 (chain placement of a k-leg Higgs/W/Z vertex), N60 (Higgs channel V₁ = Sym²V times classical m_H = v/2) and N61 (weak-scale tree prefactor q·[2]_q/2)…",
+  "decides": "Three new named choices N59 (chain placement of a k-leg Higgs/W/Z vertex), N60 (Higgs channel V₁ = Sym²V times classical m_H = v/2) and N61 (weak-scale tree prefactor q·[2]_q/2)…",
+  "statement": "Three new named choices N59 (chain placement of a k-leg Higgs/W/Z vertex), N60 (Higgs channel V₁ = Sym²V times classical m_H = v/2) and N61 (weak-scale tree prefactor q·[2]_q/2); count 16 → 19. None is derived; numbers unchanged.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "alpha-em"
+    "named-choices",
+    "conjectures",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Keep fact, add force-scale reading",
+      "label": "Add all three rows",
       "chosen": true
     }
   ],
@@ -35,28 +39,25 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1260",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1260",
-      "quote": "CAL 123 should be pretty directly associated to alpha_i's... … corpus language can be adjusted / improved if more consistent … Keep fact, add force-scale reading"
+      "ref": "docs/coordination/owner-rulings.md#L1257",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1257",
+      "quote": "Add all three rows … we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3Rjrd41FFjZDb5DaoZfLLX"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuN8SVpBhZ61VxUx6YrM5g4Y"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14065",
-      "url": "https://github.com/litlfred/qou/pull/14065"
+      "ref": "#14089",
+      "url": "https://github.com/litlfred/qou/pull/14089"
     },
     {
-      "kind": "bean",
-      "ref": "qou-jpyb"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Derive weak-mixing running period (Opus)\", PR #14065, bean qou-jpyb, audit 2026-12-13-cal-to-force-scale-map"
+      "kind": "pull-request",
+      "ref": "#14095",
+      "url": "https://github.com/litlfred/qou/pull/14095"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -73,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1260"
+      "note": "from owner-rulings.md line 1257"
     }
   ],
-  "summary": "CAL-1/2/3 stay described as weak-sector observables, and both calibration blocks add a labelled force-scale reading: m_e with α_EM ↔ electromagnetic scale, 𝔇_β (G_F) ↔ weak scale…",
+  "summary": "Three new named choices N59 (chain placement of a k-leg Higgs/W/Z vertex), N60 (Higgs channel V₁ = Sym²V times classical m_H = v/2) and N61 (weak-scale tree prefactor q·[2]_q/2)…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1260",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1257",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,7 +107,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14065",
+        "id": "14089",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14095",
         "provider": "github",
         "repo": "litlfred/qou"
       }

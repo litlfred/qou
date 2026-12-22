@@ -3,13 +3,15 @@
   "id": "DR-1224",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
-  "decides": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
-  "statement": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit.",
+  "title": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
+  "decides": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
+  "statement": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3.",
   "topics": [
+    "lean",
+    "beans",
     "decision-cards",
-    "accuracy",
-    "conjectures"
+    "conjectures",
+    "knots"
   ],
   "participants": [
     {
@@ -19,42 +21,42 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Test all three as arms",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1182",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1182",
-      "quote": "Test all three as arms … Yes, that reading (Recommended) … Yes, derive κ_W then 3 arms (Recommended) … derive. not fit … B: derive G·A from V₀₁ like-pair edges (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1179",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1179",
+      "quote": "Cite item 1, conj 2–3 (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13413",
-      "url": "https://github.com/litlfred/qou/pull/13413"
+      "ref": "#13419",
+      "url": "https://github.com/litlfred/qou/pull/13419"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vaxh"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-eocf"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-lxvm"
     },
     {
       "kind": "file",
-      "ref": "coordinator thread; #13413"
+      "ref": "`result-completeness`"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -71,19 +73,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1182"
+      "note": "from owner-rulings.md line 1179"
     }
   ],
-  "summary": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "summary": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1182",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1179",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -97,11 +98,6 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -110,7 +106,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13413",
+        "id": "13419",
         "provider": "github",
         "repo": "litlfred/qou"
       }

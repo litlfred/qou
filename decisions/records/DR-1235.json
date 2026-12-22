@@ -3,18 +3,13 @@
   "id": "DR-1235",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The q-β spectral bridge is re-derived with the second-row skein readout V̂ = z·M₂₁ + M₂₂ (V̂(pp) = z, V̂(nn) = z − h, V̂(mix) = z − h/2), production moves to it, and…",
-  "decides": "The q-β spectral bridge is re-derived with the second-row skein readout V̂ = z·M₂₁ + M₂₂ (V̂(pp) = z, V̂(nn) = z − h, V̂(mix) = z − h/2), production moves to it, and…",
-  "statement": "The q-β spectral bridge is re-derived with the second-row skein readout V̂ = z·M₂₁ + M₂₂ (V̂(pp) = z, V̂(nn) = z − h, V̂(mix) = z − h/2), production moves to it, and `conj:q-beta-spectral-bridge` is marked refuted as stated: V_pp/V_nn = q⁴, Form B = 4 ln q·E₀/z, Form A/Form B → 1/4 as q → 1 (Lean `QOU.Interactions.CorrectedReadout.bridge_refuted`). `mass-from-q-symbolic.py` also moves from its local convention-C z to convention D: P_p(q₀) = 0.540703, P_n(q₀) = 0.408038, P_n/P_p = 0.754644 (were 0.646849, 0.504776, 0.780362).",
+  "title": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
+  "decides": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
+  "statement": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear trace, so the toy model's trace is a `LinearMap`; the assembly itself is T2.",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "q0",
-    "conjectures",
-    "swarm"
+    "mass"
   ],
   "participants": [
     {
@@ -32,11 +27,7 @@
   ],
   "options": [
     {
-      "label": "Re-derive in a separate thread",
-      "chosen": true
-    },
-    {
-      "label": "PR: new readout, D z, mark refuted",
+      "label": "Admit it at T3",
       "chosen": true
     }
   ],
@@ -44,28 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1208",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1208",
-      "quote": "Re-derive in a separate thread … PR: new readout, D z, mark refuted … One math PR: second-row readout and convention-D z in mass-from-q-symbolic.py, bridge conjecture marked refuted with the exact ratio, witness and table regenerated, rulings row."
+      "ref": "docs/coordination/owner-rulings.md#L1202",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1202",
+      "quote": "Admit it at T3"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMTYTF13C889Mp7kPrBN8cRq"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCL1pX2jehr9BHtNUL5CeNP"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAQApsdnGHjTcBSjy9aWEr8"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13511",
-      "url": "https://github.com/litlfred/qou/pull/13511"
+      "ref": "#13161",
+      "url": "https://github.com/litlfred/qou/pull/13161"
     },
     {
       "kind": "file",
-      "ref": "conj:q-beta-spectral-bridge authorNotes; #13511 (SkeinTransfer.chain_readout)"
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #13161"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -82,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1208"
+      "note": "from owner-rulings.md line 1202"
     }
   ],
-  "summary": "The q-β spectral bridge is re-derived with the second-row skein readout V̂ = z·M₂₁ + M₂₂ (V̂(pp) = z, V̂(nn) = z − h, V̂(mix) = z − h/2), production moves to it, and…",
+  "summary": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1208",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1202",
   "tags": {
     "roles": [
       "adjudicator",
@@ -115,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13511",
+        "id": "13161",
         "provider": "github",
         "repo": "litlfred/qou"
       }

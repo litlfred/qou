@@ -3,13 +3,13 @@
   "id": "DR-1495",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Angular part of 5M/3: assemble the full theorem first with the angular bound E(h,h) = o(A) as one named premise class (tracked bean), then discharge the premise",
-  "decides": "Angular part of 5M/3: assemble the full theorem first with the angular bound E(h,h) = o(A) as one named premise class (tracked bean), then discharge the premise",
-  "statement": "Angular part of 5M/3: assemble the full theorem first with the angular bound E(h,h) = o(A) as one named premise class (tracked bean), then discharge the premise.",
+  "title": "The paper's author name is \"Frederick Leitner\"",
+  "decides": "The paper's author name is \"Frederick Leitner\"",
+  "statement": "The paper's author name is \"Frederick Leitner\"",
   "topics": [
-    "beans",
-    "decision-cards",
-    "swarm"
+    "lean",
+    "paper",
+    "site"
   ],
   "participants": [
     {
@@ -25,22 +25,24 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1374",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1374"
+      "ref": "docs/coordination/owner-rulings.md#L1371",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1371",
+      "quote": "change author name to simple Frederick Leitner … yes"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-5m3c"
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
     },
     {
       "kind": "file",
-      "ref": "bean qou-5m3c"
+      "ref": "PR #14882"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -57,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1374"
+      "note": "from owner-rulings.md line 1371"
     }
   ],
-  "summary": "Angular part of 5M/3: assemble the full theorem first with the angular bound E(h,h) = o(A) as one named premise class (tracked bean), then discharge the premise",
+  "summary": "The paper's author name is \"Frederick Leitner\"",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1374",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1371",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,6 +89,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,14 +3,15 @@
   "id": "DR-1474",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
-  "decides": "Which structural SM gap should be worked first?",
-  "statement": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which comes back on a card before any statement changes; the gaps sourced from open PRs stay parked until those merge.",
+  "title": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and…",
+  "decides": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and…",
+  "statement": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and every stranded literal is routed through it in PRs of at most 15 files, exact, listing every witness that moves (below 1e-9, production untouched).",
   "topics": [
-    "lean",
-    "merge",
     "pull-requests",
     "decision-cards",
+    "mass",
+    "alpha-em",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -21,35 +22,31 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Fix ColourBridge at generic q",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1353",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1353",
-      "quote": "Fix ColourBridge at generic q"
+      "ref": "docs/coordination/owner-rulings.md#L1350",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1350"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-o929"
-    },
-    {
-      "kind": "file",
-      "ref": "qou-o929"
+      "kind": "pull-request",
+      "ref": "#14596",
+      "url": "https://github.com/litlfred/qou/pull/14596"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -66,18 +63,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1353"
+      "note": "from owner-rulings.md line 1350"
     }
   ],
-  "summary": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
+  "summary": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1353",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1350",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -91,11 +89,23 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14596",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -2,15 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1364",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Keep modelling choices open; derive what each reading gives",
-  "decides": "Keep modelling choices open; derive what each reading gives",
-  "statement": "Keep modelling choices open; derive what each reading gives.",
+  "kind": "ruling",
+  "title": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
+  "decides": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
+  "statement": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new branch and PR.",
   "topics": [
+    "merge",
     "pull-requests",
-    "decision-cards",
-    "conjectures",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,13 +25,27 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1299",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1299",
-      "quote": "Keep modeling choices open. See what we can derive"
+      "ref": "docs/coordination/owner-rulings.md#L194",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L194"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPYTFSPv6fE4Af3DUoPDQKj"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13870",
+      "url": "https://github.com/litlfred/qou/pull/13870"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-karoubi-tl-plan.md`; PR #13870"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -49,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1299"
+      "note": "from owner-rulings.md line 194"
     }
   ],
-  "summary": "Keep modelling choices open; derive what each reading gives",
+  "summary": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
   "createdAt": "2026-12-14",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1299",
+  "targetLabel": "docs/coordination/owner-rulings.md#L194",
   "tags": {
     "roles": [
       "adjudicator",
@@ -79,6 +92,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13870",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

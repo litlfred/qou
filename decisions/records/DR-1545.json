@@ -3,14 +3,13 @@
   "id": "DR-1545",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's…",
-  "decides": "Which conventions for the photon threading product?",
-  "statement": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's braid algebra; the weight is the plain sum of its normal-form coefficients.",
+  "title": "GS and energy: the abstract says the Gröbner–Shirshov normal form of a nucleus's product of crossing factors has a trace that gives the mass, and with it the binding energy; it is…",
+  "decides": "GS and energy: the abstract says the Gröbner–Shirshov normal form of a nucleus's product of crossing factors has a trace that gives the mass, and with it the binding energy; it is…",
+  "statement": "GS and energy: the abstract says the Gröbner–Shirshov normal form of a nucleus's product of crossing factors has a trace that gives the mass, and with it the binding energy; it is not the separately defined crossing energy (`def:crossing-energy`).",
   "topics": [
-    "decision-cards",
-    "conjectures",
-    "knots",
-    "swarm"
+    "nuclear",
+    "mass",
+    "knots"
   ],
   "participants": [
     {
@@ -26,33 +25,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Photon first, plain coefficient sum",
-      "chosen": true
-    },
-    {
-      "label": "Symmetrised product",
-      "chosen": false
-    },
-    {
-      "label": "Hand it to the definitions list",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1425",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1425",
-      "quote": "Photon first, plain coefficient sum"
+      "ref": "docs/coordination/owner-rulings.md#L1422",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1422",
+      "quote": "mssiing particles ... braid algerba.? GS = calculation of energy of stystem?"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/photon2.json`"
+      "ref": "PR #14882"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1425"
+      "note": "from owner-rulings.md line 1422"
     }
   ],
-  "summary": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's…",
+  "summary": "GS and energy: the abstract says the Gröbner–Shirshov normal form of a nucleus's product of crossing factors has a trace that gives the mass, and with it the binding energy; it is…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1425",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1422",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,6 +89,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

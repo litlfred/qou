@@ -2,12 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1652",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with…",
-  "decides": "How should the 8 Lie-cohomology and comodule files from 14117 reach T2?",
-  "statement": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with explicit additivity and homogeneity hypotheses; a perfect pairing `L ≃ L^*` becomes a bilinear `B` with an explicit inverse `Binv` and its two inverse laws; statements stay equivalent and general (arbitrary modules), declaration names are kept; a file whose statement cannot be unbundled without changing its meaning is held and the reason reported.",
+  "kind": "ruling",
+  "title": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
+  "decides": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
+  "statement": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is rechecked; a bean is opened for each probe whose conclusion flips.",
   "topics": [
-    "decision-cards"
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Unbundle maps, as in 4748383dee",
+      "label": "Re-score on β_Bor, recheck claims",
       "chosen": true
     }
   ],
@@ -33,28 +36,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1521",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1521",
-      "quote": "Unbundle maps, as in 4748383dee"
+      "ref": "docs/coordination/owner-rulings.md#L76",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L76",
+      "quote": "Re-score on β_Bor, recheck claims"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMKEy6d6qnHqLXLdvWqiJqqS"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFDR93jsm5s5wkpko6uW4tm"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-jmwy"
+      "ref": "#15869",
+      "url": "https://github.com/litlfred/qou/pull/15869"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-jmwy`; branch `claude/drain-14117-admits-c-2026-12-19`; `QOU/VariationalBicomplex/`"
+      "ref": "sweep in `docs/audits/2026-12-19-ylambda-cap-refresh-jjge.md` (PR #15869); re-score PR on branch `claude/rescore-intra-word-bbor-2026-12-19`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -71,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1521"
+      "note": "from owner-rulings.md line 76"
     }
   ],
-  "summary": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with…",
+  "summary": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
   "createdAt": "2026-12-19",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1521",
+  "targetLabel": "docs/coordination/owner-rulings.md#L76",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,7 +103,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14117",
+        "id": "15869",
         "provider": "github",
         "repo": "litlfred/qou"
       }

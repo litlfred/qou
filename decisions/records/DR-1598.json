@@ -2,14 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1598",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
-  "decides": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
-  "statement": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch.",
+  "kind": "working-instruction",
+  "title": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
+  "decides": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
+  "statement": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as stated in N32). Nothing adopted.",
   "topics": [
     "lean",
-    "knowledge-graph",
-    "paper",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -26,29 +29,17 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1461",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1461",
-      "quote": "for the KG node for a theorem/proof/lean, we should really add a fourth markdown component \"proof sketch\" which is indicates : nor intended to be full human narrative proof. existing proofs blocks that should be reviewed to see if the are only sketches and QA warn should be set. write Proof(sketch) if a proof full lean formalization. then write Proof( lean verified)"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#324",
-      "url": "https://github.com/litlfred/qou/pull/324"
+      "ref": "docs/coordination/owner-rulings.md#L964",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L964",
+      "quote": "do it … One bit, plus Lean PR"
     },
     {
-      "kind": "pull-request",
-      "ref": "#2693",
-      "url": "https://github.com/litlfred/qou/pull/2693"
-    },
-    {
-      "kind": "file",
-      "ref": "folio-assistant-sci #324, cat-harness-tools #2693, this PR"
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQELF9gtmGMBTjpWqKaYQ6i"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -65,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1461"
+      "note": "from owner-rulings.md line 964"
     }
   ],
-  "summary": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
+  "summary": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1461",
+  "targetLabel": "docs/coordination/owner-rulings.md#L964",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,19 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "324",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "2693",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

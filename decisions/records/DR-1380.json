@@ -3,11 +3,15 @@
   "id": "DR-1380",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
-  "decides": "Fix the bond sign in the collision network probe?",
-  "statement": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13 representative-dependence ruling.",
+  "title": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward",
+  "decides": "Open a PR for the cup-cap TL relations from rigidity?",
+  "statement": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward.",
   "topics": [
-    "decision-cards"
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "mass"
   ],
   "participants": [
     {
@@ -25,27 +29,35 @@
   ],
   "options": [
     {
-      "label": "Rebuild at class level first",
+      "label": "Draft PR, Lean only, to steward",
       "chosen": true
+    },
+    {
+      "label": "Fold into the Bridge A P1 PR",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1315",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1315",
-      "quote": "Rebuild at class level first"
+      "ref": "docs/coordination/owner-rulings.md#L1312",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1312",
+      "quote": "Draft PR, Lean only, to steward … Keep working"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPzTNWmaMwsT79uLimHq5V4"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4xmGegvBmbTHfc7t7dTztv"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "ref": "thread \"Derive TL relations from rigidity on V^⊗n\"; branch `claude/cupcap-tl-rigidity-1214`; audit docs/audits/2026-12-08-bridge-a-p1-from-aether.md §2d"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -62,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1315"
+      "note": "from owner-rulings.md line 1312"
     }
   ],
-  "summary": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
+  "summary": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1315",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1312",
   "tags": {
     "roles": [
       "adjudicator",

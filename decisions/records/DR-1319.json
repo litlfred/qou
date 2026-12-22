@@ -3,12 +3,14 @@
   "id": "DR-1319",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
-  "decides": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
-  "statement": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄.",
+  "title": "No ruling on a second Higgs doublet: all options stay open",
+  "decides": "No ruling on a second Higgs doublet: all options stay open",
+  "statement": "No ruling on a second Higgs doublet: all options stay open.",
   "topics": [
+    "lean",
     "decision-cards",
-    "mass"
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,38 +26,36 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A: Up quarks (3, sign -i)",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1290",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1290",
-      "quote": "B: Prove matching, then identify … B: Prove what -i is, then choose … A: Up quarks (3, sign -i)"
+      "ref": "docs/coordination/owner-rulings.md#L1287",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1287",
+      "quote": "keep all options open. no ruling.."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuQCAV8MmnzrXo16N3rg8vmN"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuTCYHquzHLdnYWfU4wFDiKd"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNaUEHHuDMBrrBxcrnNGBAm"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14194",
-      "url": "https://github.com/litlfred/qou/pull/14194"
+      "ref": "#14160",
+      "url": "https://github.com/litlfred/qou/pull/14160"
     },
     {
       "kind": "bean",
-      "ref": "qou-z4wf"
+      "ref": "qou-odi6"
     },
     {
       "kind": "file",
-      "ref": "PR #14194, bean `qou-z4wf`, `rem:sm-colour-triplet-identification`"
+      "ref": "PR #14160, bean `qou-odi6`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -72,14 +72,20 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1290"
+      "note": "from owner-rulings.md line 1287"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "note": "ledger marks this superseded; successor not resolved automatically"
     }
   ],
-  "summary": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
+  "summary": "No ruling on a second Higgs doublet: all options stay open",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1290",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1287",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,7 +111,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14194",
+        "id": "14160",
         "provider": "github",
         "repo": "litlfred/qou"
       }

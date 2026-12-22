@@ -3,13 +3,12 @@
   "id": "DR-1682",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Kite-tail reconciliation producer rescoped to convention D",
-  "decides": "Kite-tail reconciliation producer rescoped to convention D",
-  "statement": "Kite-tail reconciliation producer rescoped to convention D.",
+  "title": "N44 row says the tetrahedron/octahedron split is provably free",
+  "decides": "N44 row says the tetrahedron/octahedron split is provably free",
+  "statement": "N44 row says the tetrahedron/octahedron split is provably free.",
   "topics": [
-    "lean",
     "pull-requests",
-    "decision-cards",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -26,27 +25,17 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1555",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1555",
-      "quote": "What should happen to the kite-tail reconciliation producer and its witness? … Rescope the producer to convention D … Kite factor becomes u^4+1 and it asserts the content block's (u^4+1)^(3A-1); PR 545's C-era prefactor and shift are dropped. The witness is regenerated."
+      "ref": "docs/coordination/owner-rulings.md#L1552",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1552",
+      "quote": "Ok"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuCsPB8ZoxiS28ishdcV5rxd"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-bb0i"
-    },
-    {
-      "kind": "file",
-      "ref": "`computations/kite_tail_reconciliation.py`; `docs/audits/2026-12-19-kite-tail-drift-two-owner-rulings.md`; bean qou-bb0i"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu1nJhLSyHZ76Ma2xwFckeuL"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -63,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1555"
+      "note": "from owner-rulings.md line 1552"
     }
   ],
-  "summary": "Kite-tail reconciliation producer rescoped to convention D",
+  "summary": "N44 row says the tetrahedron/octahedron split is provably free",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1555",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1552",
   "tags": {
     "roles": [
       "adjudicator",

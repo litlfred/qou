@@ -3,16 +3,14 @@
   "id": "DR-1323",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N26 is to be restated on non-split conjugacy classes of pure braids, with the shortest word a writing convention, and the electron becomes the class of `σ₀²` in `B₂` with lepton…",
-  "decides": "Under conjugacy classes, how should the electron word be treated?",
-  "statement": "N26 is to be restated on non-split conjugacy classes of pure braids, with the shortest word a writing convention, and the electron becomes the class of `σ₀²` in `B₂` with lepton labels (not `σ₀σ₁σ₀ ∈ B₃`).",
+  "title": "N43 stays counted; no new vector field is added",
+  "decides": "N43 stays counted; no new vector field is added",
+  "statement": "N43 stays counted; no new vector field is added.",
   "topics": [
     "pull-requests",
     "decision-cards",
-    "mass",
     "named-choices",
-    "knots",
-    "swarm"
+    "knots"
   ],
   "participants": [
     {
@@ -30,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Electron is σ02 in B2, lepton label",
+      "label": "Leave N43 counted",
       "chosen": true
     }
   ],
@@ -38,20 +36,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1295",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1295",
-      "quote": "N26,... can we fix by saying non-split conjugacy classes, and we write shortest braid by convention? are needed invaraints compatible? … Electron is σ02 in B2, lepton label"
+      "ref": "docs/coordination/owner-rulings.md#L1292",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1292",
+      "quote": "Leave N43 counted"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14190",
-      "url": "https://github.com/litlfred/qou/pull/14190"
+      "ref": "#14212",
+      "url": "https://github.com/litlfred/qou/pull/14212"
     },
     {
       "kind": "file",
-      "ref": "Owner"
+      "ref": "PR #14212"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -68,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1295"
+      "note": "from owner-rulings.md line 1292"
     }
   ],
-  "summary": "N26 is to be restated on non-split conjugacy classes of pure braids, with the shortest word a writing convention, and the electron becomes the class of `σ₀²` in `B₂` with lepton…",
+  "summary": "N43 stays counted; no new vector field is added",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1295",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1292",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +99,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14190",
+        "id": "14212",
         "provider": "github",
         "repo": "litlfred/qou"
       }

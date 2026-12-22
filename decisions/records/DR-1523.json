@@ -3,9 +3,9 @@
   "id": "DR-1523",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation",
-  "decides": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation",
-  "statement": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation.",
+  "title": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts",
+  "decides": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts",
+  "statement": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts.",
   "topics": [
     "decision-cards",
     "q0"
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1403",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1403"
+      "ref": "docs/coordination/owner-rulings.md#L1400",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1400"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1403"
+      "note": "from owner-rulings.md line 1400"
     }
   ],
-  "summary": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation",
+  "summary": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1403",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1400",
   "tags": {
     "roles": [
       "adjudicator",

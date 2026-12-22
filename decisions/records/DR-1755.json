@@ -3,13 +3,11 @@
   "id": "DR-1755",
   "status": "decided",
   "kind": "ruling",
-  "title": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
-  "decides": "How should the last two scale premises of the Bohr radius be treated?",
-  "statement": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ = αħc stays conjectural and is attacked next, preregistered and literature first.",
+  "title": "Record the proved Coulomb no-go in the Bohr closure (κ = αħc is not an identity of the vacuum ring when ħc and δ are non-zero-divisors) and test the round-trip reading κκ̄ by a…",
+  "decides": "Record the Coulomb no-go and test the round-trip reading?",
+  "statement": "Record the proved Coulomb no-go in the Bohr closure (κ = αħc is not an identity of the vacuum ring when ħc and δ are non-zero-divisors) and test the round-trip reading κκ̄ by a preregistered exact probe.",
   "topics": [
     "decision-cards",
-    "mass",
-    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -28,25 +26,17 @@
   ],
   "options": [
     {
-      "label": "Mass is Cal_e; research κ",
+      "label": "Record and test both",
       "chosen": true
-    },
-    {
-      "label": "Both as definitions",
-      "chosen": false
-    },
-    {
-      "label": "Keep both; do shape next",
-      "chosen": false
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L57",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L57",
-      "quote": "Mass is Cal_e; research κ"
+      "ref": "docs/coordination/owner-rulings.md#L49",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L49",
+      "quote": "Record and test both"
     }
   ],
   "effects": [
@@ -57,15 +47,11 @@
     },
     {
       "kind": "bean",
-      "ref": "qou-5cni"
-    },
-    {
-      "kind": "bean",
       "ref": "qou-okca"
     },
     {
       "kind": "file",
-      "ref": "PR #16848; `cor:bohr-kinetic-scale-from-dirac`; beans qou-5cni, qou-okca"
+      "ref": "`predicted-spectra/bohr-model-closure.md`; PR #16848; project files `bohr-kappa-2026-12-21/` (PREREG-roundtrip, RESULTS-roundtrip); bean qou-okca"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -82,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 57"
+      "note": "from owner-rulings.md line 49"
     }
   ],
-  "summary": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
+  "summary": "Record the proved Coulomb no-go in the Bohr closure (κ = αħc is not an identity of the vacuum ring when ħc and δ are non-zero-divisors) and test the round-trip reading κκ̄ by a…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L57",
+  "targetLabel": "docs/coordination/owner-rulings.md#L49",
   "tags": {
     "roles": [
       "adjudicator",

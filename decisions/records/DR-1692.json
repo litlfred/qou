@@ -3,16 +3,15 @@
   "id": "DR-1692",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
-  "decides": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
-  "statement": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged.",
+  "title": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
+  "decides": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
+  "statement": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first.",
   "topics": [
-    "pull-requests",
-    "beans",
+    "lean",
     "decision-cards",
-    "paper",
-    "mass",
-    "q0"
+    "q0",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,27 +27,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Try it under reading 1 (m = 1)",
+      "chosen": false
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1565",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1565",
-      "quote": "Open the PR"
+      "ref": "docs/coordination/owner-rulings.md#L1562",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1562",
+      "quote": "Build the q-Clifford spin lift first … New thread to construct the spin lift on SU_q(2). This may take days and may not exist (no bicovariant q-Levi-Civita). D3 waits for it."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHWpSXuf6z5buNDZsZvQZXk"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5KMZuud2pZSezzQKLyP5tu"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-694w"
-    },
-    {
       "kind": "file",
-      "ref": "bean qou-694w; `docs/audits/2026-12-19-q0-pin-normaliser-symmetrising-trace.md`; thread \"Finish flavour mass PRs\""
+      "ref": "`docs/audits/2026-12-19-dirac-operator-usage-audit.md` §6; `docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §9 open item 3"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1565"
+      "note": "from owner-rulings.md line 1562"
     }
   ],
-  "summary": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
+  "summary": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1565",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1562",
   "tags": {
     "roles": [
       "adjudicator",

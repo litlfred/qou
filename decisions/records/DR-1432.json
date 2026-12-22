@@ -3,12 +3,14 @@
   "id": "DR-1432",
   "status": "decided",
   "kind": "ruling",
-  "title": "Move the two-parameter ℕ-indexed Hecke presentation `HeckeInf` (I) to the Recycle Bin now; the sector tower S waits until the Hn port that shares its file lands",
-  "decides": "Move the two spare N-indexed Hecke towers to the Recycle Bin?",
-  "statement": "Move the two-parameter ℕ-indexed Hecke presentation `HeckeInf` (I) to the Recycle Bin now; the sector tower S waits until the Hn port that shares its file lands.",
+  "title": "No diagrammatic composition and no whiskering notation in the paper",
+  "decides": "No diagrammatic composition and no whiskering notation in the paper",
+  "statement": "No diagrammatic composition and no whiskering notation in the paper.",
   "topics": [
     "lean",
-    "decision-cards",
+    "paper",
+    "knots",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -25,34 +27,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Bin HeckeInf now, S later",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L115",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L115",
-      "quote": "Bin HeckeInf now, S later"
+      "ref": "docs/coordination/owner-rulings.md#L112",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L112",
+      "quote": "I DONT WANT THISWrite diagrammatic composition as u ≫ v := v ∘ u … USE \\circ instead. … and no whiskering notation.. use \\otimes id_X or so"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14792",
-      "url": "https://github.com/litlfred/qou/pull/14792"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-img9"
-    },
-    {
       "kind": "file",
-      "ref": "bean qou-img9 (plan step 5); PR #14792"
+      "ref": "`thm:pre-transcription-functor-boundary-spine` and its proof; `folio/quantum-observable-universe/notation/notation-collisions.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 115"
+      "note": "from owner-rulings.md line 112"
     }
   ],
-  "summary": "Move the two-parameter ℕ-indexed Hecke presentation `HeckeInf` (I) to the Recycle Bin now; the sector tower S waits until the Hn port that shares its file lands",
+  "summary": "No diagrammatic composition and no whiskering notation in the paper",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L115",
+  "targetLabel": "docs/coordination/owner-rulings.md#L112",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14792",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

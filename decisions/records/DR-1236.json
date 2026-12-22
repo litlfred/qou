@@ -3,14 +3,15 @@
   "id": "DR-1236",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Modules that grew the transcendental per-theorem ratchet may be split one archimedean statement per module, following precedent c32c2d784: a linear chain under `<File>/`, names…",
-  "decides": "Modules that grew the transcendental per-theorem ratchet may be split one archimedean statement per module, following precedent c32c2d784: a linear chain under `<File>/`, names…",
-  "statement": "Modules that grew the transcendental per-theorem ratchet may be split one archimedean statement per module, following precedent c32c2d784: a linear chain under `<File>/`, names unchanged, defs and algebra kept in the main file. This lifts, for grown modules, the earlier rule against per-statement file splits. The MathlibExt/Polylog library is split the same way.",
+  "title": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
+  "decides": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
+  "statement": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al. (1998) fitted to the Nilsson MHO. No number change; `conj:lipkin-nogami-shared-core-qbeta-qalpha` carries the `fitted-input` tag. The derivation stays open through a preregistered q-Dirac Weitzenböck probe (bean qou-nk50).",
   "topics": [
-    "lean",
+    "beans",
     "decision-cards",
-    "transcendental",
-    "swarm"
+    "alpha-em",
+    "named-choices",
+    "accuracy"
   ],
   "participants": [
     {
@@ -28,11 +29,7 @@
   ],
   "options": [
     {
-      "label": "Core moves, then split per precedent",
-      "chosen": true
-    },
-    {
-      "label": "Yes, split Polylog too",
+      "label": "Label it fitted + research Dirac route",
       "chosen": true
     }
   ],
@@ -40,28 +37,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1212",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1212",
-      "quote": "Core moves, then split per precedent … strangle analytic Li_s … Yes, split Polylog too"
+      "ref": "docs/coordination/owner-rulings.md#L1206",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1206",
+      "quote": "Label it fitted + research Dirac route"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM9RNqShqTrbTXf4gRRDK4DD"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMvFYuSgGP5snFVcwdEfxxF"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMHGEW3h36YLib6C8ejDYqnC"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13564",
-      "url": "https://github.com/litlfred/qou/pull/13564"
+      "ref": "#13477",
+      "url": "https://github.com/litlfred/qou/pull/13477"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-nk50"
     },
     {
       "kind": "file",
-      "ref": "skill `strangler-guard`; #13564"
+      "ref": "thread \"Audit the production nuclear constants\"; #13477"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -78,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1212"
+      "note": "from owner-rulings.md line 1206"
     }
   ],
-  "summary": "Modules that grew the transcendental per-theorem ratchet may be split one archimedean statement per module, following precedent c32c2d784: a linear chain under `<File>/`, names…",
+  "summary": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1212",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1206",
   "tags": {
     "roles": [
       "adjudicator",
@@ -111,7 +108,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13564",
+        "id": "13477",
         "provider": "github",
         "repo": "litlfred/qou"
       }

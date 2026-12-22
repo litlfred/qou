@@ -3,13 +3,15 @@
   "id": "DR-1727",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15783 approved to merge",
-  "decides": "PR 15783 approved to merge",
-  "statement": "PR 15783 approved to merge.",
+  "title": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes",
+  "decides": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes",
+  "statement": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes.",
   "topics": [
+    "lean",
     "merge",
     "pull-requests",
     "decision-cards",
+    "paper",
     "accuracy",
     "swarm"
   ],
@@ -31,13 +33,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1592",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1592",
-      "quote": "Merge it"
+      "ref": "docs/coordination/owner-rulings.md#L1589",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1589",
+      "quote": "Merge after the review"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XCGMsPMqEuujWtXVstkmY"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRmeBt5tERDNAA8NEm3JQnr"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -54,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1592"
+      "note": "from owner-rulings.md line 1589"
     }
   ],
-  "summary": "PR 15783 approved to merge",
+  "summary": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1592",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1589",
   "tags": {
     "roles": [
       "adjudicator",

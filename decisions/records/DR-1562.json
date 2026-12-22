@@ -2,18 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1562",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Accuracy page: rows built on a selected row become Selected",
-  "decides": "Which of these should be done for the rows the audit left Conditional?",
-  "statement": "Accuracy page: rows built on a selected row become Selected.",
+  "kind": "standing-rule",
+  "title": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
+  "decides": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
+  "statement": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are rewritten to the proved law 12Z + 20N + 14; the crystal table is rebuilt from exact traces; old text to fsh-guts.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "accuracy",
-    "conjectures",
-    "swarm"
+    "nuclear"
   ],
   "participants": [
     {
@@ -29,37 +24,29 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A: Inherited → Selected (Recommended)",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L88",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L88",
-      "quote": "A: Inherited → Selected (Recommended) … Rows built on a selected row become Selected (about 10); overturns the 12-12 Type-B muon card."
+      "ref": "docs/coordination/owner-rulings.md#L1440",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1440"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15419",
-      "url": "https://github.com/litlfred/qou/pull/15419"
+      "kind": "bean",
+      "ref": "qou-ihlj"
     },
     {
       "kind": "file",
-      "ref": "`scripts/generate-accuracy-scorecard.py`; `computations/scorecard_epistemic_status.py`; ACCURACY.md; PR #15419"
+      "ref": "thread \"Prove the nuclear pole-order pullbacks\"; bean qou-ihlj"
     }
   ],
-  "decidedAt": "2026-12-17",
-  "raisedAt": "2026-12-17",
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
   "history": [
     {
-      "at": "2026-12-17",
+      "at": "2026-12-15",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -69,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 88"
+      "note": "from owner-rulings.md line 1440"
     }
   ],
-  "summary": "Accuracy page: rows built on a selected row become Selected",
-  "createdAt": "2026-12-17",
-  "priority": "high",
+  "summary": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L88",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1440",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15419",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

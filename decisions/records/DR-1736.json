@@ -3,13 +3,13 @@
   "id": "DR-1736",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
-  "decides": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
-  "statement": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63).",
+  "title": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno…",
+  "decides": "Only Milnor's curvature bridge and Drinfeld–Kohno still lack Lean. What next?",
+  "statement": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno (`prop:drinfeld-kohno-theorem`, qou-86jb).",
   "topics": [
-    "beans",
+    "lean",
     "decision-cards",
-    "mass",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -26,22 +26,26 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1602",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1602"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKhW1vG13GibQDL51stjj8B"
+      "ref": "docs/coordination/owner-rulings.md#L1598",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1598"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-mx63"
+      "ref": "qou-63xn"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-86jb"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Make the conjecture carriers honest statements\""
     }
   ],
   "decidedAt": "2026-12-20",
@@ -58,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1602"
+      "note": "from owner-rulings.md line 1598"
     }
   ],
-  "summary": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
+  "summary": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1602",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1598",
   "tags": {
     "roles": [
       "adjudicator",

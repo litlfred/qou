@@ -3,16 +3,27 @@
   "id": "DR-1571",
   "status": "decided",
   "kind": "ruling",
-  "title": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
-  "decides": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
-  "statement": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings` (`introduction/intro.md`), keeping `— Max Born \\cite{born1978}` since the citation link already carries the source.",
-  "topics": [],
+  "title": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass",
+  "decides": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass",
+  "statement": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass. N18 stays counted (16 active, baseline unchanged).",
+  "topics": [
+    "pull-requests",
+    "site",
+    "named-choices",
+    "swarm"
+  ],
   "participants": [
     {
       "id": "github:litlfred",
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -25,20 +36,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L97",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L97",
-      "quote": "remove the source of the quote so explicitly \\\"My Life: Recollections of a Nobel Laureate (1978)\\\" under phil ramblings, it is already in the link"
+      "ref": "docs/coordination/owner-rulings.md#L89",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L89",
+      "quote": "try"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15396",
-      "url": "https://github.com/litlfred/qou/pull/15396"
-    },
-    {
       "kind": "file",
-      "ref": "issue #15396; `folio/quantum-observable-universe/introduction/intro.md`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
+      "ref": "`introduction/intro-named-choices.md` (row N18); Lean `QOU/StandardModel/N18MixedCableRecouplingDefect.lean`; `docs/audits/2026-12-17-n18-mixed-cable-recoupling-defect.md`; PR 15412"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -55,18 +61,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 97"
+      "note": "from owner-rulings.md line 89"
     }
   ],
-  "summary": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
+  "summary": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L97",
+  "targetLabel": "docs/coordination/owner-rulings.md#L89",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -80,18 +87,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15396",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

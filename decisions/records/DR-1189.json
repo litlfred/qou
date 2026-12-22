@@ -3,10 +3,16 @@
   "id": "DR-1189",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
-  "decides": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
-  "statement": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
+  "title": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
+  "decides": "How should I land the proton, density and cleanup results?",
+  "statement": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup).",
   "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -23,24 +29,41 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "One draft PR per bean",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1211",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1211",
-      "quote": "At beginning of philosophical ramblings add born quote. \\\" I am now convinced that theoretical physics is actual philosophy,\\\""
+      "ref": "docs/coordination/owner-rulings.md#L1168",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1168",
+      "quote": "One draft PR per bean"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg34oC7axnFfbAeMjwRxkmoj"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15396",
-      "url": "https://github.com/litlfred/qou/pull/15396"
+      "kind": "bean",
+      "ref": "qou-kpja"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-djv9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fjpw"
     },
     {
       "kind": "file",
-      "ref": "branch `claude/born-epigraph-fcqa3b`; issue #15396"
+      "ref": "beans qou-kpja, qou-djv9, qou-fjpw"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -57,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1211"
+      "note": "from owner-rulings.md line 1168"
     }
   ],
-  "summary": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
+  "summary": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1211",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1168",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,13 +110,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15396",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

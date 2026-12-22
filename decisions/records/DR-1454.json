@@ -3,14 +3,15 @@
   "id": "DR-1454",
   "status": "decided",
   "kind": "ruling",
-  "title": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
-  "decides": "Open a draft math PR for the proved photon mode norm 1/(2ω)?",
-  "statement": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon section of Bring's surface (moved with the other photon blocks to the section \"The photon\" of Particles defined): statement, narrative proof, Lean link. The density of photon modes stays a named premise.",
+  "title": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
+  "decides": "Open a draft math PR for the FCC stiffness limit?",
+  "statement": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with narrative proof, and the preregistered probe; nothing is wired into arm_4. Then \"formalize first\" the reported assertions (closed form, 4/5 average, ⟨111⟩ softest, shape-family dependence) and derive what follows from them, bringing derivations back as cards.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
     "paper",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -29,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Also add a proposition block",
+      "label": "Lean + proposition block",
       "chosen": true
     }
   ],
@@ -37,20 +38,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L140",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L140",
-      "quote": "Also add a proposition block"
+      "ref": "docs/coordination/owner-rulings.md#L136",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L136",
+      "quote": "Lean + proposition block … what can you derive of these assertions... formalize first!"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14607",
-      "url": "https://github.com/litlfred/qou/pull/14607"
+      "ref": "#14599",
+      "url": "https://github.com/litlfred/qou/pull/14599"
     },
     {
       "kind": "file",
-      "ref": "issue #14607; `QOU/StandardModel/PhotonModeNorm.lean`; `computations/probes/photon_mode_norm/`"
+      "ref": "issue #14599, `computations/probes/fcc_wulff_stiffness/`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -67,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 140"
+      "note": "from owner-rulings.md line 136"
     }
   ],
-  "summary": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
+  "summary": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L140",
+  "targetLabel": "docs/coordination/owner-rulings.md#L136",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,7 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14607",
+        "id": "14599",
         "provider": "github",
         "repo": "litlfred/qou"
       }

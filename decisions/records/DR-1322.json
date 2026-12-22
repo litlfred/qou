@@ -3,13 +3,12 @@
   "id": "DR-1322",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
-  "decides": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
-  "statement": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend.",
+  "title": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
+  "decides": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
+  "statement": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄.",
   "topics": [
-    "beans",
     "decision-cards",
-    "swarm"
+    "mass"
   ],
   "participants": [
     {
@@ -27,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "3: Full tower, HOMFLY skein",
+      "label": "A: Up quarks (3, sign -i)",
       "chosen": true
     }
   ],
@@ -35,23 +34,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1294",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1294",
-      "quote": "3: Full tower, HOMFLY skein"
+      "ref": "docs/coordination/owner-rulings.md#L1290",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1290",
+      "quote": "B: Prove matching, then identify … B: Prove what -i is, then choose … A: Up quarks (3, sign -i)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuQCAV8MmnzrXo16N3rg8vmN"
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14194",
+      "url": "https://github.com/litlfred/qou/pull/14194"
+    },
     {
       "kind": "bean",
       "ref": "qou-z4wf"
     },
     {
       "kind": "file",
-      "ref": "litlfred"
+      "ref": "PR #14194, bean `qou-z4wf`, `rem:sm-colour-triplet-identification`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -68,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1294"
+      "note": "from owner-rulings.md line 1290"
     }
   ],
-  "summary": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
+  "summary": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1294",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1290",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,6 +102,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14194",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

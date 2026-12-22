@@ -3,12 +3,13 @@
   "id": "DR-1666",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Q-value on the cup–cap nucleus: derive an A = 3 Coulomb term first, before any Q number",
-  "decides": "Q-value on the cup–cap nucleus: derive an A = 3 Coulomb term first, before any Q number",
-  "statement": "Q-value on the cup–cap nucleus: derive an A = 3 Coulomb term first, before any Q number.",
+  "title": "Bibliography is QA, never a gate",
+  "decides": "Bibliography is QA, never a gate",
+  "statement": "Bibliography is QA, never a gate.",
   "topics": [
-    "decision-cards",
-    "terminology"
+    "merge",
+    "paper",
+    "site"
   ],
   "participants": [
     {
@@ -24,37 +25,28 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A=3 Q, strong part only",
-      "chosen": false
-    },
-    {
-      "label": "Also A=6",
-      "chosen": false
-    },
-    {
-      "label": "Retire the comb-word readout",
-      "chosen": false
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1541",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1541",
-      "quote": "Derive A=3 Coulomb first"
+      "ref": "docs/coordination/owner-rulings.md#L1532",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1532",
+      "quote": "Biblio is not supposed to be merge gate. Only qa"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFZ3aDc8pQU85dKdrw8P5SG"
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMfGYAhSuPHBtFXnyW44Zo4"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15691",
+      "url": "https://github.com/litlfred/qou/pull/15691"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Finish Δm_np and β-decay readout PRs\""
+      "ref": "merge steward"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -71,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1541"
+      "note": "from owner-rulings.md line 1532"
     }
   ],
-  "summary": "Q-value on the cup–cap nucleus: derive an A = 3 Coulomb term first, before any Q number",
+  "summary": "Bibliography is QA, never a gate",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1541",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1532",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,6 +93,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15691",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

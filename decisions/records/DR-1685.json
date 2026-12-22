@@ -3,14 +3,13 @@
   "id": "DR-1685",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
-  "decides": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
-  "statement": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first.",
+  "title": "Strangler admits are temporary",
+  "decides": "Strangler admits are temporary",
+  "statement": "Strangler admits are temporary.",
   "topics": [
-    "lean",
     "pull-requests",
     "beans",
-    "decision-cards",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -27,23 +26,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1558",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1558",
-      "quote": "Both, second root first … Why not all 5 strands for V\\tensor W or V\\opkus W?"
+      "ref": "docs/coordination/owner-rulings.md#L1555",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1555",
+      "quote": "Not permanent admit on strangulations. Need to fix once others land. Build on top"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu73Vz61cudcKKY2xSogJYYw"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9y5WDKhUNUtpyHH4BBpA2D"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-mrsc"
+      "ref": "qou-h1sa"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -60,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1558"
+      "note": "from owner-rulings.md line 1555"
     }
   ],
-  "summary": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
+  "summary": "Strangler admits are temporary",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1558",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1555",
   "tags": {
     "roles": [
       "adjudicator",

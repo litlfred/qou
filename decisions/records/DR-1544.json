@@ -3,13 +3,12 @@
   "id": "DR-1544",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
-  "decides": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
-  "statement": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin.",
+  "title": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
+  "decides": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
+  "statement": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the Temperley–Lieb relations of the representations of SU_q(2) (`prop:transcription-fibre-rank-two`, Bridge A P1; remaining inputs named). They say that particles are braids, elements of the braid groups B_n read in the Hecke algebras H_n(q), and that interactions use explicit vertex operators on the Hecke tower (`def:vertex-operator`). The abstract is split into paragraphs and the intro opening into shorter sentences for legibility. The \"q^k graph on which tetrahedral folding = GS = energy\" chain is not on main, so it is not stated.",
   "topics": [
-    "decision-cards",
-    "nuclear",
-    "swarm"
+    "merge",
+    "knots"
   ],
   "participants": [
     {
@@ -25,33 +24,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Retire to the recycle bin",
-      "chosen": true
-    },
-    {
-      "label": "Turn it into a negative proposition",
-      "chosen": false
-    },
-    {
-      "label": "Keep as is",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1424",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1424",
-      "quote": "Retire to the recycle bin"
+      "ref": "docs/coordination/owner-rulings.md#L1421",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1421",
+      "quote": "we also need to weave in naturalaity of SUq2 emerging, and exlpicy vertex operators for particle interactions viewed as a q^k graph on which tetrahedal folding = GS caculcatiosn = enerfy cacll (or so).... please do a deep review forr legilbity"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/rho.json`"
+      "ref": "PR #14882"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1424"
+      "note": "from owner-rulings.md line 1421"
     }
   ],
-  "summary": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
+  "summary": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1424",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1421",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,6 +88,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,18 +3,15 @@
   "id": "DR-1438",
   "status": "decided",
   "kind": "ruling",
-  "title": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
-  "decides": "Which fine-structure form should the paper treat as canonical?",
-  "statement": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π). Form B stays in the paper beside it, relabelled as the rival zero-defect statement (the same equation with nothing added at order α²), not a truncation; its block no longer says every piece is proved.",
+  "title": "The proton normaliser `[3]_q!/q³` goes in as a named reading beside N30, with a Lean lemma: it is the colour (sl₃) closure of the monic colour singlet, `[3]³·tr(x₋) = q̄³[2][3]`…",
+  "decides": "How should the colour-closure reading of the q−3 normaliser go in?",
+  "statement": "The proton normaliser `[3]_q!/q³` goes in as a named reading beside N30, with a Lean lemma: it is the colour (sl₃) closure of the monic colour singlet, `[3]³·tr(x₋) = q̄³[2][3]`, equal to its self-scalar in `x₋² = c·x₋` because `dim_q Λ³V = 1` for three colours; N30 normalises the singlet to a projector (colour factor 1), so the named choice is the monic baryon singlet. F_Bor, N30 and q₀ unchanged.",
   "topics": [
     "lean",
     "decision-cards",
-    "paper",
-    "nuclear",
-    "alpha-em",
-    "accuracy",
-    "conjectures",
-    "terminology",
+    "mass",
+    "named-choices",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -33,43 +30,28 @@
   ],
   "options": [
     {
-      "label": "Form C canonical, B kept beside",
+      "label": "Named reading + Lean lemma",
       "chosen": true
-    },
-    {
-      "label": "Form C only, Form B to the bin",
-      "chosen": false
-    },
-    {
-      "label": "Keep today's split",
-      "chosen": false
-    },
-    {
-      "label": "Form B is the conjecture",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L121",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L121",
-      "quote": "Form C canonical, B kept beside"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqkMjD7tuYa1aq1W2smgzs"
+      "ref": "docs/coordination/owner-rulings.md#L118",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L118",
+      "quote": "Named reading + Lean lemma … Normaliser as colour-singlet norm"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-aemx"
+      "kind": "pull-request",
+      "ref": "#14723",
+      "url": "https://github.com/litlfred/qou/pull/14723"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-aemx`; card prose `/mnt/project-files/canonical-alpha-2026-12-15/case.md`"
+      "ref": "`rem:proton-normaliser-colour-closure`; `QOU/MassTheory/MTower/ProtonNormaliserColourClosure.lean`; PR #14723"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -86,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 121"
+      "note": "from owner-rulings.md line 118"
     }
   ],
-  "summary": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
+  "summary": "The proton normaliser `[3]_q!/q³` goes in as a named reading beside N30, with a Lean lemma: it is the colour (sl₃) closure of the monic colour singlet, `[3]³·tr(x₋) = q̄³[2][3]`…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L121",
+  "targetLabel": "docs/coordination/owner-rulings.md#L118",
   "tags": {
     "roles": [
       "adjudicator",
@@ -116,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14723",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

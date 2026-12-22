@@ -2,13 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1178",
   "status": "decided",
-  "kind": "ruling",
-  "title": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
-  "decides": "How should the entropy and phase-transition formulas be fixed?",
-  "statement": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition −tr_Ad∮ω_F∧*η_q and its surface-independence remark go to fsh-guts; the phase-transition boundary action is written with tr_M and labelled an ansatz whose integrand is not constructed.",
+  "kind": "working-instruction",
+  "title": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open",
+  "decides": "What should the paper do with the spin reading after the 14C test?",
+  "statement": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "swarm"
+    "paper",
+    "q0"
   ],
   "participants": [
     {
@@ -26,42 +29,31 @@
   ],
   "options": [
     {
-      "label": "Thermodynamic entropy; flag boundary",
+      "label": "Record the negative (default)",
       "chosen": true
-    },
-    {
-      "label": "Swap to tr_M, add caveats",
-      "chosen": false
-    },
-    {
-      "label": "Keep tr_Ad, add caveats",
-      "chosen": false
-    },
-    {
-      "label": "Change nothing",
-      "chosen": false
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L187",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L187",
-      "quote": "Thermodynamic entropy; flag boundary"
+      "ref": "docs/coordination/owner-rulings.md#L923",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L923",
+      "quote": "Record the negative (default)"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`information-theory/quantum-entropy.md`, `phase-transition-boundary.md`; Lean `QOU/Transcendental/Information/QuantumEntropyThermo.lean`"
+      "kind": "pull-request",
+      "ref": "#11125",
+      "url": "https://github.com/litlfred/qou/pull/11125"
     }
   ],
-  "decidedAt": "2026-12-07",
-  "raisedAt": "2026-12-07",
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
   "history": [
     {
-      "at": "2026-12-07",
+      "at": "2026-12-03",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -71,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 187"
+      "note": "from owner-rulings.md line 923"
     }
   ],
-  "summary": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
-  "createdAt": "2026-12-07",
-  "priority": "high",
+  "summary": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L187",
+  "targetLabel": "docs/coordination/owner-rulings.md#L923",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,6 +93,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11125",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

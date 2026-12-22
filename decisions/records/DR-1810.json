@@ -3,13 +3,12 @@
   "id": "DR-1810",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
-  "decides": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
-  "statement": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived from all strands, not placed on one strand pair.",
+  "title": "Open the least-action wrap-up math PR with all three blocks",
+  "decides": "Open the least-action wrap-up math PR with all three blocks",
+  "statement": "Open the least-action wrap-up math PR with all three blocks:",
   "topics": [
-    "decision-cards",
-    "knots",
-    "terminology"
+    "pull-requests",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,27 +28,27 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1631",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1631",
-      "quote": "Investigate all three … We need to derive the gloun from all stands \\g\\g production"
+      "ref": "docs/coordination/owner-rulings.md#L1626",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1626"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQk1wrZHebf3ienZXcSCkg7"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHXek9nyf4u3JkqK6irpP5b"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1umffCpEga9WngLzM7fFwh"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#16232",
+      "url": "https://github.com/litlfred/qou/pull/16232"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-hpwf"
+      "ref": "qou-0fgy"
     },
     {
       "kind": "file",
-      "ref": "bean qou-hpwf; `tools/pyhecke/python/pyhecke/atom.py` gluon lines"
+      "ref": "thread \"Formalise least action as a categorical principle\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -66,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1631"
+      "note": "from owner-rulings.md line 1626"
     }
   ],
-  "summary": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
+  "summary": "Open the least-action wrap-up math PR with all three blocks",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1631",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1626",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16232",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

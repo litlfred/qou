@@ -3,15 +3,13 @@
   "id": "DR-1230",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
-  "decides": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
-  "statement": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language sweep) and close the old PRs; hand-merge #10117, #13223, #13181, #13027, #11832.",
+  "title": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
+  "decides": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
+  "statement": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter overview, the math-results table showing the standard state against the QOU state, the Named choices register back in For physicists, and a brief reason for the 36-row Standard Model table.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
-    "decision-cards",
-    "terminology"
+    "paper",
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,69 +25,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Redo 3 sweeps, hand-merge 5",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1200",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1200",
-      "quote": "Redo 3 sweeps, hand-merge 5"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8znAuqKMYASAwL9KAZks22"
+      "ref": "docs/coordination/owner-rulings.md#L1187",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1187",
+      "quote": "please make sure intro is updated... key results are too long.. need to be more punchy., also they dont say anything on SM; new results have come in may need to tweak philos ramblings. also there SU2 is introduced before G. which is weid.; abstract needs update; chapter overviews need refersh; PBS Spacetime audience … PBS SpaceTime = dont get hung up in jargon. … also need that the N table comes int he physics section. the math resutlts table donest explain well current state vs new qou state … the intro should give a very brief explaination why SM has 36 terms"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#9400",
-      "url": "https://github.com/litlfred/qou/pull/9400"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#10305",
-      "url": "https://github.com/litlfred/qou/pull/10305"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#11106",
-      "url": "https://github.com/litlfred/qou/pull/11106"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#10117",
-      "url": "https://github.com/litlfred/qou/pull/10117"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13223",
-      "url": "https://github.com/litlfred/qou/pull/13223"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13181",
-      "url": "https://github.com/litlfred/qou/pull/13181"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13027",
-      "url": "https://github.com/litlfred/qou/pull/13027"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#11832",
-      "url": "https://github.com/litlfred/qou/pull/11832"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Finish producer PRs and triage stale drafts\""
+      "ref": "branch `claude/intro-refresh-2026-12-11`"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -106,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1200"
+      "note": "from owner-rulings.md line 1187"
     }
   ],
-  "summary": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "summary": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1200",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1187",
   "tags": {
     "roles": [
       "adjudicator",
@@ -136,55 +84,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "9400",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "10305",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "11106",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "10117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13223",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13181",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13027",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "11832",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

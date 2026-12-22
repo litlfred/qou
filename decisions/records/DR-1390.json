@@ -3,17 +3,13 @@
   "id": "DR-1390",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
-  "decides": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
-  "statement": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file, `BraidKnotOctonion/Sl3AltBlockUnits.lean` (matrix-use 36, matrix-to-end case 3: it indexes the seminormal Wedderburn matrix units), and one field binder each in that file and `BraidKnotOctonion/Sl3JimboFaithful.lean` (field-bound Wedderburn/JimboGL stack; general ring open, bean `qou-phir`).",
+  "title": "The per-theorem transcendental audit reads real-exponent powers (`x ^ y` with y : ℝ or ℂ, `Real.rpow`, `cpow`) and norms (`‖·‖`, `Complex.norm`) in a statement as archimedean; ℕ/ℤ…",
+  "decides": "The per-theorem transcendental audit reads real-exponent powers (`x ^ y` with y : ℝ or ℂ, `Real.rpow`, `cpow`) and norms (`‖·‖`, `Complex.norm`) in a statement as archimedean; ℕ/ℤ…",
+  "statement": "The per-theorem transcendental audit reads real-exponent powers (`x ^ y` with y : ℝ or ℂ, `Real.rpow`, `cpow`) and norms (`‖·‖`, `Complex.norm`) in a statement as archimedean; ℕ/ℤ powers, casts of naturals and `\\ | x\\ | ` on an ordered ring stay algebraic. The per-theorem baseline is only lowered (`--shrink`).",
   "topics": [
-    "lean",
-    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
     "transcendental",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -32,35 +28,31 @@
   ],
   "options": [
     {
-      "label": "Restate Matrix parts first",
+      "label": "Teach the audit real powers",
       "chosen": true
+    },
+    {
+      "label": "Give them baseline rows",
+      "chosen": false
+    },
+    {
+      "label": "Leave them as known debt",
+      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1325",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1325",
-      "quote": "Restate Matrix parts first … Admit thin file, open PR, merge"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWXfuuthtzhHtsW3zCRwSJv"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3PWbLHaL23zDCgx2R8Gpa7"
+      "ref": "docs/coordination/owner-rulings.md#L1322",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1322",
+      "quote": "Teach the audit real powers … A tooling PR makes the audit see real-exponent powers and ℂ norms in statements as archimedean; most of the 94 units then clear honestly."
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-phir"
-    },
-    {
       "kind": "file",
-      "ref": "branch `claude/sl3-faithful-1797280418`"
+      "ref": "`scripts/transcendental-per-theorem-audit.py`, skill strangler-guard"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -77,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1325"
+      "note": "from owner-rulings.md line 1322"
     }
   ],
-  "summary": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
+  "summary": "The per-theorem transcendental audit reads real-exponent powers (`x ^ y` with y : ℝ or ℂ, `Real.rpow`, `cpow`) and norms (`‖·‖`, `Complex.norm`) in a statement as archimedean; ℕ/ℤ…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1325",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1322",
   "tags": {
     "roles": [
       "adjudicator",

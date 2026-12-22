@@ -2,16 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1211",
   "status": "decided",
-  "kind": "ruling",
-  "title": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}",
-  "decides": "Merge the neutrino N8 into the lepton ladder N5 as rung g = 0?",
-  "statement": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}. The Dec 7 neutrino reading (unknot, framing ±1; antineutrino as CP image) is kept unchanged.",
+  "kind": "standing-rule",
+  "title": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
+  "decides": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
+  "statement": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none.",
   "topics": [
-    "merge",
+    "beans",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "knots",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -22,6 +20,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -30,34 +34,34 @@
   ],
   "options": [
     {
-      "label": "Merge: one lepton rule",
+      "label": "Keep open; list 4 candidates, none selected (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L195",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L195",
-      "quote": "Merge: one lepton rule"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMC38Sny8eoMxV5jxJcKKJaf"
+      "ref": "docs/coordination/owner-rulings.md#L1227",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1227",
+      "quote": "Keep open; list 4 candidates, none selected (Recommended)"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-d69e"
+    },
+    {
       "kind": "file",
-      "ref": "`intro-named-choices.md` N5, N8; audit `docs/audits/2026-12-11-n-table-relabel-recount.md`"
+      "ref": "coordinator thread; gap-scout 2026-12-10 §B C5"
     }
   ],
-  "decidedAt": "2026-12-11",
-  "raisedAt": "2026-12-11",
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
   "history": [
     {
-      "at": "2026-12-11",
+      "at": "2026-12-10",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -67,18 +71,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 195"
+      "note": "from owner-rulings.md line 1227"
     }
   ],
-  "summary": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}",
-  "createdAt": "2026-12-11",
-  "priority": "high",
+  "summary": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L195",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1227",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,6 +94,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

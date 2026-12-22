@@ -3,14 +3,13 @@
   "id": "DR-1825",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Restate the trace–counit convergence conjecture on the full twist, not retire it",
-  "decides": "Restate the trace–counit convergence conjecture on the full twist, not retire it",
-  "statement": "Restate the trace–counit convergence conjecture on the full twist, not retire it.",
+  "title": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
+  "decides": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
+  "statement": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge.",
   "topics": [
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "q0",
     "conjectures"
   ],
   "participants": [
@@ -31,23 +30,25 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1646",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1646"
+      "ref": "docs/coordination/owner-rulings.md#L1643",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1643",
+      "quote": "Finish the proof first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgGTzA1Scse8Xq71rzo1JoY3"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8HhMgEWTx6jtiLMkE3xJfo"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#17272",
-      "url": "https://github.com/litlfred/qou/pull/17272"
+      "ref": "#16612",
+      "url": "https://github.com/litlfred/qou/pull/16612"
     },
     {
-      "kind": "bean",
-      "ref": "qou-hpwf"
+      "kind": "pull-request",
+      "ref": "#16411",
+      "url": "https://github.com/litlfred/qou/pull/16411"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -64,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1646"
+      "note": "from owner-rulings.md line 1643"
     }
   ],
-  "summary": "Restate the trace–counit convergence conjecture on the full twist, not retire it",
+  "summary": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1646",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1643",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,7 +98,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "17272",
+        "id": "16612",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "16411",
         "provider": "github",
         "repo": "litlfred/qou"
       }

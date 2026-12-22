@@ -3,13 +3,13 @@
   "id": "DR-1291",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
-  "decides": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
-  "statement": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit.",
+  "title": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors",
+  "decides": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors",
+  "statement": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors. Nothing numeric moves: traces are class functions; the photon support is a property of the chosen representative.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "named-choices"
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "All three (Recommended)",
+      "label": "A. Class in B_n, joint conjugation",
       "chosen": true
     }
   ],
@@ -35,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1261",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1261",
-      "quote": "All three (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1258",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1258",
+      "quote": "A. Class in B_n, joint conjugation … maybe define photon up to these conjugattions? what is impact downstream (e.g. on DEFINTION of particple is up to these conjugations?)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuC4Ln8ghzqU73AiKUkyEN1v"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6GS9qUU39BkbqGH4eBcrFW"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14071",
-      "url": "https://github.com/litlfred/qou/pull/14071"
+      "ref": "#14108",
+      "url": "https://github.com/litlfred/qou/pull/14108"
     },
     {
       "kind": "file",
-      "ref": "thread \"Close the N-table choices\""
+      "ref": "`def:particle-conjugacy-class`, `ParticleUpToConjugacy.lean`, PR #14108"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1261"
+      "note": "from owner-rulings.md line 1258"
     }
   ],
-  "summary": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
+  "summary": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1261",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1258",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14071",
+        "id": "14108",
         "provider": "github",
         "repo": "litlfred/qou"
       }

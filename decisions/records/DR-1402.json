@@ -3,12 +3,13 @@
   "id": "DR-1402",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
-  "decides": "Finish the last 77 reading-order hits with cross-chapter moves and wording?",
-  "statement": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting `sm-operator-ledger-tables` into terms and tables, and by checker fixes for subsection intros.",
+  "title": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains",
+  "decides": "Make Vol(4_1) and Vol(5_2) unconditional on main?",
+  "statement": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains.",
   "topics": [
     "decision-cards",
-    "paper",
+    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -27,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Yes: moves, wording, ledger split",
+      "label": "Poincaré input for 2 domains",
       "chosen": true
     }
   ],
@@ -35,35 +36,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1337",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1337",
-      "quote": "Yes: moves, wording, ledger split"
+      "ref": "docs/coordination/owner-rulings.md#L1334",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1334",
+      "quote": "Poincaré input for 2 domains"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14441",
-      "url": "https://github.com/litlfred/qou/pull/14441"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14479",
-      "url": "https://github.com/litlfred/qou/pull/14479"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14480",
-      "url": "https://github.com/litlfred/qou/pull/14480"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14481",
-      "url": "https://github.com/litlfred/qou/pull/14481"
-    },
-    {
       "kind": "file",
-      "ref": "#14441, #14479, #14480, #14481"
+      "ref": "IdealPoincarePolyhedron, quotientVolume_figureEight_of_poincare, fiveTwoTriangulation_of_poincare"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -80,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1337"
+      "note": "from owner-rulings.md line 1334"
     }
   ],
-  "summary": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
+  "summary": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1337",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1334",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,31 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14441",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14479",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14480",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14481",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

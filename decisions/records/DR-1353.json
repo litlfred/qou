@@ -3,11 +3,13 @@
   "id": "DR-1353",
   "status": "decided",
   "kind": "ruling",
-  "title": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted",
-  "decides": "Admit the thin Jimbo matrix file, or restate Jimbo over Module.End first?",
-  "statement": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted.",
+  "title": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
+  "decides": "Use the drafted narrative opening for the Standard Model comparison?",
+  "statement": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix.",
   "topics": [
     "decision-cards",
+    "paper",
+    "site",
     "swarm"
   ],
   "participants": [
@@ -26,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Restate Jimbo over End first",
+      "label": "Use it, move tables to appendix",
       "chosen": true
     }
   ],
@@ -34,15 +36,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L168",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L168",
-      "quote": "Restate Jimbo over End first"
+      "ref": "docs/coordination/owner-rulings.md#L165",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L165",
+      "quote": "Use it, move tables to appendix"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-08-bridge-a-p1-from-aether.md` §2f"
+      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §F"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -59,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 168"
+      "note": "from owner-rulings.md line 165"
     }
   ],
-  "summary": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted",
+  "summary": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L168",
+  "targetLabel": "docs/coordination/owner-rulings.md#L165",
   "tags": {
     "roles": [
       "adjudicator",

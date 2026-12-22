@@ -3,11 +3,14 @@
   "id": "DR-1309",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Owner, verbatim (SM-36 thread): \"keep all options open",
-  "decides": "Owner, verbatim (SM-36 thread): \"keep all options open",
-  "statement": "Owner, verbatim (SM-36 thread): \"keep all options open. no ruling..\" Supersedes the 22:00Z and 22:03Z readings for the second Higgs doublet: it is worked out and kept as an open option (register F21), not adopted. Count unchanged at 18.",
+  "title": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
+  "decides": "Narrow N64 to the P-iso premise, error clause derived?",
+  "statement": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the (a/xi)^2 error as derived (PR 14183); premises P-iso, and P-bar only via the OS/Reeb conjecture. Count unchanged at 18.",
   "topics": [
-    "swarm"
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "conjectures"
   ],
   "participants": [
     {
@@ -23,12 +26,16 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1280",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1280"
+      "ref": "docs/coordination/owner-rulings.md#L1277",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1277"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr"
     }
   ],
   "effects": [
@@ -51,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1280"
+      "note": "from owner-rulings.md line 1277"
     }
   ],
-  "summary": "Owner, verbatim (SM-36 thread): \"keep all options open",
+  "summary": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1280",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1277",
   "tags": {
     "roles": [
       "adjudicator",

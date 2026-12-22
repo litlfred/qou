@@ -3,13 +3,11 @@
   "id": "DR-1242",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
-  "decides": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
-  "statement": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and since E = b_σ(1+2w_⊥) ≤ 3b_σ < D₀ for every w_⊥ ≤ 1 no lateral weight closes the gap. The embeddable-knot-operator witness is re-stamped and the two sentences that said \"overbinds / 1.42× / w_⊥ ∈ [0.3, 0.7] brackets it\" and \"the energy is an upper bound\" are rewritten to say the energy is open.",
+  "title": "Define a radial-node rule for the q-Bessel shells (exploratory, preregistered; nothing wired without a further tap)",
+  "decides": "Define a radial-node rule for the q-Bessel shells (exploratory, preregistered; nothing wired without a further tap)",
+  "statement": "Define a radial-node rule for the q-Bessel shells (exploratory, preregistered; nothing wired without a further tap).",
   "topics": [
     "decision-cards",
-    "nuclear",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,32 +26,29 @@
   ],
   "options": [
     {
-      "label": "Re-stamp + fix text (Recommended)",
+      "label": "Radial-node rule for q-Bessel",
       "chosen": true
+    },
+    {
+      "label": "pn mixing from bond + gap",
+      "chosen": false
+    },
+    {
+      "label": "Neither, stop here",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1237",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1237",
-      "quote": "Re-stamp + fix text (Recommended)"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#13529",
-      "url": "https://github.com/litlfred/qou/pull/13529"
+      "ref": "docs/coordination/owner-rulings.md#L1229",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1229",
+      "quote": "Radial-node rule for q-Bessel"
     },
     {
-      "kind": "bean",
-      "ref": "qou-c45y"
-    },
-    {
-      "kind": "file",
-      "ref": "qou-c45y; PR #13529"
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCCwVyNeVCPDF7LhEWdcf5o"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -70,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1237"
+      "note": "from owner-rulings.md line 1229"
     }
   ],
-  "summary": "The equal-channel embeddable-knot model underbinds, not overbinds: with the computed σ-channel binding b_σ = 0.8645 eV (CO witness), E(σ+2π) = 3b_σ = 2.59 eV = 0.265× D₀(N₂), and…",
+  "summary": "Define a radial-node rule for the q-Bessel shells (exploratory, preregistered; nothing wired without a further tap)",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1237",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1229",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13529",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

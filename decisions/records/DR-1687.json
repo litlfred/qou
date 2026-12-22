@@ -3,13 +3,16 @@
   "id": "DR-1687",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted",
-  "decides": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted",
-  "statement": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted.",
+  "title": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
+  "decides": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
+  "statement": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the pre-transcription ratchet at T3, TEMPORARILY.",
   "topics": [
+    "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "alpha-em"
+    "transcendental",
+    "knots"
   ],
   "participants": [
     {
@@ -25,28 +28,38 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Admit both at T3",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1560",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1560",
-      "quote": "Make it exact first"
+      "ref": "docs/coordination/owner-rulings.md#L1557",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1557",
+      "quote": "Admit both at T3 … Not permanent admit on strangulations. Need to fix once others land. Build on top"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu68LEZqFrEhjZb5EYSDVupV"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuWNxq4wvDex3Ahd5UMb5Lwr"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15783",
-      "url": "https://github.com/litlfred/qou/pull/15783"
+      "ref": "#15926",
+      "url": "https://github.com/litlfred/qou/pull/15926"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-n280"
     },
     {
       "kind": "file",
-      "ref": "`computations/probes/relativity_1overz/`; PR #15783"
+      "ref": "PR #15926"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -63,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1560"
+      "note": "from owner-rulings.md line 1557"
     }
   ],
-  "summary": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted",
+  "summary": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1560",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1557",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,7 +109,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15783",
+        "id": "15926",
         "provider": "github",
         "repo": "litlfred/qou"
       }

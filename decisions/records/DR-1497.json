@@ -3,9 +3,9 @@
   "id": "DR-1497",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "5M/3: open the single math PR now with the surface premise FccBallSurfaceEnergySmall named (plus the near- and far-field lemmas); the weighted lattice count that discharges it…",
-  "decides": "5M/3: open the single math PR now with the surface premise FccBallSurfaceEnergySmall named (plus the near- and far-field lemmas); the weighted lattice count that discharges it…",
-  "statement": "5M/3: open the single math PR now with the surface premise FccBallSurfaceEnergySmall named (plus the near- and far-field lemmas); the weighted lattice count that discharges it continues as a follow-up.",
+  "title": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done",
+  "decides": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done",
+  "statement": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done.",
   "topics": [
     "pull-requests",
     "decision-cards",
@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1376",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1376"
+      "ref": "docs/coordination/owner-rulings.md#L1373",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1373"
     }
   ],
   "effects": [
@@ -39,12 +39,8 @@
       "ref": "qou-5m3c"
     },
     {
-      "kind": "bean",
-      "ref": "qou-5m3s"
-    },
-    {
       "kind": "file",
-      "ref": "beans qou-5m3c, qou-5m3s"
+      "ref": "bean qou-5m3c"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -61,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1376"
+      "note": "from owner-rulings.md line 1373"
     }
   ],
-  "summary": "5M/3: open the single math PR now with the surface premise FccBallSurfaceEnergySmall named (plus the near- and far-field lemmas); the weighted lattice count that discharges it…",
+  "summary": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1376",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1373",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,13 +3,17 @@
   "id": "DR-1406",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
-  "decides": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
-  "statement": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the catalogue gives each particle its labels (lepton; meson; meson with strangeness), and the dictionary remark says the class alone does not decide the particle.",
+  "title": "Every conjecture carrier that asserts nothing, or asserts its claim only of caller-supplied objects, is rewritten as a typed `def … : Prop` over the corpus objects, kept a…",
+  "decides": "Rewrite the Lean conjecture carriers that assert nothing as typed statements?",
+  "statement": "Every conjecture carrier that asserts nothing, or asserts its claim only of caller-supplied objects, is rewritten as a typed `def … : Prop` over the corpus objects, kept a conjecture, with a non-vacuity witness; one PR per wave, each with its issue, and no narrative change.",
   "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "mass",
-    "knots"
+    "paper",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -17,6 +21,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -27,27 +37,69 @@
   ],
   "options": [
     {
-      "label": "Labels, recorded as data",
+      "label": "Typed Prop + non-vacuity witness",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1441",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1441",
-      "quote": "Labels, recorded as data"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7HEQ1YsKawFDwfs19D4uuf"
+      "ref": "docs/coordination/owner-rulings.md#L1339",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1339",
+      "quote": "Typed Prop + non-vacuity witness"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14496",
+      "url": "https://github.com/litlfred/qou/pull/14496"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14498",
+      "url": "https://github.com/litlfred/qou/pull/14498"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-hprp"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-k7ra"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-k7rb"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-27ys"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cj01"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cj07"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ewc4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-n2un"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fpjy"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "ref": "thread \"Make the conjecture carriers honest statements\"; #14496, PR #14498"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -64,18 +116,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1441"
+      "note": "from owner-rulings.md line 1339"
     }
   ],
-  "summary": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
+  "summary": "Every conjecture carrier that asserts nothing, or asserts its claim only of caller-supplied objects, is rewritten as a typed `def … : Prop` over the corpus objects, kept a…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1441",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1339",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,11 +142,29 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14496",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14498",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,12 +3,12 @@
   "id": "DR-1409",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
-  "decides": "Which file should be the one source for particle data everywhere?",
-  "statement": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary fields live in it, and the figures, `DictionaryChecks.lean`, the simulator presets and the Rust, Python and JS catalogues all generate from it. `particle-dictionary.json` is retired to fsh-guts.",
+  "title": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
+  "decides": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
+  "statement": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the catalogue gives each particle its labels (lepton; meson; meson with strangeness), and the dictionary remark says the class alone does not decide the particle.",
   "topics": [
-    "lean",
     "decision-cards",
+    "mass",
     "knots"
   ],
   "participants": [
@@ -27,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Catalogue, with a JSON Schema",
+      "label": "Labels, recorded as data",
       "chosen": true
     }
   ],
@@ -35,19 +35,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1444",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1444",
-      "quote": "Catalogue, with a JSON Schema … Fix all the issues you can. How do you propose to resolve?"
+      "ref": "docs/coordination/owner-rulings.md#L1446",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1446",
+      "quote": "Labels, recorded as data"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8J3LFsLtjuPqwS1vP4zBbM"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7HEQ1YsKawFDwfs19D4uuf"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; audit /mnt/project-files/illustrations-plan-2026-12-07/particle-audit-2026-12-14/findings.md"
+      "ref": "thread \"Plan the paper's illustrations\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1444"
+      "note": "from owner-rulings.md line 1446"
     }
   ],
-  "summary": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
+  "summary": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1444",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1446",
   "tags": {
     "roles": [
       "adjudicator",

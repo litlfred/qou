@@ -2,16 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1709",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "N64's unit Reeb weight is derived from axioms 3(b) and 5; the mass clause rests on \"the lattice field is a strand\" (N26)",
-  "decides": "N64's unit Reeb weight is derived from axioms 3(b) and 5; the mass clause rests on \"the lattice field is a strand\" (N26)",
-  "statement": "N64's unit Reeb weight is derived from axioms 3(b) and 5; the mass clause rests on \"the lattice field is a strand\" (N26).",
+  "kind": "ruling",
+  "title": "Merge steward grant, 10:48Z to about 22:48Z 2026-12-20: gate the 18 PRs marked ready on 2026-12-19 and every new ready qou PR in trains, and merge each one that passes",
+  "decides": "Start a new merge grant for the 18 PRs just marked ready, and the rest?",
+  "statement": "Merge steward grant, 10:48Z to about 22:48Z 2026-12-20: gate the 18 PRs marked ready on 2026-12-19 and every new ready qou PR in trains, and merge each one that passes.",
   "topics": [
-    "lean",
+    "merge",
     "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices"
+    "paper",
+    "transcendental"
   ],
   "participants": [
     {
@@ -27,23 +27,19 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1574",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1574",
-      "quote": "Lean + reword N64"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgS6kypJtgMH229iWwwpohNn"
+      "ref": "docs/coordination/owner-rulings.md#L74",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L74",
+      "quote": "Grant 12 hours"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`QOU/PreTranscription/T2ReebUnitWeight.lean`; `introduction/intro-named-choices.md` (N64 row)"
+      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -60,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1574"
+      "note": "from owner-rulings.md line 74"
     }
   ],
-  "summary": "N64's unit Reeb weight is derived from axioms 3(b) and 5; the mass clause rests on \"the lattice field is a strand\" (N26)",
+  "summary": "Merge steward grant, 10:48Z to about 22:48Z 2026-12-20: gate the 18 PRs marked ready on 2026-12-19 and every new ready qou PR in trains, and merge each one that passes",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1574",
+  "targetLabel": "docs/coordination/owner-rulings.md#L74",
   "tags": {
     "roles": [
       "adjudicator",

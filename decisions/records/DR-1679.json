@@ -3,16 +3,17 @@
   "id": "DR-1679",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
-  "decides": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
-  "statement": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the pre-transcription ratchet at T3, TEMPORARILY.",
+  "title": "Named choice N46 gets a Lean carrier class, like rank-naturality",
+  "decides": "Give named choice N46 a Lean carrier class like rank-naturality?",
+  "statement": "Named choice N46 gets a Lean carrier class, like rank-naturality.",
   "topics": [
     "lean",
     "pull-requests",
     "beans",
     "decision-cards",
-    "transcendental",
-    "knots"
+    "named-choices",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -30,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Admit both at T3",
+      "label": "Yes, add the carrier class",
       "chosen": true
     }
   ],
@@ -38,28 +39,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1552",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1552",
-      "quote": "Admit both at T3 … Not permanent admit on strangulations. Need to fix once others land. Build on top"
+      "ref": "docs/coordination/owner-rulings.md#L1549",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1549",
+      "quote": "Yes, add the carrier class"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuWNxq4wvDex3Ahd5UMb5Lwr"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#15926",
-      "url": "https://github.com/litlfred/qou/pull/15926"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-n280"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #15926"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuWTK2TEN2vtuUmZyZkXc7ic"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -76,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1552"
+      "note": "from owner-rulings.md line 1549"
     }
   ],
-  "summary": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
+  "summary": "Named choice N46 gets a Lean carrier class, like rank-naturality",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1552",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1549",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,13 +92,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15926",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

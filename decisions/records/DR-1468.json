@@ -3,15 +3,13 @@
   "id": "DR-1468",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203…",
-  "decides": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203…",
-  "statement": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203, not from this PR).",
+  "title": "The four results conj:q-logarithm-exists, conj:q-logarithm-unique, conj:q-heat-equation-exists and conj:q-heat-equation-unique get ring-first Lean proofs (divided powers, no…",
+  "decides": "The four results conj:q-logarithm-exists, conj:q-logarithm-unique, conj:q-heat-equation-exists and conj:q-heat-equation-unique get ring-first Lean proofs (divided powers, no…",
+  "statement": "The four results conj:q-logarithm-exists, conj:q-logarithm-unique, conj:q-heat-equation-exists and conj:q-heat-equation-unique get ring-first Lean proofs (divided powers, no fractions, no new axioms) and return to propositions with explanatory narrative proofs.",
   "topics": [
-    "merge",
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "nuclear",
-    "mass",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -20,6 +18,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -32,24 +36,35 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1347",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1347"
+      "ref": "docs/coordination/owner-rulings.md#L1344",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1344"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14609",
-      "url": "https://github.com/litlfred/qou/pull/14609"
+      "ref": "#14544",
+      "url": "https://github.com/litlfred/qou/pull/14544"
     },
     {
-      "kind": "pull-request",
-      "ref": "#14203",
-      "url": "https://github.com/litlfred/qou/pull/14203"
+      "kind": "bean",
+      "ref": "qou-6o9r"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-y3q5"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-q8wh"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mpxa"
     },
     {
       "kind": "file",
-      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
+      "ref": "Issue #14544; beans qou-6o9r, qou-y3q5, qou-q8wh, qou-mpxa"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -66,18 +81,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1347"
+      "note": "from owner-rulings.md line 1344"
     }
   ],
-  "summary": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203…",
+  "summary": "The four results conj:q-logarithm-exists, conj:q-logarithm-unique, conj:q-heat-equation-exists and conj:q-heat-equation-unique get ring-first Lean proofs (divided powers, no…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1347",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1344",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -91,6 +107,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -99,13 +120,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14609",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14203",
+        "id": "14544",
         "provider": "github",
         "repo": "litlfred/qou"
       }

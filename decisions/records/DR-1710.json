@@ -2,14 +2,20 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1710",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Vortex filament q-Laplacian is the square of the q-Euler operator",
-  "decides": "Vortex filament q-Laplacian is the square of the q-Euler operator",
-  "statement": "Vortex filament q-Laplacian is the square of the q-Euler operator.",
+  "kind": "ruling",
+  "title": "The weight-0 search for the proton's 12 is recorded in the paper as a remark beside `prop:proton-identity-second-mass-functional`: the pole term contributes only multiples of the…",
+  "decides": "Open the Option B math PR with this draft remark?",
+  "statement": "The weight-0 search for the proton's 12 is recorded in the paper as a remark beside `prop:proton-identity-second-mass-functional`: the pole term contributes only multiples of the Bloch class (charts, cone truncation), the 1-, 2- and 3-loop invariants of 4₁, 6²₂ and the Borromean rings give no 12 (S₂ is defined only mod 1/24), and the two-pin relation π = 2F_Bor·μ − 12m_e holds independently of the constant. The 12 stays Selected; no number, q₀ or Lean statement changes.",
   "topics": [
-    "beans",
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "conjectures"
+    "paper",
+    "mass",
+    "q0",
+    "knots",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,26 +31,43 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Open PR as drafted",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1575",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1575"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEs9dAo57Rhkd6rJhJTqTkF"
+      "ref": "docs/coordination/owner-rulings.md#L75",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L75",
+      "quote": "Open PR as drafted"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14842",
+      "url": "https://github.com/litlfred/qou/pull/14842"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14723",
+      "url": "https://github.com/litlfred/qou/pull/14723"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-kp44"
+      "ref": "qou-kpja"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-694w"
     },
     {
       "kind": "file",
-      "ref": "`fluid-dynamics/vortex-filament-q-laplacian.{ts,md}` (prop:vortex-filament-q-laplacian); `QOU/FluidDynamics/VortexFilamentQLaplacian.lean`; `fluid-dynamics/discrete-vortex-spectrum.md`"
+      "ref": "`observations/proton-twelve-weight-zero-search.{ts,md}`; probes PR #14842, #14723; beans qou-kpja, qou-694w"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -61,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1575"
+      "note": "from owner-rulings.md line 75"
     }
   ],
-  "summary": "Vortex filament q-Laplacian is the square of the q-Euler operator",
+  "summary": "The weight-0 search for the proton's 12 is recorded in the paper as a remark beside `prop:proton-identity-second-mass-functional`: the pole term contributes only multiples of the…",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1575",
+  "targetLabel": "docs/coordination/owner-rulings.md#L75",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +114,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14842",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14723",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,12 +3,13 @@
   "id": "DR-1253",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis…",
-  "decides": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis…",
-  "statement": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis `IsospinMirrorNucleon`, and no word is adopted.",
+  "title": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
+  "decides": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
+  "statement": "Block links that name a block in the wrong chapter get the correct path; no wording changes.",
   "topics": [
     "decision-cards",
-    "q0"
+    "paper",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,27 +27,28 @@
   ],
   "options": [
     {
-      "label": "Name it as a hypothesis, adopt none",
+      "label": "Fix the 20 link paths (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1466",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1466",
-      "quote": "Name it as a hypothesis, adopt none"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8ivgTmthHK5VJrm4ws5JZD"
+      "ref": "docs/coordination/owner-rulings.md#L1467",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1467",
+      "quote": "Fix the 20 link paths (Recommended)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13495",
+      "url": "https://github.com/litlfred/qou/pull/13495"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Strangle hyperbolic volume modules\""
+      "ref": "PR #13495; litlfred/cat-harness-tools#2660"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -63,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1466"
+      "note": "from owner-rulings.md line 1467"
     }
   ],
-  "summary": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis…",
+  "summary": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1466",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1467",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13495",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

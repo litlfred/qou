@@ -3,13 +3,13 @@
   "id": "DR-1607",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
-  "decides": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
-  "statement": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this step.",
+  "title": "`QOU/EightfoldWay/UqSl3ConcreteInstance.lean` (PR #13988) is admitted to the pre-transcription baseline at stage T3 as a concrete instance: its `Module.End R (Fin 3 → R)`…",
+  "decides": "`QOU/EightfoldWay/UqSl3ConcreteInstance.lean` (PR #13988) is admitted to the pre-transcription baseline at stage T3 as a concrete instance: its `Module.End R (Fin 3 → R)`…",
+  "statement": "`QOU/EightfoldWay/UqSl3ConcreteInstance.lean` (PR #13988) is admitted to the pre-transcription baseline at stage T3 as a concrete instance: its `Module.End R (Fin 3 → R)` statements are coordinate content by design.",
   "topics": [
-    "decision-cards",
-    "conjectures",
-    "terminology"
+    "lean",
+    "pull-requests",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -27,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Seek covariance in vacuum ring",
+      "label": "Admit as a concrete T3 instance",
       "chosen": true
     }
   ],
@@ -35,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1478",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1478",
-      "quote": "Seek covariance in vacuum ring"
+      "ref": "docs/coordination/owner-rulings.md#L1470",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1470",
+      "quote": "Admit as a concrete T3 instance"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6rugsXXLeo7mjNCHhu3p8r"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQTJJ5ztK1cuJp2HGXaqsAX"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15461",
-      "url": "https://github.com/litlfred/qou/pull/15461"
+      "ref": "#13988",
+      "url": "https://github.com/litlfred/qou/pull/13988"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-sm-conditional-ckm.md` §6f; Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean` §13; PR #15461"
+      "ref": "thread \"Keep every strangler closed\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1478"
+      "note": "from owner-rulings.md line 1470"
     }
   ],
-  "summary": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "summary": "`QOU/EightfoldWay/UqSl3ConcreteInstance.lean` (PR #13988) is admitted to the pre-transcription baseline at stage T3 as a concrete instance: its `Module.End R (Fin 3 → R)`…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1478",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1470",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15461",
+        "id": "13988",
         "provider": "github",
         "repo": "litlfred/qou"
       }

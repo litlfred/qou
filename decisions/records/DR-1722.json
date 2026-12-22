@@ -3,15 +3,12 @@
   "id": "DR-1722",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15460 approved to merge",
-  "decides": "PR 15460 approved to merge",
-  "statement": "PR 15460 approved to merge.",
+  "title": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
+  "decides": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
+  "statement": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint.",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "accuracy",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -31,13 +28,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1587",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1587",
-      "quote": "Merge it"
+      "ref": "docs/coordination/owner-rulings.md#L1584",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1584",
+      "quote": "Reatat with End? … Module.End with adjoint"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWDapaWiU3ZGADTzQgnCCad"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQmmHtZA4yYrdeQXTaDmuza"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`QOU/MassTheory/NeumannZagierBloch.lean` (`ent`, `adj`, `NZSymm`); `QOU/MassTheory/RaLSymplectic.lean` (`raAE`, `raBE`, `ra_nzSymm`); `QOU/Transcendental/MassTheory/NZVolumeCritical*`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -54,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1587"
+      "note": "from owner-rulings.md line 1584"
     }
   ],
-  "summary": "PR 15460 approved to merge",
+  "summary": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1587",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1584",
   "tags": {
     "roles": [
       "adjudicator",

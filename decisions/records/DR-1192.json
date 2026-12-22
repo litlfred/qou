@@ -3,11 +3,11 @@
   "id": "DR-1192",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
-  "decides": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
-  "statement": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the q-sphere; neither the network-only draft nor the tetrahedral proton/neutron draft is used.",
+  "title": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
+  "decides": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
+  "statement": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
   "topics": [
-    "mass"
+    "swarm"
   ],
   "participants": [
     {
@@ -27,15 +27,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1215",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1215",
-      "quote": "neiher.,. see sibgling work on aethwer as colimit of netwoerks. lets suppose we are doing a 3 strand calcualtion, say for making a neutron, which goes to q^3 i guess level..... we can build q^3-tetrahredra packing of the q-sphere … (see corputs) … BAD ANGle. not sure what level 0 is supposed to show... is this collision? so why not two q-spheres? i want neutron formation"
+      "ref": "docs/coordination/owner-rulings.md#L1211",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1211",
+      "quote": "At beginning of philosophical ramblings add born quote. \\\" I am now convinced that theoretical physics is actual philosophy,\\\""
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15396",
+      "url": "https://github.com/litlfred/qou/pull/15396"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; mockup `vd/neutron-formation/`"
+      "ref": "branch `claude/born-epigraph-fcqa3b`; issue #15396"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -52,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1215"
+      "note": "from owner-rulings.md line 1211"
     }
   ],
-  "summary": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
+  "summary": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1215",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1211",
   "tags": {
     "roles": [
       "adjudicator",
@@ -82,6 +87,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15396",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

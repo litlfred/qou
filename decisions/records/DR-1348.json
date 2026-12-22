@@ -3,15 +3,13 @@
   "id": "DR-1348",
   "status": "decided",
   "kind": "ruling",
-  "title": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak…",
-  "decides": "Open a draft math PR with the carrier bar-parts Lean lemma?",
-  "statement": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak triplet block; no scored value changes.",
+  "title": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved)",
+  "decides": "Hand PR 14354 (vacuum count = 2, fully proved) to the merge steward?",
+  "statement": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved).",
   "topics": [
-    "lean",
+    "merge",
     "pull-requests",
-    "decision-cards",
-    "knots",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,27 +27,33 @@
   ],
   "options": [
     {
-      "label": "Draft PR, Lean + remark",
+      "label": "Yes, merge 14354",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L163",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L163",
-      "quote": "Draft PR, Lean + remark"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBED1GpnLasLi41erK55YHZ"
+      "ref": "docs/coordination/owner-rulings.md#L160",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L160",
+      "quote": "Yes, merge 14354"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14354",
+      "url": "https://github.com/litlfred/qou/pull/14354"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14270",
+      "url": "https://github.com/litlfred/qou/pull/14270"
+    },
+    {
       "kind": "file",
-      "ref": "`knots-particles-confinement/electroweak-higgs-torus-link-triplet.md`; `QOU/StandardModel/ElectroweakCarrierBarParts.lean`"
+      "ref": "PR #14354, issue #14270"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -66,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 163"
+      "note": "from owner-rulings.md line 160"
     }
   ],
-  "summary": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak…",
+  "summary": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved)",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L163",
+  "targetLabel": "docs/coordination/owner-rulings.md#L160",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +100,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14354",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14270",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

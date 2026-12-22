@@ -2,11 +2,12 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1764",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting…",
-  "decides": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting…",
-  "statement": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting real lattice constants is out of scope until the categorical Bohr radius is proved.",
+  "kind": "ruling",
+  "title": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named…",
+  "decides": "Revive draft PR 14740, which already proves a0 under four premises?",
+  "statement": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named `BohrScaleHypotheses`), then derive the kinetic scale 2m_eτ = ħ².",
   "topics": [
+    "merge",
     "pull-requests",
     "decision-cards",
     "swarm"
@@ -25,22 +26,50 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Revive 14740, then derive τ",
+      "chosen": true
+    },
+    {
+      "label": "Attack κ = αħc first",
+      "chosen": false
+    },
+    {
+      "label": "Record findings only",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1628",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1628"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSZ62t2GJdq58mBYwnB742k"
+      "ref": "docs/coordination/owner-rulings.md#L59",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L59",
+      "quote": "Revive 14740, then derive τ"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14740",
+      "url": "https://github.com/litlfred/qou/pull/14740"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-x0k9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cis9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5cni"
+    },
+    {
       "kind": "file",
-      "ref": "prop:fcc-bragg-reflection"
+      "ref": "PR #14740; `predicted-spectra/bohr-radius-categorical.md`; beans qou-x0k9, qou-cis9, qou-5cni"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -57,14 +86,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1628"
+      "note": "from owner-rulings.md line 59"
     }
   ],
-  "summary": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting…",
+  "summary": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named…",
   "createdAt": "2026-12-21",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1628",
+  "targetLabel": "docs/coordination/owner-rulings.md#L59",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,6 +116,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14740",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

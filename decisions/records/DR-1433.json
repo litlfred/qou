@@ -3,12 +3,13 @@
   "id": "DR-1433",
   "status": "decided",
   "kind": "ruling",
-  "title": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
-  "decides": "Restate the Markov tower rules on presentation C, changing the statement?",
-  "statement": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules (2)–(5) on its finite algebras and the knot factor, and is the block's `lean.ref`. The tower is not restated on the C colimit at `h = q − q⁻¹`.",
+  "title": "Brief D (rest of T2): open a draft math PR for the two proved results (the CPT fold is conjugation by the half twist; `prop:writhe-normalised-markov-invariance` for item 2 of…",
+  "decides": "Restate the six T2 conjectures whose text is false or uncited?",
+  "statement": "Brief D (rest of T2): open a draft math PR for the two proved results (the CPT fold is conjugation by the half twist; `prop:writhe-normalised-markov-invariance` for item 2 of `conj:transfer-matrix-level-independence`), and restate all six T2 conjectures whose text is false or uncited, each to its true or cited form as proposed in the report: `type-b-folding-cpt` (Coxeter-level fold cited, fixed algebra = centraliser of Δ, no algebra-level fold), `force-carrier-intertwining-correspondence` (recorded as refuted at generic q by the exact H₄ table), `crystal-graph-realization`, `root-of-unity-mtc-truncation`, `quantum-peter-weyl`, `quantum-computational-universality` item 2 (each to the cited result, the conjectural part kept as a conjecture).",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
+    "conjectures",
     "knots",
     "swarm"
   ],
@@ -20,6 +21,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -28,7 +35,7 @@
   ],
   "options": [
     {
-      "label": "Keep the text, tower stays generic",
+      "label": "All six as proposed",
       "chosen": true
     }
   ],
@@ -36,29 +43,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L116",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L116",
-      "quote": "Keep the text, tower stays generic"
+      "ref": "docs/coordination/owner-rulings.md#L113",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L113",
+      "quote": "All six as proposed … Open the draft PR … do all … not just T1 … prioritze those related to SM or 8-fold"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14774",
-      "url": "https://github.com/litlfred/qou/pull/14774"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14792",
-      "url": "https://github.com/litlfred/qou/pull/14792"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-img9"
+      "ref": "#14952",
+      "url": "https://github.com/litlfred/qou/pull/14952"
     },
     {
       "kind": "file",
-      "ref": "bean qou-img9 (plan step 5); issue #14774; PR #14792"
+      "ref": "issue #14952; `/mnt/project-files/braid-pullback-2026-12-15/t2-rest-report.md`; branch `claude/project-thread-y2nen6`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -75,18 +73,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 116"
+      "note": "from owner-rulings.md line 113"
     }
   ],
-  "summary": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
+  "summary": "Brief D (rest of T2): open a draft math PR for the two proved results (the CPT fold is conjugation by the half twist; `prop:writhe-normalised-markov-invariance` for item 2 of…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L116",
+  "targetLabel": "docs/coordination/owner-rulings.md#L113",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -100,6 +99,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -108,13 +112,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14774",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14792",
+        "id": "14952",
         "provider": "github",
         "repo": "litlfred/qou"
       }

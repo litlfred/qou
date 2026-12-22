@@ -3,11 +3,15 @@
   "id": "DR-1622",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
-  "decides": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
-  "statement": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅.",
+  "title": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
+  "decides": "What should land from the first N12 attack round?",
+  "statement": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak carrier (it shares no Alexander, Jones or monodromy factor with the triplet), and `conj:categorical-higgs-mechanism` requires the three massive bosons to be linked, lk ≠ 0, not lk = 1.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
+    "mass",
+    "named-choices",
     "knots"
   ],
   "participants": [
@@ -26,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Yes, H5(q) replaces S5",
+      "label": "PR plus content fixes",
       "chosen": true
     }
   ],
@@ -34,13 +38,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1496",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1496",
-      "quote": "Yes, H5(q) replaces S5"
+      "ref": "docs/coordination/owner-rulings.md#L1493",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1493",
+      "quote": "PR plus content fixes"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBqxuN2YnnxxuXksPCDgHpn"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3C6ZbvZeS8pyhpebfzbBoP"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`/mnt/project-files/n12-electroweak-attack-2026-12-18/summary.md`; branch `claude/n12-attack-round1-2026-12-18`"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -57,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1496"
+      "note": "from owner-rulings.md line 1493"
     }
   ],
-  "summary": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
+  "summary": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1496",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1493",
   "tags": {
     "roles": [
       "adjudicator",

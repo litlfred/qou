@@ -3,16 +3,18 @@
   "id": "DR-1800",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
-  "decides": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
-  "statement": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin.",
+  "title": "The three-complex-readings result goes to main as a PR with the ring-first Lean lemma (the bar involution is the star at a unitary point, `QOU/MassTheory/BarIsStarOnUnitary.lean`)…",
+  "decides": "The three-complex-readings result goes to main as a PR with the ring-first Lean lemma (the bar involution is the star at a unitary point, `QOU/MassTheory/BarIsStarOnUnitary.lean`)…",
+  "statement": "The three-complex-readings result goes to main as a PR with the ring-first Lean lemma (the bar involution is the star at a unitary point, `QOU/MassTheory/BarIsStarOnUnitary.lean`) and the audit note `docs/audits/2026-12-15-three-complex-readings.md` only; `conj:binding-qbeta-complex-volume` keeps its difference form for now.",
   "topics": [
     "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
     "paper",
+    "nuclear",
+    "mass",
     "conjectures",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -29,52 +31,37 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "PR: lemma and audit only",
+      "chosen": true
+    },
+    {
+      "label": "PR plus restate on the log",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1619",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1619",
-      "quote": "Open it, bin the old file"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAefHoafCXC2ptyUTxaJUvp"
+      "ref": "docs/coordination/owner-rulings.md#L1380",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1380",
+      "quote": "PR: lemma and audit only"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#17001",
-      "url": "https://github.com/litlfred/qou/pull/17001"
-    },
-    {
       "kind": "bean",
-      "ref": "qou-6cbt"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-730x"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-qek8"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-7cll"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-4jgs"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-sz0i"
+      "ref": "qou-t1n8"
     },
     {
       "kind": "file",
-      "ref": "`mass-theory/thurston-volume-additivity.lean` (to fsh-guts `retired-blocks/mass-theory/`); `lean/QOU/Transcendental/MassTheory/ThurstonVolumeAdditivity.lean`; `lean/QOU/BraidsAndKnots/GBSpectralSequenceConvergence.lean`"
+      "ref": "bean qou-t1n8"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -91,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1619"
+      "note": "from owner-rulings.md line 1380"
     }
   ],
-  "summary": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
+  "summary": "The three-complex-readings result goes to main as a PR with the ring-first Lean lemma (the bar involution is the star at a unitary point, `QOU/MassTheory/BarIsStarOnUnitary.lean`)…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1619",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1380",
   "tags": {
     "roles": [
       "adjudicator",
@@ -121,13 +108,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "17001",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -3,16 +3,13 @@
   "id": "DR-1676",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
-  "decides": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
-  "statement": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes.",
+  "title": "Odd-odd label conflict: score both uses on one table",
+  "decides": "How should I settle the odd-odd label conflict between binding and β-decay Q?",
+  "statement": "Odd-odd label conflict: score both uses on one table.",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "nuclear",
-    "transcendental",
-    "swarm"
+    "nuclear"
   ],
   "participants": [
     {
@@ -28,17 +25,23 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Score both uses on one table",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1549",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1549",
-      "quote": "Restate chart too, admit probes … I rewrite the Lerch and harmonic stages with explicit inverses and drop the Mathlib hypergeometric link; only the probes are admitted. A few more hours."
+      "ref": "docs/coordination/owner-rulings.md#L1543",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1543",
+      "quote": "Score both uses on one table"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRSXPoehZZjvNUtGCnBMVoS"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu7djGfcULcha5e2sXjaCSdk"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -55,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1549"
+      "note": "from owner-rulings.md line 1543"
     }
   ],
-  "summary": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "summary": "Odd-odd label conflict: score both uses on one table",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1549",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1543",
   "tags": {
     "roles": [
       "adjudicator",

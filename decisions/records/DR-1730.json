@@ -3,13 +3,14 @@
   "id": "DR-1730",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Reconcile the forked platform scripts (T11, bean qou-aq9i) one file at a time: one platform PR (when qou is ahead) and one qou PR per script, simplest first; each retired qou copy…",
-  "decides": "Start reconciling the 11 forked platform scripts in qou now?",
-  "statement": "Reconcile the forked platform scripts (T11, bean qou-aq9i) one file at a time: one platform PR (when qou is ahead) and one qou PR per script, simplest first; each retired qou copy goes to the Recycle Bin.",
+  "title": "PR 15460 approved to merge",
+  "decides": "PR 15460 approved to merge",
+  "statement": "PR 15460 approved to merge.",
   "topics": [
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -26,29 +27,17 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "One file at a time",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1596",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1596",
-      "quote": "One file at a time"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-aq9i"
+      "ref": "docs/coordination/owner-rulings.md#L1592",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1592",
+      "quote": "Merge it"
     },
     {
-      "kind": "file",
-      "ref": "bean qou-aq9i; `docs/audits/2026-10-04-workplan-and-migration/T11_fork_deltas_scripts.tsv`"
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWDapaWiU3ZGADTzQgnCCad"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -65,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1596"
+      "note": "from owner-rulings.md line 1592"
     }
   ],
-  "summary": "Reconcile the forked platform scripts (T11, bean qou-aq9i) one file at a time: one platform PR (when qou is ahead) and one qou PR per script, simplest first; each retired qou copy…",
+  "summary": "PR 15460 approved to merge",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1596",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1592",
   "tags": {
     "roles": [
       "adjudicator",

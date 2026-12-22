@@ -2,15 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1793",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
-  "decides": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
-  "statement": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series.",
+  "kind": "ruling",
+  "title": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of…",
+  "decides": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of…",
+  "statement": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of `conj:e-hartree-categorical-derivation`.",
   "topics": [
+    "merge",
     "pull-requests",
     "decision-cards",
-    "accuracy",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,21 +26,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Restate as charge premise",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1594",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1594",
-      "quote": "Derive tail bound"
+      "ref": "docs/coordination/owner-rulings.md#L42",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L42",
+      "quote": "Restate as charge premise … Merge now, then attack κ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#16963",
+      "url": "https://github.com/litlfred/qou/pull/16963"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRZ9d3CYYYuRZYuFm3Gdm4a"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV8Kx378LcZmPKyyMGyeqew"
+      "kind": "file",
+      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean` (`ChargeNormalisation`, `coulombScaleGap_iff_chargeNormalisation`); `predicted-spectra/bohr-model-closure.md`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -58,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1594"
+      "note": "from owner-rulings.md line 42"
     }
   ],
-  "summary": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
+  "summary": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of…",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1594",
+  "targetLabel": "docs/coordination/owner-rulings.md#L42",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,6 +96,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16963",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

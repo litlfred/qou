@@ -3,12 +3,12 @@
   "id": "DR-1205",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "n–p second-order remainder: open a draft PR with the negative audit and probe now, then derive whether the electron class mass carries the tower in a degree-0 ratio (H0)",
-  "decides": "How should I continue on the n–p remainder?",
-  "statement": "n–p second-order remainder: open a draft PR with the negative audit and probe now, then derive whether the electron class mass carries the tower in a degree-0 ratio (H0).",
+  "title": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
+  "decides": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
+  "statement": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart.",
   "topics": [
-    "pull-requests",
     "decision-cards",
+    "paper",
     "mass",
     "swarm"
   ],
@@ -28,51 +28,35 @@
   ],
   "options": [
     {
-      "label": "Draft PR now, then derive",
+      "label": "All three, in that order",
       "chosen": true
-    },
-    {
-      "label": "Derive where the tower sits",
-      "chosen": false
-    },
-    {
-      "label": "Record and stop",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1234",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1234",
-      "quote": "Draft PR now, then derive"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgW6X1G71KNhqw5iQeScjgur"
+      "ref": "docs/coordination/owner-rulings.md#L1232",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1232",
+      "quote": "All three, in that order … Which gap should the quantum-volume result go after next?"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13022",
-      "url": "https://github.com/litlfred/qou/pull/13022"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-np2o"
+      "ref": "#13044",
+      "url": "https://github.com/litlfred/qou/pull/13044"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-08-np-second-order-remainder.md`; issue #13022; bean qou-np2o"
+      "ref": "PR #13044"
     }
   ],
-  "decidedAt": "2026-12-08",
-  "raisedAt": "2026-12-08",
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
   "history": [
     {
-      "at": "2026-12-08",
+      "at": "2026-12-07",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -82,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1234"
+      "note": "from owner-rulings.md line 1232"
     }
   ],
-  "summary": "n–p second-order remainder: open a draft PR with the negative audit and probe now, then derive whether the electron class mass carries the tower in a degree-0 ratio (H0)",
-  "createdAt": "2026-12-08",
+  "summary": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
+  "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1234",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1232",
   "tags": {
     "roles": [
       "adjudicator",
@@ -115,7 +99,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13022",
+        "id": "13044",
         "provider": "github",
         "repo": "litlfred/qou"
       }

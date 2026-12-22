@@ -3,12 +3,14 @@
   "id": "DR-1392",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
-  "decides": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
-  "statement": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q.",
+  "title": "A layer's glossary page that outgrows its 1 MB budget is split by the first letter of the label into fixed ranges, the layer's URL becoming a landing page that links its parts",
+  "decides": "Split qou's 2.6 MB glossary page so it fits the 1 MB limit?",
+  "statement": "A layer's glossary page that outgrows its 1 MB budget is split by the first letter of the label into fixed ranges, the layer's URL becoming a landing page that links its parts.",
   "topics": [
-    "lean",
-    "named-choices"
+    "decision-cards",
+    "site",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,19 +26,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Split by first letter",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1327",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1327",
-      "quote": "QOU axioms should not mention O_q(SU2)!!!!!!! … should not mention even q!"
+      "ref": "docs/coordination/owner-rulings.md#L1324",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1324",
+      "quote": "Split by first letter"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#979",
+      "url": "https://github.com/litlfred/qou/pull/979"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Prove the fusion rule with semisimplicity\""
+      "ref": "litlfred/folio-assistant-core#978, #979"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -53,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1327"
+      "note": "from owner-rulings.md line 1324"
     }
   ],
-  "summary": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
+  "summary": "A layer's glossary page that outgrows its 1 MB budget is split by the first letter of the label into fixed ranges, the layer's URL becoming a landing page that links its parts",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1327",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1324",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +96,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "979",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

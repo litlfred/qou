@@ -3,12 +3,16 @@
   "id": "DR-1469",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
-  "decides": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
-  "statement": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to reading step D1 (Q_β = | ε_flavour(V³)",
+  "title": "All 30 remaining vacuous Lean theorems are restated as honest statements now, in about four PRs and with no further card: the Gram–Plancherel existential (bean qou-ekga), the…",
+  "decides": "All 30 remaining vacuous Lean theorems are restated as honest statements now, in about four PRs and with no further card: the Gram–Plancherel existential (bean qou-ekga), the…",
+  "statement": "All 30 remaining vacuous Lean theorems are restated as honest statements now, in about four PRs and with no further card: the Gram–Plancherel existential (bean qou-ekga), the gauge-chapter equation-of-motion projections (bean qou-1ccx) and the 27 self-assuming projections (bean qou-gydc). Ring-first, no new axioms; each retired theorem goes to fsh-guts.",
   "topics": [
-    "nuclear",
-    "mass"
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "swarm"
   ],
   "participants": [
     {
@@ -18,24 +22,49 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Fix all 30 in batches now",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1348",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1348"
+      "ref": "docs/coordination/owner-rulings.md#L1345",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1345",
+      "quote": "Fix all 30 in batches now"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-ekga"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-1ccx"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gydc"
+    },
+    {
       "kind": "file",
-      "ref": "·E₀). The per-state (divide by 3) normalisation and the post-hoc residue g(1) = 1/2 are not adopted. Owner card tap 12:17Z on option A, verbatim \"Keep the Markov [2]^3 normalisation\" (card T1a, batch decay-mass-errors, relayed by thread \"Drain the milestone backlogs\"). Recorded in docs/audits/2026-1"
+      "ref": "First PR: vacuous Lean batch 1"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -52,18 +81,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1348"
+      "note": "from owner-rulings.md line 1345"
     }
   ],
-  "summary": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
+  "summary": "All 30 remaining vacuous Lean theorems are restated as honest statements now, in about four PRs and with no further card: the Gram–Plancherel existential (bean qou-ekga), the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1348",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1345",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -74,6 +104,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

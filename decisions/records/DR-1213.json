@@ -3,15 +3,14 @@
   "id": "DR-1213",
   "status": "decided",
   "kind": "ruling",
-  "title": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
-  "decides": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
-  "statement": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests whether a(4₁) = 1 − h² follows. reeb-u1-chart-swap and categorical-lichnerowicz become full conjectures.",
+  "title": "The corpus n–p EM term (`SharedCellCoulomb.emNP`, −0.456 / −0.398 MeV) is a scheme-dependent split of `m_n − m_p`, not a term added to the scored R2 cell: under R2 that cell is…",
+  "decides": "The corpus n–p EM term (`SharedCellCoulomb.emNP`, −0.456 / −0.398 MeV) is a scheme-dependent split of `m_n − m_p`, not a term added to the scored R2 cell: under R2 that cell is…",
+  "statement": "The corpus n–p EM term (`SharedCellCoulomb.emNP`, −0.456 / −0.398 MeV) is a scheme-dependent split of `m_n − m_p`, not a term added to the scored R2 cell: under R2 that cell is the whole difference. Nucleon charge sums depend only on the sector (Lean `NucleonChargeSumsSectorOnly`) and α is a function of q, so a strong/EM split needs a scheme. No scored row moves; the ³He − ³H use is unaffected.",
   "topics": [
-    "beans",
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "conjectures",
-    "knots",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -22,45 +21,33 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Whole prop → conjecture; bean to fix def via mirror (Recommended)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L199",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L199",
-      "quote": "Whole prop → conjecture; bean to fix def via mirror (Recommended) … Yes, full conjectures (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L122",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L122",
+      "quote": "Draft PR: audit + Lean + label … go"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVySUHdJeGoZaiLbNp4WK5G"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVcWMe3wYsu5Ja5PfopHiw9"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-s8r4"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ak2j"
-    },
-    {
       "kind": "file",
-      "ref": "beans qou-s8r4, qou-ak2j; drain batch 3"
+      "ref": "`docs/audits/2026-12-11-np-em-accounting-sector-only.md`; `QOU/Nuclear/NucleonChargeSumsSectorOnly.lean`; `QOU/Nuclear/NucleonEMSharedCell.lean` (label)"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -77,19 +64,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 199"
+      "note": "from owner-rulings.md line 122"
     }
   ],
-  "summary": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
+  "summary": "The corpus n–p EM term (`SharedCellCoulomb.emNP`, −0.456 / −0.398 MeV) is a scheme-dependent split of `m_n − m_p`, not a term added to the scored R2 cell: under R2 that cell is…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L199",
+  "targetLabel": "docs/coordination/owner-rulings.md#L122",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -100,11 +86,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

@@ -3,13 +3,13 @@
   "id": "DR-1668",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Odd-odd label conflict: score both uses on one table",
-  "decides": "How should I settle the odd-odd label conflict between binding and β-decay Q?",
-  "statement": "Odd-odd label conflict: score both uses on one table.",
+  "title": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
+  "decides": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
+  "statement": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words (`QOU/Core/HeckeWordAction.lean`), spans are explicit combinations, and faithfulness comes from each Jones word evaluating to a single basis vector (no Orzech). Files: `QOU/Core/HeckeNormalFormBasis.lean`, `QOU/Core/HeckeWedderburnData.lean`, `QOU/Core/HeckeWedderburnSymbolic.lean`.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "nuclear"
+    "transcendental"
   ],
   "participants": [
     {
@@ -27,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Score both uses on one table",
+      "label": "Admit the three files as T3",
       "chosen": true
     }
   ],
@@ -35,13 +35,31 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1538",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1538",
-      "quote": "Score both uses on one table"
+      "ref": "docs/coordination/owner-rulings.md#L1534",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1534",
+      "quote": "Full t2 rewrite … Admit the three files as T3"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRTW9FapfMRPcTEy8gVcW4e"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu7djGfcULcha5e2sXjaCSdk"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuF5fjHGyhFTCsNzzubmbu4Q"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-ja3t"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5vkl"
+    },
+    {
+      "kind": "file",
+      "ref": "beans `qou-ja3t`, `qou-5vkl`; thread \"Close Lean backing gaps and formalise gists\""
     }
   ],
   "decidedAt": "2026-12-19",
@@ -58,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1538"
+      "note": "from owner-rulings.md line 1534"
     }
   ],
-  "summary": "Odd-odd label conflict: score both uses on one table",
+  "summary": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1538",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1534",
   "tags": {
     "roles": [
       "adjudicator",

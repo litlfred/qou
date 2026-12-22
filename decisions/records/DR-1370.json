@@ -3,14 +3,17 @@
   "id": "DR-1370",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the…",
-  "decides": "Add the two proposed conjecture blocks to the paper now?",
-  "statement": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the neutron rows, and `conj:bridge-a-factorizable-action` (class `BridgeAFactorizableAction`) as the primary Bridge A conjecture, with `conj:hecke-monodromy-step-two` as its geometric companion, on every row computed through the Hecke/Markov tower (audit `2026-12-07-bridge-a-one-postulate.md` §6, Tier 1).",
+  "title": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
+  "decides": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
+  "statement": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w` with associativity, (3) the type-A tower and existence of the Ocneanu trace; then it is wired into the MFW framework (`QOU.StandardModel.MFWBraidedTraceDegree`) so existence is no longer citation-only.",
   "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "mass",
-    "conjectures"
+    "named-choices",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,43 +31,33 @@
   ],
   "options": [
     {
-      "label": "Add both, list them on the rows",
+      "label": "A: full build in stages",
       "chosen": true
-    },
-    {
-      "label": "Only the weak amplitude block",
-      "chosen": false
-    },
-    {
-      "label": "Not now",
-      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1305",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1305",
-      "quote": "Add both, list them on the rows"
+      "ref": "docs/coordination/owner-rulings.md#L1302",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1302",
+      "quote": "A: full build in stages"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgLfyfN1LSWhb45u4Z22jays"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBTvUD2ub5a9dn3XgBnoET1"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-8ont"
+      "kind": "pull-request",
+      "ref": "#14229",
+      "url": "https://github.com/litlfred/qou/pull/14229"
     },
     {
-      "kind": "bean",
-      "ref": "qou-xp08"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Derive the weak amplitude and Bridge A\"; beans qou-8ont, qou-xp08"
+      "kind": "pull-request",
+      "ref": "#14228",
+      "url": "https://github.com/litlfred/qou/pull/14228"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -81,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1305"
+      "note": "from owner-rulings.md line 1302"
     }
   ],
-  "summary": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the…",
+  "summary": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1305",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1302",
   "tags": {
     "roles": [
       "adjudicator",
@@ -111,6 +104,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14229",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14228",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,13 +3,11 @@
   "id": "DR-1324",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
-  "decides": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
-  "statement": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ construction), it is computed at the wrong level and is to be rebuilt from a class or link invariant, not rescued by the shortest-word convention.",
+  "title": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "decides": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "statement": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no instance) with a case-(c) block, not as a theorem.",
   "topics": [
-    "nuclear",
-    "named-choices",
-    "knots",
+    "decision-cards",
     "swarm"
   ],
   "participants": [
@@ -26,19 +24,42 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Keep open, cite Jimbo bridge",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1296",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1296",
-      "quote": "should not depend on using shortest weught words... means computing in wrong place"
+      "ref": "docs/coordination/owner-rulings.md#L1293",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1293",
+      "quote": "Keep open, cite Jimbo bridge"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5BsyCEE6A57bUdC7x842vY"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14214",
+      "url": "https://github.com/litlfred/qou/pull/14214"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z4wf"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-apwi"
+    },
+    {
       "kind": "file",
-      "ref": "Owner"
+      "ref": "PR #14214, beans `qou-z4wf`, `qou-apwi`, `prop:sm-colour-schur-weyl-commutant`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -55,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1296"
+      "note": "from owner-rulings.md line 1293"
     }
   ],
-  "summary": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
+  "summary": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1296",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1293",
   "tags": {
     "roles": [
       "adjudicator",
@@ -85,6 +106,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14214",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

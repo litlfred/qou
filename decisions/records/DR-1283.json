@@ -3,16 +3,14 @@
   "id": "DR-1283",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
-  "decides": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
-  "statement": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis.",
+  "title": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
+  "decides": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
+  "statement": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as post-transcription T3; its ring-level half stays at T2 in `ConformalEOM.lean`.",
   "topics": [
+    "lean",
     "pull-requests",
     "decision-cards",
-    "accuracy",
-    "conjectures",
-    "terminology",
-    "swarm"
+    "transcendental"
   ],
   "participants": [
     {
@@ -28,27 +26,34 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Admit as post-transcription T3",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1252",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1252"
+      "ref": "docs/coordination/owner-rulings.md#L1247",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1247",
+      "quote": "Admit as post-transcription T3"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuXqes89r2EoUsFJQpZ42hw5"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14074",
-      "url": "https://github.com/litlfred/qou/pull/14074"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-zjf8"
+      "ref": "#14083",
+      "url": "https://github.com/litlfred/qou/pull/14083"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-zjf8`"
+      "ref": "PR #14083"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -65,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1252"
+      "note": "from owner-rulings.md line 1247"
     }
   ],
-  "summary": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
+  "summary": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1252",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1247",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +103,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14074",
+        "id": "14083",
         "provider": "github",
         "repo": "litlfred/qou"
       }

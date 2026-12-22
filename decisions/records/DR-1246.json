@@ -3,13 +3,12 @@
   "id": "DR-1246",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
-  "decides": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
-  "statement": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work to it.",
+  "title": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
+  "decides": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
+  "statement": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster. The measured counts (21 files, 51 hits) are admitted once with `--rebaseline --admit` as a designed \"detector widened\" admit; from then on they only drain.",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "I'll merge it (Recommended)",
+      "label": "Also cvxpy/Clarabel",
       "chosen": true
     }
   ],
@@ -36,9 +35,9 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1241",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1241",
-      "quote": "I'll merge it (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1238",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1238",
+      "quote": "Also cvxpy/Clarabel"
     }
   ],
   "effects": [
@@ -48,8 +47,12 @@
       "url": "https://github.com/litlfred/qou/pull/13529"
     },
     {
+      "kind": "bean",
+      "ref": "qou-9l34"
+    },
+    {
       "kind": "file",
-      "ref": "PR #13529"
+      "ref": "bean qou-9l34; skill `strangler-guard`; PR #13529"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -66,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1241"
+      "note": "from owner-rulings.md line 1238"
     }
   ],
-  "summary": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
+  "summary": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1241",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1238",
   "tags": {
     "roles": [
       "adjudicator",

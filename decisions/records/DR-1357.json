@@ -3,14 +3,12 @@
   "id": "DR-1357",
   "status": "decided",
   "kind": "ruling",
-  "title": "The aether parameter q is a point of the quadratic extension k′ = k[x]/(x² − δx + 1) of the vacuum ring k = End(𝟙), with δ the loop value; the braiding (so H₃(q) and the photon)…",
-  "decides": "Which of these corpus changes should I make in a PR?",
-  "statement": "The aether parameter q is a point of the quadratic extension k′ = k[x]/(x² − δx + 1) of the vacuum ring k = End(𝟙), with δ the loop value; the braiding (so H₃(q) and the photon) is linear over k′, while δ and h² = δ² − 4 lie in k. Ground the photon tangent space and the pilot-wave scope in braided / pivotal structure (six items of issue #14247); the δ / vacuum-ring pullback of the rest of the corpus is a separate follow-up PR.",
+  "title": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
+  "decides": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
+  "statement": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring; convention D as a ribbon fact), plus step 5 (live blocks = audible blocks) and step 6 (the reading-3 / γγ ILP restated through the ribbon twist, constraints proved, and a preregistered twist-exponent cost probe).",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -29,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "All six, including Lean closure",
+      "label": "All four, in order",
       "chosen": true
     }
   ],
@@ -37,20 +35,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L172",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L172",
-      "quote": "q is (point in) in quadratic extension of vacuum ring. ;;see corpus … You got it. I meant x² − δx+1 … All six, including Lean closure … Separate follow-up PR"
+      "ref": "docs/coordination/owner-rulings.md#L169",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L169",
+      "quote": "All four, in order … Constraints plus twist cost … Add proposition. … Try twist exponent."
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14247",
-      "url": "https://github.com/litlfred/qou/pull/14247"
+      "ref": "#14296",
+      "url": "https://github.com/litlfred/qou/pull/14296"
     },
     {
       "kind": "file",
-      "ref": "issue #14247; `prop:hecke-relations-from-braiding`, `prop:photon-gauge-blind-readout`, `prop:photon-lie-closure-trace-kernel`, `sec:photon-structure-ladder-prose`, `sec:pilot-wave-scope-prose`; Lean `QOU/StandardModel/HeckeRelationsFromBraiding.lean`, `PhotonGaugeBlindReadout.lean`, `PhotonLieClosur"
+      "ref": "issue #14296; audit https://claude.ai/artifact/Fefr6KLyuYfuP5FBqRyYhT"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -67,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 172"
+      "note": "from owner-rulings.md line 169"
     }
   ],
-  "summary": "The aether parameter q is a point of the quadratic extension k′ = k[x]/(x² − δx + 1) of the vacuum ring k = End(𝟙), with δ the loop value; the braiding (so H₃(q) and the photon)…",
+  "summary": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L172",
+  "targetLabel": "docs/coordination/owner-rulings.md#L169",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,7 +98,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14247",
+        "id": "14296",
         "provider": "github",
         "repo": "litlfred/qou"
       }

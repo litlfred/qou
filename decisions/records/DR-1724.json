@@ -3,15 +3,14 @@
   "id": "DR-1724",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15733 approved to merge",
-  "decides": "PR 15733 approved to merge",
-  "statement": "PR 15733 approved to merge.",
+  "title": "The four exploration probes that fail under convention D are migrated to convention D, one PR each: the weight-value transport probe and its Lean file…",
+  "decides": "Migrate the 4 failing convention-C probes to convention D?",
+  "statement": "The four exploration probes that fail under convention D are migrated to convention D, one PR each: the weight-value transport probe and its Lean file (`HeckeTemperleyLieb/MarkovWeightValueTransport.lean`, anchor now `4·num − 3·den = (q−1)²(q+1)²`, pole `(q²+1)²`), the triangle-bond baseline, the proton-net attribution record, and the neutron-minus-proton parity closed forms; a real tension found in the parity probe comes back on a card.",
   "topics": [
     "lean",
-    "merge",
     "pull-requests",
     "decision-cards",
-    "accuracy",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -28,17 +27,43 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Migrate all 4",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1589",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1589",
-      "quote": "Merge it"
+      "ref": "docs/coordination/owner-rulings.md#L1586",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1586",
+      "quote": "Migrate all 4"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9hsvNem1YBWMLnKf5HZD6e"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8U8C98U2vgv1STaJvqQZf9"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#16347",
+      "url": "https://github.com/litlfred/qou/pull/16347"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#16349",
+      "url": "https://github.com/litlfred/qou/pull/16349"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-w3dm"
+    },
+    {
+      "kind": "file",
+      "ref": "PRs #16347, #16349 (the passing re-runs); this PR"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -55,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1589"
+      "note": "from owner-rulings.md line 1586"
     }
   ],
-  "summary": "PR 15733 approved to merge",
+  "summary": "The four exploration probes that fail under convention D are migrated to convention D, one PR each: the weight-value transport probe and its Lean file…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1589",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1586",
   "tags": {
     "roles": [
       "adjudicator",
@@ -85,6 +110,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16347",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "16349",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

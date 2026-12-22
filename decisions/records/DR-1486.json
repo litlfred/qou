@@ -3,13 +3,11 @@
   "id": "DR-1486",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Spin labels (`prop:spin-labels`, bean qou-kd9k) are formalised exactly as cited, in both settings: the classification of simple finite-dimensional modules at q = 1 (Kassel Ch",
-  "decides": "How should spin labels (q = 1 and generic q) be formalised?",
-  "statement": "Spin labels (`prop:spin-labels`, bean qou-kd9k) are formalised exactly as cited, in both settings: the classification of simple finite-dimensional modules at q = 1 (Kassel Ch. V) and for U_q(sl₂) with q not a root of unity (Kassel Ch. VI). A U_q(sl₂) module layer is built for it, alongside the sl₂ layer.",
+  "title": "No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it; the preferred form is an exact algebraic or…",
+  "decides": "No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it; the preferred form is an exact algebraic or…",
+  "statement": "No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it; the preferred form is an exact algebraic or combinatorial formula.",
   "topics": [
-    "beans",
-    "decision-cards",
-    "q0",
+    "nuclear",
     "swarm"
   ],
   "participants": [
@@ -26,37 +24,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A: both, build U_q layer",
-      "chosen": true
-    },
-    {
-      "label": "B: q = 1 only for now",
-      "chosen": false
-    },
-    {
-      "label": "C: skip, do the others first",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1365",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1365",
-      "quote": "A: both, build U_q layer"
+      "ref": "docs/coordination/owner-rulings.md#L1362",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1362",
+      "quote": "I don't want a standard fixed unless we can drive it from qou. … Dispatch a sibling on the other, but I think we want some kind of exact algebraic or combinatorial formula."
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-kd9k"
+      "kind": "pull-request",
+      "ref": "#14466",
+      "url": "https://github.com/litlfred/qou/pull/14466"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-kd9k`; `MathlibExt/Sl2*.lean`"
+      "ref": "#14466, `computations/probes/alpha_step_slope/PREREGISTRATION-stage-x.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -73,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1365"
+      "note": "from owner-rulings.md line 1362"
     }
   ],
-  "summary": "Spin labels (`prop:spin-labels`, bean qou-kd9k) are formalised exactly as cited, in both settings: the classification of simple finite-dimensional modules at q = 1 (Kassel Ch",
+  "summary": "No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it; the preferred form is an exact algebraic or…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1365",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1362",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,6 +88,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14466",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

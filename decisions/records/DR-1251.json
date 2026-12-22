@@ -1,18 +1,19 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1251",
-  "status": "decided",
+  "status": "duplicate",
   "kind": "standing-rule",
-  "title": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
-  "decides": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
-  "statement": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge.",
+  "title": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
+  "decides": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
+  "statement": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\". Each observation is a non-vanishing channel in the braided category plus at most one sign; no measured value enters. Recorded per row for N5 (neutron β decay; conditional on the open trace-to-mass direction), N8 (neutrino helicity; conditional on a framing–helicity dictionary), N24 (the deuteron exists), N32 (CPT mass equality, an equality rather than a process) and N34 (no two-quark hadron); nothing else adopted.",
   "topics": [
-    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "q0",
-    "swarm"
+    "nuclear",
+    "mass",
+    "named-choices",
+    "conjectures",
+    "knots"
   ],
   "participants": [
     {
@@ -30,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Platform CSS PR + re-pin (Recommended)",
+      "label": "Yes: exact sign lemma + named hypothesis",
       "chosen": true
     }
   ],
@@ -38,24 +39,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1463",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1463",
-      "quote": "Platform CSS PR + re-pin (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1245",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1245",
+      "quote": "what about something saying that beta decay happens, which means q was bigger than one … So it's still a choice, but to hide to an observation … Tied to a binary operation either bit K happens or it doesn't … Like the observation of the outcome of a process, so it gets closer to the braided monoid description? … And if we can restate other things in the capital end table like that … Yes: exact sign lemma + named hypothesis … Both, as two draft PRs"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13495",
-      "url": "https://github.com/litlfred/qou/pull/13495"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ufju"
+      "ref": "#13521",
+      "url": "https://github.com/litlfred/qou/pull/13521"
     },
     {
       "kind": "file",
-      "ref": "PR #13495; `index.config.json` consent records"
+      "ref": "intro-named-choices (N5, N8, N24, N32, N34), `TauPositivityThreshold.lean` (#13521), audit 2026-12-11-sign-bits-binary-observations"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -72,14 +69,15 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1463"
+      "note": "from owner-rulings.md line 1245"
     }
   ],
-  "summary": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
+  "duplicateOf": "DR-1250",
+  "summary": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1463",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1245",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,7 +103,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13495",
+        "id": "13521",
         "provider": "github",
         "repo": "litlfred/qou"
       }

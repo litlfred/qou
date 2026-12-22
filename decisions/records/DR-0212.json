@@ -28,7 +28,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L371",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L371",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L371",
       "quote": "modify foreground discussion rules: if you need to think more than a brief period of time, you still dispatch agent so foreground stays open. let user know you are waiting for a report back (how long expected to take, potential outcomes). if needed ask for clarifications. once done update user"
     }
   ],

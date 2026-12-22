@@ -3,16 +3,13 @@
   "id": "DR-1615",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two…",
-  "decides": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two…",
-  "statement": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two quark properties blocks and the Lean docs; (2) τ = σ₀⁶σ₁⁻¹ (closure T(2,6), per the 2026-12-04 confirmation) replaces the Whitehead word, starting with `lepton-mass-tower-canonical` (volume paragraph rewritten: every lepton closure has volume zero) and the fermion–boson table; (3) the up/down definitions say the restriction ν | fixes the strand type and the lepton descent fixes the generation, so the two readings do not compete.",
+  "title": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "decides": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "statement": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this step.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "mass",
-    "swarm"
+    "conjectures",
+    "terminology"
   ],
   "participants": [
     {
@@ -28,29 +25,34 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Seek covariance in vacuum ring",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1489",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1489",
-      "quote": "Fix all three as recommended"
+      "ref": "docs/coordination/owner-rulings.md#L1483",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1483",
+      "quote": "Seek covariance in vacuum ring"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6rugsXXLeo7mjNCHhu3p8r"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#11686",
-      "url": "https://github.com/litlfred/qou/pull/11686"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15486",
-      "url": "https://github.com/litlfred/qou/pull/15486"
+      "ref": "#15461",
+      "url": "https://github.com/litlfred/qou/pull/15461"
     },
     {
       "kind": "file",
-      "ref": "docs/audits/2026-12-18-charm-strange-label-gap.md (PR #15486)"
+      "ref": "`docs/audits/2026-12-18-sm-conditional-ckm.md` §6f; Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean` §13; PR #15461"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -67,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1489"
+      "note": "from owner-rulings.md line 1483"
     }
   ],
-  "summary": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two…",
+  "summary": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1489",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1483",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "11686",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15486",
+        "id": "15461",
         "provider": "github",
         "repo": "litlfred/qou"
       }

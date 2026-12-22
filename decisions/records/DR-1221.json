@@ -2,16 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1221",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
-  "decides": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
-  "statement": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3.",
+  "kind": "ruling",
+  "title": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
+  "decides": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
+  "statement": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled reading in the production row, the preregistration note and the proposition.",
   "topics": [
-    "lean",
-    "beans",
     "decision-cards",
-    "conjectures",
-    "knots"
+    "swarm"
   ],
   "participants": [
     {
@@ -21,42 +18,42 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Option A: shape theorem, G a labelled reading (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1179",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1179",
-      "quote": "Cite item 1, conj 2–3 (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L231",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L231",
+      "quote": "Option A: shape theorem, G a labelled reading (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13419",
-      "url": "https://github.com/litlfred/qou/pull/13419"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-vaxh"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-eocf"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-lxvm"
+      "ref": "#13409",
+      "url": "https://github.com/litlfred/qou/pull/13409"
     },
     {
       "kind": "file",
-      "ref": "`result-completeness`"
+      "ref": "PR #13409"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -73,18 +70,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1179"
+      "note": "from owner-rulings.md line 231"
     }
   ],
-  "summary": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
+  "summary": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
   "createdAt": "2026-12-11",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1179",
+  "targetLabel": "docs/coordination/owner-rulings.md#L231",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -98,6 +96,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -106,7 +109,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13419",
+        "id": "13409",
         "provider": "github",
         "repo": "litlfred/qou"
       }

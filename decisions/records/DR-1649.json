@@ -2,15 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1649",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters",
-  "decides": "How should the refuted Q-beta spectral bridge conjecture be handled in the rework?",
-  "statement": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters.",
+  "kind": "ruling",
+  "title": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
+  "decides": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
+  "statement": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)².",
   "topics": [
     "decision-cards",
-    "named-choices",
-    "conjectures",
-    "swarm"
+    "alpha-em",
+    "terminology"
   ],
   "participants": [
     {
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Retire it to fsh-guts",
+      "label": "Use h² everywhere",
       "chosen": true
     }
   ],
@@ -36,29 +35,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1503",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1503",
-      "quote": "Retire it to fsh-guts"
+      "ref": "docs/coordination/owner-rulings.md#L62",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L62",
+      "quote": "Use h² everywhere"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtj8obVw3oaEeJVfhtwj2r"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9UXAtLRtMA4ciccx9qdeeF"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14945",
-      "url": "https://github.com/litlfred/qou/pull/14945"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14243",
-      "url": "https://github.com/litlfred/qou/pull/14243"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14243"
+      "ref": "`docs/audits/2026-12-19-form-b-alpha-cubic-h-vs-hbar.md`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -75,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1503"
+      "note": "from owner-rulings.md line 62"
     }
   ],
-  "summary": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters",
+  "summary": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
   "createdAt": "2026-12-19",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1503",
+  "targetLabel": "docs/coordination/owner-rulings.md#L62",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,19 +94,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14945",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14243",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

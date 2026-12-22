@@ -3,14 +3,13 @@
   "id": "DR-1782",
   "status": "decided",
   "kind": "ruling",
-  "title": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain…",
-  "decides": "Admit the stage-T3 Module.End files in PRs 15891, 15906 and 16013?",
-  "statement": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain later: `QOU/StandardModel/ConjugateSectorMassAllN.lean` (15891); the five `GaugeCommutant*` files (15906); `RankTwoProductFormModel.lean` and `RankTwoProductFormGlue.lean` (16013). The steward lands 15891, 15906, then 16013.",
+  "title": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows",
+  "decides": "Apply the proposed fixes for the hand-checked audit findings?",
+  "statement": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows. No number moves.",
   "topics": [
-    "lean",
-    "merge",
     "pull-requests",
     "decision-cards",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -27,34 +26,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Apply both groups, one PR",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L39",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L39",
-      "quote": "Admit all three at T3"
+      "ref": "docs/coordination/owner-rulings.md#L26",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L26",
+      "quote": "Apply both groups, one PR"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15891",
-      "url": "https://github.com/litlfred/qou/pull/15891"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15906",
-      "url": "https://github.com/litlfred/qou/pull/15906"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#16013",
-      "url": "https://github.com/litlfred/qou/pull/16013"
+      "kind": "bean",
+      "ref": "qou-da6d"
     },
     {
       "kind": "file",
-      "ref": "PRs #15891, #15906, #16013"
+      "ref": "Proposal: https://claude.ai/artifact/YZnn3G9NeQnW8xD6XcfLvC; audit docs `docs/audits/*roundtrip-blind-audit-pass1[6-9].md`, pass 20; bean qou-da6d"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -71,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 39"
+      "note": "from owner-rulings.md line 26"
     }
   ],
-  "summary": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain…",
+  "summary": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L39",
+  "targetLabel": "docs/coordination/owner-rulings.md#L26",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,25 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15891",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15906",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "16013",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

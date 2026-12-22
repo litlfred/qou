@@ -3,14 +3,12 @@
   "id": "DR-1616",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
-  "decides": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
-  "statement": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to fsh-guts.",
+  "title": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
+  "decides": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
+  "statement": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation reversal (`Xᵀ E_s X ∝ E_sᵀ`); for q ≠ ±1 this implies the orientation-odd flip premise. Identifying τ(V) with the H¹ multiplicity plane is a stated interpretation step.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "mass",
-    "swarm"
+    "terminology"
   ],
   "participants": [
     {
@@ -26,19 +24,37 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Restate over the vacuum ring",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1490",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1490",
-      "quote": "Sweep all, re-derive results"
+      "ref": "docs/coordination/owner-rulings.md#L1484",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1484",
+      "quote": "Restate over the vacuum ring"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMPNPUr9rhiJxgipmn4ugEPF"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-cfkj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-89sw"
+    },
+    {
       "kind": "file",
-      "ref": "docs/audits/2026-12-18-tau-word-sweep.md"
+      "ref": "`docs/audits/2026-12-18-sm-conditional-ckm.md` §6h; Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean` §14; beans qou-cfkj, qou-89sw"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -55,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1490"
+      "note": "from owner-rulings.md line 1484"
     }
   ],
-  "summary": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
+  "summary": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1490",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1484",
   "tags": {
     "roles": [
       "adjudicator",

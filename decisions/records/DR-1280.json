@@ -2,15 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1280",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
-  "decides": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
-  "statement": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as post-transcription T3; its ring-level half stays at T2 in `ConformalEOM.lean`.",
+  "kind": "ruling",
+  "title": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial…",
+  "decides": "Fix the two result statements that say more than their Lean proves?",
+  "statement": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial and item 6 stops at the mirror-exchanged idempotents (S ≅ R × R not claimed).",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "transcendental"
+    "knots"
   ],
   "participants": [
     {
@@ -28,32 +27,23 @@
   ],
   "options": [
     {
-      "label": "Admit as post-transcription T3",
+      "label": "A: Narrow both statements",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1247",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1247",
-      "quote": "Admit as post-transcription T3"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuXqes89r2EoUsFJQpZ42hw5"
+      "ref": "docs/coordination/owner-rulings.md#L186",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L186",
+      "quote": "A: Narrow both statements"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14083",
-      "url": "https://github.com/litlfred/qou/pull/14083"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14083"
+      "ref": "PR 14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -70,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1247"
+      "note": "from owner-rulings.md line 186"
     }
   ],
-  "summary": "`QOU/MathlibExt/ConformalEOMRank.lean` (rank count of graded pieces: scalar derivatives modulo □φ = 0 number N(k+2) − N(k)) is admitted past the pre-transcription ratchet as…",
+  "summary": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial…",
   "createdAt": "2026-12-13",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1247",
+  "targetLabel": "docs/coordination/owner-rulings.md#L186",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +90,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14083",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

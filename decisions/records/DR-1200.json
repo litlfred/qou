@@ -3,15 +3,12 @@
   "id": "DR-1200",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Apply every rank-two labelling fix (R1 to R12 required, C1 to C5 recommended, Lean repoints L1 to L3) in one PR; the downstream cone is labelled through its `uses` link to…",
-  "decides": "Apply the rank-two fixes now that Lean derives rank two from N46?",
-  "statement": "Apply every rank-two labelling fix (R1 to R12 required, C1 to C5 recommended, Lean repoints L1 to L3) in one PR; the downstream cone is labelled through its `uses` link to `conj:fibre-polynomial-growth` (N46), with no per-block notes.",
+  "title": "In the rebuilt dictionary, W = σ₀⁴ and Z = σ₀⁶ are Conditional on `conj:electroweak-higgs-torus-link-triplet`, and the Higgs boson σ₀⁸ stays Open (the 2026-12-04 ruling stands)",
+  "decides": "Which status should the dictionary give the W, Z and Higgs boson words?",
+  "statement": "In the rebuilt dictionary, W = σ₀⁴ and Z = σ₀⁶ are Conditional on `conj:electroweak-higgs-torus-link-triplet`, and the Higgs boson σ₀⁸ stays Open (the 2026-12-04 ruling stands). `def:w-boson`, `def:z-boson` and `def:higgs-boson` (added 2026-12-07 with no ruling) are flagged for rewording later, with the owner's consent first.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "named-choices",
-    "knots"
+    "conjectures"
   ],
   "participants": [
     {
@@ -29,27 +26,35 @@
   ],
   "options": [
     {
-      "label": "All fixes, rely on the N46 link",
+      "label": "Conditional, Higgs Open",
       "chosen": true
+    },
+    {
+      "label": "Follow the new blocks: Defined",
+      "chosen": false
+    },
+    {
+      "label": "All three Open",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1223",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1223",
-      "quote": "All fixes, rely on the N46 link"
+      "ref": "docs/coordination/owner-rulings.md#L1220",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1220",
+      "quote": "Conditional, Higgs Open"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgT9HieWwawg4U6FWx75UJpB"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ihvf"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-qou-ihvf-rank-two-status.md` §4; bean `qou-ihvf`"
+      "ref": "thread \"Plan the paper's illustrations\"; dictionary rebuild"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -66,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1223"
+      "note": "from owner-rulings.md line 1220"
     }
   ],
-  "summary": "Apply every rank-two labelling fix (R1 to R12 required, C1 to C5 recommended, Lean repoints L1 to L3) in one PR; the downstream cone is labelled through its `uses` link to…",
+  "summary": "In the rebuilt dictionary, W = σ₀⁴ and Z = σ₀⁶ are Conditional on `conj:electroweak-higgs-torus-link-triplet`, and the Higgs boson σ₀⁸ stays Open (the 2026-12-04 ruling stands)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1223",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1220",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,13 +3,13 @@
   "id": "DR-1785",
   "status": "decided",
   "kind": "ruling",
-  "title": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of…",
-  "decides": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of…",
-  "statement": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of `conj:e-hartree-categorical-derivation`.",
+  "title": "The collision-network figure uses the class-level signed network: Goldman–Kauffman signed edges (crossing sign times shading side) and the braid-invariant R_eff per bond exponent…",
+  "decides": "Which collision-network figure should the paper use after the class-level result?",
+  "statement": "The collision-network figure uses the class-level signed network: Goldman–Kauffman signed edges (crossing sign times shading side) and the braid-invariant R_eff per bond exponent; no current-crowding shares.",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
+    "paper",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -26,30 +26,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate as charge premise",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L42",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L42",
-      "quote": "Restate as charge premise … Merge now, then attack κ"
+      "ref": "docs/coordination/owner-rulings.md#L31",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L31",
+      "quote": "Signed network, class level"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1tDFpNRtxQB2p36cM7LX2X"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16963",
-      "url": "https://github.com/litlfred/qou/pull/16963"
-    },
-    {
       "kind": "file",
-      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean` (`ChargeNormalisation`, `coulombScaleGap_iff_chargeNormalisation`); `predicted-spectra/bohr-model-closure.md`"
+      "ref": "`computations/probes/collision_network_class_level/RESULTS.md`; project files `illustrations-plan-2026-12-07/vd/collision-class/final/`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -66,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 42"
+      "note": "from owner-rulings.md line 31"
     }
   ],
-  "summary": "Restate the Coulomb gap (item 4 of `conj:bohr-model-closure`) as the charge premise: κ = e² (Green pair energy) and e² = α₀ ħ_q c_q ħc, the same open normalisation as item 3 of…",
+  "summary": "The collision-network figure uses the class-level signed network: Goldman–Kauffman signed edges (crossing sign times shading side) and the braid-invariant R_eff per bond exponent…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L42",
+  "targetLabel": "docs/coordination/owner-rulings.md#L31",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,13 +89,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16963",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

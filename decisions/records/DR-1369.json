@@ -3,12 +3,13 @@
   "id": "DR-1369",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
-  "decides": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
-  "statement": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`). Each swarm manager opens one work item under it for the swarm it manages; that work item is the swarm handover document, updated as the swarm runs and pushed to the beans branch at least every 30 minutes, so an older item marks a stale manager. Swarm managers check for other active swarm managers under the milestone and coordinate with them through work items. Every new or changed skill and tool is defined in the KG.",
+  "title": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10",
+  "decides": "Open a math PR for the abelian Bring braid-image result?",
+  "statement": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10.",
   "topics": [
-    "beans",
-    "knowledge-graph",
+    "pull-requests",
+    "decision-cards",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -25,31 +26,37 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Open the PR",
+      "chosen": true
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1304",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1304",
-      "quote": "I want to update the swarm management processes. All swarms should go under a single milestone for swarm management. If it doesn't exist, it should be created. Each swarm manager creates a work item underneath that milestone for this one that they're managing. That work item is the handover document which as they manage this form they give updates to and push to the repo Branch at least every 30 minutes. This is a way that we can tell if a swarm manager has stole or not. Updating of the swarm work item. Make sure this is documented as proper subprocesses and linked to existing processes … Make"
+      "ref": "docs/coordination/owner-rulings.md#L1301",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1301",
+      "quote": "Open the PR"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu24x71vThLdR5nJYj4Un663"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-swrm"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ho13"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-cohd"
+      "ref": "qou-60sp"
     },
     {
       "kind": "file",
-      "ref": "thread \"Document swarm-manager handover process\""
+      "ref": "bean `qou-60sp`; `docs/audits/2026-12-14-bring-theta-abelian-images.md`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -66,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1304"
+      "note": "from owner-rulings.md line 1301"
     }
   ],
-  "summary": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
+  "summary": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1304",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1301",
   "tags": {
     "roles": [
       "adjudicator",

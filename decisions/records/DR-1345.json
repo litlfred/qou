@@ -3,13 +3,13 @@
   "id": "DR-1345",
   "status": "decided",
   "kind": "ruling",
-  "title": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved)",
-  "decides": "Hand PR 14354 (vacuum count = 2, fully proved) to the merge steward?",
-  "statement": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved).",
+  "title": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card",
+  "decides": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card",
+  "statement": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card.",
   "topics": [
-    "merge",
-    "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "nuclear",
+    "q0"
   ],
   "participants": [
     {
@@ -25,35 +25,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Yes, merge 14354",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L160",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L160",
-      "quote": "Yes, merge 14354"
+      "ref": "docs/coordination/owner-rulings.md#L157",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L157",
+      "quote": "Go. Try"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14354",
-      "url": "https://github.com/litlfred/qou/pull/14354"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14270",
-      "url": "https://github.com/litlfred/qou/pull/14270"
+      "ref": "#14257",
+      "url": "https://github.com/litlfred/qou/pull/14257"
     },
     {
       "kind": "file",
-      "ref": "PR #14354, issue #14270"
+      "ref": "PR #14257, `computations/probes/heavy_overbinding_macroscopic/`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -70,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 160"
+      "note": "from owner-rulings.md line 157"
     }
   ],
-  "summary": "Merge PR #14354 (Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) ≅ K², fully proved)",
+  "summary": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L160",
+  "targetLabel": "docs/coordination/owner-rulings.md#L157",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,13 +92,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14354",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14270",
+        "id": "14257",
         "provider": "github",
         "repo": "litlfred/qou"
       }

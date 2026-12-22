@@ -3,12 +3,12 @@
   "id": "DR-1754",
   "status": "decided",
   "kind": "ruling",
-  "title": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an…",
-  "decides": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an…",
-  "statement": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an arbitrary ring. Also run the photon-exchange probe for κ = αħc with braid relations and vertex-operator modes (preregistered).",
+  "title": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠…",
+  "decides": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠…",
+  "statement": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠ 0; δ a non-zero-divisor of k).",
   "topics": [
-    "decision-cards",
-    "knots",
+    "lean",
+    "alpha-em",
     "swarm"
   ],
   "participants": [
@@ -25,19 +25,13 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Run the exchange probe",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L56",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L56",
-      "quote": "And look at the twisted dirac from Franme coaction. Pull.statements back to vacuum ring … Did you check braid relations and verex operators? … Run the exchange probe"
+      "ref": "docs/coordination/owner-rulings.md#L48",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L48",
+      "quote": "Make sure you can leave and prove all assertions. Does this help us derive the closing gaps?"
     }
   ],
   "effects": [
@@ -48,7 +42,7 @@
     },
     {
       "kind": "file",
-      "ref": "PR #16848; Lean `QOU/Observations/BohrVacuumRing.lean`; project files `bohr-kappa-2026-12-21/`"
+      "ref": "`mass-theory/em-coupling-projection.md`; PR #16848"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -65,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 56"
+      "note": "from owner-rulings.md line 48"
     }
   ],
-  "summary": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an…",
+  "summary": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L56",
+  "targetLabel": "docs/coordination/owner-rulings.md#L48",
   "tags": {
     "roles": [
       "adjudicator",

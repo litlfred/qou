@@ -3,12 +3,15 @@
   "id": "DR-1297",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
-  "decides": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
-  "statement": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM unitarity), and the colour rows cite the q-correct `ColourBridgeQ` (Jimbo coproduct, proved `sl₃` instance); the old `ColourBridge` stays as the recorded q = 1 negative.",
+  "title": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "decides": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "statement": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "mass"
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Adopt both",
+      "label": "Departure from classical (h-order)",
       "chosen": true
     }
   ],
@@ -34,28 +37,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1267",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1267",
-      "quote": "Adopt both"
+      "ref": "docs/coordination/owner-rulings.md#L1264",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1264",
+      "quote": "Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order. Owner card tap 13:55Z, card `cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757`, thread \"Assess q-order of dimension 6+ operators (Opus)\", verbatim option: *\"Departure from classical (h-order)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu4TeK9bdKLHPs8YSLsbUm77"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14115",
-      "url": "https://github.com/litlfred/qou/pull/14115"
+      "ref": "#14068",
+      "url": "https://github.com/litlfred/qou/pull/14068"
     },
     {
       "kind": "bean",
-      "ref": "qou-z4wf"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14115, bean `qou-z4wf`, thread \"Fix strong-CP and colour-bridge classes\""
+      "ref": "qou-ase8"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -72,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1267"
+      "note": "from owner-rulings.md line 1264"
     }
   ],
-  "summary": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
+  "summary": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1267",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1264",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,7 +104,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14115",
+        "id": "14068",
         "provider": "github",
         "repo": "litlfred/qou"
       }

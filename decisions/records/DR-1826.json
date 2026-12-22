@@ -3,12 +3,15 @@
   "id": "DR-1826",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
-  "decides": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
-  "statement": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G, state bundle 𝒮, or the category 𝐂), linking `ex:c-quantum-universe` where the piece is defined; blocks that used none of them just say \"a quantum observable universe\". `ex:c-quantum-universe` defines the pieces without the tuple notation; the remark `rem:brings-qou-4tuple` keeps its label and is retitled \"QOU data for Bring's surface\".",
+  "title": "Add erratum E3.12 to the 2005 thesis edition: the \"if\" direction of Theorem 3.1.3 (Buchberger) fails when products of basis monomials vanish; the printed theorem stays, with the…",
+  "decides": "Add erratum E3.12 to the 2005 thesis edition: the \"if\" direction of Theorem 3.1.3 (Buchberger) fails when products of basis monomials vanish; the printed theorem stays, with the…",
+  "statement": "Add erratum E3.12 to the 2005 thesis edition: the \"if\" direction of Theorem 3.1.3 (Buchberger) fails when products of basis monomials vanish; the printed theorem stays, with the corrected hypothesis and a Lean counterexample beside it.",
   "topics": [
-    "transcendental",
-    "terminology"
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,19 +27,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1647",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1647",
-      "quote": "What blocks actually use yhat tuple definition? … Yeah, let's get rid of the tuple and just reference what's actually needed."
+      "ref": "docs/coordination/owner-rulings.md#L1644",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1644",
+      "quote": "Open the PR"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgH6HqykJo6FeqeVDKDzyBxx"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "PR (drop the tuple)"
+      "kind": "bean",
+      "ref": "qou-e312"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -53,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1647"
+      "note": "from owner-rulings.md line 1644"
     }
   ],
-  "summary": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
+  "summary": "Add erratum E3.12 to the 2005 thesis edition: the \"if\" direction of Theorem 3.1.3 (Buchberger) fails when products of basis monomials vanish; the printed theorem stays, with the…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1647",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1644",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,14 +3,15 @@
   "id": "DR-1684",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
-  "decides": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
-  "statement": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first.",
+  "title": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "decides": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "statement": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes.",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
-    "q0",
-    "terminology",
+    "nuclear",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -27,29 +28,17 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Try it under reading 1 (m = 1)",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1557",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1557",
-      "quote": "Build the q-Clifford spin lift first … New thread to construct the spin lift on SU_q(2). This may take days and may not exist (no bicovariant q-Levi-Civita). D3 waits for it."
+      "ref": "docs/coordination/owner-rulings.md#L1554",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1554",
+      "quote": "Restate chart too, admit probes … I rewrite the Lerch and harmonic stages with explicit inverses and drop the Mathlib hypergeometric link; only the probes are admitted. A few more hours."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5KMZuud2pZSezzQKLyP5tu"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "file",
-      "ref": "`docs/audits/2026-12-19-dirac-operator-usage-audit.md` §6; `docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §9 open item 3"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRSXPoehZZjvNUtGCnBMVoS"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -66,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1557"
+      "note": "from owner-rulings.md line 1554"
     }
   ],
-  "summary": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
+  "summary": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1557",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1554",
   "tags": {
     "roles": [
       "adjudicator",

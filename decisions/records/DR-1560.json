@@ -2,19 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1560",
   "status": "decided",
-  "kind": "ruling",
-  "title": "N65 (lattice correlation length) is merged into N64, not retired as derived: the N64 row gains a second clause, that the mass term of the lattice field is taken to be the bulk…",
-  "decides": "Where should the mass-term premise behind the N65 (correlation-length) retirement live?",
-  "statement": "N65 (lattice correlation length) is merged into N64, not retired as derived: the N64 row gains a second clause, that the mass term of the lattice field is taken to be the bulk quantum-pressure gap | Q | = (q − 1)²/q of Standard-Model row 34, and the correlation length q = e^{a/ξ} is equivalent to that clause. Register stays at 16 counted.",
+  "kind": "standing-rule",
+  "title": "The JSJ volume-linearity conjecture gains the proved trace statement (the atom trace is a product over nucleons and bonds) and keeps the volume claim open, noting the production…",
+  "decides": "The JSJ volume-linearity conjecture gains the proved trace statement (the atom trace is a product over nucleons and bonds) and keeps the volume claim open, noting the production…",
+  "statement": "The JSJ volume-linearity conjecture gains the proved trace statement (the atom trace is a product over nucleons and bonds) and keeps the volume claim open, noting the production nucleon blocks are not braids.",
   "topics": [
-    "lean",
-    "merge",
     "decision-cards",
     "paper",
-    "mass",
-    "named-choices",
-    "terminology",
-    "swarm"
+    "conjectures",
+    "knots"
   ],
   "participants": [
     {
@@ -24,57 +20,35 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "State it in the N64 row (Recommended)",
-      "chosen": true
-    },
-    {
-      "label": "Reinstate N65 as its own row",
-      "chosen": false
-    },
-    {
-      "label": "Leave it; track it",
-      "chosen": false
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L86",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L86",
-      "quote": "State it in the N64 row (Recommended) … also B"
+      "ref": "docs/coordination/owner-rulings.md#L1438",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1438"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15426",
-      "url": "https://github.com/litlfred/qou/pull/15426"
+      "kind": "bean",
+      "ref": "qou-jsjv"
     },
     {
       "kind": "file",
-      "ref": "`introduction/intro-named-choices.md` (rows N64, N65, dependency list); `docs/audits/2026-12-17-n65-n67-retirement-recheck.md`; PR #15426"
+      "ref": "thread \"Prove the nuclear pole-order pullbacks\"; bean qou-jsjv"
     }
   ],
-  "decidedAt": "2026-12-17",
-  "raisedAt": "2026-12-17",
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
   "history": [
     {
-      "at": "2026-12-17",
+      "at": "2026-12-15",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -84,19 +58,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 86"
+      "note": "from owner-rulings.md line 1438"
     }
   ],
-  "summary": "N65 (lattice correlation length) is merged into N64, not retired as derived: the N64 row gains a second clause, that the mass term of the lattice field is taken to be the bulk…",
-  "createdAt": "2026-12-17",
-  "priority": "high",
+  "summary": "The JSJ volume-linearity conjecture gains the proved trace statement (the atom trace is a product over nucleons and bonds) and keeps the volume claim open, noting the production…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L86",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1438",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -110,23 +83,11 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15426",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

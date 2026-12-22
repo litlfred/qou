@@ -3,13 +3,14 @@
   "id": "DR-1735",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open the math PRs for the quantum-pressure boundary-flux theorem and the mirror-volume lemma",
-  "decides": "Open the math PRs for the quantum-pressure boundary-flux theorem and the mirror-volume lemma",
-  "statement": "Open the math PRs for the quantum-pressure boundary-flux theorem and the mirror-volume lemma.",
+  "title": "PR 15783 approved to merge",
+  "decides": "PR 15783 approved to merge",
+  "statement": "PR 15783 approved to merge.",
   "topics": [
+    "merge",
     "pull-requests",
     "decision-cards",
-    "paper",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -30,16 +31,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1601",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1601"
+      "ref": "docs/coordination/owner-rulings.md#L1597",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1597",
+      "quote": "Merge it"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgXjmvdDMP25yjEMBVkz33g5"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7gBjGUqYXVVMT5b27rYkS8"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XCGMsPMqEuujWtXVstkmY"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -56,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1601"
+      "note": "from owner-rulings.md line 1597"
     }
   ],
-  "summary": "Open the math PRs for the quantum-pressure boundary-flux theorem and the mirror-volume lemma",
+  "summary": "PR 15783 approved to merge",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1601",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1597",
   "tags": {
     "roles": [
       "adjudicator",

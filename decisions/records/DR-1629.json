@@ -3,12 +3,12 @@
   "id": "DR-1629",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Clause 2 of `ident:bring-a4-seesaw-pmns-weinberg-lock` is restated as A₄ trimaximal TM₂: it claims only what A₄ forces, one column (1,1,1)/√3, with one angle and one phase left…",
-  "decides": "Clause 2 of `ident:bring-a4-seesaw-pmns-weinberg-lock` is restated as A₄ trimaximal TM₂: it claims only what A₄ forces, one column (1,1,1)/√3, with one angle and one phase left…",
-  "statement": "Clause 2 of `ident:bring-a4-seesaw-pmns-weinberg-lock` is restated as A₄ trimaximal TM₂: it claims only what A₄ forces, one column (1,1,1)/√3, with one angle and one phase left free. TBM is not claimed from A₄ (Lam 2008: TBM needs S₄).",
+  "title": "q-tetrahedra and folding get a dedicated pre-τ section of Braid interactions; the Podleś q-sphere and 6j Leonard pairs go in Models; research pulling the q-sphere algebra back…",
+  "decides": "q-tetrahedra and folding get a dedicated pre-τ section of Braid interactions; the Podleś q-sphere and 6j Leonard pairs go in Models; research pulling the q-sphere algebra back…",
+  "statement": "q-tetrahedra and folding get a dedicated pre-τ section of Braid interactions; the Podleś q-sphere and 6j Leonard pairs go in Models; research pulling the q-sphere algebra back before τ via L_V → A.",
   "topics": [
     "decision-cards",
-    "swarm"
+    "knots"
   ],
   "participants": [
     {
@@ -26,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Restate as A4 trimaximal (TM2)",
+      "label": "Yes, and research the q-sphere pullback",
       "chosen": true
     }
   ],
@@ -34,19 +34,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1508",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1508",
-      "quote": "Which flavour symmetry should the PMNS clause use, given A4 cannot give tribimaximal? … Restate as A4 trimaximal (TM2) … Clause 2 claims only what A4 forces: one column of 1/3. Smallest honest change."
+      "ref": "docs/coordination/owner-rulings.md#L1500",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1500",
+      "quote": "Yes, and research the q-sphere pullback … we need q-tetraheddra before non-abelian Stokes."
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6b41wowTGrc5DGpkQxjMrZ"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "file",
-      "ref": "`docs/audits/2026-12-18-sm-conditional-pmns.md`; `QOU/StandardModel/BringA4SeesawPMNSAudit.lean`; probe `computations/probes/pmns_bring_residual_symmetry/`"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM9XVR7zrwwtRDSZgappZTPa"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -63,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1508"
+      "note": "from owner-rulings.md line 1500"
     }
   ],
-  "summary": "Clause 2 of `ident:bring-a4-seesaw-pmns-weinberg-lock` is restated as A₄ trimaximal TM₂: it claims only what A₄ forces, one column (1,1,1)/√3, with one angle and one phase left…",
+  "summary": "q-tetrahedra and folding get a dedicated pre-τ section of Braid interactions; the Podleś q-sphere and 6j Leonard pairs go in Models; research pulling the q-sphere algebra back…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1508",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1500",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,14 +3,13 @@
   "id": "DR-1505",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The result that c₂ = 0 for every nucleus (every A, Z, N) on the ruled γγ bonds, whenever the bond's 3-cycle meets two or more nucleons, goes in as a PR with the preregistered…",
-  "decides": "Open a PR for the result that c2 = 0 for every nucleus on γγ bonds?",
-  "statement": "The result that c₂ = 0 for every nucleus (every A, Z, N) on the ruled γγ bonds, whenever the bond's 3-cycle meets two or more nucleons, goes in as a PR with the preregistered probe and its results only; no Lean for all A and no content-block change in this PR.",
+  "title": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
+  "decides": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
+  "statement": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2, qou-gdvu) are scrapped with a note, because the citation is their status. The eight internal Lean gaps stay as one Lean tranche.",
   "topics": [
     "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,42 +26,38 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "PR: probe and results",
-      "chosen": true
-    },
-    {
-      "label": "PR plus Lean for all A",
-      "chosen": false
-    },
-    {
-      "label": "Keep it on the branch",
-      "chosen": false
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1385",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1385",
-      "quote": "PR: probe and results"
+      "ref": "docs/coordination/owner-rulings.md#L1382",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1382"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14878",
-      "url": "https://github.com/litlfred/qou/pull/14878"
+      "kind": "bean",
+      "ref": "qou-76q6"
     },
     {
       "kind": "bean",
-      "ref": "qou-qqm4"
+      "ref": "qou-aguv"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-w8z3"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-xes2"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gdvu"
     },
     {
       "kind": "file",
-      "ref": "bean qou-qqm4; issue #14878; `computations/probes/qqm4_gg_c2/`"
+      "ref": "thread \"Probe lattice stiffness and anisotropy\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -79,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1385"
+      "note": "from owner-rulings.md line 1382"
     }
   ],
-  "summary": "The result that c₂ = 0 for every nucleus (every A, Z, N) on the ruled γγ bonds, whenever the bond's 3-cycle meets two or more nucleons, goes in as a PR with the preregistered…",
+  "summary": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1385",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1382",
   "tags": {
     "roles": [
       "adjudicator",
@@ -109,13 +104,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14878",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

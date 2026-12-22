@@ -3,13 +3,17 @@
   "id": "DR-1529",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering",
-  "decides": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering",
-  "statement": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering.",
+  "title": "Electron shells are indexed by characters",
+  "decides": "Electron shells are indexed by characters",
+  "statement": "Electron shells are indexed by characters.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "knots"
+    "site",
+    "mass",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,22 +29,30 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "A. Restate in the open PR",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1409",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1409"
+      "ref": "docs/coordination/owner-rulings.md#L1406",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1406",
+      "quote": "A. Restate in the open PR"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-hu1f"
+      "kind": "pull-request",
+      "ref": "#14931",
+      "url": "https://github.com/litlfred/qou/pull/14931"
     },
     {
       "kind": "file",
-      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
+      "ref": "thread \"Probe lattice stiffness and anisotropy\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -57,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1409"
+      "note": "from owner-rulings.md line 1406"
     }
   ],
-  "summary": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering",
+  "summary": "Electron shells are indexed by characters",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1409",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1406",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14931",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

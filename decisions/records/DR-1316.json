@@ -3,12 +3,12 @@
   "id": "DR-1316",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "No ruling on a second Higgs doublet: all options stay open",
-  "decides": "No ruling on a second Higgs doublet: all options stay open",
-  "statement": "No ruling on a second Higgs doublet: all options stay open.",
+  "title": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "decides": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "statement": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP ground state under capacity −χ(Σ₄) = 6 (unique optimum {1,2,3}). The row stays named for the Higgs slot.",
   "topics": [
-    "lean",
     "decision-cards",
+    "mass",
     "named-choices",
     "swarm"
   ],
@@ -26,36 +26,39 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Yes, add both lines",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1287",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1287",
-      "quote": "keep all options open. no ruling.."
+      "ref": "docs/coordination/owner-rulings.md#L1284",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1284",
+      "quote": "Yes, add both lines"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuTCYHquzHLdnYWfU4wFDiKd"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNaUEHHuDMBrrBxcrnNGBAm"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRm7qAcRCmFKyar62f56fj9"
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14156",
+      "url": "https://github.com/litlfred/qou/pull/14156"
+    },
     {
       "kind": "pull-request",
       "ref": "#14160",
       "url": "https://github.com/litlfred/qou/pull/14160"
     },
     {
-      "kind": "bean",
-      "ref": "qou-odi6"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14160, bean `qou-odi6`"
+      "ref": "PR #14156, PR #14160"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -72,20 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1287"
-    },
-    {
-      "at": "2026-12-11",
-      "transition": "backfill",
-      "by": "agent:decision-log-backfill",
-      "note": "ledger marks this superseded; successor not resolved automatically"
+      "note": "from owner-rulings.md line 1284"
     }
   ],
-  "summary": "No ruling on a second Higgs doublet: all options stay open",
+  "summary": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1287",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1284",
   "tags": {
     "roles": [
       "adjudicator",
@@ -109,6 +106,12 @@
     ],
     "references": [],
     "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14156",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
       {
         "kind": "pull-request",
         "id": "14160",

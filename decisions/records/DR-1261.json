@@ -3,11 +3,12 @@
   "id": "DR-1261",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
-  "decides": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
-  "statement": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental, z_N = q^N/[N]_q (colour z_3, weak z_2), recorded with N34.",
+  "title": "N50 stays counted and is marked a candidate link to N43 (b)(d) for later tests",
+  "decides": "N50 stays counted and is marked a candidate link to N43 (b)(d) for later tests",
+  "statement": "N50 stays counted and is marked a candidate link to N43 (b)(d) for later tests.",
   "topics": [
-    "merge",
+    "pull-requests",
+    "decision-cards",
     "named-choices",
     "swarm"
   ],
@@ -19,22 +20,39 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Mark as candidate link",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1251",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1251",
-      "quote": "yes resolve that tension and reduce N table rows as you suggested"
+      "ref": "docs/coordination/owner-rulings.md#L1243",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1243",
+      "quote": "Mark as candidate link"
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13725",
+      "url": "https://github.com/litlfred/qou/pull/13725"
+    },
     {
       "kind": "file",
       "ref": "thread \"Close the N-table choices\""
@@ -54,18 +72,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1251"
+      "note": "from owner-rulings.md line 1243"
     }
   ],
-  "summary": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
+  "summary": "N50 stays counted and is marked a candidate link to N43 (b)(d) for later tests",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1251",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1243",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -79,11 +98,23 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13725",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

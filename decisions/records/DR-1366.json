@@ -3,12 +3,14 @@
   "id": "DR-1366",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10",
-  "decides": "Open a math PR for the abelian Bring braid-image result?",
-  "statement": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10.",
+  "title": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
+  "decides": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
+  "statement": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`.",
   "topics": [
     "pull-requests",
     "decision-cards",
+    "paper",
+    "conjectures",
     "knots",
     "swarm"
   ],
@@ -26,37 +28,32 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Open the PR",
-      "chosen": true
-    },
-    {
-      "label": "Hold on the branch",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1301",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1301",
-      "quote": "Open the PR"
+      "ref": "docs/coordination/owner-rulings.md#L1291",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1291",
+      "quote": "That seems that we should put the block in conjecturally. … Open the PR now"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu24x71vThLdR5nJYj4Un663"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHqkri5Fmwwnzwrka9AymWD"
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14235",
+      "url": "https://github.com/litlfred/qou/pull/14235"
+    },
     {
       "kind": "bean",
       "ref": "qou-60sp"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-60sp`; `docs/audits/2026-12-14-bring-theta-abelian-images.md`"
+      "ref": "PR #14235, bean `qou-60sp`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -73,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1301"
+      "note": "from owner-rulings.md line 1291"
     }
   ],
-  "summary": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10",
+  "summary": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1301",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1291",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,6 +100,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14235",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

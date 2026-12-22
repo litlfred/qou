@@ -3,13 +3,12 @@
   "id": "DR-1507",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Fix mislabels in the paper",
-  "decides": "Fix mislabels in the paper",
-  "statement": "Fix mislabels in the paper.",
+  "title": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get…",
+  "decides": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get…",
+  "statement": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get one-line scopes.",
   "topics": [
-    "paper",
-    "nuclear",
-    "mass",
+    "beans",
+    "decision-cards",
     "swarm"
   ],
   "participants": [
@@ -26,18 +25,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1387",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1387"
+      "ref": "docs/coordination/owner-rulings.md#L1384",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1384"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-dn2m"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-edt7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-48is"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
+      "ref": "thread \"Probe lattice stiffness and anisotropy\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -54,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1387"
+      "note": "from owner-rulings.md line 1384"
     }
   ],
-  "summary": "Fix mislabels in the paper",
+  "summary": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1387",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1384",
   "tags": {
     "roles": [
       "adjudicator",

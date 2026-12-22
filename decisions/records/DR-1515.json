@@ -3,16 +3,11 @@
   "id": "DR-1515",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
-  "decides": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
-  "statement": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2.",
+  "title": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open",
+  "decides": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open",
+  "statement": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open.",
   "topics": [
-    "decision-cards",
-    "mass",
-    "alpha-em",
-    "q0",
-    "conjectures",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,30 +23,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Add proposition, fix mu_n",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1395",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1395",
-      "quote": "Add proposition, fix mu_n"
+      "ref": "docs/coordination/owner-rulings.md#L1392",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1392"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14986",
-      "url": "https://github.com/litlfred/qou/pull/14986"
+      "ref": "#14939",
+      "url": "https://github.com/litlfred/qou/pull/14939"
     },
     {
       "kind": "file",
-      "ref": "PR #14986, `prop:nucleon-q-tensor-element`, `conj:shared-spin-isospin-element`"
+      "ref": "thread \"Define and report the T3 braid conjectures\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1395"
+      "note": "from owner-rulings.md line 1392"
     }
   ],
-  "summary": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
+  "summary": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1395",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1392",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +89,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14986",
+        "id": "14939",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -2,10 +2,10 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1418",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
-  "decides": "How should the dropped Dirac twist be repaired?",
-  "statement": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in Lean), then the sites of the ranked audit on top of it.",
+  "kind": "standing-rule",
+  "title": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the…",
+  "decides": "Should def:bar-involution be a ring involution or an anti-involution?",
+  "statement": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the framework \"retains\" the bar-symmetric part and \"projects away\" the bar-anti-symmetric part.",
   "topics": [
     "lean",
     "decision-cards",
@@ -25,44 +25,26 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Definition, then the sites",
-      "chosen": true
-    },
-    {
-      "label": "Fix the definition first",
-      "chosen": false
-    },
-    {
-      "label": "Fix the high-rank sites only",
-      "chosen": false
-    },
-    {
-      "label": "Record only",
-      "chosen": false
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L33",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L33",
-      "quote": "Definition, then the sites"
+      "ref": "docs/coordination/owner-rulings.md#L1574",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1574",
+      "quote": "I meant A … Ring involution (Kazhdan–Lusztig)"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "audit `/mnt/project-files/dirac-twist-audit-2026-12-15/audit.md`; `def:categorical-module-connection`, `prop:module-connection-twist`; Lean `MathlibExt/CategoryTheory/ModuleConnection.lean`"
+      "ref": "def:bar-involution"
     }
   ],
-  "decidedAt": "2026-12-15",
-  "raisedAt": "2026-12-15",
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
   "history": [
     {
-      "at": "2026-12-15",
+      "at": "2026-12-14",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -72,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 33"
+      "note": "from owner-rulings.md line 1574"
     }
   ],
-  "summary": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
-  "createdAt": "2026-12-15",
-  "priority": "high",
+  "summary": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L33",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1574",
   "tags": {
     "roles": [
       "adjudicator",

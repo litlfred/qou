@@ -3,13 +3,16 @@
   "id": "DR-1677",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Strangler admits are temporary",
-  "decides": "Strangler admits are temporary",
-  "statement": "Strangler admits are temporary.",
+  "title": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
+  "decides": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
+  "statement": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons.",
   "topics": [
+    "lean",
     "pull-requests",
-    "beans",
-    "transcendental",
+    "decision-cards",
+    "paper",
+    "nuclear",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -26,23 +29,24 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1550",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1550",
-      "quote": "Not permanent admit on strangulations. Need to fix once others land. Build on top"
+      "ref": "docs/coordination/owner-rulings.md#L1544",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1544",
+      "quote": "Exclude as comparisons, I review"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9y5WDKhUNUtpyHH4BBpA2D"
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHtD7nQvzutJNEdpmekx5A1"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-h1sa"
+      "kind": "pull-request",
+      "ref": "#13520",
+      "url": "https://github.com/litlfred/qou/pull/13520"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -59,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1550"
+      "note": "from owner-rulings.md line 1544"
     }
   ],
-  "summary": "Strangler admits are temporary",
+  "summary": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1550",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1544",
   "tags": {
     "roles": [
       "adjudicator",
@@ -89,6 +93,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13520",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

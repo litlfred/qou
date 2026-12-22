@@ -3,12 +3,14 @@
   "id": "DR-1530",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there",
-  "decides": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there",
-  "statement": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there. The introduction keeps Θ and the tuple out (Θ has no braided or ribbon description; its categorical form Θ_A comes from the Reeb generator in `def:categorical-reeb`).",
+  "title": "`conj:three-strand-port-cap` is restated as the budget cap: a nucleon places at most one strand pair per bond and `min(3, d)` pairs, and its bond shares are that placement's…",
+  "decides": "`conj:three-strand-port-cap` is restated as the budget cap: a nucleon places at most one strand pair per bond and `min(3, d)` pairs, and its bond shares are that placement's…",
+  "statement": "`conj:three-strand-port-cap` is restated as the budget cap: a nucleon places at most one strand pair per bond and `min(3, d)` pairs, and its bond shares are that placement's occupancies; proved for any budget `b` and any nonnegative weights: shares in [0, 1], total ≤ min(b, d), equal exactly at saturation, full weight when d ≤ b. The even split `min(1, 3/d)` (equal occupancies) and the edge rule (geometric mean is not a joint occupancy; `min` or product fit) become separate open premises. Draft math PR.",
   "topics": [
-    "transcendental",
-    "knots"
+    "pull-requests",
+    "decision-cards",
+    "accuracy",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,24 +26,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1410",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1410",
-      "quote": "What are the terms here. Theta and S have not been defined nor motivated … Does Theta have a description in braided monoidual or ribbon? I think we drop It from intro if not … Define once"
+      "ref": "docs/coordination/owner-rulings.md#L1407",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1407",
+      "quote": "go. how use? … Budget cap, draft math PR (Rec.)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14882",
-      "url": "https://github.com/litlfred/qou/pull/14882"
+      "kind": "bean",
+      "ref": "qou-6ldx"
     },
     {
       "kind": "file",
-      "ref": "PR #14882"
+      "ref": "bean qou-6ldx; `docs/audits/2026-12-15-port-cap-restatement.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -58,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1410"
+      "note": "from owner-rulings.md line 1407"
     }
   ],
-  "summary": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there",
+  "summary": "`conj:three-strand-port-cap` is restated as the budget cap: a nucleon places at most one strand pair per bond and `min(3, d)` pairs, and its bond shares are that placement's…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1410",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1407",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,13 +89,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14882",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

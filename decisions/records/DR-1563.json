@@ -2,14 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1563",
   "status": "decided",
-  "kind": "ruling",
-  "title": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass",
-  "decides": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass",
-  "statement": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass. N18 stays counted (16 active, baseline unchanged).",
+  "kind": "standing-rule",
+  "title": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end…",
+  "decides": "Accept 13 Matrix uses in the state-sum bridge file, PR 14678?",
+  "statement": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end §1 item 3): its lemmas compare entries of the already Matrix-typed `levelMat`, `hol` and `siteWeight`.",
   "topics": [
+    "lean",
     "pull-requests",
-    "site",
-    "named-choices",
+    "beans",
+    "decision-cards",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -20,38 +22,43 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Admit as thin coordinate file",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L89",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L89",
-      "quote": "try"
+      "ref": "docs/coordination/owner-rulings.md#L1442",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1442",
+      "quote": "Admit as thin coordinate file"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`introduction/intro-named-choices.md` (row N18); Lean `QOU/StandardModel/N18MixedCableRecouplingDefect.lean`; `docs/audits/2026-12-17-n18-mixed-cable-recoupling-defect.md`; PR 15412"
+      "kind": "pull-request",
+      "ref": "#14678",
+      "url": "https://github.com/litlfred/qou/pull/14678"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mp3m"
     }
   ],
-  "decidedAt": "2026-12-17",
-  "raisedAt": "2026-12-17",
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
   "history": [
     {
-      "at": "2026-12-17",
+      "at": "2026-12-15",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -61,19 +68,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 89"
+      "note": "from owner-rulings.md line 1442"
     }
   ],
-  "summary": "N18: sharpen the row with the exact mixed-cable obstruction, and try to derive the conditioning instead of choosing it; no conditioning may be added to make a site pass",
-  "createdAt": "2026-12-17",
-  "priority": "high",
+  "summary": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L89",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1442",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -87,16 +93,18 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14678",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

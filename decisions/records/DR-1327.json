@@ -3,14 +3,13 @@
   "id": "DR-1327",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins",
-  "decides": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins",
-  "statement": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins.",
+  "title": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
+  "decides": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
+  "statement": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ construction), it is computed at the wrong level and is to be rebuilt from a class or link invariant, not rescued by the shortest-word convention.",
   "topics": [
-    "merge",
-    "pull-requests",
-    "decision-cards",
-    "site",
+    "nuclear",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -19,12 +18,6 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
-    },
-    {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -37,8 +30,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1470",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1470"
+      "ref": "docs/coordination/owner-rulings.md#L1296",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1296",
+      "quote": "should not depend on using shortest weught words... means computing in wrong place"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "Owner"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -55,19 +55,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1470"
+      "note": "from owner-rulings.md line 1296"
     }
   ],
-  "summary": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins",
+  "summary": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1470",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1296",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -78,11 +77,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

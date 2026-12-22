@@ -3,10 +3,12 @@
   "id": "DR-1751",
   "status": "decided",
   "kind": "ruling",
-  "title": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
-  "decides": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
-  "statement": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up.",
+  "title": "Restate item (4) of the Bohr closure as κ = α₀ · ħ_q c_q · ħc, with α₀ = ([9][10])⁻¹ in the vacuum ring and ħ_q c_q = q⁻¹ carrying the chiral factor of α_EM",
+  "decides": "Restate the Coulomb premise as κ = α₀ · ħ_q c_q?",
+  "statement": "Restate item (4) of the Bohr closure as κ = α₀ · ħ_q c_q · ħc, with α₀ = ([9][10])⁻¹ in the vacuum ring and ħ_q c_q = q⁻¹ carrying the chiral factor of α_EM.",
   "topics": [
+    "decision-cards",
+    "alpha-em",
     "swarm"
   ],
   "participants": [
@@ -23,24 +25,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Restate item 4",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L53",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L53",
-      "quote": "Can we show that the WIC time step is really just the sub plank time step scale? Just going down the Q to the k Tower rather than up"
+      "ref": "docs/coordination/owner-rulings.md#L43",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L43",
+      "quote": "Restate item 4"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#16848",
-      "url": "https://github.com/litlfred/qou/pull/16848"
+      "ref": "#16963",
+      "url": "https://github.com/litlfred/qou/pull/16963"
     },
     {
       "kind": "file",
-      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean` (`thermalStep_iterate`, `thermalStep_up_cancel`, `thermal_unit_eq`, `down_step_sub_planck`, `up_step_super_planck`); PR #16848"
+      "ref": "`predicted-spectra/bohr-model-closure.md`; `CoulombReebReturn.lean`; PR #16963"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -57,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 53"
+      "note": "from owner-rulings.md line 43"
     }
   ],
-  "summary": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
+  "summary": "Restate item (4) of the Bohr closure as κ = α₀ · ħ_q c_q · ħc, with α₀ = ([9][10])⁻¹ in the vacuum ring and ħ_q c_q = q⁻¹ carrying the chiral factor of α_EM",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L53",
+  "targetLabel": "docs/coordination/owner-rulings.md#L43",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,7 +98,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "16848",
+        "id": "16963",
         "provider": "github",
         "repo": "litlfred/qou"
       }

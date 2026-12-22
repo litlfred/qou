@@ -3,13 +3,15 @@
   "id": "DR-1448",
   "status": "decided",
   "kind": "ruling",
-  "title": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4",
-  "decides": "Start the next Poincaré milestone with which math PR?",
-  "statement": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4.",
+  "title": "Record the tau bound as a negative, write the lepton rule in vacuum-ring (cup/cap) form, then preregister a search for a single rule with a trace weight like F_Bor",
+  "decides": "Record the tau bound as a negative, write the lepton rule in vacuum-ring (cup/cap) form, then preregister a search for a single rule with a trace weight like F_Bor",
+  "statement": "Record the tau bound as a negative, write the lepton rule in vacuum-ring (cup/cap) form, then preregister a search for a single rule with a trace weight like F_Bor. Lean everything provable.",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
+    "paper",
+    "mass",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -28,50 +30,23 @@
   ],
   "options": [
     {
-      "label": "P3: cusp step",
+      "label": "Record the tau bound, then search",
       "chosen": true
-    },
-    {
-      "label": "P3 + P4 together",
-      "chosen": false
-    },
-    {
-      "label": "Pause after P1+P2",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L133",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L133",
-      "quote": "P3: cusp step"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPgkWyHWEoTEabxAWhT4JFk"
+      "ref": "docs/coordination/owner-rulings.md#L130",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L130",
+      "quote": "Record the tau bound, then search … can we write that rule in terms of cap/cup/vacuum ring? … lean prove all you can"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14506",
-      "url": "https://github.com/litlfred/qou/pull/14506"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14395",
-      "url": "https://github.com/litlfred/qou/pull/14395"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14409",
-      "url": "https://github.com/litlfred/qou/pull/14409"
-    },
-    {
       "kind": "file",
-      "ref": "issue #14395; plan §4 (PR #14409)"
+      "ref": "`docs/audits/2026-12-15-tau-connector-bound.md`; `QOU/Observations/TauConnectorMonodromy.lean`; `QOU/MassTheory/MassRuleVacuumLoop.lean`; `computations/probes/lepton_trace_weight_rule/PREREG.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -88,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 133"
+      "note": "from owner-rulings.md line 130"
     }
   ],
-  "summary": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4",
+  "summary": "Record the tau bound as a negative, write the lepton rule in vacuum-ring (cup/cap) form, then preregister a search for a single rule with a trace weight like F_Bor",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L133",
+  "targetLabel": "docs/coordination/owner-rulings.md#L130",
   "tags": {
     "roles": [
       "adjudicator",
@@ -118,25 +93,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14506",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14395",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14409",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

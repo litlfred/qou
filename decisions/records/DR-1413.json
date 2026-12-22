@@ -3,10 +3,14 @@
   "id": "DR-1413",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Silver-ratio null",
-  "decides": "Silver-ratio null",
-  "statement": "Silver-ratio null",
-  "topics": [],
+  "title": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours…",
+  "decides": "What should be the categorical basis for telling electron, pion and kaon apart?",
+  "statement": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours with a coloured-trace probe (A) and the q-order route (C) are the backups.",
+  "topics": [
+    "decision-cards",
+    "mass",
+    "knots"
+  ],
   "participants": [
     {
       "id": "github:litlfred",
@@ -21,18 +25,33 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Confinement first",
+      "chosen": true
+    },
+    {
+      "label": "Strand colours, then probe",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1452",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1452"
+      "ref": "docs/coordination/owner-rulings.md#L1454",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1454",
+      "quote": "Confinement first … then A and C as backip"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg57qh5wXZA47TbpAL3teUWZ"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "Card \"How should the silver-ratio null be shown, now that characters refute it?\", tap 11:00Z: \"B: retire the proposition\". `prop:silver-ratio-beta-decay-null` (with proof, interpretation and its audit note) is retired to fsh-guts: in characters `tr_M(n) = tr_M(p)` for `q > 0` only at `q = 1` (`Nucle"
+      "ref": "thread \"Plan the paper's illustrations\"; `docs/audits/2026-12-14-particle-labels-confinement.md`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -49,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1452"
+      "note": "from owner-rulings.md line 1454"
     }
   ],
-  "summary": "Silver-ratio null",
+  "summary": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1452",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1454",
   "tags": {
     "roles": [
       "adjudicator",

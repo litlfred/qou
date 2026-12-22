@@ -3,13 +3,18 @@
   "id": "DR-1447",
   "status": "decided",
   "kind": "ruling",
-  "title": "The Poincaré polyhedron proof for the hyperbolic library starts with milestones P1+P2 (the face and edge steps), ahead of the covering step P4 and the cusp algebra A2",
-  "decides": "Start the Poincaré polyhedron proof with which math PR?",
-  "statement": "The Poincaré polyhedron proof for the hyperbolic library starts with milestones P1+P2 (the face and edge steps), ahead of the covering step P4 and the cusp algebra A2.",
+  "title": "The muon premise is restated before the archimedean step: `ħ_q²·μ = m_e·ι(2[ζ])` with `2[ζ]` (ζ² − ζ + 1 = 0) the Bloch class of the figure-eight complement, and Vol(4₁) entering…",
+  "decides": "Open a draft math PR for the motivic (pre-archimedean) muon premise?",
+  "statement": "The muon premise is restated before the archimedean step: `ħ_q²·μ = m_e·ι(2[ζ])` with `2[ζ]` (ζ² − ζ + 1 = 0) the Bloch class of the figure-eight complement, and Vol(4₁) entering only as the regulator readout of that class. Draft math PR: ring-first Lean, a proposition block, and the preregistered negative that the muon's own ring mass cannot be the carrier. The muon stays Conditional.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
+    "mass",
+    "transcendental",
+    "conjectures",
+    "knots",
+    "rh",
     "swarm"
   ],
   "participants": [
@@ -20,6 +25,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -28,45 +39,27 @@
   ],
   "options": [
     {
-      "label": "P1+P2: face and edge steps",
+      "label": "Yes: Bloch class + restated premise",
       "chosen": true
-    },
-    {
-      "label": "P4 first: the covering step",
-      "chosen": false
-    },
-    {
-      "label": "A2: cusp rows first",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L132",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L132",
-      "quote": "P1+P2: face and edge steps"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTdQxeKJbNubepR4KQhqB8H"
+      "ref": "docs/coordination/owner-rulings.md#L129",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L129",
+      "quote": "can we make concrete instance. … 1 and 2 … archimedian limit? Vol(4_1) pre-archimedan … motivic approach? … Yes: Bloch class + restated premise … Attack the readout postulate"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14395",
-      "url": "https://github.com/litlfred/qou/pull/14395"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14409",
-      "url": "https://github.com/litlfred/qou/pull/14409"
+      "kind": "bean",
+      "ref": "qou-sd9s"
     },
     {
       "kind": "file",
-      "ref": "issue #14395; plan §4 (PR #14409)"
+      "ref": "`docs/audits/2026-12-15-muon-premise-instance.md`; `QOU/MassTheory/MuonBlochRelation.lean`; `prop:muon-lepton-relation-pre-archimedean`; bean qou-sd9s"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -83,18 +76,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 132"
+      "note": "from owner-rulings.md line 129"
     }
   ],
-  "summary": "The Poincaré polyhedron proof for the hyperbolic library starts with milestones P1+P2 (the face and edge steps), ahead of the covering step P4 and the cusp algebra A2",
+  "summary": "The muon premise is restated before the archimedean step: `ħ_q²·μ = m_e·ι(2[ζ])` with `2[ζ]` (ζ² − ζ + 1 = 0) the Bloch class of the figure-eight complement, and Vol(4₁) entering…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L132",
+  "targetLabel": "docs/coordination/owner-rulings.md#L129",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -108,24 +102,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14395",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14409",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

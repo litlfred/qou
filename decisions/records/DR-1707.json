@@ -2,17 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1707",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source",
-  "decides": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source",
-  "statement": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source.",
+  "kind": "ruling",
+  "title": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
+  "decides": "Start a new 12-hour merge grant for the steward?",
+  "statement": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes.",
   "topics": [
-    "lean",
+    "merge",
     "pull-requests",
     "decision-cards",
-    "q0",
-    "conjectures",
-    "swarm"
+    "paper",
+    "transcendental"
   ],
   "participants": [
     {
@@ -28,24 +27,19 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1572",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1572",
-      "quote": "Both, write-up first"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4PFhnCdwBD7F2wm3fPUfs6"
+      "ref": "docs/coordination/owner-rulings.md#L72",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L72",
+      "quote": "Grant 12 hours"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16202",
-      "url": "https://github.com/litlfred/qou/pull/16202"
+      "kind": "file",
+      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -62,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1572"
+      "note": "from owner-rulings.md line 72"
     }
   ],
-  "summary": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source",
+  "summary": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1572",
+  "targetLabel": "docs/coordination/owner-rulings.md#L72",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,13 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16202",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

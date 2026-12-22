@@ -3,13 +3,13 @@
   "id": "DR-1517",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
-  "decides": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
-  "statement": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it.",
+  "title": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
+  "decides": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
+  "statement": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items.",
   "topics": [
-    "paper",
-    "site",
-    "swarm"
+    "pull-requests",
+    "decision-cards",
+    "mass"
   ],
   "participants": [
     {
@@ -25,19 +25,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1397",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1397",
-      "quote": "https://litlfred.github.io/qou/en/fothleitner2003-quaternionic-flags/index.html should have full paper contents … I am author, so give permission to put public"
+      "ref": "docs/coordination/owner-rulings.md#L1394",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1394"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14939",
+      "url": "https://github.com/litlfred/qou/pull/14939"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Show the full Foth–Leitner paper on its page\""
+      "ref": "thread \"Define and report the T3 braid conjectures\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -54,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1397"
+      "note": "from owner-rulings.md line 1394"
     }
   ],
-  "summary": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
+  "summary": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1397",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1394",
   "tags": {
     "roles": [
       "adjudicator",
@@ -84,6 +88,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14939",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -2,15 +2,12 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1760",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Attack the open N-table rows with the Reeb/Wick results of PR #16848, prove what can be proved, and merge it",
-  "decides": "Attack the open N-table rows with the Reeb/Wick results of PR #16848, prove what can be proved, and merge it",
-  "statement": "Attack the open N-table rows with the Reeb/Wick results of PR #16848, prove what can be proved, and merge it.",
+  "kind": "ruling",
+  "title": "Keep going: prove in Lean every assertion of this work that can be proved",
+  "decides": "Keep going: prove in Lean every assertion of this work that can be proved",
+  "statement": "Keep going: prove in Lean every assertion of this work that can be proved.",
   "topics": [
     "lean",
-    "merge",
-    "pull-requests",
-    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -31,9 +28,9 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1610",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1610",
-      "quote": "Prove all you can, merge. Launch sibling/inform main to Attack other N table gaps with this."
+      "ref": "docs/coordination/owner-rulings.md#L54",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L54",
+      "quote": "Keep going. Try to prove all the assertions that you can"
     }
   ],
   "effects": [
@@ -44,7 +41,7 @@
     },
     {
       "kind": "file",
-      "ref": "thread \"Close N-table gaps with Reeb/Wick results\""
+      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean`; PR #16848"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -61,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1610"
+      "note": "from owner-rulings.md line 54"
     }
   ],
-  "summary": "Attack the open N-table rows with the Reeb/Wick results of PR #16848, prove what can be proved, and merge it",
+  "summary": "Keep going: prove in Lean every assertion of this work that can be proved",
   "createdAt": "2026-12-21",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1610",
+  "targetLabel": "docs/coordination/owner-rulings.md#L54",
   "tags": {
     "roles": [
       "adjudicator",

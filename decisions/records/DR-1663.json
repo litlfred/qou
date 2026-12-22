@@ -3,14 +3,14 @@
   "id": "DR-1663",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15489 Matrix crossings: first choice superseded after a measurement",
-  "decides": "PR 15489 Matrix crossings: first choice superseded after a measurement",
-  "statement": "PR 15489 Matrix crossings: first choice superseded after a measurement.",
+  "title": "N18 slot clause and the log-determinant premise are one premise",
+  "decides": "N18 slot clause and the log-determinant premise are one premise",
+  "statement": "N18 slot clause and the log-determinant premise are one premise.",
   "topics": [
-    "merge",
+    "lean",
     "pull-requests",
     "decision-cards",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Rewrite without Matrix",
+      "label": "PR: one premise, reword both",
       "chosen": true
     }
   ],
@@ -36,21 +36,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1533",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1533",
-      "quote": "Rewrite without Matrix … Try a full T2 restatement … I restate as Hecke-algebra identities over a bare ring; days of work, may not reach every trace; merges only if it does."
+      "ref": "docs/coordination/owner-rulings.md#L1529",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1529",
+      "quote": "PR: one premise, reword both"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuQwiamFtBk6P12NKShsefxn"
-    },
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4iC897XxmwWDg1QpDabpLz"
+    }
+  ],
+  "effects": [
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6ZeJM4gEbNcaHju6VtTF17"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuYBpHHnTQcnGokqANT6KnPt"
+      "kind": "file",
+      "ref": "N18; audit docs/audits/2026-12-19-n18-one-slot-premise.md"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -67,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1533"
+      "note": "from owner-rulings.md line 1529"
     }
   ],
-  "summary": "PR 15489 Matrix crossings: first choice superseded after a measurement",
+  "summary": "N18 slot clause and the log-determinant premise are one premise",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1533",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1529",
   "tags": {
     "roles": [
       "adjudicator",

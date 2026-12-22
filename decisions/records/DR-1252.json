@@ -3,15 +3,13 @@
   "id": "DR-1252",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
-  "decides": "Reword N17 now that the logarithm in the slot functional is proved?",
-  "statement": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence of the levels remains chosen.",
+  "title": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
+  "decides": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
+  "statement": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power ratchet only shrinks.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "named-choices"
+    "transcendental"
   ],
   "participants": [
     {
@@ -27,29 +25,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Reword N17 (log derived)",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1464",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1464",
-      "quote": "Reword N17 (log derived)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4Ux1V3qk3hNwNa31quCQy5"
+      "ref": "docs/coordination/owner-rulings.md#L1338",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1338",
+      "quote": "add to comm ring R/divided poweere strangulation milestone - where can restate w/o q^½ do so."
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-ifwe"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ewqp"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Derive the remaining mass-tower named choices\" (M5)"
+      "ref": "`scripts/half-power-audit.py`; `docs/audits/2026-12-11-half-power-survey.md`; bean qou-ewqp"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -66,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1464"
+      "note": "from owner-rulings.md line 1338"
     }
   ],
-  "summary": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
+  "summary": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1464",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1338",
   "tags": {
     "roles": [
       "adjudicator",

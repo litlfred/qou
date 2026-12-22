@@ -3,15 +3,14 @@
   "id": "DR-1612",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32",
-  "decides": "Lean confirms one q↔q⁻¹ bit for N5, N32, N66. Restate them?",
-  "statement": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32.",
+  "title": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
+  "decides": "State the CKM phase as two named premises: Hodge dual coupling, three-plus-one lines?",
+  "statement": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under Bring's `H¹` Hodge star `J`, of the down coupling) and (b) three-plus-one lines (the four non-zero `C₅` charges on `H^{1,0}(Bring)` split as three generation lines and one coupling line). Agents keep looking for a Bring reason for each.",
   "topics": [
-    "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "named-choices",
-    "rh"
+    "conjectures"
   ],
   "participants": [
     {
@@ -29,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "PR and reword the three rows",
+      "label": "Name both, keep attacking",
       "chosen": true
     }
   ],
@@ -37,19 +36,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1483",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1483",
-      "quote": "PR and reword the three rows … Check it in Lean first"
+      "ref": "docs/coordination/owner-rulings.md#L1480",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1480",
+      "quote": "Name both, keep attacking"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSmVSMMww6Mgga3JGTNMXCN"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMXcU61QyDe8vsAcKaoXoAKu"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15461",
+      "url": "https://github.com/litlfred/qou/pull/15461"
+    },
+    {
       "kind": "file",
-      "ref": "N-table thread; audit docs/audits/2026-12-18-deck-involution-one-bit.md"
+      "ref": "`conj:ckm-hodge-dual-coupling`, `conj:ckm-three-plus-one-lines` (`appendix-standard-model/`); Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md`; PR #15461"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -66,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1483"
+      "note": "from owner-rulings.md line 1480"
     }
   ],
-  "summary": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32",
+  "summary": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1483",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1480",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +100,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15461",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

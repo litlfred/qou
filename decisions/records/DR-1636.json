@@ -3,17 +3,14 @@
   "id": "DR-1636",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N28 and N44 are narrowed to what remains chosen",
-  "decides": "How should the N28 and N44 results go into qou?",
-  "statement": "N28 and N44 are narrowed to what remains chosen. N28: the coframe is derived as the unique minimal bicovariant first-order calculus with a classical limit on O(SL_q(2)), q transcendental (Heckenberger–Schmüdgen 1998): Γ_1(u), dimension 4, ζ = 1, three sl₂ directions plus the inner form θ at second order; N28 keeps the soldering of R_∫ to its curvature and the Ricci lift. N44 is left unchanged: the narrowing to s₂, s₃ was withdrawn before merge because the closed layers are truncated tetrahedra, not simplex dilates, and s₃ never occurs on them; a corrected narrowing goes back to the owner. Count unchanged at 14.",
+  "title": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
+  "decides": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
+  "statement": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana. Clause 1 of `ident:bring-a4-seesaw-pmns-weinberg-lock` is kept, its B−L condensate is identified with the full-twist Δ² = σ₁² pairing, and the M_R scale is stated as a named premise (k = 14 stays a fit).",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "transcendental",
-    "named-choices",
-    "rh",
+    "mass",
+    "accuracy",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -32,23 +29,35 @@
   ],
   "options": [
     {
-      "label": "Lean PR plus reword N28 and N44",
+      "label": "Hecke H2, keep Majorana",
       "chosen": true
+    },
+    {
+      "label": "Braid ring Z[B2], Dirac",
+      "chosen": false
+    },
+    {
+      "label": "Leave both open",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1517",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1517",
-      "quote": "Lean PR plus reword N28 and N44"
+      "ref": "docs/coordination/owner-rulings.md#L1512",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1512",
+      "quote": "Which algebra carries the neutrino's lepton number: braid group ring or Hecke? … Hecke H2, keep Majorana … Keep clause 1; identify the condensate as the full-twist pairing and state the M_R scale as a named premise."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMbYNrmfBmhmaJjH5jACVkx"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "Lean `QOU/PreTranscription/T2FundamentalCalculusClassicalLimit.lean`, register row N28"
+      "ref": "`docs/audits/2026-12-18-sm-conditional-pmns.md` §7–§8"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -65,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1517"
+      "note": "from owner-rulings.md line 1512"
     }
   ],
-  "summary": "N28 and N44 are narrowed to what remains chosen",
+  "summary": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1517",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1512",
   "tags": {
     "roles": [
       "adjudicator",

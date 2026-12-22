@@ -3,12 +3,11 @@
   "id": "DR-1531",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The per-nucleon channel sums a, b and the parity-regime rule are marked unverified in the paper; no value changes",
-  "decides": "The per-nucleon channel sums a, b and the parity-regime rule are marked unverified in the paper; no value changes",
-  "statement": "The per-nucleon channel sums a, b and the parity-regime rule are marked unverified in the paper; no value changes.",
+  "title": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
+  "decides": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
+  "statement": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves.",
   "topics": [
-    "decision-cards",
-    "paper"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1429",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1429"
+      "ref": "docs/coordination/owner-rulings.md#L1408",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1408"
     }
   ],
   "effects": [
@@ -57,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1429"
+      "note": "from owner-rulings.md line 1408"
     }
   ],
-  "summary": "The per-nucleon channel sums a, b and the parity-regime rule are marked unverified in the paper; no value changes",
+  "summary": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1429",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1408",
   "tags": {
     "roles": [
       "adjudicator",

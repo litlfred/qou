@@ -3,12 +3,14 @@
   "id": "DR-1606",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
-  "decides": "Replace the CKM CP-odd premise with an orientation-odd up/down flip on H¹?",
-  "statement": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the orientation character of `Aut^±(Bring) = S₅ × ⟨c⟩` on `H¹` (it exchanges the copies `[2,1,1,1]^±`), tied to the proved `prop:hypercharge-sign-is-bring-orientation`; holomorphy and non-vanishing stay explicit.",
+  "title": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
+  "decides": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
+  "statement": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch.",
   "topics": [
-    "decision-cards",
-    "mass"
+    "lean",
+    "knowledge-graph",
+    "paper",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,34 +26,29 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Orientation-odd flip premise",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1477",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1477",
-      "quote": "Orientation-odd flip premise"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMAMXWU7SnAM2tjPhAnBeb6"
+      "ref": "docs/coordination/owner-rulings.md#L1466",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1466",
+      "quote": "for the KG node for a theorem/proof/lean, we should really add a fourth markdown component \"proof sketch\" which is indicates : nor intended to be full human narrative proof. existing proofs blocks that should be reviewed to see if the are only sketches and QA warn should be set. write Proof(sketch) if a proof full lean formalization. then write Proof( lean verified)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15461",
-      "url": "https://github.com/litlfred/qou/pull/15461"
+      "ref": "#324",
+      "url": "https://github.com/litlfred/qou/pull/324"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#2693",
+      "url": "https://github.com/litlfred/qou/pull/2693"
     },
     {
       "kind": "file",
-      "ref": "`appendix-standard-model/ckm-hodge-dual-coupling.md`; Lean `OrientationOddFlipPremise`, `orientationOddFlip_iff_cpOddCouplingMap` in `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md` §6e; PR #15461"
+      "ref": "folio-assistant-sci #324, cat-harness-tools #2693, this PR"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -68,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1477"
+      "note": "from owner-rulings.md line 1466"
     }
   ],
-  "summary": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
+  "summary": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1477",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1466",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +98,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15461",
+        "id": "324",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "2693",
         "provider": "github",
         "repo": "litlfred/qou"
       }

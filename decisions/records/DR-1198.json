@@ -3,15 +3,13 @@
   "id": "DR-1198",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Apply the drafted rewordings of N13, N24 and N33; this card changes no count",
-  "decides": "Apply the drafted rewordings of N13, N24 and N33 (count stays 19)?",
-  "statement": "Apply the drafted rewordings of N13, N24 and N33; this card changes no count. N13 becomes invariance under Markov stabilisation (compatibility with the inclusions leaves one weight free; the Markov property and faithfulness force $b = 1/[2]^2$ and $z = q^3/(q^2+1)$); N24 becomes the attractive-tower sign (the vacuum is the maximum of the tower term; the subtraction of $f(1)$ follows from N18; the bit is not a unit choice); N33 becomes equal weight per state of a sector, measuring $m_n - m_p$ (reading R2), with its rests-on column moved from the retired N9 to N26.",
+  "title": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
+  "decides": "Approve the two-nucleon landscape figure (108 states, barriers)?",
+  "statement": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot at the calibrated pin q₀, the confined and metastable states, the two unconfined minima, and the minimax barrier tree.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "terminology"
+    "paper",
+    "q0"
   ],
   "participants": [
     {
@@ -29,27 +27,35 @@
   ],
   "options": [
     {
-      "label": "All three",
+      "label": "Approve",
       "chosen": true
+    },
+    {
+      "label": "Add the q-spheres",
+      "chosen": false
+    },
+    {
+      "label": "Drop it",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1221",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1221",
-      "quote": "All three … One PR rewords the three rows and 4 blocks. N13 becomes Markov stabilisation, N24 the attractive-tower sign, N33 equal weight per state (with your m_n - m_p ruling). No number changes."
+      "ref": "docs/coordination/owner-rulings.md#L1218",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1218",
+      "quote": "Approve"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4nDfn5V1KW5y1utLedMc2P"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-nt00"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-n13-n24-n33-rewordings.md`; milestone `qou-nt00`"
+      "ref": "thread \"Plan the paper's illustrations\"; `vd/collision-landscape/r2/`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -66,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1221"
+      "note": "from owner-rulings.md line 1218"
     }
   ],
-  "summary": "Apply the drafted rewordings of N13, N24 and N33; this card changes no count",
+  "summary": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1221",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1218",
   "tags": {
     "roles": [
       "adjudicator",

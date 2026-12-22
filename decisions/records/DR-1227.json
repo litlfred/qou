@@ -3,13 +3,13 @@
   "id": "DR-1227",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
-  "decides": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
-  "statement": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter overview, the math-results table showing the standard state against the QOU state, the Named choices register back in For physicists, and a brief reason for the 36-row Standard Model table.",
+  "title": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "decides": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "statement": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit.",
   "topics": [
-    "paper",
-    "named-choices",
-    "swarm"
+    "decision-cards",
+    "accuracy",
+    "conjectures"
   ],
   "participants": [
     {
@@ -19,25 +19,42 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Test all three as arms",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1187",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1187",
-      "quote": "please make sure intro is updated... key results are too long.. need to be more punchy., also they dont say anything on SM; new results have come in may need to tweak philos ramblings. also there SU2 is introduced before G. which is weid.; abstract needs update; chapter overviews need refersh; PBS Spacetime audience … PBS SpaceTime = dont get hung up in jargon. … also need that the N table comes int he physics section. the math resutlts table donest explain well current state vs new qou state … the intro should give a very brief explaination why SM has 36 terms"
+      "ref": "docs/coordination/owner-rulings.md#L1182",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1182",
+      "quote": "Test all three as arms … Yes, that reading (Recommended) … Yes, derive κ_W then 3 arms (Recommended) … derive. not fit … B: derive G·A from V₀₁ like-pair edges (Recommended)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13413",
+      "url": "https://github.com/litlfred/qou/pull/13413"
+    },
+    {
       "kind": "file",
-      "ref": "branch `claude/intro-refresh-2026-12-11`"
+      "ref": "coordinator thread; #13413"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -54,18 +71,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1187"
+      "note": "from owner-rulings.md line 1182"
     }
   ],
-  "summary": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
+  "summary": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1187",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1182",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -79,11 +97,23 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13413",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,12 +3,13 @@
   "id": "DR-1551",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The per-nucleon pole-order conjecture becomes a proposition: the order of the atom trace at any place is affine in (Z, N), and the pole order at u = 0 is 12Z + 20N + 14 for the…",
-  "decides": "The per-nucleon pole-order conjecture becomes a proposition: the order of the atom trace at any place is affine in (Z, N), and the pole order at u = 0 is 12Z + 20N + 14 for the…",
-  "statement": "The per-nucleon pole-order conjecture becomes a proposition: the order of the atom trace at any place is affine in (Z, N), and the pole order at u = 0 is 12Z + 20N + 14 for the production word in convention D; the old 18Z + 21N + 1 and its two tables go to fsh-guts.",
+  "title": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
+  "decides": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
+  "statement": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
   "topics": [
     "decision-cards",
-    "conjectures"
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,22 +25,33 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Require a knot closure, then prove it",
+      "chosen": true
+    },
+    {
+      "label": "Require a prime knot closure",
+      "chosen": false
+    },
+    {
+      "label": "Keep as is",
+      "chosen": false
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1432",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1432"
+      "ref": "docs/coordination/owner-rulings.md#L1428",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1428",
+      "quote": "Require a knot closure, then prove it"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ihlj"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Prove the nuclear pole-order pullbacks\"; bean qou-ihlj"
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/knot.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -56,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1432"
+      "note": "from owner-rulings.md line 1428"
     }
   ],
-  "summary": "The per-nucleon pole-order conjecture becomes a proposition: the order of the atom trace at any place is affine in (Z, N), and the pole order at u = 0 is 12Z + 20N + 14 for the…",
+  "summary": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1432",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1428",
   "tags": {
     "roles": [
       "adjudicator",

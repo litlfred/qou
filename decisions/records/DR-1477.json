@@ -3,15 +3,14 @@
   "id": "DR-1477",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
-  "decides": "Extend your typed-Prop carrier ruling to the last 4 carrier beans?",
-  "statement": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … : Prop` over corpus objects with a non-vacuity witness, or the missing object is recorded; one PR, no narrative change.",
+  "title": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
+  "decides": "Which structural SM gap should be worked first?",
+  "statement": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which comes back on a card before any statement changes; the gaps sourced from open PRs stay parked until those merge.",
   "topics": [
+    "lean",
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "site",
     "swarm"
   ],
   "participants": [
@@ -22,12 +21,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -36,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Yes, finish all four",
+      "label": "Fix ColourBridge at generic q",
       "chosen": true
     }
   ],
@@ -44,31 +37,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1356",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1356",
-      "quote": "Yes, finish all four"
+      "ref": "docs/coordination/owner-rulings.md#L1353",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1353",
+      "quote": "Fix ColourBridge at generic q"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-hprp"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ffwk"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-7yj0"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-vkv7"
+      "ref": "qou-o929"
     },
     {
       "kind": "file",
-      "ref": "thread \"Make the conjecture carriers honest statements\"; `docs/audits/2026-12-15-typed-carriers-final-four.md`"
+      "ref": "qou-o929"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -85,19 +66,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1356"
+      "note": "from owner-rulings.md line 1353"
     }
   ],
-  "summary": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
+  "summary": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1356",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1353",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -108,11 +88,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

@@ -3,14 +3,16 @@
   "id": "DR-1408",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
-  "decides": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
-  "statement": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain proton and neutron glossary terms.",
+  "title": "The TL-category instance of the cup-cap loop-value theorem (`QOU.MassTheory.BridgeACupCapTLInstance`) goes to a draft PR, Lean and audit only, merged by the steward after #14294…",
+  "decides": "Open a PR for the TL-category instance of the loop-value theorem?",
+  "statement": "The TL-category instance of the cup-cap loop-value theorem (`QOU.MassTheory.BridgeACupCapTLInstance`) goes to a draft PR, Lean and audit only, merged by the steward after #14294 and #14263.",
   "topics": [
     "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
     "mass",
-    "knots"
+    "swarm"
   ],
   "participants": [
     {
@@ -28,8 +30,16 @@
   ],
   "options": [
     {
-      "label": "Add all, statuses as ruled",
+      "label": "Draft PR, Lean only, to steward",
       "chosen": true
+    },
+    {
+      "label": "Hold until 14263 merges",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
@@ -37,18 +47,28 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1443",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1443",
-      "quote": "Add all, statuses as ruled"
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1443",
+      "quote": "Draft PR, Lean only, to steward … Merge and check if those threads are active. If they're not active then take over"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWG4i5wGN9Fo6f3AWBxHYQA"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg6gantR9vhyAp9YiDQjXmga"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14294",
+      "url": "https://github.com/litlfred/qou/pull/14294"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14263",
+      "url": "https://github.com/litlfred/qou/pull/14263"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "ref": "thread \"Derive TL relations from rigidity on V^⊗n\"; branch `claude/cupcap-tl-instance-1214`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -68,7 +88,7 @@
       "note": "from owner-rulings.md line 1443"
     }
   ],
-  "summary": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
+  "summary": "The TL-category instance of the cup-cap loop-value theorem (`QOU.MassTheory.BridgeACupCapTLInstance`) goes to a draft PR, Lean and audit only, merged by the steward after #14294…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
@@ -95,6 +115,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14294",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14263",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

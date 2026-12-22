@@ -3,14 +3,16 @@
   "id": "DR-1737",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`QOU/Transcendental/Knot/MilnorCrofton.lean` (Milnor's bound κ ≥ 2πμ for closed polygons, Crofton by measure) is admitted past the transcendental-per-theorem strangler, baseline…",
-  "decides": "`QOU/Transcendental/Knot/MilnorCrofton.lean` (Milnor's bound κ ≥ 2πμ for closed polygons, Crofton by measure) is admitted past the transcendental-per-theorem strangler, baseline…",
-  "statement": "`QOU/Transcendental/Knot/MilnorCrofton.lean` (Milnor's bound κ ≥ 2πμ for closed polygons, Crofton by measure) is admitted past the transcendental-per-theorem strangler, baseline 37.",
+  "title": "The V_(2,1) per-irrep character difference is restated for the canonical alternating-core words: χ_(2,1)(𝓑_n) − χ_(2,1)(𝓑_p) = (q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2)/(4q⁹) (it…",
+  "decides": "Restate the paper's (2,1) character formula for the current braid word?",
+  "statement": "The V_(2,1) per-irrep character difference is restated for the canonical alternating-core words: χ_(2,1)(𝓑_n) − χ_(2,1)(𝓑_p) = (q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2)/(4q⁹) (it was −(q⁴+1)(q²−1)/(4q³), true only for the grouped word the 2026-09-05 ruling replaced); the denominator-power/content-sum pattern goes to fsh-guts.",
   "topics": [
     "lean",
     "decision-cards",
-    "transcendental",
-    "knots"
+    "paper",
+    "mass",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,27 +28,33 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Restate for current word",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1603",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1603"
+      "ref": "docs/coordination/owner-rulings.md#L1600",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1600",
+      "quote": "Restate for current word"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4V9a4rPZPaT3QxgZwsuFK5"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3tCpH1QHCNfQ79fAoHAF57"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16450",
-      "url": "https://github.com/litlfred/qou/pull/16450"
+      "kind": "bean",
+      "ref": "qou-w3dm"
     },
     {
       "kind": "file",
-      "ref": "PR #16450"
+      "ref": "`mass-endomorphism/chi-per-irrep-cyclotomic-closed-forms.{md,ts,lean}`, `chi-v21-hoefsmit-matrix-derivation.{md,lean}`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -63,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1603"
+      "note": "from owner-rulings.md line 1600"
     }
   ],
-  "summary": "`QOU/Transcendental/Knot/MilnorCrofton.lean` (Milnor's bound κ ≥ 2πμ for closed polygons, Crofton by measure) is admitted past the transcendental-per-theorem strangler, baseline…",
+  "summary": "The V_(2,1) per-irrep character difference is restated for the canonical alternating-core words: χ_(2,1)(𝓑_n) − χ_(2,1)(𝓑_p) = (q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2)/(4q⁹) (it…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1603",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1600",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,13 +101,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16450",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

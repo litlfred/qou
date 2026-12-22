@@ -3,17 +3,12 @@
   "id": "DR-1271",
   "status": "decided",
   "kind": "ruling",
-  "title": "Fourth merge-queue block: the paper preflight",
-  "decides": "Fourth merge-queue block: the paper preflight",
-  "statement": "Fourth merge-queue block: the paper preflight. A PR touching the paper or its bibliography runs `scripts/paper-preflight.sh --base <PR base>` (`.github/workflows/paper-preflight.yml`, a `pull_request` workflow); the merge steward does not merge a PR whose preflight adds references.bib drift, an undefined citation key or an undefined reference target. Drift or undefined keys already on main are carried, never blocking.",
+  "title": "Normalisation (`∫ ∘ η = 𝟙`) and coassociativity plus counit of the frame coaction are added to the core Haar data (`HopfHaarData`, `RingFreeQuantumUniverse`)",
+  "decides": "Normalisation (`∫ ∘ η = 𝟙`) and coassociativity plus counit of the frame coaction are added to the core Haar data (`HopfHaarData`, `RingFreeQuantumUniverse`)",
+  "statement": "Normalisation (`∫ ∘ η = 𝟙`) and coassociativity plus counit of the frame coaction are added to the core Haar data (`HopfHaarData`, `RingFreeQuantumUniverse`).",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "knowledge-graph",
-    "paper",
-    "site",
-    "transcendental",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -32,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "A: PR check, blocks new breakage",
+      "label": "Add both to the core",
       "chosen": true
     }
   ],
@@ -40,25 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L180",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L180",
-      "quote": "A: PR check, blocks new breakage … How should the paper preflight check run on PRs? … we need better way to catch these errors..."
+      "ref": "docs/coordination/owner-rulings.md#L177",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L177",
+      "quote": "Add both to the core"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu4Q6gR1BLKNBvoiR85APVTQ"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9JhSmvG4WHh9CSAttBy91i"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14147",
-      "url": "https://github.com/litlfred/qou/pull/14147"
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
     },
     {
-      "kind": "pull-request",
-      "ref": "#14150",
-      "url": "https://github.com/litlfred/qou/pull/14150"
+      "kind": "file",
+      "ref": "PR #14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -75,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 180"
+      "note": "from owner-rulings.md line 177"
     }
   ],
-  "summary": "Fourth merge-queue block: the paper preflight",
+  "summary": "Normalisation (`∫ ∘ η = 𝟙`) and coassociativity plus counit of the frame coaction are added to the core Haar data (`HopfHaarData`, `RingFreeQuantumUniverse`)",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L180",
+  "targetLabel": "docs/coordination/owner-rulings.md#L177",
   "tags": {
     "roles": [
       "adjudicator",
@@ -108,13 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14147",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14150",
+        "id": "14117",
         "provider": "github",
         "repo": "litlfred/qou"
       }

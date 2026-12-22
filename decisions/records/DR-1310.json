@@ -3,15 +3,14 @@
   "id": "DR-1310",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
-  "decides": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
-  "statement": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and `q⁻¹`; `-q²` does not depend on the normalisation of the braiding; `q` is frame-coinvariant because it is a closed scalar; `q₀` is a character after transcription.",
+  "title": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
+  "decides": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
+  "statement": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the per-axis reflection is the one conditional input (conj:os-reflection-positivity-from-reeb). Full ruling row in PR 14183.",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "q0",
-    "knots",
+    "named-choices",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -22,39 +21,30 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Yes, remark + Lean",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1281",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1281",
-      "quote": "Yes, remark + Lean"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJd4X16z9MhNmydv6TkDKUe"
+      "ref": "docs/coordination/owner-rulings.md#L1278",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1278"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-4iop"
-    },
-    {
       "kind": "file",
-      "ref": "epic `qou-4iop`"
+      "ref": "N-table thread"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -71,18 +61,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1281"
+      "note": "from owner-rulings.md line 1278"
     }
   ],
-  "summary": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
+  "summary": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1281",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1278",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -93,6 +84,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

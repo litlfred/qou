@@ -3,13 +3,11 @@
   "id": "DR-1534",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial…",
-  "decides": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial…",
-  "statement": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial non-abelian Stokes theorem (`thm:shaped-tetrahedra-qsc-and-nonabelian-stokes`), and the q-tetrahedral network geometry (`alg:tetrahedral-simplicial-nuclear-binding`), the last marked as resting on named conjectures.",
+  "title": "The reverse crystal is the bar image of Kashiwara's crystal base; it is a crystal with the same graph, and arrows keep their colour",
+  "decides": "The reverse crystal is the bar image of Kashiwara's crystal base; it is a crystal with the same graph, and arrows keep their colour",
+  "statement": "The reverse crystal is the bar image of Kashiwara's crystal base; it is a crystal with the same graph, and arrows keep their colour.",
   "topics": [
-    "nuclear",
-    "mass",
-    "conjectures"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -25,24 +23,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1414",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1414",
-      "quote": "also need to add the GS bases and non-abelain stokes and q-tetrahedal Geomtry used to give explict compute observables such as mass and bindgin"
+      "ref": "docs/coordination/owner-rulings.md#L1411",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1411"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14882",
-      "url": "https://github.com/litlfred/qou/pull/14882"
+      "ref": "#14939",
+      "url": "https://github.com/litlfred/qou/pull/14939"
     },
     {
       "kind": "file",
-      "ref": "PR #14882"
+      "ref": "thread \"Define and report the T3 braid conjectures\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -59,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1414"
+      "note": "from owner-rulings.md line 1411"
     }
   ],
-  "summary": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial…",
+  "summary": "The reverse crystal is the bar image of Kashiwara's crystal base; it is a crystal with the same graph, and arrows keep their colour",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1414",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1411",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,7 +89,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14882",
+        "id": "14939",
         "provider": "github",
         "repo": "litlfred/qou"
       }

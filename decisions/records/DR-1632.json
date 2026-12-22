@@ -3,13 +3,15 @@
   "id": "DR-1632",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
-  "decides": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
-  "statement": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\".",
+  "title": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
+  "decides": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
+  "statement": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally admitted rows (triplet-seesaw Left–Right content with Δ_R, Δ_L by D-parity, N_H,IR = 2), status open with selected = none; the M_U-free B-test formula is added; named choice F2 is reworded. Lean identities (B-test, q-trace no-go, Sirlin bridge, exponent step) and about 25 missing prior-art references are added.",
   "topics": [
+    "lean",
     "pull-requests",
     "decision-cards",
-    "nuclear"
+    "named-choices",
+    "accuracy"
   ],
   "participants": [
     {
@@ -27,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "No, follow the Dec 14 drop",
+      "label": "Yes, plus Lean and prior art",
       "chosen": true
     }
   ],
@@ -35,24 +37,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1512",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1512",
-      "quote": "No, follow the Dec 14 drop"
+      "ref": "docs/coordination/owner-rulings.md#L1503",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1503",
+      "quote": "Yes, plus Lean and prior art … PR moves row 623 from Selected to Open with spread 0.2249–0.2444 over 16 admissible rows, adds the M_U-free B-test formula, fixes F2 wording … adds the B-test, q-trace no-go and Sirlin Lean identities and about 25 missing references"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8rUEfCRerDaXZ4yiQFajmY"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQME3KTtyvmrLGMRng7KeZJX8"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13741",
-      "url": "https://github.com/litlfred/qou/pull/13741"
-    },
-    {
       "kind": "file",
-      "ref": "PR #13741"
+      "ref": "branch `claude/sin2thetaw-mz-spread-2026-12-18`; research `sin2-thetaw-2026-12-18/` (round1-report.md, btest-selection.md §5, §7)"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -69,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1512"
+      "note": "from owner-rulings.md line 1503"
     }
   ],
-  "summary": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
+  "summary": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1512",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1503",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +96,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13741",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

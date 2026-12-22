@@ -3,12 +3,14 @@
   "id": "DR-1215",
   "status": "decided",
   "kind": "ruling",
-  "title": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
-  "decides": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
-  "statement": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace).",
+  "title": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
+  "decides": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
+  "statement": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the reduction of the conjecture to the two identities.",
   "topics": [
+    "merge",
     "decision-cards",
-    "named-choices"
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -16,6 +18,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -26,32 +34,23 @@
   ],
   "options": [
     {
-      "label": "Reinstate, keep N13 cited",
+      "label": "Merge into the conjecture; reduction as remark (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L202",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L202",
-      "quote": "Reinstate, keep N13 cited"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMK8brUj61WMdZFVxDvKEb6V"
+      "ref": "docs/coordination/owner-rulings.md#L198",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L198",
+      "quote": "Merge into the conjecture; reduction as remark (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13288",
-      "url": "https://github.com/litlfred/qou/pull/13288"
-    },
-    {
       "kind": "file",
-      "ref": "`intro-named-choices.md`; audit `docs/audits/2026-12-11-n-table-drain-check.md`"
+      "ref": "drain batch 4"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -68,18 +67,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 202"
+      "note": "from owner-rulings.md line 198"
     }
   ],
-  "summary": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
+  "summary": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L202",
+  "targetLabel": "docs/coordination/owner-rulings.md#L198",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -93,18 +93,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13288",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

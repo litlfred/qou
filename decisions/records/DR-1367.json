@@ -3,16 +3,13 @@
   "id": "DR-1367",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
-  "decides": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
-  "statement": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w` with associativity, (3) the type-A tower and existence of the Ocneanu trace; then it is wired into the MFW framework (`QOU.StandardModel.MFWBraidedTraceDegree`) so existence is no longer citation-only.",
+  "title": "Keep modelling choices open; derive what each reading gives",
+  "decides": "Keep modelling choices open; derive what each reading gives",
+  "statement": "Keep modelling choices open; derive what each reading gives.",
   "topics": [
-    "lean",
-    "merge",
     "pull-requests",
     "decision-cards",
-    "named-choices",
-    "knots",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -29,35 +26,13 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A: full build in stages",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1302",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1302",
-      "quote": "A: full build in stages"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBTvUD2ub5a9dn3XgBnoET1"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#14229",
-      "url": "https://github.com/litlfred/qou/pull/14229"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14228",
-      "url": "https://github.com/litlfred/qou/pull/14228"
+      "ref": "docs/coordination/owner-rulings.md#L1299",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1299",
+      "quote": "Keep modeling choices open. See what we can derive"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -74,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1302"
+      "note": "from owner-rulings.md line 1299"
     }
   ],
-  "summary": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
+  "summary": "Keep modelling choices open; derive what each reading gives",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1302",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1299",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,19 +79,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14229",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14228",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -3,14 +3,16 @@
   "id": "DR-1320",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N43 stays counted; no new vector field is added",
-  "decides": "N43 stays counted; no new vector field is added",
-  "statement": "N43 stays counted; no new vector field is added.",
+  "title": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis)",
+  "decides": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis)",
+  "statement": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis). The k² term is therefore isotropic (Lean `signed_perm_inv_scalar`), with rotation symmetry first broken at k⁴ by Σk_μ⁴. The per-axis reflection is the per-direction bar reflection, so P-iso rests on the OS/Reeb reflection conjecture.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
     "named-choices",
-    "knots"
+    "conjectures",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,28 +30,37 @@
   ],
   "options": [
     {
-      "label": "Leave N43 counted",
+      "label": "A: hypercubic",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1292",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1292",
-      "quote": "Leave N43 counted"
+      "ref": "docs/coordination/owner-rulings.md#L1288",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1288",
+      "quote": "A: hypercubic"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2tDV6FMkeBDEaYhwq6E7xi"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14212",
-      "url": "https://github.com/litlfred/qou/pull/14212"
+      "ref": "#14183",
+      "url": "https://github.com/litlfred/qou/pull/14183"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14178",
+      "url": "https://github.com/litlfred/qou/pull/14178"
     },
     {
       "kind": "file",
-      "ref": "PR #14212"
+      "ref": "PR #14183, issue #14178, audit 2026-12-13-n64 §9–10"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -66,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1292"
+      "note": "from owner-rulings.md line 1288"
     }
   ],
-  "summary": "N43 stays counted; no new vector field is added",
+  "summary": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1292",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1288",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,7 +110,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14212",
+        "id": "14183",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14178",
         "provider": "github",
         "repo": "litlfred/qou"
       }

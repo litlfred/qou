@@ -3,13 +3,14 @@
   "id": "DR-1361",
   "status": "decided",
   "kind": "ruling",
-  "title": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
-  "decides": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
-  "statement": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new branch and PR.",
+  "title": "The production nuclear arm (`arm_4`) uses one neutron: the composite Q_β⁻ takes the scored neutron (Q_n = m_n^pred − m_p^pred − m_e, conditional on `conj:decay-energy-scale`, C3)…",
+  "decides": "The production nuclear arm (`arm_4`) uses one neutron: the composite Q_β⁻ takes the scored neutron (Q_n = m_n^pred − m_p^pred − m_e, conditional on `conj:decay-energy-scale`, C3)…",
+  "statement": "The production nuclear arm (`arm_4`) uses one neutron: the composite Q_β⁻ takes the scored neutron (Q_n = m_n^pred − m_p^pred − m_e, conditional on `conj:decay-energy-scale`, C3), the same neutron as the nuclear rest masses; the Cottingham Q_n stays in the witness for comparison only.",
   "topics": [
-    "merge",
-    "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "conjectures"
   ],
   "participants": [
     {
@@ -25,27 +26,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Scored (C3) neutron everywhere",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L194",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L194"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPYTFSPv6fE4Af3DUoPDQKj"
+      "ref": "docs/coordination/owner-rulings.md#L191",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L191",
+      "quote": "Scored (C3) neutron everywhere"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13870",
-      "url": "https://github.com/litlfred/qou/pull/13870"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-karoubi-tl-plan.md`; PR #13870"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\"; project file error-map-2026-12-14/"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -62,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 194"
+      "note": "from owner-rulings.md line 191"
     }
   ],
-  "summary": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
+  "summary": "The production nuclear arm (`arm_4`) uses one neutron: the composite Q_β⁻ takes the scored neutron (Q_n = m_n^pred − m_p^pred − m_e, conditional on `conj:decay-energy-scale`, C3)…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L194",
+  "targetLabel": "docs/coordination/owner-rulings.md#L191",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,13 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13870",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

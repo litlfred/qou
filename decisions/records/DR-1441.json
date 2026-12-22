@@ -3,12 +3,18 @@
   "id": "DR-1441",
   "status": "decided",
   "kind": "ruling",
-  "title": "Open one draft math PR for the Dirac propagator, the helium balance and the Hylleraas remark and probe",
-  "decides": "Open the helium and Dirac propagator math PR?",
-  "statement": "Open one draft math PR for the Dirac propagator, the helium balance and the Hylleraas remark and probe.",
+  "title": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
+  "decides": "Which fine-structure form should the paper treat as canonical?",
+  "statement": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π). Form B stays in the paper beside it, relabelled as the rival zero-defect statement (the same equation with nothing added at order α²), not a truncation; its block no longer says every piece is proved.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
+    "paper",
+    "nuclear",
+    "alpha-em",
+    "accuracy",
+    "conjectures",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,15 +33,19 @@
   ],
   "options": [
     {
-      "label": "Open one draft math PR",
+      "label": "Form C canonical, B kept beside",
       "chosen": true
     },
     {
-      "label": "Two PRs: propagator, helium",
+      "label": "Form C only, Form B to the bin",
       "chosen": false
     },
     {
-      "label": "Hold on the branch",
+      "label": "Keep today's split",
+      "chosen": false
+    },
+    {
+      "label": "Form B is the conjecture",
       "chosen": false
     }
   ],
@@ -43,19 +53,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L126",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L126",
-      "quote": "Open one draft math PR"
+      "ref": "docs/coordination/owner-rulings.md#L121",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L121",
+      "quote": "Form C canonical, B kept beside"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEhCYHnHT85cGhkfzDZxyP9"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqkMjD7tuYa1aq1W2smgzs"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-aemx"
+    },
+    {
       "kind": "file",
-      "ref": "branch `claude/lamb-helium-2026-12-15`"
+      "ref": "bean `qou-aemx`; card prose `/mnt/project-files/canonical-alpha-2026-12-15/case.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -72,14 +86,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 126"
+      "note": "from owner-rulings.md line 121"
     }
   ],
-  "summary": "Open one draft math PR for the Dirac propagator, the helium balance and the Hylleraas remark and probe",
+  "summary": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L126",
+  "targetLabel": "docs/coordination/owner-rulings.md#L121",
   "tags": {
     "roles": [
       "adjudicator",

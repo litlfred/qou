@@ -3,14 +3,16 @@
   "id": "DR-1340",
   "status": "decided",
   "kind": "ruling",
-  "title": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned…",
-  "decides": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned…",
-  "statement": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned exclusion lines; they are not made exact.",
+  "title": "Attack 3 on the muon relation (chart search) is recorded as an audit, a preregistered probe and a ring-first Lean lemma, with no paper block changed",
+  "decides": "Record the chart-search null result in qou as a PR?",
+  "statement": "Attack 3 on the muon relation (chart search) is recorded as an audit, a preregistered probe and a ring-first Lean lemma, with no paper block changed.",
   "topics": [
+    "lean",
     "pull-requests",
     "decision-cards",
-    "nuclear",
+    "paper",
     "mass",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -29,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Admit them (exclusion lines)",
+      "label": "Audit, probe and Lean lemma",
       "chosen": true
     }
   ],
@@ -37,16 +39,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L155",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L155",
-      "quote": "Admit them (exclusion lines)"
+      "ref": "docs/coordination/owner-rulings.md#L152",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L152",
+      "quote": "Audit, probe and Lean lemma"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14257",
-      "url": "https://github.com/litlfred/qou/pull/14257"
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-14-muon-readout-chart-search.md`; `QOU/MassTheory/MuonReadoutSchwarzian.lean`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -63,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 155"
+      "note": "from owner-rulings.md line 152"
     }
   ],
-  "summary": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned…",
+  "summary": "Attack 3 on the muon relation (chart search) is recorded as an audit, a preregistered probe and a ring-first Lean lemma, with no paper block changed",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L155",
+  "targetLabel": "docs/coordination/owner-rulings.md#L152",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,13 +94,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14257",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

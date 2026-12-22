@@ -3,10 +3,11 @@
   "id": "DR-1273",
   "status": "decided",
   "kind": "ruling",
-  "title": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
-  "decides": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
-  "statement": "Try to derive premise (a) (ad x as a functional on the aether) before any core change.",
+  "title": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
+  "decides": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
+  "statement": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling.",
   "topics": [
+    "lean",
     "decision-cards"
   ],
   "participants": [
@@ -25,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Try to derive (a) first",
+      "label": "Relax to invertible",
       "chosen": true
     }
   ],
@@ -33,13 +34,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L182",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L182",
-      "quote": "Try to derive (a) first"
+      "ref": "docs/coordination/owner-rulings.md#L179",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L179",
+      "quote": "Relax to invertible … check … lean prove all assertions"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNp8UmWv3tz9hfasRbBok59"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuLG8Hf8mVQnMJQ6nP3xQ8FD"
     }
   ],
   "effects": [
@@ -67,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 182"
+      "note": "from owner-rulings.md line 179"
     }
   ],
-  "summary": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
+  "summary": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L182",
+  "targetLabel": "docs/coordination/owner-rulings.md#L179",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,16 +3,13 @@
   "id": "DR-1779",
   "status": "decided",
   "kind": "ruling",
-  "title": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them",
-  "decides": "Merge the two volume-page platform PRs, then re-pin qou?",
-  "statement": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them.",
+  "title": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red…",
+  "decides": "How should I handle the open research beans in my queue?",
+  "statement": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red `closed_form_ratio_hardcodes_canonical_ordering` assertion of the canonical-ordering probe); the open research beans stay open with their notes.",
   "topics": [
-    "merge",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "paper",
-    "site",
-    "q0",
+    "nuclear",
     "swarm"
   ],
   "participants": [
@@ -31,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Merge both, then re-pin",
+      "label": "Fix the three defects, keep rest",
       "chosen": true
     }
   ],
@@ -39,34 +36,27 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L34",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L34",
-      "quote": "Merge both, then re-pin"
+      "ref": "docs/coordination/owner-rulings.md#L23",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L23",
+      "quote": "Fix the three defects, keep rest"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#2687",
-      "url": "https://github.com/litlfred/qou/pull/2687"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#992",
-      "url": "https://github.com/litlfred/qou/pull/992"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#16317",
-      "url": "https://github.com/litlfred/qou/pull/16317"
+      "kind": "bean",
+      "ref": "qou-10v9"
     },
     {
       "kind": "bean",
-      "ref": "qou-uivm"
+      "ref": "qou-b7vr"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-tfj0"
     },
     {
       "kind": "file",
-      "ref": "qou PR #16317; bean qou-uivm"
+      "ref": "`computations/convergence_safe_vhat_tower.py`, `computations/canonical_tr_m_three_path_comparison.py`, `computations/probes/canonical_ordering_dof_probe.py`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -83,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 34"
+      "note": "from owner-rulings.md line 23"
     }
   ],
-  "summary": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them",
+  "summary": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L34",
+  "targetLabel": "docs/coordination/owner-rulings.md#L23",
   "tags": {
     "roles": [
       "adjudicator",
@@ -113,25 +103,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "2687",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "992",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "16317",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

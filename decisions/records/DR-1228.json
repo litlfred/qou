@@ -3,15 +3,11 @@
   "id": "DR-1228",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
-  "decides": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
-  "statement": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR.",
+  "title": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
+  "decides": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
+  "statement": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A.",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "paper",
-    "knots",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -35,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "catalan re-stamp draft (2/2b undefined) (Recommended)",
+      "label": "No, none (Recommended)",
       "chosen": true
     }
   ],
@@ -43,20 +39,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1192",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1192",
-      "quote": "catalan re-stamp draft (2/2b undefined) (Recommended) … Install snappy, re-stamp knot-volumes (Recommended) … Clear stale B3 row like B4 (Recommended) … Checkpoint atomic-chirality, follow-up PR (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1183",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1183",
+      "quote": "No, none (Recommended) … Record a_kin link + derive D(D+4) shape from Pauli (Recommended) … Option A: shape theorem, G a labelled reading (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13405",
-      "url": "https://github.com/litlfred/qou/pull/13405"
+      "ref": "#13413",
+      "url": "https://github.com/litlfred/qou/pull/13413"
     },
     {
       "kind": "file",
-      "ref": "coordinator thread; #13405"
+      "ref": "coordinator thread; #13413"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -73,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1192"
+      "note": "from owner-rulings.md line 1183"
     }
   ],
-  "summary": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
+  "summary": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1192",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1183",
   "tags": {
     "roles": [
       "adjudicator",
@@ -112,7 +108,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13405",
+        "id": "13413",
         "provider": "github",
         "repo": "litlfred/qou"
       }

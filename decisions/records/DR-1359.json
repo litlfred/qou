@@ -3,14 +3,12 @@
   "id": "DR-1359",
   "status": "decided",
   "kind": "ruling",
-  "title": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
-  "decides": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
-  "statement": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm).",
+  "title": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
+  "decides": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
+  "statement": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n).",
   "topics": [
     "decision-cards",
-    "nuclear",
-    "mass",
-    "accuracy"
+    "knots"
   ],
   "participants": [
     {
@@ -26,25 +24,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Fix the typed production cells",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L192",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L192",
-      "quote": "Fix the typed production cells"
+      "ref": "docs/coordination/owner-rulings.md#L171",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L171"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14263",
+      "url": "https://github.com/litlfred/qou/pull/14263"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\"; project file error-map-2026-12-14/"
+      "ref": "`docs/audits/2026-12-07-karoubi-tl-plan.md`; PR #14263"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -61,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 192"
+      "note": "from owner-rulings.md line 171"
     }
   ],
-  "summary": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
+  "summary": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L192",
+  "targetLabel": "docs/coordination/owner-rulings.md#L171",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +87,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14263",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

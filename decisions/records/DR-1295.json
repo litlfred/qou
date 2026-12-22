@@ -3,15 +3,13 @@
   "id": "DR-1295",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
-  "decides": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
-  "statement": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived).",
+  "title": "N51 is relabelled a selected constant and leaves the count of named choices (17 → 16)",
+  "decides": "N51 is relabelled a selected constant and leaves the count of named choices (17 → 16)",
+  "statement": "N51 is relabelled a selected constant and leaves the count of named choices (17 → 16).",
   "topics": [
-    "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -29,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "The 5 = V ⊕ W* (a = 3/4)",
+      "label": "Relabel N51 (Recommended)",
       "chosen": true
     }
   ],
@@ -37,28 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1265",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1265",
-      "quote": "The 5 = V ⊕ W* (a = 3/4)"
+      "ref": "docs/coordination/owner-rulings.md#L1262",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1262",
+      "quote": "Relabel N51 (Recommended)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuP7vr5F3B6scF5hWUCeKnvR"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuAXTQnk8psYkAwEmZPDft27"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14098",
-      "url": "https://github.com/litlfred/qou/pull/14098"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ov94"
+      "ref": "#14071",
+      "url": "https://github.com/litlfred/qou/pull/14071"
     },
     {
       "kind": "file",
-      "ref": "thread \"Settle weak carrier and EM exponent\""
+      "ref": "thread \"Close the N-table choices\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -75,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1265"
+      "note": "from owner-rulings.md line 1262"
     }
   ],
-  "summary": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
+  "summary": "N51 is relabelled a selected constant and leaves the count of named choices (17 → 16)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1265",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1262",
   "tags": {
     "roles": [
       "adjudicator",
@@ -108,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14098",
+        "id": "14071",
         "provider": "github",
         "repo": "litlfred/qou"
       }

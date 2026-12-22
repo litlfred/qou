@@ -2,14 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1703",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
-  "decides": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
-  "statement": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement.",
+  "kind": "ruling",
+  "title": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has…",
+  "decides": "Record the axiom route to exclusion on V under N20?",
+  "statement": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has $\\psi_0^2 = \\psi_1^2 = 0$); the N20 row gains one sentence saying so, and N20 still chooses the exterior reading on the levels of a slot. Count unchanged (14).",
   "topics": [
-    "pull-requests",
-    "beans",
-    "decision-cards"
+    "lean",
+    "decision-cards",
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,28 +26,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Lean + one-sentence N20 note",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1567",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1567",
-      "quote": "Replace with the true statement … Keep g(L0) ≤ max g(L±), cite Scharlemann–Thompson, add the 6₂ counterexample. Old text to fsh-guts."
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVEdNugrXYDxqs9HZsk4K8K"
+      "ref": "docs/coordination/owner-rulings.md#L45",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L45",
+      "quote": "Lean + one-sentence N20 note"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16117",
-      "url": "https://github.com/litlfred/qou/pull/16117"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-kz9i"
+      "kind": "file",
+      "ref": "Lean `QOU/PreTranscription/T2VacuumKoszulExclusion.lean`; `introduction/intro-named-choices.md` (row N20)"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -63,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1567"
+      "note": "from owner-rulings.md line 45"
     }
   ],
-  "summary": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
+  "summary": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has…",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1567",
+  "targetLabel": "docs/coordination/owner-rulings.md#L45",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,13 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

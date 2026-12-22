@@ -3,16 +3,12 @@
   "id": "DR-1600",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
-  "decides": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
-  "statement": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3.",
+  "title": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to…",
+  "decides": "The V_ud conjecture forces V_ub = 0 and J = 0. How to scope its Cabibbo clause?",
+  "statement": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to `conj:common-scale-skew-cayley-ckm-texture`.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "named-choices",
-    "knots",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -28,18 +24,33 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Restate as two-generation, leading order",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1471",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1471"
+      "ref": "docs/coordination/owner-rulings.md#L1460",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1460",
+      "quote": "Restate as two-generation, leading order"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6YDQgY13udYgj7xybhb8cT"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-wk5c"
+    },
+    {
       "kind": "file",
-      "ref": "N46"
+      "ref": "thread \"Derive generations, chirality and mixing\"; `docs/audits/2026-12-18-sm-conditional-vud-ga.md`; bean qou-wk5c"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -56,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1471"
+      "note": "from owner-rulings.md line 1460"
     }
   ],
-  "summary": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
+  "summary": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1471",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1460",
   "tags": {
     "roles": [
       "adjudicator",

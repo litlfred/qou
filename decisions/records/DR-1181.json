@@ -3,13 +3,11 @@
   "id": "DR-1181",
   "status": "decided",
   "kind": "ruling",
-  "title": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed",
-  "decides": "Open a PR for the ν_q result, and how far should it go?",
-  "statement": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed. Result: given ν = D, the ½ is derived (D·m/ℏ = ½ in every normalisation) and ν_q = 1/(2c), c = fluid time per Reeb unit; ν_q = ℏ_q/2 is the reading c = t_P = 1/ℏ_q, a chart choice, not m = 1. The spinor q-half q⁻¹/[2]_q of #13051 is a different ½ (the Hecke coin).",
+  "title": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
+  "decides": "How should the entropy and phase-transition formulas be fixed?",
+  "statement": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition −tr_Ad∮ω_F∧*η_q and its surface-independence remark go to fsh-guts; the phase-transition boundary action is written with tr_M and labelled an ansatz whose integrand is not constructed.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "paper",
     "swarm"
   ],
   "participants": [
@@ -28,19 +26,19 @@
   ],
   "options": [
     {
-      "label": "Memo and probe only (draft PR)",
+      "label": "Thermodynamic entropy; flag boundary",
       "chosen": true
     },
     {
-      "label": "Memo plus block wording",
+      "label": "Swap to tr_M, add caveats",
       "chosen": false
     },
     {
-      "label": "Next: derive the chart",
+      "label": "Keep tr_Ad, add caveats",
       "chosen": false
     },
     {
-      "label": "Stop here",
+      "label": "Change nothing",
       "chosen": false
     }
   ],
@@ -48,24 +46,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L190",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L190",
-      "quote": "Memo and probe only (draft PR)"
+      "ref": "docs/coordination/owner-rulings.md#L187",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L187",
+      "quote": "Thermodynamic entropy; flag boundary"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13051",
-      "url": "https://github.com/litlfred/qou/pull/13051"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-0nqs"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-nu-q-which-half.md`; `computations/probes/nu_q_which_half/`; bean `qou-0nqs`"
+      "ref": "`information-theory/quantum-entropy.md`, `phase-transition-boundary.md`; Lean `QOU/Transcendental/Information/QuantumEntropyThermo.lean`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -82,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 190"
+      "note": "from owner-rulings.md line 187"
     }
   ],
-  "summary": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed",
+  "summary": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L190",
+  "targetLabel": "docs/coordination/owner-rulings.md#L187",
   "tags": {
     "roles": [
       "adjudicator",
@@ -112,13 +101,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13051",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

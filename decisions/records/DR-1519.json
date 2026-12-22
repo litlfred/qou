@@ -3,13 +3,14 @@
   "id": "DR-1519",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition",
-  "decides": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition",
-  "statement": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition.",
+  "title": "alpha-k: split into a proved proposition (unique Jones–Markov weights, Lean n ≤ 5, cited for all n) and a conjecture that keeps only the α_k step",
+  "decides": "alpha-k: split into a proved proposition (unique Jones–Markov weights, Lean n ≤ 5, cited for all n) and a conjecture that keeps only the α_k step",
+  "statement": "alpha-k: split into a proved proposition (unique Jones–Markov weights, Lean n ≤ 5, cited for all n) and a conjecture that keeps only the α_k step.",
   "topics": [
     "lean",
-    "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "alpha-em",
+    "conjectures"
   ],
   "participants": [
     {
@@ -25,28 +26,30 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Split: proposition plus conjecture",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1399",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1399"
+      "ref": "docs/coordination/owner-rulings.md#L1396",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1396",
+      "quote": "Split: proposition plus conjecture"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14954",
-      "url": "https://github.com/litlfred/qou/pull/14954"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14953",
-      "url": "https://github.com/litlfred/qou/pull/14953"
+      "ref": "#14986",
+      "url": "https://github.com/litlfred/qou/pull/14986"
     },
     {
       "kind": "file",
-      "ref": "thread \"Pull back the SM and eightfold-way conjectures\""
+      "ref": "PR #14986, `prop:jones-markov-weights-unique`, `conj:alpha-k-derivation-procedure`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -63,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1399"
+      "note": "from owner-rulings.md line 1396"
     }
   ],
-  "summary": "Open a draft math PR for the Lusztig colour-swap proof and the Weinberg trace collapse; the Lusztig identification becomes a proposition",
+  "summary": "alpha-k: split into a proved proposition (unique Jones–Markov weights, Lean n ≤ 5, cited for all n) and a conjecture that keeps only the α_k step",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1399",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1396",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,13 +99,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14954",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14953",
+        "id": "14986",
         "provider": "github",
         "repo": "litlfred/qou"
       }

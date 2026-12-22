@@ -3,15 +3,13 @@
   "id": "DR-1294",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
-  "decides": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
-  "statement": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order.",
+  "title": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
+  "decides": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
+  "statement": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit.",
   "topics": [
     "pull-requests",
-    "beans",
     "decision-cards",
-    "knots",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -29,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Departure from classical (h-order)",
+      "label": "All three (Recommended)",
       "chosen": true
     }
   ],
@@ -37,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1264",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1264",
-      "quote": "Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order. Owner card tap 13:55Z, card `cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757`, thread \"Assess q-order of dimension 6+ operators (Opus)\", verbatim option: *\"Departure from classical (h-order)"
+      "ref": "docs/coordination/owner-rulings.md#L1261",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1261",
+      "quote": "All three (Recommended)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuC4Ln8ghzqU73AiKUkyEN1v"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14068",
-      "url": "https://github.com/litlfred/qou/pull/14068"
+      "ref": "#14071",
+      "url": "https://github.com/litlfred/qou/pull/14071"
     },
     {
-      "kind": "bean",
-      "ref": "qou-ase8"
+      "kind": "file",
+      "ref": "thread \"Close the N-table choices\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -71,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1264"
+      "note": "from owner-rulings.md line 1261"
     }
   ],
-  "summary": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "summary": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1264",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1261",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14068",
+        "id": "14071",
         "provider": "github",
         "repo": "litlfred/qou"
       }

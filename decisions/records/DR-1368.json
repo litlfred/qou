@@ -3,15 +3,13 @@
   "id": "DR-1368",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The three calibration lengths are (λ_C, L-β, λ̄_π): λ_C = ħ/(m_e c) (CAL-1), L-β = ħc/Q_β with Q_β the ruled convention-D Markov-trace cell at z_D = q³/(q²+1), so L-β/λ_C =…",
-  "decides": "The three calibration lengths are (λ_C, L-β, λ̄_π): λ_C = ħ/(m_e c) (CAL-1), L-β = ħc/Q_β with Q_β the ruled convention-D Markov-trace cell at z_D = q³/(q²+1), so L-β/λ_C =…",
-  "statement": "The three calibration lengths are (λ_C, L-β, λ̄_π): λ_C = ħ/(m_e c) (CAL-1), L-β = ħc/Q_β with Q_β the ruled convention-D Markov-trace cell at z_D = q³/(q²+1), so L-β/λ_C = 2q³(q²+1)/((q+1)(q⁴+1)) (CAL-2), and λ̄_π = ħ/(m_π c) (CAL-3). \"Chromography\" in this work means atomic and molecular spectra (line colours), milestone `qou-zfm0`.",
+  "title": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
+  "decides": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
+  "statement": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3.",
   "topics": [
     "lean",
     "pull-requests",
-    "decision-cards",
-    "nuclear",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,57 +27,24 @@
   ],
   "options": [
     {
-      "label": "Spectra: line colours",
-      "chosen": true
-    },
-    {
-      "label": "Audit all four, you pick",
-      "chosen": true
-    },
-    {
-      "label": "lambda_C, L-beta, lambda_pi",
+      "label": "Admit both at T3",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1303",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1303",
-      "quote": "Spectra: line colours … Audit all four, you pick … lambda_C, L-beta, lambda_pi … CAL-2 length from the ruled z_D width (443.7 fm). Then I offer a math PR: one proposition with Lean for the two exact facts."
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEGqWGCWbPyk5UkG5a4QVir"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHSmcTczK2SjRjbXBg5x45r"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgStBcVRYvCwHmEcTxxiqjwz"
+      "ref": "docs/coordination/owner-rulings.md#L1300",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1300",
+      "quote": "Admit both at T3"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14249",
-      "url": "https://github.com/litlfred/qou/pull/14249"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14248",
-      "url": "https://github.com/litlfred/qou/pull/14248"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-zfm0"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14249, issue #14248; `docs/audits/length-dimensional/2026-12-14-cal-lengths-findings.md`; `QOU.FluidDynamics.CalibrationLengths`"
+      "ref": "#14240",
+      "url": "https://github.com/litlfred/qou/pull/14240"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -96,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1303"
+      "note": "from owner-rulings.md line 1300"
     }
   ],
-  "summary": "The three calibration lengths are (λ_C, L-β, λ̄_π): λ_C = ħ/(m_e c) (CAL-1), L-β = ħc/Q_β with Q_β the ruled convention-D Markov-trace cell at z_D = q³/(q²+1), so L-β/λ_C =…",
+  "summary": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1303",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1300",
   "tags": {
     "roles": [
       "adjudicator",
@@ -129,13 +94,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14249",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14248",
+        "id": "14240",
         "provider": "github",
         "repo": "litlfred/qou"
       }

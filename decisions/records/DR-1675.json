@@ -3,14 +3,12 @@
   "id": "DR-1675",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
-  "decides": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
-  "statement": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded.",
+  "title": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
+  "decides": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
+  "statement": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li.",
   "topics": [
-    "lean",
     "pull-requests",
-    "decision-cards",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,24 +24,43 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "PR: probes and results only",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1548",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1548",
-      "quote": "Retire old stages, keep c1bP ones"
+      "ref": "docs/coordination/owner-rulings.md#L1547",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1547",
+      "quote": "PR plus A=6 (6He to 6Li)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuLgBHcccQNfNN5nD3EdZYhR"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuXj9zooPg8LQf7WZLzpRj43"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13543",
-      "url": "https://github.com/litlfred/qou/pull/13543"
+      "ref": "#15997",
+      "url": "https://github.com/litlfred/qou/pull/15997"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15978",
+      "url": "https://github.com/litlfred/qou/pull/15978"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #15997, issue #15978"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -60,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1548"
+      "note": "from owner-rulings.md line 1547"
     }
   ],
-  "summary": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
+  "summary": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1548",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1547",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,7 +110,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13543",
+        "id": "15997",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15978",
         "provider": "github",
         "repo": "litlfred/qou"
       }

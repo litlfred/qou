@@ -3,15 +3,14 @@
   "id": "DR-1610",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Axiom extension: generator observability (clause 3 of def:flavoured-quantum-observable-universe); N34 keeps only the volume form; N32 restated on the opposite vacuum algebra",
-  "decides": "Axiom extension: generator observability (clause 3 of def:flavoured-quantum-observable-universe); N34 keeps only the volume form; N32 restated on the opposite vacuum algebra",
-  "statement": "Axiom extension: generator observability (clause 3 of def:flavoured-quantum-observable-universe); N34 keeps only the volume form; N32 restated on the opposite vacuum algebra.",
+  "title": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
+  "decides": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
+  "statement": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙).",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "named-choices"
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,23 +26,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Vacuum algebra Vac(V)",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1481",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1481",
-      "quote": "all"
+      "ref": "docs/coordination/owner-rulings.md#L1478",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1478",
+      "quote": "Vacuum algebra Vac(V) … T(V)/(η) becomes the vacuum algebra, an algebra over the vacuum ring End(𝟙). Axiom 3(b) reads: the transcribed vacuum algebra is Noetherian."
     },
     {
       "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMPnfDWtLRhZr9nCJZuhVyE8"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "N34, N32, def:flavoured-quantum-observable-universe"
+      "ref": "def:fundamental-object, def:quantum-observable-universe, intro-named-choices (N46)"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -60,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1481"
+      "note": "from owner-rulings.md line 1478"
     }
   ],
-  "summary": "Axiom extension: generator observability (clause 3 of def:flavoured-quantum-observable-universe); N34 keeps only the volume form; N32 restated on the opposite vacuum algebra",
+  "summary": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1481",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1478",
   "tags": {
     "roles": [
       "adjudicator",

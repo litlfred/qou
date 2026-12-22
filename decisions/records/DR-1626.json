@@ -3,16 +3,11 @@
   "id": "DR-1626",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
-  "decides": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
-  "statement": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and the regular triangulation of M_{Vⁿ} with 4n tetrahedra), then compare the three readings against def:mass-identity before any hypothesis class.",
+  "title": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "decides": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "statement": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order hypothesis on the vacuum ring stated so that the time sign bit χ stays open.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards",
-    "mass",
-    "accuracy",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -30,36 +25,21 @@
   ],
   "options": [
     {
-      "label": "Both: test first, then Lean",
+      "label": "Semifield, then named hypothesis",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1500",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1500",
-      "quote": "Both: test first, then Lean … Both Lean pieces … Compare all three readings first"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#15450",
-      "url": "https://github.com/litlfred/qou/pull/15450"
+      "ref": "docs/coordination/owner-rulings.md#L1497",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1497",
+      "quote": "Semifield, then named hypothesis"
     },
     {
-      "kind": "bean",
-      "ref": "qou-694w"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-kpja"
-    },
-    {
-      "kind": "file",
-      "ref": "bean qou-694w, qou-kpja; `QOU/Core/RileyBianchiIndexTwelve.lean`, `QOU/MassTheory/MappingTorusLetterPowers.lean`; audit `2026-12-18-proton-twelve-history-and-arithmetic-readings` (PR #15450)"
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAxBGQoudSrf8HLPSfTBYxP"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -76,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1500"
+      "note": "from owner-rulings.md line 1497"
     }
   ],
-  "summary": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
+  "summary": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1500",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1497",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,13 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15450",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -3,14 +3,16 @@
   "id": "DR-1691",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N28 row names the HS compatibility condition as a choice",
-  "decides": "N28 row names the HS compatibility condition as a choice",
-  "statement": "N28 row names the HS compatibility condition as a choice.",
+  "title": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
+  "decides": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
+  "statement": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4.",
   "topics": [
+    "lean",
     "pull-requests",
     "decision-cards",
-    "named-choices",
-    "terminology"
+    "knots",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -30,13 +32,17 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1564",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1564",
-      "quote": "Add the sentence (follow-up PR)"
+      "ref": "docs/coordination/owner-rulings.md#L1561",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1561",
+      "quote": "Use full categorical twisted dirac … Also have an audit run to check if other places in compute or lean are not using twisted categorical Dirac, but are using something else. … D1 + D2: also restate copies … All"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuYAWqoiAHFpkMTCoq35Ye8m"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuV9hd6hLa9SxMG3AHKejoJQ"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu8FdkSMjD9cHgvZLoohLQi2"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -53,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1564"
+      "note": "from owner-rulings.md line 1561"
     }
   ],
-  "summary": "N28 row names the HS compatibility condition as a choice",
+  "summary": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1564",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1561",
   "tags": {
     "roles": [
       "adjudicator",

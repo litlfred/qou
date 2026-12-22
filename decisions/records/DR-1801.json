@@ -3,15 +3,14 @@
   "id": "DR-1801",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Borromean rings volume proof opens as a pull request, with a proposition in the paper",
-  "decides": "The Borromean rings volume proof opens as a pull request, with a proposition in the paper",
-  "statement": "The Borromean rings volume proof opens as a pull request, with a proposition in the paper.",
+  "title": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
+  "decides": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
+  "statement": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series.",
   "topics": [
     "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "knots",
+    "accuracy",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -28,32 +27,21 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1620",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1620",
-      "quote": "Open it with the proposition"
+      "ref": "docs/coordination/owner-rulings.md#L1599",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1599",
+      "quote": "Derive tail bound"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJ55KXxKMNXSWMRAdtYQyHb"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#17029",
-      "url": "https://github.com/litlfred/qou/pull/17029"
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRZ9d3CYYYuRZYuFm3Gdm4a"
     },
     {
-      "kind": "bean",
-      "ref": "qou-7y3g"
-    },
-    {
-      "kind": "file",
-      "ref": "`mass-theory/borromean-octahedral-tiling.md`; `lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/BorromeanOctahedralTiling.lean`"
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV8Kx378LcZmPKyyMGyeqew"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -70,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1620"
+      "note": "from owner-rulings.md line 1599"
     }
   ],
-  "summary": "The Borromean rings volume proof opens as a pull request, with a proposition in the paper",
+  "summary": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1620",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1599",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +88,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "17029",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

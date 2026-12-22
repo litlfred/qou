@@ -3,12 +3,13 @@
   "id": "DR-1318",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
-  "decides": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
-  "statement": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted.",
+  "title": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
+  "decides": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
+  "statement": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a narrative proof and a sorry-free Lean bundle), plus the reading `rem:higgs-field-boson-frobenius-reading`, which labels the particle matchings as identifications.",
   "topics": [
-    "decision-cards",
-    "named-choices",
+    "lean",
+    "paper",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -25,34 +26,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Keep hypercubic",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1289",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1289",
-      "quote": "Keep hypercubic"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2yAUvCo4p6ytFahMpkuiPB"
+      "ref": "docs/coordination/owner-rulings.md#L1286",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1286",
+      "quote": "lean prove all. add to paper .... keep working"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14183",
-      "url": "https://github.com/litlfred/qou/pull/14183"
+      "ref": "#14160",
+      "url": "https://github.com/litlfred/qou/pull/14160"
     },
     {
       "kind": "file",
-      "ref": "PR #14183, audit 2026-12-13-n64 §11"
+      "ref": "PR #14160"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -69,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1289"
+      "note": "from owner-rulings.md line 1286"
     }
   ],
-  "summary": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
+  "summary": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1289",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1286",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +93,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14183",
+        "id": "14160",
         "provider": "github",
         "repo": "litlfred/qou"
       }

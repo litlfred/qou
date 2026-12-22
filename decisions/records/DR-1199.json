@@ -3,14 +3,13 @@
   "id": "DR-1199",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49…",
-  "decides": "Declare the undeclared nuclear choices honestly (register 19 to 21)?",
-  "statement": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49 (production's contact locality of the strong part, with cell locality recorded as the alternative); restate N43(a) as the multiplier $m$ of the spinor lift of $\\iota_\\xi$, $w = m$ in $C = -(q-1)w$, with production using the orbital lift $m = 1$ and the Levi-Civita $\\tfrac12$ and $q$-Levi-Civita $1/(1+q^2)$ named as readings. N47's FCC spacing now rests on N48. Register 19 → 21, admitted on this card.",
+  "title": "In the rebuilt dictionary the \"force\" rows (colour binding T(3,4) = (σ₀σ₁)⁴, T(3,5), T(2,9), the Hopf² colour row) leave the particle list and go to a separate table of…",
+  "decides": "Where do the 'force' rows go in the rebuilt dictionary (T(3,4), T(3,5), T(2,9), Hopf²)?",
+  "statement": "In the rebuilt dictionary the \"force\" rows (colour binding T(3,4) = (σ₀σ₁)⁴, T(3,5), T(2,9), the Hopf² colour row) leave the particle list and go to a separate table of Bring-surface generators, each marked Open for identification.",
   "topics": [
     "decision-cards",
     "nuclear",
-    "named-choices",
-    "q0"
+    "knots"
   ],
   "participants": [
     {
@@ -28,27 +27,35 @@
   ],
   "options": [
     {
-      "label": "All three as recommended",
+      "label": "Separate table",
       "chosen": true
+    },
+    {
+      "label": "Keep as particles, Open",
+      "chosen": false
+    },
+    {
+      "label": "Retire to the bin",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1222",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1222",
-      "quote": "All three as recommended … Add N48, FCC placement, which cannot be derived (FCC and HCP tie). Add N49, contact locality. Restate N43(a) as the Dirac-lift multiplier, with production using m = 1. Register 19 to 21."
+      "ref": "docs/coordination/owner-rulings.md#L1219",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1219",
+      "quote": "Separate table"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMrzgnpLFLZSthJE49Muynk"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-d2cu"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-qou-d2cu-undeclared-choices.md` items 1–4, option A; bean `qou-d2cu`"
+      "ref": "thread \"Plan the paper's illustrations\"; dictionary rebuild (option D)"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -65,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1222"
+      "note": "from owner-rulings.md line 1219"
     }
   ],
-  "summary": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49…",
+  "summary": "In the rebuilt dictionary the \"force\" rows (colour binding T(3,4) = (σ₀σ₁)⁴, T(3,5), T(2,9), the Hopf² colour row) leave the particle list and go to a separate table of…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1222",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1219",
   "tags": {
     "roles": [
       "adjudicator",

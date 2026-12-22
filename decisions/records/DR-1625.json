@@ -3,14 +3,13 @@
   "id": "DR-1625",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
-  "decides": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
-  "statement": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on `conj:wz-carrier-fibre-surface-mass` (three named premises: CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear) and `ident:electroweak-higgs-torus-link-triplet`; `conj:higgs-t28` gets a recorded negative (the same sewing rule gives H/W = (P₄/P₂)D⁴, m_H = 106.12 GeV); the Higgs scorecard row is untouched.",
+  "title": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
+  "decides": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
+  "statement": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring, before any particle is named.",
   "topics": [
     "decision-cards",
-    "mass",
-    "accuracy",
-    "conjectures"
+    "paper",
+    "knots"
   ],
   "participants": [
     {
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Promote, record t28 negative",
+      "label": "Yes, Vol I after the vacuum",
       "chosen": true
     }
   ],
@@ -36,24 +35,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1499",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1499",
-      "quote": "Promote, record t28 negative … Same row; conj:higgs-t28 gets a recorded negative (the sewing rule gives 106 GeV), Higgs row untouched. … adds the κ̂ row (0.231247, +0.7σ) Conditional on three named premises"
+      "ref": "docs/coordination/owner-rulings.md#L1496",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1496",
+      "quote": "Yes, Vol I after the vacuum"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#15474",
-      "url": "https://github.com/litlfred/qou/pull/15474"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #15474 (branch `claude/sin2thetaw-mz-spread-2026-12-18`), second commit"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLGckfMgBo4sHV5c87H67zV"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -70,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1499"
+      "note": "from owner-rulings.md line 1496"
     }
   ],
-  "summary": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
+  "summary": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1499",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1496",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +88,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15474",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

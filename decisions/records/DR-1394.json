@@ -3,12 +3,14 @@
   "id": "DR-1394",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Dead and retired rows leave the accuracy tables",
-  "decides": "Dead and retired rows leave the accuracy tables",
-  "statement": "Dead and retired rows leave the accuracy tables.",
+  "title": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription…",
+  "decides": "How should the paper state the last fusion-rule hypothesis?",
+  "statement": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription object of def:quantum-observable-universe, with V = τ(V₀)), plus a citation of Podleś (1995) inside the proof.",
   "topics": [
-    "nuclear",
-    "accuracy"
+    "decision-cards",
+    "paper",
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,13 +26,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "V0 simple + cite Podleś",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1329",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1329",
-      "quote": "get rid of dead and retired from accruacy table as it is confusing"
+      "ref": "docs/coordination/owner-rulings.md#L1326",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1326",
+      "quote": "V0 simple + cite Podleś"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Prove the fusion rule with semisimplicity\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -47,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1329"
+      "note": "from owner-rulings.md line 1326"
     }
   ],
-  "summary": "Dead and retired rows leave the accuracy tables",
+  "summary": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1329",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1326",
   "tags": {
     "roles": [
       "adjudicator",

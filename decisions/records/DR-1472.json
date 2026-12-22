@@ -3,15 +3,12 @@
   "id": "DR-1472",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it…",
-  "decides": "Should the intro and the accuracy table give the muon the same status?",
-  "statement": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it rests on (a cited premise, not stated as a conjecture, where none is named). No number moves.",
+  "title": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
+  "decides": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
+  "statement": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to reading step D1 (Q_β = | ε_flavour(V³)",
   "topics": [
-    "decision-cards",
-    "mass",
-    "accuracy",
-    "conjectures",
-    "swarm"
+    "nuclear",
+    "mass"
   ],
   "participants": [
     {
@@ -27,33 +24,18 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Label both Conditional",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1351",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1351",
-      "quote": "Label both Conditional"
+      "ref": "docs/coordination/owner-rulings.md#L1348",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1348"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-3oqj"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-sblf"
-    },
-    {
       "kind": "file",
-      "ref": "qou-3oqj, qou-sblf"
+      "ref": "·E₀). The per-state (divide by 3) normalisation and the post-hoc residue g(1) = 1/2 are not adopted. Owner card tap 12:17Z on option A, verbatim \"Keep the Markov [2]^3 normalisation\" (card T1a, batch decay-mass-errors, relayed by thread \"Drain the milestone backlogs\"). Recorded in docs/audits/2026-1"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -70,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1351"
+      "note": "from owner-rulings.md line 1348"
     }
   ],
-  "summary": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it…",
+  "summary": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1351",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1348",
   "tags": {
     "roles": [
       "adjudicator",

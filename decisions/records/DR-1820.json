@@ -3,15 +3,13 @@
   "id": "DR-1820",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
-  "decides": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
-  "statement": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of `rem:mass-formula-validation` together with its sentence \"All β-stable nuclei satisfy \\ | Δ/M\\ | < 0.04 %\" (no producer can make the table). The binding-denominator table stays.",
+  "title": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
+  "decides": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
+  "statement": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse is retired to fsh-guts.",
   "topics": [
+    "lean",
     "beans",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -32,27 +30,18 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1641",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1641",
-      "quote": "Bin producers and table"
+      "ref": "docs/coordination/owner-rulings.md#L1638",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1638"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWhbsqsFqbajcWJgz7r28Wz"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV8Wd7QbV3U3hBq44H22jbw"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-09lg"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-lvx7"
-    },
-    {
-      "kind": "file",
-      "ref": "`observations/mass-formula-validation.*`; fsh-guts `retired-producers/2026-12-22-fitted-e0`, `retired-blocks/observations/2026-12-22-mass-table5`"
+      "ref": "qou-bk8c"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -69,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1641"
+      "note": "from owner-rulings.md line 1638"
     }
   ],
-  "summary": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
+  "summary": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1641",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1638",
   "tags": {
     "roles": [
       "adjudicator",

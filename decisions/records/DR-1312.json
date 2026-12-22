@@ -3,13 +3,10 @@
   "id": "DR-1312",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
-  "decides": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
-  "statement": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net chirality; the `q⁻¹` reading of the kinetic term is the particle-hole map `H(k) ↦ −H(−k)`). Neither row is retired; N32's mass clause is unchanged.",
+  "title": "Owner, verbatim (SM-36 thread): \"keep all options open",
+  "decides": "Owner, verbatim (SM-36 thread): \"keep all options open",
+  "statement": "Owner, verbatim (SM-36 thread): \"keep all options open. no ruling..\" Supersedes the 22:00Z and 22:03Z readings for the second Higgs doublet: it is worked out and kept as an open option (register F21), not adopted. Count unchanged at 18.",
   "topics": [
-    "mass",
-    "named-choices",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -30,15 +27,14 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1283",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1283",
-      "quote": "approved. keep going"
+      "ref": "docs/coordination/owner-rulings.md#L1280",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1280"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "audit `2026-12-13-p-chiral-vs-root-choice.md`"
+      "ref": "N-table thread"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -55,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1283"
+      "note": "from owner-rulings.md line 1280"
     }
   ],
-  "summary": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
+  "summary": "Owner, verbatim (SM-36 thread): \"keep all options open",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1283",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1280",
   "tags": {
     "roles": [
       "adjudicator",

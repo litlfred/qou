@@ -3,13 +3,16 @@
   "id": "DR-1573",
   "status": "decided",
   "kind": "ruling",
-  "title": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
-  "decides": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
-  "statement": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32 Gal(k_q/k)`, `N43 D_3` Yukawa spin-orbit probe), and all four Gate-1 trap-fixed FSC / `Cal_q` derivation lanes (`CR-D`, `CR-A`, `CR-B`, `CR-C`).",
+  "title": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
+  "decides": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
+  "statement": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀)). Active named choices 16 → 15, roots 7 → 6.",
   "topics": [
-    "alpha-em",
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
     "named-choices",
-    "q0"
+    "swarm"
   ],
   "participants": [
     {
@@ -19,65 +22,31 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L99",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L99",
-      "quote": "all 4 … option 1 2 3 4 … option 1 + 2 + 3 + 4 … Decision: Queue All Four Trap-Fixed Lanes (Options 1, 2, 3, and 4)"
+      "ref": "docs/coordination/owner-rulings.md#L91",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L91",
+      "quote": "1 Retire N68 (16→15) … 2 Merge verified PRs"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15381",
-      "url": "https://github.com/litlfred/qou/pull/15381"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15384",
-      "url": "https://github.com/litlfred/qou/pull/15384"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15386",
-      "url": "https://github.com/litlfred/qou/pull/15386"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15388",
-      "url": "https://github.com/litlfred/qou/pull/15388"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15389",
-      "url": "https://github.com/litlfred/qou/pull/15389"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15390",
-      "url": "https://github.com/litlfred/qou/pull/15390"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15391",
-      "url": "https://github.com/litlfred/qou/pull/15391"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15387",
-      "url": "https://github.com/litlfred/qou/pull/15387"
-    },
-    {
       "kind": "file",
-      "ref": "issues #15381, #15384, #15386, #15388, #15389, #15390, #15391; PR #15387"
+      "ref": "`introduction/intro-named-choices.md`; `scripts/named-choices-baseline.json`; Lean `QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean`; PR 15411"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -94,18 +63,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 99"
+      "note": "from owner-rulings.md line 91"
     }
   ],
-  "summary": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
+  "summary": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L99",
+  "targetLabel": "docs/coordination/owner-rulings.md#L91",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -119,60 +89,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15381",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15384",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15386",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15388",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15389",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15390",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15391",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15387",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

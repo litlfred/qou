@@ -3,13 +3,12 @@
   "id": "DR-1386",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`prop:field-sum-quantum-pressure` cites `prop:aether-shunt-forced` (added to `uses[]`): on a fusion graph the shunt is forced, m² = d_X − deg A, so the bulk value [2]_q − 2 in…",
-  "decides": "Link the forced shunt from the field-sum quantum pressure block?",
-  "statement": "`prop:field-sum-quantum-pressure` cites `prop:aether-shunt-forced` (added to `uses[]`): on a fusion graph the shunt is forced, m² = d_X − deg A, so the bulk value [2]_q − 2 in part (a) is the only one. The statement and the Lean are unchanged.",
+  "title": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
+  "decides": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
+  "statement": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper).",
   "topics": [
-    "lean",
     "decision-cards",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -27,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Yes, add the citation",
+      "label": "Approve, add generator",
       "chosen": true
     }
   ],
@@ -35,19 +34,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1321",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1321",
-      "quote": "Yes, add the citation"
+      "ref": "docs/coordination/owner-rulings.md#L1318",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1318",
+      "quote": "Approve, add generator"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMBTPUVkDxkVcouLnmozZet"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMsA2EDixh475mRr2YLRjrs"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "prop:field-sum-quantum-pressure"
+      "ref": "thread \"Plan the paper's illustrations\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -64,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1321"
+      "note": "from owner-rulings.md line 1318"
     }
   ],
-  "summary": "`prop:field-sum-quantum-pressure` cites `prop:aether-shunt-forced` (added to `uses[]`): on a fusion graph the shunt is forced, m² = d_X − deg A, so the bulk value [2]_q − 2 in…",
+  "summary": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1321",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1318",
   "tags": {
     "roles": [
       "adjudicator",

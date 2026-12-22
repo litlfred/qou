@@ -3,16 +3,12 @@
   "id": "DR-1614",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
-  "decides": "What should land from the first N12 attack round?",
-  "statement": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak carrier (it shares no Alexander, Jones or monodromy factor with the triplet), and `conj:categorical-higgs-mechanism` requires the three massive bosons to be linked, lk ≠ 0, not lk = 1.",
+  "title": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
+  "decides": "Replace the CKM CP-odd premise with an orientation-odd up/down flip on H¹?",
+  "statement": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the orientation character of `Aut^±(Bring) = S₅ × ⟨c⟩` on `H¹` (it exchanges the copies `[2,1,1,1]^±`), tied to the proved `prop:hypercharge-sign-is-bring-orientation`; holomorphy and non-vanishing stay explicit.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "knots"
+    "mass"
   ],
   "participants": [
     {
@@ -30,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "PR plus content fixes",
+      "label": "Orientation-odd flip premise",
       "chosen": true
     }
   ],
@@ -38,19 +34,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1488",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1488",
-      "quote": "PR plus content fixes"
+      "ref": "docs/coordination/owner-rulings.md#L1482",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1482",
+      "quote": "Orientation-odd flip premise"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3C6ZbvZeS8pyhpebfzbBoP"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMAMXWU7SnAM2tjPhAnBeb6"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15461",
+      "url": "https://github.com/litlfred/qou/pull/15461"
+    },
+    {
       "kind": "file",
-      "ref": "`/mnt/project-files/n12-electroweak-attack-2026-12-18/summary.md`; branch `claude/n12-attack-round1-2026-12-18`"
+      "ref": "`appendix-standard-model/ckm-hodge-dual-coupling.md`; Lean `OrientationOddFlipPremise`, `orientationOddFlip_iff_cpOddCouplingMap` in `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md` §6e; PR #15461"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -67,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1488"
+      "note": "from owner-rulings.md line 1482"
     }
   ],
-  "summary": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
+  "summary": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1488",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1482",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15461",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

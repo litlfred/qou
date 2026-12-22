@@ -2,15 +2,12 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1758",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
-  "decides": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
-  "statement": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints (0.31817, 0.51400 MeV) to AME2020 ground-state Q (2.8228, 1.1756 MeV, read from `library/ame-2020/values.json`). No fitting.",
+  "kind": "ruling",
+  "title": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
+  "decides": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
+  "statement": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb round trip is to be proved from that relation, not added as an axiom.",
   "topics": [
-    "beans",
-    "decision-cards",
-    "nuclear",
-    "accuracy",
+    "lean",
     "swarm"
   ],
   "participants": [
@@ -27,27 +24,24 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1608",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1608",
-      "quote": "Ground-state Q (AME2020)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJq4E8bLY9HkWTvDCXBWCep"
+      "ref": "docs/coordination/owner-rulings.md#L52",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L52",
+      "quote": "These timescales are already related, so you should be able to prove it."
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ep6t"
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
     },
     {
       "kind": "file",
-      "ref": "`computations/spectral_decomposition_qvalue_d.py`; `predicted-spectra/spectral-decomposition-qvalue-interpretation.md`"
+      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean`; PR #16848"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -64,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1608"
+      "note": "from owner-rulings.md line 52"
     }
   ],
-  "summary": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
+  "summary": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
   "createdAt": "2026-12-21",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1608",
+  "targetLabel": "docs/coordination/owner-rulings.md#L52",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,6 +88,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

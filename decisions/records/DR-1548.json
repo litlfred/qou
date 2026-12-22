@@ -3,9 +3,9 @@
   "id": "DR-1548",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
-  "decides": "The repaired Gram formula fails the exact test. What now?",
-  "statement": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
+  "title": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action",
+  "decides": "Restate the colour conjecture as a crossing-compatible Lie action?",
+  "statement": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action:",
   "topics": [
     "decision-cards",
     "conjectures",
@@ -28,15 +28,15 @@
   ],
   "options": [
     {
-      "label": "Retire it with the negative result",
+      "label": "Restate as crossing-compatible Lie map",
       "chosen": true
     },
     {
-      "label": "Keep it as a proved negative",
+      "label": "Restate plus the rank-3 iff",
       "chosen": false
     },
     {
-      "label": "Keep the old block unchanged",
+      "label": "Keep the current wording",
       "chosen": false
     }
   ],
@@ -44,15 +44,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1428",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1428",
-      "quote": "Retire it with the negative result"
+      "ref": "docs/coordination/owner-rulings.md#L1425",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1425",
+      "quote": "Restate as crossing-compatible Lie map"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/gram.json`"
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/colour.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1428"
+      "note": "from owner-rulings.md line 1425"
     }
   ],
-  "summary": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
+  "summary": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1428",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1425",
   "tags": {
     "roles": [
       "adjudicator",

@@ -2,15 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1282",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The braid q-momentum keeps the symbol p_q(β); a notation-collisions row separates it from the translation generators P_μ",
-  "decides": "The braid q-momentum keeps the symbol p_q(β); a notation-collisions row separates it from the translation generators P_μ",
-  "statement": "The braid q-momentum keeps the symbol p_q(β); a notation-collisions row separates it from the translation generators P_μ.",
+  "kind": "ruling",
+  "title": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
+  "decides": "Fix the N47 row that still says it retires N43 and N44?",
+  "statement": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11). Text only; count stays 16, no number moves.",
   "topics": [
     "decision-cards",
-    "nuclear",
-    "knots",
-    "terminology"
+    "named-choices"
   ],
   "participants": [
     {
@@ -28,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Keep p_q(β), add collisions row",
+      "label": "Reword N47 (Recommended)",
       "chosen": true
     }
   ],
@@ -36,24 +34,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1249",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1249",
-      "quote": "Keep p_q(β), add collisions row … □ for braid q-moementum also bad nodation. better? … V_□ --> need better notation"
+      "ref": "docs/coordination/owner-rulings.md#L197",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L197",
+      "quote": "Reword N47 (Recommended)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuLhLSiRitDzvewLRvmtMpd6"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu36ApDpeyHpccmY4VxMKqLw"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14083",
-      "url": "https://github.com/litlfred/qou/pull/14083"
+      "ref": "#14093",
+      "url": "https://github.com/litlfred/qou/pull/14093"
     },
     {
       "kind": "file",
-      "ref": "PR #14083, notation-collisions.md, pieri-photon-shift"
+      "ref": "`intro-named-choices.md` N47 row; thread \"Close mass-tower and nuclear named choices\"; PR #14093"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -70,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1249"
+      "note": "from owner-rulings.md line 197"
     }
   ],
-  "summary": "The braid q-momentum keeps the symbol p_q(β); a notation-collisions row separates it from the translation generators P_μ",
+  "summary": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
   "createdAt": "2026-12-13",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1249",
+  "targetLabel": "docs/coordination/owner-rulings.md#L197",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,7 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14083",
+        "id": "14093",
         "provider": "github",
         "repo": "litlfred/qou"
       }

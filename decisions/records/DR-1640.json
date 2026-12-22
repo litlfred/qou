@@ -3,14 +3,13 @@
   "id": "DR-1640",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
-  "decides": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
-  "statement": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module, `QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean`, admitted to the pre-transcription baseline at stage T3; `QOU/BraidsAndKnots/ColourFlavourMirror.lean` stays as on main and §1 (`QOU/StandardModel/RankTwoColourJunction.lean`) stays at T2.",
+  "title": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
+  "decides": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
+  "statement": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\".",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
-    "conjectures",
-    "knots"
+    "nuclear"
   ],
   "participants": [
     {
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Own module, admit at T3",
+      "label": "No, follow the Dec 14 drop",
       "chosen": true
     }
   ],
@@ -36,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1532",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1532",
-      "quote": "Own module, admit at T3"
+      "ref": "docs/coordination/owner-rulings.md#L1517",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1517",
+      "quote": "No, follow the Dec 14 drop"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMJ33kcVa5bj9BJS1fagA6se"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8rUEfCRerDaXZ4yiQFajmY"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15575",
-      "url": "https://github.com/litlfred/qou/pull/15575"
+      "ref": "#13741",
+      "url": "https://github.com/litlfred/qou/pull/13741"
     },
     {
       "kind": "file",
-      "ref": "PR #15575"
+      "ref": "PR #13741"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -70,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1532"
+      "note": "from owner-rulings.md line 1517"
     }
   ],
-  "summary": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
+  "summary": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1532",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1517",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15575",
+        "id": "13741",
         "provider": "github",
         "repo": "litlfred/qou"
       }

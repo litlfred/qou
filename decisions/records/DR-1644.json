@@ -2,14 +2,18 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1644",
   "status": "decided",
-  "kind": "ruling",
-  "title": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
-  "decides": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
-  "statement": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is rechecked; a bean is opened for each probe whose conclusion flips.",
+  "kind": "standing-rule",
+  "title": "N28 and N44 are narrowed to what remains chosen",
+  "decides": "How should the N28 and N44 results go into qou?",
+  "statement": "N28 and N44 are narrowed to what remains chosen. N28: the coframe is derived as the unique minimal bicovariant first-order calculus with a classical limit on O(SL_q(2)), q transcendental (Heckenberger–Schmüdgen 1998): Γ_1(u), dimension 4, ζ = 1, three sl₂ directions plus the inner form θ at second order; N28 keeps the soldering of R_∫ to its curvature and the Ricci lift. N44 is left unchanged: the narrowing to s₂, s₃ was withdrawn before merge because the closed layers are truncated tetrahedra, not simplex dilates, and s₃ never occurs on them; a corrected narrowing goes back to the owner. Count unchanged at 14.",
   "topics": [
-    "beans",
+    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
+    "transcendental",
+    "named-choices",
+    "rh",
     "swarm"
   ],
   "participants": [
@@ -28,39 +32,30 @@
   ],
   "options": [
     {
-      "label": "Re-score on β_Bor, recheck claims",
+      "label": "Lean PR plus reword N28 and N44",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L76",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L76",
-      "quote": "Re-score on β_Bor, recheck claims"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFDR93jsm5s5wkpko6uW4tm"
+      "ref": "docs/coordination/owner-rulings.md#L1522",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1522",
+      "quote": "Lean PR plus reword N28 and N44"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15869",
-      "url": "https://github.com/litlfred/qou/pull/15869"
-    },
-    {
       "kind": "file",
-      "ref": "sweep in `docs/audits/2026-12-19-ylambda-cap-refresh-jjge.md` (PR #15869); re-score PR on branch `claude/rescore-intra-word-bbor-2026-12-19`"
+      "ref": "Lean `QOU/PreTranscription/T2FundamentalCalculusClassicalLimit.lean`, register row N28"
     }
   ],
-  "decidedAt": "2026-12-19",
-  "raisedAt": "2026-12-19",
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
   "history": [
     {
-      "at": "2026-12-19",
+      "at": "2026-12-18",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -70,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 76"
+      "note": "from owner-rulings.md line 1522"
     }
   ],
-  "summary": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
-  "createdAt": "2026-12-19",
-  "priority": "high",
+  "summary": "N28 and N44 are narrowed to what remains chosen",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L76",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1522",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15869",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

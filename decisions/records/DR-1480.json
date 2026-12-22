@@ -3,12 +3,15 @@
   "id": "DR-1480",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
-  "decides": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
-  "statement": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a lemma about any Lie hom (`q_eq_one_of_primDelta_commute`: a non-abelian colour algebra forces q = 1), the colour block is repointed, and `ColourBridgeQ` is the only colour bridge class.",
+  "title": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
+  "decides": "Extend your typed-Prop carrier ruling to the last 4 carrier beans?",
+  "statement": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … : Prop` over corpus objects with a non-vacuity witness, or the missing object is recorded; one PR, no narrative change.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "terminology",
+    "paper",
+    "site",
     "swarm"
   ],
   "participants": [
@@ -19,35 +22,53 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Yes, finish all four",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1359",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1359",
-      "quote": "Retire the old class"
+      "ref": "docs/coordination/owner-rulings.md#L1356",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1356",
+      "quote": "Yes, finish all four"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14669",
-      "url": "https://github.com/litlfred/qou/pull/14669"
+      "kind": "bean",
+      "ref": "qou-hprp"
     },
     {
-      "kind": "pull-request",
-      "ref": "#14638",
-      "url": "https://github.com/litlfred/qou/pull/14638"
+      "kind": "bean",
+      "ref": "qou-ffwk"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-7yj0"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vkv7"
     },
     {
       "kind": "file",
-      "ref": "PR #14669, issue #14638"
+      "ref": "thread \"Make the conjecture carriers honest statements\"; `docs/audits/2026-12-15-typed-carriers-final-four.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -64,18 +85,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1359"
+      "note": "from owner-rulings.md line 1356"
     }
   ],
-  "summary": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
+  "summary": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1359",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1356",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,24 +111,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14669",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14638",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

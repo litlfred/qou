@@ -3,14 +3,13 @@
   "id": "DR-1604",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
-  "decides": "State the CKM phase as two named premises: Hodge dual coupling, three-plus-one lines?",
-  "statement": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under Bring's `H¹` Hodge star `J`, of the down coupling) and (b) three-plus-one lines (the four non-zero `C₅` charges on `H^{1,0}(Bring)` split as three generation lines and one coupling line). Agents keep looking for a Bring reason for each.",
+  "title": "The r = 1 Klein–Bring slope companion is the unknot colour-shift operator (X−1)(X² − (q+q⁻¹)X + 1): the recurrence of J_k = [k+1] with the constant solution adjoined…",
+  "decides": "The r = 1 Klein–Bring slope companion is the unknot colour-shift operator (X−1)(X² − (q+q⁻¹)X + 1): the recurrence of J_k = [k+1] with the constant solution adjoined…",
+  "statement": "The r = 1 Klein–Bring slope companion is the unknot colour-shift operator (X−1)(X² − (q+q⁻¹)X + 1): the recurrence of J_k = [k+1] with the constant solution adjoined (rem:colour-tower-ladder).",
   "topics": [
     "pull-requests",
-    "beans",
     "decision-cards",
-    "conjectures"
+    "knots"
   ],
   "participants": [
     {
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Name both, keep attacking",
+      "label": "Accept it",
       "chosen": true
     }
   ],
@@ -36,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1475",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1475",
-      "quote": "Name both, keep attacking"
+      "ref": "docs/coordination/owner-rulings.md#L1464",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1464",
+      "quote": "Accept it"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMXcU61QyDe8vsAcKaoXoAKu"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8XarRddtpS12xietwX37hg"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15461",
-      "url": "https://github.com/litlfred/qou/pull/15461"
+      "ref": "#15521",
+      "url": "https://github.com/litlfred/qou/pull/15521"
     },
     {
       "kind": "file",
-      "ref": "`conj:ckm-hodge-dual-coupling`, `conj:ckm-three-plus-one-lines` (`appendix-standard-model/`); Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md`; PR #15461"
+      "ref": "thread \"Keep every strangler closed\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -70,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1475"
+      "note": "from owner-rulings.md line 1464"
     }
   ],
-  "summary": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
+  "summary": "The r = 1 Klein–Bring slope companion is the unknot colour-shift operator (X−1)(X² − (q+q⁻¹)X + 1): the recurrence of J_k = [k+1] with the constant solution adjoined…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1475",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1464",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15461",
+        "id": "15521",
         "provider": "github",
         "repo": "litlfred/qou"
       }

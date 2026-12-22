@@ -3,11 +3,12 @@
   "id": "DR-1225",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
-  "decides": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
-  "statement": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A.",
+  "title": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
+  "decides": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
+  "statement": "An external citation counts as a proof, and needs a bean to formalise it in Lean.",
   "topics": [
-    "decision-cards"
+    "lean",
+    "beans"
   ],
   "participants": [
     {
@@ -17,42 +18,38 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "No, none (Recommended)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1183",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1183",
-      "quote": "No, none (Recommended) … Record a_kin link + derive D(D+4) shape from Pauli (Recommended) … Option A: shape theorem, G a labelled reading (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1180",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1180",
+      "quote": "external citation counts as a proof.... but then needs bean to formalize in lean"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13413",
-      "url": "https://github.com/litlfred/qou/pull/13413"
+      "ref": "#13419",
+      "url": "https://github.com/litlfred/qou/pull/13419"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vaxh"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-n7c8"
     },
     {
       "kind": "file",
-      "ref": "coordinator thread; #13413"
+      "ref": "`result-completeness`, `qou-content-architecture` §3"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,19 +66,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1183"
+      "note": "from owner-rulings.md line 1180"
     }
   ],
-  "summary": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
+  "summary": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1183",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1180",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -95,11 +91,6 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -108,7 +99,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13413",
+        "id": "13419",
         "provider": "github",
         "repo": "litlfred/qou"
       }

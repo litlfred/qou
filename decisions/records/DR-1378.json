@@ -3,14 +3,14 @@
   "id": "DR-1378",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The four particle blocks are fixed to match the 2026-12-07 rulings in one PR: `def:quark` defines the antiquark as the CP image (dual weight plus mirror, generation kept)…",
-  "decides": "Fix def:quark and the W, Z, Higgs boson blocks to match your 12-07 rulings?",
-  "statement": "The four particle blocks are fixed to match the 2026-12-07 rulings in one PR: `def:quark` defines the antiquark as the CP image (dual weight plus mirror, generation kept); `def:w-boson` and `def:z-boson` say the identification is Conditional on `conj:electroweak-higgs-torus-link-triplet`; `def:higgs-boson` says it is Open.",
+  "title": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge",
+  "decides": "Re-pin sci and cat-harness-tools in qou so #13049 can merge?",
+  "statement": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge.",
   "topics": [
-    "pull-requests",
+    "merge",
     "decision-cards",
-    "mass",
-    "conjectures"
+    "q0",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,27 +28,24 @@
   ],
   "options": [
     {
-      "label": "Fix all four in one PR",
+      "label": "Yes, re-pin and merge #13049",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1313",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1313",
-      "quote": "Fix all four in one PR"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgLxG9SnVfxZC87SjLKo8ytz"
+      "ref": "docs/coordination/owner-rulings.md#L1310",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1310",
+      "quote": "Yes, re-pin and merge #13049 … Yes, all four to main"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "kind": "pull-request",
+      "ref": "#13049",
+      "url": "https://github.com/litlfred/qou/pull/13049"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -65,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1313"
+      "note": "from owner-rulings.md line 1310"
     }
   ],
-  "summary": "The four particle blocks are fixed to match the 2026-12-07 rulings in one PR: `def:quark` defines the antiquark as the CP image (dual weight plus mirror, generation kept)…",
+  "summary": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1313",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1310",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,6 +92,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13049",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

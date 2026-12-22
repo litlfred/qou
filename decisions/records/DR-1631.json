@@ -3,16 +3,14 @@
   "id": "DR-1631",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
-  "decides": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
-  "statement": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012). The merge thread merges.",
+  "title": "Item 5 (slot totality) is recorded as one sign: the bosonic slot at q is the exclusion slot at −q; item 5 stays assumed",
+  "decides": "The theta lead didn't derive item 5. What goes to main?",
+  "statement": "Item 5 (slot totality) is recorded as one sign: the bosonic slot at q is the exclusion slot at −q; item 5 stays assumed.",
   "topics": [
     "lean",
-    "merge",
     "pull-requests",
     "decision-cards",
-    "accuracy",
-    "swarm"
+    "mass"
   ],
   "participants": [
     {
@@ -30,27 +28,35 @@
   ],
   "options": [
     {
-      "label": "Open both PRs",
+      "label": "One PR: swap + remark",
       "chosen": true
+    },
+    {
+      "label": "PR with Lean and audit only",
+      "chosen": false
+    },
+    {
+      "label": "Keep on branch",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1510",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1510",
-      "quote": "Open math PRs for the CKM and PMNS audit results and prior art? … Open both PRs"
+      "ref": "docs/coordination/owner-rulings.md#L1502",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1502",
+      "quote": "One PR: swap + remark"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSd19acM3E7KtNajqMwENTV"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMGZP8yyvL8Es2YAcdbTbiW9"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "branch `claude/sm-cond-pmns-2026-12-18`; S2 CKM branch"
+      "ref": "thread \"Derive premise P and the Verma radial form\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -67,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1510"
+      "note": "from owner-rulings.md line 1502"
     }
   ],
-  "summary": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
+  "summary": "Item 5 (slot totality) is recorded as one sign: the bosonic slot at q is the exclusion slot at −q; item 5 stays assumed",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1510",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1502",
   "tags": {
     "roles": [
       "adjudicator",

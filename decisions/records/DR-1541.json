@@ -3,14 +3,12 @@
   "id": "DR-1541",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "CPT and parity are restated as the proved laws with q ↦ q⁻¹",
-  "decides": "CPT and parity are restated as the proved laws with q ↦ q⁻¹",
-  "statement": "CPT and parity are restated as the proved laws with q ↦ q⁻¹:",
+  "title": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
+  "decides": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
+  "statement": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its first-order jet is a connection, canonical on modules free over A (Woronowicz; Beggs–Majid); the Dirac operator and the Lagrangian are then built from it by definition. The twisted Dirac operator on general modules stays out of the abstract until its PRs (#14764, #14768, #14833) merge.",
   "topics": [
-    "lean",
-    "decision-cards",
-    "knots",
-    "swarm"
+    "merge",
+    "pull-requests"
   ],
   "participants": [
     {
@@ -26,33 +24,39 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate CPT and parity as proved laws",
-      "chosen": true
-    },
-    {
-      "label": "Fix parity only",
-      "chosen": false
-    },
-    {
-      "label": "Keep both as they are",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1421",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1421",
-      "quote": "Restate CPT and parity as proved laws"
+      "ref": "docs/coordination/owner-rulings.md#L1418",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1418",
+      "quote": "also in abstract... accurate version of \"jet of coframeaction of bradiedmonoidal gives twisted Dirac, from which langrangian..."
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14764",
+      "url": "https://github.com/litlfred/qou/pull/14764"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14768",
+      "url": "https://github.com/litlfred/qou/pull/14768"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14833",
+      "url": "https://github.com/litlfred/qou/pull/14833"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/cpt.json`"
+      "ref": "PR #14882"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1421"
+      "note": "from owner-rulings.md line 1418"
     }
   ],
-  "summary": "CPT and parity are restated as the proved laws with q ↦ q⁻¹",
+  "summary": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1421",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1418",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,6 +103,31 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14764",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14768",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14833",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

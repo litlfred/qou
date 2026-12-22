@@ -3,11 +3,14 @@
   "id": "DR-1487",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body",
-  "decides": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body",
-  "statement": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body. Section structure inside a block is a bold paragraph label.",
+  "title": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
+  "decides": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
+  "statement": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked on the α-step slope PR; no paper content changes.",
   "topics": [
+    "pull-requests",
+    "decision-cards",
     "paper",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -24,19 +27,24 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1366",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1366",
-      "quote": "there is lots of content blocks that use text formatting that makes fonts bigger that things like section and chapter titles. makes document hard to read. need QA audit and fix against stuff like taht … also checked for centered content \"titles\" in content blocks. also confusing to read. content blocks should not try to handle their own layout and fomatting. focused on structured content presentation."
+      "ref": "docs/coordination/owner-rulings.md#L1363",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1363",
+      "quote": "Draft PR, probe only"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14466",
+      "url": "https://github.com/litlfred/qou/pull/14466"
+    },
+    {
       "kind": "file",
-      "ref": "`scripts/block-layout-check.py`; lint-gates `block-layout` (baseline 0)"
+      "ref": "Issue #14466"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -53,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1366"
+      "note": "from owner-rulings.md line 1363"
     }
   ],
-  "summary": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body",
+  "summary": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1366",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1363",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +91,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14466",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

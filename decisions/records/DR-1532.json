@@ -3,13 +3,13 @@
   "id": "DR-1532",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
-  "decides": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
-  "statement": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute modules that run on a desktop computer, and they state the conjectured two-loop fixed-point equation for α (`conj:alpha-em-two-loop-bloch-schwinger`) with its chosen index 9 and prefactor q marked as chosen, and give q₀ ≈ 1.10998 in the abstract.",
+  "title": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering",
+  "decides": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering",
+  "statement": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering.",
   "topics": [
-    "alpha-em",
-    "q0",
-    "conjectures"
+    "decision-cards",
+    "paper",
+    "knots"
   ],
   "participants": [
     {
@@ -25,24 +25,22 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1412",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1412",
-      "quote": "abstract should also emphasize exact rational forms, predictive modules w/ compute on desktop devices … we should also put in the formula for the FSC … there and in intro … also put approx value of q_0 in abstract"
+      "ref": "docs/coordination/owner-rulings.md#L1409",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1409"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14882",
-      "url": "https://github.com/litlfred/qou/pull/14882"
+      "kind": "bean",
+      "ref": "qou-hu1f"
     },
     {
       "kind": "file",
-      "ref": "PR #14882"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -59,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1412"
+      "note": "from owner-rulings.md line 1409"
     }
   ],
-  "summary": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
+  "summary": "B_pp is re-baselined under the ruled Borromean intra-nucleon ordering (qou-hu1f), and κ is to be restated as a ratio that does not depend on the ordering",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1412",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1409",
   "tags": {
     "roles": [
       "adjudicator",
@@ -89,13 +87,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14882",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

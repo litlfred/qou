@@ -3,13 +3,15 @@
   "id": "DR-1187",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
-  "decides": "Should probes read their measured binding energies from the API's AME lookup too?",
-  "statement": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner.",
+  "title": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
+  "decides": "How should I settle the bulk edge share, 1/2 or 1/4?",
+  "statement": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term).",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
     "nuclear",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -28,36 +30,27 @@
   ],
   "options": [
     {
-      "label": "Yes, where digits match",
+      "label": "Derive the share, then PR",
       "chosen": true
-    },
-    {
-      "label": "Leave them as they are",
-      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1209",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1209",
-      "quote": "Yes, where digits match"
+      "ref": "docs/coordination/owner-rulings.md#L1152",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1152",
+      "quote": "Derive the share, then PR"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3F3Rd3h7Jfked2mfEhExNF"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBVvpY7iH8gn9ZxC51BCwsG"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13170",
-      "url": "https://github.com/litlfred/qou/pull/13170"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-particle-nuclide-lean-api-audit.md`; PR #13170"
+      "ref": "`docs/audits/2026-12-07-strong-fixes-and-isoscalar-slope.md`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -74,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1209"
+      "note": "from owner-rulings.md line 1152"
     }
   ],
-  "summary": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
+  "summary": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1209",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1152",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,13 +97,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13170",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

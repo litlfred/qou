@@ -3,15 +3,12 @@
   "id": "DR-1421",
   "status": "decided",
   "kind": "ruling",
-  "title": "`conj:linear-spectral-measure` is restated as one named premise: the generator mode carries the electron unit, `I₀²·w₂ = m_e` with `w₂ = ħ_q q⁻²` the Dirac weight of the word…",
-  "decides": "How should conj:linear-spectral-measure be restated now that its unit is one premise?",
-  "statement": "`conj:linear-spectral-measure` is restated as one named premise: the generator mode carries the electron unit, `I₀²·w₂ = m_e` with `w₂ = ħ_q q⁻²` the Dirac weight of the word `X²Y`. Under the Dirac law this is equivalent to the old production pair weight `m_e·q·ℳ₁(q⁻¹)·b₁` (proved both ways), to `I₀² = q⁴E₀`, and, with `I₀² = m_e`, to `Δ²(q − 1) = q³Γ₀` on the bridge ladder. No number moves. Supersedes the 2026-12-07 \"record the no-go, keep the row\" on the wording only.",
+  "title": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
+  "decides": "How should the dropped Dirac twist be repaired?",
+  "statement": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in Lean), then the sites of the ranked audit on top of it.",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "mass",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -30,19 +27,19 @@
   ],
   "options": [
     {
-      "label": "R1: name the unit, open PR",
+      "label": "Definition, then the sites",
       "chosen": true
     },
     {
-      "label": "R2: normalise at mode 1",
+      "label": "Fix the definition first",
       "chosen": false
     },
     {
-      "label": "Keep wording, PR the Lean only",
+      "label": "Fix the high-rank sites only",
       "chosen": false
     },
     {
-      "label": "Hold on the branch",
+      "label": "Record only",
       "chosen": false
     }
   ],
@@ -50,19 +47,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L68",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L68",
-      "quote": "R1: name the unit, open PR … can we see this in braided monoidoal w/ Laplace there?"
+      "ref": "docs/coordination/owner-rulings.md#L33",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L33",
+      "quote": "Definition, then the sites"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-e2gh"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-15-spectral-measure-unit.md`; `QOU/Nuclear/SpectralMeasureUnit.lean` (`GeneratorModeUnit`); bean qou-e2gh"
+      "ref": "audit `/mnt/project-files/dirac-twist-audit-2026-12-15/audit.md`; `def:categorical-module-connection`, `prop:module-connection-twist`; Lean `MathlibExt/CategoryTheory/ModuleConnection.lean`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -79,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 68"
+      "note": "from owner-rulings.md line 33"
     }
   ],
-  "summary": "`conj:linear-spectral-measure` is restated as one named premise: the generator mode carries the electron unit, `I₀²·w₂ = m_e` with `w₂ = ħ_q q⁻²` the Dirac weight of the word…",
+  "summary": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L68",
+  "targetLabel": "docs/coordination/owner-rulings.md#L33",
   "tags": {
     "roles": [
       "adjudicator",

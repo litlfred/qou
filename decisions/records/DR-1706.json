@@ -2,13 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1706",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
-  "decides": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
-  "statement": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts.",
+  "kind": "ruling",
+  "title": "Least action as a categorical principle: land the even-twist convexity lemma first (Lean, proposition, narrative proof, and a remark that least action orders the electroweak…",
+  "decides": "Least action as a categorical principle: land the even-twist convexity lemma first (Lean, proposition, narrative proof, and a remark that least action orders the electroweak…",
+  "statement": "Least action as a categorical principle: land the even-twist convexity lemma first (Lean, proposition, narrative proof, and a remark that least action orders the electroweak carriers but does not choose the triple), then a least-action conjecture beside `def:categorical-action` after a preregistered test on the three-strand bond words.",
   "topics": [
     "lean",
     "decision-cards",
+    "paper",
     "conjectures",
     "swarm"
   ],
@@ -26,23 +27,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Both, lemma first",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1571",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1571",
-      "quote": "State it, bin the table"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3i2jaVeHE21sP5WVnQeKDe"
+      "ref": "docs/coordination/owner-rulings.md#L67",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L67",
+      "quote": "Both, lemma first … Keep working least action. Can we formalize all minimize principles under this? … (or some other categorical natural)"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-pz4m"
+      "kind": "file",
+      "ref": "`prop:even-twist-action-convexity`, `rem:even-twist-action-convexity-reading`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -59,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1571"
+      "note": "from owner-rulings.md line 67"
     }
   ],
-  "summary": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
+  "summary": "Least action as a categorical principle: land the even-twist convexity lemma first (Lean, proposition, narrative proof, and a remark that least action orders the electroweak…",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1571",
+  "targetLabel": "docs/coordination/owner-rulings.md#L67",
   "tags": {
     "roles": [
       "adjudicator",

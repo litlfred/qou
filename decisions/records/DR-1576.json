@@ -2,17 +2,18 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1576",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
-  "decides": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
-  "statement": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the N51–N54 fits, and use the Brunnian confinement criterion for the particle catalogue.",
+  "kind": "ruling",
+  "title": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and…",
+  "decides": "Accept the four lattice named choices (N64–N67) that were added on 13 December without a card?",
+  "statement": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and N67 retired; register stays at 16 counted), and both retirements are re-checked against the 2026-12-11 rule that a retirement must derive the choice, not restate it.",
   "topics": [
     "merge",
     "pull-requests",
     "decision-cards",
-    "nuclear",
+    "mass",
     "named-choices",
-    "accuracy"
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -30,25 +31,32 @@
   ],
   "options": [
     {
-      "label": "Merge #15421 (Rec.),Fit-audit Stage-T2 (Rec.),Regen scorecard,R-TL M9b",
+      "label": "Accept + re-check retirements",
       "chosen": true
+    },
+    {
+      "label": "Accept as they stand (Recommended)",
+      "chosen": false
+    },
+    {
+      "label": "Merge N66 into N64",
+      "chosen": false
+    },
+    {
+      "label": "Take both out of the count",
+      "chosen": false
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1445",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1445",
-      "quote": "Merge #15421 (Rec.),Fit-audit Stage-T2 (Rec.),Regen scorecard,R-TL M9b … Ratify N64/N66,Reduce N51–N54 fits,Brunnian confinement"
+      "ref": "docs/coordination/owner-rulings.md#L94",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L94",
+      "quote": "Accept + re-check retirements"
     }
   ],
   "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#15421",
-      "url": "https://github.com/litlfred/qou/pull/15421"
-    },
     {
       "kind": "pull-request",
       "ref": "#14091",
@@ -56,7 +64,7 @@
     },
     {
       "kind": "file",
-      "ref": "lead"
+      "ref": "`docs/audits/2026-12-17-n65-n67-retirement-recheck.md`; main review `docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md` §3 A1; PR #14091"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -73,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1445"
+      "note": "from owner-rulings.md line 94"
     }
   ],
-  "summary": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
+  "summary": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and…",
   "createdAt": "2026-12-17",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1445",
+  "targetLabel": "docs/coordination/owner-rulings.md#L94",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,12 +112,6 @@
     ],
     "references": [],
     "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15421",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
       {
         "kind": "pull-request",
         "id": "14091",

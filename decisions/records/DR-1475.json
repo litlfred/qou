@@ -3,16 +3,14 @@
   "id": "DR-1475",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
-  "decides": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
-  "statement": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional and the centre decomposition, with additivity derived, ring-first (divided powers, no fractions, no new axioms, no measured value in any proof); each statement change comes back on a card.",
+  "title": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it…",
+  "decides": "Should the intro and the accuracy table give the muon the same status?",
+  "statement": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it rests on (a cited premise, not stated as a conjecture, where none is named). No number moves.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "beans",
     "decision-cards",
-    "nuclear",
     "mass",
+    "accuracy",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -23,12 +21,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -37,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Build the real formalisation",
+      "label": "Label both Conditional",
       "chosen": true
     }
   ],
@@ -45,19 +37,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1354",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1354",
-      "quote": "Build the real formalisation"
+      "ref": "docs/coordination/owner-rulings.md#L1351",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1351",
+      "quote": "Label both Conditional"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-oq5r"
+      "ref": "qou-3oqj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sblf"
     },
     {
       "kind": "file",
-      "ref": "bean qou-oq5r; thread \"Formalise the mass categorical descent\""
+      "ref": "qou-3oqj, qou-sblf"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -74,19 +70,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1354"
+      "note": "from owner-rulings.md line 1351"
     }
   ],
-  "summary": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
+  "summary": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1354",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1351",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -97,11 +92,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

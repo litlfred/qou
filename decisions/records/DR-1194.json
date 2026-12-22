@@ -3,13 +3,16 @@
   "id": "DR-1194",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\"…",
-  "decides": "Approve this neutron formation mockup (two q-spheres, six folds, closure)?",
-  "statement": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\" read as H₃(q)).",
+  "title": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures…",
+  "decides": "Which illustrations workplan should I start?",
+  "statement": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures (remaining particle braids, ideal tetrahedron), then (3) a torus-at-q simulator with shears, then (4) the Bring tessellation and double-slit snapshots, then (5) new simulators (Bring blow-up view, q-parallel transport, affine light cone; little red dots once its block exists). One PR per step, each asked first.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
     "paper",
-    "mass"
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,35 +30,27 @@
   ],
   "options": [
     {
-      "label": "Approve, go on",
+      "label": "A. Style + pipeline, then the rest",
       "chosen": true
-    },
-    {
-      "label": "Approve, but q^3 = level-3 packing",
-      "chosen": false
-    },
-    {
-      "label": "Revise",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1217",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1217",
-      "quote": "Approve, go on"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgNUdLYp5gtY5c3qiifZtGoa"
+      "ref": "docs/coordination/owner-rulings.md#L1214",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1214",
+      "quote": "there is a bean about making uillustrations. can you start a thread on that and show mockups? some of those are standalone, some are perhaps snapshots from a (not yet built) simulator. review and propose workpan … use exact formulas, not made up stuff. maybe an simulator for torus at q, and shearing... … It would be nice to have consistent imagery throughout. There is a sibling working on illustrations for the whole paper. Also, please make sure you're making use of the visualization skills … A. Style + pipeline, then the rest"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-ftm4"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; `vd/neutron-formation/final/`"
+      "ref": "epic `qou-ftm4`; plan page https://claude.ai/artifact/DVfbAoNCrzDSufD72Jyxbt"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -72,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1217"
+      "note": "from owner-rulings.md line 1214"
     }
   ],
-  "summary": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\"…",
+  "summary": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1217",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1214",
   "tags": {
     "roles": [
       "adjudicator",

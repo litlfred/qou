@@ -3,15 +3,15 @@
   "id": "DR-1765",
   "status": "decided",
   "kind": "ruling",
-  "title": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro…",
-  "decides": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro…",
-  "statement": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro ladder). No formula or number changes.",
+  "title": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
+  "decides": "Start another 12-hour merge grant for the steward?",
+  "statement": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes.",
   "topics": [
+    "merge",
+    "pull-requests",
     "decision-cards",
     "paper",
-    "q0",
-    "terminology",
-    "swarm"
+    "transcendental"
   ],
   "participants": [
     {
@@ -27,32 +27,26 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Rename those uses to h",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L17",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L17",
-      "quote": "Rename those uses to h"
+      "ref": "docs/coordination/owner-rulings.md#L71",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L71",
+      "quote": "Grant 12 hours"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`framing-spin-orbit-shell-and-yukawa-mirror-coulomb*`, `habiro-precision-ladder-equivalence.md`; RT-3 pass 18"
+      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
     }
   ],
-  "decidedAt": "2026-12-22",
-  "raisedAt": "2026-12-22",
+  "decidedAt": "2026-12-21",
+  "raisedAt": "2026-12-21",
   "history": [
     {
-      "at": "2026-12-22",
+      "at": "2026-12-21",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -62,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 17"
+      "note": "from owner-rulings.md line 71"
     }
   ],
-  "summary": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro…",
-  "createdAt": "2026-12-22",
+  "summary": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
+  "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L17",
+  "targetLabel": "docs/coordination/owner-rulings.md#L71",
   "tags": {
     "roles": [
       "adjudicator",

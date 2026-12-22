@@ -3,11 +3,12 @@
   "id": "DR-1750",
   "status": "decided",
   "kind": "ruling",
-  "title": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
-  "decides": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
-  "statement": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb round trip is to be proved from that relation, not added as an axiom.",
+  "title": "Close the last link to O_q(SU(2)) by the Hopf pairing route: derive S∘φ_q = φ_{q⁻¹}∘S from the pairing's antipode compatibility and S(K) = K⁻¹, then apply weight reversal",
+  "decides": "Which route should close the last link to O_q(SU(2))?",
+  "statement": "Close the last link to O_q(SU(2)) by the Hopf pairing route: derive S∘φ_q = φ_{q⁻¹}∘S from the pairing's antipode compatibility and S(K) = K⁻¹, then apply weight reversal.",
   "topics": [
-    "lean",
+    "decision-cards",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -24,24 +25,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Hopf pairing route",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L52",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L52",
-      "quote": "These timescales are already related, so you should be able to prove it."
+      "ref": "docs/coordination/owner-rulings.md#L38",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L38",
+      "quote": "Hopf pairing route"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#16848",
-      "url": "https://github.com/litlfred/qou/pull/16848"
+      "ref": "#16963",
+      "url": "https://github.com/litlfred/qou/pull/16963"
     },
     {
       "kind": "file",
-      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean`; PR #16848"
+      "ref": "`lean/QOU/Core/ReebStepReadings.lean` (`HopfPairedTorus`); `MathlibExt/HopfGroupLikeAntipode.lean`; PR #16963"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -58,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 52"
+      "note": "from owner-rulings.md line 38"
     }
   ],
-  "summary": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
+  "summary": "Close the last link to O_q(SU(2)) by the Hopf pairing route: derive S∘φ_q = φ_{q⁻¹}∘S from the pairing's antipode compatibility and S(K) = K⁻¹, then apply weight reversal",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L52",
+  "targetLabel": "docs/coordination/owner-rulings.md#L38",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,7 +98,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "16848",
+        "id": "16963",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,11 +3,13 @@
   "id": "DR-1311",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
-  "decides": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
-  "statement": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`.",
+  "title": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "decides": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "statement": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named choice, a Reading, never Derived; recorded as F21 in the register, count unchanged at 18. Full ruling row in PR 14160.",
   "topics": [
+    "pull-requests",
     "decision-cards",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -18,39 +20,34 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Try it, report either way",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1282",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1282",
-      "quote": "Try it, report either way"
+      "ref": "docs/coordination/owner-rulings.md#L1279",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1279"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHFPgnDbe7FyMgpgXdwhkbj"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-4iop"
-    },
-    {
       "kind": "file",
-      "ref": "epic `qou-4iop`"
+      "ref": "N-table thread"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -67,18 +64,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1282"
+      "note": "from owner-rulings.md line 1279"
     }
   ],
-  "summary": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
+  "summary": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1282",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1279",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,6 +87,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

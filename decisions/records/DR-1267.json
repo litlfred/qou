@@ -3,13 +3,17 @@
   "id": "DR-1267",
   "status": "decided",
   "kind": "ruling",
-  "title": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
-  "decides": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
-  "statement": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at the Lie point); degree two (Helmholtz) is not supplied by the axioms.",
+  "title": "The C2 electron-vertex criterion (charge part of a vertex = centre projection in $H_3$ of its Markov conditional expectation) is a counted named choice, N69, added to the N-table…",
+  "decides": "Name the C2 electron-vertex criterion as a named choice in the N-table?",
+  "statement": "The C2 electron-vertex criterion (charge part of a vertex = centre projection in $H_3$ of its Markov conditional expectation) is a counted named choice, N69, added to the N-table after PR #14046 merged.",
   "topics": [
-    "lean",
+    "merge",
     "pull-requests",
+    "beans",
     "decision-cards",
+    "mass",
+    "named-choices",
+    "accuracy",
     "conjectures",
     "swarm"
   ],
@@ -29,28 +33,37 @@
   ],
   "options": [
     {
-      "label": "Add the remark",
+      "label": "Add N54 after 14046 merges",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L176",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L176",
-      "quote": "Add the remark … make formal conjectures on needs. work them"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuSfFoEufabFhXpXccQwWyrG"
+      "ref": "docs/coordination/owner-rulings.md#L173",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L173",
+      "quote": "Add N54 after 14046 merges"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
+      "ref": "#14046",
+      "url": "https://github.com/litlfred/qou/pull/14046"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14085",
+      "url": "https://github.com/litlfred/qou/pull/14085"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-hkm8"
+    },
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-named-choices.md` (N69, F12); PR #14046, PR #14085; bean qou-hkm8"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -67,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 176"
+      "note": "from owner-rulings.md line 173"
     }
   ],
-  "summary": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
+  "summary": "The C2 electron-vertex criterion (charge part of a vertex = centre projection in $H_3$ of its Markov conditional expectation) is a counted named choice, N69, added to the N-table…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L176",
+  "targetLabel": "docs/coordination/owner-rulings.md#L173",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,7 +113,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14117",
+        "id": "14046",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14085",
         "provider": "github",
         "repo": "litlfred/qou"
       }

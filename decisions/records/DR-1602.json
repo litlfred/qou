@@ -3,14 +3,13 @@
   "id": "DR-1602",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
-  "decides": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
-  "statement": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙).",
+  "title": "Open a math PR for the V_ud / g_A audit results",
+  "decides": "Open a math PR for the V_ud / g_A audit results too?",
+  "statement": "Open a math PR for the V_ud / g_A audit results.",
   "topics": [
     "lean",
-    "decision-cards",
-    "terminology",
-    "swarm"
+    "pull-requests",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Vacuum algebra Vac(V)",
+      "label": "Open the PR",
       "chosen": true
     }
   ],
@@ -36,19 +35,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1473",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1473",
-      "quote": "Vacuum algebra Vac(V) … T(V)/(η) becomes the vacuum algebra, an algebra over the vacuum ring End(𝟙). Axiom 3(b) reads: the transcribed vacuum algebra is Noetherian."
+      "ref": "docs/coordination/owner-rulings.md#L1462",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1462",
+      "quote": "Open the PR"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK"
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM7yfwuX5sYPKueobXiDSvzD"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "def:fundamental-object, def:quantum-observable-universe, intro-named-choices (N46)"
+      "ref": "thread \"Derive generations, chirality and mixing\"; branch `claude/sm-cond-vud-ga-2026-12-18`"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -65,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1473"
+      "note": "from owner-rulings.md line 1462"
     }
   ],
-  "summary": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
+  "summary": "Open a math PR for the V_ud / g_A audit results",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1473",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1462",
   "tags": {
     "roles": [
       "adjudicator",

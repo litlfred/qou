@@ -3,12 +3,16 @@
   "id": "DR-1458",
   "status": "decided",
   "kind": "ruling",
-  "title": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
-  "decides": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
-  "statement": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes (S-REST-5, qou-fqbv), and Lean that exists only on old branches stays there (L8, qou-dhsi). For C5 editorial references (qou-f2ri), L4 `lean.ref` rows (qou-fsw2), L6 orphan Lean files (qou-193h) and C9 bibliography steps B3, B4, B6 (qou-8tlx), an agent brings one short list each with a proposed answer per item.",
+  "title": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview",
+  "decides": "Insert the double-slit pattern figure into the paper beside rem:double-slit-massive-pattern?",
+  "statement": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview. Choices for four of them: the q-parallel-transport figure draws the hyperbolic triangle of the V orbit (a construction); the Bring tessellation figure is centred on a branch point of π: S → P¹ that is computed first; the jet tower stacks the q-exponential e_q at q = 3/2; the little red dots figure is a schematic labelled Conditional (exact Gabriel's horn, the three u-bands, no q₀ number). Two figures are approved for insertion: the double-slit pattern after `rem:double-slit-massive-pattern`, and the parallel transport after `ex:q-connection`.",
   "topics": [
-    "lean",
     "decision-cards",
+    "paper",
+    "site",
+    "mass",
+    "q0",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -27,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Close 3 as they are, list the 4",
+      "label": "Draw all nine, insert after preview",
       "chosen": true
     }
   ],
@@ -35,47 +39,38 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L144",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L144",
-      "quote": "Close 3 as they are, list the 4"
+      "ref": "docs/coordination/owner-rulings.md#L141",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L141",
+      "quote": "Draw all nine, insert after preview … Draw a labelled schematic … q-exponential e_q, q = 3/2 … Compute a true branch point … Hyperbolic triangle of V orbit … Yes, insert it"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-be7o"
+      "kind": "pull-request",
+      "ref": "#14531",
+      "url": "https://github.com/litlfred/qou/pull/14531"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14539",
+      "url": "https://github.com/litlfred/qou/pull/14539"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14541",
+      "url": "https://github.com/litlfred/qou/pull/14541"
     },
     {
       "kind": "bean",
-      "ref": "qou-fqbv"
+      "ref": "qou-ftm4"
     },
     {
       "kind": "bean",
-      "ref": "qou-dhsi"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-f2ri"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-fsw2"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-193h"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-8tlx"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-sfms"
+      "ref": "qou-v3bp"
     },
     {
       "kind": "file",
-      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-R-rulings.json`"
+      "ref": "epic `qou-ftm4`; beans qou-v3bp, hmv1, ds3f, tuig, 9gxz, 2foe, 96jx, sptw, o0lc; PRs #14531, #14539, #14541; specs in `computations/figures//.visual.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -92,14 +87,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 144"
+      "note": "from owner-rulings.md line 141"
     }
   ],
-  "summary": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
+  "summary": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L144",
+  "targetLabel": "docs/coordination/owner-rulings.md#L141",
   "tags": {
     "roles": [
       "adjudicator",
@@ -122,6 +117,25 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14531",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14539",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14541",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

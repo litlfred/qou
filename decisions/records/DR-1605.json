@@ -3,13 +3,14 @@
   "id": "DR-1605",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
-  "decides": "Restate the Hodge-dual CKM premise as a CP-odd holomorphic coupling map?",
-  "statement": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and CP-odd (anticommutes with the real structure of Bring's curve), and non-zero. By the proved CP-parity reduction (R9) this is equivalent to the up coupling being the Hodge dual of the down coupling, and it names what is assumed.",
+  "title": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
+  "decides": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
+  "statement": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "conjectures"
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,34 +26,20 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate as CP-odd map",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1476",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1476",
-      "quote": "Restate as CP-odd map"
+      "ref": "docs/coordination/owner-rulings.md#L1465",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1465"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM44auMxcBoQuSarDokK2a7A"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLqTFhQ8GaBC1Yv5ig1Pujk"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#15461",
-      "url": "https://github.com/litlfred/qou/pull/15461"
-    },
-    {
-      "kind": "file",
-      "ref": "`appendix-standard-model/ckm-hodge-dual-coupling.md`; Lean `CpOddHolomorphicCouplingMap`, `cpOddCouplingMap_iff_hodgeDualSpurionBridge` in `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md` §6d; PR #15461"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBEZs7KFXgENYytMFEBP13G"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -69,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1476"
+      "note": "from owner-rulings.md line 1465"
     }
   ],
-  "summary": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
+  "summary": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1476",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1465",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15461",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

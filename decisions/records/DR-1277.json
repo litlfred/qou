@@ -3,13 +3,11 @@
   "id": "DR-1277",
   "status": "decided",
   "kind": "ruling",
-  "title": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial…",
-  "decides": "Fix the two result statements that say more than their Lean proves?",
-  "statement": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial and item 6 stops at the mirror-exchanged idempotents (S ≅ R × R not claimed).",
+  "title": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
+  "decides": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
+  "statement": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that agree on an overlap glue to a unique root on the join. Weaker than the vacuum ring being a sheaf.",
   "topics": [
-    "lean",
-    "decision-cards",
-    "knots"
+    "lean"
   ],
   "participants": [
     {
@@ -25,25 +23,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A: Narrow both statements",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L186",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L186",
-      "quote": "A: Narrow both statements"
+      "ref": "docs/coordination/owner-rulings.md#L183",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L183",
+      "quote": "do small QOU axiom change... presheaf and roots on overlap.... is that part of torsor machinery?"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
       "kind": "file",
-      "ref": "PR 14117"
+      "ref": "PR #14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -60,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 186"
+      "note": "from owner-rulings.md line 183"
     }
   ],
-  "summary": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial…",
+  "summary": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L186",
+  "targetLabel": "docs/coordination/owner-rulings.md#L183",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,6 +87,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

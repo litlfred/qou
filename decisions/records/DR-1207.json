@@ -3,12 +3,13 @@
   "id": "DR-1207",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "#13103 statement fixes approved as listed; the tritium Q-value statement gets a tracking bean because the parity offset δ₃ = 0 is not derived (corpus grep 2026-12-10…",
-  "decides": "#13103 statement fixes approved as listed; the tritium Q-value statement gets a tracking bean because the parity offset δ₃ = 0 is not derived (corpus grep 2026-12-10…",
-  "statement": "#13103 statement fixes approved as listed; the tritium Q-value statement gets a tracking bean because the parity offset δ₃ = 0 is not derived (corpus grep 2026-12-10: rem:positron-correction records δ_A as a per-case choice), so it now reads \"assuming δ₃ = 0\" with bean `qou-ue9e`.",
+  "title": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and…",
+  "decides": "Which way should the Reeb lift for the Dirac definition be settled?",
+  "statement": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and Kosmann (m = 0) lifts.",
   "topics": [
-    "beans",
     "decision-cards",
+    "named-choices",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -19,12 +20,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -33,39 +28,51 @@
   ],
   "options": [
     {
-      "label": "Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)",
+      "label": "Derive it from a q-Levi-Civita",
       "chosen": true
+    },
+    {
+      "label": "Fix Kosmann (m = 0) by symmetry",
+      "chosen": false
+    },
+    {
+      "label": "Fix orbital (m = 1), literal",
+      "chosen": false
+    },
+    {
+      "label": "Leave open, record as a named choice",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1224",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1224",
-      "quote": "Approve all; tritium gets a bean if δ₃=0 not derived (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1235",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1235",
+      "quote": "Derive it from a q-Levi-Civita"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTUVpPccMe4aeokjDJ1r1Gx"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13103",
-      "url": "https://github.com/litlfred/qou/pull/13103"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ue9e"
+      "ref": "#12905",
+      "url": "https://github.com/litlfred/qou/pull/12905"
     },
     {
       "kind": "file",
-      "ref": "PR #13103; bean `qou-ue9e`"
+      "ref": "`docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §7–§8; PR #12905"
     }
   ],
-  "decidedAt": "2026-12-10",
-  "raisedAt": "2026-12-10",
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
   "history": [
     {
-      "at": "2026-12-10",
+      "at": "2026-12-07",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -75,19 +82,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1224"
+      "note": "from owner-rulings.md line 1235"
     }
   ],
-  "summary": "#13103 statement fixes approved as listed; the tritium Q-value statement gets a tracking bean because the parity offset δ₃ = 0 is not derived (corpus grep 2026-12-10…",
-  "createdAt": "2026-12-10",
+  "summary": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and…",
+  "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1224",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1235",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -101,11 +107,6 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -114,7 +115,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13103",
+        "id": "12905",
         "provider": "github",
         "repo": "litlfred/qou"
       }

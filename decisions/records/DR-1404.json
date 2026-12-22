@@ -3,16 +3,11 @@
   "id": "DR-1404",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
-  "decides": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
-  "statement": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them.",
+  "title": "`ker ρ₃ = ⟨Alt₄⟩` is to be proved over any commutative ring with `q` invertible, ring-first through the Murphy cell ideal, removing the field binders of #14408; issue #12956 is…",
+  "decides": "Prove sl3 faithfulness over any commutative ring and close Hecke issue #12956?",
+  "statement": "`ker ρ₃ = ⟨Alt₄⟩` is to be proved over any commutative ring with `q` invertible, ring-first through the Murphy cell ideal, removing the field binders of #14408; issue #12956 is closed after it.",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "site",
-    "q0",
     "swarm"
   ],
   "participants": [
@@ -31,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Merge both and re-pin",
+      "label": "Ring-first via Murphy cell ideal",
       "chosen": true
     }
   ],
@@ -39,29 +34,30 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1436",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1436",
-      "quote": "Merge both and re-pin"
+      "ref": "docs/coordination/owner-rulings.md#L1336",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1336",
+      "quote": "Ring-first via Murphy cell ideal"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#2669",
-      "url": "https://github.com/litlfred/qou/pull/2669"
+      "ref": "#14408",
+      "url": "https://github.com/litlfred/qou/pull/14408"
     },
     {
       "kind": "pull-request",
-      "ref": "#982",
-      "url": "https://github.com/litlfred/qou/pull/982"
+      "ref": "#12956",
+      "url": "https://github.com/litlfred/qou/pull/12956"
     },
     {
-      "kind": "bean",
-      "ref": "qou-uimb"
+      "kind": "pull-request",
+      "ref": "#13014",
+      "url": "https://github.com/litlfred/qou/pull/13014"
     },
     {
       "kind": "file",
-      "ref": "qou-uimb"
+      "ref": "Sl3JimboFaithful, Sl3AltBlockUnits, MurphySpanning"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -78,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1436"
+      "note": "from owner-rulings.md line 1336"
     }
   ],
-  "summary": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
+  "summary": "`ker ρ₃ = ⟨Alt₄⟩` is to be proved over any commutative ring with `q` invertible, ring-first through the Murphy cell ideal, removing the field binders of #14408; issue #12956 is…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1436",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1336",
   "tags": {
     "roles": [
       "adjudicator",
@@ -111,13 +107,19 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "2669",
+        "id": "14408",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "982",
+        "id": "12956",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13014",
         "provider": "github",
         "repo": "litlfred/qou"
       }

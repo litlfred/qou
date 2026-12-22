@@ -3,11 +3,15 @@
   "id": "DR-1618",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
-  "decides": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
-  "statement": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order hypothesis on the vacuum ring stated so that the time sign bit χ stays open.",
+  "title": "Axiom extension: generator observability (clause 3 of def:flavoured-quantum-observable-universe); N34 keeps only the volume form; N32 restated on the opposite vacuum algebra",
+  "decides": "Axiom extension: generator observability (clause 3 of def:flavoured-quantum-observable-universe); N34 keeps only the volume form; N32 restated on the opposite vacuum algebra",
+  "statement": "Axiom extension: generator observability (clause 3 of def:flavoured-quantum-observable-universe); N34 keeps only the volume form; N32 restated on the opposite vacuum algebra.",
   "topics": [
-    "decision-cards"
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "named-choices"
   ],
   "participants": [
     {
@@ -23,23 +27,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Semifield, then named hypothesis",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1492",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1492",
-      "quote": "Semifield, then named hypothesis"
+      "ref": "docs/coordination/owner-rulings.md#L1486",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1486",
+      "quote": "all"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAxBGQoudSrf8HLPSfTBYxP"
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMPnfDWtLRhZr9nCJZuhVyE8"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "N34, N32, def:flavoured-quantum-observable-universe"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -56,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1492"
+      "note": "from owner-rulings.md line 1486"
     }
   ],
-  "summary": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "summary": "Axiom extension: generator observability (clause 3 of def:flavoured-quantum-observable-universe); N34 keeps only the volume form; N32 restated on the opposite vacuum algebra",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1492",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1486",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,14 +3,14 @@
   "id": "DR-1334",
   "status": "decided",
   "kind": "ruling",
-  "title": "Bulk terms: open a draft probe PR (probe, results, this ledger row; no paper content) and score the placement-allowed min cell cap together with the j = 1 octahedral weight",
-  "decides": "Open a draft probe PR, and score min cap with the octahedral weight?",
-  "statement": "Bulk terms: open a draft probe PR (probe, results, this ledger row; no paper content) and score the placement-allowed min cell cap together with the j = 1 octahedral weight.",
+  "title": "Probe arm_4 with the proved Bohr–Wheeler quadrupole energy: preregistered, both fixes (twice the magnitude, cost sign, and both); diagnostic only",
+  "decides": "Probe arm_4 with the proved Bohr–Wheeler quadrupole energy: preregistered, both fixes (twice the magnitude, cost sign, and both); diagnostic only",
+  "statement": "Probe arm_4 with the proved Bohr–Wheeler quadrupole energy: preregistered, both fixes (twice the magnitude, cost sign, and both); diagnostic only.",
   "topics": [
     "pull-requests",
     "decision-cards",
-    "paper",
     "nuclear",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -29,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Draft PR and score MIN + O1",
+      "label": "Preregistered probe, both fixes",
       "chosen": true
     }
   ],
@@ -37,15 +37,16 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L149",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L149",
-      "quote": "Draft PR and score MIN + O1"
+      "ref": "docs/coordination/owner-rulings.md#L138",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L138",
+      "quote": "Preregistered probe, both fixes"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`computations/probes/bulk_terms_site_geometry/RESULTS.md` §7"
+      "kind": "pull-request",
+      "ref": "#14423",
+      "url": "https://github.com/litlfred/qou/pull/14423"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -62,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 149"
+      "note": "from owner-rulings.md line 138"
     }
   ],
-  "summary": "Bulk terms: open a draft probe PR (probe, results, this ledger row; no paper content) and score the placement-allowed min cell cap together with the j = 1 octahedral weight",
+  "summary": "Probe arm_4 with the proved Bohr–Wheeler quadrupole energy: preregistered, both fixes (twice the magnitude, cost sign, and both); diagnostic only",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L149",
+  "targetLabel": "docs/coordination/owner-rulings.md#L138",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,6 +93,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14423",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

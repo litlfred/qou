@@ -3,13 +3,17 @@
   "id": "DR-1658",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Bibliography is QA, never a gate",
-  "decides": "Bibliography is QA, never a gate",
-  "statement": "Bibliography is QA, never a gate.",
+  "title": "The remaining net-based blocks of the N26 character rework: Pauli witnesses (family 1) and the restatable blocks (family 3) are restated in characters; the fitted or retired-form…",
+  "decides": "How should the remaining net-based blocks be handled?",
+  "statement": "The remaining net-based blocks of the N26 character rework: Pauli witnesses (family 1) and the restatable blocks (family 3) are restated in characters; the fitted or retired-form blocks (family 2) go to fsh-guts.",
   "topics": [
-    "merge",
-    "paper",
-    "site"
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "accuracy",
+    "knots",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,28 +29,34 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Restate 1 and 3, retire 2",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1527",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1527",
-      "quote": "Biblio is not supposed to be merge gate. Only qa"
+      "ref": "docs/coordination/owner-rulings.md#L1509",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1509",
+      "quote": "Restate 1 and 3, retire 2 … Pauli witnesses and the others are restated in characters, numbers may move; the seven fitted or retired-form blocks go to fsh-guts."
     },
     {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMfGYAhSuPHBtFXnyW44Zo4"
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuUP685iJioUBYwbn1ZL3T4M"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15691",
-      "url": "https://github.com/litlfred/qou/pull/15691"
+      "ref": "#14243",
+      "url": "https://github.com/litlfred/qou/pull/14243"
     },
     {
       "kind": "file",
-      "ref": "merge steward"
+      "ref": "PR #14243"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -63,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1527"
+      "note": "from owner-rulings.md line 1509"
     }
   ],
-  "summary": "Bibliography is QA, never a gate",
+  "summary": "The remaining net-based blocks of the N26 character rework: Pauli witnesses (family 1) and the restatable blocks (family 3) are restated in characters; the fitted or retired-form…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1527",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1509",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,7 +106,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15691",
+        "id": "14243",
         "provider": "github",
         "repo": "litlfred/qou"
       }

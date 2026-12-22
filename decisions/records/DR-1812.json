@@ -3,13 +3,15 @@
   "id": "DR-1812",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
-  "decides": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
-  "statement": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse is retired to fsh-guts.",
+  "title": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
+  "decides": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
+  "statement": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes.",
   "topics": [
-    "lean",
+    "pull-requests",
     "beans",
     "decision-cards",
+    "mass",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -30,18 +32,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1633",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1633"
+      "ref": "docs/coordination/owner-rulings.md#L1628",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1628",
+      "quote": "Draft PR with the sentence"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV8Wd7QbV3U3hBq44H22jbw"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgY4wsWpvMFLGMEw638LPCBX"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-bk8c"
+      "ref": "qou-0whz"
+    },
+    {
+      "kind": "file",
+      "ref": "`def:beta-decay-skein`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -58,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1633"
+      "note": "from owner-rulings.md line 1628"
     }
   ],
-  "summary": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
+  "summary": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1633",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1628",
   "tags": {
     "roles": [
       "adjudicator",

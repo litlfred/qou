@@ -29,7 +29,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L726",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L726",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L726",
       "quote": "Q1 Σ g(1/R_k) (recommended). It sums over bonds, is pole-free and is proved in Lean through link 2. It fails the Markov moves and conjugation. --> NO I DO NOT WANT"
     }
   ],

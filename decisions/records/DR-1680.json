@@ -3,15 +3,16 @@
   "id": "DR-1680",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
-  "decides": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
-  "statement": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription ratchet. The restated file classifies T4 because `[Field k]` (needed for an algebraically closed field) is a T4 token; the T3 option on the card did not foresee this, so the admission stage went back to the owner. Owner card tap 14:03:52Z (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGwVY8kMgxoXTZjYaRavysJ), option \"Admit at T4, temporarily\"; then verbatim 14:04:12Z: \"Then keep strangling on top\". Admitted at T4 in the pre-transcription baseline and as one field-class in the base-ring baseline, temporary.",
+  "title": "The coupling-line stabiliser table goes into the paper as a remark with a Lean check",
+  "decides": "Add the coupling-line stabiliser table as a remark with a Lean check?",
+  "statement": "The coupling-line stabiliser table goes into the paper as a remark with a Lean check.",
   "topics": [
     "lean",
     "pull-requests",
     "beans",
     "decision-cards",
-    "knots"
+    "paper",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,11 +30,7 @@
   ],
   "options": [
     {
-      "label": "Admit at T4, temporarily",
-      "chosen": true
-    },
-    {
-      "label": "Rewrite as End, admit T3",
+      "label": "Yes, remark plus Lean",
       "chosen": true
     }
   ],
@@ -41,32 +38,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1553",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1553",
-      "quote": "Admit at T4, temporarily … Then keep strangling on top … Rewrite as End, admit T3"
+      "ref": "docs/coordination/owner-rulings.md#L1550",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1550",
+      "quote": "Yes, remark plus Lean"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGwVY8kMgxoXTZjYaRavysJ"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3UQbSUh6pFkG1tsQBBPG5B"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJepZssPx5iUgXv9PTJfsgc"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15926",
-      "url": "https://github.com/litlfred/qou/pull/15926"
-    },
-    {
       "kind": "bean",
-      "ref": "qou-n280"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #15926"
+      "ref": "qou-juqp"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -83,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1553"
+      "note": "from owner-rulings.md line 1550"
     }
   ],
-  "summary": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
+  "summary": "The coupling-line stabiliser table goes into the paper as a remark with a Lean check",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1553",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1550",
   "tags": {
     "roles": [
       "adjudicator",
@@ -113,13 +97,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15926",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

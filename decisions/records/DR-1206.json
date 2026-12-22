@@ -2,16 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1206",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean…",
-  "decides": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean…",
-  "statement": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean, provedIn citation); statement changes and reclassifications to conjecture go back to the owner as card questions; narrative–Lean agreement recorded by an independent reviewer.",
+  "kind": "standing-rule",
+  "title": "The muon relation keeps Vol(4₁); the quantum volume Q_J (one q-dilogarithm per tetrahedron in the ħ_q chart) is recorded as a tested alternative, not adopted",
+  "decides": "The muon relation keeps Vol(4₁); the quantum volume Q_J (one q-dilogarithm per tetrahedron in the ħ_q chart) is recorded as a tested alternative, not adopted",
+  "statement": "The muon relation keeps Vol(4₁); the quantum volume Q_J (one q-dilogarithm per tetrahedron in the ħ_q chart) is recorded as a tested alternative, not adopted.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
     "paper",
-    "conjectures",
+    "mass",
+    "accuracy",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -22,12 +22,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -36,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Revive 3 drafts, then drain 194 (Recommended)",
+      "label": "Keep Vol, record Q_J alternative",
       "chosen": true
     }
   ],
@@ -44,22 +38,22 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L201",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L201",
-      "quote": "Revive 3 drafts, then drain 194 (Recommended) … send agent to drain backlog"
+      "ref": "docs/coordination/owner-rulings.md#L1233",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1233",
+      "quote": "Keep Vol, record Q_J alternative … Which volume should the muon relation use, given the accuracy cost?"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`docs/audits/result-completeness-baseline.json`; `scripts/result-completeness-ratchet.py`"
+      "ref": "`docs/audits/2026-12-07-muon-relation-quantum-volume.md`; `computations/probes/muon_quantum_volume/`; `QOU/MassTheory/MuonQuantumVolume.lean`"
     }
   ],
-  "decidedAt": "2026-12-10",
-  "raisedAt": "2026-12-10",
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
   "history": [
     {
-      "at": "2026-12-10",
+      "at": "2026-12-07",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -69,19 +63,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 201"
+      "note": "from owner-rulings.md line 1233"
     }
   ],
-  "summary": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean…",
-  "createdAt": "2026-12-10",
-  "priority": "high",
+  "summary": "The muon relation keeps Vol(4₁); the quantum volume Q_J (one q-dilogarithm per tetrahedron in the ħ_q chart) is recorded as a tested alternative, not adopted",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L201",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1233",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -92,11 +85,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

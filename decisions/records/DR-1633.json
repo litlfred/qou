@@ -3,14 +3,14 @@
   "id": "DR-1633",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
-  "decides": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
-  "statement": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut and to \"no coupling of negative mass dimension\"); N43 clause (c) is stated as \"the Reeb lift is a polynomial in the central well\", whose l·s source is p'(W)[D, W]Γ. Both stay counted.",
+  "title": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
+  "decides": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
+  "statement": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on `conj:wz-carrier-fibre-surface-mass` (three named premises: CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear) and `ident:electroweak-higgs-torus-link-triplet`; `conj:higgs-t28` gets a recorded negative (the same sewing rule gives H/W = (P₄/P₂)D⁴, m_H = 106.12 GeV); the Higgs scorecard row is untouched.",
   "topics": [
-    "pull-requests",
     "decision-cards",
     "mass",
-    "named-choices"
+    "accuracy",
+    "conjectures"
   ],
   "participants": [
     {
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "PR plus reword both rows",
+      "label": "Promote, record t28 negative",
       "chosen": true
     }
   ],
@@ -36,19 +36,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1513",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1513",
-      "quote": "PR plus reword both rows"
+      "ref": "docs/coordination/owner-rulings.md#L1504",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1504",
+      "quote": "Promote, record t28 negative … Same row; conj:higgs-t28 gets a recorded negative (the sewing rule gives 106 GeV), Higgs row untouched. … adds the κ̂ row (0.231247, +0.7σ) Conditional on three named premises"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2AL2ioDL6eJfDUMZAK7zgh"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15474",
+      "url": "https://github.com/litlfred/qou/pull/15474"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-n43-n63-ring-pullback.md`; thread \"Pull back N43 and N63's cut\""
+      "ref": "PR #15474 (branch `claude/sin2thetaw-mz-spread-2026-12-18`), second commit"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -65,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1513"
+      "note": "from owner-rulings.md line 1504"
     }
   ],
-  "summary": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
+  "summary": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1513",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1504",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,6 +100,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15474",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

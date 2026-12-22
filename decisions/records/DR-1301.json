@@ -3,16 +3,16 @@
   "id": "DR-1301",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with…",
-  "decides": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with…",
-  "statement": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with its proof, plus `rem:incoherent-transmission-premise` naming the incoherence premise as cited physics (Landauer 1970, Büttiker 1986, Datta 1995).",
+  "title": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
+  "decides": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
+  "statement": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations (Ellis–Gaillard loop estimate; 't Hooft ΔB ∈ 3ℤ), and only genuine model premises stay Conditional (Borromean split G1; baryon spectral bounds).",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "terminology",
-    "swarm"
+    "site",
+    "conjectures",
+    "knots",
+    "terminology"
   ],
   "participants": [
     {
@@ -30,33 +30,37 @@
   ],
   "options": [
     {
-      "label": "Add a proposition block (draft PR)",
+      "label": "Split the labels",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1272",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1272",
-      "quote": "Add a proposition block (draft PR) … try derive all … can we salvage and get the textbook physics from QOU?"
+      "ref": "docs/coordination/owner-rulings.md#L1268",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1268",
+      "quote": "Split the labels … we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMSETRBiMM8wFJ9iCWRjYEE"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14135",
-      "url": "https://github.com/litlfred/qou/pull/14135"
+      "ref": "#14115",
+      "url": "https://github.com/litlfred/qou/pull/14115"
     },
     {
       "kind": "pull-request",
-      "ref": "#14134",
-      "url": "https://github.com/litlfred/qou/pull/14134"
+      "ref": "#14074",
+      "url": "https://github.com/litlfred/qou/pull/14074"
     },
     {
       "kind": "file",
-      "ref": "issue #14134"
+      "ref": "PR #14115, audit 2026-12-13-derived-vs-conditional (PR #14074, G10)"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -73,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1272"
+      "note": "from owner-rulings.md line 1268"
     }
   ],
-  "summary": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with…",
+  "summary": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1272",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1268",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,13 +110,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14135",
+        "id": "14115",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "14134",
+        "id": "14074",
         "provider": "github",
         "repo": "litlfred/qou"
       }

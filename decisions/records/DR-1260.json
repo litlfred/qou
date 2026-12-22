@@ -3,11 +3,15 @@
   "id": "DR-1260",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only",
-  "decides": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only",
-  "statement": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only.",
+  "title": "Kinematic inertia versus holonomy mass: record the equivalence as a negative at unit U-1; do not name a u-unit energy scale as a second Reading",
+  "decides": "Kinematic inertia versus holonomy mass: record the equivalence as a negative at unit U-1; do not name a u-unit energy scale as a second Reading",
+  "statement": "Kinematic inertia versus holonomy mass: record the equivalence as a negative at unit U-1; do not name a u-unit energy scale as a second Reading.",
   "topics": [
-    "pull-requests"
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "conjectures"
   ],
   "participants": [
     {
@@ -23,24 +27,29 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Record negative at U-1",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1250",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1250",
-      "quote": "can add NIST data to litlfred/qou"
+      "ref": "docs/coordination/owner-rulings.md#L1242",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1242",
+      "quote": "Record negative at U-1"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuP235MHSvKjz8MLiP18Ranj"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13794",
-      "url": "https://github.com/litlfred/qou/pull/13794"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Derive diatomic vibration and rotation constants\""
+      "ref": "thread \"Define E0 energy scale\""
     }
   ],
   "decidedAt": "2026-12-12",
@@ -57,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1250"
+      "note": "from owner-rulings.md line 1242"
     }
   ],
-  "summary": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only",
+  "summary": "Kinematic inertia versus holonomy mass: record the equivalence as a negative at unit U-1; do not name a u-unit energy scale as a second Reading",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1250",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1242",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,13 +96,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13794",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

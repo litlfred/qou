@@ -3,13 +3,11 @@
   "id": "DR-1481",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
-  "decides": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
-  "statement": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the graded Markov trace conjecture asserts descent only at levels where tr_M vanishes on J^{ℓ+1} (its residue-at-root and truncation-bound dependants narrowed to match); the Lean q-Gaussian variance is 2nt/q².",
+  "title": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
+  "decides": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
+  "statement": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the compositional inverse of exp_q − 1; the q-dilogarithm existence block is reworded to match.",
   "topics": [
-    "lean",
-    "decision-cards",
-    "conjectures"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,26 +27,18 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1360",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1360"
+      "ref": "docs/coordination/owner-rulings.md#L1357",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1357"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-pvsb"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ngrm"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-rn0v"
+      "ref": "qou-dsvy"
     },
     {
       "kind": "file",
-      "ref": "beans qou-pvsb, qou-ngrm, qou-rn0v; thread \"File and reconcile unfiled and exposition beans\""
+      "ref": "bean qou-dsvy; thread \"File and reconcile unfiled and exposition beans\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -65,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1360"
+      "note": "from owner-rulings.md line 1357"
     }
   ],
-  "summary": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
+  "summary": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1360",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1357",
   "tags": {
     "roles": [
       "adjudicator",

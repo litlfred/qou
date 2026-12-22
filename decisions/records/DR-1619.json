@@ -3,14 +3,14 @@
   "id": "DR-1619",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Braid interactions is built by restatement PRs, one per step of the plan",
-  "decides": "Braid interactions is built by restatement PRs, one per step of the plan",
-  "statement": "Braid interactions is built by restatement PRs, one per step of the plan.",
+  "title": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
+  "decides": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
+  "statement": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\".",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "knots"
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,27 +26,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Yes, one PR each",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1493",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1493",
-      "quote": "Yes, one PR each … Yes, Lean first"
+      "ref": "docs/coordination/owner-rulings.md#L1487",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1487",
+      "quote": "Vacuum algebra Vac(V)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8dT9SkEsBENAsTfsMfsAy3"
-    },
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK"
+    }
+  ],
+  "effects": [
     {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMNA22gaeFzxsKqi8ZfDZceb"
+      "kind": "file",
+      "ref": "def:quantum-observable-universe 3(b), def:fundamental-object; branch claude/vacuum-algebra-qu-sweep-2026-12-18"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -63,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1493"
+      "note": "from owner-rulings.md line 1487"
     }
   ],
-  "summary": "Braid interactions is built by restatement PRs, one per step of the plan",
+  "summary": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1493",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1487",
   "tags": {
     "roles": [
       "adjudicator",

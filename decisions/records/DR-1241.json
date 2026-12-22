@@ -3,12 +3,13 @@
   "id": "DR-1241",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
-  "decides": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
-  "statement": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations.",
+  "title": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as…",
+  "decides": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as…",
+  "statement": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as printed (T4), recorded in `docs/audits/pre-transcription-baseline.json` with a `Strangler-admit:` line.",
   "topics": [
     "decision-cards",
-    "conjectures"
+    "paper",
+    "transcendental"
   ],
   "participants": [
     {
@@ -26,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Leave it out of the intro",
+      "label": "Admit as a cited transcription",
       "chosen": true
     }
   ],
@@ -34,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1236",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1236",
-      "quote": "Leave it out of the intro"
+      "ref": "docs/coordination/owner-rulings.md#L1228",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1228",
+      "quote": "Admit as a cited transcription"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMKS3SvC1sEjPwVU4dktq486"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMTpEEf2FQKAhkFBeKZH5h2y"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#12543",
-      "url": "https://github.com/litlfred/qou/pull/12543"
+      "ref": "#10504",
+      "url": "https://github.com/litlfred/qou/pull/10504"
     },
     {
       "kind": "file",
-      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #12543"
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #10504"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -68,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1236"
+      "note": "from owner-rulings.md line 1228"
     }
   ],
-  "summary": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
+  "summary": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1236",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1228",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "12543",
+        "id": "10504",
         "provider": "github",
         "repo": "litlfred/qou"
       }

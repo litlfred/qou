@@ -3,9 +3,9 @@
   "id": "DR-1352",
   "status": "decided",
   "kind": "ruling",
-  "title": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
-  "decides": "Rename the 13 new question-style titles as drafted?",
-  "statement": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted.",
+  "title": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted",
+  "decides": "Apply the Introduction jargon fixes as drafted?",
+  "statement": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted.",
   "topics": [
     "decision-cards",
     "paper",
@@ -29,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Apply all 13 as drafted",
+      "label": "Apply all as drafted",
       "chosen": true
     }
   ],
@@ -37,15 +37,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L167",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L167",
-      "quote": "Apply all 13 as drafted"
+      "ref": "docs/coordination/owner-rulings.md#L164",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L164",
+      "quote": "Apply all as drafted"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §E"
+      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §G"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 167"
+      "note": "from owner-rulings.md line 164"
     }
   ],
-  "summary": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
+  "summary": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L167",
+  "targetLabel": "docs/coordination/owner-rulings.md#L164",
   "tags": {
     "roles": [
       "adjudicator",

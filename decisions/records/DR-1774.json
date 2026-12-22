@@ -3,11 +3,10 @@
   "id": "DR-1774",
   "status": "decided",
   "kind": "ruling",
-  "title": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows",
-  "decides": "Apply the proposed fixes for the hand-checked audit findings?",
-  "statement": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows. No number moves.",
+  "title": "The winding-lattice Pell paragraph is restated at norm level 4: its lattice classes are (m, ℓ) = ±(xₙ − yₙ, 2yₙ), twice the Pell units, matching the boost hyperbola barEven² −…",
+  "decides": "The winding-lattice Pell paragraph is restated at norm level 4: its lattice classes are (m, ℓ) = ±(xₙ − yₙ, 2yₙ), twice the Pell units, matching the boost hyperbola barEven² −…",
+  "statement": "The winding-lattice Pell paragraph is restated at norm level 4: its lattice classes are (m, ℓ) = ±(xₙ − yₙ, 2yₙ), twice the Pell units, matching the boost hyperbola barEven² − barOdd² = 4; level 1 has no lattice class.",
   "topics": [
-    "pull-requests",
     "decision-cards",
     "paper",
     "swarm"
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Apply both groups, one PR",
+      "label": "Restate at level 4",
       "chosen": true
     }
   ],
@@ -36,19 +35,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L26",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L26",
-      "quote": "Apply both groups, one PR"
+      "ref": "docs/coordination/owner-rulings.md#L18",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L18",
+      "quote": "Restate at level 4"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-da6d"
-    },
-    {
       "kind": "file",
-      "ref": "Proposal: https://claude.ai/artifact/YZnn3G9NeQnW8xD6XcfLvC; audit docs `docs/audits/*roundtrip-blind-audit-pass1[6-9].md`, pass 20; bean qou-da6d"
+      "ref": "`braids-and-knots/winding-lattice-norm-form.md`; RT-3 pass 18"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 26"
+      "note": "from owner-rulings.md line 18"
     }
   ],
-  "summary": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows",
+  "summary": "The winding-lattice Pell paragraph is restated at norm level 4: its lattice classes are (m, ℓ) = ±(xₙ − yₙ, 2yₙ), twice the Pell units, matching the boost hyperbola barEven² −…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L26",
+  "targetLabel": "docs/coordination/owner-rulings.md#L18",
   "tags": {
     "roles": [
       "adjudicator",

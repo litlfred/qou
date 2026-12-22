@@ -3,15 +3,16 @@
   "id": "DR-1639",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
-  "decides": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
-  "statement": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain bean `qou-jmwy` (under `qou-pt00`) lists each file and ratchet.",
+  "title": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
+  "decides": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
+  "statement": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012). The merge thread merges.",
   "topics": [
+    "lean",
     "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "transcendental"
+    "accuracy",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Yes, admit and merge 14117",
+      "label": "Open both PRs",
       "chosen": true
     }
   ],
@@ -37,36 +38,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1520",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1520",
-      "quote": "Yes, admit and merge 14117 … Only temporary admittance. Do fix them"
+      "ref": "docs/coordination/owner-rulings.md#L1515",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1515",
+      "quote": "Open math PRs for the CKM and PMNS audit results and prior art? … Open both PRs"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAeb6J9DJnxhyzwWVWo21g6"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3JuKi8hdK1JFzHx51TpRfH"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSd19acM3E7KtNajqMwENTV"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-jmwy"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-pt00"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14117; bean `qou-jmwy`; skill `strangler-guard`"
+      "ref": "branch `claude/sm-cond-pmns-2026-12-18`; S2 CKM branch"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -83,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1520"
+      "note": "from owner-rulings.md line 1515"
     }
   ],
-  "summary": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "summary": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1520",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1515",
   "tags": {
     "roles": [
       "adjudicator",
@@ -113,13 +97,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

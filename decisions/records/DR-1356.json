@@ -3,12 +3,12 @@
   "id": "DR-1356",
   "status": "decided",
   "kind": "ruling",
-  "title": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
-  "decides": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
-  "statement": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n).",
+  "title": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted",
+  "decides": "Admit the thin Jimbo matrix file, or restate Jimbo over Module.End first?",
+  "statement": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted.",
   "topics": [
     "decision-cards",
-    "knots"
+    "swarm"
   ],
   "participants": [
     {
@@ -24,23 +24,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Restate Jimbo over End first",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L171",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L171"
+      "ref": "docs/coordination/owner-rulings.md#L168",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L168",
+      "quote": "Restate Jimbo over End first"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14263",
-      "url": "https://github.com/litlfred/qou/pull/14263"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-karoubi-tl-plan.md`; PR #14263"
+      "ref": "`docs/audits/2026-12-08-bridge-a-p1-from-aether.md` §2f"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -57,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 171"
+      "note": "from owner-rulings.md line 168"
     }
   ],
-  "summary": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
+  "summary": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L171",
+  "targetLabel": "docs/coordination/owner-rulings.md#L168",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,13 +89,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14263",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

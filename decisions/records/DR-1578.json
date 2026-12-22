@@ -2,15 +2,11 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1578",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
-  "decides": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
-  "statement": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration.",
-  "topics": [
-    "lean",
-    "decision-cards",
-    "swarm"
-  ],
+  "kind": "ruling",
+  "title": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
+  "decides": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
+  "statement": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and gate agentic/lecturer second-person imperatives (`Notice what has (not )?happened`, `Notice how`, `Pause and`, `Stop and`, `Ask yourself`) in `L3` of `folio/pipeline/voice-leak-audit.ts`.",
+  "topics": [],
   "participants": [
     {
       "id": "github:litlfred",
@@ -19,37 +15,30 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A Canonical + bridges (Recommended)",
-      "chosen": true
-    }
-  ],
   "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1447",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1447",
-      "quote": "A Canonical + bridges (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L96",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L96",
+      "quote": "remove \\\"Notice what has not happened yet: nothing has been counted.\\\" from the intro.. that's a one-voice audit failure... agentic language"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15407",
+      "url": "https://github.com/litlfred/qou/pull/15407"
+    },
+    {
       "kind": "file",
-      "ref": "coordinator session, relayed to the vacuum-strangler worker"
+      "ref": "issue #15407; `folio/quantum-observable-universe/introduction/intro.md`; `folio/pipeline/voice-leak-audit.ts`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -66,19 +55,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1447"
+      "note": "from owner-rulings.md line 96"
     }
   ],
-  "summary": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
+  "summary": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
   "createdAt": "2026-12-17",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1447",
+  "targetLabel": "docs/coordination/owner-rulings.md#L96",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -92,16 +80,18 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15407",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

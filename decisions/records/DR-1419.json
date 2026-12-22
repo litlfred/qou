@@ -3,16 +3,14 @@
   "id": "DR-1419",
   "status": "decided",
   "kind": "ruling",
-  "title": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin…",
-  "decides": "Open the fine-structure math PR (mass-velocity, Darwin, spin-orbit)?",
-  "statement": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin, spin-orbit), Lean-proving what can be proved; separate draft math PR.",
+  "title": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but…",
+  "decides": "How should we close the helium gap to experiment?",
+  "statement": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but reported apart.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
+    "nuclear",
     "mass",
     "alpha-em",
-    "q0",
     "terminology",
     "swarm"
   ],
@@ -32,33 +30,39 @@
   ],
   "options": [
     {
-      "label": "Separate draft PR",
+      "label": "Finite mass + alpha^2 terms",
       "chosen": true
+    },
+    {
+      "label": "Full two-electron Dirac model",
+      "chosen": false
+    },
+    {
+      "label": "More basis terms only",
+      "chosen": false
+    },
+    {
+      "label": "Leave helium as is",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L58",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L58",
-      "quote": "relatavistic comes in where under QOU? … ok... so traditional physics says \"this is the non-relativistic correction term\" and we show in QOU that comes from twiterd Dirac? … y … Separate draft PR"
+      "ref": "docs/coordination/owner-rulings.md#L27",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L27",
+      "quote": "Finite mass + alpha^2 terms"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgA4QxitRijfmEZTw7zcJkWL"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14796",
-      "url": "https://github.com/litlfred/qou/pull/14796"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14797",
-      "url": "https://github.com/litlfred/qou/pull/14797"
-    },
-    {
       "kind": "file",
-      "ref": "issue #14796; PR #14797; `QOU/Observations/DiracCoulombReduction.lean`"
+      "ref": "`computations/probes/helium_breit_pauli/`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -75,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 58"
+      "note": "from owner-rulings.md line 27"
     }
   ],
-  "summary": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin…",
+  "summary": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L58",
+  "targetLabel": "docs/coordination/owner-rulings.md#L27",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,19 +109,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14796",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14797",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

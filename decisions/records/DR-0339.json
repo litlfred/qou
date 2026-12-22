@@ -30,7 +30,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L705",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L705",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L705",
       "quote": "Define conductance on the Bratteli tower from the Markov walk and check that 1/R_k equals the Kron energy ratio, in Lean if cheap. Then put derived bond conductances on the nucleus graph and compute the Kirchhoff-index binding for chain vs tetrahedral ⁴He. No fitting."
     }
   ],

@@ -3,14 +3,13 @@
   "id": "DR-1308",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
-  "decides": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
-  "statement": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named choice, a Reading, never Derived; recorded as F21 in the register, count unchanged at 18. Full ruling row in PR 14160.",
+  "title": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
+  "decides": "Retire N67 as derived given N64?",
+  "statement": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64 (PR 14191); count 18, six roots.",
   "topics": [
     "pull-requests",
     "decision-cards",
-    "named-choices",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -18,12 +17,6 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
-    },
-    {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -36,12 +29,12 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1279",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1279"
+      "ref": "docs/coordination/owner-rulings.md#L1276",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1276"
     },
     {
       "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj"
     }
   ],
   "effects": [
@@ -64,19 +57,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1279"
+      "note": "from owner-rulings.md line 1276"
     }
   ],
-  "summary": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "summary": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1279",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1276",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -87,11 +79,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

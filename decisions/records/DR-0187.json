@@ -30,7 +30,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L604",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L604",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L604",
       "quote": "i dont wnat to make use of any of the openAI announced work on NS. keep it only what is fomalized in QOU. since this PR started, there has been much new work landing on main, interms of enegy definitions for example, thatmay give some more precise attack vectors for q-NS. please explore deeply."
     }
   ],

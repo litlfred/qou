@@ -3,13 +3,14 @@
   "id": "DR-1686",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason",
-  "decides": "How should PR 15783 pass the non-exact compute gate?",
-  "statement": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason.",
+  "title": "PR 14119: split BetheLogSeries now",
+  "decides": "PR 14119: split BetheLogSeries now",
+  "statement": "PR 14119: split BetheLogSeries now.",
   "topics": [
+    "lean",
     "pull-requests",
     "decision-cards",
-    "accuracy"
+    "transcendental"
   ],
   "participants": [
     {
@@ -25,34 +26,17 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Admit the six probes with reason",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1559",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1559",
-      "quote": "Admit the six probes with reason"
+      "ref": "docs/coordination/owner-rulings.md#L1556",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1556",
+      "quote": "Split everything now … I split into one archimedean statement per module now (~25 modules), then build the identity on top."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu8tUT2pdgfpSSUNGfpD458g"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#15783",
-      "url": "https://github.com/litlfred/qou/pull/15783"
-    },
-    {
-      "kind": "file",
-      "ref": "`scripts/nonexact-compute-exclusions.json`; PR #15783"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFVkwLZAWdwyRXRxG1Tguqq"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -69,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1559"
+      "note": "from owner-rulings.md line 1556"
     }
   ],
-  "summary": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason",
+  "summary": "PR 14119: split BetheLogSeries now",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1559",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1556",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +83,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15783",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

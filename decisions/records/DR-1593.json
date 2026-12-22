@@ -2,12 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1593",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
-  "decides": "How should the g_A depletion (Jones-Wenzl trace) be treated?",
-  "statement": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights.",
+  "kind": "ruling",
+  "title": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
+  "decides": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
+  "statement": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation) in place of c = ℏ_q² (ℏ_q = 1 − q⁻¹); the attack's compiled Lean, references, ingest entries and doc fixes land in one PR.",
   "topics": [
-    "decision-cards"
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "swarm"
   ],
   "participants": [
     {
@@ -17,39 +20,34 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Look for a selection rule first",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1456",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1456",
-      "quote": "Look for a selection rule first"
+      "ref": "docs/coordination/owner-rulings.md#L82",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L82"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMYW62ddtx2t6g18scPGEiwE"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMGLsLejG3ScD2TnZv1EWLvZ"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-wk5c"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Derive generations, chirality and mixing\"; `docs/audits/2026-12-18-sm-conditional-vud-ga.md`; bean qou-wk5c"
+      "ref": "`ident:electroweak-vev-fixed-point` (`observations/electroweak-vev-fixed-point.md`), `ewLoopContraction` in `QOU/StandardModel/ElectroweakBringSchwingerBridge.lean`, `docs/audits/2026-12-18-ew-vev-attack.md`"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -66,18 +64,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1456"
+      "note": "from owner-rulings.md line 82"
     }
   ],
-  "summary": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
+  "summary": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
   "createdAt": "2026-12-18",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1456",
+  "targetLabel": "docs/coordination/owner-rulings.md#L82",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -88,6 +87,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

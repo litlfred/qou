@@ -3,17 +3,16 @@
   "id": "DR-1186",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
-  "decides": "How should I land the proton, density and cleanup results?",
-  "statement": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup).",
+  "title": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
+  "decides": "Apply the six proposed statement wording fixes in a new draft PR?",
+  "statement": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions); aufbau and Hund enter as hypotheses (shell-filling-rule); the seminormal character closure is exact for generic q; topological-mass-cat-descended restated as the trace identity tr(τ̂ₙ(α)) = trₙ(𝔡ₙ₊₁(α)) (identification with 𝔪(ϱ₀) tracked by bean tmdsc); norms dropped from topological-mass-conjecture; small fixes (J₂ label, branching blocks A, assembly genericity via the Poincaré polynomial, real degree theorem for heckePowerA).",
   "topics": [
+    "lean",
     "pull-requests",
     "beans",
     "decision-cards",
-    "nuclear",
     "mass",
-    "accuracy",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -31,39 +30,45 @@
   ],
   "options": [
     {
-      "label": "One draft PR per bean",
+      "label": "Apply all six in a draft PR",
       "chosen": true
+    },
+    {
+      "label": "Only the measured-value fix",
+      "chosen": false
+    },
+    {
+      "label": "Leave the statements",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1168",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1168",
-      "quote": "One draft PR per bean"
+      "ref": "docs/coordination/owner-rulings.md#L1151",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1151",
+      "quote": "Apply all six in a draft PR"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg34oC7axnFfbAeMjwRxkmoj"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFaH9txrgvm1kGWNNSxKsPA"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-kpja"
+      "kind": "pull-request",
+      "ref": "#13034",
+      "url": "https://github.com/litlfred/qou/pull/13034"
     },
     {
-      "kind": "bean",
-      "ref": "qou-djv9"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-fjpw"
+      "kind": "pull-request",
+      "ref": "#13114",
+      "url": "https://github.com/litlfred/qou/pull/13114"
     },
     {
       "kind": "file",
-      "ref": "beans qou-kpja, qou-djv9, qou-fjpw"
+      "ref": "thread \"Back mass-endomorphism and molecular proofs with Lean\"; follows PR #13114"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -80,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1168"
+      "note": "from owner-rulings.md line 1151"
     }
   ],
-  "summary": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
+  "summary": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1168",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1151",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,6 +115,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13034",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13114",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

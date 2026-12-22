@@ -3,12 +3,17 @@
   "id": "DR-1269",
   "status": "decided",
   "kind": "ruling",
-  "title": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
-  "decides": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
-  "statement": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks. Lean code keeps Mathlib's `≫` operator.",
+  "title": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
+  "decides": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
+  "statement": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb fugacity. c₂ stays Conditional until Form C's slot is identified with that line.",
   "topics": [
     "lean",
-    "terminology"
+    "decision-cards",
+    "mass",
+    "alpha-em",
+    "transcendental",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,19 +29,38 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Massless Bose line, E = \\ | p\\ |",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L178",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L178",
-      "quote": "dont use ≫ notation pls"
+      "ref": "docs/coordination/owner-rulings.md#L175",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L175",
+      "quote": "Massless Bose line, E = \\ | p\\ | … Which premise should produce the two-loop alpha coefficient c₂? … why we need dispersion? we are essentially in a QOU modified pilot wave theory... photon is the tangent of the wave I guess? dispersion is wave dispersion .. whcih is the aether... which is quantum pressure and backscatter/frame coaction"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuKHsHT2HkSmZxKNaCCbGDsA"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14088",
+      "url": "https://github.com/litlfred/qou/pull/14088"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-amvo"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Solve global inverse problem on aether filtrations\""
+      "ref": "docs/audits/2026-12-13-formc-two-loop-coefficient.md; bean qou-amvo; #14088"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -53,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 178"
+      "note": "from owner-rulings.md line 175"
     }
   ],
-  "summary": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
+  "summary": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L178",
+  "targetLabel": "docs/coordination/owner-rulings.md#L175",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +107,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14088",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

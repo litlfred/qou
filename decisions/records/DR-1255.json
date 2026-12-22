@@ -3,14 +3,15 @@
   "id": "DR-1255",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The last three decimal / measured-value sites from the q₀ drain leave Lean: `v_over_m_e_bridge` becomes a named hypothesis (supersedes the 2026-11-22 \"Keep it in Lean, labelled\")…",
-  "decides": "The last three decimal / measured-value sites from the q₀ drain leave Lean: `v_over_m_e_bridge` becomes a named hypothesis (supersedes the 2026-11-22 \"Keep it in Lean, labelled\")…",
-  "statement": "The last three decimal / measured-value sites from the q₀ drain leave Lean: `v_over_m_e_bridge` becomes a named hypothesis (supersedes the 2026-11-22 \"Keep it in Lean, labelled\"); `proton_tower_residual_frobenius` keeps only its algebraic closed form in q; `E_cross` and `sensitivity` in hadron-half-life-verification become closed forms in q. All numbers move to prose; q₀'s value is unchanged.",
+  "title": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
+  "decides": "Reword N17 now that the logarithm in the slot functional is proved?",
+  "statement": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence of the levels remains chosen.",
   "topics": [
     "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "q0"
+    "named-choices"
   ],
   "participants": [
     {
@@ -28,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Named hypothesis, value in prose",
+      "label": "Reword N17 (log derived)",
       "chosen": true
     }
   ],
@@ -36,21 +37,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1468",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1468",
-      "quote": "Named hypothesis, value in prose … Algebraic part in Lean, rest prose … Closed forms in q, decimals in prose"
+      "ref": "docs/coordination/owner-rulings.md#L1469",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1469",
+      "quote": "Reword N17 (log derived)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQiXcz5fZNkLYEV1EcERnrB"
-    },
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4Ux1V3qk3hNwNa31quCQy5"
+    }
+  ],
+  "effects": [
     {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM69MZo88G85k1MEAjZwSWX7"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMNpudoreegALdLqSsm6ccmr"
+      "kind": "file",
+      "ref": "thread \"Derive the remaining mass-tower named choices\" (M5)"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -67,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1468"
+      "note": "from owner-rulings.md line 1469"
     }
   ],
-  "summary": "The last three decimal / measured-value sites from the q₀ drain leave Lean: `v_over_m_e_bridge` becomes a named hypothesis (supersedes the 2026-11-22 \"Keep it in Lean, labelled\")…",
+  "summary": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1468",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1469",
   "tags": {
     "roles": [
       "adjudicator",

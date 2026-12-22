@@ -3,13 +3,12 @@
   "id": "DR-1543",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
-  "decides": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
-  "statement": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
+  "title": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
+  "decides": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
+  "statement": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop holonomies as ordered products of face curvatures, and evaluating the action through that product is stated as a reading, not a theorem; the Gröbner–Shirshov normal form reduces the product of a nucleus's crossing factors to an exact normal form whose trace gives the mass. The defined term \"crossing energy\" (writhe and trace degree) is not used for the GS step, since it names a different quantity.",
   "topics": [
-    "decision-cards",
-    "knots",
-    "swarm"
+    "mass",
+    "terminology"
   ],
   "participants": [
     {
@@ -25,33 +24,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Require a knot closure, then prove it",
-      "chosen": true
-    },
-    {
-      "label": "Require a prime knot closure",
-      "chosen": false
-    },
-    {
-      "label": "Keep as is",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1423",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1423",
-      "quote": "Require a knot closure, then prove it"
+      "ref": "docs/coordination/owner-rulings.md#L1420",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1420",
+      "quote": "abstract missing .. categatio action calculated as tracece via non-abela stokes....., where GS caculcatiosn are the calulcation of crossing energys (or whatever correct languages is)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/knot.json`"
+      "ref": "PR #14882"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1423"
+      "note": "from owner-rulings.md line 1420"
     }
   ],
-  "summary": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
+  "summary": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1423",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1420",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,6 +88,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

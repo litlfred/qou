@@ -3,13 +3,11 @@
   "id": "DR-1660",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
-  "decides": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
-  "statement": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words (`QOU/Core/HeckeWordAction.lean`), spans are explicit combinations, and faithfulness comes from each Jones word evaluating to a single basis vector (no Orzech). Files: `QOU/Core/HeckeNormalFormBasis.lean`, `QOU/Core/HeckeWedderburnData.lean`, `QOU/Core/HeckeWedderburnSymbolic.lean`.",
+  "title": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with…",
+  "decides": "How should the 8 Lie-cohomology and comodule files from 14117 reach T2?",
+  "statement": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with explicit additivity and homogeneity hypotheses; a perfect pairing `L ≃ L^*` becomes a bilinear `B` with an explicit inverse `Binv` and its two inverse laws; statements stay equivalent and general (arbitrary modules), declaration names are kept; a file whose statement cannot be unbundled without changing its meaning is held and the reason reported.",
   "topics": [
-    "lean",
-    "decision-cards",
-    "transcendental"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -27,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Admit the three files as T3",
+      "label": "Unbundle maps, as in 4748383dee",
       "chosen": true
     }
   ],
@@ -35,31 +33,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1529",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1529",
-      "quote": "Full t2 rewrite … Admit the three files as T3"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRTW9FapfMRPcTEy8gVcW4e"
+      "ref": "docs/coordination/owner-rulings.md#L1526",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1526",
+      "quote": "Unbundle maps, as in 4748383dee"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuF5fjHGyhFTCsNzzubmbu4Q"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMKEy6d6qnHqLXLdvWqiJqqS"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ja3t"
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
     },
     {
       "kind": "bean",
-      "ref": "qou-5vkl"
+      "ref": "qou-jmwy"
     },
     {
       "kind": "file",
-      "ref": "beans `qou-ja3t`, `qou-5vkl`; thread \"Close Lean backing gaps and formalise gists\""
+      "ref": "bean `qou-jmwy`; branch `claude/drain-14117-admits-c-2026-12-19`; `QOU/VariationalBicomplex/`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -76,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1529"
+      "note": "from owner-rulings.md line 1526"
     }
   ],
-  "summary": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
+  "summary": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1529",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1526",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,6 +101,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

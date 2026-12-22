@@ -2,20 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1651",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
-  "decides": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
-  "statement": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts.",
+  "kind": "ruling",
+  "title": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
+  "decides": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
+  "statement": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted.",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "named-choices",
-    "q0",
-    "accuracy",
-    "conjectures",
-    "knots",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -34,24 +27,35 @@
   ],
   "options": [
     {
-      "label": "Restate it, bin only the table",
+      "label": "Erratum E5.3 with Lean pair",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1505",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1505",
-      "quote": "Restate it, bin only the table"
+      "ref": "docs/coordination/owner-rulings.md#L64",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L64",
+      "quote": "Erratum E5.3 with Lean pair"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuPELNyoysefmMNf4JC7hhy2"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2VNLW4Vx9AZg9ggbFbaD1Z"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14243",
-      "url": "https://github.com/litlfred/qou/pull/14243"
+      "kind": "bean",
+      "ref": "qou-skf0"
+    },
+    {
+      "kind": "file",
+      "ref": "`FothLeitner2003/LeavesErratum.lean`; errata-list E5.2, E5.3; bean qou-skf0"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -68,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1505"
+      "note": "from owner-rulings.md line 64"
     }
   ],
-  "summary": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
+  "summary": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
   "createdAt": "2026-12-19",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1505",
+  "targetLabel": "docs/coordination/owner-rulings.md#L64",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,13 +102,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14243",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

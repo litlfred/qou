@@ -3,12 +3,14 @@
   "id": "DR-1379",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The annex grid and the linking-number ladder go into the paper now (annex grid in the annex, ladder in the particle chapter); this lifts the 2026-11-29 \"Not yet\" for these two…",
-  "decides": "Insert the annex grid and ladder into the paper now?",
-  "statement": "The annex grid and the linking-number ladder go into the paper now (annex grid in the annex, ladder in the particle chapter); this lifts the 2026-11-29 \"Not yet\" for these two figures only.",
+  "title": "The neutral-line attack results (audit and `NeutralLineWindingCentreBlind.lean`) go in their own draft PR; the register is not changed and the premise stays inside N12",
+  "decides": "Where should the neutral-line results and the winding-5 Lean go?",
+  "statement": "The neutral-line attack results (audit and `NeutralLineWindingCentreBlind.lean`) go in their own draft PR; the register is not changed and the premise stays inside N12.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "paper"
+    "named-choices"
   ],
   "participants": [
     {
@@ -26,27 +28,17 @@
   ],
   "options": [
     {
-      "label": "Yes, insert both",
+      "label": "New draft PR, audit and Lean",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1314",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1314",
-      "quote": "Yes, insert both"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMJWAy9tjTiKeK8cBP4hgag"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "ref": "docs/coordination/owner-rulings.md#L1311",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1311",
+      "quote": "New draft PR, audit and Lean … Try all"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -63,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1314"
+      "note": "from owner-rulings.md line 1311"
     }
   ],
-  "summary": "The annex grid and the linking-number ladder go into the paper now (annex grid in the annex, ladder in the particle chapter); this lifts the 2026-11-29 \"Not yet\" for these two…",
+  "summary": "The neutral-line attack results (audit and `NeutralLineWindingCentreBlind.lean`) go in their own draft PR; the register is not changed and the premise stays inside N12",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1314",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1311",
   "tags": {
     "roles": [
       "adjudicator",

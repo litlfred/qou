@@ -3,14 +3,11 @@
   "id": "DR-1673",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
-  "decides": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
-  "statement": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean docstring Reading follows the 2026-12-05 label (d on K = q); (3) the n–p traced volume is to be restated on the fibre weights (new math, numbers may move).",
+  "title": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
+  "decides": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
+  "statement": "Q-value skein readout: no ordering may be chosen; search for a canonical one.",
   "topics": [
-    "lean",
-    "decision-cards",
-    "paper",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,45 +23,17 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Fix the sentence",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1546",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1546",
-      "quote": "Fix the sentence … Update the explanation … Restate on weights … lean prove all"
+      "ref": "docs/coordination/owner-rulings.md#L1545",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1545",
+      "quote": "Search for a canonical order … Why order is a choice and not canonical/independent of conjugation?"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuSQwZ8YKaKg58K69EiirRe8"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu71NUb4iuZbT3AnggNtjkzd"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHb1P59kA46FBojn7a6KBHj"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-q1a4"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-juqp"
-    },
-    {
-      "kind": "file",
-      "ref": "PR 15808; beans qou-q1a4, qou-juqp"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2fR4cLMKroPsQ6LemhHrrK"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -81,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1546"
+      "note": "from owner-rulings.md line 1545"
     }
   ],
-  "summary": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
+  "summary": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1546",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1545",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,15 +3,15 @@
   "id": "DR-1775",
   "status": "decided",
   "kind": "ruling",
-  "title": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21))",
-  "decides": "Should 1/α move from the CODATA 2018 value to CODATA 2022?",
-  "statement": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21)).",
+  "title": "Φ₁'s archimedean input is the regulator readout of the Bloch class (for 4₁, Vol(4₁)); no logarithm is taken",
+  "decides": "Φ₁'s archimedean input is the regulator readout of the Bloch class (for 4₁, Vol(4₁)); no logarithm is taken",
+  "statement": "Φ₁'s archimedean input is the regulator readout of the Bloch class (for 4₁, Vol(4₁)); no logarithm is taken. Follows the 2026-12-15 muon-premise ruling; no number moves.",
   "topics": [
-    "beans",
     "decision-cards",
-    "knowledge-graph",
-    "nuclear",
-    "alpha-em",
+    "paper",
+    "mass",
+    "transcendental",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,22 +28,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Regulator readout, drop the log",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L29",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L29"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVrqaP8yieyN8hnGQppXvAP"
+      "ref": "docs/coordination/owner-rulings.md#L19",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L19",
+      "quote": "Regulator readout, drop the log"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-tfe7"
+      "kind": "file",
+      "ref": "`mass-theory/topological-mass-formula-algebraic*.md`; RT-3 pass 16"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -60,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 29"
+      "note": "from owner-rulings.md line 19"
     }
   ],
-  "summary": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21))",
+  "summary": "Φ₁'s archimedean input is the regulator readout of the Bloch class (for 4₁, Vol(4₁)); no logarithm is taken",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L29",
+  "targetLabel": "docs/coordination/owner-rulings.md#L19",
   "tags": {
     "roles": [
       "adjudicator",

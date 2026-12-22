@@ -3,14 +3,11 @@
   "id": "DR-1358",
   "status": "decided",
   "kind": "ruling",
-  "title": "The production nuclear arm (`arm_4`) uses one neutron: the composite Q_β⁻ takes the scored neutron (Q_n = m_n^pred − m_p^pred − m_e, conditional on `conj:decay-energy-scale`, C3)…",
-  "decides": "The production nuclear arm (`arm_4`) uses one neutron: the composite Q_β⁻ takes the scored neutron (Q_n = m_n^pred − m_p^pred − m_e, conditional on `conj:decay-energy-scale`, C3)…",
-  "statement": "The production nuclear arm (`arm_4`) uses one neutron: the composite Q_β⁻ takes the scored neutron (Q_n = m_n^pred − m_p^pred − m_e, conditional on `conj:decay-energy-scale`, C3), the same neutron as the nuclear rest masses; the Cottingham Q_n stays in the witness for comparison only.",
+  "title": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
+  "decides": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
+  "statement": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself (`cor:photon-response-hears-chirality`). The \"must hear the bar-symmetrised spectrum\" claim goes to fsh-guts.",
   "topics": [
-    "decision-cards",
-    "nuclear",
-    "mass",
-    "conjectures"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Scored (C3) neutron everywhere",
+      "label": "Split into two proved facts",
       "chosen": true
     }
   ],
@@ -36,15 +33,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L191",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L191",
-      "quote": "Scored (C3) neutron everywhere"
+      "ref": "docs/coordination/owner-rulings.md#L170",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L170",
+      "quote": "Split into two proved facts"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\"; project file error-map-2026-12-14/"
+      "ref": "same thread; step 3 of the drum restatement"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -61,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 191"
+      "note": "from owner-rulings.md line 170"
     }
   ],
-  "summary": "The production nuclear arm (`arm_4`) uses one neutron: the composite Q_β⁻ takes the scored neutron (Q_n = m_n^pred − m_p^pred − m_e, conditional on `conj:decay-energy-scale`, C3)…",
+  "summary": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L191",
+  "targetLabel": "docs/coordination/owner-rulings.md#L170",
   "tags": {
     "roles": [
       "adjudicator",

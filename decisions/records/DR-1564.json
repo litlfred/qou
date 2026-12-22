@@ -2,12 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1564",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
-  "decides": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
-  "statement": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused mixed-cable clause from the N18 row.",
+  "kind": "standing-rule",
+  "title": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q >…",
+  "decides": "Publish the LP stability result for the proton and neutron?",
+  "statement": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q > 1$ (it fails at $q = 2$, holds at $q = 11/10$, and changes sign at $q^* \\approx 1.5548$); \"every step of the LP reduction\" becomes \"LP-stable\".",
   "topics": [
-    "named-choices",
+    "lean",
+    "decision-cards",
+    "site",
+    "mass",
+    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -24,26 +29,46 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Publish result, Lean and prose",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L90",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L90",
-      "quote": "do so"
+      "ref": "docs/coordination/owner-rulings.md#L1444",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1444",
+      "quote": "Publish result, Lean and prose"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14703",
+      "url": "https://github.com/litlfred/qou/pull/14703"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14704",
+      "url": "https://github.com/litlfred/qou/pull/14704"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-m0bv"
+    },
+    {
       "kind": "file",
-      "ref": "`quantum-observable-universes/fundamental-object-simple.md`; `introduction/intro-named-choices.md` (row N18); PRs 15411, 15412"
+      "ref": "#14703, PR #14704; bean `qou-m0bv`"
     }
   ],
-  "decidedAt": "2026-12-17",
-  "raisedAt": "2026-12-17",
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
   "history": [
     {
-      "at": "2026-12-17",
+      "at": "2026-12-15",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -53,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 90"
+      "note": "from owner-rulings.md line 1444"
     }
   ],
-  "summary": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
-  "createdAt": "2026-12-17",
-  "priority": "high",
+  "summary": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q >…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L90",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1444",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +108,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14703",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14704",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

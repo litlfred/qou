@@ -2,14 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1653",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the…",
-  "decides": "How should the 4 MathlibExt Hopf and comodule files from 14117 be handled?",
-  "statement": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the same unbundling as 4748383dee (coactions `M → A ⊗ M`, convolution of `C →ₗ B` maps, `ConvDual := A →ₗ K`, the comodule structure on `L →ₗ L`), in the same PR as the VariationalBicomplex files, keeping declaration names, meaning, generality and the Mathlib-style namespaces; a file that cannot be unbundled without changing its meaning is held and the reason reported.",
+  "kind": "ruling",
+  "title": "N28, N26 and N20 reworded after the N-table attacks; count unchanged (14)",
+  "decides": "N28, N26 and N20 reworded after the N-table attacks; count unchanged (14)",
+  "statement": "N28, N26 and N20 reworded after the N-table attacks; count unchanged (14). N28: the real form is no longer chosen; for real q, Γ_1(u) is a ∗-calculus for the compact form O(SU_q(2)) and the central metric has signature (1,3) with θ timelike for every q > 0 (Lean `QOU.PreTranscription.T2CentralMetricRealForm`); this rests on hypothesis (2) of `thm:su2-emergence`. N28 keeps the soldering. N26: one sentence adds μ̄(123) through F₂ → Heis(ℤ) and the length ≥ 6 bound (Lean `T2BorromeanHeisenbergMilnor`); the census still lists the length-6 words. N20: stated on the exterior (Koszul) side, Λ(ψ), ψ² = 0 (Lean `T2SlotExteriorKoszul`); same choices. N12 and N44: attacks negative, rows unchanged (Lean `T2N12BarParitySpin`, `T2N44LinkLocalCandidates`).",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
+    "named-choices",
+    "q0",
     "knots"
   ],
   "participants": [
@@ -26,38 +28,22 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Unbundle them too",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1522",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1522",
-      "quote": "Unbundle them too"
+      "ref": "docs/coordination/owner-rulings.md#L77",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L77"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMWRjpV6grTU2NidQVHrNnVW"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM1BHLi7MrcWDKz8Ja1QFxoS"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-jmwy"
-    },
-    {
       "kind": "file",
-      "ref": "bean `qou-jmwy`; branch `claude/drain-14117-admits-c-2026-12-19`; `QOU/MathlibExt/`"
+      "ref": "`docs/audits/2026-12-19-ntable-attacks-n28-n26-n20.md`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -74,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1522"
+      "note": "from owner-rulings.md line 77"
     }
   ],
-  "summary": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the…",
+  "summary": "N28, N26 and N20 reworded after the N-table attacks; count unchanged (14)",
   "createdAt": "2026-12-19",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1522",
+  "targetLabel": "docs/coordination/owner-rulings.md#L77",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,13 +90,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

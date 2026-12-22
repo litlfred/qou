@@ -3,16 +3,15 @@
   "id": "DR-1827",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Retire `tbl:unified-iterative-correction-table-data` to fsh-guts",
-  "decides": "Retire `tbl:unified-iterative-correction-table-data` to fsh-guts",
-  "statement": "Retire `tbl:unified-iterative-correction-table-data` to fsh-guts",
+  "title": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
+  "decides": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
+  "statement": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional gauge inheritance of the q-connection) get corrected statements.",
   "topics": [
+    "pull-requests",
     "beans",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "named-choices",
-    "q0",
+    "paper",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -33,23 +32,52 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1648",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1648",
-      "quote": "Bin the table"
+      "ref": "docs/coordination/owner-rulings.md#L1645",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1645",
+      "quote": "Open one PR with all seven"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4zv9w1MXsMoWZosMLhVVN9"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2bhHKqoTaQh8o7WJ1GskHZ"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#17141",
+      "url": "https://github.com/litlfred/qou/pull/17141"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-ypq6"
+      "ref": "qou-pbgp"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-1byl"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3e6u"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fps7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-m3ui"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vor4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3ovr"
     },
     {
       "kind": "file",
-      "ref": "`observations/unified-iterative-correction-comparison.md`; fsh-guts `retired-blocks/observations/2026-12-22-unified-iterative-table`"
+      "ref": "`quantum-observable-universes/`; old wording in fsh-guts `superseded-wording/2026-12-22-seven-qou-conjectures/`; decision record DR-1172"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -66,14 +94,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1648"
+      "note": "from owner-rulings.md line 1645"
     }
   ],
-  "summary": "Retire `tbl:unified-iterative-correction-table-data` to fsh-guts",
+  "summary": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1648",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1645",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +124,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17141",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

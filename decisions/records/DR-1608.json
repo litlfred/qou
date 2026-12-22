@@ -3,12 +3,16 @@
   "id": "DR-1608",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
-  "decides": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
-  "statement": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation reversal (`Xᵀ E_s X ∝ E_sᵀ`); for q ≠ ±1 this implies the orientation-odd flip premise. Identifying τ(V) with the H¹ multiplicity plane is a stated interpretation step.",
+  "title": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
+  "decides": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
+  "statement": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "terminology"
+    "named-choices",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,37 +28,18 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate over the vacuum ring",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1479",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1479",
-      "quote": "Restate over the vacuum ring"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMPNPUr9rhiJxgipmn4ugEPF"
+      "ref": "docs/coordination/owner-rulings.md#L1476",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1476"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-cfkj"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-89sw"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-sm-conditional-ckm.md` §6h; Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean` §14; beans qou-cfkj, qou-89sw"
+      "ref": "N46"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -71,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1479"
+      "note": "from owner-rulings.md line 1476"
     }
   ],
-  "summary": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
+  "summary": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1479",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1476",
   "tags": {
     "roles": [
       "adjudicator",

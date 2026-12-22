@@ -3,14 +3,15 @@
   "id": "DR-1216",
   "status": "decided",
   "kind": "ruling",
-  "title": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
-  "decides": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
-  "statement": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure (ring-first Lean where it is a statement), and a preregistered pairing arm only if the coefficient is derived (no fitting).",
+  "title": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
+  "decides": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
+  "statement": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests whether a(4₁) = 1 − h² follows. reeb-u1-chart-swap and categorical-lichnerowicz become full conjectures.",
   "topics": [
-    "lean",
+    "beans",
     "decision-cards",
-    "accuracy",
-    "terminology",
+    "nuclear",
+    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -35,7 +36,7 @@
   ],
   "options": [
     {
-      "label": "Derived pairing gap (Recommended)",
+      "label": "Whole prop → conjecture; bean to fix def via mirror (Recommended)",
       "chosen": true
     }
   ],
@@ -43,19 +44,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L229",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L229",
-      "quote": "Derived pairing gap (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L199",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L199",
+      "quote": "Whole prop → conjecture; bean to fix def via mirror (Recommended) … Yes, full conjectures (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-r6r0"
+      "ref": "qou-s8r4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ak2j"
     },
     {
       "kind": "file",
-      "ref": "docs/audits/2026-12-11-derived-pairing-gap.md; bean `qou-r6r0`"
+      "ref": "beans qou-s8r4, qou-ak2j; drain batch 3"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -72,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 229"
+      "note": "from owner-rulings.md line 199"
     }
   ],
-  "summary": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
+  "summary": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L229",
+  "targetLabel": "docs/coordination/owner-rulings.md#L199",
   "tags": {
     "roles": [
       "adjudicator",

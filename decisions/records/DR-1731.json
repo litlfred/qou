@@ -3,12 +3,15 @@
   "id": "DR-1731",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "First-page claim promoted into prop:gb-spectral-sequence, fully formalised",
-  "decides": "First-page claim promoted into prop:gb-spectral-sequence, fully formalised",
-  "statement": "First-page claim promoted into prop:gb-spectral-sequence, fully formalised.",
+  "title": "PR 15472 approved to merge",
+  "decides": "PR 15472 approved to merge",
+  "statement": "PR 15472 approved to merge.",
   "topics": [
-    "beans",
-    "decision-cards"
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "accuracy",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,22 +31,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1597",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1597"
+      "ref": "docs/coordination/owner-rulings.md#L1593",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1593",
+      "quote": "Merge it"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAyAm2tS1knoN5csJWGWa6T"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-6ks0"
-    },
-    {
-      "kind": "file",
-      "ref": "qou-6ks0; `folio/quantum-observable-universe/mass-endomorphism/gb-spectral-sequence.{ts,md}` part (2); lean.ref `QOU.BraidKnot.gb_spectral_sequence_length`; remark rem:gb-spectral-sequence-first-page in fsh-guts `retired-blocks/2026-12-20-gb-first-page-promoted`"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg822i7u5NsP2u1WHMYgvXvZ"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -60,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1597"
+      "note": "from owner-rulings.md line 1593"
     }
   ],
-  "summary": "First-page claim promoted into prop:gb-spectral-sequence, fully formalised",
+  "summary": "PR 15472 approved to merge",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1597",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1593",
   "tags": {
     "roles": [
       "adjudicator",

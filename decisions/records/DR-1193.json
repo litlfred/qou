@@ -3,11 +3,15 @@
   "id": "DR-1193",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q",
-  "decides": "Where should q enter the packed q-sphere figure?",
-  "statement": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q.",
+  "title": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
+  "decides": "How should I rebuild the braid-particle dictionary?",
+  "statement": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data (knot_periodic_table.html and others), plus generated Lean checks of every closure (option D).",
   "topics": [
-    "decision-cards"
+    "lean",
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,35 +29,27 @@
   ],
   "options": [
     {
-      "label": "Edge weights as quantum dimensions",
+      "label": "D. C plus generated Lean checks",
       "chosen": true
-    },
-    {
-      "label": "Level scale q^-k",
-      "chosen": false
-    },
-    {
-      "label": "Keep it q-free, say so",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1216",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1216",
-      "quote": "Edge weights as quantum dimensions"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2UBmNPuS2GjA4M2JRpSXd8"
+      "ref": "docs/coordination/owner-rulings.md#L1213",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1213",
+      "quote": "I want to show the brake closure for all of the fundamental particles. It could be presented in a nice compact format and could be in an annex and in the main paper is just one. One more detailed view of it explained. So the annex becomes of the reference. They're supposed to be something like a not particle dictionary. It should be a braid particle dictionary already and we need to fix it up. … D. C plus generated Lean checks"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-ftm4"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "ref": "epic `qou-ftm4`; review /mnt/project-files/illustrations-plan-2026-12-07/dictionary-review.md"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -70,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1216"
+      "note": "from owner-rulings.md line 1213"
     }
   ],
-  "summary": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q",
+  "summary": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1216",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1213",
   "tags": {
     "roles": [
       "adjudicator",

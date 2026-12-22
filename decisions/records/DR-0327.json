@@ -31,7 +31,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L693",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L693",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L693",
       "quote": "can we lean prove and show in paper -- it is explanatory J{k+1} = A_k·J_k − B_k·J{k−1} makes the ratio a continued fraction ... same as the corpus's Kennelly towers"
     }
   ],

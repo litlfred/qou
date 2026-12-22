@@ -3,17 +3,13 @@
   "id": "DR-1807",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
-  "decides": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
-  "statement": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the crossing count it proves (`crossing_count_mirror`).",
+  "title": "Land the negative N66 result: the thermal circle of the Reeb grading cannot replace the domain-wall boundary (a closed extra direction, twisted or not, carries the chiral pair and…",
+  "decides": "Land the N66 thermal-circle negative result?",
+  "statement": "Land the negative N66 result: the thermal circle of the Reeb grading cannot replace the domain-wall boundary (a closed extra direction, twisted or not, carries the chiral pair and no net chirality); N66 stays a choice, row unchanged.",
   "topics": [
     "lean",
-    "merge",
-    "pull-requests",
-    "beans",
     "decision-cards",
-    "terminology",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -29,36 +25,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Land it, Lean and audit",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1627",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1627",
-      "quote": "Correct both"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFawtq7W8DfMivduGkLqG39"
+      "ref": "docs/coordination/owner-rulings.md#L1623",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1623",
+      "quote": "Land it, Lean and audit"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#17111",
-      "url": "https://github.com/litlfred/qou/pull/17111"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-hfs0"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-tknh"
-    },
-    {
       "kind": "file",
-      "ref": "`lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean`; `knots-particles-confinement/antiparticle-crossing-reversal.lean`"
+      "ref": "thread \"Close N-table gaps with Reeb/Wick results\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -75,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1627"
+      "note": "from owner-rulings.md line 1623"
     }
   ],
-  "summary": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
+  "summary": "Land the negative N66 result: the thermal circle of the Reeb grading cannot replace the domain-wall boundary (a closed extra direction, twisted or not, carries the chiral pair and…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1627",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1623",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,13 +90,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "17111",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

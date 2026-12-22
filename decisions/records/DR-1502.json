@@ -3,13 +3,16 @@
   "id": "DR-1502",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
-  "decides": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
-  "statement": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2, qou-gdvu) are scrapped with a note, because the citation is their status. The eight internal Lean gaps stay as one Lean tranche.",
+  "title": "The last two hand-built grouped-word probes switch to the canonical intra-nucleon word and their grouped-only agreement with experiment is recorded as a negative: the mirror-slope…",
+  "decides": "The last two hand-built grouped-word probes switch to the canonical intra-nucleon word and their grouped-only agreement with experiment is recorded as a negative: the mirror-slope…",
+  "statement": "The last two hand-built grouped-word probes switch to the canonical intra-nucleon word and their grouped-only agreement with experiment is recorded as a negative: the mirror-slope plateau log_q0(τ_p/τ_n) becomes 2.694 against a measured ~1.37 (bean qou-u8ji), and the multibond difference-route B(²H) becomes −75.2 % of AME instead of −6.3 % (bean qou-y1w0). The grouped versions go to fsh-guts `retired-compute/2026-12-15-t29k-grouped-word/`. The paused fitted-ideal calibration site is left alone.",
   "topics": [
-    "lean",
     "beans",
     "decision-cards",
+    "site",
+    "nuclear",
+    "accuracy",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -26,38 +29,45 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Switch both, record as negatives",
+      "chosen": true
+    },
+    {
+      "label": "Keep grouped, label it",
+      "chosen": false
+    },
+    {
+      "label": "Leave both excluded",
+      "chosen": false
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1382",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1382"
+      "ref": "docs/coordination/owner-rulings.md#L1378",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1378",
+      "quote": "Switch both, record as negatives"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-76q6"
+      "ref": "qou-u8ji"
     },
     {
       "kind": "bean",
-      "ref": "qou-aguv"
+      "ref": "qou-y1w0"
     },
     {
       "kind": "bean",
-      "ref": "qou-w8z3"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-xes2"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-gdvu"
+      "ref": "qou-t29k"
     },
     {
       "kind": "file",
-      "ref": "thread \"Probe lattice stiffness and anisotropy\""
+      "ref": "beans qou-t29k, qou-u8ji, qou-y1w0"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -74,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1382"
+      "note": "from owner-rulings.md line 1378"
     }
   ],
-  "summary": "Of the 13 Lean-formalisation beans in milestone-drain slice 01, the five whose result block already cites its proof from the literature (qou-76q6, qou-aguv, qou-w8z3, qou-xes2…",
+  "summary": "The last two hand-built grouped-word probes switch to the canonical intra-nucleon word and their grouped-only agreement with experiment is recorded as a negative: the mirror-slope…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1382",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1378",
   "tags": {
     "roles": [
       "adjudicator",

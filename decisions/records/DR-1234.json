@@ -3,16 +3,11 @@
   "id": "DR-1234",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
-  "decides": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
-  "statement": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean.",
+  "title": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
+  "decides": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
+  "statement": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at T3) are admitted as the T4 coordinate realisation: the matrix model (cell modules, Markov trace as matrix trace) is their content.",
   "topics": [
-    "lean",
-    "beans",
-    "decision-cards",
-    "transcendental",
-    "knots",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -30,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Yes, admit it tied to bean hkmt",
+      "label": "Admit as T4 realisation",
       "chosen": true
     }
   ],
@@ -38,24 +33,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1207",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1207",
-      "quote": "Yes, admit it tied to bean hkmt … Let a new Lean file built on an already field-only stack pass the base-ring check?"
+      "ref": "docs/coordination/owner-rulings.md#L1201",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1201",
+      "quote": "Admit as T4 realisation"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMN4GcCAXXP9tnmPQYAfhAwW"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMJwGSW9KRGWv2LzBcWrnNEt"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13460",
-      "url": "https://github.com/litlfred/qou/pull/13460"
+      "ref": "#13152",
+      "url": "https://github.com/litlfred/qou/pull/13152"
     },
     {
       "kind": "file",
-      "ref": "skill `strangler-guard`; #13460"
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #13152"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -72,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1207"
+      "note": "from owner-rulings.md line 1201"
     }
   ],
-  "summary": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
+  "summary": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1207",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1201",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,7 +100,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13460",
+        "id": "13152",
         "provider": "github",
         "repo": "litlfred/qou"
       }

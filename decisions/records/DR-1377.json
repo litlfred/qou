@@ -3,15 +3,13 @@
   "id": "DR-1377",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward",
-  "decides": "Open a PR for the cup-cap TL relations from rigidity?",
-  "statement": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward.",
+  "title": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
+  "decides": "How should the all-generators PR pass the new Matrix-to-End check?",
+  "statement": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is `LinearMap.trace`, and the Markov, tower and Jones–Wenzl proofs use the entry lemmas. The matrix-use ratchet shows no crossing; `AetherTLCellMarkovJW` and `AetherTLCellTower` drain to T2, `AetherTLCellModule` and `AetherTLCellMarkov` to T3.",
   "topics": [
-    "lean",
-    "merge",
     "pull-requests",
     "decision-cards",
-    "mass"
+    "swarm"
   ],
   "participants": [
     {
@@ -29,15 +27,15 @@
   ],
   "options": [
     {
-      "label": "Draft PR, Lean only, to steward",
+      "label": "Full End restatement",
       "chosen": true
     },
     {
-      "label": "Fold into the Bridge A P1 PR",
+      "label": "Matrix only in the cell module file",
       "chosen": false
     },
     {
-      "label": "Hold on the branch",
+      "label": "Admit all 4 files as coordinates",
       "chosen": false
     }
   ],
@@ -45,19 +43,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1312",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1312",
-      "quote": "Draft PR, Lean only, to steward … Keep working"
+      "ref": "docs/coordination/owner-rulings.md#L1309",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1309",
+      "quote": "Full End restatement"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4xmGegvBmbTHfc7t7dTztv"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAyNdCJdWPPRShi6vrpvXDC"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13152",
+      "url": "https://github.com/litlfred/qou/pull/13152"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Derive TL relations from rigidity on V^⊗n\"; branch `claude/cupcap-tl-rigidity-1214`; audit docs/audits/2026-12-08-bridge-a-p1-from-aether.md §2d"
+      "ref": "#13152"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -74,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1312"
+      "note": "from owner-rulings.md line 1309"
     }
   ],
-  "summary": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward",
+  "summary": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1312",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1309",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,6 +107,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13152",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

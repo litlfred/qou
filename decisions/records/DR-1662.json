@@ -3,14 +3,15 @@
   "id": "DR-1662",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
-  "decides": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
-  "statement": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%.",
+  "title": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`…",
+  "decides": "What about the last 8 files from 14117, which need tensor products or choice?",
+  "statement": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`, `QOU/MathlibExt/Comodule.lean`, `QOU/MathlibExt/ConvolutionDual.lean`, `QOU/MathlibExt/EndComodule.lean`, `QOU/VariationalBicomplex/CoactionBicommutant.lean`, `QOU/VariationalBicomplex/PointDerivationLeibniz.lean`, `QOU/VariationalBicomplex/EndComoduleAction.lean`, `QOU/VariationalBicomplex/WeylAveraging.lean`. Reason: the seven comodule and Hopf files state maps into tensor products (a coaction `M → A ⊗ M`), which have no tensor-free form over arbitrary modules; `WeylAveraging` would otherwise need choice. The other 13 of the 21 admits were drained in PRs #15692, #15699 and #15708; bean `qou-jmwy` is closed.",
   "topics": [
+    "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "mass",
-    "q0"
+    "knots"
   ],
   "participants": [
     {
@@ -26,29 +27,53 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Permanent T3 for these 8",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1531",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1531",
-      "quote": "Update to 79.7%"
+      "ref": "docs/coordination/owner-rulings.md#L1528",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1528",
+      "quote": "Permanent T3 for these 8"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMvTGFbcyqFRorRNBfxHVxb"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMB2rX4Ztq4GR8fqxMezSPdu"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#7589",
-      "url": "https://github.com/litlfred/qou/pull/7589"
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
     },
     {
       "kind": "pull-request",
-      "ref": "#15775",
-      "url": "https://github.com/litlfred/qou/pull/15775"
+      "ref": "#15692",
+      "url": "https://github.com/litlfred/qou/pull/15692"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15699",
+      "url": "https://github.com/litlfred/qou/pull/15699"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15708",
+      "url": "https://github.com/litlfred/qou/pull/15708"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jmwy"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-jmwy` (completed); branch `claude/permanent-t3-14117-2026-12-19`; `docs/audits/pre-transcription-baseline.json`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +90,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1531"
+      "note": "from owner-rulings.md line 1528"
     }
   ],
-  "summary": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
+  "summary": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1531",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1528",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,13 +123,25 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "7589",
+        "id": "14117",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "15775",
+        "id": "15692",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15699",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15708",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,11 +3,17 @@
   "id": "DR-1478",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
-  "decides": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
-  "statement": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the compositional inverse of exp_q − 1; the q-dilogarithm existence block is reworded to match.",
+  "title": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
+  "decides": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
+  "statement": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional and the centre decomposition, with additivity derived, ring-first (divided powers, no fractions, no new axioms, no measured value in any proof); each statement change comes back on a card.",
   "topics": [
-    "decision-cards"
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "swarm"
   ],
   "participants": [
     {
@@ -17,28 +23,41 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Build the real formalisation",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1357",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1357"
+      "ref": "docs/coordination/owner-rulings.md#L1354",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1354",
+      "quote": "Build the real formalisation"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-dsvy"
+      "ref": "qou-oq5r"
     },
     {
       "kind": "file",
-      "ref": "bean qou-dsvy; thread \"File and reconcile unfiled and exposition beans\""
+      "ref": "bean qou-oq5r; thread \"Formalise the mass categorical descent\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -55,18 +74,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1357"
+      "note": "from owner-rulings.md line 1354"
     }
   ],
-  "summary": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
+  "summary": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1357",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1354",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -77,6 +97,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

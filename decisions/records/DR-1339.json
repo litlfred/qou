@@ -3,18 +3,15 @@
   "id": "DR-1339",
   "status": "decided",
   "kind": "ruling",
-  "title": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
-  "decides": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
-  "statement": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is conditional on the cited layer decomposition.",
+  "title": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative…",
+  "decides": "Open a draft math PR for Mathas 3.14 spanning now?",
+  "statement": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative proof, Lean link) in the Hecke part of braids-and-knots.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
     "paper",
-    "nuclear",
-    "mass",
-    "transcendental",
-    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -31,12 +28,34 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Wait for the full basis",
+      "chosen": true
+    },
+    {
+      "label": "PR plus a theorem block",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L154",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L154"
+      "ref": "docs/coordination/owner-rulings.md#L151",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L151",
+      "quote": "Wait for the full basis … PR plus a theorem block"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13014",
+      "url": "https://github.com/litlfred/qou/pull/13014"
+    },
+    {
+      "kind": "file",
+      "ref": "prop:murphy-basis, issue #13014"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -53,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 154"
+      "note": "from owner-rulings.md line 151"
     }
   ],
-  "summary": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
+  "summary": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L154",
+  "targetLabel": "docs/coordination/owner-rulings.md#L151",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +102,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13014",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

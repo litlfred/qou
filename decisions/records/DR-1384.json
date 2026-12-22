@@ -3,14 +3,11 @@
   "id": "DR-1384",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open a PR for the particle-dictionary update: each word drawn open beside its closure; the electron and positron rows follow the 2026-12-13 ruling (σ₀^{±2} ∈ B₂, lepton label)…",
-  "decides": "Open a PR for the particle-dictionary update: each word drawn open beside its closure; the electron and positron rows follow the 2026-12-13 ruling (σ₀^{±2} ∈ B₂, lepton label)…",
-  "statement": "Open a PR for the particle-dictionary update: each word drawn open beside its closure; the electron and positron rows follow the 2026-12-13 ruling (σ₀^{±2} ∈ B₂, lepton label), with the Lean `electronWord` link flagged until the electron migration lands.",
+  "title": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its…",
+  "decides": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its…",
+  "statement": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its quantum deformation.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards",
-    "mass"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Open the PR",
+      "label": "All three, as a sequence",
       "chosen": true
     }
   ],
@@ -36,13 +33,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1319",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1319",
-      "quote": "Open the PR"
+      "ref": "docs/coordination/owner-rulings.md#L1316",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1316",
+      "quote": "All three, as a sequence"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7sTgCf6ygXa6zAyr8h4hmw"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1B9XcBfEKRPsCZMd4bdDTc"
     }
   ],
   "effects": [
@@ -65,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1319"
+      "note": "from owner-rulings.md line 1316"
     }
   ],
-  "summary": "Open a PR for the particle-dictionary update: each word drawn open beside its closure; the electron and positron rows follow the 2026-12-13 ruling (σ₀^{±2} ∈ B₂, lepton label)…",
+  "summary": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1319",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1316",
   "tags": {
     "roles": [
       "adjudicator",

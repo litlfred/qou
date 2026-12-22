@@ -3,12 +3,15 @@
   "id": "DR-1620",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
-  "decides": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
-  "statement": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters.",
+  "title": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32",
+  "decides": "Lean confirms one q↔q⁻¹ bit for N5, N32, N66. Restate them?",
+  "statement": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "knots"
+    "named-choices",
+    "rh"
   ],
   "participants": [
     {
@@ -26,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Hecke half here, duality in Models",
+      "label": "PR and reword the three rows",
       "chosen": true
     }
   ],
@@ -34,13 +37,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1494",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1494",
-      "quote": "Hecke half here, duality in Models"
+      "ref": "docs/coordination/owner-rulings.md#L1488",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1488",
+      "quote": "PR and reword the three rows … Check it in Lean first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6BzDH3VcimX9FSNbTBHLud"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSmVSMMww6Mgga3JGTNMXCN"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "N-table thread; audit docs/audits/2026-12-18-deck-involution-one-bit.md"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -57,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1494"
+      "note": "from owner-rulings.md line 1488"
     }
   ],
-  "summary": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
+  "summary": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1494",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1488",
   "tags": {
     "roles": [
       "adjudicator",

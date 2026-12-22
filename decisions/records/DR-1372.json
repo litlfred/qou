@@ -3,13 +3,12 @@
   "id": "DR-1372",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
-  "decides": "Who should be the single merge steward for qou?",
-  "statement": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\".",
+  "title": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
+  "decides": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
+  "statement": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`). Each swarm manager opens one work item under it for the swarm it manages; that work item is the swarm handover document, updated as the swarm runs and pushed to the beans branch at least every 30 minutes, so an older item marks a stale manager. Swarm managers check for other active swarm managers under the milestone and coordinate with them through work items. Every new or changed skill and tool is defined in the KG.",
   "topics": [
-    "merge",
-    "pull-requests",
-    "decision-cards",
+    "beans",
+    "knowledge-graph",
     "swarm"
   ],
   "participants": [
@@ -26,33 +25,31 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "This thread",
-      "chosen": true
-    },
-    {
-      "label": "The other project's steward",
-      "chosen": false
-    },
-    {
-      "label": "Both, split by PR",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1307",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1307",
-      "quote": "This thread"
+      "ref": "docs/coordination/owner-rulings.md#L1304",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1304",
+      "quote": "I want to update the swarm management processes. All swarms should go under a single milestone for swarm management. If it doesn't exist, it should be created. Each swarm manager creates a work item underneath that milestone for this one that they're managing. That work item is the handover document which as they manage this form they give updates to and push to the repo Branch at least every 30 minutes. This is a way that we can tell if a swarm manager has stole or not. Updating of the swarm work item. Make sure this is documented as proper subprocesses and linked to existing processes … Make"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-swrm"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ho13"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cohd"
+    },
+    {
       "kind": "file",
-      "ref": "skill swarm-sibling-launch §1 (exactly one merge steward)"
+      "ref": "thread \"Document swarm-manager handover process\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -69,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1307"
+      "note": "from owner-rulings.md line 1304"
     }
   ],
-  "summary": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
+  "summary": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1307",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1304",
   "tags": {
     "roles": [
       "adjudicator",

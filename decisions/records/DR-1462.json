@@ -2,14 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1462",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
-  "decides": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
-  "statement": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp. Lipkin 1960 and Nogami 1964 have none, and the LN equations do not bound the ratio by 23/20.",
+  "kind": "ruling",
+  "title": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte…",
+  "decides": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte…",
+  "statement": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte before anything leaves main, one PR per story); the `:val` value directive stays (story C6, qou-6q4e, closed); the stories that waited on a ruling are re-checked against today's platform, the overtaken ones closed with evidence, and the few left come back for a ruling.",
   "topics": [
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -26,18 +25,38 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Move files, keep :val, re-scope rest",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1341",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1341"
+      "ref": "docs/coordination/owner-rulings.md#L145",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L145",
+      "quote": "Move files, keep :val, re-scope rest"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14503",
+      "url": "https://github.com/litlfred/qou/pull/14503"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-nk53"
+      "ref": "qou-6q4e"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sfms"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-M-migration-rest.json`; issue #14503"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -54,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1341"
+      "note": "from owner-rulings.md line 145"
     }
   ],
-  "summary": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
+  "summary": "The rest of the October 2026 migration plan: generated and evidence files move off main to their branch stores (the Recycle Bin `cat/cat-harness/fsh-guts`, copied byte for byte…",
   "createdAt": "2026-12-15",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1341",
+  "targetLabel": "docs/coordination/owner-rulings.md#L145",
   "tags": {
     "roles": [
       "adjudicator",
@@ -84,6 +103,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14503",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

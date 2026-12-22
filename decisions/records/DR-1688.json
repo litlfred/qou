@@ -3,14 +3,15 @@
   "id": "DR-1688",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
-  "decides": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
-  "statement": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate.",
+  "title": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
+  "decides": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
+  "statement": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription ratchet. The restated file classifies T4 because `[Field k]` (needed for an algebraically closed field) is a T4 token; the T3 option on the card did not foresee this, so the admission stage went back to the owner. Owner card tap 14:03:52Z (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGwVY8kMgxoXTZjYaRavysJ), option \"Admit at T4, temporarily\"; then verbatim 14:04:12Z: \"Then keep strangling on top\". Admitted at T4 in the pre-transcription baseline and as one field-class in the base-ring baseline, temporary.",
   "topics": [
     "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "paper"
+    "knots"
   ],
   "participants": [
     {
@@ -26,24 +27,46 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Admit at T4, temporarily",
+      "chosen": true
+    },
+    {
+      "label": "Rewrite as End, admit T3",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1561",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1561",
-      "quote": "Admit all five"
+      "ref": "docs/coordination/owner-rulings.md#L1558",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1558",
+      "quote": "Admit at T4, temporarily … Then keep strangling on top … Rewrite as End, admit T3"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9GwLcfigDjEm2ryGASYbij"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGwVY8kMgxoXTZjYaRavysJ"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3UQbSUh6pFkG1tsQBBPG5B"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15783",
-      "url": "https://github.com/litlfred/qou/pull/15783"
+      "ref": "#15926",
+      "url": "https://github.com/litlfred/qou/pull/15926"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-n280"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #15926"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -60,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1561"
+      "note": "from owner-rulings.md line 1558"
     }
   ],
-  "summary": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
+  "summary": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1561",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1558",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,7 +116,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15783",
+        "id": "15926",
         "provider": "github",
         "repo": "litlfred/qou"
       }

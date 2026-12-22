@@ -3,11 +3,14 @@
   "id": "DR-1434",
   "status": "decided",
   "kind": "ruling",
-  "title": "No standard nuclear-structure fix (Strutinsky smoothing order and plateau width, textbook pairing strength) enters the α-step shell derivation unless QOU drives it",
-  "decides": "No standard nuclear-structure fix (Strutinsky smoothing order and plateau width, textbook pairing strength) enters the α-step shell derivation unless QOU drives it",
-  "statement": "No standard nuclear-structure fix (Strutinsky smoothing order and plateau width, textbook pairing strength) enters the α-step shell derivation unless QOU drives it.",
+  "title": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule…",
+  "decides": "Should the lepton masses use two rules or one?",
+  "statement": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule search stays open as research.",
   "topics": [
-    "nuclear",
+    "decision-cards",
+    "paper",
+    "mass",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -24,24 +27,25 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Split now, keep searching",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L117",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L117",
-      "quote": "I don't want a standard fixed unless we can drive it from qou. … Ordinary primary, q row too (Rec.) … others as backup"
+      "ref": "docs/coordination/owner-rulings.md#L114",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L114",
+      "quote": "Split now, keep searching … The volume rule gives μ and Koide gives τ, stated as a named reading. The τ label becomes Derived given CAL-1/2 and N46. A one-rule search stays open as research."
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14466",
-      "url": "https://github.com/litlfred/qou/pull/14466"
-    },
-    {
       "kind": "file",
-      "ref": "`computations/probes/alpha_step_slope/` (PREREGISTRATION.md addenda 2–4, RESULTS.md §6–7); issue #14466"
+      "ref": "`introduction/intro-named-choices.md` (N5 row), `computations/scorecard_epistemic_status.py` (`m_tau_over_m_e`), `QOU.Observations.TauConnectorMonodromy.tau_le_two_mu`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -58,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 117"
+      "note": "from owner-rulings.md line 114"
     }
   ],
-  "summary": "No standard nuclear-structure fix (Strutinsky smoothing order and plateau width, textbook pairing strength) enters the α-step shell derivation unless QOU drives it",
+  "summary": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L117",
+  "targetLabel": "docs/coordination/owner-rulings.md#L114",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,13 +92,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14466",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

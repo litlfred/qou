@@ -3,17 +3,14 @@
   "id": "DR-1287",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three new named choices N59 (chain placement of a k-leg Higgs/W/Z vertex), N60 (Higgs channel V₁ = Sym²V times classical m_H = v/2) and N61 (weak-scale tree prefactor q·[2]_q/2)…",
-  "decides": "Three new named choices N59 (chain placement of a k-leg Higgs/W/Z vertex), N60 (Higgs channel V₁ = Sym²V times classical m_H = v/2) and N61 (weak-scale tree prefactor q·[2]_q/2)…",
-  "statement": "Three new named choices N59 (chain placement of a k-leg Higgs/W/Z vertex), N60 (Higgs channel V₁ = Sym²V times classical m_H = v/2) and N61 (weak-scale tree prefactor q·[2]_q/2); count 16 → 19. None is derived; numbers unchanged.",
+  "title": "First consolidation: split identification fields from choice fields in each Conditional class",
+  "decides": "First consolidation: split identification fields from choice fields in each Conditional class",
+  "statement": "First consolidation: split identification fields from choice fields in each Conditional class.",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "named-choices",
     "conjectures",
-    "terminology",
-    "swarm"
+    "terminology"
   ],
   "participants": [
     {
@@ -31,33 +28,23 @@
   ],
   "options": [
     {
-      "label": "Add all three rows",
+      "label": "we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assert",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1257",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1257",
-      "quote": "Add all three rows … we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuN8SVpBhZ61VxUx6YrM5g4Y"
+      "ref": "docs/coordination/owner-rulings.md#L1253",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1253",
+      "quote": "we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14089",
-      "url": "https://github.com/litlfred/qou/pull/14089"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14095",
-      "url": "https://github.com/litlfred/qou/pull/14095"
+      "kind": "file",
+      "ref": "audit `2026-12-13-derived-vs-conditional-audit.md` §7"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -74,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1257"
+      "note": "from owner-rulings.md line 1253"
     }
   ],
-  "summary": "Three new named choices N59 (chain placement of a k-leg Higgs/W/Z vertex), N60 (Higgs channel V₁ = Sym²V times classical m_H = v/2) and N61 (weak-scale tree prefactor q·[2]_q/2)…",
+  "summary": "First consolidation: split identification fields from choice fields in each Conditional class",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1257",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1253",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,19 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14089",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14095",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

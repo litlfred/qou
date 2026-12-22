@@ -3,15 +3,13 @@
   "id": "DR-1484",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
-  "decides": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
-  "statement": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked on the α-step slope PR; no paper content changes.",
+  "title": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
+  "decides": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
+  "statement": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the graded Markov trace conjecture asserts descent only at levels where tr_M vanishes on J^{ℓ+1} (its residue-at-root and truncation-bound dependants narrowed to match); the Lean q-Gaussian variance is 2nt/q².",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "paper",
-    "terminology",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,24 +25,30 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1363",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1363",
-      "quote": "Draft PR, probe only"
+      "ref": "docs/coordination/owner-rulings.md#L1360",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1360"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14466",
-      "url": "https://github.com/litlfred/qou/pull/14466"
+      "kind": "bean",
+      "ref": "qou-pvsb"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ngrm"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-rn0v"
     },
     {
       "kind": "file",
-      "ref": "Issue #14466"
+      "ref": "beans qou-pvsb, qou-ngrm, qou-rn0v; thread \"File and reconcile unfiled and exposition beans\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -61,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1363"
+      "note": "from owner-rulings.md line 1360"
     }
   ],
-  "summary": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
+  "summary": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1363",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1360",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,13 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14466",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

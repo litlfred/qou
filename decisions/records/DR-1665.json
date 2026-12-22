@@ -3,11 +3,16 @@
   "id": "DR-1665",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
-  "decides": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
-  "statement": "Q-value skein readout: no ordering may be chosen; search for a canonical one.",
+  "title": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
+  "decides": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
+  "statement": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24. N5 and the qou-pm7s ledger say so; count unchanged.",
   "topics": [
-    "decision-cards"
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "q0",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -23,17 +28,33 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Reword N5 and ledger",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1540",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1540",
-      "quote": "Search for a canonical order … Why order is a choice and not canonical/independent of conjugation?"
+      "ref": "docs/coordination/owner-rulings.md#L1531",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1531",
+      "quote": "Reword N5 and ledger"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2fR4cLMKroPsQ6LemhHrrK"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFK7HCNXazNYdV5RHtx255Z"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-pm7s"
+    },
+    {
+      "kind": "file",
+      "ref": "intro-named-choices N5, `docs/audits/2026-12-04-one-ordering-sign-bits.md`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -50,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1540"
+      "note": "from owner-rulings.md line 1531"
     }
   ],
-  "summary": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
+  "summary": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1540",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1531",
   "tags": {
     "roles": [
       "adjudicator",

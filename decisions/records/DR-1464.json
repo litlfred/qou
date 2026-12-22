@@ -3,13 +3,16 @@
   "id": "DR-1464",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
-  "decides": "How far should the sl3 any-ring faithfulness proof go in this thread?",
-  "statement": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is not split off as a tracked bean.",
+  "title": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n",
+  "decides": "Open a PR saying T and 3He share one optimal partition at A=3?",
+  "statement": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n. The earlier \"different supports\" are marked as a vertex artefact in the three positive-sector probes, and the T/³He separation citation is refuted.",
   "topics": [
     "pull-requests",
     "beans",
     "decision-cards",
+    "nuclear",
+    "mass",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -28,38 +31,35 @@
   ],
   "options": [
     {
-      "label": "Keep going to the full proof",
+      "label": "PR: certificate + fix probe notes",
       "chosen": true
+    },
+    {
+      "label": "PR: certificate only",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1343",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1343",
-      "quote": "Keep going to the full proof"
+      "ref": "docs/coordination/owner-rulings.md#L1340",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1340",
+      "quote": "PR: certificate + fix probe notes"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14408",
-      "url": "https://github.com/litlfred/qou/pull/14408"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14505",
-      "url": "https://github.com/litlfred/qou/pull/14505"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13014",
-      "url": "https://github.com/litlfred/qou/pull/13014"
+      "kind": "bean",
+      "ref": "qou-sprt"
     },
     {
       "kind": "file",
-      "ref": "Sl3JimboFaithful, MurphyFirstRowIdeal"
+      "ref": "`computations/probes/sprt_exact_optimal_partition/`; bean qou-sprt"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1343"
+      "note": "from owner-rulings.md line 1340"
     }
   ],
-  "summary": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
+  "summary": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1343",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1340",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,25 +106,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14408",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14505",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13014",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

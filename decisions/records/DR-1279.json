@@ -3,12 +3,14 @@
   "id": "DR-1279",
   "status": "decided",
   "kind": "ruling",
-  "title": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
-  "decides": "Fix the N47 row that still says it retires N43 and N44?",
-  "statement": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11). Text only; count stays 16, no number moves.",
+  "title": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental",
+  "decides": "How should the 17 new linear-algebra modules pass the strangler check?",
+  "statement": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "named-choices"
+    "transcendental",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,32 +28,23 @@
   ],
   "options": [
     {
-      "label": "Reword N47 (Recommended)",
+      "label": "Admit them (Strangler-admit line)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L197",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L197",
-      "quote": "Reword N47 (Recommended)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu36ApDpeyHpccmY4VxMKqLw"
+      "ref": "docs/coordination/owner-rulings.md#L185",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L185",
+      "quote": "Admit them (Strangler-admit line) … Fix the strangling"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14093",
-      "url": "https://github.com/litlfred/qou/pull/14093"
-    },
-    {
       "kind": "file",
-      "ref": "`intro-named-choices.md` N47 row; thread \"Close mass-tower and nuclear named choices\"; PR #14093"
+      "ref": "PR 14117; issue 14116"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -68,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 197"
+      "note": "from owner-rulings.md line 185"
     }
   ],
-  "summary": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
+  "summary": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L197",
+  "targetLabel": "docs/coordination/owner-rulings.md#L185",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,13 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14093",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

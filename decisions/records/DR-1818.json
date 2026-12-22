@@ -3,15 +3,13 @@
   "id": "DR-1818",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Add erratum E3.12 to the 2005 thesis edition: the \"if\" direction of Theorem 3.1.3 (Buchberger) fails when products of basis monomials vanish; the printed theorem stays, with the…",
-  "decides": "Add erratum E3.12 to the 2005 thesis edition: the \"if\" direction of Theorem 3.1.3 (Buchberger) fails when products of basis monomials vanish; the printed theorem stays, with the…",
-  "statement": "Add erratum E3.12 to the 2005 thesis edition: the \"if\" direction of Theorem 3.1.3 (Buchberger) fails when products of basis monomials vanish; the printed theorem stays, with the corrected hypothesis and a Lean counterexample beside it.",
+  "title": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
+  "decides": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
+  "statement": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived from all strands, not placed on one strand pair.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "beans",
     "decision-cards",
-    "swarm"
+    "knots",
+    "terminology"
   ],
   "participants": [
     {
@@ -31,19 +29,27 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1639",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1639",
-      "quote": "Open the PR"
+      "ref": "docs/coordination/owner-rulings.md#L1636",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1636",
+      "quote": "Investigate all three … We need to derive the gloun from all stands \\g\\g production"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgH6HqykJo6FeqeVDKDzyBxx"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQk1wrZHebf3ienZXcSCkg7"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHXek9nyf4u3JkqK6irpP5b"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-e312"
+      "ref": "qou-hpwf"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-hpwf; `tools/pyhecke/python/pyhecke/atom.py` gluon lines"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -60,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1639"
+      "note": "from owner-rulings.md line 1636"
     }
   ],
-  "summary": "Add erratum E3.12 to the 2005 thesis edition: the \"if\" direction of Theorem 3.1.3 (Buchberger) fails when products of basis monomials vanish; the printed theorem stays, with the…",
+  "summary": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1639",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1636",
   "tags": {
     "roles": [
       "adjudicator",

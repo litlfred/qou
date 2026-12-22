@@ -2,14 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1594",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Open a math PR for the V_ud / g_A audit results",
-  "decides": "Open a math PR for the V_ud / g_A audit results too?",
-  "statement": "Open a math PR for the V_ud / g_A audit results.",
+  "kind": "ruling",
+  "title": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
+  "decides": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
+  "statement": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e. m_s/m̂ = 2[3]_q[4]_q − 1, is a Conditional theorem on N40 (the (3,4) kaon–pion core, Selected) + leading-order GMOR (external) + the named identification bare core = QCD (EM-free) mass ratio, read on the isospin-averaged kaon (the charged-pair reading adds (m_d − m_u)). The postulate 2m_s = 3[3]_q²(m_u + m_d) is retired.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "q0",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Open the PR",
+      "label": "Replace with derived m_s",
       "chosen": true
     }
   ],
@@ -35,19 +38,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1457",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1457",
-      "quote": "Open the PR"
+      "ref": "docs/coordination/owner-rulings.md#L83",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L83",
+      "quote": "Replace with derived m_s"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM7yfwuX5sYPKueobXiDSvzD"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15476",
+      "url": "https://github.com/litlfred/qou/pull/15476"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Derive generations, chirality and mixing\"; branch `claude/sm-cond-vud-ga-2026-12-18`"
+      "ref": "`appendix-standard-model/strange-ratio-from-kaon-pion-core.md` (prop + proof); Lean `QOU/StandardModel/StrangeRatioFromKaonPionCore.lean`; `weinberg-dim5-rg-and-chiral-ckm-alpha-comparison.md`; heavy-quark comparison P7; ledger rows 25/26; `computations/standard_model/weinberg_dim5_rg_and_chiral_ckm"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -64,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1457"
+      "note": "from owner-rulings.md line 83"
     }
   ],
-  "summary": "Open a math PR for the V_ud / g_A audit results",
+  "summary": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
   "createdAt": "2026-12-18",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1457",
+  "targetLabel": "docs/coordination/owner-rulings.md#L83",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,6 +102,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15476",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

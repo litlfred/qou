@@ -3,14 +3,11 @@
   "id": "DR-1601",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
-  "decides": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
-  "statement": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe). N46 retires as derived; count 15 → 14.",
+  "title": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
+  "decides": "How should the g_A depletion (Jones-Wenzl trace) be treated?",
+  "statement": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights.",
   "topics": [
-    "lean",
-    "named-choices",
-    "knots",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,27 +23,33 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Look for a selection rule first",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1472",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1472",
-      "quote": "Add that as the axiom. that is PERFECT!! the vacuum ring R⟨τ(V)⟩/(τ(coev)) is Noetherian. … thats an observaibility axiom … make sure though that statements in QU (w/o observability) are stated in the vacuum ring fomalism."
+      "ref": "docs/coordination/owner-rulings.md#L1461",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1461",
+      "quote": "Look for a selection rule first"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAzdCQ86fqdeQ3g7x5a6Rus"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMHBs2tw164qZMGShu8hEGsB"
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMYW62ddtx2t6g18scPGEiwE"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-wk5c"
+    },
+    {
       "kind": "file",
-      "ref": "N46, def:quantum-observable-universe, def:fundamental-object"
+      "ref": "thread \"Derive generations, chirality and mixing\"; `docs/audits/2026-12-18-sm-conditional-vud-ga.md`; bean qou-wk5c"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -63,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1472"
+      "note": "from owner-rulings.md line 1461"
     }
   ],
-  "summary": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
+  "summary": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1472",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1461",
   "tags": {
     "roles": [
       "adjudicator",

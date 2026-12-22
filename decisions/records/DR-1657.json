@@ -3,14 +3,12 @@
   "id": "DR-1657",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
-  "decides": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
-  "statement": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24. N5 and the qou-pm7s ledger say so; count unchanged.",
+  "title": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters",
+  "decides": "How should the refuted Q-beta spectral bridge conjecture be handled in the rework?",
+  "statement": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters.",
   "topics": [
     "decision-cards",
-    "nuclear",
     "named-choices",
-    "q0",
     "conjectures",
     "swarm"
   ],
@@ -30,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Reword N5 and ledger",
+      "label": "Retire it to fsh-guts",
       "chosen": true
     }
   ],
@@ -38,23 +36,29 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1526",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1526",
-      "quote": "Reword N5 and ledger"
+      "ref": "docs/coordination/owner-rulings.md#L1508",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1508",
+      "quote": "Retire it to fsh-guts"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFK7HCNXazNYdV5RHtx255Z"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtj8obVw3oaEeJVfhtwj2r"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-pm7s"
+      "kind": "pull-request",
+      "ref": "#14945",
+      "url": "https://github.com/litlfred/qou/pull/14945"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14243",
+      "url": "https://github.com/litlfred/qou/pull/14243"
     },
     {
       "kind": "file",
-      "ref": "intro-named-choices N5, `docs/audits/2026-12-04-one-ordering-sign-bits.md`"
+      "ref": "PR #14243"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -71,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1526"
+      "note": "from owner-rulings.md line 1508"
     }
   ],
-  "summary": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
+  "summary": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1526",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1508",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,6 +105,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14945",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14243",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

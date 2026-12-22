@@ -3,13 +3,15 @@
   "id": "DR-1313",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
-  "decides": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
-  "statement": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP ground state under capacity −χ(Σ₄) = 6 (unique optimum {1,2,3}). The row stays named for the Higgs slot.",
+  "title": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
+  "decides": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
+  "statement": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and `q⁻¹`; `-q²` does not depend on the normalisation of the braiding; `q` is frame-coinvariant because it is a closed scalar; `q₀` is a character after transcription.",
   "topics": [
+    "lean",
     "decision-cards",
-    "mass",
-    "named-choices",
+    "paper",
+    "q0",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Yes, add both lines",
+      "label": "Yes, remark + Lean",
       "chosen": true
     }
   ],
@@ -36,29 +38,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1284",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1284",
-      "quote": "Yes, add both lines"
+      "ref": "docs/coordination/owner-rulings.md#L1281",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1281",
+      "quote": "Yes, remark + Lean"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRm7qAcRCmFKyar62f56fj9"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJd4X16z9MhNmydv6TkDKUe"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14156",
-      "url": "https://github.com/litlfred/qou/pull/14156"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14160",
-      "url": "https://github.com/litlfred/qou/pull/14160"
+      "kind": "bean",
+      "ref": "qou-4iop"
     },
     {
       "kind": "file",
-      "ref": "PR #14156, PR #14160"
+      "ref": "epic `qou-4iop`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -75,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1284"
+      "note": "from owner-rulings.md line 1281"
     }
   ],
-  "summary": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "summary": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1284",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1281",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,19 +101,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14156",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14160",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -2,14 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1597",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
-  "decides": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
-  "statement": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing.",
+  "kind": "working-instruction",
+  "title": "The per-paper Lean overview lives on each paper's existing library page, not on a separate page",
+  "decides": "The per-paper Lean overview lives on each paper's existing library page, not on a separate page",
+  "statement": "The per-paper Lean overview lives on each paper's existing library page, not on a separate page.",
   "topics": [
-    "pull-requests",
+    "lean",
+    "beans",
     "decision-cards",
-    "named-choices",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -26,20 +27,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Add it to each library page",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1460",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1460"
-    },
+      "ref": "docs/coordination/owner-rulings.md#L464",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L464",
+      "quote": "Add it to each library page"
+    }
+  ],
+  "effects": [
     {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM44auMxcBoQuSarDokK2a7A"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBEZs7KFXgENYytMFEBP13G"
+      "kind": "bean",
+      "ref": "qou-uipl"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -56,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1460"
+      "note": "from owner-rulings.md line 464"
     }
   ],
-  "summary": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
+  "summary": "The per-paper Lean overview lives on each paper's existing library page, not on a separate page",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1460",
+  "targetLabel": "docs/coordination/owner-rulings.md#L464",
   "tags": {
     "roles": [
       "adjudicator",

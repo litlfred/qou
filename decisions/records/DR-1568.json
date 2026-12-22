@@ -3,13 +3,14 @@
   "id": "DR-1568",
   "status": "decided",
   "kind": "ruling",
-  "title": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and…",
-  "decides": "Accept the four lattice named choices (N64–N67) that were added on 13 December without a card?",
-  "statement": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and N67 retired; register stays at 16 counted), and both retirements are re-checked against the 2026-12-11 rule that a retirement must derive the choice, not restate it.",
+  "title": "N65 (lattice correlation length) is merged into N64, not retired as derived: the N64 row gains a second clause, that the mass term of the lattice field is taken to be the bulk…",
+  "decides": "Where should the mass-term premise behind the N65 (correlation-length) retirement live?",
+  "statement": "N65 (lattice correlation length) is merged into N64, not retired as derived: the N64 row gains a second clause, that the mass term of the lattice field is taken to be the bulk quantum-pressure gap | Q | = (q − 1)²/q of Standard-Model row 34, and the correlation length q = e^{a/ξ} is equivalent to that clause. Register stays at 16 counted.",
   "topics": [
+    "lean",
     "merge",
-    "pull-requests",
     "decision-cards",
+    "paper",
     "mass",
     "named-choices",
     "terminology",
@@ -23,6 +24,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -31,19 +38,15 @@
   ],
   "options": [
     {
-      "label": "Accept + re-check retirements",
+      "label": "State it in the N64 row (Recommended)",
       "chosen": true
     },
     {
-      "label": "Accept as they stand (Recommended)",
+      "label": "Reinstate N65 as its own row",
       "chosen": false
     },
     {
-      "label": "Merge N66 into N64",
-      "chosen": false
-    },
-    {
-      "label": "Take both out of the count",
+      "label": "Leave it; track it",
       "chosen": false
     }
   ],
@@ -51,20 +54,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L94",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L94",
-      "quote": "Accept + re-check retirements"
+      "ref": "docs/coordination/owner-rulings.md#L86",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L86",
+      "quote": "State it in the N64 row (Recommended) … also B"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14091",
-      "url": "https://github.com/litlfred/qou/pull/14091"
+      "ref": "#15426",
+      "url": "https://github.com/litlfred/qou/pull/15426"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-17-n65-n67-retirement-recheck.md`; main review `docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md` §3 A1; PR #14091"
+      "ref": "`introduction/intro-named-choices.md` (rows N64, N65, dependency list); `docs/audits/2026-12-17-n65-n67-retirement-recheck.md`; PR #15426"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -81,18 +84,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 94"
+      "note": "from owner-rulings.md line 86"
     }
   ],
-  "summary": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and…",
+  "summary": "N65 (lattice correlation length) is merged into N64, not retired as derived: the N64 row gains a second clause, that the mass term of the lattice field is taken to be the bulk…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L94",
+  "targetLabel": "docs/coordination/owner-rulings.md#L86",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -106,6 +110,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -114,7 +123,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14091",
+        "id": "15426",
         "provider": "github",
         "repo": "litlfred/qou"
       }

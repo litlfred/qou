@@ -3,11 +3,13 @@
   "id": "DR-1524",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures",
-  "decides": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures",
-  "statement": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures.",
+  "title": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture",
+  "decides": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture",
+  "statement": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture.",
   "topics": [
-    "decision-cards"
+    "decision-cards",
+    "q0",
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1404",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1404"
+      "ref": "docs/coordination/owner-rulings.md#L1401",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1401"
     }
   ],
   "effects": [
@@ -51,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1404"
+      "note": "from owner-rulings.md line 1401"
     }
   ],
-  "summary": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures",
+  "summary": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1404",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1401",
   "tags": {
     "roles": [
       "adjudicator",

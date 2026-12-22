@@ -2,14 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1771",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red…",
-  "decides": "How should I handle the open research beans in my queue?",
-  "statement": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red `closed_form_ratio_hardcodes_canonical_ordering` assertion of the canonical-ordering probe); the open research beans stay open with their notes.",
+  "kind": "standing-rule",
+  "title": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id",
+  "decides": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id",
+  "statement": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id.",
   "topics": [
+    "lean",
     "beans",
     "decision-cards",
-    "nuclear",
     "swarm"
   ],
   "participants": [
@@ -26,44 +26,34 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Fix the three defects, keep rest",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L23",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L23",
-      "quote": "Fix the three defects, keep rest"
+      "ref": "docs/coordination/owner-rulings.md#L1630",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1630",
+      "quote": "Drop it, fix the example"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDfMxG4b8jyGzVuXvbkR6cZ"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-10v9"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-b7vr"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-tfj0"
+      "ref": "qou-4jgs"
     },
     {
       "kind": "file",
-      "ref": "`computations/convergence_safe_vhat_tower.py`, `computations/canonical_tr_m_three_path_comparison.py`, `computations/probes/canonical_ordering_dof_probe.py`"
+      "ref": "`quantum-universes/quantum-universe.md`; `quantum-universes/involutive-structure-example.md`"
     }
   ],
-  "decidedAt": "2026-12-22",
-  "raisedAt": "2026-12-22",
+  "decidedAt": "2026-12-21",
+  "raisedAt": "2026-12-21",
   "history": [
     {
-      "at": "2026-12-22",
+      "at": "2026-12-21",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -73,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 23"
+      "note": "from owner-rulings.md line 1630"
     }
   ],
-  "summary": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red…",
-  "createdAt": "2026-12-22",
-  "priority": "high",
+  "summary": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id",
+  "createdAt": "2026-12-21",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L23",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1630",
   "tags": {
     "roles": [
       "adjudicator",

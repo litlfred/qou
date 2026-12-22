@@ -3,11 +3,16 @@
   "id": "DR-1338",
   "status": "decided",
   "kind": "ruling",
-  "title": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
-  "decides": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
-  "statement": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\".",
+  "title": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each…",
+  "decides": "Which route for the missing 0.9–1.1 MeV per nucleon volume term?",
+  "statement": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each preregistered and scored the same way.",
   "topics": [
-    "paper"
+    "decision-cards",
+    "paper",
+    "site",
+    "nuclear",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -23,19 +28,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Do both derivations",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L153",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L153",
-      "quote": "french and Russian sections should always be last in chapter. also should be <foreign language tag>: <locale description of contents of whats covered>"
+      "ref": "docs/coordination/owner-rulings.md#L150",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L150",
+      "quote": "rederive terms … Do both derivations"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "this PR; `skills/local/one-voice-style-guide.md`"
+      "ref": "`computations/probes/bulk_terms_site_geometry/` (branch `claude/bulk-terms-rederive-2026-12-14`)"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -52,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 153"
+      "note": "from owner-rulings.md line 150"
     }
   ],
-  "summary": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
+  "summary": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L153",
+  "targetLabel": "docs/coordination/owner-rulings.md#L150",
   "tags": {
     "roles": [
       "adjudicator",

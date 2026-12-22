@@ -3,14 +3,13 @@
   "id": "DR-1817",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
-  "decides": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
-  "statement": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge.",
+  "title": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
+  "decides": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
+  "statement": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n).",
   "topics": [
-    "merge",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "conjectures"
+    "nuclear"
   ],
   "participants": [
     {
@@ -30,25 +29,27 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1638",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1638",
-      "quote": "Finish the proof first"
+      "ref": "docs/coordination/owner-rulings.md#L1635",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1635",
+      "quote": "Hold, investigate first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8HhMgEWTx6jtiLMkE3xJfo"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg5udroJoR1s6vmBLTMGspxJ"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16612",
-      "url": "https://github.com/litlfred/qou/pull/16612"
+      "kind": "bean",
+      "ref": "qou-hpwf"
     },
     {
-      "kind": "pull-request",
-      "ref": "#16411",
-      "url": "https://github.com/litlfred/qou/pull/16411"
+      "kind": "bean",
+      "ref": "qou-bg3w"
+    },
+    {
+      "kind": "file",
+      "ref": "`nuclear-interactions/qbeta-counit-closed-form.*`; bean qou-hpwf"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1638"
+      "note": "from owner-rulings.md line 1635"
     }
   ],
-  "summary": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
+  "summary": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1638",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1635",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,19 +96,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16612",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "16411",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

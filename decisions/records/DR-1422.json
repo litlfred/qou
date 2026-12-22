@@ -3,14 +3,16 @@
   "id": "DR-1422",
   "status": "decided",
   "kind": "ruling",
-  "title": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of…",
-  "decides": "How should the new Identification kind be built?",
-  "statement": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of Conditional on the accuracy page, into a new kind, Identification.",
+  "title": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin…",
+  "decides": "Open the fine-structure math PR (mass-velocity, Darwin, spin-orbit)?",
+  "statement": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin, spin-orbit), Lean-proving what can be proved; separate draft math PR.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "accuracy",
-    "conjectures",
-    "knots",
+    "mass",
+    "alpha-em",
+    "q0",
     "terminology",
     "swarm"
   ],
@@ -30,7 +32,7 @@
   ],
   "options": [
     {
-      "label": "New kind, ident: labels",
+      "label": "Separate draft PR",
       "chosen": true
     }
   ],
@@ -38,15 +40,25 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L105",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L105",
-      "quote": "so when it is an identification, we should move them away from Conejcture or Conditional to \\\"Idenification\\\" … work newly tractable. … New kind, ident: labels"
+      "ref": "docs/coordination/owner-rulings.md#L58",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L58",
+      "quote": "relatavistic comes in where under QOU? … ok... so traditional physics says \"this is the non-relativistic correction term\" and we show in QOU that comes from twiterd Dirac? … y … Separate draft PR"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14796",
+      "url": "https://github.com/litlfred/qou/pull/14796"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14797",
+      "url": "https://github.com/litlfred/qou/pull/14797"
+    },
+    {
       "kind": "file",
-      "ref": "project file `identification-kind-2026-12-15/criterion-and-rows.md`; `folio-assistant-sci/schemas/mathpaper-vocabulary.ts` (`conjectureKind`); `notation/glossary-estimate-status.md`"
+      "ref": "issue #14796; PR #14797; `QOU/Observations/DiracCoulombReduction.lean`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -63,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 105"
+      "note": "from owner-rulings.md line 58"
     }
   ],
-  "summary": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of…",
+  "summary": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L105",
+  "targetLabel": "docs/coordination/owner-rulings.md#L58",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,6 +105,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14796",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14797",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

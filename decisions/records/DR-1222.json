@@ -2,13 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1222",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
-  "decides": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
-  "statement": "An external citation counts as a proof, and needs a bean to formalise it in Lean.",
+  "kind": "working-instruction",
+  "title": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
+  "decides": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
+  "statement": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and feedback issues through.",
   "topics": [
     "lean",
-    "beans"
+    "pull-requests",
+    "decision-cards",
+    "site"
   ],
   "participants": [
     {
@@ -24,32 +26,28 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1180",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1180",
-      "quote": "external citation counts as a proof.... but then needs bean to formalize in lean"
+      "ref": "docs/coordination/owner-rulings.md#L465",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L465",
+      "quote": "use templates to help have a nicer intercace to collect feedback for issue. each feedback type skilll w/ contract, tool github issue … coding languages are jsut tages... why need separate form? this is to report an issue, not a fix. a fix goes in a PR … panel should have nice UI for (semi)strucutured input that then gets sent to githun issue w/ template"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8Q8tNNgxoAtzNpsKZYd8cU"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLoarWQ92aYARnpUgLg4y1N"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13419",
-      "url": "https://github.com/litlfred/qou/pull/13419"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-vaxh"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-n7c8"
-    },
-    {
-      "kind": "file",
-      "ref": "`result-completeness`, `qou-content-architecture` §3"
+      "ref": "#13558",
+      "url": "https://github.com/litlfred/qou/pull/13558"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -66,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1180"
+      "note": "from owner-rulings.md line 465"
     }
   ],
-  "summary": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
+  "summary": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1180",
+  "targetLabel": "docs/coordination/owner-rulings.md#L465",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,7 +97,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13419",
+        "id": "13558",
         "provider": "github",
         "repo": "litlfred/qou"
       }

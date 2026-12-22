@@ -3,16 +3,14 @@
   "id": "DR-1664",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
-  "decides": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
-  "statement": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3.",
+  "title": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root",
+  "decides": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root",
+  "statement": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root.",
   "topics": [
-    "merge",
+    "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "mass",
-    "transcendental"
+    "named-choices"
   ],
   "participants": [
     {
@@ -28,23 +26,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "PR: Lean + reword N66",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1534",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1534",
-      "quote": "Admit the coordinate files … I add Strangler-admit lines for the five thin coordinate files, open a bean for the tensor-power build, and hand both PRs to the merge steward."
+      "ref": "docs/coordination/owner-rulings.md#L1530",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1530",
+      "quote": "PR: Lean + reword N66"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6T5KqnxLp14KRivUsj27rV"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8gjkJwuQykunNZZS72PWE4"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-tpcm"
+      "kind": "file",
+      "ref": "N66; audit docs/audits/2026-12-19-n66-domain-wall.md"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -61,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1534"
+      "note": "from owner-rulings.md line 1530"
     }
   ],
-  "summary": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
+  "summary": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1534",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1530",
   "tags": {
     "roles": [
       "adjudicator",

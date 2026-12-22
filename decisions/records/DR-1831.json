@@ -3,15 +3,14 @@
   "id": "DR-1831",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open one PR with two Lean results and merge it when checked; no paper text changes",
-  "decides": "Open one PR with two Lean results and merge it when checked; no paper text changes",
-  "statement": "Open one PR with two Lean results and merge it when checked; no paper text changes.",
+  "title": "Prove the two-row branching rule for the nucleon block trace, not just cite it (work item `qou-3egm`)",
+  "decides": "Prove the two-row branching rule for the nucleon block trace, not just cite it (work item `qou-3egm`)",
+  "statement": "Prove the two-row branching rule for the nucleon block trace, not just cite it (work item `qou-3egm`).",
   "topics": [
     "lean",
-    "merge",
     "pull-requests",
     "decision-cards",
-    "paper",
+    "nuclear",
     "conjectures",
     "swarm"
   ],
@@ -29,46 +28,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Open it, but don't merge",
-      "chosen": false
-    },
-    {
-      "label": "Keep it on the branch",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1652",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1652",
-      "quote": "Open it, merge when checked"
+      "ref": "docs/coordination/owner-rulings.md#L1649",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1649",
+      "quote": "Also prove the branching rule"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSLFRw5vNgARcM4A9TQxvjT"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAvsVJhvcghX2pdSaYa1xeZ"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#17302",
-      "url": "https://github.com/litlfred/qou/pull/17302"
+      "kind": "bean",
+      "ref": "qou-3egm"
     },
     {
       "kind": "bean",
-      "ref": "qou-r111"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-cons"
-    },
-    {
-      "kind": "file",
-      "ref": "DR-1174; issue #17302; beans qou-r111, qou-cons"
+      "ref": "qou-qy9v"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -85,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1652"
+      "note": "from owner-rulings.md line 1649"
     }
   ],
-  "summary": "Open one PR with two Lean results and merge it when checked; no paper text changes",
+  "summary": "Prove the two-row branching rule for the nucleon block trace, not just cite it (work item `qou-3egm`)",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1652",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1649",
   "tags": {
     "roles": [
       "adjudicator",
@@ -115,13 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "17302",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

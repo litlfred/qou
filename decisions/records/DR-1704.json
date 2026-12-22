@@ -2,15 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1704",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
-  "decides": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
-  "statement": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib.",
+  "kind": "ruling",
+  "title": "N12 is restated: distinct genera are no longer assumed",
+  "decides": "N12 is restated: distinct genera are no longer assumed",
+  "statement": "N12 is restated: distinct genera are no longer assumed. Among three carriers of genus ≤ 3 with total genus 6 = −χ(Σ₄), {T(2,4), T(2,6), T(2,8)} is the unique maximiser of the total even-twist trace (and {T(2,6)}×3 the minimiser) for the Markov trace at real q > 1; what stays chosen is the count three and that carriers maximise the action. The dual (shadow-price) reading of the maximum is recorded as unproved.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "beans",
-    "decision-cards"
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,36 +24,19 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1568",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1568",
-      "quote": "Open it, rebase on Mathlib … PR now; then a follow-up rebuilds the structure on Mathlib's group algebra."
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHx7c48xK3sGZhAGTrbagw9"
+      "ref": "docs/coordination/owner-rulings.md#L65",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L65",
+      "quote": "Do so"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16125",
-      "url": "https://github.com/litlfred/qou/pull/16125"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-w7qw"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-gm4q"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-kdos"
+      "kind": "file",
+      "ref": "N12 row of `intro-named-choices.md`; `prop:even-twist-action-convexity` item 7; `rem:even-twist-action-convexity-reading`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -72,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1568"
+      "note": "from owner-rulings.md line 65"
     }
   ],
-  "summary": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
+  "summary": "N12 is restated: distinct genera are no longer assumed",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1568",
+  "targetLabel": "docs/coordination/owner-rulings.md#L65",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,13 +83,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16125",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

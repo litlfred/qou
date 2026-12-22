@@ -3,14 +3,15 @@
   "id": "DR-1732",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Higgs prefactor and the weak-tree prefactor stay uncounted free factors (F4 and F1), not counted named choices; PR #14095 lands its Lean, probe and audit only, and its N59–N61…",
-  "decides": "The Higgs prefactor and the weak-tree prefactor stay uncounted free factors (F4 and F1), not counted named choices; PR #14095 lands its Lean, probe and audit only, and its N59–N61…",
-  "statement": "The Higgs prefactor and the weak-tree prefactor stay uncounted free factors (F4 and F1), not counted named choices; PR #14095 lands its Lean, probe and audit only, and its N59–N61 rows are not added (the count stays 14). Supersedes the 2026-12-13 \"Add all three rows\" for the register.",
+  "title": "PR 15733 approved to merge",
+  "decides": "PR 15733 approved to merge",
+  "statement": "PR 15733 approved to merge.",
   "topics": [
     "lean",
+    "merge",
     "pull-requests",
     "decision-cards",
-    "named-choices",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -27,34 +28,17 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Free factors; land Lean only",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1598",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1598",
-      "quote": "Free factors; land Lean only"
+      "ref": "docs/coordination/owner-rulings.md#L1594",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1594",
+      "quote": "Merge it"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgYC5qvfuMcDtWd8ipSAK9Va"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#14095",
-      "url": "https://github.com/litlfred/qou/pull/14095"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14095"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9hsvNem1YBWMLnKf5HZD6e"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -71,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1598"
+      "note": "from owner-rulings.md line 1594"
     }
   ],
-  "summary": "The Higgs prefactor and the weak-tree prefactor stay uncounted free factors (F4 and F1), not counted named choices; PR #14095 lands its Lean, probe and audit only, and its N59–N61…",
+  "summary": "PR 15733 approved to merge",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1598",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1594",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,13 +85,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14095",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

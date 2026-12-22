@@ -3,12 +3,15 @@
   "id": "DR-1830",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Every compared row of the accuracy tables shows both axes of the estimate status: how the value was made (the existing status column) and how well it agrees with the measurement…",
-  "decides": "Every compared row of the accuracy tables shows both axes of the estimate status: how the value was made (the existing status column) and how well it agrees with the measurement…",
-  "statement": "Every compared row of the accuracy tables shows both axes of the estimate status: how the value was made (the existing status column) and how well it agrees with the measurement (by construction, within 1σ, within 3σ, discrepant, not compared), each word linked to its glossary definition; the headline witness records both axes per scored row. No number changes.",
+  "title": "Act on three old drain items: state `conj:substrate-parameter-locality` as a conjecture block citing the existing Lean, close work item `idt1` as superseded (production strong…",
+  "decides": "Act on three old drain items: state `conj:substrate-parameter-locality` as a conjecture block citing the existing Lean, close work item `idt1` as superseded (production strong…",
+  "statement": "Act on three old drain items: state `conj:substrate-parameter-locality` as a conjecture block citing the existing Lean, close work item `idt1` as superseded (production strong core already weights p-p and n-n edges the same), and prove the one-strand trace law inside the Lake package.",
   "topics": [
+    "lean",
     "decision-cards",
-    "accuracy"
+    "nuclear",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,19 +31,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1651",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1651",
-      "quote": "Do the full change now"
+      "ref": "docs/coordination/owner-rulings.md#L1648",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1648",
+      "quote": "Do all three"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAEdFQkkKS7rbraqxmsxAux"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-avva"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgApThqc5UNHkfpvH5FwgkPb"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -57,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1651"
+      "note": "from owner-rulings.md line 1648"
     }
   ],
-  "summary": "Every compared row of the accuracy tables shows both axes of the estimate status: how the value was made (the existing status column) and how well it agrees with the measurement…",
+  "summary": "Act on three old drain items: state `conj:substrate-parameter-locality` as a conjecture block citing the existing Lean, close work item `idt1` as superseded (production strong…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1651",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1648",
   "tags": {
     "roles": [
       "adjudicator",

@@ -29,7 +29,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1069",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1069",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1069",
       "quote": "No project memory. We're swarming across multiple agents. When you put it in project memory, it is hiding it from other agents which is not good. I think the processes already say that you shouldn't be using project memory as a tool, but you should be using the knowledge, graph and work items as a way to store project memory. There's also a memory.md that can be used."
     }
   ],

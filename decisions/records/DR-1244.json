@@ -3,13 +3,12 @@
   "id": "DR-1244",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so…",
-  "decides": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so…",
-  "statement": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so rendering on main gives zero diff.",
+  "title": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
+  "decides": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
+  "statement": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations.",
   "topics": [
     "decision-cards",
-    "mass",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,27 +26,32 @@
   ],
   "options": [
     {
-      "label": "Port edits back (Recommended)",
+      "label": "Leave it out of the intro",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1239",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1239",
-      "quote": "Port edits back (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1236",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1236",
+      "quote": "Leave it out of the intro"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMKS3SvC1sEjPwVU4dktq486"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-afvn"
+      "kind": "pull-request",
+      "ref": "#12543",
+      "url": "https://github.com/litlfred/qou/pull/12543"
     },
     {
       "kind": "file",
-      "ref": "bean qou-afvn"
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #12543"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -64,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1239"
+      "note": "from owner-rulings.md line 1236"
     }
   ],
-  "summary": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so…",
+  "summary": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1239",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1236",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12543",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

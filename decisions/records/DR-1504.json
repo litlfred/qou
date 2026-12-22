@@ -3,12 +3,14 @@
   "id": "DR-1504",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get…",
-  "decides": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get…",
-  "statement": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get one-line scopes.",
+  "title": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34)…",
+  "decides": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34)…",
+  "statement": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34) get their lean.ref repointed to proved, non-vacuous theorems, with any remaining gap between statement and Lean stated in the block.",
   "topics": [
+    "lean",
     "beans",
     "decision-cards",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -29,26 +31,26 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1384",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1384"
+      "ref": "docs/coordination/owner-rulings.md#L1381",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1381"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-dn2m"
+      "ref": "qou-hqpv"
     },
     {
       "kind": "bean",
-      "ref": "qou-edt7"
+      "ref": "qou-lby1"
     },
     {
       "kind": "bean",
-      "ref": "qou-48is"
+      "ref": "qou-vs34"
     },
     {
       "kind": "file",
-      "ref": "thread \"Probe lattice stiffness and anisotropy\""
+      "ref": "thread \"Make the conjecture carriers honest statements\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -65,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1384"
+      "note": "from owner-rulings.md line 1381"
     }
   ],
-  "summary": "Preregistered diagnostic probes run on the three production-relevant research gaps of slice 01 (qou-dn2m, qou-edt7, qou-48is); nothing is wired; the other research beans get…",
+  "summary": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34)…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1384",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1381",
   "tags": {
     "roles": [
       "adjudicator",

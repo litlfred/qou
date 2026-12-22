@@ -30,7 +30,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L892",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L892",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L892",
       "quote": "if child has new result(positive or negative, new proposal, etc.) it should open PR … (this is per author prefernece) … quantum pressure, or quantum pressure gradient? NEED something that is stated w/o volume - in categorical terms."
     }
   ],

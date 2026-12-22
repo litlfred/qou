@@ -2,15 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1591",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "N26 is relaxed for the electron: the electron stays the non-pure word σ₀σ₁σ₀ ∈ B₃ (the positive stabilisation of the σ₀² class, coarse strand count n₀ = 3), as a stated exception…",
-  "decides": "Relax the split ruling so the electron stays σ0σ1σ0 in B3?",
-  "statement": "N26 is relaxed for the electron: the electron stays the non-pure word σ₀σ₁σ₀ ∈ B₃ (the positive stabilisation of the σ₀² class, coarse strand count n₀ = 3), as a stated exception in N26 that is part of the choice. The 2026-12-13 migration of the electron to σ₀² ∈ B₂ is cancelled; no Lean or block migration.",
+  "kind": "ruling",
+  "title": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted…",
+  "decides": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted…",
+  "statement": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted, the named-choices baseline stays main's, and the scorecard CKM row keeps main's Selected label.",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices"
+    "named-choices",
+    "accuracy",
+    "swarm"
   ],
   "participants": [
     {
@@ -18,6 +19,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -28,40 +35,32 @@
   ],
   "options": [
     {
-      "label": "Relax: electron stays in B3",
+      "label": "Keep them uncounted, as on main",
       "chosen": true
-    },
-    {
-      "label": "Keep electron in B2",
-      "chosen": false
-    },
-    {
-      "label": "Decide after colour probe",
-      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1454",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1454",
-      "quote": "Relax: electron stays in B3"
+      "ref": "docs/coordination/owner-rulings.md#L80",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L80",
+      "quote": "Keep them uncounted, as on main"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJbZ2g2Zir3P2GDvMvDfipr"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMTXQN4V1Pde3zg9cCyqDnFh"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14347",
-      "url": "https://github.com/litlfred/qou/pull/14347"
+      "ref": "#14089",
+      "url": "https://github.com/litlfred/qou/pull/14089"
     },
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; `docs/audits/2026-12-14-particle-labels-confinement.md`; PR #14347"
+      "ref": "PR #14089 merge of main"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -78,18 +77,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1454"
+      "note": "from owner-rulings.md line 80"
     }
   ],
-  "summary": "N26 is relaxed for the electron: the electron stays the non-pure word σ₀σ₁σ₀ ∈ B₃ (the positive stabilisation of the σ₀² class, coarse strand count n₀ = 3), as a stated exception…",
+  "summary": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted…",
   "createdAt": "2026-12-18",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1454",
+  "targetLabel": "docs/coordination/owner-rulings.md#L80",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -103,6 +103,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -111,7 +116,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14347",
+        "id": "14089",
         "provider": "github",
         "repo": "litlfred/qou"
       }

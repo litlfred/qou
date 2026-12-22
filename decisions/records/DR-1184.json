@@ -2,16 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1184",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
-  "decides": "How should I settle the bulk edge share, 1/2 or 1/4?",
-  "statement": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term).",
+  "kind": "ruling",
+  "title": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed",
+  "decides": "Open a PR for the ν_q result, and how far should it go?",
+  "statement": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed. Result: given ν = D, the ½ is derived (D·m/ℏ = ½ in every normalisation) and ν_q = 1/(2c), c = fluid time per Reeb unit; ν_q = ℏ_q/2 is the reading c = t_P = 1/ℏ_q, a chart choice, not m = 1. The spinor q-half q⁻¹/[2]_q of #13051 is a different ½ (the Hecke coin).",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "nuclear",
-    "terminology",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -30,27 +28,44 @@
   ],
   "options": [
     {
-      "label": "Derive the share, then PR",
+      "label": "Memo and probe only (draft PR)",
       "chosen": true
+    },
+    {
+      "label": "Memo plus block wording",
+      "chosen": false
+    },
+    {
+      "label": "Next: derive the chart",
+      "chosen": false
+    },
+    {
+      "label": "Stop here",
+      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1152",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1152",
-      "quote": "Derive the share, then PR"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBVvpY7iH8gn9ZxC51BCwsG"
+      "ref": "docs/coordination/owner-rulings.md#L190",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L190",
+      "quote": "Memo and probe only (draft PR)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13051",
+      "url": "https://github.com/litlfred/qou/pull/13051"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0nqs"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-strong-fixes-and-isoscalar-slope.md`"
+      "ref": "`docs/audits/2026-12-07-nu-q-which-half.md`; `computations/probes/nu_q_which_half/`; bean `qou-0nqs`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -67,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1152"
+      "note": "from owner-rulings.md line 190"
     }
   ],
-  "summary": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
+  "summary": "ν_q (`qou-0nqs`): record the \"which half\" result as a memo and exact probe on a draft PR, with no paper block changed",
   "createdAt": "2026-12-07",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1152",
+  "targetLabel": "docs/coordination/owner-rulings.md#L190",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,6 +112,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13051",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

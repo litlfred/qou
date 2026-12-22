@@ -3,12 +3,18 @@
   "id": "DR-1354",
   "status": "decided",
   "kind": "ruling",
-  "title": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
-  "decides": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
-  "statement": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring; convention D as a ribbon fact), plus step 5 (live blocks = audible blocks) and step 6 (the reading-3 / γγ ILP restated through the ribbon twist, constraints proved, and a preregistered twist-exponent cost probe).",
+  "title": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
+  "decides": "How should the paper treat the muon relation, given it is only leading order?",
+  "statement": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the truncation). No number moves.",
   "topics": [
+    "merge",
     "pull-requests",
     "decision-cards",
+    "paper",
+    "mass",
+    "q0",
+    "knots",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,7 +33,7 @@
   ],
   "options": [
     {
-      "label": "All four, in order",
+      "label": "Label as derived leading order",
       "chosen": true
     }
   ],
@@ -35,20 +41,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L169",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L169",
-      "quote": "All four, in order … Constraints plus twist cost … Add proposition. … Try twist exponent."
+      "ref": "docs/coordination/owner-rulings.md#L166",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L166",
+      "quote": "Label as derived leading order … merge and continuea … other orders?"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14296",
-      "url": "https://github.com/litlfred/qou/pull/14296"
+      "ref": "#14323",
+      "url": "https://github.com/litlfred/qou/pull/14323"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sd9s"
     },
     {
       "kind": "file",
-      "ref": "issue #14296; audit https://claude.ai/artifact/Fefr6KLyuYfuP5FBqRyYhT"
+      "ref": "`conj:muon-lepton-relation`; `/mnt/project-files/muon-relation-2026-12-14/report.md`; bean `qou-sd9s`; thread \"Derive the muon mass relation\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -65,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 169"
+      "note": "from owner-rulings.md line 166"
     }
   ],
-  "summary": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
+  "summary": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L169",
+  "targetLabel": "docs/coordination/owner-rulings.md#L166",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +108,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14296",
+        "id": "14323",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,11 +3,18 @@
   "id": "DR-1274",
   "status": "decided",
   "kind": "ruling",
-  "title": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
-  "decides": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
-  "statement": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that agree on an overlap glue to a unique root on the join. Weaker than the vacuum ring being a sheaf.",
+  "title": "Fourth merge-queue block: the paper preflight",
+  "decides": "Fourth merge-queue block: the paper preflight",
+  "statement": "Fourth merge-queue block: the paper preflight. A PR touching the paper or its bibliography runs `scripts/paper-preflight.sh --base <PR base>` (`.github/workflows/paper-preflight.yml`, a `pull_request` workflow); the merge steward does not merge a PR whose preflight adds references.bib drift, an undefined citation key or an undefined reference target. Drift or undefined keys already on main are carried, never blocking.",
   "topics": [
-    "lean"
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "knowledge-graph",
+    "paper",
+    "site",
+    "transcendental",
+    "swarm"
   ],
   "participants": [
     {
@@ -23,24 +30,35 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "A: PR check, blocks new breakage",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L183",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L183",
-      "quote": "do small QOU axiom change... presheaf and roots on overlap.... is that part of torsor machinery?"
+      "ref": "docs/coordination/owner-rulings.md#L180",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L180",
+      "quote": "A: PR check, blocks new breakage … How should the paper preflight check run on PRs? … we need better way to catch these errors..."
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu4Q6gR1BLKNBvoiR85APVTQ"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
+      "ref": "#14147",
+      "url": "https://github.com/litlfred/qou/pull/14147"
     },
     {
-      "kind": "file",
-      "ref": "PR #14117"
+      "kind": "pull-request",
+      "ref": "#14150",
+      "url": "https://github.com/litlfred/qou/pull/14150"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -57,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 183"
+      "note": "from owner-rulings.md line 180"
     }
   ],
-  "summary": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
+  "summary": "Fourth merge-queue block: the paper preflight",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L183",
+  "targetLabel": "docs/coordination/owner-rulings.md#L180",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,7 +108,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14117",
+        "id": "14147",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14150",
         "provider": "github",
         "repo": "litlfred/qou"
       }

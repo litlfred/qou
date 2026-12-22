@@ -3,11 +3,12 @@
   "id": "DR-1321",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
-  "decides": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
-  "statement": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no instance) with a case-(c) block, not as a theorem.",
+  "title": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
+  "decides": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
+  "statement": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted.",
   "topics": [
     "decision-cards",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -26,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Keep open, cite Jimbo bridge",
+      "label": "Keep hypercubic",
       "chosen": true
     }
   ],
@@ -34,32 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1293",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1293",
-      "quote": "Keep open, cite Jimbo bridge"
+      "ref": "docs/coordination/owner-rulings.md#L1289",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1289",
+      "quote": "Keep hypercubic"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5BsyCEE6A57bUdC7x842vY"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2yAUvCo4p6ytFahMpkuiPB"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14214",
-      "url": "https://github.com/litlfred/qou/pull/14214"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-z4wf"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-apwi"
+      "ref": "#14183",
+      "url": "https://github.com/litlfred/qou/pull/14183"
     },
     {
       "kind": "file",
-      "ref": "PR #14214, beans `qou-z4wf`, `qou-apwi`, `prop:sm-colour-schur-weyl-commutant`"
+      "ref": "PR #14183, audit 2026-12-13-n64 §11"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -76,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1293"
+      "note": "from owner-rulings.md line 1289"
     }
   ],
-  "summary": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "summary": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1293",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1289",
   "tags": {
     "roles": [
       "adjudicator",
@@ -109,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14214",
+        "id": "14183",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,13 +3,12 @@
   "id": "DR-1415",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the…",
-  "decides": "Should def:bar-involution be a ring involution or an anti-involution?",
-  "statement": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the framework \"retains\" the bar-symmetric part and \"projects away\" the bar-anti-symmetric part.",
+  "title": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "decides": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "statement": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs included, restated through y_λ χ_λ; numbers and results may change).",
   "topics": [
-    "lean",
     "decision-cards",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -29,15 +28,14 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1569",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1569",
-      "quote": "I meant A … Ring involution (Kazhdan–Lusztig)"
+      "ref": "docs/coordination/owner-rulings.md#L1456",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1456"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "def:bar-involution"
+      "ref": "thread \"Derive N26 one strand per constituent\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -54,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1569"
+      "note": "from owner-rulings.md line 1456"
     }
   ],
-  "summary": "`def:bar-involution` is the multiplicative Kazhdan–Lusztig ring involution (σ ↦ σ⁻¹, q ↦ q⁻¹), not an anti-involution, matching its Lean `bar_mul`; its title no longer says the…",
+  "summary": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1569",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1456",
   "tags": {
     "roles": [
       "adjudicator",

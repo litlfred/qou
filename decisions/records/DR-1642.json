@@ -2,16 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1642",
   "status": "decided",
-  "kind": "ruling",
-  "title": "The electroweak α_v (N_v) Form-B cubic also uses h² = (q − q⁻¹)², not ħ_q²; this completes the 2026-12-18 EW ruling (row \"The electroweak vev fixed point uses the loop parameter c…",
-  "decides": "Should the electroweak alpha_v equation also use h squared?",
-  "statement": "The electroweak α_v (N_v) Form-B cubic also uses h² = (q − q⁻¹)², not ħ_q²; this completes the 2026-12-18 EW ruling (row \"The electroweak vev fixed point uses the loop parameter c = h²\") at the sites that still carried ħ_q².",
+  "kind": "standing-rule",
+  "title": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
+  "decides": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
+  "statement": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged).",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
-    "site",
-    "mass",
-    "alpha-em"
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,36 +27,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Switch EW to h squared",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L63",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L63",
-      "quote": "Switch EW to h squared"
+      "ref": "docs/coordination/owner-rulings.md#L1520",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1520"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuERGDTj7sb7xYr8namb39BJ"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM975URku8Hc12FeyPVxswHN"
     }
   ],
-  "effects": [
-    {
-      "kind": "file",
-      "ref": "`docs/audits/2026-12-19-form-b-alpha-cubic-h-vs-hbar.md`"
-    }
-  ],
-  "decidedAt": "2026-12-19",
-  "raisedAt": "2026-12-19",
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
   "history": [
     {
-      "at": "2026-12-19",
+      "at": "2026-12-18",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -66,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 63"
+      "note": "from owner-rulings.md line 1520"
     }
   ],
-  "summary": "The electroweak α_v (N_v) Form-B cubic also uses h² = (q − q⁻¹)², not ħ_q²; this completes the 2026-12-18 EW ruling (row \"The electroweak vev fixed point uses the loop parameter c…",
-  "createdAt": "2026-12-19",
-  "priority": "high",
+  "summary": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L63",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1520",
   "tags": {
     "roles": [
       "adjudicator",

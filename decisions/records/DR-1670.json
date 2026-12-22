@@ -3,15 +3,14 @@
   "id": "DR-1670",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The canonical Q_β ladder gets its own definition block, and the closed-form conjecture gets a note that its closed forms fail at z = q³/(q²+1)",
-  "decides": "Add the canonical Q_β ladder definition and the closed-form note?",
-  "statement": "The canonical Q_β ladder gets its own definition block, and the closed-form conjecture gets a note that its closed forms fail at z = q³/(q²+1).",
+  "title": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
+  "decides": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
+  "statement": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%.",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "conjectures",
-    "swarm"
+    "mass",
+    "q0"
   ],
   "participants": [
     {
@@ -27,34 +26,29 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Add both",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1543",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1543",
-      "quote": "Add both"
+      "ref": "docs/coordination/owner-rulings.md#L1536",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1536",
+      "quote": "Update to 79.7%"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMvTGFbcyqFRorRNBfxHVxb"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15808",
-      "url": "https://github.com/litlfred/qou/pull/15808"
+      "ref": "#7589",
+      "url": "https://github.com/litlfred/qou/pull/7589"
     },
     {
-      "kind": "bean",
-      "ref": "qou-t3ck"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #15808; bean `qou-t3ck`; audit docs/audits/2026-12-04-qbeta-d-frame-ck-ladder-exact.md"
+      "kind": "pull-request",
+      "ref": "#15775",
+      "url": "https://github.com/litlfred/qou/pull/15775"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -71,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1543"
+      "note": "from owner-rulings.md line 1536"
     }
   ],
-  "summary": "The canonical Q_β ladder gets its own definition block, and the closed-form conjecture gets a note that its closed forms fail at z = q³/(q²+1)",
+  "summary": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1543",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1536",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,7 +98,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15808",
+        "id": "7589",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15775",
         "provider": "github",
         "repo": "litlfred/qou"
       }

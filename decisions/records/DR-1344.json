@@ -3,14 +3,16 @@
   "id": "DR-1344",
   "status": "decided",
   "kind": "ruling",
-  "title": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
-  "decides": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
-  "statement": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the Mathlib infrastructure needed to prove the citations that remain (C2, C5, and that the layered complex triangulates its bundle).",
+  "title": "A previous ruling may be explored for relaxation, but only with its downstream impacts mapped first",
+  "decides": "A previous ruling may be explored for relaxation, but only with its downstream impacts mapped first",
+  "statement": "A previous ruling may be explored for relaxation, but only with its downstream impacts mapped first.",
   "topics": [
-    "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "knots",
+    "nuclear",
+    "mass",
+    "q0",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,19 +29,28 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L159",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L159",
-      "quote": "go. add needed mathlib"
+      "ref": "docs/coordination/owner-rulings.md#L156",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L156",
+      "quote": "If there's a previous ruling that needs to be relaxed that can be explored, but we need to understand the downstream impacts"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14257",
+      "url": "https://github.com/litlfred/qou/pull/14257"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5l36"
+    },
+    {
       "kind": "file",
-      "ref": "branch `claude/project-thread-wl6rw6`; `QOU/Observations/MappingTorus.lean`, `LayeredTriangulation.lean`; `QOU/Transcendental/Observations/MappingTorusHomeomorph.lean`, `LayeredRLSliceMax.lean`"
+      "ref": "PR #14257, `computations/probes/heavy_overbinding_macroscopic/`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -56,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 159"
+      "note": "from owner-rulings.md line 156"
     }
   ],
-  "summary": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
+  "summary": "A previous ruling may be explored for relaxation, but only with its downstream impacts mapped first",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L159",
+  "targetLabel": "docs/coordination/owner-rulings.md#L156",
   "tags": {
     "roles": [
       "adjudicator",
@@ -86,6 +97,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14257",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

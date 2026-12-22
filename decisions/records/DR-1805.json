@@ -3,16 +3,16 @@
   "id": "DR-1805",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription…",
-  "decides": "Admit the restated charge-symmetry Lean at T3, temporarily?",
-  "statement": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription ratchet at T3, TEMPORARILY; the abstract step stays ring-only (T2) in `HeckeWeightTraceMirror.lean`.",
+  "title": "The trace evaluation at the figure-8 row is proved, and `conj:b1-figure-8-row-theorem` becomes a proposition",
+  "decides": "Turn the figure-8 row conjecture into a proved proposition?",
+  "statement": "The trace evaluation at the figure-8 row is proved, and `conj:b1-figure-8-row-theorem` becomes a proposition.",
   "topics": [
     "lean",
+    "merge",
     "pull-requests",
     "decision-cards",
-    "nuclear",
     "conjectures",
-    "swarm"
+    "rh"
   ],
   "participants": [
     {
@@ -28,28 +28,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Make it a proposition",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1624",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1624",
-      "quote": "Admit the concrete file at T3 (Rec.)"
+      "ref": "docs/coordination/owner-rulings.md#L1621",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1621",
+      "quote": "Make it a proposition"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTZuesrVNAW8FSEEiWmuaLQ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFY4MZqAAs5696oqaNPvtLT"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14961",
-      "url": "https://github.com/litlfred/qou/pull/14961"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14961"
+      "ref": "thread \"Keep working the backlog\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -66,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1624"
+      "note": "from owner-rulings.md line 1621"
     }
   ],
-  "summary": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription…",
+  "summary": "The trace evaluation at the figure-8 row is proved, and `conj:b1-figure-8-row-theorem` becomes a proposition",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1624",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1621",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,13 +97,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14961",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

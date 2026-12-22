@@ -2,13 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1643",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
-  "decides": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
-  "statement": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted.",
+  "kind": "standing-rule",
+  "title": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally",
+  "decides": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally",
+  "statement": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally.",
   "topics": [
-    "lean",
     "decision-cards",
+    "nuclear",
+    "mass",
+    "named-choices",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -27,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Erratum E5.3 with Lean pair",
+      "label": "Yes, mark it conditional",
       "chosen": true
     }
   ],
@@ -35,34 +38,26 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L64",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L64",
-      "quote": "Erratum E5.3 with Lean pair"
+      "ref": "docs/coordination/owner-rulings.md#L1521",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1521",
+      "quote": "Yes, mark it conditional"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuPELNyoysefmMNf4JC7hhy2"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2VNLW4Vx9AZg9ggbFbaD1Z"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3zb8NCT5kRK4xfJsaRxXoz"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-skf0"
-    },
-    {
       "kind": "file",
-      "ref": "`FothLeitner2003/LeavesErratum.lean`; errata-list E5.2, E5.3; bean qou-skf0"
+      "ref": "`docs/audits/2026-12-17-ntable-wave3-n5-n26-np-trace-mass-sign-lock.md` §5"
     }
   ],
-  "decidedAt": "2026-12-19",
-  "raisedAt": "2026-12-19",
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
   "history": [
     {
-      "at": "2026-12-19",
+      "at": "2026-12-18",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -72,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 64"
+      "note": "from owner-rulings.md line 1521"
     }
   ],
-  "summary": "Foth–Leitner 2003: Theorem 5.7 is false for n = 3 and is recorded as erratum E5.3 with a Lean pair; E5.2 (Lemma 5.5 false for n ≥ 3) is accepted",
-  "createdAt": "2026-12-19",
-  "priority": "high",
+  "summary": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L64",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1521",
   "tags": {
     "roles": [
       "adjudicator",

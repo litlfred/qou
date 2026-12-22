@@ -3,15 +3,13 @@
   "id": "DR-1683",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
-  "decides": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
-  "statement": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4.",
+  "title": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
+  "decides": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
+  "statement": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "knots",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -32,17 +30,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1556",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1556",
-      "quote": "Use full categorical twisted dirac … Also have an audit run to check if other places in compute or lean are not using twisted categorical Dirac, but are using something else. … D1 + D2: also restate copies … All"
+      "ref": "docs/coordination/owner-rulings.md#L1553",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1553",
+      "quote": "Retire old stages, keep c1bP ones"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuV9hd6hLa9SxMG3AHKejoJQ"
-    },
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuLgBHcccQNfNN5nD3EdZYhR"
+    }
+  ],
+  "effects": [
     {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu8FdkSMjD9cHgvZLoohLQi2"
+      "kind": "pull-request",
+      "ref": "#13543",
+      "url": "https://github.com/litlfred/qou/pull/13543"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -59,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1556"
+      "note": "from owner-rulings.md line 1553"
     }
   ],
-  "summary": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
+  "summary": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1556",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1553",
   "tags": {
     "roles": [
       "adjudicator",
@@ -89,6 +90,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13543",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

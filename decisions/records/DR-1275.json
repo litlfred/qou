@@ -3,13 +3,13 @@
   "id": "DR-1275",
   "status": "decided",
   "kind": "ruling",
-  "title": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
-  "decides": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
-  "statement": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over R; QOU condition 6 is removed and inherited.",
+  "title": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
+  "decides": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
+  "statement": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean `card_mul_phi_eq_trace`); the premise left in N18 is classical rather than quantum invariance. Count unchanged.",
   "topics": [
     "lean",
     "decision-cards",
-    "site"
+    "named-choices"
   ],
   "participants": [
     {
@@ -25,12 +25,23 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Reword N18",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L184",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L184"
+      "ref": "docs/coordination/owner-rulings.md#L181",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L181",
+      "quote": "Reword N18"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuN17HVZ8aHr8hKWPHhzRRxV"
     }
   ],
   "effects": [
@@ -41,7 +52,7 @@
     },
     {
       "kind": "file",
-      "ref": "PR #14117; Lean `QOU/PreTranscription/T0ChiralityPullback.lean`"
+      "ref": "PR #14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -58,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 184"
+      "note": "from owner-rulings.md line 181"
     }
   ],
-  "summary": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
+  "summary": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L184",
+  "targetLabel": "docs/coordination/owner-rulings.md#L181",
   "tags": {
     "roles": [
       "adjudicator",

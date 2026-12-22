@@ -3,13 +3,17 @@
   "id": "DR-1617",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
-  "decides": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
-  "statement": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring, before any particle is named.",
+  "title": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
+  "decides": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
+  "statement": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe). Rank W = 3 is derived; N34 keeps only the volume form, non-self-duality and the gl₃ braiding datum.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
     "paper",
-    "knots"
+    "named-choices",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,7 +31,11 @@
   ],
   "options": [
     {
-      "label": "Yes, Vol I after the vacuum",
+      "label": "Colour ring Noetherian + Koszul",
+      "chosen": true
+    },
+    {
+      "label": "Extend 3(b), retire rank clause",
       "chosen": true
     }
   ],
@@ -35,13 +43,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1491",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1491",
-      "quote": "Yes, Vol I after the vacuum"
+      "ref": "docs/coordination/owner-rulings.md#L1485",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1485",
+      "quote": "Colour ring Noetherian + Koszul … Extend 3(b), retire rank clause"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLGckfMgBo4sHV5c87H67zV"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMDidyw9tdwpeqr7zh3yMvrw"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSpFkHXJ95PtnmMnDK7xAyK"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Derive colour rank from a Noetherian colour ring\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -58,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1491"
+      "note": "from owner-rulings.md line 1485"
     }
   ],
-  "summary": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
+  "summary": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1491",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1485",
   "tags": {
     "roles": [
       "adjudicator",

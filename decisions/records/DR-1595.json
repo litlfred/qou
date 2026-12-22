@@ -2,16 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1595",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The Dec 10 remark \"there is no natural pullback of G = Aut(τ) to A\" is reworded: G does not pull back to A, but its coordinate coalgebra does, as the image of the…",
-  "decides": "The Dec 10 remark \"there is no natural pullback of G = Aut(τ) to A\" is reworded: G does not pull back to A, but its coordinate coalgebra does, as the image of the…",
-  "statement": "The Dec 10 remark \"there is no natural pullback of G = Aut(τ) to A\" is reworded: G does not pull back to A, but its coordinate coalgebra does, as the image of the matrix-coefficient map L_V → A from the internal coend L = ∫^X X ⊗ ᘁX. The map is pre-τ: it needs only a frame coaction natural for every morphism and duals of the objects used. It is dinatural with FRT relations, a coalgebra map for a coassociative coaction, and multiplicative for Majid's transmuted (braided) product on L when the coaction on X ⊗ Y is the product coaction. After τ it becomes O_q(SU(2)) → τ(A) (`coendEquiv`). The vacuum chapter's ambient hypothesis (duals only for the strand V and the truncations A≤J, kernels of μ split in the Karoubi envelope) is named \"jet-rigid\".",
+  "kind": "ruling",
+  "title": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is…",
+  "decides": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is…",
+  "statement": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is bar-even (lies in the bar-invariant subring). The charm-lock coefficient c₁₀ = [3]_q² is derived from B, and named factor F11 (c₁₀) is retired in favour of B (ID kept).",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
     "paper",
-    "knots"
+    "mass",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,23 +29,32 @@
   ],
   "options": [
     {
-      "label": "Research it, Lean first",
+      "label": "Adopt as named hypothesis",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1458",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1458",
-      "quote": "Research it, Lean first … Reword it … Multiplicativity first, then PR … Jet-rigid"
+      "ref": "docs/coordination/owner-rulings.md#L84",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L84",
+      "quote": "Adopt as named hypothesis"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMYC4wdzs8kvnK8yzyuSXFK2"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15476",
+      "url": "https://github.com/litlfred/qou/pull/15476"
+    },
+    {
       "kind": "file",
-      "ref": "Lean `QOU/PreTranscription/T0FrameMatrixCoefficients.lean` (`coeff_dinatural`, `coeff_frt`, `coeff_comul`, `slide`, `coeffP_tensor`); remark `rem:internal-coend-reflection-equation-algebra`; plan doc \"Vol I work plan: dynamics of the vacuum\""
+      "ref": "`appendix-standard-model/bar-even-vertex-conjugate-mass.md` (conj), `charm-lock-coefficient-from-bar-even-mass.md` (prop + proof); Lean `QOU/StandardModel/BarEvenVertexConjugateMass.lean` (class `BarEvenVertexConjugateMass`, `c10_eq_three_sq`, `charm_lock_norm_iff_lepton_square_lock`); `introduction"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -62,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1458"
+      "note": "from owner-rulings.md line 84"
     }
   ],
-  "summary": "The Dec 10 remark \"there is no natural pullback of G = Aut(τ) to A\" is reworded: G does not pull back to A, but its coordinate coalgebra does, as the image of the…",
+  "summary": "Premise B is adopted as a named hypothesis: the mass² of a Dirac pair is the coupling of its Yukawa vertex times the coupling of its conjugate (bar-conjugate) block, and it is…",
   "createdAt": "2026-12-18",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1458",
+  "targetLabel": "docs/coordination/owner-rulings.md#L84",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,6 +101,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15476",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

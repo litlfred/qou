@@ -3,16 +3,14 @@
   "id": "DR-1669",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
-  "decides": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
-  "statement": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons.",
+  "title": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
+  "decides": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
+  "statement": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil.",
   "topics": [
-    "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
+    "knowledge-graph",
     "paper",
-    "nuclear",
-    "q0",
     "swarm"
   ],
   "participants": [
@@ -33,20 +31,31 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1539",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1539",
-      "quote": "Exclude as comparisons, I review"
+      "ref": "docs/coordination/owner-rulings.md#L1535",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1535",
+      "quote": "milnor audit = milnor + hatcher + the third person... … update skills/KG/one voice … A now. once reorg done (soon?) then B"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMGPspLivwpGLLx8NsE1vnK"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHtD7nQvzutJNEdpmekx5A1"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuDijqQk8v4XHWDwthLjaYYf"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13520",
-      "url": "https://github.com/litlfred/qou/pull/13520"
+      "kind": "bean",
+      "ref": "qou-nczj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fu2h"
+    },
+    {
+      "kind": "file",
+      "ref": "`skills/local/one-voice-style-guide.md` §Three exemplars; `skills/local/exposition-swarm-drain.md`; beans mlnr, qou-nczj, qou-fu2h"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -63,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1539"
+      "note": "from owner-rulings.md line 1535"
     }
   ],
-  "summary": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
+  "summary": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1539",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1535",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,13 +102,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13520",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

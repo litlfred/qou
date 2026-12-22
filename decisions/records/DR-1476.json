@@ -3,13 +3,14 @@
   "id": "DR-1476",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
-  "decides": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
-  "statement": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting instances and ring-first ports of the four generic-ring clusters, as small PRs.",
+  "title": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its…",
+  "decides": "How should we close the free Standard Model factors?",
+  "statement": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its premise.",
   "topics": [
-    "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
+    "named-choices",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -20,31 +21,36 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Name them in the N-table",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1355",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1355"
+      "ref": "docs/coordination/owner-rulings.md#L1352",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1352",
+      "quote": "Name them in the N-table"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14683",
-      "url": "https://github.com/litlfred/qou/pull/14683"
+      "ref": "#14071",
+      "url": "https://github.com/litlfred/qou/pull/14071"
+    },
+    {
+      "kind": "file",
+      "ref": "#14071"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -61,19 +67,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1355"
+      "note": "from owner-rulings.md line 1352"
     }
   ],
-  "summary": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
+  "summary": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1355",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1352",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -87,11 +92,6 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -100,7 +100,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14683",
+        "id": "14071",
         "provider": "github",
         "repo": "litlfred/qou"
       }

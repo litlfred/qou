@@ -3,11 +3,13 @@
   "id": "DR-1401",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`ker ρ₃ = ⟨Alt₄⟩` is to be proved over any commutative ring with `q` invertible, ring-first through the Murphy cell ideal, removing the field binders of #14408; issue #12956 is…",
-  "decides": "Prove sl3 faithfulness over any commutative ring and close Hecke issue #12956?",
-  "statement": "`ker ρ₃ = ⟨Alt₄⟩` is to be proved over any commutative ring with `q` invertible, ring-first through the Murphy cell ideal, removing the field binders of #14408; issue #12956 is closed after it.",
+  "title": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
+  "decides": "Fix the 169 reading-order hits that need blocks moved?",
+  "statement": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the aether-parameter section earlier for the premature-q hits; they are not exempted.",
   "topics": [
+    "pull-requests",
     "decision-cards",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -26,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Ring-first via Murphy cell ideal",
+      "label": "Reorder blocks, one PR per chapter",
       "chosen": true
     }
   ],
@@ -34,30 +36,30 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1336",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1336",
-      "quote": "Ring-first via Murphy cell ideal"
+      "ref": "docs/coordination/owner-rulings.md#L1333",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1333",
+      "quote": "Reorder blocks, one PR per chapter"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14408",
-      "url": "https://github.com/litlfred/qou/pull/14408"
+      "ref": "#14441",
+      "url": "https://github.com/litlfred/qou/pull/14441"
     },
     {
       "kind": "pull-request",
-      "ref": "#12956",
-      "url": "https://github.com/litlfred/qou/pull/12956"
+      "ref": "#14450",
+      "url": "https://github.com/litlfred/qou/pull/14450"
     },
     {
       "kind": "pull-request",
-      "ref": "#13014",
-      "url": "https://github.com/litlfred/qou/pull/13014"
+      "ref": "#14457",
+      "url": "https://github.com/litlfred/qou/pull/14457"
     },
     {
       "kind": "file",
-      "ref": "Sl3JimboFaithful, Sl3AltBlockUnits, MurphySpanning"
+      "ref": "#14441; PRs #14450–#14457"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -74,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1336"
+      "note": "from owner-rulings.md line 1333"
     }
   ],
-  "summary": "`ker ρ₃ = ⟨Alt₄⟩` is to be proved over any commutative ring with `q` invertible, ring-first through the Murphy cell ideal, removing the field binders of #14408; issue #12956 is…",
+  "summary": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1336",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1333",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,19 +109,19 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14408",
+        "id": "14441",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "12956",
+        "id": "14450",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "13014",
+        "id": "14457",
         "provider": "github",
         "repo": "litlfred/qou"
       }

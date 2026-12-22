@@ -2,16 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1705",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "N64's mass clause is narrowed to \"the lattice field has Reeb weight ±1\"; the mass term \\ | Q\\ | = (q−1)²/q is then the gap of the Reeb second difference",
-  "decides": "N64's mass clause is narrowed to \"the lattice field has Reeb weight ±1\"; the mass term \\ | Q\\ | = (q−1)²/q is then the gap of the Reeb second difference",
-  "statement": "N64's mass clause is narrowed to \"the lattice field has Reeb weight ±1\"; the mass term \\ | Q\\ | = (q−1)²/q is then the gap of the Reeb second difference.",
+  "kind": "ruling",
+  "title": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
+  "decides": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
+  "statement": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the Lean-proved `lem:degree-max-plus-homomorphism`, and `conj:least-action-principle` (tracking bean qou-0fgy), stated on positive (Frobenius-feasible) word sets only, after the preregistered H₃ test (positive words pass 511/511, mixed words fail).",
   "topics": [
-    "pull-requests",
+    "lean",
+    "beans",
     "decision-cards",
-    "mass",
     "named-choices",
-    "terminology"
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,23 +28,29 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Definition, lemma, conjecture",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1570",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1570",
-      "quote": "Narrow N64, open PR"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMEGAwB5jerdoFDLCvnCpie"
+      "ref": "docs/coordination/owner-rulings.md#L66",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L66",
+      "quote": "Definition, lemma, conjecture … What is the 6th? … N12 fix/resolve? … Are shortest words also minimal once quantum pressure positive?"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-0fgy"
+    },
+    {
       "kind": "file",
-      "ref": "`QOU/PreTranscription/T2ReebMassGap.lean`; `docs/audits/2026-12-20-n64-reeb-mass-gap.md`; `introduction/intro-named-choices.md` (N64 row)"
+      "ref": "`def:dequantised-action`, `lem:degree-max-plus-homomorphism`, `conj:least-action-principle`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -60,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1570"
+      "note": "from owner-rulings.md line 66"
     }
   ],
-  "summary": "N64's mass clause is narrowed to \"the lattice field has Reeb weight ±1\"; the mass term \\ | Q\\ | = (q−1)²/q is then the gap of the Reeb second difference",
+  "summary": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1570",
+  "targetLabel": "docs/coordination/owner-rulings.md#L66",
   "tags": {
     "roles": [
       "adjudicator",

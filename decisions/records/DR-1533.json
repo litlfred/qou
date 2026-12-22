@@ -3,12 +3,11 @@
   "id": "DR-1533",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
-  "decides": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
-  "statement": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its first-order jet is a connection, canonical on modules free over A (Woronowicz; Beggs–Majid); the Dirac operator and the Lagrangian are then built from it by definition. The twisted Dirac operator on general modules stays out of the abstract until its PRs (#14764, #14768, #14833) merge.",
+  "title": "A haploid aether in Rep SU_q(2) at real q is equivalent to a Q-system, cited from Carpi-Gaudio-Giorgetti-Hillier 2023 (Theorem 3.2); haploidy and the Reeb identification stay open",
+  "decides": "A haploid aether in Rep SU_q(2) at real q is equivalent to a Q-system, cited from Carpi-Gaudio-Giorgetti-Hillier 2023 (Theorem 3.2); haploidy and the Reeb identification stay open",
+  "statement": "A haploid aether in Rep SU_q(2) at real q is equivalent to a Q-system, cited from Carpi-Gaudio-Giorgetti-Hillier 2023 (Theorem 3.2); haploidy and the Reeb identification stay open.",
   "topics": [
-    "merge",
-    "pull-requests"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -24,39 +23,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1413",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1413",
-      "quote": "also in abstract... accurate version of \"jet of coframeaction of bradiedmonoidal gives twisted Dirac, from which langrangian..."
+      "ref": "docs/coordination/owner-rulings.md#L1410",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1410"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14764",
-      "url": "https://github.com/litlfred/qou/pull/14764"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14768",
-      "url": "https://github.com/litlfred/qou/pull/14768"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14833",
-      "url": "https://github.com/litlfred/qou/pull/14833"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14882",
-      "url": "https://github.com/litlfred/qou/pull/14882"
+      "ref": "#14939",
+      "url": "https://github.com/litlfred/qou/pull/14939"
     },
     {
       "kind": "file",
-      "ref": "PR #14882"
+      "ref": "thread \"Define and report the T3 braid conjectures\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -73,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1413"
+      "note": "from owner-rulings.md line 1410"
     }
   ],
-  "summary": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
+  "summary": "A haploid aether in Rep SU_q(2) at real q is equivalent to a Q-system, cited from Carpi-Gaudio-Giorgetti-Hillier 2023 (Theorem 3.2); haploidy and the Reeb identification stay open",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1413",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1410",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,25 +89,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14764",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14768",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14833",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14882",
+        "id": "14939",
         "provider": "github",
         "repo": "litlfred/qou"
       }

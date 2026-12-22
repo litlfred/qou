@@ -3,13 +3,12 @@
   "id": "DR-1638",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Item 7 of `prop:vacuum-loop-extension` spells out the rank-2 freeness that the bundled Lean proves: after \"one quadratic step above $S$\" it reads \": $S[A]/(A^2+q)$ is free of rank…",
-  "decides": "Spell out item 7 of the vacuum loop extension as free of rank 2 (PR 14117)?",
-  "statement": "Item 7 of `prop:vacuum-loop-extension` spells out the rank-2 freeness that the bundled Lean proves: after \"one quadratic step above $S$\" it reads \": $S[A]/(A^2+q)$ is free of rank $2$ over $S$ with basis $1, A$\"; nothing else in the statement changes.",
+  "title": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
+  "decides": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
+  "statement": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before touching clause 1.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "mass"
   ],
   "participants": [
     {
@@ -27,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Yes, add the rank-2 wording",
+      "label": "Try derivation or no-go first",
       "chosen": true
     }
   ],
@@ -35,24 +34,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1519",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1519",
-      "quote": "Yes, add the rank-2 wording"
+      "ref": "docs/coordination/owner-rulings.md#L1514",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1514",
+      "quote": "Neutrino is not self-conjugate under your Dec 7 ruling. How to treat the seesaw? … Try derivation or no-go first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4iwLayix8VGMF8n5s1YEkL"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBGturjPqsDxxWT7WCiSvam"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14117; `quantum-observable-universes/vacuum-loop-extension.md`; Lean `QOU.Core.VacuumLoopExtension.vacuum_loop_extension` (`kBasis`, `Module.Free`, `Module.finrank = 2`)"
+      "ref": "`docs/audits/2026-12-18-sm-conditional-pmns.md` §7"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -69,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1519"
+      "note": "from owner-rulings.md line 1514"
     }
   ],
-  "summary": "Item 7 of `prop:vacuum-loop-extension` spells out the rank-2 freeness that the bundled Lean proves: after \"one quadratic step above $S$\" it reads \": $S[A]/(A^2+q)$ is free of rank…",
+  "summary": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1519",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1514",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +93,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

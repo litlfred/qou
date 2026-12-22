@@ -2,16 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1281",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
-  "decides": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
-  "statement": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct from the braid q-momentum p_q. Lean name `transSq`. Rename only, no math change.",
+  "kind": "ruling",
+  "title": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo…",
+  "decides": "Relabel the charge-symmetry premise as an identification plus one named choice?",
+  "statement": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo representation) plus one named choice (the placement evaluator is taken as correct on the neutron-rich side, min(Z, N)). Charge symmetry of a readout and χ_pp = χ_nn for pair readouts are proved. Wording only; no number moves.",
   "topics": [
-    "lean",
     "decision-cards",
     "mass",
-    "knots",
-    "terminology"
+    "named-choices",
+    "conjectures"
   ],
   "participants": [
     {
@@ -29,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "P² = det P (mass-shell quadric)",
+      "label": "Relabel (Recommended)",
       "chosen": true
     }
   ],
@@ -37,24 +36,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1248",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1248",
-      "quote": "P² = det P (mass-shell quadric) … □ =? … □ --> better notation?"
+      "ref": "docs/coordination/owner-rulings.md#L196",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L196",
+      "quote": "Relabel (Recommended)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3RWeHhwwtDuyKebFw9taZY"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJpofjTkSDcpZjGX2eTXcxp"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14083",
-      "url": "https://github.com/litlfred/qou/pull/14083"
+      "ref": "#14093",
+      "url": "https://github.com/litlfred/qou/pull/14093"
     },
     {
       "kind": "file",
-      "ref": "PR #14083, notation-collisions.md"
+      "ref": "`conj:strong-charge-symmetric`, `conj:tritium-mirror-coulomb-closure`, ACCURACY A10; `StrongChargeSymmetryFromWeightMirror.lean`; thread \"Close mass-tower and nuclear named choices\"; PR #14093"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -71,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1248"
+      "note": "from owner-rulings.md line 196"
     }
   ],
-  "summary": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
+  "summary": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo…",
   "createdAt": "2026-12-13",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1248",
+  "targetLabel": "docs/coordination/owner-rulings.md#L196",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,7 +103,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14083",
+        "id": "14093",
         "provider": "github",
         "repo": "litlfred/qou"
       }

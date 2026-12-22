@@ -39,7 +39,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L240",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L240",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L240",
       "quote": "Merge all three, update wording … The steward merges 13013, then 13126, then 13069; a small follow-up PR says Vol(4_1), Vol(5_2) are conditional on Poincare's polyhedron theorem, and adds a plumbing-tree sentence to the Kirby remark."
     }
   ],

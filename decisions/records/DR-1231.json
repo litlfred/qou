@@ -3,11 +3,15 @@
   "id": "DR-1231",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
-  "decides": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
-  "statement": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at T3) are admitted as the T4 coordinate realisation: the matrix model (cell modules, Markov trace as matrix trace) is their content.",
+  "title": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
+  "decides": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
+  "statement": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR.",
   "topics": [
-    "decision-cards"
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -15,6 +19,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -25,32 +35,28 @@
   ],
   "options": [
     {
-      "label": "Admit as T4 realisation",
+      "label": "catalan re-stamp draft (2/2b undefined) (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1201",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1201",
-      "quote": "Admit as T4 realisation"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMJwGSW9KRGWv2LzBcWrnNEt"
+      "ref": "docs/coordination/owner-rulings.md#L1192",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1192",
+      "quote": "catalan re-stamp draft (2/2b undefined) (Recommended) … Install snappy, re-stamp knot-volumes (Recommended) … Clear stale B3 row like B4 (Recommended) … Checkpoint atomic-chirality, follow-up PR (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13152",
-      "url": "https://github.com/litlfred/qou/pull/13152"
+      "ref": "#13405",
+      "url": "https://github.com/litlfred/qou/pull/13405"
     },
     {
       "kind": "file",
-      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #13152"
+      "ref": "coordinator thread; #13405"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -67,18 +73,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1201"
+      "note": "from owner-rulings.md line 1192"
     }
   ],
-  "summary": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
+  "summary": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1201",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1192",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -92,6 +99,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -100,7 +112,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13152",
+        "id": "13405",
         "provider": "github",
         "repo": "litlfred/qou"
       }

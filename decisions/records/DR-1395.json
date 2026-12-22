@@ -3,15 +3,12 @@
   "id": "DR-1395",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
-  "decides": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
-  "statement": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional.",
+  "title": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
+  "decides": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
+  "statement": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q.",
   "topics": [
-    "decision-cards",
-    "nuclear",
-    "accuracy",
-    "conjectures",
-    "swarm"
+    "lean",
+    "named-choices"
   ],
   "participants": [
     {
@@ -27,19 +24,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Yes, drop it",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1330",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1330",
-      "quote": "Yes, drop it … Yes, headline it as conditional"
+      "ref": "docs/coordination/owner-rulings.md#L1327",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1327",
+      "quote": "QOU axioms should not mention O_q(SU2)!!!!!!! … should not mention even q!"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Prove the fusion rule with semisimplicity\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -56,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1330"
+      "note": "from owner-rulings.md line 1327"
     }
   ],
-  "summary": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "summary": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1330",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1327",
   "tags": {
     "roles": [
       "adjudicator",

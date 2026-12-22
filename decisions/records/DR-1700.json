@@ -2,16 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1700",
   "status": "decided",
-  "kind": "ruling",
-  "title": "N44 and N47 rows state that they are proved free choices: N44's tetrahedron/octahedron split is free (PR 15920; no Wenzl trace ratio fixes it, PR 15958), and N47's d = 3a is a…",
-  "decides": "Reword N44 and N47 to say they are proved free choices?",
-  "statement": "N44 and N47 rows state that they are proved free choices: N44's tetrahedron/octahedron split is free (PR 15920; no Wenzl trace ratio fixes it, PR 15958), and N47's d = 3a is a chosen functional not fixed by the one density (PR 15928). One sentence per row; no number moves; count stays 14. N43 unchanged (PR 15666).",
+  "kind": "standing-rule",
+  "title": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
+  "decides": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
+  "statement": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged.",
   "topics": [
     "pull-requests",
+    "beans",
     "decision-cards",
-    "nuclear",
-    "named-choices",
-    "swarm"
+    "paper",
+    "mass",
+    "q0"
   ],
   "participants": [
     {
@@ -27,40 +28,34 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Reword both rows",
-      "chosen": true
-    },
-    {
-      "label": "Reword N44 only",
-      "chosen": false
-    },
-    {
-      "label": "No rewording, keep digging",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L73",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L73",
-      "quote": "Reword both rows"
+      "ref": "docs/coordination/owner-rulings.md#L1570",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1570",
+      "quote": "Open the PR"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHWpSXuf6z5buNDZsZvQZXk"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-694w"
+    },
+    {
       "kind": "file",
-      "ref": "`intro-named-choices.md`; PRs 15920, 15928, 15958"
+      "ref": "bean qou-694w; `docs/audits/2026-12-19-q0-pin-normaliser-symmetrising-trace.md`; thread \"Finish flavour mass PRs\""
     }
   ],
-  "decidedAt": "2026-12-20",
-  "raisedAt": "2026-12-20",
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
   "history": [
     {
-      "at": "2026-12-20",
+      "at": "2026-12-19",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -70,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 73"
+      "note": "from owner-rulings.md line 1570"
     }
   ],
-  "summary": "N44 and N47 rows state that they are proved free choices: N44's tetrahedron/octahedron split is free (PR 15920; no Wenzl trace ratio fixes it, PR 15958), and N47's d = 3a is a…",
-  "createdAt": "2026-12-20",
-  "priority": "high",
+  "summary": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L73",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1570",
   "tags": {
     "roles": [
       "adjudicator",

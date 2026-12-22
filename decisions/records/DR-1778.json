@@ -3,14 +3,15 @@
   "id": "DR-1778",
   "status": "decided",
   "kind": "ruling",
-  "title": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link",
-  "decides": "Redraw the light-atom knot diagrams with today's particle words?",
-  "statement": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link.",
+  "title": "A second swarm manager (Gemini / Antigravity) is active",
+  "decides": "A second swarm manager (Gemini / Antigravity) is active",
+  "statement": "A second swarm manager (Gemini / Antigravity) is active. The Claude merge steward stays merge manager and swarm manager, and also watches the open PR list for PRs that are not its own swarm's and are marked ready (non-draft). It gates them like any other PR (KG check, ratchets, paper-preflight, deletion guard), and a math or Lean PR still needs the owner's own merge OK. No thread hands those PRs over, so the steward checks the list itself each train, and tells the coordinator about overlap with its own threads or about a failing gate that has no owning thread to fix it.",
   "topics": [
-    "decision-cards",
+    "lean",
+    "merge",
+    "pull-requests",
+    "knowledge-graph",
     "paper",
-    "mass",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -21,29 +22,31 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L32",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L32",
-      "quote": "Yes, simulator and remark"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBZpjUonaDUNodWZYhgvSVz"
+      "ref": "docs/coordination/owner-rulings.md#L22",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L22",
+      "quote": "there is another swarm manager active. (Gemini /antigravity). you are still merge manager/swarm manager - just watch for new PRs that are not your own that are marked as ready"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`simulators/knot_atom_diagrams.html`; `appendix-knot-periodic-table/knot-atom-diagrams.md`, `knot-atom-diagrams-sim.md`"
+      "ref": "merge steward, thread \"Take over the swarm from the handover\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -60,18 +63,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 32"
+      "note": "from owner-rulings.md line 22"
     }
   ],
-  "summary": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link",
+  "summary": "A second swarm manager (Gemini / Antigravity) is active",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L32",
+  "targetLabel": "docs/coordination/owner-rulings.md#L22",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -82,6 +86,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

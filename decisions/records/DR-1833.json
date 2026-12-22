@@ -1,17 +1,15 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1175",
+  "id": "DR-1833",
   "status": "decided",
-  "kind": "working-instruction",
-  "title": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open",
-  "decides": "What should the paper do with the spin reading after the 14C test?",
-  "statement": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open.",
+  "kind": "standing-rule",
+  "title": "Lean files that no block names are listed on a generated page, by topic (epic qou-qm2d)",
+  "decides": "Lean files that no block names are listed on a generated page, by topic (epic qou-qm2d)",
+  "statement": "Lean files that no block names are listed on a generated page, by topic (epic qou-qm2d).",
   "topics": [
-    "pull-requests",
-    "beans",
+    "lean",
     "decision-cards",
-    "paper",
-    "q0"
+    "paper"
   ],
   "participants": [
     {
@@ -27,33 +25,35 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Record the negative (default)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L923",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L923",
-      "quote": "Record the negative (default)"
+      "ref": "docs/coordination/owner-rulings.md#L1651",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1651",
+      "quote": "List them on a generated page"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgUPzz6rPcD18S1qZgMzkG1b"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#11125",
-      "url": "https://github.com/litlfred/qou/pull/11125"
+      "ref": "#17304",
+      "url": "https://github.com/litlfred/qou/pull/17304"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-qm2d"
     }
   ],
-  "decidedAt": "2026-12-03",
-  "raisedAt": "2026-12-03",
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
   "history": [
     {
-      "at": "2026-12-03",
+      "at": "2026-12-22",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 923"
+      "note": "from owner-rulings.md line 1651"
     }
   ],
-  "summary": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open",
-  "createdAt": "2026-12-03",
+  "summary": "Lean files that no block names are listed on a generated page, by topic (epic qou-qm2d)",
+  "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L923",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1651",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,7 +96,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "11125",
+        "id": "17304",
         "provider": "github",
         "repo": "litlfred/qou"
       }

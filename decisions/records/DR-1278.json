@@ -3,14 +3,13 @@
   "id": "DR-1278",
   "status": "decided",
   "kind": "ruling",
-  "title": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo…",
-  "decides": "Relabel the charge-symmetry premise as an identification plus one named choice?",
-  "statement": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo representation) plus one named choice (the placement evaluator is taken as correct on the neutron-rich side, min(Z, N)). Charge symmetry of a readout and χ_pp = χ_nn for pair readouts are proved. Wording only; no number moves.",
+  "title": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
+  "decides": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
+  "statement": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over R; QOU condition 6 is removed and inherited.",
   "topics": [
+    "lean",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "conjectures"
+    "site"
   ],
   "participants": [
     {
@@ -26,34 +25,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Relabel (Recommended)",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L196",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L196",
-      "quote": "Relabel (Recommended)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJpofjTkSDcpZjGX2eTXcxp"
+      "ref": "docs/coordination/owner-rulings.md#L184",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L184"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14093",
-      "url": "https://github.com/litlfred/qou/pull/14093"
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
     },
     {
       "kind": "file",
-      "ref": "`conj:strong-charge-symmetric`, `conj:tritium-mirror-coulomb-closure`, ACCURACY A10; `StrongChargeSymmetryFromWeightMirror.lean`; thread \"Close mass-tower and nuclear named choices\"; PR #14093"
+      "ref": "PR #14117; Lean `QOU/PreTranscription/T0ChiralityPullback.lean`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -70,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 196"
+      "note": "from owner-rulings.md line 184"
     }
   ],
-  "summary": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo…",
+  "summary": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L196",
+  "targetLabel": "docs/coordination/owner-rulings.md#L184",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,7 +91,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14093",
+        "id": "14117",
         "provider": "github",
         "repo": "litlfred/qou"
       }

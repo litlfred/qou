@@ -3,14 +3,12 @@
   "id": "DR-1539",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Fix the crossing instead",
-  "decides": "Fix the crossing instead",
-  "statement": "Fix the crossing instead.",
+  "title": "The per-nucleon channel sums a, b and the parity-regime rule are marked unverified in the paper; no value changes",
+  "decides": "The per-nucleon channel sums a, b and the parity-regime rule are marked unverified in the paper; no value changes",
+  "statement": "The per-nucleon channel sums a, b and the parity-regime rule are marked unverified in the paper; no value changes.",
   "topics": [
-    "lean",
-    "alpha-em",
-    "q0",
-    "swarm"
+    "decision-cards",
+    "paper"
   ],
   "participants": [
     {
@@ -26,24 +24,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1419",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1419",
-      "quote": "can we fix crossing?"
+      "ref": "docs/coordination/owner-rulings.md#L1434",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1434"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14986",
-      "url": "https://github.com/litlfred/qou/pull/14986"
+      "ref": "#14936",
+      "url": "https://github.com/litlfred/qou/pull/14936"
     },
     {
       "kind": "file",
-      "ref": "PR #14986"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -60,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1419"
+      "note": "from owner-rulings.md line 1434"
     }
   ],
-  "summary": "Fix the crossing instead",
+  "summary": "The per-nucleon channel sums a, b and the parity-regime rule are marked unverified in the paper; no value changes",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1419",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1434",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,7 +90,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14986",
+        "id": "14936",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,13 +3,13 @@
   "id": "DR-1542",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
-  "decides": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
-  "statement": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
+  "title": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial…",
+  "decides": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial…",
+  "statement": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial non-abelian Stokes theorem (`thm:shaped-tetrahedra-qsc-and-nonabelian-stokes`), and the q-tetrahedral network geometry (`alg:tetrahedral-simplicial-nuclear-binding`), the last marked as resting on named conjectures.",
   "topics": [
-    "decision-cards",
+    "nuclear",
     "mass",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -25,37 +25,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Use the unique normal form instead",
-      "chosen": true
-    },
-    {
-      "label": "Fix one canonical rewriting order",
-      "chosen": false
-    },
-    {
-      "label": "Retire to the recycle bin",
-      "chosen": false
-    },
-    {
-      "label": "Keep as is",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1422",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1422",
-      "quote": "Use the unique normal form instead"
+      "ref": "docs/coordination/owner-rulings.md#L1419",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1419",
+      "quote": "also need to add the GS bases and non-abelain stokes and q-tetrahedal Geomtry used to give explict compute observables such as mass and bindgin"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/photon.json`"
+      "ref": "PR #14882"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -72,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1422"
+      "note": "from owner-rulings.md line 1419"
     }
   ],
-  "summary": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
+  "summary": "The abstract names the three exact tools that give computable observables: the Gröbner–Shirshov normal form for nucleus elements (`prop:tm-gs-normal-form`), the simplicial…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1422",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1419",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,6 +89,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

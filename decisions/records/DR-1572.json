@@ -3,14 +3,11 @@
   "id": "DR-1572",
   "status": "decided",
   "kind": "ruling",
-  "title": "Merge steward and platform-repin standing grant extension, 10:55:54Z 2026-12-17 to 22:55:54Z 2026-12-17: keep merging every green, ready qou PR as it comes in, move a sibling's…",
-  "decides": "Merge steward and platform-repin standing grant extension, 10:55:54Z 2026-12-17 to 22:55:54Z 2026-12-17: keep merging every green, ready qou PR as it comes in, move a sibling's…",
-  "statement": "Merge steward and platform-repin standing grant extension, 10:55:54Z 2026-12-17 to 22:55:54Z 2026-12-17: keep merging every green, ready qou PR as it comes in, move a sibling's draft PR to ready once its work is done and has passed an independent agent check, and repin qou's platform layers (`index.config.json` / `index.lock.json`) as upstream platform commits land.",
+  "title": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
+  "decides": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
+  "statement": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused mixed-cable clause from the N18 row.",
   "topics": [
-    "merge",
-    "pull-requests",
-    "transcendental",
-    "q0",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -31,19 +28,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L98",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L98",
-      "quote": "merge+repin+12hrs"
+      "ref": "docs/coordination/owner-rulings.md#L90",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L90",
+      "quote": "do so"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-swm2"
-    },
-    {
       "kind": "file",
-      "ref": "session `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (`qou-swm2`); `index.config.json`"
+      "ref": "`quantum-observable-universes/fundamental-object-simple.md`; `introduction/intro-named-choices.md` (row N18); PRs 15411, 15412"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -60,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 98"
+      "note": "from owner-rulings.md line 90"
     }
   ],
-  "summary": "Merge steward and platform-repin standing grant extension, 10:55:54Z 2026-12-17 to 22:55:54Z 2026-12-17: keep merging every green, ready qou PR as it comes in, move a sibling's…",
+  "summary": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L98",
+  "targetLabel": "docs/coordination/owner-rulings.md#L90",
   "tags": {
     "roles": [
       "adjudicator",

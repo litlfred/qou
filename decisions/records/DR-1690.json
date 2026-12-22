@@ -3,9 +3,9 @@
   "id": "DR-1690",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
-  "decides": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
-  "statement": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation.",
+  "title": "Kite-tail reconciliation producer rescoped to convention D",
+  "decides": "Kite-tail reconciliation producer rescoped to convention D",
+  "statement": "Kite-tail reconciliation producer rescoped to convention D.",
   "topics": [
     "lean",
     "pull-requests",
@@ -26,29 +26,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Switch to σ=+1",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1563",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1563",
-      "quote": "Switch to σ=+1 … Switch for consistency but note issues and potential fallback if conflict resolved. See where increased error came from.... All terms exact and fully derived?"
+      "ref": "docs/coordination/owner-rulings.md#L1560",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1560",
+      "quote": "What should happen to the kite-tail reconciliation producer and its witness? … Rescope the producer to convention D … Kite factor becomes u^4+1 and it asserts the content block's (u^4+1)^(3A-1); PR 545's C-era prefactor and shift are dropped. The witness is regenerated."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBRQnrduQ8otapn65AXemrG"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuCsPB8ZoxiS28ishdcV5rxd"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-bb0i"
+    },
+    {
       "kind": "file",
-      "ref": "audit `docs/audits/2026-12-19-vev-loop-sign-plus.md`"
+      "ref": "`computations/kite_tail_reconciliation.py`; `docs/audits/2026-12-19-kite-tail-drift-two-owner-rulings.md`; bean qou-bb0i"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1563"
+      "note": "from owner-rulings.md line 1560"
     }
   ],
-  "summary": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
+  "summary": "Kite-tail reconciliation producer rescoped to convention D",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1563",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1560",
   "tags": {
     "roles": [
       "adjudicator",

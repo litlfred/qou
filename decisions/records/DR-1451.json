@@ -3,15 +3,13 @@
   "id": "DR-1451",
   "status": "decided",
   "kind": "ruling",
-  "title": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
-  "decides": "Open a draft math PR for the FCC stiffness limit?",
-  "statement": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with narrative proof, and the preregistered probe; nothing is wired into arm_4. Then \"formalize first\" the reported assertions (closed form, 4/5 average, ⟨111⟩ softest, shape-family dependence) and derive what follows from them, bringing derivations back as cards.",
+  "title": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4",
+  "decides": "Start the next Poincaré milestone with which math PR?",
+  "statement": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "paper",
-    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -30,28 +28,50 @@
   ],
   "options": [
     {
-      "label": "Lean + proposition block",
+      "label": "P3: cusp step",
       "chosen": true
+    },
+    {
+      "label": "P3 + P4 together",
+      "chosen": false
+    },
+    {
+      "label": "Pause after P1+P2",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L136",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L136",
-      "quote": "Lean + proposition block … what can you derive of these assertions... formalize first!"
+      "ref": "docs/coordination/owner-rulings.md#L133",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L133",
+      "quote": "P3: cusp step"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPgkWyHWEoTEabxAWhT4JFk"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14599",
-      "url": "https://github.com/litlfred/qou/pull/14599"
+      "ref": "#14506",
+      "url": "https://github.com/litlfred/qou/pull/14506"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14395",
+      "url": "https://github.com/litlfred/qou/pull/14395"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14409",
+      "url": "https://github.com/litlfred/qou/pull/14409"
     },
     {
       "kind": "file",
-      "ref": "issue #14599, `computations/probes/fcc_wulff_stiffness/`"
+      "ref": "issue #14395; plan §4 (PR #14409)"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +88,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 136"
+      "note": "from owner-rulings.md line 133"
     }
   ],
-  "summary": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
+  "summary": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L136",
+  "targetLabel": "docs/coordination/owner-rulings.md#L133",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +121,19 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14599",
+        "id": "14506",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14395",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14409",
         "provider": "github",
         "repo": "litlfred/qou"
       }

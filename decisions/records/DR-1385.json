@@ -3,16 +3,11 @@
   "id": "DR-1385",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
-  "decides": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
-  "statement": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank count, T3) and `QOU/MathlibExt/MolienDiagonal.lean` (trace, T3, now matrix-free); `QOU/Nuclear/NPHookProjection.lean` (2×2 coordinate tables, case 3, T4); the 23 `QOU/Transcendental/MassTheory/KohnoAssembly/*` step modules (matrix-valued KZ holonomy; 17 need the matrix operator norm, 6 keep only Matrix types after dropping the unused norm instance).",
+  "title": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance)",
+  "decides": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance)",
+  "statement": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance).",
   "topics": [
-    "lean",
-    "decision-cards",
-    "nuclear",
-    "mass",
-    "transcendental",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -30,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Admit them, record each reason",
+      "label": "Approve, build it in the repo",
       "chosen": true
     }
   ],
@@ -38,24 +33,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1320",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1320",
-      "quote": "Admit them, record each reason … Admit the files that can't drain, or restate them?"
+      "ref": "docs/coordination/owner-rulings.md#L1317",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1317",
+      "quote": "Approve, build it in the repo"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgX969pcYPGQ2VBaSmS2hetR"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3WHMazy5gnTQR1xPoCb5Ji"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14324",
-      "url": "https://github.com/litlfred/qou/pull/14324"
-    },
-    {
       "kind": "file",
-      "ref": "#14324, `Strangler-admit:` lines in its body"
+      "ref": "thread \"Plan the paper's illustrations\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -72,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1320"
+      "note": "from owner-rulings.md line 1317"
     }
   ],
-  "summary": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
+  "summary": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance)",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1320",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1317",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,13 +92,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14324",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

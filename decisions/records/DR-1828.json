@@ -3,13 +3,15 @@
   "id": "DR-1828",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one…",
-  "decides": "Open a math PR for the proof that the trace has no port cap?",
-  "statement": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one sentence in the port-cap block saying saturation can only come from strand cycles. The channel-energy split is not rerun: it is already probed for b = 3 and b = 6, both negative.",
+  "title": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
+  "decides": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
+  "statement": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of `rem:mass-formula-validation` together with its sentence \"All β-stable nuclei satisfy \\ | Δ/M\\ | < 0.04 %\" (no producer can make the table). The binding-denominator table stays.",
   "topics": [
-    "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
+    "nuclear",
+    "mass",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -26,29 +28,31 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "PR with a block sentence (Rec.)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1649",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1649",
-      "quote": "PR with a block sentence (Rec.)"
+      "ref": "docs/coordination/owner-rulings.md#L1646",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1646",
+      "quote": "Bin producers and table"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWhbsqsFqbajcWJgz7r28Wz"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-6ldx"
+      "ref": "qou-09lg"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-lvx7"
     },
     {
       "kind": "file",
-      "ref": "bean qou-6ldx; `QOU/Nuclear/VacuumRingFreshStrand.lean`"
+      "ref": "`observations/mass-formula-validation.*`; fsh-guts `retired-producers/2026-12-22-fitted-e0`, `retired-blocks/observations/2026-12-22-mass-table5`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1649"
+      "note": "from owner-rulings.md line 1646"
     }
   ],
-  "summary": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one…",
+  "summary": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1649",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1646",
   "tags": {
     "roles": [
       "adjudicator",

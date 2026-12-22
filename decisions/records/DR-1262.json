@@ -3,13 +3,13 @@
   "id": "DR-1262",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Type-B (2,1) muon row is Conditional, not Derived",
-  "decides": "The Type-B (2,1) muon row is Conditional, not Derived",
-  "statement": "The Type-B (2,1) muon row is Conditional, not Derived",
+  "title": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519)",
+  "decides": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519)",
+  "statement": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519).",
   "topics": [
     "decision-cards",
-    "mass",
-    "conjectures"
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,23 +25,34 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Relabel N52–N54 (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1255",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1255"
+      "ref": "docs/coordination/owner-rulings.md#L1246",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1246",
+      "quote": "Relabel N52–N54 (Recommended)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2vBg9tJxypVB1ZS6a7Qr3b"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14074",
-      "url": "https://github.com/litlfred/qou/pull/14074"
+      "ref": "#13519",
+      "url": "https://github.com/litlfred/qou/pull/13519"
     },
     {
       "kind": "file",
-      "ref": "PR #14074"
+      "ref": "thread \"Close the N-table choices\""
     }
   ],
   "decidedAt": "2026-12-12",
@@ -58,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1255"
+      "note": "from owner-rulings.md line 1246"
     }
   ],
-  "summary": "The Type-B (2,1) muon row is Conditional, not Derived",
+  "summary": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519)",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1255",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1246",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14074",
+        "id": "13519",
         "provider": "github",
         "repo": "litlfred/qou"
       }

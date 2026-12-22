@@ -3,12 +3,13 @@
   "id": "DR-1520",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts",
-  "decides": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts",
-  "statement": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts.",
+  "title": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
+  "decides": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
+  "statement": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it.",
   "topics": [
-    "decision-cards",
-    "q0"
+    "paper",
+    "site",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,18 +25,19 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1400",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1400"
+      "ref": "docs/coordination/owner-rulings.md#L1397",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1397",
+      "quote": "https://litlfred.github.io/qou/en/fothleitner2003-quaternionic-flags/index.html should have full paper contents … I am author, so give permission to put public"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Pull back the SM and eightfold-way conjectures\""
+      "ref": "thread \"Show the full Foth–Leitner paper on its page\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -52,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1400"
+      "note": "from owner-rulings.md line 1397"
     }
   ],
-  "summary": "`conj:crystal-isospin-degeneracy` is restated as the sign twist σᵢ ↦ −σᵢ⁻¹ exchanging λ and λ′ (proved); the crystal-model wording goes to fsh-guts",
+  "summary": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1400",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1397",
   "tags": {
     "roles": [
       "adjudicator",

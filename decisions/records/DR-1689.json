@@ -3,13 +3,16 @@
   "id": "DR-1689",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
-  "decides": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
-  "statement": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹.",
+  "title": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
+  "decides": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
+  "statement": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change; the bean stays open.",
   "topics": [
     "lean",
     "pull-requests",
-    "decision-cards"
+    "beans",
+    "decision-cards",
+    "mass",
+    "knots"
   ],
   "participants": [
     {
@@ -25,29 +28,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Lean PR + restate bridge 2",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1562",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1562",
-      "quote": "Lean PR + restate bridge 2"
+      "ref": "docs/coordination/owner-rulings.md#L1559",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1559",
+      "quote": "Open the PR"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCsFnnbtg5QoqNepd5Zjk8A"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuX6BtyXrPsV2xorPJpmxFrC"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-mlun"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Derive generations, chirality and mixing\""
+      "ref": "bean qou-mlun; thread \"Finish flavour mass PRs\""
     }
   ],
   "decidedAt": "2026-12-19",
@@ -64,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1562"
+      "note": "from owner-rulings.md line 1559"
     }
   ],
-  "summary": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
+  "summary": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1562",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1559",
   "tags": {
     "roles": [
       "adjudicator",

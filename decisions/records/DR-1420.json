@@ -3,12 +3,15 @@
   "id": "DR-1420",
   "status": "decided",
   "kind": "ruling",
-  "title": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman…",
-  "decides": "Which Bohr and Zeeman work should I start as a draft math PR?",
-  "statement": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman algebra), then C (g = 2 from the U(1)-twisted categorical Dirac square); a Bohr-model subsection is added and every gap is stated formally.",
+  "title": "Open the helium α² PR with the magnetic electron–electron terms (spin–spin contact, orbit–orbit) listed apart and their reading open; headline +7.54 cm⁻¹, +1.35 cm⁻¹ with them",
+  "decides": "Open the helium alpha^2 PR, and how to treat magnetic terms?",
+  "statement": "Open the helium α² PR with the magnetic electron–electron terms (spin–spin contact, orbit–orbit) listed apart and their reading open; headline +7.54 cm⁻¹, +1.35 cm⁻¹ with them.",
   "topics": [
     "pull-requests",
     "decision-cards",
+    "mass",
+    "alpha-em",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -27,23 +30,39 @@
   ],
   "options": [
     {
-      "label": "A, B, then C (g = 2 from Dirac)",
+      "label": "PR, magnetic terms apart",
       "chosen": true
+    },
+    {
+      "label": "PR, derive magnetic terms",
+      "chosen": false
+    },
+    {
+      "label": "PR without magnetic terms",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L60",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L60",
-      "quote": "A, B, then C (g = 2 from Dirac) … add in subsection on Bohr model and derive what we can.. formal state gaps. … The natural route to g = 2 is to square the categorical Dirac operator with a U(1) twist--> should we be using this all over?"
+      "ref": "docs/coordination/owner-rulings.md#L28",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L28",
+      "quote": "PR, magnetic terms apart"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7kWP7Fd9PYHweWgV48wz8d"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`/mnt/project-files/bohr-zeeman-2026-12-15/report.md`; branch `claude/bohr-model-zeeman-2026-12-15`"
+      "ref": "`rem:helium-relativistic-finite-mass`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -60,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 60"
+      "note": "from owner-rulings.md line 28"
     }
   ],
-  "summary": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman…",
+  "summary": "Open the helium α² PR with the magnetic electron–electron terms (spin–spin contact, orbit–orbit) listed apart and their reading open; headline +7.54 cm⁻¹, +1.35 cm⁻¹ with them",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L60",
+  "targetLabel": "docs/coordination/owner-rulings.md#L28",
   "tags": {
     "roles": [
       "adjudicator",

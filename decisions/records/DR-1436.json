@@ -3,15 +3,13 @@
   "id": "DR-1436",
   "status": "decided",
   "kind": "ruling",
-  "title": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six…",
-  "decides": "Which smearing should the c_fcc O(A) proof use, in Lean and in prose?",
-  "statement": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six neighbouring cubes), in the Lean instance and in the narrative proof alike; the rhombic-dodecahedral cell wording is replaced.",
+  "title": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
+  "decides": "Restate the Markov tower rules on presentation C, changing the statement?",
+  "statement": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules (2)–(5) on its finite algebras and the knot factor, and is the block's `lean.ref`. The tower is not restated on the C colimit at `h = q − q⁻¹`.",
   "topics": [
     "lean",
-    "beans",
     "decision-cards",
-    "paper",
-    "site",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -30,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Cube cross in Lean and prose",
+      "label": "Keep the text, tower stays generic",
       "chosen": true
     }
   ],
@@ -38,19 +36,29 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L119",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L119",
-      "quote": "Cube cross in Lean and prose"
+      "ref": "docs/coordination/owner-rulings.md#L116",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L116",
+      "quote": "Keep the text, tower stays generic"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14774",
+      "url": "https://github.com/litlfred/qou/pull/14774"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14792",
+      "url": "https://github.com/litlfred/qou/pull/14792"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-ver3"
+      "ref": "qou-img9"
     },
     {
       "kind": "file",
-      "ref": "`QOU/Core/FccCubeCross.lean`; `QOU/Transcendental/Nuclear/NewtonBallPotential.lean`; branch `claude/project-thread-cdm2aq`"
+      "ref": "bean qou-img9 (plan step 5); issue #14774; PR #14792"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -67,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 119"
+      "note": "from owner-rulings.md line 116"
     }
   ],
-  "summary": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six…",
+  "summary": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L119",
+  "targetLabel": "docs/coordination/owner-rulings.md#L116",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,6 +105,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14774",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14792",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

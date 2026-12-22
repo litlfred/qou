@@ -3,13 +3,19 @@
   "id": "DR-1342",
   "status": "decided",
   "kind": "ruling",
-  "title": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card",
-  "decides": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card",
-  "statement": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card.",
+  "title": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
+  "decides": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
+  "statement": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is conditional on the cited layer decomposition.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
+    "paper",
     "nuclear",
-    "q0"
+    "mass",
+    "transcendental",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,24 +31,12 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L157",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L157",
-      "quote": "Go. Try"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#14257",
-      "url": "https://github.com/litlfred/qou/pull/14257"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14257, `computations/probes/heavy_overbinding_macroscopic/`"
+      "ref": "docs/coordination/owner-rulings.md#L154",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L154"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -59,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 157"
+      "note": "from owner-rulings.md line 154"
     }
   ],
-  "summary": "Heavy overbinding: run both diagnostic attacks, the Coulomb-radius comparison arm first and then the Z = 82 shell step; diagnostic only, nothing wired without a card",
+  "summary": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L157",
+  "targetLabel": "docs/coordination/owner-rulings.md#L154",
   "tags": {
     "roles": [
       "adjudicator",
@@ -89,13 +83,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14257",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

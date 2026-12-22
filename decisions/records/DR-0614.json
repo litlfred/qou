@@ -30,7 +30,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L945",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L945",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L945",
       "quote": "document process on handling erratum on document ingestintion of lean. should do a \"lean statment as is w/ sorry\" and updatd \"erratum statemetn\" that is sorry free/proved … updates skills/KG"
     }
   ],

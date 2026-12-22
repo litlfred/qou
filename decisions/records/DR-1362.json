@@ -2,18 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1362",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in…",
-  "decides": "Restate the torus chain conjecture on which braid word?",
-  "statement": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in Lean (`prop:canonical-nuclear-word-components`) and b = 2A+1, 2pi(2A+1) from cited theorems. The (2,odd)-torus-knot chain form holds only for the grouped word superseded on 2026-09-05; that wording goes to fsh-guts.",
+  "kind": "ruling",
+  "title": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
+  "decides": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
+  "statement": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm).",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
     "nuclear",
-    "conjectures",
-    "knots",
-    "swarm"
+    "mass",
+    "accuracy"
   ],
   "participants": [
     {
@@ -31,48 +28,23 @@
   ],
   "options": [
     {
-      "label": "Live Borromean word (Rec.)",
+      "label": "Fix the typed production cells",
       "chosen": true
-    },
-    {
-      "label": "Grouped word, named non-canonical",
-      "chosen": false
-    },
-    {
-      "label": "Retire the block to fsh-guts",
-      "chosen": false
-    },
-    {
-      "label": "Findings only, no PR yet",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1269",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1269",
-      "quote": "Live Borromean word (Rec.)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgGHBJa1FMHUvxeKARDsZL3P"
+      "ref": "docs/coordination/owner-rulings.md#L192",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L192",
+      "quote": "Fix the typed production cells"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14291",
-      "url": "https://github.com/litlfred/qou/pull/14291"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-72du"
-    },
-    {
       "kind": "file",
-      "ref": "issue #14291; bean qou-72du; `QOU/MassTheory/CanonicalNuclearWordComponents.lean`; `docs/audits/2026-12-14-torus-chain-live-word-prereg.md`"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\"; project file error-map-2026-12-14/"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -89,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1269"
+      "note": "from owner-rulings.md line 192"
     }
   ],
-  "summary": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in…",
+  "summary": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
   "createdAt": "2026-12-14",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1269",
+  "targetLabel": "docs/coordination/owner-rulings.md#L192",
   "tags": {
     "roles": [
       "adjudicator",
@@ -119,13 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14291",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

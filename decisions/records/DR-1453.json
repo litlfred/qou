@@ -3,16 +3,13 @@
   "id": "DR-1453",
   "status": "decided",
   "kind": "ruling",
-  "title": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
-  "decides": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
-  "statement": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f straddle, the two lever1 anchor flips, the three float64 q0 probes, the muon-pin probes read against proton inputs), the ~840-record muon-q0 → proton-anchor migration, and every record that still carries a convention-C trace. Each re-run lists its moved digits in its PR; small PRs, exact arithmetic, generated files regenerated, every PR through an issue, the gates and the merge steward.",
+  "title": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
+  "decides": "Keep building the rest of P4 without waiting for review?",
+  "statement": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR #14587.",
   "topics": [
-    "merge",
+    "lean",
     "pull-requests",
     "decision-cards",
-    "mass",
-    "q0",
-    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -31,27 +28,46 @@
   ],
   "options": [
     {
-      "label": "Everything, including migrations",
+      "label": "Keep going on P4",
       "chosen": true
+    },
+    {
+      "label": "Pause for my review",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L139",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L139",
-      "quote": "Everything, including migrations"
+      "ref": "docs/coordination/owner-rulings.md#L135",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L135",
+      "quote": "Keep going on P4"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSCs7itLeTQ598wcQnXrQrr"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-sfms"
+      "kind": "pull-request",
+      "ref": "#14587",
+      "url": "https://github.com/litlfred/qou/pull/14587"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14395",
+      "url": "https://github.com/litlfred/qou/pull/14395"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14576",
+      "url": "https://github.com/litlfred/qou/pull/14576"
     },
     {
       "kind": "file",
-      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-15/batch-accuracy-witness-cards/card-R-reruns.json`; triage `batch-accuracy-witness-triage.tsv`"
+      "ref": "issue #14395; PRs #14576, #14587"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 139"
+      "note": "from owner-rulings.md line 135"
     }
   ],
-  "summary": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "summary": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L139",
+  "targetLabel": "docs/coordination/owner-rulings.md#L135",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,6 +114,25 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14587",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14395",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14576",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,15 +3,13 @@
   "id": "DR-1479",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until…",
-  "decides": "Admit the Hecke splitting file past three strangler checks?",
-  "statement": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until the Hecke Wedderburn stack is restated over a ring; it is not admitted past the field, matrix and pre-transcription strangler checks. Until then `prop:mass-categorical-descent` keeps citing the Hecke splitting (Dipper–James 1986; Geck–Pfeiffer 2000).",
+  "title": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
+  "decides": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
+  "statement": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting instances and ring-first ports of the four generic-ring clusters, as small PRs.",
   "topics": [
     "lean",
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -22,39 +20,31 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Wait for a ring-level Hecke stack",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1358",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1358",
-      "quote": "Wait for a ring-level Hecke stack"
+      "ref": "docs/coordination/owner-rulings.md#L1355",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1355"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-oq5r"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-phir"
-    },
-    {
-      "kind": "file",
-      "ref": "bean qou-oq5r; bean qou-phir"
+      "kind": "pull-request",
+      "ref": "#14683",
+      "url": "https://github.com/litlfred/qou/pull/14683"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -71,18 +61,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1358"
+      "note": "from owner-rulings.md line 1355"
     }
   ],
-  "summary": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until…",
+  "summary": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1358",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1355",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -96,11 +87,23 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14683",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

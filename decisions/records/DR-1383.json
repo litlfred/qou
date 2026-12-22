@@ -3,12 +3,11 @@
   "id": "DR-1383",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
-  "decides": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
-  "statement": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper).",
+  "title": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
+  "decides": "Fix the bond sign in the collision network probe?",
+  "statement": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13 representative-dependence ruling.",
   "topics": [
-    "decision-cards",
-    "paper"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Approve, add generator",
+      "label": "Rebuild at class level first",
       "chosen": true
     }
   ],
@@ -34,13 +33,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1318",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1318",
-      "quote": "Approve, add generator"
+      "ref": "docs/coordination/owner-rulings.md#L1315",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1315",
+      "quote": "Rebuild at class level first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMsA2EDixh475mRr2YLRjrs"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPzTNWmaMwsT79uLimHq5V4"
     }
   ],
   "effects": [
@@ -63,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1318"
+      "note": "from owner-rulings.md line 1315"
     }
   ],
-  "summary": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
+  "summary": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1318",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1315",
   "tags": {
     "roles": [
       "adjudicator",

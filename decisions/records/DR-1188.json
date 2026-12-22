@@ -3,16 +3,13 @@
   "id": "DR-1188",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` /…",
-  "decides": "Which Lean fixes for particles and nuclides should I open as a math PR?",
-  "statement": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` / `neutronContent`), add a `def:nuclide` block for `Nucleus` (Z, N) with isotope, isobar and isotone, and move the measured numbers out of the six Lean targets that carry them.",
+  "title": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
+  "decides": "What should happen to the old (1+o)^-2 comparison rows on Q_β, m_n and Δm_np?",
+  "statement": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex factor stays a candidate for the decay rate τ_n only.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
     "nuclear",
-    "mass",
-    "swarm"
+    "accuracy"
   ],
   "participants": [
     {
@@ -30,15 +27,15 @@
   ],
   "options": [
     {
-      "label": "All three Lean fixes",
+      "label": "Retire them to fsh-guts",
       "chosen": true
     },
     {
-      "label": "Proton, neutron and nuclide only",
+      "label": "Relabel as R1-based, excluded",
       "chosen": false
     },
     {
-      "label": "API only, no math PR",
+      "label": "Leave them as they are",
       "chosen": false
     }
   ],
@@ -46,19 +43,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1210",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1210",
-      "quote": "All three Lean fixes"
+      "ref": "docs/coordination/owner-rulings.md#L1161",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1161",
+      "quote": "Retire them to fsh-guts"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1JQDoKNrAEVoNaJTUh4xbr"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9T4v1Qvfc33FoqsYPXMrV4"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-8ont"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-particle-nuclide-lean-api-audit.md`"
+      "ref": "thread \"Close the weak-amplitude and Bridge A gaps\"; bean qou-8ont; `docs/audits/2026-12-07-weak-amplitude-reading-conjecture.md` §6c"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -75,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1210"
+      "note": "from owner-rulings.md line 1161"
     }
   ],
-  "summary": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` /…",
+  "summary": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1210",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1161",
   "tags": {
     "roles": [
       "adjudicator",

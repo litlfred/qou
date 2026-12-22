@@ -3,10 +3,12 @@
   "id": "DR-1712",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Spectral-collapse corollary re-homed as a remark in today's form",
-  "decides": "Spectral-collapse corollary re-homed as a remark in today's form",
-  "statement": "Spectral-collapse corollary re-homed as a remark in today's form.",
+  "title": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
+  "decides": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
+  "statement": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib.",
   "topics": [
+    "lean",
+    "pull-requests",
     "beans",
     "decision-cards"
   ],
@@ -28,23 +30,32 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1577",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1577",
-      "quote": "Restate as a remark, today's form"
+      "ref": "docs/coordination/owner-rulings.md#L1573",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1573",
+      "quote": "Open it, rebase on Mathlib … PR now; then a follow-up rebuilds the structure on Mathlib's group algebra."
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMjVsUR4Ekdq3jQvcnwru5s"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHx7c48xK3sGZhAGTrbagw9"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-wzjf"
+      "kind": "pull-request",
+      "ref": "#16125",
+      "url": "https://github.com/litlfred/qou/pull/16125"
     },
     {
-      "kind": "file",
-      "ref": "`mass-theory/spectral-sequence-collapse-centre-projection.md` (rem:spectral-sequence-collapse-centre-projection); old text in fsh-guts at `deprecated/retired-text/2026-12-20-spectral-collapse-corollary.md`"
+      "kind": "bean",
+      "ref": "qou-w7qw"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gm4q"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-kdos"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -61,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1577"
+      "note": "from owner-rulings.md line 1573"
     }
   ],
-  "summary": "Spectral-collapse corollary re-homed as a remark in today's form",
+  "summary": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1577",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1573",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +102,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16125",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

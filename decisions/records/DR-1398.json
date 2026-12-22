@@ -3,13 +3,14 @@
   "id": "DR-1398",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
-  "decides": "Fix the 169 reading-order hits that need blocks moved?",
-  "statement": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the aether-parameter section earlier for the premature-q hits; they are not exempted.",
+  "title": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "decides": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "statement": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "paper",
+    "nuclear",
+    "accuracy",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -28,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Reorder blocks, one PR per chapter",
+      "label": "Yes, drop it",
       "chosen": true
     }
   ],
@@ -36,30 +37,9 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1333",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1333",
-      "quote": "Reorder blocks, one PR per chapter"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#14441",
-      "url": "https://github.com/litlfred/qou/pull/14441"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14450",
-      "url": "https://github.com/litlfred/qou/pull/14450"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14457",
-      "url": "https://github.com/litlfred/qou/pull/14457"
-    },
-    {
-      "kind": "file",
-      "ref": "#14441; PRs #14450–#14457"
+      "ref": "docs/coordination/owner-rulings.md#L1330",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1330",
+      "quote": "Yes, drop it … Yes, headline it as conditional"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -76,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1333"
+      "note": "from owner-rulings.md line 1330"
     }
   ],
-  "summary": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
+  "summary": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1333",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1330",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,25 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14441",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14450",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14457",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

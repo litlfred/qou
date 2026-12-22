@@ -3,14 +3,11 @@
   "id": "DR-1296",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
-  "decides": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
-  "statement": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson. The EW triplet is W = T(2,4), Z = T(2,6), H = T(2,8) (N12); T(3,5) closes to one component, so the N12 two-component rule excludes it as a particle. Only the triplet block's \"EM/strong sector\" wording changes, to \"saturating force carriers\".",
+  "title": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
+  "decides": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
+  "statement": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired.",
   "topics": [
-    "lean",
     "pull-requests",
-    "beans",
-    "decision-cards",
     "named-choices",
     "swarm"
   ],
@@ -28,34 +25,20 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Keep 'weak' as a role label",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1266",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1266",
-      "quote": "Keep 'weak' as a role label"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFRgnoc9X7uBW2UJeEFBFj9"
+      "ref": "docs/coordination/owner-rulings.md#L1263",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1263",
+      "quote": "approved. keep going"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14098",
-      "url": "https://github.com/litlfred/qou/pull/14098"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-odi6"
+      "ref": "#14160",
+      "url": "https://github.com/litlfred/qou/pull/14160"
     },
     {
       "kind": "file",
@@ -76,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1266"
+      "note": "from owner-rulings.md line 1263"
     }
   ],
-  "summary": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
+  "summary": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1266",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1263",
   "tags": {
     "roles": [
       "adjudicator",
@@ -109,7 +92,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14098",
+        "id": "14160",
         "provider": "github",
         "repo": "litlfred/qou"
       }

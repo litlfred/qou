@@ -3,17 +3,12 @@
   "id": "DR-1557",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The one real-number step of the proton/neutron LP result is admitted past the transcendental-per-theorem strangler: `borromean_lpStable_zD_real` in the new module…",
-  "decides": "Admit the one real-number step of the proton LP result past the strangler?",
-  "statement": "The one real-number step of the proton/neutron LP result is admitted past the transcendental-per-theorem strangler: `borromean_lpStable_zD_real` in the new module `QOU/Transcendental/MassTheory/BorromeanLPStabilityReal.lean` (one theorem, proved by the intermediate value theorem: the root q* of sigmaPoly exists in (31/20, 311/200) and stability for q > 1 is exactly q ≤ q*). Everything else stays ring-first.",
+  "title": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
+  "decides": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
+  "statement": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays.",
   "topics": [
-    "lean",
     "decision-cards",
-    "mass",
-    "transcendental",
-    "conjectures",
-    "knots",
-    "swarm"
+    "mass"
   ],
   "participants": [
     {
@@ -29,35 +24,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Admit it (one theorem)",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1440",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1440",
-      "quote": "Admit it (one theorem)"
+      "ref": "docs/coordination/owner-rulings.md#L1435",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1435"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14704",
-      "url": "https://github.com/litlfred/qou/pull/14704"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14703",
-      "url": "https://github.com/litlfred/qou/pull/14703"
+      "ref": "#14936",
+      "url": "https://github.com/litlfred/qou/pull/14936"
     },
     {
       "kind": "file",
-      "ref": "PR #14704, issue #14703"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -74,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1440"
+      "note": "from owner-rulings.md line 1435"
     }
   ],
-  "summary": "The one real-number step of the proton/neutron LP result is admitted past the transcendental-per-theorem strangler: `borromean_lpStable_zD_real` in the new module…",
+  "summary": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1440",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1435",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,13 +90,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14704",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14703",
+        "id": "14936",
         "provider": "github",
         "repo": "litlfred/qou"
       }

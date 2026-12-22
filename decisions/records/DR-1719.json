@@ -3,16 +3,14 @@
   "id": "DR-1719",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes",
-  "decides": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes",
-  "statement": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes.",
+  "title": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one",
+  "decides": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one",
+  "statement": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one.",
   "topics": [
     "lean",
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "accuracy",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -33,13 +31,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1584",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1584",
-      "quote": "Merge after the review"
+      "ref": "docs/coordination/owner-rulings.md#L1581",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1581",
+      "quote": "Apply both edits"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRmeBt5tERDNAA8NEm3JQnr"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKoott8kwo2MNsD4vYdt71f"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#16196",
+      "url": "https://github.com/litlfred/qou/pull/16196"
+    },
+    {
+      "kind": "file",
+      "ref": "`QOU/Core/FibreRankChirality.lean` (PR #16196); `quantum-observable-universes/quantum-observable-universe.md`; `introduction/intro-named-choices.md` (N46 row)"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -56,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1584"
+      "note": "from owner-rulings.md line 1581"
     }
   ],
-  "summary": "PR 15474 approved to merge once an independent narrative-vs-Lean review of prop:btest-weinberg-unification-scale-free passes",
+  "summary": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1584",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1581",
   "tags": {
     "roles": [
       "adjudicator",
@@ -86,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16196",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

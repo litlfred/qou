@@ -3,14 +3,15 @@
   "id": "DR-1460",
   "status": "decided",
   "kind": "ruling",
-  "title": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
-  "decides": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
-  "statement": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the digits it is known to, producers switch to it as each is touched, and a no-growth ratchet on `short_decimal_padding_audit.py` (baseline 729 fields in 116 witnesses) stops the count growing. The constants module is not rebuilt.",
+  "title": "N-table: work all four tractable items",
+  "decides": "N-table: work all four tractable items",
+  "statement": "N-table: work all four tractable items. (1) Prove the negative kink lemma ptr(β⁻¹) = θ⁻¹ in Lean (N32 lead); (2) retire N67 into N64 (derived given the periodic lattice, PR 14191); (3) admit N68 to the ratchet baseline (it landed 2026-12-14 under the owner card \"V0 simple + cite Podleś\" but was not admitted) and drop N47's stale \"retiring N43 / N44\" wording (both reinstated by the 2026-12-11 card); (4) test whether the TL-from-rigidity work gives End(V₀) = R. Register 21 → 20 counted.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
     "nuclear",
-    "mass",
-    "accuracy",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -27,29 +28,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Fix at the record, plus a ratchet",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L146",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L146",
-      "quote": "Fix at the record, plus a ratchet"
+      "ref": "docs/coordination/owner-rulings.md#L143",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L143",
+      "quote": "all … Negative kink lemma (N32) … Retire N67 into N64 … Fix register bookkeeping … Test N68 against TL rigidity"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-rj7d"
+      "ref": "qou-nt00"
     },
     {
       "kind": "file",
-      "ref": "bean qou-rj7d; `/mnt/project-files/milestone-drain-2026-12-15/batch-compute-binding-cards/card-rj7d.json`"
+      "ref": "`intro-named-choices.md`; `scripts/named-choices-baseline.json`; PR 14191; milestone `qou-nt00`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -66,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 146"
+      "note": "from owner-rulings.md line 143"
     }
   ],
-  "summary": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
+  "summary": "N-table: work all four tractable items",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L146",
+  "targetLabel": "docs/coordination/owner-rulings.md#L143",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,11 +3,16 @@
   "id": "DR-1482",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
-  "decides": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
-  "statement": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j = 1728 (its maximum) and r = 0 at the golden point; physical readings stay, re-anchored on r = 0 and its sign change.",
+  "title": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until…",
+  "decides": "Admit the Hecke splitting file past three strangler checks?",
+  "statement": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until the Hecke Wedderburn stack is restated over a ring; it is not admitted past the field, matrix and pre-transcription strangler checks. Until then `prop:mass-categorical-descent` keeps citing the Hecke splitting (Dipper–James 1986; Geck–Pfeiffer 2000).",
   "topics": [
-    "decision-cards"
+    "lean",
+    "beans",
+    "decision-cards",
+    "mass",
+    "transcendental",
+    "swarm"
   ],
   "participants": [
     {
@@ -23,23 +28,33 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Wait for a ring-level Hecke stack",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1361",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1361"
+      "ref": "docs/coordination/owner-rulings.md#L1358",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1358",
+      "quote": "Wait for a ring-level Hecke stack"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14699",
-      "url": "https://github.com/litlfred/qou/pull/14699"
+      "kind": "bean",
+      "ref": "qou-oq5r"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-phir"
     },
     {
       "kind": "file",
-      "ref": "thread \"File and reconcile unfiled and exposition beans\"; follows PR #14699"
+      "ref": "bean qou-oq5r; bean qou-phir"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -56,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1361"
+      "note": "from owner-rulings.md line 1358"
     }
   ],
-  "summary": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
+  "summary": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1361",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1358",
   "tags": {
     "roles": [
       "adjudicator",
@@ -86,13 +101,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14699",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

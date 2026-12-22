@@ -2,17 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1697",
   "status": "decided",
-  "kind": "ruling",
-  "title": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
-  "decides": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
-  "statement": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the Lean-proved `lem:degree-max-plus-homomorphism`, and `conj:least-action-principle` (tracking bean qou-0fgy), stated on positive (Frobenius-feasible) word sets only, after the preregistered H₃ test (positive words pass 511/511, mixed words fail).",
+  "kind": "standing-rule",
+  "title": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
+  "decides": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
+  "statement": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹.",
   "topics": [
     "lean",
-    "beans",
-    "decision-cards",
-    "named-choices",
-    "conjectures",
-    "swarm"
+    "pull-requests",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -30,34 +27,34 @@
   ],
   "options": [
     {
-      "label": "Definition, lemma, conjecture",
+      "label": "Lean PR + restate bridge 2",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L66",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L66",
-      "quote": "Definition, lemma, conjecture … What is the 6th? … N12 fix/resolve? … Are shortest words also minimal once quantum pressure positive?"
+      "ref": "docs/coordination/owner-rulings.md#L1567",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1567",
+      "quote": "Lean PR + restate bridge 2"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCsFnnbtg5QoqNepd5Zjk8A"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-0fgy"
-    },
-    {
       "kind": "file",
-      "ref": "`def:dequantised-action`, `lem:degree-max-plus-homomorphism`, `conj:least-action-principle`"
+      "ref": "thread \"Derive generations, chirality and mixing\""
     }
   ],
-  "decidedAt": "2026-12-20",
-  "raisedAt": "2026-12-20",
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
   "history": [
     {
-      "at": "2026-12-20",
+      "at": "2026-12-19",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -67,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 66"
+      "note": "from owner-rulings.md line 1567"
     }
   ],
-  "summary": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
-  "createdAt": "2026-12-20",
-  "priority": "high",
+  "summary": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L66",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1567",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,13 +3,19 @@
   "id": "DR-1659",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Owner asleep: keep the swarm working",
-  "decides": "Owner asleep: keep the swarm working",
-  "statement": "Owner asleep: keep the swarm working.",
+  "title": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
+  "decides": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
+  "statement": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts.",
   "topics": [
-    "merge",
-    "beans",
+    "lean",
+    "pull-requests",
     "decision-cards",
+    "named-choices",
+    "q0",
+    "accuracy",
+    "conjectures",
+    "knots",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -26,27 +32,26 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Restate it, bin only the table",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1528",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1528",
-      "quote": "I am going to sleep. keep siblings active. have them do follow ons, drain work items. keep a running list of open questions/cards and have siblings work around them as much as possible. chip away/narrow the question. don't stop working. keep siblings active. land all green and ready"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHWp1Q7qc5JjcupFfz9Cf9w"
+      "ref": "docs/coordination/owner-rulings.md#L1510",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1510",
+      "quote": "Restate it, bin only the table"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ho13"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-swrm"
+      "kind": "pull-request",
+      "ref": "#14243",
+      "url": "https://github.com/litlfred/qou/pull/14243"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -63,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1528"
+      "note": "from owner-rulings.md line 1510"
     }
   ],
-  "summary": "Owner asleep: keep the swarm working",
+  "summary": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1528",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1510",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14243",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

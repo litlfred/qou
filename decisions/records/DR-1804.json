@@ -3,16 +3,17 @@
   "id": "DR-1804",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
-  "decides": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
-  "statement": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes.",
+  "title": "Restate the Higgs linking conjecture (`conj:categorical-higgs-mechanism`) to fit the 2026-12-15 photon ruling",
+  "decides": "Restate the Higgs linking conjecture to fit your photon ruling?",
+  "statement": "Restate the Higgs linking conjecture (`conj:categorical-higgs-mechanism`) to fit the 2026-12-15 photon ruling.",
   "topics": [
+    "lean",
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
     "mass",
-    "named-choices",
-    "swarm"
+    "accuracy",
+    "conjectures"
   ],
   "participants": [
     {
@@ -28,27 +29,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Restate it",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1623",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1623",
-      "quote": "Draft PR with the sentence"
+      "ref": "docs/coordination/owner-rulings.md#L1620",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1620",
+      "quote": "Restate it"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgY4wsWpvMFLGMEw638LPCBX"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJdngqNCiBav76vJHMbZUnB"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-0whz"
-    },
-    {
       "kind": "file",
-      "ref": "`def:beta-decay-skein`"
+      "ref": "thread \"Keep working the backlog\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1623"
+      "note": "from owner-rulings.md line 1620"
     }
   ],
-  "summary": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
+  "summary": "Restate the Higgs linking conjecture (`conj:categorical-higgs-mechanism`) to fit the 2026-12-15 photon ruling",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1623",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1620",
   "tags": {
     "roles": [
       "adjudicator",

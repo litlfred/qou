@@ -51,7 +51,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L225",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L225",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L225",
       "quote": "fix categorical durac issues - dispatch agent … i guess there is no natural pullnack of G=Aut(\\tau) to A.... A may be much bigger/more complicated. … Accept the re-base (Recommended) … Follow-up PR now (Recommended) … Networks, after electrical network (Recommended) … if salvable, add to expostion as explaing where dirac comes from … more for analyssi and salvage : … Add ι field + constraint to Lean (Recommended)"
     }
   ],

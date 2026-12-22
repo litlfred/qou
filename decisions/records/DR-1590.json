@@ -2,18 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1590",
   "status": "decided",
-  "kind": "working-instruction",
-  "title": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
-  "decides": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
-  "statement": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as stated in N32). Nothing adopted.",
+  "kind": "ruling",
+  "title": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
+  "decides": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
+  "statement": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons).",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "named-choices",
-    "q0",
-    "swarm"
+    "paper",
+    "terminology"
   ],
   "participants": [
     {
@@ -29,17 +25,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Empirics",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L964",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L964",
-      "quote": "do it … One bit, plus Lean PR"
+      "ref": "docs/coordination/owner-rulings.md#L79",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L79",
+      "quote": "then the paper title become \\\"The Mechanics, Elements, and Empirical Evidence of Quantum Observable Universes\\\" better single world term starting with E for \\\"Empirical Evidence\\\"? … Empirics"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQELF9gtmGMBTjpWqKaYQ6i"
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMRD31X8oWdWss7aaTpd39JC"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`folio/quantum-observable-universe/identity.ts`; `meqou-volumes.ts` (Volume III title); manifest Part banner Empirics"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -56,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 964"
+      "note": "from owner-rulings.md line 79"
     }
   ],
-  "summary": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
+  "summary": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
   "createdAt": "2026-12-18",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L964",
+  "targetLabel": "docs/coordination/owner-rulings.md#L79",
   "tags": {
     "roles": [
       "adjudicator",

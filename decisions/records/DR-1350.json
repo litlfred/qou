@@ -3,13 +3,12 @@
   "id": "DR-1350",
   "status": "decided",
   "kind": "ruling",
-  "title": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
-  "decides": "Use the drafted narrative opening for the Standard Model comparison?",
-  "statement": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix.",
+  "title": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review…",
+  "decides": "Which route should I try for the dressing (zero mode and loop)?",
+  "statement": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review now.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "site",
     "swarm"
   ],
   "participants": [
@@ -28,23 +27,32 @@
   ],
   "options": [
     {
-      "label": "Use it, move tables to appendix",
+      "label": "Yes, as a separate PR",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L165",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L165",
-      "quote": "Use it, move tables to appendix"
+      "ref": "docs/coordination/owner-rulings.md#L162",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L162",
+      "quote": "Yes, as a separate PR … A: twist as a real rotation … try all l... see what you can derive"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8L6kvSuRi74cu3M454TdmQ"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14271",
+      "url": "https://github.com/litlfred/qou/pull/14271"
+    },
+    {
       "kind": "file",
-      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §F"
+      "ref": "PR #14271; `QOU/StandardModel/ElectroweakCarrierBarParts.lean`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -61,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 165"
+      "note": "from owner-rulings.md line 162"
     }
   ],
-  "summary": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
+  "summary": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L165",
+  "targetLabel": "docs/coordination/owner-rulings.md#L162",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14271",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

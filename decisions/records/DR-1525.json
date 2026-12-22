@@ -3,12 +3,11 @@
   "id": "DR-1525",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Split the six proved ring packages: no change needed, they were already split into a proved proposition plus a reading-only conjecture",
-  "decides": "Split the six proved ring packages: no change needed, they were already split into a proved proposition plus a reading-only conjecture",
-  "statement": "Split the six proved ring packages: no change needed, they were already split into a proved proposition plus a reading-only conjecture.",
+  "title": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces",
+  "decides": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces",
+  "statement": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces.",
   "topics": [
-    "decision-cards",
-    "conjectures"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1405",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1405"
+      "ref": "docs/coordination/owner-rulings.md#L1402",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1402"
     }
   ],
   "effects": [
@@ -52,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1405"
+      "note": "from owner-rulings.md line 1402"
     }
   ],
-  "summary": "Split the six proved ring packages: no change needed, they were already split into a proved proposition plus a reading-only conjecture",
+  "summary": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1405",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1402",
   "tags": {
     "roles": [
       "adjudicator",

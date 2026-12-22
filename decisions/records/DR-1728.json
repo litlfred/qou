@@ -3,13 +3,16 @@
   "id": "DR-1728",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno…",
-  "decides": "Only Milnor's curvature bridge and Drinfeld–Kohno still lack Lean. What next?",
-  "statement": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno (`prop:drinfeld-kohno-theorem`, qou-86jb).",
+  "title": "PR 12890 approved to merge (production Coulomb becomes the FCC site sum for A ≥ 5; binding mean error rises to about 16% until the strong part is derived)",
+  "decides": "PR 12890 approved to merge (production Coulomb becomes the FCC site sum for A ≥ 5; binding mean error rises to about 16% until the strong part is derived)",
+  "statement": "PR 12890 approved to merge (production Coulomb becomes the FCC site sum for A ≥ 5; binding mean error rises to about 16% until the strong part is derived).",
   "topics": [
-    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "conjectures",
+    "site",
+    "nuclear",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -26,26 +29,17 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1593",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1593"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-63xn"
+      "ref": "docs/coordination/owner-rulings.md#L1590",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1590",
+      "quote": "Merge it"
     },
     {
-      "kind": "bean",
-      "ref": "qou-86jb"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Make the conjecture carriers honest statements\""
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2TX82TAryA92fp1KMqmANU"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -62,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1593"
+      "note": "from owner-rulings.md line 1590"
     }
   ],
-  "summary": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno…",
+  "summary": "PR 12890 approved to merge (production Coulomb becomes the FCC site sum for A ≥ 5; binding mean error rises to about 16% until the strong part is derived)",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1593",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1590",
   "tags": {
     "roles": [
       "adjudicator",

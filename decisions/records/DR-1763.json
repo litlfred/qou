@@ -2,14 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1763",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id",
-  "decides": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id",
-  "statement": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id.",
+  "kind": "ruling",
+  "title": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
+  "decides": "How should the last two scale premises of the Bohr radius be treated?",
+  "statement": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ = αħc stays conjectural and is attacked next, preregistered and literature first.",
   "topics": [
-    "lean",
-    "beans",
     "decision-cards",
+    "mass",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -26,27 +26,46 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Mass is Cal_e; research κ",
+      "chosen": true
+    },
+    {
+      "label": "Both as definitions",
+      "chosen": false
+    },
+    {
+      "label": "Keep both; do shape next",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1625",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1625",
-      "quote": "Drop it, fix the example"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDfMxG4b8jyGzVuXvbkR6cZ"
+      "ref": "docs/coordination/owner-rulings.md#L57",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L57",
+      "quote": "Mass is Cal_e; research κ"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-4jgs"
+      "ref": "qou-5cni"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-okca"
     },
     {
       "kind": "file",
-      "ref": "`quantum-universes/quantum-universe.md`; `quantum-universes/involutive-structure-example.md`"
+      "ref": "PR #16848; `cor:bohr-kinetic-scale-from-dirac`; beans qou-5cni, qou-okca"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -63,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1625"
+      "note": "from owner-rulings.md line 57"
     }
   ],
-  "summary": "`def:quantum-universe` drops the word \"involutive\" from the antipode, and `ex:involutive-structure-example` states the condition S∘S = id",
+  "summary": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
   "createdAt": "2026-12-21",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1625",
+  "targetLabel": "docs/coordination/owner-rulings.md#L57",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,6 +112,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

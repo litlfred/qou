@@ -2,16 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1762",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Open a math PR for the Temperley–Lieb gap (bean `qou-evbr`): both Lean files and the proof wording",
-  "decides": "Open a math PR for the Temperley–Lieb gap?",
-  "statement": "Open a math PR for the Temperley–Lieb gap (bean `qou-evbr`): both Lean files and the proof wording.",
+  "kind": "ruling",
+  "title": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an…",
+  "decides": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an…",
+  "statement": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an arbitrary ring. Also run the photon-exchange probe for κ = αħc with braid relations and vertex-operator modes (preregistered).",
   "topics": [
-    "lean",
-    "pull-requests",
-    "beans",
     "decision-cards",
-    "named-choices"
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,31 +27,28 @@
   ],
   "options": [
     {
-      "label": "Lean and proof wording",
+      "label": "Run the exchange probe",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1613",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1613",
-      "quote": "Lean and proof wording"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMsfpte8JYEhK7NraYk2VER"
+      "ref": "docs/coordination/owner-rulings.md#L56",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L56",
+      "quote": "And look at the twisted dirac from Franme coaction. Pull.statements back to vacuum ring … Did you check braid relations and verex operators? … Run the exchange probe"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-evbr"
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
     },
     {
       "kind": "file",
-      "ref": "thread \"Keep working the backlog\""
+      "ref": "PR #16848; Lean `QOU/Observations/BohrVacuumRing.lean`; project files `bohr-kappa-2026-12-21/`"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -70,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1613"
+      "note": "from owner-rulings.md line 56"
     }
   ],
-  "summary": "Open a math PR for the Temperley–Lieb gap (bean `qou-evbr`): both Lean files and the proof wording",
+  "summary": "Bohr kinetic scale: use the (twisted) categorical Dirac operator from the frame coaction as the kinetic operator, and state the results over the vacuum ring End(𝟙) rather than an…",
   "createdAt": "2026-12-21",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1613",
+  "targetLabel": "docs/coordination/owner-rulings.md#L56",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

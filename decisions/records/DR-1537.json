@@ -3,13 +3,12 @@
   "id": "DR-1537",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "GS and energy: the abstract says the Gröbner–Shirshov normal form of a nucleus's product of crossing factors has a trace that gives the mass, and with it the binding energy; it is…",
-  "decides": "GS and energy: the abstract says the Gröbner–Shirshov normal form of a nucleus's product of crossing factors has a trace that gives the mass, and with it the binding energy; it is…",
-  "statement": "GS and energy: the abstract says the Gröbner–Shirshov normal form of a nucleus's product of crossing factors has a trace that gives the mass, and with it the binding energy; it is not the separately defined crossing energy (`def:crossing-energy`).",
+  "title": "Helicity uses classical linking, writhe and twist, with q only in the circulations; the link-independent exp formula goes to fsh-guts",
+  "decides": "Helicity uses classical linking, writhe and twist, with q only in the circulations; the link-independent exp formula goes to fsh-guts",
+  "statement": "Helicity uses classical linking, writhe and twist, with q only in the circulations; the link-independent exp formula goes to fsh-guts.",
   "topics": [
-    "nuclear",
-    "mass",
-    "knots"
+    "decision-cards",
+    "conjectures"
   ],
   "participants": [
     {
@@ -25,24 +24,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1417",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1417",
-      "quote": "mssiing particles ... braid algerba.? GS = calculation of energy of stystem?"
+      "ref": "docs/coordination/owner-rulings.md#L1414",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1414"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14882",
-      "url": "https://github.com/litlfred/qou/pull/14882"
+      "ref": "#14939",
+      "url": "https://github.com/litlfred/qou/pull/14939"
     },
     {
       "kind": "file",
-      "ref": "PR #14882"
+      "ref": "thread \"Define and report the T3 braid conjectures\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -59,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1417"
+      "note": "from owner-rulings.md line 1414"
     }
   ],
-  "summary": "GS and energy: the abstract says the Gröbner–Shirshov normal form of a nucleus's product of crossing factors has a trace that gives the mass, and with it the binding energy; it is…",
+  "summary": "Helicity uses classical linking, writhe and twist, with q only in the circulations; the link-independent exp formula goes to fsh-guts",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1417",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1414",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,7 +90,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14882",
+        "id": "14939",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,13 +3,13 @@
   "id": "DR-1229",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
-  "decides": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
-  "statement": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined.",
+  "title": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
+  "decides": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
+  "statement": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "q0"
+    "q0",
+    "swarm"
   ],
   "participants": [
     {
@@ -17,6 +17,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -27,32 +33,28 @@
   ],
   "options": [
     {
-      "label": "Evaluate the product (PR 13453)",
+      "label": "Restate, no Matrix (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1199",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1199",
-      "quote": "Evaluate the product (PR 13453)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMDZ7dbJyPa6WvJUboKZESR1"
+      "ref": "docs/coordination/owner-rulings.md#L1184",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1184",
+      "quote": "Restate, no Matrix (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13410",
-      "url": "https://github.com/litlfred/qou/pull/13410"
+      "ref": "#13407",
+      "url": "https://github.com/litlfred/qou/pull/13407"
     },
     {
       "kind": "file",
-      "ref": "thread \"Finish producer PRs and triage stale drafts\""
+      "ref": "coordinator"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,18 +71,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1199"
+      "note": "from owner-rulings.md line 1184"
     }
   ],
-  "summary": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
+  "summary": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1199",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1184",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -94,6 +97,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -102,7 +110,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13410",
+        "id": "13407",
         "provider": "github",
         "repo": "litlfred/qou"
       }

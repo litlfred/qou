@@ -3,16 +3,13 @@
   "id": "DR-1428",
   "status": "decided",
   "kind": "ruling",
-  "title": "The class-B (rest) braid pullback lands as one math PR: Lean plus narrative for four braid-side lemmas (the CP ratio depends only on the writhe, the Hoefsmit seminormal characters…",
-  "decides": "Open a draft math PR proving the four new braid lemmas from the table?",
-  "statement": "The class-B (rest) braid pullback lands as one math PR: Lean plus narrative for four braid-side lemmas (the CP ratio depends only on the writhe, the Hoefsmit seminormal characters lie in Q(q), the active-set Kostka bound, the q = 1 classical Markov trace with z = ½), the CP block restated as that proposition; and the four blocks the 2026-11-28 audit found false go to the Recycle Bin, with three open-question blocks relabelled as remarks.",
+  "title": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its…",
+  "decides": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its…",
+  "statement": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its work is done and has passed an independent agent check.",
   "topics": [
-    "lean",
+    "merge",
     "pull-requests",
-    "decision-cards",
-    "paper",
-    "conjectures",
-    "knots",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -29,30 +26,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "That, plus bin refuted blocks",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L111",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L111",
-      "quote": "That, plus bin refuted blocks"
+      "ref": "docs/coordination/owner-rulings.md#L108",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L108",
+      "quote": "keep merging all green and ready as it comes in +12 hrs. auto send draft to ready once sibling creates work and it has been agent checkd"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14945",
-      "url": "https://github.com/litlfred/qou/pull/14945"
-    },
-    {
       "kind": "file",
-      "ref": "issue #14945; branch `claude/project-thread-mixydy`"
+      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 111"
+      "note": "from owner-rulings.md line 108"
     }
   ],
-  "summary": "The class-B (rest) braid pullback lands as one math PR: Lean plus narrative for four braid-side lemmas (the CP ratio depends only on the writhe, the Hoefsmit seminormal characters…",
+  "summary": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L111",
+  "targetLabel": "docs/coordination/owner-rulings.md#L108",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +85,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14945",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

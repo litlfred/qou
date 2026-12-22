@@ -3,12 +3,13 @@
   "id": "DR-1802",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open the least-action wrap-up math PR with all three blocks",
-  "decides": "Open the least-action wrap-up math PR with all three blocks",
-  "statement": "Open the least-action wrap-up math PR with all three blocks:",
+  "title": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
+  "decides": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
+  "statement": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin.",
   "topics": [
     "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "paper"
   ],
   "participants": [
     {
@@ -24,31 +25,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "A. Regenerate, old copies to the bin",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1621",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1621"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1umffCpEga9WngLzM7fFwh"
+      "ref": "docs/coordination/owner-rulings.md#L1617",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1617",
+      "quote": "A. Regenerate, old copies to the bin"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#16232",
-      "url": "https://github.com/litlfred/qou/pull/16232"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-0fgy"
+      "ref": "#17121",
+      "url": "https://github.com/litlfred/qou/pull/17121"
     },
     {
       "kind": "file",
-      "ref": "thread \"Formalise least action as a categorical principle\""
+      "ref": "thread \"Probe lattice stiffness and anisotropy\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1621"
+      "note": "from owner-rulings.md line 1617"
     }
   ],
-  "summary": "Open the least-action wrap-up math PR with all three blocks",
+  "summary": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1621",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1617",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +98,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "16232",
+        "id": "17121",
         "provider": "github",
         "repo": "litlfred/qou"
       }

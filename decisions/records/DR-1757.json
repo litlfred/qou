@@ -3,15 +3,12 @@
   "id": "DR-1757",
   "status": "decided",
   "kind": "ruling",
-  "title": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
-  "decides": "Start another 12-hour merge grant for the steward?",
-  "statement": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes.",
+  "title": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
+  "decides": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
+  "statement": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's q⁻¹ from the chiral aether element).",
   "topics": [
-    "merge",
-    "pull-requests",
-    "decision-cards",
-    "paper",
-    "transcendental"
+    "lean",
+    "swarm"
   ],
   "participants": [
     {
@@ -21,25 +18,40 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L71",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L71",
-      "quote": "Grant 12 hours"
+      "ref": "docs/coordination/owner-rulings.md#L51",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L51",
+      "quote": "1 2 … Formalize gap on lean so we can track. … Round trip \\kappa\\bar(kappa) wrong scaling factor? Using reeb or wick time step?"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-okca"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
+      "ref": "`AetherQuadraticExtension.lean` (`CoulombScaleGap`); `predicted-spectra/bohr-model-closure.ts`; PR #16848; bean qou-okca"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -56,18 +68,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 71"
+      "note": "from owner-rulings.md line 51"
     }
   ],
-  "summary": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
+  "summary": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L71",
+  "targetLabel": "docs/coordination/owner-rulings.md#L51",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -81,11 +94,23 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

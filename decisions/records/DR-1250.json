@@ -3,13 +3,16 @@
   "id": "DR-1250",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
-  "decides": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
-  "statement": "Block links that name a block in the wrong chapter get the correct path; no wording changes.",
+  "title": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
+  "decides": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
+  "statement": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\". Each observation is a non-vanishing channel in the braided category plus at most one sign; no measured value enters. Recorded per row for N5 (neutron β decay, time bit χ), N8 (neutrino helicity), N24 (the deuteron exists), N32 (CPT mass equality) and N34 (no colour-singlet two-quark hadron); nothing else adopted.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "swarm"
+    "nuclear",
+    "mass",
+    "named-choices",
+    "knots"
   ],
   "participants": [
     {
@@ -27,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Fix the 20 link paths (Recommended)",
+      "label": "Yes: exact sign lemma + named hypothesis",
       "chosen": true
     }
   ],
@@ -35,20 +38,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1462",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1462",
-      "quote": "Fix the 20 link paths (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1244",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1244",
+      "quote": "what about something saying that beta decay happens, which means q was bigger than one … So it's still a choice, but to hide to an observation … Tied to a binary operation either bit K happens or it doesn't … Like the observation of the outcome of a process, so it gets closer to the braided monoid description? … And if we can restate other things in the capital end table like that … Yes: exact sign lemma + named hypothesis … Both, as two draft PRs"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13495",
-      "url": "https://github.com/litlfred/qou/pull/13495"
+      "ref": "#13521",
+      "url": "https://github.com/litlfred/qou/pull/13521"
     },
     {
       "kind": "file",
-      "ref": "PR #13495; litlfred/cat-harness-tools#2660"
+      "ref": "intro-named-choices (N5, N8, N24, N32, N34), `TauPositivityThreshold.lean` (#13521), audit 2026-12-11-sign-bits-binary-observations"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -65,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1462"
+      "note": "from owner-rulings.md line 1244"
     }
   ],
-  "summary": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
+  "summary": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1462",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1244",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13495",
+        "id": "13521",
         "provider": "github",
         "repo": "litlfred/qou"
       }

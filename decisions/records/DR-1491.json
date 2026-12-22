@@ -3,20 +3,15 @@
   "id": "DR-1491",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The abstract, the opening paragraph and the key results are corrected against main: q₀'s proton identity carries one fitted whole number (the 12), so \"no fitted constants\", \"zero…",
-  "decides": "How should I apply the abstract and key-results fixes?",
-  "statement": "The abstract, the opening paragraph and the key results are corrected against main: q₀'s proton identity carries one fitted whole number (the 12), so \"no fitted constants\", \"zero fitted constants\" and \"nothing else is tuned\" go; the muon row states its 9.7σ miss, its condition (the muon lepton relation) and that it is not an independent test; the 3D binding network is labelled conditional; the photon is a conjugacy class with a standard representative; the hypercharge result holds up to scale and the u/d swap; particles are braids that interact on the genus-four surface. The merged results a_e = α/(2π) (real-photon sum rule, cited premises), the volume-rule cap on the tau and the negative lepton and torsion checks are added; results still on open PRs wait.",
+  "title": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
+  "decides": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
+  "statement": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean qou-5m3c.",
   "topics": [
-    "merge",
-    "pull-requests",
+    "lean",
+    "beans",
     "decision-cards",
-    "paper",
-    "nuclear",
-    "mass",
-    "q0",
-    "accuracy",
-    "conjectures",
-    "knots"
+    "site",
+    "swarm"
   ],
   "participants": [
     {
@@ -32,25 +27,22 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Fixes + merged results, draft PR",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1370",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1370",
-      "quote": "this doesn't seem accurate in abstract \"Particles are braids on the genus-four Bring surface,\"... more particles are braids, who interact on gneues four.... … Fixes + merged results, draft PR"
+      "ref": "docs/coordination/owner-rulings.md#L1367",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1367"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-5m3c"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Refresh the QOU abstract and key results\""
+      "ref": "thread \"Prove the c_fcc error bound\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -67,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1370"
+      "note": "from owner-rulings.md line 1367"
     }
   ],
-  "summary": "The abstract, the opening paragraph and the key results are corrected against main: q₀'s proton identity carries one fitted whole number (the 12), so \"no fitted constants\", \"zero…",
+  "summary": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1370",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1367",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,18 +3,14 @@
   "id": "DR-1351",
   "status": "decided",
   "kind": "ruling",
-  "title": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
-  "decides": "How should the paper treat the muon relation, given it is only leading order?",
-  "statement": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the truncation). No number moves.",
+  "title": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak…",
+  "decides": "Open a draft math PR with the carrier bar-parts Lean lemma?",
+  "statement": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak triplet block; no scored value changes.",
   "topics": [
-    "merge",
+    "lean",
     "pull-requests",
     "decision-cards",
-    "paper",
-    "mass",
-    "q0",
     "knots",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -33,32 +29,27 @@
   ],
   "options": [
     {
-      "label": "Label as derived leading order",
+      "label": "Draft PR, Lean + remark",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L166",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L166",
-      "quote": "Label as derived leading order … merge and continuea … other orders?"
+      "ref": "docs/coordination/owner-rulings.md#L163",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L163",
+      "quote": "Draft PR, Lean + remark"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBED1GpnLasLi41erK55YHZ"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14323",
-      "url": "https://github.com/litlfred/qou/pull/14323"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-sd9s"
-    },
-    {
       "kind": "file",
-      "ref": "`conj:muon-lepton-relation`; `/mnt/project-files/muon-relation-2026-12-14/report.md`; bean `qou-sd9s`; thread \"Derive the muon mass relation\""
+      "ref": "`knots-particles-confinement/electroweak-higgs-torus-link-triplet.md`; `QOU/StandardModel/ElectroweakCarrierBarParts.lean`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -75,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 166"
+      "note": "from owner-rulings.md line 163"
     }
   ],
-  "summary": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
+  "summary": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L166",
+  "targetLabel": "docs/coordination/owner-rulings.md#L163",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,13 +96,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14323",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

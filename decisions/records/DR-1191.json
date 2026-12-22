@@ -3,15 +3,15 @@
   "id": "DR-1191",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures…",
-  "decides": "Which illustrations workplan should I start?",
-  "statement": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures (remaining particle braids, ideal tetrahedron), then (3) a torus-at-q simulator with shears, then (4) the Bring tessellation and double-slit snapshots, then (5) new simulators (Bring blow-up view, q-parallel transport, affine light cone; little red dots once its block exists). One PR per step, each asked first.",
+  "title": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` /…",
+  "decides": "Which Lean fixes for particles and nuclides should I open as a math PR?",
+  "statement": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` / `neutronContent`), add a `def:nuclide` block for `Nucleus` (Z, N) with isotope, isobar and isotone, and move the measured numbers out of the six Lean targets that carry them.",
   "topics": [
+    "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "knots",
+    "nuclear",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -30,27 +30,35 @@
   ],
   "options": [
     {
-      "label": "A. Style + pipeline, then the rest",
+      "label": "All three Lean fixes",
       "chosen": true
+    },
+    {
+      "label": "Proton, neutron and nuclide only",
+      "chosen": false
+    },
+    {
+      "label": "API only, no math PR",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1214",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1214",
-      "quote": "there is a bean about making uillustrations. can you start a thread on that and show mockups? some of those are standalone, some are perhaps snapshots from a (not yet built) simulator. review and propose workpan … use exact formulas, not made up stuff. maybe an simulator for torus at q, and shearing... … It would be nice to have consistent imagery throughout. There is a sibling working on illustrations for the whole paper. Also, please make sure you're making use of the visualization skills … A. Style + pipeline, then the rest"
+      "ref": "docs/coordination/owner-rulings.md#L1210",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1210",
+      "quote": "All three Lean fixes"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1JQDoKNrAEVoNaJTUh4xbr"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ftm4"
-    },
-    {
       "kind": "file",
-      "ref": "epic `qou-ftm4`; plan page https://claude.ai/artifact/DVfbAoNCrzDSufD72Jyxbt"
+      "ref": "`docs/audits/2026-12-07-particle-nuclide-lean-api-audit.md`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -67,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1214"
+      "note": "from owner-rulings.md line 1210"
     }
   ],
-  "summary": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures…",
+  "summary": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` /…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1214",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1210",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,16 +3,12 @@
   "id": "DR-1325",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the…",
-  "decides": "Adopt the trace-based crossing energy in the paper?",
-  "statement": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the general bound `d ≤ p + m` with equality on homogeneous words is cited (Morton–Franks–Williams), and the cases the corpus uses are proved in Lean.",
+  "title": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
+  "decides": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
+  "statement": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend.",
   "topics": [
-    "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "paper",
-    "nuclear",
-    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -31,24 +27,31 @@
   ],
   "options": [
     {
-      "label": "Derive sinh part from a trace",
+      "label": "3: Full tower, HOMFLY skein",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1297",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1297",
-      "quote": "Derive sinh part from a trace … Adopt, citing MFW … lean prove"
+      "ref": "docs/coordination/owner-rulings.md#L1294",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1294",
+      "quote": "3: Full tower, HOMFLY skein"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14190",
-      "url": "https://github.com/litlfred/qou/pull/14190"
+      "kind": "bean",
+      "ref": "qou-z4wf"
+    },
+    {
+      "kind": "file",
+      "ref": "litlfred"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -65,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1297"
+      "note": "from owner-rulings.md line 1294"
     }
   ],
-  "summary": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the…",
+  "summary": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1297",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1294",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,13 +98,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14190",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

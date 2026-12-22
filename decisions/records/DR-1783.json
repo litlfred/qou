@@ -3,13 +3,16 @@
   "id": "DR-1783",
   "status": "decided",
   "kind": "ruling",
-  "title": "The aether parameter q is the root of x² − δx + 1 (δ = q + q⁻¹ in the vacuum ring k; canonical Lean ring `AetherExt K δ`), confirming the 2026-12-14 and 2026-12-17 rows",
-  "decides": "The aether parameter q is the root of x² − δx + 1 (δ = q + q⁻¹ in the vacuum ring k; canonical Lean ring `AetherExt K δ`), confirming the 2026-12-14 and 2026-12-17 rows",
-  "statement": "The aether parameter q is the root of x² − δx + 1 (δ = q + q⁻¹ in the vacuum ring k; canonical Lean ring `AetherExt K δ`), confirming the 2026-12-14 and 2026-12-17 rows. The half steps need the tower k ⊂ k[q] ⊂ k[√q], with k[√q] = k[q][s]/(s² − q), stated over any commutative ring; each α and half-step statement is placed at the lowest level where it holds. This supersedes the reading in the 2026-12-21 row (\"α_EM is recorded as a chiral element…\") that the half step s is the root: q⁻¹ is one step of k[q], and the half steps s, −s⁻¹ (the braiding eigenvalues) live in k[√q], where ε = s + s⁻¹ satisfies ε² = δ + 2 (so ε ≠ δ). √q already lies in k[q] when δ + 2 or δ − 2 is a unit square (bar parities s̄ = s⁻¹, s̄ = −s⁻¹). The 2026-12-21 words \"one step takes you outside of observables, the second step takes you back\" hold for q and its bar image.",
+  "title": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21))",
+  "decides": "Should 1/α move from the CODATA 2018 value to CODATA 2022?",
+  "statement": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21)).",
   "topics": [
-    "lean",
+    "beans",
+    "decision-cards",
+    "knowledge-graph",
+    "nuclear",
     "alpha-em",
-    "knots"
+    "swarm"
   ],
   "participants": [
     {
@@ -25,19 +28,22 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L40",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L40",
-      "quote": "q … And tower? Do careful work. … We need √q for the \\\"half steps\\\" … And what not commring R?"
+      "ref": "docs/coordination/owner-rulings.md#L29",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L29"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVrqaP8yieyN8hnGQppXvAP"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`mass-theory/em-coupling-projection.md`; `lean/QOU/Observations/CoulombVacuumRing.lean`; `lean/QOU/Observations/AetherQuadraticExtension.lean` (kept)"
+      "kind": "bean",
+      "ref": "qou-tfe7"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -54,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 40"
+      "note": "from owner-rulings.md line 29"
     }
   ],
-  "summary": "The aether parameter q is the root of x² − δx + 1 (δ = q + q⁻¹ in the vacuum ring k; canonical Lean ring `AetherExt K δ`), confirming the 2026-12-14 and 2026-12-17 rows",
+  "summary": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21))",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L40",
+  "targetLabel": "docs/coordination/owner-rulings.md#L29",
   "tags": {
     "roles": [
       "adjudicator",

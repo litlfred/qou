@@ -3,12 +3,12 @@
   "id": "DR-1300",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
-  "decides": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
-  "statement": "The K_L→μe comparison probe is excluded from the exact-compute ratchet.",
+  "title": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
+  "decides": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
+  "statement": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM unitarity), and the colour rows cite the q-correct `ColourBridgeQ` (Jimbo coproduct, proved `sl₃` instance); the old `ColourBridge` stays as the recorded q = 1 negative.",
   "topics": [
     "decision-cards",
-    "paper"
+    "mass"
   ],
   "participants": [
     {
@@ -26,28 +26,36 @@
   ],
   "options": [
     {
-      "label": "Exclude it, comparison only",
+      "label": "Adopt both",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1271",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1271",
-      "quote": "Exclude it, comparison only"
+      "ref": "docs/coordination/owner-rulings.md#L1267",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1267",
+      "quote": "Adopt both"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu4TeK9bdKLHPs8YSLsbUm77"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14091",
-      "url": "https://github.com/litlfred/qou/pull/14091"
+      "ref": "#14115",
+      "url": "https://github.com/litlfred/qou/pull/14115"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z4wf"
     },
     {
       "kind": "file",
-      "ref": "PR #14091"
+      "ref": "PR #14115, bean `qou-z4wf`, thread \"Fix strong-CP and colour-bridge classes\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -64,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1271"
+      "note": "from owner-rulings.md line 1267"
     }
   ],
-  "summary": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
+  "summary": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1271",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1267",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,7 +105,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14091",
+        "id": "14115",
         "provider": "github",
         "repo": "litlfred/qou"
       }

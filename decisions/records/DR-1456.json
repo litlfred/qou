@@ -3,15 +3,16 @@
   "id": "DR-1456",
   "status": "decided",
   "kind": "ruling",
-  "title": "The four short lists from card R, settled",
-  "decides": "The four short lists from card R, settled",
-  "statement": "The four short lists from card R, settled.",
+  "title": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "decides": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "statement": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f straddle, the two lever1 anchor flips, the three float64 q0 probes, the muon-pin probes read against proton inputs), the ~840-record muon-q0 → proton-anchor migration, and every record that still carries a convention-C trace. Each re-run lists its moved digits in its PR; small PRs, exact arithmetic, generated files regenerated, every PR through an issue, the gates and the merge steward.",
   "topics": [
-    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "conjectures",
-    "terminology",
+    "mass",
+    "q0",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -30,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Close 4, make the 3 edits",
+      "label": "Everything, including migrations",
       "chosen": true
     }
   ],
@@ -38,31 +39,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L142",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L142",
-      "quote": "Close 4, make the 3 edits … Leave both parked … Confirm, repoint 2 if safe, close … Repoint 13, record 6 dangling … Attach 4, recycle 5, keep 4 … Yes, recycle 7, keep 6 … Keep it committed, regenerate"
+      "ref": "docs/coordination/owner-rulings.md#L139",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L139",
+      "quote": "Everything, including migrations"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-f2ri"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-fsw2"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-193h"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-8tlx"
+      "ref": "qou-sfms"
     },
     {
       "kind": "file",
-      "ref": "beans qou-f2ri, qou-fsw2, qou-193h, qou-8tlx; `/mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-R1*`, `card-R2*`, `card-R3*`, `card-R4*`, `l4-ledger.tsv`"
+      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-15/batch-accuracy-witness-cards/card-R-reruns.json`; triage `batch-accuracy-witness-triage.tsv`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -79,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 142"
+      "note": "from owner-rulings.md line 139"
     }
   ],
-  "summary": "The four short lists from card R, settled",
+  "summary": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L142",
+  "targetLabel": "docs/coordination/owner-rulings.md#L139",
   "tags": {
     "roles": [
       "adjudicator",

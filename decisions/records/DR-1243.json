@@ -3,12 +3,13 @@
   "id": "DR-1243",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
-  "decides": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
-  "statement": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster. The measured counts (21 files, 51 hits) are admitted once with `--rebaseline --admit` as a designed \"detector widened\" admit; from then on they only drain.",
+  "title": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is…",
+  "decides": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is…",
+  "statement": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is traceless).",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "accuracy",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -27,32 +28,35 @@
   ],
   "options": [
     {
-      "label": "Also cvxpy/Clarabel",
+      "label": "Habiro cyclotomic evaluation",
+      "chosen": true
+    },
+    {
+      "label": "Open PR, restate as prop",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1238",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1238",
-      "quote": "Also cvxpy/Clarabel"
+      "ref": "docs/coordination/owner-rulings.md#L1230",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1230",
+      "quote": "Habiro cyclotomic evaluation … Open PR, restate as prop"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2pK5oHzN4MCfj14kydSCYQ"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6VzVr4ydry23No1cyW6quv"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13529",
-      "url": "https://github.com/litlfred/qou/pull/13529"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-9l34"
-    },
-    {
       "kind": "file",
-      "ref": "bean qou-9l34; skill `strangler-guard`; PR #13529"
+      "ref": "docs/audits/2026-12-04-mtower-m2-premise-p-descent.md §9"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1238"
+      "note": "from owner-rulings.md line 1230"
     }
   ],
-  "summary": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
+  "summary": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1238",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1230",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +103,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13529",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -3,12 +3,15 @@
   "id": "DR-1270",
   "status": "decided",
   "kind": "ruling",
-  "title": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
-  "decides": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
-  "statement": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling.",
+  "title": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
+  "decides": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
+  "statement": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at the Lie point); degree two (Helmholtz) is not supplied by the axioms.",
   "topics": [
     "lean",
-    "decision-cards"
+    "pull-requests",
+    "decision-cards",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Relax to invertible",
+      "label": "Add the remark",
       "chosen": true
     }
   ],
@@ -34,13 +37,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L179",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L179",
-      "quote": "Relax to invertible … check … lean prove all assertions"
+      "ref": "docs/coordination/owner-rulings.md#L176",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L176",
+      "quote": "Add the remark … make formal conjectures on needs. work them"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuLG8Hf8mVQnMJQ6nP3xQ8FD"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuSfFoEufabFhXpXccQwWyrG"
     }
   ],
   "effects": [
@@ -48,10 +51,6 @@
       "kind": "pull-request",
       "ref": "#14117",
       "url": "https://github.com/litlfred/qou/pull/14117"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -68,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 179"
+      "note": "from owner-rulings.md line 176"
     }
   ],
-  "summary": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
+  "summary": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L179",
+  "targetLabel": "docs/coordination/owner-rulings.md#L176",
   "tags": {
     "roles": [
       "adjudicator",

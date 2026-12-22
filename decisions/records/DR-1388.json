@@ -3,15 +3,15 @@
   "id": "DR-1388",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Re-pin qou's folio-assistant-core to the merge of core #977, so the site's bibliography page is written again; merge #977 first",
-  "decides": "Re-pin qou to core once PR 977 merges, so the bibliography page returns?",
-  "statement": "Re-pin qou's folio-assistant-core to the merge of core #977, so the site's bibliography page is written again; merge #977 first.",
+  "title": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
+  "decides": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
+  "statement": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank count, T3) and `QOU/MathlibExt/MolienDiagonal.lean` (trace, T3, now matrix-free); `QOU/Nuclear/NPHookProjection.lean` (2×2 coordinate tables, case 3, T4); the 23 `QOU/Transcendental/MassTheory/KohnoAssembly/*` step modules (matrix-valued KZ holonomy; 17 need the matrix operator norm, 6 keep only Matrix types after dropping the unused norm instance).",
   "topics": [
-    "merge",
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "site",
-    "q0",
+    "nuclear",
+    "mass",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -28,29 +28,34 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Admit them, record each reason",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1323",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1323",
-      "quote": "Yes, re-pin after 977 merges … Merge core PR 977"
+      "ref": "docs/coordination/owner-rulings.md#L1320",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1320",
+      "quote": "Admit them, record each reason … Admit the files that can't drain, or restate them?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgX969pcYPGQ2VBaSmS2hetR"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#977",
-      "url": "https://github.com/litlfred/qou/pull/977"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#976",
-      "url": "https://github.com/litlfred/qou/pull/976"
+      "ref": "#14324",
+      "url": "https://github.com/litlfred/qou/pull/14324"
     },
     {
       "kind": "file",
-      "ref": "litlfred/folio-assistant-core#977, #976"
+      "ref": "#14324, `Strangler-admit:` lines in its body"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -67,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1323"
+      "note": "from owner-rulings.md line 1320"
     }
   ],
-  "summary": "Re-pin qou's folio-assistant-core to the merge of core #977, so the site's bibliography page is written again; merge #977 first",
+  "summary": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1323",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1320",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +105,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "977",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "976",
+        "id": "14324",
         "provider": "github",
         "repo": "litlfred/qou"
       }

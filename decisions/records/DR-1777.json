@@ -3,13 +3,13 @@
   "id": "DR-1777",
   "status": "decided",
   "kind": "ruling",
-  "title": "The collision-network figure uses the class-level signed network: Goldman–Kauffman signed edges (crossing sign times shading side) and the braid-invariant R_eff per bond exponent…",
-  "decides": "Which collision-network figure should the paper use after the class-level result?",
-  "statement": "The collision-network figure uses the class-level signed network: Goldman–Kauffman signed edges (crossing sign times shading side) and the braid-invariant R_eff per bond exponent; no current-crowding shares.",
+  "title": "Where a title or Lean name promises more than the Lean proves, the statement gains a scope sentence and a narrower title now, and a work item tracks strengthening the Lean",
+  "decides": "Where a title or Lean name promises more than the Lean proves, the statement gains a scope sentence and a narrower title now, and a work item tracks strengthening the Lean",
+  "statement": "Where a title or Lean name promises more than the Lean proves, the statement gains a scope sentence and a narrower title now, and a work item tracks strengthening the Lean.",
   "topics": [
+    "lean",
     "decision-cards",
     "paper",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -26,23 +26,41 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Both: scope now, Lean later",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L31",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L31",
-      "quote": "Signed network, class level"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1tDFpNRtxQB2p36cM7LX2X"
+      "ref": "docs/coordination/owner-rulings.md#L21",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L21",
+      "quote": "Both: scope now, Lean later"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-3pw7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-tbas"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-nnaw"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0ck4"
+    },
+    {
       "kind": "file",
-      "ref": "`computations/probes/collision_network_class_level/RESULTS.md`; project files `illustrations-plan-2026-12-07/vd/collision-class/final/`"
+      "ref": "`categorical-neutron-exists`, `quantum-universe-exists`, `skein-transseries-grade-and-counting-decision-barrier`, `graded-observational-completeness`; beans qou-3pw7, qou-tbas, qou-nnaw, qou-0ck4"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -59,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 31"
+      "note": "from owner-rulings.md line 21"
     }
   ],
-  "summary": "The collision-network figure uses the class-level signed network: Goldman–Kauffman signed edges (crossing sign times shading side) and the braid-invariant R_eff per bond exponent…",
+  "summary": "Where a title or Lean name promises more than the Lean proves, the statement gains a scope sentence and a narrower title now, and a work item tracks strengthening the Lean",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L31",
+  "targetLabel": "docs/coordination/owner-rulings.md#L21",
   "tags": {
     "roles": [
       "adjudicator",

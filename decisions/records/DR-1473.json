@@ -3,14 +3,14 @@
   "id": "DR-1473",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its…",
-  "decides": "How should we close the free Standard Model factors?",
-  "statement": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its premise.",
+  "title": "The three unlisted blocks found by the orphaned-content census are placed by topic: conj:atomic-q-reeb-universal-rho and its comparison remark at the end of…",
+  "decides": "The three unlisted blocks found by the orphaned-content census are placed by topic: conj:atomic-q-reeb-universal-rho and its comparison remark at the end of…",
+  "statement": "The three unlisted blocks found by the orphaned-content census are placed by topic: conj:atomic-q-reeb-universal-rho and its comparison remark at the end of sec:three-channel-binding-atomic-mass-atlas, conj:qbeta-toroidal-harmonics-basis at the end of sec:hecke-chi-per-block-delta-tau-canonical-weights; statements unchanged.",
   "topics": [
-    "beans",
     "decision-cards",
-    "named-choices",
-    "accuracy",
+    "paper",
+    "nuclear",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -21,36 +21,34 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Name them in the N-table",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1352",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1352",
-      "quote": "Name them in the N-table"
+      "ref": "docs/coordination/owner-rulings.md#L1349",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1349"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14071",
-      "url": "https://github.com/litlfred/qou/pull/14071"
+      "kind": "bean",
+      "ref": "qou-39ft"
     },
     {
       "kind": "file",
-      "ref": "#14071"
+      "ref": "Bean qou-39ft"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -67,18 +65,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1352"
+      "note": "from owner-rulings.md line 1349"
     }
   ],
-  "summary": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its…",
+  "summary": "The three unlisted blocks found by the orphaned-content census are placed by topic: conj:atomic-q-reeb-universal-rho and its comparison remark at the end of…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1352",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1349",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -92,18 +91,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14071",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

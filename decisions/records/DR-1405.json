@@ -3,15 +3,12 @@
   "id": "DR-1405",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The TL-category instance of the cup-cap loop-value theorem (`QOU.MassTheory.BridgeACupCapTLInstance`) goes to a draft PR, Lean and audit only, merged by the steward after #14294…",
-  "decides": "Open a PR for the TL-category instance of the loop-value theorem?",
-  "statement": "The TL-category instance of the cup-cap loop-value theorem (`QOU.MassTheory.BridgeACupCapTLInstance`) goes to a draft PR, Lean and audit only, merged by the steward after #14294 and #14263.",
+  "title": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
+  "decides": "Finish the last 77 reading-order hits with cross-chapter moves and wording?",
+  "statement": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting `sm-operator-ledger-tables` into terms and tables, and by checker fixes for subsection intros.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "mass",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -30,45 +27,43 @@
   ],
   "options": [
     {
-      "label": "Draft PR, Lean only, to steward",
+      "label": "Yes: moves, wording, ledger split",
       "chosen": true
-    },
-    {
-      "label": "Hold until 14263 merges",
-      "chosen": false
-    },
-    {
-      "label": "Hold on the branch",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1438",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1438",
-      "quote": "Draft PR, Lean only, to steward … Merge and check if those threads are active. If they're not active then take over"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg6gantR9vhyAp9YiDQjXmga"
+      "ref": "docs/coordination/owner-rulings.md#L1337",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1337",
+      "quote": "Yes: moves, wording, ledger split"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14294",
-      "url": "https://github.com/litlfred/qou/pull/14294"
+      "ref": "#14441",
+      "url": "https://github.com/litlfred/qou/pull/14441"
     },
     {
       "kind": "pull-request",
-      "ref": "#14263",
-      "url": "https://github.com/litlfred/qou/pull/14263"
+      "ref": "#14479",
+      "url": "https://github.com/litlfred/qou/pull/14479"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14480",
+      "url": "https://github.com/litlfred/qou/pull/14480"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14481",
+      "url": "https://github.com/litlfred/qou/pull/14481"
     },
     {
       "kind": "file",
-      "ref": "thread \"Derive TL relations from rigidity on V^⊗n\"; branch `claude/cupcap-tl-instance-1214`"
+      "ref": "#14441, #14479, #14480, #14481"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -85,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1438"
+      "note": "from owner-rulings.md line 1337"
     }
   ],
-  "summary": "The TL-category instance of the cup-cap loop-value theorem (`QOU.MassTheory.BridgeACupCapTLInstance`) goes to a draft PR, Lean and audit only, merged by the steward after #14294…",
+  "summary": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1438",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1337",
   "tags": {
     "roles": [
       "adjudicator",
@@ -118,13 +113,25 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14294",
+        "id": "14441",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "14263",
+        "id": "14479",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14480",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14481",
         "provider": "github",
         "repo": "litlfred/qou"
       }

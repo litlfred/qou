@@ -30,7 +30,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L757",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L757",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L757",
       "quote": "you spun up lots of sibslings. any ones not active > 2 hrs, can you see if blockers/?s/open PRs? if not , anything they should work on in their ark(ask). if not archive. … consoldate open q?s ... can scale down # active siblings in queue. see swarm skills on resaerch agetns"
     }
   ],

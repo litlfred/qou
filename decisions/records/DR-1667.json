@@ -3,12 +3,14 @@
   "id": "DR-1667",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
-  "decides": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
-  "statement": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li.",
+  "title": "Owner asleep: keep the swarm working",
+  "decides": "Owner asleep: keep the swarm working",
+  "statement": "Owner asleep: keep the swarm working.",
   "topics": [
-    "pull-requests",
-    "decision-cards"
+    "merge",
+    "beans",
+    "decision-cards",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,43 +26,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "PR: probes and results only",
-      "chosen": false
-    },
-    {
-      "label": "Keep it on the branch",
-      "chosen": false
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1542",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1542",
-      "quote": "PR plus A=6 (6He to 6Li)"
+      "ref": "docs/coordination/owner-rulings.md#L1533",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1533",
+      "quote": "I am going to sleep. keep siblings active. have them do follow ons, drain work items. keep a running list of open questions/cards and have siblings work around them as much as possible. chip away/narrow the question. don't stop working. keep siblings active. land all green and ready"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuXj9zooPg8LQf7WZLzpRj43"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHWp1Q7qc5JjcupFfz9Cf9w"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15997",
-      "url": "https://github.com/litlfred/qou/pull/15997"
+      "kind": "bean",
+      "ref": "qou-ho13"
     },
     {
-      "kind": "pull-request",
-      "ref": "#15978",
-      "url": "https://github.com/litlfred/qou/pull/15978"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #15997, issue #15978"
+      "kind": "bean",
+      "ref": "qou-swrm"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -77,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1542"
+      "note": "from owner-rulings.md line 1533"
     }
   ],
-  "summary": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
+  "summary": "Owner asleep: keep the swarm working",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1542",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1533",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,19 +93,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15997",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15978",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

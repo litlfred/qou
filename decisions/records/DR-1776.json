@@ -3,9 +3,9 @@
   "id": "DR-1776",
   "status": "decided",
   "kind": "ruling",
-  "title": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own…",
-  "decides": "Place the signed collision-network figure in the paper?",
-  "statement": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own PR.",
+  "title": "Results flagged tautological by the blind audit are checked by hand first; only confirmed cases are relabelled, in one PR",
+  "decides": "Results flagged tautological by the blind audit are checked by hand first; only confirmed cases are relabelled, in one PR",
+  "statement": "Results flagged tautological by the blind audit are checked by hand first; only confirmed cases are relabelled, in one PR.",
   "topics": [
     "pull-requests",
     "decision-cards",
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Place after that result",
+      "label": "Check by hand, then relabel",
       "chosen": true
     }
   ],
@@ -36,15 +36,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L30",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L30",
-      "quote": "Place after that result"
+      "ref": "docs/coordination/owner-rulings.md#L20",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L20",
+      "quote": "Check by hand, then relabel"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-da6d"
+    },
+    {
       "kind": "file",
-      "ref": "`fig:collision-network-class` (`quantum-networks-and-entanglement/collision-network-class-figure.ts`); `figures/collision-network-class.provenance.json`; generator `computations/figures/collision_network_class/`"
+      "ref": "RT-3 passes 16–21; bean qou-da6d"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -61,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 30"
+      "note": "from owner-rulings.md line 20"
     }
   ],
-  "summary": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own…",
+  "summary": "Results flagged tautological by the blind audit are checked by hand first; only confirmed cases are relabelled, in one PR",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L30",
+  "targetLabel": "docs/coordination/owner-rulings.md#L20",
   "tags": {
     "roles": [
       "adjudicator",

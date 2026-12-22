@@ -3,10 +3,18 @@
   "id": "DR-1570",
   "status": "decided",
   "kind": "ruling",
-  "title": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
-  "decides": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
-  "statement": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and gate agentic/lecturer second-person imperatives (`Notice what has (not )?happened`, `Notice how`, `Pause and`, `Stop and`, `Ask yourself`) in `L3` of `folio/pipeline/voice-leak-audit.ts`.",
-  "topics": [],
+  "title": "Accuracy page: rows built on a selected row become Selected",
+  "decides": "Which of these should be done for the rows the audit left Conditional?",
+  "statement": "Accuracy page: rows built on a selected row become Selected.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
   "participants": [
     {
       "id": "github:litlfred",
@@ -21,24 +29,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "A: Inherited → Selected (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L96",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L96",
-      "quote": "remove \\\"Notice what has not happened yet: nothing has been counted.\\\" from the intro.. that's a one-voice audit failure... agentic language"
+      "ref": "docs/coordination/owner-rulings.md#L88",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L88",
+      "quote": "A: Inherited → Selected (Recommended) … Rows built on a selected row become Selected (about 10); overturns the 12-12 Type-B muon card."
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15407",
-      "url": "https://github.com/litlfred/qou/pull/15407"
+      "ref": "#15419",
+      "url": "https://github.com/litlfred/qou/pull/15419"
     },
     {
       "kind": "file",
-      "ref": "issue #15407; `folio/quantum-observable-universe/introduction/intro.md`; `folio/pipeline/voice-leak-audit.ts`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
+      "ref": "`scripts/generate-accuracy-scorecard.py`; `computations/scorecard_epistemic_status.py`; ACCURACY.md; PR #15419"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -55,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 96"
+      "note": "from owner-rulings.md line 88"
     }
   ],
-  "summary": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
+  "summary": "Accuracy page: rows built on a selected row become Selected",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L96",
+  "targetLabel": "docs/coordination/owner-rulings.md#L88",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15407",
+        "id": "15419",
         "provider": "github",
         "repo": "litlfred/qou"
       }

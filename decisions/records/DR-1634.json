@@ -3,14 +3,15 @@
   "id": "DR-1634",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
-  "decides": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
-  "statement": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged).",
+  "title": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
+  "decides": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
+  "statement": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and the regular triangulation of M_{Vⁿ} with 4n tetrahedra), then compare the three readings against def:mass-identity before any hypothesis class.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "named-choices",
+    "mass",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -27,16 +28,38 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Both: test first, then Lean",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1515",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1515"
+      "ref": "docs/coordination/owner-rulings.md#L1505",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1505",
+      "quote": "Both: test first, then Lean … Both Lean pieces … Compare all three readings first"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#15450",
+      "url": "https://github.com/litlfred/qou/pull/15450"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM975URku8Hc12FeyPVxswHN"
+      "kind": "bean",
+      "ref": "qou-694w"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-kpja"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-694w, qou-kpja; `QOU/Core/RileyBianchiIndexTwelve.lean`, `QOU/MassTheory/MappingTorusLetterPowers.lean`; audit `2026-12-18-proton-twelve-history-and-arithmetic-readings` (PR #15450)"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -53,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1515"
+      "note": "from owner-rulings.md line 1505"
     }
   ],
-  "summary": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
+  "summary": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1515",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1505",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +106,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15450",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

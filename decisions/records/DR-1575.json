@@ -3,16 +3,18 @@
   "id": "DR-1575",
   "status": "decided",
   "kind": "ruling",
-  "title": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
-  "decides": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
-  "statement": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$.",
+  "title": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
+  "decides": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
+  "statement": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
     "paper",
-    "mass",
-    "q0",
+    "named-choices",
     "accuracy",
-    "terminology"
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,19 +30,28 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L102",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L102",
-      "quote": "\\\"Convention-D\\\" and other interal jargon should not appear in paper … CAL123.... what are the repalced with? nstill need a named set of calibrations. these may be OK, if not better altnerative"
+      "ref": "docs/coordination/owner-rulings.md#L93",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L93",
+      "quote": "excise substrate. fix issues oyou identigfied."
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15413",
+      "url": "https://github.com/litlfred/qou/pull/15413"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mr17"
+    },
+    {
       "kind": "file",
-      "ref": "`folio/pipeline/voice-leak-audit.ts` (`L5`); `observations/three-calibration-discipline.md`; `mass-theory/calibration-inputs.md`; `notation/notation-collisions.md`"
+      "ref": "this PR; digest `docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md` (#15413); bean qou-mr17"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -57,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 102"
+      "note": "from owner-rulings.md line 93"
     }
   ],
-  "summary": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
+  "summary": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L102",
+  "targetLabel": "docs/coordination/owner-rulings.md#L93",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15413",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

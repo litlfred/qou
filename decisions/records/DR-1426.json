@@ -3,15 +3,14 @@
   "id": "DR-1426",
   "status": "decided",
   "kind": "ruling",
-  "title": "`prop:bond-factor-tree-vs-cycle` gains part (3): on a cycle of length t + 2 the closing bond's trace defect is −z̄^t (z − q)(z + q⁻¹), proved for every length; at the corpus z…",
-  "decides": "Add the any-length cycle result to the bond-factor proposition in PR 14941?",
-  "statement": "`prop:bond-factor-tree-vs-cycle` gains part (3): on a cycle of length t + 2 the closing bond's trace defect is −z̄^t (z − q)(z + q⁻¹), proved for every length; at the corpus z, z̄/z = q⁻⁴.",
+  "title": "The production nuclear deformed-shell + Bohr–Wheeler term enforces the zero-parameter spherical variational floor $\\delta B_{\\mathrm{def}+\\mathrm{shell}}(\\beta^*) = \\max(\\delta…",
+  "decides": "The production nuclear deformed-shell + Bohr–Wheeler term enforces the zero-parameter spherical variational floor $\\delta B_{\\mathrm{def}+\\mathrm{shell}}(\\beta^*) = \\max(\\delta…",
+  "statement": "The production nuclear deformed-shell + Bohr–Wheeler term enforces the zero-parameter spherical variational floor $\\delta B_{\\mathrm{def}+\\mathrm{shell}}(\\beta^*) = \\max(\\delta B_{\\mathrm{shell}}(0),\\, \\delta B_{\\mathrm{shell}}(0)e^{-\\theta_2^2} + \\Delta B_{\\mathrm{def}})$.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards",
-    "conjectures",
-    "swarm"
+    "nuclear",
+    "alpha-em",
+    "accuracy",
+    "terminology"
   ],
   "participants": [
     {
@@ -27,38 +26,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Add as part (3) (Rec.)",
-      "chosen": true
-    },
-    {
-      "label": "Separate remark",
-      "chosen": false
-    },
-    {
-      "label": "Lean only",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L109",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L109",
-      "quote": "Add as part (3) (Rec.)"
+      "ref": "docs/coordination/owner-rulings.md#L106",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L106",
+      "quote": "is ooption 2 was deriveable do it"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14941",
-      "url": "https://github.com/litlfred/qou/pull/14941"
+      "ref": "#15021",
+      "url": "https://github.com/litlfred/qou/pull/15021"
     },
     {
       "kind": "file",
-      "ref": "`prop:bond-factor-tree-vs-cycle`; `QOU/Nuclear/BondShareCycleLength.lean`; PR #14941"
+      "ref": "issue #15021; `QOU/Nuclear/DeformedShellQuadrupole.lean`; `computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `ACCURACY.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -75,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 109"
+      "note": "from owner-rulings.md line 106"
     }
   ],
-  "summary": "`prop:bond-factor-tree-vs-cycle` gains part (3): on a cycle of length t + 2 the closing bond's trace defect is −z̄^t (z − q)(z + q⁻¹), proved for every length; at the corpus z…",
+  "summary": "The production nuclear deformed-shell + Bohr–Wheeler term enforces the zero-parameter spherical variational floor $\\delta B_{\\mathrm{def}+\\mathrm{shell}}(\\beta^*) = \\max(\\delta…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L109",
+  "targetLabel": "docs/coordination/owner-rulings.md#L106",
   "tags": {
     "roles": [
       "adjudicator",
@@ -108,7 +93,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14941",
+        "id": "15021",
         "provider": "github",
         "repo": "litlfred/qou"
       }

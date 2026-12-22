@@ -3,13 +3,15 @@
   "id": "DR-1647",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N12: the H/Z ordering collapses into the quartic premise",
-  "decides": "N12: the H/Z ordering collapses into the quartic premise",
-  "statement": "N12: the H/Z ordering collapses into the quartic premise.",
+  "title": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "decides": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "statement": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain bean `qou-jmwy` (under `qou-pt00`) lists each file and ratchet.",
   "topics": [
-    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "named-choices"
+    "transcendental"
   ],
   "participants": [
     {
@@ -27,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Collapse into the λ premise",
+      "label": "Yes, admit and merge 14117",
       "chosen": true
     }
   ],
@@ -35,26 +37,43 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1485",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1485",
-      "quote": "Collapse into the λ premise"
+      "ref": "docs/coordination/owner-rulings.md#L1525",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1525",
+      "quote": "Yes, admit and merge 14117 … Only temporary admittance. Do fix them"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMK29W3csW6igaggHFPcAS9"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAeb6J9DJnxhyzwWVWo21g6"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3JuKi8hdK1JFzHx51TpRfH"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jmwy"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-pt00"
+    },
+    {
       "kind": "file",
-      "ref": "N12; audit docs/audits/2026-12-19-n12-hb-split-derived.md"
+      "ref": "PR #14117; bean `qou-jmwy`; skill `strangler-guard`"
     }
   ],
-  "decidedAt": "2026-12-19",
-  "raisedAt": "2026-12-19",
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
   "history": [
     {
-      "at": "2026-12-19",
+      "at": "2026-12-18",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -64,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1485"
+      "note": "from owner-rulings.md line 1525"
     }
   ],
-  "summary": "N12: the H/Z ordering collapses into the quartic premise",
-  "createdAt": "2026-12-19",
+  "summary": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1485",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1525",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,6 +113,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,16 +3,15 @@
   "id": "DR-1693",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU",
-  "decides": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU",
-  "statement": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU.",
+  "title": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
+  "decides": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
+  "statement": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first.",
   "topics": [
     "lean",
     "pull-requests",
     "beans",
     "decision-cards",
-    "paper",
-    "knots"
+    "swarm"
   ],
   "participants": [
     {
@@ -32,28 +31,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1566",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1566",
-      "quote": "A (no relink) + B in QOU"
+      "ref": "docs/coordination/owner-rulings.md#L1563",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1563",
+      "quote": "Both, second root first … Why not all 5 strands for V\\tensor W or V\\opkus W?"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6vHgbfZhXKtTbhmDGdbzaM"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu73Vz61cudcKKY2xSogJYYw"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16035",
-      "url": "https://github.com/litlfred/qou/pull/16035"
-    },
-    {
       "kind": "bean",
-      "ref": "qou-5pw4"
-    },
-    {
-      "kind": "file",
-      "ref": "bean qou-5pw4; thread \"Finish library ingests and translations\""
+      "ref": "qou-mrsc"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -70,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1566"
+      "note": "from owner-rulings.md line 1563"
     }
   ],
-  "summary": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU",
+  "summary": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1566",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1563",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +90,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16035",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

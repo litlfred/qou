@@ -3,15 +3,15 @@
   "id": "DR-1233",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
-  "decides": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
-  "statement": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al. (1998) fitted to the Nilsson MHO. No number change; `conj:lipkin-nogami-shared-core-qbeta-qalpha` carries the `fitted-input` tag. The derivation stays open through a preregistered q-Dirac Weitzenböck probe (bean qou-nk50).",
+  "title": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "decides": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "statement": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language sweep) and close the old PRs; hand-merge #10117, #13223, #13181, #13027, #11832.",
   "topics": [
-    "beans",
+    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "alpha-em",
-    "named-choices",
-    "accuracy"
+    "terminology"
   ],
   "participants": [
     {
@@ -29,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Label it fitted + research Dirac route",
+      "label": "Redo 3 sweeps, hand-merge 5",
       "chosen": true
     }
   ],
@@ -37,28 +37,59 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1206",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1206",
-      "quote": "Label it fitted + research Dirac route"
+      "ref": "docs/coordination/owner-rulings.md#L1200",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1200",
+      "quote": "Redo 3 sweeps, hand-merge 5"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMHGEW3h36YLib6C8ejDYqnC"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8znAuqKMYASAwL9KAZks22"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13477",
-      "url": "https://github.com/litlfred/qou/pull/13477"
+      "ref": "#9400",
+      "url": "https://github.com/litlfred/qou/pull/9400"
     },
     {
-      "kind": "bean",
-      "ref": "qou-nk50"
+      "kind": "pull-request",
+      "ref": "#10305",
+      "url": "https://github.com/litlfred/qou/pull/10305"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11106",
+      "url": "https://github.com/litlfred/qou/pull/11106"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10117",
+      "url": "https://github.com/litlfred/qou/pull/10117"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13223",
+      "url": "https://github.com/litlfred/qou/pull/13223"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13181",
+      "url": "https://github.com/litlfred/qou/pull/13181"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13027",
+      "url": "https://github.com/litlfred/qou/pull/13027"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11832",
+      "url": "https://github.com/litlfred/qou/pull/11832"
     },
     {
       "kind": "file",
-      "ref": "thread \"Audit the production nuclear constants\"; #13477"
+      "ref": "thread \"Finish producer PRs and triage stale drafts\""
     }
   ],
   "decidedAt": "2026-12-11",
@@ -75,14 +106,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1206"
+      "note": "from owner-rulings.md line 1200"
     }
   ],
-  "summary": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
+  "summary": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1206",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1200",
   "tags": {
     "roles": [
       "adjudicator",
@@ -108,7 +139,49 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13477",
+        "id": "9400",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10305",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11106",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13223",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13181",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13027",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11832",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -2,17 +2,11 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1579",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The canonical aether ring in Lean is the coordinate-pair ring `AetherExt K δ` of `QOU/PreTranscription/T2VacuumAetherHypothesisStrata.lean`; the other implementations of `k[x]/(x²…",
-  "decides": "The canonical aether ring in Lean is the coordinate-pair ring `AetherExt K δ` of `QOU/PreTranscription/T2VacuumAetherHypothesisStrata.lean`; the other implementations of `k[x]/(x²…",
-  "statement": "The canonical aether ring in Lean is the coordinate-pair ring `AetherExt K δ` of `QOU/PreTranscription/T2VacuumAetherHypothesisStrata.lean`; the other implementations of `k[x]/(x² − δx + 1)` are bridged to it by ring isomorphisms.",
-  "topics": [
-    "lean",
-    "paper",
-    "transcendental",
-    "terminology",
-    "swarm"
-  ],
+  "kind": "ruling",
+  "title": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
+  "decides": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
+  "statement": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings` (`introduction/intro.md`), keeping `— Max Born \\cite{born1978}` since the citation link already carries the source.",
+  "topics": [],
   "participants": [
     {
       "id": "github:litlfred",
@@ -31,20 +25,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1448",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1448",
-      "quote": "Which should be canonical: A (pairs), B (`AdjoinRoot`), or A for Lean with the paper's notation unchanged? … a"
+      "ref": "docs/coordination/owner-rulings.md#L97",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L97",
+      "quote": "remove the source of the quote so explicitly \\\"My Life: Recollections of a Nobel Laureate (1978)\\\" under phil ramblings, it is already in the link"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15430",
-      "url": "https://github.com/litlfred/qou/pull/15430"
+      "ref": "#15396",
+      "url": "https://github.com/litlfred/qou/pull/15396"
     },
     {
       "kind": "file",
-      "ref": "thread \"vacuum strangler worker (W8 takeover)\", session_01EucfRoSvKFzH2GwGT1vKdZ"
+      "ref": "issue #15396; `folio/quantum-observable-universe/introduction/intro.md`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -61,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1448"
+      "note": "from owner-rulings.md line 97"
     }
   ],
-  "summary": "The canonical aether ring in Lean is the coordinate-pair ring `AetherExt K δ` of `QOU/PreTranscription/T2VacuumAetherHypothesisStrata.lean`; the other implementations of `k[x]/(x²…",
+  "summary": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
   "createdAt": "2026-12-17",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1448",
+  "targetLabel": "docs/coordination/owner-rulings.md#L97",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,7 +88,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15430",
+        "id": "15396",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,12 +3,11 @@
   "id": "DR-1655",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N18 slot clause and the log-determinant premise are one premise",
-  "decides": "N18 slot clause and the log-determinant premise are one premise",
-  "statement": "N18 slot clause and the log-determinant premise are one premise.",
+  "title": "N12: the H/Z ordering collapses into the quartic premise",
+  "decides": "N12: the H/Z ordering collapses into the quartic premise",
+  "statement": "N12: the H/Z ordering collapses into the quartic premise.",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
     "named-choices"
   ],
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "PR: one premise, reword both",
+      "label": "Collapse into the λ premise",
       "chosen": true
     }
   ],
@@ -36,19 +35,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1524",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1524",
-      "quote": "PR: one premise, reword both"
+      "ref": "docs/coordination/owner-rulings.md#L1490",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1490",
+      "quote": "Collapse into the λ premise"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4iC897XxmwWDg1QpDabpLz"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMK29W3csW6igaggHFPcAS9"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "N18; audit docs/audits/2026-12-19-n18-one-slot-premise.md"
+      "ref": "N12; audit docs/audits/2026-12-19-n12-hb-split-derived.md"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1524"
+      "note": "from owner-rulings.md line 1490"
     }
   ],
-  "summary": "N18 slot clause and the log-determinant premise are one premise",
+  "summary": "N12: the H/Z ordering collapses into the quartic premise",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1524",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1490",
   "tags": {
     "roles": [
       "adjudicator",

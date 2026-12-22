@@ -2,15 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1219",
   "status": "decided",
-  "kind": "working-instruction",
-  "title": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
-  "decides": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
-  "statement": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and feedback issues through.",
+  "kind": "ruling",
+  "title": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
+  "decides": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
+  "statement": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure (ring-first Lean where it is a statement), and a preregistered pairing arm only if the coefficient is derived (no fitting).",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "site"
+    "accuracy",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -20,34 +21,41 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Derived pairing gap (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L465",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L465",
-      "quote": "use templates to help have a nicer intercace to collect feedback for issue. each feedback type skilll w/ contract, tool github issue … coding languages are jsut tages... why need separate form? this is to report an issue, not a fix. a fix goes in a PR … panel should have nice UI for (semi)strucutured input that then gets sent to githun issue w/ template"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8Q8tNNgxoAtzNpsKZYd8cU"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLoarWQ92aYARnpUgLg4y1N"
+      "ref": "docs/coordination/owner-rulings.md#L229",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L229",
+      "quote": "Derived pairing gap (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13558",
-      "url": "https://github.com/litlfred/qou/pull/13558"
+      "kind": "bean",
+      "ref": "qou-r6r0"
+    },
+    {
+      "kind": "file",
+      "ref": "docs/audits/2026-12-11-derived-pairing-gap.md; bean `qou-r6r0`"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -64,18 +72,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 465"
+      "note": "from owner-rulings.md line 229"
     }
   ],
-  "summary": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
+  "summary": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
   "createdAt": "2026-12-11",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L465",
+  "targetLabel": "docs/coordination/owner-rulings.md#L229",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,18 +98,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13558",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

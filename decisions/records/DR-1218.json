@@ -3,12 +3,12 @@
   "id": "DR-1218",
   "status": "decided",
   "kind": "ruling",
-  "title": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
-  "decides": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
-  "statement": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled reading in the production row, the preregistration note and the proposition.",
+  "title": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
+  "decides": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
+  "statement": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace).",
   "topics": [
     "decision-cards",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -16,12 +16,6 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
-    },
-    {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -32,28 +26,32 @@
   ],
   "options": [
     {
-      "label": "Option A: shape theorem, G a labelled reading (Recommended)",
+      "label": "Reinstate, keep N13 cited",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L231",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L231",
-      "quote": "Option A: shape theorem, G a labelled reading (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L202",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L202",
+      "quote": "Reinstate, keep N13 cited"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMK8brUj61WMdZFVxDvKEb6V"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13409",
-      "url": "https://github.com/litlfred/qou/pull/13409"
+      "ref": "#13288",
+      "url": "https://github.com/litlfred/qou/pull/13288"
     },
     {
       "kind": "file",
-      "ref": "PR #13409"
+      "ref": "`intro-named-choices.md`; audit `docs/audits/2026-12-11-n-table-drain-check.md`"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -70,19 +68,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 231"
+      "note": "from owner-rulings.md line 202"
     }
   ],
-  "summary": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
+  "summary": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L231",
+  "targetLabel": "docs/coordination/owner-rulings.md#L202",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -96,11 +93,6 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -109,7 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13409",
+        "id": "13288",
         "provider": "github",
         "repo": "litlfred/qou"
       }

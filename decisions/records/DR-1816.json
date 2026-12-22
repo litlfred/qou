@@ -3,14 +3,14 @@
   "id": "DR-1816",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Add low-degree injectivity of wedging with dΘ to prop:dq-squared (rationals in the base ring, a Darboux frame of horizontal covectors, degree below half the rank), proved in Lean…",
-  "decides": "Add low-degree injectivity of wedging with dΘ to prop:dq-squared (rationals in the base ring, a Darboux frame of horizontal covectors, degree below half the rank), proved in Lean…",
-  "statement": "Add low-degree injectivity of wedging with dΘ to prop:dq-squared (rationals in the base ring, a Darboux frame of horizontal covectors, degree below half the rank), proved in Lean; open the PR.",
+  "title": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
+  "decides": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
+  "statement": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing model Δ_S; `qbeta-counit-closed-form` is to be restated on it.",
   "topics": [
-    "lean",
-    "pull-requests",
     "beans",
     "decision-cards",
+    "mass",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -31,19 +31,31 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1637",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1637",
-      "quote": "Open the PR"
+      "ref": "docs/coordination/owner-rulings.md#L1634",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1634",
+      "quote": "9-crossing canonical word … 11-crossing production word"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1KJFeui9rpFdecWPjpZei3"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7hcDgr42u4emFWQvfrnh9h"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg6Mz4zH3vQ9HcKov3C2PLvb"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-bgxl"
+      "ref": "qou-1qsw"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-bg3w"
+    },
+    {
+      "kind": "file",
+      "ref": "`nuclear-interactions/qbeta-counit-closed-form.*`; `lean/QOU/Confinement/qbeta_energy_scale.lean` (`epsNPq`)"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -60,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1637"
+      "note": "from owner-rulings.md line 1634"
     }
   ],
-  "summary": "Add low-degree injectivity of wedging with dΘ to prop:dq-squared (rationals in the base ring, a Darboux frame of horizontal covectors, degree below half the rank), proved in Lean…",
+  "summary": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1637",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1634",
   "tags": {
     "roles": [
       "adjudicator",

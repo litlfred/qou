@@ -2,17 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1790",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it",
-  "decides": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it",
-  "statement": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it.",
+  "kind": "ruling",
+  "title": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain…",
+  "decides": "Admit the stage-T3 Module.End files in PRs 15891, 15906 and 16013?",
+  "statement": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain later: `QOU/StandardModel/ConjugateSectorMassAllN.lean` (15891); the five `GaugeCommutant*` files (15906); `RankTwoProductFormModel.lean` and `RankTwoProductFormGlue.lean` (16013). The steward lands 15891, 15906, then 16013.",
   "topics": [
+    "lean",
     "merge",
     "pull-requests",
     "decision-cards",
-    "paper",
-    "site",
-    "q0"
+    "swarm"
   ],
   "participants": [
     {
@@ -28,28 +27,34 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1079",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1079",
-      "quote": "Merge, then re-pin"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7SnGeUSiZts7CDwWjvPxG8"
+      "ref": "docs/coordination/owner-rulings.md#L39",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L39",
+      "quote": "Admit all three at T3"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#17225",
-      "url": "https://github.com/litlfred/qou/pull/17225"
+      "ref": "#15891",
+      "url": "https://github.com/litlfred/qou/pull/15891"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15906",
+      "url": "https://github.com/litlfred/qou/pull/15906"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#16013",
+      "url": "https://github.com/litlfred/qou/pull/16013"
     },
     {
       "kind": "file",
-      "ref": "PR #17225"
+      "ref": "PRs #15891, #15906, #16013"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -66,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1079"
+      "note": "from owner-rulings.md line 39"
     }
   ],
-  "summary": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it",
+  "summary": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain…",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1079",
+  "targetLabel": "docs/coordination/owner-rulings.md#L39",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,7 +104,19 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "17225",
+        "id": "15891",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15906",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "16013",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,16 +3,16 @@
   "id": "DR-1328",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "All five ranked accuracy attacks from the audit `2026-12-13-recent-results-vs-accuracy-gaps.md` §3.1–3.5 start as preregistered tests: the strong deficit as the first connected…",
-  "decides": "All five ranked accuracy attacks from the audit `2026-12-13-recent-results-vs-accuracy-gaps.md` §3.1–3.5 start as preregistered tests: the strong deficit as the first connected…",
-  "statement": "All five ranked accuracy attacks from the audit `2026-12-13-recent-results-vs-accuracy-gaps.md` §3.1–3.5 start as preregistered tests: the strong deficit as the first connected cluster term, ⁴He/⁶Li as the first nuclei with cycles, β asymmetry from a q-Haar average of the edge weight, the deuteron unlike-share from the spin–isospin split (selection hazard noted), and the neutron Q_β second-order gap on the (2,1) block.",
+  "title": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the…",
+  "decides": "Adopt the trace-based crossing energy in the paper?",
+  "statement": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the general bound `d ≤ p + m` with equality on homogeneous words is cited (Morton–Franks–Williams), and the cases the corpus uses are proved in Lean.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
+    "paper",
     "nuclear",
-    "mass",
-    "q0",
-    "accuracy",
-    "terminology",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -31,32 +31,24 @@
   ],
   "options": [
     {
-      "label": "All five",
+      "label": "Derive sinh part from a trace",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1486",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1486",
-      "quote": "All five"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBqsXFuUv4NNncBFc8L5dE9"
+      "ref": "docs/coordination/owner-rulings.md#L1297",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1297",
+      "quote": "Derive sinh part from a trace … Adopt, citing MFW … lean prove"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14125",
-      "url": "https://github.com/litlfred/qou/pull/14125"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14125"
+      "ref": "#14190",
+      "url": "https://github.com/litlfred/qou/pull/14190"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -73,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1486"
+      "note": "from owner-rulings.md line 1297"
     }
   ],
-  "summary": "All five ranked accuracy attacks from the audit `2026-12-13-recent-results-vs-accuracy-gaps.md` §3.1–3.5 start as preregistered tests: the strong deficit as the first connected…",
+  "summary": "The sinh channel of the crossing energy is the trace degree `d(β) = max deg_z P(β̂) + n − 1` (HOMFLY `z`-degree of the Ocneanu trace), so `𝔈 = (p − m) cosh λ + d(β) sinh λ`; the…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1486",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1297",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,7 +98,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14125",
+        "id": "14190",
         "provider": "github",
         "repo": "litlfred/qou"
       }

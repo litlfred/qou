@@ -3,13 +3,13 @@
   "id": "DR-1208",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
-  "decides": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
-  "statement": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none.",
+  "title": "n–p second-order remainder: open a draft PR with the negative audit and probe now, then derive whether the electron class mass carries the tower in a degree-0 ratio (H0)",
+  "decides": "How should I continue on the n–p remainder?",
+  "statement": "n–p second-order remainder: open a draft PR with the negative audit and probe now, then derive whether the electron class mass carries the tower in a degree-0 ratio (H0).",
   "topics": [
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "accuracy",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -20,12 +20,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -34,34 +28,51 @@
   ],
   "options": [
     {
-      "label": "Keep open; list 4 candidates, none selected (Recommended)",
+      "label": "Draft PR now, then derive",
       "chosen": true
+    },
+    {
+      "label": "Derive where the tower sits",
+      "chosen": false
+    },
+    {
+      "label": "Record and stop",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1227",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1227",
-      "quote": "Keep open; list 4 candidates, none selected (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1234",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1234",
+      "quote": "Draft PR now, then derive"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgW6X1G71KNhqw5iQeScjgur"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13022",
+      "url": "https://github.com/litlfred/qou/pull/13022"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-d69e"
+      "ref": "qou-np2o"
     },
     {
       "kind": "file",
-      "ref": "coordinator thread; gap-scout 2026-12-10 §B C5"
+      "ref": "`docs/audits/2026-12-08-np-second-order-remainder.md`; issue #13022; bean qou-np2o"
     }
   ],
-  "decidedAt": "2026-12-10",
-  "raisedAt": "2026-12-10",
+  "decidedAt": "2026-12-08",
+  "raisedAt": "2026-12-08",
   "history": [
     {
-      "at": "2026-12-10",
+      "at": "2026-12-08",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -71,19 +82,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1227"
+      "note": "from owner-rulings.md line 1234"
     }
   ],
-  "summary": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
-  "createdAt": "2026-12-10",
+  "summary": "n–p second-order remainder: open a draft PR with the negative audit and probe now, then derive whether the electron class mass carries the tower in a degree-0 ratio (H0)",
+  "createdAt": "2026-12-08",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1227",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1234",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -97,16 +107,18 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13022",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

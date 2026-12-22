@@ -2,14 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1745",
   "status": "decided",
-  "kind": "ruling",
-  "title": "α_EM is recorded as a chiral element of the aether ring: with s = q^{1/2}, its numerator q⁻¹ = s⁻² is two same-direction square-root steps and is not bar-invariant, while [9][10]…",
-  "decides": "α's q⁻¹ isn't in the vacuum ring; what should follow?",
-  "statement": "α_EM is recorded as a chiral element of the aether ring: with s = q^{1/2}, its numerator q⁻¹ = s⁻² is two same-direction square-root steps and is not bar-invariant, while [9][10] lies in the vacuum ring. One step leaves the vacuum ring; a second step returns only if it is the bar (backscatter) image (norm 1, trace δ). α is kept; no number moves.",
+  "kind": "standing-rule",
+  "title": "`QOU/Transcendental/Knot/MilnorCrofton.lean` (Milnor's bound κ ≥ 2πμ for closed polygons, Crofton by measure) is admitted past the transcendental-per-theorem strangler, baseline…",
+  "decides": "`QOU/Transcendental/Knot/MilnorCrofton.lean` (Milnor's bound κ ≥ 2πμ for closed polygons, Crofton by measure) is admitted past the transcendental-per-theorem strangler, baseline…",
+  "statement": "`QOU/Transcendental/Knot/MilnorCrofton.lean` (Milnor's bound κ ≥ 2πμ for closed polygons, Crofton by measure) is admitted past the transcendental-per-theorem strangler, baseline 37.",
   "topics": [
+    "lean",
     "decision-cards",
-    "alpha-em",
-    "swarm"
+    "transcendental",
+    "knots"
   ],
   "participants": [
     {
@@ -25,41 +26,34 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Record it, keep α",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L47",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L47",
-      "quote": "Square root is the quadratic extension of the vacuum ring. Need two steps to get back down to an observable. … Check The quadratic extension. One step takes you outside of observables. The second step takes you back … Record it, keep α"
+      "ref": "docs/coordination/owner-rulings.md#L1608",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1608"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4V9a4rPZPaT3QxgZwsuFK5"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#16848",
-      "url": "https://github.com/litlfred/qou/pull/16848"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-okca"
+      "ref": "#16450",
+      "url": "https://github.com/litlfred/qou/pull/16450"
     },
     {
       "kind": "file",
-      "ref": "`mass-theory/em-coupling-projection.md`; PR #16848; project files `bohr-kappa-2026-12-21/` (PREREG-sqrt, RESULTS-sqrt); bean qou-okca"
+      "ref": "PR #16450"
     }
   ],
-  "decidedAt": "2026-12-21",
-  "raisedAt": "2026-12-21",
+  "decidedAt": "2026-12-20",
+  "raisedAt": "2026-12-20",
   "history": [
     {
-      "at": "2026-12-21",
+      "at": "2026-12-20",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -69,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 47"
+      "note": "from owner-rulings.md line 1608"
     }
   ],
-  "summary": "α_EM is recorded as a chiral element of the aether ring: with s = q^{1/2}, its numerator q⁻¹ = s⁻² is two same-direction square-root steps and is not bar-invariant, while [9][10]…",
-  "createdAt": "2026-12-21",
-  "priority": "high",
+  "summary": "`QOU/Transcendental/Knot/MilnorCrofton.lean` (Milnor's bound κ ≥ 2πμ for closed polygons, Crofton by measure) is admitted past the transcendental-per-theorem strangler, baseline…",
+  "createdAt": "2026-12-20",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L47",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1608",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +96,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "16848",
+        "id": "16450",
         "provider": "github",
         "repo": "litlfred/qou"
       }

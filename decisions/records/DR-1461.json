@@ -2,17 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1461",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n",
-  "decides": "Open a PR saying T and 3He share one optimal partition at A=3?",
-  "statement": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n. The earlier \"different supports\" are marked as a vertex artefact in the three positive-sector probes, and the T/³He separation citation is refuted.",
+  "kind": "ruling",
+  "title": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
+  "decides": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
+  "statement": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes (S-REST-5, qou-fqbv), and Lean that exists only on old branches stays there (L8, qou-dhsi). For C5 editorial references (qou-f2ri), L4 `lean.ref` rows (qou-fsw2), L6 orphan Lean files (qou-193h) and C9 bibliography steps B3, B4, B6 (qou-8tlx), an agent brings one short list each with a proposed answer per item.",
   "topics": [
-    "pull-requests",
-    "beans",
+    "lean",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -31,35 +27,55 @@
   ],
   "options": [
     {
-      "label": "PR: certificate + fix probe notes",
+      "label": "Close 3 as they are, list the 4",
       "chosen": true
-    },
-    {
-      "label": "PR: certificate only",
-      "chosen": false
-    },
-    {
-      "label": "Hold on the branch",
-      "chosen": false
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1340",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1340",
-      "quote": "PR: certificate + fix probe notes"
+      "ref": "docs/coordination/owner-rulings.md#L144",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L144",
+      "quote": "Close 3 as they are, list the 4"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-sprt"
+      "ref": "qou-be7o"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fqbv"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dhsi"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-f2ri"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fsw2"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-193h"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-8tlx"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sfms"
     },
     {
       "kind": "file",
-      "ref": "`computations/probes/sprt_exact_optimal_partition/`; bean qou-sprt"
+      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-R-rulings.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -76,14 +92,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1340"
+      "note": "from owner-rulings.md line 144"
     }
   ],
-  "summary": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n",
+  "summary": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
   "createdAt": "2026-12-15",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1340",
+  "targetLabel": "docs/coordination/owner-rulings.md#L144",
   "tags": {
     "roles": [
       "adjudicator",

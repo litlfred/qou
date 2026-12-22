@@ -3,15 +3,13 @@
   "id": "DR-1307",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
-  "decides": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
-  "statement": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the per-axis reflection is the one conditional input (conj:os-reflection-positivity-from-reeb). Full ruling row in PR 14183.",
+  "title": "N1 (photon) is relabelled a Reading and leaves the count of named choices (20 → 19)",
+  "decides": "N1 (photon) is relabelled a Reading and leaves the count of named choices (20 → 19)",
+  "statement": "N1 (photon) is relabelled a Reading and leaves the count of named choices (20 → 19).",
   "topics": [
     "pull-requests",
     "decision-cards",
-    "named-choices",
-    "conjectures",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -21,30 +19,40 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Relabel N1 as a Reading (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1278",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1278"
+      "ref": "docs/coordination/owner-rulings.md#L1275",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1275",
+      "quote": "Relabel N1 as a Reading (Recommended)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuPNMueVxn9VAtUcF4fEUUeP"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14071",
+      "url": "https://github.com/litlfred/qou/pull/14071"
+    },
+    {
       "kind": "file",
-      "ref": "N-table thread"
+      "ref": "thread \"Close the N-table choices\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -61,19 +69,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1278"
+      "note": "from owner-rulings.md line 1275"
     }
   ],
-  "summary": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
+  "summary": "N1 (photon) is relabelled a Reading and leaves the count of named choices (20 → 19)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1278",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1275",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -87,16 +94,18 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14071",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

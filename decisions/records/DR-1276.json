@@ -3,14 +3,11 @@
   "id": "DR-1276",
   "status": "decided",
   "kind": "ruling",
-  "title": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental",
-  "decides": "How should the 17 new linear-algebra modules pass the strangler check?",
-  "statement": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental.",
+  "title": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
+  "decides": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
+  "statement": "Try to derive premise (a) (ad x as a functional on the aether) before any core change.",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "transcendental",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,23 +25,32 @@
   ],
   "options": [
     {
-      "label": "Admit them (Strangler-admit line)",
+      "label": "Try to derive (a) first",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L185",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L185",
-      "quote": "Admit them (Strangler-admit line) … Fix the strangling"
+      "ref": "docs/coordination/owner-rulings.md#L182",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L182",
+      "quote": "Try to derive (a) first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNp8UmWv3tz9hfasRbBok59"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
       "kind": "file",
-      "ref": "PR 14117; issue 14116"
+      "ref": "PR #14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -61,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 185"
+      "note": "from owner-rulings.md line 182"
     }
   ],
-  "summary": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental",
+  "summary": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L185",
+  "targetLabel": "docs/coordination/owner-rulings.md#L182",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +97,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

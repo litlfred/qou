@@ -2,14 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1794",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
-  "decides": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
-  "statement": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin.",
+  "kind": "ruling",
+  "title": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and…",
+  "decides": "Redo the N51/N54 production change on current main?",
+  "statement": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and N = 126 parents use the same BCS rule once each level set includes the closure's hole level. The production selected constants are now N52 and N53. Only the α half-life check moves (six-emitter median 1.348 → 0.842 dex).",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "paper"
+    "named-choices"
   ],
   "participants": [
     {
@@ -27,7 +26,11 @@
   ],
   "options": [
     {
-      "label": "A. Regenerate, old copies to the bin",
+      "label": "Adopt both",
+      "chosen": true
+    },
+    {
+      "label": "Redo it on current main",
       "chosen": true
     }
   ],
@@ -35,20 +38,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1612",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1612",
-      "quote": "A. Regenerate, old copies to the bin"
+      "ref": "docs/coordination/owner-rulings.md#L46",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L46",
+      "quote": "Adopt both … Redo it on current main"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#17121",
-      "url": "https://github.com/litlfred/qou/pull/17121"
+      "ref": "#14615",
+      "url": "https://github.com/litlfred/qou/pull/14615"
     },
     {
       "kind": "file",
-      "ref": "thread \"Probe lattice stiffness and anisotropy\""
+      "ref": "`intro-named-choices.md` N51, N54; `lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `computations/probes/nk51_nk54_arm_spectrum/`; issue #14615"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1612"
+      "note": "from owner-rulings.md line 46"
     }
   ],
-  "summary": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
+  "summary": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and…",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1612",
+  "targetLabel": "docs/coordination/owner-rulings.md#L46",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "17121",
+        "id": "14615",
         "provider": "github",
         "repo": "litlfred/qou"
       }

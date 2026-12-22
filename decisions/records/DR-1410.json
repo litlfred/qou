@@ -3,13 +3,15 @@
   "id": "DR-1410",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours…",
-  "decides": "What should be the categorical basis for telling electron, pion and kaon apart?",
-  "statement": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours with a coloured-trace probe (A) and the q-order route (C) are the backups.",
+  "title": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
+  "decides": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
+  "statement": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to fsh-guts, nothing deleted.",
   "topics": [
+    "lean",
     "decision-cards",
     "mass",
-    "knots"
+    "transcendental",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,31 +29,27 @@
   ],
   "options": [
     {
-      "label": "Confinement first",
+      "label": "StandardModel.Particles only",
       "chosen": true
-    },
-    {
-      "label": "Strand colours, then probe",
-      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1449",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1449",
-      "quote": "Confinement first … then A and C as backip"
+      "ref": "docs/coordination/owner-rulings.md#L1447",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1447",
+      "quote": "StandardModel.Particles only"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg57qh5wXZA47TbpAL3teUWZ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQsjHkvm5vSaqUCUnuqU5AB"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; `docs/audits/2026-12-14-particle-labels-confinement.md`"
+      "ref": "thread \"Plan the paper's illustrations\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -68,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1449"
+      "note": "from owner-rulings.md line 1447"
     }
   ],
-  "summary": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours…",
+  "summary": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1449",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1447",
   "tags": {
     "roles": [
       "adjudicator",

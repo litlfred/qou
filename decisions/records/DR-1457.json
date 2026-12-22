@@ -3,15 +3,14 @@
   "id": "DR-1457",
   "status": "decided",
   "kind": "ruling",
-  "title": "N-table: work all four tractable items",
-  "decides": "N-table: work all four tractable items",
-  "statement": "N-table: work all four tractable items. (1) Prove the negative kink lemma ptr(β⁻¹) = θ⁻¹ in Lean (N32 lead); (2) retire N67 into N64 (derived given the periodic lattice, PR 14191); (3) admit N68 to the ratchet baseline (it landed 2026-12-14 under the owner card \"V0 simple + cite Podleś\" but was not admitted) and drop N47's stale \"retiring N43 / N44\" wording (both reinstated by the 2026-12-11 card); (4) test whether the TL-from-rigidity work gives End(V₀) = R. Register 21 → 20 counted.",
+  "title": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
+  "decides": "Open a draft math PR for the proved photon mode norm 1/(2ω)?",
+  "statement": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon section of Bring's surface (moved with the other photon blocks to the section \"The photon\" of Particles defined): statement, narrative proof, Lean link. The density of photon modes stays a named premise.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "nuclear",
-    "named-choices",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -28,23 +27,30 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Also add a proposition block",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L143",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L143",
-      "quote": "all … Negative kink lemma (N32) … Retire N67 into N64 … Fix register bookkeeping … Test N68 against TL rigidity"
+      "ref": "docs/coordination/owner-rulings.md#L140",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L140",
+      "quote": "Also add a proposition block"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-nt00"
+      "kind": "pull-request",
+      "ref": "#14607",
+      "url": "https://github.com/litlfred/qou/pull/14607"
     },
     {
       "kind": "file",
-      "ref": "`intro-named-choices.md`; `scripts/named-choices-baseline.json`; PR 14191; milestone `qou-nt00`"
+      "ref": "issue #14607; `QOU/StandardModel/PhotonModeNorm.lean`; `computations/probes/photon_mode_norm/`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -61,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 143"
+      "note": "from owner-rulings.md line 140"
     }
   ],
-  "summary": "N-table: work all four tractable items",
+  "summary": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L143",
+  "targetLabel": "docs/coordination/owner-rulings.md#L140",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +97,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14607",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

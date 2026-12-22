@@ -3,14 +3,12 @@
   "id": "DR-1753",
   "status": "decided",
   "kind": "ruling",
-  "title": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
-  "decides": "How should α's q⁻¹ be read, given the jet result?",
-  "statement": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and backscatter, is q⁻²; q⁻¹ equals a round trip only in the half-power convention. No number moves. The charge-symmetric placement in the Coulomb Green term is: both charges couple through the q-jet and the field pairs ⟨dφ, d_qφ⟩.",
+  "title": "α_EM is recorded as a chiral element of the aether ring: with s = q^{1/2}, its numerator q⁻¹ = s⁻² is two same-direction square-root steps and is not bar-invariant, while [9][10]…",
+  "decides": "α's q⁻¹ isn't in the vacuum ring; what should follow?",
+  "statement": "α_EM is recorded as a chiral element of the aether ring: with s = q^{1/2}, its numerator q⁻¹ = s⁻² is two same-direction square-root steps and is not bar-invariant, while [9][10] lies in the vacuum ring. One step leaves the vacuum ring; a second step returns only if it is the bar (backscatter) image (norm 1, trace δ). α is kept; no number moves.",
   "topics": [
-    "lean",
     "decision-cards",
     "alpha-em",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -29,35 +27,32 @@
   ],
   "options": [
     {
-      "label": "One forward jet step",
+      "label": "Record it, keep α",
       "chosen": true
-    },
-    {
-      "label": "Audit q⁻² (round trip)",
-      "chosen": false
-    },
-    {
-      "label": "Record as convention, stop",
-      "chosen": false
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L55",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L55",
-      "quote": "q factor form QO and Qou axioms on jet … One forward jet step"
+      "ref": "docs/coordination/owner-rulings.md#L47",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L47",
+      "quote": "Square root is the quadratic extension of the vacuum ring. Need two steps to get back down to an observable. … Check The quadratic extension. One step takes you outside of observables. The second step takes you back … Record it, keep α"
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
+    },
     {
       "kind": "bean",
       "ref": "qou-okca"
     },
     {
       "kind": "file",
-      "ref": "project files `bohr-kappa-2026-12-21/` (PREREG-jet, RESULTS-jet, PREREG-forward, RESULTS-forward); bean qou-okca"
+      "ref": "`mass-theory/em-coupling-projection.md`; PR #16848; project files `bohr-kappa-2026-12-21/` (PREREG-sqrt, RESULTS-sqrt); bean qou-okca"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -74,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 55"
+      "note": "from owner-rulings.md line 47"
     }
   ],
-  "summary": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
+  "summary": "α_EM is recorded as a chiral element of the aether ring: with s = q^{1/2}, its numerator q⁻¹ = s⁻² is two same-direction square-root steps and is not bar-invariant, while [9][10]…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L55",
+  "targetLabel": "docs/coordination/owner-rulings.md#L47",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

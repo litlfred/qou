@@ -3,14 +3,12 @@
   "id": "DR-1303",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open questions form a hierarchy: report only the top-level seven choices (N1 photon, N46 fibre growth, N18 and N20 mass-tower extensivity, N43 spin-orbit normalisation, N64…",
-  "decides": "Open questions form a hierarchy: report only the top-level seven choices (N1 photon, N46 fibre growth, N18 and N20 mass-tower extensivity, N43 spin-orbit normalisation, N64…",
-  "statement": "Open questions form a hierarchy: report only the top-level seven choices (N1 photon, N46 fibre growth, N18 and N20 mass-tower extensivity, N43 spin-orbit normalisation, N64 long-wavelength action, N67 fat cell complex); the other 13 are dependents nested under the root each rests on.",
+  "title": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
+  "decides": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
+  "statement": "The K_L→μe comparison probe is excluded from the exact-compute ratchet.",
   "topics": [
-    "pull-requests",
-    "mass",
-    "named-choices",
-    "q0"
+    "decision-cards",
+    "paper"
   ],
   "participants": [
     {
@@ -26,24 +24,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Exclude it, comparison only",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1274",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1274",
-      "quote": "I though open questions = hierarchy, so we should report then only top level seven"
+      "ref": "docs/coordination/owner-rulings.md#L1271",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1271",
+      "quote": "Exclude it, comparison only"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14071",
-      "url": "https://github.com/litlfred/qou/pull/14071"
+      "ref": "#14091",
+      "url": "https://github.com/litlfred/qou/pull/14091"
     },
     {
       "kind": "file",
-      "ref": "thread \"Close the N-table choices\""
+      "ref": "PR #14091"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -60,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1274"
+      "note": "from owner-rulings.md line 1271"
     }
   ],
-  "summary": "Open questions form a hierarchy: report only the top-level seven choices (N1 photon, N46 fibre growth, N18 and N20 mass-tower extensivity, N43 spin-orbit normalisation, N64…",
+  "summary": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1274",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1271",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,7 +97,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14071",
+        "id": "14091",
         "provider": "github",
         "repo": "litlfred/qou"
       }

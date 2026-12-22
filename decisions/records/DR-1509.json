@@ -3,13 +3,17 @@
   "id": "DR-1509",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off",
-  "decides": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off",
-  "statement": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off.",
+  "title": "The 23 slice-04 beans that ask for a cited result to be formalised in Lean: the 9 blocks that already have Lean are checked independently, those that pass close on evidence and…",
+  "decides": "What should happen to the 23 slice-04 beans asking to formalise cited results?",
+  "statement": "The 23 slice-04 beans that ask for a cited result to be formalised in Lean: the 9 blocks that already have Lean are checked independently, those that pass close on evidence and the gaps are recorded; then the 8 cited results with no Lean are formalised one PR at a time, ring-first, under the strangler checks.",
   "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "q0",
-    "conjectures"
+    "transcendental",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,23 +29,25 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Also formalise the 8",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1389",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1389"
+      "ref": "docs/coordination/owner-rulings.md#L1386",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1386",
+      "quote": "Also formalise the 8"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14939",
-      "url": "https://github.com/litlfred/qou/pull/14939"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Define and report the T3 braid conjectures\""
+      "ref": "`docs/audits/2026-12-15-slice04-cited-lean-review.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -58,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1389"
+      "note": "from owner-rulings.md line 1386"
     }
   ],
-  "summary": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off",
+  "summary": "The 23 slice-04 beans that ask for a cited result to be formalised in Lean: the 9 blocks that already have Lean are checked independently, those that pass close on evidence and…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1389",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1386",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,13 +94,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14939",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

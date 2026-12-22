@@ -2,17 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1363",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
-  "decides": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
-  "statement": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`.",
+  "kind": "ruling",
+  "title": "Tell the open accuracy PRs #14125 and #14227 that their targets come from the tetrahedral arm, by one PR comment each",
+  "decides": "Tell the open accuracy PRs #14125 and #14227 that their targets come from the tetrahedral arm, by one PR comment each",
+  "statement": "Tell the open accuracy PRs #14125 and #14227 that their targets come from the tetrahedral arm, by one PR comment each.",
   "topics": [
     "pull-requests",
     "decision-cards",
-    "paper",
-    "conjectures",
-    "knots",
-    "swarm"
+    "accuracy"
   ],
   "participants": [
     {
@@ -28,32 +25,35 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Comment on both PRs",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1291",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1291",
-      "quote": "That seems that we should put the block in conjecturally. … Open the PR now"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHqkri5Fmwwnzwrka9AymWD"
+      "ref": "docs/coordination/owner-rulings.md#L193",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L193",
+      "quote": "Comment on both PRs … Once these are fixed to work on the errors themselves"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14235",
-      "url": "https://github.com/litlfred/qou/pull/14235"
+      "ref": "#14125",
+      "url": "https://github.com/litlfred/qou/pull/14125"
     },
     {
-      "kind": "bean",
-      "ref": "qou-60sp"
+      "kind": "pull-request",
+      "ref": "#14227",
+      "url": "https://github.com/litlfred/qou/pull/14227"
     },
     {
       "kind": "file",
-      "ref": "PR #14235, bean `qou-60sp`"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\"; project file error-map-2026-12-14/"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1291"
+      "note": "from owner-rulings.md line 193"
     }
   ],
-  "summary": "The Bring theta braid-labelling result enters the paper as a conjecture block, `conj:bring-equivariant-braid-labellings`",
+  "summary": "Tell the open accuracy PRs #14125 and #14227 that their targets come from the tetrahedral arm, by one PR comment each",
   "createdAt": "2026-12-14",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1291",
+  "targetLabel": "docs/coordination/owner-rulings.md#L193",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,7 +103,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14235",
+        "id": "14125",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14227",
         "provider": "github",
         "repo": "litlfred/qou"
       }

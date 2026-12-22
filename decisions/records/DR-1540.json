@@ -3,14 +3,13 @@
   "id": "DR-1540",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action",
-  "decides": "Restate the colour conjecture as a crossing-compatible Lie action?",
-  "statement": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action:",
+  "title": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
+  "decides": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
+  "statement": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute modules that run on a desktop computer, and they state the conjectured two-loop fixed-point equation for α (`conj:alpha-em-two-loop-bloch-schwinger`) with its chosen index 9 and prefactor q marked as chosen, and give q₀ ≈ 1.10998 in the abstract.",
   "topics": [
-    "decision-cards",
-    "conjectures",
-    "knots",
-    "swarm"
+    "alpha-em",
+    "q0",
+    "conjectures"
   ],
   "participants": [
     {
@@ -26,33 +25,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate as crossing-compatible Lie map",
-      "chosen": true
-    },
-    {
-      "label": "Restate plus the rank-3 iff",
-      "chosen": false
-    },
-    {
-      "label": "Keep the current wording",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1420",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1420",
-      "quote": "Restate as crossing-compatible Lie map"
+      "ref": "docs/coordination/owner-rulings.md#L1417",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1417",
+      "quote": "abstract should also emphasize exact rational forms, predictive modules w/ compute on desktop devices … we should also put in the formula for the FSC … there and in intro … also put approx value of q_0 in abstract"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/colour.json`"
+      "ref": "PR #14882"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1420"
+      "note": "from owner-rulings.md line 1417"
     }
   ],
-  "summary": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action",
+  "summary": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1420",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1417",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,6 +89,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

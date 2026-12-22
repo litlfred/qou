@@ -3,13 +3,13 @@
   "id": "DR-1288",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors",
-  "decides": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors",
-  "statement": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors. Nothing numeric moves: traces are class functions; the photon support is a property of the chosen representative.",
+  "title": "N46 (rank-two weak fibre) stays a conjecture, not an identification",
+  "decides": "N46 (rank-two weak fibre) stays a conjecture, not an identification",
+  "statement": "N46 (rank-two weak fibre) stays a conjecture, not an identification.",
   "topics": [
     "decision-cards",
     "named-choices",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -25,34 +25,22 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A. Class in B_n, joint conjugation",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1258",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1258",
-      "quote": "A. Class in B_n, joint conjugation … maybe define photon up to these conjugattions? what is impact downstream (e.g. on DEFINTION of particple is up to these conjugations?)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6GS9qUU39BkbqGH4eBcrFW"
+      "ref": "docs/coordination/owner-rulings.md#L1254",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1254"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14108",
-      "url": "https://github.com/litlfred/qou/pull/14108"
+      "kind": "bean",
+      "ref": "qou-zjf8"
     },
     {
       "kind": "file",
-      "ref": "`def:particle-conjugacy-class`, `ParticleUpToConjugacy.lean`, PR #14108"
+      "ref": "bean `qou-zjf8`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -69,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1258"
+      "note": "from owner-rulings.md line 1254"
     }
   ],
-  "summary": "A particle is the conjugacy class of its word in B_n at fixed n (no Markov stabilisation); a composite is taken up to simultaneous conjugation of all its factors",
+  "summary": "N46 (rank-two weak fibre) stays a conjecture, not an identification",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1258",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1254",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +87,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14108",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

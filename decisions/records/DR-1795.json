@@ -2,18 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1795",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Restate the nuclear shell conjecture (`conj:shell-transition-knot`) around what is true",
-  "decides": "Restate the nuclear shell conjecture around what is true?",
-  "statement": "Restate the nuclear shell conjecture (`conj:shell-transition-knot`) around what is true.",
+  "kind": "ruling",
+  "title": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them…",
+  "decides": "Mark both helium PRs ready so the merge steward merges them?",
+  "statement": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them, #14785 first.",
   "topics": [
-    "lean",
     "merge",
     "pull-requests",
     "decision-cards",
-    "nuclear",
-    "conjectures",
-    "knots"
+    "mass",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,29 +27,32 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate it honestly",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1614",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1614",
-      "quote": "Restate it honestly"
+      "ref": "docs/coordination/owner-rulings.md#L69",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L69"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFVsa6Z6S9rej7aUcVf7zn2"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJ63nDCzuEfYq3pW1CE5BgH"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14785",
+      "url": "https://github.com/litlfred/qou/pull/14785"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14834",
+      "url": "https://github.com/litlfred/qou/pull/14834"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Keep working the backlog\""
+      "ref": "thread \"Derive the Lamb 11/24 and helium\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -68,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1614"
+      "note": "from owner-rulings.md line 69"
     }
   ],
-  "summary": "Restate the nuclear shell conjecture (`conj:shell-transition-knot`) around what is true",
+  "summary": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them…",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1614",
+  "targetLabel": "docs/coordination/owner-rulings.md#L69",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,6 +99,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14785",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14834",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

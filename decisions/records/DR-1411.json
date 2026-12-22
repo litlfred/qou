@@ -3,15 +3,14 @@
   "id": "DR-1411",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
-  "decides": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
-  "statement": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of normal-form coefficients, and the γγ lepton channel `φ₀₁ψ₀ + φ₁ψ₀₁` are re-expressed through the class-function split `y_λ χ_λ` (`λ ⊢ 3`); old wording goes to fsh-guts.",
+  "title": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
+  "decides": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
+  "statement": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain proton and neutron glossary terms.",
   "topics": [
+    "lean",
     "decision-cards",
     "mass",
-    "named-choices",
-    "terminology",
-    "swarm"
+    "knots"
   ],
   "participants": [
     {
@@ -29,17 +28,27 @@
   ],
   "options": [
     {
-      "label": "A: character channels",
+      "label": "Add all, statuses as ruled",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1450",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1450",
-      "quote": "A: character channels … Choose how to replace basis-coefficient electron channels (c_e, net)"
+      "ref": "docs/coordination/owner-rulings.md#L1448",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1448",
+      "quote": "Add all, statuses as ruled"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWG4i5wGN9Fo6f3AWBxHYQA"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Plan the paper's illustrations\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -56,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1450"
+      "note": "from owner-rulings.md line 1448"
     }
   ],
-  "summary": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
+  "summary": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1450",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1448",
   "tags": {
     "roles": [
       "adjudicator",

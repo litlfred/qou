@@ -2,13 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1212",
   "status": "decided",
-  "kind": "ruling",
-  "title": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
-  "decides": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
-  "statement": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the reduction of the conjecture to the two identities.",
+  "kind": "standing-rule",
+  "title": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "decides": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "statement": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent narrative–Lean review), then drain the result-completeness backlog (baseline 194) in draft PRs of at most 15 blocks, Vol I–II first; a result that cannot be proved is reclassified to a conjecture with a tracking bean only after a corpus grep, and statement changes go back to the owner as card questions.",
   "topics": [
+    "lean",
     "merge",
+    "pull-requests",
+    "beans",
     "decision-cards",
+    "paper",
     "conjectures",
     "swarm"
   ],
@@ -34,7 +38,7 @@
   ],
   "options": [
     {
-      "label": "Merge into the conjecture; reduction as remark (Recommended)",
+      "label": "Revive 3 drafts, then drain 194 (Recommended)",
       "chosen": true
     }
   ],
@@ -42,22 +46,37 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L198",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L198",
-      "quote": "Merge into the conjecture; reduction as remark (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1231",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1231",
+      "quote": "Revive 3 drafts, then drain 194 (Recommended)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13037",
+      "url": "https://github.com/litlfred/qou/pull/13037"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13059",
+      "url": "https://github.com/litlfred/qou/pull/13059"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13103",
+      "url": "https://github.com/litlfred/qou/pull/13103"
+    },
+    {
       "kind": "file",
-      "ref": "drain batch 4"
+      "ref": "`skills/local/result-completeness.md`; PRs #13037, #13059, #13103"
     }
   ],
-  "decidedAt": "2026-12-11",
-  "raisedAt": "2026-12-11",
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
   "history": [
     {
-      "at": "2026-12-11",
+      "at": "2026-12-10",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -67,14 +86,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 198"
+      "note": "from owner-rulings.md line 1231"
     }
   ],
-  "summary": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
-  "createdAt": "2026-12-11",
-  "priority": "high",
+  "summary": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L198",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1231",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,6 +122,25 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13037",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13059",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13103",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

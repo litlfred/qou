@@ -3,12 +3,12 @@
   "id": "DR-1829",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free…",
-  "decides": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free…",
-  "statement": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free account step is left, with the key read from `HITRAN_API_KEY` or a hidden prompt and never stored, and the raw lines kept in a private store outside the repo.",
+  "title": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the…",
+  "decides": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the…",
+  "statement": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the linked declaration covers both claims of the statement; no statement change.",
   "topics": [
-    "decision-cards",
-    "site"
+    "lean",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -24,23 +24,18 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1650",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1650",
-      "quote": "Use published line tables … Use the publish line tables for now and then we can follow up later with more integrated connections"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxRs1RHvZXK8dPbmgQtsfc"
+      "ref": "docs/coordination/owner-rulings.md#L1647",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1647"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-zf3a"
+      "kind": "file",
+      "ref": "PR (q-heat combined theorem)"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -57,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1650"
+      "note": "from owner-rulings.md line 1647"
     }
   ],
-  "summary": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free…",
+  "summary": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1650",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1647",
   "tags": {
     "roles": [
       "adjudicator",

@@ -2,16 +2,11 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1759",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
-  "decides": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
-  "statement": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C (composite-beta probe, conditional on `conj:composite-beta-fns-and-3d-benchmark-qbeta`) against AME2020 ground-state Q; the bare transfer-matrix skein formula stays in each row and in `rem:spectral-decomposition-qvalue-interpretation` as an unscored baseline.",
+  "kind": "ruling",
+  "title": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
+  "decides": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
+  "statement": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up.",
   "topics": [
-    "decision-cards",
-    "paper",
-    "nuclear",
-    "accuracy",
-    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -28,23 +23,24 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1609",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1609",
-      "quote": "Score the binding-difference route"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQWwbSp3Nc8dcFTNsUgHh41"
+      "ref": "docs/coordination/owner-rulings.md#L53",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L53",
+      "quote": "Can we show that the WIC time step is really just the sub plank time step scale? Just going down the Q to the k Tower rather than up"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
+    },
+    {
       "kind": "file",
-      "ref": "`scripts/generate-accuracy-scorecard.py`; `computations/scorecard_epistemic_status.py`; `ACCURACY.md`"
+      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean` (`thermalStep_iterate`, `thermalStep_up_cancel`, `thermal_unit_eq`, `down_step_sub_planck`, `up_step_super_planck`); PR #16848"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -61,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1609"
+      "note": "from owner-rulings.md line 53"
     }
   ],
-  "summary": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
+  "summary": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
   "createdAt": "2026-12-21",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1609",
+  "targetLabel": "docs/coordination/owner-rulings.md#L53",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +87,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

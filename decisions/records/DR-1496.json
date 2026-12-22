@@ -3,13 +3,11 @@
   "id": "DR-1496",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
-  "decides": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
-  "statement": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean.",
+  "title": "Radial part of 5M/3 next, and algebraic steps of the analytic proofs move to Core where the statement allows (the strangler applied to the 5M/3 work)",
+  "decides": "Radial part of 5M/3 next, and algebraic steps of the analytic proofs move to Core where the statement allows (the strangler applied to the 5M/3 work)",
+  "statement": "Radial part of 5M/3 next, and algebraic steps of the analytic proofs move to Core where the statement allows (the strangler applied to the 5M/3 work).",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -26,12 +24,12 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1375",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1375"
+      "ref": "docs/coordination/owner-rulings.md#L1372",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1372"
     }
   ],
   "effects": [
@@ -40,12 +38,8 @@
       "ref": "qou-5m3c"
     },
     {
-      "kind": "bean",
-      "ref": "qou-5m3s"
-    },
-    {
       "kind": "file",
-      "ref": "beans qou-5m3c, qou-5m3s"
+      "ref": "thread \"Prove the c_fcc error bound\"; bean qou-5m3c"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -62,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1375"
+      "note": "from owner-rulings.md line 1372"
     }
   ],
-  "summary": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
+  "summary": "Radial part of 5M/3 next, and algebraic steps of the analytic proofs move to Core where the statement allows (the strangler applied to the 5M/3 work)",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1375",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1372",
   "tags": {
     "roles": [
       "adjudicator",

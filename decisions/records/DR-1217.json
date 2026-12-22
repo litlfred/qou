@@ -3,14 +3,16 @@
   "id": "DR-1217",
   "status": "decided",
   "kind": "ruling",
-  "title": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model…",
-  "decides": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model…",
-  "statement": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model w_tet scale), label only; (B) derive G·A from the V₀₁ like-pair edges (to the Wigner agent, which owns the V₀₁ channel split); (C) add the proposition Δ = GΩ/2 with the seniority-energy lemma as a nuclear-interactions block backed by `QuasiSpinSeniorityStaggering`.",
+  "title": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
+  "decides": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
+  "statement": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly broken → keep the proved part, move the rest into a conjecture with a bean. Drain agents apply these without new cards and list every statement change in the PR body; only genuinely novel cases come back as cards.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "nuclear",
-    "q0",
-    "terminology",
+    "paper",
+    "mass",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -35,7 +37,7 @@
   ],
   "options": [
     {
-      "label": "A: relabel arm_4 row honestly (Recommended), B: derive G·A from V₀₁ like-pair edges (Recommended), C: add Δ = GΩ/2 proposition (Recommended)",
+      "label": "Yes (Recommended)",
       "chosen": true
     }
   ],
@@ -43,20 +45,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L230",
-      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L230",
-      "quote": "A: relabel arm_4 row honestly (Recommended), B: derive G·A from V₀₁ like-pair edges (Recommended), C: add Δ = GΩ/2 proposition (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L200",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L200",
+      "quote": "Yes (Recommended) … Yes, both (Recommended) … Narrow + conjecture the rest (Recommended) … Yes, standing rule (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13409",
-      "url": "https://github.com/litlfred/qou/pull/13409"
+      "ref": "#13403",
+      "url": "https://github.com/litlfred/qou/pull/13403"
     },
     {
       "kind": "file",
-      "ref": "PR #13409; docs/audits/2026-12-11-derived-pairing-gap.md"
+      "ref": "`skills/local/result-completeness.md`; drain batches #13403 and later"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -73,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 230"
+      "note": "from owner-rulings.md line 200"
     }
   ],
-  "summary": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model…",
+  "summary": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L230",
+  "targetLabel": "docs/coordination/owner-rulings.md#L200",
   "tags": {
     "roles": [
       "adjudicator",
@@ -112,7 +114,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13409",
+        "id": "13403",
         "provider": "github",
         "repo": "litlfred/qou"
       }
