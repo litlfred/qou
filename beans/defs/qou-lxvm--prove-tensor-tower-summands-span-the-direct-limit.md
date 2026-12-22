@@ -2,7 +2,7 @@
 # qou-lxvm
 $schema: bean/1.0.0
 title: 'Prove or refute that the tensor-tower summands span the physical state space (conj:knot-eigenbasis-spanning)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 parent: qou-pcit
@@ -21,3 +21,6 @@ Proved in Lean from the decomposition (bean qou-vaxh) and the branching rule, or
 
 ## 2026-12-22
 Once the decomposition of bean qou-vaxh (lane 2, branch lane2-markov-weights) is on main, this is a direct-limit argument: every vector of V_phys comes from some V^{⊗n}. Best done on top of that branch.
+
+## 2026-12-22 claimed
+Thread "Work the backlog, lane 1 of 3 (evening)", built on lane 2's branch.
