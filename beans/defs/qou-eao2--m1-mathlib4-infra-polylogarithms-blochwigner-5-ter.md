@@ -11,7 +11,7 @@ tags:
     - polylogarithm
     - bloch-suslin
 created_at: 2026-11-19T08:19:49Z
-updated_at: 2026-12-22T18:28:28Z
+updated_at: 2026-12-22T19:16:55Z
 parent: qou-dxbw
 ---
 
@@ -117,3 +117,8 @@ Out of library scope: polylogarithm, Bloch-Wigner and Bloch-Suslin groups are no
 
 ## 2026-12-22T18:28:28Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Claimed by thread 'Complete the Standard Model and isotope results' (2026-12-22, session https://claude.ai/code/session_01Qmmkt99DZVRJ9YToqkhZCf). First slice: the Bloch-Wigner five-term relation, after checking what main already has.
+
+## 2026-12-22T19:16:55Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+2026-12-22 lane R5-F5: checked against main. Main already proves the Bloch–Wigner five-term relation (BlochWignerFiveTermInstance), the Bloch–Suslin rigidity, the pre-Bloch group of ℂ with its regulator, and that the regulator kernel is not torsion on P(ℂ). Main left open whether the kernel is torsion on B(ℂ), and stated Ramakrishnan's rigidity as the class RamakrishnanRigidity (D alone, on algBloch).
+New, local commit afdc2cf2a6 (patch in /mnt/project-files/milestone-drain-2026-12-22/f5-lean/patches/): that class is false. At the real root r of the 5_2 cubic, 3[r] ∈ algBloch has D = 0 and infinite order (an automorphism of ℂ sends r to the 5_2 shape; the image has regulator Vol(5_2) > 0). The real conjecture (Neumann–Yang §4) uses the full Bloch map to ℂ/ℚ(2), so it stays open. Lean compiles, axioms standard, KG PASS. Waiting for an owner card before any PR.
+Still open in this bean: complex Li_2 continuation identities, B_3(ℂ) and the Goncharov carriers (multi-week infra).
