@@ -404,8 +404,9 @@ theorem exists_completePath {n : ℕ} (hn : 0 < n) (hq : HeckeParams)
 end PathIndependence
 
 /-- **Headline for `thm:groebner-shirshov-energy`.** Part 1 for isolated terms,
-    Part 2 for complete reduction paths under the completed Hecke rules, at every number of
-    generators and every real `q > 0`, `q ≠ 1`, Part 3 (single Hecke step on an
+    Part 2: telescoping along any path, and one common normal form for
+    all complete reduction paths under the completed Hecke rules, at every number `n ≥ 1` of
+    generators and every real `q > 0`, `q ≠ 1`; Part 3 (single Hecke step on an
     isolated monomial), Part 4 (Hecke skein and Markov-trace evaluations over any
     commutative ring), and the short-model β-decay difference `E(p) − E(n) = −|h|`. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/groebner-shirshov-energy.md
@@ -413,12 +414,16 @@ theorem groebner_shirshov_energy_statement :
     (∀ (r : List ℕ →₀ ℝ) (w w' : List ℕ) (c : ℝ), w ∉ r.support → w' ∉ r.support →
       w'.length = w.length →
       wordEnergy (r + Finsupp.single w' c) = wordEnergy (r + Finsupp.single w c)) ∧
+    (∀ (x : List ℕ →₀ ℝ) (p : List (List ℕ →₀ ℝ)), energyPathChange x p
+      = wordEnergy ((x :: p).getLast (List.cons_ne_nil _ _)) - wordEnergy x) ∧
     (∀ (n : ℕ) (hn : 0 < n) (hq : QOU.GrobnerShirshov.Hecke.HeckeParams)
       (f : UGB.GrobnerShirshov.AlgElement (QOU.GrobnerShirshov.Hecke.HeckeGen n) ℝ),
       (∃ p, IsCompletePath hn hq f p) ∧
       ∃ nf, UGB.GrobnerShirshov.ReducesToNF (QOU.GrobnerShirshov.Hecke.heckeOrder n)
           (QOU.GrobnerShirshov.Hecke.heckeCompletedRewritingSystem n hn hq) f nf ∧
         ∀ p, IsCompletePath hn hq f p →
+          UGB.GrobnerShirshov.AlgElement.CoeffEq
+            ((f :: p).getLast (List.cons_ne_nil _ _)) nf ∧
           energyPathChange (wordCoeffs f) (p.map wordCoeffs)
             = wordEnergy (wordCoeffs nf) - wordEnergy (wordCoeffs f)) ∧
     (∀ (u v : List ℕ) (i : ℕ) (c h : ℝ),
@@ -432,11 +437,14 @@ theorem groebner_shirshov_energy_statement :
       τ w_sq₁ = h * z + 1 ∧ τ w_s₁sq_s₂ = z * (1 + h * z) ∧ τ s₁₂₁ = z * (1 + h * z)) ∧
     (∀ h : ℝ, s3Energy (shortProton h) - s3Energy (shortNeutron h) = -|h|) := by
   refine ⟨fun r w w' c hw hw' hl => lengthPreserving_step_energy_eq r w w' c hw hw' hl,
-    fun n hn hq f => ?_, heckeStep_energy_change, ?_, beta_decay_energy_sub_shortModel⟩
+    energyPath_telescopes, fun n hn hq f => ?_, heckeStep_energy_change, ?_,
+    beta_decay_energy_sub_shortModel⟩
   · obtain ⟨nf, hnf⟩ := UGB.GrobnerShirshov.normal_form_exists _ _
       (QOU.GrobnerShirshov.Hecke.heckeCompleted_rules_lc_isUnit hn hq) f
     exact ⟨exists_completePath hn hq f, nf, hnf,
-      fun p hp => energyPathChange_completePath hn hq f nf p hp hnf⟩
+      fun p hp => ⟨QOU.GrobnerShirshov.Hecke.heckeCompleted_normalForm_unique hn hq f _ nf
+        ⟨multiStep_getLast f p hp.1, hp.2⟩ hnf,
+        energyPathChange_completePath hn hq f nf p hp hnf⟩⟩
   · intro R M _ _ _ τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ he hs₁ hs₂ hs₁₂ hsq hsq₂ hcyc
     exact hecke_markov_braid_word_invariance τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂
       he hs₁ hs₂ hs₁₂ hsq hsq₂ hcyc
