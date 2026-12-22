@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L826",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L826",
+      "ref": "docs/coordination/owner-rulings.md#L830",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L830",
       "quote": "impacts to provisionally adopt huilber-space trace? how would you do, what outsladning? how derive fully? … so. this is like eigenvalues for a multidim mass functopr that collapses in archimedian? … and mass functor should take vlaues in su_2q or so?"
     }
   ],
@@ -49,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 826"
+      "note": "from owner-rulings.md line 830"
     }
   ],
   "summary": "Open-strand trace, multi-dimensional mass functional, su_q(2)-valued mass: research questions",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L826",
+  "targetLabel": "docs/coordination/owner-rulings.md#L830",
   "tags": {
     "roles": [
       "adjudicator",

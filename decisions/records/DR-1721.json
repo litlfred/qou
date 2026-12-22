@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1583",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1583"
+      "ref": "docs/coordination/owner-rulings.md#L1598",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1598"
     }
   ],
   "effects": [
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1583"
+      "note": "from owner-rulings.md line 1598"
     }
   ],
   "summary": "`prop:quantum-characteristic-classes-exists` is restated at the Čech level (lifts of a group-valued cocycle through a homomorphism with central kernel: band-valued defect, cocycle…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1583",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1598",
   "tags": {
     "roles": [
       "adjudicator",

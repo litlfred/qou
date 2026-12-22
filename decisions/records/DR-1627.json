@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1498",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1498",
+      "ref": "docs/coordination/owner-rulings.md#L1513",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1513",
       "quote": "Yes, one PR each … Yes, Lean first"
     },
     {
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1498"
+      "note": "from owner-rulings.md line 1513"
     }
   ],
   "summary": "Braid interactions is built by restatement PRs, one per step of the plan",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1498",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1513",
   "tags": {
     "roles": [
       "adjudicator",

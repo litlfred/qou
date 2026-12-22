@@ -31,8 +31,10 @@ import sys
 import mpmath as mp
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.join(ROOT, "computations"))
 sys.path.insert(0, os.path.join(ROOT, "computations", "substrate"))
 from _precision import set_compute_dps  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 set_compute_dps()
 
@@ -101,7 +103,8 @@ def main():
     check("prime19_shared_fingerprint", dH % 19 == 0 and dC % 19 == 0)
 
     # --- B. complex roots (the chiral realization) -------------------------
-    roots = mp.polyroots([1, -6, 10, -6], maxsteps=200, extraprec=200)
+    # Exact algebraic roots of y^3 - 6y^2 + 10y - 6 = 0 over Q (exact_algebraic, sdx8).
+    roots = all_roots_mp([1, -6, 10, -6])
     real_roots = [r for r in roots if abs(mp.im(r)) < mp.mpf("1e-30")]
     cplx_roots = [r for r in roots if abs(mp.im(r)) >= mp.mpf("1e-30")]
     print("\n=== B. C_Hopf roots (disc<0 ⇒ 1 real + complex pair) ===")

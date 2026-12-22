@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L554",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L554",
+      "ref": "docs/coordination/owner-rulings.md#L558",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L558",
       "quote": "2 verso"
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 554"
+      "note": "from owner-rulings.md line 558"
     }
   ],
   "summary": "The Lean library render moves to Verso",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L554",
+  "targetLabel": "docs/coordination/owner-rulings.md#L558",
   "tags": {
     "roles": [
       "adjudicator",

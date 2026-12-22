@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1208",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1208",
+      "ref": "docs/coordination/owner-rulings.md#L1214",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1214",
       "quote": "Re-derive in a separate thread … PR: new readout, D z, mark refuted … One math PR: second-row readout and convention-D z in mass-from-q-symbolic.py, bridge conjecture marked refuted with the exact ratio, witness and table regenerated, rulings row."
     },
     {
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1208"
+      "note": "from owner-rulings.md line 1214"
     }
   ],
   "summary": "The q-β spectral bridge is re-derived with the second-row skein readout V̂ = z·M₂₁ + M₂₂ (V̂(pp) = z, V̂(nn) = z − h, V̂(mix) = z − h/2), production moves to it, and…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1208",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1214",
   "tags": {
     "roles": [
       "adjudicator",

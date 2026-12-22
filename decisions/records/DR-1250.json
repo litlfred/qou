@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1244",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1244",
+      "ref": "docs/coordination/owner-rulings.md#L1250",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1250",
       "quote": "what about something saying that beta decay happens, which means q was bigger than one … So it's still a choice, but to hide to an observation … Tied to a binary operation either bit K happens or it doesn't … Like the observation of the outcome of a process, so it gets closer to the braided monoid description? … And if we can restate other things in the capital end table like that … Yes: exact sign lemma + named hypothesis … Both, as two draft PRs"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1244"
+      "note": "from owner-rulings.md line 1250"
     }
   ],
   "summary": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1244",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1250",
   "tags": {
     "roles": [
       "adjudicator",

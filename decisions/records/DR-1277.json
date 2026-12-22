@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L183",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L183",
+      "ref": "docs/coordination/owner-rulings.md#L187",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L187",
       "quote": "do small QOU axiom change... presheaf and roots on overlap.... is that part of torsor machinery?"
     }
   ],
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 183"
+      "note": "from owner-rulings.md line 187"
     }
   ],
   "summary": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L183",
+  "targetLabel": "docs/coordination/owner-rulings.md#L187",
   "tags": {
     "roles": [
       "adjudicator",

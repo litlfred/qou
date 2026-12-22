@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1105",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1105",
+      "ref": "docs/coordination/owner-rulings.md#L1111",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1111",
       "quote": "Refresh all four rows … Hecke and colour rows only … Three rows, skip hypercharge … Change nothing"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1105"
+      "note": "from owner-rulings.md line 1111"
     }
   ],
   "summary": "Refresh the four stale Standard Model open-problem rows (faithful Hecke realisation, SU(3) colour, δ_CKM, hypercharge) to cite last week's results; every row stays open, no number…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1105",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1111",
   "tags": {
     "roles": [
       "adjudicator",

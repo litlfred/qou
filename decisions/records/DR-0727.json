@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1050",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1050",
+      "ref": "docs/coordination/owner-rulings.md#L1054",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1054",
       "quote": "Central character form"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1050"
+      "note": "from owner-rulings.md line 1054"
     }
   ],
   "summary": "N42 is read as the level-one central ℤ/6 character of SU(2) × SU(3); no Higgs-doublet block is added",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1050",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1054",
   "tags": {
     "roles": [
       "adjudicator",
