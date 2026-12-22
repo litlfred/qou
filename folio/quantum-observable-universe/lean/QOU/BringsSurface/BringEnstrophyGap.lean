@@ -1,6 +1,5 @@
 import QOU.BringsSurface.BringDualLaplacianSpectrum
 import QOU.FluidDynamics.DECNavierStokes
-import Mathlib.LinearAlgebra.BilinearMap
 
 set_option autoImplicit false
 
@@ -33,33 +32,37 @@ The bound is attained: `gapA + √5·gapB` is a non-zero mean-zero cochain with 
 `K` is any linearly ordered commutative ring with an element `s ≥ 0`, `s² = 5`. No
 division is used, no real number enters, and no measured value enters. The tables are
 those of `QOU.BringsSurface.BringAmpereWire`, built from the dart permutations.
+Operators are written as explicit finite sums over `K`; the only link to the matrix form
+is that `bringComplex` is an instance of `Complex2`, whose general decay theorem is used.
 -/
 
 namespace QOU.Brings.EnstrophyGap
 
 open QOU.Brings.AmpereWire QOU.Brings.DualLaplacianSpectrum QOU.FluidDynamics.DEC
-open Matrix
 
 /-! ## The certificate -/
 
 section Form
-variable {K V : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-  [AddCommGroup V] [Module K V]
+variable {K ι : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Fintype ι]
 
 lemma one_le_of_sq_eq_five {s : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) : 1 ≤ s := by
   by_contra h
   push_neg at h
   nlinarith
 
-/-- **The certificate.** Let `B` be a positive bilinear form, `Y` self-adjoint for `B`,
-and `w` a vector killed by `(Y² − 1)(Y² − 5)(Y − 5)`. Then `⟨w, Y w⟩ + √5 ⟨w, w⟩ ≥ 0`. -/
-theorem gap_form (B : V →ₗ[K] V →ₗ[K] K) (hpos : ∀ v, 0 ≤ B v v) (Y : V →ₗ[K] V) (hY : ∀ u v, B (Y u) v = B u (Y v))
-    {s : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) (w : V)
+/-- **The certificate.** Let `Y` be a self-adjoint map of `K`-valued functions on a
+finite set, for the standard pairing, and let `w` be killed by `(Y² − 1)(Y² − 5)(Y − 5)`.
+Then `⟨w, Y w⟩ + √5 ⟨w, w⟩ ≥ 0`. Linearity of `Y` is not needed: only the vectors
+`w, Y w, …, Y⁵ w` occur. -/
+theorem gap_form (Y : (ι → K) → ι → K)
+    (hY : ∀ u v, dotProduct (Y u) v = dotProduct u (Y v))
+    {s : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) (w : ι → K)
     (hr : Y (Y (Y (Y (Y w)))) = (5 : K) • Y (Y (Y (Y w))) + (6 : K) • Y (Y (Y w))
       - (30 : K) • Y (Y w) - (5 : K) • Y w + (25 : K) • w) :
-    0 ≤ B w (Y w) + s * B w w := by
+    0 ≤ dotProduct w (Y w) + s * dotProduct w w := by
   have h1 : 1 ≤ s := one_le_of_sq_eq_five hs h5
-  have sq : ∀ u, ∃ t, B u u = t ∧ 0 ≤ t := fun u => ⟨_, rfl, hpos u⟩
+  have sq : ∀ u : ι → K, ∃ t, dotProduct u u = t ∧ 0 ≤ t :=
+    fun u => ⟨_, rfl, dotProduct_self_nonneg' u⟩
   -- the projections to the eigenspaces `1, −1, 5, √5`, up to scale
   obtain ⟨t1, e1, p1⟩ := sq (Y (Y (Y (Y w))) - (4 : K) • Y (Y (Y w)) - (10 : K) • Y (Y w)
     + (20 : K) • Y w + (25 : K) • w)
@@ -68,13 +71,14 @@ theorem gap_form (B : V →ₗ[K] V →ₗ[K] K) (hpos : ∀ v, 0 ≤ B v v) (Y 
   obtain ⟨t4, e4, p4⟩ := sq (Y (Y (Y (Y w))) + (s - 5) • Y (Y (Y w)) - (5 * s + 1) • Y (Y w)
     + (5 - s) • Y w + (5 * s) • w)
   -- the relation, paired with `w, Y w, Y² w, Y³ w`
-  have r0 := congrArg (B w) hr
-  have r1 := congrArg (B (Y w)) hr
-  have r2 := congrArg (B (Y (Y w))) hr
-  have r3 := congrArg (B (Y (Y (Y w)))) hr
-  simp only [map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply,
-    LinearMap.smul_apply, smul_eq_mul, hY] at e1 e2 e3 e4 r0 r1 r2 r3
-  have key : 230400 * (B w (Y w) + s * B w w)
+  have r0 := congrArg (dotProduct w) hr
+  have r1 := congrArg (dotProduct (Y w)) hr
+  have r2 := congrArg (dotProduct (Y (Y w))) hr
+  have r3 := congrArg (dotProduct (Y (Y (Y w)))) hr
+  simp only [dotProduct_add, dotProduct_sub, dotProduct_smul, add_dotProduct, sub_dotProduct,
+    smul_dotProduct, smul_eq_mul] at e1 e2 e3 e4 r0 r1 r2 r3
+  simp only [hY] at e1 e2 e3 e4 r1 r2 r3
+  have key : 230400 * (dotProduct w (Y w) + s * dotProduct w w)
       = 225 * (1 + s) * t1 + 100 * (s - 1) * t2 + (5 + s) * t3 + 36 * (5 + 3 * s) * t4 := by
     linear_combination 225 * (1 + s) * e1 + 100 * (s - 1) * e2 + (5 + s) * e3
       + 36 * (5 + 3 * s) * e4
@@ -82,9 +86,10 @@ theorem gap_form (B : V →ₗ[K] V →ₗ[K] K) (hpos : ∀ v, 0 ≤ B v v) (Y 
       - (108 * s ^ 3 - 900 * s ^ 2 - 3574 * s - 2810) * r1
       - (216 * s ^ 2 - 1550 * s - 850) * r2
       - (434 * s + 310) * r3
-      - ((3600 - 10800 * s) * B w w + (4320 * s - 18720) * B w (Y w) + (10368 * s) * B w (Y (Y w))
-        + (18720 - 4320 * s) * B w (Y (Y (Y w))) + (432 * s - 3600) * B w (Y (Y (Y (Y w))))) * h5
-  have : 0 ≤ 230400 * (B w (Y w) + s * B w w) := by
+      - ((3600 - 10800 * s) * dotProduct w w + (4320 * s - 18720) * dotProduct w (Y w)
+        + (10368 * s) * dotProduct w (Y (Y w)) + (18720 - 4320 * s) * dotProduct w (Y (Y (Y w)))
+        + (432 * s - 3600) * dotProduct w (Y (Y (Y (Y w))))) * h5
+  have : 0 ≤ 230400 * (dotProduct w (Y w) + s * dotProduct w w) := by
     rw [key]
     have := sub_nonneg.2 h1
     positivity
@@ -247,13 +252,20 @@ section Action
 variable {K : Type*} [CommRing K]
 
 /-- An integer `24 × 24` table acting on 2-cochains with values in `K`. -/
-def act (M : List (List ℤ)) : (Fin 24 → K) →ₗ[K] (Fin 24 → K) where
-  toFun w i := ∑ j : Fin 24, (ent M i j : K) * w j
-  map_add' u v := by funext i; simp [mul_add, Finset.sum_add_distrib]
-  map_smul' c v := by funext i; simp [Finset.mul_sum, mul_left_comm]
+def act (M : List (List ℤ)) (w : Fin 24 → K) : Fin 24 → K :=
+  fun i => ∑ j : Fin 24, (ent M i j : K) * w j
 
 lemma act_apply (M : List (List ℤ)) (w : Fin 24 → K) (i : Fin 24) :
     act M w i = ∑ j : Fin 24, (ent M i j : K) * w j := rfl
+
+lemma act_add (M : List (List ℤ)) (u v : Fin 24 → K) : act M (u + v) = act M u + act M v := by
+  funext i; simp [act_apply, mul_add, Finset.sum_add_distrib]
+
+lemma act_sub (M : List (List ℤ)) (u v : Fin 24 → K) : act M (u - v) = act M u - act M v := by
+  funext i; simp [act_apply, mul_sub, Finset.sum_sub_distrib]
+
+lemma act_smul (M : List (List ℤ)) (c : K) (v : Fin 24 → K) : act M (c • v) = c • act M v := by
+  funext i; simp [act_apply, Finset.mul_sum, mul_left_comm]
 
 lemma act_act {M N : List (List ℤ)} (hM : IsSquare24 M) (hN : IsSquare24 N)
     (w : Fin 24 → K) : act M (act N w) = act (mulMat M N) w := by
@@ -296,7 +308,7 @@ lemma act_quintic {w : Fin 24 → K} (hw : ∑ j, w j = 0) :
     have h := act_PP v
     rw [← sub_eq_iff_eq_add] at h
     rw [← h]
-    simp only [hP, map_sub]
+    simp only [hP, act_sub]
     module
   have h := act_QY hw
   rw [hQ, hQ] at h
@@ -304,17 +316,9 @@ lemma act_quintic {w : Fin 24 → K} (hw : ∑ j, w j = 0) :
   rw [sub_eq_iff_eq_add.1 h]
   module
 
-/-- The standard pairing on 2-cochains. -/
-def pair : (Fin 24 → K) →ₗ[K] (Fin 24 → K) →ₗ[K] K :=
-  LinearMap.mk₂ K (fun u v => u ⬝ᵥ v) (fun _ _ _ => add_dotProduct _ _ _)
-    (fun _ _ _ => smul_dotProduct _ _ _) (fun _ _ _ => dotProduct_add _ _ _)
-    (fun _ _ _ => dotProduct_smul _ _ _)
-
-lemma pair_apply (u v : Fin 24 → K) : pair u v = u ⬝ᵥ v := rfl
-
 lemma act_selfadjoint (u v : Fin 24 → K) :
-    pair (act tabY u) v = pair u (act tabY v) := by
-  simp only [pair_apply, dotProduct, act_apply, Finset.sum_mul, Finset.mul_sum]
+    dotProduct (act tabY u) v = dotProduct u (act tabY v) := by
+  simp only [dotProduct, act_apply, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [tabY_symm j i]
@@ -346,20 +350,21 @@ def bringComplex : Complex2 K (Fin 30) (Fin 60) (Fin 24) where
   dd := by
     ext f v
     have := congrArg (Int.cast : ℤ → K) (d1_d0_ent f v)
-    simpa [mul_apply] using this
+    exact (by simpa using this :
+      ∑ e : Fin 60, (ent d1M f e : K) * (ent d0M e v : K) = 0)
 
 /-- The Bring map is closed and oriented: each edge lies on two pentagons with opposite
 signs. -/
-theorem bring_closed : (bringComplex K).d1ᵀ *ᵥ (fun _ => (1 : K)) = 0 := by
-  funext e
+theorem bring_closed (e : Fin 60) : ∑ f, (bringComplex K).d1 f e = 0 := by
   have h : ∑ f : Fin 24, ent d1M f e = 0 := by
     rw [← d1_col_sum_zero e, ← List.sum_ofFn]
     congr 1
   have := congrArg (Int.cast : ℤ → K) h
-  simpa [mulVec, dotProduct, bringComplex] using this
+  simpa [bringComplex] using this
 
-lemma lap2_mulVec (w : Fin 24 → K) :
-    (bringComplex K).lap2 *ᵥ w = act tabY w + (5 : K) • w := by
+/-- `Δ₂ = Y + 5` on cochains. -/
+lemma lap2_sum (w : Fin 24 → K) (i : Fin 24) :
+    ∑ j, (bringComplex K).lap2 i j * w j = act tabY w i + 5 * w i := by
   have h : ∀ i j : Fin 24, ∑ e : Fin 60, ent d1M i e * ent d1M j e = ent lap2 i j := by
     intro i j
     have hj : (j : ℕ) < d1M.length := by rw [d1M_rows.1]; exact j.2
@@ -367,13 +372,14 @@ lemma lap2_mulVec (w : Fin 24 → K) :
       (by rw [d1M_rows.1]; exact i.2) (by simp [transposeM, List.range_succ_eq_map, hj])]
     refine Finset.sum_congr rfl fun e _ => ?_
     simp [ent, transposeM, hj]
-  funext i
   have h2 : ∀ j : Fin 24, (bringComplex K).lap2 i j
       = (ent tabY i j : K) + if i = j then 5 else 0 := by
     intro j
     have := congrArg (Int.cast : ℤ → K) ((h i j).trans (lap2_ent i j))
-    simpa [Complex2.lap2, mul_apply, bringComplex, apply_ite (Int.cast : ℤ → K)] using this
-  simp [mulVec, dotProduct, h2, act_apply, add_mul, Finset.sum_add_distrib]
+    calc (bringComplex K).lap2 i j
+        = ∑ e : Fin 60, (ent d1M i e : K) * (ent d1M j e : K) := rfl
+      _ = _ := by simpa [apply_ite (Int.cast : ℤ → K)] using this
+  simp [h2, act_apply, add_mul, Finset.sum_add_distrib]
 
 end Complex
 
@@ -386,13 +392,15 @@ variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 /-- **The spectral gap of the Bring map is at least `5 − √5`.** For every mean-zero
 2-cochain, `(5 − √5)|w|² ≤ ⟨w, Δ₂ w⟩`. -/
 theorem bring_gap {s : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) (w : Fin 24 → K)
-    (hw : (fun _ => (1 : K)) ⬝ᵥ w = 0) :
-    (5 - s) * (w ⬝ᵥ w) ≤ w ⬝ᵥ ((bringComplex K).lap2 *ᵥ w) := by
-  have hw' : ∑ j, w j = 0 := by simpa [dotProduct] using hw
-  have h := gap_form pair (fun v => dotProduct_self_nonneg' v) (act tabY) act_selfadjoint
-    hs h5 w (act_quintic hw')
-  rw [lap2_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul]
-  simp only [pair_apply] at h
+    (hw : ∑ f, w f = 0) :
+    (5 - s) * ∑ f, w f * w f ≤ ∑ f, w f * ∑ g, (bringComplex K).lap2 f g * w g := by
+  have h := gap_form (act tabY) act_selfadjoint hs h5 w (act_quintic hw)
+  simp only [dotProduct] at h
+  have e : ∑ f, w f * ∑ g, (bringComplex K).lap2 f g * w g
+      = ∑ f, w f * act tabY w f + 5 * ∑ f, w f * w f := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun f _ => by rw [lap2_sum]; ring
+  rw [e]
   linarith
 
 /-- The rational part of the extremal cochain. -/
@@ -407,8 +415,8 @@ def gapB : Fin 24 → ℤ :=
 eigenvector of `Δ₂` with eigenvalue `5 − √5`. So `5 − √5` is the best constant in
 `bring_gap`. -/
 theorem gap_attained {s : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) :
-    ∃ w : Fin 24 → K, w ≠ 0 ∧ (fun _ => (1 : K)) ⬝ᵥ w = 0 ∧
-      (bringComplex K).lap2 *ᵥ w = (5 - s) • w := by
+    ∃ w : Fin 24 → K, w ≠ 0 ∧ ∑ f, w f = 0 ∧
+      ∀ f, ∑ g, (bringComplex K).lap2 f g * w g = (5 - s) * w f := by
   refine ⟨fun i => (gapA i : K) + s * gapB i, fun h => ?_, ?_, ?_⟩
   · have := congrFun h 0
     simp [gapA, gapB] at this
@@ -418,17 +426,17 @@ theorem gap_attained {s : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) :
     have hA' := congrArg (Int.cast : ℤ → K) hA
     have hB' := congrArg (Int.cast : ℤ → K) hB
     push_cast at hA' hB'
-    simp [dotProduct, Finset.sum_add_distrib, ← Finset.mul_sum, hA', hB']
+    simp [Finset.sum_add_distrib, ← Finset.mul_sum, hA', hB']
   · have hA : ∀ i : Fin 24, ∑ j : Fin 24, ent tabY i j * gapA j = -5 * gapB i := by
       decide +kernel
     have hB : ∀ i : Fin 24, ∑ j : Fin 24, ent tabY i j * gapB j = -gapA i := by
       decide +kernel
-    rw [lap2_mulVec]
-    funext i
+    intro i
+    rw [lap2_sum]
     have hA' := congrArg (Int.cast : ℤ → K) (hA i)
     have hB' := congrArg (Int.cast : ℤ → K) (hB i)
     push_cast at hA' hB'
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, act_apply, mul_add,
+    simp only [act_apply, mul_add,
       Finset.sum_add_distrib, mul_left_comm _ s, ← Finset.mul_sum, hA', hB']
     linear_combination (gapB i : K) * h5
 
@@ -437,11 +445,16 @@ Navier–Stokes system, `⟨ω, ω̇⟩ ≤ −ν (5 − √5) |ω|²`, so `d|ω
 There is no spectral hypothesis. -/
 theorem bring_enstrophy_decay {s ν : K} (hs : 0 ≤ s) (h5 : s ^ 2 = 5) (hν : 0 ≤ ν)
     (v vdot : Fin 60 → K) (p : Fin 30 → K)
-    (hNS : vdot = -((bringComplex K).d0 *ᵥ p) - ν • ((bringComplex K).lap1 *ᵥ v)) :
-    (bringComplex K).vort v ⬝ᵥ (bringComplex K).vort vdot
-      ≤ -(ν * (5 - s)) * ((bringComplex K).vort v ⬝ᵥ (bringComplex K).vort v) :=
-  (bringComplex K).enstrophy_decay_of_spectral_gap (5 - s) ν hν (bring_closed K)
-    (bring_gap hs h5) v vdot p hNS
+    (hNS : ∀ e, vdot e = -(∑ x, (bringComplex K).d0 e x * p x)
+      - ν * ∑ e', (bringComplex K).lap1 e e' * v e') :
+    ∑ f, (bringComplex K).vort v f * (bringComplex K).vort vdot f
+      ≤ -(ν * (5 - s)) * ∑ f, (bringComplex K).vort v f * (bringComplex K).vort v f := by
+  refine (bringComplex K).enstrophy_decay_of_spectral_gap (5 - s) ν hν ?_ ?_ v vdot p
+    (funext hNS)
+  · funext e
+    exact (Finset.sum_congr rfl fun f _ => mul_one _).trans (bring_closed K e)
+  · intro w hw
+    exact bring_gap hs h5 w ((Finset.sum_congr rfl fun f _ => (one_mul _).symm).trans hw)
 
 end Gap
 
