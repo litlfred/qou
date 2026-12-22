@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:45:35Z
-updated_at: 2026-12-22T11:40:00Z
+updated_at: 2026-12-22T12:20:00Z
 parent: qou-dtrs
 ---
 
@@ -47,3 +47,5 @@ PR 14202 head 74d695651. Audit section 2c.
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/12963 (#12963: Cell caps: production's geometric mean exceeds every port placement at the surface), linked 2026-12-22 when the owner chose "File all of them".
 
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/17112 (#17112: Port cap edge rule: prove min(c_u, c_v) is attained), linked 2026-12-22 when the owner chose "File all of them".
+
+2026-12-22 DONE (claim 11:40Z): VacuumRingFreshStrand.lean on branch claude/port-cap-trace-forest-7rv0kw. fresh_bond: d·τ(x·g e u) = τ(x); forest_trace: d^k τ(x P_k) = τ(x) for every k; star_trace, fourth_bond: no saturation at the 4th bond. Proves for all k what the star probe found for k <= 4. Saturation of the vacuum-ring trace can only come from strand cycles. Sorry-free, strangler diff clean. PR waits for the owner's card.
