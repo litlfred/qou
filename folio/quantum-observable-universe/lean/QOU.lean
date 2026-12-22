@@ -5778,6 +5778,7 @@ import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly.BranchDiffEqZeroOfCont
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly.EnvelopeIntegrate
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeInstance
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum.EnvelopeValue
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.HasDerivAtLogNegOfSlitPlane
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeWiring.HasDerivAtLogNegOfReal
