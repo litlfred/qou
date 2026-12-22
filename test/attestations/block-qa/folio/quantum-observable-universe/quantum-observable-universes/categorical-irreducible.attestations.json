@@ -213,6 +213,23 @@
         "severity": "major",
         "evidence": "categorical-irreducible.md: 'in which the adjoint object Ad(A) is the simple spin-1 object, that is, a simple object not isomorphic to the unit 1 ... Then Hom_C(1,Ad(A)) = 0'. lean/QOU/Core/Instanton.lean:227 theorem categorical_irreducible ... [h : HasCategoricalIrreducibility adjointObj adjointInclusion inst] : Subsingleton ((𝟙_ C) ⟶ adjointObj), where the class (Instanton.lean:155) assumes form_indistinguishes and form_mono : Mono (adjointInclusion ≫ frobHopf.frobeniusForm). categorical-irreducible-proof.md itself: 'a zero map out of a non-zero object is not a monomorphism, so the Lean hypotheses do not hold in the intended model. The Schur argument above is not formalised.'",
         "notes": "Class C: the .md hypothesis (Ad(A) simple, not iso to 1; Schur) is absent from the Lean; the Lean instead assumes trace-freeness plus Mono(ι ≫ ∫_A), which the narrative proof shows is unsatisfiable in Rep(SU(2)), so the Lean theorem is vacuous in the intended model and the narrative's Schur argument is unformalised. Fix: restate the Lean over a preadditive (abelian) C with [Simple (𝟙_ C)] [Simple Ad] (h : IsEmpty (Ad ≅ 𝟙_ C)) concluding ∀ f : 𝟙_ C ⟶ Ad, f = 0, via Mathlib's Schur lemma (isIso_of_hom_simple), and drop HasCategoricalIrreducibility."
+      },
+      {
+        "field_hash": {
+          "md": "9d69fd3e1f62",
+          "ts": "35284d43d8fb",
+          "lean": "6d906830bac8"
+        },
+        "result": "pass",
+        "evidence": "Statement equals hom_unit_adjoint_eq_zero; Schur argument correct; commentary narrowed to part (a) of observability, in the reviewer's wording.",
+        "notes": "Independent second read by a reviewer agent that did not write the block; its wording fixes are applied.",
+        "reviewed_at": "2026-12-22T10:18:30.000Z",
+        "reviewed_sha": "0f9e1139de34c6baeb2d74a432011f7f57fafb99",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae1608f6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -958,6 +975,25 @@
         "reviewed_at": "2026-08-22T00:53:12.209Z",
         "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
         "evidence": "Full read: lemma block, one sentence over the (\\mathbf{C}, A, \\tau) triple asserting \\mathrm{Hom}_{\\mathbf{C}}(\\mathbf{1},\\mathrm{Ad}(A))=0. Bold category, correct tau. No prose beyond the statement, no trap construction available."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "9d69fd3e1f62",
+          "ts": "35284d43d8fb",
+          "lean": "6d906830bac8"
+        },
+        "result": "pass",
+        "evidence": "Hypotheses satisfiable and conclusion derived, not assumed. Statement equals hom_unit_adjoint_eq_zero; Schur argument correct; commentary narrowed to part (a) of observability, in the reviewer's wording.",
+        "notes": "Independent second read by a reviewer agent that did not write the block; its wording fixes are applied.",
+        "reviewed_at": "2026-12-22T10:18:30.000Z",
+        "reviewed_sha": "0f9e1139de34c6baeb2d74a432011f7f57fafb99",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ae1608f6",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
