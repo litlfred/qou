@@ -25,3 +25,9 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/MISWAbelianisationCar
 - MISWAbelianisationCartan.lean, named above, was not found in this thread's checkout or in the fetched history of main.
 
 2026-12-22 (thread "Complete the lifting and climax-volume results"): the Cartan limit files are now on branch `claude/project-thread-r08moh`.
+
+2026-12-22 (thread "Complete the lifting and climax-volume results"): the Killing-norm identity of `eq:mi-sw-abelianisation` cannot hold as worded, even for a circle and granted the Cartan hypothesis. On branch `claude/project-thread-r08moh`, axioms propext, Classical.choice, Quot.sound only.
+
+- `no_period_norm_of_holonomy`: the integral around a circle is exp((2 pi i c) H), c the residue sum. c = 0 and c = 1 both give the identity matrix, but the periods 0 and 2 pi i differ in absolute value, so no function of the integral returns |period|.
+- `QOU.CartanTraceForm.trace_ad_cartan_sq`: the Killing form on cH is 8 c^2 over any commutative ring. So the norm makes sense on a chosen logarithm, where |K/8|^(1/2) = |c|.
+- The wording fix is the owner's choice (card). Still open: the jet prolongation step and the reduction of the surface-ordered integral to the path-ordered one.
