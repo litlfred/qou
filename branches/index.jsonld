@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-voice-measurement-observation/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-measurement-observation/_build-record.json"
+      },
+      "slug": "claude-voice-measurement-observation",
+      "branch": "claude/voice-measurement-observation",
+      "commit": "a5b5cdfdbf39f14dcd34fe855df0eeafe2536bd2",
+      "builtAt": "2026-12-22T18:06:36Z",
+      "pr": 17364,
+      "title": "docs(measurement-observation): prose without Lean names or \"we\""
+    },
+    {
       "@id": "./claude-q-dilogarithm-refutation/",
       "@type": [
         "prov:Entity",
