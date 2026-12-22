@@ -827,22 +827,6 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       units: null,
     }),
 
-    mostow_gap_4_1: Object.freeze({
-      name: "mostow_gap_4_1",
-      description:
-        "Conservative lower bound on the volume gap " +
-        "Vol(5_2) - Vol(4_1) ≈ 0.798; consumed by " +
-        "MostowRigidity.figureEight.mostow_gap. " +
-        "Deliberately coarse (0.5); the precise gap is " +
-        "gap_5_2_minus_4_1_15 in the same witness.",
-      symbol: "\\Delta_{\\mathrm{Mostow}}(4_1)",
-      witnessFile:
-        "computations/hyperbolic-volumes.witness.json",
-      witnessPath: "data.gap_lower_bound",
-      defaultPrecision: 1,
-      units: null,
-    }),
-
     // ── Frobenius Gram matrix / NF basis (H_3) ──────────────────
     // Backed by the rebuilt TR_M[5] Markov trace.  Witnesses
     // regenerated 2026-05-19 after the pyhecke.gram bug fix.

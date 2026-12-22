@@ -33,8 +33,9 @@ So `deg` is an isomorphism from the simplicial `H²` of the nerve onto `A`.
 ## Discrete Gauss–Bonnet data
 
 `TriSurface` also carries link degrees, cyclic link ranks, opposite vertices, adjacency and
-an integer per face, with `edgeBase90` and `coneDefect90 u = 90/d_u − 15` defined from them.
-`Valid` records the face-by-face Gauss–Bonnet identity scaled by `90` (it needs `d_u ∣ 90`).
+an integer per face and a common denominator `scale` of the turns, with `scaledEdgeBase` and
+`scaledConeDefect u = scale/d_u − scale/6` defined from them. `Valid` records the face-by-face
+Gauss–Bonnet identity times `scale`.
 
 No `sorry`, no axiom, no empirical input.
 
@@ -71,6 +72,8 @@ structure TriSurface (nV nE nF : ℕ) where
   isAdj : Fin nV → Fin nV → Bool
   /-- Integer Chern value of each face. -/
   faceChernInt : Fin nF → ℤ
+  /-- Common denominator of the turns: a multiple of `6` and of every link degree. -/
+  scale : ℤ
 
 namespace TriSurface
 
@@ -93,20 +96,22 @@ def face (f : Fin nF) : Finset (Fin nV) := {S.fA f, S.fB f, S.fC f}
 /-- The simplices: vertex sets inside one face. -/
 def Q (s : Finset (Fin nV)) : Prop := ∃ f, s ⊆ S.face f
 
-/-- Scaled-by-90 antisymmetric edge-holonomy base. -/
-def edgeBase90 (u v : Fin nV) : ℤ :=
+/-- Antisymmetric edge-holonomy base, times `scale`. -/
+def scaledEdgeBase (u v : Fin nV) : ℤ :=
   if S.isAdj u v then
-    (90 / (S.vertDeg u : ℤ)) * (S.linkRank u v : ℤ) -
-      (90 / (S.vertDeg v : ℤ)) * (S.linkRank v u : ℤ) +
-      (if u < v then 45 else -45)
+    (S.scale / (S.vertDeg u : ℤ)) * (S.linkRank u v : ℤ) -
+      (S.scale / (S.vertDeg v : ℤ)) * (S.linkRank v u : ℤ) +
+      (if u < v then S.scale / 2 else -(S.scale / 2))
   else 0
 
-/-- Scaled-by-90 vertex cone defect `90 (1/d_u − 1/6)`. -/
-def coneDefect90 (u : Fin nV) : ℤ := 90 / (S.vertDeg u : ℤ) - 15
+/-- Vertex cone defect `scale (1/d_u − 1/6)`. -/
+def scaledConeDefect (u : Fin nV) : ℤ :=
+  S.scale / (S.vertDeg u : ℤ) - S.scale / 6
 
 /-- The facts a concrete surface checks by `decide +kernel`. A class, so that the realised
 surface and its cover can find it. -/
 class Valid [NeZero nF] : Prop where
+  scale_ne_zero : S.scale ≠ 0
   cert : ∀ f g : Fin nF,
     S.colSum f g = (if f = g then 1 else 0) - (if f = 0 then 1 else 0)
   colD : ∀ e : Fin nE, ∑ f, S.D f e = 0
@@ -118,8 +123,8 @@ class Valid [NeZero nF] : Prop where
     ¬ (S.fA 0 ∈ S.face h ∧ S.fB 0 ∈ S.face h ∧ S.fC 0 ∈ S.face h)
   isAdj_ne : ∀ u v : Fin nV, S.isAdj u v = true → u ≠ v
   isAdj_symm : ∀ u v : Fin nV, S.isAdj v u = S.isAdj u v
-  edgeBase90_self : ∀ u : Fin nV, S.edgeBase90 u u = 0
-  edgeBase90_antisymm : ∀ u v : Fin nV, S.edgeBase90 v u = - S.edgeBase90 u v
+  scaledEdgeBase_self : ∀ u : Fin nV, S.scaledEdgeBase u u = 0
+  scaledEdgeBase_antisymm : ∀ u v : Fin nV, S.scaledEdgeBase v u = - S.scaledEdgeBase u v
   face_opp_props : ∀ f : Fin nF,
     S.isAdj (S.fA f) (S.fB f) = true ∧ S.isAdj (S.fB f) (S.fC f) = true ∧
     S.isAdj (S.fA f) (S.fC f) = true ∧
@@ -127,11 +132,11 @@ class Valid [NeZero nF] : Prop where
     S.oppPos (S.fB f) (S.fC f) = S.fA f ∧ S.oppPos (S.fC f) (S.fB f) ∉ S.face f ∧
     S.oppPos (S.fC f) (S.fA f) = S.fB f ∧ S.oppPos (S.fA f) (S.fC f) ∉ S.face f
   face_unique_of_subset : ∀ f g : Fin nF, S.face f ⊆ S.face g → f = g
-  face_gauss_bonnet_90 : ∀ f : Fin nF,
-    (S.edgeBase90 (S.fA f) (S.fB f) + S.edgeBase90 (S.fB f) (S.fC f) -
-        S.edgeBase90 (S.fA f) (S.fC f)) +
-      S.coneDefect90 (S.fA f) + S.coneDefect90 (S.fB f) + S.coneDefect90 (S.fC f) =
-      90 * S.faceChernInt f
+  face_gauss_bonnet : ∀ f : Fin nF,
+    (S.scaledEdgeBase (S.fA f) (S.fB f) + S.scaledEdgeBase (S.fB f) (S.fC f) -
+        S.scaledEdgeBase (S.fA f) (S.fC f)) +
+      S.scaledConeDefect (S.fA f) + S.scaledConeDefect (S.fB f) + S.scaledConeDefect (S.fC f) =
+      S.scale * S.faceChernInt f
 
 variable {S} [NeZero nF] [hS : S.Valid]
 

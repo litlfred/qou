@@ -54,14 +54,7 @@ open CechGerbe
 namespace TriSurface
 variable {nV nE nF : ℕ} (S : TriSurface nV nE nF)
 
-theorem real4_eq : PL.Real4 S.F0 = Genus4.Real4 S.face := by
-  ext p
-  simp only [PL.Real4, Genus4.Real4, F0, Finset.mem_image, Finset.mem_univ, true_and, Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨h0, h1, f, ⟨g, rfl⟩, hf⟩; exact ⟨h0, h1, g, hf⟩
-  · rintro ⟨h0, h1, g, hf⟩; exact ⟨h0, h1, _, ⟨g, rfl⟩, hf⟩
-
-
+theorem real4_eq : PL.Real4 S.F0 = Genus4.Real4 S.face := rfl
 
 /-- The realisation of `F0` is `Surf`. -/
 def H0 : PL.PSpace S.F0 ≃ₜ S.Surf := Homeomorph.setCongr S.real4_eq

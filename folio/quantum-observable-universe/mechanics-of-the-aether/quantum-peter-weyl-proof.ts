@@ -5,6 +5,6 @@ export default proof({
   of: "prop:quantum-peter-weyl",
   renamedFrom: ["prf:quantum-peter-weyl", "rem:quantum-peter-weyl-sketch"],
   title: "Quantum Peter--Weyl theorem for $\\mathrm{SU}_q(2)$",
-  uses: ["prop:quantum-peter-weyl", "conj:quantum-peter-weyl-casimir"],
+  uses: ["prop:quantum-peter-weyl"],
   cites: ["woronowicz1987", "klimyk-schmudgen1997"],
 });

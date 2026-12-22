@@ -22,7 +22,8 @@
     "tau-lepton",
     "fibre-functor",
     "derived",
-    "schur-weyl"
+    "schur-weyl",
+    "key-result"
   ],
   "leanRef": "qou:QOU.MassTheory.Backing.KoideFibreGenerationWeight.koide_fibre_generation_weight",
   "text": "koide-fibre-generation-weight.md",
