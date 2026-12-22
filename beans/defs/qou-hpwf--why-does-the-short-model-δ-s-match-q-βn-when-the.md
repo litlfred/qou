@@ -1,12 +1,11 @@
 ---
 # qou-hpwf
-$schema: bean/1.0.0
 title: Why does the short-model Δ_S match Q_β(n) when the 11-crossing production Δ misses by 21.5%?
 status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T15:15:31Z
+updated_at: 2026-12-22T15:49:26Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -122,3 +121,6 @@ Predictions, fixed now: (1) n-p trace goes -0.15419 -> -0.22203 (already seen in
 
 ## Result: gluon impact probe (2026-12-22)
 All three predictions pass (PR #17329, witness computations/probes/gluon-full-twist-impact.witness.json). n-p trace -0.15419 -> -0.22203 (matches paper). Atom traces move x3.4 (2H), x3.7 (4He), x15.6 (7Li), no sign flips. Swapping production needs the atom tower re-derived.
+
+
+2026-12-22 15:49Z: PR #17272 merged (structural consumers on the full twist). Remaining: production gluon re-derivation on qou-yrxx; probe PR #17329 open.
