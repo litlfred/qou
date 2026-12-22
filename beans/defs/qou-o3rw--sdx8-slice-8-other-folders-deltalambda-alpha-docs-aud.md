@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T19:00:35Z
+updated_at: 2026-12-22T19:17:47Z
 parent: qou-sdx8
 ---
 
@@ -83,3 +83,6 @@ _2026-12-22T18:28:27Z_ — Batch 1 READY PR #17528 (issue #17527, head `dcf5655f
 _2026-12-22T18:41:13Z_ — Batch 2 READY PR #17543 (Refs #17527, head `ddafae4b137b`, 10 probes / 25 call sites -> 0; cumulative 18/43 files drained, 37 call sites eliminated, KG-UPDATE PASS). Rolling into Batch 3.
 
 _2026-12-22T19:00:35Z_ — Batch 3 READY PR #17557 (Refs #17527, head `a5e9eedc73ee`, 8 probes / 9 call sites -> 0; cumulative 26/43 files drained, 46 call sites eliminated, KG-UPDATE PASS). Remaining 17 triaged (6 slow/ladder, 8 genuine PSLQ/study, 3 conv-D/measured-inverse). Rolling into Batch 4.
+
+_2026-12-22T19:17:47Z_ — Batch 4 READY PR #17566 (Refs #17527, head `cdd412473410`, 2 probes / 8 rootfind call sites -> 0; cumulative **28/43 files drained, 54 call sites eliminated** across PRs #17528, #17543, #17557, #17566, KG-UPDATE PASS).
+- Remaining 15 files triaged: 5 slow 10–21m ladders (`qbeta_ohtsuki_{kappa1_extract,higher_rungs,kappa5_exact,deformed_meridian_rungs}`, `wlambda_covariance_qinv_series_coefficients`), 8 genuine multi-term PSLQ/study files needing `exclusions.json`, 2 superseded/pre-existing conv-D (`A_operator_extract_at_level`, `alpha_em_period_qdeformation_probe`).
