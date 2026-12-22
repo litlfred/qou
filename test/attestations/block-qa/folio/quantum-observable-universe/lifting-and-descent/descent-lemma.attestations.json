@@ -141,6 +141,23 @@
         "severity": "minor",
         "evidence": "descent-lemma.ts note of 2026-12-22: 'Still not formalised: the identification of the section algebras with the operator algebras' omitted the n = 1 clause (Step 2). Independent reviewers, three rounds: mathematics correct, tower_descentHom_surjective and tower_descent_intertwines (descent-lemma.lean) match the lemma.",
         "notes": "The n = 1 clause was added to the note after this verdict, as the reviewer asked; not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "e3ec898ae5d5",
+          "ts": "49fcaaee9773",
+          "lean": "35fb30f93017",
+          "lean_statement": "19432239384c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:50:53.132Z",
+        "reviewed_sha": "36ff431104c7044a48e578ffad4ceab2e6616949",
+        "evidence": "Independent reviewers, six rounds; the last one, after every requested disclosure was added, found statement, proof and Lean in agreement on every core clause and no undisclosed clause. tower_descentHom_surjective, tower_descent_intertwines, adEnd_of_comm, descentCompression_hopf_intertwines, not_surjective_matrix_algHom, archDescentHom_surjective (descent-lemma.lean)."
       }
     ],
     "proof-statement-integrity": [
