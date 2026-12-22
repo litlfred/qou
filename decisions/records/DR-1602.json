@@ -3,14 +3,14 @@
   "id": "DR-1602",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
-  "decides": "State the CKM phase as two named premises: Hodge dual coupling, three-plus-one lines?",
-  "statement": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under Bring's `H¹` Hodge star `J`, of the down coupling) and (b) three-plus-one lines (the four non-zero `C₅` charges on `H^{1,0}(Bring)` split as three generation lines and one coupling line). Agents keep looking for a Bring reason for each.",
+  "title": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
+  "decides": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
+  "statement": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙).",
   "topics": [
-    "pull-requests",
-    "beans",
+    "lean",
     "decision-cards",
-    "conjectures"
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Name both, keep attacking",
+      "label": "Vacuum algebra Vac(V)",
       "chosen": true
     }
   ],
@@ -36,24 +36,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1470",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1470",
-      "quote": "Name both, keep attacking"
+      "ref": "docs/coordination/owner-rulings.md#L1473",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1473",
+      "quote": "Vacuum algebra Vac(V) … T(V)/(η) becomes the vacuum algebra, an algebra over the vacuum ring End(𝟙). Axiom 3(b) reads: the transcribed vacuum algebra is Noetherian."
     },
     {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMXcU61QyDe8vsAcKaoXoAKu"
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15461",
-      "url": "https://github.com/litlfred/qou/pull/15461"
-    },
-    {
       "kind": "file",
-      "ref": "`conj:ckm-hodge-dual-coupling`, `conj:ckm-three-plus-one-lines` (`appendix-standard-model/`); Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md`; PR #15461"
+      "ref": "def:fundamental-object, def:quantum-observable-universe, intro-named-choices (N46)"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -70,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1470"
+      "note": "from owner-rulings.md line 1473"
     }
   ],
-  "summary": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
+  "summary": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1470",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1473",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15461",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

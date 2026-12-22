@@ -3,15 +3,14 @@
   "id": "DR-1375",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward",
-  "decides": "Open a PR for the cup-cap TL relations from rigidity?",
-  "statement": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward.",
+  "title": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge",
+  "decides": "Re-pin sci and cat-harness-tools in qou so #13049 can merge?",
+  "statement": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge.",
   "topics": [
-    "lean",
     "merge",
-    "pull-requests",
     "decision-cards",
-    "mass"
+    "q0",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,35 +28,24 @@
   ],
   "options": [
     {
-      "label": "Draft PR, Lean only, to steward",
+      "label": "Yes, re-pin and merge #13049",
       "chosen": true
-    },
-    {
-      "label": "Fold into the Bridge A P1 PR",
-      "chosen": false
-    },
-    {
-      "label": "Hold on the branch",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1307",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1307",
-      "quote": "Draft PR, Lean only, to steward … Keep working"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4xmGegvBmbTHfc7t7dTztv"
+      "ref": "docs/coordination/owner-rulings.md#L1310",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1310",
+      "quote": "Yes, re-pin and merge #13049 … Yes, all four to main"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "thread \"Derive TL relations from rigidity on V^⊗n\"; branch `claude/cupcap-tl-rigidity-1214`; audit docs/audits/2026-12-08-bridge-a-p1-from-aether.md §2d"
+      "kind": "pull-request",
+      "ref": "#13049",
+      "url": "https://github.com/litlfred/qou/pull/13049"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -74,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1307"
+      "note": "from owner-rulings.md line 1310"
     }
   ],
-  "summary": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward",
+  "summary": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1307",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1310",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,6 +92,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13049",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

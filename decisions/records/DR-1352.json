@@ -3,12 +3,14 @@
   "id": "DR-1352",
   "status": "decided",
   "kind": "ruling",
-  "title": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
-  "decides": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
-  "statement": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring; convention D as a ribbon fact), plus step 5 (live blocks = audible blocks) and step 6 (the reading-3 / γγ ILP restated through the ribbon twist, constraints proved, and a preregistered twist-exponent cost probe).",
+  "title": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
+  "decides": "Rename the 13 new question-style titles as drafted?",
+  "statement": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted.",
   "topics": [
-    "pull-requests",
     "decision-cards",
+    "paper",
+    "site",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "All four, in order",
+      "label": "Apply all 13 as drafted",
       "chosen": true
     }
   ],
@@ -35,20 +37,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L164",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L164",
-      "quote": "All four, in order … Constraints plus twist cost … Add proposition. … Try twist exponent."
+      "ref": "docs/coordination/owner-rulings.md#L167",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L167",
+      "quote": "Apply all 13 as drafted"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14296",
-      "url": "https://github.com/litlfred/qou/pull/14296"
-    },
-    {
       "kind": "file",
-      "ref": "issue #14296; audit https://claude.ai/artifact/Fefr6KLyuYfuP5FBqRyYhT"
+      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §E"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -65,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 164"
+      "note": "from owner-rulings.md line 167"
     }
   ],
-  "summary": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
+  "summary": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L164",
+  "targetLabel": "docs/coordination/owner-rulings.md#L167",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,13 +92,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14296",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

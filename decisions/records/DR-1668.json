@@ -3,15 +3,13 @@
   "id": "DR-1668",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The canonical Q_β ladder gets its own definition block, and the closed-form conjecture gets a note that its closed forms fail at z = q³/(q²+1)",
-  "decides": "Add the canonical Q_β ladder definition and the closed-form note?",
-  "statement": "The canonical Q_β ladder gets its own definition block, and the closed-form conjecture gets a note that its closed forms fail at z = q³/(q²+1).",
+  "title": "Odd-odd label conflict: score both uses on one table",
+  "decides": "How should I settle the odd-odd label conflict between binding and β-decay Q?",
+  "statement": "Odd-odd label conflict: score both uses on one table.",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "conjectures",
-    "swarm"
+    "nuclear"
   ],
   "participants": [
     {
@@ -29,32 +27,21 @@
   ],
   "options": [
     {
-      "label": "Add both",
+      "label": "Score both uses on one table",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1538",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1538",
-      "quote": "Add both"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#15808",
-      "url": "https://github.com/litlfred/qou/pull/15808"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1538",
+      "quote": "Score both uses on one table"
     },
     {
-      "kind": "bean",
-      "ref": "qou-t3ck"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #15808; bean `qou-t3ck`; audit docs/audits/2026-12-04-qbeta-d-frame-ck-ladder-exact.md"
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu7djGfcULcha5e2sXjaCSdk"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -74,7 +61,7 @@
       "note": "from owner-rulings.md line 1538"
     }
   ],
-  "summary": "The canonical Q_β ladder gets its own definition block, and the closed-form conjecture gets a note that its closed forms fail at z = q³/(q²+1)",
+  "summary": "Odd-odd label conflict: score both uses on one table",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
@@ -101,13 +88,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15808",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

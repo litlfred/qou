@@ -3,11 +3,15 @@
   "id": "DR-1190",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
-  "decides": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
-  "statement": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the q-sphere; neither the network-only draft nor the tetrahedral proton/neutron draft is used.",
+  "title": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
+  "decides": "How should I rebuild the braid-particle dictionary?",
+  "statement": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data (knot_periodic_table.html and others), plus generated Lean checks of every closure (option D).",
   "topics": [
-    "mass"
+    "lean",
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -23,19 +27,29 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "D. C plus generated Lean checks",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1210",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1210",
-      "quote": "neiher.,. see sibgling work on aethwer as colimit of netwoerks. lets suppose we are doing a 3 strand calcualtion, say for making a neutron, which goes to q^3 i guess level..... we can build q^3-tetrahredra packing of the q-sphere … (see corputs) … BAD ANGle. not sure what level 0 is supposed to show... is this collision? so why not two q-spheres? i want neutron formation"
+      "ref": "docs/coordination/owner-rulings.md#L1213",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1213",
+      "quote": "I want to show the brake closure for all of the fundamental particles. It could be presented in a nice compact format and could be in an annex and in the main paper is just one. One more detailed view of it explained. So the annex becomes of the reference. They're supposed to be something like a not particle dictionary. It should be a braid particle dictionary already and we need to fix it up. … D. C plus generated Lean checks"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-ftm4"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; mockup `vd/neutron-formation/`"
+      "ref": "epic `qou-ftm4`; review /mnt/project-files/illustrations-plan-2026-12-07/dictionary-review.md"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -52,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1210"
+      "note": "from owner-rulings.md line 1213"
     }
   ],
-  "summary": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
+  "summary": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1210",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1213",
   "tags": {
     "roles": [
       "adjudicator",

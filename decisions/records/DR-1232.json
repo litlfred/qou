@@ -3,16 +3,13 @@
   "id": "DR-1232",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
-  "decides": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
-  "statement": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean.",
+  "title": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
+  "decides": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
+  "statement": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear trace, so the toy model's trace is a `LinearMap`; the assembly itself is T2.",
   "topics": [
     "lean",
-    "beans",
     "decision-cards",
-    "transcendental",
-    "knots",
-    "swarm"
+    "mass"
   ],
   "participants": [
     {
@@ -30,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Yes, admit it tied to bean hkmt",
+      "label": "Admit it at T3",
       "chosen": true
     }
   ],
@@ -39,23 +36,23 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1202",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1202",
-      "quote": "Yes, admit it tied to bean hkmt … Let a new Lean file built on an already field-only stack pass the base-ring check?"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1202",
+      "quote": "Admit it at T3"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMN4GcCAXXP9tnmPQYAfhAwW"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAQApsdnGHjTcBSjy9aWEr8"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13460",
-      "url": "https://github.com/litlfred/qou/pull/13460"
+      "ref": "#13161",
+      "url": "https://github.com/litlfred/qou/pull/13161"
     },
     {
       "kind": "file",
-      "ref": "skill `strangler-guard`; #13460"
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #13161"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -75,7 +72,7 @@
       "note": "from owner-rulings.md line 1202"
     }
   ],
-  "summary": "A new Lean file whose types come from a stack already excepted as field-bound may be admitted past the base-ring ratchet, provided its exception entry names that stack's bean",
+  "summary": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
@@ -105,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13460",
+        "id": "13161",
         "provider": "github",
         "repo": "litlfred/qou"
       }

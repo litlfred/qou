@@ -3,13 +3,16 @@
   "id": "DR-1247",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
-  "decides": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
-  "statement": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power ratchet only shrinks.",
+  "title": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
+  "decides": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
+  "statement": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\". Each observation is a non-vanishing channel in the braided category plus at most one sign; no measured value enters. Recorded per row for N5 (neutron β decay, time bit χ), N8 (neutrino helicity), N24 (the deuteron exists), N32 (CPT mass equality) and N34 (no colour-singlet two-quark hadron); nothing else adopted.",
   "topics": [
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "transcendental"
+    "nuclear",
+    "mass",
+    "named-choices",
+    "knots"
   ],
   "participants": [
     {
@@ -25,27 +28,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Yes: exact sign lemma + named hypothesis",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1333",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1333",
-      "quote": "add to comm ring R/divided poweere strangulation milestone - where can restate w/o q^½ do so."
+      "ref": "docs/coordination/owner-rulings.md#L1244",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1244",
+      "quote": "what about something saying that beta decay happens, which means q was bigger than one … So it's still a choice, but to hide to an observation … Tied to a binary operation either bit K happens or it doesn't … Like the observation of the outcome of a process, so it gets closer to the braided monoid description? … And if we can restate other things in the capital end table like that … Yes: exact sign lemma + named hypothesis … Both, as two draft PRs"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ifwe"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ewqp"
+      "kind": "pull-request",
+      "ref": "#13521",
+      "url": "https://github.com/litlfred/qou/pull/13521"
     },
     {
       "kind": "file",
-      "ref": "`scripts/half-power-audit.py`; `docs/audits/2026-12-11-half-power-survey.md`; bean qou-ewqp"
+      "ref": "intro-named-choices (N5, N8, N24, N32, N34), `TauPositivityThreshold.lean` (#13521), audit 2026-12-11-sign-bits-binary-observations"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -62,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1333"
+      "note": "from owner-rulings.md line 1244"
     }
   ],
-  "summary": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
+  "summary": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1333",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1244",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13521",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

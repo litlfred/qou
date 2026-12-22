@@ -3,13 +3,13 @@
   "id": "DR-1738",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Matrix-to-End restatements start with the seminormal Hecke representation stack",
-  "decides": "Matrix-to-End restatements start with the seminormal Hecke representation stack",
-  "statement": "Matrix-to-End restatements start with the seminormal Hecke representation stack",
+  "title": "Drinfeld–Kohno: prove the higher-spin case in Lean too, not only V = ℂ²",
+  "decides": "Drinfeld–Kohno: prove the higher-spin case in Lean too, not only V = ℂ²",
+  "statement": "Drinfeld–Kohno: prove the higher-spin case in Lean too, not only V = ℂ².",
   "topics": [
     "lean",
-    "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "q0"
   ],
   "participants": [
     {
@@ -29,18 +29,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1601",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1601"
+      "ref": "docs/coordination/owner-rulings.md#L1604",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1604"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4ckRthXK5BdiCmB51Me2iJ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgY7Bq1SiEbL39g9fYsRj251"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#16450",
+      "url": "https://github.com/litlfred/qou/pull/16450"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Update the shape-of-a-drum work for the vacuum ring\""
+      "ref": "PR #16450"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -57,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1601"
+      "note": "from owner-rulings.md line 1604"
     }
   ],
-  "summary": "Matrix-to-End restatements start with the seminormal Hecke representation stack",
+  "summary": "Drinfeld–Kohno: prove the higher-spin case in Lean too, not only V = ℂ²",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1601",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1604",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,6 +92,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16450",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

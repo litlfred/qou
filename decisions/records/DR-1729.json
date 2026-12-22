@@ -3,12 +3,16 @@
   "id": "DR-1729",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "First-page claim promoted into prop:gb-spectral-sequence, fully formalised",
-  "decides": "First-page claim promoted into prop:gb-spectral-sequence, fully formalised",
-  "statement": "First-page claim promoted into prop:gb-spectral-sequence, fully formalised.",
+  "title": "The V_(2,1) per-irrep character difference is restated for the canonical alternating-core words: χ_(2,1)(𝓑_n) − χ_(2,1)(𝓑_p) = (q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2)/(4q⁹) (it…",
+  "decides": "Restate the paper's (2,1) character formula for the current braid word?",
+  "statement": "The V_(2,1) per-irrep character difference is restated for the canonical alternating-core words: χ_(2,1)(𝓑_n) − χ_(2,1)(𝓑_p) = (q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2)/(4q⁹) (it was −(q⁴+1)(q²−1)/(4q³), true only for the grouped word the 2026-09-05 ruling replaced); the denominator-power/content-sum pattern goes to fsh-guts.",
   "topics": [
-    "beans",
-    "decision-cards"
+    "lean",
+    "decision-cards",
+    "paper",
+    "mass",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,26 +28,33 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Restate for current word",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1592",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1592"
+      "ref": "docs/coordination/owner-rulings.md#L1595",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1595",
+      "quote": "Restate for current word"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAyAm2tS1knoN5csJWGWa6T"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3tCpH1QHCNfQ79fAoHAF57"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-6ks0"
+      "ref": "qou-w3dm"
     },
     {
       "kind": "file",
-      "ref": "qou-6ks0; `folio/quantum-observable-universe/mass-endomorphism/gb-spectral-sequence.{ts,md}` part (2); lean.ref `QOU.BraidKnot.gb_spectral_sequence_length`; remark rem:gb-spectral-sequence-first-page in fsh-guts `retired-blocks/2026-12-20-gb-first-page-promoted`"
+      "ref": "`mass-endomorphism/chi-per-irrep-cyclotomic-closed-forms.{md,ts,lean}`, `chi-v21-hoefsmit-matrix-derivation.{md,lean}`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -60,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1592"
+      "note": "from owner-rulings.md line 1595"
     }
   ],
-  "summary": "First-page claim promoted into prop:gb-spectral-sequence, fully formalised",
+  "summary": "The V_(2,1) per-irrep character difference is restated for the canonical alternating-core words: χ_(2,1)(𝓑_n) − χ_(2,1)(𝓑_p) = (q⁴+1)(q²−1)(2q¹²−5q¹⁰+5q⁸−5q⁶+5q⁴−5q²+2)/(4q⁹) (it…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1592",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1595",
   "tags": {
     "roles": [
       "adjudicator",

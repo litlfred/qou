@@ -3,12 +3,15 @@
   "id": "DR-1295",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
-  "decides": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
-  "statement": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM unitarity), and the colour rows cite the q-correct `ColourBridgeQ` (Jimbo coproduct, proved `sl₃` instance); the old `ColourBridge` stays as the recorded q = 1 negative.",
+  "title": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
+  "decides": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
+  "statement": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived).",
   "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "mass"
+    "swarm"
   ],
   "participants": [
     {
@@ -26,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Adopt both",
+      "label": "The 5 = V ⊕ W* (a = 3/4)",
       "chosen": true
     }
   ],
@@ -34,28 +37,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1262",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1262",
-      "quote": "Adopt both"
+      "ref": "docs/coordination/owner-rulings.md#L1265",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1265",
+      "quote": "The 5 = V ⊕ W* (a = 3/4)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu4TeK9bdKLHPs8YSLsbUm77"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuP7vr5F3B6scF5hWUCeKnvR"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14115",
-      "url": "https://github.com/litlfred/qou/pull/14115"
+      "ref": "#14098",
+      "url": "https://github.com/litlfred/qou/pull/14098"
     },
     {
       "kind": "bean",
-      "ref": "qou-z4wf"
+      "ref": "qou-ov94"
     },
     {
       "kind": "file",
-      "ref": "PR #14115, bean `qou-z4wf`, thread \"Fix strong-CP and colour-bridge classes\""
+      "ref": "thread \"Settle weak carrier and EM exponent\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -72,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1262"
+      "note": "from owner-rulings.md line 1265"
     }
   ],
-  "summary": "The strong-CP class drops the measured neutron-EDM limit (loop shift bounded by an abstract loop factor κ times the Jarlskog plaquette, with the plaquette bound derived from CKM…",
+  "summary": "EM exponent: the trace form of the fundamental 5 = V ⊕ W* normalises the Cartan factor, so a = 1/tr_5(Q²) = 3/4 per crossing in q^{a Q₁Q₂} (a named reading, F8; not Derived)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1262",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1265",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,7 +108,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14115",
+        "id": "14098",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,14 +3,14 @@
   "id": "DR-1758",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Attack the open N-table rows with the Reeb/Wick results of PR #16848, prove what can be proved, and merge it",
-  "decides": "Attack the open N-table rows with the Reeb/Wick results of PR #16848, prove what can be proved, and merge it",
-  "statement": "Attack the open N-table rows with the Reeb/Wick results of PR #16848, prove what can be proved, and merge it.",
+  "title": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
+  "decides": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
+  "statement": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints (0.31817, 0.51400 MeV) to AME2020 ground-state Q (2.8228, 1.1756 MeV, read from `library/ame-2020/values.json`). No fitting.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
-    "named-choices",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -27,24 +27,27 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1605",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1605",
-      "quote": "Prove all you can, merge. Launch sibling/inform main to Attack other N table gaps with this."
+      "ref": "docs/coordination/owner-rulings.md#L1608",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1608",
+      "quote": "Ground-state Q (AME2020)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJq4E8bLY9HkWTvDCXBWCep"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16848",
-      "url": "https://github.com/litlfred/qou/pull/16848"
+      "kind": "bean",
+      "ref": "qou-ep6t"
     },
     {
       "kind": "file",
-      "ref": "thread \"Close N-table gaps with Reeb/Wick results\""
+      "ref": "`computations/spectral_decomposition_qvalue_d.py`; `predicted-spectra/spectral-decomposition-qvalue-interpretation.md`"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -61,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1605"
+      "note": "from owner-rulings.md line 1608"
     }
   ],
-  "summary": "Attack the open N-table rows with the Reeb/Wick results of PR #16848, prove what can be proved, and merge it",
+  "summary": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
   "createdAt": "2026-12-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1605",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1608",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,13 +94,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16848",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

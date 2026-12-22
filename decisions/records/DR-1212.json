@@ -3,15 +3,12 @@
   "id": "DR-1212",
   "status": "decided",
   "kind": "ruling",
-  "title": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
-  "decides": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
-  "statement": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly broken → keep the proved part, move the rest into a conjecture with a bean. Drain agents apply these without new cards and list every statement change in the PR body; only genuinely novel cases come back as cards.",
+  "title": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
+  "decides": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
+  "statement": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the reduction of the conjecture to the two identities.",
   "topics": [
-    "pull-requests",
-    "beans",
+    "merge",
     "decision-cards",
-    "paper",
-    "mass",
     "conjectures",
     "swarm"
   ],
@@ -37,7 +34,7 @@
   ],
   "options": [
     {
-      "label": "Yes (Recommended)",
+      "label": "Merge into the conjecture; reduction as remark (Recommended)",
       "chosen": true
     }
   ],
@@ -45,20 +42,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L195",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L195",
-      "quote": "Yes (Recommended) … Yes, both (Recommended) … Narrow + conjecture the rest (Recommended) … Yes, standing rule (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L198",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L198",
+      "quote": "Merge into the conjecture; reduction as remark (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13403",
-      "url": "https://github.com/litlfred/qou/pull/13403"
-    },
-    {
       "kind": "file",
-      "ref": "`skills/local/result-completeness.md`; drain batches #13403 and later"
+      "ref": "drain batch 4"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -75,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 195"
+      "note": "from owner-rulings.md line 198"
     }
   ],
-  "summary": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
+  "summary": "prop:categorical-lichnerowicz is merged into conj:categorical-lichnerowicz: its conditional statement and argument become the remark rem:categorical-lichnerowicz-reduction, the…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L195",
+  "targetLabel": "docs/coordination/owner-rulings.md#L198",
   "tags": {
     "roles": [
       "adjudicator",
@@ -111,13 +103,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13403",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

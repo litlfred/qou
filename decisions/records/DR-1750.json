@@ -3,9 +3,9 @@
   "id": "DR-1750",
   "status": "decided",
   "kind": "ruling",
-  "title": "Keep going: prove in Lean every assertion of this work that can be proved",
-  "decides": "Keep going: prove in Lean every assertion of this work that can be proved",
-  "statement": "Keep going: prove in Lean every assertion of this work that can be proved.",
+  "title": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
+  "decides": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
+  "statement": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb round trip is to be proved from that relation, not added as an axiom.",
   "topics": [
     "lean",
     "swarm"
@@ -28,9 +28,9 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L49",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L49",
-      "quote": "Keep going. Try to prove all the assertions that you can"
+      "ref": "docs/coordination/owner-rulings.md#L52",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L52",
+      "quote": "These timescales are already related, so you should be able to prove it."
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 49"
+      "note": "from owner-rulings.md line 52"
     }
   ],
-  "summary": "Keep going: prove in Lean every assertion of this work that can be proved",
+  "summary": "The Reeb and Wick time steps are already related (thermal step σ_q = imaginary-time continuation of the Reeb flow, `def:reeb-thermal-circle`), so the Reeb return of the Coulomb…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L49",
+  "targetLabel": "docs/coordination/owner-rulings.md#L52",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,13 +3,16 @@
   "id": "DR-1283",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N46 (rank-two weak fibre) stays a conjecture, not an identification",
-  "decides": "N46 (rank-two weak fibre) stays a conjecture, not an identification",
-  "statement": "N46 (rank-two weak fibre) stays a conjecture, not an identification.",
+  "title": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
+  "decides": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
+  "statement": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "named-choices",
-    "conjectures"
+    "accuracy",
+    "conjectures",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,11 +32,16 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1249",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1249"
+      "ref": "docs/coordination/owner-rulings.md#L1252",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1252"
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14074",
+      "url": "https://github.com/litlfred/qou/pull/14074"
+    },
     {
       "kind": "bean",
       "ref": "qou-zjf8"
@@ -57,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1249"
+      "note": "from owner-rulings.md line 1252"
     }
   ],
-  "summary": "N46 (rank-two weak fibre) stays a conjecture, not an identification",
+  "summary": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1249",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1252",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14074",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

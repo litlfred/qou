@@ -3,13 +3,15 @@
   "id": "DR-1762",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting…",
-  "decides": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting…",
-  "statement": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting real lattice constants is out of scope until the categorical Bohr radius is proved.",
+  "title": "Open a math PR for the Temperley–Lieb gap (bean `qou-evbr`): both Lean files and the proof wording",
+  "decides": "Open a math PR for the Temperley–Lieb gap?",
+  "statement": "Open a math PR for the Temperley–Lieb gap (bean `qou-evbr`): both Lean files and the proof wording.",
   "topics": [
+    "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -25,22 +27,33 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Lean and proof wording",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1623",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1623"
+      "ref": "docs/coordination/owner-rulings.md#L1613",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1613",
+      "quote": "Lean and proof wording"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSZ62t2GJdq58mBYwnB742k"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMsfpte8JYEhK7NraYk2VER"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-evbr"
+    },
+    {
       "kind": "file",
-      "ref": "prop:fcc-bragg-reflection"
+      "ref": "thread \"Keep working the backlog\""
     }
   ],
   "decidedAt": "2026-12-21",
@@ -57,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1623"
+      "note": "from owner-rulings.md line 1613"
     }
   ],
-  "summary": "Open a math PR proving Bragg reflection from the FCC lattice (reciprocal lattice, extinction rule, Laue sum, Bragg's law, cubic spacing) with the cube edge left free; predicting…",
+  "summary": "Open a math PR for the Temperley–Lieb gap (bean `qou-evbr`): both Lean files and the proof wording",
   "createdAt": "2026-12-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1623",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1613",
   "tags": {
     "roles": [
       "adjudicator",

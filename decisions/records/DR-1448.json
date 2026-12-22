@@ -3,9 +3,9 @@
   "id": "DR-1448",
   "status": "decided",
   "kind": "ruling",
-  "title": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
-  "decides": "Keep building the rest of P4 without waiting for review?",
-  "statement": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR #14587.",
+  "title": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4",
+  "decides": "Start the next Poincaré milestone with which math PR?",
+  "statement": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4.",
   "topics": [
     "lean",
     "pull-requests",
@@ -28,11 +28,15 @@
   ],
   "options": [
     {
-      "label": "Keep going on P4",
+      "label": "P3: cusp step",
       "chosen": true
     },
     {
-      "label": "Pause for my review",
+      "label": "P3 + P4 together",
+      "chosen": false
+    },
+    {
+      "label": "Pause after P1+P2",
       "chosen": false
     }
   ],
@@ -40,20 +44,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L130",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L130",
-      "quote": "Keep going on P4"
+      "ref": "docs/coordination/owner-rulings.md#L133",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L133",
+      "quote": "P3: cusp step"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSCs7itLeTQ598wcQnXrQrr"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPgkWyHWEoTEabxAWhT4JFk"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14587",
-      "url": "https://github.com/litlfred/qou/pull/14587"
+      "ref": "#14506",
+      "url": "https://github.com/litlfred/qou/pull/14506"
     },
     {
       "kind": "pull-request",
@@ -62,12 +66,12 @@
     },
     {
       "kind": "pull-request",
-      "ref": "#14576",
-      "url": "https://github.com/litlfred/qou/pull/14576"
+      "ref": "#14409",
+      "url": "https://github.com/litlfred/qou/pull/14409"
     },
     {
       "kind": "file",
-      "ref": "issue #14395; PRs #14576, #14587"
+      "ref": "issue #14395; plan §4 (PR #14409)"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -84,14 +88,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 130"
+      "note": "from owner-rulings.md line 133"
     }
   ],
-  "summary": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
+  "summary": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L130",
+  "targetLabel": "docs/coordination/owner-rulings.md#L133",
   "tags": {
     "roles": [
       "adjudicator",
@@ -117,7 +121,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14587",
+        "id": "14506",
         "provider": "github",
         "repo": "litlfred/qou"
       },
@@ -129,7 +133,7 @@
       },
       {
         "kind": "pull-request",
-        "id": "14576",
+        "id": "14409",
         "provider": "github",
         "repo": "litlfred/qou"
       }

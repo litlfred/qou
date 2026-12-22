@@ -3,13 +3,14 @@
   "id": "DR-1501",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The mechanical precision and witness-hygiene beans of slice 01 are drained now as non-math PRs; the owner-gated ones (qou-ep6t, qou-fiiz, qou-cd2y) stay out",
-  "decides": "The mechanical precision and witness-hygiene beans of slice 01 are drained now as non-math PRs; the owner-gated ones (qou-ep6t, qou-fiiz, qou-cd2y) stay out",
-  "statement": "The mechanical precision and witness-hygiene beans of slice 01 are drained now as non-math PRs; the owner-gated ones (qou-ep6t, qou-fiiz, qou-cd2y) stay out.",
+  "title": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34)…",
+  "decides": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34)…",
+  "statement": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34) get their lean.ref repointed to proved, non-vacuous theorems, with any remaining gap between statement and Lean stated in the block.",
   "topics": [
-    "pull-requests",
+    "lean",
     "beans",
     "decision-cards",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -30,26 +31,26 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1378",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1378"
+      "ref": "docs/coordination/owner-rulings.md#L1381",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1381"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-ep6t"
+      "ref": "qou-hqpv"
     },
     {
       "kind": "bean",
-      "ref": "qou-fiiz"
+      "ref": "qou-lby1"
     },
     {
       "kind": "bean",
-      "ref": "qou-cd2y"
+      "ref": "qou-vs34"
     },
     {
       "kind": "file",
-      "ref": "thread \"Probe lattice stiffness and anisotropy\""
+      "ref": "thread \"Make the conjecture carriers honest statements\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -66,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1378"
+      "note": "from owner-rulings.md line 1381"
     }
   ],
-  "summary": "The mechanical precision and witness-hygiene beans of slice 01 are drained now as non-math PRs; the owner-gated ones (qou-ep6t, qou-fiiz, qou-cd2y) stay out",
+  "summary": "The three slice-04 cited blocks whose Lean was vacuous (wedderburn-trace-identity, y-lambda-recipe-from-partition, macdonald-hook-telescope; beans qou-hqpv, qou-lby1, qou-vs34)…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1378",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1381",
   "tags": {
     "roles": [
       "adjudicator",

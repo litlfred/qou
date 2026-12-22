@@ -3,14 +3,11 @@
   "id": "DR-1274",
   "status": "decided",
   "kind": "ruling",
-  "title": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental",
-  "decides": "How should the 17 new linear-algebra modules pass the strangler check?",
-  "statement": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental.",
+  "title": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
+  "decides": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
+  "statement": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that agree on an overlap glue to a unique root on the join. Weaker than the vacuum ring being a sheaf.",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "transcendental",
-    "swarm"
+    "lean"
   ],
   "participants": [
     {
@@ -26,25 +23,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Admit them (Strangler-admit line)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L180",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L180",
-      "quote": "Admit them (Strangler-admit line) … Fix the strangling"
+      "ref": "docs/coordination/owner-rulings.md#L183",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L183",
+      "quote": "do small QOU axiom change... presheaf and roots on overlap.... is that part of torsor machinery?"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
       "kind": "file",
-      "ref": "PR 14117; issue 14116"
+      "ref": "PR #14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -61,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 180"
+      "note": "from owner-rulings.md line 183"
     }
   ],
-  "summary": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental",
+  "summary": "QOU axioms gain condition 6, causal chirality descent: (R) the vacuum rings `End(1_a)` on causal prefixes form a presheaf of commutative rings keeping δ; (G) chirality roots that…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L180",
+  "targetLabel": "docs/coordination/owner-rulings.md#L183",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +87,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -2,15 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1217",
   "status": "decided",
-  "kind": "working-instruction",
-  "title": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
-  "decides": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
-  "statement": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and feedback issues through.",
+  "kind": "ruling",
+  "title": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model…",
+  "decides": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model…",
+  "statement": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model w_tet scale), label only; (B) derive G·A from the V₀₁ like-pair edges (to the Wigner agent, which owns the V₀₁ channel split); (C) add the proposition Δ = GΩ/2 with the seniority-energy lemma as a nuclear-interactions block backed by `QuasiSpinSeniorityStaggering`.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "site"
+    "nuclear",
+    "q0",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -20,34 +21,42 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "A: relabel arm_4 row honestly (Recommended), B: derive G·A from V₀₁ like-pair edges (Recommended), C: add Δ = GΩ/2 proposition (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L460",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L460",
-      "quote": "use templates to help have a nicer intercace to collect feedback for issue. each feedback type skilll w/ contract, tool github issue … coding languages are jsut tages... why need separate form? this is to report an issue, not a fix. a fix goes in a PR … panel should have nice UI for (semi)strucutured input that then gets sent to githun issue w/ template"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8Q8tNNgxoAtzNpsKZYd8cU"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLoarWQ92aYARnpUgLg4y1N"
+      "ref": "docs/coordination/owner-rulings.md#L230",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L230",
+      "quote": "A: relabel arm_4 row honestly (Recommended), B: derive G·A from V₀₁ like-pair edges (Recommended), C: add Δ = GΩ/2 proposition (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13558",
-      "url": "https://github.com/litlfred/qou/pull/13558"
+      "ref": "#13409",
+      "url": "https://github.com/litlfred/qou/pull/13409"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13409; docs/audits/2026-12-11-derived-pairing-gap.md"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -64,18 +73,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 460"
+      "note": "from owner-rulings.md line 230"
     }
   ],
-  "summary": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
+  "summary": "Pairing follow-up: (A) relabel the production arm_4 pairing term honestly (shape: theorem, quasi-spin seniority Δ = GΩ/2; strength: not derived, empirical 1/√A form with the model…",
   "createdAt": "2026-12-11",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L460",
+  "targetLabel": "docs/coordination/owner-rulings.md#L230",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,6 +99,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -97,7 +112,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13558",
+        "id": "13409",
         "provider": "github",
         "repo": "litlfred/qou"
       }

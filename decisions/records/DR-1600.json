@@ -3,13 +3,15 @@
   "id": "DR-1600",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
-  "decides": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
-  "statement": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙).",
+  "title": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
+  "decides": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
+  "statement": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3.",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
-    "terminology",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -26,29 +28,18 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Vacuum algebra Vac(V)",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1468",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1468",
-      "quote": "Vacuum algebra Vac(V) … T(V)/(η) becomes the vacuum algebra, an algebra over the vacuum ring End(𝟙). Axiom 3(b) reads: the transcribed vacuum algebra is Noetherian."
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK"
+      "ref": "docs/coordination/owner-rulings.md#L1471",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1471"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "def:fundamental-object, def:quantum-observable-universe, intro-named-choices (N46)"
+      "ref": "N46"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -65,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1468"
+      "note": "from owner-rulings.md line 1471"
     }
   ],
-  "summary": "T(V)/(η) is named the vacuum algebra Vac(V); \"vacuum ring\" keeps its meaning End(𝟙)",
+  "summary": "N46 is restated as the two-strand bound rank τ(V₂) ≤ 3",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1468",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1471",
   "tags": {
     "roles": [
       "adjudicator",

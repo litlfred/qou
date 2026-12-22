@@ -3,13 +3,13 @@
   "id": "DR-1462",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
-  "decides": "How far should the sl3 any-ring faithfulness proof go in this thread?",
-  "statement": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is not split off as a tracked bean.",
+  "title": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
+  "decides": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
+  "statement": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp. Lipkin 1960 and Nogami 1964 have none, and the LN equations do not bound the ratio by 23/20.",
   "topics": [
-    "pull-requests",
     "beans",
     "decision-cards",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -26,40 +26,18 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Keep going to the full proof",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1338",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1338",
-      "quote": "Keep going to the full proof"
+      "ref": "docs/coordination/owner-rulings.md#L1341",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1341"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14408",
-      "url": "https://github.com/litlfred/qou/pull/14408"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14505",
-      "url": "https://github.com/litlfred/qou/pull/14505"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13014",
-      "url": "https://github.com/litlfred/qou/pull/13014"
-    },
-    {
-      "kind": "file",
-      "ref": "Sl3JimboFaithful, MurphyFirstRowIdeal"
+      "kind": "bean",
+      "ref": "qou-nk53"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -76,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1338"
+      "note": "from owner-rulings.md line 1341"
     }
   ],
-  "summary": "The ring-level `𝔰𝔩₃` faithfulness proof goes all the way in its own thread, Härterich's triangularity on `V^{⊗n}` included, so that the field binders of #14408 are removed; it is…",
+  "summary": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1338",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1341",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,25 +84,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14408",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14505",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13014",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

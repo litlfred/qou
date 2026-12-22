@@ -3,16 +3,14 @@
   "id": "DR-1613",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two…",
-  "decides": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two…",
-  "statement": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two quark properties blocks and the Lean docs; (2) τ = σ₀⁶σ₁⁻¹ (closure T(2,6), per the 2026-12-04 confirmation) replaces the Whitehead word, starting with `lepton-mass-tower-canonical` (volume paragraph rewritten: every lepton closure has volume zero) and the fermion–boson table; (3) the up/down definitions say the restriction ν | fixes the strand type and the lepton descent fixes the generation, so the two readings do not compete.",
+  "title": "Premise $P_f$ forces the Verma highest weight $\\lambda = -1$ among lowering ladders; this is added to the Verma-reading remark of `prop:mtower-verma-origin`, with the Lean…",
+  "decides": "Open a math PR: premise P forces the Verma weight λ = −1?",
+  "statement": "Premise $P_f$ forces the Verma highest weight $\\lambda = -1$ among lowering ladders; this is added to the Verma-reading remark of `prop:mtower-verma-origin`, with the Lean `QOU.MassTheory.MTower.VermaWeight.bar_covariant_iff`.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "paper",
-    "mass",
-    "swarm"
+    "mass"
   ],
   "participants": [
     {
@@ -28,29 +26,37 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Open Lean PR + remark note",
+      "chosen": true
+    },
+    {
+      "label": "Lean-only PR",
+      "chosen": false
+    },
+    {
+      "label": "Keep on branch, no PR",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1484",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1484",
-      "quote": "Fix all three as recommended"
+      "ref": "docs/coordination/owner-rulings.md#L1487",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1487",
+      "quote": "Open Lean PR + remark note"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSijsHvPqPDAXrEzC2Fbf9u"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#11686",
-      "url": "https://github.com/litlfred/qou/pull/11686"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15486",
-      "url": "https://github.com/litlfred/qou/pull/15486"
-    },
-    {
       "kind": "file",
-      "ref": "docs/audits/2026-12-18-charm-strange-label-gap.md (PR #15486)"
+      "ref": "thread \"Derive premise P and the Verma radial form\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -67,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1484"
+      "note": "from owner-rulings.md line 1487"
     }
   ],
-  "summary": "Three corpus conflicts fixed as recommended: (1) the weight dictionary is `K = q^{−2T₃}` everywhere (down quark on `K = q`, per the 2026-12-05 tap, PR #11686), including the two…",
+  "summary": "Premise $P_f$ forces the Verma highest weight $\\lambda = -1$ among lowering ladders; this is added to the Verma-reading remark of `prop:mtower-verma-origin`, with the Lean…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1484",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1487",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,19 +103,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "11686",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15486",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

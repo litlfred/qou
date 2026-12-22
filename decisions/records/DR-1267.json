@@ -3,12 +3,15 @@
   "id": "DR-1267",
   "status": "decided",
   "kind": "ruling",
-  "title": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
-  "decides": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
-  "statement": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks. Lean code keeps Mathlib's `≫` operator.",
+  "title": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
+  "decides": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
+  "statement": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at the Lie point); degree two (Helmholtz) is not supplied by the axioms.",
   "topics": [
     "lean",
-    "terminology"
+    "pull-requests",
+    "decision-cards",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,19 +27,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Add the remark",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L173",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L173",
-      "quote": "dont use ≫ notation pls"
+      "ref": "docs/coordination/owner-rulings.md#L176",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L176",
+      "quote": "Add the remark … make formal conjectures on needs. work them"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuSfFoEufabFhXpXccQwWyrG"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "thread \"Solve global inverse problem on aether filtrations\""
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -53,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 173"
+      "note": "from owner-rulings.md line 176"
     }
   ],
-  "summary": "Do not use `≫` notation in prose: write compositions with `∘` (right to left) or in words, in chat, audits, docstrings and content blocks",
+  "summary": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L173",
+  "targetLabel": "docs/coordination/owner-rulings.md#L176",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +97,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

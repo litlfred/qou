@@ -3,15 +3,13 @@
   "id": "DR-1452",
   "status": "decided",
   "kind": "ruling",
-  "title": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
-  "decides": "Open a draft math PR for the proved photon mode norm 1/(2ω)?",
-  "statement": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon section of Bring's surface (moved with the other photon blocks to the section \"The photon\" of Particles defined): statement, narrative proof, Lean link. The density of photon modes stays a named premise.",
+  "title": "Derive the two BCS level gaps (N51) and the N = 126 preformation factor (N54) from arm_4's own spectrum first; the l² coefficient and the reference A wait",
+  "decides": "Derive the two BCS level gaps (N51) and the N = 126 preformation factor (N54) from arm_4's own spectrum first; the l² coefficient and the reference A wait",
+  "statement": "Derive the two BCS level gaps (N51) and the N = 126 preformation factor (N54) from arm_4's own spectrum first; the l² coefficient and the reference A wait.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "swarm"
+    "nuclear",
+    "named-choices"
   ],
   "participants": [
     {
@@ -27,30 +25,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Also add a proposition block",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L135",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L135",
-      "quote": "Also add a proposition block"
+      "ref": "docs/coordination/owner-rulings.md#L137",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L137"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14607",
-      "url": "https://github.com/litlfred/qou/pull/14607"
+      "ref": "#14591",
+      "url": "https://github.com/litlfred/qou/pull/14591"
     },
     {
       "kind": "file",
-      "ref": "issue #14607; `QOU/StandardModel/PhotonModeNorm.lean`; `computations/probes/photon_mode_norm/`"
+      "ref": "issue #14591; `computations/probes/nk51_nk54_arm_spectrum/`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -67,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 135"
+      "note": "from owner-rulings.md line 137"
     }
   ],
-  "summary": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
+  "summary": "Derive the two BCS level gaps (N51) and the N = 126 preformation factor (N54) from arm_4's own spectrum first; the l² coefficient and the reference A wait",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L135",
+  "targetLabel": "docs/coordination/owner-rulings.md#L137",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,7 +91,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14607",
+        "id": "14591",
         "provider": "github",
         "repo": "litlfred/qou"
       }

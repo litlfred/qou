@@ -3,13 +3,16 @@
   "id": "DR-1609",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
-  "decides": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
-  "statement": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\".",
+  "title": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
+  "decides": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
+  "statement": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe). Rank W = 3 is derived; N34 keeps only the volume form, non-self-duality and the gl₃ braiding datum.",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
-    "terminology",
+    "paper",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -26,23 +29,37 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Colour ring Noetherian + Koszul",
+      "chosen": true
+    },
+    {
+      "label": "Extend 3(b), retire rank clause",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1477",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1477",
-      "quote": "Vacuum algebra Vac(V)"
+      "ref": "docs/coordination/owner-rulings.md#L1480",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1480",
+      "quote": "Colour ring Noetherian + Koszul … Extend 3(b), retire rank clause"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMDidyw9tdwpeqr7zh3yMvrw"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSpFkHXJ95PtnmMnDK7xAyK"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "def:quantum-observable-universe 3(b), def:fundamental-object; branch claude/vacuum-algebra-qu-sweep-2026-12-18"
+      "ref": "thread \"Derive colour rank from a Noetherian colour ring\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -59,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1477"
+      "note": "from owner-rulings.md line 1480"
     }
   ],
-  "summary": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
+  "summary": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1477",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1480",
   "tags": {
     "roles": [
       "adjudicator",

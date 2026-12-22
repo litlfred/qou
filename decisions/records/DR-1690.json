@@ -3,16 +3,14 @@
   "id": "DR-1690",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
-  "decides": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
-  "statement": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged.",
+  "title": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
+  "decides": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
+  "statement": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation.",
   "topics": [
+    "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "mass",
-    "q0"
+    "swarm"
   ],
   "participants": [
     {
@@ -28,27 +26,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Switch to σ=+1",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1560",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1560",
-      "quote": "Open the PR"
+      "ref": "docs/coordination/owner-rulings.md#L1563",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1563",
+      "quote": "Switch to σ=+1 … Switch for consistency but note issues and potential fallback if conflict resolved. See where increased error came from.... All terms exact and fully derived?"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHWpSXuf6z5buNDZsZvQZXk"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBRQnrduQ8otapn65AXemrG"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-694w"
-    },
-    {
       "kind": "file",
-      "ref": "bean qou-694w; `docs/audits/2026-12-19-q0-pin-normaliser-symmetrising-trace.md`; thread \"Finish flavour mass PRs\""
+      "ref": "audit `docs/audits/2026-12-19-vev-loop-sign-plus.md`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1560"
+      "note": "from owner-rulings.md line 1563"
     }
   ],
-  "summary": "Open a PR for the negative proton-pin normaliser test (bean qou-694w): audit and probe only, no paper content; q₀ and the pin unchanged",
+  "summary": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1560",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1563",
   "tags": {
     "roles": [
       "adjudicator",

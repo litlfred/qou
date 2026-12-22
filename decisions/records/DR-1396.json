@@ -3,13 +3,14 @@
   "id": "DR-1396",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
-  "decides": "Fix the 169 reading-order hits that need blocks moved?",
-  "statement": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the aether-parameter section earlier for the premature-q hits; they are not exempted.",
+  "title": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
+  "decides": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
+  "statement": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507).",
   "topics": [
+    "merge",
     "pull-requests",
     "decision-cards",
-    "paper",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -28,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Reorder blocks, one PR per chapter",
+      "label": "Re-pin both, then merge",
       "chosen": true
     }
   ],
@@ -36,30 +37,29 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1328",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1328",
-      "quote": "Reorder blocks, one PR per chapter"
+      "ref": "docs/coordination/owner-rulings.md#L1331",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1331",
+      "quote": "merge triangle prs … Re-pin both, then merge"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14441",
-      "url": "https://github.com/litlfred/qou/pull/14441"
+      "ref": "#2666",
+      "url": "https://github.com/litlfred/qou/pull/2666"
     },
     {
       "kind": "pull-request",
-      "ref": "#14450",
-      "url": "https://github.com/litlfred/qou/pull/14450"
+      "ref": "#1507",
+      "url": "https://github.com/litlfred/qou/pull/1507"
     },
     {
-      "kind": "pull-request",
-      "ref": "#14457",
-      "url": "https://github.com/litlfred/qou/pull/14457"
+      "kind": "bean",
+      "ref": "qou-ufju"
     },
     {
       "kind": "file",
-      "ref": "#14441; PRs #14450–#14457"
+      "ref": "qou-ufju"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1328"
+      "note": "from owner-rulings.md line 1331"
     }
   ],
-  "summary": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
+  "summary": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1328",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1331",
   "tags": {
     "roles": [
       "adjudicator",
@@ -109,19 +109,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14441",
+        "id": "2666",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "14450",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14457",
+        "id": "1507",
         "provider": "github",
         "repo": "litlfred/qou"
       }

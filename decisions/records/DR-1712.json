@@ -3,12 +3,12 @@
   "id": "DR-1712",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
-  "decides": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
-  "statement": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint.",
+  "title": "Spectral-collapse corollary re-homed as a remark in today's form",
+  "decides": "Spectral-collapse corollary re-homed as a remark in today's form",
+  "statement": "Spectral-collapse corollary re-homed as a remark in today's form.",
   "topics": [
-    "decision-cards",
-    "paper"
+    "beans",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,19 +28,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1574",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1574",
-      "quote": "Reatat with End? … Module.End with adjoint"
+      "ref": "docs/coordination/owner-rulings.md#L1577",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1577",
+      "quote": "Restate as a remark, today's form"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQmmHtZA4yYrdeQXTaDmuza"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMjVsUR4Ekdq3jQvcnwru5s"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-wzjf"
+    },
+    {
       "kind": "file",
-      "ref": "`QOU/MassTheory/NeumannZagierBloch.lean` (`ent`, `adj`, `NZSymm`); `QOU/MassTheory/RaLSymplectic.lean` (`raAE`, `raBE`, `ra_nzSymm`); `QOU/Transcendental/MassTheory/NZVolumeCritical*`"
+      "ref": "`mass-theory/spectral-sequence-collapse-centre-projection.md` (rem:spectral-sequence-collapse-centre-projection); old text in fsh-guts at `deprecated/retired-text/2026-12-20-spectral-collapse-corollary.md`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -57,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1574"
+      "note": "from owner-rulings.md line 1577"
     }
   ],
-  "summary": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
+  "summary": "Spectral-collapse corollary re-homed as a remark in today's form",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1574",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1577",
   "tags": {
     "roles": [
       "adjudicator",

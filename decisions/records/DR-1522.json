@@ -3,9 +3,9 @@
   "id": "DR-1522",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures",
-  "decides": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures",
-  "statement": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures.",
+  "title": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces",
+  "decides": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces",
+  "statement": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces.",
   "topics": [
     "decision-cards"
   ],
@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1399",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1399"
+      "ref": "docs/coordination/owner-rulings.md#L1402",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1402"
     }
   ],
   "effects": [
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1399"
+      "note": "from owner-rulings.md line 1402"
     }
   ],
-  "summary": "G-action on the aether: G-1 uses the true SU(2)_L × U(1)_Y irreps, with γ and Z as mixtures",
+  "summary": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1399",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1402",
   "tags": {
     "roles": [
       "adjudicator",

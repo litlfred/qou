@@ -3,15 +3,12 @@
   "id": "DR-1300",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
-  "decides": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
-  "statement": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹ ≥ 10900`, `23862 α_EM⁻¹ > 2943000 · scale`), and parametric forms with free window edge and target are added.",
+  "title": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
+  "decides": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
+  "statement": "The K_L→μe comparison probe is excluded from the exact-compute ratchet.",
   "topics": [
-    "beans",
     "decision-cards",
-    "site",
-    "alpha-em",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -29,35 +26,28 @@
   ],
   "options": [
     {
-      "label": "Add them and rewrite all three 127s",
+      "label": "Exclude it, comparison only",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1268",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1268",
-      "quote": "Add them and rewrite all three 127s"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuVf5bazhCa9PVUtoRG4HMgv"
+      "ref": "docs/coordination/owner-rulings.md#L1271",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1271",
+      "quote": "Exclude it, comparison only"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-r127"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-4iop"
+      "kind": "pull-request",
+      "ref": "#14091",
+      "url": "https://github.com/litlfred/qou/pull/14091"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-r127`, epic `qou-4iop`"
+      "ref": "PR #14091"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -74,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1268"
+      "note": "from owner-rulings.md line 1271"
     }
   ],
-  "summary": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
+  "summary": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1268",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1271",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,6 +94,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14091",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

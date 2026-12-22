@@ -3,12 +3,16 @@
   "id": "DR-1664",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Q-value on the cup–cap nucleus: derive an A = 3 Coulomb term first, before any Q number",
-  "decides": "Q-value on the cup–cap nucleus: derive an A = 3 Coulomb term first, before any Q number",
-  "statement": "Q-value on the cup–cap nucleus: derive an A = 3 Coulomb term first, before any Q number.",
+  "title": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
+  "decides": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
+  "statement": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3.",
   "topics": [
+    "merge",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "terminology"
+    "mass",
+    "transcendental"
   ],
   "participants": [
     {
@@ -24,37 +28,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A=3 Q, strong part only",
-      "chosen": false
-    },
-    {
-      "label": "Also A=6",
-      "chosen": false
-    },
-    {
-      "label": "Retire the comb-word readout",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1536",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1536",
-      "quote": "Derive A=3 Coulomb first"
+      "ref": "docs/coordination/owner-rulings.md#L1534",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1534",
+      "quote": "Admit the coordinate files … I add Strangler-admit lines for the five thin coordinate files, open a bean for the tensor-power build, and hand both PRs to the merge steward."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFZ3aDc8pQU85dKdrw8P5SG"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6T5KqnxLp14KRivUsj27rV"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "thread \"Finish Δm_np and β-decay readout PRs\""
+      "kind": "bean",
+      "ref": "qou-tpcm"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -71,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1536"
+      "note": "from owner-rulings.md line 1534"
     }
   ],
-  "summary": "Q-value on the cup–cap nucleus: derive an A = 3 Coulomb term first, before any Q number",
+  "summary": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1536",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1534",
   "tags": {
     "roles": [
       "adjudicator",

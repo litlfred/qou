@@ -3,13 +3,15 @@
   "id": "DR-1767",
   "status": "decided",
   "kind": "ruling",
-  "title": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows",
-  "decides": "Apply the proposed fixes for the hand-checked audit findings?",
-  "statement": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows. No number moves.",
+  "title": "Φ₁'s archimedean input is the regulator readout of the Bloch class (for 4₁, Vol(4₁)); no logarithm is taken",
+  "decides": "Φ₁'s archimedean input is the regulator readout of the Bloch class (for 4₁, Vol(4₁)); no logarithm is taken",
+  "statement": "Φ₁'s archimedean input is the regulator readout of the Bloch class (for 4₁, Vol(4₁)); no logarithm is taken. Follows the 2026-12-15 muon-premise ruling; no number moves.",
   "topics": [
-    "pull-requests",
     "decision-cards",
     "paper",
+    "mass",
+    "transcendental",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Apply both groups, one PR",
+      "label": "Regulator readout, drop the log",
       "chosen": true
     }
   ],
@@ -36,19 +38,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L21",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L21",
-      "quote": "Apply both groups, one PR"
+      "ref": "docs/coordination/owner-rulings.md#L19",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L19",
+      "quote": "Regulator readout, drop the log"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-da6d"
-    },
-    {
       "kind": "file",
-      "ref": "Proposal: https://claude.ai/artifact/YZnn3G9NeQnW8xD6XcfLvC; audit docs `docs/audits/*roundtrip-blind-audit-pass1[6-9].md`, pass 20; bean qou-da6d"
+      "ref": "`mass-theory/topological-mass-formula-algebraic*.md`; RT-3 pass 16"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 21"
+      "note": "from owner-rulings.md line 19"
     }
   ],
-  "summary": "Apply the hand-checked wording fixes from blind round-trip audit passes 16 to 20 in one PR: nine plain corrections and eight edits that narrow a claim to what its proof shows",
+  "summary": "Φ₁'s archimedean input is the regulator readout of the Bloch class (for 4₁, Vol(4₁)); no logarithm is taken",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L21",
+  "targetLabel": "docs/coordination/owner-rulings.md#L19",
   "tags": {
     "roles": [
       "adjudicator",

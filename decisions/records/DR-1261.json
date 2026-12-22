@@ -3,14 +3,13 @@
   "id": "DR-1261",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Bond-count rule for nuclei with A >= 5: R1 degree cap (owner 10:49Z: \"random rule ",
-  "decides": "Bond-count rule for nuclei with A >= 5: R1 degree cap (owner 10:49Z: \"random rule ",
-  "statement": "Bond-count rule for nuclei with A >= 5: R1 degree cap (owner 10:49Z: \"random rule ... not derived\"; recorded as an unspecified choice, not a derivation; corpus V3 of the bond-valence audit, premises in addendum 7), n = floor(3A/2) bonds (one bond per quark strand); A <= 4 rules unchanged. Reading only; nothing wired; bare-cell bound (6Li -17 %, 7Li -25 %), cycle terms not included.",
+  "title": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
+  "decides": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
+  "statement": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental, z_N = q^N/[N]_q (colour z_3, weak z_2), recorded with N34.",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "nuclear",
-    "mass"
+    "merge",
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,34 +25,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "R1 degree cap, A>=5 only",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1506",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1506",
-      "quote": "R1 degree cap, A>=5 only"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuKwQRbtpHPxFynTHZ7umEMY"
+      "ref": "docs/coordination/owner-rulings.md#L1251",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1251",
+      "quote": "yes resolve that tension and reduce N table rows as you suggested"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13741",
-      "url": "https://github.com/litlfred/qou/pull/13741"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Close the deuteron binding row\""
+      "ref": "thread \"Close the N-table choices\""
     }
   ],
   "decidedAt": "2026-12-12",
@@ -70,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1506"
+      "note": "from owner-rulings.md line 1251"
     }
   ],
-  "summary": "Bond-count rule for nuclei with A >= 5: R1 degree cap (owner 10:49Z: \"random rule ",
+  "summary": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1506",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1251",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +84,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13741",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

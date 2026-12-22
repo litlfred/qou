@@ -3,11 +3,11 @@
   "id": "DR-1747",
   "status": "decided",
   "kind": "ruling",
-  "title": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
-  "decides": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
-  "statement": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's q⁻¹ from the chiral aether element).",
+  "title": "Record the proved Coulomb no-go in the Bohr closure (κ = αħc is not an identity of the vacuum ring when ħc and δ are non-zero-divisors) and test the round-trip reading κκ̄ by a…",
+  "decides": "Record the Coulomb no-go and test the round-trip reading?",
+  "statement": "Record the proved Coulomb no-go in the Bohr closure (κ = αħc is not an identity of the vacuum ring when ħc and δ are non-zero-divisors) and test the round-trip reading κκ̄ by a preregistered exact probe.",
   "topics": [
-    "lean",
+    "decision-cards",
     "swarm"
   ],
   "participants": [
@@ -18,25 +18,25 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Record and test both",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L46",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L46",
-      "quote": "1 2 … Formalize gap on lean so we can track. … Round trip \\kappa\\bar(kappa) wrong scaling factor? Using reeb or wick time step?"
+      "ref": "docs/coordination/owner-rulings.md#L49",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L49",
+      "quote": "Record and test both"
     }
   ],
   "effects": [
@@ -51,7 +51,7 @@
     },
     {
       "kind": "file",
-      "ref": "`AetherQuadraticExtension.lean` (`CoulombScaleGap`); `predicted-spectra/bohr-model-closure.ts`; PR #16848; bean qou-okca"
+      "ref": "`predicted-spectra/bohr-model-closure.md`; PR #16848; project files `bohr-kappa-2026-12-21/` (PREREG-roundtrip, RESULTS-roundtrip); bean qou-okca"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -68,19 +68,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 46"
+      "note": "from owner-rulings.md line 49"
     }
   ],
-  "summary": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
+  "summary": "Record the proved Coulomb no-go in the Bohr closure (κ = αħc is not an identity of the vacuum ring when ħc and δ are non-zero-divisors) and test the round-trip reading κκ̄ by a…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L46",
+  "targetLabel": "docs/coordination/owner-rulings.md#L49",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -91,11 +90,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

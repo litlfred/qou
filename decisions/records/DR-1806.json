@@ -3,16 +3,12 @@
   "id": "DR-1806",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Keep the four α_EM-linked Bring beans (qou-l1je, qou-m117, qou-jlto, qou-x581) as tracked conjectures for the α lane, with no Lean or content work until a derivation route is…",
-  "decides": "Keep the four α_EM-linked Bring beans (qou-l1je, qou-m117, qou-jlto, qou-x581) as tracked conjectures for the α lane, with no Lean or content work until a derivation route is…",
-  "statement": "Keep the four α_EM-linked Bring beans (qou-l1je, qou-m117, qou-jlto, qou-x581) as tracked conjectures for the α lane, with no Lean or content work until a derivation route is ruled in.",
+  "title": "`ex:involutive-structure-example` uses the ribbon twist: the hypothesis is S∘S = θ_A, not S∘S = id",
+  "decides": "`ex:involutive-structure-example` uses the ribbon twist: the hypothesis is S∘S = θ_A, not S∘S = id",
+  "statement": "`ex:involutive-structure-example` uses the ribbon twist: the hypothesis is S∘S = θ_A, not S∘S = id.",
   "topics": [
-    "lean",
     "beans",
     "decision-cards",
-    "alpha-em",
-    "conjectures",
-    "rh",
     "swarm"
   ],
   "participants": [
@@ -33,30 +29,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1629",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1629"
+      "ref": "docs/coordination/owner-rulings.md#L1626",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1626",
+      "quote": "Wait, why do we need the square? Is the identity and not a ribbon twist? … Use the ribbon twist"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFuRcT2DP3baHni2jCQ2q6Q"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4B4nJ2VnSt1oTtFJHp7vmr"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-l1je"
+      "kind": "pull-request",
+      "ref": "#16996",
+      "url": "https://github.com/litlfred/qou/pull/16996"
     },
     {
       "kind": "bean",
-      "ref": "qou-m117"
+      "ref": "qou-4jgs"
     },
     {
-      "kind": "bean",
-      "ref": "qou-jlto"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-x581"
+      "kind": "file",
+      "ref": "`quantum-universes/involutive-structure-example.md`; `references.bib`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -73,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1629"
+      "note": "from owner-rulings.md line 1626"
     }
   ],
-  "summary": "Keep the four α_EM-linked Bring beans (qou-l1je, qou-m117, qou-jlto, qou-x581) as tracked conjectures for the α lane, with no Lean or content work until a derivation route is…",
+  "summary": "`ex:involutive-structure-example` uses the ribbon twist: the hypothesis is S∘S = θ_A, not S∘S = id",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1629",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1626",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,6 +97,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16996",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

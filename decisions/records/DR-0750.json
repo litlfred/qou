@@ -38,7 +38,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L248",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L248",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L248",
       "quote": "Do all of these … Retire the QCollatz class and HasConfinementSDPStrongDuality to fsh-guts, repoint confinement-sdp lean.ref, fix the stale 'three sorrys' prose."
     },
     {

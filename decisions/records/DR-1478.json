@@ -3,13 +3,11 @@
   "id": "DR-1478",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
-  "decides": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
-  "statement": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a lemma about any Lie hom (`q_eq_one_of_primDelta_commute`: a non-abelian colour algebra forces q = 1), the colour block is repointed, and `ColourBridgeQ` is the only colour bridge class.",
+  "title": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
+  "decides": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
+  "statement": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the compositional inverse of exp_q − 1; the q-dilogarithm existence block is reworded to match.",
   "topics": [
-    "decision-cards",
-    "terminology",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -25,29 +23,22 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1354",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1354",
-      "quote": "Retire the old class"
+      "ref": "docs/coordination/owner-rulings.md#L1357",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1357"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14669",
-      "url": "https://github.com/litlfred/qou/pull/14669"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14638",
-      "url": "https://github.com/litlfred/qou/pull/14638"
+      "kind": "bean",
+      "ref": "qou-dsvy"
     },
     {
       "kind": "file",
-      "ref": "PR #14669, issue #14638"
+      "ref": "bean qou-dsvy; thread \"File and reconcile unfiled and exposition beans\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -64,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1354"
+      "note": "from owner-rulings.md line 1357"
     }
   ],
-  "summary": "The old primitive-coproduct class `ColourBridge K g q` and its two theorems (`q_eq_one_of_e01_mem`, `colourBridge_gl3_one`) move to the recycle bin; the obstruction stays as a…",
+  "summary": "The q-logarithm definition is rewritten: log_q is the primitive with E_q(log_q) = exp_q in the graded completion, unique by the uniqueness proposition, and in R[[x]] the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1354",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1357",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,19 +85,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14669",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14638",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

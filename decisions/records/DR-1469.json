@@ -3,16 +3,12 @@
   "id": "DR-1469",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and…",
-  "decides": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and…",
-  "statement": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and every stranded literal is routed through it in PRs of at most 15 files, exact, listing every witness that moves (below 1e-9, production untouched).",
+  "title": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
+  "decides": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
+  "statement": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to reading step D1 (Q_β = | ε_flavour(V³)",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "mass",
-    "alpha-em",
-    "q0",
-    "swarm"
+    "nuclear",
+    "mass"
   ],
   "participants": [
     {
@@ -22,31 +18,24 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1345",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1345"
+      "ref": "docs/coordination/owner-rulings.md#L1348",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1348"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14596",
-      "url": "https://github.com/litlfred/qou/pull/14596"
+      "kind": "file",
+      "ref": "·E₀). The per-state (divide by 3) normalisation and the post-hoc residue g(1) = 1/2 are not adopted. Owner card tap 12:17Z on option A, verbatim \"Keep the Markov [2]^3 normalisation\" (card T1a, batch decay-mass-errors, relayed by thread \"Drain the milestone backlogs\"). Recorded in docs/audits/2026-1"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -63,19 +52,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1345"
+      "note": "from owner-rulings.md line 1348"
     }
   ],
-  "summary": "One home, route all literals: the fine-structure constant and the muon pin each have one home in compute (`experimental_constants.ALPHA_EM_INV`, `q_parameter.q_muon_at()`), and…",
+  "summary": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1345",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1348",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,23 +77,11 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14596",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

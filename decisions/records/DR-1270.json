@@ -3,13 +3,12 @@
   "id": "DR-1270",
   "status": "decided",
   "kind": "ruling",
-  "title": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
-  "decides": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
-  "statement": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean `card_mul_phi_eq_trace`); the premise left in N18 is classical rather than quantum invariance. Count unchanged.",
+  "title": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
+  "decides": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
+  "statement": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling.",
   "topics": [
     "lean",
-    "decision-cards",
-    "named-choices"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -27,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Reword N18",
+      "label": "Relax to invertible",
       "chosen": true
     }
   ],
@@ -35,13 +34,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L176",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L176",
-      "quote": "Reword N18"
+      "ref": "docs/coordination/owner-rulings.md#L179",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L179",
+      "quote": "Relax to invertible … check … lean prove all assertions"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuN17HVZ8aHr8hKWPHhzRRxV"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuLG8Hf8mVQnMJQ6nP3xQ8FD"
     }
   ],
   "effects": [
@@ -69,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 176"
+      "note": "from owner-rulings.md line 179"
     }
   ],
-  "summary": "N18 reworded: the electroweak trace scale `1/dim V₁` (former N15) is derived from a normalised adjoint-invariant functional on `End(V₁)` (`= tr/dim V₁`, Lean…",
+  "summary": "Haar normalisation in the core is relaxed from `∫ ∘ η = 𝟙` to `∫ ∘ η` invertible in `End(𝟙)`; a normalised integral is then derived by rescaling",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L176",
+  "targetLabel": "docs/coordination/owner-rulings.md#L179",
   "tags": {
     "roles": [
       "adjudicator",

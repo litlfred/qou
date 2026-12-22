@@ -32,7 +32,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1113",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1113",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1113",
       "quote": "we are missing someing. go back to vertex operators and tetrahedra folding. cehck didnt miss a non-comm factor somewhere … lean prove , update siblings, paper and comptute. … check all uses of weak vertex, do audit … anything similar missing in compute, lean, paper?"
     }
   ],

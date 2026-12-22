@@ -2,16 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1279",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
-  "decides": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
-  "statement": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct from the braid q-momentum p_q. Lean name `transSq`. Rename only, no math change.",
+  "kind": "ruling",
+  "title": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
+  "decides": "Fix the N47 row that still says it retires N43 and N44?",
+  "statement": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11). Text only; count stays 16, no number moves.",
   "topics": [
-    "lean",
     "decision-cards",
-    "mass",
-    "knots",
-    "terminology"
+    "named-choices"
   ],
   "participants": [
     {
@@ -29,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "P² = det P (mass-shell quadric)",
+      "label": "Reword N47 (Recommended)",
       "chosen": true
     }
   ],
@@ -37,24 +34,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1243",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1243",
-      "quote": "P² = det P (mass-shell quadric) … □ =? … □ --> better notation?"
+      "ref": "docs/coordination/owner-rulings.md#L197",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L197",
+      "quote": "Reword N47 (Recommended)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3RWeHhwwtDuyKebFw9taZY"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu36ApDpeyHpccmY4VxMKqLw"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14083",
-      "url": "https://github.com/litlfred/qou/pull/14083"
+      "ref": "#14093",
+      "url": "https://github.com/litlfred/qou/pull/14093"
     },
     {
       "kind": "file",
-      "ref": "PR #14083, notation-collisions.md"
+      "ref": "`intro-named-choices.md` N47 row; thread \"Close mass-tower and nuclear named choices\"; PR #14093"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -71,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1243"
+      "note": "from owner-rulings.md line 197"
     }
   ],
-  "summary": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
+  "summary": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
   "createdAt": "2026-12-13",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1243",
+  "targetLabel": "docs/coordination/owner-rulings.md#L197",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,7 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14083",
+        "id": "14093",
         "provider": "github",
         "repo": "litlfred/qou"
       }

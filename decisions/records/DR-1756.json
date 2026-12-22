@@ -2,15 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1756",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
-  "decides": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
-  "statement": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints (0.31817, 0.51400 MeV) to AME2020 ground-state Q (2.8228, 1.1756 MeV, read from `library/ame-2020/values.json`). No fitting.",
+  "kind": "ruling",
+  "title": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named…",
+  "decides": "Revive draft PR 14740, which already proves a0 under four premises?",
+  "statement": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named `BohrScaleHypotheses`), then derive the kinetic scale 2m_eτ = ħ².",
   "topics": [
-    "beans",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -27,27 +26,50 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Revive 14740, then derive τ",
+      "chosen": true
+    },
+    {
+      "label": "Attack κ = αħc first",
+      "chosen": false
+    },
+    {
+      "label": "Record findings only",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1603",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1603",
-      "quote": "Ground-state Q (AME2020)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJq4E8bLY9HkWTvDCXBWCep"
+      "ref": "docs/coordination/owner-rulings.md#L59",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L59",
+      "quote": "Revive 14740, then derive τ"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14740",
+      "url": "https://github.com/litlfred/qou/pull/14740"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-ep6t"
+      "ref": "qou-x0k9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cis9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5cni"
     },
     {
       "kind": "file",
-      "ref": "`computations/spectral_decomposition_qvalue_d.py`; `predicted-spectra/spectral-decomposition-qvalue-interpretation.md`"
+      "ref": "PR #14740; `predicted-spectra/bohr-radius-categorical.md`; beans qou-x0k9, qou-cis9, qou-5cni"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -64,14 +86,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1603"
+      "note": "from owner-rulings.md line 59"
     }
   ],
-  "summary": "The six-decay Q-value rows of `computations/spectral_decomposition_qvalue_d.py` are all scored against ground-to-ground Q: ⁶⁰Co and ¹³⁷Cs move from the excited-level β endpoints…",
+  "summary": "Revive draft PR #14740 (Bohr model and Zeeman): merge main into it, link `conj:bohr-radius-categorical` to its proved scale balance (virial balance and a₀ under the named…",
   "createdAt": "2026-12-21",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1603",
+  "targetLabel": "docs/coordination/owner-rulings.md#L59",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,6 +116,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14740",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

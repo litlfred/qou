@@ -3,12 +3,14 @@
   "id": "DR-1552",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
-  "decides": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
-  "statement": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are rewritten to the proved law 12Z + 20N + 14; the crystal table is rebuilt from exact traces; old text to fsh-guts.",
+  "title": "The JSJ volume-linearity conjecture gains the proved trace statement (the atom trace is a product over nucleons and bonds) and keeps the volume claim open, noting the production…",
+  "decides": "The JSJ volume-linearity conjecture gains the proved trace statement (the atom trace is a product over nucleons and bonds) and keeps the volume claim open, noting the production…",
+  "statement": "The JSJ volume-linearity conjecture gains the proved trace statement (the atom trace is a product over nucleons and bonds) and keeps the volume claim open, noting the production nucleon blocks are not braids.",
   "topics": [
     "decision-cards",
-    "nuclear"
+    "paper",
+    "conjectures",
+    "knots"
   ],
   "participants": [
     {
@@ -28,18 +30,18 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1430",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1430"
+      "ref": "docs/coordination/owner-rulings.md#L1433",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1433"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-ihlj"
+      "ref": "qou-jsjv"
     },
     {
       "kind": "file",
-      "ref": "thread \"Prove the nuclear pole-order pullbacks\"; bean qou-ihlj"
+      "ref": "thread \"Prove the nuclear pole-order pullbacks\"; bean qou-jsjv"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -56,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1430"
+      "note": "from owner-rulings.md line 1433"
     }
   ],
-  "summary": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
+  "summary": "The JSJ volume-linearity conjecture gains the proved trace statement (the atom trace is a product over nucleons and bonds) and keeps the volume claim open, noting the production…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1430",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1433",
   "tags": {
     "roles": [
       "adjudicator",

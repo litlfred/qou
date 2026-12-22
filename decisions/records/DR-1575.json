@@ -2,15 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1575",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
-  "decides": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
-  "statement": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field.",
+  "kind": "ruling",
+  "title": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
+  "decides": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
+  "statement": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "transcendental",
-    "swarm"
+    "decision-cards",
+    "paper",
+    "mass",
+    "q0",
+    "accuracy",
+    "terminology"
   ],
   "participants": [
     {
@@ -26,24 +28,19 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1441",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1441",
-      "quote": "Do you want me to change that statement to \\\"units of a commutative ring\\\" in a follow-up PR? … y … and keep going"
+      "ref": "docs/coordination/owner-rulings.md#L102",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L102",
+      "quote": "\\\"Convention-D\\\" and other interal jargon should not appear in paper … CAL123.... what are the repalced with? nstill need a named set of calibrations. these may be OK, if not better altnerative"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15414",
-      "url": "https://github.com/litlfred/qou/pull/15414"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"vacuum strangler worker (W8 takeover)\", session_01EucfRoSvKFzH2GwGT1vKdZ"
+      "ref": "`folio/pipeline/voice-leak-audit.ts` (`L5`); `observations/three-calibration-discipline.md`; `mass-theory/calibration-inputs.md`; `notation/notation-collisions.md`"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -60,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1441"
+      "note": "from owner-rulings.md line 102"
     }
   ],
-  "summary": "`prop:aether-parameter-formal-group` is stated for units of a commutative ring, not of a field",
+  "summary": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
   "createdAt": "2026-12-17",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1441",
+  "targetLabel": "docs/coordination/owner-rulings.md#L102",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,13 +87,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15414",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

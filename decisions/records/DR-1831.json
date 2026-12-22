@@ -3,16 +3,16 @@
   "id": "DR-1831",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
-  "decides": "How should I land the proton, density and cleanup results?",
-  "statement": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup).",
+  "title": "Open one PR with two Lean results and merge it when checked; no paper text changes",
+  "decides": "Open one PR with two Lean results and merge it when checked; no paper text changes",
+  "statement": "Open one PR with two Lean results and merge it when checked; no paper text changes.",
   "topics": [
+    "lean",
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "accuracy",
+    "paper",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -31,46 +31,51 @@
   ],
   "options": [
     {
-      "label": "One draft PR per bean",
-      "chosen": true
+      "label": "Open it, but don't merge",
+      "chosen": false
+    },
+    {
+      "label": "Keep it on the branch",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1168",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1168",
-      "quote": "One draft PR per bean"
+      "ref": "docs/coordination/owner-rulings.md#L1652",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1652",
+      "quote": "Open it, merge when checked"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg34oC7axnFfbAeMjwRxkmoj"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSLFRw5vNgARcM4A9TQxvjT"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-kpja"
+      "kind": "pull-request",
+      "ref": "#17302",
+      "url": "https://github.com/litlfred/qou/pull/17302"
     },
     {
       "kind": "bean",
-      "ref": "qou-djv9"
+      "ref": "qou-r111"
     },
     {
       "kind": "bean",
-      "ref": "qou-fjpw"
+      "ref": "qou-cons"
     },
     {
       "kind": "file",
-      "ref": "beans qou-kpja, qou-djv9, qou-fjpw"
+      "ref": "DR-1174; issue #17302; beans qou-r111, qou-cons"
     }
   ],
-  "decidedAt": "2026-12-07",
-  "raisedAt": "2026-12-07",
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
   "history": [
     {
-      "at": "2026-12-07",
+      "at": "2026-12-22",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -80,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1168"
+      "note": "from owner-rulings.md line 1652"
     }
   ],
-  "summary": "Land the structural-gap bean results as one draft PR per bean: qou-kpja (proton identity as a second mass functional), qou-djv9 (one density, one length), qou-fjpw (cleanup)",
-  "createdAt": "2026-12-07",
+  "summary": "Open one PR with two Lean results and merge it when checked; no paper text changes",
+  "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1168",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1652",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,6 +115,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17302",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

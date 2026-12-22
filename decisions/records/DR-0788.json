@@ -32,7 +32,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L286",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L286",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L286",
       "quote": "Make sure the proofs are explanatory. Not just the simple statements of facts, but give good explanation as to why these fit together and how they relate. Don't need to go into a lot of exposition but it shouldn't just be a list that is copied over from lean statements … The goal is to create a human version of the wean statements which needs a bit more exposition … Make sure the knowledge graph is updated with those skills … And if a lean proof is very compact, it may need to be unfolded for human consumption. Use the unfold tag as a clue or perhaps there's other markers in the. What are the "
     }
   ],

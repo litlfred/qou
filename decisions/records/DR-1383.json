@@ -3,16 +3,12 @@
   "id": "DR-1383",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
-  "decides": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
-  "statement": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank count, T3) and `QOU/MathlibExt/MolienDiagonal.lean` (trace, T3, now matrix-free); `QOU/Nuclear/NPHookProjection.lean` (2×2 coordinate tables, case 3, T4); the 23 `QOU/Transcendental/MassTheory/KohnoAssembly/*` step modules (matrix-valued KZ holonomy; 17 need the matrix operator norm, 6 keep only Matrix types after dropping the unused norm instance).",
+  "title": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
+  "decides": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
+  "statement": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper).",
   "topics": [
-    "lean",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "transcendental",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -30,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Admit them, record each reason",
+      "label": "Approve, add generator",
       "chosen": true
     }
   ],
@@ -38,24 +34,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1315",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1315",
-      "quote": "Admit them, record each reason … Admit the files that can't drain, or restate them?"
+      "ref": "docs/coordination/owner-rulings.md#L1318",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1318",
+      "quote": "Approve, add generator"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgX969pcYPGQ2VBaSmS2hetR"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMsA2EDixh475mRr2YLRjrs"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14324",
-      "url": "https://github.com/litlfred/qou/pull/14324"
-    },
-    {
       "kind": "file",
-      "ref": "#14324, `Strangler-admit:` lines in its body"
+      "ref": "thread \"Plan the paper's illustrations\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -72,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1315"
+      "note": "from owner-rulings.md line 1318"
     }
   ],
-  "summary": "Files whose content cannot drain are admitted past the matrix-use and pre-transcription ratchets, each reason recorded: `QOU/MathlibExt/WeightedMonomialInvariants.lean` (finrank…",
+  "summary": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1315",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1318",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,13 +93,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14324",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

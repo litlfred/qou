@@ -33,7 +33,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L581",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L581",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L581",
       "quote": "1y, 2y, 3y sibling, review downstream compute impact and refresh impacted witness dependecy cone, update subkungs, audits, rulings"
     }
   ],

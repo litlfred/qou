@@ -3,17 +3,13 @@
   "id": "DR-1365",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
-  "decides": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
-  "statement": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w` with associativity, (3) the type-A tower and existence of the Ocneanu trace; then it is wired into the MFW framework (`QOU.StandardModel.MFWBraidedTraceDegree`) so existence is no longer citation-only.",
+  "title": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
+  "decides": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
+  "statement": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3.",
   "topics": [
     "lean",
-    "merge",
     "pull-requests",
-    "decision-cards",
-    "named-choices",
-    "knots",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -31,33 +27,24 @@
   ],
   "options": [
     {
-      "label": "A: full build in stages",
+      "label": "Admit both at T3",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1297",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1297",
-      "quote": "A: full build in stages"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBTvUD2ub5a9dn3XgBnoET1"
+      "ref": "docs/coordination/owner-rulings.md#L1300",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1300",
+      "quote": "Admit both at T3"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14229",
-      "url": "https://github.com/litlfred/qou/pull/14229"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14228",
-      "url": "https://github.com/litlfred/qou/pull/14228"
+      "ref": "#14240",
+      "url": "https://github.com/litlfred/qou/pull/14240"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -74,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1297"
+      "note": "from owner-rulings.md line 1300"
     }
   ],
-  "summary": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
+  "summary": "Admit `SchurWeylCommutantQ.lean` and `SchurWeylCommutantJimbo.lean` to the pre-transcription baseline at T3",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1297",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1300",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,13 +94,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14229",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14228",
+        "id": "14240",
         "provider": "github",
         "repo": "litlfred/qou"
       }

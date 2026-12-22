@@ -3,17 +3,15 @@
   "id": "DR-1388",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
-  "decides": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
-  "statement": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file, `BraidKnotOctonion/Sl3AltBlockUnits.lean` (matrix-use 36, matrix-to-end case 3: it indexes the seminormal Wedderburn matrix units), and one field binder each in that file and `BraidKnotOctonion/Sl3JimboFaithful.lean` (field-bound Wedderburn/JimboGL stack; general ring open, bean `qou-phir`).",
+  "title": "Re-pin qou's folio-assistant-core to the merge of core #977, so the site's bibliography page is written again; merge #977 first",
+  "decides": "Re-pin qou to core once PR 977 merges, so the bibliography page returns?",
+  "statement": "Re-pin qou's folio-assistant-core to the merge of core #977, so the site's bibliography page is written again; merge #977 first.",
   "topics": [
-    "lean",
     "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "transcendental",
-    "knots",
+    "site",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -30,37 +28,29 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate Matrix parts first",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1320",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1320",
-      "quote": "Restate Matrix parts first … Admit thin file, open PR, merge"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWXfuuthtzhHtsW3zCRwSJv"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3PWbLHaL23zDCgx2R8Gpa7"
+      "ref": "docs/coordination/owner-rulings.md#L1323",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1323",
+      "quote": "Yes, re-pin after 977 merges … Merge core PR 977"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-phir"
+      "kind": "pull-request",
+      "ref": "#977",
+      "url": "https://github.com/litlfred/qou/pull/977"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#976",
+      "url": "https://github.com/litlfred/qou/pull/976"
     },
     {
       "kind": "file",
-      "ref": "branch `claude/sl3-faithful-1797280418`"
+      "ref": "litlfred/folio-assistant-core#977, #976"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -77,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1320"
+      "note": "from owner-rulings.md line 1323"
     }
   ],
-  "summary": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
+  "summary": "Re-pin qou's folio-assistant-core to the merge of core #977, so the site's bibliography page is written again; merge #977 first",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1320",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1323",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,6 +97,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "977",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "976",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

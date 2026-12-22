@@ -3,15 +3,13 @@
   "id": "DR-1449",
   "status": "decided",
   "kind": "ruling",
-  "title": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
-  "decides": "Open a draft math PR for the FCC stiffness limit?",
-  "statement": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with narrative proof, and the preregistered probe; nothing is wired into arm_4. Then \"formalize first\" the reported assertions (closed form, 4/5 average, ⟨111⟩ softest, shape-family dependence) and derive what follows from them, bringing derivations back as cards.",
+  "title": "The cusp-link tiling (P3c) is not proved separately in 2D: one general covering theorem (local tiling plus completeness gives a tiling) is built in P4 and used twice, for the 2D…",
+  "decides": "Prove the cusp link tiling (P3c) where?",
+  "statement": "The cusp-link tiling (P3c) is not proved separately in 2D: one general covering theorem (local tiling plus completeness gives a tiling) is built in P4 and used twice, for the 2D cusp link and for the 3D tiling. PR #14569 lands with P3a+P3b only.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "paper",
-    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -30,28 +28,45 @@
   ],
   "options": [
     {
-      "label": "Lean + proposition block",
+      "label": "One covering theorem, used twice",
       "chosen": true
+    },
+    {
+      "label": "Prove the 2D tiling now in P3",
+      "chosen": false
+    },
+    {
+      "label": "Land P3a+P3b, decide later",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L131",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L131",
-      "quote": "Lean + proposition block … what can you derive of these assertions... formalize first!"
+      "ref": "docs/coordination/owner-rulings.md#L134",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L134",
+      "quote": "One covering theorem, used twice"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgEDQACNjv32tUEHLhn7czsx"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14599",
-      "url": "https://github.com/litlfred/qou/pull/14599"
+      "ref": "#14569",
+      "url": "https://github.com/litlfred/qou/pull/14569"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14395",
+      "url": "https://github.com/litlfred/qou/pull/14395"
     },
     {
       "kind": "file",
-      "ref": "issue #14599, `computations/probes/fcc_wulff_stiffness/`"
+      "ref": "issue #14395; PR #14569"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 131"
+      "note": "from owner-rulings.md line 134"
     }
   ],
-  "summary": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
+  "summary": "The cusp-link tiling (P3c) is not proved separately in 2D: one general covering theorem (local tiling plus completeness gives a tiling) is built in P4 and used twice, for the 2D…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L131",
+  "targetLabel": "docs/coordination/owner-rulings.md#L134",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +116,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14599",
+        "id": "14569",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14395",
         "provider": "github",
         "repo": "litlfred/qou"
       }

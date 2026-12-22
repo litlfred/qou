@@ -3,13 +3,15 @@
   "id": "DR-1684",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason",
-  "decides": "How should PR 15783 pass the non-exact compute gate?",
-  "statement": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason.",
+  "title": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
+  "decides": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
+  "statement": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "accuracy"
+    "q0",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,32 +29,27 @@
   ],
   "options": [
     {
-      "label": "Admit the six probes with reason",
-      "chosen": true
+      "label": "Try it under reading 1 (m = 1)",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1554",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1554",
-      "quote": "Admit the six probes with reason"
+      "ref": "docs/coordination/owner-rulings.md#L1557",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1557",
+      "quote": "Build the q-Clifford spin lift first … New thread to construct the spin lift on SU_q(2). This may take days and may not exist (no bicovariant q-Levi-Civita). D3 waits for it."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu8tUT2pdgfpSSUNGfpD458g"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5KMZuud2pZSezzQKLyP5tu"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15783",
-      "url": "https://github.com/litlfred/qou/pull/15783"
-    },
-    {
       "kind": "file",
-      "ref": "`scripts/nonexact-compute-exclusions.json`; PR #15783"
+      "ref": "`docs/audits/2026-12-19-dirac-operator-usage-audit.md` §6; `docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §9 open item 3"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -69,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1554"
+      "note": "from owner-rulings.md line 1557"
     }
   ],
-  "summary": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason",
+  "summary": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1554",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1557",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +96,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15783",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

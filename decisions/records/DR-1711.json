@@ -3,12 +3,14 @@
   "id": "DR-1711",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`prop:quantum-characteristic-classes-exists` is restated at the Čech level (lifts of a group-valued cocycle through a homomorphism with central kernel: band-valued defect, cocycle…",
-  "decides": "`prop:quantum-characteristic-classes-exists` is restated at the Čech level (lifts of a group-valued cocycle through a homomorphism with central kernel: band-valued defect, cocycle…",
-  "statement": "`prop:quantum-characteristic-classes-exists` is restated at the Čech level (lifts of a group-valued cocycle through a homomorphism with central kernel: band-valued defect, cocycle identity, coboundary iff lift), fully proved by `QOU.QuantumCharClasses.defect_is_band_cocycle`; the gerbe version for the brane tower becomes the cited remark `rem:quantum-characteristic-classes-gerbe`.",
+  "title": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one",
+  "decides": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one",
+  "statement": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one.",
   "topics": [
+    "lean",
     "decision-cards",
-    "conjectures",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -25,18 +27,28 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1573",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1573"
+      "ref": "docs/coordination/owner-rulings.md#L1576",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1576",
+      "quote": "Apply both edits"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKoott8kwo2MNsD4vYdt71f"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#16196",
+      "url": "https://github.com/litlfred/qou/pull/16196"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Make the conjecture carriers honest statements\""
+      "ref": "`QOU/Core/FibreRankChirality.lean` (PR #16196); `quantum-observable-universes/quantum-observable-universe.md`; `introduction/intro-named-choices.md` (N46 row)"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -53,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1573"
+      "note": "from owner-rulings.md line 1576"
     }
   ],
-  "summary": "`prop:quantum-characteristic-classes-exists` is restated at the Čech level (lifts of a group-valued cocycle through a homomorphism with central kernel: band-valued defect, cocycle…",
+  "summary": "N46 cites chirality for rank one: axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1573",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1576",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16196",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

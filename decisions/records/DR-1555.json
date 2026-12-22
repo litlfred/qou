@@ -3,15 +3,14 @@
   "id": "DR-1555",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The one real-number step of the proton/neutron LP result is admitted past the transcendental-per-theorem strangler: `borromean_lpStable_zD_real` in the new module…",
-  "decides": "Admit the one real-number step of the proton LP result past the strangler?",
-  "statement": "The one real-number step of the proton/neutron LP result is admitted past the transcendental-per-theorem strangler: `borromean_lpStable_zD_real` in the new module `QOU/Transcendental/MassTheory/BorromeanLPStabilityReal.lean` (one theorem, proved by the intermediate value theorem: the root q* of sigmaPoly exists in (31/20, 311/200) and stability for q > 1 is exactly q ≤ q*). Everything else stays ring-first.",
+  "title": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end…",
+  "decides": "Accept 13 Matrix uses in the state-sum bridge file, PR 14678?",
+  "statement": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end §1 item 3): its lemmas compare entries of the already Matrix-typed `levelMat`, `hol` and `siteWeight`.",
   "topics": [
     "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "mass",
-    "transcendental",
-    "conjectures",
     "knots",
     "swarm"
   ],
@@ -31,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Admit it (one theorem)",
+      "label": "Admit as thin coordinate file",
       "chosen": true
     }
   ],
@@ -39,25 +38,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1435",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1435",
-      "quote": "Admit it (one theorem)"
+      "ref": "docs/coordination/owner-rulings.md#L1437",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1437",
+      "quote": "Admit as thin coordinate file"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14704",
-      "url": "https://github.com/litlfred/qou/pull/14704"
+      "ref": "#14678",
+      "url": "https://github.com/litlfred/qou/pull/14678"
     },
     {
-      "kind": "pull-request",
-      "ref": "#14703",
-      "url": "https://github.com/litlfred/qou/pull/14703"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14704, issue #14703"
+      "kind": "bean",
+      "ref": "qou-mp3m"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -74,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1435"
+      "note": "from owner-rulings.md line 1437"
     }
   ],
-  "summary": "The one real-number step of the proton/neutron LP result is admitted past the transcendental-per-theorem strangler: `borromean_lpStable_zD_real` in the new module…",
+  "summary": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1435",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1437",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,13 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14704",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14703",
+        "id": "14678",
         "provider": "github",
         "repo": "litlfred/qou"
       }

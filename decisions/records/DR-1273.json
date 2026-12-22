@@ -3,13 +3,11 @@
   "id": "DR-1273",
   "status": "decided",
   "kind": "ruling",
-  "title": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
-  "decides": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
-  "statement": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over R; QOU condition 6 is removed and inherited.",
+  "title": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
+  "decides": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
+  "statement": "Try to derive premise (a) (ad x as a functional on the aether) before any core change.",
   "topics": [
-    "lean",
-    "decision-cards",
-    "site"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -25,12 +23,23 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Try to derive (a) first",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L179",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L179"
+      "ref": "docs/coordination/owner-rulings.md#L182",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L182",
+      "quote": "Try to derive (a) first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNp8UmWv3tz9hfasRbBok59"
     }
   ],
   "effects": [
@@ -41,7 +50,7 @@
     },
     {
       "kind": "file",
-      "ref": "PR #14117; Lean `QOU/PreTranscription/T0ChiralityPullback.lean`"
+      "ref": "PR #14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -58,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 179"
+      "note": "from owner-rulings.md line 182"
     }
   ],
-  "summary": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
+  "summary": "Try to derive premise (a) (ad x as a functional on the aether) before any core change",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L179",
+  "targetLabel": "docs/coordination/owner-rulings.md#L182",
   "tags": {
     "roles": [
       "adjudicator",

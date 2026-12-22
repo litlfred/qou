@@ -3,15 +3,13 @@
   "id": "DR-1433",
   "status": "decided",
   "kind": "ruling",
-  "title": "The proton normaliser `[3]_q!/q³` goes in as a named reading beside N30, with a Lean lemma: it is the colour (sl₃) closure of the monic colour singlet, `[3]³·tr(x₋) = q̄³[2][3]`…",
-  "decides": "How should the colour-closure reading of the q−3 normaliser go in?",
-  "statement": "The proton normaliser `[3]_q!/q³` goes in as a named reading beside N30, with a Lean lemma: it is the colour (sl₃) closure of the monic colour singlet, `[3]³·tr(x₋) = q̄³[2][3]`, equal to its self-scalar in `x₋² = c·x₋` because `dim_q Λ³V = 1` for three colours; N30 normalises the singlet to a projector (colour factor 1), so the named choice is the monic baryon singlet. F_Bor, N30 and q₀ unchanged.",
+  "title": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
+  "decides": "Restate the Markov tower rules on presentation C, changing the statement?",
+  "statement": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules (2)–(5) on its finite algebras and the knot factor, and is the block's `lean.ref`. The tower is not restated on the C colimit at `h = q − q⁻¹`.",
   "topics": [
     "lean",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "q0",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -30,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Named reading + Lean lemma",
+      "label": "Keep the text, tower stays generic",
       "chosen": true
     }
   ],
@@ -38,20 +36,29 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L113",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L113",
-      "quote": "Named reading + Lean lemma … Normaliser as colour-singlet norm"
+      "ref": "docs/coordination/owner-rulings.md#L116",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L116",
+      "quote": "Keep the text, tower stays generic"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14723",
-      "url": "https://github.com/litlfred/qou/pull/14723"
+      "ref": "#14774",
+      "url": "https://github.com/litlfred/qou/pull/14774"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14792",
+      "url": "https://github.com/litlfred/qou/pull/14792"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-img9"
     },
     {
       "kind": "file",
-      "ref": "`rem:proton-normaliser-colour-closure`; `QOU/MassTheory/MTower/ProtonNormaliserColourClosure.lean`; PR #14723"
+      "ref": "bean qou-img9 (plan step 5); issue #14774; PR #14792"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 113"
+      "note": "from owner-rulings.md line 116"
     }
   ],
-  "summary": "The proton normaliser `[3]_q!/q³` goes in as a named reading beside N30, with a Lean lemma: it is the colour (sl₃) closure of the monic colour singlet, `[3]³·tr(x₋) = q̄³[2][3]`…",
+  "summary": "`prop:markov-trace-hecke-functional` keeps its text: the tower rules (1)–(5) stay stated on the generic-`h` tower (any `z, h ∈ R`), which presentation C maps into; C carries rules…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L113",
+  "targetLabel": "docs/coordination/owner-rulings.md#L116",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +108,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14723",
+        "id": "14774",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14792",
         "provider": "github",
         "repo": "litlfred/qou"
       }

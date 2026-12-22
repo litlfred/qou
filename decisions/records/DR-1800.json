@@ -3,16 +3,16 @@
   "id": "DR-1800",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
-  "decides": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
-  "statement": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the crossing count it proves (`crossing_count_mirror`).",
+  "title": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
+  "decides": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
+  "statement": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin.",
   "topics": [
     "lean",
-    "merge",
     "pull-requests",
     "beans",
     "decision-cards",
-    "terminology",
+    "paper",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -33,32 +33,48 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1622",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1622",
-      "quote": "Correct both"
+      "ref": "docs/coordination/owner-rulings.md#L1619",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1619",
+      "quote": "Open it, bin the old file"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFawtq7W8DfMivduGkLqG39"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAefHoafCXC2ptyUTxaJUvp"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#17111",
-      "url": "https://github.com/litlfred/qou/pull/17111"
+      "ref": "#17001",
+      "url": "https://github.com/litlfred/qou/pull/17001"
     },
     {
       "kind": "bean",
-      "ref": "qou-hfs0"
+      "ref": "qou-6cbt"
     },
     {
       "kind": "bean",
-      "ref": "qou-tknh"
+      "ref": "qou-730x"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-qek8"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-7cll"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-4jgs"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sz0i"
     },
     {
       "kind": "file",
-      "ref": "`lean/HeckeTemperleyLieb/IwahoriHecke/MarkovTrace.lean`; `knots-particles-confinement/antiparticle-crossing-reversal.lean`"
+      "ref": "`mass-theory/thurston-volume-additivity.lean` (to fsh-guts `retired-blocks/mass-theory/`); `lean/QOU/Transcendental/MassTheory/ThurstonVolumeAdditivity.lean`; `lean/QOU/BraidsAndKnots/GBSpectralSequenceConvergence.lean`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -75,14 +91,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1622"
+      "note": "from owner-rulings.md line 1619"
     }
   ],
-  "summary": "The Lean for the graded Markov trace asserts a trace only at levels where the Markov trace vanishes on the next filtration step, and `bare_mass_invariance` is renamed to the…",
+  "summary": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1622",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1619",
   "tags": {
     "roles": [
       "adjudicator",
@@ -108,7 +124,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "17111",
+        "id": "17001",
         "provider": "github",
         "repo": "litlfred/qou"
       }

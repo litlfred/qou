@@ -3,15 +3,13 @@
   "id": "DR-1768",
   "status": "decided",
   "kind": "ruling",
-  "title": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21))",
-  "decides": "Should 1/α move from the CODATA 2018 value to CODATA 2022?",
-  "statement": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21)).",
+  "title": "Results flagged tautological by the blind audit are checked by hand first; only confirmed cases are relabelled, in one PR",
+  "decides": "Results flagged tautological by the blind audit are checked by hand first; only confirmed cases are relabelled, in one PR",
+  "statement": "Results flagged tautological by the blind audit are checked by hand first; only confirmed cases are relabelled, in one PR.",
   "topics": [
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "knowledge-graph",
-    "nuclear",
-    "alpha-em",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -28,22 +26,29 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Check by hand, then relabel",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L24",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L24"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVrqaP8yieyN8hnGQppXvAP"
+      "ref": "docs/coordination/owner-rulings.md#L20",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L20",
+      "quote": "Check by hand, then relabel"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-tfe7"
+      "ref": "qou-da6d"
+    },
+    {
+      "kind": "file",
+      "ref": "RT-3 passes 16–21; bean qou-da6d"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -60,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 24"
+      "note": "from owner-rulings.md line 20"
     }
   ],
-  "summary": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21))",
+  "summary": "Results flagged tautological by the blind audit are checked by hand first; only confirmed cases are relabelled, in one PR",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L24",
+  "targetLabel": "docs/coordination/owner-rulings.md#L20",
   "tags": {
     "roles": [
       "adjudicator",

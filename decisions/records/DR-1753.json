@@ -3,13 +3,14 @@
   "id": "DR-1753",
   "status": "decided",
   "kind": "ruling",
-  "title": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
-  "decides": "How should the last two scale premises of the Bohr radius be treated?",
-  "statement": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ = αħc stays conjectural and is attacked next, preregistered and literature first.",
+  "title": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
+  "decides": "How should α's q⁻¹ be read, given the jet result?",
+  "statement": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and backscatter, is q⁻²; q⁻¹ equals a round trip only in the half-power convention. No number moves. The charge-symmetric placement in the Coulomb Green term is: both charges couple through the q-jet and the field pairs ⟨dφ, d_qφ⟩.",
   "topics": [
+    "lean",
     "decision-cards",
-    "mass",
-    "conjectures",
+    "alpha-em",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -28,15 +29,15 @@
   ],
   "options": [
     {
-      "label": "Mass is Cal_e; research κ",
+      "label": "One forward jet step",
       "chosen": true
     },
     {
-      "label": "Both as definitions",
+      "label": "Audit q⁻² (round trip)",
       "chosen": false
     },
     {
-      "label": "Keep both; do shape next",
+      "label": "Record as convention, stop",
       "chosen": false
     }
   ],
@@ -44,28 +45,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L52",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L52",
-      "quote": "Mass is Cal_e; research κ"
+      "ref": "docs/coordination/owner-rulings.md#L55",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L55",
+      "quote": "q factor form QO and Qou axioms on jet … One forward jet step"
     }
   ],
   "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#16848",
-      "url": "https://github.com/litlfred/qou/pull/16848"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-5cni"
-    },
     {
       "kind": "bean",
       "ref": "qou-okca"
     },
     {
       "kind": "file",
-      "ref": "PR #16848; `cor:bohr-kinetic-scale-from-dirac`; beans qou-5cni, qou-okca"
+      "ref": "project files `bohr-kappa-2026-12-21/` (PREREG-jet, RESULTS-jet, PREREG-forward, RESULTS-forward); bean qou-okca"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -82,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 52"
+      "note": "from owner-rulings.md line 55"
     }
   ],
-  "summary": "Bohr radius: the mass of the Dirac operator for the bound electron is the calibration unit Cal_e, so item (3) of `conj:bohr-model-closure` (2m_eτ = ħ²) holds; the Coulomb scale κ…",
+  "summary": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L52",
+  "targetLabel": "docs/coordination/owner-rulings.md#L55",
   "tags": {
     "roles": [
       "adjudicator",
@@ -112,13 +104,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16848",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

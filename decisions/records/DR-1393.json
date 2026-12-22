@@ -3,15 +3,14 @@
   "id": "DR-1393",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
-  "decides": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
-  "statement": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional.",
+  "title": "Apply the whole-paper jargon and one-voice fixes (1,354 drafted hits outside the Introduction) in five chapter-group PRs, with the stated defaults: \"cited; Lean statement pending\"…",
+  "decides": "Apply the whole-paper jargon and one-voice fixes (1,354 drafted hits outside the Introduction) in five chapter-group PRs, with the stated defaults: \"cited; Lean statement pending\"…",
+  "statement": "Apply the whole-paper jargon and one-voice fixes (1,354 drafted hits outside the Introduction) in five chapter-group PRs, with the stated defaults: \"cited; Lean statement pending\" becomes \"cited\" in prose with the pending note in the `.ts`; forward links from a section intro or to the companion remark directly after are not reading-order leaks; checker false positives are exempted in the checkers, not the text; flagged glosses are applied as drafted.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "accuracy",
-    "conjectures",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -27,19 +26,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Yes, drop it",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1325",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1325",
-      "quote": "Yes, drop it … Yes, headline it as conditional"
+      "ref": "docs/coordination/owner-rulings.md#L1328",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1328"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14394",
+      "url": "https://github.com/litlfred/qou/pull/14394"
+    },
+    {
+      "kind": "file",
+      "ref": "#14394; group PRs (group A: mass-theory and the 11 new glossary entries)"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -56,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1325"
+      "note": "from owner-rulings.md line 1328"
     }
   ],
-  "summary": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "summary": "Apply the whole-paper jargon and one-voice fixes (1,354 drafted hits outside the Introduction) in five chapter-group PRs, with the stated defaults: \"cited; Lean statement pending\"…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1325",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1328",
   "tags": {
     "roles": [
       "adjudicator",
@@ -86,6 +89,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14394",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

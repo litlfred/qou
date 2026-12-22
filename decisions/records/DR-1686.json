@@ -3,14 +3,13 @@
   "id": "DR-1686",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
-  "decides": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
-  "statement": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate.",
+  "title": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason",
+  "decides": "How should PR 15783 pass the non-exact compute gate?",
+  "statement": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason.",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "paper"
+    "accuracy"
   ],
   "participants": [
     {
@@ -26,17 +25,23 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Admit the six probes with reason",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1556",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1556",
-      "quote": "Admit all five"
+      "ref": "docs/coordination/owner-rulings.md#L1559",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1559",
+      "quote": "Admit the six probes with reason"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9GwLcfigDjEm2ryGASYbij"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu8tUT2pdgfpSSUNGfpD458g"
     }
   ],
   "effects": [
@@ -44,6 +49,10 @@
       "kind": "pull-request",
       "ref": "#15783",
       "url": "https://github.com/litlfred/qou/pull/15783"
+    },
+    {
+      "kind": "file",
+      "ref": "`scripts/nonexact-compute-exclusions.json`; PR #15783"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -60,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1556"
+      "note": "from owner-rulings.md line 1559"
     }
   ],
-  "summary": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
+  "summary": "The 1/Z atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate with a reason",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1556",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1559",
   "tags": {
     "roles": [
       "adjudicator",

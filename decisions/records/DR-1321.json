@@ -3,15 +3,11 @@
   "id": "DR-1321",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N26 is to be restated on non-split conjugacy classes of pure braids, with the shortest word a writing convention, and the electron becomes the class of `σ₀²` in `B₂` with lepton…",
-  "decides": "Under conjugacy classes, how should the electron word be treated?",
-  "statement": "N26 is to be restated on non-split conjugacy classes of pure braids, with the shortest word a writing convention, and the electron becomes the class of `σ₀²` in `B₂` with lepton labels (not `σ₀σ₁σ₀ ∈ B₃`).",
+  "title": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "decides": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "statement": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no instance) with a case-(c) block, not as a theorem.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -30,28 +26,40 @@
   ],
   "options": [
     {
-      "label": "Electron is σ02 in B2, lepton label",
+      "label": "Keep open, cite Jimbo bridge",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1290",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1290",
-      "quote": "N26,... can we fix by saying non-split conjugacy classes, and we write shortest braid by convention? are needed invaraints compatible? … Electron is σ02 in B2, lepton label"
+      "ref": "docs/coordination/owner-rulings.md#L1293",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1293",
+      "quote": "Keep open, cite Jimbo bridge"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5BsyCEE6A57bUdC7x842vY"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14190",
-      "url": "https://github.com/litlfred/qou/pull/14190"
+      "ref": "#14214",
+      "url": "https://github.com/litlfred/qou/pull/14214"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z4wf"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-apwi"
     },
     {
       "kind": "file",
-      "ref": "Owner"
+      "ref": "PR #14214, beans `qou-z4wf`, `qou-apwi`, `prop:sm-colour-schur-weyl-commutant`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -68,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1290"
+      "note": "from owner-rulings.md line 1293"
     }
   ],
-  "summary": "N26 is to be restated on non-split conjugacy classes of pure braids, with the shortest word a writing convention, and the electron becomes the class of `σ₀²` in `B₂` with lepton…",
+  "summary": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1290",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1293",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +109,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14190",
+        "id": "14214",
         "provider": "github",
         "repo": "litlfred/qou"
       }

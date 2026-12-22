@@ -30,7 +30,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L584",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L584",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L584",
       "quote": "(improve swarm managem,etc. process, when passing to child sibling, then give them the porcess/task they are enging in , their role, your role. this should be a part of general agent to agenet communication use by swarm/merge managers, etc. .)"
     }
   ],

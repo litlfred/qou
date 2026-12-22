@@ -3,15 +3,15 @@
   "id": "DR-1228",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
-  "decides": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
-  "statement": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language sweep) and close the old PRs; hand-merge #10117, #13223, #13181, #13027, #11832.",
+  "title": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
+  "decides": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
+  "statement": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR.",
   "topics": [
-    "lean",
-    "merge",
     "pull-requests",
     "decision-cards",
-    "terminology"
+    "paper",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -19,6 +19,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -29,67 +35,28 @@
   ],
   "options": [
     {
-      "label": "Redo 3 sweeps, hand-merge 5",
+      "label": "catalan re-stamp draft (2/2b undefined) (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1195",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1195",
-      "quote": "Redo 3 sweeps, hand-merge 5"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8znAuqKMYASAwL9KAZks22"
+      "ref": "docs/coordination/owner-rulings.md#L1192",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1192",
+      "quote": "catalan re-stamp draft (2/2b undefined) (Recommended) … Install snappy, re-stamp knot-volumes (Recommended) … Clear stale B3 row like B4 (Recommended) … Checkpoint atomic-chirality, follow-up PR (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#9400",
-      "url": "https://github.com/litlfred/qou/pull/9400"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#10305",
-      "url": "https://github.com/litlfred/qou/pull/10305"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#11106",
-      "url": "https://github.com/litlfred/qou/pull/11106"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#10117",
-      "url": "https://github.com/litlfred/qou/pull/10117"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13223",
-      "url": "https://github.com/litlfred/qou/pull/13223"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13181",
-      "url": "https://github.com/litlfred/qou/pull/13181"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13027",
-      "url": "https://github.com/litlfred/qou/pull/13027"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#11832",
-      "url": "https://github.com/litlfred/qou/pull/11832"
+      "ref": "#13405",
+      "url": "https://github.com/litlfred/qou/pull/13405"
     },
     {
       "kind": "file",
-      "ref": "thread \"Finish producer PRs and triage stale drafts\""
+      "ref": "coordinator thread; #13405"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -106,18 +73,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1195"
+      "note": "from owner-rulings.md line 1192"
     }
   ],
-  "summary": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "summary": "Producers follow-ups: catalan re-stamp as its own draft, install SnapPy and re-stamp knot-volumes, clear the stale B3 row like B4, checkpoint atomic-chirality in a follow-up PR",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1195",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1192",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -131,6 +99,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -139,49 +112,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "9400",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "10305",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "11106",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "10117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13223",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13181",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13027",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "11832",
+        "id": "13405",
         "provider": "github",
         "repo": "litlfred/qou"
       }

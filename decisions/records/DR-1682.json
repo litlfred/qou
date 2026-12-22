@@ -3,14 +3,13 @@
   "id": "DR-1682",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
-  "decides": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
-  "statement": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first.",
+  "title": "Kite-tail reconciliation producer rescoped to convention D",
+  "decides": "Kite-tail reconciliation producer rescoped to convention D",
+  "statement": "Kite-tail reconciliation producer rescoped to convention D.",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
-    "q0",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,29 +26,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Try it under reading 1 (m = 1)",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1552",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1552",
-      "quote": "Build the q-Clifford spin lift first … New thread to construct the spin lift on SU_q(2). This may take days and may not exist (no bicovariant q-Levi-Civita). D3 waits for it."
+      "ref": "docs/coordination/owner-rulings.md#L1555",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1555",
+      "quote": "What should happen to the kite-tail reconciliation producer and its witness? … Rescope the producer to convention D … Kite factor becomes u^4+1 and it asserts the content block's (u^4+1)^(3A-1); PR 545's C-era prefactor and shift are dropped. The witness is regenerated."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5KMZuud2pZSezzQKLyP5tu"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuCsPB8ZoxiS28ishdcV5rxd"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-bb0i"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-19-dirac-operator-usage-audit.md` §6; `docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §9 open item 3"
+      "ref": "`computations/kite_tail_reconciliation.py`; `docs/audits/2026-12-19-kite-tail-drift-two-owner-rulings.md`; bean qou-bb0i"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -66,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1552"
+      "note": "from owner-rulings.md line 1555"
     }
   ],
-  "summary": "D3 (shell `l·s` as the `𝒟²` cross term) waits on the q-Clifford spin lift; build that first",
+  "summary": "Kite-tail reconciliation producer rescoped to convention D",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1552",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1555",
   "tags": {
     "roles": [
       "adjudicator",

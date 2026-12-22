@@ -3,16 +3,13 @@
   "id": "DR-1249",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
-  "decides": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
-  "statement": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge.",
+  "title": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
+  "decides": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
+  "statement": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power ratchet only shrinks.",
   "topics": [
-    "merge",
-    "pull-requests",
     "beans",
     "decision-cards",
-    "q0",
-    "swarm"
+    "transcendental"
   ],
   "participants": [
     {
@@ -28,34 +25,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Platform CSS PR + re-pin (Recommended)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1458",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1458",
-      "quote": "Platform CSS PR + re-pin (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1338",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1338",
+      "quote": "add to comm ring R/divided poweere strangulation milestone - where can restate w/o q^½ do so."
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13495",
-      "url": "https://github.com/litlfred/qou/pull/13495"
+      "kind": "bean",
+      "ref": "qou-ifwe"
     },
     {
       "kind": "bean",
-      "ref": "qou-ufju"
+      "ref": "qou-ewqp"
     },
     {
       "kind": "file",
-      "ref": "PR #13495; `index.config.json` consent records"
+      "ref": "`scripts/half-power-audit.py`; `docs/audits/2026-12-11-half-power-survey.md`; bean qou-ewqp"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -72,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1458"
+      "note": "from owner-rulings.md line 1338"
     }
   ],
-  "summary": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
+  "summary": "Half-powers of q join the comm-ring / divided-power strangler (milestone qou-ifwe): where a statement can be restated without q^½, restate it over ℤ[q^{±1}]; the half-power…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1458",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1338",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,13 +92,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13495",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

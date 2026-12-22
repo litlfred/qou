@@ -3,15 +3,13 @@
   "id": "DR-1315",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis)",
-  "decides": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis)",
-  "statement": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis). The k² term is therefore isotropic (Lean `signed_perm_inv_scalar`), with rotation symmetry first broken at k⁴ by Σk_μ⁴. The per-axis reflection is the per-direction bar reflection, so P-iso rests on the OS/Reeb reflection conjecture.",
+  "title": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
+  "decides": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
+  "statement": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a narrative proof and a sorry-free Lean bundle), plus the reading `rem:higgs-field-boson-frobenius-reading`, which labels the particle matchings as identifications.",
   "topics": [
     "lean",
-    "decision-cards",
-    "named-choices",
-    "conjectures",
-    "terminology",
+    "paper",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,39 +26,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A: hypercubic",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1283",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1283",
-      "quote": "A: hypercubic"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2tDV6FMkeBDEaYhwq6E7xi"
+      "ref": "docs/coordination/owner-rulings.md#L1286",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1286",
+      "quote": "lean prove all. add to paper .... keep working"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14183",
-      "url": "https://github.com/litlfred/qou/pull/14183"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14178",
-      "url": "https://github.com/litlfred/qou/pull/14178"
+      "ref": "#14160",
+      "url": "https://github.com/litlfred/qou/pull/14160"
     },
     {
       "kind": "file",
-      "ref": "PR #14183, issue #14178, audit 2026-12-13-n64 §9–10"
+      "ref": "PR #14160"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -77,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1283"
+      "note": "from owner-rulings.md line 1286"
     }
   ],
-  "summary": "N64: the 4D lattice point group is the hypercubic group (permutations of the four directions plus one reflection per axis)",
+  "summary": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1283",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1286",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,13 +93,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14183",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14178",
+        "id": "14160",
         "provider": "github",
         "repo": "litlfred/qou"
       }

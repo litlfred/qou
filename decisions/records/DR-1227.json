@@ -3,13 +3,13 @@
   "id": "DR-1227",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
-  "decides": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
-  "statement": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined.",
+  "title": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
+  "decides": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
+  "statement": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter overview, the math-results table showing the standard state against the QOU state, the Named choices register back in For physicists, and a brief reason for the 36-row Standard Model table.",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "q0"
+    "paper",
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,34 +25,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Evaluate the product (PR 13453)",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1194",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1194",
-      "quote": "Evaluate the product (PR 13453)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMDZ7dbJyPa6WvJUboKZESR1"
+      "ref": "docs/coordination/owner-rulings.md#L1187",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1187",
+      "quote": "please make sure intro is updated... key results are too long.. need to be more punchy., also they dont say anything on SM; new results have come in may need to tweak philos ramblings. also there SU2 is introduced before G. which is weid.; abstract needs update; chapter overviews need refersh; PBS Spacetime audience … PBS SpaceTime = dont get hung up in jargon. … also need that the N table comes int he physics section. the math resutlts table donest explain well current state vs new qou state … the intro should give a very brief explaination why SM has 36 terms"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13410",
-      "url": "https://github.com/litlfred/qou/pull/13410"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Finish producer PRs and triage stale drafts\""
+      "ref": "branch `claude/intro-refresh-2026-12-11`"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1194"
+      "note": "from owner-rulings.md line 1187"
     }
   ],
-  "summary": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
+  "summary": "Refresh the introduction for a PBS Spacetime reader: punchier key results that cover the Standard Model, $G$ before $\\mathrm{SU}(2)$ in the ramblings, a new abstract and chapter…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1194",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1187",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +84,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13410",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

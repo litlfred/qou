@@ -3,13 +3,16 @@
   "id": "DR-1576",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
-  "decides": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
-  "statement": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration.",
+  "title": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
+  "decides": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
+  "statement": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the N51–N54 fits, and use the Brunnian confinement criterion for the particle catalogue.",
   "topics": [
-    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "swarm"
+    "nuclear",
+    "named-choices",
+    "accuracy"
   ],
   "participants": [
     {
@@ -17,12 +20,6 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
-    },
-    {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -33,23 +30,33 @@
   ],
   "options": [
     {
-      "label": "A Canonical + bridges (Recommended)",
+      "label": "Merge #15421 (Rec.),Fit-audit Stage-T2 (Rec.),Regen scorecard,R-TL M9b",
       "chosen": true
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1442",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1442",
-      "quote": "A Canonical + bridges (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1445",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1445",
+      "quote": "Merge #15421 (Rec.),Fit-audit Stage-T2 (Rec.),Regen scorecard,R-TL M9b … Ratify N64/N66,Reduce N51–N54 fits,Brunnian confinement"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15421",
+      "url": "https://github.com/litlfred/qou/pull/15421"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14091",
+      "url": "https://github.com/litlfred/qou/pull/14091"
+    },
+    {
       "kind": "file",
-      "ref": "coordinator session, relayed to the vacuum-strangler worker"
+      "ref": "lead"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -66,19 +73,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1442"
+      "note": "from owner-rulings.md line 1445"
     }
   ],
-  "summary": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
+  "summary": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
   "createdAt": "2026-12-17",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1442",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1445",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -92,16 +98,24 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15421",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14091",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

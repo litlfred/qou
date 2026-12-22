@@ -3,14 +3,15 @@
   "id": "DR-1759",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the…",
-  "decides": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the…",
-  "statement": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the Cartan part, Schur–Weyl and Frobenius duality and the QOU axioms.",
+  "title": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
+  "decides": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
+  "statement": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C (composite-beta probe, conditional on `conj:composite-beta-fns-and-3d-benchmark-qbeta`) against AME2020 ground-state Q; the bare transfer-matrix skein formula stays in each row and in `rem:spectral-decomposition-qvalue-interpretation` as an unscored baseline.",
   "topics": [
-    "lean",
-    "merge",
     "decision-cards",
-    "named-choices",
+    "paper",
+    "nuclear",
+    "accuracy",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -27,29 +28,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1606",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1606",
-      "quote": "Keep pushing … Quantum Taurus weights should come from the cartons of algebra and looking at shur-weyll and taking advantage of the frobenius duality and the qou axioms"
+      "ref": "docs/coordination/owner-rulings.md#L1609",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1609",
+      "quote": "Score the binding-difference route"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQWwbSp3Nc8dcFTNsUgHh41"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16848",
-      "url": "https://github.com/litlfred/qou/pull/16848"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#16939",
-      "url": "https://github.com/litlfred/qou/pull/16939"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Close N-table gaps with Reeb/Wick results\""
+      "ref": "`scripts/generate-accuracy-scorecard.py`; `computations/scorecard_epistemic_status.py`; `ACCURACY.md`"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -66,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1606"
+      "note": "from owner-rulings.md line 1609"
     }
   ],
-  "summary": "Keep attacking the open premises of the Reeb/Wick results (torus weights, singlet = unit object, N44 colour twist) after #16848 and #16939 merged; torus weights to come from the…",
+  "summary": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
   "createdAt": "2026-12-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1606",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1609",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,19 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16848",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "16939",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

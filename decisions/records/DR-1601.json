@@ -3,16 +3,13 @@
   "id": "DR-1601",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open math PRs for the CKM and PMNS audit results and prior art",
-  "decides": "Open math PRs for the CKM and PMNS audit results and prior art?",
-  "statement": "Open math PRs for the CKM and PMNS audit results and prior art.",
+  "title": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
+  "decides": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
+  "statement": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe). N46 retires as derived; count 15 → 14.",
   "topics": [
     "lean",
-    "merge",
-    "pull-requests",
-    "decision-cards",
-    "accuracy",
-    "conjectures",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -29,29 +26,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Open both PRs",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1469",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1469",
-      "quote": "Open both PRs"
+      "ref": "docs/coordination/owner-rulings.md#L1472",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1472",
+      "quote": "Add that as the axiom. that is PERFECT!! the vacuum ring R⟨τ(V)⟩/(τ(coev)) is Noetherian. … thats an observaibility axiom … make sure though that statements in QU (w/o observability) are stated in the vacuum ring fomalism."
     },
     {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSd19acM3E7KtNajqMwENTV"
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAzdCQ86fqdeQ3g7x5a6Rus"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMHBs2tw164qZMGShu8hEGsB"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Derive generations, chirality and mixing\""
+      "ref": "N46, def:quantum-observable-universe, def:fundamental-object"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -68,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1469"
+      "note": "from owner-rulings.md line 1472"
     }
   ],
-  "summary": "Open math PRs for the CKM and PMNS audit results and prior art",
+  "summary": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1469",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1472",
   "tags": {
     "roles": [
       "adjudicator",

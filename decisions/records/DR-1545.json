@@ -3,9 +3,9 @@
   "id": "DR-1545",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired",
-  "decides": "Retire the Gram-ratio formula or repair it?",
-  "statement": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired:",
+  "title": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's…",
+  "decides": "Which conventions for the photon threading product?",
+  "statement": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's braid algebra; the weight is the plain sum of its normal-form coefficients.",
   "topics": [
     "decision-cards",
     "conjectures",
@@ -28,15 +28,15 @@
   ],
   "options": [
     {
-      "label": "Restate on 3 strands, integer exponents",
+      "label": "Photon first, plain coefficient sum",
       "chosen": true
     },
     {
-      "label": "Retire to the recycle bin",
+      "label": "Symmetrised product",
       "chosen": false
     },
     {
-      "label": "Keep as is",
+      "label": "Hand it to the definitions list",
       "chosen": false
     }
   ],
@@ -44,15 +44,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1422",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1422",
-      "quote": "Restate on 3 strands, integer exponents"
+      "ref": "docs/coordination/owner-rulings.md#L1425",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1425",
+      "quote": "Photon first, plain coefficient sum"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/gram.json`"
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/photon2.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1422"
+      "note": "from owner-rulings.md line 1425"
     }
   ],
-  "summary": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired",
+  "summary": "Photon threading conventions: the threaded element is the photon's standard representative 1 + φ₀σ₀ + φ₁σ₁ + φ₀₁σ₀σ₁⁻¹ on strands 1 to 3, times the hadron braid, in the hadron's…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1422",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1425",
   "tags": {
     "roles": [
       "adjudicator",

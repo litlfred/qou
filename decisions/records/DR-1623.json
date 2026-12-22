@@ -3,14 +3,14 @@
   "id": "DR-1623",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
-  "decides": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
-  "statement": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on `conj:wz-carrier-fibre-surface-mass` (three named premises: CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear) and `ident:electroweak-higgs-torus-link-triplet`; `conj:higgs-t28` gets a recorded negative (the same sewing rule gives H/W = (P₄/P₂)D⁴, m_H = 106.12 GeV); the Higgs scorecard row is untouched.",
+  "title": "Item 5 (slot totality) is recorded as one sign: the bosonic slot at q is the exclusion slot at −q; item 5 stays assumed",
+  "decides": "The theta lead didn't derive item 5. What goes to main?",
+  "statement": "Item 5 (slot totality) is recorded as one sign: the bosonic slot at q is the exclusion slot at −q; item 5 stays assumed.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "accuracy",
-    "conjectures"
+    "mass"
   ],
   "participants": [
     {
@@ -28,32 +28,35 @@
   ],
   "options": [
     {
-      "label": "Promote, record t28 negative",
+      "label": "One PR: swap + remark",
       "chosen": true
+    },
+    {
+      "label": "PR with Lean and audit only",
+      "chosen": false
+    },
+    {
+      "label": "Keep on branch",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1494",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1494",
-      "quote": "Promote, record t28 negative … Same row; conj:higgs-t28 gets a recorded negative (the sewing rule gives 106 GeV), Higgs row untouched. … adds the κ̂ row (0.231247, +0.7σ) Conditional on three named premises"
+      "ref": "docs/coordination/owner-rulings.md#L1497",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1497",
+      "quote": "One PR: swap + remark"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMGZP8yyvL8Es2YAcdbTbiW9"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15474",
-      "url": "https://github.com/litlfred/qou/pull/15474"
-    },
-    {
       "kind": "file",
-      "ref": "PR #15474 (branch `claude/sin2thetaw-mz-spread-2026-12-18`), second commit"
+      "ref": "thread \"Derive premise P and the Verma radial form\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -70,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1494"
+      "note": "from owner-rulings.md line 1497"
     }
   ],
-  "summary": "sin²θ_W(M_Z) MS-bar from the on-shell M_W/M_Z ratio and the full-SM κ̂ (Degrassi–Gambino–Giardino 2015) is promoted to an ACCURACY row, value 0.231247 (+0.7σ), Conditional on…",
+  "summary": "Item 5 (slot totality) is recorded as one sign: the bosonic slot at q is the exclusion slot at −q; item 5 stays assumed",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1494",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1497",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +103,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15474",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

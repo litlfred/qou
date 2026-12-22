@@ -3,16 +3,15 @@
   "id": "DR-1612",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
-  "decides": "What should land from the first N12 attack round?",
-  "statement": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak carrier (it shares no Alexander, Jones or monodromy factor with the triplet), and `conj:categorical-higgs-mechanism` requires the three massive bosons to be linked, lk ≠ 0, not lk = 1.",
+  "title": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32",
+  "decides": "Lean confirms one q↔q⁻¹ bit for N5, N32, N66. Restate them?",
+  "statement": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "mass",
     "named-choices",
-    "knots"
+    "rh"
   ],
   "participants": [
     {
@@ -30,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "PR plus content fixes",
+      "label": "PR and reword the three rows",
       "chosen": true
     }
   ],
@@ -39,18 +38,18 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1483",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1483",
-      "quote": "PR plus content fixes"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1483",
+      "quote": "PR and reword the three rows … Check it in Lean first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3C6ZbvZeS8pyhpebfzbBoP"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSmVSMMww6Mgga3JGTNMXCN"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`/mnt/project-files/n12-electroweak-attack-2026-12-18/summary.md`; branch `claude/n12-attack-round1-2026-12-18`"
+      "ref": "N-table thread; audit docs/audits/2026-12-18-deck-involution-one-bit.md"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -70,7 +69,7 @@
       "note": "from owner-rulings.md line 1483"
     }
   ],
-  "summary": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
+  "summary": "One root choice: N5's positive-versus-mirror bit and N66's root sign are the deck bit q ↦ q⁻¹ stated in N32",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",

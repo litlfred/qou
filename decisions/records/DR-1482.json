@@ -3,15 +3,11 @@
   "id": "DR-1482",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
-  "decides": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
-  "statement": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked on the α-step slope PR; no paper content changes.",
+  "title": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
+  "decides": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
+  "statement": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j = 1728 (its maximum) and r = 0 at the golden point; physical readings stay, re-anchored on r = 0 and its sign change.",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "paper",
-    "terminology",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -27,24 +23,23 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1358",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1358",
-      "quote": "Draft PR, probe only"
+      "ref": "docs/coordination/owner-rulings.md#L1361",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1361"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14466",
-      "url": "https://github.com/litlfred/qou/pull/14466"
+      "ref": "#14699",
+      "url": "https://github.com/litlfred/qou/pull/14699"
     },
     {
       "kind": "file",
-      "ref": "Issue #14466"
+      "ref": "thread \"File and reconcile unfiled and exposition beans\"; follows PR #14699"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -61,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1358"
+      "note": "from owner-rulings.md line 1361"
     }
   ],
-  "summary": "The exact shell-term stage of the α-step probe (stage X: Weyl/Euler–Maclaurin smooth part, energy-zero tie, shell-moment correction X4) goes up as a probe-only draft PR, stacked…",
+  "summary": "The other blocks that called the Descartes curve singular, nodal or cuspidal at or below q = 1/φ² are corrected to the true geometry: the curve is smooth for every q > 0, with j =…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1358",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1361",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,7 +89,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14466",
+        "id": "14699",
         "provider": "github",
         "repo": "litlfred/qou"
       }

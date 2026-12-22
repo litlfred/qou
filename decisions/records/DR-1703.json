@@ -3,15 +3,13 @@
   "id": "DR-1703",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N64's mass clause is narrowed to \"the lattice field has Reeb weight ±1\"; the mass term \\ | Q\\ | = (q−1)²/q is then the gap of the Reeb second difference",
-  "decides": "N64's mass clause is narrowed to \"the lattice field has Reeb weight ±1\"; the mass term \\ | Q\\ | = (q−1)²/q is then the gap of the Reeb second difference",
-  "statement": "N64's mass clause is narrowed to \"the lattice field has Reeb weight ±1\"; the mass term \\ | Q\\ | = (q−1)²/q is then the gap of the Reeb second difference.",
+  "title": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
+  "decides": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
+  "statement": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement.",
   "topics": [
     "pull-requests",
-    "decision-cards",
-    "mass",
-    "named-choices",
-    "terminology"
+    "beans",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -31,19 +29,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1565",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1565",
-      "quote": "Narrow N64, open PR"
+      "ref": "docs/coordination/owner-rulings.md#L1567",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1567",
+      "quote": "Replace with the true statement … Keep g(L0) ≤ max g(L±), cite Scharlemann–Thompson, add the 6₂ counterexample. Old text to fsh-guts."
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMEGAwB5jerdoFDLCvnCpie"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVEdNugrXYDxqs9HZsk4K8K"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`QOU/PreTranscription/T2ReebMassGap.lean`; `docs/audits/2026-12-20-n64-reeb-mass-gap.md`; `introduction/intro-named-choices.md` (N64 row)"
+      "kind": "pull-request",
+      "ref": "#16117",
+      "url": "https://github.com/litlfred/qou/pull/16117"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-kz9i"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -60,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1565"
+      "note": "from owner-rulings.md line 1567"
     }
   ],
-  "summary": "N64's mass clause is narrowed to \"the lattice field has Reeb weight ±1\"; the mass term \\ | Q\\ | = (q−1)²/q is then the gap of the Reeb second difference",
+  "summary": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1565",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1567",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,6 +93,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

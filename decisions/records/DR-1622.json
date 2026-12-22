@@ -3,15 +3,12 @@
   "id": "DR-1622",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
-  "decides": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
-  "statement": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally admitted rows (triplet-seesaw Left–Right content with Δ_R, Δ_L by D-parity, N_H,IR = 2), status open with selected = none; the M_U-free B-test formula is added; named choice F2 is reworded. Lean identities (B-test, q-trace no-go, Sirlin bridge, exponent step) and about 25 missing prior-art references are added.",
+  "title": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
+  "decides": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
+  "statement": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "named-choices",
-    "accuracy"
+    "knots"
   ],
   "participants": [
     {
@@ -29,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Yes, plus Lean and prior art",
+      "label": "Yes, H5(q) replaces S5",
       "chosen": true
     }
   ],
@@ -37,19 +34,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1493",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1493",
-      "quote": "Yes, plus Lean and prior art … PR moves row 623 from Selected to Open with spread 0.2249–0.2444 over 16 admissible rows, adds the M_U-free B-test formula, fixes F2 wording … adds the B-test, q-trace no-go and Sirlin Lean identities and about 25 missing references"
+      "ref": "docs/coordination/owner-rulings.md#L1496",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1496",
+      "quote": "Yes, H5(q) replaces S5"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQME3KTtyvmrLGMRng7KeZJX8"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "file",
-      "ref": "branch `claude/sin2thetaw-mz-spread-2026-12-18`; research `sin2-thetaw-2026-12-18/` (round1-report.md, btest-selection.md §5, §7)"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBqxuN2YnnxxuXksPCDgHpn"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -66,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1493"
+      "note": "from owner-rulings.md line 1496"
     }
   ],
-  "summary": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
+  "summary": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1493",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1496",
   "tags": {
     "roles": [
       "adjudicator",

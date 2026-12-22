@@ -3,15 +3,15 @@
   "id": "DR-1584",
   "status": "decided",
   "kind": "ruling",
-  "title": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
-  "decides": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
-  "statement": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e. m_s/m̂ = 2[3]_q[4]_q − 1, is a Conditional theorem on N40 (the (3,4) kaon–pion core, Selected) + leading-order GMOR (external) + the named identification bare core = QCD (EM-free) mass ratio, read on the isospin-averaged kaon (the charged-pair reading adds (m_d − m_u)). The postulate 2m_s = 3[3]_q²(m_u + m_d) is retired.",
+  "title": "The paper is three volumes after front matter: Volume I Mechanics (the vacuum, braid interactions, models, three-dimensional quantum geometry; no particle named), Volume II…",
+  "decides": "Start moving blocks and writing the Vol II definitions chapter?",
+  "statement": "The paper is three volumes after front matter: Volume I Mechanics (the vacuum, braid interactions, models, three-dimensional quantum geometry; no particle named), Volume II Elements (opens with a definitions section for photon, hadron, electron, neutron and the rest; its main content explains the Standard Model and the eightfold way, with good exposition for a reader who has only a passing acquaintance with the Standard Model, quarks and QCD), Volume III Empirical Comparisons (take R = ℝ for ease; each comparison cites the lemma or definition that defines the model and shows the results). This replaces the seven-volume MEQOU split of 2026-11-28, and the planned Standard Model volume of 2026-12-10 becomes the Standard Model part of Volume II. Placement: Introduction and Authors' Note are front matter outside the volumes; Bring's surface is in Volume I, with its particle-named sections moving to Volume II; molecules and organic chemistry are in Volume II; gravity, fluids, stochastic mechanics, information and measurement close Volume II. Nothing in Volumes I–II cites Volume III. Block moves and new exposition go one PR at a time, each after its own owner tap.",
   "topics": [
+    "pull-requests",
     "decision-cards",
+    "paper",
     "mass",
-    "named-choices",
-    "q0",
-    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -30,32 +30,23 @@
   ],
   "options": [
     {
-      "label": "Replace with derived m_s",
+      "label": "Yes, one tap per PR",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L78",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L78",
-      "quote": "Replace with derived m_s"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3fq3e2bqkVVRCW1C9RsUtG"
+      "ref": "docs/coordination/owner-rulings.md#L81",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L81",
+      "quote": "Vol 1 title = Mechanics. Vol II = Elements . Vol II section begins with section that is essentially definitions... photon, hadron, elecrton, neutron, etc... it contains the SM and 8-fold way and that is the main content is to explain it. should assume reader has only a passing aquantince with the standard model, quarks, chormodymaics, etc. needs GOOD epostitory. Volume III = Empirical Comparisons. Assume R=real numbers for ease. reaps rewards of previous work. just cite a lemma/defintion that defines the approiate model and show the results. … Yes, one tap per PR … Vol I, particle parts to II "
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15476",
-      "url": "https://github.com/litlfred/qou/pull/15476"
-    },
-    {
       "kind": "file",
-      "ref": "`appendix-standard-model/strange-ratio-from-kaon-pion-core.md` (prop + proof); Lean `QOU/StandardModel/StrangeRatioFromKaonPionCore.lean`; `weinberg-dim5-rg-and-chiral-ckm-alpha-comparison.md`; heavy-quark comparison P7; ledger rows 25/26; `computations/standard_model/weinberg_dim5_rg_and_chiral_ckm"
+      "ref": "`folio/quantum-observable-universe/meqou-volumes.ts`; manifest `quantum-observable-universe.ts` (Part banners Mechanics / Elements / Empirical Comparisons); `scripts/check-meqou-volumes.ts`; migration plan https://claude.ai/artifact/EVnFVFGkFi9n6nYVJGY3Fh; data `/mnt/project-files/volume-reorg-2026-"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -72,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 78"
+      "note": "from owner-rulings.md line 81"
     }
   ],
-  "summary": "The strange half of the light-quark premise P7 is derived, not postulated: 2m_s = (2[3]_q[4]_q − 1)(m_u + m_d), i.e",
+  "summary": "The paper is three volumes after front matter: Volume I Mechanics (the vacuum, braid interactions, models, three-dimensional quantum geometry; no particle named), Volume II…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L78",
+  "targetLabel": "docs/coordination/owner-rulings.md#L81",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,13 +93,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15476",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

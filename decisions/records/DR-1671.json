@@ -3,13 +3,16 @@
   "id": "DR-1671",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
-  "decides": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
-  "statement": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean docstring Reading follows the 2026-12-05 label (d on K = q); (3) the n–p traced volume is to be restated on the fibre weights (new math, numbers may move).",
+  "title": "Named choice N46 gets a Lean carrier class, like rank-naturality",
+  "decides": "Give named choice N46 a Lean carrier class like rank-naturality?",
+  "statement": "Named choice N46 gets a Lean carrier class, like rank-naturality.",
   "topics": [
     "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "paper",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Fix the sentence",
+      "label": "Yes, add the carrier class",
       "chosen": true
     }
   ],
@@ -36,35 +39,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1541",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1541",
-      "quote": "Fix the sentence … Update the explanation … Restate on weights … lean prove all"
+      "ref": "docs/coordination/owner-rulings.md#L1544",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1544",
+      "quote": "Yes, add the carrier class"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuSQwZ8YKaKg58K69EiirRe8"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu71NUb4iuZbT3AnggNtjkzd"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHb1P59kA46FBojn7a6KBHj"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-q1a4"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-juqp"
-    },
-    {
-      "kind": "file",
-      "ref": "PR 15808; beans qou-q1a4, qou-juqp"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuWTK2TEN2vtuUmZyZkXc7ic"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -81,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1541"
+      "note": "from owner-rulings.md line 1544"
     }
   ],
-  "summary": "Three card answers in thread \"Find what fixes the CKM CP sign\": (1) the c_k closed-forms Scope sentence now points to def:qbeta-d-frame-ck-ladder; (2) the OverStrandWeight Lean…",
+  "summary": "Named choice N46 gets a Lean carrier class, like rank-naturality",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1541",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1544",
   "tags": {
     "roles": [
       "adjudicator",

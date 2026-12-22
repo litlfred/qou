@@ -3,16 +3,15 @@
   "id": "DR-1327",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Yukawa vertex word is the Y3 chirality sandwich Π_L(σ₀)·σ₁⁸·Π_R(σ₀) (Higgs word T(2,8) between the corpus left and right line projectors), and the covariant-derivative word is…",
-  "decides": "The Yukawa vertex word is the Y3 chirality sandwich Π_L(σ₀)·σ₁⁸·Π_R(σ₀) (Higgs word T(2,8) between the corpus left and right line projectors), and the covariant-derivative word is…",
-  "statement": "The Yukawa vertex word is the Y3 chirality sandwich Π_L(σ₀)·σ₁⁸·Π_R(σ₀) (Higgs word T(2,8) between the corpus left and right line projectors), and the covariant-derivative word is the Jucys–Murphy tower element J_k − 1 (J₂ = σ₁σ₀²σ₁). Both are N-table Readings, carried by a Conditional Lean class; the four SM dim-6 rows ψ²H³, ψ²XH, H⁴D², ψ²H²D may be wired Conditional, never Derived.",
+  "title": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins",
+  "decides": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins",
+  "statement": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins.",
   "topics": [
-    "lean",
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "named-choices",
-    "conjectures"
+    "site",
+    "swarm"
   ],
   "participants": [
     {
@@ -22,53 +21,24 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Y3 sandwich + JM element",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1497",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1497",
-      "quote": "Y3 sandwich + JM element"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuSiwWwy74uAh4ZT2U7qo4Jo"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#14082",
-      "url": "https://github.com/litlfred/qou/pull/14082"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14080",
-      "url": "https://github.com/litlfred/qou/pull/14080"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-zefj"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-huev"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Build Yukawa and covariant-derivative vertex words\""
+      "ref": "docs/coordination/owner-rulings.md#L1470",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1470"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -85,18 +55,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1497"
+      "note": "from owner-rulings.md line 1470"
     }
   ],
-  "summary": "The Yukawa vertex word is the Y3 chirality sandwich Π_L(σ₀)·σ₁⁸·Π_R(σ₀) (Higgs word T(2,8) between the corpus left and right line projectors), and the covariant-derivative word is…",
+  "summary": "Merge on the fast gate by default; use the `release` / `ready-to-merge` labels only for real releases and repins",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1497",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1470",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -110,24 +81,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14082",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14080",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

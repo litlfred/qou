@@ -3,14 +3,12 @@
   "id": "DR-1458",
   "status": "decided",
   "kind": "ruling",
-  "title": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
-  "decides": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
-  "statement": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the digits it is known to, producers switch to it as each is touched, and a no-growth ratchet on `short_decimal_padding_audit.py` (baseline 729 fields in 116 witnesses) stops the count growing. The constants module is not rebuilt.",
+  "title": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
+  "decides": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
+  "statement": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes (S-REST-5, qou-fqbv), and Lean that exists only on old branches stays there (L8, qou-dhsi). For C5 editorial references (qou-f2ri), L4 `lean.ref` rows (qou-fsw2), L6 orphan Lean files (qou-193h) and C9 bibliography steps B3, B4, B6 (qou-8tlx), an agent brings one short list each with a proposed answer per item.",
   "topics": [
+    "lean",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -29,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Fix at the record, plus a ratchet",
+      "label": "Close 3 as they are, list the 4",
       "chosen": true
     }
   ],
@@ -37,19 +35,47 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L141",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L141",
-      "quote": "Fix at the record, plus a ratchet"
+      "ref": "docs/coordination/owner-rulings.md#L144",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L144",
+      "quote": "Close 3 as they are, list the 4"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-rj7d"
+      "ref": "qou-be7o"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fqbv"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dhsi"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-f2ri"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fsw2"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-193h"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-8tlx"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sfms"
     },
     {
       "kind": "file",
-      "ref": "bean qou-rj7d; `/mnt/project-files/milestone-drain-2026-12-15/batch-compute-binding-cards/card-rj7d.json`"
+      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-R-rulings.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -66,14 +92,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 141"
+      "note": "from owner-rulings.md line 144"
     }
   ],
-  "summary": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
+  "summary": "Three October migration stories close with things left as they are: the 719 library PDFs stay in the repository (S-REST-2, qou-be7o), the 122 math files in `docs/` stay as notes…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L141",
+  "targetLabel": "docs/coordination/owner-rulings.md#L144",
   "tags": {
     "roles": [
       "adjudicator",

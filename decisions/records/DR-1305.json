@@ -3,15 +3,13 @@
   "id": "DR-1305",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
-  "decides": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
-  "statement": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the per-axis reflection is the one conditional input (conj:os-reflection-positivity-from-reeb). Full ruling row in PR 14183.",
+  "title": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
+  "decides": "Retire N67 as derived given N64?",
+  "statement": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64 (PR 14191); count 18, six roots.",
   "topics": [
     "pull-requests",
     "decision-cards",
-    "named-choices",
-    "conjectures",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -21,24 +19,22 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1273",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1273"
+      "ref": "docs/coordination/owner-rulings.md#L1276",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1276"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj"
     }
   ],
   "effects": [
@@ -61,19 +57,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1273"
+      "note": "from owner-rulings.md line 1276"
     }
   ],
-  "summary": "Owner card tap \"A: hypercubic\" on the N64 point-group card (confirmed by the coordinator, who saw the press): the four-dimensional point group of N64 is the hypercubic group; the…",
+  "summary": "Owner card tap \"Retire N67 (Recommended)\" on \"Retire N67 as derived given N64?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuCmaJMEeL7xkqDmE8bcS7vj`): N67 moves to Retired, derived given N64…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1273",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1276",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -84,11 +79,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

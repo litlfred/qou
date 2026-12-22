@@ -3,12 +3,13 @@
   "id": "DR-1195",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "In the rebuilt dictionary, W = σ₀⁴ and Z = σ₀⁶ are Conditional on `conj:electroweak-higgs-torus-link-triplet`, and the Higgs boson σ₀⁸ stays Open (the 2026-12-04 ruling stands)",
-  "decides": "Which status should the dictionary give the W, Z and Higgs boson words?",
-  "statement": "In the rebuilt dictionary, W = σ₀⁴ and Z = σ₀⁶ are Conditional on `conj:electroweak-higgs-torus-link-triplet`, and the Higgs boson σ₀⁸ stays Open (the 2026-12-04 ruling stands). `def:w-boson`, `def:z-boson` and `def:higgs-boson` (added 2026-12-07 with no ruling) are flagged for rewording later, with the owner's consent first.",
+  "title": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
+  "decides": "Approve the two-nucleon landscape figure (108 states, barriers)?",
+  "statement": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot at the calibrated pin q₀, the confined and metastable states, the two unconfined minima, and the minimax barrier tree.",
   "topics": [
     "decision-cards",
-    "conjectures"
+    "paper",
+    "q0"
   ],
   "participants": [
     {
@@ -26,15 +27,15 @@
   ],
   "options": [
     {
-      "label": "Conditional, Higgs Open",
+      "label": "Approve",
       "chosen": true
     },
     {
-      "label": "Follow the new blocks: Defined",
+      "label": "Add the q-spheres",
       "chosen": false
     },
     {
-      "label": "All three Open",
+      "label": "Drop it",
       "chosen": false
     }
   ],
@@ -42,19 +43,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1215",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1215",
-      "quote": "Conditional, Higgs Open"
+      "ref": "docs/coordination/owner-rulings.md#L1218",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1218",
+      "quote": "Approve"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgT9HieWwawg4U6FWx75UJpB"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4nDfn5V1KW5y1utLedMc2P"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; dictionary rebuild"
+      "ref": "thread \"Plan the paper's illustrations\"; `vd/collision-landscape/r2/`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -71,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1215"
+      "note": "from owner-rulings.md line 1218"
     }
   ],
-  "summary": "In the rebuilt dictionary, W = σ₀⁴ and Z = σ₀⁶ are Conditional on `conj:electroweak-higgs-torus-link-triplet`, and the Higgs boson σ₀⁸ stays Open (the 2026-12-04 ruling stands)",
+  "summary": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1215",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1218",
   "tags": {
     "roles": [
       "adjudicator",

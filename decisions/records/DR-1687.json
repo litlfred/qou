@@ -3,13 +3,13 @@
   "id": "DR-1687",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
-  "decides": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
-  "statement": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹.",
+  "title": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted",
+  "decides": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted",
+  "statement": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted.",
   "topics": [
-    "lean",
     "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "alpha-em"
   ],
   "participants": [
     {
@@ -25,29 +25,28 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Lean PR + restate bridge 2",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1557",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1557",
-      "quote": "Lean PR + restate bridge 2"
+      "ref": "docs/coordination/owner-rulings.md#L1560",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1560",
+      "quote": "Make it exact first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCsFnnbtg5QoqNepd5Zjk8A"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu68LEZqFrEhjZb5EYSDVupV"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15783",
+      "url": "https://github.com/litlfred/qou/pull/15783"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Derive generations, chirality and mixing\""
+      "ref": "`computations/probes/relativity_1overz/`; PR #15783"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -64,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1557"
+      "note": "from owner-rulings.md line 1560"
     }
   ],
-  "summary": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
+  "summary": "The relativity Coulomb probe of PR #15783 is made exact rather than admitted",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1557",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1560",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,6 +93,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15783",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

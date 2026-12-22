@@ -3,9 +3,9 @@
   "id": "DR-1620",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
-  "decides": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
-  "statement": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅.",
+  "title": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
+  "decides": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
+  "statement": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters.",
   "topics": [
     "decision-cards",
     "knots"
@@ -26,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Yes, H5(q) replaces S5",
+      "label": "Hecke half here, duality in Models",
       "chosen": true
     }
   ],
@@ -34,13 +34,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1491",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1491",
-      "quote": "Yes, H5(q) replaces S5"
+      "ref": "docs/coordination/owner-rulings.md#L1494",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1494",
+      "quote": "Hecke half here, duality in Models"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBqxuN2YnnxxuXksPCDgHpn"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6BzDH3VcimX9FSNbTBHLud"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1491"
+      "note": "from owner-rulings.md line 1494"
     }
   ],
-  "summary": "q-Bring enters the q-geometry section of Braid interactions with the Hecke algebra H₅(q) in place of S₅",
+  "summary": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1491",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1494",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,12 +3,13 @@
   "id": "DR-1277",
   "status": "decided",
   "kind": "ruling",
-  "title": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
-  "decides": "Fix the N47 row that still says it retires N43 and N44?",
-  "statement": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11). Text only; count stays 16, no number moves.",
+  "title": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial…",
+  "decides": "Fix the two result statements that say more than their Lean proves?",
+  "statement": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial and item 6 stops at the mirror-exchanged idempotents (S ≅ R × R not claimed).",
   "topics": [
+    "lean",
     "decision-cards",
-    "named-choices"
+    "knots"
   ],
   "participants": [
     {
@@ -26,32 +27,23 @@
   ],
   "options": [
     {
-      "label": "Reword N47 (Recommended)",
+      "label": "A: Narrow both statements",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L192",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L192",
-      "quote": "Reword N47 (Recommended)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu36ApDpeyHpccmY4VxMKqLw"
+      "ref": "docs/coordination/owner-rulings.md#L186",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L186",
+      "quote": "A: Narrow both statements"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14093",
-      "url": "https://github.com/litlfred/qou/pull/14093"
-    },
-    {
       "kind": "file",
-      "ref": "`intro-named-choices.md` N47 row; thread \"Close mass-tower and nuclear named choices\"; PR #14093"
+      "ref": "PR 14117"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -68,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 192"
+      "note": "from owner-rulings.md line 186"
     }
   ],
-  "summary": "N47 no longer says it retires N43 and N44: it sets the length those two rows are stated on, and both stay counted (as reinstated 2026-12-11)",
+  "summary": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L192",
+  "targetLabel": "docs/coordination/owner-rulings.md#L186",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,13 +90,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14093",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

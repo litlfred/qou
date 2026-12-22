@@ -2,19 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1782",
   "status": "decided",
-  "kind": "working-instruction",
-  "title": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
-  "decides": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
-  "statement": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics: Standard Model and named choices (`qou-0uga`), Compute & accuracy (`qou-10v9`), and Stability, platform & swarm (`qou-5vkl`). No milestone sits inside another; a new subject is an epic under one of these. Stability holds tooling, migration and process only. EGA/SGA (Éléments / Séminaire style) exposition is the epic `qou-eg00` under Exposition.",
+  "kind": "ruling",
+  "title": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain…",
+  "decides": "Admit the stage-T3 Module.End files in PRs 15891, 15906 and 16013?",
+  "statement": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain later: `QOU/StandardModel/ConjugateSectorMassAllN.lean` (15891); the five `GaugeCommutant*` files (15906); `RankTwoProductFormModel.lean` and `RankTwoProductFormGlue.lean` (16013). The steward lands 15891, 15906, then 16013.",
   "topics": [
     "lean",
     "merge",
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "named-choices",
-    "accuracy",
-    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -35,43 +31,30 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L458",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L458",
-      "quote": "thre is milestone for expostion. put EGA/SGA as epic under there. see if we can consolidate milestone hierarchy a bit … aim for 7 milestones … Merge to 7 and re-home epics"
+      "ref": "docs/coordination/owner-rulings.md#L39",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L39",
+      "quote": "Admit all three at T3"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-lpep"
+      "kind": "pull-request",
+      "ref": "#15891",
+      "url": "https://github.com/litlfred/qou/pull/15891"
     },
     {
-      "kind": "bean",
-      "ref": "qou-rtxm"
+      "kind": "pull-request",
+      "ref": "#15906",
+      "url": "https://github.com/litlfred/qou/pull/15906"
     },
     {
-      "kind": "bean",
-      "ref": "qou-stm0"
+      "kind": "pull-request",
+      "ref": "#16013",
+      "url": "https://github.com/litlfred/qou/pull/16013"
     },
     {
-      "kind": "bean",
-      "ref": "qou-0uga"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-10v9"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-5vkl"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-eg00"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ftqw"
+      "kind": "file",
+      "ref": "PRs #15891, #15906, #16013"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -88,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 458"
+      "note": "from owner-rulings.md line 39"
     }
   ],
-  "summary": "The beans tracker has seven milestones: Exposition & paper (`qou-lpep`), Open conjectures (`b9cj`), Lean / Mathlib foundations (`qou-rtxm`), Strangulation (`qou-stm0`), Physics…",
+  "summary": "PRs 15891, 15906 and 16013: their eight stage-T3 `Module.End` files are admitted past the pre-transcription ratchet, each on its own merits (not a general licence), and must drain…",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L458",
+  "targetLabel": "docs/coordination/owner-rulings.md#L39",
   "tags": {
     "roles": [
       "adjudicator",
@@ -118,6 +101,25 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15891",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15906",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "16013",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,14 +3,13 @@
   "id": "DR-1374",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The neutral-line attack results (audit and `NeutralLineWindingCentreBlind.lean`) go in their own draft PR; the register is not changed and the premise stays inside N12",
-  "decides": "Where should the neutral-line results and the winding-5 Lean go?",
-  "statement": "The neutral-line attack results (audit and `NeutralLineWindingCentreBlind.lean`) go in their own draft PR; the register is not changed and the premise stays inside N12.",
+  "title": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
+  "decides": "How should the all-generators PR pass the new Matrix-to-End check?",
+  "statement": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is `LinearMap.trace`, and the Markov, tower and Jones–Wenzl proofs use the entry lemmas. The matrix-use ratchet shows no crossing; `AetherTLCellMarkovJW` and `AetherTLCellTower` drain to T2, `AetherTLCellModule` and `AetherTLCellMarkov` to T3.",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "named-choices"
+    "swarm"
   ],
   "participants": [
     {
@@ -28,17 +27,40 @@
   ],
   "options": [
     {
-      "label": "New draft PR, audit and Lean",
+      "label": "Full End restatement",
       "chosen": true
+    },
+    {
+      "label": "Matrix only in the cell module file",
+      "chosen": false
+    },
+    {
+      "label": "Admit all 4 files as coordinates",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1306",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1306",
-      "quote": "New draft PR, audit and Lean … Try all"
+      "ref": "docs/coordination/owner-rulings.md#L1309",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1309",
+      "quote": "Full End restatement"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAyNdCJdWPPRShi6vrpvXDC"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13152",
+      "url": "https://github.com/litlfred/qou/pull/13152"
+    },
+    {
+      "kind": "file",
+      "ref": "#13152"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -55,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1306"
+      "note": "from owner-rulings.md line 1309"
     }
   ],
-  "summary": "The neutral-line attack results (audit and `NeutralLineWindingCentreBlind.lean`) go in their own draft PR; the register is not changed and the premise stays inside N12",
+  "summary": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1306",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1309",
   "tags": {
     "roles": [
       "adjudicator",
@@ -85,6 +107,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13152",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

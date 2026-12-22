@@ -3,15 +3,14 @@
   "id": "DR-1648",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The remaining net-based blocks of the N26 character rework: Pauli witnesses (family 1) and the restatable blocks (family 3) are restated in characters; the fitted or retired-form…",
-  "decides": "How should the remaining net-based blocks be handled?",
-  "statement": "The remaining net-based blocks of the N26 character rework: Pauli witnesses (family 1) and the restatable blocks (family 3) are restated in characters; the fitted or retired-form blocks (family 2) go to fsh-guts.",
+  "title": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED…",
+  "decides": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED…",
+  "statement": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED baseline).",
   "topics": [
+    "pull-requests",
     "decision-cards",
+    "nuclear",
     "mass",
-    "named-choices",
-    "accuracy",
-    "knots",
     "terminology",
     "swarm"
   ],
@@ -29,34 +28,20 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate 1 and 3, retire 2",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1499",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1499",
-      "quote": "Restate 1 and 3, retire 2 … Pauli witnesses and the others are restated in characters, numbers may move; the seven fitted or retired-form blocks go to fsh-guts."
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuUP685iJioUBYwbn1ZL3T4M"
+      "ref": "docs/coordination/owner-rulings.md#L1501",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1501",
+      "quote": "all."
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14243",
-      "url": "https://github.com/litlfred/qou/pull/14243"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14243"
+      "ref": "#14119",
+      "url": "https://github.com/litlfred/qou/pull/14119"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -73,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1499"
+      "note": "from owner-rulings.md line 1501"
     }
   ],
-  "summary": "The remaining net-based blocks of the N26 character rework: Pauli witnesses (family 1) and the restatable blocks (family 3) are restated in characters; the fitted or retired-form…",
+  "summary": "Hydrogen-line gaps: run all four attacks (A Bethe log from ladder + dipole algebra, B vacuum polarisation −4/15 from the vacuum loop, C g−2 P-state term, D higher-order QED…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1499",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1501",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,7 +91,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14243",
+        "id": "14119",
         "provider": "github",
         "repo": "litlfred/qou"
       }

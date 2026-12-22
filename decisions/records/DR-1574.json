@@ -2,17 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1574",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
-  "decides": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
-  "statement": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the N51–N54 fits, and use the Brunnian confinement criterion for the particle catalogue.",
+  "kind": "ruling",
+  "title": "Keep `N46` counted at `16` active named choices and upgrade its monograph statement and register row (`conj:fibre-polynomial-growth`, `#named-choice-n46`) to lead with intrinsic…",
+  "decides": "Keep `N46` counted at `16` active named choices and upgrade its monograph statement and register row (`conj:fibre-polynomial-growth`, `#named-choice-n46`) to lead with intrinsic…",
+  "statement": "Keep `N46` counted at `16` active named choices and upgrade its monograph statement and register row (`conj:fibre-polynomial-growth`, `#named-choice-n46`) to lead with intrinsic modular-clock / `[process × clock]` CSCO tomographic completeness alongside polynomial fibre growth and the division-free $\\mathrm{SL}_3(\\mathbb{Z}[q,q^{-1}])$ independence witness.",
   "topics": [
-    "merge",
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "nuclear",
-    "named-choices",
-    "accuracy"
+    "named-choices"
   ],
   "participants": [
     {
@@ -28,35 +25,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Merge #15421 (Rec.),Fit-audit Stage-T2 (Rec.),Regen scorecard,R-TL M9b",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1440",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1440",
-      "quote": "Merge #15421 (Rec.),Fit-audit Stage-T2 (Rec.),Regen scorecard,R-TL M9b … Ratify N64/N66,Reduce N51–N54 fits,Brunnian confinement"
+      "ref": "docs/coordination/owner-rulings.md#L100",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L100",
+      "quote": "keep pushing option 4"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15421",
-      "url": "https://github.com/litlfred/qou/pull/15421"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14091",
-      "url": "https://github.com/litlfred/qou/pull/14091"
+      "ref": "#15360",
+      "url": "https://github.com/litlfred/qou/pull/15360"
     },
     {
       "kind": "file",
-      "ref": "lead"
+      "ref": "issue #15360; `decisions/records/DR-1101.json`; `quantum-observable-universes/fibre-polynomial-growth.{md,ts}`; `introduction/intro-named-choices.md`; `QOU/BraidsAndKnots/MaximalTorusWeightCompletenessAndSl3ModularN46.lean`"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -73,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1440"
+      "note": "from owner-rulings.md line 100"
     }
   ],
-  "summary": "Act on the 12-01→12-17 main-review flags: merge the aether prose fix, fit-audit the Stage-T2 wave, regenerate the accuracy scorecard, prove R-TL M9b, ratify N64/N66, reduce the…",
+  "summary": "Keep `N46` counted at `16` active named choices and upgrade its monograph statement and register row (`conj:fibre-polynomial-growth`, `#named-choice-n46`) to lead with intrinsic…",
   "createdAt": "2026-12-17",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1440",
+  "targetLabel": "docs/coordination/owner-rulings.md#L100",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,13 +92,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15421",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14091",
+        "id": "15360",
         "provider": "github",
         "repo": "litlfred/qou"
       }

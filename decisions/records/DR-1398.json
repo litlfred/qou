@@ -3,15 +3,13 @@
   "id": "DR-1398",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The hyperbolic-library thread owns that work: discharging `IdealPoincarePolyhedron` for D41 and D52 is folded into its plan (milestones P1–P5), not done as a separate drain task",
-  "decides": "Who should make the 4₁/5₂ volumes unconditional, given the hyperbolic library already plans it?",
-  "statement": "The hyperbolic-library thread owns that work: discharging `IdealPoincarePolyhedron` for D41 and D52 is folded into its plan (milestones P1–P5), not done as a separate drain task.",
+  "title": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
+  "decides": "Fix the 169 reading-order hits that need blocks moved?",
+  "statement": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the aether-parameter section earlier for the premature-q hits; they are not exempted.",
   "topics": [
-    "beans",
+    "pull-requests",
     "decision-cards",
     "paper",
-    "conjectures",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -30,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Fold it into the hyperbolic library",
+      "label": "Reorder blocks, one PR per chapter",
       "chosen": true
     }
   ],
@@ -38,51 +36,30 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1330",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1330",
-      "quote": "Fold it into the hyperbolic library"
+      "ref": "docs/coordination/owner-rulings.md#L1333",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1333",
+      "quote": "Reorder blocks, one PR per chapter"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-5gai"
+      "kind": "pull-request",
+      "ref": "#14441",
+      "url": "https://github.com/litlfred/qou/pull/14441"
     },
     {
-      "kind": "bean",
-      "ref": "qou-8mtd"
+      "kind": "pull-request",
+      "ref": "#14450",
+      "url": "https://github.com/litlfred/qou/pull/14450"
     },
     {
-      "kind": "bean",
-      "ref": "qou-b84o"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-w3eg"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ct0m"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-p494"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-sd8y"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-1vu3"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-w61k"
+      "kind": "pull-request",
+      "ref": "#14457",
+      "url": "https://github.com/litlfred/qou/pull/14457"
     },
     {
       "kind": "file",
-      "ref": "IdealPoincarePolyhedron"
+      "ref": "#14441; PRs #14450–#14457"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -99,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1330"
+      "note": "from owner-rulings.md line 1333"
     }
   ],
-  "summary": "The hyperbolic-library thread owns that work: discharging `IdealPoincarePolyhedron` for D41 and D52 is folded into its plan (milestones P1–P5), not done as a separate drain task",
+  "summary": "The narrative-drain reading-order hits whose argument depends on a later block are fixed by reordering blocks (one PR per chapter group, every move listed), including moving the…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1330",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1333",
   "tags": {
     "roles": [
       "adjudicator",
@@ -129,6 +106,25 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14441",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14450",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14457",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

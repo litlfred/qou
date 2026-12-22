@@ -3,17 +3,13 @@
   "id": "DR-1349",
   "status": "decided",
   "kind": "ruling",
-  "title": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
-  "decides": "How should the paper treat the muon relation, given it is only leading order?",
-  "statement": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the truncation). No number moves.",
+  "title": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted",
+  "decides": "Apply the Introduction jargon fixes as drafted?",
+  "statement": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted.",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
     "paper",
-    "mass",
-    "q0",
-    "knots",
+    "site",
     "terminology",
     "swarm"
   ],
@@ -33,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Label as derived leading order",
+      "label": "Apply all as drafted",
       "chosen": true
     }
   ],
@@ -41,24 +37,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L161",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L161",
-      "quote": "Label as derived leading order … merge and continuea … other orders?"
+      "ref": "docs/coordination/owner-rulings.md#L164",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L164",
+      "quote": "Apply all as drafted"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14323",
-      "url": "https://github.com/litlfred/qou/pull/14323"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-sd9s"
-    },
-    {
       "kind": "file",
-      "ref": "`conj:muon-lepton-relation`; `/mnt/project-files/muon-relation-2026-12-14/report.md`; bean `qou-sd9s`; thread \"Derive the muon mass relation\""
+      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §G"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -75,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 161"
+      "note": "from owner-rulings.md line 164"
     }
   ],
-  "summary": "The muon relation m_μ/m_e = Vol(4₁)/ℏ_q² is labelled as the derived leading term of the connector's derivative readout −∂_ℏ log Z; its exact use at q₀ stays a calibration (the…",
+  "summary": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L161",
+  "targetLabel": "docs/coordination/owner-rulings.md#L164",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,13 +92,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14323",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

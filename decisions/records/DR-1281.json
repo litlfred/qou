@@ -3,16 +3,15 @@
   "id": "DR-1281",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
-  "decides": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
-  "statement": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis.",
+  "title": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
+  "decides": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
+  "statement": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct from the braid q-momentum p_q. Lean name `transSq`. Rename only, no math change.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "accuracy",
-    "conjectures",
-    "terminology",
-    "swarm"
+    "mass",
+    "knots",
+    "terminology"
   ],
   "participants": [
     {
@@ -28,27 +27,34 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "P² = det P (mass-shell quadric)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1247",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1247"
+      "ref": "docs/coordination/owner-rulings.md#L1248",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1248",
+      "quote": "P² = det P (mass-shell quadric) … □ =? … □ --> better notation?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3RWeHhwwtDuyKebFw9taZY"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14074",
-      "url": "https://github.com/litlfred/qou/pull/14074"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-zjf8"
+      "ref": "#14083",
+      "url": "https://github.com/litlfred/qou/pull/14083"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-zjf8`"
+      "ref": "PR #14083, notation-collisions.md"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -65,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1247"
+      "note": "from owner-rulings.md line 1248"
     }
   ],
-  "summary": "The 13 scorecard rows labelled Derived are relabelled Conditional, each naming its blocking hypothesis",
+  "summary": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1247",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1248",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +104,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14074",
+        "id": "14083",
         "provider": "github",
         "repo": "litlfred/qou"
       }

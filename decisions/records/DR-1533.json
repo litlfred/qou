@@ -3,12 +3,12 @@
   "id": "DR-1533",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
-  "decides": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
-  "statement": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop holonomies as ordered products of face curvatures, and evaluating the action through that product is stated as a reading, not a theorem; the Gröbner–Shirshov normal form reduces the product of a nucleus's crossing factors to an exact normal form whose trace gives the mass. The defined term \"crossing energy\" (writhe and trace degree) is not used for the GS step, since it names a different quantity.",
+  "title": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
+  "decides": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
+  "statement": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its first-order jet is a connection, canonical on modules free over A (Woronowicz; Beggs–Majid); the Dirac operator and the Lagrangian are then built from it by definition. The twisted Dirac operator on general modules stays out of the abstract until its PRs (#14764, #14768, #14833) merge.",
   "topics": [
-    "mass",
-    "terminology"
+    "merge",
+    "pull-requests"
   ],
   "participants": [
     {
@@ -28,12 +28,27 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1410",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1410",
-      "quote": "abstract missing .. categatio action calculated as tracece via non-abela stokes....., where GS caculcatiosn are the calulcation of crossing energys (or whatever correct languages is)"
+      "ref": "docs/coordination/owner-rulings.md#L1413",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1413",
+      "quote": "also in abstract... accurate version of \"jet of coframeaction of bradiedmonoidal gives twisted Dirac, from which langrangian..."
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14764",
+      "url": "https://github.com/litlfred/qou/pull/14764"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14768",
+      "url": "https://github.com/litlfred/qou/pull/14768"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14833",
+      "url": "https://github.com/litlfred/qou/pull/14833"
+    },
     {
       "kind": "pull-request",
       "ref": "#14882",
@@ -58,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1410"
+      "note": "from owner-rulings.md line 1413"
     }
   ],
-  "summary": "The abstract links the tools: the action is the categorical trace of L_q (proved, `categorical_action_exists`); the simplicial non-abelian Stokes theorem (proved) writes loop…",
+  "summary": "The abstract says where the connection comes from, at the strength of `rem:dirac-operator-origin`: every object carries a frame coaction X → A ⊗ X through the aether, and its…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1410",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1413",
   "tags": {
     "roles": [
       "adjudicator",
@@ -89,6 +104,24 @@
     ],
     "references": [],
     "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14764",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14768",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14833",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
       {
         "kind": "pull-request",
         "id": "14882",

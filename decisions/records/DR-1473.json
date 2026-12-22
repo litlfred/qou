@@ -3,16 +3,14 @@
   "id": "DR-1473",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
-  "decides": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
-  "statement": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional and the centre decomposition, with additivity derived, ring-first (divided powers, no fractions, no new axioms, no measured value in any proof); each statement change comes back on a card.",
+  "title": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its…",
+  "decides": "How should we close the free Standard Model factors?",
+  "statement": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its premise.",
   "topics": [
-    "lean",
-    "pull-requests",
     "beans",
     "decision-cards",
-    "nuclear",
-    "mass",
+    "named-choices",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -23,12 +21,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -37,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Build the real formalisation",
+      "label": "Name them in the N-table",
       "chosen": true
     }
   ],
@@ -45,19 +37,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1349",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1349",
-      "quote": "Build the real formalisation"
+      "ref": "docs/coordination/owner-rulings.md#L1352",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1352",
+      "quote": "Name them in the N-table"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-oq5r"
+      "kind": "pull-request",
+      "ref": "#14071",
+      "url": "https://github.com/litlfred/qou/pull/14071"
     },
     {
       "kind": "file",
-      "ref": "bean qou-oq5r; thread \"Formalise the mass categorical descent\""
+      "ref": "#14071"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -74,19 +67,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1349"
+      "note": "from owner-rulings.md line 1352"
     }
   ],
-  "summary": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
+  "summary": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1349",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1352",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -100,16 +92,18 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14071",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

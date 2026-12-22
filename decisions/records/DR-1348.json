@@ -3,13 +3,14 @@
   "id": "DR-1348",
   "status": "decided",
   "kind": "ruling",
-  "title": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
-  "decides": "Use the drafted narrative opening for the Standard Model comparison?",
-  "statement": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix.",
+  "title": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak…",
+  "decides": "Open a draft math PR with the carrier bar-parts Lean lemma?",
+  "statement": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak triplet block; no scored value changes.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "site",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,23 +29,27 @@
   ],
   "options": [
     {
-      "label": "Use it, move tables to appendix",
+      "label": "Draft PR, Lean + remark",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L160",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L160",
-      "quote": "Use it, move tables to appendix"
+      "ref": "docs/coordination/owner-rulings.md#L163",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L163",
+      "quote": "Draft PR, Lean + remark"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBED1GpnLasLi41erK55YHZ"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §F"
+      "ref": "`knots-particles-confinement/electroweak-higgs-torus-link-triplet.md`; `QOU/StandardModel/ElectroweakCarrierBarParts.lean`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -61,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 160"
+      "note": "from owner-rulings.md line 163"
     }
   ],
-  "summary": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
+  "summary": "The proved braid origin of [4][6][8] (bar-odd amplitude of the carrier word, `carrier_bar_parts`) goes in as a draft math PR: the Lean file plus a short remark on the electroweak…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L160",
+  "targetLabel": "docs/coordination/owner-rulings.md#L163",
   "tags": {
     "roles": [
       "adjudicator",

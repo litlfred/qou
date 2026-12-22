@@ -3,12 +3,18 @@
   "id": "DR-1390",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
-  "decides": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
-  "statement": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q.",
+  "title": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
+  "decides": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
+  "statement": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file, `BraidKnotOctonion/Sl3AltBlockUnits.lean` (matrix-use 36, matrix-to-end case 3: it indexes the seminormal Wedderburn matrix units), and one field binder each in that file and `BraidKnotOctonion/Sl3JimboFaithful.lean` (field-bound Wedderburn/JimboGL stack; general ring open, bean `qou-phir`).",
   "topics": [
     "lean",
-    "named-choices"
+    "merge",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "transcendental",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,19 +30,37 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Restate Matrix parts first",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1322",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1322",
-      "quote": "QOU axioms should not mention O_q(SU2)!!!!!!! … should not mention even q!"
+      "ref": "docs/coordination/owner-rulings.md#L1325",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1325",
+      "quote": "Restate Matrix parts first … Admit thin file, open PR, merge"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWXfuuthtzhHtsW3zCRwSJv"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3PWbLHaL23zDCgx2R8Gpa7"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-phir"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Prove the fusion rule with semisimplicity\""
+      "ref": "branch `claude/sl3-faithful-1797280418`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -53,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1322"
+      "note": "from owner-rulings.md line 1325"
     }
   ],
-  "summary": "The QOU axioms and named choices mention neither O_q(SU(2)) nor q",
+  "summary": "The `𝔰𝔩₃` faithfulness proof (`ker ρ₃ = ⟨Alt₄⟩` over a linearly ordered field with generic `q`) is admitted with its Matrix use confined to one thin coordinate file…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1322",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1325",
   "tags": {
     "roles": [
       "adjudicator",

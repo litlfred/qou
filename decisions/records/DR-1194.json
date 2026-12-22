@@ -3,13 +3,13 @@
   "id": "DR-1194",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "In the rebuilt dictionary the \"force\" rows (colour binding T(3,4) = (σ₀σ₁)⁴, T(3,5), T(2,9), the Hopf² colour row) leave the particle list and go to a separate table of…",
-  "decides": "Where do the 'force' rows go in the rebuilt dictionary (T(3,4), T(3,5), T(2,9), Hopf²)?",
-  "statement": "In the rebuilt dictionary the \"force\" rows (colour binding T(3,4) = (σ₀σ₁)⁴, T(3,5), T(2,9), the Hopf² colour row) leave the particle list and go to a separate table of Bring-surface generators, each marked Open for identification.",
+  "title": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\"…",
+  "decides": "Approve this neutron formation mockup (two q-spheres, six folds, closure)?",
+  "statement": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\" read as H₃(q)).",
   "topics": [
     "decision-cards",
-    "nuclear",
-    "knots"
+    "paper",
+    "mass"
   ],
   "participants": [
     {
@@ -27,15 +27,15 @@
   ],
   "options": [
     {
-      "label": "Separate table",
+      "label": "Approve, go on",
       "chosen": true
     },
     {
-      "label": "Keep as particles, Open",
+      "label": "Approve, but q^3 = level-3 packing",
       "chosen": false
     },
     {
-      "label": "Retire to the bin",
+      "label": "Revise",
       "chosen": false
     }
   ],
@@ -43,19 +43,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1214",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1214",
-      "quote": "Separate table"
+      "ref": "docs/coordination/owner-rulings.md#L1217",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1217",
+      "quote": "Approve, go on"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMrzgnpLFLZSthJE49Muynk"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgNUdLYp5gtY5c3qiifZtGoa"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; dictionary rebuild (option D)"
+      "ref": "thread \"Plan the paper's illustrations\"; `vd/neutron-formation/final/`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1214"
+      "note": "from owner-rulings.md line 1217"
     }
   ],
-  "summary": "In the rebuilt dictionary the \"force\" rows (colour binding T(3,4) = (σ₀σ₁)⁴, T(3,5), T(2,9), the Hopf² colour row) leave the particle list and go to a separate table of…",
+  "summary": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\"…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1214",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1217",
   "tags": {
     "roles": [
       "adjudicator",

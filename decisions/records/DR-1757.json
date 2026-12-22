@@ -2,17 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1757",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
-  "decides": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
-  "statement": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C (composite-beta probe, conditional on `conj:composite-beta-fns-and-3d-benchmark-qbeta`) against AME2020 ground-state Q; the bare transfer-matrix skein formula stays in each row and in `rem:spectral-decomposition-qvalue-interpretation` as an unscored baseline.",
+  "kind": "ruling",
+  "title": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
+  "decides": "Start another 12-hour merge grant for the steward?",
+  "statement": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes.",
   "topics": [
+    "merge",
+    "pull-requests",
     "decision-cards",
     "paper",
-    "nuclear",
-    "accuracy",
-    "conjectures",
-    "swarm"
+    "transcendental"
   ],
   "participants": [
     {
@@ -28,23 +27,19 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1604",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1604",
-      "quote": "Score the binding-difference route"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQWwbSp3Nc8dcFTNsUgHh41"
+      "ref": "docs/coordination/owner-rulings.md#L71",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L71",
+      "quote": "Grant 12 hours"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`scripts/generate-accuracy-scorecard.py`; `computations/scorecard_epistemic_status.py`; `ACCURACY.md`"
+      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -61,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1604"
+      "note": "from owner-rulings.md line 71"
     }
   ],
-  "summary": "The six composite β⁻ emitters of ACCURACY Table 3.4a (³H, ¹⁴C, ⁶⁰Co, ⁹⁰Sr, ¹³⁷Cs, ²¹⁰Bi) are scored on the 3D binding difference Q = Q_β(n) + ΔB_sym + ΔB_pair + ΔB_shell − ΔE_C…",
+  "summary": "Merge steward grant renewed, 10:59Z to about 22:59Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
   "createdAt": "2026-12-21",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1604",
+  "targetLabel": "docs/coordination/owner-rulings.md#L71",
   "tags": {
     "roles": [
       "adjudicator",

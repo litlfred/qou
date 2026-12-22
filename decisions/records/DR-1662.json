@@ -3,16 +3,14 @@
   "id": "DR-1662",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
-  "decides": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
-  "statement": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3.",
+  "title": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
+  "decides": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
+  "statement": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%.",
   "topics": [
-    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
     "mass",
-    "transcendental"
+    "q0"
   ],
   "participants": [
     {
@@ -32,19 +30,25 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1529",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1529",
-      "quote": "Admit the coordinate files … I add Strangler-admit lines for the five thin coordinate files, open a bean for the tensor-power build, and hand both PRs to the merge steward."
+      "ref": "docs/coordination/owner-rulings.md#L1531",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1531",
+      "quote": "Update to 79.7%"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6T5KqnxLp14KRivUsj27rV"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMvTGFbcyqFRorRNBfxHVxb"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-tpcm"
+      "kind": "pull-request",
+      "ref": "#7589",
+      "url": "https://github.com/litlfred/qou/pull/7589"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15775",
+      "url": "https://github.com/litlfred/qou/pull/15775"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -61,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1529"
+      "note": "from owner-rulings.md line 1531"
     }
   ],
-  "summary": "PRs 15489 and 15821: the coordinate files are admitted at T4/T3",
+  "summary": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1529",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1531",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +95,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "7589",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15775",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

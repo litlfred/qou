@@ -3,14 +3,15 @@
   "id": "DR-1683",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
-  "decides": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
-  "statement": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first.",
+  "title": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
+  "decides": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
+  "statement": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4.",
   "topics": [
     "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
+    "knots",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -31,19 +32,17 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1553",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1553",
-      "quote": "Both, second root first … Why not all 5 strands for V\\tensor W or V\\opkus W?"
+      "ref": "docs/coordination/owner-rulings.md#L1556",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1556",
+      "quote": "Use full categorical twisted dirac … Also have an audit run to check if other places in compute or lean are not using twisted categorical Dirac, but are using something else. … D1 + D2: also restate copies … All"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu73Vz61cudcKKY2xSogJYYw"
-    }
-  ],
-  "effects": [
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuV9hd6hLa9SxMG3AHKejoJQ"
+    },
     {
-      "kind": "bean",
-      "ref": "qou-mrsc"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu8FdkSMjD9cHgvZLoohLQi2"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -60,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1553"
+      "note": "from owner-rulings.md line 1556"
     }
   ],
-  "summary": "Majorana scale M_R (bean qou-mrsc): attack both routes, the second root first",
+  "summary": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1553",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1556",
   "tags": {
     "roles": [
       "adjudicator",

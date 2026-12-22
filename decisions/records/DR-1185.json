@@ -3,14 +3,13 @@
   "id": "DR-1185",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
-  "decides": "Should probes read their measured binding energies from the API's AME lookup too?",
-  "statement": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner.",
+  "title": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
+  "decides": "What should happen to the old (1+o)^-2 comparison rows on Q_β, m_n and Δm_np?",
+  "statement": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex factor stays a candidate for the decay rate τ_n only.",
   "topics": [
-    "lean",
     "decision-cards",
     "nuclear",
-    "swarm"
+    "accuracy"
   ],
   "participants": [
     {
@@ -28,8 +27,12 @@
   ],
   "options": [
     {
-      "label": "Yes, where digits match",
+      "label": "Retire them to fsh-guts",
       "chosen": true
+    },
+    {
+      "label": "Relabel as R1-based, excluded",
+      "chosen": false
     },
     {
       "label": "Leave them as they are",
@@ -40,24 +43,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1204",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1204",
-      "quote": "Yes, where digits match"
+      "ref": "docs/coordination/owner-rulings.md#L1161",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1161",
+      "quote": "Retire them to fsh-guts"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3F3Rd3h7Jfked2mfEhExNF"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9T4v1Qvfc33FoqsYPXMrV4"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13170",
-      "url": "https://github.com/litlfred/qou/pull/13170"
+      "kind": "bean",
+      "ref": "qou-8ont"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-particle-nuclide-lean-api-audit.md`; PR #13170"
+      "ref": "thread \"Close the weak-amplitude and Bridge A gaps\"; bean qou-8ont; `docs/audits/2026-12-07-weak-amplitude-reading-conjecture.md` §6c"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -74,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1204"
+      "note": "from owner-rulings.md line 1161"
     }
   ],
-  "summary": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
+  "summary": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1204",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1161",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,13 +106,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13170",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

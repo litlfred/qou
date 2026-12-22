@@ -3,13 +3,14 @@
   "id": "DR-1661",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15489 Matrix crossings: first choice superseded after a measurement",
-  "decides": "PR 15489 Matrix crossings: first choice superseded after a measurement",
-  "statement": "PR 15489 Matrix crossings: first choice superseded after a measurement.",
+  "title": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
+  "decides": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
+  "statement": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil.",
   "topics": [
-    "merge",
-    "pull-requests",
+    "beans",
     "decision-cards",
+    "knowledge-graph",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -26,31 +27,35 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Rewrite without Matrix",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1528",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1528",
-      "quote": "Rewrite without Matrix … Try a full T2 restatement … I restate as Hecke-algebra identities over a bare ring; days of work, may not reach every trace; merges only if it does."
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuQwiamFtBk6P12NKShsefxn"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6ZeJM4gEbNcaHju6VtTF17"
+      "ref": "docs/coordination/owner-rulings.md#L1530",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1530",
+      "quote": "milnor audit = milnor + hatcher + the third person... … update skills/KG/one voice … A now. once reorg done (soon?) then B"
     },
     {
       "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuYBpHHnTQcnGokqANT6KnPt"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMGPspLivwpGLLx8NsE1vnK"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuDijqQk8v4XHWDwthLjaYYf"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-nczj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fu2h"
+    },
+    {
+      "kind": "file",
+      "ref": "`skills/local/one-voice-style-guide.md` §Three exemplars; `skills/local/exposition-swarm-drain.md`; beans mlnr, qou-nczj, qou-fu2h"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -67,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1528"
+      "note": "from owner-rulings.md line 1530"
     }
   ],
-  "summary": "PR 15489 Matrix crossings: first choice superseded after a measurement",
+  "summary": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1528",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1530",
   "tags": {
     "roles": [
       "adjudicator",

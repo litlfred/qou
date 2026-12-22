@@ -3,14 +3,13 @@
   "id": "DR-1638",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
-  "decides": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
-  "statement": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module, `QOU/StandardModel/RankTwoColourJunction/DeligneFactor.lean`, admitted to the pre-transcription baseline at stage T3; `QOU/BraidsAndKnots/ColourFlavourMirror.lean` stays as on main and §1 (`QOU/StandardModel/RankTwoColourJunction.lean`) stays at T2.",
+  "title": "Item 7 of `prop:vacuum-loop-extension` spells out the rank-2 freeness that the bundled Lean proves: after \"one quadratic step above $S$\" it reads \": $S[A]/(A^2+q)$ is free of rank…",
+  "decides": "Spell out item 7 of the vacuum loop extension as free of rank 2 (PR 14117)?",
+  "statement": "Item 7 of `prop:vacuum-loop-extension` spells out the rank-2 freeness that the bundled Lean proves: after \"one quadratic step above $S$\" it reads \": $S[A]/(A^2+q)$ is free of rank $2$ over $S$ with basis $1, A$\"; nothing else in the statement changes.",
   "topics": [
     "lean",
-    "decision-cards",
-    "conjectures",
-    "knots"
+    "pull-requests",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Own module, admit at T3",
+      "label": "Yes, add the rank-2 wording",
       "chosen": true
     }
   ],
@@ -36,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1527",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1527",
-      "quote": "Own module, admit at T3"
+      "ref": "docs/coordination/owner-rulings.md#L1519",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1519",
+      "quote": "Yes, add the rank-2 wording"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMJ33kcVa5bj9BJS1fagA6se"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4iwLayix8VGMF8n5s1YEkL"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15575",
-      "url": "https://github.com/litlfred/qou/pull/15575"
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
     },
     {
       "kind": "file",
-      "ref": "PR #15575"
+      "ref": "PR #14117; `quantum-observable-universes/vacuum-loop-extension.md`; Lean `QOU.Core.VacuumLoopExtension.vacuum_loop_extension` (`kBasis`, `Module.Free`, `Module.finrank = 2`)"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -70,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1527"
+      "note": "from owner-rulings.md line 1519"
     }
   ],
-  "summary": "The Deligne-factor conjecture of the rank-2 colour-junction note (`Fibre`, `shuffle`, `productCrossing`, `YangBaxter`, `RankTwoColourIsDeligneFactor`) gets its own module…",
+  "summary": "Item 7 of `prop:vacuum-loop-extension` spells out the rank-2 freeness that the bundled Lean proves: after \"one quadratic step above $S$\" it reads \": $S[A]/(A^2+q)$ is free of rank…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1527",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1519",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15575",
+        "id": "14117",
         "provider": "github",
         "repo": "litlfred/qou"
       }

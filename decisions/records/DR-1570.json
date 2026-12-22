@@ -3,16 +3,10 @@
   "id": "DR-1570",
   "status": "decided",
   "kind": "ruling",
-  "title": "Merge steward and platform-repin standing grant extension, 10:55:54Z 2026-12-17 to 22:55:54Z 2026-12-17: keep merging every green, ready qou PR as it comes in, move a sibling's…",
-  "decides": "Merge steward and platform-repin standing grant extension, 10:55:54Z 2026-12-17 to 22:55:54Z 2026-12-17: keep merging every green, ready qou PR as it comes in, move a sibling's…",
-  "statement": "Merge steward and platform-repin standing grant extension, 10:55:54Z 2026-12-17 to 22:55:54Z 2026-12-17: keep merging every green, ready qou PR as it comes in, move a sibling's draft PR to ready once its work is done and has passed an independent agent check, and repin qou's platform layers (`index.config.json` / `index.lock.json`) as upstream platform commits land.",
-  "topics": [
-    "merge",
-    "pull-requests",
-    "transcendental",
-    "q0",
-    "swarm"
-  ],
+  "title": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
+  "decides": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
+  "statement": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and gate agentic/lecturer second-person imperatives (`Notice what has (not )?happened`, `Notice how`, `Pause and`, `Stop and`, `Ask yourself`) in `L3` of `folio/pipeline/voice-leak-audit.ts`.",
+  "topics": [],
   "participants": [
     {
       "id": "github:litlfred",
@@ -31,19 +25,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L93",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L93",
-      "quote": "merge+repin+12hrs"
+      "ref": "docs/coordination/owner-rulings.md#L96",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L96",
+      "quote": "remove \\\"Notice what has not happened yet: nothing has been counted.\\\" from the intro.. that's a one-voice audit failure... agentic language"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-swm2"
+      "kind": "pull-request",
+      "ref": "#15407",
+      "url": "https://github.com/litlfred/qou/pull/15407"
     },
     {
       "kind": "file",
-      "ref": "session `92bff8c9-777d-458a-a380-8dd5bf5cc0f3` (`qou-swm2`); `index.config.json`"
+      "ref": "issue #15407; `folio/quantum-observable-universe/introduction/intro.md`; `folio/pipeline/voice-leak-audit.ts`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -60,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 93"
+      "note": "from owner-rulings.md line 96"
     }
   ],
-  "summary": "Merge steward and platform-repin standing grant extension, 10:55:54Z 2026-12-17 to 22:55:54Z 2026-12-17: keep merging every green, ready qou PR as it comes in, move a sibling's…",
+  "summary": "Remove the agentic lecturer sentence `\"Notice what has not happened yet: nothing has been counted.\"` from `prose:intro-philosophical-ramblings` (`introduction/intro.md:141`) and…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L93",
+  "targetLabel": "docs/coordination/owner-rulings.md#L96",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,6 +85,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15407",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -2,16 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1219",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
-  "decides": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
-  "statement": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3.",
+  "kind": "working-instruction",
+  "title": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
+  "decides": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
+  "statement": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and feedback issues through.",
   "topics": [
     "lean",
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "conjectures",
-    "knots"
+    "site"
   ],
   "participants": [
     {
@@ -27,36 +26,28 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1174",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1174",
-      "quote": "Cite item 1, conj 2–3 (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L465",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L465",
+      "quote": "use templates to help have a nicer intercace to collect feedback for issue. each feedback type skilll w/ contract, tool github issue … coding languages are jsut tages... why need separate form? this is to report an issue, not a fix. a fix goes in a PR … panel should have nice UI for (semi)strucutured input that then gets sent to githun issue w/ template"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8Q8tNNgxoAtzNpsKZYd8cU"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLoarWQ92aYARnpUgLg4y1N"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13419",
-      "url": "https://github.com/litlfred/qou/pull/13419"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-vaxh"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-eocf"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-lxvm"
-    },
-    {
-      "kind": "file",
-      "ref": "`result-completeness`"
+      "ref": "#13558",
+      "url": "https://github.com/litlfred/qou/pull/13558"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -73,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1174"
+      "note": "from owner-rulings.md line 465"
     }
   ],
-  "summary": "prop:knot-eigenbasis-complete: cite item 1, conjecture items 2–3",
+  "summary": "The site's feedback panel collects reader feedback as GitHub issues through issue forms; one code form for every language; issue-policy lets the panel's question, error-report and…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1174",
+  "targetLabel": "docs/coordination/owner-rulings.md#L465",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,7 +97,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13419",
+        "id": "13558",
         "provider": "github",
         "repo": "litlfred/qou"
       }

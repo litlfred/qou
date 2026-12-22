@@ -3,13 +3,12 @@
   "id": "DR-1241",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
-  "decides": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
-  "statement": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster. The measured counts (21 files, 51 hits) are admitted once with `--rebaseline --admit` as a designed \"detector widened\" admit; from then on they only drain.",
+  "title": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
+  "decides": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
+  "statement": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations.",
   "topics": [
     "decision-cards",
-    "accuracy",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,32 +26,32 @@
   ],
   "options": [
     {
-      "label": "Also cvxpy/Clarabel",
+      "label": "Leave it out of the intro",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1233",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1233",
-      "quote": "Also cvxpy/Clarabel"
+      "ref": "docs/coordination/owner-rulings.md#L1236",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1236",
+      "quote": "Leave it out of the intro"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMKS3SvC1sEjPwVU4dktq486"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13529",
-      "url": "https://github.com/litlfred/qou/pull/13529"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-9l34"
+      "ref": "#12543",
+      "url": "https://github.com/litlfred/qou/pull/12543"
     },
     {
       "kind": "file",
-      "ref": "bean qou-9l34; skill `strangler-guard`; PR #13529"
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #12543"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1233"
+      "note": "from owner-rulings.md line 1236"
     }
   ],
-  "summary": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
+  "summary": "#12543 two-state Gibbs vertex stays out of the intro key results; main's item 7 is kept and the conjecture stays in Observations",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1233",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1236",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13529",
+        "id": "12543",
         "provider": "github",
         "repo": "litlfred/qou"
       }

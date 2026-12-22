@@ -37,7 +37,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L810",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L810",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L810",
       "quote": "I also want the introduction to be updated a little bit. First of all, it is weird when it shows then table of contents as two subsections with each their own two subsections. They should all be one. … I want a section proceeding the physics and math intro section to that's called philosophical ramblings. It comes after a very, very brief introduction to the paper and section 0.0 and in that 0.0 it says the philosophical ramblings are. What are I used to motivate the acts of miatic definitions and choice of mathematical tools. … 0.0 is 'Overview' 0.1 is 'Philosophical Ramblings ' ... … I think"
     }
   ],

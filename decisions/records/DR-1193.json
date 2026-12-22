@@ -3,13 +3,11 @@
   "id": "DR-1193",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
-  "decides": "Approve the two-nucleon landscape figure (108 states, barriers)?",
-  "statement": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot at the calibrated pin q₀, the confined and metastable states, the two unconfined minima, and the minimax barrier tree.",
+  "title": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q",
+  "decides": "Where should q enter the packed q-sphere figure?",
+  "statement": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q.",
   "topics": [
-    "decision-cards",
-    "paper",
-    "q0"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -27,15 +25,15 @@
   ],
   "options": [
     {
-      "label": "Approve",
+      "label": "Edge weights as quantum dimensions",
       "chosen": true
     },
     {
-      "label": "Add the q-spheres",
+      "label": "Level scale q^-k",
       "chosen": false
     },
     {
-      "label": "Drop it",
+      "label": "Keep it q-free, say so",
       "chosen": false
     }
   ],
@@ -43,19 +41,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1213",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1213",
-      "quote": "Approve"
+      "ref": "docs/coordination/owner-rulings.md#L1216",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1216",
+      "quote": "Edge weights as quantum dimensions"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4nDfn5V1KW5y1utLedMc2P"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2UBmNPuS2GjA4M2JRpSXd8"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; `vd/collision-landscape/r2/`"
+      "ref": "thread \"Plan the paper's illustrations\""
     }
   ],
   "decidedAt": "2026-12-07",
@@ -72,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1213"
+      "note": "from owner-rulings.md line 1216"
     }
   ],
-  "summary": "The two-nucleon collision landscape figure is approved: the 108 states (k₀,k₁;m) of V₀^{k₀}V₁^{k₁}B^m in H₆(q) with bond B = σ₂σ₃⁻¹σ₁σ₂⁻¹, their height H at ρ = 30 as a snapshot…",
+  "summary": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1213",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1216",
   "tags": {
     "roles": [
       "adjudicator",

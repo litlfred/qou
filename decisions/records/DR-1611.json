@@ -3,14 +3,14 @@
   "id": "DR-1611",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Premise $P_f$ forces the Verma highest weight $\\lambda = -1$ among lowering ladders; this is added to the Verma-reading remark of `prop:mtower-verma-origin`, with the Lean…",
-  "decides": "Open a math PR: premise P forces the Verma weight λ = −1?",
-  "statement": "Premise $P_f$ forces the Verma highest weight $\\lambda = -1$ among lowering ladders; this is added to the Verma-reading remark of `prop:mtower-verma-origin`, with the Lean `QOU.MassTheory.MTower.VermaWeight.bar_covariant_iff`.",
+  "title": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
+  "decides": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
+  "statement": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\".",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "mass"
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,37 +26,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Open Lean PR + remark note",
-      "chosen": true
-    },
-    {
-      "label": "Lean-only PR",
-      "chosen": false
-    },
-    {
-      "label": "Keep on branch, no PR",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1482",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1482",
-      "quote": "Open Lean PR + remark note"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1482",
+      "quote": "Vacuum algebra Vac(V)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSijsHvPqPDAXrEzC2Fbf9u"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVgt5SYUNVkcCMy5xD3RusK"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Derive premise P and the Verma radial form\""
+      "ref": "def:quantum-observable-universe 3(b), def:fundamental-object; branch claude/vacuum-algebra-qu-sweep-2026-12-18"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -76,7 +62,7 @@
       "note": "from owner-rulings.md line 1482"
     }
   ],
-  "summary": "Premise $P_f$ forces the Verma highest weight $\\lambda = -1$ among lowering ladders; this is added to the Verma-reading remark of `prop:mtower-verma-origin`, with the Lean…",
+  "summary": "Name: T(V)/(η) is the vacuum algebra Vac(V), an algebra over the vacuum ring End(𝟙); axiom 3(b) reads \"the transcribed vacuum algebra is Noetherian\"",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",

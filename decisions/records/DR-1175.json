@@ -2,14 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1175",
   "status": "decided",
-  "kind": "ruling",
-  "title": "Form C is the α_EM conjecture and Form B its one-loop truncation; the Seifert and Witten Chern–Simons arms are retired to labelled backups",
-  "decides": "Form C is the α_EM conjecture and Form B its one-loop truncation; the Seifert and Witten Chern–Simons arms are retired to labelled backups",
-  "statement": "Form C is the α_EM conjecture and Form B its one-loop truncation; the Seifert and Witten Chern–Simons arms are retired to labelled backups.",
+  "kind": "working-instruction",
+  "title": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open",
+  "decides": "What should the paper do with the spin reading after the 14C test?",
+  "statement": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "alpha-em",
-    "conjectures"
+    "paper",
+    "q0"
   ],
   "participants": [
     {
@@ -25,33 +27,33 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Record the negative (default)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L118",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L118"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAeoB1TdP5K9XCxdgDfu76e"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMVDKPYiDFKt2NTBKPt83Smv"
+      "ref": "docs/coordination/owner-rulings.md#L923",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L923",
+      "quote": "Record the negative (default)"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`docs/coordination/handover-2026-12-11/em-mass-conjecture-tests.md`; `docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md`"
+      "kind": "pull-request",
+      "ref": "#11125",
+      "url": "https://github.com/litlfred/qou/pull/11125"
     }
   ],
-  "decidedAt": "2026-12-04",
-  "raisedAt": "2026-12-04",
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
   "history": [
     {
-      "at": "2026-12-04",
+      "at": "2026-12-03",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -61,20 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 118"
-    },
-    {
-      "at": "2026-12-11",
-      "transition": "backfill",
-      "by": "agent:decision-log-backfill",
-      "note": "ledger marks this superseded; successor not resolved automatically"
+      "note": "from owner-rulings.md line 923"
     }
   ],
-  "summary": "Form C is the α_EM conjecture and Form B its one-loop truncation; the Seifert and Witten Chern–Simons arms are retired to labelled backups",
-  "createdAt": "2026-12-04",
-  "priority": "high",
+  "summary": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L118",
+  "targetLabel": "docs/coordination/owner-rulings.md#L923",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,6 +93,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11125",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

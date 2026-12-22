@@ -3,15 +3,13 @@
   "id": "DR-1632",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
-  "decides": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
-  "statement": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged).",
+  "title": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
+  "decides": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
+  "statement": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\".",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "named-choices",
-    "swarm"
+    "nuclear"
   ],
   "participants": [
     {
@@ -27,16 +25,34 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "No, follow the Dec 14 drop",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1510",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1510"
+      "ref": "docs/coordination/owner-rulings.md#L1512",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1512",
+      "quote": "No, follow the Dec 14 drop"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM975URku8Hc12FeyPVxswHN"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8rUEfCRerDaXZ4yiQFajmY"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13741",
+      "url": "https://github.com/litlfred/qou/pull/13741"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #13741"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -53,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1510"
+      "note": "from owner-rulings.md line 1512"
     }
   ],
-  "summary": "N64's isotropy is cited as holding under H₅(q) too (no new choice, count unchanged)",
+  "summary": "PR 13741 cup–cap ruled-trace deuteron row: \"No, follow the Dec 14 drop\"",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1510",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1512",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13741",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

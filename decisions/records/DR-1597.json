@@ -3,13 +3,14 @@
   "id": "DR-1597",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`QOU/EightfoldWay/UqSl3ConcreteInstance.lean` (PR #13988) is admitted to the pre-transcription baseline at stage T3 as a concrete instance: its `Module.End R (Fin 3 → R)`…",
-  "decides": "`QOU/EightfoldWay/UqSl3ConcreteInstance.lean` (PR #13988) is admitted to the pre-transcription baseline at stage T3 as a concrete instance: its `Module.End R (Fin 3 → R)`…",
-  "statement": "`QOU/EightfoldWay/UqSl3ConcreteInstance.lean` (PR #13988) is admitted to the pre-transcription baseline at stage T3 as a concrete instance: its `Module.End R (Fin 3 → R)` statements are coordinate content by design.",
+  "title": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
+  "decides": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
+  "statement": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing.",
   "topics": [
-    "lean",
     "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,34 +26,20 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Admit as a concrete T3 instance",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1460",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1460",
-      "quote": "Admit as a concrete T3 instance"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1460"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM44auMxcBoQuSarDokK2a7A"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQTJJ5ztK1cuJp2HGXaqsAX"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#13988",
-      "url": "https://github.com/litlfred/qou/pull/13988"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Keep every strangler closed\""
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBEZs7KFXgENYytMFEBP13G"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -72,7 +59,7 @@
       "note": "from owner-rulings.md line 1460"
     }
   ],
-  "summary": "`QOU/EightfoldWay/UqSl3ConcreteInstance.lean` (PR #13988) is admitted to the pre-transcription baseline at stage T3 as a concrete instance: its `Module.End R (Fin 3 → R)`…",
+  "summary": "N64 adopts Bring's A₄* lattice on W₄ in place of the hypercubic ℤ⁴ reading of 2026-12-13, and the lattice spacing a is the root-wall layer spacing",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
@@ -99,13 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13988",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

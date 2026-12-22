@@ -3,13 +3,15 @@
   "id": "DR-1803",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
-  "decides": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
-  "statement": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived from all strands, not placed on one strand pair.",
+  "title": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ",
+  "decides": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ",
+  "statement": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "knots",
-    "terminology"
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,27 +31,31 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1626",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1626",
-      "quote": "Investigate all three … We need to derive the gloun from all stands \\g\\g production"
+      "ref": "docs/coordination/owner-rulings.md#L1622",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1622",
+      "quote": "Draft PR: both results"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQk1wrZHebf3ienZXcSCkg7"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHXek9nyf4u3JkqK6irpP5b"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDKFAs5q1Wfaso7UBZtYdgS"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-hpwf"
+      "ref": "qou-89sw"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-cfkj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jyhx"
     },
     {
       "kind": "file",
-      "ref": "bean qou-hpwf; `tools/pyhecke/python/pyhecke/atom.py` gluon lines"
+      "ref": "`appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane`, `ckm-bridge-one-no-go`, `ckm-hodge-dual-coupling`; `lean/QOU/StandardModel/BringMultiplicityPlane.lean`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -66,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1626"
+      "note": "from owner-rulings.md line 1622"
     }
   ],
-  "summary": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
+  "summary": "CKM bridge 2 becomes a proposition (the rank-two fibre is the S₅-multiplicity plane of H¹(Bring)) and bridge 1 gets a no-go remark; bridge 1 wording changes to X = rJ",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1626",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1622",
   "tags": {
     "roles": [
       "adjudicator",

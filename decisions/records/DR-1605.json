@@ -3,13 +3,13 @@
   "id": "DR-1605",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
-  "decides": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
-  "statement": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this step.",
+  "title": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
+  "decides": "Restate the Hodge-dual CKM premise as a CP-odd holomorphic coupling map?",
+  "statement": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and CP-odd (anticommutes with the real structure of Bring's curve), and non-zero. By the proved CP-parity reduction (R9) this is equivalent to the up coupling being the Hodge dual of the down coupling, and it names what is assumed.",
   "topics": [
     "decision-cards",
-    "conjectures",
-    "terminology"
+    "mass",
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Seek covariance in vacuum ring",
+      "label": "Restate as CP-odd map",
       "chosen": true
     }
   ],
@@ -35,13 +35,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1473",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1473",
-      "quote": "Seek covariance in vacuum ring"
+      "ref": "docs/coordination/owner-rulings.md#L1476",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1476",
+      "quote": "Restate as CP-odd map"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6rugsXXLeo7mjNCHhu3p8r"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLqTFhQ8GaBC1Yv5ig1Pujk"
     }
   ],
   "effects": [
@@ -52,7 +52,7 @@
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-sm-conditional-ckm.md` §6f; Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean` §13; PR #15461"
+      "ref": "`appendix-standard-model/ckm-hodge-dual-coupling.md`; Lean `CpOddHolomorphicCouplingMap`, `cpOddCouplingMap_iff_hodgeDualSpurionBridge` in `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md` §6d; PR #15461"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1473"
+      "note": "from owner-rulings.md line 1476"
     }
   ],
-  "summary": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "summary": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1473",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1476",
   "tags": {
     "roles": [
       "adjudicator",

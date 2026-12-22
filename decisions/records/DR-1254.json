@@ -3,15 +3,14 @@
   "id": "DR-1254",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Coev routing audit scopes `open Classical in` to the next declaration only (as Lean does); a file-wide `open Classical` still flags every definition in the file",
-  "decides": "The Coev routing audit scopes `open Classical in` to the next declaration only (as Lean does); a file-wide `open Classical` still flags every definition in the file",
-  "statement": "The Coev routing audit scopes `open Classical in` to the next declaration only (as Lean does); a file-wide `open Classical` still flags every definition in the file.",
+  "title": "Open a math PR with the complex-volume lemmas (IsospinMirrorParity, ComplexVolumeMirrorConjugation)",
+  "decides": "Open a math PR with the complex-volume lemmas (IsospinMirrorParity, ComplexVolumeMirrorConjugation)",
+  "statement": "Open a math PR with the complex-volume lemmas (IsospinMirrorParity, ComplexVolumeMirrorConjugation).",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "conjectures",
-    "knots"
+    "paper"
   ],
   "participants": [
     {
@@ -29,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Yes, scope it (11 drop)",
+      "label": "Yes, add the Lean lemma",
       "chosen": true
     }
   ],
@@ -37,13 +36,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1464",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1464",
-      "quote": "Yes, scope it (11 drop) … Fix the Coev audit so `open Classical in` only flags its own definition?"
+      "ref": "docs/coordination/owner-rulings.md#L1467",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1467",
+      "quote": "Yes, add the Lean lemma … Yes, open the PR"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAgSEFgi9UDGX5Z2oHr6WvY"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8xsDF4CrnV74cHUpaEu4hy"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM28DPXG1iDjF4UNJ2yCPKsY"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Strangle hyperbolic volume modules\""
     }
   ],
   "decidedAt": "2026-12-11",
@@ -60,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1464"
+      "note": "from owner-rulings.md line 1467"
     }
   ],
-  "summary": "The Coev routing audit scopes `open Classical in` to the next declaration only (as Lean does); a file-wide `open Classical` still flags every definition in the file",
+  "summary": "Open a math PR with the complex-volume lemmas (IsospinMirrorParity, ComplexVolumeMirrorConjugation)",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1464",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1467",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,14 +3,16 @@
   "id": "DR-1214",
   "status": "decided",
   "kind": "ruling",
-  "title": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
-  "decides": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
-  "statement": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure (ring-first Lean where it is a statement), and a preregistered pairing arm only if the coefficient is derived (no fitting).",
+  "title": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
+  "decides": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
+  "statement": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly broken → keep the proved part, move the rest into a conjecture with a bean. Drain agents apply these without new cards and list every statement change in the PR body; only genuinely novel cases come back as cards.",
   "topics": [
-    "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "accuracy",
-    "terminology",
+    "paper",
+    "mass",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -35,7 +37,7 @@
   ],
   "options": [
     {
-      "label": "Derived pairing gap (Recommended)",
+      "label": "Yes (Recommended)",
       "chosen": true
     }
   ],
@@ -43,19 +45,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L224",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L224",
-      "quote": "Derived pairing gap (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L200",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L200",
+      "quote": "Yes (Recommended) … Yes, both (Recommended) … Narrow + conjecture the rest (Recommended) … Yes, standing rule (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-r6r0"
+      "kind": "pull-request",
+      "ref": "#13403",
+      "url": "https://github.com/litlfred/qou/pull/13403"
     },
     {
       "kind": "file",
-      "ref": "docs/audits/2026-12-11-derived-pairing-gap.md; bean `qou-r6r0`"
+      "ref": "`skills/local/result-completeness.md`; drain batches #13403 and later"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -72,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 224"
+      "note": "from owner-rulings.md line 200"
     }
   ],
-  "summary": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
+  "summary": "Result-completeness statement changes, standing rule: no real proof → conjecture with a tracking bean; hidden hypothesis → state it; unproved trailing claim → remark; partly…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L224",
+  "targetLabel": "docs/coordination/owner-rulings.md#L200",
   "tags": {
     "roles": [
       "adjudicator",
@@ -108,6 +111,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13403",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

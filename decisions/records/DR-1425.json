@@ -3,14 +3,13 @@
   "id": "DR-1425",
   "status": "decided",
   "kind": "ruling",
-  "title": "`conj:bond-share-is-contact-count` is split: the trace part becomes a proved proposition (a bond joining a fresh strand multiplies the Markov trace by z whichever strand it joins…",
-  "decides": "How should the bond-share conjecture be restated in a math PR?",
-  "statement": "`conj:bond-share-is-contact-count` is split: the trace part becomes a proved proposition (a bond joining a fresh strand multiplies the Markov trace by z whichever strand it joins, so degree independence holds on forests; a cycle-closing bond has defect −z(z − q)(z + q⁻¹), nonzero at the corpus z), and the scored share 1/2 stays as a named choice conditional on W6, with the clash against the port cap's P1+P2 budget (12·s = 3) stated. No number moves.",
+  "title": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its…",
+  "decides": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its…",
+  "statement": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its work is done and has passed an independent agent check.",
   "topics": [
+    "merge",
     "pull-requests",
-    "decision-cards",
-    "named-choices",
-    "conjectures",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -27,41 +26,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Split: proved + W6 choice (Rec.)",
-      "chosen": true
-    },
-    {
-      "label": "Refute and retire",
-      "chosen": false
-    },
-    {
-      "label": "Remark only",
-      "chosen": false
-    },
-    {
-      "label": "Hold, no PR",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L105",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L105",
-      "quote": "Split: proved + W6 choice (Rec.)"
+      "ref": "docs/coordination/owner-rulings.md#L108",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L108",
+      "quote": "keep merging all green and ready as it comes in +12 hrs. auto send draft to ready once sibling creates work and it has been agent checkd"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-iqgk"
-    },
-    {
       "kind": "file",
-      "ref": "`prop:bond-factor-tree-vs-cycle`; `QOU/Nuclear/BondShareTreeVsCycle.lean`, `QOU/Nuclear/PortBudgetClash.lean`; `computations/probes/bond_share_tree_vs_cycle/`; bean qou-iqgk"
+      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -78,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 105"
+      "note": "from owner-rulings.md line 108"
     }
   ],
-  "summary": "`conj:bond-share-is-contact-count` is split: the trace part becomes a proved proposition (a bond joining a fresh strand multiplies the Markov trace by z whichever strand it joins…",
+  "summary": "Merge steward standing grant, 20:39Z 2026-12-15 to about 08:40Z 2026-12-16: keep merging every green, ready qou PR as it comes in, and move a sibling's draft PR to ready once its…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L105",
+  "targetLabel": "docs/coordination/owner-rulings.md#L108",
   "tags": {
     "roles": [
       "adjudicator",

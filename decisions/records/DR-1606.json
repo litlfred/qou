@@ -3,12 +3,12 @@
   "id": "DR-1606",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
-  "decides": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
-  "statement": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation reversal (`Xᵀ E_s X ∝ E_sᵀ`); for q ≠ ±1 this implies the orientation-odd flip premise. Identifying τ(V) with the H¹ multiplicity plane is a stated interpretation step.",
+  "title": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
+  "decides": "Replace the CKM CP-odd premise with an orientation-odd up/down flip on H¹?",
+  "statement": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the orientation character of `Aut^±(Bring) = S₅ × ⟨c⟩` on `H¹` (it exchanges the copies `[2,1,1,1]^±`), tied to the proved `prop:hypercharge-sign-is-bring-orientation`; holomorphy and non-vanishing stay explicit.",
   "topics": [
     "decision-cards",
-    "terminology"
+    "mass"
   ],
   "participants": [
     {
@@ -26,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Restate over the vacuum ring",
+      "label": "Orientation-odd flip premise",
       "chosen": true
     }
   ],
@@ -34,27 +34,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1474",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1474",
-      "quote": "Restate over the vacuum ring"
+      "ref": "docs/coordination/owner-rulings.md#L1477",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1477",
+      "quote": "Orientation-odd flip premise"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMPNPUr9rhiJxgipmn4ugEPF"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMAMXWU7SnAM2tjPhAnBeb6"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-cfkj"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-89sw"
+      "kind": "pull-request",
+      "ref": "#15461",
+      "url": "https://github.com/litlfred/qou/pull/15461"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-sm-conditional-ckm.md` §6h; Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean` §14; beans qou-cfkj, qou-89sw"
+      "ref": "`appendix-standard-model/ckm-hodge-dual-coupling.md`; Lean `OrientationOddFlipPremise`, `orientationOddFlip_iff_cpOddCouplingMap` in `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md` §6e; PR #15461"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -71,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1474"
+      "note": "from owner-rulings.md line 1477"
     }
   ],
-  "summary": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
+  "summary": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1474",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1477",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15461",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,16 +3,13 @@
   "id": "DR-1794",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Borromean rings volume proof opens as a pull request, with a proposition in the paper",
-  "decides": "The Borromean rings volume proof opens as a pull request, with a proposition in the paper",
-  "statement": "The Borromean rings volume proof opens as a pull request, with a proposition in the paper.",
+  "title": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
+  "decides": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
+  "statement": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin.",
   "topics": [
     "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "knots",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -28,32 +25,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "A. Regenerate, old copies to the bin",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1615",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1615",
-      "quote": "Open it with the proposition"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJ55KXxKMNXSWMRAdtYQyHb"
+      "ref": "docs/coordination/owner-rulings.md#L1612",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1612",
+      "quote": "A. Regenerate, old copies to the bin"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#17029",
-      "url": "https://github.com/litlfred/qou/pull/17029"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-7y3g"
+      "ref": "#17121",
+      "url": "https://github.com/litlfred/qou/pull/17121"
     },
     {
       "kind": "file",
-      "ref": "`mass-theory/borromean-octahedral-tiling.md`; `lean/QOU/Transcendental/MassTheory/KnotComplementPoincare/BorromeanOctahedralTiling.lean`"
+      "ref": "thread \"Probe lattice stiffness and anisotropy\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -70,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1615"
+      "note": "from owner-rulings.md line 1612"
     }
   ],
-  "summary": "The Borromean rings volume proof opens as a pull request, with a proposition in the paper",
+  "summary": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1615",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1612",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,7 +98,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "17029",
+        "id": "17121",
         "provider": "github",
         "repo": "litlfred/qou"
       }

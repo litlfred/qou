@@ -3,15 +3,16 @@
   "id": "DR-1455",
   "status": "decided",
   "kind": "ruling",
-  "title": "N-table: work all four tractable items",
-  "decides": "N-table: work all four tractable items",
-  "statement": "N-table: work all four tractable items. (1) Prove the negative kink lemma ptr(β⁻¹) = θ⁻¹ in Lean (N32 lead); (2) retire N67 into N64 (derived given the periodic lattice, PR 14191); (3) admit N68 to the ratchet baseline (it landed 2026-12-14 under the owner card \"V0 simple + cite Podleś\" but was not admitted) and drop N47's stale \"retiring N43 / N44\" wording (both reinstated by the 2026-12-11 card); (4) test whether the TL-from-rigidity work gives End(V₀) = R. Register 21 → 20 counted.",
+  "title": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview",
+  "decides": "Insert the double-slit pattern figure into the paper beside rem:double-slit-massive-pattern?",
+  "statement": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview. Choices for four of them: the q-parallel-transport figure draws the hyperbolic triangle of the V orbit (a construction); the Bring tessellation figure is centred on a branch point of π: S → P¹ that is computed first; the jet tower stacks the q-exponential e_q at q = 3/2; the little red dots figure is a schematic labelled Conditional (exact Gabriel's horn, the three u-bands, no q₀ number). Two figures are approved for insertion: the double-slit pattern after `rem:double-slit-massive-pattern`, and the parallel transport after `ex:q-connection`.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "named-choices",
+    "paper",
+    "site",
+    "mass",
+    "q0",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -28,23 +29,48 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Draw all nine, insert after preview",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L138",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L138",
-      "quote": "all … Negative kink lemma (N32) … Retire N67 into N64 … Fix register bookkeeping … Test N68 against TL rigidity"
+      "ref": "docs/coordination/owner-rulings.md#L141",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L141",
+      "quote": "Draw all nine, insert after preview … Draw a labelled schematic … q-exponential e_q, q = 3/2 … Compute a true branch point … Hyperbolic triangle of V orbit … Yes, insert it"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14531",
+      "url": "https://github.com/litlfred/qou/pull/14531"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14539",
+      "url": "https://github.com/litlfred/qou/pull/14539"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14541",
+      "url": "https://github.com/litlfred/qou/pull/14541"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-nt00"
+      "ref": "qou-ftm4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-v3bp"
     },
     {
       "kind": "file",
-      "ref": "`intro-named-choices.md`; `scripts/named-choices-baseline.json`; PR 14191; milestone `qou-nt00`"
+      "ref": "epic `qou-ftm4`; beans qou-v3bp, hmv1, ds3f, tuig, 9gxz, 2foe, 96jx, sptw, o0lc; PRs #14531, #14539, #14541; specs in `computations/figures//.visual.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -61,14 +87,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 138"
+      "note": "from owner-rulings.md line 141"
     }
   ],
-  "summary": "N-table: work all four tractable items",
+  "summary": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L138",
+  "targetLabel": "docs/coordination/owner-rulings.md#L141",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +117,25 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14531",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14539",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14541",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

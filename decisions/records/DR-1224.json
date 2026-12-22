@@ -3,13 +3,13 @@
   "id": "DR-1224",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
-  "decides": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
-  "statement": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission.",
+  "title": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "decides": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "statement": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit.",
   "topics": [
     "decision-cards",
-    "q0",
-    "swarm"
+    "accuracy",
+    "conjectures"
   ],
   "participants": [
     {
@@ -33,7 +33,7 @@
   ],
   "options": [
     {
-      "label": "Restate, no Matrix (Recommended)",
+      "label": "Test all three as arms",
       "chosen": true
     }
   ],
@@ -41,20 +41,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1179",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1179",
-      "quote": "Restate, no Matrix (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1182",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1182",
+      "quote": "Test all three as arms … Yes, that reading (Recommended) … Yes, derive κ_W then 3 arms (Recommended) … derive. not fit … B: derive G·A from V₀₁ like-pair edges (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13407",
-      "url": "https://github.com/litlfred/qou/pull/13407"
+      "ref": "#13413",
+      "url": "https://github.com/litlfred/qou/pull/13413"
     },
     {
       "kind": "file",
-      "ref": "coordinator"
+      "ref": "coordinator thread; #13413"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1179"
+      "note": "from owner-rulings.md line 1182"
     }
   ],
-  "summary": "#13407: restate the spin–isospin trace lemmas without the coordinate matrix type (stage T4), as fixed-point counts on the spin × isospin basis; no baseline admission",
+  "summary": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1179",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1182",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,7 +110,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13407",
+        "id": "13413",
         "provider": "github",
         "repo": "litlfred/qou"
       }

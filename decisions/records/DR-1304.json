@@ -3,14 +3,13 @@
   "id": "DR-1304",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
-  "decides": "Narrow N64 to the P-iso premise, error clause derived?",
-  "statement": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the (a/xi)^2 error as derived (PR 14183); premises P-iso, and P-bar only via the OS/Reeb conjecture. Count unchanged at 18.",
+  "title": "N1 (photon) is relabelled a Reading and leaves the count of named choices (20 → 19)",
+  "decides": "N1 (photon) is relabelled a Reading and leaves the count of named choices (20 → 19)",
+  "statement": "N1 (photon) is relabelled a Reading and leaves the count of named choices (20 → 19).",
   "topics": [
     "pull-requests",
     "decision-cards",
-    "named-choices",
-    "conjectures"
+    "named-choices"
   ],
   "participants": [
     {
@@ -26,22 +25,34 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Relabel N1 as a Reading (Recommended)",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1272",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1272"
+      "ref": "docs/coordination/owner-rulings.md#L1275",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1275",
+      "quote": "Relabel N1 as a Reading (Recommended)"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr"
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuPNMueVxn9VAtUcF4fEUUeP"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14071",
+      "url": "https://github.com/litlfred/qou/pull/14071"
+    },
+    {
       "kind": "file",
-      "ref": "N-table thread"
+      "ref": "thread \"Close the N-table choices\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -58,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1272"
+      "note": "from owner-rulings.md line 1275"
     }
   ],
-  "summary": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
+  "summary": "N1 (photon) is relabelled a Reading and leaves the count of named choices (20 → 19)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1272",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1275",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14071",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

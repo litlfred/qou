@@ -3,11 +3,10 @@
   "id": "DR-1406",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
-  "decides": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
-  "statement": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain proton and neutron glossary terms.",
+  "title": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
+  "decides": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
+  "statement": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the catalogue gives each particle its labels (lepton; meson; meson with strangeness), and the dictionary remark says the class alone does not decide the particle.",
   "topics": [
-    "lean",
     "decision-cards",
     "mass",
     "knots"
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Add all, statuses as ruled",
+      "label": "Labels, recorded as data",
       "chosen": true
     }
   ],
@@ -36,13 +35,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1438",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1438",
-      "quote": "Add all, statuses as ruled"
+      "ref": "docs/coordination/owner-rulings.md#L1441",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1441",
+      "quote": "Labels, recorded as data"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWG4i5wGN9Fo6f3AWBxHYQA"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7HEQ1YsKawFDwfs19D4uuf"
     }
   ],
   "effects": [
@@ -65,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1438"
+      "note": "from owner-rulings.md line 1441"
     }
   ],
-  "summary": "Add the missing particle definitions: `def:higgs-field` (σ₀σ₁⁻¹σ₀σ₁⁻¹ ∈ B₃, closure 4₁, identification Open); charm, bottom and top quark as defined terms with Lean names; plain…",
+  "summary": "Particles that share a braid class are told apart by labels recorded as data: the class of σ₀² in B₂ (Hopf link) is the pion π⁺ and the kaon K⁺, and the electron's closure; the…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1438",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1441",
   "tags": {
     "roles": [
       "adjudicator",

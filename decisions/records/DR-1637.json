@@ -3,15 +3,14 @@
   "id": "DR-1637",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
-  "decides": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
-  "statement": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain bean `qou-jmwy` (under `qou-pt00`) lists each file and ratchet.",
+  "title": "tl-braiding-quadratic and vacuum-loop-extension: one Lean theorem bundles every item of each narrative statement, the missing items are proved (item 2 u-form; item 7 freeness of…",
+  "decides": "tl-braiding-quadratic and vacuum-loop-extension: one Lean theorem bundles every item of each narrative statement, the missing items are proved (item 2 u-form; item 7 freeness of…",
+  "statement": "tl-braiding-quadratic and vacuum-loop-extension: one Lean theorem bundles every item of each narrative statement, the missing items are proved (item 2 u-form; item 7 freeness of S[A]/(A²+q) on 1, A), and `lean.ref` points at the bundle; the narrative statements stay as written.",
   "topics": [
-    "merge",
-    "pull-requests",
-    "beans",
+    "lean",
     "decision-cards",
-    "transcendental"
+    "paper",
+    "knots"
   ],
   "participants": [
     {
@@ -29,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Yes, admit and merge 14117",
+      "label": "Bundle all items in Lean",
       "chosen": true
     }
   ],
@@ -37,17 +36,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1515",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1515",
-      "quote": "Yes, admit and merge 14117 … Only temporary admittance. Do fix them"
+      "ref": "docs/coordination/owner-rulings.md#L1518",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1518",
+      "quote": "Bundle all items in Lean"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAeb6J9DJnxhyzwWVWo21g6"
-    },
-    {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3JuKi8hdK1JFzHx51TpRfH"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQnoDPSHeW9sSdVXXVhYepP"
     }
   ],
   "effects": [
@@ -57,16 +52,8 @@
       "url": "https://github.com/litlfred/qou/pull/14117"
     },
     {
-      "kind": "bean",
-      "ref": "qou-jmwy"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-pt00"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14117; bean `qou-jmwy`; skill `strangler-guard`"
+      "ref": "PR #14117; `QOU.Core.TLBraidingQuadratic.tl_braiding_quadratic`, `QOU.Core.VacuumLoopExtension.vacuum_loop_extension`"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -83,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1515"
+      "note": "from owner-rulings.md line 1518"
     }
   ],
-  "summary": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "summary": "tl-braiding-quadratic and vacuum-loop-extension: one Lean theorem bundles every item of each narrative statement, the missing items are proved (item 2 u-form; item 7 freeness of…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1515",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1518",
   "tags": {
     "roles": [
       "adjudicator",

@@ -2,17 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1588",
   "status": "decided",
-  "kind": "working-instruction",
-  "title": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
-  "decides": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
-  "statement": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as stated in N32). Nothing adopted.",
+  "kind": "ruling",
+  "title": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
+  "decides": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
+  "statement": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks.",
   "topics": [
     "lean",
-    "pull-requests",
     "decision-cards",
-    "nuclear",
+    "mass",
     "named-choices",
-    "q0",
+    "accuracy",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -29,17 +29,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Fixes, citations and restatements",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L959",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L959",
-      "quote": "do it … One bit, plus Lean PR"
+      "ref": "docs/coordination/owner-rulings.md#L85",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L85",
+      "quote": "Fixes, citations and restatements"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQELF9gtmGMBTjpWqKaYQ6i"
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFtk1qkaRam5Jm5cS9LMvUp"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-18-quark-mass-premise-attacks.md`; heavy-quark block triple; `scripts/generate-accuracy-scorecard.py`; ACCURACY.md; `intro-sm-26-parameters.md` rows 25/26; `intro-named-choices.md` F2/F11/F19"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -56,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 959"
+      "note": "from owner-rulings.md line 85"
     }
   ],
-  "summary": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
+  "summary": "Quark-mass premises: apply the fixes, citations and restatements from the premise attacks",
   "createdAt": "2026-12-18",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L959",
+  "targetLabel": "docs/coordination/owner-rulings.md#L85",
   "tags": {
     "roles": [
       "adjudicator",

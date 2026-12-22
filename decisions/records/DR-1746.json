@@ -3,12 +3,13 @@
   "id": "DR-1746",
   "status": "decided",
   "kind": "ruling",
-  "title": "Add a bar-parity column to the forces table, prove the weak result in Lean (h = q − q⁻¹ bar-odd, h² in the vacuum ring), then preregister and run a colour probe",
-  "decides": "Use the observable-or-chiral test on the forces table?",
-  "statement": "Add a bar-parity column to the forces table, prove the weak result in Lean (h = q − q⁻¹ bar-odd, h² in the vacuum ring), then preregister and run a colour probe.",
+  "title": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠…",
+  "decides": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠…",
+  "statement": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠ 0; δ a non-zero-divisor of k).",
   "topics": [
     "lean",
-    "decision-cards"
+    "alpha-em",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,19 +25,13 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Lean weak, then colour probe",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L45",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L45",
-      "quote": "Lean weak, then colour probe"
+      "ref": "docs/coordination/owner-rulings.md#L48",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L48",
+      "quote": "Make sure you can leave and prove all assertions. Does this help us derive the closing gaps?"
     }
   ],
   "effects": [
@@ -47,7 +42,7 @@
     },
     {
       "kind": "file",
-      "ref": "`knots-particles-confinement/forces-as-double-braid-channels-table-data.md`; `AetherQuadraticExtension.lean`; PR #16848; project files `bohr-kappa-2026-12-21/` (PREREG-colour, RESULTS-colour)"
+      "ref": "`mass-theory/em-coupling-projection.md`; PR #16848"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -64,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 45"
+      "note": "from owner-rulings.md line 48"
     }
   ],
-  "summary": "Add a bar-parity column to the forces table, prove the weak result in Lean (h = q − q⁻¹ bar-odd, h² in the vacuum ring), then preregister and run a colour probe",
+  "summary": "Every assertion of \"Where α_EM lives\" is proved in Lean (`QOU.Observations.AetherQuadraticExtension`, sorry-free), and the paragraph states the two hypotheses the proofs need (δ ≠…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L45",
+  "targetLabel": "docs/coordination/owner-rulings.md#L48",
   "tags": {
     "roles": [
       "adjudicator",

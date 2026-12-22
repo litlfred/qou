@@ -3,16 +3,16 @@
   "id": "DR-1296",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
-  "decides": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
-  "statement": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations (Ellis–Gaillard loop estimate; 't Hooft ΔB ∈ 3ℤ), and only genuine model premises stay Conditional (Borromean split G1; baryon spectral bounds).",
+  "title": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
+  "decides": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
+  "statement": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson. The EW triplet is W = T(2,4), Z = T(2,6), H = T(2,8) (N12); T(3,5) closes to one component, so the N12 two-component rule excludes it as a particle. Only the triplet block's \"EM/strong sector\" wording changes, to \"saturating force carriers\".",
   "topics": [
     "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "site",
-    "conjectures",
-    "knots",
-    "terminology"
+    "named-choices",
+    "swarm"
   ],
   "participants": [
     {
@@ -30,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Split the labels",
+      "label": "Keep 'weak' as a role label",
       "chosen": true
     }
   ],
@@ -38,29 +38,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1263",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1263",
-      "quote": "Split the labels … we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
+      "ref": "docs/coordination/owner-rulings.md#L1266",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1266",
+      "quote": "Keep 'weak' as a role label"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMSETRBiMM8wFJ9iCWRjYEE"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFRgnoc9X7uBW2UJeEFBFj9"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14115",
-      "url": "https://github.com/litlfred/qou/pull/14115"
+      "ref": "#14098",
+      "url": "https://github.com/litlfred/qou/pull/14098"
     },
     {
-      "kind": "pull-request",
-      "ref": "#14074",
-      "url": "https://github.com/litlfred/qou/pull/14074"
+      "kind": "bean",
+      "ref": "qou-odi6"
     },
     {
       "kind": "file",
-      "ref": "PR #14115, audit 2026-12-13-derived-vs-conditional (PR #14074, G10)"
+      "ref": "thread \"Settle weak carrier and EM exponent\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -77,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1263"
+      "note": "from owner-rulings.md line 1266"
     }
   ],
-  "summary": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
+  "summary": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1263",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1266",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,13 +109,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14115",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14074",
+        "id": "14098",
         "provider": "github",
         "repo": "litlfred/qou"
       }

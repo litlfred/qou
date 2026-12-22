@@ -3,11 +3,14 @@
   "id": "DR-1616",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
-  "decides": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
-  "statement": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order hypothesis on the vacuum ring stated so that the time sign bit χ stays open.",
+  "title": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
+  "decides": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
+  "statement": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to fsh-guts.",
   "topics": [
-    "decision-cards"
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "swarm"
   ],
   "participants": [
     {
@@ -23,23 +26,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Semifield, then named hypothesis",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1487",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1487",
-      "quote": "Semifield, then named hypothesis"
-    },
+      "ref": "docs/coordination/owner-rulings.md#L1490",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1490",
+      "quote": "Sweep all, re-derive results"
+    }
+  ],
+  "effects": [
     {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAxBGQoudSrf8HLPSfTBYxP"
+      "kind": "file",
+      "ref": "docs/audits/2026-12-18-tau-word-sweep.md"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -56,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1487"
+      "note": "from owner-rulings.md line 1490"
     }
   ],
-  "summary": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "summary": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1487",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1490",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,15 +3,13 @@
   "id": "DR-1422",
   "status": "decided",
   "kind": "ruling",
-  "title": "Retire the \"atom knot\" language",
-  "decides": "How should we retire 'atom knot'?",
-  "statement": "Retire the \"atom knot\" language. An atom is an atom word: an element of $H_{3A}(q)$ whose averaged letters (the pn weight ½(σ+σ⁻¹) and the averaged nucleon letters) make it a weighted mean of closed braids, not one braid. Each sign choice gives a branch link; complements, volumes and JSJ pieces exist per branch link only, while traces, characters and pole orders are defined on the word. Labels, files, KG nodes and Lean names are renamed (`def:atom-knot` → `def:atom-word`, `AtomKnot` → `AtomWord`, …) in one PR. This supersedes the clause \"so the atom stays a knot\" of the 2026-12-07 row \"Braid plus trace average\"; that row's trace-average rule stands.",
+  "title": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of…",
+  "decides": "How should the new Identification kind be built?",
+  "statement": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of Conditional on the accuracy page, into a new kind, Identification.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "knowledge-graph",
-    "paper",
+    "accuracy",
+    "conjectures",
     "knots",
     "terminology",
     "swarm"
@@ -32,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "One big rename PR",
+      "label": "New kind, ident: labels",
       "chosen": true
     }
   ],
@@ -40,20 +38,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L102",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L102",
-      "quote": "we need to retire atom know language... impact? … One big rename PR"
+      "ref": "docs/coordination/owner-rulings.md#L105",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L105",
+      "quote": "so when it is an identification, we should move them away from Conejcture or Conditional to \\\"Idenification\\\" … work newly tractable. … New kind, ident: labels"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15024",
-      "url": "https://github.com/litlfred/qou/pull/15024"
-    },
-    {
       "kind": "file",
-      "ref": "issue #15024; `/mnt/project-files/atom-knot-retirement-2026-12-15/impact.md`"
+      "ref": "project file `identification-kind-2026-12-15/criterion-and-rows.md`; `folio-assistant-sci/schemas/mathpaper-vocabulary.ts` (`conjectureKind`); `notation/glossary-estimate-status.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -70,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 102"
+      "note": "from owner-rulings.md line 105"
     }
   ],
-  "summary": "Retire the \"atom knot\" language",
+  "summary": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L102",
+  "targetLabel": "docs/coordination/owner-rulings.md#L105",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +93,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15024",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

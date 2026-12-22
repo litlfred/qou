@@ -3,15 +3,11 @@
   "id": "DR-1434",
   "status": "decided",
   "kind": "ruling",
-  "title": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six…",
-  "decides": "Which smearing should the c_fcc O(A) proof use, in Lean and in prose?",
-  "statement": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six neighbouring cubes), in the Lean instance and in the narrative proof alike; the rhombic-dodecahedral cell wording is replaced.",
+  "title": "No standard nuclear-structure fix (Strutinsky smoothing order and plateau width, textbook pairing strength) enters the α-step shell derivation unless QOU drives it",
+  "decides": "No standard nuclear-structure fix (Strutinsky smoothing order and plateau width, textbook pairing strength) enters the α-step shell derivation unless QOU drives it",
+  "statement": "No standard nuclear-structure fix (Strutinsky smoothing order and plateau width, textbook pairing strength) enters the α-step shell derivation unless QOU drives it.",
   "topics": [
-    "lean",
-    "beans",
-    "decision-cards",
-    "paper",
-    "site",
+    "nuclear",
     "swarm"
   ],
   "participants": [
@@ -28,29 +24,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Cube cross in Lean and prose",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L114",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L114",
-      "quote": "Cube cross in Lean and prose"
+      "ref": "docs/coordination/owner-rulings.md#L117",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L117",
+      "quote": "I don't want a standard fixed unless we can drive it from qou. … Ordinary primary, q row too (Rec.) … others as backup"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ver3"
+      "kind": "pull-request",
+      "ref": "#14466",
+      "url": "https://github.com/litlfred/qou/pull/14466"
     },
     {
       "kind": "file",
-      "ref": "`QOU/Core/FccCubeCross.lean`; `QOU/Transcendental/Nuclear/NewtonBallPotential.lean`; branch `claude/project-thread-cdm2aq`"
+      "ref": "`computations/probes/alpha_step_slope/` (PREREGISTRATION.md addenda 2–4, RESULTS.md §6–7); issue #14466"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -67,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 114"
+      "note": "from owner-rulings.md line 117"
     }
   ],
-  "summary": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six…",
+  "summary": "No standard nuclear-structure fix (Strutinsky smoothing order and plateau width, textbook pairing strength) enters the α-step shell derivation unless QOU drives it",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L114",
+  "targetLabel": "docs/coordination/owner-rulings.md#L117",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,6 +88,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14466",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

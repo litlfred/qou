@@ -3,12 +3,14 @@
   "id": "DR-1817",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
-  "decides": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
-  "statement": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G, state bundle 𝒮, or the category 𝐂), linking `ex:c-quantum-universe` where the piece is defined; blocks that used none of them just say \"a quantum observable universe\". `ex:c-quantum-universe` defines the pieces without the tuple notation; the remark `rem:brings-qou-4tuple` keeps its label and is retitled \"QOU data for Bring's surface\".",
+  "title": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
+  "decides": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
+  "statement": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge.",
   "topics": [
-    "transcendental",
-    "terminology"
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "conjectures"
   ],
   "participants": [
     {
@@ -24,19 +26,29 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1640",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1640",
-      "quote": "What blocks actually use yhat tuple definition? … Yeah, let's get rid of the tuple and just reference what's actually needed."
+      "ref": "docs/coordination/owner-rulings.md#L1638",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1638",
+      "quote": "Finish the proof first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8HhMgEWTx6jtiLMkE3xJfo"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "PR (drop the tuple)"
+      "kind": "pull-request",
+      "ref": "#16612",
+      "url": "https://github.com/litlfred/qou/pull/16612"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#16411",
+      "url": "https://github.com/litlfred/qou/pull/16411"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -53,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1640"
+      "note": "from owner-rulings.md line 1638"
     }
   ],
-  "summary": "The archimedean tuple $(\\mathbf{C}, \\varTheta, G, \\mathcal{S})$ is dropped from the blocks that used it: each block names only the pieces it uses (contact form Θ, gauge group G…",
+  "summary": "H2+ H_cut: draft PR #16612 stays a draft until the remaining hypothesis H_pos (c ≥ 0 and c_⊥ ≥ 0 outside the C3 window [3/5, 61/10]) is proved; no conditional interim merge",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1640",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1638",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +95,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16612",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "16411",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

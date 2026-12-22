@@ -3,14 +3,16 @@
   "id": "DR-1631",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
-  "decides": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
-  "statement": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut and to \"no coupling of negative mass dimension\"); N43 clause (c) is stated as \"the Reeb lift is a polynomial in the central well\", whose l·s source is p'(W)[D, W]Γ. Both stay counted.",
+  "title": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
+  "decides": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
+  "statement": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012). The merge thread merges.",
   "topics": [
+    "lean",
+    "merge",
     "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices"
+    "accuracy",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "PR plus reword both rows",
+      "label": "Open both PRs",
       "chosen": true
     }
   ],
@@ -36,19 +38,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1508",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1508",
-      "quote": "PR plus reword both rows"
+      "ref": "docs/coordination/owner-rulings.md#L1510",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1510",
+      "quote": "Open math PRs for the CKM and PMNS audit results and prior art? … Open both PRs"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2AL2ioDL6eJfDUMZAK7zgh"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSd19acM3E7KtNajqMwENTV"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-n43-n63-ring-pullback.md`; thread \"Pull back N43 and N63's cut\""
+      "ref": "branch `claude/sm-cond-pmns-2026-12-18`; S2 CKM branch"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -65,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1508"
+      "note": "from owner-rulings.md line 1510"
     }
   ],
-  "summary": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
+  "summary": "Open math PRs for the CKM and PMNS audit results and prior art (two PRs: Lean with no sorry, dossiers, bib entries; PMNS arm C3 demoted as a fit and cited to King 2012)",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1508",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1510",
   "tags": {
     "roles": [
       "adjudicator",

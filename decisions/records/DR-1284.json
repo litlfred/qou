@@ -3,15 +3,14 @@
   "id": "DR-1284",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Add an Identification estimate status; `g_a_zero` becomes Identification, `v_ud_cayley` stays Conditional on the named coefficient 4",
-  "decides": "Which follow-up should the flavour thread do next while PR 14089 waits?",
-  "statement": "Add an Identification estimate status; `g_a_zero` becomes Identification, `v_ud_cayley` stays Conditional on the named coefficient 4.",
+  "title": "First consolidation: split identification fields from choice fields in each Conditional class",
+  "decides": "First consolidation: split identification fields from choice fields in each Conditional class",
+  "statement": "First consolidation: split identification fields from choice fields in each Conditional class.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "named-choices",
     "conjectures",
-    "swarm"
+    "terminology"
   ],
   "participants": [
     {
@@ -29,37 +28,23 @@
   ],
   "options": [
     {
-      "label": "Both",
+      "label": "we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assert",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1251",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1251",
-      "quote": "Both … Ask the status-vocabulary thread (PR 14074) to add the identification label to these two rows. Status words change, numbers do not. … we need to be careful"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBLm9s4EvUCAkygk7VJoxxP"
+      "ref": "docs/coordination/owner-rulings.md#L1253",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1253",
+      "quote": "we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14074",
-      "url": "https://github.com/litlfred/qou/pull/14074"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14089",
-      "url": "https://github.com/litlfred/qou/pull/14089"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14074; `docs/audits/2026-12-13-flavour-texture-derivation-results.md` (PR #14089)"
+      "ref": "audit `2026-12-13-derived-vs-conditional-audit.md` §7"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -76,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1251"
+      "note": "from owner-rulings.md line 1253"
     }
   ],
-  "summary": "Add an Identification estimate status; `g_a_zero` becomes Identification, `v_ud_cayley` stays Conditional on the named coefficient 4",
+  "summary": "First consolidation: split identification fields from choice fields in each Conditional class",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1251",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1253",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,19 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14074",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14089",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

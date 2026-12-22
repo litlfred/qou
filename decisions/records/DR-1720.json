@@ -3,13 +3,15 @@
   "id": "DR-1720",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15460 approved to merge",
-  "decides": "PR 15460 approved to merge",
-  "statement": "PR 15460 approved to merge.",
+  "title": "PR 12890 approved to merge (production Coulomb becomes the FCC site sum for A ≥ 5; binding mean error rises to about 16% until the strong part is derived)",
+  "decides": "PR 12890 approved to merge (production Coulomb becomes the FCC site sum for A ≥ 5; binding mean error rises to about 16% until the strong part is derived)",
+  "statement": "PR 12890 approved to merge (production Coulomb becomes the FCC site sum for A ≥ 5; binding mean error rises to about 16% until the strong part is derived).",
   "topics": [
     "merge",
     "pull-requests",
     "decision-cards",
+    "site",
+    "nuclear",
     "accuracy",
     "swarm"
   ],
@@ -31,13 +33,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1582",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1582",
+      "ref": "docs/coordination/owner-rulings.md#L1585",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1585",
       "quote": "Merge it"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWDapaWiU3ZGADTzQgnCCad"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2TX82TAryA92fp1KMqmANU"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -54,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1582"
+      "note": "from owner-rulings.md line 1585"
     }
   ],
-  "summary": "PR 15460 approved to merge",
+  "summary": "PR 12890 approved to merge (production Coulomb becomes the FCC site sum for A ≥ 5; binding mean error rises to about 16% until the strong part is derived)",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1582",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1585",
   "tags": {
     "roles": [
       "adjudicator",

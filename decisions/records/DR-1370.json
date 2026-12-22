@@ -3,14 +3,14 @@
   "id": "DR-1370",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
-  "decides": "Who should be the single merge steward for qou?",
-  "statement": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\".",
+  "title": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the…",
+  "decides": "Add the two proposed conjecture blocks to the paper now?",
+  "statement": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the neutron rows, and `conj:bridge-a-factorizable-action` (class `BridgeAFactorizableAction`) as the primary Bridge A conjecture, with `conj:hecke-monodromy-step-two` as its geometric companion, on every row computed through the Hecke/Markov tower (audit `2026-12-07-bridge-a-one-postulate.md` §6, Tier 1).",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "swarm"
+    "paper",
+    "mass",
+    "conjectures"
   ],
   "participants": [
     {
@@ -28,31 +28,43 @@
   ],
   "options": [
     {
-      "label": "This thread",
+      "label": "Add both, list them on the rows",
       "chosen": true
     },
     {
-      "label": "The other project's steward",
+      "label": "Only the weak amplitude block",
       "chosen": false
     },
     {
-      "label": "Both, split by PR",
+      "label": "Not now",
       "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1302",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1302",
-      "quote": "This thread"
+      "ref": "docs/coordination/owner-rulings.md#L1305",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1305",
+      "quote": "Add both, list them on the rows"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgLfyfN1LSWhb45u4Z22jays"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-8ont"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-xp08"
+    },
+    {
       "kind": "file",
-      "ref": "skill swarm-sibling-launch §1 (exactly one merge steward)"
+      "ref": "thread \"Derive the weak amplitude and Bridge A\"; beans qou-8ont, qou-xp08"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -69,14 +81,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1302"
+      "note": "from owner-rulings.md line 1305"
     }
   ],
-  "summary": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
+  "summary": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1302",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1305",
   "tags": {
     "roles": [
       "adjudicator",

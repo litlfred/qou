@@ -3,13 +3,13 @@
   "id": "DR-1728",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Reconcile the forked platform scripts (T11, bean qou-aq9i) one file at a time: one platform PR (when qou is ahead) and one qou PR per script, simplest first; each retired qou copy…",
-  "decides": "Start reconciling the 11 forked platform scripts in qou now?",
-  "statement": "Reconcile the forked platform scripts (T11, bean qou-aq9i) one file at a time: one platform PR (when qou is ahead) and one qou PR per script, simplest first; each retired qou copy goes to the Recycle Bin.",
+  "title": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno…",
+  "decides": "Only Milnor's curvature bridge and Drinfeld–Kohno still lack Lean. What next?",
+  "statement": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno (`prop:drinfeld-kohno-theorem`, qou-86jb).",
   "topics": [
-    "pull-requests",
-    "beans",
+    "lean",
     "decision-cards",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -26,29 +26,26 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "One file at a time",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1591",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1591",
-      "quote": "One file at a time"
+      "ref": "docs/coordination/owner-rulings.md#L1593",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1593"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-aq9i"
+      "ref": "qou-63xn"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-86jb"
     },
     {
       "kind": "file",
-      "ref": "bean qou-aq9i; `docs/audits/2026-10-04-workplan-and-migration/T11_fork_deltas_scripts.tsv`"
+      "ref": "thread \"Make the conjecture carriers honest statements\""
     }
   ],
   "decidedAt": "2026-12-20",
@@ -65,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1591"
+      "note": "from owner-rulings.md line 1593"
     }
   ],
-  "summary": "Reconcile the forked platform scripts (T11, bean qou-aq9i) one file at a time: one platform PR (when qou is ahead) and one qou PR per script, simplest first; each retired qou copy…",
+  "summary": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1591",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1593",
   "tags": {
     "roles": [
       "adjudicator",

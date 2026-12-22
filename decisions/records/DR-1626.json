@@ -3,14 +3,15 @@
   "id": "DR-1626",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
-  "decides": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
-  "statement": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana. Clause 1 of `ident:bring-a4-seesaw-pmns-weinberg-lock` is kept, its B−L condensate is identified with the full-twist Δ² = σ₁² pairing, and the M_R scale is stated as a named premise (k = 14 stays a fit).",
+  "title": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
+  "decides": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
+  "statement": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and the regular triangulation of M_{Vⁿ} with 4n tetrahedra), then compare the three readings against def:mass-identity before any hypothesis class.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
     "mass",
     "accuracy",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -29,35 +30,36 @@
   ],
   "options": [
     {
-      "label": "Hecke H2, keep Majorana",
+      "label": "Both: test first, then Lean",
       "chosen": true
-    },
-    {
-      "label": "Braid ring Z[B2], Dirac",
-      "chosen": false
-    },
-    {
-      "label": "Leave both open",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1502",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1502",
-      "quote": "Which algebra carries the neutrino's lepton number: braid group ring or Hecke? … Hecke H2, keep Majorana … Keep clause 1; identify the condensate as the full-twist pairing and state the M_R scale as a named premise."
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMbYNrmfBmhmaJjH5jACVkx"
+      "ref": "docs/coordination/owner-rulings.md#L1500",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1500",
+      "quote": "Both: test first, then Lean … Both Lean pieces … Compare all three readings first"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15450",
+      "url": "https://github.com/litlfred/qou/pull/15450"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-694w"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-kpja"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-sm-conditional-pmns.md` §7–§8"
+      "ref": "bean qou-694w, qou-kpja; `QOU/Core/RileyBianchiIndexTwelve.lean`, `QOU/MassTheory/MappingTorusLetterPowers.lean`; audit `2026-12-18-proton-twelve-history-and-arithmetic-readings` (PR #15450)"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -74,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1502"
+      "note": "from owner-rulings.md line 1500"
     }
   ],
-  "summary": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
+  "summary": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1502",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1500",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,6 +106,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15450",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

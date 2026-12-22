@@ -2,15 +2,13 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1578",
   "status": "decided",
-  "kind": "ruling",
-  "title": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
-  "decides": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
-  "statement": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7 grown `fit` counts); nothing the PR itself adds or edits is admitted.",
+  "kind": "standing-rule",
+  "title": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
+  "decides": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
+  "statement": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "transcendental",
-    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -35,43 +33,30 @@
   ],
   "options": [
     {
-      "label": "Rebaseline existing files only",
+      "label": "A Canonical + bridges (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L56",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L56",
-      "quote": "Rebaseline existing files only"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCuYZGjNFC2F4sXvkNmXaQE"
+      "ref": "docs/coordination/owner-rulings.md#L1447",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1447",
+      "quote": "A Canonical + bridges (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13529",
-      "url": "https://github.com/litlfred/qou/pull/13529"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-9l34"
-    },
-    {
       "kind": "file",
-      "ref": "PR #13529 merge of main"
+      "ref": "coordinator session, relayed to the vacuum-strangler worker"
     }
   ],
-  "decidedAt": "2026-12-18",
-  "raisedAt": "2026-12-18",
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
   "history": [
     {
-      "at": "2026-12-18",
+      "at": "2026-12-17",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -81,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 56"
+      "note": "from owner-rulings.md line 1447"
     }
   ],
-  "summary": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
-  "createdAt": "2026-12-18",
-  "priority": "high",
+  "summary": "q-integer and aether-ring carriers: one canonical definition plus bridge lemmas; no existing statement changes and no prose migration",
+  "createdAt": "2026-12-17",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L56",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1447",
   "tags": {
     "roles": [
       "adjudicator",
@@ -117,13 +102,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13529",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

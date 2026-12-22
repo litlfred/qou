@@ -2,14 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1701",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
-  "decides": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
-  "statement": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement.",
+  "kind": "ruling",
+  "title": "Merge steward grant, 10:48Z to about 22:48Z 2026-12-20: gate the 18 PRs marked ready on 2026-12-19 and every new ready qou PR in trains, and merge each one that passes",
+  "decides": "Start a new merge grant for the 18 PRs just marked ready, and the rest?",
+  "statement": "Merge steward grant, 10:48Z to about 22:48Z 2026-12-20: gate the 18 PRs marked ready on 2026-12-19 and every new ready qou PR in trains, and merge each one that passes.",
   "topics": [
+    "merge",
     "pull-requests",
-    "beans",
-    "decision-cards"
+    "decision-cards",
+    "paper",
+    "transcendental"
   ],
   "participants": [
     {
@@ -25,28 +27,19 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1562",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1562",
-      "quote": "Replace with the true statement … Keep g(L0) ≤ max g(L±), cite Scharlemann–Thompson, add the 6₂ counterexample. Old text to fsh-guts."
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVEdNugrXYDxqs9HZsk4K8K"
+      "ref": "docs/coordination/owner-rulings.md#L74",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L74",
+      "quote": "Grant 12 hours"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16117",
-      "url": "https://github.com/litlfred/qou/pull/16117"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-kz9i"
+      "kind": "file",
+      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -63,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1562"
+      "note": "from owner-rulings.md line 74"
     }
   ],
-  "summary": "Spectral-filter remark: the false crossing-change genus bound is replaced by the true statement",
+  "summary": "Merge steward grant, 10:48Z to about 22:48Z 2026-12-20: gate the 18 PRs marked ready on 2026-12-19 and every new ready qou PR in trains, and merge each one that passes",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1562",
+  "targetLabel": "docs/coordination/owner-rulings.md#L74",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,13 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

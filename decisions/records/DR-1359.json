@@ -3,13 +3,14 @@
   "id": "DR-1359",
   "status": "decided",
   "kind": "ruling",
-  "title": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
-  "decides": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
-  "statement": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new branch and PR.",
+  "title": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
+  "decides": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
+  "statement": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm).",
   "topics": [
-    "merge",
-    "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "accuracy"
   ],
   "participants": [
     {
@@ -25,27 +26,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Fix the typed production cells",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L189",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L189"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPYTFSPv6fE4Af3DUoPDQKj"
+      "ref": "docs/coordination/owner-rulings.md#L192",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L192",
+      "quote": "Fix the typed production cells"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13870",
-      "url": "https://github.com/litlfred/qou/pull/13870"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-karoubi-tl-plan.md`; PR #13870"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\"; project file error-map-2026-12-14/"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -62,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 189"
+      "note": "from owner-rulings.md line 192"
     }
   ],
-  "summary": "PR #13870 (Karoubi(TL) M7–M8: fibre functor ρ, comodule maps, quantum Schur–Weyl fullness) goes to review now; M9 (complete reducibility, then the equivalence) continues on a new…",
+  "summary": "ACCURACY.md §1c production cells read the production arm's witness, not typed numbers (binding 5.43 % → 0.556 %, nuclear rest mass 0.058 % → 57.2 ppm)",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L189",
+  "targetLabel": "docs/coordination/owner-rulings.md#L192",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,13 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13870",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

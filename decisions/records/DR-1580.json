@@ -3,13 +3,15 @@
   "id": "DR-1580",
   "status": "decided",
   "kind": "ruling",
-  "title": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
-  "decides": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
-  "statement": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons).",
+  "title": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
+  "decides": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
+  "statement": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7 grown `fit` counts); nothing the PR itself adds or edits is admitted.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "terminology"
+    "transcendental",
+    "accuracy",
+    "swarm"
   ],
   "participants": [
     {
@@ -17,6 +19,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -27,7 +35,7 @@
   ],
   "options": [
     {
-      "label": "Empirics",
+      "label": "Rebaseline existing files only",
       "chosen": true
     }
   ],
@@ -35,19 +43,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L74",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L74",
-      "quote": "then the paper title become \\\"The Mechanics, Elements, and Empirical Evidence of Quantum Observable Universes\\\" better single world term starting with E for \\\"Empirical Evidence\\\"? … Empirics"
+      "ref": "docs/coordination/owner-rulings.md#L61",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L61",
+      "quote": "Rebaseline existing files only"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMRD31X8oWdWss7aaTpd39JC"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCuYZGjNFC2F4sXvkNmXaQE"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13529",
+      "url": "https://github.com/litlfred/qou/pull/13529"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-9l34"
+    },
+    {
       "kind": "file",
-      "ref": "`folio/quantum-observable-universe/identity.ts`; `meqou-volumes.ts` (Volume III title); manifest Part banner Empirics"
+      "ref": "PR #13529 merge of main"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -64,18 +81,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 74"
+      "note": "from owner-rulings.md line 61"
     }
   ],
-  "summary": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
+  "summary": "PR #13529: the nonexact-compute baseline admits the files that already exist on main and that the widened LP/SDP `fit` detector (qou-9l34) newly flags (25 files: 18 new entries, 7…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L74",
+  "targetLabel": "docs/coordination/owner-rulings.md#L61",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -89,11 +107,23 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13529",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

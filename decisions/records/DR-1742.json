@@ -3,11 +3,12 @@
   "id": "DR-1742",
   "status": "decided",
   "kind": "ruling",
-  "title": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part…",
-  "decides": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part…",
-  "statement": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part, Schur–Weyl and Frobenius duality and the QOU axioms; use unit/counit and ev/coev with the proved length scaling to fix the scale.",
+  "title": "Close the last link to O_q(SU(2)) by the Hopf pairing route: derive S∘φ_q = φ_{q⁻¹}∘S from the pairing's antipode compatibility and S(K) = K⁻¹, then apply weight reversal",
+  "decides": "Which route should close the last link to O_q(SU(2))?",
+  "statement": "Close the last link to O_q(SU(2)) by the Hopf pairing route: derive S∘φ_q = φ_{q⁻¹}∘S from the pairing's antipode compatibility and S(K) = K⁻¹, then apply weight reversal.",
   "topics": [
-    "lean",
+    "decision-cards",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -24,23 +25,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Hopf pairing route",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L39",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L39",
-      "quote": "Can we use the antipode to deal with the coulomb charge? Negative weight? … Quantum Taurus weights should come from the cartons of algebra and looking at shur-weyll and taking advantage of the frobenius duality and the qou axioms … Use unit enco unit and Eve and coeave to nail down scaling together with the length scaling that was already proved"
+      "ref": "docs/coordination/owner-rulings.md#L38",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L38",
+      "quote": "Hopf pairing route"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-okca"
+      "kind": "pull-request",
+      "ref": "#16963",
+      "url": "https://github.com/litlfred/qou/pull/16963"
     },
     {
       "kind": "file",
-      "ref": "`lean/QOU/Core/ReebStepReadings.lean`; `lean/QOU/Observations/CoulombAntipodeCharge.lean`; bean qou-okca"
+      "ref": "`lean/QOU/Core/ReebStepReadings.lean` (`HopfPairedTorus`); `MathlibExt/HopfGroupLikeAntipode.lean`; PR #16963"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -57,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 39"
+      "note": "from owner-rulings.md line 38"
     }
   ],
-  "summary": "Use the antipode for the Coulomb charge: the antipode reverses torus weight, so the charge conjugate has weight −1; derive the quantum torus weights from the Cartan part…",
+  "summary": "Close the last link to O_q(SU(2)) by the Hopf pairing route: derive S∘φ_q = φ_{q⁻¹}∘S from the pairing's antipode compatibility and S(K) = K⁻¹, then apply weight reversal",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L39",
+  "targetLabel": "docs/coordination/owner-rulings.md#L38",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16963",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

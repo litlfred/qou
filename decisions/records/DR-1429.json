@@ -3,14 +3,14 @@
   "id": "DR-1429",
   "status": "decided",
   "kind": "ruling",
-  "title": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule…",
-  "decides": "Should the lepton masses use two rules or one?",
-  "statement": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule search stays open as research.",
+  "title": "No diagrammatic composition and no whiskering notation in the paper",
+  "decides": "No diagrammatic composition and no whiskering notation in the paper",
+  "statement": "No diagrammatic composition and no whiskering notation in the paper.",
   "topics": [
-    "decision-cards",
+    "lean",
     "paper",
-    "mass",
-    "named-choices",
+    "knots",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,25 +27,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Split now, keep searching",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L109",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L109",
-      "quote": "Split now, keep searching … The volume rule gives μ and Koide gives τ, stated as a named reading. The τ label becomes Derived given CAL-1/2 and N46. A one-rule search stays open as research."
+      "ref": "docs/coordination/owner-rulings.md#L112",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L112",
+      "quote": "I DONT WANT THISWrite diagrammatic composition as u ≫ v := v ∘ u … USE \\circ instead. … and no whiskering notation.. use \\otimes id_X or so"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`introduction/intro-named-choices.md` (N5 row), `computations/scorecard_epistemic_status.py` (`m_tau_over_m_e`), `QOU.Observations.TauConnectorMonodromy.tau_le_two_mu`"
+      "ref": "`thm:pre-transcription-functor-boundary-spine` and its proof; `folio/quantum-observable-universe/notation/notation-collisions.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -62,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 109"
+      "note": "from owner-rulings.md line 112"
     }
   ],
-  "summary": "The charged-lepton masses are read by two rules, stated as a named reading on N5: the volume rule gives μ and Koide gives τ; the τ row is Derived given CAL-1/2 and N46; a one-rule…",
+  "summary": "No diagrammatic composition and no whiskering notation in the paper",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L109",
+  "targetLabel": "docs/coordination/owner-rulings.md#L112",
   "tags": {
     "roles": [
       "adjudicator",

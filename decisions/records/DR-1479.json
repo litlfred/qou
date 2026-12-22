@@ -3,13 +3,16 @@
   "id": "DR-1479",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
-  "decides": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
-  "statement": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the graded Markov trace conjecture asserts descent only at levels where tr_M vanishes on J^{ℓ+1} (its residue-at-root and truncation-bound dependants narrowed to match); the Lean q-Gaussian variance is 2nt/q².",
+  "title": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until…",
+  "decides": "Admit the Hecke splitting file past three strangler checks?",
+  "statement": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until the Hecke Wedderburn stack is restated over a ring; it is not admitted past the field, matrix and pre-transcription strangler checks. Until then `prop:mass-categorical-descent` keeps citing the Hecke splitting (Dipper–James 1986; Geck–Pfeiffer 2000).",
   "topics": [
     "lean",
+    "beans",
     "decision-cards",
-    "conjectures"
+    "mass",
+    "transcendental",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,30 +28,33 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Wait for a ring-level Hecke stack",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1355",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1355"
+      "ref": "docs/coordination/owner-rulings.md#L1358",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1358",
+      "quote": "Wait for a ring-level Hecke stack"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-pvsb"
+      "ref": "qou-oq5r"
     },
     {
       "kind": "bean",
-      "ref": "qou-ngrm"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-rn0v"
+      "ref": "qou-phir"
     },
     {
       "kind": "file",
-      "ref": "beans qou-pvsb, qou-ngrm, qou-rn0v; thread \"File and reconcile unfiled and exposition beans\""
+      "ref": "bean qou-oq5r; bean qou-phir"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -65,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1355"
+      "note": "from owner-rulings.md line 1358"
     }
   ],
-  "summary": "Three statements contradicted by proved results are corrected: the Bring golden-ratio remark now says the curve at q = 1/φ² is y² = x³ + x, smooth with j = 1728 (not a cusp); the…",
+  "summary": "The Lean centre–cocentre splitting of `H_{n+1}(q)` (step 4 of bean qou-oq5r, file kept at /mnt/project-files/mass-descent-2026-12-15/step4/MassDescentHeckeSplit.lean) waits until…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1355",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1358",
   "tags": {
     "roles": [
       "adjudicator",

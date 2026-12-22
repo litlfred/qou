@@ -3,12 +3,17 @@
   "id": "DR-1506",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The colour tube's branch-point monodromy is defined as the monodromy of the sl_3 Casimir connection, pulled back along the sheet map; it is a quantum Weyl operator up to…",
-  "decides": "The colour tube's branch-point monodromy is defined as the monodromy of the sl_3 Casimir connection, pulled back along the sheet map; it is a quantum Weyl operator up to…",
-  "statement": "The colour tube's branch-point monodromy is defined as the monodromy of the sl_3 Casimir connection, pulled back along the sheet map; it is a quantum Weyl operator up to equivalence by Toledano Laredo 2002, Theorem 7.1 (cited).",
+  "title": "The 23 slice-04 beans that ask for a cited result to be formalised in Lean: the 9 blocks that already have Lean are checked independently, those that pass close on evidence and…",
+  "decides": "What should happen to the 23 slice-04 beans asking to formalise cited results?",
+  "statement": "The 23 slice-04 beans that ask for a cited result to be formalised in Lean: the 9 blocks that already have Lean are checked independently, those that pass close on evidence and the gaps are recorded; then the 8 cited results with no Lean are formalised one PR at a time, ring-first, under the strangler checks.",
   "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "conjectures"
+    "transcendental",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,23 +29,25 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Also formalise the 8",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1383",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1383"
+      "ref": "docs/coordination/owner-rulings.md#L1386",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1386",
+      "quote": "Also formalise the 8"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14939",
-      "url": "https://github.com/litlfred/qou/pull/14939"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Define and report the T3 braid conjectures\""
+      "ref": "`docs/audits/2026-12-15-slice04-cited-lean-review.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -57,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1383"
+      "note": "from owner-rulings.md line 1386"
     }
   ],
-  "summary": "The colour tube's branch-point monodromy is defined as the monodromy of the sl_3 Casimir connection, pulled back along the sheet map; it is a quantum Weyl operator up to…",
+  "summary": "The 23 slice-04 beans that ask for a cited result to be formalised in Lean: the 9 blocks that already have Lean are checked independently, those that pass close on evidence and…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1383",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1386",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,13 +94,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14939",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

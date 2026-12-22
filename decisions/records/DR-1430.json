@@ -3,12 +3,14 @@
   "id": "DR-1430",
   "status": "decided",
   "kind": "ruling",
-  "title": "Move the two-parameter ℕ-indexed Hecke presentation `HeckeInf` (I) to the Recycle Bin now; the sector tower S waits until the Hn port that shares its file lands",
-  "decides": "Move the two spare N-indexed Hecke towers to the Recycle Bin?",
-  "statement": "Move the two-parameter ℕ-indexed Hecke presentation `HeckeInf` (I) to the Recycle Bin now; the sector tower S waits until the Hn port that shares its file lands.",
+  "title": "Brief D (rest of T2): open a draft math PR for the two proved results (the CPT fold is conjugation by the half twist; `prop:writhe-normalised-markov-invariance` for item 2 of…",
+  "decides": "Restate the six T2 conjectures whose text is false or uncited?",
+  "statement": "Brief D (rest of T2): open a draft math PR for the two proved results (the CPT fold is conjugation by the half twist; `prop:writhe-normalised-markov-invariance` for item 2 of `conj:transfer-matrix-level-independence`), and restate all six T2 conjectures whose text is false or uncited, each to its true or cited form as proposed in the report: `type-b-folding-cpt` (Coxeter-level fold cited, fixed algebra = centraliser of Δ, no algebra-level fold), `force-carrier-intertwining-correspondence` (recorded as refuted at generic q by the exact H₄ table), `crystal-graph-realization`, `root-of-unity-mtc-truncation`, `quantum-peter-weyl`, `quantum-computational-universality` item 2 (each to the cited result, the conjectural part kept as a conjecture).",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
+    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -19,6 +21,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -27,7 +35,7 @@
   ],
   "options": [
     {
-      "label": "Bin HeckeInf now, S later",
+      "label": "All six as proposed",
       "chosen": true
     }
   ],
@@ -35,24 +43,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L110",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L110",
-      "quote": "Bin HeckeInf now, S later"
+      "ref": "docs/coordination/owner-rulings.md#L113",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L113",
+      "quote": "All six as proposed … Open the draft PR … do all … not just T1 … prioritze those related to SM or 8-fold"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14792",
-      "url": "https://github.com/litlfred/qou/pull/14792"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-img9"
+      "ref": "#14952",
+      "url": "https://github.com/litlfred/qou/pull/14952"
     },
     {
       "kind": "file",
-      "ref": "bean qou-img9 (plan step 5); PR #14792"
+      "ref": "issue #14952; `/mnt/project-files/braid-pullback-2026-12-15/t2-rest-report.md`; branch `claude/project-thread-y2nen6`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,18 +73,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 110"
+      "note": "from owner-rulings.md line 113"
     }
   ],
-  "summary": "Move the two-parameter ℕ-indexed Hecke presentation `HeckeInf` (I) to the Recycle Bin now; the sector tower S waits until the Hn port that shares its file lands",
+  "summary": "Brief D (rest of T2): open a draft math PR for the two proved results (the CPT fold is conjugation by the half twist; `prop:writhe-normalised-markov-invariance` for item 2 of…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L110",
+  "targetLabel": "docs/coordination/owner-rulings.md#L113",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -94,6 +99,11 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -102,7 +112,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14792",
+        "id": "14952",
         "provider": "github",
         "repo": "litlfred/qou"
       }

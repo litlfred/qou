@@ -2,15 +2,20 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1702",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
-  "decides": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
-  "statement": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib.",
+  "kind": "ruling",
+  "title": "The weight-0 search for the proton's 12 is recorded in the paper as a remark beside `prop:proton-identity-second-mass-functional`: the pole term contributes only multiples of the…",
+  "decides": "Open the Option B math PR with this draft remark?",
+  "statement": "The weight-0 search for the proton's 12 is recorded in the paper as a remark beside `prop:proton-identity-second-mass-functional`: the pole term contributes only multiples of the Bloch class (charts, cone truncation), the 1-, 2- and 3-loop invariants of 4₁, 6²₂ and the Borromean rings give no 12 (S₂ is defined only mod 1/24), and the two-pin relation π = 2F_Bor·μ − 12m_e holds independently of the constant. The 12 stays Selected; no number, q₀ or Lean statement changes.",
   "topics": [
     "lean",
     "pull-requests",
-    "beans",
-    "decision-cards"
+    "decision-cards",
+    "paper",
+    "mass",
+    "q0",
+    "knots",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,36 +31,43 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Open PR as drafted",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1563",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1563",
-      "quote": "Open it, rebase on Mathlib … PR now; then a follow-up rebuilds the structure on Mathlib's group algebra."
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHx7c48xK3sGZhAGTrbagw9"
+      "ref": "docs/coordination/owner-rulings.md#L75",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L75",
+      "quote": "Open PR as drafted"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#16125",
-      "url": "https://github.com/litlfred/qou/pull/16125"
+      "ref": "#14842",
+      "url": "https://github.com/litlfred/qou/pull/14842"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14723",
+      "url": "https://github.com/litlfred/qou/pull/14723"
     },
     {
       "kind": "bean",
-      "ref": "qou-w7qw"
+      "ref": "qou-kpja"
     },
     {
       "kind": "bean",
-      "ref": "qou-gm4q"
+      "ref": "qou-694w"
     },
     {
-      "kind": "bean",
-      "ref": "qou-kdos"
+      "kind": "file",
+      "ref": "`observations/proton-twelve-weight-zero-search.{ts,md}`; probes PR #14842, #14723; beans qou-kpja, qou-694w"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -72,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1563"
+      "note": "from owner-rulings.md line 75"
     }
   ],
-  "summary": "CategoricalLaplace: open the no-go and group-algebra model, then rebuild the structure on Mathlib",
+  "summary": "The weight-0 search for the proton's 12 is recorded in the paper as a remark beside `prop:proton-identity-second-mass-functional`: the pole term contributes only multiples of the…",
   "createdAt": "2026-12-20",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1563",
+  "targetLabel": "docs/coordination/owner-rulings.md#L75",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,7 +117,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "16125",
+        "id": "14842",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14723",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,12 +3,15 @@
   "id": "DR-1515",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
-  "decides": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
-  "statement": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it.",
+  "title": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
+  "decides": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
+  "statement": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2.",
   "topics": [
-    "paper",
-    "site",
+    "decision-cards",
+    "mass",
+    "alpha-em",
+    "q0",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -25,19 +28,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Add proposition, fix mu_n",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1392",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1392",
-      "quote": "https://litlfred.github.io/qou/en/fothleitner2003-quaternionic-flags/index.html should have full paper contents … I am author, so give permission to put public"
+      "ref": "docs/coordination/owner-rulings.md#L1395",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1395",
+      "quote": "Add proposition, fix mu_n"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14986",
+      "url": "https://github.com/litlfred/qou/pull/14986"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Show the full Foth–Leitner paper on its page\""
+      "ref": "PR #14986, `prop:nucleon-q-tensor-element`, `conj:shared-spin-isospin-element`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -54,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1392"
+      "note": "from owner-rulings.md line 1395"
     }
   ],
-  "summary": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
+  "summary": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1392",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1395",
   "tags": {
     "roles": [
       "adjudicator",
@@ -84,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14986",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

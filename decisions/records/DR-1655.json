@@ -3,16 +3,14 @@
   "id": "DR-1655",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
-  "decides": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
-  "statement": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24. N5 and the qou-pm7s ledger say so; count unchanged.",
+  "title": "N18 slot clause and the log-determinant premise are one premise",
+  "decides": "N18 slot clause and the log-determinant premise are one premise",
+  "statement": "N18 slot clause and the log-determinant premise are one premise.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "named-choices",
-    "q0",
-    "conjectures",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -30,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Reword N5 and ledger",
+      "label": "PR: one premise, reword both",
       "chosen": true
     }
   ],
@@ -38,23 +36,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1521",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1521",
-      "quote": "Reword N5 and ledger"
+      "ref": "docs/coordination/owner-rulings.md#L1524",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1524",
+      "quote": "PR: one premise, reword both"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMFK7HCNXazNYdV5RHtx255Z"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4iC897XxmwWDg1QpDabpLz"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-pm7s"
-    },
-    {
       "kind": "file",
-      "ref": "intro-named-choices N5, `docs/audits/2026-12-04-one-ordering-sign-bits.md`"
+      "ref": "N18; audit docs/audits/2026-12-19-n18-one-slot-premise.md"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -71,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1521"
+      "note": "from owner-rulings.md line 1524"
     }
   ],
-  "summary": "N5's positive-versus-mirror bit is chosen by N26 (positive words) plus the calibration clause \"q₀ is the root q > 1\"; no definition forces it, and its β⁻ tie is conditional on N24",
+  "summary": "N18 slot clause and the log-determinant premise are one premise",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1521",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1524",
   "tags": {
     "roles": [
       "adjudicator",

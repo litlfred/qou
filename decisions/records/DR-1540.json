@@ -3,12 +3,13 @@
   "id": "DR-1540",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
-  "decides": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
-  "statement": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
+  "title": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action",
+  "decides": "Restate the colour conjecture as a crossing-compatible Lie action?",
+  "statement": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action:",
   "topics": [
     "decision-cards",
-    "mass",
+    "conjectures",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -27,19 +28,15 @@
   ],
   "options": [
     {
-      "label": "Use the unique normal form instead",
+      "label": "Restate as crossing-compatible Lie map",
       "chosen": true
     },
     {
-      "label": "Fix one canonical rewriting order",
+      "label": "Restate plus the rank-3 iff",
       "chosen": false
     },
     {
-      "label": "Retire to the recycle bin",
-      "chosen": false
-    },
-    {
-      "label": "Keep as is",
+      "label": "Keep the current wording",
       "chosen": false
     }
   ],
@@ -47,15 +44,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1417",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1417",
-      "quote": "Use the unique normal form instead"
+      "ref": "docs/coordination/owner-rulings.md#L1420",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1420",
+      "quote": "Restate as crossing-compatible Lie map"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/photon.json`"
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/colour.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -72,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1417"
+      "note": "from owner-rulings.md line 1420"
     }
   ],
-  "summary": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
+  "summary": "`conj:sm-colour-stabilizer-action` is restated as a crossing-compatible Lie action",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1417",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1420",
   "tags": {
     "roles": [
       "adjudicator",

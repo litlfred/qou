@@ -35,7 +35,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L373",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L373",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L373",
       "quote": "Remove rem:hadron-level-knot-table and tbl:hadron-level-knot-table-data from Annex A and retire hadron_knot_table.py to computations/_deprecated/ … How to handle the retired rem:hadron-level-knot-table and tbl:hadron-level-knot-table-data pair in Annex A (app:knot-periodic-table)"
     }
   ],

@@ -3,16 +3,16 @@
   "id": "DR-1669",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Named choice N46 gets a Lean carrier class, like rank-naturality",
-  "decides": "Give named choice N46 a Lean carrier class like rank-naturality?",
-  "statement": "Named choice N46 gets a Lean carrier class, like rank-naturality.",
+  "title": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
+  "decides": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
+  "statement": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons.",
   "topics": [
     "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "named-choices",
-    "knots",
+    "paper",
+    "nuclear",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -29,23 +29,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Yes, add the carrier class",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1539",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1539",
-      "quote": "Yes, add the carrier class"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1539",
+      "quote": "Exclude as comparisons, I review"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuWTK2TEN2vtuUmZyZkXc7ic"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHtD7nQvzutJNEdpmekx5A1"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13520",
+      "url": "https://github.com/litlfred/qou/pull/13520"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,7 +66,7 @@
       "note": "from owner-rulings.md line 1539"
     }
   ],
-  "summary": "Named choice N46 gets a Lean carrier class, like rank-naturality",
+  "summary": "PR #13520's cell-expansion comparison probes are excluded from the non-exact ratchet as comparisons",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
@@ -92,6 +93,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13520",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

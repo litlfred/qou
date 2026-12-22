@@ -3,12 +3,18 @@
   "id": "DR-1438",
   "status": "decided",
   "kind": "ruling",
-  "title": "Lamb 11/24 and helium: build the ring-level Dirac propagator and the helium two-electron balance first, then the Hylleraas helium pipeline; the Lamb 5/6 = 11/24 + 3/8 stays joint…",
-  "decides": "Which Lamb and helium pieces should I build first?",
-  "statement": "Lamb 11/24 and helium: build the ring-level Dirac propagator and the helium two-electron balance first, then the Hylleraas helium pipeline; the Lamb 5/6 = 11/24 + 3/8 stays joint with the a_e thread.",
+  "title": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
+  "decides": "Which fine-structure form should the paper treat as canonical?",
+  "statement": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π). Form B stays in the paper beside it, relabelled as the rival zero-defect statement (the same equation with nothing added at order α²), not a truncation; its block no longer says every piece is proved.",
   "topics": [
+    "lean",
     "decision-cards",
-    "mass",
+    "paper",
+    "nuclear",
+    "alpha-em",
+    "accuracy",
+    "conjectures",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,19 +33,19 @@
   ],
   "options": [
     {
-      "label": "Propagator + helium, then Hylleraas",
+      "label": "Form C canonical, B kept beside",
       "chosen": true
     },
     {
-      "label": "Helium only, Lamb waits",
+      "label": "Form C only, Form B to the bin",
       "chosen": false
     },
     {
-      "label": "Full relativistic vertex now",
+      "label": "Keep today's split",
       "chosen": false
     },
     {
-      "label": "Report only, stop",
+      "label": "Form B is the conjecture",
       "chosen": false
     }
   ],
@@ -47,19 +53,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L120",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L120",
-      "quote": "Propagator + helium, then Hylleraas"
+      "ref": "docs/coordination/owner-rulings.md#L121",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L121",
+      "quote": "Form C canonical, B kept beside"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgVzHAnP2dZKUn9nysX5MNaD"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqkMjD7tuYa1aq1W2smgzs"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-aemx"
+    },
+    {
       "kind": "file",
-      "ref": "`prop:dirac-propagator`, `prop:helium-scale-balance`, `rem:helium-hylleraas-convergence`; `/mnt/project-files/lamb-helium-2026-12-15/feasibility.md`"
+      "ref": "bean `qou-aemx`; card prose `/mnt/project-files/canonical-alpha-2026-12-15/case.md`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -76,14 +86,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 120"
+      "note": "from owner-rulings.md line 121"
     }
   ],
-  "summary": "Lamb 11/24 and helium: build the ring-level Dirac propagator and the helium two-electron balance first, then the Hylleraas helium pipeline; the Lamb 5/6 = 11/24 + 3/8 stays joint…",
+  "summary": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L120",
+  "targetLabel": "docs/coordination/owner-rulings.md#L121",
   "tags": {
     "roles": [
       "adjudicator",

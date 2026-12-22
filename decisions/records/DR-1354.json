@@ -3,12 +3,13 @@
   "id": "DR-1354",
   "status": "decided",
   "kind": "ruling",
-  "title": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
-  "decides": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
-  "statement": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n).",
+  "title": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
+  "decides": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
+  "statement": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring; convention D as a ribbon fact), plus step 5 (live blocks = audible blocks) and step 6 (the reading-3 / γγ ILP restated through the ribbon twist, constraints proved, and a preregistered twist-exponent cost probe).",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "knots"
+    "swarm"
   ],
   "participants": [
     {
@@ -24,23 +25,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "All four, in order",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L166",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L166"
+      "ref": "docs/coordination/owner-rulings.md#L169",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L169",
+      "quote": "All four, in order … Constraints plus twist cost … Add proposition. … Try twist exponent."
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14263",
-      "url": "https://github.com/litlfred/qou/pull/14263"
+      "ref": "#14296",
+      "url": "https://github.com/litlfred/qou/pull/14296"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-karoubi-tl-plan.md`; PR #14263"
+      "ref": "issue #14296; audit https://claude.ai/artifact/Fefr6KLyuYfuP5FBqRyYhT"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -57,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 166"
+      "note": "from owner-rulings.md line 169"
     }
   ],
-  "summary": "Karoubi(TL) ≃ Rep U_q(sl₂): do both M9b (Haar functional, every finite comodule a summand of tensor powers) and the rest of M10 (braided Karoubi, braided fibre functor, p_n ↦ V_n)",
+  "summary": "Drum restatement (\"can you hear the shape of a QOU\"): open all four math PRs in order (ring-first audibility; inaudible kernel = TL quotient; bar involution in the vacuum ring…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L166",
+  "targetLabel": "docs/coordination/owner-rulings.md#L169",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,7 +98,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14263",
+        "id": "14296",
         "provider": "github",
         "repo": "litlfred/qou"
       }

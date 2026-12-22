@@ -3,9 +3,9 @@
   "id": "DR-1380",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance)",
-  "decides": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance)",
-  "statement": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance).",
+  "title": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
+  "decides": "Fix the bond sign in the collision network probe?",
+  "statement": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13 representative-dependence ruling.",
   "topics": [
     "decision-cards"
   ],
@@ -25,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Approve, build it in the repo",
+      "label": "Rebuild at class level first",
       "chosen": true
     }
   ],
@@ -33,13 +33,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1312",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1312",
-      "quote": "Approve, build it in the repo"
+      "ref": "docs/coordination/owner-rulings.md#L1315",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1315",
+      "quote": "Rebuild at class level first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3WHMazy5gnTQR1xPoCb5Ji"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPzTNWmaMwsT79uLimHq5V4"
     }
   ],
   "effects": [
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1312"
+      "note": "from owner-rulings.md line 1315"
     }
   ],
-  "summary": "The torus-at-q simulator mockup is approved and built in the repo (simulators/torus_at_q.html on the shared API, mpmath snapshot generator, provenance)",
+  "summary": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1312",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1315",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,9 +3,9 @@
   "id": "DR-1546",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
-  "decides": "The repaired Gram formula fails the exact test. What now?",
-  "statement": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
+  "title": "Colour restatement includes the fibre gauge algebra (default taken, card unanswered)",
+  "decides": "Colour restatement includes the fibre gauge algebra (default taken, card unanswered)",
+  "statement": "Colour restatement includes the fibre gauge algebra (default taken, card unanswered).",
   "topics": [
     "decision-cards",
     "conjectures",
@@ -26,33 +26,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Retire it with the negative result",
-      "chosen": true
-    },
-    {
-      "label": "Keep it as a proved negative",
-      "chosen": false
-    },
-    {
-      "label": "Keep the old block unchanged",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1423",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1423",
-      "quote": "Retire it with the negative result"
+      "ref": "docs/coordination/owner-rulings.md#L1426",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1426",
+      "quote": "Crossings and the fibre gauge algebra"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/gram.json`"
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/colour2.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -69,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1423"
+      "note": "from owner-rulings.md line 1426"
     }
   ],
-  "summary": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
+  "summary": "Colour restatement includes the fibre gauge algebra (default taken, card unanswered)",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1423",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1426",
   "tags": {
     "roles": [
       "adjudicator",

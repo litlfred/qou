@@ -3,12 +3,16 @@
   "id": "DR-1213",
   "status": "decided",
   "kind": "ruling",
-  "title": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
-  "decides": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
-  "statement": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace).",
+  "title": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
+  "decides": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
+  "statement": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests whether a(4₁) = 1 − h² follows. reeb-u1-chart-swap and categorical-lichnerowicz become full conjectures.",
   "topics": [
+    "beans",
     "decision-cards",
-    "named-choices"
+    "nuclear",
+    "conjectures",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -16,6 +20,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -26,32 +36,31 @@
   ],
   "options": [
     {
-      "label": "Reinstate, keep N13 cited",
+      "label": "Whole prop → conjecture; bean to fix def via mirror (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L197",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L197",
-      "quote": "Reinstate, keep N13 cited"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMK8brUj61WMdZFVxDvKEb6V"
+      "ref": "docs/coordination/owner-rulings.md#L199",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L199",
+      "quote": "Whole prop → conjecture; bean to fix def via mirror (Recommended) … Yes, full conjectures (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13288",
-      "url": "https://github.com/litlfred/qou/pull/13288"
+      "kind": "bean",
+      "ref": "qou-s8r4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ak2j"
     },
     {
       "kind": "file",
-      "ref": "`intro-named-choices.md`; audit `docs/audits/2026-12-11-n-table-drain-check.md`"
+      "ref": "beans qou-s8r4, qou-ak2j; drain batch 3"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -68,18 +77,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 197"
+      "note": "from owner-rulings.md line 199"
     }
   ],
-  "summary": "N5, N8, N15, N43 and N44 are reinstated as counted named choices; N13 stays a cited premise (Ocneanu–Jones ribbon trace)",
+  "summary": "Chirality: the whole proposition becomes a conjecture (with β* the antipode, ββ* = 1 and a_K ≡ 1); a bean redefines β* as the mirror (letters inverted, order kept) and tests…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L197",
+  "targetLabel": "docs/coordination/owner-rulings.md#L199",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -93,18 +103,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13288",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

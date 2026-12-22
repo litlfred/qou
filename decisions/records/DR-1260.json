@@ -3,13 +3,11 @@
   "id": "DR-1260",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Type-B (2,1) muon row is Conditional, not Derived",
-  "decides": "The Type-B (2,1) muon row is Conditional, not Derived",
-  "statement": "The Type-B (2,1) muon row is Conditional, not Derived",
+  "title": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only",
+  "decides": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only",
+  "statement": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only.",
   "topics": [
-    "decision-cards",
-    "mass",
-    "conjectures"
+    "pull-requests"
   ],
   "participants": [
     {
@@ -30,18 +28,19 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1250",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1250"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1250",
+      "quote": "can add NIST data to litlfred/qou"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14074",
-      "url": "https://github.com/litlfred/qou/pull/14074"
+      "ref": "#13794",
+      "url": "https://github.com/litlfred/qou/pull/13794"
     },
     {
       "kind": "file",
-      "ref": "PR #14074"
+      "ref": "thread \"Derive diatomic vibration and rotation constants\""
     }
   ],
   "decidedAt": "2026-12-12",
@@ -61,7 +60,7 @@
       "note": "from owner-rulings.md line 1250"
     }
   ],
-  "summary": "The Type-B (2,1) muon row is Conditional, not Derived",
+  "summary": "NIST data may be added to litlfred/qou, with citation, URL and access terms recorded; overrides the light-ingest default for NIST data only",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
@@ -91,7 +90,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14074",
+        "id": "13794",
         "provider": "github",
         "repo": "litlfred/qou"
       }

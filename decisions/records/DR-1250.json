@@ -3,15 +3,13 @@
   "id": "DR-1250",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
-  "decides": "Reword N17 now that the logarithm in the slot functional is proved?",
-  "statement": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence of the levels remains chosen.",
+  "title": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
+  "decides": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
+  "statement": "Block links that name a block in the wrong chapter get the correct path; no wording changes.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "named-choices"
+    "paper",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,27 +27,28 @@
   ],
   "options": [
     {
-      "label": "Reword N17 (log derived)",
+      "label": "Fix the 20 link paths (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1459",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1459",
-      "quote": "Reword N17 (log derived)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4Ux1V3qk3hNwNa31quCQy5"
+      "ref": "docs/coordination/owner-rulings.md#L1462",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1462",
+      "quote": "Fix the 20 link paths (Recommended)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13495",
+      "url": "https://github.com/litlfred/qou/pull/13495"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Derive the remaining mass-tower named choices\" (M5)"
+      "ref": "PR #13495; litlfred/cat-harness-tools#2660"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -66,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1459"
+      "note": "from owner-rulings.md line 1462"
     }
   ],
-  "summary": "N17's logarithm is stated as derived: the slot cost over independent levels is forced to be h·log (every Ĝ_m → Ĝ_a morphism is a multiple of the logarithm); only the independence…",
+  "summary": "Block links that name a block in the wrong chapter get the correct path; no wording changes",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1459",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1462",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13495",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -29,7 +29,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L714",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L714",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L714",
       "quote": "We're missing a lot of summer [lattice]. I think it has to do with our quantum groups like SU(2)Q and it's a choice of eigenbasis and that makes a Q power of Q towers. And on this we get a volume… … What I was interested in the lattices was for the electrical Network viewpoint. Does this give us the graph structure on which the lattice can be built upon? Can we look at harmonic modes on the lattice that align to to we see on brings surface like q jacobe and the q bessel? … Is there anything in the literature that would help with networks and and polylogs in this way? … So I had a lot of the bi"
     }
   ],

@@ -3,12 +3,11 @@
   "id": "DR-1381",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
-  "decides": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
-  "statement": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper).",
+  "title": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its…",
+  "decides": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its…",
+  "statement": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its quantum deformation.",
   "topics": [
-    "decision-cards",
-    "paper"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Approve, add generator",
+      "label": "All three, as a sequence",
       "chosen": true
     }
   ],
@@ -34,13 +33,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1313",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1313",
-      "quote": "Approve, add generator"
+      "ref": "docs/coordination/owner-rulings.md#L1316",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1316",
+      "quote": "All three, as a sequence"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMsA2EDixh475mRr2YLRjrs"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1B9XcBfEKRPsCZMd4bdDTc"
     }
   ],
   "effects": [
@@ -63,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1313"
+      "note": "from owner-rulings.md line 1316"
     }
   ],
-  "summary": "The ideal tetrahedron and figure-eight cusp figure is approved; its generator goes into the repo (not inserted into the paper)",
+  "summary": "The quantum Bring surface figure shows all three nestings as a sequence: the torus at q inside Bring, the 60 triangles inside the 12 stars, and the ideal triangulation then its…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1313",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1316",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,13 +3,16 @@
   "id": "DR-1734",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
-  "decides": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
-  "statement": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63).",
+  "title": "N28 gains one clause: the central metric is the braided q-determinant of condition 5's volume form (crossing c⁻¹); Lean T2BraidedMetricDeterminant",
+  "decides": "N28 gains one clause: the central metric is the braided q-determinant of condition 5's volume form (crossing c⁻¹); Lean T2BraidedMetricDeterminant",
+  "statement": "N28 gains one clause: the central metric is the braided q-determinant of condition 5's volume form (crossing c⁻¹); Lean T2BraidedMetricDeterminant. Soldering unchanged, count 14.",
   "topics": [
-    "beans",
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "mass",
+    "paper",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -30,18 +33,12 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1597",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1597"
+      "ref": "docs/coordination/owner-rulings.md#L1600",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1600"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKhW1vG13GibQDL51stjj8B"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-mx63"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRqrxn4azyMiKUgQpp34Bt9"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -58,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1597"
+      "note": "from owner-rulings.md line 1600"
     }
   ],
-  "summary": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
+  "summary": "N28 gains one clause: the central metric is the braided q-determinant of condition 5's volume form (crossing c⁻¹); Lean T2BraidedMetricDeterminant",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1597",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1600",
   "tags": {
     "roles": [
       "adjudicator",

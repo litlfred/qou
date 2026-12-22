@@ -3,11 +3,10 @@
   "id": "DR-1309",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
-  "decides": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
-  "statement": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`.",
+  "title": "Owner, verbatim (SM-36 thread): \"keep all options open",
+  "decides": "Owner, verbatim (SM-36 thread): \"keep all options open",
+  "statement": "Owner, verbatim (SM-36 thread): \"keep all options open. no ruling..\" Supersedes the 22:00Z and 22:03Z readings for the second Higgs doublet: it is worked out and kept as an open option (register F21), not adopted. Count unchanged at 18.",
   "topics": [
-    "decision-cards",
     "swarm"
   ],
   "participants": [
@@ -24,33 +23,18 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Try it, report either way",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1277",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1277",
-      "quote": "Try it, report either way"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHFPgnDbe7FyMgpgXdwhkbj"
+      "ref": "docs/coordination/owner-rulings.md#L1280",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1280"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-4iop"
-    },
-    {
       "kind": "file",
-      "ref": "epic `qou-4iop`"
+      "ref": "N-table thread"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -67,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1277"
+      "note": "from owner-rulings.md line 1280"
     }
   ],
-  "summary": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
+  "summary": "Owner, verbatim (SM-36 thread): \"keep all options open",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1277",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1280",
   "tags": {
     "roles": [
       "adjudicator",

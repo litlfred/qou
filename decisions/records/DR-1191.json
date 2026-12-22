@@ -3,11 +3,16 @@
   "id": "DR-1191",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q",
-  "decides": "Where should q enter the packed q-sphere figure?",
-  "statement": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q.",
+  "title": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures…",
+  "decides": "Which illustrations workplan should I start?",
+  "statement": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures (remaining particle braids, ideal tetrahedron), then (3) a torus-at-q simulator with shears, then (4) the Bring tessellation and double-slit snapshots, then (5) new simulators (Bring blow-up view, q-parallel transport, affine light cone; little red dots once its block exists). One PR per step, each asked first.",
   "topics": [
-    "decision-cards"
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,35 +30,27 @@
   ],
   "options": [
     {
-      "label": "Edge weights as quantum dimensions",
+      "label": "A. Style + pipeline, then the rest",
       "chosen": true
-    },
-    {
-      "label": "Level scale q^-k",
-      "chosen": false
-    },
-    {
-      "label": "Keep it q-free, say so",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1211",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1211",
-      "quote": "Edge weights as quantum dimensions"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2UBmNPuS2GjA4M2JRpSXd8"
+      "ref": "docs/coordination/owner-rulings.md#L1214",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1214",
+      "quote": "there is a bean about making uillustrations. can you start a thread on that and show mockups? some of those are standalone, some are perhaps snapshots from a (not yet built) simulator. review and propose workpan … use exact formulas, not made up stuff. maybe an simulator for torus at q, and shearing... … It would be nice to have consistent imagery throughout. There is a sibling working on illustrations for the whole paper. Also, please make sure you're making use of the visualization skills … A. Style + pipeline, then the rest"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-ftm4"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "ref": "epic `qou-ftm4`; plan page https://claude.ai/artifact/DVfbAoNCrzDSufD72Jyxbt"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -70,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1211"
+      "note": "from owner-rulings.md line 1214"
     }
   ],
-  "summary": "In the packed q-sphere figure, q enters as edge weights equal to quantum dimensions ([2]_q and its powers), so resistances are functions of q",
+  "summary": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1211",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1214",
   "tags": {
     "roles": [
       "adjudicator",

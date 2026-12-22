@@ -3,12 +3,17 @@
   "id": "DR-1779",
   "status": "decided",
   "kind": "ruling",
-  "title": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and…",
-  "decides": "Redo the N51/N54 production change on current main?",
-  "statement": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and N = 126 parents use the same BCS rule once each level set includes the closure's hole level. The production selected constants are now N52 and N53. Only the α half-life check moves (six-emitter median 1.348 → 0.842 dex).",
+  "title": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them",
+  "decides": "Merge the two volume-page platform PRs, then re-pin qou?",
+  "statement": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them.",
   "topics": [
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "named-choices"
+    "paper",
+    "site",
+    "q0",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,11 +31,7 @@
   ],
   "options": [
     {
-      "label": "Adopt both",
-      "chosen": true
-    },
-    {
-      "label": "Redo it on current main",
+      "label": "Merge both, then re-pin",
       "chosen": true
     }
   ],
@@ -38,20 +39,34 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L41",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L41",
-      "quote": "Adopt both … Redo it on current main"
+      "ref": "docs/coordination/owner-rulings.md#L34",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L34",
+      "quote": "Merge both, then re-pin"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14615",
-      "url": "https://github.com/litlfred/qou/pull/14615"
+      "ref": "#2687",
+      "url": "https://github.com/litlfred/qou/pull/2687"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#992",
+      "url": "https://github.com/litlfred/qou/pull/992"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#16317",
+      "url": "https://github.com/litlfred/qou/pull/16317"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-uivm"
     },
     {
       "kind": "file",
-      "ref": "`intro-named-choices.md` N51, N54; `lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `computations/probes/nk51_nk54_arm_spectrum/`; issue #14615"
+      "ref": "qou PR #16317; bean qou-uivm"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -68,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 41"
+      "note": "from owner-rulings.md line 34"
     }
   ],
-  "summary": "N51 and N54 are derived from the production arm's own spectrum, redone on the raw-Thomas spectrum: the pairing gaps are the doublet splittings 9(C − 2D)ħω₀ and 11(C − 2D)ħω₀, and…",
+  "summary": "Merge the volume-page platform PRs (cat-harness-tools #2687, folio-assistant-core #992), then re-pin qou to them",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L41",
+  "targetLabel": "docs/coordination/owner-rulings.md#L34",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +116,19 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14615",
+        "id": "2687",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "992",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "16317",
         "provider": "github",
         "repo": "litlfred/qou"
       }

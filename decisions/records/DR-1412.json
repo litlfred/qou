@@ -3,11 +3,12 @@
   "id": "DR-1412",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "No retirement records in the paper",
-  "decides": "No retirement records in the paper",
-  "statement": "No retirement records in the paper",
+  "title": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "decides": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "statement": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs included, restated through y_λ χ_λ; numbers and results may change).",
   "topics": [
-    "paper"
+    "decision-cards",
+    "named-choices"
   ],
   "participants": [
     {
@@ -23,18 +24,18 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1448",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1448"
+      "ref": "docs/coordination/owner-rulings.md#L1451",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1451"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "Owner, 11:05Z (via coordinator, verbatim): \"Don't need audit of retired internal proposition/ conjecure in paper.\" Retiring a paper-internal result moves it to fsh-guts with no author note, remark or other record of the retirement left in the paper; the record lives in fsh-guts RETIRED.md, the audit"
+      "ref": "thread \"Derive N26 one strand per constituent\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -51,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1448"
+      "note": "from owner-rulings.md line 1451"
     }
   ],
-  "summary": "No retirement records in the paper",
+  "summary": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1448",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1451",
   "tags": {
     "roles": [
       "adjudicator",

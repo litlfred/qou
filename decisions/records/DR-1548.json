@@ -3,14 +3,14 @@
   "id": "DR-1548",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Three braid-side propositions go in under the colour-tube, Higgs and antipode conjectures, which keep their readings",
-  "decides": "Three braid-side propositions go in under the colour-tube, Higgs and antipode conjectures, which keep their readings",
-  "statement": "Three braid-side propositions go in under the colour-tube, Higgs and antipode conjectures, which keep their readings:",
+  "title": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
+  "decides": "The repaired Gram formula fails the exact test. What now?",
+  "statement": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
   "topics": [
-    "pull-requests",
     "decision-cards",
     "conjectures",
-    "knots"
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,18 +26,33 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Retire it with the negative result",
+      "chosen": true
+    },
+    {
+      "label": "Keep it as a proved negative",
+      "chosen": false
+    },
+    {
+      "label": "Keep the old block unchanged",
+      "chosen": false
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1426",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1426"
+      "ref": "docs/coordination/owner-rulings.md#L1428",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1428",
+      "quote": "Retire it with the negative result"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Prove the colour-tube and Higgs knot pullbacks\""
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/gram.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -54,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1426"
+      "note": "from owner-rulings.md line 1428"
     }
   ],
-  "summary": "Three braid-side propositions go in under the colour-tube, Higgs and antipode conjectures, which keep their readings",
+  "summary": "`conj:gram-determinant-plancherel-ratio` is retired to the recycle bin with its negative result,",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1426",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1428",
   "tags": {
     "roles": [
       "adjudicator",

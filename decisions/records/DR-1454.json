@@ -3,15 +3,14 @@
   "id": "DR-1454",
   "status": "decided",
   "kind": "ruling",
-  "title": "The four short lists from card R, settled",
-  "decides": "The four short lists from card R, settled",
-  "statement": "The four short lists from card R, settled.",
+  "title": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
+  "decides": "Open a draft math PR for the proved photon mode norm 1/(2ω)?",
+  "statement": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon section of Bring's surface (moved with the other photon blocks to the section \"The photon\" of Particles defined): statement, narrative proof, Lean link. The density of photon modes stays a named premise.",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
     "paper",
-    "conjectures",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -30,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Close 4, make the 3 edits",
+      "label": "Also add a proposition block",
       "chosen": true
     }
   ],
@@ -38,31 +37,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L137",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L137",
-      "quote": "Close 4, make the 3 edits … Leave both parked … Confirm, repoint 2 if safe, close … Repoint 13, record 6 dangling … Attach 4, recycle 5, keep 4 … Yes, recycle 7, keep 6 … Keep it committed, regenerate"
+      "ref": "docs/coordination/owner-rulings.md#L140",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L140",
+      "quote": "Also add a proposition block"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-f2ri"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-fsw2"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-193h"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-8tlx"
+      "kind": "pull-request",
+      "ref": "#14607",
+      "url": "https://github.com/litlfred/qou/pull/14607"
     },
     {
       "kind": "file",
-      "ref": "beans qou-f2ri, qou-fsw2, qou-193h, qou-8tlx; `/mnt/project-files/milestone-drain-2026-12-14/batch-D-cards/card-R1*`, `card-R2*`, `card-R3*`, `card-R4*`, `l4-ledger.tsv`"
+      "ref": "issue #14607; `QOU/StandardModel/PhotonModeNorm.lean`; `computations/probes/photon_mode_norm/`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -79,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 137"
+      "note": "from owner-rulings.md line 140"
     }
   ],
-  "summary": "The four short lists from card R, settled",
+  "summary": "The photon mode norm 1/(2ω) (vacuum variance 2ω⟨Q²⟩ = 1, ring-first) goes into one draft math PR with a new proved proposition block, `prop:photon-mode-norm`, in the photon…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L137",
+  "targetLabel": "docs/coordination/owner-rulings.md#L140",
   "tags": {
     "roles": [
       "adjudicator",
@@ -109,6 +97,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14607",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

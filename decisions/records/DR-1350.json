@@ -3,14 +3,13 @@
   "id": "DR-1350",
   "status": "decided",
   "kind": "ruling",
-  "title": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
-  "decides": "Rename the 13 new question-style titles as drafted?",
-  "statement": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted.",
+  "title": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
+  "decides": "Use the drafted narrative opening for the Standard Model comparison?",
+  "statement": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix.",
   "topics": [
     "decision-cards",
     "paper",
     "site",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -29,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Apply all 13 as drafted",
+      "label": "Use it, move tables to appendix",
       "chosen": true
     }
   ],
@@ -37,15 +36,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L162",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L162",
-      "quote": "Apply all 13 as drafted"
+      "ref": "docs/coordination/owner-rulings.md#L165",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L165",
+      "quote": "Use it, move tables to appendix"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §E"
+      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §F"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -62,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 162"
+      "note": "from owner-rulings.md line 165"
     }
   ],
-  "summary": "Thirteen question-style block titles (QA Q1) are renamed as statement titles, as drafted",
+  "summary": "The Standard Model comparison in the Introduction becomes a narrative; its three large tables and the detailed multi-index laws move to the Standard Model appendix",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L162",
+  "targetLabel": "docs/coordination/owner-rulings.md#L165",
   "tags": {
     "roles": [
       "adjudicator",

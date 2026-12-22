@@ -3,12 +3,15 @@
   "id": "DR-1628",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
-  "decides": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
-  "statement": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before touching clause 1.",
+  "title": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
+  "decides": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
+  "statement": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana. Clause 1 of `ident:bring-a4-seesaw-pmns-weinberg-lock` is kept, its B−L condensate is identified with the full-twist Δ² = σ₁² pairing, and the M_R scale is stated as a named premise (k = 14 stays a fit).",
   "topics": [
     "decision-cards",
-    "mass"
+    "mass",
+    "accuracy",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,27 +29,35 @@
   ],
   "options": [
     {
-      "label": "Try derivation or no-go first",
+      "label": "Hecke H2, keep Majorana",
       "chosen": true
+    },
+    {
+      "label": "Braid ring Z[B2], Dirac",
+      "chosen": false
+    },
+    {
+      "label": "Leave both open",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1504",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1504",
-      "quote": "Neutrino is not self-conjugate under your Dec 7 ruling. How to treat the seesaw? … Try derivation or no-go first"
+      "ref": "docs/coordination/owner-rulings.md#L1507",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1507",
+      "quote": "Which algebra carries the neutrino's lepton number: braid group ring or Hecke? … Hecke H2, keep Majorana … Keep clause 1; identify the condensate as the full-twist pairing and state the M_R scale as a named premise."
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMBGturjPqsDxxWT7WCiSvam"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMbYNrmfBmhmaJjH5jACVkx"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-18-sm-conditional-pmns.md` §7"
+      "ref": "`docs/audits/2026-12-18-sm-conditional-pmns.md` §7–§8"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -63,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1504"
+      "note": "from owner-rulings.md line 1507"
     }
   ],
-  "summary": "Seesaw clause 1 waits on a derivation or no-go: look for a framing-changing ΔLk = 2 operator that could give ν = σ₁ (framing +1) a Majorana mass, or prove none exists, before…",
+  "summary": "The neutrino's lepton number is read in the Hecke quotient H₂, not the braid group ring ℤ[B₂]; the neutrino stays Majorana",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1504",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1507",
   "tags": {
     "roles": [
       "adjudicator",

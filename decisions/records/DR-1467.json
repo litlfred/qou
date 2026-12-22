@@ -3,12 +3,16 @@
   "id": "DR-1467",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
-  "decides": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
-  "statement": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to reading step D1 (Q_β = | ε_flavour(V³)",
+  "title": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
+  "decides": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
+  "statement": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together with the witness-substitution audit's example literal. No count in the benchmark moves, because `q` enters only through the coefficient `q − q⁻¹`.",
   "topics": [
-    "nuclear",
-    "mass"
+    "beans",
+    "decision-cards",
+    "paper",
+    "mass",
+    "q0",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,18 +28,27 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1343",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1343"
+      "ref": "docs/coordination/owner-rulings.md#L1346",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1346"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14571",
+      "url": "https://github.com/litlfred/qou/pull/14571"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-q0lp"
+    },
+    {
       "kind": "file",
-      "ref": "·E₀). The per-state (divide by 3) normalisation and the post-hoc residue g(1) = 1/2 are not adopted. Owner card tap 12:17Z on option A, verbatim \"Keep the Markov [2]^3 normalisation\" (card T1a, batch decay-mass-errors, relayed by thread \"Drain the milestone backlogs\"). Recorded in docs/audits/2026-1"
+      "ref": "Issue #14571"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -52,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1343"
+      "note": "from owner-rulings.md line 1346"
     }
   ],
-  "summary": "The neutron trace at q = 1 keeps the forced Markov normalisation [2]^3 and the unit residue g(1) = 1; the ×2.236 Q_β gap is not in the trace definition, and the open item moves to…",
+  "summary": "The last old decimal `q = 1.1097` in the paper, in the jet-stratified benchmark remark, is re-pointed to the production `q_0 = 1.109978595642739…` (CODATA 2022 muon pin), together…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1343",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1346",
   "tags": {
     "roles": [
       "adjudicator",
@@ -82,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14571",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

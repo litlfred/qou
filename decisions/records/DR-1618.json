@@ -3,12 +3,11 @@
   "id": "DR-1618",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
-  "decides": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
-  "statement": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters.",
+  "title": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "decides": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
+  "statement": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order hypothesis on the vacuum ring stated so that the time sign bit χ stays open.",
   "topics": [
-    "decision-cards",
-    "knots"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Hecke half here, duality in Models",
+      "label": "Semifield, then named hypothesis",
       "chosen": true
     }
   ],
@@ -34,13 +33,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1489",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1489",
-      "quote": "Hecke half here, duality in Models"
+      "ref": "docs/coordination/owner-rulings.md#L1492",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1492",
+      "quote": "Semifield, then named hypothesis"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6BzDH3VcimX9FSNbTBHLud"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAxBGQoudSrf8HLPSfTBYxP"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -57,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1489"
+      "note": "from owner-rulings.md line 1492"
     }
   ],
-  "summary": "Spectral duality: its Hecke half (Jucys–Murphy spectra) ends Braid interactions; the Schur–Weyl–Jimbo duality itself opens Models, where τ enters",
+  "summary": "Network positivity comes first from a semifield (subtraction-free Kron, star–mesh and effective resistance over N[q, q⁻¹], bar-invariant, no sign bit), then from a named order…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1489",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1492",
   "tags": {
     "roles": [
       "adjudicator",

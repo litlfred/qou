@@ -3,10 +3,13 @@
   "id": "DR-1187",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
-  "decides": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
-  "statement": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
+  "title": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
+  "decides": "Should probes read their measured binding energies from the API's AME lookup too?",
+  "statement": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner.",
   "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
     "swarm"
   ],
   "participants": [
@@ -23,24 +26,38 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Yes, where digits match",
+      "chosen": true
+    },
+    {
+      "label": "Leave them as they are",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1206",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1206",
-      "quote": "At beginning of philosophical ramblings add born quote. \\\" I am now convinced that theoretical physics is actual philosophy,\\\""
+      "ref": "docs/coordination/owner-rulings.md#L1209",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1209",
+      "quote": "Yes, where digits match"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3F3Rd3h7Jfked2mfEhExNF"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15396",
-      "url": "https://github.com/litlfred/qou/pull/15396"
+      "ref": "#13170",
+      "url": "https://github.com/litlfred/qou/pull/13170"
     },
     {
       "kind": "file",
-      "ref": "branch `claude/born-epigraph-fcqa3b`; issue #15396"
+      "ref": "`docs/audits/2026-12-07-particle-nuclide-lean-api-audit.md`; PR #13170"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -57,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1206"
+      "note": "from owner-rulings.md line 1209"
     }
   ],
-  "summary": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
+  "summary": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1206",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1209",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,7 +107,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15396",
+        "id": "13170",
         "provider": "github",
         "repo": "litlfred/qou"
       }

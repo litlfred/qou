@@ -3,16 +3,15 @@
   "id": "DR-1451",
   "status": "decided",
   "kind": "ruling",
-  "title": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
-  "decides": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
-  "statement": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f straddle, the two lever1 anchor flips, the three float64 q0 probes, the muon-pin probes read against proton inputs), the ~840-record muon-q0 → proton-anchor migration, and every record that still carries a convention-C trace. Each re-run lists its moved digits in its PR; small PRs, exact arithmetic, generated files regenerated, every PR through an issue, the gates and the merge steward.",
+  "title": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
+  "decides": "Open a draft math PR for the FCC stiffness limit?",
+  "statement": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with narrative proof, and the preregistered probe; nothing is wired into arm_4. Then \"formalize first\" the reported assertions (closed form, 4/5 average, ⟨111⟩ softest, shape-family dependence) and derive what follows from them, bringing derivations back as cards.",
   "topics": [
-    "merge",
+    "lean",
     "pull-requests",
     "decision-cards",
-    "mass",
-    "q0",
-    "accuracy",
+    "paper",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -31,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Everything, including migrations",
+      "label": "Lean + proposition block",
       "chosen": true
     }
   ],
@@ -39,19 +38,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L134",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L134",
-      "quote": "Everything, including migrations"
+      "ref": "docs/coordination/owner-rulings.md#L136",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L136",
+      "quote": "Lean + proposition block … what can you derive of these assertions... formalize first!"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-sfms"
+      "kind": "pull-request",
+      "ref": "#14599",
+      "url": "https://github.com/litlfred/qou/pull/14599"
     },
     {
       "kind": "file",
-      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-15/batch-accuracy-witness-cards/card-R-reruns.json`; triage `batch-accuracy-witness-triage.tsv`"
+      "ref": "issue #14599, `computations/probes/fcc_wulff_stiffness/`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 134"
+      "note": "from owner-rulings.md line 136"
     }
   ],
-  "summary": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "summary": "The large-A FCC missing-bond stiffness (gap 1) goes in as a draft math PR: ring-first Lean with the circle-mean moments as the one archimedean step, a proposition block with…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L134",
+  "targetLabel": "docs/coordination/owner-rulings.md#L136",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,6 +98,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14599",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

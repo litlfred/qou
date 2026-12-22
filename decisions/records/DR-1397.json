@@ -3,13 +3,16 @@
   "id": "DR-1397",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains",
-  "decides": "Make Vol(4_1) and Vol(5_2) unconditional on main?",
-  "statement": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains.",
+  "title": "The N68 and fusion blocks use the axioms' notation: V₀ ∈ C is the distinguished fundamental object and V = τ(V₀) its transcription",
+  "decides": "Fix the merged N68 and fusion blocks to say V0, as in the axioms?",
+  "statement": "The N68 and fusion blocks use the axioms' notation: V₀ ∈ C is the distinguished fundamental object and V = τ(V₀) its transcription.",
   "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "conjectures",
-    "knots",
+    "named-choices",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -28,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Poincaré input for 2 domains",
+      "label": "Yes, open the notation PR",
       "chosen": true
     }
   ],
@@ -36,15 +39,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1329",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1329",
-      "quote": "Poincaré input for 2 domains"
+      "ref": "docs/coordination/owner-rulings.md#L1332",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1332",
+      "quote": "Yes, open the notation PR"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "IdealPoincarePolyhedron, quotientVolume_figureEight_of_poincare, fiveTwoTriangulation_of_poincare"
+      "ref": "conj:fundamental-object-simple, prop:fusion-rule-semisimple, conj:fusion-from-simple-fundamental-object"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -61,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1329"
+      "note": "from owner-rulings.md line 1332"
     }
   ],
-  "summary": "Vol(4₁) and Vol(5₂) become unconditional on main by supplying the Poincaré-polyhedron input for the two ideal fundamental domains",
+  "summary": "The N68 and fusion blocks use the axioms' notation: V₀ ∈ C is the distinguished fundamental object and V = τ(V₀) its transcription",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1329",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1332",
   "tags": {
     "roles": [
       "adjudicator",

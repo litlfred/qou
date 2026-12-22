@@ -53,7 +53,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L256",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L256",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L256",
       "quote": "we need to start putting in a commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent … It can't be an explicit gate because we might not have approved, but in that case, there should be proper stories and it should be stated as a conjecture or there should be a citation to an external paper … This is for offering, review/post publication QA … Three-way check plus agreement ratchet"
     }
   ],

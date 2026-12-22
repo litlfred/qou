@@ -3,14 +3,16 @@
   "id": "DR-1614",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
-  "decides": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
-  "statement": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to fsh-guts.",
+  "title": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
+  "decides": "What should land from the first N12 attack round?",
+  "statement": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak carrier (it shares no Alexander, Jones or monodromy factor with the triplet), and `conj:categorical-higgs-mechanism` requires the three massive bosons to be linked, lk ≠ 0, not lk = 1.",
   "topics": [
+    "lean",
     "pull-requests",
     "decision-cards",
     "mass",
-    "swarm"
+    "named-choices",
+    "knots"
   ],
   "participants": [
     {
@@ -26,19 +28,29 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "PR plus content fixes",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1485",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1485",
-      "quote": "Sweep all, re-derive results"
+      "ref": "docs/coordination/owner-rulings.md#L1488",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1488",
+      "quote": "PR plus content fixes"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3C6ZbvZeS8pyhpebfzbBoP"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "docs/audits/2026-12-18-tau-word-sweep.md"
+      "ref": "`/mnt/project-files/n12-electroweak-attack-2026-12-18/summary.md`; branch `claude/n12-attack-round1-2026-12-18`"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -55,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1485"
+      "note": "from owner-rulings.md line 1488"
     }
   ],
-  "summary": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
+  "summary": "First N12 attack round lands as one PR with the agents' Lean and probes, plus two content fixes: `rem:torus-knot-generators-interpretation` no longer reads T(3,5) as the weak…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1485",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1488",
   "tags": {
     "roles": [
       "adjudicator",

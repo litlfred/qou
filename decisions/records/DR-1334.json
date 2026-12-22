@@ -3,15 +3,14 @@
   "id": "DR-1334",
   "status": "decided",
   "kind": "ruling",
-  "title": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative…",
-  "decides": "Open a draft math PR for Mathas 3.14 spanning now?",
-  "statement": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative proof, Lean link) in the Hecke part of braids-and-knots.",
+  "title": "Bulk terms: open a draft probe PR (probe, results, this ledger row; no paper content) and score the placement-allowed min cell cap together with the j = 1 octahedral weight",
+  "decides": "Open a draft probe PR, and score min cap with the octahedral weight?",
+  "statement": "Bulk terms: open a draft probe PR (probe, results, this ledger row; no paper content) and score the placement-allowed min cell cap together with the j = 1 octahedral weight.",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
     "paper",
-    "knots",
+    "nuclear",
     "swarm"
   ],
   "participants": [
@@ -30,11 +29,7 @@
   ],
   "options": [
     {
-      "label": "Wait for the full basis",
-      "chosen": true
-    },
-    {
-      "label": "PR plus a theorem block",
+      "label": "Draft PR and score MIN + O1",
       "chosen": true
     }
   ],
@@ -42,20 +37,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L146",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L146",
-      "quote": "Wait for the full basis … PR plus a theorem block"
+      "ref": "docs/coordination/owner-rulings.md#L149",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L149",
+      "quote": "Draft PR and score MIN + O1"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13014",
-      "url": "https://github.com/litlfred/qou/pull/13014"
-    },
-    {
       "kind": "file",
-      "ref": "prop:murphy-basis, issue #13014"
+      "ref": "`computations/probes/bulk_terms_site_geometry/RESULTS.md` §7"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -72,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 146"
+      "note": "from owner-rulings.md line 149"
     }
   ],
-  "summary": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative…",
+  "summary": "Bulk terms: open a draft probe PR (probe, results, this ledger row; no paper content) and score the placement-allowed min cell cap together with the j = 1 octahedral weight",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L146",
+  "targetLabel": "docs/coordination/owner-rulings.md#L149",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,13 +92,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13014",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

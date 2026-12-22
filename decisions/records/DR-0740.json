@@ -37,7 +37,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L238",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L238",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L238",
       "quote": "Braid plus trace average … Each pn pair is one real crossing σ^±1, so the atom stays a knot. Table 1's ½(σ+σ⁻¹) becomes the averaged weight. By linearity every trace value is the mean of two closed braids."
     }
   ],

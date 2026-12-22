@@ -3,12 +3,12 @@
   "id": "DR-1542",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
-  "decides": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
-  "statement": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin.",
+  "title": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
+  "decides": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
+  "statement": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
   "topics": [
     "decision-cards",
-    "nuclear",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -27,11 +27,15 @@
   ],
   "options": [
     {
-      "label": "Retire to the recycle bin",
+      "label": "Use the unique normal form instead",
       "chosen": true
     },
     {
-      "label": "Turn it into a negative proposition",
+      "label": "Fix one canonical rewriting order",
+      "chosen": false
+    },
+    {
+      "label": "Retire to the recycle bin",
       "chosen": false
     },
     {
@@ -43,15 +47,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1419",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1419",
-      "quote": "Retire to the recycle bin"
+      "ref": "docs/coordination/owner-rulings.md#L1422",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1422",
+      "quote": "Use the unique normal form instead"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/rho.json`"
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/photon.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1419"
+      "note": "from owner-rulings.md line 1422"
     }
   ],
-  "summary": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
+  "summary": "`conj:photon-threading-mass` uses the unique normal form instead of a reduction path,",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1419",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1422",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,17 +3,15 @@
   "id": "DR-1565",
   "status": "decided",
   "kind": "ruling",
-  "title": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
-  "decides": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
-  "statement": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17.",
+  "title": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
+  "decides": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
+  "statement": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀)). Active named choices 16 → 15, roots 7 → 6.",
   "topics": [
     "lean",
+    "merge",
     "pull-requests",
     "decision-cards",
-    "paper",
     "named-choices",
-    "accuracy",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -24,34 +22,31 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L88",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L88",
-      "quote": "excise substrate. fix issues oyou identigfied."
+      "ref": "docs/coordination/owner-rulings.md#L91",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L91",
+      "quote": "1 Retire N68 (16→15) … 2 Merge verified PRs"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15413",
-      "url": "https://github.com/litlfred/qou/pull/15413"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-mr17"
-    },
-    {
       "kind": "file",
-      "ref": "this PR; digest `docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md` (#15413); bean qou-mr17"
+      "ref": "`introduction/intro-named-choices.md`; `scripts/named-choices-baseline.json`; Lean `QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean`; PR 15411"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -68,18 +63,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 88"
+      "note": "from owner-rulings.md line 91"
     }
   ],
-  "summary": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
+  "summary": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L88",
+  "targetLabel": "docs/coordination/owner-rulings.md#L91",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -93,18 +89,16 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15413",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

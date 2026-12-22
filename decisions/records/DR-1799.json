@@ -3,13 +3,13 @@
   "id": "DR-1799",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`ex:involutive-structure-example` uses the ribbon twist: the hypothesis is S∘S = θ_A, not S∘S = id",
-  "decides": "`ex:involutive-structure-example` uses the ribbon twist: the hypothesis is S∘S = θ_A, not S∘S = id",
-  "statement": "`ex:involutive-structure-example` uses the ribbon twist: the hypothesis is S∘S = θ_A, not S∘S = id.",
+  "title": "Land the negative N66 result: the thermal circle of the Reeb grading cannot replace the domain-wall boundary (a closed extra direction, twisted or not, carries the chiral pair and…",
+  "decides": "Land the N66 thermal-circle negative result?",
+  "statement": "Land the negative N66 result: the thermal circle of the Reeb grading cannot replace the domain-wall boundary (a closed extra direction, twisted or not, carries the chiral pair and no net chirality); N66 stays a choice, row unchanged.",
   "topics": [
-    "beans",
+    "lean",
     "decision-cards",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -25,32 +25,25 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Land it, Lean and audit",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1621",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1621",
-      "quote": "Wait, why do we need the square? Is the identity and not a ribbon twist? … Use the ribbon twist"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4B4nJ2VnSt1oTtFJHp7vmr"
+      "ref": "docs/coordination/owner-rulings.md#L1618",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1618",
+      "quote": "Land it, Lean and audit"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16996",
-      "url": "https://github.com/litlfred/qou/pull/16996"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-4jgs"
-    },
-    {
       "kind": "file",
-      "ref": "`quantum-universes/involutive-structure-example.md`; `references.bib`"
+      "ref": "thread \"Close N-table gaps with Reeb/Wick results\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -67,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1621"
+      "note": "from owner-rulings.md line 1618"
     }
   ],
-  "summary": "`ex:involutive-structure-example` uses the ribbon twist: the hypothesis is S∘S = θ_A, not S∘S = id",
+  "summary": "Land the negative N66 result: the thermal circle of the Reeb grading cannot replace the domain-wall boundary (a closed extra direction, twisted or not, carries the chiral pair and…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1621",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1618",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,13 +90,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16996",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

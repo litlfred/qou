@@ -31,7 +31,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L567",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L567",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L567",
       "quote": "dedicate child sibling to do stabilization epics that work on compute/derivations … take over stale agents … take over anything not touched > 1 hrs that is for compute or derivation … use lean cache, build iteratively"
     }
   ],

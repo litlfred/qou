@@ -3,16 +3,15 @@
   "id": "DR-1624",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
-  "decides": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
-  "statement": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and the regular triangulation of M_{Vⁿ} with 4n tetrahedra), then compare the three readings against def:mass-identity before any hypothesis class.",
+  "title": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
+  "decides": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
+  "statement": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally admitted rows (triplet-seesaw Left–Right content with Δ_R, Δ_L by D-parity, N_H,IR = 2), status open with selected = none; the M_U-free B-test formula is added; named choice F2 is reworded. Lean identities (B-test, q-trace no-go, Sirlin bridge, exponent step) and about 25 missing prior-art references are added.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "mass",
-    "accuracy",
-    "swarm"
+    "named-choices",
+    "accuracy"
   ],
   "participants": [
     {
@@ -30,36 +29,27 @@
   ],
   "options": [
     {
-      "label": "Both: test first, then Lean",
+      "label": "Yes, plus Lean and prior art",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1495",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1495",
-      "quote": "Both: test first, then Lean … Both Lean pieces … Compare all three readings first"
+      "ref": "docs/coordination/owner-rulings.md#L1498",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1498",
+      "quote": "Yes, plus Lean and prior art … PR moves row 623 from Selected to Open with spread 0.2249–0.2444 over 16 admissible rows, adds the M_U-free B-test formula, fixes F2 wording … adds the B-test, q-trace no-go and Sirlin Lean identities and about 25 missing references"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQME3KTtyvmrLGMRng7KeZJX8"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15450",
-      "url": "https://github.com/litlfred/qou/pull/15450"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-694w"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-kpja"
-    },
-    {
       "kind": "file",
-      "ref": "bean qou-694w, qou-kpja; `QOU/Core/RileyBianchiIndexTwelve.lean`, `QOU/MassTheory/MappingTorusLetterPowers.lean`; audit `2026-12-18-proton-twelve-history-and-arithmetic-readings` (PR #15450)"
+      "ref": "branch `claude/sin2thetaw-mz-spread-2026-12-18`; research `sin2-thetaw-2026-12-18/` (round1-report.md, btest-selection.md §5, §7)"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -76,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1495"
+      "note": "from owner-rulings.md line 1498"
     }
   ],
-  "summary": "The proton 12: preregister a discriminating test first, then open one Lean PR with both integer readings (the index 12 of Riley's figure-eight group in ⟨T, U, A, L⟩ over ℤ[ω], and…",
+  "summary": "sin²θ_W(M_Z) two-stage row (ACCURACY Table 3.3a, footnote [16]): the single closest-of-96 value 0.231142 is withdrawn; the row shows the one-loop spread over the 16 structurally…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1495",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1498",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,13 +96,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15450",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

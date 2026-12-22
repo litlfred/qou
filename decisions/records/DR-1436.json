@@ -3,18 +3,15 @@
   "id": "DR-1436",
   "status": "decided",
   "kind": "ruling",
-  "title": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
-  "decides": "Which fine-structure form should the paper treat as canonical?",
-  "statement": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π). Form B stays in the paper beside it, relabelled as the rival zero-defect statement (the same equation with nothing added at order α²), not a truncation; its block no longer says every piece is proved.",
+  "title": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six…",
+  "decides": "Which smearing should the c_fcc O(A) proof use, in Lean and in prose?",
+  "statement": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six neighbouring cubes), in the Lean instance and in the narrative proof alike; the rhombic-dodecahedral cell wording is replaced.",
   "topics": [
     "lean",
+    "beans",
     "decision-cards",
     "paper",
-    "nuclear",
-    "alpha-em",
-    "accuracy",
-    "conjectures",
-    "terminology",
+    "site",
     "swarm"
   ],
   "participants": [
@@ -33,43 +30,27 @@
   ],
   "options": [
     {
-      "label": "Form C canonical, B kept beside",
+      "label": "Cube cross in Lean and prose",
       "chosen": true
-    },
-    {
-      "label": "Form C only, Form B to the bin",
-      "chosen": false
-    },
-    {
-      "label": "Keep today's split",
-      "chosen": false
-    },
-    {
-      "label": "Form B is the conjecture",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L116",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L116",
-      "quote": "Form C canonical, B kept beside"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqkMjD7tuYa1aq1W2smgzs"
+      "ref": "docs/coordination/owner-rulings.md#L119",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L119",
+      "quote": "Cube cross in Lean and prose"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-aemx"
+      "ref": "qou-ver3"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-aemx`; card prose `/mnt/project-files/canonical-alpha-2026-12-15/case.md`"
+      "ref": "`QOU/Core/FccCubeCross.lean`; `QOU/Transcendental/Nuclear/NewtonBallPotential.lean`; branch `claude/project-thread-cdm2aq`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -86,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 116"
+      "note": "from owner-rulings.md line 119"
     }
   ],
-  "summary": "Form C (the two-loop Bloch–Schwinger fixed point) is the canonical fine-structure form: it heads the α_EM⁻¹ and Rydberg rows and is the α consumed by the scorecard (m_K/m_π)",
+  "summary": "The O(A) bound of `prop:fcc-site-sum-ball-limit` (bean qou-ver3) is proved by smearing each charge over the cube cross (weight 1/2 on its own unit cube, 1/12 on each of the six…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L116",
+  "targetLabel": "docs/coordination/owner-rulings.md#L119",
   "tags": {
     "roles": [
       "adjudicator",

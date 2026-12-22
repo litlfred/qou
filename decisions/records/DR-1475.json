@@ -3,15 +3,16 @@
   "id": "DR-1475",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
-  "decides": "Extend your typed-Prop carrier ruling to the last 4 carrier beans?",
-  "statement": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … : Prop` over corpus objects with a non-vacuity witness, or the missing object is recorded; one PR, no narrative change.",
+  "title": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
+  "decides": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
+  "statement": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional and the centre decomposition, with additivity derived, ring-first (divided powers, no fractions, no new axioms, no measured value in any proof); each statement change comes back on a card.",
   "topics": [
+    "lean",
     "pull-requests",
     "beans",
     "decision-cards",
-    "paper",
-    "site",
+    "nuclear",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -36,7 +37,7 @@
   ],
   "options": [
     {
-      "label": "Yes, finish all four",
+      "label": "Build the real formalisation",
       "chosen": true
     }
   ],
@@ -44,31 +45,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1351",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1351",
-      "quote": "Yes, finish all four"
+      "ref": "docs/coordination/owner-rulings.md#L1354",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1354",
+      "quote": "Build the real formalisation"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-hprp"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ffwk"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-7yj0"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-vkv7"
+      "ref": "qou-oq5r"
     },
     {
       "kind": "file",
-      "ref": "thread \"Make the conjecture carriers honest statements\"; `docs/audits/2026-12-15-typed-carriers-final-four.md`"
+      "ref": "bean qou-oq5r; thread \"Formalise the mass categorical descent\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -85,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1351"
+      "note": "from owner-rulings.md line 1354"
     }
   ],
-  "summary": "The typed-Prop carrier ruling of 2026-12-14 extends to the last four carrier beans, `qou-hprp`, `qou-ffwk`, `qou-7yj0` and `qou-vkv7`: each remaining site becomes a typed `def … …",
+  "summary": "The mass descent result (`conj:mass-categorical-descent`, bean qou-oq5r) gets the real formalisation (route b), not a demotion: an additive carrier, a linear binding functional…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1351",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1354",
   "tags": {
     "roles": [
       "adjudicator",

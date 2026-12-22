@@ -3,18 +3,15 @@
   "id": "DR-1442",
   "status": "decided",
   "kind": "ruling",
-  "title": "The muon premise is restated before the archimedean step: `ħ_q²·μ = m_e·ι(2[ζ])` with `2[ζ]` (ζ² − ζ + 1 = 0) the Bloch class of the figure-eight complement, and Vol(4₁) entering…",
-  "decides": "Open a draft math PR for the motivic (pre-archimedean) muon premise?",
-  "statement": "The muon premise is restated before the archimedean step: `ħ_q²·μ = m_e·ι(2[ζ])` with `2[ζ]` (ζ² − ζ + 1 = 0) the Bloch class of the figure-eight complement, and Vol(4₁) entering only as the regulator readout of that class. Draft math PR: ring-first Lean, a proposition block, and the preregistered negative that the muon's own ring mass cannot be the carrier. The muon stays Conditional.",
+  "title": "Make the three small corrections from the accuracy-witness batch: drop the bar-odd label on the $Q_\\beta$ column of the complex-volume intro (bean qou-bf19; no $Q_\\beta$…",
+  "decides": "Make all three small corrections from card M?",
+  "statement": "Make the three small corrections from the accuracy-witness batch: drop the bar-odd label on the $Q_\\beta$ column of the complex-volume intro (bean qou-bf19; no $Q_\\beta$ functional on record has a definite bar parity, audit 2026-11-15 §4), move the nl84 provenance probe and its record to fsh-guts (qou-v4ux; HELD: the card's premise for this item was wrong, since the probe is green and its finding, that N_ℓ = 84 has no producer, still stands; put back to the owner on a follow-up card), and restate the he_nu SDP obstruction probe's premise to match its own record (qou-9bei). No number moves.",
   "topics": [
-    "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "mass",
-    "transcendental",
+    "paper",
+    "accuracy",
     "conjectures",
-    "knots",
-    "rh",
     "swarm"
   ],
   "participants": [
@@ -25,12 +22,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -39,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Yes: Bloch class + restated premise",
+      "label": "Yes, all three",
       "chosen": true
     }
   ],
@@ -47,19 +38,27 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L124",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L124",
-      "quote": "can we make concrete instance. … 1 and 2 … archimedian limit? Vol(4_1) pre-archimedan … motivic approach? … Yes: Bloch class + restated premise … Attack the readout postulate"
+      "ref": "docs/coordination/owner-rulings.md#L127",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L127",
+      "quote": "Yes, all three"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-sd9s"
+      "ref": "qou-bf19"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-v4ux"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-9bei"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-15-muon-premise-instance.md`; `QOU/MassTheory/MuonBlochRelation.lean`; `prop:muon-lepton-relation-pre-archimedean`; bean qou-sd9s"
+      "ref": "beans qou-bf19, qou-v4ux, qou-9bei; `/mnt/project-files/milestone-drain-2026-12-15/batch-accuracy-witness-cards/card-M-three-small.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -76,19 +75,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 124"
+      "note": "from owner-rulings.md line 127"
     }
   ],
-  "summary": "The muon premise is restated before the archimedean step: `ħ_q²·μ = m_e·ι(2[ζ])` with `2[ζ]` (ζ² − ζ + 1 = 0) the Bloch class of the figure-eight complement, and Vol(4₁) entering…",
+  "summary": "Make the three small corrections from the accuracy-witness batch: drop the bar-odd label on the $Q_\\beta$ column of the complex-volume intro (bean qou-bf19; no $Q_\\beta$…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L124",
+  "targetLabel": "docs/coordination/owner-rulings.md#L127",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -99,11 +97,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

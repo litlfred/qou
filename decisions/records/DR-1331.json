@@ -3,16 +3,14 @@
   "id": "DR-1331",
   "status": "decided",
   "kind": "ruling",
-  "title": "Bulk terms, symmetry-term routes: each preregistered, derived without fitting and scored; then pause and write up",
-  "decides": "Bulk terms, symmetry-term routes: each preregistered, derived without fitting and scored; then pause and write up",
-  "statement": "Bulk terms, symmetry-term routes: each preregistered, derived without fitting and scored; then pause and write up.",
+  "title": "Probe arm_4 with the proved Bohr–Wheeler quadrupole energy: preregistered, both fixes (twice the magnitude, cost sign, and both); diagnostic only",
+  "decides": "Probe arm_4 with the proved Bohr–Wheeler quadrupole energy: preregistered, both fixes (twice the magnitude, cost sign, and both); diagnostic only",
+  "statement": "Probe arm_4 with the proved Bohr–Wheeler quadrupole energy: preregistered, both fixes (twice the magnitude, cost sign, and both); diagnostic only.",
   "topics": [
+    "pull-requests",
     "decision-cards",
     "nuclear",
     "mass",
-    "q0",
-    "accuracy",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -23,12 +21,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -37,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Isospin in the octahedral weight",
+      "label": "Preregistered probe, both fixes",
       "chosen": true
     }
   ],
@@ -45,20 +37,16 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L143",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L143",
-      "quote": "try it … keep trying … Isospin in the octahedral weight … Kinetic surface with Fermi split … Same treatment for virial half … Search lit for the bulk ratio … Lane potential from cells … Pause and write up"
+      "ref": "docs/coordination/owner-rulings.md#L138",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L138",
+      "quote": "Preregistered probe, both fixes"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14430",
-      "url": "https://github.com/litlfred/qou/pull/14430"
-    },
-    {
-      "kind": "file",
-      "ref": "`computations/probes/bulk_terms_site_geometry/RESULTS.md` §§10–19; PR #14430"
+      "ref": "#14423",
+      "url": "https://github.com/litlfred/qou/pull/14423"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -75,19 +63,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 143"
+      "note": "from owner-rulings.md line 138"
     }
   ],
-  "summary": "Bulk terms, symmetry-term routes: each preregistered, derived without fitting and scored; then pause and write up",
+  "summary": "Probe arm_4 with the proved Bohr–Wheeler quadrupole energy: preregistered, both fixes (twice the magnitude, cost sign, and both); diagnostic only",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L143",
+  "targetLabel": "docs/coordination/owner-rulings.md#L138",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -101,11 +88,6 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -114,7 +96,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14430",
+        "id": "14423",
         "provider": "github",
         "repo": "litlfred/qou"
       }

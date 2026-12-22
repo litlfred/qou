@@ -3,11 +3,11 @@
   "id": "DR-1259",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
-  "decides": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
-  "statement": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental, z_N = q^N/[N]_q (colour z_3, weak z_2), recorded with N34.",
+  "title": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519)",
+  "decides": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519)",
+  "statement": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519).",
   "topics": [
-    "merge",
+    "decision-cards",
     "named-choices",
     "swarm"
   ],
@@ -25,16 +25,31 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Relabel N52–N54 (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1246",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1246",
-      "quote": "yes resolve that tension and reduce N table rows as you suggested"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1246",
+      "quote": "Relabel N52–N54 (Recommended)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2vBg9tJxypVB1ZS6a7Qr3b"
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13519",
+      "url": "https://github.com/litlfred/qou/pull/13519"
+    },
     {
       "kind": "file",
       "ref": "thread \"Close the N-table choices\""
@@ -57,7 +72,7 @@
       "note": "from owner-rulings.md line 1246"
     }
   ],
-  "summary": "N8 is merged into N5 and N15 into N18 (restatements, not derivations); the colour-versus-D tension is resolved by reading each channel at the ribbon trace of its own fundamental…",
+  "summary": "N52, N53 and N54 are relabelled fits and leave the count of named choices (20 → 17 on main; 16 with #13519)",
   "createdAt": "2026-12-12",
   "priority": "medium",
   "origin": "human",
@@ -84,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13519",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

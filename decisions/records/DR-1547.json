@@ -3,12 +3,14 @@
   "id": "DR-1547",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
-  "decides": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
-  "statement": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays.",
+  "title": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired",
+  "decides": "Retire the Gram-ratio formula or repair it?",
+  "statement": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired:",
   "topics": [
     "decision-cards",
-    "mass"
+    "conjectures",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,23 +26,33 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Restate on 3 strands, integer exponents",
+      "chosen": true
+    },
+    {
+      "label": "Retire to the recycle bin",
+      "chosen": false
+    },
+    {
+      "label": "Keep as is",
+      "chosen": false
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1425",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1425"
+      "ref": "docs/coordination/owner-rulings.md#L1427",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1427",
+      "quote": "Restate on 3 strands, integer exponents"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14936",
-      "url": "https://github.com/litlfred/qou/pull/14936"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/gram.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -57,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1425"
+      "note": "from owner-rulings.md line 1427"
     }
   ],
-  "summary": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
+  "summary": "`conj:gram-determinant-plancherel-ratio` is repaired, not retired",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1425",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1427",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,13 +99,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14936",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

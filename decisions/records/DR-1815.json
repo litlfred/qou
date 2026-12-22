@@ -3,15 +3,15 @@
   "id": "DR-1815",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Move the structural short-model items onto the full-twist Δ, and retire the cos-resummation comparison",
-  "decides": "Move the structural short-model items onto the full-twist Δ, and retire the cos-resummation comparison",
-  "statement": "Move the structural short-model items onto the full-twist Δ, and retire the cos-resummation comparison.",
+  "title": "Open one PR with four Lean results and merge it when checked; no paper text changes",
+  "decides": "Open one PR with four Lean results and merge it when checked; no paper text changes",
+  "statement": "Open one PR with four Lean results and merge it when checked; no paper text changes.",
   "topics": [
     "lean",
     "merge",
     "pull-requests",
     "decision-cards",
-    "nuclear"
+    "paper"
   ],
   "participants": [
     {
@@ -27,31 +27,53 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Same, then draft paper text",
+      "chosen": false
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1638",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1638",
-      "quote": "Restate, retire cos-resummation … Merge, then fix the rest"
+      "ref": "docs/coordination/owner-rulings.md#L1636",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1636",
+      "quote": "Open it, merge when checked"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgGMSoFDpcNLWdhfHPZhMGH7"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg45dmJdSq1EDLLu1rw28sTp"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBienKr7SxbN3G97x8NGKBs"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-hpwf"
+      "ref": "qou-p6tm"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-hr80"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-asp7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ikc9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-rgmv"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-lpl9"
     },
     {
       "kind": "file",
-      "ref": "PR 17272; bean qou-hpwf"
+      "ref": "beans qou-p6tm, qou-hr80, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9; DR-1171"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -68,14 +90,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1638"
+      "note": "from owner-rulings.md line 1636"
     }
   ],
-  "summary": "Move the structural short-model items onto the full-twist Δ, and retire the cos-resummation comparison",
+  "summary": "Open one PR with four Lean results and merge it when checked; no paper text changes",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1638",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1636",
   "tags": {
     "roles": [
       "adjudicator",

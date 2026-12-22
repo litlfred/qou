@@ -3,11 +3,14 @@
   "id": "DR-1663",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
-  "decides": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
-  "statement": "Q-value skein readout: no ordering may be chosen; search for a canonical one.",
+  "title": "PR 15489 Matrix crossings: first choice superseded after a measurement",
+  "decides": "PR 15489 Matrix crossings: first choice superseded after a measurement",
+  "statement": "PR 15489 Matrix crossings: first choice superseded after a measurement.",
   "topics": [
-    "decision-cards"
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "swarm"
   ],
   "participants": [
     {
@@ -23,17 +26,31 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Rewrite without Matrix",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1535",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1535",
-      "quote": "Search for a canonical order … Why order is a choice and not canonical/independent of conjugation?"
+      "ref": "docs/coordination/owner-rulings.md#L1533",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1533",
+      "quote": "Rewrite without Matrix … Try a full T2 restatement … I restate as Hecke-algebra identities over a bare ring; days of work, may not reach every trace; merges only if it does."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2fR4cLMKroPsQ6LemhHrrK"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuQwiamFtBk6P12NKShsefxn"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6ZeJM4gEbNcaHju6VtTF17"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuYBpHHnTQcnGokqANT6KnPt"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -50,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1535"
+      "note": "from owner-rulings.md line 1533"
     }
   ],
-  "summary": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
+  "summary": "PR 15489 Matrix crossings: first choice superseded after a measurement",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1535",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1533",
   "tags": {
     "roles": [
       "adjudicator",

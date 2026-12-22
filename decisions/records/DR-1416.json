@@ -3,12 +3,15 @@
   "id": "DR-1416",
   "status": "decided",
   "kind": "ruling",
-  "title": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
-  "decides": "How should the dropped Dirac twist be repaired?",
-  "statement": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in Lean), then the sites of the ranked audit on top of it.",
+  "title": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but…",
+  "decides": "How should we close the helium gap to experiment?",
+  "statement": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but reported apart.",
   "topics": [
-    "lean",
     "decision-cards",
+    "nuclear",
+    "mass",
+    "alpha-em",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,35 +30,39 @@
   ],
   "options": [
     {
-      "label": "Definition, then the sites",
+      "label": "Finite mass + alpha^2 terms",
       "chosen": true
     },
     {
-      "label": "Fix the definition first",
+      "label": "Full two-electron Dirac model",
       "chosen": false
     },
     {
-      "label": "Fix the high-rank sites only",
+      "label": "More basis terms only",
       "chosen": false
     },
     {
-      "label": "Record only",
+      "label": "Leave helium as is",
       "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L28",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L28",
-      "quote": "Definition, then the sites"
+      "ref": "docs/coordination/owner-rulings.md#L27",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L27",
+      "quote": "Finite mass + alpha^2 terms"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgA4QxitRijfmEZTw7zcJkWL"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "audit `/mnt/project-files/dirac-twist-audit-2026-12-15/audit.md`; `def:categorical-module-connection`, `prop:module-connection-twist`; Lean `MathlibExt/CategoryTheory/ModuleConnection.lean`"
+      "ref": "`computations/probes/helium_breit_pauli/`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -72,14 +79,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 28"
+      "note": "from owner-rulings.md line 27"
     }
   ],
-  "summary": "Repair the dropped Dirac twist: first the definition (a connection on an A-module with the one-sided Leibniz rule, the Dirac operator on the module, a real Leibniz constraint in…",
+  "summary": "Close the helium gap to experiment with finite nuclear mass and the order-α² Breit–Pauli terms, as exact Hylleraas expectation values; the orbit–orbit term is computed but…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L28",
+  "targetLabel": "docs/coordination/owner-rulings.md#L27",
   "tags": {
     "roles": [
       "adjudicator",

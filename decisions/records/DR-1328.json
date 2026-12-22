@@ -3,13 +3,15 @@
   "id": "DR-1328",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Koide K-a is a term definition: the generation weight is, by definition, the trace on the whole open-strand operator algebra End(V₁^⊗3)",
-  "decides": "Is Koide K-a, 'the generation weight is the open-strand trace', a term definition?",
-  "statement": "Koide K-a is a term definition: the generation weight is, by definition, the trace on the whole open-strand operator algebra End(V₁^⊗3).",
+  "title": "All five ranked accuracy attacks from the audit `2026-12-13-recent-results-vs-accuracy-gaps.md` §3.1–3.5 start as preregistered tests: the strong deficit as the first connected…",
+  "decides": "All five ranked accuracy attacks from the audit `2026-12-13-recent-results-vs-accuracy-gaps.md` §3.1–3.5 start as preregistered tests: the strong deficit as the first connected…",
+  "statement": "All five ranked accuracy attacks from the audit `2026-12-13-recent-results-vs-accuracy-gaps.md` §3.1–3.5 start as preregistered tests: the strong deficit as the first connected cluster term, ⁴He/⁶Li as the first nuclei with cycles, β asymmetry from a q-Haar average of the edge weight, the deuteron unlike-share from the spin–isospin split (selection hazard noted), and the neutron Q_β second-order gap on the (2,1) block.",
   "topics": [
     "decision-cards",
+    "nuclear",
     "mass",
-    "conjectures",
+    "q0",
+    "accuracy",
     "terminology",
     "swarm"
   ],
@@ -29,27 +31,32 @@
   ],
   "options": [
     {
-      "label": "Yes, a term definition",
+      "label": "All five",
       "chosen": true
-    },
-    {
-      "label": "No, keep it a premise",
-      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1509",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1509",
-      "quote": "Yes, a term definition"
+      "ref": "docs/coordination/owner-rulings.md#L1486",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1486",
+      "quote": "All five"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBqsXFuUv4NNncBFc8L5dE9"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14125",
+      "url": "https://github.com/litlfred/qou/pull/14125"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-13-muon-and-koide-premises-definition-or-choice.md`; PR 14081"
+      "ref": "PR #14125"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -66,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1509"
+      "note": "from owner-rulings.md line 1486"
     }
   ],
-  "summary": "Koide K-a is a term definition: the generation weight is, by definition, the trace on the whole open-strand operator algebra End(V₁^⊗3)",
+  "summary": "All five ranked accuracy attacks from the audit `2026-12-13-recent-results-vs-accuracy-gaps.md` §3.1–3.5 start as preregistered tests: the strong deficit as the first connected…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1509",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1486",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +103,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14125",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

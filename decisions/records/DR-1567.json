@@ -3,14 +3,18 @@
   "id": "DR-1567",
   "status": "decided",
   "kind": "ruling",
-  "title": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
-  "decides": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
-  "statement": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of the cited transcription admitted for #10504: baseline entries matrix-use `type: 1` and pre-transcription stage 4, each with a `Strangler-admit:` line in the PR.",
+  "title": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
+  "decides": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
+  "statement": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "transcendental"
+    "paper",
+    "named-choices",
+    "accuracy",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,42 +30,28 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Admit as transcription (Recommended)",
-      "chosen": true
-    },
-    {
-      "label": "Restate without Matrix",
-      "chosen": false
-    },
-    {
-      "label": "Drop it",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L90",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L90",
-      "quote": "Admit as transcription (Recommended) … The Lean file showing Riera–Rodríguez's H1 action has character 2ψ crosses the matrix-use and pre-transcription ratchets. What should I do with it?"
+      "ref": "docs/coordination/owner-rulings.md#L93",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L93",
+      "quote": "excise substrate. fix issues oyou identigfied."
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#10504",
-      "url": "https://github.com/litlfred/qou/pull/10504"
+      "ref": "#15413",
+      "url": "https://github.com/litlfred/qou/pull/15413"
     },
     {
       "kind": "bean",
-      "ref": "qou-sscx"
+      "ref": "qou-mr17"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-sscx`; branch `claude/rr-character-bridge-2026-12-17`"
+      "ref": "this PR; digest `docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md` (#15413); bean qou-mr17"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -78,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 90"
+      "note": "from owner-rulings.md line 93"
     }
   ],
-  "summary": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
+  "summary": "Excise \"substrate\" from the paper and fix the issues found by the review of main 2026-12-01 to 12-17",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L90",
+  "targetLabel": "docs/coordination/owner-rulings.md#L93",
   "tags": {
     "roles": [
       "adjudicator",
@@ -111,7 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "10504",
+        "id": "15413",
         "provider": "github",
         "repo": "litlfred/qou"
       }

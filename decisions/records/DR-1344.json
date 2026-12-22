@@ -3,12 +3,14 @@
   "id": "DR-1344",
   "status": "decided",
   "kind": "ruling",
-  "title": "Merge PR #14271 and continue the Hom-space proof (PR #14354)",
-  "decides": "Merge PR #14271 and continue the Hom-space proof (PR #14354)",
-  "statement": "Merge PR #14271 and continue the Hom-space proof (PR #14354).",
+  "title": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
+  "decides": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
+  "statement": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the Mathlib infrastructure needed to prove the citations that remain (C2, C5, and that the layered complex triangulates its bundle).",
   "topics": [
-    "merge",
+    "lean",
     "pull-requests",
+    "decision-cards",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -29,25 +31,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L156",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L156",
-      "quote": "merge and continue"
+      "ref": "docs/coordination/owner-rulings.md#L159",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L159",
+      "quote": "go. add needed mathlib"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14271",
-      "url": "https://github.com/litlfred/qou/pull/14271"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14354",
-      "url": "https://github.com/litlfred/qou/pull/14354"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14271, PR #14354"
+      "ref": "branch `claude/project-thread-wl6rw6`; `QOU/Observations/MappingTorus.lean`, `LayeredTriangulation.lean`; `QOU/Transcendental/Observations/MappingTorusHomeomorph.lean`, `LayeredRLSliceMax.lean`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -64,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 156"
+      "note": "from owner-rulings.md line 159"
     }
   ],
-  "summary": "Merge PR #14271 and continue the Hom-space proof (PR #14354)",
+  "summary": "Vol(4₁) chain: open the math PR proving C1 (conjugate monodromies give homeomorphic bundles) and the gluing data of C3 (Floyd–Hatcher layering of RL = m004 gluing), and add the…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L156",
+  "targetLabel": "docs/coordination/owner-rulings.md#L159",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,19 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14271",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14354",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

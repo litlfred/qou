@@ -2,13 +2,18 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1590",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to…",
-  "decides": "The V_ud conjecture forces V_ub = 0 and J = 0. How to scope its Cabibbo clause?",
-  "statement": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to `conj:common-scale-skew-cayley-ckm-texture`.",
+  "kind": "working-instruction",
+  "title": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
+  "decides": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
+  "statement": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as stated in N32). Nothing adopted.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "conjectures"
+    "nuclear",
+    "named-choices",
+    "q0",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,33 +29,17 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate as two-generation, leading order",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1450",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1450",
-      "quote": "Restate as two-generation, leading order"
+      "ref": "docs/coordination/owner-rulings.md#L964",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L964",
+      "quote": "do it … One bit, plus Lean PR"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6YDQgY13udYgj7xybhb8cT"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-wk5c"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Derive generations, chirality and mixing\"; `docs/audits/2026-12-18-sm-conditional-vud-ga.md`; bean qou-wk5c"
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQELF9gtmGMBTjpWqKaYQ6i"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -67,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1450"
+      "note": "from owner-rulings.md line 964"
     }
   ],
-  "summary": "The Cabibbo clause of `conj:weak-axial-cabibbo-cayley` is restated as a two-generation, leading-order statement about the 2×2 Cabibbo block; the three-generation CKM is left to…",
+  "summary": "The sign-bit ledger records one bit, not two: C is the N37 convention up to the inner weak Weyl reflection, and χ is the q ↦ q⁻¹ deck bit (N5's orientation relative to q₀ > 1, as…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1450",
+  "targetLabel": "docs/coordination/owner-rulings.md#L964",
   "tags": {
     "roles": [
       "adjudicator",

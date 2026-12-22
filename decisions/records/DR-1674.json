@@ -3,15 +3,12 @@
   "id": "DR-1674",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
-  "decides": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
-  "statement": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes.",
+  "title": "N44 row says the tetrahedron/octahedron split is provably free",
+  "decides": "N44 row says the tetrahedron/octahedron split is provably free",
+  "statement": "N44 row says the tetrahedron/octahedron split is provably free.",
   "topics": [
-    "lean",
     "pull-requests",
-    "decision-cards",
-    "nuclear",
-    "transcendental",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -28,17 +25,17 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1544",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1544",
-      "quote": "Restate chart too, admit probes … I rewrite the Lerch and harmonic stages with explicit inverses and drop the Mathlib hypergeometric link; only the probes are admitted. A few more hours."
+      "ref": "docs/coordination/owner-rulings.md#L1547",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1547",
+      "quote": "Ok"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRSXPoehZZjvNUtGCnBMVoS"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu1nJhLSyHZ76Ma2xwFckeuL"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -55,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1544"
+      "note": "from owner-rulings.md line 1547"
     }
   ],
-  "summary": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "summary": "N44 row says the tetrahedron/octahedron split is provably free",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1544",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1547",
   "tags": {
     "roles": [
       "adjudicator",

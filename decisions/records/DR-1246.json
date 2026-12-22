@@ -1,19 +1,16 @@
 {
   "$schema": "decision-record/1.0.0",
   "id": "DR-1246",
-  "status": "duplicate",
+  "status": "decided",
   "kind": "standing-rule",
-  "title": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
-  "decides": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
-  "statement": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\". Each observation is a non-vanishing channel in the braided category plus at most one sign; no measured value enters. Recorded per row for N5 (neutron β decay; conditional on the open trace-to-mass direction), N8 (neutrino helicity; conditional on a framing–helicity dictionary), N24 (the deuteron exists), N32 (CPT mass equality, an equality rather than a process) and N34 (no two-quark hadron); nothing else adopted.",
+  "title": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
+  "decides": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
+  "statement": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work to it.",
   "topics": [
+    "merge",
     "pull-requests",
     "decision-cards",
-    "nuclear",
-    "mass",
-    "named-choices",
-    "conjectures",
-    "knots"
+    "swarm"
   ],
   "participants": [
     {
@@ -31,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Yes: exact sign lemma + named hypothesis",
+      "label": "I'll merge it (Recommended)",
       "chosen": true
     }
   ],
@@ -39,20 +36,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1240",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1240",
-      "quote": "what about something saying that beta decay happens, which means q was bigger than one … So it's still a choice, but to hide to an observation … Tied to a binary operation either bit K happens or it doesn't … Like the observation of the outcome of a process, so it gets closer to the braided monoid description? … And if we can restate other things in the capital end table like that … Yes: exact sign lemma + named hypothesis … Both, as two draft PRs"
+      "ref": "docs/coordination/owner-rulings.md#L1241",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1241",
+      "quote": "I'll merge it (Recommended)"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13521",
-      "url": "https://github.com/litlfred/qou/pull/13521"
+      "ref": "#13529",
+      "url": "https://github.com/litlfred/qou/pull/13529"
     },
     {
       "kind": "file",
-      "ref": "intro-named-choices (N5, N8, N24, N32, N34), `TauPositivityThreshold.lean` (#13521), audit 2026-12-11-sign-bits-binary-observations"
+      "ref": "PR #13529"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,15 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1240"
+      "note": "from owner-rulings.md line 1241"
     }
   ],
-  "duplicateOf": "DR-1245",
-  "summary": "Sign bits and named choices may be tied to yes/no process outcomes: \"still a choice, but tied to an observation\"",
+  "summary": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1240",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1241",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,7 +99,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13521",
+        "id": "13529",
         "provider": "github",
         "repo": "litlfred/qou"
       }

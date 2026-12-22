@@ -3,14 +3,15 @@
   "id": "DR-1680",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Kite-tail reconciliation producer rescoped to convention D",
-  "decides": "Kite-tail reconciliation producer rescoped to convention D",
-  "statement": "Kite-tail reconciliation producer rescoped to convention D.",
+  "title": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
+  "decides": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
+  "statement": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription ratchet. The restated file classifies T4 because `[Field k]` (needed for an algebraically closed field) is a T4 token; the T3 option on the card did not foresee this, so the admission stage went back to the owner. Owner card tap 14:03:52Z (card cmsg_011bkBLBMGfXd4kzKFRJBWKuGwVY8kMgxoXTZjYaRavysJ), option \"Admit at T4, temporarily\"; then verbatim 14:04:12Z: \"Then keep strangling on top\". Admitted at T4 in the pre-transcription baseline and as one field-class in the base-ring baseline, temporary.",
   "topics": [
     "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "swarm"
+    "knots"
   ],
   "participants": [
     {
@@ -26,27 +27,46 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Admit at T4, temporarily",
+      "chosen": true
+    },
+    {
+      "label": "Rewrite as End, admit T3",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1550",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1550",
-      "quote": "What should happen to the kite-tail reconciliation producer and its witness? … Rescope the producer to convention D … Kite factor becomes u^4+1 and it asserts the content block's (u^4+1)^(3A-1); PR 545's C-era prefactor and shift are dropped. The witness is regenerated."
+      "ref": "docs/coordination/owner-rulings.md#L1553",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1553",
+      "quote": "Admit at T4, temporarily … Then keep strangling on top … Rewrite as End, admit T3"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuCsPB8ZoxiS28ishdcV5rxd"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGwVY8kMgxoXTZjYaRavysJ"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3UQbSUh6pFkG1tsQBBPG5B"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15926",
+      "url": "https://github.com/litlfred/qou/pull/15926"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-bb0i"
+      "ref": "qou-n280"
     },
     {
       "kind": "file",
-      "ref": "`computations/kite_tail_reconciliation.py`; `docs/audits/2026-12-19-kite-tail-drift-two-owner-rulings.md`; bean qou-bb0i"
+      "ref": "PR #15926"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -63,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1550"
+      "note": "from owner-rulings.md line 1553"
     }
   ],
-  "summary": "Kite-tail reconciliation producer rescoped to convention D",
+  "summary": "PR 15926: `QOU/BraidsAndKnots/CupChangeOfGenerators.lean` restated with linear maps and bilinear forms (no `Matrix`), then to be admitted temporarily past the pre-transcription…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1550",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1553",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,6 +113,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15926",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

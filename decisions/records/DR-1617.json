@@ -3,13 +3,12 @@
   "id": "DR-1617",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Braid interactions is built by restatement PRs, one per step of the plan",
-  "decides": "Braid interactions is built by restatement PRs, one per step of the plan",
-  "statement": "Braid interactions is built by restatement PRs, one per step of the plan.",
+  "title": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
+  "decides": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
+  "statement": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring, before any particle is named.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
+    "paper",
     "knots"
   ],
   "participants": [
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Yes, one PR each",
+      "label": "Yes, Vol I after the vacuum",
       "chosen": true
     }
   ],
@@ -36,17 +35,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1488",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1488",
-      "quote": "Yes, one PR each … Yes, Lean first"
+      "ref": "docs/coordination/owner-rulings.md#L1491",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1491",
+      "quote": "Yes, Vol I after the vacuum"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8dT9SkEsBENAsTfsMfsAy3"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMNA22gaeFzxsKqi8ZfDZceb"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLGckfMgBo4sHV5c87H67zV"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -63,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1488"
+      "note": "from owner-rulings.md line 1491"
     }
   ],
-  "summary": "Braid interactions is built by restatement PRs, one per step of the plan",
+  "summary": "Braid interactions is a new Vol I chapter, placed after Dynamics of the vacuum and before Models; it holds the network and interaction material that needs only the vacuum ring…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1488",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1491",
   "tags": {
     "roles": [
       "adjudicator",

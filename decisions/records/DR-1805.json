@@ -3,13 +3,15 @@
   "id": "DR-1805",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
-  "decides": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
-  "statement": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse is retired to fsh-guts.",
+  "title": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription…",
+  "decides": "Admit the restated charge-symmetry Lean at T3, temporarily?",
+  "statement": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription ratchet at T3, TEMPORARILY; the abstract step stays ring-only (T2) in `HeckeWeightTraceMirror.lean`.",
   "topics": [
     "lean",
-    "beans",
+    "pull-requests",
     "decision-cards",
+    "nuclear",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -30,18 +32,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1628",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1628"
+      "ref": "docs/coordination/owner-rulings.md#L1624",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1624",
+      "quote": "Admit the concrete file at T3 (Rec.)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV8Wd7QbV3U3hBq44H22jbw"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTZuesrVNAW8FSEEiWmuaLQ"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-bk8c"
+      "kind": "pull-request",
+      "ref": "#14961",
+      "url": "https://github.com/litlfred/qou/pull/14961"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14961"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -58,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1628"
+      "note": "from owner-rulings.md line 1624"
     }
   ],
-  "summary": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
+  "summary": "PR 14961: `QOU/Nuclear/HeckeWeightTraceMirrorJimbo.lean` (Jimbo operators over `Module.End`, `LinearMap.trace`; no `Matrix`, no `Classical`) admitted past the pre-transcription…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1628",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1624",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,6 +96,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14961",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

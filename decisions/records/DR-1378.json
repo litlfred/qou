@@ -3,11 +3,14 @@
   "id": "DR-1378",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
-  "decides": "Fix the bond sign in the collision network probe?",
-  "statement": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13 representative-dependence ruling.",
+  "title": "The four particle blocks are fixed to match the 2026-12-07 rulings in one PR: `def:quark` defines the antiquark as the CP image (dual weight plus mirror, generation kept)…",
+  "decides": "Fix def:quark and the W, Z, Higgs boson blocks to match your 12-07 rulings?",
+  "statement": "The four particle blocks are fixed to match the 2026-12-07 rulings in one PR: `def:quark` defines the antiquark as the CP image (dual weight plus mirror, generation kept); `def:w-boson` and `def:z-boson` say the identification is Conditional on `conj:electroweak-higgs-torus-link-triplet`; `def:higgs-boson` says it is Open.",
   "topics": [
-    "decision-cards"
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "conjectures"
   ],
   "participants": [
     {
@@ -25,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Rebuild at class level first",
+      "label": "Fix all four in one PR",
       "chosen": true
     }
   ],
@@ -33,13 +36,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1310",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1310",
-      "quote": "Rebuild at class level first"
+      "ref": "docs/coordination/owner-rulings.md#L1313",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1313",
+      "quote": "Fix all four in one PR"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPzTNWmaMwsT79uLimHq5V4"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgLxG9SnVfxZC87SjLKo8ytz"
     }
   ],
   "effects": [
@@ -62,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1310"
+      "note": "from owner-rulings.md line 1313"
     }
   ],
-  "summary": "The collision-network probe is rebuilt at class level (weights from a link invariant, not per crossing of a chosen word) before any bond-sign fix, per the 2026-12-13…",
+  "summary": "The four particle blocks are fixed to match the 2026-12-07 rulings in one PR: `def:quark` defines the antiquark as the CP image (dual weight plus mirror, generation kept)…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1310",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1313",
   "tags": {
     "roles": [
       "adjudicator",

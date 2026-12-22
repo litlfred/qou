@@ -3,12 +3,16 @@
   "id": "DR-1298",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
-  "decides": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
-  "statement": "The K_L→μe comparison probe is excluded from the exact-compute ratchet.",
+  "title": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
+  "decides": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
+  "statement": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations (Ellis–Gaillard loop estimate; 't Hooft ΔB ∈ 3ℤ), and only genuine model premises stay Conditional (Borromean split G1; baryon spectral bounds).",
   "topics": [
+    "lean",
     "decision-cards",
-    "paper"
+    "site",
+    "conjectures",
+    "knots",
+    "terminology"
   ],
   "participants": [
     {
@@ -26,28 +30,37 @@
   ],
   "options": [
     {
-      "label": "Exclude it, comparison only",
+      "label": "Split the labels",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1266",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1266",
-      "quote": "Exclude it, comparison only"
+      "ref": "docs/coordination/owner-rulings.md#L1268",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1268",
+      "quote": "Split the labels … we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMSETRBiMM8wFJ9iCWRjYEE"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14091",
-      "url": "https://github.com/litlfred/qou/pull/14091"
+      "ref": "#14115",
+      "url": "https://github.com/litlfred/qou/pull/14115"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14074",
+      "url": "https://github.com/litlfred/qou/pull/14074"
     },
     {
       "kind": "file",
-      "ref": "PR #14091"
+      "ref": "PR #14115, audit 2026-12-13-derived-vs-conditional (PR #14074, G10)"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -64,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1266"
+      "note": "from owner-rulings.md line 1268"
     }
   ],
-  "summary": "The K_L→μe comparison probe is excluded from the exact-compute ratchet",
+  "summary": "Leftover premises are labelled by kind: term definitions are Identifications (colour = octonion stabilizer su(3); \"allowed\" = SM processes), published results are Citations…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1266",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1268",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,7 +110,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14091",
+        "id": "14115",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14074",
         "provider": "github",
         "repo": "litlfred/qou"
       }

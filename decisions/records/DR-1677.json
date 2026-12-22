@@ -3,16 +3,14 @@
   "id": "DR-1677",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
-  "decides": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
-  "statement": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the pre-transcription ratchet at T3, TEMPORARILY.",
+  "title": "Strangler admits are temporary",
+  "decides": "Strangler admits are temporary",
+  "statement": "Strangler admits are temporary.",
   "topics": [
-    "lean",
     "pull-requests",
     "beans",
-    "decision-cards",
     "transcendental",
-    "knots"
+    "swarm"
   ],
   "participants": [
     {
@@ -28,38 +26,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Admit both at T3",
-      "chosen": true
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1547",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1547",
-      "quote": "Admit both at T3 … Not permanent admit on strangulations. Need to fix once others land. Build on top"
+      "ref": "docs/coordination/owner-rulings.md#L1550",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1550",
+      "quote": "Not permanent admit on strangulations. Need to fix once others land. Build on top"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuWNxq4wvDex3Ahd5UMb5Lwr"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9y5WDKhUNUtpyHH4BBpA2D"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15926",
-      "url": "https://github.com/litlfred/qou/pull/15926"
-    },
-    {
       "kind": "bean",
-      "ref": "qou-n280"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #15926"
+      "ref": "qou-h1sa"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -76,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1547"
+      "note": "from owner-rulings.md line 1550"
     }
   ],
-  "summary": "PR 15926: `QOU/BraidsAndKnots/CupAlgebraHilbertInstance.lean` and `QOU/GrobnerShirshov/HomogeneousGrading.lean` (finrank counts of graded pieces) admitted past the…",
+  "summary": "Strangler admits are temporary",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1547",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1550",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,13 +89,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15926",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

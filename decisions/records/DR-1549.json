@@ -3,12 +3,12 @@
   "id": "DR-1549",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The per-nucleon pole-order conjecture becomes a proposition: the order of the atom trace at any place is affine in (Z, N), and the pole order at u = 0 is 12Z + 20N + 14 for the…",
-  "decides": "The per-nucleon pole-order conjecture becomes a proposition: the order of the atom trace at any place is affine in (Z, N), and the pole order at u = 0 is 12Z + 20N + 14 for the…",
-  "statement": "The per-nucleon pole-order conjecture becomes a proposition: the order of the atom trace at any place is affine in (Z, N), and the pole order at u = 0 is 12Z + 20N + 14 for the production word in convention D; the old 18Z + 21N + 1 and its two tables go to fsh-guts.",
+  "title": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
+  "decides": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
+  "statement": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays.",
   "topics": [
     "decision-cards",
-    "conjectures"
+    "mass"
   ],
   "participants": [
     {
@@ -28,18 +28,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1427",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1427"
+      "ref": "docs/coordination/owner-rulings.md#L1430",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1430"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ihlj"
+      "kind": "pull-request",
+      "ref": "#14936",
+      "url": "https://github.com/litlfred/qou/pull/14936"
     },
     {
       "kind": "file",
-      "ref": "thread \"Prove the nuclear pole-order pullbacks\"; bean qou-ihlj"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -56,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1427"
+      "note": "from owner-rulings.md line 1430"
     }
   ],
-  "summary": "The per-nucleon pole-order conjecture becomes a proposition: the order of the atom trace at any place is affine in (Z, N), and the pole order at u = 0 is 12Z + 20N + 14 for the…",
+  "summary": "The per-nucleon channel sums are regular (Frobenius, dimension-weighted) traces in the Hecke category, so the proton sum is a = −h³/4 with h = q − q⁻¹; b = −3h[2]²/4 stays",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1427",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1430",
   "tags": {
     "roles": [
       "adjudicator",
@@ -86,6 +87,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14936",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,15 +3,12 @@
   "id": "DR-1420",
   "status": "decided",
   "kind": "ruling",
-  "title": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of…",
-  "decides": "How should the new Identification kind be built?",
-  "statement": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of Conditional on the accuracy page, into a new kind, Identification.",
+  "title": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman…",
+  "decides": "Which Bohr and Zeeman work should I start as a draft math PR?",
+  "statement": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman algebra), then C (g = 2 from the U(1)-twisted categorical Dirac square); a Bohr-model subsection is added and every gap is stated formally.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "accuracy",
-    "conjectures",
-    "knots",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -30,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "New kind, ident: labels",
+      "label": "A, B, then C (g = 2 from Dirac)",
       "chosen": true
     }
   ],
@@ -38,15 +35,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L100",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L100",
-      "quote": "so when it is an identification, we should move them away from Conejcture or Conditional to \\\"Idenification\\\" … work newly tractable. … New kind, ident: labels"
+      "ref": "docs/coordination/owner-rulings.md#L60",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L60",
+      "quote": "A, B, then C (g = 2 from Dirac) … add in subsection on Bohr model and derive what we can.. formal state gaps. … The natural route to g = 2 is to square the categorical Dirac operator with a U(1) twist--> should we be using this all over?"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "project file `identification-kind-2026-12-15/criterion-and-rows.md`; `folio-assistant-sci/schemas/mathpaper-vocabulary.ts` (`conjectureKind`); `notation/glossary-estimate-status.md`"
+      "ref": "`/mnt/project-files/bohr-zeeman-2026-12-15/report.md`; branch `claude/bohr-model-zeeman-2026-12-15`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -63,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 100"
+      "note": "from owner-rulings.md line 60"
     }
   ],
-  "summary": "A claim that is an identification (a reading that maps a proved or defined algebraic object to a physical quantity, or a numerical match) moves out of Conjecture, and out of…",
+  "summary": "Bohr hydrogen and Zeeman: a draft math PR in three steps, A (Bohr block: energies, radii n²a₀, virial, Rydberg formula from the proved pieces), B (normal and Landé Zeeman…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L100",
+  "targetLabel": "docs/coordination/owner-rulings.md#L60",
   "tags": {
     "roles": [
       "adjudicator",

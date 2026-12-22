@@ -3,15 +3,16 @@
   "id": "DR-1814",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Prove the two-row branching rule for the nucleon block trace, not just cite it (work item `qou-3egm`)",
-  "decides": "Prove the two-row branching rule for the nucleon block trace, not just cite it (work item `qou-3egm`)",
-  "statement": "Prove the two-row branching rule for the nucleon block trace, not just cite it (work item `qou-3egm`).",
+  "title": "Hold qou-mxnu (the (4,1) Wedderburn block pin under the α_EM chain qou-3l2l) with the other α beans: tracked, no work",
+  "decides": "Hold qou-mxnu (the (4,1) Wedderburn block pin under the α_EM chain qou-3l2l) with the other α beans: tracked, no work",
+  "statement": "Hold qou-mxnu (the (4,1) Wedderburn block pin under the α_EM chain qou-3l2l) with the other α beans: tracked, no work.",
   "topics": [
     "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "nuclear",
-    "conjectures",
+    "alpha-em",
+    "q0",
+    "rh",
     "swarm"
   ],
   "participants": [
@@ -32,23 +33,22 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1637",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1637",
-      "quote": "Also prove the branching rule"
+      "ref": "docs/coordination/owner-rulings.md#L1635",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1635"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAvsVJhvcghX2pdSaYa1xeZ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJiRd5CogA3FwxXFXAxUK6M"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-3egm"
+      "ref": "qou-mxnu"
     },
     {
       "kind": "bean",
-      "ref": "qou-qy9v"
+      "ref": "qou-3l2l"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1637"
+      "note": "from owner-rulings.md line 1635"
     }
   ],
-  "summary": "Prove the two-row branching rule for the nucleon block trace, not just cite it (work item `qou-3egm`)",
+  "summary": "Hold qou-mxnu (the (4,1) Wedderburn block pin under the α_EM chain qou-3l2l) with the other α beans: tracked, no work",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1637",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1635",
   "tags": {
     "roles": [
       "adjudicator",

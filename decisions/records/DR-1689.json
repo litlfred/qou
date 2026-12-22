@@ -3,14 +3,13 @@
   "id": "DR-1689",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N28 row names the HS compatibility condition as a choice",
-  "decides": "N28 row names the HS compatibility condition as a choice",
-  "statement": "N28 row names the HS compatibility condition as a choice.",
+  "title": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
+  "decides": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
+  "statement": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹.",
   "topics": [
+    "lean",
     "pull-requests",
-    "decision-cards",
-    "named-choices",
-    "terminology"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -26,17 +25,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Lean PR + restate bridge 2",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1559",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1559",
-      "quote": "Add the sentence (follow-up PR)"
+      "ref": "docs/coordination/owner-rulings.md#L1562",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1562",
+      "quote": "Lean PR + restate bridge 2"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuYAWqoiAHFpkMTCoq35Ye8m"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMCsFnnbtg5QoqNepd5Zjk8A"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Derive generations, chirality and mixing\""
     }
   ],
   "decidedAt": "2026-12-19",
@@ -53,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1559"
+      "note": "from owner-rulings.md line 1562"
     }
   ],
-  "summary": "N28 row names the HS compatibility condition as a choice",
+  "summary": "CKM bridge 2 restated: the transcribed cup is Bring's intersection form with the real line weighted by q⁻¹",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1559",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1562",
   "tags": {
     "roles": [
       "adjudicator",

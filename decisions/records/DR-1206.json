@@ -2,14 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1206",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
-  "decides": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
-  "statement": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none.",
+  "kind": "ruling",
+  "title": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean…",
+  "decides": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean…",
+  "statement": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean, provedIn citation); statement changes and reclassifications to conjecture go back to the owner as card questions; narrative–Lean agreement recorded by an independent reviewer.",
   "topics": [
-    "beans",
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "accuracy",
+    "paper",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -34,7 +36,7 @@
   ],
   "options": [
     {
-      "label": "Keep open; list 4 candidates, none selected (Recommended)",
+      "label": "Revive 3 drafts, then drain 194 (Recommended)",
       "chosen": true
     }
   ],
@@ -42,19 +44,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1222",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1222",
-      "quote": "Keep open; list 4 candidates, none selected (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L201",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L201",
+      "quote": "Revive 3 drafts, then drain 194 (Recommended) … send agent to drain backlog"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-d69e"
-    },
-    {
       "kind": "file",
-      "ref": "coordinator thread; gap-scout 2026-12-10 §B C5"
+      "ref": "`docs/audits/result-completeness-baseline.json`; `scripts/result-completeness-ratchet.py`"
     }
   ],
   "decidedAt": "2026-12-10",
@@ -71,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1222"
+      "note": "from owner-rulings.md line 201"
     }
   ],
-  "summary": "sin²θ_W row (Table 3.7c): keep it open, list the four candidate RG periods, select none",
+  "summary": "Drain the result-completeness backlog (baseline 194) in batches of at most 15 blocks per draft PR, Vol I–II first; cheapest honest fix per block (narrative proof, ring-first Lean…",
   "createdAt": "2026-12-10",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1222",
+  "targetLabel": "docs/coordination/owner-rulings.md#L201",
   "tags": {
     "roles": [
       "adjudicator",

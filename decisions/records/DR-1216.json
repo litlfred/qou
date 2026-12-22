@@ -3,11 +3,14 @@
   "id": "DR-1216",
   "status": "decided",
   "kind": "ruling",
-  "title": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
-  "decides": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
-  "statement": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled reading in the production row, the preregistration note and the proposition.",
+  "title": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
+  "decides": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
+  "statement": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure (ring-first Lean where it is a statement), and a preregistered pairing arm only if the coefficient is derived (no fitting).",
   "topics": [
+    "lean",
     "decision-cards",
+    "accuracy",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -32,7 +35,7 @@
   ],
   "options": [
     {
-      "label": "Option A: shape theorem, G a labelled reading (Recommended)",
+      "label": "Derived pairing gap (Recommended)",
       "chosen": true
     }
   ],
@@ -40,20 +43,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L226",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L226",
-      "quote": "Option A: shape theorem, G a labelled reading (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L229",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L229",
+      "quote": "Derived pairing gap (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13409",
-      "url": "https://github.com/litlfred/qou/pull/13409"
+      "kind": "bean",
+      "ref": "qou-r6r0"
     },
     {
       "kind": "file",
-      "ref": "PR #13409"
+      "ref": "docs/audits/2026-12-11-derived-pairing-gap.md; bean `qou-r6r0`"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -70,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 226"
+      "note": "from owner-rulings.md line 229"
     }
   ],
-  "summary": "Pairing strength: option B is closed (contact counting gives a gap ∝ 1/A with no Ω, so G·A is not derivable that way); the shape stays a theorem (Δ = GΩ/2) and G is a labelled…",
+  "summary": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L226",
+  "targetLabel": "docs/coordination/owner-rulings.md#L229",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,13 +108,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13409",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

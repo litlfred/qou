@@ -3,13 +3,13 @@
   "id": "DR-1291",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
-  "decides": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
-  "statement": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired.",
+  "title": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
+  "decides": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
+  "statement": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit.",
   "topics": [
     "pull-requests",
-    "named-choices",
-    "swarm"
+    "decision-cards",
+    "named-choices"
   ],
   "participants": [
     {
@@ -25,24 +25,34 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "All three (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1258",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1258",
-      "quote": "approved. keep going"
+      "ref": "docs/coordination/owner-rulings.md#L1261",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1261",
+      "quote": "All three (Recommended)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuC4Ln8ghzqU73AiKUkyEN1v"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14160",
-      "url": "https://github.com/litlfred/qou/pull/14160"
+      "ref": "#14071",
+      "url": "https://github.com/litlfred/qou/pull/14071"
     },
     {
       "kind": "file",
-      "ref": "thread \"Settle weak carrier and EM exponent\""
+      "ref": "thread \"Close the N-table choices\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -59,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1258"
+      "note": "from owner-rulings.md line 1261"
     }
   ],
-  "summary": "Register note approved: N66 and N32 are consistent and, under root-weighted hopping, share the root choice; neither row is retired",
+  "summary": "Register edits approved: N34 is labelled a Reading, S_cell and λ stay one datum, and the power-counting cut (D = 4) becomes counted choice N63 with a baseline admit",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1258",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1261",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14160",
+        "id": "14071",
         "provider": "github",
         "repo": "litlfred/qou"
       }

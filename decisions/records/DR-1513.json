@@ -3,16 +3,13 @@
   "id": "DR-1513",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
-  "decides": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
-  "statement": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2.",
+  "title": "An interaction is a U_q(sl_2)-module map between tensor powers; item 3 holds with tangles (Temperley-Lieb, cited); braid words alone change no quantum number",
+  "decides": "An interaction is a U_q(sl_2)-module map between tensor powers; item 3 holds with tangles (Temperley-Lieb, cited); braid words alone change no quantum number",
+  "statement": "An interaction is a U_q(sl_2)-module map between tensor powers; item 3 holds with tangles (Temperley-Lieb, cited); braid words alone change no quantum number.",
   "topics": [
     "decision-cards",
-    "mass",
-    "alpha-em",
-    "q0",
     "conjectures",
-    "swarm"
+    "knots"
   ],
   "participants": [
     {
@@ -28,30 +25,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Add proposition, fix mu_n",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1390",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1390",
-      "quote": "Add proposition, fix mu_n"
+      "ref": "docs/coordination/owner-rulings.md#L1393",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1393"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14986",
-      "url": "https://github.com/litlfred/qou/pull/14986"
+      "ref": "#14939",
+      "url": "https://github.com/litlfred/qou/pull/14939"
     },
     {
       "kind": "file",
-      "ref": "PR #14986, `prop:nucleon-q-tensor-element`, `conj:shared-spin-isospin-element`"
+      "ref": "thread \"Define and report the T3 braid conjectures\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1390"
+      "note": "from owner-rulings.md line 1393"
     }
   ],
-  "summary": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
+  "summary": "An interaction is a U_q(sl_2)-module map between tensor powers; item 3 holds with tangles (Temperley-Lieb, cited); braid words alone change no quantum number",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1390",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1393",
   "tags": {
     "roles": [
       "adjudicator",
@@ -101,7 +91,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14986",
+        "id": "14939",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -2,14 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1825",
   "status": "decided",
-  "kind": "ruling",
-  "title": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
-  "decides": "Which vertical weight should fix the chart, and therefore ν_q?",
-  "statement": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with c_q = 1. Draft wording for `def:q-navier-stokes` and a corrected `rem:planck-reynolds` (single chart: Re(N) = 2N, independent of q) go on PR #13091 for block-by-block review.",
+  "kind": "standing-rule",
+  "title": "Restate the trace–counit convergence conjecture on the full twist, not retire it",
+  "decides": "Restate the trace–counit convergence conjecture on the full twist, not retire it",
+  "statement": "Restate the trace–counit convergence conjecture on the full twist, not retire it.",
   "topics": [
     "pull-requests",
+    "beans",
     "decision-cards",
-    "swarm"
+    "q0",
+    "conjectures"
   ],
   "participants": [
     {
@@ -25,49 +27,34 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "q-connection: Reeb step weight ħ_q",
-      "chosen": true
-    },
-    {
-      "label": "Exterior derivative: weight 1",
-      "chosen": false
-    },
-    {
-      "label": "Record only, change nothing",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L189",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L189",
-      "quote": "q-connection: Reeb step weight ħ_q"
+      "ref": "docs/coordination/owner-rulings.md#L1646",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1646"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgGTzA1Scse8Xq71rzo1JoY3"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13091",
-      "url": "https://github.com/litlfred/qou/pull/13091"
+      "ref": "#17272",
+      "url": "https://github.com/litlfred/qou/pull/17272"
     },
     {
       "kind": "bean",
-      "ref": "qou-0nqs"
-    },
-    {
-      "kind": "file",
-      "ref": "`docs/audits/2026-12-07-nu-q-which-half.md` §8–§9; PR #13091; bean `qou-0nqs`"
+      "ref": "qou-hpwf"
     }
   ],
-  "decidedAt": "2026-12-07",
-  "raisedAt": "2026-12-07",
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
   "history": [
     {
-      "at": "2026-12-07",
+      "at": "2026-12-22",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -77,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 189"
+      "note": "from owner-rulings.md line 1646"
     }
   ],
-  "summary": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
-  "createdAt": "2026-12-07",
-  "priority": "high",
+  "summary": "Restate the trace–counit convergence conjecture on the full twist, not retire it",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L189",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1646",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,7 +97,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13091",
+        "id": "17272",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -32,7 +32,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L901",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L901",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L901",
       "quote": "We need a QA report that looks through a map paper and looks for any mathematical terms and make sure that they exist in the glossary and that that glossary has a linked leaned in definition to go with that term so it's absolutely clear what's being talked about. There needs to be a QA report as well as authoring agentics skills around this. Is part of the authoring and publishing process. This should include things like commutative ring category or what. Not. What I'd like to do for now is to link to the bibliography for the various knowledge graphs including the fork litlfred/mathlib4"
     }
   ],

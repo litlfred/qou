@@ -3,12 +3,14 @@
   "id": "DR-1812",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the…",
-  "decides": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the…",
-  "statement": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the linked declaration covers both claims of the statement; no statement change.",
+  "title": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
+  "decides": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
+  "statement": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse is retired to fsh-guts.",
   "topics": [
     "lean",
-    "decision-cards"
+    "beans",
+    "decision-cards",
+    "swarm"
   ],
   "participants": [
     {
@@ -24,18 +26,22 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1635",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1635"
+      "ref": "docs/coordination/owner-rulings.md#L1633",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1633"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV8Wd7QbV3U3hBq44H22jbw"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "PR (q-heat combined theorem)"
+      "kind": "bean",
+      "ref": "qou-bk8c"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -52,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1635"
+      "note": "from owner-rulings.md line 1633"
     }
   ],
-  "summary": "`prop:q-heat-equation-exists` links a combined Lean theorem, `QOU.QHeatEquation.exists_solution_both` (the conjunction of `exists_solution` and `exists_solution_ordinary`), so the…",
+  "summary": "Restore Theorem 8 (Buchberger) of unital-groebner-bases as the equivalence; the converse is proved in Lean (`UGB.UnitalGroebner.BuchbergerConverse`), and conj:buchberger-converse…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1635",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1633",
   "tags": {
     "roles": [
       "adjudicator",

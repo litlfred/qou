@@ -3,13 +3,12 @@
   "id": "DR-1802",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
-  "decides": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
-  "statement": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n).",
+  "title": "Open the least-action wrap-up math PR with all three blocks",
+  "decides": "Open the least-action wrap-up math PR with all three blocks",
+  "statement": "Open the least-action wrap-up math PR with all three blocks:",
   "topics": [
-    "beans",
-    "decision-cards",
-    "nuclear"
+    "pull-requests",
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,27 +28,27 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1625",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1625",
-      "quote": "Hold, investigate first"
+      "ref": "docs/coordination/owner-rulings.md#L1621",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1621"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg5udroJoR1s6vmBLTMGspxJ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1umffCpEga9WngLzM7fFwh"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-hpwf"
+      "kind": "pull-request",
+      "ref": "#16232",
+      "url": "https://github.com/litlfred/qou/pull/16232"
     },
     {
       "kind": "bean",
-      "ref": "qou-bg3w"
+      "ref": "qou-0fgy"
     },
     {
       "kind": "file",
-      "ref": "`nuclear-interactions/qbeta-counit-closed-form.*`; bean qou-hpwf"
+      "ref": "thread \"Formalise least action as a categorical principle\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -66,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1625"
+      "note": "from owner-rulings.md line 1621"
     }
   ],
-  "summary": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
+  "summary": "Open the least-action wrap-up math PR with all three blocks",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1625",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1621",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +95,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16232",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

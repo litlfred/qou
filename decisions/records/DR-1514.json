@@ -3,14 +3,13 @@
   "id": "DR-1514",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "alpha-k: split into a proved proposition (unique Jones–Markov weights, Lean n ≤ 5, cited for all n) and a conjecture that keeps only the α_k step",
-  "decides": "alpha-k: split into a proved proposition (unique Jones–Markov weights, Lean n ≤ 5, cited for all n) and a conjecture that keeps only the α_k step",
-  "statement": "alpha-k: split into a proved proposition (unique Jones–Markov weights, Lean n ≤ 5, cited for all n) and a conjecture that keeps only the α_k step.",
+  "title": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
+  "decides": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
+  "statement": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items.",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
-    "alpha-em",
-    "conjectures"
+    "mass"
   ],
   "participants": [
     {
@@ -26,30 +25,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Split: proposition plus conjecture",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1391",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1391",
-      "quote": "Split: proposition plus conjecture"
+      "ref": "docs/coordination/owner-rulings.md#L1394",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1394"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14986",
-      "url": "https://github.com/litlfred/qou/pull/14986"
+      "ref": "#14939",
+      "url": "https://github.com/litlfred/qou/pull/14939"
     },
     {
       "kind": "file",
-      "ref": "PR #14986, `prop:jones-markov-weights-unique`, `conj:alpha-k-derivation-procedure`"
+      "ref": "thread \"Define and report the T3 braid conjectures\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -66,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1391"
+      "note": "from owner-rulings.md line 1394"
     }
   ],
-  "summary": "alpha-k: split into a proved proposition (unique Jones–Markov weights, Lean n ≤ 5, cited for all n) and a conjecture that keeps only the α_k step",
+  "summary": "The T3 changes go up as three draft PRs: Standard Model items, analysis items, mass-theory items",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1391",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1394",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,7 +91,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14986",
+        "id": "14939",
         "provider": "github",
         "repo": "litlfred/qou"
       }

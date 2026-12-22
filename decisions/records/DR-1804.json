@@ -3,13 +3,15 @@
   "id": "DR-1804",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The next port-cap gap is the edge rule: prove in Lean, ring-first, that `min(c_u, c_v)` is attained by a joint placement for any two end placements (comonotone coupling); math PR…",
-  "decides": "Which port-cap gap should I attack next?",
-  "statement": "The next port-cap gap is the edge rule: prove in Lean, ring-first, that `min(c_u, c_v)` is attained by a joint placement for any two end placements (comonotone coupling); math PR with a one-line block update.",
+  "title": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
+  "decides": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
+  "statement": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes.",
   "topics": [
-    "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
+    "mass",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -26,41 +28,27 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Edge min attained, Lean (Rec.)",
-      "chosen": true
-    },
-    {
-      "label": "Split from channel energies",
-      "chosen": false
-    },
-    {
-      "label": "Saturation from the trace",
-      "chosen": false
-    },
-    {
-      "label": "Stop here",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1627",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1627",
-      "quote": "Edge min attained, Lean (Rec.)"
+      "ref": "docs/coordination/owner-rulings.md#L1623",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1623",
+      "quote": "Draft PR with the sentence"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgY4wsWpvMFLGMEw638LPCBX"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-6ldx"
+      "ref": "qou-0whz"
     },
     {
       "kind": "file",
-      "ref": "bean qou-6ldx; `QOU/Nuclear/PortCapEdgeMin.lean`"
+      "ref": "`def:beta-decay-skein`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -77,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1627"
+      "note": "from owner-rulings.md line 1623"
     }
   ],
-  "summary": "The next port-cap gap is the edge rule: prove in Lean, ring-first, that `min(c_u, c_v)` is attained by a joint placement for any two end placements (comonotone coupling); math PR…",
+  "summary": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1627",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1623",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,10 +3,11 @@
   "id": "DR-1316",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
-  "decides": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
-  "statement": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted.",
+  "title": "No ruling on a second Higgs doublet: all options stay open",
+  "decides": "No ruling on a second Higgs doublet: all options stay open",
+  "statement": "No ruling on a second Higgs doublet: all options stay open.",
   "topics": [
+    "lean",
     "decision-cards",
     "named-choices",
     "swarm"
@@ -25,34 +26,36 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Keep hypercubic",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1284",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1284",
-      "quote": "Keep hypercubic"
+      "ref": "docs/coordination/owner-rulings.md#L1287",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1287",
+      "quote": "keep all options open. no ruling.."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2yAUvCo4p6ytFahMpkuiPB"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuTCYHquzHLdnYWfU4wFDiKd"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNaUEHHuDMBrrBxcrnNGBAm"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14183",
-      "url": "https://github.com/litlfred/qou/pull/14183"
+      "ref": "#14160",
+      "url": "https://github.com/litlfred/qou/pull/14160"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-odi6"
     },
     {
       "kind": "file",
-      "ref": "PR #14183, audit 2026-12-13-n64 §11"
+      "ref": "PR #14160, bean `qou-odi6`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -69,14 +72,20 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1284"
+      "note": "from owner-rulings.md line 1287"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "note": "ledger marks this superseded; successor not resolved automatically"
     }
   ],
-  "summary": "N64: the point group stays hypercubic; F₄ (hypercubic plus the reflection in (1,1,1,1)/2, isotropic through k⁴) is recorded as the upgrade path, not adopted",
+  "summary": "No ruling on a second Higgs doublet: all options stay open",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1284",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1287",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +111,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14183",
+        "id": "14160",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,13 +3,12 @@
   "id": "DR-1243",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old…",
-  "decides": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old…",
-  "statement": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old numbers are now computed from it: \"Calibration cross-check, fails ×1.023\" (was ×2.404) and the neutron row \"residual (−18.35 ppm)\" (was −486.3 ppm).",
+  "title": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
+  "decides": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
+  "statement": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster. The measured counts (21 files, 51 hits) are admitted once with `--rebaseline --admit` as a designed \"detector widened\" admit; from then on they only drain.",
   "topics": [
     "decision-cards",
-    "nuclear",
-    "mass",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Regenerate + fix labels (Recommended)",
+      "label": "Also cvxpy/Clarabel",
       "chosen": true
     }
   ],
@@ -36,19 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1235",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1235",
-      "quote": "Regenerate + fix labels (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1238",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1238",
+      "quote": "Also cvxpy/Clarabel"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13529",
+      "url": "https://github.com/litlfred/qou/pull/13529"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-afvn"
+      "ref": "qou-9l34"
     },
     {
       "kind": "file",
-      "ref": "bean qou-afvn; Annex A tables"
+      "ref": "bean qou-9l34; skill `strangler-guard`; PR #13529"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -65,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1235"
+      "note": "from owner-rulings.md line 1238"
     }
   ],
-  "summary": "The 8 stale hard-coded Annex A cells (Q_β, Δm_np, m_n, neutron nuclide row, m_K/m_π, nuclide σ) are regenerated from the current witness, and the two labels that quoted old…",
+  "summary": "The nonexact-compute ratchet counts float LP/SDP solves: scipy `linprog` / `milp` and cvxpy `cp.Problem` / `clarabel.DefaultSolver` join the `fit` cluster",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1235",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1238",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13529",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

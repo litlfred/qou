@@ -3,13 +3,15 @@
   "id": "DR-1230",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
-  "decides": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
-  "statement": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear trace, so the toy model's trace is a `LinearMap`; the assembly itself is T2.",
+  "title": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "decides": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
+  "statement": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language sweep) and close the old PRs; hand-merge #10117, #13223, #13181, #13027, #11832.",
   "topics": [
     "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "mass"
+    "terminology"
   ],
   "participants": [
     {
@@ -27,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Admit it at T3",
+      "label": "Redo 3 sweeps, hand-merge 5",
       "chosen": true
     }
   ],
@@ -35,24 +37,59 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1197",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1197",
-      "quote": "Admit it at T3"
+      "ref": "docs/coordination/owner-rulings.md#L1200",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1200",
+      "quote": "Redo 3 sweeps, hand-merge 5"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAQApsdnGHjTcBSjy9aWEr8"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8znAuqKMYASAwL9KAZks22"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13161",
-      "url": "https://github.com/litlfred/qou/pull/13161"
+      "ref": "#9400",
+      "url": "https://github.com/litlfred/qou/pull/9400"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10305",
+      "url": "https://github.com/litlfred/qou/pull/10305"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11106",
+      "url": "https://github.com/litlfred/qou/pull/11106"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10117",
+      "url": "https://github.com/litlfred/qou/pull/10117"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13223",
+      "url": "https://github.com/litlfred/qou/pull/13223"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13181",
+      "url": "https://github.com/litlfred/qou/pull/13181"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13027",
+      "url": "https://github.com/litlfred/qou/pull/13027"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11832",
+      "url": "https://github.com/litlfred/qou/pull/11832"
     },
     {
       "kind": "file",
-      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #13161"
+      "ref": "thread \"Finish producer PRs and triage stale drafts\""
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,14 +106,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1197"
+      "note": "from owner-rulings.md line 1200"
     }
   ],
-  "summary": "The Bridge A two-eigenvalue model (`QOU/MassTheory/BridgeAAssemblyModel.lean`, #13161) is admitted at pre-transcription stage T3: the upstream `MarkovTrace` takes an `R`-linear…",
+  "summary": "Heavily conflicted old drafts: redo the three mechanical sweeps fresh on main (#9400 Lean v4.35 + Verso, #10305 aether deformation parameter rename, #11106 superseded-language…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1197",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1200",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +139,49 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13161",
+        "id": "9400",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10305",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11106",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13223",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13181",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13027",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11832",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,14 +3,13 @@
   "id": "DR-1238",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is…",
-  "decides": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is…",
-  "statement": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is traceless).",
+  "title": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as…",
+  "decides": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as…",
+  "statement": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as printed (T4), recorded in `docs/audits/pre-transcription-baseline.json` with a `Strangler-admit:` line.",
   "topics": [
-    "pull-requests",
     "decision-cards",
-    "knots",
-    "swarm"
+    "paper",
+    "transcendental"
   ],
   "participants": [
     {
@@ -28,11 +27,7 @@
   ],
   "options": [
     {
-      "label": "Habiro cyclotomic evaluation",
-      "chosen": true
-    },
-    {
-      "label": "Open PR, restate as prop",
+      "label": "Admit as a cited transcription",
       "chosen": true
     }
   ],
@@ -40,23 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1225",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1225",
-      "quote": "Habiro cyclotomic evaluation … Open PR, restate as prop"
+      "ref": "docs/coordination/owner-rulings.md#L1228",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1228",
+      "quote": "Admit as a cited transcription"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2pK5oHzN4MCfj14kydSCYQ"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6VzVr4ydry23No1cyW6quv"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMTpEEf2FQKAhkFBeKZH5h2y"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#10504",
+      "url": "https://github.com/litlfred/qou/pull/10504"
+    },
+    {
       "kind": "file",
-      "ref": "docs/audits/2026-12-04-mtower-m2-premise-p-descent.md §9"
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #10504"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -73,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1225"
+      "note": "from owner-rulings.md line 1228"
     }
   ],
-  "summary": "Knotted transients are evaluated in Habiro's cyclotomic expansion; `conj:descended-level-zero` becomes `prop:descended-level-zero` (in the Habiro evaluation every transient is…",
+  "summary": "#10504 (Riera–Rodríguez integer S₅ action on H₁(Bring, ℤ)) is admitted past the pre-transcription ratchet as a cited transcription: the paper's 8×8 integer matrices stay as…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1225",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1228",
   "tags": {
     "roles": [
       "adjudicator",
@@ -103,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10504",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

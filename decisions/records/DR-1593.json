@@ -3,15 +3,11 @@
   "id": "DR-1593",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Dec 10 remark \"there is no natural pullback of G = Aut(τ) to A\" is reworded: G does not pull back to A, but its coordinate coalgebra does, as the image of the…",
-  "decides": "The Dec 10 remark \"there is no natural pullback of G = Aut(τ) to A\" is reworded: G does not pull back to A, but its coordinate coalgebra does, as the image of the…",
-  "statement": "The Dec 10 remark \"there is no natural pullback of G = Aut(τ) to A\" is reworded: G does not pull back to A, but its coordinate coalgebra does, as the image of the matrix-coefficient map L_V → A from the internal coend L = ∫^X X ⊗ ᘁX. The map is pre-τ: it needs only a frame coaction natural for every morphism and duals of the objects used. It is dinatural with FRT relations, a coalgebra map for a coassociative coaction, and multiplicative for Majid's transmuted (braided) product on L when the coaction on X ⊗ Y is the product coaction. After τ it becomes O_q(SU(2)) → τ(A) (`coendEquiv`). The vacuum chapter's ambient hypothesis (duals only for the strand V and the truncations A≤J, kernels of μ split in the Karoubi envelope) is named \"jet-rigid\".",
+  "title": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
+  "decides": "How should the g_A depletion (Jones-Wenzl trace) be treated?",
+  "statement": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards",
-    "paper",
-    "knots"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,23 +25,31 @@
   ],
   "options": [
     {
-      "label": "Research it, Lean first",
+      "label": "Look for a selection rule first",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1453",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1453",
-      "quote": "Research it, Lean first … Reword it … Multiplicativity first, then PR … Jet-rigid"
+      "ref": "docs/coordination/owner-rulings.md#L1456",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1456",
+      "quote": "Look for a selection rule first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMYW62ddtx2t6g18scPGEiwE"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-wk5c"
+    },
+    {
       "kind": "file",
-      "ref": "Lean `QOU/PreTranscription/T0FrameMatrixCoefficients.lean` (`coeff_dinatural`, `coeff_frt`, `coeff_comul`, `slide`, `coeffP_tensor`); remark `rem:internal-coend-reflection-equation-algebra`; plan doc \"Vol I work plan: dynamics of the vacuum\""
+      "ref": "thread \"Derive generations, chirality and mixing\"; `docs/audits/2026-12-18-sm-conditional-vud-ga.md`; bean qou-wk5c"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -62,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1453"
+      "note": "from owner-rulings.md line 1456"
     }
   ],
-  "summary": "The Dec 10 remark \"there is no natural pullback of G = Aut(τ) to A\" is reworded: G does not pull back to A, but its coordinate coalgebra does, as the image of the…",
+  "summary": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1453",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1456",
   "tags": {
     "roles": [
       "adjudicator",

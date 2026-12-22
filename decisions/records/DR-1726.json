@@ -3,13 +3,16 @@
   "id": "DR-1726",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno…",
-  "decides": "Only Milnor's curvature bridge and Drinfeld–Kohno still lack Lean. What next?",
-  "statement": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno (`prop:drinfeld-kohno-theorem`, qou-86jb).",
+  "title": "PR 14119 approved to merge",
+  "decides": "PR 14119 approved to merge",
+  "statement": "PR 14119 approved to merge.",
   "topics": [
     "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "conjectures",
+    "nuclear",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -26,26 +29,17 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1588",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1588"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-63xn"
+      "ref": "docs/coordination/owner-rulings.md#L1591",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1591",
+      "quote": "Merge it"
     },
     {
-      "kind": "bean",
-      "ref": "qou-86jb"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Make the conjecture carriers honest statements\""
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgF8bYZTtHMU322SYumnU57N"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -62,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1588"
+      "note": "from owner-rulings.md line 1591"
     }
   ],
-  "summary": "Build Lean for the last two slice-04 cited results, Milnor's total-curvature bridge (`prop:milnor-total-curvature-bridge`, qou-63xn) first, then Drinfeld–Kohno…",
+  "summary": "PR 14119 approved to merge",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1588",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1591",
   "tags": {
     "roles": [
       "adjudicator",

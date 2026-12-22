@@ -3,15 +3,16 @@
   "id": "DR-1697",
   "status": "decided",
   "kind": "ruling",
-  "title": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
-  "decides": "Start a new 12-hour merge grant for the steward?",
-  "statement": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes.",
+  "title": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
+  "decides": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
+  "statement": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the Lean-proved `lem:degree-max-plus-homomorphism`, and `conj:least-action-principle` (tracking bean qou-0fgy), stated on positive (Frobenius-feasible) word sets only, after the preregistered H₃ test (positive words pass 511/511, mixed words fail).",
   "topics": [
-    "merge",
-    "pull-requests",
+    "lean",
+    "beans",
     "decision-cards",
-    "paper",
-    "transcendental"
+    "named-choices",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,19 +28,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Definition, lemma, conjecture",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L67",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L67",
-      "quote": "Grant 12 hours"
+      "ref": "docs/coordination/owner-rulings.md#L66",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L66",
+      "quote": "Definition, lemma, conjecture … What is the 6th? … N12 fix/resolve? … Are shortest words also minimal once quantum pressure positive?"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-0fgy"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Take over the swarm from the handover\" (merge steward)"
+      "ref": "`def:dequantised-action`, `lem:degree-max-plus-homomorphism`, `conj:least-action-principle`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -56,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 67"
+      "note": "from owner-rulings.md line 66"
     }
   ],
-  "summary": "Merge steward grant renewed, 23:06Z 2026-12-20 to about 11:06Z 2026-12-21: gate every ready qou PR in trains and merge each one that passes",
+  "summary": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
   "createdAt": "2026-12-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L67",
+  "targetLabel": "docs/coordination/owner-rulings.md#L66",
   "tags": {
     "roles": [
       "adjudicator",

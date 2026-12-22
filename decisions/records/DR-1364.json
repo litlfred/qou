@@ -3,13 +3,13 @@
   "id": "DR-1364",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10",
-  "decides": "Open a math PR for the abelian Bring braid-image result?",
-  "statement": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10.",
+  "title": "Keep modelling choices open; derive what each reading gives",
+  "decides": "Keep modelling choices open; derive what each reading gives",
+  "statement": "Keep modelling choices open; derive what each reading gives.",
   "topics": [
     "pull-requests",
     "decision-cards",
-    "knots",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -26,37 +26,13 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Open the PR",
-      "chosen": true
-    },
-    {
-      "label": "Hold on the branch",
-      "chosen": false
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1296",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1296",
-      "quote": "Open the PR"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu24x71vThLdR5nJYj4Un663"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "bean",
-      "ref": "qou-60sp"
-    },
-    {
-      "kind": "file",
-      "ref": "bean `qou-60sp`; `docs/audits/2026-12-14-bring-theta-abelian-images.md`"
+      "ref": "docs/coordination/owner-rulings.md#L1299",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1299",
+      "quote": "Keep modeling choices open. See what we can derive"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -73,14 +49,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1296"
+      "note": "from owner-rulings.md line 1299"
     }
   ],
-  "summary": "Open a math PR for the abelian Bring braid-image result: A5-equivariant maps π1(Bring) → B_n with abelian image are trivial for n ≤ 9 and exist (rank 4) for n ≥ 10",
+  "summary": "Keep modelling choices open; derive what each reading gives",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1296",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1299",
   "tags": {
     "roles": [
       "adjudicator",

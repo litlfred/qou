@@ -3,16 +3,13 @@
   "id": "DR-1553",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end…",
-  "decides": "Accept 13 Matrix uses in the state-sum bridge file, PR 14678?",
-  "statement": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end §1 item 3): its lemmas compare entries of the already Matrix-typed `levelMat`, `hol` and `siteWeight`.",
+  "title": "The lepton H₃ formula uses the (2,1) character a·h + 2b in place of z·a + b; the electron value is recomputed",
+  "decides": "The lepton H₃ formula uses the (2,1) character a·h + 2b in place of z·a + b; the electron value is recomputed",
+  "statement": "The lepton H₃ formula uses the (2,1) character a·h + 2b in place of z·a + b; the electron value is recomputed.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "beans",
     "decision-cards",
-    "knots",
-    "swarm"
+    "mass",
+    "terminology"
   ],
   "participants": [
     {
@@ -28,30 +25,22 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Admit as thin coordinate file",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1432",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1432",
-      "quote": "Admit as thin coordinate file"
+      "ref": "docs/coordination/owner-rulings.md#L1434",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1434"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14678",
-      "url": "https://github.com/litlfred/qou/pull/14678"
+      "kind": "bean",
+      "ref": "qou-3d49"
     },
     {
-      "kind": "bean",
-      "ref": "qou-mp3m"
+      "kind": "file",
+      "ref": "thread \"Prove the nuclear pole-order pullbacks\"; bean qou-3d49"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1432"
+      "note": "from owner-rulings.md line 1434"
     }
   ],
-  "summary": "`BraidKnotOctonion/StateSumMarkovTrace.lean` (PR #14678, bean qou-mp3m) is admitted to the matrix-use ratchet with its 13 `Matrix` uses, as a thin coordinate bridge (matrix-to-end…",
+  "summary": "The lepton H₃ formula uses the (2,1) character a·h + 2b in place of z·a + b; the electron value is recomputed",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1432",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1434",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,13 +87,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14678",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

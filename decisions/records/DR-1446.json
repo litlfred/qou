@@ -3,13 +3,19 @@
   "id": "DR-1446",
   "status": "decided",
   "kind": "ruling",
-  "title": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4",
-  "decides": "Start the next Poincaré milestone with which math PR?",
-  "statement": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4.",
+  "title": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the…",
+  "decides": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the…",
+  "statement": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the letter's mapping torus m203, read by a unital readout; given the restated muon premise this is exactly `π = 2F_Bor·μ − 12m_e` (two-pin elimination at the class level). Math PR stacked on #14627; the conjecture, F_Bor and the fitted 12 are unchanged. Research next: weight-0 companion invariants of the Borromean and m203 complements, and the q⁻³ normaliser, each preregistered.",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
+    "mass",
+    "transcendental",
+    "q0",
+    "accuracy",
+    "conjectures",
+    "knots",
+    "rh",
     "swarm"
   ],
   "participants": [
@@ -26,52 +32,28 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "P3: cusp step",
-      "chosen": true
-    },
-    {
-      "label": "P3 + P4 together",
-      "chosen": false
-    },
-    {
-      "label": "Pause after P1+P2",
-      "chosen": false
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L128",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L128",
-      "quote": "P3: cusp step"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgPgkWyHWEoTEabxAWhT4JFk"
+      "ref": "docs/coordination/owner-rulings.md#L131",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L131",
+      "quote": "go … Restate small, then attack"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14506",
-      "url": "https://github.com/litlfred/qou/pull/14506"
+      "ref": "#14627",
+      "url": "https://github.com/litlfred/qou/pull/14627"
     },
     {
-      "kind": "pull-request",
-      "ref": "#14395",
-      "url": "https://github.com/litlfred/qou/pull/14395"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14409",
-      "url": "https://github.com/litlfred/qou/pull/14409"
+      "kind": "bean",
+      "ref": "qou-w9n2"
     },
     {
       "kind": "file",
-      "ref": "issue #14395; plan §4 (PR #14409)"
+      "ref": "plan `docs/audits/2026-12-15-proton-law-plan-of-attack.md`; `QOU/MassTheory/ProtonBlochRelation.lean`; bean qou-w9n2"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -88,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 128"
+      "note": "from owner-rulings.md line 131"
     }
   ],
-  "summary": "After P1+P2 (PR #14506), the Poincaré polyhedron proof continues with milestone P3, the cusp step, as its own PR, ahead of combining P3 with the global step P4",
+  "summary": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L128",
+  "targetLabel": "docs/coordination/owner-rulings.md#L131",
   "tags": {
     "roles": [
       "adjudicator",
@@ -121,19 +103,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14506",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14395",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14409",
+        "id": "14627",
         "provider": "github",
         "repo": "litlfred/qou"
       }

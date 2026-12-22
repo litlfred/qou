@@ -3,11 +3,15 @@
   "id": "DR-1371",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "A handover (swarm work item, steward or sibling section file) older than 2 hours means its agent has stalled; another manager may take over its role and queue",
-  "decides": "A handover (swarm work item, steward or sibling section file) older than 2 hours means its agent has stalled; another manager may take over its role and queue",
-  "statement": "A handover (swarm work item, steward or sibling section file) older than 2 hours means its agent has stalled; another manager may take over its role and queue.",
+  "title": "The hypercharge rows (eightfold item 2 and its ledger row; the SM open-problems row) are restated as derived up to one premise, the neutral line of `V` (part of N12); no second…",
+  "decides": "The hypercharge rows (eightfold item 2 and its ledger row; the SM open-problems row) are restated as derived up to one premise, the neutral line of `V` (part of N12); no second…",
+  "statement": "The hypercharge rows (eightfold item 2 and its ledger row; the SM open-problems row) are restated as derived up to one premise, the neutral line of `V` (part of N12); no second crossing invariant is sought. `SecondCrossingInvariant` is not retired in this PR (option C, retire, was not chosen); its limits are recorded: any witness satisfies `a·w + b·B = 2Q − w`, and it has no instance on states containing a single quark.",
   "topics": [
-    "merge",
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -24,19 +28,29 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Open PR and restate the rows",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1303",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1303",
-      "quote": "The skills and processes should say that handovers are updated every 30 minutes, so if you see something that's been more than an hour or two you know it's installed. … Let's say anything over 2 hrs counts as stalled"
+      "ref": "docs/coordination/owner-rulings.md#L1306",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1306",
+      "quote": "Open PR and restate the rows"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBvz7gu3EPsP5HaXXv8qHh3"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "skills swarm-sibling-launch §1, epic-continuity-and-stall-handover §2"
+      "ref": "thread \"Choose an attack to close the open tables\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -53,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1303"
+      "note": "from owner-rulings.md line 1306"
     }
   ],
-  "summary": "A handover (swarm work item, steward or sibling section file) older than 2 hours means its agent has stalled; another manager may take over its role and queue",
+  "summary": "The hypercharge rows (eightfold item 2 and its ledger row; the SM open-problems row) are restated as derived up to one premise, the neutral line of `V` (part of N12); no second…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1303",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1306",
   "tags": {
     "roles": [
       "adjudicator",

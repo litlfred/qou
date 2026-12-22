@@ -3,11 +3,12 @@
   "id": "DR-1353",
   "status": "decided",
   "kind": "ruling",
-  "title": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
-  "decides": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
-  "statement": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself (`cor:photon-response-hears-chirality`). The \"must hear the bar-symmetrised spectrum\" claim goes to fsh-guts.",
+  "title": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted",
+  "decides": "Admit the thin Jimbo matrix file, or restate Jimbo over Module.End first?",
+  "statement": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted.",
   "topics": [
-    "decision-cards"
+    "decision-cards",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Split into two proved facts",
+      "label": "Restate Jimbo over End first",
       "chosen": true
     }
   ],
@@ -33,15 +34,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L165",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L165",
-      "quote": "Split into two proved facts"
+      "ref": "docs/coordination/owner-rulings.md#L168",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L168",
+      "quote": "Restate Jimbo over End first"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "same thread; step 3 of the drum restatement"
+      "ref": "`docs/audits/2026-12-08-bridge-a-p1-from-aether.md` §2f"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -58,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 165"
+      "note": "from owner-rulings.md line 168"
     }
   ],
-  "summary": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
+  "summary": "The `𝔰𝔩₃` Jimbo realisation of the `A₂` tower is restated over `Module.End` (basis-free) before the tower lands; the thin `Matrix` instance file is not admitted",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L165",
+  "targetLabel": "docs/coordination/owner-rulings.md#L168",
   "tags": {
     "roles": [
       "adjudicator",

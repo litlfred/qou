@@ -3,17 +3,13 @@
   "id": "DR-1607",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
-  "decides": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
-  "statement": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe). Rank W = 3 is derived; N34 keeps only the volume form, non-self-duality and the gl₃ braiding datum.",
+  "title": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "decides": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
+  "statement": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this step.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "paper",
-    "named-choices",
-    "knots",
-    "swarm"
+    "conjectures",
+    "terminology"
   ],
   "participants": [
     {
@@ -31,11 +27,7 @@
   ],
   "options": [
     {
-      "label": "Colour ring Noetherian + Koszul",
-      "chosen": true
-    },
-    {
-      "label": "Extend 3(b), retire rank clause",
+      "label": "Seek covariance in vacuum ring",
       "chosen": true
     }
   ],
@@ -43,23 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1475",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1475",
-      "quote": "Colour ring Noetherian + Koszul … Extend 3(b), retire rank clause"
+      "ref": "docs/coordination/owner-rulings.md#L1478",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1478",
+      "quote": "Seek covariance in vacuum ring"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMDidyw9tdwpeqr7zh3yMvrw"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSpFkHXJ95PtnmMnDK7xAyK"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM6rugsXXLeo7mjNCHhu3p8r"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15461",
+      "url": "https://github.com/litlfred/qou/pull/15461"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Derive colour rank from a Noetherian colour ring\""
+      "ref": "`docs/audits/2026-12-18-sm-conditional-ckm.md` §6f; Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean` §13; PR #15461"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -76,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1475"
+      "note": "from owner-rulings.md line 1478"
     }
   ],
-  "summary": "Colour case of condition 3(b): the colour vacuum ring R⟨τ(W)⟩/(∂w) is Noetherian and Koszul (clause 4 of def:flavoured-quantum-observable-universe)",
+  "summary": "Seek the coupling-covariance rule inside the vacuum-ring formalism before naming any new premise; the conjecture statement of `conj:ckm-hodge-dual-coupling` is not changed in this…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1475",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1478",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15461",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

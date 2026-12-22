@@ -3,16 +3,13 @@
   "id": "DR-1582",
   "status": "decided",
   "kind": "ruling",
-  "title": "The paper is three volumes after front matter: Volume I Mechanics (the vacuum, braid interactions, models, three-dimensional quantum geometry; no particle named), Volume II…",
-  "decides": "Start moving blocks and writing the Vol II definitions chapter?",
-  "statement": "The paper is three volumes after front matter: Volume I Mechanics (the vacuum, braid interactions, models, three-dimensional quantum geometry; no particle named), Volume II Elements (opens with a definitions section for photon, hadron, electron, neutron and the rest; its main content explains the Standard Model and the eightfold way, with good exposition for a reader who has only a passing acquaintance with the Standard Model, quarks and QCD), Volume III Empirical Comparisons (take R = ℝ for ease; each comparison cites the lemma or definition that defines the model and shows the results). This replaces the seven-volume MEQOU split of 2026-11-28, and the planned Standard Model volume of 2026-12-10 becomes the Standard Model part of Volume II. Placement: Introduction and Authors' Note are front matter outside the volumes; Bring's surface is in Volume I, with its particle-named sections moving to Volume II; molecules and organic chemistry are in Volume II; gravity, fluids, stochastic mechanics, information and measurement close Volume II. Nothing in Volumes I–II cites Volume III. Block moves and new exposition go one PR at a time, each after its own owner tap.",
+  "title": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
+  "decides": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
+  "statement": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons).",
   "topics": [
-    "pull-requests",
     "decision-cards",
     "paper",
-    "mass",
-    "knots",
-    "swarm"
+    "terminology"
   ],
   "participants": [
     {
@@ -30,23 +27,27 @@
   ],
   "options": [
     {
-      "label": "Yes, one tap per PR",
+      "label": "Empirics",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L76",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L76",
-      "quote": "Vol 1 title = Mechanics. Vol II = Elements . Vol II section begins with section that is essentially definitions... photon, hadron, elecrton, neutron, etc... it contains the SM and 8-fold way and that is the main content is to explain it. should assume reader has only a passing aquantince with the standard model, quarks, chormodymaics, etc. needs GOOD epostitory. Volume III = Empirical Comparisons. Assume R=real numbers for ease. reaps rewards of previous work. just cite a lemma/defintion that defines the approiate model and show the results. … Yes, one tap per PR … Vol I, particle parts to II "
+      "ref": "docs/coordination/owner-rulings.md#L79",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L79",
+      "quote": "then the paper title become \\\"The Mechanics, Elements, and Empirical Evidence of Quantum Observable Universes\\\" better single world term starting with E for \\\"Empirical Evidence\\\"? … Empirics"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMRD31X8oWdWss7aaTpd39JC"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`folio/quantum-observable-universe/meqou-volumes.ts`; manifest `quantum-observable-universe.ts` (Part banners Mechanics / Elements / Empirical Comparisons); `scripts/check-meqou-volumes.ts`; migration plan https://claude.ai/artifact/EVnFVFGkFi9n6nYVJGY3Fh; data `/mnt/project-files/volume-reorg-2026-"
+      "ref": "`folio/quantum-observable-universe/identity.ts`; `meqou-volumes.ts` (Volume III title); manifest Part banner Empirics"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -63,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 76"
+      "note": "from owner-rulings.md line 79"
     }
   ],
-  "summary": "The paper is three volumes after front matter: Volume I Mechanics (the vacuum, braid interactions, models, three-dimensional quantum geometry; no particle named), Volume II…",
+  "summary": "The paper title is The Mechanics, Elements, and Empirics of Quantum Observable Universes, and Volume III is titled Empirics (was Empirical Comparisons)",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L76",
+  "targetLabel": "docs/coordination/owner-rulings.md#L79",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,11 +3,16 @@
   "id": "DR-1336",
   "status": "decided",
   "kind": "ruling",
-  "title": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
-  "decides": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
-  "statement": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\".",
+  "title": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative…",
+  "decides": "Open a draft math PR for Mathas 3.14 spanning now?",
+  "statement": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative proof, Lean link) in the Hecke part of braids-and-knots.",
   "topics": [
-    "paper"
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -23,19 +28,34 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Wait for the full basis",
+      "chosen": true
+    },
+    {
+      "label": "PR plus a theorem block",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L148",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L148",
-      "quote": "french and Russian sections should always be last in chapter. also should be <foreign language tag>: <locale description of contents of whats covered>"
+      "ref": "docs/coordination/owner-rulings.md#L151",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L151",
+      "quote": "Wait for the full basis … PR plus a theorem block"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13014",
+      "url": "https://github.com/litlfred/qou/pull/13014"
+    },
+    {
       "kind": "file",
-      "ref": "this PR; `skills/local/one-voice-style-guide.md`"
+      "ref": "prop:murphy-basis, issue #13014"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -52,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 148"
+      "note": "from owner-rulings.md line 151"
     }
   ],
-  "summary": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
+  "summary": "The Murphy basis of H_n(q) (Mathas 3.14 spanning and 3.20, ring-first, sorry-free) goes into one draft math PR together with a new proved theorem block (statement, narrative…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L148",
+  "targetLabel": "docs/coordination/owner-rulings.md#L151",
   "tags": {
     "roles": [
       "adjudicator",
@@ -82,6 +102,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13014",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

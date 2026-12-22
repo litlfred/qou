@@ -3,12 +3,14 @@
   "id": "DR-1604",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
-  "decides": "Replace the CKM CP-odd premise with an orientation-odd up/down flip on H¹?",
-  "statement": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the orientation character of `Aut^±(Bring) = S₅ × ⟨c⟩` on `H¹` (it exchanges the copies `[2,1,1,1]^±`), tied to the proved `prop:hypercharge-sign-is-bring-orientation`; holomorphy and non-vanishing stay explicit.",
+  "title": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
+  "decides": "State the CKM phase as two named premises: Hodge dual coupling, three-plus-one lines?",
+  "statement": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under Bring's `H¹` Hodge star `J`, of the down coupling) and (b) three-plus-one lines (the four non-zero `C₅` charges on `H^{1,0}(Bring)` split as three generation lines and one coupling line). Agents keep looking for a Bring reason for each.",
   "topics": [
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "mass"
+    "conjectures"
   ],
   "participants": [
     {
@@ -26,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Orientation-odd flip premise",
+      "label": "Name both, keep attacking",
       "chosen": true
     }
   ],
@@ -34,13 +36,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1472",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1472",
-      "quote": "Orientation-odd flip premise"
+      "ref": "docs/coordination/owner-rulings.md#L1475",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1475",
+      "quote": "Name both, keep attacking"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMAMXWU7SnAM2tjPhAnBeb6"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMXcU61QyDe8vsAcKaoXoAKu"
     }
   ],
   "effects": [
@@ -51,7 +53,7 @@
     },
     {
       "kind": "file",
-      "ref": "`appendix-standard-model/ckm-hodge-dual-coupling.md`; Lean `OrientationOddFlipPremise`, `orientationOddFlip_iff_cpOddCouplingMap` in `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md` §6e; PR #15461"
+      "ref": "`conj:ckm-hodge-dual-coupling`, `conj:ckm-three-plus-one-lines` (`appendix-standard-model/`); Lean `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md`; PR #15461"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -68,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1472"
+      "note": "from owner-rulings.md line 1475"
     }
   ],
-  "summary": "The remaining premise of `conj:ckm-hodge-dual-coupling` is the orientation-odd up/down flip: the map taking the down-quark coupling to the up-quark coupling carries the…",
+  "summary": "The CKM phase is stated as two named premises, each a conjecture with tracking beans in PR 15461: (a) the Hodge-dual coupling (the up-sector coupling is the Hodge dual, under…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1472",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1475",
   "tags": {
     "roles": [
       "adjudicator",

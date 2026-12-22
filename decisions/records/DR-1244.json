@@ -3,13 +3,12 @@
   "id": "DR-1244",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
-  "decides": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
-  "statement": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work to it.",
+  "title": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so…",
+  "decides": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so…",
+  "statement": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so rendering on main gives zero diff.",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "I'll merge it (Recommended)",
+      "label": "Port edits back (Recommended)",
       "chosen": true
     }
   ],
@@ -36,20 +35,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1236",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1236",
-      "quote": "I'll merge it (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1239",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1239",
+      "quote": "Port edits back (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13529",
-      "url": "https://github.com/litlfred/qou/pull/13529"
+      "kind": "bean",
+      "ref": "qou-afvn"
     },
     {
       "kind": "file",
-      "ref": "PR #13529"
+      "ref": "bean qou-afvn"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -66,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1236"
+      "note": "from owner-rulings.md line 1239"
     }
   ],
-  "summary": "PR #13529 is merged by the owner directly (the merge-steward session \"Take over the swarm\" was not reachable); the thread keeps it conflict-free until then and pushes no new work…",
+  "summary": "`master_atlas_jacobian_80dps.py --render-markdown` stays; its templates take main's hand edits to the five Annex A tables (aether, :refterm links, muon/tau/electron rows), so…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1236",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1239",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,13 +94,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13529",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

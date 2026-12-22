@@ -3,16 +3,13 @@
   "id": "DR-1573",
   "status": "decided",
   "kind": "ruling",
-  "title": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
-  "decides": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
-  "statement": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$.",
+  "title": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
+  "decides": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
+  "statement": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32 Gal(k_q/k)`, `N43 D_3` Yukawa spin-orbit probe), and all four Gate-1 trap-fixed FSC / `Cal_q` derivation lanes (`CR-D`, `CR-A`, `CR-B`, `CR-C`).",
   "topics": [
-    "decision-cards",
-    "paper",
-    "mass",
-    "q0",
-    "accuracy",
-    "terminology"
+    "alpha-em",
+    "named-choices",
+    "q0"
   ],
   "participants": [
     {
@@ -28,19 +25,59 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L97",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L97",
-      "quote": "\\\"Convention-D\\\" and other interal jargon should not appear in paper … CAL123.... what are the repalced with? nstill need a named set of calibrations. these may be OK, if not better altnerative"
+      "ref": "docs/coordination/owner-rulings.md#L99",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L99",
+      "quote": "all 4 … option 1 2 3 4 … option 1 + 2 + 3 + 4 … Decision: Queue All Four Trap-Fixed Lanes (Options 1, 2, 3, and 4)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#15381",
+      "url": "https://github.com/litlfred/qou/pull/15381"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15384",
+      "url": "https://github.com/litlfred/qou/pull/15384"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15386",
+      "url": "https://github.com/litlfred/qou/pull/15386"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15388",
+      "url": "https://github.com/litlfred/qou/pull/15388"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15389",
+      "url": "https://github.com/litlfred/qou/pull/15389"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15390",
+      "url": "https://github.com/litlfred/qou/pull/15390"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15391",
+      "url": "https://github.com/litlfred/qou/pull/15391"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#15387",
+      "url": "https://github.com/litlfred/qou/pull/15387"
+    },
+    {
       "kind": "file",
-      "ref": "`folio/pipeline/voice-leak-audit.ts` (`L5`); `observations/three-calibration-discipline.md`; `mass-theory/calibration-inputs.md`; `notation/notation-collisions.md`"
+      "ref": "issues #15381, #15384, #15386, #15388, #15389, #15390, #15391; PR #15387"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -57,14 +94,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 97"
+      "note": "from owner-rulings.md line 99"
     }
   ],
-  "summary": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
+  "summary": "Execute all four Form-C fine-structure named-premise reductions (`FSC-1`..`FSC-4`), all four trap-cleaned N-table Wave-4 salvages (`N20 + N18`, `N64/N66 A_4^* + N12 T(3,5)`, `N32…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L97",
+  "targetLabel": "docs/coordination/owner-rulings.md#L99",
   "tags": {
     "roles": [
       "adjudicator",
@@ -87,6 +124,55 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15381",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15384",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15386",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15388",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15389",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15390",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15391",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "15387",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

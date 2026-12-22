@@ -28,7 +28,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L739",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L739",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L739",
       "quote": "fix -- route needs the pairing, not the bare trace / fix - M = h·ln Z (missing) / fix polylog is a second, radial pexp inside each slot (missing)"
     }
   ],

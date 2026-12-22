@@ -3,12 +3,16 @@
   "id": "DR-1251",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis…",
-  "decides": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis…",
-  "statement": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis `IsospinMirrorNucleon`, and no word is adopted.",
+  "title": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
+  "decides": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
+  "statement": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge.",
   "topics": [
+    "merge",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "q0"
+    "q0",
+    "swarm"
   ],
   "participants": [
     {
@@ -26,27 +30,32 @@
   ],
   "options": [
     {
-      "label": "Name it as a hypothesis, adopt none",
+      "label": "Platform CSS PR + re-pin (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1461",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1461",
-      "quote": "Name it as a hypothesis, adopt none"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8ivgTmthHK5VJrm4ws5JZD"
+      "ref": "docs/coordination/owner-rulings.md#L1463",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1463",
+      "quote": "Platform CSS PR + re-pin (Recommended)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13495",
+      "url": "https://github.com/litlfred/qou/pull/13495"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ufju"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Strangle hyperbolic volume modules\""
+      "ref": "PR #13495; `index.config.json` consent records"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -63,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1461"
+      "note": "from owner-rulings.md line 1463"
     }
   ],
-  "summary": "The decay half of conj:bar-parity-split uses no new nucleon element: isospin-mirror covariance (equal bar-even traces of n and p) is recorded as the named hypothesis…",
+  "summary": "Fix the phone tap targets in the platform CSS (cat-harness), and re-pin qou to this session's platform PRs once they merge",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1461",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1463",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,6 +102,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13495",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

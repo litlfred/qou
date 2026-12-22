@@ -3,15 +3,12 @@
   "id": "DR-1394",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
-  "decides": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
-  "statement": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507).",
+  "title": "Dead and retired rows leave the accuracy tables",
+  "decides": "Dead and retired rows leave the accuracy tables",
+  "statement": "Dead and retired rows leave the accuracy tables.",
   "topics": [
-    "merge",
-    "pull-requests",
-    "decision-cards",
-    "q0",
-    "swarm"
+    "nuclear",
+    "accuracy"
   ],
   "participants": [
     {
@@ -27,39 +24,13 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Re-pin both, then merge",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1326",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1326",
-      "quote": "merge triangle prs … Re-pin both, then merge"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#2666",
-      "url": "https://github.com/litlfred/qou/pull/2666"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#1507",
-      "url": "https://github.com/litlfred/qou/pull/1507"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ufju"
-    },
-    {
-      "kind": "file",
-      "ref": "qou-ufju"
+      "ref": "docs/coordination/owner-rulings.md#L1329",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1329",
+      "quote": "get rid of dead and retired from accruacy table as it is confusing"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -76,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1326"
+      "note": "from owner-rulings.md line 1329"
     }
   ],
-  "summary": "Re-pin qou's cat-harness-tools to 20be2b2b and cat-harness to 1d6c7fa7, bringing the touch-friendly contents-rail triangles (cat-harness-tools #2666, cat-harness #1507)",
+  "summary": "Dead and retired rows leave the accuracy tables",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1326",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1329",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,19 +77,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "2666",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "1507",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

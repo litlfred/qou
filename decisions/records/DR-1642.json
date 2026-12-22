@@ -3,14 +3,15 @@
   "id": "DR-1642",
   "status": "decided",
   "kind": "ruling",
-  "title": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
-  "decides": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
-  "statement": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is rechecked; a bean is opened for each probe whose conclusion flips.",
+  "title": "The electroweak α_v (N_v) Form-B cubic also uses h² = (q − q⁻¹)², not ħ_q²; this completes the 2026-12-18 EW ruling (row \"The electroweak vev fixed point uses the loop parameter c…",
+  "decides": "Should the electroweak alpha_v equation also use h squared?",
+  "statement": "The electroweak α_v (N_v) Form-B cubic also uses h² = (q − q⁻¹)², not ħ_q²; this completes the 2026-12-18 EW ruling (row \"The electroweak vev fixed point uses the loop parameter c = h²\") at the sites that still carried ħ_q².",
   "topics": [
-    "beans",
+    "lean",
     "decision-cards",
-    "nuclear",
-    "swarm"
+    "site",
+    "mass",
+    "alpha-em"
   ],
   "participants": [
     {
@@ -28,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Re-score on β_Bor, recheck claims",
+      "label": "Switch EW to h squared",
       "chosen": true
     }
   ],
@@ -36,24 +37,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L71",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L71",
-      "quote": "Re-score on β_Bor, recheck claims"
+      "ref": "docs/coordination/owner-rulings.md#L63",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L63",
+      "quote": "Switch EW to h squared"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFDR93jsm5s5wkpko6uW4tm"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuERGDTj7sb7xYr8namb39BJ"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15869",
-      "url": "https://github.com/litlfred/qou/pull/15869"
-    },
-    {
       "kind": "file",
-      "ref": "sweep in `docs/audits/2026-12-19-ylambda-cap-refresh-jjge.md` (PR #15869); re-score PR on branch `claude/rescore-intra-word-bbor-2026-12-19`"
+      "ref": "`docs/audits/2026-12-19-form-b-alpha-cubic-h-vs-hbar.md`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -70,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 71"
+      "note": "from owner-rulings.md line 63"
     }
   ],
-  "summary": "The 19 older witnesses whose output depends on the nucleon intra word (grouped vs β_Bor = (σ₀σ₁⁻¹)³, default since 2026-09-05) are re-scored on β_Bor, and each recorded claim is…",
+  "summary": "The electroweak α_v (N_v) Form-B cubic also uses h² = (q − q⁻¹)², not ħ_q²; this completes the 2026-12-18 EW ruling (row \"The electroweak vev fixed point uses the loop parameter c…",
   "createdAt": "2026-12-19",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L71",
+  "targetLabel": "docs/coordination/owner-rulings.md#L63",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +96,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15869",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

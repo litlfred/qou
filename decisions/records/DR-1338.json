@@ -3,15 +3,11 @@
   "id": "DR-1338",
   "status": "decided",
   "kind": "ruling",
-  "title": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned…",
-  "decides": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned…",
-  "statement": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned exclusion lines; they are not made exact.",
+  "title": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
+  "decides": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
+  "statement": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\".",
   "topics": [
-    "pull-requests",
-    "decision-cards",
-    "nuclear",
-    "mass",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -27,26 +23,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Admit them (exclusion lines)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L150",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L150",
-      "quote": "Admit them (exclusion lines)"
+      "ref": "docs/coordination/owner-rulings.md#L153",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L153",
+      "quote": "french and Russian sections should always be last in chapter. also should be <foreign language tag>: <locale description of contents of whats covered>"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14257",
-      "url": "https://github.com/litlfred/qou/pull/14257"
+      "kind": "file",
+      "ref": "this PR; `skills/local/one-voice-style-guide.md`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -63,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 150"
+      "note": "from owner-rulings.md line 153"
     }
   ],
-  "summary": "The ten heavy-overbinding diagnostic probe scripts (fits, a root find, precision settings on float residuals of arm_4) are admitted past the non-exact compute gate by reasoned…",
+  "summary": "French and Russian sections are always the last sections of every chapter, and each title is \"<foreign tag>: <description of what the section covers>\"",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L150",
+  "targetLabel": "docs/coordination/owner-rulings.md#L153",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,13 +82,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14257",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

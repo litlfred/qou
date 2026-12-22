@@ -3,12 +3,15 @@
   "id": "DR-1672",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N44 row says the tetrahedron/octahedron split is provably free",
-  "decides": "N44 row says the tetrahedron/octahedron split is provably free",
-  "statement": "N44 row says the tetrahedron/octahedron split is provably free.",
+  "title": "The coupling-line stabiliser table goes into the paper as a remark with a Lean check",
+  "decides": "Add the coupling-line stabiliser table as a remark with a Lean check?",
+  "statement": "The coupling-line stabiliser table goes into the paper as a remark with a Lean check.",
   "topics": [
+    "lean",
     "pull-requests",
-    "named-choices",
+    "beans",
+    "decision-cards",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -25,17 +28,29 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Yes, remark plus Lean",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1542",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1542",
-      "quote": "Ok"
+      "ref": "docs/coordination/owner-rulings.md#L1545",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1545",
+      "quote": "Yes, remark plus Lean"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu1nJhLSyHZ76Ma2xwFckeuL"
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJepZssPx5iUgXv9PTJfsgc"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-juqp"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -52,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1542"
+      "note": "from owner-rulings.md line 1545"
     }
   ],
-  "summary": "N44 row says the tetrahedron/octahedron split is provably free",
+  "summary": "The coupling-line stabiliser table goes into the paper as a remark with a Lean check",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1542",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1545",
   "tags": {
     "roles": [
       "adjudicator",

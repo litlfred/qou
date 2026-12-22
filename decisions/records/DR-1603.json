@@ -3,13 +3,17 @@
   "id": "DR-1603",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
-  "decides": "Restate the Hodge-dual CKM premise as a CP-odd holomorphic coupling map?",
-  "statement": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and CP-odd (anticommutes with the real structure of Bring's curve), and non-zero. By the proved CP-parity reduction (R9) this is equivalent to the up coupling being the Hodge dual of the down coupling, and it names what is assumed.",
+  "title": "Open math PRs for the CKM and PMNS audit results and prior art",
+  "decides": "Open math PRs for the CKM and PMNS audit results and prior art?",
+  "statement": "Open math PRs for the CKM and PMNS audit results and prior art.",
   "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "conjectures"
+    "accuracy",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Restate as CP-odd map",
+      "label": "Open both PRs",
       "chosen": true
     }
   ],
@@ -35,24 +39,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1471",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1471",
-      "quote": "Restate as CP-odd map"
+      "ref": "docs/coordination/owner-rulings.md#L1474",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1474",
+      "quote": "Open both PRs"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMLqTFhQ8GaBC1Yv5ig1Pujk"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMSd19acM3E7KtNajqMwENTV"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#15461",
-      "url": "https://github.com/litlfred/qou/pull/15461"
-    },
-    {
       "kind": "file",
-      "ref": "`appendix-standard-model/ckm-hodge-dual-coupling.md`; Lean `CpOddHolomorphicCouplingMap`, `cpOddCouplingMap_iff_hodgeDualSpurionBridge` in `QOU/StandardModel/CkmCyclicSelectionRuleTexture.lean`; `docs/audits/2026-12-18-sm-conditional-ckm.md` §6d; PR #15461"
+      "ref": "thread \"Derive generations, chirality and mixing\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -69,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1471"
+      "note": "from owner-rulings.md line 1474"
     }
   ],
-  "summary": "`conj:ckm-hodge-dual-coupling` is restated: the map taking the down-quark coupling to the up-quark coupling is `S₅`-equivariant, holomorphic (commutes with the Hodge star `J`) and…",
+  "summary": "Open math PRs for the CKM and PMNS audit results and prior art",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1471",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1474",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,13 +98,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15461",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

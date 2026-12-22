@@ -3,15 +3,10 @@
   "id": "DR-1189",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures…",
-  "decides": "Which illustrations workplan should I start?",
-  "statement": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures (remaining particle braids, ideal tetrahedron), then (3) a torus-at-q simulator with shears, then (4) the Bring tessellation and double-slit snapshots, then (5) new simulators (Bring blow-up view, q-parallel transport, affine light cone; little red dots once its block exists). One PR per step, each asked first.",
+  "title": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
+  "decides": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
+  "statement": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
   "topics": [
-    "pull-requests",
-    "beans",
-    "decision-cards",
-    "paper",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,29 +23,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A. Style + pipeline, then the rest",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1209",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1209",
-      "quote": "there is a bean about making uillustrations. can you start a thread on that and show mockups? some of those are standalone, some are perhaps snapshots from a (not yet built) simulator. review and propose workpan … use exact formulas, not made up stuff. maybe an simulator for torus at q, and shearing... … It would be nice to have consistent imagery throughout. There is a sibling working on illustrations for the whole paper. Also, please make sure you're making use of the visualization skills … A. Style + pipeline, then the rest"
+      "ref": "docs/coordination/owner-rulings.md#L1211",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1211",
+      "quote": "At beginning of philosophical ramblings add born quote. \\\" I am now convinced that theoretical physics is actual philosophy,\\\""
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ftm4"
+      "kind": "pull-request",
+      "ref": "#15396",
+      "url": "https://github.com/litlfred/qou/pull/15396"
     },
     {
       "kind": "file",
-      "ref": "epic `qou-ftm4`; plan page https://claude.ai/artifact/DVfbAoNCrzDSufD72Jyxbt"
+      "ref": "branch `claude/born-epigraph-fcqa3b`; issue #15396"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -67,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1209"
+      "note": "from owner-rulings.md line 1211"
     }
   ],
-  "summary": "Paper illustrations follow plan A: (0) one shared figure style for the whole paper, then (1) the snapshot pipeline proven on existing exact simulators, then (2) standalone figures…",
+  "summary": "Open the Philosophical Ramblings block (`prose:intro-philosophical-ramblings`) with a Max Born epigraph: \"I am now convinced that theoretical physics is actual philosophy.\"",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1209",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1211",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,6 +87,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15396",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

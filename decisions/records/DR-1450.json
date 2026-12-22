@@ -3,13 +3,14 @@
   "id": "DR-1450",
   "status": "decided",
   "kind": "ruling",
-  "title": "Derive the two BCS level gaps (N51) and the N = 126 preformation factor (N54) from arm_4's own spectrum first; the l² coefficient and the reference A wait",
-  "decides": "Derive the two BCS level gaps (N51) and the N = 126 preformation factor (N54) from arm_4's own spectrum first; the l² coefficient and the reference A wait",
-  "statement": "Derive the two BCS level gaps (N51) and the N = 126 preformation factor (N54) from arm_4's own spectrum first; the l² coefficient and the reference A wait.",
+  "title": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
+  "decides": "Keep building the rest of P4 without waiting for review?",
+  "statement": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR #14587.",
   "topics": [
+    "lean",
+    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "named-choices"
+    "swarm"
   ],
   "participants": [
     {
@@ -25,23 +26,48 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Keep going on P4",
+      "chosen": true
+    },
+    {
+      "label": "Pause for my review",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L132",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L132"
+      "ref": "docs/coordination/owner-rulings.md#L135",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L135",
+      "quote": "Keep going on P4"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgSCs7itLeTQ598wcQnXrQrr"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14591",
-      "url": "https://github.com/litlfred/qou/pull/14591"
+      "ref": "#14587",
+      "url": "https://github.com/litlfred/qou/pull/14587"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14395",
+      "url": "https://github.com/litlfred/qou/pull/14395"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14576",
+      "url": "https://github.com/litlfred/qou/pull/14576"
     },
     {
       "kind": "file",
-      "ref": "issue #14591; `computations/probes/nk51_nk54_arm_spectrum/`"
+      "ref": "issue #14395; PRs #14576, #14587"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -58,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 132"
+      "note": "from owner-rulings.md line 135"
     }
   ],
-  "summary": "Derive the two BCS level gaps (N51) and the N = 126 preformation factor (N54) from arm_4's own spectrum first; the l² coefficient and the reference A wait",
+  "summary": "P4 continues without waiting for review of the stacked PRs: local stars of the link triangles, the cusp tiling of ℂ, then the 3D tiling, pushed and commented step by step on PR…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L132",
+  "targetLabel": "docs/coordination/owner-rulings.md#L135",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,7 +117,19 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14591",
+        "id": "14587",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14395",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14576",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,13 +3,12 @@
   "id": "DR-1536",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Accept the matrix-ratchet crossing for `HeckeCharacterTableDet.lean`",
-  "decides": "Accept the matrix-ratchet crossing for `HeckeCharacterTableDet.lean`",
-  "statement": "Accept the matrix-ratchet crossing for `HeckeCharacterTableDet.lean`",
+  "title": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
+  "decides": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
+  "statement": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the Temperley–Lieb relations of the representations of SU_q(2) (`prop:transcription-fibre-rank-two`, Bridge A P1; remaining inputs named). They say that particles are braids, elements of the braid groups B_n read in the Hecke algebras H_n(q), and that interactions use explicit vertex operators on the Hecke tower (`def:vertex-operator`). The abstract is split into paragraphs and the intro opening into shorter sentences for legibility. The \"q^k graph on which tetrahedral folding = GS = energy\" chain is not on main, so it is not stated.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards"
+    "merge",
+    "knots"
   ],
   "participants": [
     {
@@ -25,30 +24,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Accept the crossing",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1413",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1413",
-      "quote": "Accept the crossing"
+      "ref": "docs/coordination/owner-rulings.md#L1416",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1416",
+      "quote": "we also need to weave in naturalaity of SUq2 emerging, and exlpicy vertex operators for particle interactions viewed as a q^k graph on which tetrahedal folding = GS caculcatiosn = enerfy cacll (or so).... please do a deep review forr legilbity"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14986",
-      "url": "https://github.com/litlfred/qou/pull/14986"
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
     },
     {
       "kind": "file",
-      "ref": "PR #14986"
+      "ref": "PR #14882"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -65,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1413"
+      "note": "from owner-rulings.md line 1416"
     }
   ],
-  "summary": "Accept the matrix-ratchet crossing for `HeckeCharacterTableDet.lean`",
+  "summary": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1413",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1416",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +91,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14986",
+        "id": "14882",
         "provider": "github",
         "repo": "litlfred/qou"
       }

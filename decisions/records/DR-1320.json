@@ -3,13 +3,14 @@
   "id": "DR-1320",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
-  "decides": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
-  "statement": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend.",
+  "title": "N43 stays counted; no new vector field is added",
+  "decides": "N43 stays counted; no new vector field is added",
+  "statement": "N43 stays counted; no new vector field is added.",
   "topics": [
-    "beans",
+    "pull-requests",
     "decision-cards",
-    "swarm"
+    "named-choices",
+    "knots"
   ],
   "participants": [
     {
@@ -27,31 +28,28 @@
   ],
   "options": [
     {
-      "label": "3: Full tower, HOMFLY skein",
+      "label": "Leave N43 counted",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1289",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1289",
-      "quote": "3: Full tower, HOMFLY skein"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es"
+      "ref": "docs/coordination/owner-rulings.md#L1292",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1292",
+      "quote": "Leave N43 counted"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-z4wf"
+      "kind": "pull-request",
+      "ref": "#14212",
+      "url": "https://github.com/litlfred/qou/pull/14212"
     },
     {
       "kind": "file",
-      "ref": "litlfred"
+      "ref": "PR #14212"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -68,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1289"
+      "note": "from owner-rulings.md line 1292"
     }
   ],
-  "summary": "The aether's colour sector is read off the full Hecke tower under the HOMFLY (two-parameter) Markov trace, not off a chosen category's coend",
+  "summary": "N43 stays counted; no new vector field is added",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1289",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1292",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,6 +96,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14212",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

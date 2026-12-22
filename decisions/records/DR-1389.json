@@ -3,13 +3,13 @@
   "id": "DR-1389",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription…",
-  "decides": "How should the paper state the last fusion-rule hypothesis?",
-  "statement": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription object of def:quantum-observable-universe, with V = τ(V₀)), plus a citation of Podleś (1995) inside the proof.",
+  "title": "A layer's glossary page that outgrows its 1 MB budget is split by the first letter of the label into fixed ranges, the layer's URL becoming a landing page that links its parts",
+  "decides": "Split qou's 2.6 MB glossary page so it fits the 1 MB limit?",
+  "statement": "A layer's glossary page that outgrows its 1 MB budget is split by the first letter of the label into fixed ranges, the layer's URL becoming a landing page that links its parts.",
   "topics": [
     "decision-cards",
-    "paper",
-    "named-choices",
+    "site",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "V0 simple + cite Podleś",
+      "label": "Split by first letter",
       "chosen": true
     }
   ],
@@ -36,15 +36,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1321",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1321",
-      "quote": "V0 simple + cite Podleś"
+      "ref": "docs/coordination/owner-rulings.md#L1324",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1324",
+      "quote": "Split by first letter"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#979",
+      "url": "https://github.com/litlfred/qou/pull/979"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Prove the fusion rule with semisimplicity\""
+      "ref": "litlfred/folio-assistant-core#978, #979"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -61,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1321"
+      "note": "from owner-rulings.md line 1324"
     }
   ],
-  "summary": "The last fusion-rule hypothesis is stated in the paper as \"the distinguished fundamental object V₀ is simple\", End_C(V₀) = R·id (named choice N68; V₀ is the pre-transcription…",
+  "summary": "A layer's glossary page that outgrows its 1 MB budget is split by the first letter of the label into fixed ranges, the layer's URL becoming a landing page that links its parts",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1321",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1324",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +96,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "979",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

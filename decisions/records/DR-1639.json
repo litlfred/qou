@@ -2,14 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1639",
   "status": "decided",
-  "kind": "ruling",
-  "title": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
-  "decides": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
-  "statement": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)².",
+  "kind": "standing-rule",
+  "title": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "decides": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "statement": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain bean `qou-jmwy` (under `qou-pt00`) lists each file and ratchet.",
   "topics": [
+    "merge",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "alpha-em",
-    "terminology"
+    "transcendental"
   ],
   "participants": [
     {
@@ -27,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Use h² everywhere",
+      "label": "Yes, admit and merge 14117",
       "chosen": true
     }
   ],
@@ -35,26 +37,43 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L57",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L57",
-      "quote": "Use h² everywhere"
+      "ref": "docs/coordination/owner-rulings.md#L1520",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1520",
+      "quote": "Yes, admit and merge 14117 … Only temporary admittance. Do fix them"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9UXAtLRtMA4ciccx9qdeeF"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAeb6J9DJnxhyzwWVWo21g6"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3JuKi8hdK1JFzHx51TpRfH"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jmwy"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-pt00"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-19-form-b-alpha-cubic-h-vs-hbar.md`"
+      "ref": "PR #14117; bean `qou-jmwy`; skill `strangler-guard`"
     }
   ],
-  "decidedAt": "2026-12-19",
-  "raisedAt": "2026-12-19",
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
   "history": [
     {
-      "at": "2026-12-19",
+      "at": "2026-12-18",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -64,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 57"
+      "note": "from owner-rulings.md line 1520"
     }
   ],
-  "summary": "The Form-B α cubic uses h² = (q − q⁻¹)² in its α³ term, not ħ_q² = (1 − q⁻¹)²",
-  "createdAt": "2026-12-19",
-  "priority": "high",
+  "summary": "The 21 strangler admits on PR #14117 (17 `pre-transcription`, 4 `matrix-use`) are temporary: they are admitted so #14117 can merge, and every one must be drained afterwards; drain…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L57",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1520",
   "tags": {
     "roles": [
       "adjudicator",
@@ -94,6 +113,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

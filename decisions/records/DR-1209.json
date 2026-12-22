@@ -2,16 +2,18 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1209",
   "status": "decided",
-  "kind": "ruling",
-  "title": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}",
-  "decides": "Merge the neutrino N8 into the lepton ladder N5 as rung g = 0?",
-  "statement": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}. The Dec 7 neutrino reading (unknot, framing ±1; antineutrino as CP image) is kept unchanged.",
+  "kind": "standing-rule",
+  "title": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "decides": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "statement": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent narrative–Lean review), then drain the result-completeness backlog (baseline 194) in draft PRs of at most 15 blocks, Vol I–II first; a result that cannot be proved is reclassified to a conjecture with a tracking bean only after a corpus grep, and statement changes go back to the owner as card questions.",
   "topics": [
+    "lean",
     "merge",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "knots",
+    "paper",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -22,6 +24,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -30,34 +38,45 @@
   ],
   "options": [
     {
-      "label": "Merge: one lepton rule",
+      "label": "Revive 3 drafts, then drain 194 (Recommended)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L190",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L190",
-      "quote": "Merge: one lepton rule"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMC38Sny8eoMxV5jxJcKKJaf"
+      "ref": "docs/coordination/owner-rulings.md#L1231",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1231",
+      "quote": "Revive 3 drafts, then drain 194 (Recommended)"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#13037",
+      "url": "https://github.com/litlfred/qou/pull/13037"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13059",
+      "url": "https://github.com/litlfred/qou/pull/13059"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13103",
+      "url": "https://github.com/litlfred/qou/pull/13103"
+    },
+    {
       "kind": "file",
-      "ref": "`intro-named-choices.md` N5, N8; audit `docs/audits/2026-12-11-n-table-relabel-recount.md`"
+      "ref": "`skills/local/result-completeness.md`; PRs #13037, #13059, #13103"
     }
   ],
-  "decidedAt": "2026-12-11",
-  "raisedAt": "2026-12-11",
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
   "history": [
     {
-      "at": "2026-12-11",
+      "at": "2026-12-10",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -67,18 +86,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 190"
+      "note": "from owner-rulings.md line 1231"
     }
   ],
-  "summary": "N8 (neutrino) is merged into N5 as rung g = 0 of one lepton rule: a lepton is an N26 pure word of linking g ∈ {0,1,2,3} with one Markov stabilisation by σ₁^{±1}",
-  "createdAt": "2026-12-11",
-  "priority": "high",
+  "summary": "Revive the three stale proof drafts #13037, #13059 and #13103 (merge current main into each head, regenerate generated files, re-check Lean, leave them draft for an independent…",
+  "createdAt": "2026-12-10",
+  "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L190",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1231",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -92,11 +112,35 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13037",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13059",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13103",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

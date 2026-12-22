@@ -3,14 +3,16 @@
   "id": "DR-1676",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 14119: split BetheLogSeries now",
-  "decides": "PR 14119: split BetheLogSeries now",
-  "statement": "PR 14119: split BetheLogSeries now.",
+  "title": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "decides": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
+  "statement": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "transcendental"
+    "nuclear",
+    "transcendental",
+    "swarm"
   ],
   "participants": [
     {
@@ -30,13 +32,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1546",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1546",
-      "quote": "Split everything now … I split into one archimedean statement per module now (~25 modules), then build the identity on top."
+      "ref": "docs/coordination/owner-rulings.md#L1549",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1549",
+      "quote": "Restate chart too, admit probes … I rewrite the Lerch and harmonic stages with explicit inverses and drop the Mathlib hypergeometric link; only the probes are admitted. A few more hours."
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFVkwLZAWdwyRXRxG1Tguqq"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRSXPoehZZjvNUtGCnBMVoS"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -53,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1546"
+      "note": "from owner-rulings.md line 1549"
     }
   ],
-  "summary": "PR 14119: split BetheLogSeries now",
+  "summary": "PR 14119 (hydrogen Bethe log): restate the chart file too, admit only the probes",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1546",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1549",
   "tags": {
     "roles": [
       "adjudicator",

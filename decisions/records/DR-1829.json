@@ -3,16 +3,12 @@
   "id": "DR-1829",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
-  "decides": "How should I settle the bulk edge share, 1/2 or 1/4?",
-  "statement": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term).",
+  "title": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free…",
+  "decides": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free…",
+  "statement": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free account step is left, with the key read from `HITRAN_API_KEY` or a hidden prompt and never stored, and the raw lines kept in a private store outside the repo.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "nuclear",
-    "terminology",
-    "swarm"
+    "site"
   ],
   "participants": [
     {
@@ -28,36 +24,30 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Derive the share, then PR",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1152",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1152",
-      "quote": "Derive the share, then PR"
+      "ref": "docs/coordination/owner-rulings.md#L1650",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1650",
+      "quote": "Use published line tables … Use the publish line tables for now and then we can follow up later with more integrated connections"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBVvpY7iH8gn9ZxC51BCwsG"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgCxRs1RHvZXK8dPbmgQtsfc"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`docs/audits/2026-12-07-strong-fixes-and-isoscalar-slope.md`"
+      "kind": "bean",
+      "ref": "qou-zf3a"
     }
   ],
-  "decidedAt": "2026-12-07",
-  "raisedAt": "2026-12-07",
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
   "history": [
     {
-      "at": "2026-12-07",
+      "at": "2026-12-22",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -67,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1152"
+      "note": "from owner-rulings.md line 1650"
     }
   ],
-  "summary": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
-  "createdAt": "2026-12-07",
+  "summary": "Use published line tables (NIST WebBook: Shimanouchi 1972, Huber and Herzberg) for H2O, H2, D2, CO, CO2, CH4 and O2 now; prepare the HITRAN fetch so that only the owner's free…",
+  "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1152",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1650",
   "tags": {
     "roles": [
       "adjudicator",

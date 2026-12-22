@@ -3,11 +3,10 @@
   "id": "DR-1494",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
-  "decides": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
-  "statement": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean.",
+  "title": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done",
+  "decides": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done",
+  "statement": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done.",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
     "swarm"
@@ -30,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1370",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1370"
+      "ref": "docs/coordination/owner-rulings.md#L1373",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1373"
     }
   ],
   "effects": [
@@ -40,12 +39,8 @@
       "ref": "qou-5m3c"
     },
     {
-      "kind": "bean",
-      "ref": "qou-5m3s"
-    },
-    {
       "kind": "file",
-      "ref": "beans qou-5m3c, qou-5m3s"
+      "ref": "bean qou-5m3c"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -62,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1370"
+      "note": "from owner-rulings.md line 1373"
     }
   ],
-  "summary": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
+  "summary": "The radial 5M/3 estimate stays on its branch (`claude/5m3-radial-*`); one math PR opens when the full 5M/3 chain (radial + angular + assembly) is done",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1370",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1373",
   "tags": {
     "roles": [
       "adjudicator",

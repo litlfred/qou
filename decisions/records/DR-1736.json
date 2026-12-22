@@ -3,13 +3,14 @@
   "id": "DR-1736",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Drinfeld–Kohno: prove the higher-spin case in Lean too, not only V = ℂ²",
-  "decides": "Drinfeld–Kohno: prove the higher-spin case in Lean too, not only V = ℂ²",
-  "statement": "Drinfeld–Kohno: prove the higher-spin case in Lean too, not only V = ℂ².",
+  "title": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
+  "decides": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
+  "statement": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63).",
   "topics": [
-    "lean",
+    "beans",
     "decision-cards",
-    "q0"
+    "mass",
+    "swarm"
   ],
   "participants": [
     {
@@ -29,23 +30,18 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1599",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1599"
+      "ref": "docs/coordination/owner-rulings.md#L1602",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1602"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgY7Bq1SiEbL39g9fYsRj251"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKhW1vG13GibQDL51stjj8B"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16450",
-      "url": "https://github.com/litlfred/qou/pull/16450"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #16450"
+      "kind": "bean",
+      "ref": "qou-mx63"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -62,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1599"
+      "note": "from owner-rulings.md line 1602"
     }
   ],
-  "summary": "Drinfeld–Kohno: prove the higher-spin case in Lean too, not only V = ℂ²",
+  "summary": "The matrix-use residual in NucleonAetherLink, NPBoundElectronMarkovRatios, NPChargeSymmetryTheta and NPPremiseNTwoStrand is restated over Module.End, not baselined (bean qou-mx63)",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1599",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1602",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,13 +88,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16450",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

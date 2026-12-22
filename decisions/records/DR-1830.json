@@ -3,12 +3,11 @@
   "id": "DR-1830",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
-  "decides": "What should happen to the old (1+o)^-2 comparison rows on Q_β, m_n and Δm_np?",
-  "statement": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex factor stays a candidate for the decay rate τ_n only.",
+  "title": "Every compared row of the accuracy tables shows both axes of the estimate status: how the value was made (the existing status column) and how well it agrees with the measurement…",
+  "decides": "Every compared row of the accuracy tables shows both axes of the estimate status: how the value was made (the existing status column) and how well it agrees with the measurement…",
+  "statement": "Every compared row of the accuracy tables shows both axes of the estimate status: how the value was made (the existing status column) and how well it agrees with the measurement (by construction, within 1σ, within 3σ, discrepant, not compared), each word linked to its glossary definition; the headline witness records both axes per scored row. No number changes.",
   "topics": [
     "decision-cards",
-    "nuclear",
     "accuracy"
   ],
   "participants": [
@@ -25,48 +24,30 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Retire them to fsh-guts",
-      "chosen": true
-    },
-    {
-      "label": "Relabel as R1-based, excluded",
-      "chosen": false
-    },
-    {
-      "label": "Leave them as they are",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1161",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1161",
-      "quote": "Retire them to fsh-guts"
+      "ref": "docs/coordination/owner-rulings.md#L1651",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1651",
+      "quote": "Do the full change now"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9T4v1Qvfc33FoqsYPXMrV4"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAEdFQkkKS7rbraqxmsxAux"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-8ont"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Close the weak-amplitude and Bridge A gaps\"; bean qou-8ont; `docs/audits/2026-12-07-weak-amplitude-reading-conjecture.md` §6c"
+      "ref": "qou-avva"
     }
   ],
-  "decidedAt": "2026-12-07",
-  "raisedAt": "2026-12-07",
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
   "history": [
     {
-      "at": "2026-12-07",
+      "at": "2026-12-22",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -76,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1161"
+      "note": "from owner-rulings.md line 1651"
     }
   ],
-  "summary": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
-  "createdAt": "2026-12-07",
+  "summary": "Every compared row of the accuracy tables shows both axes of the estimate status: how the value was made (the existing status column) and how well it agrees with the measurement…",
+  "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1161",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1651",
   "tags": {
     "roles": [
       "adjudicator",

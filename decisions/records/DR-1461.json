@@ -3,14 +3,16 @@
   "id": "DR-1461",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "One PR fixes the ten citation problems from the August bibliography triage, including the reader-visible prose: the gauthier2019 sentence in the BEC-vortex block is narrowed to…",
-  "decides": "Fix ten citation problems in one PR, including three prose sites?",
-  "statement": "One PR fixes the ten citation problems from the August bibliography triage, including the reader-visible prose: the gauthier2019 sentence in the BEC-vortex block is narrowed to what the paper reports, and finster2022 is cited for what it is about (baryogenesis) in the CFS comparison.",
+  "title": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n",
+  "decides": "Open a PR saying T and 3He share one optimal partition at A=3?",
+  "statement": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n. The earlier \"different supports\" are marked as a vertex artefact in the three positive-sector probes, and the T/³He separation citation is refuted.",
   "topics": [
     "pull-requests",
+    "beans",
     "decision-cards",
-    "paper",
-    "site",
+    "nuclear",
+    "mass",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -29,15 +31,15 @@
   ],
   "options": [
     {
-      "label": "Fix all ten, prose included",
+      "label": "PR: certificate + fix probe notes",
       "chosen": true
     },
     {
-      "label": "Metadata and docstrings only",
+      "label": "PR: certificate only",
       "chosen": false
     },
     {
-      "label": "Change nothing",
+      "label": "Hold on the branch",
       "chosen": false
     }
   ],
@@ -45,20 +47,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1337",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1337",
-      "quote": "Fix all ten, prose included"
+      "ref": "docs/coordination/owner-rulings.md#L1340",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1340",
+      "quote": "PR: certificate + fix probe notes"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14522",
-      "url": "https://github.com/litlfred/qou/pull/14522"
+      "kind": "bean",
+      "ref": "qou-sprt"
     },
     {
       "kind": "file",
-      "ref": "issue #14522; card `/mnt/project-files/milestone-drain-2026-12-14/batch-C-cards/card-2-citation-hygiene.json`"
+      "ref": "`computations/probes/sprt_exact_optimal_partition/`; bean qou-sprt"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -75,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1337"
+      "note": "from owner-rulings.md line 1340"
     }
   ],
-  "summary": "One PR fixes the ten citation problems from the August bibliography triage, including the reader-visible prose: the gauthier2019 sentence in the BEC-vortex block is narrowed to…",
+  "summary": "T and ³He share one optimal partition at A = 3 in the positive-sector covering LP: {σ₁, L₊, L₋}^⊗3 with the single binding row σ₁⊗σ₁⊗σ₁; the values differ only by a_p/a_n",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1337",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1340",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,13 +106,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14522",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

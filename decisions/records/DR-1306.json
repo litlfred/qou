@@ -3,14 +3,14 @@
   "id": "DR-1306",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
-  "decides": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
-  "statement": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named choice, a Reading, never Derived; recorded as F21 in the register, count unchanged at 18. Full ruling row in PR 14160.",
+  "title": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
+  "decides": "Narrow N64 to the P-iso premise, error clause derived?",
+  "statement": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the (a/xi)^2 error as derived (PR 14183); premises P-iso, and P-bar only via the OS/Reeb conjecture. Count unchanged at 18.",
   "topics": [
     "pull-requests",
     "decision-cards",
     "named-choices",
-    "swarm"
+    "conjectures"
   ],
   "participants": [
     {
@@ -18,12 +18,6 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
-    },
-    {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -36,12 +30,12 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1274",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1274"
+      "ref": "docs/coordination/owner-rulings.md#L1277",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1277"
     },
     {
       "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr"
     }
   ],
   "effects": [
@@ -64,19 +58,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1274"
+      "note": "from owner-rulings.md line 1277"
     }
   ],
-  "summary": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "summary": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1274",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1277",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -87,11 +80,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

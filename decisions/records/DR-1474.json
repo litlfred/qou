@@ -3,11 +3,12 @@
   "id": "DR-1474",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
-  "decides": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
-  "statement": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting instances and ring-first ports of the four generic-ring clusters, as small PRs.",
+  "title": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
+  "decides": "Which structural SM gap should be worked first?",
+  "statement": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which comes back on a card before any statement changes; the gaps sourced from open PRs stay parked until those merge.",
   "topics": [
     "lean",
+    "merge",
     "pull-requests",
     "decision-cards",
     "swarm"
@@ -20,31 +21,35 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Fix ColourBridge at generic q",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1350",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1350"
+      "ref": "docs/coordination/owner-rulings.md#L1353",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1353",
+      "quote": "Fix ColourBridge at generic q"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14683",
-      "url": "https://github.com/litlfred/qou/pull/14683"
+      "kind": "bean",
+      "ref": "qou-o929"
+    },
+    {
+      "kind": "file",
+      "ref": "qou-o929"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -61,19 +66,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1350"
+      "note": "from owner-rulings.md line 1353"
     }
   ],
-  "summary": "Lean honesty fixes from the T3-honesty re-measure go ahead in full: the false Lean-proved labels, the Prop-carrier gate, the last bare projection, the 7 trivially-inhabiting…",
+  "summary": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1350",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1353",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -87,23 +91,11 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14683",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

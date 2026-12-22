@@ -3,14 +3,14 @@
   "id": "DR-1472",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
-  "decides": "Which structural SM gap should be worked first?",
-  "statement": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which comes back on a card before any statement changes; the gaps sourced from open PRs stay parked until those merge.",
+  "title": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it…",
+  "decides": "Should the intro and the accuracy table give the muon the same status?",
+  "statement": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it rests on (a cited premise, not stated as a conjecture, where none is named). No number moves.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
     "decision-cards",
+    "mass",
+    "accuracy",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -29,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Fix ColourBridge at generic q",
+      "label": "Label both Conditional",
       "chosen": true
     }
   ],
@@ -37,19 +37,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1348",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1348",
-      "quote": "Fix ColourBridge at generic q"
+      "ref": "docs/coordination/owner-rulings.md#L1351",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1351",
+      "quote": "Label both Conditional"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-o929"
+      "ref": "qou-3oqj"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sblf"
     },
     {
       "kind": "file",
-      "ref": "qou-o929"
+      "ref": "qou-3oqj, qou-sblf"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -66,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1348"
+      "note": "from owner-rulings.md line 1351"
     }
   ],
-  "summary": "The first structural SM gap to work is ColourBridge at generic q: prove that the class as stated forces q = 1 (ring-first, no new axioms) and draft a generic-q restatement, which…",
+  "summary": "The introduction gives the muon and the quark masses the same status as the accuracy table: the muon is Conditional on the muon lepton relation, and each quark row says what it…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1348",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1351",
   "tags": {
     "roles": [
       "adjudicator",

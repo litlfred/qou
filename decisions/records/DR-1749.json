@@ -3,10 +3,11 @@
   "id": "DR-1749",
   "status": "decided",
   "kind": "ruling",
-  "title": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
-  "decides": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
-  "statement": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up.",
+  "title": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
+  "decides": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
+  "statement": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's q⁻¹ from the chiral aether element).",
   "topics": [
+    "lean",
     "swarm"
   ],
   "participants": [
@@ -15,6 +16,12 @@
       "name": "Carl",
       "kind": "person",
       "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
     },
     {
       "id": "agent:ledger-keeper",
@@ -27,9 +34,9 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L48",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L48",
-      "quote": "Can we show that the WIC time step is really just the sub plank time step scale? Just going down the Q to the k Tower rather than up"
+      "ref": "docs/coordination/owner-rulings.md#L51",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L51",
+      "quote": "1 2 … Formalize gap on lean so we can track. … Round trip \\kappa\\bar(kappa) wrong scaling factor? Using reeb or wick time step?"
     }
   ],
   "effects": [
@@ -39,8 +46,12 @@
       "url": "https://github.com/litlfred/qou/pull/16848"
     },
     {
+      "kind": "bean",
+      "ref": "qou-okca"
+    },
+    {
       "kind": "file",
-      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean` (`thermalStep_iterate`, `thermalStep_up_cancel`, `thermal_unit_eq`, `down_step_sub_planck`, `up_step_super_planck`); PR #16848"
+      "ref": "`AetherQuadraticExtension.lean` (`CoulombScaleGap`); `predicted-spectra/bohr-model-closure.ts`; PR #16848; bean qou-okca"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -57,18 +68,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 48"
+      "note": "from owner-rulings.md line 51"
     }
   ],
-  "summary": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
+  "summary": "Formalize the Coulomb gap κ = αħc in Lean as a named open statement, then pursue route 1 (an axiom or return step that cancels the q² of the round trip) and route 2 (derive α's…",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L48",
+  "targetLabel": "docs/coordination/owner-rulings.md#L51",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -79,6 +91,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

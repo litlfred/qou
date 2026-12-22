@@ -3,14 +3,13 @@
   "id": "DR-1771",
   "status": "decided",
   "kind": "ruling",
-  "title": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link",
-  "decides": "Redraw the light-atom knot diagrams with today's particle words?",
-  "statement": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link.",
+  "title": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red…",
+  "decides": "How should I handle the open research beans in my queue?",
+  "statement": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red `closed_form_ratio_hardcodes_canonical_ordering` assertion of the canonical-ordering probe); the open research beans stay open with their notes.",
   "topics": [
+    "beans",
     "decision-cards",
-    "paper",
-    "mass",
-    "knots",
+    "nuclear",
     "swarm"
   ],
   "participants": [
@@ -27,23 +26,37 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Fix the three defects, keep rest",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L27",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L27",
-      "quote": "Yes, simulator and remark"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBZpjUonaDUNodWZYhgvSVz"
+      "ref": "docs/coordination/owner-rulings.md#L23",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L23",
+      "quote": "Fix the three defects, keep rest"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-10v9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-b7vr"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-tfj0"
+    },
+    {
       "kind": "file",
-      "ref": "`simulators/knot_atom_diagrams.html`; `appendix-knot-periodic-table/knot-atom-diagrams.md`, `knot-atom-diagrams-sim.md`"
+      "ref": "`computations/convergence_safe_vhat_tower.py`, `computations/canonical_tr_m_three_path_comparison.py`, `computations/probes/canonical_ordering_dof_probe.py`"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -60,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 27"
+      "note": "from owner-rulings.md line 23"
     }
   ],
-  "summary": "Redraw the light-atom knot diagrams with today's particle words, simulator and remark: proton and neutron Borromean, electron Hopf link",
+  "summary": "Drain lane D2 (qou-10v9 part 1): fix the three known compute defects found in the re-check (qou-b7vr vhat-tower bar image, qou-tfj0 three-path comparison headline, the red…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L27",
+  "targetLabel": "docs/coordination/owner-rulings.md#L23",
   "tags": {
     "roles": [
       "adjudicator",

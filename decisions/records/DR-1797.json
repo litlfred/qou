@@ -3,16 +3,16 @@
   "id": "DR-1797",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
-  "decides": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
-  "statement": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes.",
+  "title": "The trace evaluation at the figure-8 row is proved, and `conj:b1-figure-8-row-theorem` becomes a proposition",
+  "decides": "Turn the figure-8 row conjecture into a proved proposition?",
+  "statement": "The trace evaluation at the figure-8 row is proved, and `conj:b1-figure-8-row-theorem` becomes a proposition.",
   "topics": [
+    "lean",
+    "merge",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "swarm"
+    "conjectures",
+    "rh"
   ],
   "participants": [
     {
@@ -28,27 +28,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Make it a proposition",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1618",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1618",
-      "quote": "Draft PR with the sentence"
+      "ref": "docs/coordination/owner-rulings.md#L1616",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1616",
+      "quote": "Make it a proposition"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgY4wsWpvMFLGMEw638LPCBX"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFY4MZqAAs5696oqaNPvtLT"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-0whz"
-    },
-    {
       "kind": "file",
-      "ref": "`def:beta-decay-skein`"
+      "ref": "thread \"Keep working the backlog\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1618"
+      "note": "from owner-rulings.md line 1616"
     }
   ],
-  "summary": "The beta-decay definition gets one sentence saying the emitted lepton needs strand creation (coevaluation); no claim changes",
+  "summary": "The trace evaluation at the figure-8 row is proved, and `conj:b1-figure-8-row-theorem` becomes a proposition",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1618",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1616",
   "tags": {
     "roles": [
       "adjudicator",

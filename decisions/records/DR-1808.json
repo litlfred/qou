@@ -3,15 +3,15 @@
   "id": "DR-1808",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open one PR with four Lean results and merge it when checked; no paper text changes",
-  "decides": "Open one PR with four Lean results and merge it when checked; no paper text changes",
-  "statement": "Open one PR with four Lean results and merge it when checked; no paper text changes.",
+  "title": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
+  "decides": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
+  "statement": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing model Δ_S; `qbeta-counit-closed-form` is to be restated on it.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "paper"
+    "mass",
+    "knots",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,53 +27,35 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Same, then draft paper text",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1631",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1631",
-      "quote": "Open it, merge when checked"
+      "ref": "docs/coordination/owner-rulings.md#L1629",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1629",
+      "quote": "9-crossing canonical word … 11-crossing production word"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBienKr7SxbN3G97x8NGKBs"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg7hcDgr42u4emFWQvfrnh9h"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg6Mz4zH3vQ9HcKov3C2PLvb"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-p6tm"
+      "ref": "qou-1qsw"
     },
     {
       "kind": "bean",
-      "ref": "qou-hr80"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-asp7"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-ikc9"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-rgmv"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-lpl9"
+      "ref": "qou-bg3w"
     },
     {
       "kind": "file",
-      "ref": "beans qou-p6tm, qou-hr80, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9; DR-1171"
+      "ref": "`nuclear-interactions/qbeta-counit-closed-form.*`; `lean/QOU/Confinement/qbeta_energy_scale.lean` (`epsNPq`)"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -90,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1631"
+      "note": "from owner-rulings.md line 1629"
     }
   ],
-  "summary": "Open one PR with four Lean results and merge it when checked; no paper text changes",
+  "summary": "Δ = NF(n) − NF(p) is taken on the 11-crossing production nucleon word (`build_nucleon_nf`: Borromean (σ₀σ₁⁻¹)³, the three quark pairs, gluon σ₀²), not on the short 1-/2-crossing…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1631",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1629",
   "tags": {
     "roles": [
       "adjudicator",

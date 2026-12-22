@@ -3,11 +3,13 @@
   "id": "DR-1229",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
-  "decides": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
-  "statement": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at T3) are admitted as the T4 coordinate realisation: the matrix model (cell modules, Markov trace as matrix trace) is their content.",
+  "title": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
+  "decides": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
+  "statement": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined.",
   "topics": [
-    "decision-cards"
+    "pull-requests",
+    "decision-cards",
+    "q0"
   ],
   "participants": [
     {
@@ -25,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Admit as T4 realisation",
+      "label": "Evaluate the product (PR 13453)",
       "chosen": true
     }
   ],
@@ -33,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1196",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1196",
-      "quote": "Admit as T4 realisation"
+      "ref": "docs/coordination/owner-rulings.md#L1199",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1199",
+      "quote": "Evaluate the product (PR 13453)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMJwGSW9KRGWv2LzBcWrnNEt"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMDZ7dbJyPa6WvJUboKZESR1"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13152",
-      "url": "https://github.com/litlfred/qou/pull/13152"
+      "ref": "#13410",
+      "url": "https://github.com/litlfred/qou/pull/13410"
     },
     {
       "kind": "file",
-      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #13152"
+      "ref": "thread \"Finish producer PRs and triage stale drafts\""
     }
   ],
   "decidedAt": "2026-12-11",
@@ -67,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1196"
+      "note": "from owner-rulings.md line 1199"
     }
   ],
-  "summary": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
+  "summary": "Catalan formulas 2 and 2b: Φ_q is evaluated by its product past \\ | V\\ | = q₀ (meromorphic, poles at q₀^k), not left undefined",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1196",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1199",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13152",
+        "id": "13410",
         "provider": "github",
         "repo": "litlfred/qou"
       }

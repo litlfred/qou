@@ -3,15 +3,16 @@
   "id": "DR-1707",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N64's unit Reeb weight is derived from axioms 3(b) and 5; the mass clause rests on \"the lattice field is a strand\" (N26)",
-  "decides": "N64's unit Reeb weight is derived from axioms 3(b) and 5; the mass clause rests on \"the lattice field is a strand\" (N26)",
-  "statement": "N64's unit Reeb weight is derived from axioms 3(b) and 5; the mass clause rests on \"the lattice field is a strand\" (N26).",
+  "title": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source",
+  "decides": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source",
+  "statement": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices"
+    "q0",
+    "conjectures",
+    "swarm"
   ],
   "participants": [
     {
@@ -31,19 +32,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1569",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1569",
-      "quote": "Lean + reword N64"
+      "ref": "docs/coordination/owner-rulings.md#L1572",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1572",
+      "quote": "Both, write-up first"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgS6kypJtgMH229iWwwpohNn"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4PFhnCdwBD7F2wm3fPUfs6"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "`QOU/PreTranscription/T2ReebUnitWeight.lean`; `introduction/intro-named-choices.md` (N64 row)"
+      "kind": "pull-request",
+      "ref": "#16202",
+      "url": "https://github.com/litlfred/qou/pull/16202"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -60,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1569"
+      "note": "from owner-rulings.md line 1572"
     }
   ],
-  "summary": "N64's unit Reeb weight is derived from axioms 3(b) and 5; the mass clause rests on \"the lattice field is a strand\" (N26)",
+  "summary": "Magic numbers: write up the exact single-ribbon exclusion first, then hunt for a second spin-orbit source",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1569",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1572",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,6 +92,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16202",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

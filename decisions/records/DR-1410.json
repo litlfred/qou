@@ -3,12 +3,13 @@
   "id": "DR-1410",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
-  "decides": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
-  "statement": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs included, restated through y_λ χ_λ; numbers and results may change).",
+  "title": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours…",
+  "decides": "What should be the categorical basis for telling electron, pion and kaon apart?",
+  "statement": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours with a coloured-trace probe (A) and the q-order route (C) are the backups.",
   "topics": [
     "decision-cards",
-    "named-choices"
+    "mass",
+    "knots"
   ],
   "participants": [
     {
@@ -24,18 +25,33 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "options": [
+    {
+      "label": "Confinement first",
+      "chosen": true
+    },
+    {
+      "label": "Strand colours, then probe",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1446",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1446"
+      "ref": "docs/coordination/owner-rulings.md#L1449",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1449",
+      "quote": "Confinement first … then A and C as backip"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg57qh5wXZA47TbpAL3teUWZ"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Derive N26 one strand per constituent\""
+      "ref": "thread \"Plan the paper's illustrations\"; `docs/audits/2026-12-14-particle-labels-confinement.md`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -52,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1446"
+      "note": "from owner-rulings.md line 1449"
     }
   ],
-  "summary": "N26 theme 2 scope | Card \"Choose how to handle the 59 blocks that use net\", tap 10:44Z: \"Full rework in characters\" (every result that uses the coefficient sum net, proofs…",
+  "summary": "The categorical basis for particle labels (what tells the electron, the pion and the kaon apart when they share a braid class) is sought through confinement first; strand colours…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1446",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1449",
   "tags": {
     "roles": [
       "adjudicator",

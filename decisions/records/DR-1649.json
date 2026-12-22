@@ -3,19 +3,13 @@
   "id": "DR-1649",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
-  "decides": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
-  "statement": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts.",
+  "title": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters",
+  "decides": "How should the refuted Q-beta spectral bridge conjecture be handled in the rework?",
+  "statement": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
     "named-choices",
-    "q0",
-    "accuracy",
     "conjectures",
-    "knots",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -34,24 +28,37 @@
   ],
   "options": [
     {
-      "label": "Restate it, bin only the table",
+      "label": "Retire it to fsh-guts",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1500",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1500",
-      "quote": "Restate it, bin only the table"
+      "ref": "docs/coordination/owner-rulings.md#L1503",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1503",
+      "quote": "Retire it to fsh-guts"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtj8obVw3oaEeJVfhtwj2r"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
+      "ref": "#14945",
+      "url": "https://github.com/litlfred/qou/pull/14945"
+    },
+    {
+      "kind": "pull-request",
       "ref": "#14243",
       "url": "https://github.com/litlfred/qou/pull/14243"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14243"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -68,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1500"
+      "note": "from owner-rulings.md line 1503"
     }
   ],
-  "summary": "The four-term pair-nucleon conjecture is restated in characters; only its fitted illustrative-weights table goes to fsh-guts",
+  "summary": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1500",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1503",
   "tags": {
     "roles": [
       "adjudicator",
@@ -99,6 +106,12 @@
     ],
     "references": [],
     "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14945",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
       {
         "kind": "pull-request",
         "id": "14243",

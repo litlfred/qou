@@ -3,13 +3,13 @@
   "id": "DR-1202",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and…",
-  "decides": "Which way should the Reeb lift for the Dirac definition be settled?",
-  "statement": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and Kosmann (m = 0) lifts.",
+  "title": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
+  "decides": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
+  "statement": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart.",
   "topics": [
     "decision-cards",
-    "named-choices",
-    "q0",
+    "paper",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -28,44 +28,28 @@
   ],
   "options": [
     {
-      "label": "Derive it from a q-Levi-Civita",
+      "label": "All three, in that order",
       "chosen": true
-    },
-    {
-      "label": "Fix Kosmann (m = 0) by symmetry",
-      "chosen": false
-    },
-    {
-      "label": "Fix orbital (m = 1), literal",
-      "chosen": false
-    },
-    {
-      "label": "Leave open, record as a named choice",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1230",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1230",
-      "quote": "Derive it from a q-Levi-Civita"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgTUVpPccMe4aeokjDJ1r1Gx"
+      "ref": "docs/coordination/owner-rulings.md#L1232",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1232",
+      "quote": "All three, in that order … Which gap should the quantum-volume result go after next?"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#12905",
-      "url": "https://github.com/litlfred/qou/pull/12905"
+      "ref": "#13044",
+      "url": "https://github.com/litlfred/qou/pull/13044"
     },
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-spinor-module-categorical-dirac.md` §7–§8; PR #12905"
+      "ref": "PR #13044"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -82,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1230"
+      "note": "from owner-rulings.md line 1232"
     }
   ],
-  "summary": "The Reeb lift in the categorical Dirac operator on spinors is to be derived from a q-Levi-Civita (spin) connection, not selected among the orbital (m = 1), Levi-Civita (m = ½) and…",
+  "summary": "After the quantum-volume probe, work three gaps in order: the energy readout E = Q_J − ħ∂Q_J at real q, then the proton offset 12, then the Dirac (balanced q-number) chart",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1230",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1232",
   "tags": {
     "roles": [
       "adjudicator",
@@ -115,7 +99,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "12905",
+        "id": "13044",
         "provider": "github",
         "repo": "litlfred/qou"
       }

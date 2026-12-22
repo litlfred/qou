@@ -3,12 +3,13 @@
   "id": "DR-1521",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation",
-  "decides": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation",
-  "statement": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation.",
+  "title": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture",
+  "decides": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture",
+  "statement": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture.",
   "topics": [
     "decision-cards",
-    "q0"
+    "q0",
+    "conjectures"
   ],
   "participants": [
     {
@@ -28,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1398",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1398"
+      "ref": "docs/coordination/owner-rulings.md#L1401",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1401"
     }
   ],
   "effects": [
@@ -52,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1398"
+      "note": "from owner-rulings.md line 1401"
     }
   ],
-  "summary": "SM gauge truncation: G_arch is pinned to the Tannaka group of the truncation",
+  "summary": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1398",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1401",
   "tags": {
     "roles": [
       "adjudicator",

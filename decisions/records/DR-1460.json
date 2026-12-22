@@ -2,14 +2,15 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1460",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
-  "decides": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
-  "statement": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp. Lipkin 1960 and Nogami 1964 have none, and the LN equations do not bound the ratio by 23/20.",
+  "kind": "ruling",
+  "title": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
+  "decides": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
+  "statement": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the digits it is known to, producers switch to it as each is touched, and a no-growth ratchet on `short_decimal_padding_audit.py` (baseline 729 fields in 116 witnesses) stops the count growing. The constants module is not rebuilt.",
   "topics": [
-    "beans",
     "decision-cards",
-    "named-choices",
+    "nuclear",
+    "mass",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -26,18 +27,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Fix at the record, plus a ratchet",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1336",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1336"
+      "ref": "docs/coordination/owner-rulings.md#L146",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L146",
+      "quote": "Fix at the record, plus a ratchet"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-nk53"
+      "ref": "qou-rj7d"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-rj7d; `/mnt/project-files/milestone-drain-2026-12-15/batch-compute-binding-cards/card-rj7d.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -54,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1336"
+      "note": "from owner-rulings.md line 146"
     }
   ],
-  "summary": "The 23/20 cap on the Lipkin–Nogami gap ratio (named choice N53) is dropped: q_ln = Δ_eff^LN / Δ_eff^unif with no clamp",
+  "summary": "Input constants recorded in result files (CAL-1 m_e, CODATA masses, AME binding energies) are fixed at the record: a `fmt_datum(value, sig_digits)` helper writes each at the…",
   "createdAt": "2026-12-15",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1336",
+  "targetLabel": "docs/coordination/owner-rulings.md#L146",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,14 +3,13 @@
   "id": "DR-1659",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
-  "decides": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
-  "statement": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil.",
+  "title": "Owner asleep: keep the swarm working",
+  "decides": "Owner asleep: keep the swarm working",
+  "statement": "Owner asleep: keep the swarm working.",
   "topics": [
+    "merge",
     "beans",
     "decision-cards",
-    "knowledge-graph",
-    "paper",
     "swarm"
   ],
   "participants": [
@@ -27,35 +26,27 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1525",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1525",
-      "quote": "milnor audit = milnor + hatcher + the third person... … update skills/KG/one voice … A now. once reorg done (soon?) then B"
+      "ref": "docs/coordination/owner-rulings.md#L1528",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1528",
+      "quote": "I am going to sleep. keep siblings active. have them do follow ons, drain work items. keep a running list of open questions/cards and have siblings work around them as much as possible. chip away/narrow the question. don't stop working. keep siblings active. land all green and ready"
     },
     {
       "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMGPspLivwpGLLx8NsE1vnK"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuDijqQk8v4XHWDwthLjaYYf"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHWp1Q7qc5JjcupFfz9Cf9w"
     }
   ],
   "effects": [
     {
       "kind": "bean",
-      "ref": "qou-nczj"
+      "ref": "qou-ho13"
     },
     {
       "kind": "bean",
-      "ref": "qou-fu2h"
-    },
-    {
-      "kind": "file",
-      "ref": "`skills/local/one-voice-style-guide.md` §Three exemplars; `skills/local/exposition-swarm-drain.md`; beans mlnr, qou-nczj, qou-fu2h"
+      "ref": "qou-swrm"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -72,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1525"
+      "note": "from owner-rulings.md line 1528"
     }
   ],
-  "summary": "The exposition (\"Milnor\") audit reads every block against three exemplars: Milnor, Hatcher and Vakil",
+  "summary": "Owner asleep: keep the swarm working",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1525",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1528",
   "tags": {
     "roles": [
       "adjudicator",

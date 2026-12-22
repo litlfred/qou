@@ -3,12 +3,16 @@
   "id": "DR-1367",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
-  "decides": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
-  "statement": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`). Each swarm manager opens one work item under it for the swarm it manages; that work item is the swarm handover document, updated as the swarm runs and pushed to the beans branch at least every 30 minutes, so an older item marks a stale manager. Swarm managers check for other active swarm managers under the milestone and coordinate with them through work items. Every new or changed skill and tool is defined in the KG.",
+  "title": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
+  "decides": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
+  "statement": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w` with associativity, (3) the type-A tower and existence of the Ocneanu trace; then it is wired into the MFW framework (`QOU.StandardModel.MFWBraidedTraceDegree`) so existence is no longer citation-only.",
   "topics": [
-    "beans",
-    "knowledge-graph",
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -25,31 +29,35 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "A: full build in stages",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1299",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1299",
-      "quote": "I want to update the swarm management processes. All swarms should go under a single milestone for swarm management. If it doesn't exist, it should be created. Each swarm manager creates a work item underneath that milestone for this one that they're managing. That work item is the handover document which as they manage this form they give updates to and push to the repo Branch at least every 30 minutes. This is a way that we can tell if a swarm manager has stole or not. Updating of the swarm work item. Make sure this is documented as proper subprocesses and linked to existing processes … Make"
+      "ref": "docs/coordination/owner-rulings.md#L1302",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1302",
+      "quote": "A: full build in stages"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBTvUD2ub5a9dn3XgBnoET1"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-swrm"
+      "kind": "pull-request",
+      "ref": "#14229",
+      "url": "https://github.com/litlfred/qou/pull/14229"
     },
     {
-      "kind": "bean",
-      "ref": "qou-ho13"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-cohd"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Document swarm-manager handover process\""
+      "kind": "pull-request",
+      "ref": "#14228",
+      "url": "https://github.com/litlfred/qou/pull/14228"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -66,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1299"
+      "note": "from owner-rulings.md line 1302"
     }
   ],
-  "summary": "All swarms go under ONE \"Swarm management\" milestone (found or created; bean `qou-swrm`)",
+  "summary": "The concrete Ocneanu (HOMFLY) trace is built in Lean in full, in stages: (1) the exchange condition for Coxeter groups, (2) the Hecke algebra of a Coxeter group on the basis `T_w`…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1299",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1302",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +104,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14229",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14228",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

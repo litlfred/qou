@@ -3,15 +3,13 @@
   "id": "DR-1308",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
-  "decides": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
-  "statement": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and `q⁻¹`; `-q²` does not depend on the normalisation of the braiding; `q` is frame-coinvariant because it is a closed scalar; `q₀` is a character after transcription.",
+  "title": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "decides": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
+  "statement": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named choice, a Reading, never Derived; recorded as F21 in the register, count unchanged at 18. Full ruling row in PR 14160.",
   "topics": [
-    "lean",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "q0",
-    "knots",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -22,39 +20,34 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Yes, remark + Lean",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1276",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1276",
-      "quote": "Yes, remark + Lean"
+      "ref": "docs/coordination/owner-rulings.md#L1279",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1279"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJd4X16z9MhNmydv6TkDKUe"
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-4iop"
-    },
-    {
       "kind": "file",
-      "ref": "epic `qou-4iop`"
+      "ref": "N-table thread"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -71,18 +64,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1276"
+      "note": "from owner-rulings.md line 1279"
     }
   ],
-  "summary": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
+  "summary": "Owner card tap \"Yes, named choice (Reading)\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuGtsmzGjcjKCdwYQTyvY4jD`, confirmed by the coordinator): the second Higgs doublet is adopted as a named…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1276",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1279",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -93,6 +87,11 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

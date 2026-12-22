@@ -3,11 +3,13 @@
   "id": "DR-1485",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body",
-  "decides": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body",
-  "statement": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body. Section structure inside a block is a bold paragraph label.",
+  "title": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
+  "decides": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
+  "statement": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube roots and π; no exclusion line, no baseline change.",
   "topics": [
-    "paper",
+    "merge",
+    "decision-cards",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -24,19 +26,24 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1361",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1361",
-      "quote": "there is lots of content blocks that use text formatting that makes fonts bigger that things like section and chapter titles. makes document hard to read. need QA audit and fix against stuff like taht … also checked for centered content \"titles\" in content blocks. also confusing to read. content blocks should not try to handle their own layout and fomatting. focused on structured content presentation."
+      "ref": "docs/coordination/owner-rulings.md#L1364",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1364",
+      "quote": "Rewrite with exact intervals"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14466",
+      "url": "https://github.com/litlfred/qou/pull/14466"
+    },
+    {
       "kind": "file",
-      "ref": "`scripts/block-layout-check.py`; lint-gates `block-layout` (baseline 0)"
+      "ref": "Issue #14466"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -53,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1361"
+      "note": "from owner-rulings.md line 1364"
     }
   ],
-  "summary": "Content blocks present structured content and never do their own layout: no headings, centring or font-size switches in a block body",
+  "summary": "The α-step stage X scripts clear the non-exact compute check by an exact rewrite: exact rationals throughout and proved rational intervals for the smooth chemical potential, cube…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1361",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1364",
   "tags": {
     "roles": [
       "adjudicator",
@@ -83,6 +90,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14466",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,14 +3,13 @@
   "id": "DR-1660",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
-  "decides": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
-  "statement": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%.",
+  "title": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
+  "decides": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
+  "statement": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words (`QOU/Core/HeckeWordAction.lean`), spans are explicit combinations, and faithfulness comes from each Jones word evaluating to a single basis vector (no Orzech). Files: `QOU/Core/HeckeNormalFormBasis.lean`, `QOU/Core/HeckeWedderburnData.lean`, `QOU/Core/HeckeWedderburnSymbolic.lean`.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
-    "mass",
-    "q0"
+    "transcendental"
   ],
   "participants": [
     {
@@ -26,29 +25,41 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Admit the three files as T3",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1526",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1526",
-      "quote": "Update to 79.7%"
+      "ref": "docs/coordination/owner-rulings.md#L1529",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1529",
+      "quote": "Full t2 rewrite … Admit the three files as T3"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRTW9FapfMRPcTEy8gVcW4e"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuMvTGFbcyqFRorRNBfxHVxb"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuF5fjHGyhFTCsNzzubmbu4Q"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#7589",
-      "url": "https://github.com/litlfred/qou/pull/7589"
+      "kind": "bean",
+      "ref": "qou-ja3t"
     },
     {
-      "kind": "pull-request",
-      "ref": "#15775",
-      "url": "https://github.com/litlfred/qou/pull/15775"
+      "kind": "bean",
+      "ref": "qou-5vkl"
+    },
+    {
+      "kind": "file",
+      "ref": "beans `qou-ja3t`, `qou-5vkl`; thread \"Close Lean backing gaps and formalise gists\""
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1526"
+      "note": "from owner-rulings.md line 1529"
     }
   ],
-  "summary": "rem-qstar q* placement updated to the CODATA-2022 pin: 80.3% → 79.7%",
+  "summary": "The three Hecke normal-form and Wedderburn files are rewritten at stage T2, with no endomorphism algebra: the actions of `H_{n+1}(q)` are built from words…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1526",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1529",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,19 +106,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "7589",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15775",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

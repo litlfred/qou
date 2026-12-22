@@ -3,16 +3,13 @@
   "id": "DR-1810",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
-  "decides": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
-  "statement": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional gauge inheritance of the q-connection) get corrected statements.",
+  "title": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
+  "decides": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
+  "statement": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived from all strands, not placed on one strand pair.",
   "topics": [
-    "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "conjectures",
-    "swarm"
+    "knots",
+    "terminology"
   ],
   "participants": [
     {
@@ -32,52 +29,27 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1633",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1633",
-      "quote": "Open one PR with all seven"
+      "ref": "docs/coordination/owner-rulings.md#L1631",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1631",
+      "quote": "Investigate all three … We need to derive the gloun from all stands \\g\\g production"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2bhHKqoTaQh8o7WJ1GskHZ"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQk1wrZHebf3ienZXcSCkg7"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgHXek9nyf4u3JkqK6irpP5b"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#17141",
-      "url": "https://github.com/litlfred/qou/pull/17141"
-    },
-    {
       "kind": "bean",
-      "ref": "qou-pbgp"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-1byl"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-3e6u"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-fps7"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-m3ui"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-vor4"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-3ovr"
+      "ref": "qou-hpwf"
     },
     {
       "kind": "file",
-      "ref": "`quantum-observable-universes/`; old wording in fsh-guts `superseded-wording/2026-12-22-seven-qou-conjectures/`; decision record DR-1172"
+      "ref": "bean qou-hpwf; `tools/pyhecke/python/pyhecke/atom.py` gluon lines"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -94,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1633"
+      "note": "from owner-rulings.md line 1631"
     }
   ],
-  "summary": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
+  "summary": "Investigate all three 11-crossing nucleon words (pyhecke `build_nucleon_nf`, the properties-block Hopf-link recipe, hecke_core's stored words); and the gluon term is to be derived…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1633",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1631",
   "tags": {
     "roles": [
       "adjudicator",
@@ -124,13 +96,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "17141",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

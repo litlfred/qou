@@ -3,13 +3,12 @@
   "id": "DR-1222",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
-  "decides": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
-  "statement": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit.",
+  "title": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
+  "decides": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
+  "statement": "An external citation counts as a proof, and needs a bean to formalise it in Lean.",
   "topics": [
-    "decision-cards",
-    "accuracy",
-    "conjectures"
+    "lean",
+    "beans"
   ],
   "participants": [
     {
@@ -19,42 +18,38 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Test all three as arms",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1177",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1177",
-      "quote": "Test all three as arms … Yes, that reading (Recommended) … Yes, derive κ_W then 3 arms (Recommended) … derive. not fit … B: derive G·A from V₀₁ like-pair edges (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1180",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1180",
+      "quote": "external citation counts as a proof.... but then needs bean to formalize in lean"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13413",
-      "url": "https://github.com/litlfred/qou/pull/13413"
+      "ref": "#13419",
+      "url": "https://github.com/litlfred/qou/pull/13419"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vaxh"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-n7c8"
     },
     {
       "kind": "file",
-      "ref": "coordinator thread; #13413"
+      "ref": "`result-completeness`, `qou-content-architecture` §3"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -71,19 +66,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1177"
+      "note": "from owner-rulings.md line 1180"
     }
   ],
-  "summary": "Symmetry-energy arms, edge-weight reading, order, and pairing: derive, not fit",
+  "summary": "An external citation counts as a proof, and needs a bean to formalise it in Lean",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1177",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1180",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -97,11 +91,6 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
@@ -110,7 +99,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13413",
+        "id": "13419",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,10 +3,15 @@
   "id": "DR-1569",
   "status": "decided",
   "kind": "ruling",
-  "title": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
-  "decides": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
-  "statement": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings` (`introduction/intro.md`), keeping `— Max Born \\cite{born1978}` since the citation link already carries the source.",
-  "topics": [],
+  "title": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
+  "decides": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
+  "statement": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of the cited transcription admitted for #10504: baseline entries matrix-use `type: 1` and pre-transcription stage 4, each with a `Strangler-admit:` line in the PR.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "transcendental"
+  ],
   "participants": [
     {
       "id": "github:litlfred",
@@ -21,24 +26,42 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Admit as transcription (Recommended)",
+      "chosen": true
+    },
+    {
+      "label": "Restate without Matrix",
+      "chosen": false
+    },
+    {
+      "label": "Drop it",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L92",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L92",
-      "quote": "remove the source of the quote so explicitly \\\"My Life: Recollections of a Nobel Laureate (1978)\\\" under phil ramblings, it is already in the link"
+      "ref": "docs/coordination/owner-rulings.md#L95",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L95",
+      "quote": "Admit as transcription (Recommended) … The Lean file showing Riera–Rodríguez's H1 action has character 2ψ crosses the matrix-use and pre-transcription ratchets. What should I do with it?"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#15396",
-      "url": "https://github.com/litlfred/qou/pull/15396"
+      "ref": "#10504",
+      "url": "https://github.com/litlfred/qou/pull/10504"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-sscx"
     },
     {
       "kind": "file",
-      "ref": "issue #15396; `folio/quantum-observable-universe/introduction/intro.md`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
+      "ref": "bean `qou-sscx`; branch `claude/rr-character-bridge-2026-12-17`"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -55,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 92"
+      "note": "from owner-rulings.md line 95"
     }
   ],
-  "summary": "Drop the explicit book title and year (`My Life: Recollections of a Nobel Laureate (1978)`) from the Max Born epigraph in `prose:intro-philosophical-ramblings`…",
+  "summary": "`QOU/BringsSurface/RieraRodriguezCharacterBridge.lean` (the Riera–Rodríguez H₁ action has character 2ψ) is admitted past the matrix-use and pre-transcription ratchets as part of…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L92",
+  "targetLabel": "docs/coordination/owner-rulings.md#L95",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,7 +111,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "15396",
+        "id": "10504",
         "provider": "github",
         "repo": "litlfred/qou"
       }

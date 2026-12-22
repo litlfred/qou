@@ -3,16 +3,18 @@
   "id": "DR-1339",
   "status": "decided",
   "kind": "ruling",
-  "title": "A previous ruling may be explored for relaxation, but only with its downstream impacts mapped first",
-  "decides": "A previous ruling may be explored for relaxation, but only with its downstream impacts mapped first",
-  "statement": "A previous ruling may be explored for relaxation, but only with its downstream impacts mapped first.",
+  "title": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
+  "decides": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
+  "statement": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is conditional on the cited layer decomposition.",
   "topics": [
-    "beans",
+    "lean",
+    "pull-requests",
     "decision-cards",
+    "paper",
     "nuclear",
     "mass",
-    "q0",
-    "terminology",
+    "transcendental",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -33,24 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L151",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L151",
-      "quote": "If there's a previous ruling that needs to be relaxed that can be explored, but we need to understand the downstream impacts"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#14257",
-      "url": "https://github.com/litlfred/qou/pull/14257"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-5l36"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #14257, `computations/probes/heavy_overbinding_macroscopic/`"
+      "ref": "docs/coordination/owner-rulings.md#L154",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L154"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -67,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 151"
+      "note": "from owner-rulings.md line 154"
     }
   ],
-  "summary": "A previous ruling may be explored for relaxation, but only with its downstream impacts mapped first",
+  "summary": "The Bohr–Wheeler quadrupole shape factors go in as a draft math PR: Lean (ring-first, one archimedean step) plus a proposition block with narrative proof; the Coulomb half is…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L151",
+  "targetLabel": "docs/coordination/owner-rulings.md#L154",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,13 +83,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14257",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

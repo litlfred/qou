@@ -3,10 +3,11 @@
   "id": "DR-1372",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
-  "decides": "How should the all-generators PR pass the new Matrix-to-End check?",
-  "statement": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is `LinearMap.trace`, and the Markov, tower and Jones–Wenzl proofs use the entry lemmas. The matrix-use ratchet shows no crossing; `AetherTLCellMarkovJW` and `AetherTLCellTower` drain to T2, `AetherTLCellModule` and `AetherTLCellMarkov` to T3.",
+  "title": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
+  "decides": "Who should be the single merge steward for qou?",
+  "statement": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\".",
   "topics": [
+    "merge",
     "pull-requests",
     "decision-cards",
     "swarm"
@@ -27,40 +28,31 @@
   ],
   "options": [
     {
-      "label": "Full End restatement",
+      "label": "This thread",
       "chosen": true
     },
     {
-      "label": "Matrix only in the cell module file",
+      "label": "The other project's steward",
       "chosen": false
     },
     {
-      "label": "Admit all 4 files as coordinates",
+      "label": "Both, split by PR",
       "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1304",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1304",
-      "quote": "Full End restatement"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAyNdCJdWPPRShi6vrpvXDC"
+      "ref": "docs/coordination/owner-rulings.md#L1307",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1307",
+      "quote": "This thread"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13152",
-      "url": "https://github.com/litlfred/qou/pull/13152"
-    },
-    {
       "kind": "file",
-      "ref": "#13152"
+      "ref": "skill swarm-sibling-launch §1 (exactly one merge steward)"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -77,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1304"
+      "note": "from owner-rulings.md line 1307"
     }
   ],
-  "summary": "#13152's Temperley–Lieb cell representations are restated on `Module.End K (LS → K)` with no `Matrix` anywhere: entries are read through `ent f a b`, the cell character is…",
+  "summary": "One merge steward for qou across both projects: the thread \"Take over the swarm from the handover\"",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1304",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1307",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,13 +99,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13152",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

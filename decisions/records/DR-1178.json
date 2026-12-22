@@ -3,11 +3,10 @@
   "id": "DR-1178",
   "status": "decided",
   "kind": "ruling",
-  "title": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
-  "decides": "Which vertical weight should fix the chart, and therefore ν_q?",
-  "statement": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with c_q = 1. Draft wording for `def:q-navier-stokes` and a corrected `rem:planck-reynolds` (single chart: Re(N) = 2N, independent of q) go on PR #13091 for block-by-block review.",
+  "title": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
+  "decides": "How should the entropy and phase-transition formulas be fixed?",
+  "statement": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition −tr_Ad∮ω_F∧*η_q and its surface-independence remark go to fsh-guts; the phase-transition boundary action is written with tr_M and labelled an ansatz whose integrand is not constructed.",
   "topics": [
-    "pull-requests",
     "decision-cards",
     "swarm"
   ],
@@ -27,15 +26,19 @@
   ],
   "options": [
     {
-      "label": "q-connection: Reeb step weight ħ_q",
+      "label": "Thermodynamic entropy; flag boundary",
       "chosen": true
     },
     {
-      "label": "Exterior derivative: weight 1",
+      "label": "Swap to tr_M, add caveats",
       "chosen": false
     },
     {
-      "label": "Record only, change nothing",
+      "label": "Keep tr_Ad, add caveats",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
       "chosen": false
     }
   ],
@@ -43,24 +46,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L184",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L184",
-      "quote": "q-connection: Reeb step weight ħ_q"
+      "ref": "docs/coordination/owner-rulings.md#L187",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L187",
+      "quote": "Thermodynamic entropy; flag boundary"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13091",
-      "url": "https://github.com/litlfred/qou/pull/13091"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-0nqs"
-    },
-    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-nu-q-which-half.md` §8–§9; PR #13091; bean `qou-0nqs`"
+      "ref": "`information-theory/quantum-entropy.md`, `phase-transition-boundary.md`; Lean `QOU/Transcendental/Information/QuantumEntropyThermo.lean`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -77,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 184"
+      "note": "from owner-rulings.md line 187"
     }
   ],
-  "summary": "ν_q chart: the Reeb step has weight ℏ_q (the q-connection reading of `rem:speed-of-light-regimes-lieb-robinson`), so light crosses one edge per step and ν_q = ℏ_q/2 in units with…",
+  "summary": "The quantum entropy is the thermodynamic entropy S_q = −∂F_q/∂T of the partition function of def:quantum-pressure (built with tr_M); the surface-integral definition…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L184",
+  "targetLabel": "docs/coordination/owner-rulings.md#L187",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,13 +101,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13091",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

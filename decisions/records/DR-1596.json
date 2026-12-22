@@ -3,14 +3,13 @@
   "id": "DR-1596",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
-  "decides": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
-  "statement": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch.",
+  "title": "The r = 1 Klein–Bring slope companion is the unknot colour-shift operator (X−1)(X² − (q+q⁻¹)X + 1): the recurrence of J_k = [k+1] with the constant solution adjoined…",
+  "decides": "The r = 1 Klein–Bring slope companion is the unknot colour-shift operator (X−1)(X² − (q+q⁻¹)X + 1): the recurrence of J_k = [k+1] with the constant solution adjoined…",
+  "statement": "The r = 1 Klein–Bring slope companion is the unknot colour-shift operator (X−1)(X² − (q+q⁻¹)X + 1): the recurrence of J_k = [k+1] with the constant solution adjoined (rem:colour-tower-ladder).",
   "topics": [
-    "lean",
-    "knowledge-graph",
-    "paper",
-    "swarm"
+    "pull-requests",
+    "decision-cards",
+    "knots"
   ],
   "participants": [
     {
@@ -26,29 +25,34 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Accept it",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1456",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1456",
-      "quote": "for the KG node for a theorem/proof/lean, we should really add a fourth markdown component \"proof sketch\" which is indicates : nor intended to be full human narrative proof. existing proofs blocks that should be reviewed to see if the are only sketches and QA warn should be set. write Proof(sketch) if a proof full lean formalization. then write Proof( lean verified)"
+      "ref": "docs/coordination/owner-rulings.md#L1459",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1459",
+      "quote": "Accept it"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM8XarRddtpS12xietwX37hg"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#324",
-      "url": "https://github.com/litlfred/qou/pull/324"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#2693",
-      "url": "https://github.com/litlfred/qou/pull/2693"
+      "ref": "#15521",
+      "url": "https://github.com/litlfred/qou/pull/15521"
     },
     {
       "kind": "file",
-      "ref": "folio-assistant-sci #324, cat-harness-tools #2693, this PR"
+      "ref": "thread \"Keep every strangler closed\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -65,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1456"
+      "note": "from owner-rulings.md line 1459"
     }
   ],
-  "summary": "A theorem/proof/Lean node gets a fourth Markdown component, the proof sketch",
+  "summary": "The r = 1 Klein–Bring slope companion is the unknot colour-shift operator (X−1)(X² − (q+q⁻¹)X + 1): the recurrence of J_k = [k+1] with the constant solution adjoined…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1456",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1459",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,13 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "324",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "2693",
+        "id": "15521",
         "provider": "github",
         "repo": "litlfred/qou"
       }

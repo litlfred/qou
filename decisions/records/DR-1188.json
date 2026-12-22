@@ -3,14 +3,15 @@
   "id": "DR-1188",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
-  "decides": "How should I rebuild the braid-particle dictionary?",
-  "statement": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data (knot_periodic_table.html and others), plus generated Lean checks of every closure (option D).",
+  "title": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` /…",
+  "decides": "Which Lean fixes for particles and nuclides should I open as a math PR?",
+  "statement": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` / `neutronContent`), add a `def:nuclide` block for `Nucleus` (Z, N) with isotope, isobar and isotone, and move the measured numbers out of the six Lean targets that carry them.",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "knots",
+    "nuclear",
+    "mass",
     "swarm"
   ],
   "participants": [
@@ -29,27 +30,35 @@
   ],
   "options": [
     {
-      "label": "D. C plus generated Lean checks",
+      "label": "All three Lean fixes",
       "chosen": true
+    },
+    {
+      "label": "Proton, neutron and nuclide only",
+      "chosen": false
+    },
+    {
+      "label": "API only, no math PR",
+      "chosen": false
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1208",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1208",
-      "quote": "I want to show the brake closure for all of the fundamental particles. It could be presented in a nice compact format and could be in an annex and in the main paper is just one. One more detailed view of it explained. So the annex becomes of the reference. They're supposed to be something like a not particle dictionary. It should be a braid particle dictionary already and we need to fix it up. … D. C plus generated Lean checks"
+      "ref": "docs/coordination/owner-rulings.md#L1210",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1210",
+      "quote": "All three Lean fixes"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1JQDoKNrAEVoNaJTUh4xbr"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-ftm4"
-    },
-    {
       "kind": "file",
-      "ref": "epic `qou-ftm4`; review /mnt/project-files/illustrations-plan-2026-12-07/dictionary-review.md"
+      "ref": "`docs/audits/2026-12-07-particle-nuclide-lean-api-audit.md`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -66,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1208"
+      "note": "from owner-rulings.md line 1210"
     }
   ],
-  "summary": "The braid-particle dictionary is rebuilt as one JSON source (option C) that generates the annex reference table, the one detailed main-paper figure, the simulator data…",
+  "summary": "Particles and nuclides: apply all three Lean fixes on a math PR: repoint `def:categorical-proton` / `def:categorical-neutron` at the ring-generic Lean (`protonContent` /…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1208",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1210",
   "tags": {
     "roles": [
       "adjudicator",

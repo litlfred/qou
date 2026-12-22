@@ -3,14 +3,11 @@
   "id": "DR-1696",
   "status": "decided",
   "kind": "ruling",
-  "title": "Least action as a categorical principle: land the even-twist convexity lemma first (Lean, proposition, narrative proof, and a remark that least action orders the electroweak…",
-  "decides": "Least action as a categorical principle: land the even-twist convexity lemma first (Lean, proposition, narrative proof, and a remark that least action orders the electroweak…",
-  "statement": "Least action as a categorical principle: land the even-twist convexity lemma first (Lean, proposition, narrative proof, and a remark that least action orders the electroweak carriers but does not choose the triple), then a least-action conjecture beside `def:categorical-action` after a preregistered test on the three-strand bond words.",
+  "title": "N12 is restated: distinct genera are no longer assumed",
+  "decides": "N12 is restated: distinct genera are no longer assumed",
+  "statement": "N12 is restated: distinct genera are no longer assumed. Among three carriers of genus ≤ 3 with total genus 6 = −χ(Σ₄), {T(2,4), T(2,6), T(2,8)} is the unique maximiser of the total even-twist trace (and {T(2,6)}×3 the minimiser) for the Markov trace at real q > 1; what stays chosen is the count three and that carriers maximise the action. The dual (shadow-price) reading of the maximum is recorded as unproved.",
   "topics": [
-    "lean",
-    "decision-cards",
-    "paper",
-    "conjectures",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -27,25 +24,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Both, lemma first",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L62",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L62",
-      "quote": "Both, lemma first … Keep working least action. Can we formalize all minimize principles under this? … (or some other categorical natural)"
+      "ref": "docs/coordination/owner-rulings.md#L65",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L65",
+      "quote": "Do so"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`prop:even-twist-action-convexity`, `rem:even-twist-action-convexity-reading`"
+      "ref": "N12 row of `intro-named-choices.md`; `prop:even-twist-action-convexity` item 7; `rem:even-twist-action-convexity-reading`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -62,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 62"
+      "note": "from owner-rulings.md line 65"
     }
   ],
-  "summary": "Least action as a categorical principle: land the even-twist convexity lemma first (Lean, proposition, narrative proof, and a remark that least action orders the electroweak…",
+  "summary": "N12 is restated: distinct genera are no longer assumed",
   "createdAt": "2026-12-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L62",
+  "targetLabel": "docs/coordination/owner-rulings.md#L65",
   "tags": {
     "roles": [
       "adjudicator",

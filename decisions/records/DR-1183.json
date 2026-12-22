@@ -3,13 +3,16 @@
   "id": "DR-1183",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
-  "decides": "What should happen to the old (1+o)^-2 comparison rows on Q_β, m_n and Δm_np?",
-  "statement": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex factor stays a candidate for the decay rate τ_n only.",
+  "title": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
+  "decides": "Apply the six proposed statement wording fixes in a new draft PR?",
+  "statement": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions); aufbau and Hund enter as hypotheses (shell-filling-rule); the seminormal character closure is exact for generic q; topological-mass-cat-descended restated as the trace identity tr(τ̂ₙ(α)) = trₙ(𝔡ₙ₊₁(α)) (identification with 𝔪(ϱ₀) tracked by bean tmdsc); norms dropped from topological-mass-conjecture; small fixes (J₂ label, branching blocks A, assembly genericity via the Poincaré polynomial, real degree theorem for heckePowerA).",
   "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
     "decision-cards",
-    "nuclear",
-    "accuracy"
+    "mass",
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,15 +30,15 @@
   ],
   "options": [
     {
-      "label": "Retire them to fsh-guts",
+      "label": "Apply all six in a draft PR",
       "chosen": true
     },
     {
-      "label": "Relabel as R1-based, excluded",
+      "label": "Only the measured-value fix",
       "chosen": false
     },
     {
-      "label": "Leave them as they are",
+      "label": "Leave the statements",
       "chosen": false
     }
   ],
@@ -43,23 +46,29 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1156",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1156",
-      "quote": "Retire them to fsh-guts"
+      "ref": "docs/coordination/owner-rulings.md#L1151",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1151",
+      "quote": "Apply all six in a draft PR"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9T4v1Qvfc33FoqsYPXMrV4"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFaH9txrgvm1kGWNNSxKsPA"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-8ont"
+      "kind": "pull-request",
+      "ref": "#13034",
+      "url": "https://github.com/litlfred/qou/pull/13034"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13114",
+      "url": "https://github.com/litlfred/qou/pull/13114"
     },
     {
       "kind": "file",
-      "ref": "thread \"Close the weak-amplitude and Bridge A gaps\"; bean qou-8ont; `docs/audits/2026-12-07-weak-amplitude-reading-conjecture.md` §6c"
+      "ref": "thread \"Back mass-endomorphism and molecular proofs with Lean\"; follows PR #13114"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -76,14 +85,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1156"
+      "note": "from owner-rulings.md line 1151"
     }
   ],
-  "summary": "The one-sided vertex `(1+o)^-2` comparison on Q_β, m_n and Δm_np is retired to fsh-guts: under R2, premise R forces the exponent to 0 (`premiseR_forces_exponent_zero`); the vertex…",
+  "summary": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1156",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1151",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,6 +115,19 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13034",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13114",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

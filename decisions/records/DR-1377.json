@@ -3,12 +3,15 @@
   "id": "DR-1377",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The annex grid and the linking-number ladder go into the paper now (annex grid in the annex, ladder in the particle chapter); this lifts the 2026-11-29 \"Not yet\" for these two…",
-  "decides": "Insert the annex grid and ladder into the paper now?",
-  "statement": "The annex grid and the linking-number ladder go into the paper now (annex grid in the annex, ladder in the particle chapter); this lifts the 2026-11-29 \"Not yet\" for these two figures only.",
+  "title": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward",
+  "decides": "Open a PR for the cup-cap TL relations from rigidity?",
+  "statement": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward.",
   "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "paper"
+    "mass"
   ],
   "participants": [
     {
@@ -26,27 +29,35 @@
   ],
   "options": [
     {
-      "label": "Yes, insert both",
+      "label": "Draft PR, Lean only, to steward",
       "chosen": true
+    },
+    {
+      "label": "Fold into the Bridge A P1 PR",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1309",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1309",
-      "quote": "Yes, insert both"
+      "ref": "docs/coordination/owner-rulings.md#L1312",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1312",
+      "quote": "Draft PR, Lean only, to steward … Keep working"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgMJWAy9tjTiKeK8cBP4hgag"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg4xmGegvBmbTHfc7t7dTztv"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\""
+      "ref": "thread \"Derive TL relations from rigidity on V^⊗n\"; branch `claude/cupcap-tl-rigidity-1214`; audit docs/audits/2026-12-08-bridge-a-p1-from-aether.md §2d"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -63,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1309"
+      "note": "from owner-rulings.md line 1312"
     }
   ],
-  "summary": "The annex grid and the linking-number ladder go into the paper now (annex grid in the annex, ladder in the particle chapter); this lifts the 2026-11-29 \"Not yet\" for these two…",
+  "summary": "The cup-cap Temperley–Lieb relations from rigidity (`QOU.MassTheory.BridgeACupCapTL`) go to a draft PR, Lean and audit only, merged by the steward",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1309",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1312",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,16 +3,14 @@
   "id": "DR-1828",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
-  "decides": "Apply the six proposed statement wording fixes in a new draft PR?",
-  "statement": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions); aufbau and Hund enter as hypotheses (shell-filling-rule); the seminormal character closure is exact for generic q; topological-mass-cat-descended restated as the trace identity tr(τ̂ₙ(α)) = trₙ(𝔡ₙ₊₁(α)) (identification with 𝔪(ϱ₀) tracked by bean tmdsc); norms dropped from topological-mass-conjecture; small fixes (J₂ label, branching blocks A, assembly genericity via the Poincaré polynomial, real degree theorem for heckePowerA).",
+  "title": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one…",
+  "decides": "Open a math PR for the proof that the trace has no port cap?",
+  "statement": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one sentence in the port-cap block saying saturation can only come from strand cycles. The channel-energy split is not rerun: it is already probed for b = 3 and b = 6, both negative.",
   "topics": [
     "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "mass",
-    "conjectures"
+    "swarm"
   ],
   "participants": [
     {
@@ -30,52 +28,34 @@
   ],
   "options": [
     {
-      "label": "Apply all six in a draft PR",
+      "label": "PR with a block sentence (Rec.)",
       "chosen": true
-    },
-    {
-      "label": "Only the measured-value fix",
-      "chosen": false
-    },
-    {
-      "label": "Leave the statements",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1151",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L1151",
-      "quote": "Apply all six in a draft PR"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFaH9txrgvm1kGWNNSxKsPA"
+      "ref": "docs/coordination/owner-rulings.md#L1649",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1649",
+      "quote": "PR with a block sentence (Rec.)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13034",
-      "url": "https://github.com/litlfred/qou/pull/13034"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#13114",
-      "url": "https://github.com/litlfred/qou/pull/13114"
+      "kind": "bean",
+      "ref": "qou-6ldx"
     },
     {
       "kind": "file",
-      "ref": "thread \"Back mass-endomorphism and molecular proofs with Lean\"; follows PR #13114"
+      "ref": "bean qou-6ldx; `QOU/Nuclear/VacuumRingFreshStrand.lean`"
     }
   ],
-  "decidedAt": "2026-12-07",
-  "raisedAt": "2026-12-07",
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
   "history": [
     {
-      "at": "2026-12-07",
+      "at": "2026-12-22",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -85,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1151"
+      "note": "from owner-rulings.md line 1649"
     }
   ],
-  "summary": "Apply all six proposed statement wording fixes from the mass-endomorphism/molecular Lean backing in one draft PR: drop the measured 104.5° sentence (tetrahedral-hbond-directions)…",
-  "createdAt": "2026-12-07",
+  "summary": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one…",
+  "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1151",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1649",
   "tags": {
     "roles": [
       "adjudicator",
@@ -115,19 +95,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13034",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "13114",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -3,12 +3,16 @@
   "id": "DR-1266",
   "status": "decided",
   "kind": "ruling",
-  "title": "Normalisation (`∫ ∘ η = 𝟙`) and coassociativity plus counit of the frame coaction are added to the core Haar data (`HopfHaarData`, `RingFreeQuantumUniverse`)",
-  "decides": "Normalisation (`∫ ∘ η = 𝟙`) and coassociativity plus counit of the frame coaction are added to the core Haar data (`HopfHaarData`, `RingFreeQuantumUniverse`)",
-  "statement": "Normalisation (`∫ ∘ η = 𝟙`) and coassociativity plus counit of the frame coaction are added to the core Haar data (`HopfHaarData`, `RingFreeQuantumUniverse`).",
+  "title": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
+  "decides": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
+  "statement": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb fugacity. c₂ stays Conditional until Form C's slot is identified with that line.",
   "topics": [
+    "lean",
     "decision-cards",
-    "knots",
+    "mass",
+    "alpha-em",
+    "transcendental",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -27,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Add both to the core",
+      "label": "Massless Bose line, E = \\ | p\\ |",
       "chosen": true
     }
   ],
@@ -35,24 +39,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L172",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L172",
-      "quote": "Add both to the core"
+      "ref": "docs/coordination/owner-rulings.md#L175",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L175",
+      "quote": "Massless Bose line, E = \\ | p\\ | … Which premise should produce the two-loop alpha coefficient c₂? … why we need dispersion? we are essentially in a QOU modified pilot wave theory... photon is the tangent of the wave I guess? dispersion is wave dispersion .. whcih is the aether... which is quantum pressure and backscatter/frame coaction"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9JhSmvG4WHh9CSAttBy91i"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuKHsHT2HkSmZxKNaCCbGDsA"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
+      "ref": "#14088",
+      "url": "https://github.com/litlfred/qou/pull/14088"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-amvo"
     },
     {
       "kind": "file",
-      "ref": "PR #14117"
+      "ref": "docs/audits/2026-12-13-formc-two-loop-coefficient.md; bean qou-amvo; #14088"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -69,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 172"
+      "note": "from owner-rulings.md line 175"
     }
   ],
-  "summary": "Normalisation (`∫ ∘ η = 𝟙`) and coassociativity plus counit of the frame coaction are added to the core Haar data (`HopfHaarData`, `RingFreeQuantumUniverse`)",
+  "summary": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L172",
+  "targetLabel": "docs/coordination/owner-rulings.md#L175",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,7 +110,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14117",
+        "id": "14088",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,16 +3,14 @@
   "id": "DR-1395",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The N68 and fusion blocks use the axioms' notation: V₀ ∈ C is the distinguished fundamental object and V = τ(V₀) its transcription",
-  "decides": "Fix the merged N68 and fusion blocks to say V0, as in the axioms?",
-  "statement": "The N68 and fusion blocks use the axioms' notation: V₀ ∈ C is the distinguished fundamental object and V = τ(V₀) its transcription.",
+  "title": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "decides": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
+  "statement": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional.",
   "topics": [
-    "lean",
-    "merge",
-    "pull-requests",
     "decision-cards",
-    "named-choices",
-    "terminology",
+    "nuclear",
+    "accuracy",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -31,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Yes, open the notation PR",
+      "label": "Yes, drop it",
       "chosen": true
     }
   ],
@@ -39,15 +37,9 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1327",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1327",
-      "quote": "Yes, open the notation PR"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "file",
-      "ref": "conj:fundamental-object-simple, prop:fusion-rule-semisimple, conj:fusion-from-simple-fundamental-object"
+      "ref": "docs/coordination/owner-rulings.md#L1330",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1330",
+      "quote": "Yes, drop it … Yes, headline it as conditional"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -64,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1327"
+      "note": "from owner-rulings.md line 1330"
     }
   ],
-  "summary": "The N68 and fusion blocks use the axioms' notation: V₀ ∈ C is the distinguished fundamental object and V = τ(V₀) its transcription",
+  "summary": "The ruled-trace deuteron row (−99.7 %) is dead and leaves the accuracy tables; the counit-skein value is the headline deuteron row, marked conditional",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1327",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1330",
   "tags": {
     "roles": [
       "adjudicator",

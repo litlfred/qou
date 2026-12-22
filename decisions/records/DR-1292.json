@@ -3,15 +3,13 @@
   "id": "DR-1292",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
-  "decides": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
-  "statement": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order.",
+  "title": "N51 is relabelled a selected constant and leaves the count of named choices (17 → 16)",
+  "decides": "N51 is relabelled a selected constant and leaves the count of named choices (17 → 16)",
+  "statement": "N51 is relabelled a selected constant and leaves the count of named choices (17 → 16).",
   "topics": [
     "pull-requests",
-    "beans",
     "decision-cards",
-    "knots",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -29,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Departure from classical (h-order)",
+      "label": "Relabel N51 (Recommended)",
       "chosen": true
     }
   ],
@@ -37,24 +35,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1259",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1259",
-      "quote": "Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order. Owner card tap 13:55Z, card `cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757`, thread \"Assess q-order of dimension 6+ operators (Opus)\", verbatim option: *\"Departure from classical (h-order)"
+      "ref": "docs/coordination/owner-rulings.md#L1262",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1262",
+      "quote": "Relabel N51 (Recommended)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuAXTQnk8psYkAwEmZPDft27"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14068",
-      "url": "https://github.com/litlfred/qou/pull/14068"
+      "ref": "#14071",
+      "url": "https://github.com/litlfred/qou/pull/14071"
     },
     {
-      "kind": "bean",
-      "ref": "qou-ase8"
+      "kind": "file",
+      "ref": "thread \"Close the N-table choices\""
     }
   ],
   "decidedAt": "2026-12-13",
@@ -71,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1259"
+      "note": "from owner-rulings.md line 1262"
     }
   ],
-  "summary": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "summary": "N51 is relabelled a selected constant and leaves the count of named choices (17 → 16)",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1259",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1262",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,7 +102,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14068",
+        "id": "14071",
         "provider": "github",
         "repo": "litlfred/qou"
       }

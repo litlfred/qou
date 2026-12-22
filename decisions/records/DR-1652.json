@@ -3,15 +3,11 @@
   "id": "DR-1652",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`…",
-  "decides": "What about the last 8 files from 14117, which need tensor products or choice?",
-  "statement": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`, `QOU/MathlibExt/Comodule.lean`, `QOU/MathlibExt/ConvolutionDual.lean`, `QOU/MathlibExt/EndComodule.lean`, `QOU/VariationalBicomplex/CoactionBicommutant.lean`, `QOU/VariationalBicomplex/PointDerivationLeibniz.lean`, `QOU/VariationalBicomplex/EndComoduleAction.lean`, `QOU/VariationalBicomplex/WeylAveraging.lean`. Reason: the seven comodule and Hopf files state maps into tensor products (a coaction `M → A ⊗ M`), which have no tensor-free form over arbitrary modules; `WeylAveraging` would otherwise need choice. The other 13 of the 21 admits were drained in PRs #15692, #15699 and #15708; bean `qou-jmwy` is closed.",
+  "title": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with…",
+  "decides": "How should the 8 Lie-cohomology and comodule files from 14117 reach T2?",
+  "statement": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with explicit additivity and homogeneity hypotheses; a perfect pairing `L ≃ L^*` becomes a bilinear `B` with an explicit inverse `Binv` and its two inverse laws; statements stay equivalent and general (arbitrary modules), declaration names are kept; a file whose statement cannot be unbundled without changing its meaning is held and the reason reported.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "beans",
-    "decision-cards",
-    "knots"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Permanent T3 for these 8",
+      "label": "Unbundle maps, as in 4748383dee",
       "chosen": true
     }
   ],
@@ -37,13 +33,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1518",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1518",
-      "quote": "Permanent T3 for these 8"
+      "ref": "docs/coordination/owner-rulings.md#L1521",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1521",
+      "quote": "Unbundle maps, as in 4748383dee"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMB2rX4Ztq4GR8fqxMezSPdu"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMKEy6d6qnHqLXLdvWqiJqqS"
     }
   ],
   "effects": [
@@ -53,27 +49,12 @@
       "url": "https://github.com/litlfred/qou/pull/14117"
     },
     {
-      "kind": "pull-request",
-      "ref": "#15692",
-      "url": "https://github.com/litlfred/qou/pull/15692"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15699",
-      "url": "https://github.com/litlfred/qou/pull/15699"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15708",
-      "url": "https://github.com/litlfred/qou/pull/15708"
-    },
-    {
       "kind": "bean",
       "ref": "qou-jmwy"
     },
     {
       "kind": "file",
-      "ref": "bean `qou-jmwy` (completed); branch `claude/permanent-t3-14117-2026-12-19`; `docs/audits/pre-transcription-baseline.json`"
+      "ref": "bean `qou-jmwy`; branch `claude/drain-14117-admits-c-2026-12-19`; `QOU/VariationalBicomplex/`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -90,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1518"
+      "note": "from owner-rulings.md line 1521"
     }
   ],
-  "summary": "The last 8 #14117 admits stay at stage T3 permanently and are recorded in `docs/audits/pre-transcription-baseline.json` at `stage: 3`: `QOU/MathlibExt/Antipode.lean`…",
+  "summary": "The remaining #14117 VariationalBicomplex admits are drained by unbundling, as in 4748383dee: each linear map, dual, `End` and comodule structure becomes a plain function with…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1518",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1521",
   "tags": {
     "roles": [
       "adjudicator",
@@ -124,24 +105,6 @@
       {
         "kind": "pull-request",
         "id": "14117",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15692",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15699",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15708",
         "provider": "github",
         "repo": "litlfred/qou"
       }

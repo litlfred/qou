@@ -3,11 +3,14 @@
   "id": "DR-1223",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
-  "decides": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
-  "statement": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A.",
+  "title": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
+  "decides": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
+  "statement": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route.",
   "topics": [
-    "decision-cards"
+    "lean",
+    "beans",
+    "decision-cards",
+    "terminology"
   ],
   "participants": [
     {
@@ -31,7 +34,7 @@
   ],
   "options": [
     {
-      "label": "No, none (Recommended)",
+      "label": "Label \\\"Reading (virial)\\\" now + bean for a route (Recommended)",
       "chosen": true
     }
   ],
@@ -39,20 +42,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1178",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1178",
-      "quote": "No, none (Recommended) … Record a_kin link + derive D(D+4) shape from Pauli (Recommended) … Option A: shape theorem, G a labelled reading (Recommended)"
+      "ref": "docs/coordination/owner-rulings.md#L1181",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1181",
+      "quote": "Label \\\"Reading (virial)\\\" now + bean for a route (Recommended)"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#13413",
-      "url": "https://github.com/litlfred/qou/pull/13413"
+      "kind": "bean",
+      "ref": "qou-8d6i"
     },
     {
       "kind": "file",
-      "ref": "coordinator thread; #13413"
+      "ref": "coordinator thread; bean qou-8d6i"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -69,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1178"
+      "note": "from owner-rulings.md line 1181"
     }
   ],
-  "summary": "No Wigner arm promoted; record the a_kin link and test the D(D+4) shape against Pauli; pairing stays option A",
+  "summary": "Label the non-kinetic half of the symmetry term \"Reading (virial)\", and file a bean for a derivation route",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1178",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1181",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,13 +107,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "13413",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -3,13 +3,13 @@
   "id": "DR-1275",
   "status": "decided",
   "kind": "ruling",
-  "title": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial…",
-  "decides": "Fix the two result statements that say more than their Lean proves?",
-  "statement": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial and item 6 stops at the mirror-exchanged idempotents (S ≅ R × R not claimed).",
+  "title": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
+  "decides": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
+  "statement": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over R; QOU condition 6 is removed and inherited.",
   "topics": [
     "lean",
     "decision-cards",
-    "knots"
+    "site"
   ],
   "participants": [
     {
@@ -25,25 +25,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A: Narrow both statements",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L181",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L181",
-      "quote": "A: Narrow both statements"
+      "ref": "docs/coordination/owner-rulings.md#L184",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L184"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
       "kind": "file",
-      "ref": "PR 14117"
+      "ref": "PR #14117; Lean `QOU/PreTranscription/T0ChiralityPullback.lean`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -60,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 181"
+      "note": "from owner-rulings.md line 184"
     }
   ],
-  "summary": "Two result statements narrowed to what the Lean proves: `prop:tl-braiding-quadratic` item 4 gains the faithful-algebra hypothesis; `prop:vacuum-loop-extension` states R nontrivial…",
+  "summary": "Chirality descent moves down: the causal vacuum presheaf (End(1) as commutative monoids on causal prefixes) is QU axiom (4); (R) and (G) are condition (3) on models of a QU over…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L181",
+  "targetLabel": "docs/coordination/owner-rulings.md#L184",
   "tags": {
     "roles": [
       "adjudicator",
@@ -90,6 +88,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

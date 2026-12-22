@@ -3,13 +3,13 @@
   "id": "DR-1313",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
-  "decides": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
-  "statement": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a narrative proof and a sorry-free Lean bundle), plus the reading `rem:higgs-field-boson-frobenius-reading`, which labels the particle matchings as identifications.",
+  "title": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "decides": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "statement": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP ground state under capacity −χ(Σ₄) = 6 (unique optimum {1,2,3}). The row stays named for the Higgs slot.",
   "topics": [
-    "lean",
-    "paper",
-    "knots",
+    "decision-cards",
+    "mass",
+    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -26,16 +26,31 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Yes, add both lines",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1281",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1281",
-      "quote": "lean prove all. add to paper .... keep working"
+      "ref": "docs/coordination/owner-rulings.md#L1284",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1284",
+      "quote": "Yes, add both lines"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRm7qAcRCmFKyar62f56fj9"
     }
   ],
   "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14156",
+      "url": "https://github.com/litlfred/qou/pull/14156"
+    },
     {
       "kind": "pull-request",
       "ref": "#14160",
@@ -43,7 +58,7 @@
     },
     {
       "kind": "file",
-      "ref": "PR #14160"
+      "ref": "PR #14156, PR #14160"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -60,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1281"
+      "note": "from owner-rulings.md line 1284"
     }
   ],
-  "summary": "The proved Higgs braided-channel results go into the paper: `prop:higgs-singlet-adjoint-channels`, `prop:higgs-frobenius-nakayama`, `prop:higgs-chiral-difference` (each with a…",
+  "summary": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1281",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1284",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +106,12 @@
     ],
     "references": [],
     "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14156",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
       {
         "kind": "pull-request",
         "id": "14160",

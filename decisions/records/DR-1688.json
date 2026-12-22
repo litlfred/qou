@@ -3,14 +3,14 @@
   "id": "DR-1688",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
-  "decides": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
-  "statement": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation.",
+  "title": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
+  "decides": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
+  "statement": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -26,29 +26,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Switch to σ=+1",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1558",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1558",
-      "quote": "Switch to σ=+1 … Switch for consistency but note issues and potential fallback if conflict resolved. See where increased error came from.... All terms exact and fully derived?"
+      "ref": "docs/coordination/owner-rulings.md#L1561",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1561",
+      "quote": "Admit all five"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuBRQnrduQ8otapn65AXemrG"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu9GwLcfigDjEm2ryGASYbij"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "audit `docs/audits/2026-12-19-vev-loop-sign-plus.md`"
+      "kind": "pull-request",
+      "ref": "#15783",
+      "url": "https://github.com/litlfred/qou/pull/15783"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1558"
+      "note": "from owner-rulings.md line 1561"
     }
   ],
-  "summary": "The electroweak vev loop sign is σ = +1, the sign of the electromagnetic relation",
+  "summary": "Five more atomic-spectra probes of PR #15783 are admitted to the non-exact compute gate",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1558",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1561",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,6 +90,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "15783",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

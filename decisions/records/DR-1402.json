@@ -3,16 +3,12 @@
   "id": "DR-1402",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
-  "decides": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
-  "statement": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them.",
+  "title": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
+  "decides": "Finish the last 77 reading-order hits with cross-chapter moves and wording?",
+  "statement": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting `sm-operator-ledger-tables` into terms and tables, and by checker fixes for subsection intros.",
   "topics": [
-    "merge",
-    "pull-requests",
     "decision-cards",
     "paper",
-    "site",
-    "q0",
     "swarm"
   ],
   "participants": [
@@ -31,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Merge both and re-pin",
+      "label": "Yes: moves, wording, ledger split",
       "chosen": true
     }
   ],
@@ -39,29 +35,35 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1431",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1431",
-      "quote": "Merge both and re-pin"
+      "ref": "docs/coordination/owner-rulings.md#L1337",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1337",
+      "quote": "Yes: moves, wording, ledger split"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#2669",
-      "url": "https://github.com/litlfred/qou/pull/2669"
+      "ref": "#14441",
+      "url": "https://github.com/litlfred/qou/pull/14441"
     },
     {
       "kind": "pull-request",
-      "ref": "#982",
-      "url": "https://github.com/litlfred/qou/pull/982"
+      "ref": "#14479",
+      "url": "https://github.com/litlfred/qou/pull/14479"
     },
     {
-      "kind": "bean",
-      "ref": "qou-uimb"
+      "kind": "pull-request",
+      "ref": "#14480",
+      "url": "https://github.com/litlfred/qou/pull/14480"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14481",
+      "url": "https://github.com/litlfred/qou/pull/14481"
     },
     {
       "kind": "file",
-      "ref": "qou-uimb"
+      "ref": "#14441, #14479, #14480, #14481"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -78,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1431"
+      "note": "from owner-rulings.md line 1337"
     }
   ],
-  "summary": "Merge the phone-layout platform PRs (cat-harness-tools #2669, folio-assistant-core #982) and re-pin qou to them",
+  "summary": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1431",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1337",
   "tags": {
     "roles": [
       "adjudicator",
@@ -111,13 +113,25 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "2669",
+        "id": "14441",
         "provider": "github",
         "repo": "litlfred/qou"
       },
       {
         "kind": "pull-request",
-        "id": "982",
+        "id": "14479",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14480",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14481",
         "provider": "github",
         "repo": "litlfred/qou"
       }

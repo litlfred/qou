@@ -3,11 +3,10 @@
   "id": "DR-1665",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
-  "decides": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
-  "statement": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li.",
+  "title": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
+  "decides": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
+  "statement": "Q-value skein readout: no ordering may be chosen; search for a canonical one.",
   "topics": [
-    "pull-requests",
     "decision-cards"
   ],
   "participants": [
@@ -24,43 +23,17 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "PR: probes and results only",
-      "chosen": false
-    },
-    {
-      "label": "Keep it on the branch",
-      "chosen": false
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1537",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1537",
-      "quote": "PR plus A=6 (6He to 6Li)"
+      "ref": "docs/coordination/owner-rulings.md#L1540",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1540",
+      "quote": "Search for a canonical order … Why order is a choice and not canonical/independent of conjugation?"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuXj9zooPg8LQf7WZLzpRj43"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#15997",
-      "url": "https://github.com/litlfred/qou/pull/15997"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#15978",
-      "url": "https://github.com/litlfred/qou/pull/15978"
-    },
-    {
-      "kind": "file",
-      "ref": "PR #15997, issue #15978"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu2fR4cLMKroPsQ6LemhHrrK"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -77,14 +50,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1537"
+      "note": "from owner-rulings.md line 1540"
     }
   ],
-  "summary": "The order-free Q-value probes go in one PR together with ⁶He → ⁶Li",
+  "summary": "Q-value skein readout: no ordering may be chosen; search for a canonical one",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1537",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1540",
   "tags": {
     "roles": [
       "adjudicator",
@@ -107,19 +80,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "15997",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "15978",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

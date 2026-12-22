@@ -3,14 +3,13 @@
   "id": "DR-1496",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Lean proof of the polarised Compton trace (PHV 2004 Eq",
-  "decides": "Open a math PR for the Lean proof of Eq. 12 with an explicit-matrix admit?",
-  "statement": "The Lean proof of the polarised Compton trace (PHV 2004 Eq. 12, step B of the a_e derivation) is restated basis-free before any PR: over any algebra with four generators satisfying the Cl(1,3) relation and a cyclic trace, with no `Matrix`; the explicit Dirac-matrix version is not admitted past the matrix-use ratchet.",
+  "title": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
+  "decides": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
+  "statement": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -27,25 +26,26 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Restate basis-free first",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1372",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1372",
-      "quote": "Restate basis-free first"
+      "ref": "docs/coordination/owner-rulings.md#L1375",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1375"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-5m3c"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5m3s"
+    },
+    {
       "kind": "file",
-      "ref": "branch `claude/compton-eq12-lean-2026-12-15`; `QOU/StandardModel/ComptonHelicityTrace.lean`"
+      "ref": "beans qou-5m3c, qou-5m3s"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1372"
+      "note": "from owner-rulings.md line 1375"
     }
   ],
-  "summary": "The Lean proof of the polarised Compton trace (PHV 2004 Eq",
+  "summary": "5M/3: keep the single math PR waiting until the surface premise FccBallSurfaceEnergySmall is proved in Lean",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1372",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1375",
   "tags": {
     "roles": [
       "adjudicator",

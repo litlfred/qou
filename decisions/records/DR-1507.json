@@ -3,13 +3,14 @@
   "id": "DR-1507",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off",
-  "decides": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off",
-  "statement": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off.",
+  "title": "Fix mislabels in the paper",
+  "decides": "Fix mislabels in the paper",
+  "statement": "Fix mislabels in the paper.",
   "topics": [
-    "decision-cards",
-    "q0",
-    "conjectures"
+    "paper",
+    "nuclear",
+    "mass",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,23 +26,18 @@
       "role": "triager"
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1384",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1384"
+      "ref": "docs/coordination/owner-rulings.md#L1387",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1387"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14939",
-      "url": "https://github.com/litlfred/qou/pull/14939"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Define and report the T3 braid conjectures\""
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -58,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1384"
+      "note": "from owner-rulings.md line 1387"
     }
   ],
-  "summary": "The colour sheets are an orthonormal frame of the SO(3) vector representation; spin one half is then proved not to occur (the centre of SU(2)); the h^4 question is split off",
+  "summary": "Fix mislabels in the paper",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1384",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1387",
   "tags": {
     "roles": [
       "adjudicator",
@@ -88,13 +84,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14939",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

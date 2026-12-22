@@ -3,14 +3,15 @@
   "id": "DR-1765",
   "status": "decided",
   "kind": "ruling",
-  "title": "Three stale Lean carriers cleaned up: conj:vacuum-epsilon points at `VacuumEpsilon'` and the residual = 0 placeholder goes to the Recycle Bin; the made-up volume split Φ_n =…",
-  "decides": "Which stale Lean carriers should I clean up?",
-  "statement": "Three stale Lean carriers cleaned up: conj:vacuum-epsilon points at `VacuumEpsilon'` and the residual = 0 placeholder goes to the Recycle Bin; the made-up volume split Φ_n = (vol/2)(1/2)^n and the `CSEvaluationFaithful` witnesses built on it go to the Recycle Bin (the conjecture has no instance again); the hook-telescope note records the general-X proof for real Q > 1.",
+  "title": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro…",
+  "decides": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro…",
+  "statement": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro ladder). No formula or number changes.",
   "topics": [
-    "lean",
     "decision-cards",
     "paper",
-    "conjectures"
+    "q0",
+    "terminology",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,27 +29,23 @@
   ],
   "options": [
     {
-      "label": "All three",
+      "label": "Rename those uses to h",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L19",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L19",
-      "quote": "All three"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgANCNPktFCcVP39PfKziR6v"
+      "ref": "docs/coordination/owner-rulings.md#L17",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L17",
+      "quote": "Rename those uses to h"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Prove the Wulff stiffness limit\", session_01Qmmkt8B5tfg6onU4LmB8aA"
+      "ref": "`framing-spin-orbit-shell-and-yukawa-mirror-coulomb*`, `habiro-precision-ladder-equivalence.md`; RT-3 pass 18"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 19"
+      "note": "from owner-rulings.md line 17"
     }
   ],
-  "summary": "Three stale Lean carriers cleaned up: conj:vacuum-epsilon points at `VacuumEpsilon'` and the residual = 0 placeholder goes to the Recycle Bin; the made-up volume split Φ_n =…",
+  "summary": "Notation: ħ_q = 1 − q⁻¹ throughout; where a block used ħ_q for q − q⁻¹ it is renamed h (spin–orbit shell proposition, its proof and comparison page; one sentence of the Habiro…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L19",
+  "targetLabel": "docs/coordination/owner-rulings.md#L17",
   "tags": {
     "roles": [
       "adjudicator",

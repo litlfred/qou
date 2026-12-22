@@ -3,17 +3,12 @@
   "id": "DR-1554",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q >…",
-  "decides": "Publish the LP stability result for the proton and neutron?",
-  "statement": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q > 1$ (it fails at $q = 2$, holds at $q = 11/10$, and changes sign at $q^* \\approx 1.5548$); \"every step of the LP reduction\" becomes \"LP-stable\".",
+  "title": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
+  "decides": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
+  "statement": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are rewritten to the proved law 12Z + 20N + 14; the crystal table is rebuilt from exact traces; old text to fsh-guts.",
   "topics": [
-    "lean",
     "decision-cards",
-    "site",
-    "mass",
-    "conjectures",
-    "knots",
-    "swarm"
+    "nuclear"
   ],
   "participants": [
     {
@@ -29,39 +24,22 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Publish result, Lean and prose",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1434",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1434",
-      "quote": "Publish result, Lean and prose"
+      "ref": "docs/coordination/owner-rulings.md#L1435",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1435"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14703",
-      "url": "https://github.com/litlfred/qou/pull/14703"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14704",
-      "url": "https://github.com/litlfred/qou/pull/14704"
-    },
-    {
       "kind": "bean",
-      "ref": "qou-m0bv"
+      "ref": "qou-ihlj"
     },
     {
       "kind": "file",
-      "ref": "#14703, PR #14704; bean `qou-m0bv`"
+      "ref": "thread \"Prove the nuclear pole-order pullbacks\"; bean qou-ihlj"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -78,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1434"
+      "note": "from owner-rulings.md line 1435"
     }
   ],
-  "summary": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q >…",
+  "summary": "The three blocks that still quoted 18Z + 21N + 1 (confinement partial-proof remark, recomputed isotope table pole-order section, crystal-bases remark and its table 2) are…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1434",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1435",
   "tags": {
     "roles": [
       "adjudicator",
@@ -108,19 +86,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14703",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14704",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

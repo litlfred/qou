@@ -3,13 +3,14 @@
   "id": "DR-1583",
   "status": "decided",
   "kind": "ruling",
-  "title": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
-  "decides": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
-  "statement": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation) in place of c = ℏ_q² (ℏ_q = 1 − q⁻¹); the attack's compiled Lean, references, ingest entries and doc fixes land in one PR.",
+  "title": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted…",
+  "decides": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted…",
+  "statement": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted, the named-choices baseline stays main's, and the scorecard CKM row keeps main's Selected label.",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
+    "named-choices",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -32,22 +33,34 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Keep them uncounted, as on main",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L77",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L77"
+      "ref": "docs/coordination/owner-rulings.md#L80",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L80",
+      "quote": "Keep them uncounted, as on main"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMGLsLejG3ScD2TnZv1EWLvZ"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMTXQN4V1Pde3zg9cCyqDnFh"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14089",
+      "url": "https://github.com/litlfred/qou/pull/14089"
+    },
+    {
       "kind": "file",
-      "ref": "`ident:electroweak-vev-fixed-point` (`observations/electroweak-vev-fixed-point.md`), `ewLoopContraction` in `QOU/StandardModel/ElectroweakBringSchwingerBridge.lean`, `docs/audits/2026-12-18-ew-vev-attack.md`"
+      "ref": "PR #14089 merge of main"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -64,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 77"
+      "note": "from owner-rulings.md line 80"
     }
   ],
-  "summary": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
+  "summary": "PR #14089 (flavour textures): the CKM/PMNS texture choices stay uncounted free factors (register rows F9, F10), as on main; the proposed named choices N55–N58 are not admitted…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L77",
+  "targetLabel": "docs/coordination/owner-rulings.md#L80",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,6 +113,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14089",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

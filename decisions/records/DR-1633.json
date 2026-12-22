@@ -3,16 +3,14 @@
   "id": "DR-1633",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally",
-  "decides": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally",
-  "statement": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally.",
+  "title": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
+  "decides": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
+  "statement": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut and to \"no coupling of negative mass dimension\"); N43 clause (c) is stated as \"the Reeb lift is a polynomial in the central well\", whose l·s source is p'(W)[D, W]Γ. Both stay counted.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "nuclear",
     "mass",
-    "named-choices",
-    "conjectures",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -30,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Yes, mark it conditional",
+      "label": "PR plus reword both rows",
       "chosen": true
     }
   ],
@@ -38,19 +36,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1511",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1511",
-      "quote": "Yes, mark it conditional"
+      "ref": "docs/coordination/owner-rulings.md#L1513",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1513",
+      "quote": "PR plus reword both rows"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM3zb8NCT5kRK4xfJsaRxXoz"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM2AL2ioDL6eJfDUMZAK7zgh"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-17-ntable-wave3-n5-n26-np-trace-mass-sign-lock.md` §5"
+      "ref": "`docs/audits/2026-12-18-n43-n63-ring-pullback.md`; thread \"Pull back N43 and N63's cut\""
     }
   ],
   "decidedAt": "2026-12-18",
@@ -67,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1511"
+      "note": "from owner-rulings.md line 1513"
     }
   ],
-  "summary": "The Dec 17 n–p trace-to-mass sign lock (N5 + N26, wave 3) is conditional on N24 (vacuum passivity), not derived unconditionally",
+  "summary": "N63's power-counting cut is restated as the finiteness premise \"the action has finitely many couplings\" (equivalent, for a graded coupling ring without zero divisors, to the cut…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1511",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1513",
   "tags": {
     "roles": [
       "adjudicator",

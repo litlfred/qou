@@ -3,12 +3,17 @@
   "id": "DR-1795",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Open the least-action wrap-up math PR with all three blocks",
-  "decides": "Open the least-action wrap-up math PR with all three blocks",
-  "statement": "Open the least-action wrap-up math PR with all three blocks:",
+  "title": "Restate the nuclear shell conjecture (`conj:shell-transition-knot`) around what is true",
+  "decides": "Restate the nuclear shell conjecture around what is true?",
+  "statement": "Restate the nuclear shell conjecture (`conj:shell-transition-knot`) around what is true.",
   "topics": [
+    "lean",
+    "merge",
     "pull-requests",
-    "decision-cards"
+    "decision-cards",
+    "nuclear",
+    "conjectures",
+    "knots"
   ],
   "participants": [
     {
@@ -24,31 +29,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Restate it honestly",
+      "chosen": true
+    }
+  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1616",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1616"
+      "ref": "docs/coordination/owner-rulings.md#L1614",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1614",
+      "quote": "Restate it honestly"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1umffCpEga9WngLzM7fFwh"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgFVsa6Z6S9rej7aUcVf7zn2"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16232",
-      "url": "https://github.com/litlfred/qou/pull/16232"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-0fgy"
-    },
-    {
       "kind": "file",
-      "ref": "thread \"Formalise least action as a categorical principle\""
+      "ref": "thread \"Keep working the backlog\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1616"
+      "note": "from owner-rulings.md line 1614"
     }
   ],
-  "summary": "Open the least-action wrap-up math PR with all three blocks",
+  "summary": "Restate the nuclear shell conjecture (`conj:shell-transition-knot`) around what is true",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1616",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1614",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,13 +98,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16232",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -2,14 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1787",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
-  "decides": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
-  "statement": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin.",
+  "kind": "ruling",
+  "title": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them…",
+  "decides": "Mark both helium PRs ready so the merge steward merges them?",
+  "statement": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them, #14785 first.",
   "topics": [
+    "merge",
     "pull-requests",
     "decision-cards",
-    "paper"
+    "mass",
+    "swarm"
   ],
   "participants": [
     {
@@ -25,30 +27,32 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "A. Regenerate, old copies to the bin",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1607",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1607",
-      "quote": "A. Regenerate, old copies to the bin"
+      "ref": "docs/coordination/owner-rulings.md#L69",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L69"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJ63nDCzuEfYq3pW1CE5BgH"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#17121",
-      "url": "https://github.com/litlfred/qou/pull/17121"
+      "ref": "#14785",
+      "url": "https://github.com/litlfred/qou/pull/14785"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14834",
+      "url": "https://github.com/litlfred/qou/pull/14834"
     },
     {
       "kind": "file",
-      "ref": "thread \"Probe lattice stiffness and anisotropy\""
+      "ref": "thread \"Derive the Lamb 11/24 and helium\""
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1607"
+      "note": "from owner-rulings.md line 69"
     }
   ],
-  "summary": "Stale probe witnesses that no block cites are regenerated at current code, old copies to the Recycle Bin",
+  "summary": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them…",
   "createdAt": "2026-12-22",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1607",
+  "targetLabel": "docs/coordination/owner-rulings.md#L69",
   "tags": {
     "roles": [
       "adjudicator",
@@ -98,7 +102,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "17121",
+        "id": "14785",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14834",
         "provider": "github",
         "repo": "litlfred/qou"
       }

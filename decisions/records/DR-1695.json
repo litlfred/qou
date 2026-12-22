@@ -3,15 +3,13 @@
   "id": "DR-1695",
   "status": "decided",
   "kind": "ruling",
-  "title": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
-  "decides": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
-  "statement": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the Lean-proved `lem:degree-max-plus-homomorphism`, and `conj:least-action-principle` (tracking bean qou-0fgy), stated on positive (Frobenius-feasible) word sets only, after the preregistered H₃ test (positive words pass 511/511, mixed words fail).",
+  "title": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has…",
+  "decides": "Record the axiom route to exclusion on V under N20?",
+  "statement": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has $\\psi_0^2 = \\psi_1^2 = 0$); the N20 row gains one sentence saying so, and N20 still chooses the exterior reading on the levels of a slot. Count unchanged (14).",
   "topics": [
     "lean",
-    "beans",
     "decision-cards",
     "named-choices",
-    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -30,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Definition, lemma, conjecture",
+      "label": "Lean + one-sentence N20 note",
       "chosen": true
     }
   ],
@@ -38,19 +36,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L61",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L61",
-      "quote": "Definition, lemma, conjecture … What is the 6th? … N12 fix/resolve? … Are shortest words also minimal once quantum pressure positive?"
+      "ref": "docs/coordination/owner-rulings.md#L45",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L45",
+      "quote": "Lean + one-sentence N20 note"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-0fgy"
-    },
-    {
       "kind": "file",
-      "ref": "`def:dequantised-action`, `lem:degree-max-plus-homomorphism`, `conj:least-action-principle`"
+      "ref": "Lean `QOU/PreTranscription/T2VacuumKoszulExclusion.lean`; `introduction/intro-named-choices.md` (row N20)"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -67,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 61"
+      "note": "from owner-rulings.md line 45"
     }
   ],
-  "summary": "One principle for the minimisations: add `def:dequantised-action` (the q-degree of the categorical action; change of base to a max-plus, Lawvere-enriched category), the…",
+  "summary": "N20, the fibre half: exclusion on the two weights of $V$ follows from axioms 3(b) and 5 (the coform is fixed by the weight torus, so it has weight zero and its Koszul dual has…",
   "createdAt": "2026-12-20",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L61",
+  "targetLabel": "docs/coordination/owner-rulings.md#L45",
   "tags": {
     "roles": [
       "adjudicator",

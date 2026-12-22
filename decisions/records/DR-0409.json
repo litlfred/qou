@@ -32,7 +32,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L775",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L775",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L775",
       "quote": "lit needed for planar graph? can we use su_q(2)? … Check these assertions and prove them and lean and put them in the paper to help explain things. This should put a big dent in the eight-fold way and standard model explanations and derivations … Bean up the following for potential exploration for simulators later, do not do … I do want you to work on a simulation for this one for any given braid word from a particle and make sure you can improve everything and formalize it and put it into the paper. … Critically review this one and if the simulator visualizer makes sense for the lies to the r"
     }
   ],

@@ -3,14 +3,15 @@
   "id": "DR-1333",
   "status": "decided",
   "kind": "ruling",
-  "title": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each…",
-  "decides": "Which route for the missing 0.9–1.1 MeV per nucleon volume term?",
-  "statement": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each preregistered and scored the same way.",
+  "title": "Bulk terms, symmetry-term routes: each preregistered, derived without fitting and scored; then pause and write up",
+  "decides": "Bulk terms, symmetry-term routes: each preregistered, derived without fitting and scored; then pause and write up",
+  "statement": "Bulk terms, symmetry-term routes: each preregistered, derived without fitting and scored; then pause and write up.",
   "topics": [
     "decision-cards",
-    "paper",
-    "site",
     "nuclear",
+    "mass",
+    "q0",
+    "accuracy",
     "terminology",
     "swarm"
   ],
@@ -22,6 +23,12 @@
       "role": "decider"
     },
     {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -30,7 +37,7 @@
   ],
   "options": [
     {
-      "label": "Do both derivations",
+      "label": "Isospin in the octahedral weight",
       "chosen": true
     }
   ],
@@ -38,15 +45,20 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L145",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L145",
-      "quote": "rederive terms … Do both derivations"
+      "ref": "docs/coordination/owner-rulings.md#L148",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L148",
+      "quote": "try it … keep trying … Isospin in the octahedral weight … Kinetic surface with Fermi split … Same treatment for virial half … Search lit for the bulk ratio … Lane potential from cells … Pause and write up"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14430",
+      "url": "https://github.com/litlfred/qou/pull/14430"
+    },
+    {
       "kind": "file",
-      "ref": "`computations/probes/bulk_terms_site_geometry/` (branch `claude/bulk-terms-rederive-2026-12-14`)"
+      "ref": "`computations/probes/bulk_terms_site_geometry/RESULTS.md` §§10–19; PR #14430"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -63,18 +75,19 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 145"
+      "note": "from owner-rulings.md line 148"
     }
   ],
-  "summary": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each…",
+  "summary": "Bulk terms, symmetry-term routes: each preregistered, derived without fitting and scored; then pause and write up",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L145",
+  "targetLabel": "docs/coordination/owner-rulings.md#L148",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator"
+      "review-coordinator",
+      "session-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -88,11 +101,23 @@
       },
       {
         "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14430",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

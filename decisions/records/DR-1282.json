@@ -3,13 +3,13 @@
   "id": "DR-1282",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "First consolidation: split identification fields from choice fields in each Conditional class",
-  "decides": "First consolidation: split identification fields from choice fields in each Conditional class",
-  "statement": "First consolidation: split identification fields from choice fields in each Conditional class.",
+  "title": "The braid q-momentum keeps the symbol p_q(β); a notation-collisions row separates it from the translation generators P_μ",
+  "decides": "The braid q-momentum keeps the symbol p_q(β); a notation-collisions row separates it from the translation generators P_μ",
+  "statement": "The braid q-momentum keeps the symbol p_q(β); a notation-collisions row separates it from the translation generators P_μ.",
   "topics": [
-    "lean",
     "decision-cards",
-    "conjectures",
+    "nuclear",
+    "knots",
     "terminology"
   ],
   "participants": [
@@ -28,23 +28,32 @@
   ],
   "options": [
     {
-      "label": "we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assert",
+      "label": "Keep p_q(β), add collisions row",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1248",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1248",
-      "quote": "we will also need to distinguished between \"condtional\" vs \"identification\" like \"we have identified photon as the four term...\" it's not a lean provable assertion. its a term defintion,... some of the SM may be term definitions, like \"the weak force is...\" which is not conditional. but we need to be careful"
+      "ref": "docs/coordination/owner-rulings.md#L1249",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1249",
+      "quote": "Keep p_q(β), add collisions row … □ for braid q-moementum also bad nodation. better? … V_□ --> need better notation"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuLhLSiRitDzvewLRvmtMpd6"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14083",
+      "url": "https://github.com/litlfred/qou/pull/14083"
+    },
+    {
       "kind": "file",
-      "ref": "audit `2026-12-13-derived-vs-conditional-audit.md` §7"
+      "ref": "PR #14083, notation-collisions.md, pieri-photon-shift"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -61,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1248"
+      "note": "from owner-rulings.md line 1249"
     }
   ],
-  "summary": "First consolidation: split identification fields from choice fields in each Conditional class",
+  "summary": "The braid q-momentum keeps the symbol p_q(β); a notation-collisions row separates it from the translation generators P_μ",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1248",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1249",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,6 +100,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14083",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

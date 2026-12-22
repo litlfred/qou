@@ -3,16 +3,14 @@
   "id": "DR-1793",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
-  "decides": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
-  "statement": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin.",
+  "title": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
+  "decides": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
+  "statement": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series.",
   "topics": [
-    "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "conjectures",
+    "accuracy",
+    "terminology",
     "swarm"
   ],
   "participants": [
@@ -29,52 +27,21 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1614",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1614",
-      "quote": "Open it, bin the old file"
+      "ref": "docs/coordination/owner-rulings.md#L1594",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1594",
+      "quote": "Derive tail bound"
     },
     {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgAefHoafCXC2ptyUTxaJUvp"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#17001",
-      "url": "https://github.com/litlfred/qou/pull/17001"
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgRZ9d3CYYYuRZYuFm3Gdm4a"
     },
     {
-      "kind": "bean",
-      "ref": "qou-6cbt"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-730x"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-qek8"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-7cll"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-4jgs"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-sz0i"
-    },
-    {
-      "kind": "file",
-      "ref": "`mass-theory/thurston-volume-additivity.lean` (to fsh-guts `retired-blocks/mass-theory/`); `lean/QOU/Transcendental/MassTheory/ThurstonVolumeAdditivity.lean`; `lean/QOU/BraidsAndKnots/GBSpectralSequenceConvergence.lean`"
+      "kind": "message",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgV8Kx378LcZmPKyyMGyeqew"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -91,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1614"
+      "note": "from owner-rulings.md line 1594"
     }
   ],
-  "summary": "The lane 2 mathematics branch opens as a pull request and the old conditional Lean wrapper for the Thurston volume theorem moves to the Recycle Bin",
+  "summary": "PR 14119 (hydrogen Bethe log): derive a tail bound and certify the 1S series",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1614",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1594",
   "tags": {
     "roles": [
       "adjudicator",
@@ -121,13 +88,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "17001",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

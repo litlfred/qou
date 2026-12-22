@@ -3,11 +3,10 @@
   "id": "DR-1722",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "PR 15733 approved to merge",
-  "decides": "PR 15733 approved to merge",
-  "statement": "PR 15733 approved to merge.",
+  "title": "PR 15460 approved to merge",
+  "decides": "PR 15460 approved to merge",
+  "statement": "PR 15460 approved to merge.",
   "topics": [
-    "lean",
     "merge",
     "pull-requests",
     "decision-cards",
@@ -32,13 +31,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1584",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1584",
+      "ref": "docs/coordination/owner-rulings.md#L1587",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1587",
       "quote": "Merge it"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9hsvNem1YBWMLnKf5HZD6e"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWDapaWiU3ZGADTzQgnCCad"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -55,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1584"
+      "note": "from owner-rulings.md line 1587"
     }
   ],
-  "summary": "PR 15733 approved to merge",
+  "summary": "PR 15460 approved to merge",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1584",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1587",
   "tags": {
     "roles": [
       "adjudicator",

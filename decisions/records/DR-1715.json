@@ -3,15 +3,15 @@
   "id": "DR-1715",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`QOU/Transcendental/Knot/FenchelPolygon.lean` (Fenchel's bound for closed polygons, the first step of Milnor's bridge) is admitted past the transcendental-per-theorem strangler as…",
-  "decides": "`QOU/Transcendental/Knot/FenchelPolygon.lean` (Fenchel's bound for closed polygons, the first step of Milnor's bridge) is admitted past the transcendental-per-theorem strangler as…",
-  "statement": "`QOU/Transcendental/Knot/FenchelPolygon.lean` (Fenchel's bound for closed polygons, the first step of Milnor's bridge) is admitted past the transcendental-per-theorem strangler as one new crossing (module debt 16).",
+  "title": "Pending lines link the remark or conjecture that explains them where one exists (7 lines); the 16 pending lines with no explaining block keep saying \"pending\" until a proof thread…",
+  "decides": "Merge the 7 pending-line links, and add blocks for the 16 unexplained?",
+  "statement": "Pending lines link the remark or conjecture that explains them where one exists (7 lines); the 16 pending lines with no explaining block keep saying \"pending\" until a proof thread takes each up, with no new blocks written for them now.",
   "topics": [
-    "lean",
+    "merge",
     "decision-cards",
-    "transcendental",
+    "paper",
+    "site",
     "conjectures",
-    "knots",
     "swarm"
   ],
   "participants": [
@@ -28,18 +28,29 @@
       "role": "triager"
     }
   ],
+  "options": [
+    {
+      "label": "Merge the 7 links only",
+      "chosen": true
+    }
+  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1577",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1577"
+      "ref": "docs/coordination/owner-rulings.md#L1580",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1580",
+      "quote": "Merge the 7 links only"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-nnct"
+    },
+    {
       "kind": "file",
-      "ref": "thread \"Make the conjecture carriers honest statements\""
+      "ref": "qou-nnct; this PR; `/mnt/project-files/ui-milestone-2026-12-07/nnct-pending-links.md`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -56,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1577"
+      "note": "from owner-rulings.md line 1580"
     }
   ],
-  "summary": "`QOU/Transcendental/Knot/FenchelPolygon.lean` (Fenchel's bound for closed polygons, the first step of Milnor's bridge) is admitted past the transcendental-per-theorem strangler as…",
+  "summary": "Pending lines link the remark or conjecture that explains them where one exists (7 lines); the 16 pending lines with no explaining block keep saying \"pending\" until a proof thread…",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1577",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1580",
   "tags": {
     "roles": [
       "adjudicator",

@@ -3,13 +3,11 @@
   "id": "DR-1311",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
-  "decides": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
-  "statement": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP ground state under capacity −χ(Σ₄) = 6 (unique optimum {1,2,3}). The row stays named for the Higgs slot.",
+  "title": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
+  "decides": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
+  "statement": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`.",
   "topics": [
     "decision-cards",
-    "mass",
-    "named-choices",
     "swarm"
   ],
   "participants": [
@@ -28,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Yes, add both lines",
+      "label": "Try it, report either way",
       "chosen": true
     }
   ],
@@ -36,29 +34,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1279",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1279",
-      "quote": "Yes, add both lines"
+      "ref": "docs/coordination/owner-rulings.md#L1282",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1282",
+      "quote": "Try it, report either way"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuRm7qAcRCmFKyar62f56fj9"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuHFPgnDbe7FyMgpgXdwhkbj"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14156",
-      "url": "https://github.com/litlfred/qou/pull/14156"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14160",
-      "url": "https://github.com/litlfred/qou/pull/14160"
+      "kind": "bean",
+      "ref": "qou-4iop"
     },
     {
       "kind": "file",
-      "ref": "PR #14156, PR #14160"
+      "ref": "epic `qou-4iop`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -75,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1279"
+      "note": "from owner-rulings.md line 1282"
     }
   ],
-  "summary": "The N12 register row gains two proved lines: W = σ₁⁴ is forced (tree mixing + mass map 2P_m, a polynomial in d, either root, d² ≠ 4), and C1 + C2 reduce to one premise, the q-ILP…",
+  "summary": "Test whether the chirality premise P-chiral is the choice of root `q` versus `q⁻¹`",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1279",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1282",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,19 +97,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14156",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14160",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

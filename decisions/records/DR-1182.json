@@ -2,16 +2,16 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1182",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
-  "decides": "How should I settle the bulk edge share, 1/2 or 1/4?",
-  "statement": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term).",
+  "kind": "ruling",
+  "title": "Production Coulomb moves to the FCC site sum for A ≥ 5 (Conditional on `SitePackedCharge`, spacing (3/2)λ̄_π not derived); A ≤ 4 keeps the 0s q-Hankel ball at c = q₀²; the binding…",
+  "decides": "How should production Coulomb move to the site-sum calculation?",
+  "statement": "Production Coulomb moves to the FCC site sum for A ≥ 5 (Conditional on `SitePackedCharge`, spacing (3/2)λ̄_π not derived); A ≤ 4 keeps the 0s q-Hankel ball at c = q₀²; the binding cost is shown, not hidden.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
+    "site",
     "nuclear",
-    "terminology",
+    "q0",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -30,27 +30,40 @@
   ],
   "options": [
     {
-      "label": "Derive the share, then PR",
+      "label": "Coulomb only, show binding cost",
       "chosen": true
+    },
+    {
+      "label": "Keep Conditional row, wait",
+      "chosen": false
+    },
+    {
+      "label": "Mirror rows only",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1147",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1147",
-      "quote": "Derive the share, then PR"
+      "ref": "docs/coordination/owner-rulings.md#L203",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L203",
+      "quote": "Coulomb only, show binding cost … Try all"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgBVvpY7iH8gn9ZxC51BCwsG"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3dYVsmUNap8mzjhaFyh2TZ"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#12889",
+      "url": "https://github.com/litlfred/qou/pull/12889"
+    },
+    {
       "kind": "file",
-      "ref": "`docs/audits/2026-12-07-strong-fixes-and-isoscalar-slope.md`"
+      "ref": "issue #12889; `computations/coulomb_energy.py`; `docs/audits/2026-12-07-one-density-three-radii.md` (V5)"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -67,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1147"
+      "note": "from owner-rulings.md line 203"
     }
   ],
-  "summary": "Bulk edge share (1/2 vs 1/4): open a draft PR with the strong-fixes probes, then derive the share in Lean (either 1/2 without premise P1, or 1/4 plus the missing bulk term)",
+  "summary": "Production Coulomb moves to the FCC site sum for A ≥ 5 (Conditional on `SitePackedCharge`, spacing (3/2)λ̄_π not derived); A ≤ 4 keeps the 0s q-Hankel ball at c = q₀²; the binding…",
   "createdAt": "2026-12-07",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1147",
+  "targetLabel": "docs/coordination/owner-rulings.md#L203",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,6 +110,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12889",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

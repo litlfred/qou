@@ -3,14 +3,10 @@
   "id": "DR-1751",
   "status": "decided",
   "kind": "ruling",
-  "title": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
-  "decides": "How should α's q⁻¹ be read, given the jet result?",
-  "statement": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and backscatter, is q⁻²; q⁻¹ equals a round trip only in the half-power convention. No number moves. The charge-symmetric placement in the Coulomb Green term is: both charges couple through the q-jet and the field pairs ⟨dφ, d_qφ⟩.",
+  "title": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
+  "decides": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
+  "statement": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up.",
   "topics": [
-    "lean",
-    "decision-cards",
-    "alpha-em",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -27,37 +23,24 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "One forward jet step",
-      "chosen": true
-    },
-    {
-      "label": "Audit q⁻² (round trip)",
-      "chosen": false
-    },
-    {
-      "label": "Record as convention, stop",
-      "chosen": false
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L50",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L50",
-      "quote": "q factor form QO and Qou axioms on jet … One forward jet step"
+      "ref": "docs/coordination/owner-rulings.md#L53",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L53",
+      "quote": "Can we show that the WIC time step is really just the sub plank time step scale? Just going down the Q to the k Tower rather than up"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-okca"
+      "kind": "pull-request",
+      "ref": "#16848",
+      "url": "https://github.com/litlfred/qou/pull/16848"
     },
     {
       "kind": "file",
-      "ref": "project files `bohr-kappa-2026-12-21/` (PREREG-jet, RESULTS-jet, PREREG-forward, RESULTS-forward); bean qou-okca"
+      "ref": "`lean/QOU/Observations/CoulombReebReturn.lean` (`thermalStep_iterate`, `thermalStep_up_cancel`, `thermal_unit_eq`, `down_step_sub_planck`, `up_step_super_planck`); PR #16848"
     }
   ],
   "decidedAt": "2026-12-21",
@@ -74,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 50"
+      "note": "from owner-rulings.md line 53"
     }
   ],
-  "summary": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
+  "summary": "Show that the Wick time step is the sub-Planck step: going down the q^k tower rather than up",
   "createdAt": "2026-12-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L50",
+  "targetLabel": "docs/coordination/owner-rulings.md#L53",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,6 +87,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "16848",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

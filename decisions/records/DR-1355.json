@@ -3,15 +3,11 @@
   "id": "DR-1355",
   "status": "decided",
   "kind": "ruling",
-  "title": "The aether parameter q is a point of the quadratic extension k′ = k[x]/(x² − δx + 1) of the vacuum ring k = End(𝟙), with δ the loop value; the braiding (so H₃(q) and the photon)…",
-  "decides": "Which of these corpus changes should I make in a PR?",
-  "statement": "The aether parameter q is a point of the quadratic extension k′ = k[x]/(x² − δx + 1) of the vacuum ring k = End(𝟙), with δ the loop value; the braiding (so H₃(q) and the photon) is linear over k′, while δ and h² = δ² − 4 lie in k. Ground the photon tangent space and the pilot-wave scope in braided / pivotal structure (six items of issue #14247); the δ / vacuum-ring pullback of the rest of the corpus is a separate follow-up PR.",
+  "title": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
+  "decides": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
+  "statement": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself (`cor:photon-response-hears-chirality`). The \"must hear the bar-symmetrised spectrum\" claim goes to fsh-guts.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "decision-cards",
-    "knots",
-    "swarm"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "All six, including Lean closure",
+      "label": "Split into two proved facts",
       "chosen": true
     }
   ],
@@ -37,20 +33,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L167",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L167",
-      "quote": "q is (point in) in quadratic extension of vacuum ring. ;;see corpus … You got it. I meant x² − δx+1 … All six, including Lean closure … Separate follow-up PR"
+      "ref": "docs/coordination/owner-rulings.md#L170",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L170",
+      "quote": "Split into two proved facts"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14247",
-      "url": "https://github.com/litlfred/qou/pull/14247"
-    },
-    {
       "kind": "file",
-      "ref": "issue #14247; `prop:hecke-relations-from-braiding`, `prop:photon-gauge-blind-readout`, `prop:photon-lie-closure-trace-kernel`, `sec:photon-structure-ladder-prose`, `sec:pilot-wave-scope-prose`; Lean `QOU/StandardModel/HeckeRelationsFromBraiding.lean`, `PhotonGaugeBlindReadout.lean`, `PhotonLieClosur"
+      "ref": "same thread; step 3 of the drum restatement"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -67,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 167"
+      "note": "from owner-rulings.md line 170"
     }
   ],
-  "summary": "The aether parameter q is a point of the quadratic extension k′ = k[x]/(x² − δx + 1) of the vacuum ring k = End(𝟙), with δ the loop value; the braiding (so H₃(q) and the photon)…",
+  "summary": "`rem:bar-involution-geometric-kac-sunada` is split into two proved facts: bar-invariant readouts take values in k[δ] and hear δ only; the full one-photon response hears q itself…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L167",
+  "targetLabel": "docs/coordination/owner-rulings.md#L170",
   "tags": {
     "roles": [
       "adjudicator",
@@ -97,13 +88,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14247",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

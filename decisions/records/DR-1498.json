@@ -3,16 +3,14 @@
   "id": "DR-1498",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The next binding item is the reconciliation of the three complex readings of tr_M (polar modulus/phase, the additive complex volume, the complex-mass constituent functional)…",
-  "decides": "The next binding item is the reconciliation of the three complex readings of tr_M (polar modulus/phase, the additive complex volume, the complex-mass constituent functional)…",
-  "statement": "The next binding item is the reconciliation of the three complex readings of tr_M (polar modulus/phase, the additive complex volume, the complex-mass constituent functional): literature first, then an audit note on whether they are one object, with Lean where it can be proved; content changes come back on their own card.",
+  "title": "The Lean proof of the polarised Compton trace (PHV 2004 Eq",
+  "decides": "Open a math PR for the Lean proof of Eq. 12 with an explicit-matrix admit?",
+  "statement": "The Lean proof of the polarised Compton trace (PHV 2004 Eq. 12, step B of the a_e derivation) is restated basis-free before any PR: over any algebra with four generators satisfying the Cl(1,3) relation and a cyclic trace, with no `Matrix`; the explicit Dirac-matrix version is not admitted past the matrix-use ratchet.",
   "topics": [
     "lean",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "nuclear",
-    "mass",
-    "terminology",
+    "transcendental",
     "swarm"
   ],
   "participants": [
@@ -31,39 +29,23 @@
   ],
   "options": [
     {
-      "label": "Reconcile the complex readings",
+      "label": "Restate basis-free first",
       "chosen": true
-    },
-    {
-      "label": "Name and derive the crossing tilt",
-      "chosen": false
-    },
-    {
-      "label": "Bar-parity second-order term",
-      "chosen": false
-    },
-    {
-      "label": "Stop here",
-      "chosen": false
     }
   ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1374",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1374",
-      "quote": "Reconcile the complex readings"
+      "ref": "docs/coordination/owner-rulings.md#L1377",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1377",
+      "quote": "Restate basis-free first"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-t1n8"
-    },
-    {
       "kind": "file",
-      "ref": "bean qou-t1n8"
+      "ref": "branch `claude/compton-eq12-lean-2026-12-15`; `QOU/StandardModel/ComptonHelicityTrace.lean`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -80,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1374"
+      "note": "from owner-rulings.md line 1377"
     }
   ],
-  "summary": "The next binding item is the reconciliation of the three complex readings of tr_M (polar modulus/phase, the additive complex volume, the complex-mass constituent functional)…",
+  "summary": "The Lean proof of the polarised Compton trace (PHV 2004 Eq",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1374",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1377",
   "tags": {
     "roles": [
       "adjudicator",

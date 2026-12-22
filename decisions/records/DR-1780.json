@@ -3,14 +3,15 @@
   "id": "DR-1780",
   "status": "decided",
   "kind": "ruling",
-  "title": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them…",
-  "decides": "Mark both helium PRs ready so the merge steward merges them?",
-  "statement": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them, #14785 first.",
+  "title": "The τ row stays Conditional (the 2026-12-13 relabel stands over the 2026-12-15 card's \"Derived given CAL-1/2 and N46\"), and PR #14903 merges",
+  "decides": "Which τ label should PR 14903 carry, and should it merge?",
+  "statement": "The τ row stays Conditional (the 2026-12-13 relabel stands over the 2026-12-15 card's \"Derived given CAL-1/2 and N46\"), and PR #14903 merges.",
   "topics": [
     "merge",
     "pull-requests",
     "decision-cards",
-    "mass",
+    "named-choices",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -27,32 +28,30 @@
       "role": "triager"
     }
   ],
-  "authority": "own-tap",
+  "options": [
+    {
+      "label": "Keep Conditional, merge",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L64",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L64"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJ63nDCzuEfYq3pW1CE5BgH"
+      "ref": "docs/coordination/owner-rulings.md#L36",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L36",
+      "quote": "Keep Conditional, merge"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14785",
-      "url": "https://github.com/litlfred/qou/pull/14785"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14834",
-      "url": "https://github.com/litlfred/qou/pull/14834"
+      "ref": "#14903",
+      "url": "https://github.com/litlfred/qou/pull/14903"
     },
     {
       "kind": "file",
-      "ref": "thread \"Derive the Lamb 11/24 and helium\""
+      "ref": "`computations/scorecard_epistemic_status.py` (`m_tau_over_m_e`), PR #14903"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -69,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 64"
+      "note": "from owner-rulings.md line 36"
     }
   ],
-  "summary": "Mark both helium PRs (#14785 Dirac propagator + helium scale balance + Hylleraas; #14834 finite mass and α² terms, magnetic terms apart) ready, so the merge steward merges them…",
+  "summary": "The τ row stays Conditional (the 2026-12-13 relabel stands over the 2026-12-15 card's \"Derived given CAL-1/2 and N46\"), and PR #14903 merges",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L64",
+  "targetLabel": "docs/coordination/owner-rulings.md#L36",
   "tags": {
     "roles": [
       "adjudicator",
@@ -102,13 +101,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14785",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14834",
+        "id": "14903",
         "provider": "github",
         "repo": "litlfred/qou"
       }

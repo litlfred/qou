@@ -3,13 +3,10 @@
   "id": "DR-1564",
   "status": "decided",
   "kind": "ruling",
-  "title": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged)",
-  "decides": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged)",
-  "statement": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged).",
+  "title": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
+  "decides": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
+  "statement": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused mixed-cable clause from the N18 row.",
   "topics": [
-    "lean",
-    "merge",
-    "decision-cards",
     "named-choices",
     "swarm"
   ],
@@ -21,37 +18,25 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "B Narrow, keep counted (Recommended)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L87",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L87",
-      "quote": "B Narrow, keep counted (Recommended) … work snake identity"
+      "ref": "docs/coordination/owner-rulings.md#L90",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L90",
+      "quote": "do so"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`introduction/intro-named-choices.md` (row N68); Lean `QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean`; `docs/audits/2026-12-17-n68-chirality-observable-quotient.md`; PR 15411"
+      "ref": "`quantum-observable-universes/fundamental-object-simple.md`; `introduction/intro-named-choices.md` (row N18); PRs 15411, 15412"
     }
   ],
   "decidedAt": "2026-12-17",
@@ -68,19 +53,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 87"
+      "note": "from owner-rulings.md line 90"
     }
   ],
-  "summary": "N68 is narrowed to its exact residual, \"τ is faithful on End(V₀)\", and stays counted (16 active, 7 roots, baseline unchanged)",
+  "summary": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L87",
+  "targetLabel": "docs/coordination/owner-rulings.md#L90",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -91,11 +75,6 @@
         "provider": "github",
         "id": "litlfred",
         "displayName": "Carl"
-      },
-      {
-        "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
       },
       {
         "provider": "agent",

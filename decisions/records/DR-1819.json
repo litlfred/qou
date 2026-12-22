@@ -3,13 +3,15 @@
   "id": "DR-1819",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one…",
-  "decides": "Open a math PR for the proof that the trace has no port cap?",
-  "statement": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one sentence in the port-cap block saying saturation can only come from strand cycles. The channel-energy split is not rerun: it is already probed for b = 3 and b = 6, both negative.",
+  "title": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
+  "decides": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
+  "statement": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional gauge inheritance of the q-connection) get corrected statements.",
   "topics": [
-    "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
+    "paper",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -26,29 +28,56 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "PR with a block sentence (Rec.)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1642",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1642",
-      "quote": "PR with a block sentence (Rec.)"
+      "ref": "docs/coordination/owner-rulings.md#L1640",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1640",
+      "quote": "Open one PR with all seven"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg2bhHKqoTaQh8o7WJ1GskHZ"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#17141",
+      "url": "https://github.com/litlfred/qou/pull/17141"
+    },
+    {
       "kind": "bean",
-      "ref": "qou-6ldx"
+      "ref": "qou-pbgp"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-1byl"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3e6u"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-fps7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-m3ui"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-vor4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3ovr"
     },
     {
       "kind": "file",
-      "ref": "bean qou-6ldx; `QOU/Nuclear/VacuumRingFreshStrand.lean`"
+      "ref": "`quantum-observable-universes/`; old wording in fsh-guts `superseded-wording/2026-12-22-seven-qou-conjectures/`; decision record DR-1172"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -65,14 +94,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1642"
+      "note": "from owner-rulings.md line 1640"
     }
   ],
-  "summary": "The Lean proof that the vacuum-ring trace has no port cap (a fresh-strand bond is a Markov stabilisation, so `d^k τ(P_k) = τ(1)` for every k) goes in as a math PR, with one…",
+  "summary": "Seven conjectures of the quantum observable universes chapter become proved results in one draft PR; the two that were false as stated (the d_q² curvature form, unconditional…",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1642",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1640",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,6 +124,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17141",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

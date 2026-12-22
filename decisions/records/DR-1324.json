@@ -3,15 +3,11 @@
   "id": "DR-1324",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Mixed-sign homogeneous words: the MFW equality `d = p + m` is cited (Cromwell 1989) in the paper, an algebraic Lean proof of Cromwell's column product formula is pursued as a…",
-  "decides": "Close mixed-sign homogeneous MFW equality how?",
-  "statement": "Mixed-sign homogeneous words: the MFW equality `d = p + m` is cited (Cromwell 1989) in the paper, an algebraic Lean proof of Cromwell's column product formula is pursued as a backup, and a concrete Lean HOMFLY (Ocneanu) trace instance is built to discharge the Markov-trace hypotheses.",
+  "title": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
+  "decides": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
+  "statement": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ construction), it is computed at the wrong level and is to be rebuilt from a class or link invariant, not rescued by the shortest-word convention.",
   "topics": [
-    "lean",
-    "pull-requests",
-    "beans",
-    "decision-cards",
-    "paper",
+    "nuclear",
     "named-choices",
     "knots",
     "swarm"
@@ -30,31 +26,16 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Do both 1 and 2",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1293",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1293",
-      "quote": "Do both 1 and 2 … also 3"
+      "ref": "docs/coordination/owner-rulings.md#L1296",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1296",
+      "quote": "should not depend on using shortest weught words... means computing in wrong place"
     }
   ],
   "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#14190",
-      "url": "https://github.com/litlfred/qou/pull/14190"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-7lyl"
-    },
     {
       "kind": "file",
       "ref": "Owner"
@@ -74,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1293"
+      "note": "from owner-rulings.md line 1296"
     }
   ],
-  "summary": "Mixed-sign homogeneous words: the MFW equality `d = p + m` is cited (Cromwell 1989) in the paper, an algebraic Lean proof of Cromwell's column product formula is pursued as a…",
+  "summary": "A physical quantity must not depend on which braid word represents a particle; if it does (crossing energy through `p + m`, letter-level binding data, letter-by-letter γγ…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1293",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1296",
   "tags": {
     "roles": [
       "adjudicator",
@@ -104,13 +85,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14190",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

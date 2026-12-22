@@ -3,15 +3,13 @@
   "id": "DR-1706",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N44: try deriving the tetrahedral/octahedral split from the axioms in Lean (scope a, no paper change)",
-  "decides": "N44: try deriving the tetrahedral/octahedral split from the axioms in Lean (scope a, no paper change)",
-  "statement": "N44: try deriving the tetrahedral/octahedral split from the axioms in Lean (scope a, no paper change).",
+  "title": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
+  "decides": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
+  "statement": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts.",
   "topics": [
     "lean",
     "decision-cards",
-    "paper",
-    "nuclear",
-    "named-choices",
+    "conjectures",
     "swarm"
   ],
   "participants": [
@@ -32,13 +30,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1568",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1568",
-      "quote": "Try N44 in Lean"
+      "ref": "docs/coordination/owner-rulings.md#L1571",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1571",
+      "quote": "State it, bin the table"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg48dvsAbFRuJTdcYDRsLABs"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3i2jaVeHE21sP5WVnQeKDe"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-pz4m"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -55,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1568"
+      "note": "from owner-rulings.md line 1571"
     }
   ],
-  "summary": "N44: try deriving the tetrahedral/octahedral split from the axioms in Lean (scope a, no paper change)",
+  "summary": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1568",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1571",
   "tags": {
     "roles": [
       "adjudicator",

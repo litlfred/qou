@@ -3,14 +3,12 @@
   "id": "DR-1347",
   "status": "decided",
   "kind": "ruling",
-  "title": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted",
-  "decides": "Apply the Introduction jargon fixes as drafted?",
-  "statement": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted.",
+  "title": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review…",
+  "decides": "Which route should I try for the dressing (zero mode and loop)?",
+  "statement": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review now.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "site",
-    "terminology",
     "swarm"
   ],
   "participants": [
@@ -29,23 +27,32 @@
   ],
   "options": [
     {
-      "label": "Apply all as drafted",
+      "label": "Yes, as a separate PR",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L159",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L159",
-      "quote": "Apply all as drafted"
+      "ref": "docs/coordination/owner-rulings.md#L162",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L162",
+      "quote": "Yes, as a separate PR … A: twist as a real rotation … try all l... see what you can derive"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8L6kvSuRi74cu3M454TdmQ"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14271",
+      "url": "https://github.com/litlfred/qou/pull/14271"
+    },
+    {
       "kind": "file",
-      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §G"
+      "ref": "PR #14271; `QOU/StandardModel/ElectroweakCarrierBarParts.lean`"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -62,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 159"
+      "note": "from owner-rulings.md line 162"
     }
   ],
-  "summary": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted",
+  "summary": "dim Hom(𝟙, V₁⊗V₃⊗V₅⊗V₇) = 2 (the vacuum count behind the electroweak tree prefactor) is formalised on top of the Karoubi(TL) equivalence as a separate PR; PR #14271 goes to review…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L159",
+  "targetLabel": "docs/coordination/owner-rulings.md#L162",
   "tags": {
     "roles": [
       "adjudicator",
@@ -92,6 +99,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14271",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

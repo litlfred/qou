@@ -3,16 +3,16 @@
   "id": "DR-1681",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
-  "decides": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
-  "statement": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4.",
+  "title": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
+  "decides": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
+  "statement": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change; the bean stays open.",
   "topics": [
     "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "knots",
-    "terminology",
-    "swarm"
+    "mass",
+    "knots"
   ],
   "participants": [
     {
@@ -32,17 +32,23 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1551",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1551",
-      "quote": "Use full categorical twisted dirac … Also have an audit run to check if other places in compute or lean are not using twisted categorical Dirac, but are using something else. … D1 + D2: also restate copies … All"
+      "ref": "docs/coordination/owner-rulings.md#L1554",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1554",
+      "quote": "Open the PR"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuV9hd6hLa9SxMG3AHKejoJQ"
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuX6BtyXrPsV2xorPJpmxFrC"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mlun"
     },
     {
-      "kind": "message",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu8FdkSMjD9cHgvZLoohLQi2"
+      "kind": "file",
+      "ref": "bean qou-mlun; thread \"Finish flavour mass PRs\""
     }
   ],
   "decidedAt": "2026-12-19",
@@ -59,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1551"
+      "note": "from owner-rulings.md line 1554"
     }
   ],
-  "summary": "Dirac audit follow-ups: tie the two-term Dirac to the odd pair, restate the copies, and run D3/D4",
+  "summary": "Open a math PR for the braid-trace to mass-carrier Lean bridge (bean qou-mlun): one new sorry-free Lean file `BraidKnotOctonion/BraidTraceWtrace.lean`, no block or number change…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1551",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1554",
   "tags": {
     "roles": [
       "adjudicator",

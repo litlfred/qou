@@ -3,13 +3,15 @@
   "id": "DR-1310",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
-  "decides": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
-  "statement": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net chirality; the `q⁻¹` reading of the kinetic term is the particle-hole map `H(k) ↦ −H(−k)`). Neither row is retired; N32's mass clause is unchanged.",
+  "title": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
+  "decides": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
+  "statement": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and `q⁻¹`; `-q²` does not depend on the normalisation of the braiding; `q` is frame-coinvariant because it is a closed scalar; `q₀` is a character after transcription.",
   "topics": [
-    "mass",
-    "named-choices",
-    "terminology",
+    "lean",
+    "decision-cards",
+    "paper",
+    "q0",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -26,19 +28,33 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "options": [
+    {
+      "label": "Yes, remark + Lean",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1278",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1278",
-      "quote": "approved. keep going"
+      "ref": "docs/coordination/owner-rulings.md#L1281",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1281",
+      "quote": "Yes, remark + Lean"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJd4X16z9MhNmydv6TkDKUe"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-4iop"
+    },
+    {
       "kind": "file",
-      "ref": "audit `2026-12-13-p-chiral-vs-root-choice.md`"
+      "ref": "epic `qou-4iop`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -55,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1278"
+      "note": "from owner-rulings.md line 1281"
     }
   ],
-  "summary": "Register note approved for N66 and N32: the two are consistent, and under root-weighted hopping `q z − q⁻¹ z⁻¹` they share the root choice (the root fixes the sign of the net…",
+  "summary": "Volume I gets a remark stating `q` in braided monoidal terms: `q` is a root of `t² + d t + 1` over the vacuum ring `E₀ = End(𝟏)`, with `d` the loop value; the mirror swaps `q` and…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1278",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1281",
   "tags": {
     "roles": [
       "adjudicator",

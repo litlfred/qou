@@ -3,12 +3,10 @@
   "id": "DR-1192",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\"…",
-  "decides": "Approve this neutron formation mockup (two q-spheres, six folds, closure)?",
-  "statement": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\" read as H₃(q)).",
+  "title": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
+  "decides": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
+  "statement": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the q-sphere; neither the network-only draft nor the tetrahedral proton/neutron draft is used.",
   "topics": [
-    "decision-cards",
-    "paper",
     "mass"
   ],
   "participants": [
@@ -25,37 +23,19 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Approve, go on",
-      "chosen": true
-    },
-    {
-      "label": "Approve, but q^3 = level-3 packing",
-      "chosen": false
-    },
-    {
-      "label": "Revise",
-      "chosen": false
-    }
-  ],
-  "authority": "own-tap",
+  "authority": "own-words",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1212",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1212",
-      "quote": "Approve, go on"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgNUdLYp5gtY5c3qiifZtGoa"
+      "ref": "docs/coordination/owner-rulings.md#L1215",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1215",
+      "quote": "neiher.,. see sibgling work on aethwer as colimit of netwoerks. lets suppose we are doing a 3 strand calcualtion, say for making a neutron, which goes to q^3 i guess level..... we can build q^3-tetrahredra packing of the q-sphere … (see corputs) … BAD ANGle. not sure what level 0 is supposed to show... is this collision? so why not two q-spheres? i want neutron formation"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; `vd/neutron-formation/final/`"
+      "ref": "thread \"Plan the paper's illustrations\"; mockup `vd/neutron-formation/`"
     }
   ],
   "decidedAt": "2026-12-07",
@@ -72,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1212"
+      "note": "from owner-rulings.md line 1215"
     }
   ],
-  "summary": "The neutron-formation mockup is approved (two q-spheres touch at a vertex, the ± contact pair opens, six folds of rule Q read (σ₀σ₁⁻¹)³, closure with strands u, d, d; \"q³ level\"…",
+  "summary": "The collision figure draws neutron formation: two q-spheres (balls packed by q-tetrahedra) meet, and a 3-strand calculation at the q³ level builds a q³-tetrahedra packing of the…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1212",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1215",
   "tags": {
     "roles": [
       "adjudicator",

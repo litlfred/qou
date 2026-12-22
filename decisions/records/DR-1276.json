@@ -3,14 +3,14 @@
   "id": "DR-1276",
   "status": "decided",
   "kind": "ruling",
-  "title": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo…",
-  "decides": "Relabel the charge-symmetry premise as an identification plus one named choice?",
-  "statement": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo representation) plus one named choice (the placement evaluator is taken as correct on the neutron-rich side, min(Z, N)). Charge symmetry of a readout and χ_pp = χ_nn for pair readouts are proved. Wording only; no number moves.",
+  "title": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental",
+  "decides": "How should the 17 new linear-algebra modules pass the strangler check?",
+  "statement": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental.",
   "topics": [
+    "pull-requests",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "conjectures"
+    "transcendental",
+    "swarm"
   ],
   "participants": [
     {
@@ -28,32 +28,23 @@
   ],
   "options": [
     {
-      "label": "Relabel (Recommended)",
+      "label": "Admit them (Strangler-admit line)",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L191",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L191",
-      "quote": "Relabel (Recommended)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuJpofjTkSDcpZjGX2eTXcxp"
+      "ref": "docs/coordination/owner-rulings.md#L185",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L185",
+      "quote": "Admit them (Strangler-admit line) … Fix the strangling"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14093",
-      "url": "https://github.com/litlfred/qou/pull/14093"
-    },
-    {
       "kind": "file",
-      "ref": "`conj:strong-charge-symmetric`, `conj:tritium-mirror-coulomb-closure`, ACCURACY A10; `StrongChargeSymmetryFromWeightMirror.lean`; thread \"Close mass-tower and nuclear named choices\"; PR #14093"
+      "ref": "PR 14117; issue 14116"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -70,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 191"
+      "note": "from owner-rulings.md line 185"
     }
   ],
-  "summary": "Strong charge symmetry is relabelled: no longer a conjecture about the algebra but an identification (the strong part is a weight-space readout of the nucleus word in the Jimbo…",
+  "summary": "The 17 new linear-algebra modules on PR 14117 pass the pre-transcription check by admission, not by moving them behind Transcendental",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L191",
+  "targetLabel": "docs/coordination/owner-rulings.md#L185",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +91,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14093",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

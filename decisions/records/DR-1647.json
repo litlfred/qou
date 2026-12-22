@@ -3,14 +3,13 @@
   "id": "DR-1647",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters",
-  "decides": "How should the refuted Q-beta spectral bridge conjecture be handled in the rework?",
-  "statement": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters.",
+  "title": "N12: the H/Z ordering collapses into the quartic premise",
+  "decides": "N12: the H/Z ordering collapses into the quartic premise",
+  "statement": "N12: the H/Z ordering collapses into the quartic premise.",
   "topics": [
+    "lean",
     "decision-cards",
-    "named-choices",
-    "conjectures",
-    "swarm"
+    "named-choices"
   ],
   "participants": [
     {
@@ -28,7 +27,7 @@
   ],
   "options": [
     {
-      "label": "Retire it to fsh-guts",
+      "label": "Collapse into the λ premise",
       "chosen": true
     }
   ],
@@ -36,29 +35,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1498",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1498",
-      "quote": "Retire it to fsh-guts"
+      "ref": "docs/coordination/owner-rulings.md#L1485",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1485",
+      "quote": "Collapse into the λ premise"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuGtj8obVw3oaEeJVfhtwj2r"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMMK29W3csW6igaggHFPcAS9"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14945",
-      "url": "https://github.com/litlfred/qou/pull/14945"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14243",
-      "url": "https://github.com/litlfred/qou/pull/14243"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14243"
+      "ref": "N12; audit docs/audits/2026-12-19-n12-hb-split-derived.md"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -75,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1498"
+      "note": "from owner-rulings.md line 1485"
     }
   ],
-  "summary": "The refuted Q-beta spectral bridge is retired to fsh-guts in the N26 character rework, not restated in characters",
+  "summary": "N12: the H/Z ordering collapses into the quartic premise",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1498",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1485",
   "tags": {
     "roles": [
       "adjudicator",
@@ -105,19 +94,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14945",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14243",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

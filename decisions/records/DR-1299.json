@@ -3,15 +3,14 @@
   "id": "DR-1299",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with…",
-  "decides": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with…",
-  "statement": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with its proof, plus `rem:incoherent-transmission-premise` naming the incoherence premise as cited physics (Landauer 1970, Büttiker 1986, Datta 1995).",
+  "title": "The six continuum and scale premises from PR #14091 (audit `2026-12-13-continuum-limits-and-scale-origins.md` §3) go into the N-table: P-eff (long-wavelength effective action…",
+  "decides": "The six continuum and scale premises from PR #14091 (audit `2026-12-13-continuum-limits-and-scale-origins.md` §3) go into the N-table: P-eff (long-wavelength effective action…",
+  "statement": "The six continuum and scale premises from PR #14091 (audit `2026-12-13-continuum-limits-and-scale-origins.md` §3) go into the N-table: P-eff (long-wavelength effective action, rows 2, 3, 33), R-xi (q0 = e^(a/xi)), P-chiral (one premise breaking a Nielsen-Ninomiya hypothesis, rows 5-10), P-fat (uniform fatness, row 33), the Sweedler steps k = 7 and 14 (rows 30, 31), and the delta G_MEC point (row 32).",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "paper",
-    "terminology",
+    "named-choices",
+    "q0",
     "swarm"
   ],
   "participants": [
@@ -30,33 +29,32 @@
   ],
   "options": [
     {
-      "label": "Add a proposition block (draft PR)",
+      "label": "Add all six",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1267",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1267",
-      "quote": "Add a proposition block (draft PR) … try derive all … can we salvage and get the textbook physics from QOU?"
+      "ref": "docs/coordination/owner-rulings.md#L1270",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1270",
+      "quote": "Add all six"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuU28LAMm8kAZKsX4NBGz8io"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14135",
-      "url": "https://github.com/litlfred/qou/pull/14135"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14134",
-      "url": "https://github.com/litlfred/qou/pull/14134"
+      "ref": "#14091",
+      "url": "https://github.com/litlfred/qou/pull/14091"
     },
     {
       "kind": "file",
-      "ref": "issue #14134"
+      "ref": "PR #14091"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -73,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1267"
+      "note": "from owner-rulings.md line 1270"
     }
   ],
-  "summary": "The proved incoherent-transmission algebra (MathlibExt/Electrical/IncoherentTransmission.lean, PR #14135) goes into the paper as `prop:incoherent-transmission-composition` with…",
+  "summary": "The six continuum and scale premises from PR #14091 (audit `2026-12-13-continuum-limits-and-scale-origins.md` §3) go into the N-table: P-eff (long-wavelength effective action…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1267",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1270",
   "tags": {
     "roles": [
       "adjudicator",
@@ -106,13 +104,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14135",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14134",
+        "id": "14091",
         "provider": "github",
         "repo": "litlfred/qou"
       }

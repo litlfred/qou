@@ -2,18 +2,14 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1360",
   "status": "decided",
-  "kind": "standing-rule",
-  "title": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in…",
-  "decides": "Restate the torus chain conjecture on which braid word?",
-  "statement": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in Lean (`prop:canonical-nuclear-word-components`) and b = 2A+1, 2pi(2A+1) from cited theorems. The (2,odd)-torus-knot chain form holds only for the grouped word superseded on 2026-09-05; that wording goes to fsh-guts.",
+  "kind": "ruling",
+  "title": "Tell the open accuracy PRs #14125 and #14227 that their targets come from the tetrahedral arm, by one PR comment each",
+  "decides": "Tell the open accuracy PRs #14125 and #14227 that their targets come from the tetrahedral arm, by one PR comment each",
+  "statement": "Tell the open accuracy PRs #14125 and #14227 that their targets come from the tetrahedral arm, by one PR comment each.",
   "topics": [
-    "lean",
     "pull-requests",
     "decision-cards",
-    "nuclear",
-    "conjectures",
-    "knots",
-    "swarm"
+    "accuracy"
   ],
   "participants": [
     {
@@ -31,48 +27,33 @@
   ],
   "options": [
     {
-      "label": "Live Borromean word (Rec.)",
+      "label": "Comment on both PRs",
       "chosen": true
-    },
-    {
-      "label": "Grouped word, named non-canonical",
-      "chosen": false
-    },
-    {
-      "label": "Retire the block to fsh-guts",
-      "chosen": false
-    },
-    {
-      "label": "Findings only, no PR yet",
-      "chosen": false
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1264",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1264",
-      "quote": "Live Borromean word (Rec.)"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgGHBJa1FMHUvxeKARDsZL3P"
+      "ref": "docs/coordination/owner-rulings.md#L193",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L193",
+      "quote": "Comment on both PRs … Once these are fixed to work on the errors themselves"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14291",
-      "url": "https://github.com/litlfred/qou/pull/14291"
+      "ref": "#14125",
+      "url": "https://github.com/litlfred/qou/pull/14125"
     },
     {
-      "kind": "bean",
-      "ref": "qou-72du"
+      "kind": "pull-request",
+      "ref": "#14227",
+      "url": "https://github.com/litlfred/qou/pull/14227"
     },
     {
       "kind": "file",
-      "ref": "issue #14291; bean qou-72du; `QOU/MassTheory/CanonicalNuclearWordComponents.lean`; `docs/audits/2026-12-14-torus-chain-live-word-prereg.md`"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\"; project file error-map-2026-12-14/"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -89,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1264"
+      "note": "from owner-rulings.md line 193"
     }
   ],
-  "summary": "`conj:canonical-closure-torus-chain` is restated on the live Borromean-core canonical word: a connected sum of A three-bridge hyperbolic nucleon links, with mu = A+1 proved in…",
+  "summary": "Tell the open accuracy PRs #14125 and #14227 that their targets come from the tetrahedral arm, by one PR comment each",
   "createdAt": "2026-12-14",
-  "priority": "medium",
+  "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1264",
+  "targetLabel": "docs/coordination/owner-rulings.md#L193",
   "tags": {
     "roles": [
       "adjudicator",
@@ -122,7 +103,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14291",
+        "id": "14125",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14227",
         "provider": "github",
         "repo": "litlfred/qou"
       }

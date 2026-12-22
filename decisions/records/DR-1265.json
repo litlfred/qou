@@ -3,14 +3,15 @@
   "id": "DR-1265",
   "status": "decided",
   "kind": "ruling",
-  "title": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
-  "decides": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
-  "statement": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at the Lie point); degree two (Helmholtz) is not supplied by the axioms.",
+  "title": "The Higgs vacuum object is the bidoublet X_H = A^(H) ⊗ A^(H)*, with coevaluation as vacuum point and evaluation as copoint (definition `def:higgs-bidoublet-vacuum`), backed by a…",
+  "decides": "The Higgs vacuum object is the bidoublet X_H = A^(H) ⊗ A^(H)*, with coevaluation as vacuum point and evaluation as copoint (definition `def:higgs-bidoublet-vacuum`), backed by a…",
+  "statement": "The Higgs vacuum object is the bidoublet X_H = A^(H) ⊗ A^(H)*, with coevaluation as vacuum point and evaluation as copoint (definition `def:higgs-bidoublet-vacuum`), backed by a Schur lemma: no nonzero morphism 1 → A^(H) when A^(H) is simple and not the unit.",
   "topics": [
     "lean",
     "pull-requests",
+    "beans",
     "decision-cards",
-    "conjectures",
+    "paper",
     "swarm"
   ],
   "participants": [
@@ -29,7 +30,7 @@
   ],
   "options": [
     {
-      "label": "Add the remark",
+      "label": "Definition plus Schur lemma",
       "chosen": true
     }
   ],
@@ -37,20 +38,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L171",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L171",
-      "quote": "Add the remark … make formal conjectures on needs. work them"
+      "ref": "docs/coordination/owner-rulings.md#L174",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L174",
+      "quote": "Definition plus Schur lemma … How should G-BD enter the paper?"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuSfFoEufabFhXpXccQwWyrG"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu4upcGsDUVc2J77vc6tSC7t"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14117",
-      "url": "https://github.com/litlfred/qou/pull/14117"
+      "ref": "#14105",
+      "url": "https://github.com/litlfred/qou/pull/14105"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-l0k8"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -67,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 171"
+      "note": "from owner-rulings.md line 174"
     }
   ],
-  "summary": "Add a remark after the QOU axioms: observability together with self-duality forces the degree-one variational obstruction to vanish on each finite truncation (an equivalence at…",
+  "summary": "The Higgs vacuum object is the bidoublet X_H = A^(H) ⊗ A^(H)*, with coevaluation as vacuum point and evaluation as copoint (definition `def:higgs-bidoublet-vacuum`), backed by a…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L171",
+  "targetLabel": "docs/coordination/owner-rulings.md#L174",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,7 +105,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14117",
+        "id": "14105",
         "provider": "github",
         "repo": "litlfred/qou"
       }

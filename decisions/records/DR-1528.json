@@ -3,12 +3,11 @@
   "id": "DR-1528",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there",
-  "decides": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there",
-  "statement": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there. The introduction keeps Θ and the tuple out (Θ has no braided or ribbon description; its categorical form Θ_A comes from the Reeb generator in `def:categorical-reeb`).",
+  "title": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
+  "decides": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
+  "statement": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves.",
   "topics": [
-    "transcendental",
-    "knots"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -24,24 +23,23 @@
       "role": "triager"
     }
   ],
-  "authority": "own-words",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1405",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1405",
-      "quote": "What are the terms here. Theta and S have not been defined nor motivated … Does Theta have a description in braided monoidual or ribbon? I think we drop It from intro if not … Define once"
+      "ref": "docs/coordination/owner-rulings.md#L1408",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1408"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14882",
-      "url": "https://github.com/litlfred/qou/pull/14882"
+      "ref": "#14936",
+      "url": "https://github.com/litlfred/qou/pull/14936"
     },
     {
       "kind": "file",
-      "ref": "PR #14882"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -58,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1405"
+      "note": "from owner-rulings.md line 1408"
     }
   ],
-  "summary": "The archimedean 4-tuple (C, Θ, G, S) is defined once, with its motivation, in `ex:c-quantum-universe`; every other block that uses it links the tuple there",
+  "summary": "Per-nucleon channels: relabel the half-twist eigenvalues now and audit the channel sums before anything else moves",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1405",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1408",
   "tags": {
     "roles": [
       "adjudicator",
@@ -91,7 +89,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14882",
+        "id": "14936",
         "provider": "github",
         "repo": "litlfred/qou"
       }

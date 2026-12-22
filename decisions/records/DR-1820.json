@@ -2,16 +2,17 @@
   "$schema": "decision-record/1.0.0",
   "id": "DR-1820",
   "status": "decided",
-  "kind": "working-instruction",
-  "title": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open",
-  "decides": "What should the paper do with the spin reading after the 14C test?",
-  "statement": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open.",
+  "kind": "standing-rule",
+  "title": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
+  "decides": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
+  "statement": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of `rem:mass-formula-validation` together with its sentence \"All β-stable nuclei satisfy \\ | Δ/M\\ | < 0.04 %\" (no producer can make the table). The binding-denominator table stays.",
   "topics": [
-    "pull-requests",
     "beans",
     "decision-cards",
-    "paper",
-    "q0"
+    "nuclear",
+    "mass",
+    "accuracy",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,33 +28,38 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Record the negative (default)",
-      "chosen": true
-    }
-  ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L923",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L923",
-      "quote": "Record the negative (default)"
+      "ref": "docs/coordination/owner-rulings.md#L1641",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1641",
+      "quote": "Bin producers and table"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgWhbsqsFqbajcWJgz7r28Wz"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#11125",
-      "url": "https://github.com/litlfred/qou/pull/11125"
+      "kind": "bean",
+      "ref": "qou-09lg"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-lvx7"
+    },
+    {
+      "kind": "file",
+      "ref": "`observations/mass-formula-validation.*`; fsh-guts `retired-producers/2026-12-22-fitted-e0`, `retired-blocks/observations/2026-12-22-mass-table5`"
     }
   ],
-  "decidedAt": "2026-12-03",
-  "raisedAt": "2026-12-03",
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
   "history": [
     {
-      "at": "2026-12-03",
+      "at": "2026-12-22",
       "transition": "decide",
       "by": "github:litlfred",
       "task": "Process_DecisionLog#Task_Decide"
@@ -63,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 923"
+      "note": "from owner-rulings.md line 1641"
     }
   ],
-  "summary": "The spin reading of the bond letter is recorded as a negative reading; the letter stays V(2)³ read on flavour, and gap A (order-h³ exchange) stays open",
-  "createdAt": "2026-12-03",
+  "summary": "Retire to fsh-guts the two depth-stratified binding producers built on the fitted E_0_CALIBRATION (`binding_depth_stratified_lr`, `_rust`, with their witnesses), and Table 5 of…",
+  "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L923",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1641",
   "tags": {
     "roles": [
       "adjudicator",
@@ -93,13 +99,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "11125",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

@@ -3,16 +3,16 @@
   "id": "DR-1453",
   "status": "decided",
   "kind": "ruling",
-  "title": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview",
-  "decides": "Insert the double-slit pattern figure into the paper beside rem:double-slit-massive-pattern?",
-  "statement": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview. Choices for four of them: the q-parallel-transport figure draws the hyperbolic triangle of the V orbit (a construction); the Bring tessellation figure is centred on a branch point of π: S → P¹ that is computed first; the jet tower stacks the q-exponential e_q at q = 3/2; the little red dots figure is a schematic labelled Conditional (exact Gabriel's horn, the three u-bands, no q₀ number). Two figures are approved for insertion: the double-slit pattern after `rem:double-slit-massive-pattern`, and the parallel transport after `ex:q-connection`.",
+  "title": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "decides": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
+  "statement": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f straddle, the two lever1 anchor flips, the three float64 q0 probes, the muon-pin probes read against proton inputs), the ~840-record muon-q0 → proton-anchor migration, and every record that still carries a convention-C trace. Each re-run lists its moved digits in its PR; small PRs, exact arithmetic, generated files regenerated, every PR through an issue, the gates and the merge steward.",
   "topics": [
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "paper",
-    "site",
     "mass",
     "q0",
-    "conjectures",
+    "accuracy",
     "swarm"
   ],
   "participants": [
@@ -31,7 +31,7 @@
   ],
   "options": [
     {
-      "label": "Draw all nine, insert after preview",
+      "label": "Everything, including migrations",
       "chosen": true
     }
   ],
@@ -39,38 +39,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L136",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L136",
-      "quote": "Draw all nine, insert after preview … Draw a labelled schematic … q-exponential e_q, q = 3/2 … Compute a true branch point … Hyperbolic triangle of V orbit … Yes, insert it"
+      "ref": "docs/coordination/owner-rulings.md#L139",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L139",
+      "quote": "Everything, including migrations"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#14531",
-      "url": "https://github.com/litlfred/qou/pull/14531"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14539",
-      "url": "https://github.com/litlfred/qou/pull/14539"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#14541",
-      "url": "https://github.com/litlfred/qou/pull/14541"
-    },
-    {
       "kind": "bean",
-      "ref": "qou-ftm4"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-v3bp"
+      "ref": "qou-sfms"
     },
     {
       "kind": "file",
-      "ref": "epic `qou-ftm4`; beans qou-v3bp, hmv1, ds3f, tuig, 9gxz, 2foe, 96jx, sptw, o0lc; PRs #14531, #14539, #14541; specs in `computations/figures//.visual.json`"
+      "ref": "bean qou-sfms; `/mnt/project-files/milestone-drain-2026-12-15/batch-accuracy-witness-cards/card-R-reruns.json`; triage `batch-accuracy-witness-triage.tsv`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -87,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 136"
+      "note": "from owner-rulings.md line 139"
     }
   ],
-  "summary": "The nine planned paper figures are drawn as exact simulator snapshots, and each enters the paper only after the owner approves its preview",
+  "summary": "Re-run every stale witness record in the accuracy-witness batch, including the migrations: the 3 self-stale records, the small q-anchor faults (15 stale q0 fields, the rho_f…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L136",
+  "targetLabel": "docs/coordination/owner-rulings.md#L139",
   "tags": {
     "roles": [
       "adjudicator",
@@ -117,25 +98,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "14531",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14539",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "14541",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

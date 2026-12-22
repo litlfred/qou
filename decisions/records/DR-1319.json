@@ -3,12 +3,12 @@
   "id": "DR-1319",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
-  "decides": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
-  "statement": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no instance) with a case-(c) block, not as a theorem.",
+  "title": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
+  "decides": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
+  "statement": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄.",
   "topics": [
     "decision-cards",
-    "swarm"
+    "mass"
   ],
   "participants": [
     {
@@ -26,7 +26,7 @@
   ],
   "options": [
     {
-      "label": "Keep open, cite Jimbo bridge",
+      "label": "A: Up quarks (3, sign -i)",
       "chosen": true
     }
   ],
@@ -34,32 +34,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1288",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1288",
-      "quote": "Keep open, cite Jimbo bridge"
+      "ref": "docs/coordination/owner-rulings.md#L1290",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1290",
+      "quote": "B: Prove matching, then identify … B: Prove what -i is, then choose … A: Up quarks (3, sign -i)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu5BsyCEE6A57bUdC7x842vY"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuQCAV8MmnzrXo16N3rg8vmN"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14214",
-      "url": "https://github.com/litlfred/qou/pull/14214"
+      "ref": "#14194",
+      "url": "https://github.com/litlfred/qou/pull/14194"
     },
     {
       "kind": "bean",
       "ref": "qou-z4wf"
     },
     {
-      "kind": "bean",
-      "ref": "qou-apwi"
-    },
-    {
       "kind": "file",
-      "ref": "PR #14214, beans `qou-z4wf`, `qou-apwi`, `prop:sm-colour-schur-weyl-commutant`"
+      "ref": "PR #14194, bean `qou-z4wf`, `rem:sm-colour-triplet-identification`"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -76,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1288"
+      "note": "from owner-rulings.md line 1290"
     }
   ],
-  "summary": "`conj:sm-colour-stabilizer-action` stays open; the commutant half of Schur–Weyl on the tensor cube of the colour triplet is carried as a cited class (`SchurWeylCommutant`, no…",
+  "summary": "The tower's colour triplet is named Furey's up-quark triplet (level two of the minimal left ideal of ℂ⊗𝕆, charge 2/3, the 3); the level-one anti-down triplet is its conjugate 3̄",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1288",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1290",
   "tags": {
     "roles": [
       "adjudicator",
@@ -109,7 +105,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14214",
+        "id": "14194",
         "provider": "github",
         "repo": "litlfred/qou"
       }

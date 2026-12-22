@@ -3,15 +3,11 @@
   "id": "DR-1231",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
-  "decides": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
-  "statement": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al. (1998) fitted to the Nilsson MHO. No number change; `conj:lipkin-nogami-shared-core-qbeta-qalpha` carries the `fitted-input` tag. The derivation stays open through a preregistered q-Dirac Weitzenböck probe (bean qou-nk50).",
+  "title": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
+  "decides": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
+  "statement": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at T3) are admitted as the T4 coordinate realisation: the matrix model (cell modules, Markov trace as matrix trace) is their content.",
   "topics": [
-    "beans",
-    "decision-cards",
-    "alpha-em",
-    "named-choices",
-    "accuracy"
+    "decision-cards"
   ],
   "participants": [
     {
@@ -29,7 +25,7 @@
   ],
   "options": [
     {
-      "label": "Label it fitted + research Dirac route",
+      "label": "Admit as T4 realisation",
       "chosen": true
     }
   ],
@@ -38,27 +34,23 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L1201",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1201",
-      "quote": "Label it fitted + research Dirac route"
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1201",
+      "quote": "Admit as T4 realisation"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMHGEW3h36YLib6C8ejDYqnC"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMJwGSW9KRGWv2LzBcWrnNEt"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#13477",
-      "url": "https://github.com/litlfred/qou/pull/13477"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-nk50"
+      "ref": "#13152",
+      "url": "https://github.com/litlfred/qou/pull/13152"
     },
     {
       "kind": "file",
-      "ref": "thread \"Audit the production nuclear constants\"; #13477"
+      "ref": "thread \"Unblock strangler-blocked stale drafts\"; #13152"
     }
   ],
   "decidedAt": "2026-12-11",
@@ -78,7 +70,7 @@
       "note": "from owner-rulings.md line 1201"
     }
   ],
-  "summary": "Named choice N50 (Nilsson l² coefficient D_N = 11/500) is labelled a literature fit: it matches the u_q(3) ⊃ so_q(3) oscillator deformation τ = 0.021948 that Raychev et al",
+  "summary": "The Temperley–Lieb matrix representations of #13152 (`AetherTLCellMarkov`, `AetherTLCellMarkovJW`, `AetherTLCellModule`, `AetherTLCellTower` at T4; `AetherTLCellMarkovTower` at…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
@@ -108,7 +100,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "13477",
+        "id": "13152",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,15 +3,17 @@
   "id": "DR-1264",
   "status": "decided",
   "kind": "ruling",
-  "title": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
-  "decides": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
-  "statement": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb fugacity. c₂ stays Conditional until Form C's slot is identified with that line.",
+  "title": "The C2 electron-vertex criterion (charge part of a vertex = centre projection in $H_3$ of its Markov conditional expectation) is a counted named choice, N69, added to the N-table…",
+  "decides": "Name the C2 electron-vertex criterion as a named choice in the N-table?",
+  "statement": "The C2 electron-vertex criterion (charge part of a vertex = centre projection in $H_3$ of its Markov conditional expectation) is a counted named choice, N69, added to the N-table after PR #14046 merged.",
   "topics": [
-    "lean",
+    "merge",
+    "pull-requests",
+    "beans",
     "decision-cards",
     "mass",
-    "alpha-em",
-    "transcendental",
+    "named-choices",
+    "accuracy",
     "conjectures",
     "swarm"
   ],
@@ -31,36 +33,37 @@
   ],
   "options": [
     {
-      "label": "Massless Bose line, E = \\ | p\\ |",
+      "label": "Add N54 after 14046 merges",
       "chosen": true
     }
   ],
-  "authority": "own-tap",
+  "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L170",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L170",
-      "quote": "Massless Bose line, E = \\ | p\\ | … Which premise should produce the two-loop alpha coefficient c₂? … why we need dispersion? we are essentially in a QOU modified pilot wave theory... photon is the tangent of the wave I guess? dispersion is wave dispersion .. whcih is the aether... which is quantum pressure and backscatter/frame coaction"
-    },
-    {
-      "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuKHsHT2HkSmZxKNaCCbGDsA"
+      "ref": "docs/coordination/owner-rulings.md#L173",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L173",
+      "quote": "Add N54 after 14046 merges"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14088",
-      "url": "https://github.com/litlfred/qou/pull/14088"
+      "ref": "#14046",
+      "url": "https://github.com/litlfred/qou/pull/14046"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14085",
+      "url": "https://github.com/litlfred/qou/pull/14085"
     },
     {
       "kind": "bean",
-      "ref": "qou-amvo"
+      "ref": "qou-hkm8"
     },
     {
       "kind": "file",
-      "ref": "docs/audits/2026-12-13-formc-two-loop-coefficient.md; bean qou-amvo; #14088"
+      "ref": "`introduction/intro-named-choices.md` (N69, F12); PR #14046, PR #14085; bean qou-hkm8"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -77,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 170"
+      "note": "from owner-rulings.md line 173"
     }
   ],
-  "summary": "The premise behind the Form C two-loop slot c₂ is a massless Bose line: one line whose plane energy is first order, E = \\ | p\\ | , summed over its Bose index with the corpus Reeb…",
+  "summary": "The C2 electron-vertex criterion (charge part of a vertex = centre projection in $H_3$ of its Markov conditional expectation) is a counted named choice, N69, added to the N-table…",
   "createdAt": "2026-12-13",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L170",
+  "targetLabel": "docs/coordination/owner-rulings.md#L173",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,7 +113,13 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14088",
+        "id": "14046",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14085",
         "provider": "github",
         "repo": "litlfred/qou"
       }

@@ -3,11 +3,11 @@
   "id": "DR-1769",
   "status": "decided",
   "kind": "ruling",
-  "title": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own…",
-  "decides": "Place the signed collision-network figure in the paper?",
-  "statement": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own PR.",
+  "title": "Where a title or Lean name promises more than the Lean proves, the statement gains a scope sentence and a narrower title now, and a work item tracks strengthening the Lean",
+  "decides": "Where a title or Lean name promises more than the Lean proves, the statement gains a scope sentence and a narrower title now, and a work item tracks strengthening the Lean",
+  "statement": "Where a title or Lean name promises more than the Lean proves, the statement gains a scope sentence and a narrower title now, and a work item tracks strengthening the Lean.",
   "topics": [
-    "pull-requests",
+    "lean",
     "decision-cards",
     "paper",
     "swarm"
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "Place after that result",
+      "label": "Both: scope now, Lean later",
       "chosen": true
     }
   ],
@@ -36,15 +36,31 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L25",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L25",
-      "quote": "Place after that result"
+      "ref": "docs/coordination/owner-rulings.md#L21",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L21",
+      "quote": "Both: scope now, Lean later"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-3pw7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-tbas"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-nnaw"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-0ck4"
+    },
+    {
       "kind": "file",
-      "ref": "`fig:collision-network-class` (`quantum-networks-and-entanglement/collision-network-class-figure.ts`); `figures/collision-network-class.provenance.json`; generator `computations/figures/collision_network_class/`"
+      "ref": "`categorical-neutron-exists`, `quantum-universe-exists`, `skein-transseries-grade-and-counting-decision-barrier`, `graded-observational-completeness`; beans qou-3pw7, qou-tbas, qou-nnaw, qou-0ck4"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -61,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 25"
+      "note": "from owner-rulings.md line 21"
     }
   ],
-  "summary": "The class-level signed collision-network figure goes into the paper right after `prop:electrical-collision-rewrite-bridge` (chapter quantum-networks-and-entanglement), in its own…",
+  "summary": "Where a title or Lean name promises more than the Lean proves, the statement gains a scope sentence and a narrower title now, and a work item tracks strengthening the Lean",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L25",
+  "targetLabel": "docs/coordination/owner-rulings.md#L21",
   "tags": {
     "roles": [
       "adjudicator",

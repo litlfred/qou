@@ -3,15 +3,12 @@
   "id": "DR-1714",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The four exploration probes that fail under convention D are migrated to convention D, one PR each: the weight-value transport probe and its Lean file…",
-  "decides": "Migrate the 4 failing convention-C probes to convention D?",
-  "statement": "The four exploration probes that fail under convention D are migrated to convention D, one PR each: the weight-value transport probe and its Lean file (`HeckeTemperleyLieb/MarkovWeightValueTransport.lean`, anchor now `4·num − 3·den = (q−1)²(q+1)²`, pole `(q²+1)²`), the triangle-bond baseline, the proton-net attribution record, and the neutron-minus-proton parity closed forms; a real tension found in the parity probe comes back on a card.",
+  "title": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
+  "decides": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
+  "statement": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint.",
   "topics": [
-    "lean",
-    "pull-requests",
     "decision-cards",
-    "mass",
-    "swarm"
+    "paper"
   ],
   "participants": [
     {
@@ -27,43 +24,23 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Migrate all 4",
-      "chosen": true
-    }
-  ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1576",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1576",
-      "quote": "Migrate all 4"
+      "ref": "docs/coordination/owner-rulings.md#L1579",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1579",
+      "quote": "Reatat with End? … Module.End with adjoint"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8U8C98U2vgv1STaJvqQZf9"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQmmHtZA4yYrdeQXTaDmuza"
     }
   ],
   "effects": [
     {
-      "kind": "pull-request",
-      "ref": "#16347",
-      "url": "https://github.com/litlfred/qou/pull/16347"
-    },
-    {
-      "kind": "pull-request",
-      "ref": "#16349",
-      "url": "https://github.com/litlfred/qou/pull/16349"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-w3dm"
-    },
-    {
       "kind": "file",
-      "ref": "PRs #16347, #16349 (the passing re-runs); this PR"
+      "ref": "`QOU/MassTheory/NeumannZagierBloch.lean` (`ent`, `adj`, `NZSymm`); `QOU/MassTheory/RaLSymplectic.lean` (`raAE`, `raBE`, `ra_nzSymm`); `QOU/Transcendental/MassTheory/NZVolumeCritical*`"
     }
   ],
   "decidedAt": "2026-12-20",
@@ -80,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1576"
+      "note": "from owner-rulings.md line 1579"
     }
   ],
-  "summary": "The four exploration probes that fail under convention D are migrated to convention D, one PR each: the weight-value transport probe and its Lean file…",
+  "summary": "NZVolumeCritical drops `Matrix`: the gluing data are `Module.End ℤ (ι → ℤ)` with a dot-product adjoint",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1576",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1579",
   "tags": {
     "roles": [
       "adjudicator",
@@ -110,19 +87,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16347",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      },
-      {
-        "kind": "pull-request",
-        "id": "16349",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

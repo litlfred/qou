@@ -3,11 +3,14 @@
   "id": "DR-1591",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
-  "decides": "How should the g_A depletion (Jones-Wenzl trace) be treated?",
-  "statement": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights.",
+  "title": "N26 is relaxed for the electron: the electron stays the non-pure word σ₀σ₁σ₀ ∈ B₃ (the positive stabilisation of the σ₀² class, coarse strand count n₀ = 3), as a stated exception…",
+  "decides": "Relax the split ruling so the electron stays σ0σ1σ0 in B3?",
+  "statement": "N26 is relaxed for the electron: the electron stays the non-pure word σ₀σ₁σ₀ ∈ B₃ (the positive stabilisation of the σ₀² class, coarse strand count n₀ = 3), as a stated exception in N26 that is part of the choice. The 2026-12-13 migration of the electron to σ₀² ∈ B₂ is cancelled; no Lean or block migration.",
   "topics": [
-    "decision-cards"
+    "lean",
+    "decision-cards",
+    "mass",
+    "named-choices"
   ],
   "participants": [
     {
@@ -25,31 +28,40 @@
   ],
   "options": [
     {
-      "label": "Look for a selection rule first",
+      "label": "Relax: electron stays in B3",
       "chosen": true
+    },
+    {
+      "label": "Keep electron in B2",
+      "chosen": false
+    },
+    {
+      "label": "Decide after colour probe",
+      "chosen": false
     }
   ],
   "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1451",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1451",
-      "quote": "Look for a selection rule first"
+      "ref": "docs/coordination/owner-rulings.md#L1454",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1454",
+      "quote": "Relax: electron stays in B3"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMYW62ddtx2t6g18scPGEiwE"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgJbZ2g2Zir3P2GDvMvDfipr"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-wk5c"
+      "kind": "pull-request",
+      "ref": "#14347",
+      "url": "https://github.com/litlfred/qou/pull/14347"
     },
     {
       "kind": "file",
-      "ref": "thread \"Derive generations, chirality and mixing\"; `docs/audits/2026-12-18-sm-conditional-vud-ga.md`; bean qou-wk5c"
+      "ref": "thread \"Plan the paper's illustrations\"; `docs/audits/2026-12-14-particle-labels-confinement.md`; PR #14347"
     }
   ],
   "decidedAt": "2026-12-18",
@@ -66,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1451"
+      "note": "from owner-rulings.md line 1454"
     }
   ],
-  "summary": "The g_A depletion (Jones–Wenzl trace tr f₂) is not restated yet: first look for a selection rule that picks tr(f₂) over the other three single-block weights",
+  "summary": "N26 is relaxed for the electron: the electron stays the non-pure word σ₀σ₁σ₀ ∈ B₃ (the positive stabilisation of the σ₀² class, coarse strand count n₀ = 3), as a stated exception…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1451",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1454",
   "tags": {
     "roles": [
       "adjudicator",
@@ -96,6 +108,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14347",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

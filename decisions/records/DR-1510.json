@@ -3,11 +3,14 @@
   "id": "DR-1510",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open",
-  "decides": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open",
-  "statement": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open.",
+  "title": "The confinement phases use the Wedderburn-block SDP data; finitely many boundaries (Tarski-Seidenberg) and an analytic stability index under non-degeneracy…",
+  "decides": "The confinement phases use the Wedderburn-block SDP data; finitely many boundaries (Tarski-Seidenberg) and an analytic stability index under non-degeneracy…",
+  "statement": "The confinement phases use the Wedderburn-block SDP data; finitely many boundaries (Tarski-Seidenberg) and an analytic stability index under non-degeneracy (Alizadeh-Haeberly-Overton) are cited results.",
   "topics": [
-    "decision-cards"
+    "decision-cards",
+    "transcendental",
+    "q0",
+    "conjectures"
   ],
   "participants": [
     {
@@ -27,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1387",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1387"
+      "ref": "docs/coordination/owner-rulings.md#L1390",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1390"
     }
   ],
   "effects": [
@@ -56,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1387"
+      "note": "from owner-rulings.md line 1390"
     }
   ],
-  "summary": "Bar-compatible traces are defined; property 5 is proved and property 4 is refuted under them; property 3 after the trace stays open",
+  "summary": "The confinement phases use the Wedderburn-block SDP data; finitely many boundaries (Tarski-Seidenberg) and an analytic stability index under non-degeneracy…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1387",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1390",
   "tags": {
     "roles": [
       "adjudicator",

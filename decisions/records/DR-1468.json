@@ -3,12 +3,13 @@
   "id": "DR-1468",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The three unlisted blocks found by the orphaned-content census are placed by topic: conj:atomic-q-reeb-universal-rho and its comparison remark at the end of…",
-  "decides": "The three unlisted blocks found by the orphaned-content census are placed by topic: conj:atomic-q-reeb-universal-rho and its comparison remark at the end of…",
-  "statement": "The three unlisted blocks found by the orphaned-content census are placed by topic: conj:atomic-q-reeb-universal-rho and its comparison remark at the end of sec:three-channel-binding-atomic-mass-atlas, conj:qbeta-toroidal-harmonics-basis at the end of sec:hecke-chi-per-block-delta-tau-canonical-weights; statements unchanged.",
+  "title": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203…",
+  "decides": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203…",
+  "statement": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203, not from this PR).",
   "topics": [
+    "merge",
+    "pull-requests",
     "decision-cards",
-    "paper",
     "nuclear",
     "mass",
     "swarm"
@@ -21,12 +22,6 @@
       "role": "decider"
     },
     {
-      "id": "agent:coordinator",
-      "name": "Project coordinator",
-      "kind": "agent",
-      "role": "relayer"
-    },
-    {
       "id": "agent:ledger-keeper",
       "name": "Ledger-keeping agent",
       "kind": "agent",
@@ -37,18 +32,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1344",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1344"
+      "ref": "docs/coordination/owner-rulings.md#L1347",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1347"
     }
   ],
   "effects": [
     {
-      "kind": "bean",
-      "ref": "qou-39ft"
+      "kind": "pull-request",
+      "ref": "#14609",
+      "url": "https://github.com/litlfred/qou/pull/14609"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14203",
+      "url": "https://github.com/litlfred/qou/pull/14203"
     },
     {
       "kind": "file",
-      "ref": "Bean qou-39ft"
+      "ref": "thread \"Pinpoint outstanding decay, binding and mass errors\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -65,19 +66,18 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1344"
+      "note": "from owner-rulings.md line 1347"
     }
   ],
-  "summary": "The three unlisted blocks found by the orphaned-content census are placed by topic: conj:atomic-q-reeb-universal-rho and its comparison remark at the end of…",
+  "summary": "PR #14609 merges as regenerated: the 2H–4He binding q-Gaussian ell=1 ceiling witness is refreshed from its producer, and its values move by up to 10× (the drift dates from #14203…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1344",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1347",
   "tags": {
     "roles": [
       "adjudicator",
-      "review-coordinator",
-      "session-coordinator"
+      "review-coordinator"
     ],
     "processes": [
       "Process_DecisionLog"
@@ -91,16 +91,24 @@
       },
       {
         "provider": "agent",
-        "id": "coordinator",
-        "displayName": "Project coordinator"
-      },
-      {
-        "provider": "agent",
         "id": "ledger-keeper",
         "displayName": "Ledger-keeping agent"
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14609",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14203",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

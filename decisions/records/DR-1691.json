@@ -3,16 +3,14 @@
   "id": "DR-1691",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU",
-  "decides": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU",
-  "statement": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU.",
+  "title": "N28 row names the HS compatibility condition as a choice",
+  "decides": "N28 row names the HS compatibility condition as a choice",
+  "statement": "N28 row names the HS compatibility condition as a choice.",
   "topics": [
-    "lean",
     "pull-requests",
-    "beans",
     "decision-cards",
-    "paper",
-    "knots"
+    "named-choices",
+    "terminology"
   ],
   "participants": [
     {
@@ -32,28 +30,13 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1561",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1561",
-      "quote": "A (no relink) + B in QOU"
+      "ref": "docs/coordination/owner-rulings.md#L1564",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1564",
+      "quote": "Add the sentence (follow-up PR)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu6vHgbfZhXKtTbhmDGdbzaM"
-    }
-  ],
-  "effects": [
-    {
-      "kind": "pull-request",
-      "ref": "#16035",
-      "url": "https://github.com/litlfred/qou/pull/16035"
-    },
-    {
-      "kind": "bean",
-      "ref": "qou-5pw4"
-    },
-    {
-      "kind": "file",
-      "ref": "bean qou-5pw4; thread \"Finish library ingests and translations\""
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuYAWqoiAHFpkMTCoq35Ye8m"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -70,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1561"
+      "note": "from owner-rulings.md line 1564"
     }
   ],
-  "summary": "UGB extras (bean qou-5pw4): no relink of Theorem 2, Gröbner–Shirshov blocks written in QOU",
+  "summary": "N28 row names the HS compatibility condition as a choice",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1561",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1564",
   "tags": {
     "roles": [
       "adjudicator",
@@ -100,13 +83,6 @@
       }
     ],
     "references": [],
-    "artefacts": [
-      {
-        "kind": "pull-request",
-        "id": "16035",
-        "provider": "github",
-        "repo": "litlfred/qou"
-      }
-    ]
+    "artefacts": []
   }
 }

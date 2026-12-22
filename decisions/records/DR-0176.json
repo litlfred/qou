@@ -42,7 +42,7 @@
     {
       "kind": "ledger-row",
       "ref": "docs/coordination/owner-rulings.md#L593",
-      "url": "https://github.com/litlfred/qou/blob/ec3995657/docs/coordination/owner-rulings.md#L593",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L593",
       "quote": "Yes, and plan full merge guard … Publish the QOU site automatically on every merge to main? … but C -- i dont want to have slow merge times, no red gates (excpet json(ld) KG publication). all QA runs after. can be agent, does not need to be github action w/ runner queue issues. … current harness merge/CI workflow WAY TOO SLOW"
     }
   ],

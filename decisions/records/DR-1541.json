@@ -3,10 +3,11 @@
   "id": "DR-1541",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
-  "decides": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
-  "statement": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
+  "title": "CPT and parity are restated as the proved laws with q ↦ q⁻¹",
+  "decides": "CPT and parity are restated as the proved laws with q ↦ q⁻¹",
+  "statement": "CPT and parity are restated as the proved laws with q ↦ q⁻¹:",
   "topics": [
+    "lean",
     "decision-cards",
     "knots",
     "swarm"
@@ -27,15 +28,15 @@
   ],
   "options": [
     {
-      "label": "Require a knot closure, then prove it",
+      "label": "Restate CPT and parity as proved laws",
       "chosen": true
     },
     {
-      "label": "Require a prime knot closure",
+      "label": "Fix parity only",
       "chosen": false
     },
     {
-      "label": "Keep as is",
+      "label": "Keep both as they are",
       "chosen": false
     }
   ],
@@ -43,15 +44,15 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1418",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1418",
-      "quote": "Require a knot closure, then prove it"
+      "ref": "docs/coordination/owner-rulings.md#L1421",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1421",
+      "quote": "Restate CPT and parity as proved laws"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/knot.json`"
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/cpt.json`"
     }
   ],
   "decidedAt": "2026-12-15",
@@ -68,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1418"
+      "note": "from owner-rulings.md line 1421"
     }
   ],
-  "summary": "`conj:knot-eigenbasis-detection` requires a knotted closure and is then proved",
+  "summary": "CPT and parity are restated as the proved laws with q ↦ q⁻¹",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1418",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1421",
   "tags": {
     "roles": [
       "adjudicator",

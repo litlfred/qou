@@ -3,13 +3,15 @@
   "id": "DR-1407",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
-  "decides": "Which file should be the one source for particle data everywhere?",
-  "statement": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary fields live in it, and the figures, `DictionaryChecks.lean`, the simulator presets and the Rust, Python and JS catalogues all generate from it. `particle-dictionary.json` is retired to fsh-guts.",
+  "title": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
+  "decides": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
+  "statement": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to fsh-guts, nothing deleted.",
   "topics": [
     "lean",
     "decision-cards",
-    "knots"
+    "mass",
+    "transcendental",
+    "swarm"
   ],
   "participants": [
     {
@@ -27,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Catalogue, with a JSON Schema",
+      "label": "StandardModel.Particles only",
       "chosen": true
     }
   ],
@@ -35,19 +37,19 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1439",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1439",
-      "quote": "Catalogue, with a JSON Schema … Fix all the issues you can. How do you propose to resolve?"
+      "ref": "docs/coordination/owner-rulings.md#L1442",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1442",
+      "quote": "StandardModel.Particles only"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8J3LFsLtjuPqwS1vP4zBbM"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQsjHkvm5vSaqUCUnuqU5AB"
     }
   ],
   "effects": [
     {
       "kind": "file",
-      "ref": "thread \"Plan the paper's illustrations\"; audit /mnt/project-files/illustrations-plan-2026-12-07/particle-audit-2026-12-14/findings.md"
+      "ref": "thread \"Plan the paper's illustrations\""
     }
   ],
   "decidedAt": "2026-12-14",
@@ -64,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1439"
+      "note": "from owner-rulings.md line 1442"
     }
   ],
-  "summary": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
+  "summary": "Particle blocks point at `QOU.StandardModel.Particles` only; the `QOU.Archimedean` particle structures (Electron, Positron, Neutrino, Antineutrino, UpQuark, DownQuark) move to…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1439",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1442",
   "tags": {
     "roles": [
       "adjudicator",

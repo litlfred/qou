@@ -3,15 +3,14 @@
   "id": "DR-1294",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
-  "decides": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
-  "statement": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson. The EW triplet is W = T(2,4), Z = T(2,6), H = T(2,8) (N12); T(3,5) closes to one component, so the N12 two-component rule excludes it as a particle. Only the triplet block's \"EM/strong sector\" wording changes, to \"saturating force carriers\".",
+  "title": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "decides": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
+  "statement": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order.",
   "topics": [
-    "lean",
     "pull-requests",
     "beans",
     "decision-cards",
-    "named-choices",
+    "knots",
     "swarm"
   ],
   "participants": [
@@ -30,7 +29,7 @@
   ],
   "options": [
     {
-      "label": "Keep 'weak' as a role label",
+      "label": "Departure from classical (h-order)",
       "chosen": true
     }
   ],
@@ -38,28 +37,24 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1261",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1261",
-      "quote": "Keep 'weak' as a role label"
+      "ref": "docs/coordination/owner-rulings.md#L1264",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1264",
+      "quote": "Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count is not the order. Owner card tap 13:55Z, card `cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757`, thread \"Assess q-order of dimension 6+ operators (Opus)\", verbatim option: *\"Departure from classical (h-order)"
     },
     {
       "kind": "card",
-      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuFRgnoc9X7uBW2UJeEFBFj9"
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuANUtaTwx8ugWMpxR2hm757"
     }
   ],
   "effects": [
     {
       "kind": "pull-request",
-      "ref": "#14098",
-      "url": "https://github.com/litlfred/qou/pull/14098"
+      "ref": "#14068",
+      "url": "https://github.com/litlfred/qou/pull/14068"
     },
     {
       "kind": "bean",
-      "ref": "qou-odi6"
-    },
-    {
-      "kind": "file",
-      "ref": "thread \"Settle weak carrier and EM exponent\""
+      "ref": "qou-ase8"
     }
   ],
   "decidedAt": "2026-12-13",
@@ -76,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1261"
+      "note": "from owner-rulings.md line 1264"
     }
   ],
-  "summary": "T(3,5) keeps \"weak\" as a role label (saturating weak-vertex carrier); it is not an electroweak gauge boson",
+  "summary": "\"Order in q\" of a vertex word means its departure from the classical (braid-relation, Matsumoto-section) version: the lowest power of h = q − q⁻¹ in w − T_{π(w)}; crossing count…",
   "createdAt": "2026-12-13",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1261",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1264",
   "tags": {
     "roles": [
       "adjudicator",
@@ -109,7 +104,7 @@
     "artefacts": [
       {
         "kind": "pull-request",
-        "id": "14098",
+        "id": "14068",
         "provider": "github",
         "repo": "litlfred/qou"
       }

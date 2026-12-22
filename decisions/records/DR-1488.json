@@ -3,14 +3,14 @@
   "id": "DR-1488",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "The electron's anomalous moment a_e = α/(2π) is derived by the real-photon route (the derivative Gerasimov–Drell–Hearn sum rule over tree Compton cross sections…",
-  "decides": "Open a draft math PR for a_e = α/2π via the derivative GDH sum rule?",
-  "statement": "The electron's anomalous moment a_e = α/(2π) is derived by the real-photon route (the derivative Gerasimov–Drell–Hearn sum rule over tree Compton cross sections, Pascalutsa–Holstein–Vanderhaeghen 2004), not by the virtual-photon Schwinger loop; a draft math PR opens with the probe, the Lean and a proposition block, `prop:electron-anomalous-moment-sum-rule`.",
+  "title": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
+  "decides": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
+  "statement": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean qou-5m3c.",
   "topics": [
     "lean",
-    "pull-requests",
+    "beans",
     "decision-cards",
-    "mass",
+    "site",
     "swarm"
   ],
   "participants": [
@@ -27,25 +27,22 @@
       "role": "triager"
     }
   ],
-  "options": [
-    {
-      "label": "Open PR, add a proposition block",
-      "chosen": true
-    }
-  ],
   "authority": "unrecorded",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1364",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1364",
-      "quote": "Open PR, add a proposition block"
+      "ref": "docs/coordination/owner-rulings.md#L1367",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1367"
     }
   ],
   "effects": [
     {
+      "kind": "bean",
+      "ref": "qou-5m3c"
+    },
+    {
       "kind": "file",
-      "ref": "`prop:electron-anomalous-moment-sum-rule`; `computations/probes/anomalous_moment_dgdh/`"
+      "ref": "thread \"Prove the c_fcc error bound\""
     }
   ],
   "decidedAt": "2026-12-15",
@@ -62,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1364"
+      "note": "from owner-rulings.md line 1367"
     }
   ],
-  "summary": "The electron's anomalous moment a_e = α/(2π) is derived by the real-photon route (the derivative Gerasimov–Drell–Hearn sum rule over tree Compton cross sections…",
+  "summary": "The `A^(-2/3)` coefficient `5M/3` of `prop:fcc-site-sum-ball-limit` is proved in full in Lean, including both lattice-point estimates (van der Corput, cap equidistribution); bean…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1364",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1367",
   "tags": {
     "roles": [
       "adjudicator",

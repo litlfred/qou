@@ -3,14 +3,14 @@
   "id": "DR-1653",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "N18 slot clause and the log-determinant premise are one premise",
-  "decides": "N18 slot clause and the log-determinant premise are one premise",
-  "statement": "N18 slot clause and the log-determinant premise are one premise.",
+  "title": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the…",
+  "decides": "How should the 4 MathlibExt Hopf and comodule files from 14117 be handled?",
+  "statement": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the same unbundling as 4748383dee (coactions `M → A ⊗ M`, convolution of `C →ₗ B` maps, `ConvDual := A →ₗ K`, the comodule structure on `L →ₗ L`), in the same PR as the VariationalBicomplex files, keeping declaration names, meaning, generality and the Mathlib-style namespaces; a file that cannot be unbundled without changing its meaning is held and the reason reported.",
   "topics": [
     "lean",
     "pull-requests",
     "decision-cards",
-    "named-choices"
+    "knots"
   ],
   "participants": [
     {
@@ -28,7 +28,7 @@
   ],
   "options": [
     {
-      "label": "PR: one premise, reword both",
+      "label": "Unbundle them too",
       "chosen": true
     }
   ],
@@ -36,19 +36,28 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1519",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1519",
-      "quote": "PR: one premise, reword both"
+      "ref": "docs/coordination/owner-rulings.md#L1522",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1522",
+      "quote": "Unbundle them too"
     },
     {
       "kind": "card",
-      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4iC897XxmwWDg1QpDabpLz"
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMWRjpV6grTU2NidQVHrNnVW"
     }
   ],
   "effects": [
     {
+      "kind": "pull-request",
+      "ref": "#14117",
+      "url": "https://github.com/litlfred/qou/pull/14117"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jmwy"
+    },
+    {
       "kind": "file",
-      "ref": "N18; audit docs/audits/2026-12-19-n18-one-slot-premise.md"
+      "ref": "bean `qou-jmwy`; branch `claude/drain-14117-admits-c-2026-12-19`; `QOU/MathlibExt/`"
     }
   ],
   "decidedAt": "2026-12-19",
@@ -65,14 +74,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1519"
+      "note": "from owner-rulings.md line 1522"
     }
   ],
-  "summary": "N18 slot clause and the log-determinant premise are one premise",
+  "summary": "The four MathlibExt Hopf and comodule files admitted on #14117 (`QOU/MathlibExt/Antipode.lean`, `Comodule.lean`, `ConvolutionDual.lean`, `EndComodule.lean`) are drained by the…",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1519",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1522",
   "tags": {
     "roles": [
       "adjudicator",
@@ -95,6 +104,13 @@
       }
     ],
     "references": [],
-    "artefacts": []
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14117",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
   }
 }

@@ -3,15 +3,13 @@
   "id": "DR-1409",
   "status": "decided",
   "kind": "standing-rule",
-  "title": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
-  "decides": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
-  "statement": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of normal-form coefficients, and the γγ lepton channel `φ₀₁ψ₀ + φ₁ψ₀₁` are re-expressed through the class-function split `y_λ χ_λ` (`λ ⊢ 3`); old wording goes to fsh-guts.",
+  "title": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
+  "decides": "Which file should be the one source for particle data everywhere?",
+  "statement": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary fields live in it, and the figures, `DictionaryChecks.lean`, the simulator presets and the Rust, Python and JS catalogues all generate from it. `particle-dictionary.json` is retired to fsh-guts.",
   "topics": [
+    "lean",
     "decision-cards",
-    "mass",
-    "named-choices",
-    "terminology",
-    "swarm"
+    "knots"
   ],
   "participants": [
     {
@@ -29,17 +27,27 @@
   ],
   "options": [
     {
-      "label": "A: character channels",
+      "label": "Catalogue, with a JSON Schema",
       "chosen": true
     }
   ],
-  "authority": "unrecorded",
+  "authority": "own-tap",
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1445",
-      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1445",
-      "quote": "A: character channels … Choose how to replace basis-coefficient electron channels (c_e, net)"
+      "ref": "docs/coordination/owner-rulings.md#L1444",
+      "url": "https://github.com/litlfred/qou/blob/2bd1820ca/docs/coordination/owner-rulings.md#L1444",
+      "quote": "Catalogue, with a JSON Schema … Fix all the issues you can. How do you propose to resolve?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8J3LFsLtjuPqwS1vP4zBbM"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Plan the paper's illustrations\"; audit /mnt/project-files/illustrations-plan-2026-12-07/particle-audit-2026-12-14/findings.md"
     }
   ],
   "decidedAt": "2026-12-14",
@@ -56,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1445"
+      "note": "from owner-rulings.md line 1444"
     }
   ],
-  "summary": "Basis-coefficient channels are replaced by character channels: the \"electron channel\" `c_{e⁻}` (coefficient on `σ₀σ₁σ₀` in the six-term `H₃` normal form), the `net` sum of…",
+  "summary": "`crates/qou-particles/catalogue.json` is the one source of particle data, validated by `schemas/particle-catalogue/particle-catalogue.schema.json`; the knot-particle dictionary…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1445",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1444",
   "tags": {
     "roles": [
       "adjudicator",
