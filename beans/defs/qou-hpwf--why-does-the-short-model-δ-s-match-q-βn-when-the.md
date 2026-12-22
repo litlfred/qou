@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T11:40:04Z
+updated_at: 2026-12-22T15:12:15Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -109,3 +109,6 @@ All vanish at q = 1, and every one has ε = −h at first order, which is why th
 ## Outcome 2026-12-22
 
 The owner chose "Restate on the full twist" (card tap 10:39Z). Draft PR #17216 restates `prop:qbeta-counit-closed-form` on the 15-crossing word, with Lean proved in H3A. Follow-ups are listed in the PR: the library epsNPq/Qbeta_closed, the Form A blocks, and the pyhecke gluon.
+
+
+2026-12-22 15:3xZ: PR #17272 head a56ce9b830d carries the structural consumers on the full twist: cos-resummation comparison retired; Form A N=1 table 1.4285/1.4425 MeV; L_beta f(1)=4/5, slope -66/25; library epsNPq/Qbeta_closed restated; trace-counit conjecture restated with the 52% gap (owner 15:05Z). KG PASS, ratchet clean. Awaiting owner review, then steward.
