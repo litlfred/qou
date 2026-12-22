@@ -1,3 +1,4 @@
+import QOU.Core.GeomSumBound
 import QOU.Transcendental.BraidsAndKnots.FuchsianParam.DifferentiableOnCoeff
 
 /-!
@@ -64,7 +65,7 @@ theorem weighted_le_of_initial (M H : ℕ → R) (h0 : H 0 = 1) (hH : IsFormalGa
         _ = 2 * C * D * ∑ j ∈ range k, θ ^ (k - j) := by
           rw [← mul_sum, ← sum_mul]; ring
         _ ≤ 2 * C * D * (θ / (1 - θ)) := by
-          gcongr; exact sum_pow_sub_le θ hθ0 (by linarith) k
+          gcongr; exact GeomSumBound.sum_pow_sub_le hθ0 (by linarith) k
     have : 2 * C * D * (θ / (1 - θ)) ≤ (k : ℝ) * D := by
       have : 2 * C * θ / (1 - θ) * D ≤ (k : ℝ) * D := by gcongr
       calc 2 * C * D * (θ / (1 - θ)) = 2 * C * θ / (1 - θ) * D := by ring

@@ -1,21 +1,26 @@
 import Mathlib.Algebra.Group.Commute.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.Algebra.Polynomial.Inductions
+import Mathlib.Tactic
 import QOU.Confinement.ChainLocalDP
 
 /-!
-# The bond rule for any number of particles: the group-theoretic half
+# The bond rule for any number of particles
 
-Group and finite-set half of `QOU.Transcendental.Confinement.BondRuleGeneralN` (per-theorem
-strangler, shard S1-nuclear). Same namespace, so every old name still resolves.
+The overview is in `QOU.Transcendental.Confinement.BondRuleGeneralN`, which re-exports this file.
 
 1. *Window correction.* For a class function `χ` with `χ g⁻¹ = χ g`, a 3-cycle `c` and an
    involution `π`, `χ (c π) = χ (c² π)`; a product of pairwise commuting involutions is an
    involution, which covers bond words with no two adjacent odd bonds.
+2. *Sign just above `0`.* Over an ordered field, a polynomial positive at `0` is positive on an
+   explicit interval `[0, ε)`; one that vanishes at `0` with negative derivative there is negative
+   on an explicit `(0, ε)`.
 3. *No adjacent-pair rule.* A set of bond words containing `[1,1,1]` and `[2,1,3]` but not
    `[1,1,3]` is not cut out by any site predicate and pair predicate.
 
-The sign of a real polynomial just above `x = 0` (item 2) stays in the transcendental file. No
-measured number enters any statement.
+No measured number enters any statement.
 -/
 
 namespace QOU.Confinement.BondRuleGeneralN
@@ -114,5 +119,54 @@ theorem bondPair_rejects_witness : ¬ List.IsChain bondPair [1, 1, 1] := by
   simp [List.isChain_cons_cons, bondPair]
 
 end NoPairRule
+
+section Sign
+
+open Polynomial
+
+variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- On `[0, 1]` a polynomial is bounded by the sum of the absolute values of its coefficients. -/
+theorem abs_eval_le_sum_abs_coeff (p : K[X]) {x : K} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
+    |p.eval x| ≤ ∑ i ∈ p.support, |p.coeff i| := by
+  rw [eval_eq_sum, Polynomial.sum]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  rw [abs_mul, abs_of_nonneg (pow_nonneg h0 i)]
+  exact mul_le_of_le_one_right (abs_nonneg _) (pow_le_one₀ h0 h1)
+
+/-- **Sign just above `x = 0`, positive case.**  A polynomial with `p 0 > 0` over an ordered
+field is positive on some interval `[0, ε)`.  Write `p = p 0 + x r` and let `M ≥ 0` be the sum
+of the absolute values of the coefficients of `r`, so `|r| ≤ M` on `[0, 1]`; then
+`ε = min 1 (p 0 / (M + 1))` works. -/
+theorem exists_pos_of_eval_pos (p : K[X]) (h0 : 0 < p.eval 0) :
+    ∃ ε > 0, ∀ x : K, 0 ≤ x → x < ε → 0 < p.eval x := by
+  set M := ∑ i ∈ p.divX.support, |p.divX.coeff i|
+  have hM : 0 < M + 1 := by
+    have : 0 ≤ M := Finset.sum_nonneg fun i _ => abs_nonneg _
+    linarith
+  refine ⟨min 1 (p.eval 0 / (M + 1)), lt_min one_pos (div_pos h0 hM), fun x hx hxε => ?_⟩
+  have hx1 : x ≤ 1 := (hxε.trans_le (min_le_left _ _)).le
+  have hxM : x * (M + 1) < p.eval 0 := (lt_div_iff₀ hM).mp (hxε.trans_le (min_le_right _ _))
+  have hr := (abs_le.mp (abs_eval_le_sum_abs_coeff p.divX hx hx1)).1
+  have hp : p.eval x = p.eval 0 + x * p.divX.eval x := by
+    conv_lhs => rw [← divX_mul_X_add p]
+    rw [eval_add, eval_mul, eval_X, eval_C, coeff_zero_eq_eval_zero]; ring
+  rw [hp]
+  nlinarith [mul_le_mul_of_nonneg_left hr hx]
+
+/-- **Sign just above `x = 0`, vanishing case.**  A polynomial over an ordered field with
+`p 0 = 0` and `p' 0 < 0` is negative on some interval `(0, ε)`: `p = x r` with
+`r 0 = p' 0`, and the positive case applies to `−r`. -/
+theorem exists_neg_of_eval_zero_of_deriv_neg (p : K[X]) (h0 : p.eval 0 = 0)
+    (h1 : p.derivative.eval 0 < 0) :
+    ∃ ε > 0, ∀ x : K, 0 < x → x < ε → p.eval x < 0 := by
+  obtain ⟨r, rfl⟩ : X ∣ p := by rw [X_dvd_iff, coeff_zero_eq_eval_zero, h0]
+  have hr0 : r.eval 0 < 0 := by simpa [derivative_mul] using h1
+  obtain ⟨ε, hε, h⟩ := exists_pos_of_eval_pos (-r) (by simpa using hr0)
+  refine ⟨ε, hε, fun x hx hxε => ?_⟩
+  have hrx : r.eval x < 0 := by simpa using h x hx.le hxε
+  simpa [eval_mul] using mul_neg_of_pos_of_neg hx hrx
+
+end Sign
 
 end QOU.Confinement.BondRuleGeneralN
