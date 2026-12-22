@@ -70,6 +70,7 @@ from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -112,6 +113,12 @@ from witness_base import WitnessBuilder  # noqa: E402
 # baseline, and it was cited as corroboration before being re-run.
 REPO_ROOT = HERE.parent
 BIN_CANDIDATES = [
+    *([Path(_ct) / "release" / "hecke-canonical-chi",
+       Path(_ct) / "debug" / "hecke-canonical-chi"]
+      if (_ct := os.environ.get("CARGO_TARGET_DIR")) else []),
+    # The engine is a member of the root workspace, so cargo builds it here.
+    REPO_ROOT / "target" / "release" / "hecke-canonical-chi",
+    REPO_ROOT / "target" / "debug" / "hecke-canonical-chi",
     REPO_ROOT / "tools" / "hecke-engine" / "target" / "release"
     / "hecke-canonical-chi",
     REPO_ROOT / "tools" / "hecke-engine" / "target" / "debug"

@@ -3,12 +3,12 @@
   "description": "I-B step B1+B2 (bean ciei): 4_1 cyclotomic re-basing. Transcription gate (omega-sum vs certified inhomogeneous order-2 operator, N=1..8 exact) + basis bar-parity gate. Pre-stated in ledger SS4-quinquies (commit 03c155c7).",
   "audit_only": true,
   "tier": "structural-exact (symbolic; no fit, no anchors)",
-  "computedAt": "2026-07-07T03:28:01.957528+00:00",
-  "commitSha": "03c155c7ba72ffab0391c2919ebe366562228d87",
+  "computedAt": "2026-12-22T16:45:41.919356+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_b1_fourone_cyclotomic_rebasing_probe.py",
-  "scriptHash": "376e56f7927a",
+  "scriptHash": "4c7b3b292aeb",
   "assertions": [
     {
       "name": "B1K1_omega_sum_satisfies_certified_operator_N1_8",
@@ -41,5 +41,9 @@
     "scope": "docs/scope/2026-07-06-z-ck-fmap-ib-rebasing-scope.md",
     "operator_source": "computations/aj_figure_eight_certificate.py",
     "lean_certificate": "QOU.QBeta.cycFactor_bar_invariant (ZBarParity SS6)"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }
