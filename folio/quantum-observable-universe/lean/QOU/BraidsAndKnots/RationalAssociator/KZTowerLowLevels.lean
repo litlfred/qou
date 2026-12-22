@@ -7,7 +7,8 @@ import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 `KZAssociatorExists K` asks, for every truncation level `N ≥ 2`, for a group-like `K`-associator
 modulo degree `N` for the exponential `e^{X/2}` (cited result: Drinfeld 1991 §5, Drinfeld 1990
 §2). The levels `N ≤ 6` are proved in `KZLevelFive` and `KZLevelSix` from explicit rational
-associators. Hence the class is equivalent to its levels `N ≥ 7`.
+associators. Hence the class is equivalent to its levels `N ≥ 7`. `KZLevelTen.lean` proves the levels `N ≤ 10`
+and so sharpens this to `N ≥ 11` (`kzAssociatorExists_of_eleven_le`).
 -/
 
 namespace QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget

@@ -704,6 +704,8 @@ import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
 import QOU.BraidsAndKnots.QuantumTorusSymbol
+import QOU.BraidsAndKnots.RationalAssociator.KZLevelEight
+import QOU.BraidsAndKnots.RationalAssociator.KZLevelTen
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerLowLevels
 import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 import QOU.BraidsAndKnots.RepresentationTheory
