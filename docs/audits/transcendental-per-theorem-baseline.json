@@ -203,7 +203,7 @@
   "QOU/Transcendental/CompactQuantumMetrics/SDPStrongDuality.lean": 1,
   "QOU/Transcendental/Confinement/BondRuleGeneralN.lean": 2,
   "QOU/Transcendental/Confinement/MostowRigidityReal.lean": 2,
-  "QOU/Transcendental/Confinement/SilverRatioBetaDecayNullReal.lean": 5,
+  "QOU/Transcendental/Confinement/SilverRatioBetaDecayNullReal.lean": 1,
   "QOU/Transcendental/Confinement/WeakChiralityRootLabelReal.lean": 1,
   "QOU/Transcendental/Confinement/WedderburnCatalanBridge.lean": 0,
   "QOU/Transcendental/Confinement/WedderburnCatalanConfinementBridge.lean": 1,
@@ -251,6 +251,8 @@
   "QOU/Transcendental/Information/IdealGasFreeEnergy.lean": 1,
   "QOU/Transcendental/Information/SingleKnotPressure.lean": 0,
   "QOU/Transcendental/InformationTheory/QCollatz.lean": 14,
+  "QOU/Transcendental/Knot/FenchelPolygon.lean": 16,
+  "QOU/Transcendental/Knot/MilnorCrofton.lean": 8,
   "QOU/Transcendental/LiftingDescent/MultiplicativeIntegralCurvature.lean": 5,
   "QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean": 1,
   "QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean": 4,
@@ -599,8 +601,6 @@
   "QOU/Transcendental/StandardModel/RibbonPantBernKosowerGluonVertex.lean": 7,
   "QOU/Transcendental/StandardModel/Su3Su2U1Z6ComplexGroupIso.lean": 16,
   "QOU/Transcendental/StochasticMechanics/MacroscopicStabilityEquivalence.lean": 2,
-  "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2,
-  "QOU/Transcendental/Knot/FenchelPolygon.lean": 16,
-  "QOU/Transcendental/Knot/MilnorCrofton.lean": 8
+  "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2
  }
 }
