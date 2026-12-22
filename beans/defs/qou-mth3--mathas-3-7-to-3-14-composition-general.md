@@ -1,4 +1,5 @@
 ---
+$schema: bean/1.0.0
 title: 'Mathas 3.7 (compositions), 3.8, 3.9, 3.14 (with dominance clause): full Lean, relink library'
 status: in-progress
 type: task

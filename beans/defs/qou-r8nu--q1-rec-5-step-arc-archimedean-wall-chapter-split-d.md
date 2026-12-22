@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-22T22:43:09Z
+updated_at: 2026-12-22T22:52:32Z
 parent: qou-aajn
 ---
 
@@ -19,3 +19,7 @@ Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg o
 ## 2026-12-22 — split plan measured (thread "Drain the stability backlog chores")
 
 The plan is at /mnt/project-files/milestone-drain-2026-12-22/r8nu-split-plan.md and nothing has moved yet. It follows the chapter's own four tier markers. 12A keeps the `mass-theory` directory (189 listed blocks). 12B is a new directory (237). The post-wall tier goes to a new Part III chapter (424). The complements follow what they cite. 20 forward `uses[]` edges are listed, not fixed. 161 blocks are in no manifest and nothing cites them; they stay put. 59 path links in 39 files need rewriting, and 5 path-keyed ratchet baselines (about 370 entries) are rewritten in the same PR. 28 open PRs touch mass-theory and 5 of them edit its manifest. The least-collision window is after #17515, #17668 and #17697 merge. Waiting on the owner card.
+
+## 2026-12-22 22:52Z — owner approved the plan
+
+litlfred chose "Approve, complements follow citations" on the card "Approve this plan for splitting the mass-theory chapter?". The plan is /mnt/project-files/milestone-drain-2026-12-22/r8nu-split-plan.md. The Vassiliev, Jucys–Murphy and crystal complements go to Part III. The move waits for #17515, #17668 and #17697 to merge; at 22:53Z all three are still open. It is done as a pure git mv commit followed by the manifest, link and baseline edits.
