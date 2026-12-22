@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L81",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L81",
+      "ref": "docs/coordination/owner-rulings.md#L85",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L85",
       "quote": "Vol 1 title = Mechanics. Vol II = Elements . Vol II section begins with section that is essentially definitions... photon, hadron, elecrton, neutron, etc... it contains the SM and 8-fold way and that is the main content is to explain it. should assume reader has only a passing aquantince with the standard model, quarks, chormodymaics, etc. needs GOOD epostitory. Volume III = Empirical Comparisons. Assume R=real numbers for ease. reaps rewards of previous work. just cite a lemma/defintion that defines the approiate model and show the results. … Yes, one tap per PR … Vol I, particle parts to II "
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 81"
+      "note": "from owner-rulings.md line 85"
     }
   ],
   "summary": "The paper is three volumes after front matter: Volume I Mechanics (the vacuum, braid interactions, models, three-dimensional quantum geometry; no particle named), Volume II…",
   "createdAt": "2026-12-18",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L81",
+  "targetLabel": "docs/coordination/owner-rulings.md#L85",
   "tags": {
     "roles": [
       "adjudicator",

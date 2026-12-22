@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L357",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L357",
+      "ref": "docs/coordination/owner-rulings.md#L361",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L361",
       "quote": "A. Definitions linked, rest plain … way too much bold in the text in general. defined terms subtled highlted as links, not lots decoration. titales of remarks, dont need to be bold."
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 357"
+      "note": "from owner-rulings.md line 361"
     }
   ],
   "summary": "Bold in body text: a defined term at its definition becomes a quiet defined-term mark (`:defterm`), later uses link to it (`:refterm`), and every other bold becomes plain text",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L357",
+  "targetLabel": "docs/coordination/owner-rulings.md#L361",
   "tags": {
     "roles": [
       "adjudicator",

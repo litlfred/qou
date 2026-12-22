@@ -1,4 +1,5 @@
 {
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014",
  "comparison": [
   {
    "IP_obs": "0.1981418715",
@@ -161,6 +162,7 @@
    "spectrum": "Ne VIII"
   }
  ],
+ "computedAt": "2026-12-22T18:57:37.330832+00:00",
  "delta_E3": {
   "2p": {
    "N6": {
@@ -197,6 +199,7 @@
    "value": "-0.025344032"
   }
  },
+ "engine": "python",
  "he_E3": {
   "N6": {
    "Lmax": 7,
@@ -213,6 +216,8 @@
  },
  "measured_inputs_in_model": "none",
  "preregistration": "computations/probes/third_order_1overz/PREREGISTRATION.md",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: third-order 1/Z lithium-like Coulomb perturbation coefficients scored against NIST ASD",
  "raw_E3": {
   "2p_N6_L2": "-0.076966617648052746492",
   "2p_N6_L3": "-0.072749548126231215962",
@@ -247,5 +252,7 @@
   "he_N8_L4": "0.0080304200503971766848",
   "he_N8_L5": "0.0082441406194093525507",
   "he_N8_L6": "0.0083449288065860660912"
- }
+ },
+ "scriptFile": "score_lithium_third_order.py",
+ "scriptHash": "f54fbe3a3d95"
 }

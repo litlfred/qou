@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1319",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1319",
+      "ref": "docs/coordination/owner-rulings.md#L1325",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1325",
       "quote": "Open the PR"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1319"
+      "note": "from owner-rulings.md line 1325"
     }
   ],
   "summary": "Open a PR for the particle-dictionary update: each word drawn open beside its closure; the electron and positron rows follow the 2026-12-13 ruling (σ₀^{±2} ∈ B₂, lepton label)…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1319",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1325",
   "tags": {
     "roles": [
       "adjudicator",
