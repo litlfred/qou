@@ -189,13 +189,15 @@ theorem degen_toBase (A : CommHopf.{u, v} R) (n j : ℕ) (hj : j ≤ n) :
 /-- **Twisted cocycles lift to the cosimplicial tangent group.** Every twisted cocycle `z` with
 transition functions in `G = Spec A` extends to twisted cocycles `zₙ` with transition functions in
 `Tⁿ⁺¹G` and the same twist, such that every coface carries `zₙ` to `zₙ₊₁` and every codegeneracy
-carries `zₙ₊₁` to `zₙ`. The zero section `G → TG` carries `z` to `z₀`. -/
+carries `zₙ₊₁` to `zₙ`. The transition functions of `zₙ`, and its homomorphism from `Spec E`, are
+the images of those of `z` under the zero section `toBase A n`. -/
 theorem exists_cosimplicial_lift (A : CommHopf.{u, v} R) {E : Type*} [CommRing E]
     [HopfAlgebra R E] (d : A.carrier →ₐc[R] E) {I : Type*} (U : CechCover R I)
     (z : TwistedCocycle d U) :
     ∃ (dn : ∀ n, ((tangentComonad R).iter A (n + 1)).carrier →ₐc[R] E)
       (zn : ∀ n, TwistedCocycle (dn n) U),
-      (∀ i j, (zn 0).g i j = Pts.pull ((tangentComonad R).face A 0 0) (z.g i j)) ∧
+      (∀ n, dn n = BialgHom.comp d (toBase A n)) ∧
+      (∀ n a b, (zn n).g a b = Pts.pull (toBase A n) (z.g a b)) ∧
       (∀ n, (zn n).e = z.e) ∧
       (∀ n i, i ≤ n + 1 →
         BialgHom.comp (dn n) ((tangentComonad R).face A (n + 1) i) = dn (n + 1) ∧
@@ -205,8 +207,8 @@ theorem exists_cosimplicial_lift (A : CommHopf.{u, v} R) {E : Type*} [CommRing E
         BialgHom.comp (dn (n + 1)) ((tangentComonad R).degen A n j) = dn n ∧
         ∀ a b, Pts.pull ((tangentComonad R).degen A n j) ((zn (n + 1)).g a b) =
           (zn n).g a b) := by
-  refine ⟨fun n => d.comp (toBase A n), fun n => z.push (toBase A n), fun _ _ => rfl,
-    fun _ => rfl, fun n i hi => ⟨?_, fun a b => ?_⟩, fun n j hj => ⟨?_, fun a b => ?_⟩⟩
+  refine ⟨fun n => d.comp (toBase A n), fun n => z.push (toBase A n), fun _ => rfl,
+    fun _ _ _ => rfl, fun _ => rfl, fun n i hi => ⟨?_, fun a b => ?_⟩, fun n j hj => ⟨?_, fun a b => ?_⟩⟩
   · exact congrArg (BialgHom.comp d) (face_toBase A n i hi)
   · exact z.pull_eq (face_toBase A n i hi) a b
   · exact congrArg (BialgHom.comp d) (degen_toBase A n j hj)
