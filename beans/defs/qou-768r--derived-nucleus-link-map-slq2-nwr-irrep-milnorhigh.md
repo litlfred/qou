@@ -2,13 +2,13 @@
 # qou-768r
 $schema: bean/1.0.0
 title: 'Derived nucleus->link map: SLq(2) (N,w,r)->irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T03:46:30Z
-updated_at: 2026-11-22T21:54:16Z
+updated_at: 2026-12-22T11:36:19Z
 parent: qou-10v9
 ---
 
@@ -1053,3 +1053,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Derived nucleus->link map: SLq(2) (N,w,r)->irrep + Milnor/higher-helicity energy bound — held-lit survey and fetch list. Status todo; last recorded section before today: "Claim reset 2026-11-22". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+_2026-12-22T11:36:19Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
