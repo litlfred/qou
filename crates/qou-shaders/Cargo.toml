@@ -4,6 +4,11 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/litlfred/qou"
-description = "Skeleton: WGSL shaders shared by the browser (WebGPU) and native (wgpu) renderers of the GPU engine, with CPU reference kernels that are the shaders' test oracles. No GPU dependency."
+description = "WGSL shaders shared by the browser (WebGPU) and native (wgpu) renderers of the GPU engine, with CPU reference kernels that are the shaders' test oracles. No GPU dependency."
 
 [dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+naga = { version = "31", features = ["wgsl-in"] }
