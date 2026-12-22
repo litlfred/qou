@@ -2,7 +2,7 @@
 # qou-unqc
 $schema: bean/1.0.0
 title: 'GAP: name the dynamics that makes the Markov trace a FINITE-temperature Gibbs state'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -110,3 +110,6 @@ the argument. The h must come from OUTSIDE THE CENTRE.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 — claimed (session_01Qmmkt8B5tfg6onU4LmB8aA, Wulff stiffness thread)
+Plan: prove in Lean that a nondegenerate trace is KMS only for the trivial automorphism, and that any Gibbs density of it relative to a nondegenerate trace is central; so no nontrivial dynamics makes the Markov trace a finite-temperature state.
