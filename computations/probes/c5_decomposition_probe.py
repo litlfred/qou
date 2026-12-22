@@ -19,8 +19,9 @@ These are pure field algebra over [Field R] (proved in Lean via
 `field_simp; ring`); numerical cross-check at canonical q_0 to ≤ 1e-40
 acts as regression guard if either Lean or the canonical pin drifts.
 
-c_5 feeds the silver-ratio Q_β arithmetic per
-`prop:silver-ratio-beta-decay-null` and `prop:neutron-qvalue-symbolic`.
+c_5 feeds the Q_β arithmetic per `prop:neutron-qvalue-symbolic`.  (The
+silver-ratio β-decay block it also served was retired; see
+docs/audits/2026-12-14-n26-invariant-rework-plan.md.)
 
 Audit-only; cites the c5-involution-leibniz-decomposition content block.
 """
