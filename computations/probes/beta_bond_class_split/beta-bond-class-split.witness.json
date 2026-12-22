@@ -14,49 +14,54 @@
         "n": 1009,
         "mean_d_strong_shift_MeV": "0.0",
         "recovered_fraction": "0.0",
-        "composite_beta_median": "1.22076",
-        "composite_beta_mean": "3.81483"
+        "composite_beta_median": "1.89564",
+        "composite_beta_mean": "7.09909"
       },
       "M1 unlike 1, like 1/2": {
         "n": 1009,
         "mean_d_strong_shift_MeV": "3.41065",
         "recovered_fraction": "0.56189",
-        "composite_beta_median": "1.0139",
-        "composite_beta_mean": "3.45758"
+        "composite_beta_median": "1.34846",
+        "composite_beta_mean": "5.27034"
       },
       "M2 unlike 1, like 1": {
         "n": 1009,
         "mean_d_strong_shift_MeV": "0.722725",
         "recovered_fraction": "0.11907",
-        "composite_beta_median": "1.11215",
-        "composite_beta_mean": "3.60225"
+        "composite_beta_median": "1.72903",
+        "composite_beta_mean": "6.49577"
       },
       "M3 unlike 1/2, like 1": {
         "n": 1009,
         "mean_d_strong_shift_MeV": "-2.68792",
         "recovered_fraction": "-0.44282",
-        "composite_beta_median": "1.74603",
-        "composite_beta_mean": "5.64014"
+        "composite_beta_median": "2.5208",
+        "composite_beta_mean": "9.46837"
       },
       "M4 unlike 1/2, like 0": {
         "n": 1009,
         "mean_d_strong_shift_MeV": "2.68792",
         "recovered_fraction": "0.44282",
-        "composite_beta_median": "1.08918",
-        "composite_beta_mean": "3.40661"
+        "composite_beta_median": "1.43265",
+        "composite_beta_mean": "5.48621"
       },
       "M5 unlike 0, like 1/2": {
         "n": 1009,
         "mean_d_strong_shift_MeV": "-3.41065",
         "recovered_fraction": "-0.56189",
-        "composite_beta_median": "1.90899",
-        "composite_beta_mean": "6.28541"
+        "composite_beta_median": "2.6891",
+        "composite_beta_mean": "10.1205"
       }
     },
     "closest": "M1 unlike 1, like 1/2",
     "P17_confirmed": true,
-    "P18_confirmed": true
+    "P18_confirmed": false
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:09.625863+00:00",
+  "scriptFile": "beta_bond_class_split_probe.py",
+  "scriptHash": "b640ca99acd6",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

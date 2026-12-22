@@ -15,7 +15,7 @@
   "title": "Unified iterative LP-dual correction: per-step Wedderburn projection over all partitions $\\lambda \\vdash k$ for $k = 2, \\ldots, K$, starting at $A = 1$ (no special cases)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-wigner-np-pairing",
-    "papers/quantum-observable-universe/blocks/conj-mass-coefficient-shadow-price",
+    "papers/quantum-observable-universe/blocks/prop-partition-shadow-prices",
     "papers/quantum-observable-universe/blocks/def-q-resolvent"
   ],
   "cites": [

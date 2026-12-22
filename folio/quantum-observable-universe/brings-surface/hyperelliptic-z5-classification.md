@@ -1,4 +1,4 @@
-*Let $X$ be a smooth projective Riemann surface of minimal genus satisfying two conditions:*
+*Let $X$ be a compact Riemann surface of genus $g \geq 2$, of minimal genus among those satisfying two conditions:*
 
 *(i) $X$ is :refterm[hyperelliptic]{#hyperelliptic-quintic}. There exists a degree-2 morphism $\pi \colon X \to \mathbb{P}^1$ with involution $\iota$.*
 *(ii) $X$ admits a faithful $\mathbb{Z}_5$ automorphism $\phi$ commuting with $\iota$.*

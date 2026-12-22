@@ -1,15 +1,64 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:03:42.561835+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-  "assertions": [],
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T17:31:23.227492+00:00",
+  "commitSha": "53ecec415e71d14d835649a4f70cdef73d0893ff",
+  "assertions": [
+    {
+      "name": "dim_q(V_n) > 0 for n = 0..40",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "dim_q(V_n) is strictly increasing in n",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "-6 is not dim_q(V_n) for any n = 0..40",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "the series sum_n [n+1]_q^2 diverges",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "the partial sums are strictly increasing and unbounded on the sample",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "so the NAIVE dim_q(A) is not a real number at q0",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "alternating sums over the tower do reach negative values",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "name": "this probe does NOT claim the corpus's -6 arises this way",
+      "computed": true,
+      "expected": true,
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 4,
   "computation": "trace-id-quantum-dimension",
   "scriptFile": "trace_id_quantum_dimension_probe.py",
-  "scriptHash": "421e9e3a012a",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "dd3721c23871",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +66,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -33,8 +80,8 @@
     "reproduce": "python3 -u computations/audits/trace_id_quantum_dimension_probe.py"
   },
   "q0Anchor": "proton",
-  "description": "Under the owner ruling of 2026-09-15 that tr(id_A) is the quantum dimension, the naive dim_q of the base algebra O_q(SU(2)) diverges at the substrate q0, so a regularisation is required before tr(id_A) has a value; and no finite-dimensional irrep has a negative quantum dimension, so the corpus's chi(A) = -6 cannot be a naive dim_q.",
   "q0Value": "1.1099785827513808076",
+  "description": "Under the owner ruling of 2026-09-15 that tr(id_A) is the quantum dimension, the naive dim_q of the base algebra O_q(SU(2)) diverges at the substrate q0, so a regularisation is required before tr(id_A) has a value; and no finite-dimensional irrep has a negative quantum dimension, so the corpus's chi(A) = -6 cannot be a naive dim_q.",
   "dim_q_V1_is_2q": "2.010896866707122299752492",
   "dim_q_min_over_irreps": "1.0",
   "peter_weyl_partial_sums": {

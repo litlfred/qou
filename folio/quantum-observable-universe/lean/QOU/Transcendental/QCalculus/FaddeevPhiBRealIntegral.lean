@@ -32,10 +32,10 @@ integral, no axiom, no class — and proves its structural laws **sorry-free**:
 
 **Honest scope.** These laws hold for the *defined* object unconditionally
 (Mathlib's integral is total; the symmetry/oddness proofs are pointwise kernel
-identities plus `integral` congruence, needing no integrability hypotheses). What
-is *not* proved here — and is the remaining analytic content — is the
-identification of `phiB` with the contour-integral Φ_b (the `8e-29` numerical
-pin, P1–P4); kernel integrability IS proved (near-`0` outright, the tail
+identities plus `integral` congruence, needing no integrability hypotheses). The
+identification of `phiB` with Faddeev's contour integral is proved downstream, for
+every real `b > 0`: `Complex.Faddeev.phiB_eq_extension_inv` in
+`PhiBFibreExtension/PhiBEqExtensionInv.lean`; kernel integrability is proved here (near-`0` outright, the tail
 modulo two standard majorant facts — see the integrability sections). No `c_k`
 value is produced or wired; the argument-identification is a separate item.
 
@@ -123,9 +123,9 @@ hypotheses per the `PhiBProd` precedent — now discharged.)  So the tail
 (`integrableOn_kernel_Ioi_one`), the near-`0` piece
 (`integrableOn_kernel_Ioc_zero_one` — the `−2z/t²` subtraction cancels the
 pole), and hence the full `(0, ∞)` integrability (`integrableOn_kernel_Ioi_zero`)
-are all **hypothesis-free theorems**.  The def↔contour identification of `phiB`
-with the Faddeev contour integral remains the `8e-29` numerical pin (module
-docstring) — it is NOT assumed anywhere in this file. -/
+are all **hypothesis-free theorems**.  The identification of `phiB`
+with the Faddeev contour integral is proved downstream (module docstring) and is not
+used in this file. -/
 
 /-- `sinh` is positive on positives (local; the Mathlib lemma lives in the
 `Trigonometric.Deriv` cone, outside the sandbox oleans). -/
