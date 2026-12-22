@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-07-18T14:57:00Z
-updated_at: 2026-11-22T22:50:00Z
+updated_at: 2026-12-22T13:40:00Z
 parent: b9cj
 ---
 
@@ -40,3 +40,7 @@ Now the epic for P2.DILOG under UMBRELLA: open conjectures (formal mathematics o
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Paper text to update, needs the owner: `mass-theory/dilogarithm-archimedean-limit.md` still says the limit above x = 1 off the resonances is open; PR #17226 proved it. On the merge card the owner chose the option without paper text.

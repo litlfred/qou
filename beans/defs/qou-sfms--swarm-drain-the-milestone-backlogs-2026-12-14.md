@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T13:34:21Z
+updated_at: 2026-12-22T13:40:00Z
 parent: qou-swrm
 ---
 
@@ -445,3 +445,7 @@ Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vf
 
 2026-12-22 13:34Z exposition lane C: PR 17149 merged, 7 beans closed; afvf, k5jb, q40u closed on evidence. 38 of 223 closed. PR 17282 open, waiting for the owner's merge card. Rest: conjectures, epics, Lean KG backfill (11963 modules need a block, was 4132 on 2026-11-28), and a voice re-drain of about 370 hits that needs an owner card.
 - 2026-12-22: lane A: #17203 merged (r765, Markov trace over any ring, owner card); closed mhx0, lncp, t2ot with evidence.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: PR #17226 merged 13:37Z. Completed qou-p6tm, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9, qou-adgd, qou-jplv; qou-hr80 released (content block needs the owner).

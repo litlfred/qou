@@ -2,13 +2,13 @@
 # qou-jplv
 $schema: bean/1.0.0
 title: 'V3 (hard): positive-factor branch-point Riemann sum (k<=k*) -> Li2(x)-pi^2/6 for q>1 partition u:1->1/x hitting branch point x=1; adapt DilogPartAConvergence h(u) machinery (integral_zero_one_eq_LiTwo, riemann_error_bound, tail_bound) to the u>1 side with integrable log singularity'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:17:08Z
-updated_at: 2026-11-29T10:25:19Z
+updated_at: 2026-12-22T13:40:00Z
 parent: qou-r9ih
 ---
 
@@ -178,3 +178,7 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed: the limit in the title is fully decided on main. It holds under the no-resonance bound (`tendsto_wp1_sum_of_no_resonance`), along the explicit scaling 2 - q (`wp1_faddeev_tendsto`), and for a.e. x in (0,1) along q_m = 1 + 1/(m+1) (`ae_wp1_sum_tendsto`). Without a condition the boundary term it needs does not vanish (`not_tendsto_boundary_zero`, `QOU/Transcendental/MassTheory/DilogPartBWP1Refutation.lean`), so the unconditional statement is not something left to prove. The first, second and third were recompiled on 2026-12-22 with standard axioms.
