@@ -2,7 +2,7 @@
 # qou-eao2
 $schema: bean/1.0.0
 title: 'M1 [Mathlib4 Infra]: Polylogarithms, Bloch–Wigner 5-Term Relation & Bloch–Suslin Groups B₂(ℂ)/B₃(ℂ)'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - polylogarithm
     - bloch-suslin
 created_at: 2026-11-19T08:19:49Z
-updated_at: 2026-11-28T23:31:27Z
+updated_at: 2026-12-22T18:28:28Z
 parent: qou-dxbw
 ---
 
@@ -114,3 +114,6 @@ Consequence: `HasBlochGroup`'s `kernel_torsion` should be restated on `B(ℂ) = 
 
 ## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Out of library scope: polylogarithm, Bloch-Wigner and Bloch-Suslin groups are not hyperbolic-geometry milestones. Stays open.
+
+## 2026-12-22T18:28:28Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Claimed by thread 'Complete the Standard Model and isotope results' (2026-12-22, session https://claude.ai/code/session_01Qmmkt99DZVRJ9YToqkhZCf). First slice: the Bloch-Wigner five-term relation, after checking what main already has.
