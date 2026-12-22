@@ -170,6 +170,8 @@ def main():
         "summary": summary,
         "rows": rows,
     }
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
     (HERE / "six-strand-neutral-selection.witness.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "minimal_survivors"}, indent=1))
     for r in summary["minimal_survivors"][:20]:

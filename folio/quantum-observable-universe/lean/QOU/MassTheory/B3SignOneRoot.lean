@@ -137,7 +137,7 @@ theorem b3corpus_chain (f01 f12 : R) :
     b3corpus f01 1 f12 = -((f01 - 1) * (f12 - 1)) := by
   unfold b3corpus W Z3; ring
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **The chain is not covered by `b3corpus_neg`.** That theorem needs all three bond factors
 strictly inside `(0,1)`; the chain's absent bond sits at exactly `1`. Supplied here: bonds in

@@ -159,10 +159,11 @@ theorem wenzlLevel_conventionD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
     q * (q ^ 3 / (q ^ 2 + 1)) / (1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1)))
       = (q ^ 2) ^ 2 := by
   have hden : 1 - q ^ 2 + q * (q ^ 3 / (q ^ 2 + 1)) = 1 / (q ^ 2 + 1) := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q - 1)*(q + 1)) * (mul_inv_cancel₀ hq2)
   rw [hden]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4) * (mul_inv_cancel₀ hq2)
 
 /-! ## The vanishing criterion -/
 
@@ -391,8 +392,8 @@ theorem level_eq_two_of_conventionD {q z : R} {r : ℕ} (hq0 : q ≠ 0)
     (h : z * (1 - (q ^ 2) ^ r) = (q ^ 2) ^ r * (1 - q ^ 2)) : r = 2 := by
   subst hz
   refine level_unique_of_markovParameter (pow_ne_zero 2 hq0) hQ h ?_
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^4*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq2)
 
 /-! ### Conjugate-pair survival at level 2: `n = 2` vs `n = 6` (`qou-8zjc`)
 

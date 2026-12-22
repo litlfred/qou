@@ -1,0 +1,7 @@
+The [bar-involution](#def:bar-involution) splits what the photon can report into two kinds, and both are proved.
+
+**Bar-invariant readouts hear only $\delta$.** Over the vacuum ring $k$, the aether parameter $q$ is a root of $x^2 - \delta x + 1$, and the bar-involution exchanges the two roots $q$ and $q^{-1} = \delta - q$ while fixing $\delta$. Every symmetric combination lies in $k$: $q^n + q^{-n} = s_n(\delta)$, with $s_n$ the Chebyshev recursion of [the q-integers over the vacuum ring](#prop:q-integers-over-vacuum-ring). Conversely, if an element $a + bq$ with $a, b \in k$ is bar-fixed, then $b(\delta^2 - 4) = 0$; so when $\delta^2 - 4$ is a non-zero-divisor, the bar-fixed elements are exactly the scalars of $k$. A readout that the bar-involution leaves unchanged is therefore a function of $\delta$ alone, and it cannot tell $q$ from $q^{-1}$.
+
+**The full one-photon response hears $q$.** The response $1 + z(\varphi_0 + \varphi_1) + z(z - h)\varphi_{01}$ is not bar-invariant: the bar-involution sends $h$ to $-h$ and the Markov parameter $z$, with $z\delta = q^2$, to the $z'$ with $z'\delta = q^{-2}$. By [the chirality corollary](#cor:photon-response-hears-chirality), equal responses at $q$ and $q^{-1}$ force $q = q^{-1}$.
+
+So isospectrality in the sense of Kac and Sunada \cite{kac1966, sunada1985} has two levels here. Bar-invariant data cannot separate a braided category from its reverse, since both give the same $\delta$. The one-photon response can, because it reads $q$ itself.

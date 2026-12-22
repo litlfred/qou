@@ -215,11 +215,12 @@ def main() -> int:
         "docs/audits/2026-05-25-dominant-partition-nucleon-structure.md"
     )
     out.set_content_block("conj:atom-braid-exterior-algebra")
+    from qou_substrate.precision import f64_repr_strings
     out.add_parameter("A", A)
     out.add_parameter("n_0", n0)
     out.add_parameter("braid_length", len(word))
-    out.add_parameter("q_0", float(q0))
-    out.add_parameter("h", h)
+    out.add_parameter("q_0", f64_repr_strings(float(q0)))
+    out.add_parameter("h", f64_repr_strings(h))
 
     # Test the two rectangular candidates
     results = {}
@@ -231,7 +232,7 @@ def main() -> int:
             print(f"ERROR for shape {shape}: {e}")
             results[str(list(shape))] = {"error": str(e)}
 
-    out.add_data("rectangular_pair_eigvals", results)
+    out.add_data("rectangular_pair_eigvals", f64_repr_strings(results))
 
     # Compare to the largest evaluated-block min_eig in the Rust witness
     # (⁴He partial sweep): ⁴He's most-negative min_eig was −19.84 for

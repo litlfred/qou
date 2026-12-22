@@ -8,6 +8,9 @@ import MathlibExt.Polylogarithm
 Preserves the analytic series evaluation
 `∑_{k=1}^{N-1} ∑'_{m≥1} cos(2πkm/N) / m³ = -((N² - 1)/N²) · ζ(3)` behind the
 `QOU/Transcendental/` boundary.
+
+Archimedean step: T3 `sum_cos_roots_real`. The remaining 3 statement(s) of this file are one per module in the `CyclotomicCl3OrbitSumReal/` chain; import `QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal.Cl3OrbitSumReal` for all of them.
+
 -/
 
 namespace QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal
@@ -56,65 +59,5 @@ theorem sum_cos_roots_real (N m : ℕ) (hN : 1 ≤ N) :
     rw [geom_sum_eq hz1, hzN]
     simp [hd]
 
-theorem summable_inv_cube : Summable (fun m : ℕ => 1 / (m : ℝ) ^ 3) :=
-  Real.summable_one_div_nat_pow.mpr (by norm_num)
-
-theorem tsum_multiples (N : ℕ) (hN : 1 ≤ N) :
-    ∑' m : ℕ, (if N ∣ m then 1 / (m : ℝ) ^ 3 else 0)
-      = (∑' m : ℕ, 1 / (m : ℝ) ^ 3) / (N : ℝ) ^ 3 := by
-  have hinj : Function.Injective (fun j : ℕ => N * j) :=
-    fun a b h => Nat.eq_of_mul_eq_mul_left (by omega) h
-  have hsupp : Function.support (fun m : ℕ => if N ∣ m then 1 / (m : ℝ) ^ 3 else 0)
-      ⊆ Set.range (fun j : ℕ => N * j) := by
-    intro m hm
-    by_contra h
-    apply hm
-    have : ¬ N ∣ m := fun ⟨j, hj⟩ => h ⟨j, hj.symm⟩
-    simp [this]
-  rw [← hinj.tsum_eq hsupp]
-  simp only [dvd_mul_right, if_true]
-  rw [← tsum_div_const]
-  congr 1
-  funext j
-  push_cast
-  have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-  rcases eq_or_ne (j : ℝ) 0 with h | h
-  · simp [h]
-  · field_simp
-
-theorem cl3_orbit_sum_real (N : ℕ) (hN : 1 ≤ N) :
-    ∑ k ∈ Finset.Ico 1 N, ∑' m : ℕ, Real.cos (2 * Real.pi * k * m / N) / (m : ℝ) ^ 3
-      = cl3OrbitSumPredicted N (∑' m : ℕ, 1 / (m : ℝ) ^ 3) := by
-  have hs : ∀ k : ℕ, Summable (fun m : ℕ => Real.cos (2 * Real.pi * k * m / N) / (m : ℝ) ^ 3) := by
-    intro k
-    refine summable_inv_cube.of_norm_bounded ?_
-    intro m
-    rw [Real.norm_eq_abs, abs_div, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (m : ℝ) ^ 3)]
-    rw [one_div]
-    exact div_le_div_of_nonneg_right (Real.abs_cos_le_one _) (by positivity) |>.trans_eq (by ring)
-  rw [← Summable.tsum_finsetSum (fun k _ => hs k)]
-  have hrange : ∀ m : ℕ, ∑ k ∈ Finset.Ico 1 N, Real.cos (2 * Real.pi * k * m / N) / (m : ℝ) ^ 3
-      = (N : ℝ) * (if N ∣ m then 1 / (m : ℝ) ^ 3 else 0) - 1 / (m : ℝ) ^ 3 := by
-    intro m
-    rw [← Finset.sum_div]
-    have h := sum_cos_roots_real N m hN
-    rw [Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (by omega)] at h
-    simp only [Nat.cast_zero, mul_zero, zero_mul, zero_div, Real.cos_zero] at h
-    have h' : ∑ k ∈ Finset.Ico 1 N, Real.cos (2 * Real.pi * k * m / N)
-        = (if N ∣ m then (N : ℝ) else 0) - 1 := by
-      rw [← h]; simp
-    rw [h']
-    split_ifs <;> ring
-  simp_rw [hrange]
-  have hs2 : Summable (fun m : ℕ => if N ∣ m then 1 / (m : ℝ) ^ 3 else 0) := by
-    refine summable_inv_cube.of_nonneg_of_le (fun m => ?_) (fun m => ?_)
-    · split_ifs <;> positivity
-    · split_ifs <;> [exact le_rfl; positivity]
-  rw [Summable.tsum_sub (hs2.mul_left _) summable_inv_cube, tsum_mul_left,
-    tsum_multiples N hN]
-  unfold cl3OrbitSumPredicted
-  have hN0 : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-  field_simp
-  ring
 
 end QOU.Transcendental.BraidKnotOctonion.CyclotomicCl3OrbitSumReal

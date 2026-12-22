@@ -1,0 +1,4 @@
+K4     1111 over  tau ratio = [0.0151238100980 +/- 2.34e-14]  L/ln[2] = 6.0   (1 s)
+K4     1111 under tau ratio = [0.0151238100980 +/- 2.34e-14]  L/ln[2] = 6.0   (1 s)
+K4     ppnn over  tau ratio = [-0.0765452801818 +/- 1.61e-15]  L/ln[2] = None   (3 s)
+prism  111111 over  tau ratio = [0.00185990954521 +/- 8.49e-16]  L/ln[2] = 9.0   (1030 s)

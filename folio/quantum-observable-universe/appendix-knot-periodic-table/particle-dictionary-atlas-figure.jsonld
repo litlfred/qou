@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-particle-dictionary-atlas",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:particle-dictionary-atlas",
+  "kind": "diagram",
+  "title": "The particle dictionary: each braid word, open and closed",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary",
+    "papers/quantum-observable-universe/blocks/def-antiparticle",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/def-quark",
+    "papers/quantum-observable-universe/blocks/def-electron-knot"
+  ],
+  "tags": [
+    "figure",
+    "braid-closure",
+    "particle-dictionary",
+    "annex"
+  ],
+  "text": "particle-dictionary-atlas-figure.md",
+  "meta": {
+    "file": "figures/particle-dictionary/annex-grid.pdf",
+    "altFile": "figures/particle-dictionary/annex-grid.svg",
+    "generator": "computations/figures/particle_dictionary/gen_annex_grid.py"
+  },
+  "provenance": "authored"
+}

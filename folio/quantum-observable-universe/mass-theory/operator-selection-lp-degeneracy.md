@@ -1,9 +1,9 @@
-## Degeneracy of the program
+**Degeneracy of the program**
 
 Two properties of the [operator-selection program](#prop:operator-selection-lp)
 show that it is not a *selection principle*, although downstream blocks have read it
 as one. Neither is part of the proposition: the first needs a feasible point with
-objective $0$, whose existence is not proved here, and the second is a computation.
+objective $0$, whose existence is pending, and the second is a computation.
 
 **The optimal value is zero when the objective can vanish.** The NF basis begins with the empty
 word, so $b_1 = \mathbf{1}$ and hence
@@ -15,7 +15,7 @@ positivity constraint at $i = 1$ reads $\sum_j t_j x_j \geq 0$ — the objective
 itself, bounded below by zero. The program therefore minimises $t\cdot x$
 subject to $t\cdot x \geq 0$, and its optimal value is $0$ as soon as some
 feasible point has $t \cdot x = 0$ (item 4 of the proposition). That such a
-point exists for every $n$ and $q$ is not proved here. Given such a point, the
+point exists for every $n$ and $q$ is pending. Given such a point, the
 optimal value is $0$, and strong duality (below) gives a dual optimum
 $(y_0^*, y^*, w^*)$ with $n_{\mathrm{target}}\, y_0^* - M \sum_j w_j^* = 0$. At a dual
 optimum with no active box constraint, $w^* = 0$, this reads
@@ -35,7 +35,7 @@ unique minimiser would have to be mirror-symmetric; none of these vertices is.
 The program therefore does not determine a distinguished $\Phi^*$, and which
 vertex a solver returns is a property of its pivoting rule.
 
-## Strong duality
+**Strong duality**
 
 By the strong duality theorem of linear programming \cite{schrijver1986theory}, applied to the polyhedron of the next section whenever it is non-empty (it is then compact), the primal and dual programs have equal optimal values, both attained:
 
@@ -47,7 +47,7 @@ $$
 
 which equals $n_{\mathrm{target}} \cdot y_0^*$ when no box constraint is active.
 
-## Complementary slackness
+**Complementary slackness**
 
 Let $x^*$ and $(y_0^*, y^*, w^*)$ be optimal, with equal values. The weak-duality
 identity of the proposition (proof of item 2) writes the gap as a sum of
@@ -62,7 +62,7 @@ using $\sum_j x_j^* = n_{\mathrm{target}}$. The gap is $0$, and each summand is 
 product of two non-negative numbers, so every summand vanishes:
 $y_i^* > 0$ forces $(Gx^*)_i = 0$, and $w_j^* > 0$ forces $x_j^* = -M$.
 
-## Feasibility and boundedness
+**Feasibility and boundedness**
 
 The feasible set is non-empty whenever $t_j \geq 0$ for every $j$.
 Indeed, $G_{i1} = \mathrm{tr}_M(b_i) = t_i$, so the point
@@ -88,7 +88,7 @@ programs then says the dual is feasible and attains the same value. Compactness
 holds always, and non-emptiness under the sign condition above, so under that
 condition the primal minimum equals the dual maximum.
 
-## Higher-strand generalisations
+**Higher-strand generalisations**
 
 For $n > 3$ the program has $d = n!$ variables, and the Frobenius Gram matrix
 $G$, though symmetric, is singular on $H_n$: at $z = q^3/(q^2+1)$ the weights
@@ -111,7 +111,7 @@ $0$, the minimisers form a face at objective $0$. Boundedness holds for every $n
 instance when every $t_j \geq 0$), strong duality and complementary slackness hold
 as well. A distinguished minimiser does not follow in either case.
 
-## Relation to the spectral decomposition
+**Relation to the spectral decomposition**
 
 The spectral decomposition writes $\Phi = \sum_\lambda d_\lambda(q)
 \cdot \Phi_\lambda$ in the irrep basis; the program writes

@@ -123,7 +123,7 @@ def main():
                   "ratio": str(rat), "ratio_equals_q": bool(rat is not None and sp.cancel(rat - q) == 0)}
             jrows.append(jr)
             print("J1", jr["word"], sn, jr["ratio"], jr["ratio_equals_q"], flush=True)
-    res = {"producer": "computations/probes/neutron_vector_epsilon_probe.py", "bean": "qou-99qc",
+    res = {"scriptFile": "computations/probes/neutron_vector_epsilon_probe.py", "bean": "qou-99qc",
            "preregistration": ["ε-N1", "ε-J1"], "arithmetic": "exact (sympy over Q(q)); q0 only for display",
            "q0_anchor": "proton (display only)",
            "q0Anchor": "proton", "q0Value": Q0_STR,

@@ -9,7 +9,7 @@ import BraidKnotOctonion.FibreDimensionForcesTL
 
 **Setting.** A strand carries colour `ℂ³` and flavour. A colour action that is a genuine Hopf
 action at generic `q` cannot commute with a single Hecke braiding on the combined space
-(`ColourBridge.q_eq_one_of_e01_mem`). The tensor braiding `X = a·b` escapes this: `a = Ř_c ⊗ 1`
+(`QOU.StandardModel.q_eq_one_of_primDelta_commute`). The tensor braiding `X = a·b` escapes this: `a = Ř_c ⊗ 1`
 acts on colour, `b = 1 ⊗ Ř_f` on flavour, they commute, and each is Hecke at the same `q`.
 
 Proved here, over any commutative ring (or for commuting elements of any algebra), with no

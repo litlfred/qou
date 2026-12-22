@@ -8,6 +8,7 @@ export default conjecture({
   uses: ["conj:atom-braid-exterior-algebra"],
   cites: [],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"**Lean statement.** `emptyDecomp A` takes both shape families empty and the separation bound equal to $10^{2A-3}$, and meets every field of `PSDTraceOrthogonalDecomp A`. `psdTraceOrthogonalityHolds_vacuous` says the conjecture carrier `PSDTraceOrthogonalityHolds` is inhabited with no Hecke-algebra input. So the Lean class records no content; a faithful version must define the two families from $|y_\\lambda(q)|$ and the PSD obstruction (conjecture audit M2, 2026-11-28).\"" },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj05 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "note",

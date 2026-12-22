@@ -13,6 +13,9 @@
   "label": "conj:three-calibration-inputs",
   "kind": "conjecture",
   "title": "Exactly three calibration inputs: every observable factors through $m_e$, $m_\\pi$ and $q_0$",
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-three-calibration-inputs-sketch"
+  ],
   "cites": [
     "references/codata2022"
   ],

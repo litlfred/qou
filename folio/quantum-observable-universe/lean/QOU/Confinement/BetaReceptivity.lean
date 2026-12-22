@@ -20,7 +20,7 @@ not 2×2 matrix computations.
 
 namespace QOU.Interactions
 
-open QOU.Archimedean Matrix
+open QOU.Archimedean
 
 /-! ## §1  Typed crossing matrices -/
 

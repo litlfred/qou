@@ -4,11 +4,13 @@ and are NOT reproduced here; their outcomes in the audit stand as recorded. Comp
 import json, pathlib
 from mpmath import mp, mpf, exp, sqrt, pi, cbrt, factorial
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+import sys as _sq, pathlib as _pq; _sq.path.insert(0, str(next(p for p in _pq.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0  # noqa: E401,E402,E702 (bean qou-q5pf)
 HERE = pathlib.Path(__file__).resolve().parent
 res0 = json.loads((HERE / "result.json").read_text(), parse_float=str)
 A = res0["bands_A"]
 gE0 = [mpf(x) for x in res0["T1_g_needed_over_E0_at_band"]]     # g_needed/E0 at A = 28, 65, 120, 200 (T1)
-G2 = [mpf(x) for x in res0["T2_G_req_MeV"]]; E0 = mpf("4.22748335562903055")
+G2 = [mpf(x) for x in res0["T2_G_req_MeV"]]; E0 = qbeta_e0.tower_summed()
 gE0_T2 = [abs(G) / a / E0 for G, a in zip(G2, A)]               # T2 g_needed/E0
 spread = lambda v: max(v) / min(v)
 out = {"label": "comparison only; scope (a); nothing wired"}
@@ -37,4 +39,4 @@ out["A4_g_over_f1_E0_T1"] = [mp.nstr(x, 5) for x in r1]; out["A4_spread_T1_all"]
 out["A4_spread_T1_bands2to4_POSTHOC"] = mp.nstr(spread(r1[1:]), 5)
 r2 = [g / f[0] for g, f in zip(gE0_T2[1:], F[1:])]
 out["A5_g_over_f1_E0_T2_bands2to4"] = [mp.nstr(x, 5) for x in r2]; out["A5_spread_T2_heldout"] = mp.nstr(spread(r2), 5)
-(HERE / "addenda.result.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+(HERE / "addenda.result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default)); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

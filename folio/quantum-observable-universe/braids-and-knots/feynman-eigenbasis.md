@@ -1,7 +1,7 @@
 In Feynman's continuum formulation, the transition amplitude is expressed as an integral over histories \cite{feynman1948}:
 
 $$
-  \langle\psi_f|\psi_i\rangle
+  \mathcal{A}(\psi_i \to \psi_f)
   =
   \int \mathcal{D}\phi\ e^{iS[\phi]/\hbar}.
 $$
@@ -34,6 +34,6 @@ $$
   \bigr\rVert
 $$
 
-reduces to a finite weighted sum over the $\lfloor n/2 \rfloor + 1$ two-row sector traces of $V^{\otimes n}$ without continuum path integration. Under this trace readout, specific link closures correspond to model states in the algebraic direct limit $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$, such as the unknot (:refterm[neutrino]{#neutrino-knot}), the trefoil (:refterm[electron]{#electron-knot}), and the figure-eight closure.
+reduces to a finite weighted sum over the $\lfloor n/2 \rfloor + 1$ two-row sector traces of $V^{\otimes n}$ without continuum path integration. Under this trace readout, specific link closures correspond to model states in the algebraic direct limit $V_{\mathrm{phys}} = \varinjlim V^{\otimes n}$, such as the unknot, the trefoil, and the figure-eight closure.
 
 The skein relation $q\mathfrak{m}(L_+) - q^{-1}\mathfrak{m}(L_-) = (q^{1/2} - q^{-1/2})\mathfrak{m}(L_0)$ is the characteristic equation of the braiding $c_{V,V}$ evaluated under the categorical trace, *after* the writhe normalisation that makes the invariant framing-independent. The traced characteristic equation alone gives $\mathfrak{m}(L_+) - \mathfrak{m}(L_-) = (q - q^{-1})\,\mathfrak{m}(L_0)$; the weights $q^{\pm 1}$ on the two crossing terms are the framing correction, since $L_+$ and $L_-$ differ in writhe by two. The two relations are not rescalings of one another. Because the $R$-matrix eigenvalues govern the quadratic skein relation, single-level trace ratios evaluate directly from the finite two-row sector traces of $V^{\otimes n}$.

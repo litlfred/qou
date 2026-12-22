@@ -16,7 +16,7 @@ claim is that the 3-strand character sum of `(σ₁σ₂)⁵` collapses to
 
 PR #8177 proves the weight equivalence for *abstract* integer character values.
 This file computes the characters from explicit representations of the Hecke
-algebra `H₃(q)` (relation `σ² = (q − q⁻¹)σ + 1`) over any field:
+algebra `H₃(q)` (relation `σ² = (q − q⁻¹)σ + 1`) over any commutative ring (`q` a unit):
 
 * `V_(3)`: `σᵢ ↦ q`; character `q¹⁰`.
 * `V_(1,1,1)`: `σᵢ ↦ −q⁻¹`; character `q⁻¹⁰`.
@@ -41,72 +41,86 @@ open Matrix
 
 section Hecke
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+local notation "ri" => Ring.inverse
 
 /-- `σ₁` on the 2-dimensional representation. -/
-def hookS1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -q⁻¹]
+noncomputable def hookS1 (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -ri q]
 
 /-- `σ₂` on the 2-dimensional representation. -/
-def hookS2 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 0; 1, q]
+noncomputable def hookS2 (q : K) : Matrix (Fin 2) (Fin 2) K := !![-ri q, 0; 1, q]
 
-theorem hook_hecke₁ (q : K) (hq : q ≠ 0) :
-    hookS1 q * hookS1 q = (q - q⁻¹) • hookS1 q + 1 := by
+theorem hook_hecke₁ (q : K) (hq : IsUnit q) :
+    hookS1 q * hookS1 q = (q - ri q) • hookS1 q + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [hookS1, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    first | ring1 | linear_combination (norm := ring1) e
 
-theorem hook_hecke₂ (q : K) (hq : q ≠ 0) :
-    hookS2 q * hookS2 q = (q - q⁻¹) • hookS2 q + 1 := by
+theorem hook_hecke₂ (q : K) (hq : IsUnit q) :
+    hookS2 q * hookS2 q = (q - ri q) • hookS2 q + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [hookS2, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    first | ring1 | linear_combination (norm := ring1) e
 
-theorem hook_braid (q : K) (hq : q ≠ 0) :
+theorem hook_braid (q : K) (hq : IsUnit q) :
     hookS1 q * hookS2 q * hookS1 q = hookS2 q * hookS1 q * hookS2 q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [hookS1, hookS2, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    first | ring1 | linear_combination (norm := ring1) (-ri q - q) * e |
+      linear_combination (norm := ring1) (-1 : K) * e | linear_combination (norm := ring1) e |
+      linear_combination (norm := ring1) (ri q + q) * e
 
 /-- The 1-dimensional characters satisfy the Hecke relation. -/
-theorem sym_hecke (q : K) (hq : q ≠ 0) : q * q = (q - q⁻¹) * q + 1 := by
-  field_simp; ring
+theorem sym_hecke (q : K) (hq : IsUnit q) : q * q = (q - ri q) * q + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  linear_combination e
 
-theorem ext_hecke (q : K) (hq : q ≠ 0) :
-    (-q⁻¹) * (-q⁻¹) = (q - q⁻¹) * (-q⁻¹) + 1 := by
-  field_simp; ring
+theorem ext_hecke (q : K) (hq : IsUnit q) :
+    (-ri q) * (-ri q) = (q - ri q) * (-ri q) + 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  linear_combination e
 
 /-- The character of `(σ₁σ₂)⁵` on the 2-dimensional representation is `−1`,
     independently of `q`. -/
-theorem hook_trace_T35 (q : K) (hq : q ≠ 0) :
+theorem hook_trace_T35 (q : K) (hq : IsUnit q) :
     ((hookS1 q * hookS2 q) ^ 5).trace = -1 := by
+  have e := Ring.mul_inverse_cancel q hq
   have h3 : (hookS1 q * hookS2 q) ^ 3 = 1 := by
     ext i j; fin_cases i <;> fin_cases j <;>
-      simp [hookS1, hookS2, pow_succ, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+      simp [hookS1, hookS2, pow_succ, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      first | ring1 | linear_combination (norm := ring1) (-(ri q * q) * (ri q * q - 5)) * e |
+        linear_combination (norm := ring1) (q * (3 * ri q * q - 1)) * e |
+        linear_combination (norm := ring1) (-ri q * (3 * ri q * q - 1)) * e |
+        linear_combination (norm := ring1) (-(ri q) ^ 2 * q ^ 2 + 2 * ri q * q + 1) * e
   have : (hookS1 q * hookS2 q) ^ 5 = (hookS1 q * hookS2 q) ^ 2 := by
     rw [show 5 = 3 + 2 from rfl, pow_add, h3, one_mul]
   rw [this, Matrix.trace_fin_two]
   simp [hookS1, hookS2, pow_two, Matrix.mul_apply, Fin.sum_univ_two]
-  field_simp; ring
+  linear_combination (2 * (q * ri q - 1)) * e
 
 /-- Character of `(σ₁σ₂)⁵` on `V_(3)`. -/
 theorem sym_char_T35 (q : K) : (q * q) ^ 5 = q ^ 10 := by ring
 
 /-- Character of `(σ₁σ₂)⁵` on `V_(1,1,1)`. -/
-theorem ext_char_T35 (q : K) : ((-q⁻¹) * (-q⁻¹)) ^ 5 = (q ^ 10)⁻¹ := by
-  rw [neg_mul_neg, ← pow_two, ← pow_mul, inv_pow]
+theorem ext_char_T35 (q : K) : ((-ri q) * (-ri q)) ^ 5 = ri (q ^ 10) := by
+  rw [neg_mul_neg, ← pow_two, ← pow_mul, Ring.inverse_pow]
 
 /-- `[n]_q = q^{n−1} + q^{n−3} + ⋯ + q^{1−n}`, written as a sum over `k < n`. -/
-def qIntBal (n : ℕ) (q : K) : K := ∑ k ∈ Finset.range n, q ^ k * (q⁻¹) ^ (n - 1 - k)
+noncomputable def qIntBal (n : ℕ) (q : K) : K := ∑ k ∈ Finset.range n, q ^ k * (ri q) ^ (n - 1 - k)
 
 /-- Telescoping identity `(q − q⁻¹) · qInt n q = qⁿ − q⁻ⁿ` for every `n : ℕ`. -/
 theorem sub_inv_mul_qInt (n : ℕ) (q : K) :
-    (q - q⁻¹) * qIntBal n q = q ^ n - q⁻¹ ^ n := by
+    (q - ri q) * qIntBal n q = q ^ n - ri q ^ n := by
   induction n with
   | zero => simp [qIntBal]
   | succ m ih =>
     rcases m with _ | m
     · simp [qIntBal]
-    · have hstep : qIntBal (m + 2) q = q⁻¹ * qIntBal (m + 1) q + q ^ (m + 1) := by
+    · have hstep : qIntBal (m + 2) q = ri q * qIntBal (m + 1) q + q ^ (m + 1) := by
         unfold qIntBal
         rw [Finset.sum_range_succ, Finset.mul_sum]
         have hzero : m + 2 - 1 - (m + 1) = 0 := by omega
@@ -119,29 +133,34 @@ theorem sub_inv_mul_qInt (n : ℕ) (q : K) :
         rw [hexp, hexp2, pow_succ]
         ring
       calc
-        (q - q⁻¹) * qIntBal (m + 2) q
-            = q⁻¹ * ((q - q⁻¹) * qIntBal (m + 1) q) + (q - q⁻¹) * q ^ (m + 1) := by
+        (q - ri q) * qIntBal (m + 2) q
+            = ri q * ((q - ri q) * qIntBal (m + 1) q) + (q - ri q) * q ^ (m + 1) := by
               rw [hstep]; ring
-        _ = q⁻¹ * (q ^ (m + 1) - q⁻¹ ^ (m + 1)) + (q - q⁻¹) * q ^ (m + 1) := by
+        _ = ri q * (q ^ (m + 1) - ri q ^ (m + 1)) + (q - ri q) * q ^ (m + 1) := by
               rw [ih]
-        _ = q * q ^ (m + 1) - q⁻¹ * q⁻¹ ^ (m + 1) := by ring
-        _ = q ^ (m + 2) - q⁻¹ ^ (m + 2) := by
-              rw [pow_succ' q (m + 1), pow_succ' q⁻¹ (m + 1)]
+        _ = q * q ^ (m + 1) - ri q * ri q ^ (m + 1) := by ring
+        _ = q ^ (m + 2) - ri q ^ (m + 2) := by
+              rw [pow_succ' q (m + 1), pow_succ' (ri q) (m + 1)]
+
+/-- `(q − q⁻¹)·[10]_q = q¹⁰ − q⁻¹⁰`. -/
+theorem binomial_eq_qInt_ten (q : K) :
+    (q - ri q) * qIntBal 10 q = q ^ 10 - ri (q ^ 10) := by
+  rw [sub_inv_mul_qInt 10 q, Ring.inverse_pow]
+
+end Hecke
+
+section FieldBridge
+
+variable {K : Type*} [Field K]
 
 /-- **Bridge to the canonical balanced bracket** (`qou-qint`): off the singular locus
 `q - q⁻¹ = 0`, the homogeneous sum `qInt n q` equals `QOU.QInteger.qIntBal q n`. -/
 theorem qInt_eq_canonical (n : ℕ) (q : K) (hsing : q - q⁻¹ ≠ 0) :
     qIntBal n q = QOU.QInteger.qIntBal q n := by
   rw [QOU.QInteger.qIntBal_def, eq_div_iff hsing, mul_comm]
-  exact sub_inv_mul_qInt n q
+  simpa only [Ring.inverse_eq_inv'] using sub_inv_mul_qInt n q
 
-/-- `(q − q⁻¹)·[10]_q = q¹⁰ − q⁻¹⁰`. -/
-theorem binomial_eq_qInt_ten (q : K) (hq : q ≠ 0) :
-    (q - q⁻¹) * qIntBal 10 q = q ^ 10 - (q ^ 10)⁻¹ := by
-  simp [qIntBal, Finset.sum_range_succ]
-  field_simp; ring
-
-end Hecke
+end FieldBridge
 
 /-- **The `[10]_q` collapse forces the weights `(1, 0, −1)`.**  With the three
     actual characters of `(σ₁σ₂)⁵` (`q¹⁰`, `−1`, `q⁻¹⁰`), a weighted sum equals

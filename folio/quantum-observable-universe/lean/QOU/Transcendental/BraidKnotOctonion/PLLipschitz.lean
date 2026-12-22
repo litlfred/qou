@@ -10,6 +10,9 @@ set_option autoImplicit false
 
 /-!
 # PL maps are Lipschitz (issue #8902, stage 2: towards PL isotopy ⇒ Δ-equivalence)
+
+Archimedean step: T3 `norm_sub_le`. The remaining 2 statement(s) of this file are one per module in the `PLLipschitz/` chain; import `QOU.Transcendental.BraidKnotOctonion.PLLipschitz.ExistsLipschitzHSymm` for all of them.
+
 -/
 
 namespace QOU.MathlibExt.PL
@@ -105,22 +108,6 @@ variable {L L' : PolygonalLink ℝ E}
 
 namespace AmbientIsotopy
 
-/-- **The homeomorphisms of a PL ambient isotopy are uniformly Lipschitz** (finite dimension). -/
-theorem exists_lipschitz_H [FiniteDimensional ℝ E] (I : AmbientIsotopy L L')
-    (h : IsPL ℝ I.track) : ∃ K, ∀ t, LipschitzWith K (I.H t) := by
-  obtain ⟨K, hK⟩ := h.lipschitz
-  refine ⟨K, fun t => LipschitzWith.of_dist_le_mul fun x y => ?_⟩
-  have := hK.dist_le_mul ((t : ℝ), x) ((t : ℝ), y)
-  simpa [track, Prod.dist_eq, clamp01, Set.projIcc_val] using this
-
-/-- **The inverses of a PL ambient isotopy are uniformly Lipschitz** (finite dimension). -/
-theorem exists_lipschitz_H_symm [FiniteDimensional ℝ E] (I : AmbientIsotopy L L')
-    (h : IsPL ℝ I.track) : ∃ K, ∀ t, LipschitzWith K (I.H t).symm := by
-  obtain ⟨K, hK⟩ := (I.isPL_trackInv h).lipschitz
-  refine ⟨K, fun t => LipschitzWith.of_dist_le_mul fun x y => ?_⟩
-  have := hK.dist_le_mul ((t : ℝ), x) ((t : ℝ), y)
-  simpa [trackInv, Prod.dist_eq, clamp01, Set.projIcc_val] using this
 
 end AmbientIsotopy
-
 end QOU.MathlibExt.PL

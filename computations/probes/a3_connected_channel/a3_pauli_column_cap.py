@@ -197,7 +197,7 @@ if __name__ == "__main__":
         res[A] = r
         print(A, json.dumps(r, indent=1, default=_mpf_json_default), flush=True)
     Path(__file__).with_name("a3_pauli_column_cap.witness.json").write_text(json.dumps(
-        {"schema": "witness/v1", "producer": "computations/probes/a3_connected_channel/a3_pauli_column_cap.py",
+        {"schema": "witness/v1", "scriptFile": "computations/probes/a3_connected_channel/a3_pauli_column_cap.py",
          "audit_only": True, "free_parameters": 0, "q0Anchor": "proton", "convention": "D",
          "preregistration": "/mnt/project-files/a3-pauli-column-cap/preregistration.md",
          "reads_measured_values": False, "note": "AME values used only for the printed comparison",

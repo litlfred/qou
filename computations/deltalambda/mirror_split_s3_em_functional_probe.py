@@ -85,10 +85,12 @@ CLASSIFICATION (anti-fit, STRICT): (ii) PARTIAL.
     symmetry that the 2026-07-04 exclusion audit established — that audit
     excluded cusp geometry as a MAGNITUDE source; here it supplies the
     SYMMETRY premise instead).
-  • S3 OPEN, re-scoped: one scalar κ. κ = 1/3 (N1) reproduces the split to
-    −0.23% but rests on the underived unit-capacity sum rule; nothing here
-    is tuned to 0.7638 MeV. The 1/3 remains a guarded near-match; what is
-    new is that the ENTIRE remaining freedom is one number.
+  • S3 OPEN, re-scoped: one scalar κ. κ = 1/3 (N1) rests on the underived
+    unit-capacity sum rule; nothing here is tuned to 0.7638 MeV. N1 once
+    reproduced the split to −0.23% (B_pp ≈ 2.29 MeV); at the current
+    per-block B_pp ≈ 0.434 MeV it predicts 0.145 MeV, −81%, so the
+    near-match no longer holds. The run prints and records the live error.
+    What survives is that the ENTIRE remaining freedom is one number.
 
 Inputs (all with provenance, nothing hardcoded): B_pp via the exact per-block
 H₆ code path of the predecessor probe (imported, not re-derived); split from
@@ -228,9 +230,9 @@ def main() -> int:
     print("            of binding energy); equal per-pair weights w_ij ≡ w (S₃")
     print("            equivariance + transitivity — S2 CLOSED); coupling through")
     print("            |μ̄| only (sign-rep Schur obstruction — new, D2); E(³H) = 0.")
-    print("  OPEN    : the single scalar κ (S3, re-scoped). κ = 1/3 reproduces the")
-    print("            split to −0.23% but the unit-capacity sum rule is underived")
-    print("            and must supersede the derived pairwise tanh(ln q₀).")
+    print("  OPEN    : the single scalar κ (S3, re-scoped). κ = 1/3 gives the")
+    print(f"            split to {float(err_N1) * 100:+.2f}% (live); the unit-capacity sum rule")
+    print("            is underived and would have to supersede the derived pairwise tanh(ln q₀).")
     print("  Nothing tuned to 0.7638 MeV; no wiring; no tier change.")
 
     ok = bool(s1_ok and sign_rep_ok and cusps_identical
@@ -251,8 +253,8 @@ def main() -> int:
                 "Magnus), so by Schur any linear-in-μ̄ coupling vanishes and w ∝ |μ̄| "
                 "(mirror-insensitive). E(³H)=0 for any link (charge bilinear "
                 "vanishes). REMAINING: one scalar κ in w = κ·|μ̄|·B_pp (S3 re-scoped). "
-                "N1 unit-capacity sum rule κ=1/3 predicts split = B_pp/3 = 0.762 MeV "
-                "(−0.23% vs AME) but is UNDERIVED (M_2/Hopf anchor cannot distinguish "
+                f"N1 unit-capacity sum rule κ=1/3 predicts split = B_pp/3 = {float(pred_N1):.3f} MeV "
+                f"({float(err_N1) * 100:+.2f}% vs AME) and is UNDERIVED (M_2/Hopf anchor cannot distinguish "
                 "sum-rule from per-channel; and why B_pp at coefficient 1 rather than "
                 "the derived pairwise tanh(ln q₀) = 0.104 is the unchanged gate). "
                 "N1 and the derived tanh route are COMPETING (sum > 100%): N1 would "
@@ -302,8 +304,8 @@ def main() -> int:
                         "PARTIAL (ii): S2 CLOSED (equal 1/3 per-pair weight derived "
                         "from S3 equivariance + link symmetry; a=0 derived; |mu| "
                         "support derived via sign-rep Schur obstruction). S3 OPEN, "
-                        "re-scoped to ONE scalar kappa; kappa=1/3 is a guarded "
-                        "near-match resting on the underived unit-capacity sum rule, "
+                        "re-scoped to ONE scalar kappa; kappa=1/3 rests on the "
+                        f"underived unit-capacity sum rule ({float(err_N1) * 100:+.2f}% vs AME), "
                         "which would have to REPLACE the derived pairwise tanh(ln q0)")
             wb.add_assertion(
                 name="mu_sign_representation_6_of_6",
@@ -327,14 +329,16 @@ def main() -> int:
                 name="N1_prediction_within_half_percent_guarded_datum",
                 computed=pred_N1 / split, expected=1.0, tolerance=0.005,
                 source=("split_pred = B_pp·|mu|/3 under the UNDERIVED unit-capacity "
-                        "sum rule vs AME2020 — the guarded near-match (-0.23%); "
-                        "reported, not tuned; kappa=1/3 is not thereby derived"))
+                        "sum rule vs AME2020; reported, not tuned. It was a -0.23% "
+                        "near-match at B_pp ~ 2.29 MeV and no longer holds at the "
+                        "current per-block B_pp; kappa=1/3 is not derived either way"))
             wb.add_assertion(
                 name="N1_and_tanh_routes_competing_not_additive",
                 computed=str(int(float(both) > 1.2)), expected="1", tolerance=0,
-                source=("N1 (99.8%) + derived tanh route (31.1%) sum > 100%: a "
-                        "closure via N1 must REPLACE tanh(ln q0) at the triple "
-                        "channel — the unchanged S3 gate"))
+                source=(f"N1 ({float(pred_N1 / split) * 100:.1f}%) + derived tanh route "
+                        f"({float(pred_N2_full / split) * 100:.1f}%) of the split; the "
+                        "competition test (sum > 120%) is meaningful only while N1 "
+                        "is near 100%"))
             out = wb.save()
             print(f"\nWitness: {out}")
         except Exception as e:

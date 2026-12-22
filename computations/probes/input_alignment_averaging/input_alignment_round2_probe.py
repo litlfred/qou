@@ -66,7 +66,11 @@ tg2 = {"rho_q1": rho, "rho^2": rho ** 2, "1/3": mm.mpf(1) / 3, "1/6": mm.mpf(1) 
 hits2 = {}
 for tn, tv in tg2.items():
     hits2[tn] = [(r["spins"], k, r[k]) for r in t2 for k in ("sixj", "tet") if abs(abs(mm.mpf(r[k])) - tv) / tv < mm.mpf("0.05")]
-tg1 = {"w_like 0.7881": mm.mpf("0.788097438897085"), "zero-pt-removed 1.1523": mm.mpf("1.15231061899392")}
+_SFI = json.loads((Path(__file__).resolve().parents[1] / "strong_fixes_isoscalar" / "strong-fixes-isoscalar.witness.json").read_text())
+_w_like = _SFI["slot1"]["w_like_over_pn_production"]  # read the witness, not a typed copy
+_SLA = json.loads((Path(__file__).resolve().parents[1] / "strand_level_audit" / "result.json").read_text())
+_w_zp = _SLA["T3_post_registration"]["w_like_over_pn_zero_point_removed"]  # read the producer, not a typed copy (bean qou-q5pf)
+tg1 = {"w_like 0.7881": mm.mpf(_w_like), "zero-pt-removed 1.1523": mm.mpf(_w_zp)}
 hits1 = {tn: [(k, str(mm.nstr(v, 8))) for k, v in pool1.items() if abs(v - tv) / tv < mm.mpf("0.05")] for tn, tv in tg1.items()}
 # null: random targets log-uniform in [0.5, 2] against pool1
 random.seed(0); nulls = []

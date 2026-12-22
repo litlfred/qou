@@ -360,7 +360,7 @@ def main() -> int:
         assert worst_dyadic_ratio < mpf(1)
         wb.add_assertion(
             "lean_riemann_and_dyadic_bounds_satisfied_all_N",
-            computed=mpf(0),
+            computed=mpf(0) if (worst_lipschitz_ratio < mpf(1) and worst_dyadic_ratio < mpf(1)) else mpf(1),
             expected=mpf(0),
             tolerance=mpf("1e-70"),
             source="ContinuumECatIntraNucleonEM.subdivision_riemann_error_bound & regPairKernel_dyadic_step_bound",
@@ -622,6 +622,7 @@ def main() -> int:
         ]
 
         route1_rows = []
+        route1_violations = 0
         for code, desc, f_val in route1_candidates:
             delta_em_mev = em_unit_q0_mev * f_val
             delta_em_qmu_mev = em_unit_qmu_mev * f_val
@@ -640,11 +641,12 @@ def main() -> int:
                     "within_0p76_to_1p04_MeV_band": in_cott_bmw_band,
                 }
             )
-            assert delta_em_mev > mpf(0) and md_sub_mu_mev > delta_np_exp_mev
+            if not (delta_em_mev > mpf(0) and md_sub_mu_mev > delta_np_exp_mev):
+                route1_violations += 1
 
         wb.add_assertion(
             "lean_strong_md_sub_mu_gt_np_split_all_route1_candidates",
-            computed=mpf(0),
+            computed=mpf(route1_violations),
             expected=mpf(0),
             tolerance=mpf("1e-70"),
             source="ContinuumECatIntraNucleonEM.strong_md_sub_mu_decomposition & route1_self_consistent_em_pos",
@@ -655,12 +657,13 @@ def main() -> int:
         u_mer1 = q0 ** 2  # alpha = ln q_0
         u_mer2 = q0 ** 4  # alpha = 2 ln q_0
         u_half_b3 = mp.exp(r_b3)  # alpha = R_{B3} / 2 -> e^{2 alpha} = e^{R_{B3}}
-        assert mpf(1) < u_mer1 < u_crit_b3
-        assert mpf(1) < u_mer2 < u_crit_b3
-        assert mpf(1) < u_half_b3 < u_crit_b3
+        window_violations = sum(
+            0 if mpf(1) < u_val < u_crit_b3 else 1
+            for u_val in (u_mer1, u_mer2, u_half_b3)
+        )
         wb.add_assertion(
             "lean_o2_h3_green_positivity_window_holds_at_intrabaryon_scales",
-            computed=mpf(0),
+            computed=mpf(window_violations),
             expected=mpf(0),
             tolerance=mpf("1e-70"),
             source="ContinuumECatIntraNucleonEM.o2_neutralized_h3_green_positivity_window",

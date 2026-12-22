@@ -175,7 +175,7 @@ detector-blindness class the corpus already catalogues 49 rows of: **the residua
 below is a high-recall candidate list, not a defect list.**
 
 Of the 23, the one worth a decision is
-`predicted-spectra/spectrahedral-phase-collapse.md:3` — a block of kind
+`mass-theory/spectrahedral-phase-collapse.md:3` — a block of kind
 `theorem` whose statement opens **"Theorem (convention C)."** Its own §Scope says
 *"this is a convention-C statement, and the reading does not survive convention
 D"*, so it is honestly labelled; the question is whether a `theorem` block may

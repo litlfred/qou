@@ -1,0 +1,767 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02",
+          "lean": "0a5c4f57fcf4",
+          "lean_statement": "f590e216170f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:29.227Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "h3-markov-wenzl-weights.lean:78-80 `theorem h3_markov_wenzl_weights : (1/2 : ℝ) * 1 + (1/4 : ℝ) * 2 + (0 : ℝ) * 1 = 1` — single q=1 instance; .md:8 'Then for all q'; general statement commented out :90-94 '-- := sorry'; header :14-22 stale convention-C scope",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "2523fea3e953",
+          "ts": "c46771cbcd02",
+          "lean": "0a5c4f57fcf4",
+          "lean_statement": "f590e216170f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:18:24.633Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a label replaced by the displayed closed form it names. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: h3-markov-wenzl-weights.lean:78-80 `theorem h3_markov_wenzl_weights : (1/2 : ℝ) * 1 + (1/4 : ℝ) * 2 + (0 : ℝ) * 1 = 1` — single q=1 instance; .md:8 'Then for all q'; general statement commented out :90-94 '-- := sorry'; header :14-22 stale convention-C scope"
+      },
+      {
+        "field_hash": {
+          "md": "dc9597d56511",
+          "ts": "42005b2c16bf",
+          "lean": "0a5c4f57fcf4",
+          "lean_statement": "f590e216170f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:38:19.491Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights proves over any CommRing (q q^-1 = 1, [2] invertible) that the H3(q) Markov trace at the Jones-TL parameter z = q^3/(q^2+1) equals [4]/[2]^3 chi^(3) + 1/[2]^2 chi^(2,1) + 0 chi^(1^3) on all of H3, with chi^(2,1) the trace of a seminormal rep proved to satisfy Hecke+braid relations; weights unique when [3]_q is invertible; (1/2,1/4,0) at q=1. Sorry-free. The Lean proves the claim by direct computation rather than the narrative's Borromean-closed-form route."
+      },
+      {
+        "field_hash": {
+          "md": "005192660ae5",
+          "ts": "097e2c3c8e69",
+          "lean": "f488f3deecec",
+          "lean_statement": "f590e216170f"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-16862",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-21T12:37:22.883Z",
+        "reviewed_sha": "1d4be69c8ef07994fc981094182bca2fecc06a37",
+        "evidence": "At head 1d4be69c8e the statement (h3-markov-wenzl-weights.md:9-26) matches QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights (H3MarkovWenzlWeights.lean:80-90): conjunct 1 \"trM (q ^ 2 * u) (q - qi) v = y3 * chi1 q v + y21 * trace (rho21 q qi u v) + y111 * chi1 (-qi) v\" with y3 = [4]u^3, y21 = u^2, y111 = 0 at z = q^2/[2] = q^3/(q^2+1); conjunct 2 uniqueness when [3]_q invertible; conjunct 3 \"2 * y3 = 1 ∧ 4 * y21 = 1\" at q = 1. No sorry. The new .ts caveat (h3-markov-wenzl-weights.ts:23) discloses the gaps: \"for all q\" means every q with [2]_q invertible, and \"The Lean route computes on the normal-form basis directly, while the narrative proof Step 3 reads y_(2,1) off the Borromean closed form\". The added premise sentence (-proof.md:60-68) matches QOU/Core/FibreRankChirality.lean:51-58 (fibreRank_le_two from 3(b), fibreRank_ne_zero, fibreRank_ne_one_of_chiral -> n = 2) and :62-67 (Coamenable 2 n catalan), and the 2026-12-20 owner row (owner-rulings.md:1481) \"axiom 3(b) bounds the fibre rank by two, and two-strand chirality (condition 5) excludes rank one\". WARN, not fail: the sibling h3-markov-wenzl-weights.lean contradicts itself: the changed SCOPE (lines 18-19) says \"The full closed forms are proved in ...h3_markov_wenzl_weights\", but lines 35-42 still say \"The full categorical statement ... is deferred\" and lines 84-91 keep the commented \"Deferred full categorical statement ... := sorry\".",
+        "notes": "Non-blocking: (1) -proof.md:60-68 says the fibre functor \"lands in Rep(SU_q(2)) ≃ TL_3\" because rank two gives co-amenability with Catalan dimensions; the Lean gives only Coamenable 2 n catalan with chirality as a hypothesis (FibreRankChirality.lean:15-17); the step from there to the TL/SU_q(2) category (Bichon/Banica) is not formalised or cited. (2) -context.md:8 still says rank two is \"derived from the Noetherian vacuum algebra (condition 3(b), former N46)\" without chirality, which the 2026-12-20 ruling corrects (pre-existing, not in this diff). (3) Backing Lean line 79 Ref path says mass-theory/ but the block is in mass-endomorphism/. (4) -proof.md:49 \"at q = 1 by continuity\" is analytic; the Lean uniqueness instead needs [3]_q invertible."
+      },
+      {
+        "field_hash": {
+          "md": "005192660ae5",
+          "ts": "097e2c3c8e69",
+          "lean": "215e53003730",
+          "lean_statement": "f590e216170f"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-16862-r2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-21T12:50:23.750Z",
+        "reviewed_sha": "d0858b2e4edbb7b11bc61b3ccae557dbb204d044",
+        "evidence": "At head d0858b2e4e the statement (h3-markov-wenzl-weights.md:1-26) still matches QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights (H3MarkovWenzlWeights.lean:80-90): \"trM (q ^ 2 * u) (q - qi) v = y3 * chi1 q v + y21 * trace (rho21 q qi u v) + y111 * chi1 (-qi) v\" with y3 = [4]u^3, y21 = u^2, y111 = 0; uniqueness when [3]_q invertible; \"2 * y3 = 1 ∧ 4 * y21 = 1\" at q = 1; no sorry; the .ts caveat (h3-markov-wenzl-weights.ts:23) discloses \"for all q\" = [2]_q invertible and the different (normal-form) Lean route. Round-1 blocker fixed: the sibling h3-markov-wenzl-weights.lean no longer says \"deferred\" or carries a commented sorry (grep empty); it points to the Backing theorem. Round-1 note (2) fixed: -context.md:8 now adds \"with two-strand chirality, condition 5, excluding rank one\", matching owner-rulings.md:1481 (2026-12-20). WARN: the new premise step -proof.md:66-69 \"On a rank-two fibre V the q-antisymmetriser of H_3(q) acts as zero on V^{⊗3}, as in the exclusion remark, so the weight on (1^3) vanishes\" is neither formalised nor disclosed. fibreRank_eq_two_of_chiral (FibreRankChirality.lean:51-58) gives only n = 2 (chirality as hypothesis, :15-17); rem:exclusion-forces-convention-d (exclusion-forces-convention-d.md:21) asserts the vanishing only for its explicit two-state XXZ braiding (\"acts as zero there\"), and its lean.ref markovPartialTrace_scalar_iff is about the partial trace, not the antisymmetriser. Rank two alone does not force it for an arbitrary Hecke-type braiding (e.g. a GL(1|1)-type Hecke symmetry on a rank-two space has nonzero q-exterior cube), so the step needs the braiding identified with the standard one, or a caveat.",
+        "notes": "Non-blocking: (1) the gap sits in the \"Direction of the argument\" paragraph (-proof.md:55-69), which motivates z rather than proving the boxed weights; the Lean proves the proposition at z = q^3/(q^2+1) without it. Fix by citing/formalising the antisymmetriser vanishing for the QOU fibre braiding, or adding a .ts caveat. (2) Still open from round 1: Backing Lean line 79 Ref path says mass-theory/ but the block is in mass-endomorphism/; -proof.md:49 \"at q = 1 by continuity\" is analytic while the Lean uniqueness needs [3]_q invertible (and Step 3 needs h != 0 to divide)."
+      },
+      {
+        "field_hash": {
+          "md": "005192660ae5",
+          "ts": "097e2c3c8e69",
+          "lean": "215e53003730",
+          "lean_statement": "f590e216170f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-16862-r3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-21T13:10:20.626Z",
+        "reviewed_sha": "cd68ac5971e00cec9c8a9d168dd2d27b67dd05ab",
+        "evidence": "At head cd68ac5971 the statement (h3-markov-wenzl-weights.md:1-26) matches QOU.MassTheory.Backing.H3MarkovWenzlWeights.h3_markov_wenzl_weights (H3MarkovWenzlWeights.lean:80-90): \"trM (q ^ 2 * u) (q - qi) v = y3 * chi1 q v + y21 * trace (rho21 q qi u v) + y111 * chi1 (-qi) v\", uniqueness when [3]_q invertible, \"2 * y3 = 1 ∧ 4 * y21 = 1\" at q = 1; no sorry; the .ts caveat (h3-markov-wenzl-weights.ts:23) discloses \"for all q\" = [2]_q invertible and the normal-form Lean route vs the Borromean Step 3. Independently checked (sympy) that the seminormal trace gives chi^(2,1)(beta_Bor) = 2 - 3h^4 - h^6 and y3 + y21 chi^(2,1) = (4 + h^2 - 3h^4 - h^6)/(h^2+4), as -proof.md Step 3 says. Round-2 blocker addressed as the owner chose (2026-12-21, state the gap honestly): -proof.md:61-66 \"The first is derived: the fibre has rank two ... (QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral)\" matches FibreRankChirality.lean:51-58 (3(b) n <= 2, volume form n != 0, chirality n != 1) and owner rows 2026-12-18/2026-12-20; -proof.md:66-72 \"The second is not yet derived: the fibre braiding must be the standard one, on which the q-antisymmetriser of H_3(q) acts as zero on V^{⊗3} ... Rank two alone does not give this, since a GL(1|1)-type Hecke braiding on a rank-two fibre is also chiral and does not annihilate the q-antisymmetriser.\" The GL(1|1) remark is correct: the GL(1|1) Hecke R-matrix on C^2 ⊗ C^2 satisfies Hecke + YBE, has eigenvalue -q^-1 with multiplicity 2 (so R != R^-1) and nonzero q-exterior cube (hook (1^3) allowed for gl(1|1)). Round-1/2 notes fixed: Backing Ref path now mass-endomorphism/ (line 79); -proof.md:49 now \"at q = 1 take the specialisation 1/4\" instead of continuity.",
+        "notes": "Non-blocking: (1) The GL(1|1) witness is a counterexample to \"rank two alone\", not a model of the axioms: with trivial tensorator, requiring a nondegenerate coform eta in V⊗V natural under the braiding (c^2 (1⊗R)(R⊗1)(v⊗eta) = eta⊗v and the mirror identity, any scalar c) has no solution for the two-parameter GL(1|1) R-matrix (Groebner basis [1]) but does for the standard one (c^2 = q^-1, eta ~ e01 - q e10). So the open premise may be closable from the coform/self-duality already in the axioms (a Kauffman-bracket argument); worth a bean. The text says \"rank two alone\", so it is accurate as written. (2) -proof.md:49 \"take the specialisation 1/4\" is a convention at q = 1 where Step 3 divides by h = 0; the Lean proves y21 = 1/4 at q = 1 directly, which the narrative could cite."
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote mass-theory_seq5.md for Milnor standards: stripped unnecessary adjectives, improved flow.",
+        "reviewed_at": "2026-07-07T14:26:56.993288Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.993288Z"
+        },
+        "field_hash": {
+          "md": "939a5afdb1a9",
+          "ts": "f702b93025ff",
+          "lean": "5cbec0b8ff1b"
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "warn",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        },
+        "evidence": "Block is quite long, consider breaking it up for clarity."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical representation rigorously mapping specific explicit weights carefully across complex parameter variants.",
+        "reviewed_at": "2026-07-08T14:45:44.000Z",
+        "reviewed_sha": "9b5db072c5a752880860e2ba26cbe515cb814946",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "009a92f51c39",
+          "ts": "f702b93025ff",
+          "lean": "5cbec0b8ff1b"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "009a92f51c39",
+          "ts": "f702b93025ff",
+          "lean": "5cbec0b8ff1b"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Fixed: the AGENTS.md section labels (§7c / §3b-cond and friends) no longer appear in the published prose or title; what is left resolves to objects the paper itself defines.",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:20.705Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Two negations, both substantive rather than rhetorical: 'not uniform' at q=1 is the proposition's own content (against the superseded uniform-weights claim), and the 'This is not the full-Hecke Ocneanu trace' parenthetical is load-bearing disambiguation of two same-symbol traces — its defect is that it is now factually stale, not that it is a trap construction."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:20.757Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:20.797Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:20.837Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:20.948Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:20.985Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:21.029Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:21.065Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:21.108Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "50ec5688c627",
+          "ts": "c46771cbcd02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T16:19:21.153Z",
+        "reviewed_sha": "aacea43e017db3fbd968cec390ab55a49a297bbc",
+        "evidence": "Read in full (proposition, 34 lines). VERIFIED (not traps): y_(3) = [4]_q/[2]_q^3 and y_(2,1) = 1/[2]_q^2 evaluate at q=1 to 1/2 and 1/4 as stated, and the normalisation y_(3) + 2 y_(2,1) + y_(1^3) = 1 holds identically. Reported separately: the parenthetical asserting this is NOT the trace consumed by the mass/binding pipeline is contradicted by the block's own 2026-08-09 authorNote, and 'see the Scope note below' points at material that is not in this .md."
+      }
+    ]
+  }
+}

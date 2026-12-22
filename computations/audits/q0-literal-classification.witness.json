@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:47:33.922888+00:00",
-  "commitSha": "0def568f502c30c4f19ea3c7d8aefbe9a3b2c84d",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-21T11:35:21.428412+00:00",
+  "commitSha": "b10a70955ca8e1a59afc3098aa5da3f3ab239e76",
   "assertions": [
     {
       "name": "1_every_live_site_is_classified",
@@ -30,36 +30,40 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "detail": "entries give {'c': 4, 'b': 10, 'a': 37, 'd': 10} / {'a-correctness-deferred': 5, 'a-cost-deferred': 32}; ledger declares {'c': 4, 'b': 10, 'a': 37, 'd': 10, 'total': 61} / {'a-correctness-deferred': 5, 'a-cost-deferred': 32}."
+      "detail": "entries give {'c': 37, 'b': 45, 'a': 5, 'd': 20} / {'a-correctness-deferred': 4, 'a-cost-deferred': 1}; ledger declares {'a': 5, 'b': 45, 'c': 37, 'd': 20, 'total': 107} / {'a-correctness-deferred': 4, 'a-cost-deferred': 1}."
     }
   ],
   "allPassed": true,
-  "durationMs": 348,
+  "durationMs": 564,
   "computation": "q0-literal-classification",
   "scriptFile": "q0_literal_classification_audit.py",
-  "scriptHash": "56efb80a7dba",
-  "scriptCommitSha": "af1d87f17a5ca2c39ee4c4e58a474daf72ff58ed",
+  "scriptHash": "bc681a20ea38",
+  "scriptCommitSha": "ec9b041c0b7560eb54a92535c115a78dbc2e5b8d",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
-      "computations/audits/q0_literal_classification_audit.py"
+      "computations/audits/q0_literal_classification_audit.py",
+      "--strict"
     ],
-    "reproduce": "python3 -u computations/audits/q0_literal_classification_audit.py"
+    "reproduce": "python3 -u computations/audits/q0_literal_classification_audit.py --strict"
   },
   "description": "The defect/non-defect split the families audit's own `caveat_not_split_source_vs_doc` asks for. Of its divergent SITES, only class (a) -- the literal feeds arithmetic or is published as a q0 -- are defects. Class (b) constants must NOT be migrated: the code names a superseded or held-fixed value in order to detect or reproduce it, and re-pinning one breaks the detector.",
   "computation_method": "Reuses hardcoded_q0_literal_families_audit.scan() -- it does NOT re-scan, so the two audits cannot disagree about which sites exist. Joins the live divergent set against the committed ledger q0-literal-classification.json on (file, literal) and checks completeness, orphans, row shape and declared counts. Pure string and set work; no arithmetic, no float64.",
@@ -69,33 +73,59 @@
   "q0AnchorReason": "Reads no substrate value as an input. It joins two string sets and computes nothing from any q0.",
   "scope": "scope-(a) MEASUREMENT plus a curated ledger. It classifies; it changes no literal and asserts nothing about which value a producer SHOULD carry -- that is the A-vs-C anchor question, an owner matter (ruled 2026-08-22, landing in PR #5500).",
   "result": {
-    "live_divergent_sites": 61,
-    "ledger_rows": 61,
+    "live_divergent_sites": 107,
+    "ledger_rows": 107,
     "class_counts": {
-      "c": 4,
-      "b": 10,
-      "a": 37,
-      "d": 10
+      "c": 37,
+      "b": 45,
+      "a": 5,
+      "d": 20
     },
     "substate_counts": {
-      "a-correctness-deferred": 5,
-      "a-cost-deferred": 32
+      "a-correctness-deferred": 4,
+      "a-cost-deferred": 1
     },
-    "defect_count_class_a": 37,
-    "non_defect_count_bcd": 24,
+    "defect_count_class_a": 5,
+    "non_defect_count_bcd": 102,
     "unclassified": [],
     "orphans": [],
     "never_migrate_class_b": [
+      "computations/audits/he4_witness_convention_attribution_probe.py",
+      "computations/audits/inherited_q0_pin_audit.py",
+      "computations/audits/muon_pin_A_residual_surface_audit.py",
+      "computations/audits/muon_pin_migration_stage1_inventory.py",
       "computations/audits/muon_pin_three_values_probe.py",
+      "computations/audits/muon_pin_witness_census.py",
+      "computations/audits/producer_baked_pin_audit.py",
+      "computations/audits/q0_anchor_payload_recovery.py",
+      "computations/audits/q0_cross_layer_fallback_scan.py",
+      "computations/audits/q0_hardcoded_pin_audit.py",
       "computations/audits/q0_muon_population_partition.py",
+      "computations/audits/q0_muon_witness_staleness_triage.py",
+      "computations/audits/q0_old_muon_b_witness_triage.py",
+      "computations/audits/retired_pin_live_code_audit.py",
+      "computations/audits/wedderburn_beta3_vs_hA2_discrimination.py",
       "computations/c_3_categorical_derivation_attempt.py",
+      "computations/gen_q0_anchor_manifest.py",
+      "computations/markov/markov_identity_symbolic_probe.py",
+      "computations/markov/peel_anchor_identification_probe.py",
       "computations/mp_dk_decisive_test.py",
       "computations/per_basis_row_invariants_probe.py",
+      "computations/probes/metallic_silver_coincidence_weighting_probe.py",
+      "computations/probes/published_figures_carry_a_retired_q0_probe.py",
+      "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",
+      "computations/probes/the_gram_block_publishes_a_D_eigenvalue_no_pin_produces_probe.py",
+      "computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py",
+      "computations/probes/two_blocks_publish_the_two_sides_of_one_identity_at_different_pins_probe.py",
+      "computations/q0_manifest_finalize.py",
+      "computations/q0_migration_decompose.py",
+      "computations/q0_muon_reproduction_sweep.py",
       "computations/q0_provenance_audit.py",
+      "computations/q0_sweep_classify.py",
+      "computations/qbeta/qbeta_hopf_cubic_shadow_bridge.py",
       "computations/qbeta_multi_block_eigenphase_full_eps_probe.py",
       "computations/qbeta_multi_block_eigenphase_probe.py",
-      "computations/regenerate_y_lambda_jones_markov_conventionD.py",
-      "computations/regenerate_y_lambda_orphans_conventionD.py"
+      "computations/substrate/hecke_core_symbolic_migration.py"
     ],
     "verdict": "Quoting the families audit's divergent total as a defect count overstates it. The non-(a) classes are not tidiness debt: a class-(b) constant is load-bearing precisely BECAUSE it is a superseded value, and migrating one silently disables the check it powers."
   },

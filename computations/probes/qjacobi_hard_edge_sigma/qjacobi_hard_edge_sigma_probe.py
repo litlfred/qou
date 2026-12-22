@@ -3,6 +3,7 @@ Preregistered in PREREGISTRATION.md. Closed forms only; mpmath evaluation. Nothi
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 import sys
 from pathlib import Path
 
@@ -13,6 +14,7 @@ for p in (ROOT / "tools" / "qou-substrate" / "python", ROOT / "computations", RO
 import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 set_compute_dps(40)
 
 
@@ -50,9 +52,9 @@ def main():
     rA = out["A_volume"]["sigma_ratio_to_lawH_A40"]
     checks = {"J1_A_within_15pct": rA is not None and abs(mp.mpf(rA) - 1) <= mp.mpf("0.15"),
               "J2_sigma_A_independent": False}
-    print(json.dumps(checks))
+    print(json.dumps(checks, default=_mpf_strict_json_default))
     (HERE / "qjacobi-hard-edge-sigma.witness.json").write_text(json.dumps(
-        {"id": "qjacobi-hard-edge-sigma", "prereg": "PREREGISTRATION.md", "data": out, "checks": checks}, indent=1) + "\n")
+        q0_stamped({"id": "qjacobi-hard-edge-sigma", "prereg": "PREREGISTRATION.md", "data": out, "checks": checks}, "proton"), indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

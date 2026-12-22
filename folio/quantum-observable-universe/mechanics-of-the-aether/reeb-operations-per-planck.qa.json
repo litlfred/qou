@@ -1,0 +1,40 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "739dae35ee9d",
+          "ts": "189130abf8e6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-reeb-planck",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:01:35.324Z",
+        "reviewed_sha": "b487b3b7bbc7026dc0d8186f37e25bc34b70eeb5",
+        "evidence": "Algebraic part matches QOU.Information.reeb_operations_per_planck_count (CommRing, q*qinv=1, IsUnit (q-1), n*((q-1)*qinv)=1 ⇒ IsUnit ℏ_q, n(q-1)=q, n=q·(q-1)⁻¹=ℏ_q⁻¹), but statement line 9 asserts as a conclusion 'with each iteration executing one braiding evaluation (a single R-matrix application) and one jet-prolongation step', which neither _count nor _real proves and the proof narrative never argues; also line 9 claims 'any strict ordered field' and omits the q>1 hypothesis while reeb_operations_per_planck_real is only over ℝ with 1<q.",
+        "notes": "fresh reviewer 2026-12-18"
+      },
+      {
+        "field_hash": {
+          "md": "14140aae4525",
+          "ts": "189130abf8e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-reeb-planck-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:02:26.283Z",
+        "reviewed_sha": "b487b3b7bbc7026dc0d8186f37e25bc34b70eeb5",
+        "evidence": "QOU.Information.reeb_operations_per_planck_count (CommRing R, q*qinv=1, IsUnit (q-1), n*((q-1)*qinv)=1 ⊢ IsUnit ħ_q ∧ n(q-1)=q ∧ n=q*Ring.inverse(q-1) ∧ n=Ring.inverse ħ_q) matches statement lines 1-6 and proof lines 1-7 (t_P = q(q-1)^{-1} is the definition); reeb_operations_per_planck_real (q:ℝ, 1<q ⊢ 0<(q-1)/q<1 ∧ 1<q/(q-1)) matches statement line 9 and proof line 7. The braiding/R-matrix/jet-step reading is framed as modelling, and the regime table and information-rate remarks come after the end mark.",
+        "notes": "fresh reviewer 2026-12-18"
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T23:02:26.283Z"
+}

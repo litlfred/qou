@@ -5,16 +5,15 @@ export default proposition({
   title:
     "Ribbon-framed chirality factor $1 + w \\langle c\\rangle_\\beta \\cdot h$ from ribbon-twist framing (writhe $w$)",
   lean: {
-    ref: "qou:QOU.BraidKnot.ChiralityWritheRibbon.chirality_writhe_ribbon",
-    validation: "not_checked",
+    ref: "qou:QOU.BraidKnot.RibbonTwistRemainder.chirality_writhe_ribbon_remainder",
   },
-  uses: [],
-  cites: ["mathas1999", "kassel1995", "jones1987"],
+  uses: ["prop:hoefsmit-seminormal-form", "conj:chirality-from-frobenius-self-pairing"],
+  cites: ["mathas1999", "kassel1995", "jones1987", "ram1997"],
   provedIn: {
-    cite: "mathas1999",
-    locator:
-      "Ch. 3, Cor. 3.29 (central full twist Δ_n² = J_2⋯J_n acts on V_λ by q^{2κ_λ}, giving ribbon-twist eigenvalue q^{2κ_λ/n}); ribbon-category framing twist under writhe w in kassel1995, Ch. XIV",
+    cite: "ram1997",
+    locator: "§3, Thm. 3.23 (the seminormal representations ρ_λ, λ ⊢ n, are the irreducible H_n(q)-modules, pairwise non-isomorphic)",
   },
+  tracking: ["qou-jyax"],
   proofs: ["prf:chirality-writhe-ribbon-derivation"],
   computation: {
     engine: "mpmath",
@@ -33,14 +32,14 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-09",
-      body: "The central full-twist Jucys–Murphy eigenvalue $q^{2\\kappa_\\lambda}$ on $V_\\lambda$ and ribbon-framing twist under writhe $w$ are cited (`provedIn`) to Mathas Ch. 3, Cor. 3.29 and Kassel Ch. XIV; `ChiralityWritheRibbon.lean` derives the first-order $h$-expansion $1 + w\\langle c\\rangle_\\beta h + O(h^2)$ and discharges $n = 2, 3$ unconditionally.",
+      date: "2026-12-14",
+      body: "Step 1, the full twist acting on $V_\\lambda$ by $q^{2\\kappa_\\lambda}$, is proved for every shape in `QOU.BraidKnot.SeminormalGeneral.fullTwist_eq_smul` (Hoefsmit scalars: `fullTwist_hoefsmitData`), ring-first: the Jucys–Murphy elements act diagonally (`murphy_sgen`, from `gen_wt_gen`), the full twist is their product (`QOU.SchurWeyl.BraidMonoidTwist.halfTwist_sq_eq_murphy`), and the contents of a tableau sum to $\\kappa_\\lambda$ (`sum_cont_eq`). Steps 2–3 are `RibbonTwistRemainder.lean` (the `lean.ref`): $(q+1)^2(q^{-1}+1)^2(q^{2m} - 1 - m h) = h^2 r_m$ with $r_m$ an explicit Laurent polynomial ($r_m(1) = 8m^2$), summed over the channels. The one cited input is that the seminormal modules are the irreducible $H_n(q)$-modules (`provedIn` ram1997 Thm 3.23, tracked by qou-jyax); the regularity of $y_\\lambda$ and $\\chi^\\lambda(\\beta)$ at $q = 1$ is a hypothesis of the statement.",
     },
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `conj:e-infinity-page-identifications` from uses: the first-order writhe expansion of the ribbon-twist factor does not use the E-infinity page identification (transitive step of the 2026-12-01 propagation pass)." },
     {
       kind: "note",
       date: "2026-08-08",
-      body: `**Base ring (§7c) — \`ℝ\` is load-bearing.** \`RibbonTwistEigenvalue\` carries \`q_pos : 0 < q\` as a class field, and \`log_q_first_order\` takes \`0 < q\` and expands a logarithm to first order. An ordering hypothesis in the class signature and a \`log\` in the statement are archimedean by construction; the \`linarith\` / \`nlinarith\` in the proofs consume that order.`,
+      body: `[Superseded 2026-12-14: applies to the older \`ChiralityWritheRibbon.lean\`; the \`lean.ref\` now names the ring-first \`RibbonTwistRemainder.lean\`, which uses no order and no logarithm.] **Base ring (§7c) — \`ℝ\` is load-bearing.** \`RibbonTwistEigenvalue\` carries \`q_pos : 0 < q\` as a class field, and \`log_q_first_order\` takes \`0 < q\` and expands a logarithm to first order. An ordering hypothesis in the class signature and a \`log\` in the statement are archimedean by construction; the \`linarith\` / \`nlinarith\` in the proofs consume that order.`,
     },
   ],
 });

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:49:05.079672+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "computedAt": "2026-12-16T00:59:56.800497+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "A1_beta_decoding_is_exact",
@@ -54,26 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 14,
   "computation": "nucleon_chain_sets_the_transition_probe",
   "scriptFile": "nucleon_chain_sets_the_transition_probe.py",
-  "scriptHash": "411a88ab010f",
-  "scriptCommitSha": "51429a1445dc1d380381354f7c33ea0a84c1d213",
+  "scriptHash": "3ca7130a800a",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -1,22 +1,22 @@
 {
   "engine": "pyhecke_native",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T20:28:02.857273+00:00",
-  "commitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T17:20:35.484902+00:00",
+  "commitSha": "2b5738b503ca087047dde242c80085640c77ba59",
   "assertions": [
     {
       "name": "linearity_gate",
-      "computed": 0,
+      "computed": 1,
       "expected": 1,
-      "passed": false
+      "passed": true
     }
   ],
-  "allPassed": false,
-  "durationMs": 7,
+  "allPassed": true,
+  "durationMs": 5,
   "computation": "mu3-frechet-perblock",
   "scriptFile": "mu3_frechet_perblock_probe.py",
-  "scriptHash": "ed125b0e9a3f",
-  "scriptCommitSha": "71d5c40ea03c68f49d0b6d67cd4c3cad0b9a0b62",
+  "scriptHash": "0884c5682dd3",
+  "scriptCommitSha": "edc888efbf7063ed899704629730107227a2af4c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,15 +24,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -40,7 +40,7 @@
     ],
     "reproduce": "python3 -u computations/deltalambda/mu3_frechet_perblock_probe.py"
   },
-  "description": "Per-block Fréchet test of the μ₃ sign door on the adjacent H₉ |χ|-joint-trace. Mu3BlockwiseExclusion.lean proves Δ² is linear over Wedderburn blocks and that a block is submodular iff its joint damping falls below the Fréchet–Hoeffding lower bound r_a+r_b−1; the per-block Δ²|χ|_λ sign is therefore exactly the per-block Fréchet test on the geometry. Gated on (i) linearity Σ_λΔ²_λ = Δ²g, (ii) the factorisation Δ²_λ = y_λ·Δ²|χ|_λ, and (iii) the #4404 baseline c₃ = −1.769 (T) / −1.405 (³He). No fit, nothing wired.",
+  "description": "Per-block Fréchet test of the μ₃ sign door on the adjacent H₉ |χ|-joint-trace. Mu3BlockwiseExclusion.lean proves Δ² is linear over Wedderburn blocks and that a block is submodular iff its joint damping falls below the Fréchet–Hoeffding lower bound r_a+r_b−1; the per-block Δ²|χ|_λ sign is therefore exactly the per-block Fréchet test on the geometry. Gated on (i) linearity Σ_λΔ²_λ = Δ²g, (ii) the factorisation Δ²_λ = y_λ·Δ²|χ|_λ, and (iii) the #4404 baseline c₃ in convention D (T −0.3080, ³He −0.2913 MeV). No fit, nothing wired.",
   "parameters": {
     "q0": "1.1099785827513808076",
     "E0_MeV": "4.1859813632944758969"
@@ -67,7 +67,7 @@
         "c3_MeV": "-0.30804386944020143899",
         "linearity_ok": true,
         "factorisation_ok": true,
-        "baseline_ok": false,
+        "baseline_ok": true,
         "per_block": [
           {
             "lambda": "(9,)",
@@ -418,7 +418,7 @@
         "c3_MeV": "-0.29126816612828593809",
         "linearity_ok": true,
         "factorisation_ok": true,
-        "baseline_ok": false,
+        "baseline_ok": true,
         "per_block": [
           {
             "lambda": "(1, 1, 1, 1, 1, 1, 1, 1, 1)",

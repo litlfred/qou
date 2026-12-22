@@ -19,6 +19,8 @@
   ],
   "cites": [
     "references/bichon2003",
+    "references/bichon-derijdt-vaes2006",
+    "references/woronowicz1987",
     "references/walton-wang2016",
     "references/chirvasitu-walton-wang2019"
   ],
@@ -28,7 +30,7 @@
     "named-choice",
     "conditional"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FibreRankGrowth.polyBounded_iff_eq_two",
+  "leanRef": "qou:QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth",
   "text": "fibre-polynomial-growth.md",
   "provenance": "authored"
 }

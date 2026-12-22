@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "choi-kaplan-nelson1993",
+  "type": "article-journal",
+  "title": "Is CP a Gauge Symmetry?",
+  "author": [
+    {
+      "family": "Choi",
+      "given": "Kiwoon"
+    },
+    {
+      "family": "Kaplan",
+      "given": "David B."
+    },
+    {
+      "family": "Nelson",
+      "given": "Ann E."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "volume": "391",
+  "page": "515-530",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "DOI": "10.1016/0550-3213(93)90082-Z",
+  "URL": "https://arxiv.org/abs/hep-ph/9205202",
+  "note": "Metadata (title, authors, journal reference, DOI) verified 2026-12-19 from the arXiv API record export.arxiv.org/api/query?id_list=hep-ph/9205202. Cited by QOU/StandardModel/CkmPhaseSignOrientationField.lean (what fixes the sign of the CKM phase)."
+}

@@ -1,4 +1,4 @@
-**Scope.** Milnor's theorem that $\bar\mu(123)$ is well defined exactly modulo $\Delta$ \cite{milnor1954}, and the rule that $\bar\mu$ changes by the sign of a permutation of the components, are cited and not proved here. The concluding selection-rule paragraph interprets (1)–(4); it is not a further claim proved here.
+**Scope.** Milnor's theorem that $\bar\mu(123)$ is well defined exactly modulo $\Delta$ \cite{milnor1954}, and the rule that $\bar\mu$ changes by the sign of a permutation of the components, are cited. The concluding selection-rule paragraph interprets (1)–(4); it is not a further claim proved here.
 
 The idea is that each part is a statement about where an invariant lives, not about the link itself. By Milnor's classification, the triple invariant of three components lives in $\mathbb{Z}/\Delta\mathbb{Z}$, so whether it can carry information is decided by the gcd of the pairwise linkings: one Hopf-linked pair forces the gcd to $1$ and kills the group, while total pairwise unlinking makes the gcd $0$ and leaves all of $\mathbb{Z}$. The symmetry part is Schur's lemma for $\Sigma_3$ in its most elementary form, and the volume part is multiplication by zero.
 
@@ -14,4 +14,4 @@ Hence $2c_k = 0$, so $c_k = 0$ when $R$ has no $2$-torsion, and $f = 0$. The sam
 
 In characteristic $2$ the sign representation is trivial, and $f(w) = w_1 + w_2 + w_3$ is a nonzero equivariant map, so the hypothesis on $2$ cannot be dropped.
 
-**Part (4): zero volume annihilates the W-plane term.** If $\mathrm{Vol} = 0$ then $\mathfrak{m}_e \cdot \mathrm{Vol} \cdot q = \mathfrak{m}_e \cdot 0 \cdot q = 0$ in any commutative ring, for every $\mathfrak{m}_e$ and $q$. The content is not the multiplication but the bookkeeping it licenses: a channel whose sub-link is not hyperbolic contributes nothing through this term, whatever its scale. ∎
+**Part (4): zero volume annihilates the W-plane term.** If $\mathrm{Vol} = 0$ then $\mathfrak{m}_e \cdot \mathrm{Vol} \cdot q = \mathfrak{m}_e \cdot 0 \cdot q = 0$ in any commutative ring, for every $\mathfrak{m}_e$ and $q$. The content is not the multiplication but the bookkeeping it allows: a channel whose sub-link is not hyperbolic contributes nothing through this term, whatever its scale. ∎

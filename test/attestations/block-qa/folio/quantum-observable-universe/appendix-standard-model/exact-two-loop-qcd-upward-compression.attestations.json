@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ca4441591d95",
+          "ts": "ddd33fb57a8f",
+          "lean": "ca9b0f1df847"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:18:32.032Z",
+        "reviewed_sha": "0d70ca3aa651d3c648b0412b58e7b1037a534d4d",
+        "notes": "Exposition: ok. Items (1)-(4) in exact-two-loop-qcd-upward-compression.md and their narrative proofs in exact-two-loop-qcd-upward-compression-proof.md match QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master, qcd_beta_flavor_step_decrements, and cks_two_loop_upward_matching_diff (StrongCouplingBetaCascade.lean) plus QOU.Transcendental.StandardModel.qcdTwoLoopExactPotential_hasDerivAt (QCDTwoLoopExactIntegralReal.lean) 1-to-1. 0 sorry, 0 custom axioms."
+      },
+      {
+        "field_hash": {
+          "md": "ca4441591d95",
+          "ts": "d953156f4766",
+          "lean": "ca9b0f1df847"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T06:48:44.605Z",
+        "reviewed_sha": "77b8aacf755294fa4b8c720ef0aa5c4b55299b80",
+        "notes": "Exposition: ok. Items (1)-(4) in exact-two-loop-qcd-upward-compression.md and their narrative proofs in exact-two-loop-qcd-upward-compression-proof.md match QOU.StandardModel.StrongCouplingBetaCascade.strong_coupling_beta_cascade_master, qcd_beta_flavor_step_decrements, and cks_two_loop_upward_matching_diff (StrongCouplingBetaCascade.lean) plus QOU.Transcendental.StandardModel.qcdTwoLoopExactPotential_hasDerivAt (QCDTwoLoopExactIntegralReal.lean) 1-to-1. 0 sorry, 0 custom axioms."
+      },
+      {
+        "field_hash": {
+          "md": "5d99b9c34c42",
+          "ts": "ebba1a5129da",
+          "lean": "eabfb4d2c74f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-alpha-s-6",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:18:01.573Z",
+        "reviewed_sha": "919e370519e2e8e2d1f72f10069da97097ca913c",
+        "evidence": "Lean unchanged (git diff HEAD empty for .lean). Items 1,2,4 algebraic clauses = StrongCouplingBetaCascade.lean:182-204 strong_coupling_beta_cascade_master (positivity 0<=Nf<=8, decrements 2/19, cascade identity, CKS diff from hypothesis hmatch, compression ineqs, [3]_q+(1-q^-2)=q^2+2, Lam*[3]_q^2=(q^2+2)mp); item-3 derivative = QCDTwoLoopExactIntegralReal.lean:30 qcdTwoLoopExactPotential_hasDerivAt; integrated identity, Lambert-W_{-1} inversion and CKS relation are cited inputs tracked by bean qou-nm1o (.ts:12,54). Empirical paragraph now reports both arms and every figure matches strong-coupling-upward-rg-audit.witness.json: exact arm compression 5.52x = arm_type_b.exact_frechet_upward_compression.full_3threshold_2loop_frechet_compression_factor 5.5163 (probe compression_factor, built on Arm 1a); 6.99x = nf5_1loop_asymptotic_compression_factor 6.9867 = u_mz_nf5_2/(2 b0(5)) with u_mz_nf5_2 the PDG arm (probe ~line 505), so the PDG label is correct; 4.83x = empirical_chord_compression_factor_2loop 4.8280 from pdg_2loop_anchor_plus_exact_lambertw_cks (probe ~600-615). Exact arm 0.11628 (-1.92s), 0.3000, bare 0.11502 (-3.31s), 0.2912 = cks_2loop/nf4_cks entries; PDG arm 0.11730 (-0.78s), 0.11859 (+0.66s), midpoint 0.11795, 0.3075, 0.3250, bare 0.11582/0.11719 all match. Dollar delimiters balanced (8 x $$, 168 single $, empirical para 74/18-18 braces). Nit, not a mismatch: the 5.52x Frechet factor uses continuous threshold matching (Arm 1a) while the quoted exact-arm alpha_s use CKS 2-loop matching (Arm 1b); text does not say so."
+      }
+    ]
+  }
+}

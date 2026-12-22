@@ -66,7 +66,7 @@ structure ClassicalLimitObstruction (k : Type*) [CommRing k] where
 
     The generator maps to `χ(A)` under the trace map.
 
-    Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.006 -/
+    Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002 -/
 def ClassicalLimitObstruction.ofQOU
     {k : Type*} [CommRing k]
     (_QOU : QuantumObservableUniverse.{u, v} k)
@@ -88,7 +88,7 @@ theorem qou_obstruction_one_dimensional
     vanishes only at `n ∈ {1, 2, 3, 6}` and persists at all
     other levels — in particular at all primes > 3.
 
-    Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.006 -/
+    Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002 -/
 theorem kummer_obstruction_divisibility
     (obs : ClassicalLimitObstruction ℝ)
     (n : ℕ)

@@ -120,7 +120,7 @@ def derived_mp_mev(qv: mp.mpf) -> mp.mpf:
 def solve_ew_alpha_v(qv: mp.mpf) -> mp.mpf:
     """Unique positive root of Bring-Schwinger EW cubic in (0, 2 / T_EW)."""
     qi = mp.mpf(1) / qv
-    hbar_sq = (mp.mpf(1) - qi) ** 2
+    hbar_sq = (qv - qi) ** 2  # Form-B cubic coefficient h^2, h = q - 1/q (owner cards 2026-12-18/19); name kept for the call below
     q2 = q_int_at(2, q=qv, dps=WORKING_DPS)
     q4 = q_int_at(4, q=qv, dps=WORKING_DPS)
     q6 = q_int_at(6, q=qv, dps=WORKING_DPS)

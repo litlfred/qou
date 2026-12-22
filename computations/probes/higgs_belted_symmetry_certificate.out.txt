@@ -1,0 +1,42 @@
+== 5. spin involution (channel swap) vs mirror on the generator slot R[s] ==
+  s^8: channels (q**8, q**(-8)); swap (q**(-8), q**8); mirror (q**(-8), q**8); agree: True
+  s^7: channels (q**7, -1/q**7); swap (-1/q**7, q**7); mirror (q**(-7), -q**7); agree: False
+  A+ part s^8 + s^-8 = [(q**16 + 1)/q**8, 0]  (a + b s); mirror-fixed: True
+  A- part s^8 - s^-8 = [-(q - 1)**2*(q + 1)**2*(q**4 + 1)*(q**8 + 1)/q**8, 2*(q - 1)*(q + 1)*(q**4 + 1)*(q**8 + 1)/q**7] ; mirror-odd: True
+== 4. word-level conjugacy to the mirror (Artin action on F_n) ==
+  4_1 mirror conjugator: [1, 2]
+  belted mirror conjugator: [1, 2, 3, -2, -1, -1]
+  (R and RM are not conjugations of the word; their closures are certified in section 1)
+== 1. oriented symmetry certificates (identity cusp maps) ==
+  5_2     R   invariant: True  cusp perm [0]
+  5_2     M   invariant: False  cusp perm None
+  5_2     RM  invariant: False  cusp perm None
+  8_17    R   invariant: False  cusp perm None
+  8_17    M   invariant: False  cusp perm None
+  8_17    RM  invariant: True  cusp perm [0]
+  4_1     R   invariant: True  cusp perm [0]
+  4_1     M   invariant: True  cusp perm [0]
+  4_1     RM  invariant: True  cusp perm [0]
+  belted  R   invariant: True  cusp perm [0, 1]
+  belted  M   invariant: True  cusp perm [1, 0]
+  belted  RM  invariant: True  cusp perm [0, 1]
+== 2. identification of the belted closure ==
+  components 2 linking matrix [[0, 0], [0, 0]]
+  volume 7.3277247534  2*vol(Whitehead L5a1) = 7.3277247534
+  identify [t12052(0,0)(0,0), 10^2_104(0,0)(0,0), L10n36(0,0)(0,0), ooct02_00006(0,0)(0,0), ribbon_2_10_7ecd0dc0(0,0)(0,0)]
+  isomorphisms to the L10n36 table exterior, cusp maps: [[[[-1, 0], [0, -1]], [[1, 0], [0, 1]]], [[[-1, 0], [0, 1]], [[1, 0], [0, -1]]], [[[1, 0], [0, -1]], [[-1, 0], [0, 1]]], [[[1, 0], [0, 1]], [[-1, 0], [0, -1]]]]
+  (+-identity on each cusp: same unoriented link as L10n36; table orientation differs on one component)
+  symmetry group Z/2 + Z/2 amphicheiral True
+== 3. is the loop a belt around the connected-sum band? (1/n fillings on the loop cusp) ==
+  component 0: <Link: 1 comp; 6 cross>
+  component 1: <Link: 0 comp; 0 cross>
+  cusp 0 filled (1,0): pi_1 relators []  (trivial => that cusp is the knot; non-abelian => it is the loop)
+  cusp 1 filled (1,0): pi_1 relators ['aCbaBAc', 'aCbcBAcb']  (trivial => that cusp is the knot; non-abelian => it is the loop)
+  loop filling (1, 0): volume 0.00640694044963249  (contains degenerate tetrahedra)
+  loop filling (1, 1): volume 4.12490325181  (contains negatively oriented tetrahedra)
+  loop filling (1, 3): volume 5.85424272207  (all tetrahedra positively oriented)
+  loop filling (1, 10): volume 7.0934952572  (all tetrahedra positively oriented)
+  loop filling (1, -10): volume 7.09349525717  (all tetrahedra positively oriented)
+  If the loop bounded the band disk of 3_1 # 3_1*, every 1/n twist would return the square knot
+  (rotate one summand back), whose exterior is not hyperbolic. Hyperbolic 1/n fillings with
+  volume -> 7.33 refute that reading (numerical, not interval-verified).

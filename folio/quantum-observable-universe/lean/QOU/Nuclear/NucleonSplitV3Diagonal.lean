@@ -193,7 +193,8 @@ include hq hq2
 theorem ratio_00 (h : den0 q ≠ 0) :
     ratio q 0 0 = -q ^ 6 * (q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1) / den0 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_zero q hq.isUnit, diagB_zero' q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 theorem ratio_01 (h : den1 q ≠ 0) :
     ratio q 0 1 = q ^ 8 * (q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1) / den1 q := by
@@ -207,7 +208,8 @@ theorem ratio_02 (h : den2 q ≠ 0) :
 
 theorem ratio_10 (h : den0 q ≠ 0) : ratio q 1 0 = q ^ 6 / den0 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_one q hq.isUnit, diagB_zero' q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **The middle (structurally selected) pairing `udu ↔ dud`.** -/
 theorem ratio_11 (h : den1 q ≠ 0) : ratio q 1 1 = -q ^ 8 / den1 q := by
@@ -221,7 +223,9 @@ theorem ratio_12 (h : den2 q ≠ 0) : ratio q 1 2 = -q ^ 4 / den2 q := by
 theorem ratio_20 (h : den0 q ≠ 0) :
     ratio q 2 0 = (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / den0 q := by
   rw [ratio_eq q hq hq2, braidPart, borromeanV3A_diag_two_field q hq, diagB_zero' q hq]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((den0 q)⁻¹*(2*q^2 - 1)*(q*q⁻¹ + 1)*(q^4 - q^2 + 1)*(q^2*q⁻¹^2 - q*q⁻¹
+      + 1)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 theorem ratio_21 (h : den1 q ≠ 0) :
     ratio q 2 1 = -q ^ 2 * (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / den1 q := by
@@ -241,7 +245,8 @@ theorem ratio_sameposition_prod (h0 : den0 q ≠ 0) (h1 : den1 q ≠ 0) (h2 : de
       -q ^ 12 * (q ^ 2 - 2) * (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) ^ 2 /
         (den0 q * den1 q * den2 q) := by
   rw [ratio_20 q hq hq2 h0, ratio_11 q hq hq2 h1, ratio_02 q hq hq2 h2]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 end closed
 

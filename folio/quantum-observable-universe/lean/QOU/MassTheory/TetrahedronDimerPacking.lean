@@ -2,7 +2,6 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Analysis.Convex.Hull
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Tactic
@@ -37,23 +36,30 @@ set_option autoImplicit false
 
 namespace QOU.MassTheory.TetrahedronDimerPacking
 
-open Matrix
-
 /-- Points of `ℚ³`. -/
 abbrev V3 := Fin 3 → ℚ
 
+/-- Build a vector in `ℚ³` from three coordinates. -/
+def v3 (x y z : ℚ) : V3
+  | 0 => x
+  | 1 => y
+  | _ => z
+
 /-- Dimer vertices, Chen–Engel–Glotzer Definition 1, (1). -/
-def o : V3 := ![2, 2, 2]
-def p : V3 := ![2, -1, -1]
-def q : V3 := ![-1, 2, -1]
-def r : V3 := ![-1, -1, 2]
-def s : V3 := ![-2, -2, -2]
+def o : V3 := v3 2 2 2
+def p : V3 := v3 2 (-1) (-1)
+def q : V3 := v3 (-1) 2 (-1)
+def r : V3 := v3 (-1) (-1) 2
+def s : V3 := v3 (-2) (-2) (-2)
 
 /-- Squared Euclidean distance. -/
 def sqDist (u v : V3) : ℚ := ∑ i, (u i - v i) ^ 2
 
-/-- Determinant of three row vectors. -/
-def det3 (u v w : V3) : ℚ := (Matrix.of ![u, v, w]).det
+/-- Scalar triple product (determinant) of three vectors in `ℚ³`. -/
+def det3 (u v w : V3) : ℚ :=
+  u 0 * (v 1 * w 2 - v 2 * w 1)
+    - u 1 * (v 0 * w 2 - v 2 * w 0)
+    + u 2 * (v 0 * w 1 - v 1 * w 0)
 
 /-- Volume of the tetrahedron with vertices `x, y, z, w`: `|det[y−x, z−x, w−x]| / 6`. -/
 def tetVolume (x y z w : V3) : ℚ := |det3 (y - x) (z - x) (w - x)| / 6
@@ -63,35 +69,31 @@ theorem dimer_edges :
     sqDist o p = 18 ∧ sqDist o q = 18 ∧ sqDist o r = 18 ∧
     sqDist p q = 18 ∧ sqDist p r = 18 ∧ sqDist q r = 18 ∧
     sqDist s p = 18 ∧ sqDist s q = 18 ∧ sqDist s r = 18 := by
-  simp only [sqDist, Fin.sum_univ_three, o, p, q, r, s]
-  simp [Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
-  norm_num [abs_of_nonneg, abs_of_nonpos]
+  simp only [sqDist, Fin.sum_univ_three, o, p, q, r, s, v3]
+  norm_num
 
 theorem tetVolume_opqr : tetVolume o p q r = 9 := by
-  simp only [tetVolume, det3, Matrix.det_fin_three, o, p, q, r]
-  simp [Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
-  norm_num [abs_of_nonneg, abs_of_nonpos]
+  simp only [tetVolume, det3, Pi.sub_apply, o, p, q, r, v3]
+  norm_num
 
 theorem tetVolume_spqr : tetVolume s p q r = 9 := by
-  simp only [tetVolume, det3, Matrix.det_fin_three, s, p, q, r]
-  simp [Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
-  norm_num [abs_of_nonneg, abs_of_nonpos]
+  simp only [tetVolume, det3, Pi.sub_apply, s, p, q, r, v3]
+  norm_num
 
 /-- Lattice vectors, Chen–Engel–Glotzer Theorem 1, (15). -/
-def a : V3 := (3 / 320 : ℚ) • ![290, 107, -7]
-def b : V3 := (3 / 320 : ℚ) • ![-34, 277, 135]
-def c : V3 := (3 / 320 : ℚ) • ![94, -83, 247]
+def a : V3 := (3 / 320 : ℚ) • v3 290 107 (-7)
+def b : V3 := (3 / 320 : ℚ) • v3 (-34) 277 135
+def c : V3 := (3 / 320 : ℚ) • v3 94 (-83) 247
 
 /-- Offset vector, Chen–Engel–Glotzer Theorem 1, (16). -/
-def d : V3 := (1 / 320 : ℚ) • ![38, 5, -25]
+def d : V3 := (1 / 320 : ℚ) • v3 38 5 (-25)
 
 /-- Volume of a cell of `L₊ = ℤ(a+b) + ℤ(b+c) + ℤ(c+a)`, the quantity (11). -/
 def cellVolume : ℚ := |det3 (a + b) (b + c) (c + a)|
 
 theorem cellVolume_eq : cellVolume = 42039 / 1000 := by
-  simp only [cellVolume, det3, Matrix.det_fin_three, a, b, c]
-  simp [Matrix.cons_val_two, Matrix.vecHead, Matrix.vecTail]
-  norm_num [abs_of_nonneg, abs_of_nonpos]
+  simp only [cellVolume, det3, Pi.add_apply, Pi.smul_apply, smul_eq_mul, a, b, c, v3]
+  norm_num
 
 /-- Packing fraction of four tetrahedra (one positive, one negative dimer) per cell. -/
 def density : ℚ := (2 * tetVolume o p q r + 2 * tetVolume s p q r) / cellVolume
@@ -108,13 +110,20 @@ theorem density_eq : density = 4000 / 4671 := by
 def Lplus : Set V3 :=
   {x | ∃ na nb nc : ℤ, Even (na + nb + nc) ∧ x = (na : ℚ) • a + (nb : ℚ) • b + (nc : ℚ) • c}
 
+/-- Helper listing the four vertices of a tetrahedron. -/
+def tet4 (x y z w : V3) : Fin 4 → V3
+  | 0 => x
+  | 1 => y
+  | 2 => z
+  | _ => w
+
 /-- The four tetrahedra of the motif: `opqr`, `spqr` (positive dimer at the origin), and their
 negatives placed at the offset `d + a` (negative dimer). -/
 def motif : Fin 4 → Fin 4 → V3
-  | 0 => ![o, p, q, r]
-  | 1 => ![s, p, q, r]
-  | 2 => fun j => d + a - ![o, p, q, r] j
-  | 3 => fun j => d + a - ![s, p, q, r] j
+  | 0 => tet4 o p q r
+  | 1 => tet4 s p q r
+  | 2 => fun j => d + a - tet4 o p q r j
+  | _ => fun j => d + a - tet4 s p q r j
 
 /-- The tetrahedron `k` of the motif translated by `t`, as a closed subset of `ℝ³`. -/
 def piece (k : Fin 4) (t : V3) : Set (Fin 3 → ℝ) :=

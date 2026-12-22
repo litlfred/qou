@@ -84,6 +84,7 @@ COMP = ROOT / "computations"
 sys.path.insert(0, str(COMP))
 
 import _path_bridge  # noqa: F401,E402 — substrate path bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from mpmath import mp, mpf, fabs, sqrt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
@@ -93,7 +94,8 @@ set_compute_dps()
 q0 = Q_MP
 qi = 1 / q0
 h = q0 - qi
-m_e = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+m_e = +_CODATA_M_E
 
 # Wenzl Schur-principal parameters (Q = q², Markov z pinned) — the CANONICAL y_λ (markov module).
 Q = q0 ** 2
@@ -282,7 +284,7 @@ def main() -> int:
     # β ∈ B_n ↦ βσ_n^{±1} ∈ B_{n+1} shifts it by ±1 while presenting the same link. The four rows sit
     # at n(K) = 3(Z+N) strands, already recorded as `n_strands` above, and they are NOT all equal:
     #     D  n=6  w=4      T  n=9  w=4      ³He n=9  w=8      ⁴He n=12 w=8
-    # n(K) is the braid index (atom-knot.md), i.e. the lowest level of the substrate tower. Under the
+    # n(K) is the braid index (atom-word.md), i.e. the lowest level of the substrate tower. Under the
     # owner ruling (states are Gröbner–Shirshov normal forms; the observable is the trace at the
     # lowest level) these canonical words ARE the states, so the cross-isotope comparison compares
     # states, not two presentations of one state — it stands as written.
@@ -294,7 +296,7 @@ def main() -> int:
     framing = {}
     try:
         from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
-        zn = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+        zn = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
         lnq = mp.log(q0)
         for name in per:
             Z, N = zn[name]

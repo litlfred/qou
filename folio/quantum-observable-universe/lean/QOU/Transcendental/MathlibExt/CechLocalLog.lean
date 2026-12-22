@@ -1,4 +1,6 @@
+import QOU.Transcendental.MathlibExt.CechLocalLog.MemSlitPlaneOfNe
 import QOU.Transcendental.MathlibExt.CechChernClassReal
+import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootIff
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!
@@ -38,6 +40,13 @@ and the circle exponential (strangler boundary,
 
 Nothing here is a numerical input: `π` enters only as the point `-1 = exp(iπ)`
 of the circle and as the period of `exp(i·)`.
+
+This file is split into a chain under `CechLocalLog/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; it is the chain end.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 shift_ne
 -/
 
 -- Ref: [manuscript] lifting-and-descent, thm:qu-to-qou item 2 (Čech c₁, local lifts)
@@ -78,13 +87,6 @@ theorem exp_localLog (w z : _root_.Circle) : _root_.Circle.exp (localLog w z) = 
         ac_rfl
     _ = z := by rw [inv_mul_cancel, mul_inv_cancel, mul_one, mul_one]
 
-/-- A point of the circle other than `-1 = e^{iπ}` lies in the slit plane. -/
-theorem mem_slitPlane_of_ne (h : _root_.Circle) (hh : h ≠ _root_.Circle.exp Real.pi) :
-    (h : ℂ) ∈ slitPlane := by
-  rw [mem_slitPlane_iff_arg]
-  refine ⟨fun harg => hh ?_, _root_.Circle.coe_ne_zero h⟩
-  rw [← _root_.Circle.exp_arg h, harg]
-
 theorem continuousAt_localLog (w z : _root_.Circle) (hz : z ≠ w) :
     ContinuousAt (localLog w) z := by
   unfold localLog
@@ -92,18 +94,9 @@ theorem continuousAt_localLog (w z : _root_.Circle) (hz : z ≠ w) :
   have h1 : ContinuousAt (fun u : _root_.Circle => (shift w u : ℂ)) z :=
     (continuous_subtype_val.comp (continuous_shift w)).continuousAt
   exact ContinuousAt.comp (g := arg) (continuousAt_arg (mem_slitPlane_of_ne _ (shift_ne w z hz))) h1
-
 end Circle
-
 namespace Cech
-
 variable {X : Type} [TopologicalSpace X] {I : Type} {U : I → Opens X}
-
-/-- Each transition function `γᵢⱼ` misses the point `wᵢⱼ` of the circle, on
-every test open. -/
-def AvoidsPoints (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) U)
-    (w : I → I → _root_.Circle) : Prop :=
-  ∀ (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (x : T), sec (γ.ev i j a b) x ≠ w i j
 
 /-- It suffices to check avoidance on the overlaps `Uᵢ ⊓ Uⱼ`. -/
 theorem avoidsPoints_of_overlap

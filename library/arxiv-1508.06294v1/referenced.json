@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Nuclear ground-state masses and deformations: FRDM(2012)",
+    "version": "v1 (text extraction uploaded, no PDF)",
+    "document_number": "arXiv:1508.06294v1, LA-UR-15-26310",
+    "date": "2015-08-13",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1508.06294v1.txt",
+    "sha256": "87564f95174c5059350def4acdaea9b2a4884585177ca05d4c27bdd5f4eaa049",
+    "bytes": 1226994,
+    "mtime": "2026-12-11T20:24:55Z",
+    "mimetype_sniffed": null,
+    "mimetype_source": "unrecognised"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1508.06294"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'; coordinator brief 2026-12-11). Licence not established; the arXiv abs page shows none to the agent. Copy held in litlfred/qou-private."
+  }
+}

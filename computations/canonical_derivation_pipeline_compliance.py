@@ -486,7 +486,7 @@ def _contract_witness_provenance(prov: dict[str, Any]) -> dict[str, Any]:
         "metric": (
             f"{missing} of {total} witnesses missing "
             f"engine/scriptFile/commitSha (completeness "
-            f"ratio {ratio:.3f})"
+            f"ratio {float(ratio):.3f})"
         ),
         "status": (
             "fail" if missing > 50 else

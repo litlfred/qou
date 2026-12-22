@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-braids-and-knots-chapter-thread",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:braids-and-knots-chapter-thread",
+  "kind": "prose",
+  "title": "The thread of this chapter",
+  "text": "braids-and-knots-chapter-thread.md",
+  "provenance": "authored"
+}

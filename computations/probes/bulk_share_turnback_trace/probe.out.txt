@@ -1,0 +1,20 @@
+tr_E_at_q0 0.497290545604916
+z_D_at_q0 0.612688037146465
+coulomb coulomb_energy_mev default cell
+shell fixed per nucleus from the production witness (rows_cache)
+P|all {'n': 2542, 'mean_abs_pct': '6.107', 'weighted_abs_pct': '4.554', 'median_signed_pct': '-5.34', 'rms_MeV': '52.71'}
+P|light A<=20 {'n': 95, 'mean_abs_pct': '15.79', 'weighted_abs_pct': '13.72', 'median_signed_pct': '-9.002', 'rms_MeV': '13.48'}
+P|medium 20<A<60 {'n': 325, 'mean_abs_pct': '11.36', 'weighted_abs_pct': '11.48', 'median_signed_pct': '-11.01', 'rms_MeV': '43.81'}
+P|heavy A>=60 {'n': 2122, 'mean_abs_pct': '4.869', 'weighted_abs_pct': '4.231', 'median_signed_pct': '-4.698', 'rms_MeV': '55.01'}
+T|all {'n': 2542, 'mean_abs_pct': '6.387', 'weighted_abs_pct': '4.846', 'median_signed_pct': '-5.647', 'rms_MeV': '55.82'}
+T|light A<=20 {'n': 95, 'mean_abs_pct': '15.89', 'weighted_abs_pct': '13.85', 'median_signed_pct': '-9.232', 'rms_MeV': '13.59'}
+T|medium 20<A<60 {'n': 325, 'mean_abs_pct': '11.59', 'weighted_abs_pct': '11.72', 'median_signed_pct': '-11.27', 'rms_MeV': '44.66'}
+T|heavy A>=60 {'n': 2122, 'mean_abs_pct': '5.165', 'weighted_abs_pct': '4.526', 'median_signed_pct': '-5.022', 'rms_MeV': '58.47'}
+L1|all {'n': 2542, 'mean_abs_pct': '2.906', 'weighted_abs_pct': '2.139', 'median_signed_pct': '-0.1293', 'rms_MeV': '31.23'}
+L1|light A<=20 {'n': 95, 'mean_abs_pct': '13.7', 'weighted_abs_pct': '10.5', 'median_signed_pct': '-0.952', 'rms_MeV': '12.1'}
+L1|medium 20<A<60 {'n': 325, 'mean_abs_pct': '6.188', 'weighted_abs_pct': '5.915', 'median_signed_pct': '-4.994', 'rms_MeV': '24.43'}
+L1|heavy A>=60 {'n': 2122, 'mean_abs_pct': '1.921', 'weighted_abs_pct': '1.953', 'median_signed_pct': '0.3528', 'rms_MeV': '32.72'}
+TL1|all {'n': 2542, 'mean_abs_pct': '2.888', 'weighted_abs_pct': '2.071', 'median_signed_pct': '-0.3106', 'rms_MeV': '29.97'}
+TL1|light A<=20 {'n': 95, 'mean_abs_pct': '13.7', 'weighted_abs_pct': '10.5', 'median_signed_pct': '-1.017', 'rms_MeV': '12.1'}
+TL1|medium 20<A<60 {'n': 325, 'mean_abs_pct': '6.256', 'weighted_abs_pct': '5.994', 'median_signed_pct': '-5.082', 'rms_MeV': '24.71'}
+TL1|heavy A>=60 {'n': 2122, 'mean_abs_pct': '1.889', 'weighted_abs_pct': '1.878', 'median_signed_pct': '0.1674', 'rms_MeV': '31.24'}

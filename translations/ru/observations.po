@@ -38,6 +38,26 @@ msgstr "Предсказания масс: методология и прове�
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
+msgid "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry"
+msgstr "Условные гипотезы: складчатая лестница Паули и кулоновская ГЦК-геометрия"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles"
+msgstr "Условные гипотезы: электрослабые неподвижные точки и девятинитевые сёдла первичного нуклеосинтеза"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations"
+msgstr "Условные гипотезы: портовые бюджеты, слабые $\\beta$-функционалы и лептонные соотношения"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts"
+msgstr "Условные гипотезы: изоспиновое расщепление нуклонов, связи дейтрона и радиационные сдвиги"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
 msgid "Mass predictions vs Feynman amplitudes"
 msgstr "Предсказания масс в сравнении с фейнмановскими амплитудами"
 
@@ -83,8 +103,13 @@ msgstr "Ядерная устойчивость"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Strangelet Stability and Deconfinement"
-msgstr "Устойчивость стрейнджлетов и деконфайнмент"
+msgid "Strangelet crossing energy and Hopf-diquark deconfinement"
+msgstr "Энергия пересечения страпельки и деконфайнмент хопфовых дикварков"
+
+#: folio/quantum-observable-universe/observations/observations.ts
+msgctxt "title"
+msgid "Colour-flavour-locked equation of state and neutron-star signatures"
+msgstr "Уравнение состояния с зацеплением цвета и аромата и наблюдаемые признаки нейтронных звёзд"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
@@ -113,15 +138,27 @@ msgstr "Сложность и интерпретация"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
-msgstr "Некоммутативная вероятность, q-ЦПТ и архимедов макроскопический предел"
+msgid "Markov-trace GNS subfactor and centred Hecke variance"
+msgstr "ГНС-подфактор следа Маркова и центрированная дисперсия Гекке"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
-msgid "Transcendence Falsifiability Signatures"
-msgstr "Сигнатуры фальсифицируемости трансцендентности"
+msgid "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures"
+msgstr "Макроскопическое гауссово размывание, затухание башни бран и признаки трансцендентности"
 
 #: folio/quantum-observable-universe/observations/observations.ts
 msgctxt "title"
 msgid "Interactive Simulations"
 msgstr "Интерактивные симуляции"
+
+#~ msgctxt "title"
+#~ msgid "Strangelet Stability and Deconfinement"
+#~ msgstr "Устойчивость стрейнджлетов и деконфайнмент"
+
+#~ msgctxt "title"
+#~ msgid "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit"
+#~ msgstr "Некоммутативная вероятность, q-ЦПТ и архимедов макроскопический предел"
+
+#~ msgctxt "title"
+#~ msgid "Transcendence Falsifiability Signatures"
+#~ msgstr "Сигнатуры фальсифицируемости трансцендентности"

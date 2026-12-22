@@ -1,0 +1,7 @@
+import { prose } from "../../schema/builders";
+
+/** Opening narrative (owner 2026-12-18: every chapter and section opens with an intro giving the thread of results). */
+export default prose({
+  label: "prose:surreals-zadachi-intro",
+  title: "ÐÐ°Ð´Ð°ÑÐ¸: birthdays of the aether parameters at $q = 1 + \\varepsilon$",
+});

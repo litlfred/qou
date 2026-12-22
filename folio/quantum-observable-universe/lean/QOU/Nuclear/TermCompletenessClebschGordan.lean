@@ -245,7 +245,7 @@ def RepIso.toLinearEquiv {ρ : CommRingRep R q ι} {σ : CommRingRep R q κ} (e 
     change (e.hom *ᵥ (e.inv *ᵥ w)) = w
     rw [Matrix.mulVec_mulVec, e.hom_inv, Matrix.one_mulVec]
 
-/-- **Coproduct `ρ ⊗ σ` over `[CommRing R]`** matching `QuantumSl2Fundamental.Rep.tensor`:
+/-- **Coproduct `ρ ⊗ σ` over `[CommRing R]`** matching `QuantumSl2RepAlgebra`'s `RepIn.tensor`:
 `Δ(E) = E ⊗ K + 1 ⊗ E`, `Δ(F) = F ⊗ 1 + K⁻¹ ⊗ F`, `Δ(K^{±1}) = K^{±1} ⊗ K^{±1}`. -/
 def tensor (ρ : CommRingRep R q ι) (σ : CommRingRep R q κ) : CommRingRep R q (ι × κ) where
   E := ρ.E ⊗ₖ σ.Kp + 1 ⊗ₖ σ.E
@@ -453,7 +453,7 @@ section FundamentalSelfDuality
 
 variable {R : Type*} [CommRing R]
 
-/-- **Fundamental `U_q(sl₂)` module `V` over `[CommRing R]`** matching `QuantumSl2Fundamental.fund`:
+/-- **Fundamental `U_q(sl₂)` module `V` over `[CommRing R]`**:
 `K = diag(q⁻¹, q)`, `E e₀ = e₁`, `F e₁ = e₀` (highest weight on `e₁`). -/
 def fundRep (R : Type*) [CommRing R] (q : Rˣ) : CommRingRep R q (Fin 2) where
   E := !![0, 0; 1, 0]
@@ -471,8 +471,7 @@ def fundRep (R : Type*) [CommRing R] (q : Rˣ) : CommRingRep R q (Fin 2) where
   EF_cleared := by
     ext i j; fin_cases i <;> fin_cases j <;> simp
 
-/-- **Textbook fundamental `U_q(sl₂)` module `V'` over `[CommRing R]`** matching
-`QuantumSl2Fundamental.fund'`: `K = diag(q, q⁻¹)`, `E e₁ = e₀`, `F e₀ = e₁`
+/-- **Textbook fundamental `U_q(sl₂)` module `V'` over `[CommRing R]`**: `K = diag(q, q⁻¹)`, `E e₁ = e₀`, `F e₀ = e₁`
 (highest weight on `e₀`). -/
 def fundRep' (R : Type*) [CommRing R] (q : Rˣ) : CommRingRep R q (Fin 2) where
   E := !![0, 1; 0, 0]

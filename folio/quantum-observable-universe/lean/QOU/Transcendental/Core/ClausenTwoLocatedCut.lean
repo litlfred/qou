@@ -1,5 +1,7 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.ClausenPiThirdConvergesTo
 import QOU.Transcendental.MathlibExt.Polylog.Clausen
+import QOU.Transcendental.MathlibExt.Polylog.Clausen.SummableClausenTwo
 import QOU.Transcendental.MathlibExt.Polylog.Clausen.Cl2PiDivTwoEqCatalanSeries
 /-!
 # The Polylog Clausen function `clausenTwo θ = ∑ sin(nθ)/n²` as a located cut

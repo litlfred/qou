@@ -63,7 +63,6 @@ is surjective between spaces of equal finite dimension `(n+1)!`. -/
 theorem heckeProduct_injective {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0)
     (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Function.Injective (heckeProduct q hq0 hq2 n) := by
-  classical
   haveI := finiteDimensional_hecke (K := K) q q⁻¹ n
   have hfr : Module.finrank K (Hecke K q q⁻¹ n)
       = Module.finrank K (∀ lam : Partition (n + 1),

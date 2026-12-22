@@ -379,6 +379,8 @@ def main() -> int:
         "comparison_only": {"kappa_star_MeV": "1.2084", "source": "PR #10932 diagnostic"},
         "fitted_parameters": 0,
     }
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(wit, script_path=__file__, engine=wit.get("engine") or "python")
     (HERE / "edge-isospin-channels.witness.json").write_text(json.dumps(wit, indent=1, ensure_ascii=False, default=str) + "\n")
     return 0 if all(ok for _, ok in checks) else 1
 

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-causal-chirality-sheaf",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:causal-chirality-sheaf",
+  "kind": "proof",
+  "title": "Proof: Chirality roots form a sheaf on the causal prefix site",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-causal-chirality-sheaf"
+  ],
+  "text": "causal-chirality-sheaf-proof.md",
+  "provenance": "authored"
+}

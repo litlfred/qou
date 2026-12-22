@@ -129,5 +129,5 @@ for A in AS:
     rows.append(r)
     print(r, flush=True)
 (HERE / "ball-matching.witness.json").write_text(json.dumps(q0_stamped({
-    "schema": "qou-probe-witness", "producer": "ball_matching_probe.py", "issue": 10973, "pr_conjecture": 11013,
+    "schema": "qou-probe-witness", "scriptFile": "ball_matching_probe.py", "issue": 10973, "pr_conjecture": 11013,
     "dps": 25, "data": {"rows": rows}}, "independent", 'ball-radius geometry; reads no q0 anchor'), indent=1, default=_mpf_json_default) + "\n")

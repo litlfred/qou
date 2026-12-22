@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#eef0f3);--mute:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e4e6ea,#262b35);--card:light-dark(#f6f7f9,#161a22);
---red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--k0:#0a5cff;--k1:#e6261f;--k2:#ffb400;--k3:#00a05a;--k4:#8a5cff}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#17181b);--ink:light-dark(#1f2328,#e9eaec);--mute:light-dark(#646a73,#9a9fa8);--line:light-dark(#e3e1dc,#2c2e33);--card:light-dark(#f2f0ec,#1f2125);--soft:light-dark(#e9e6e0,#2a2c31);
+--blue:light-dark(#257de0,#338ced);--green:light-dark(#008a17,#0aac23);--other:light-dark(#a3a7ae,#6b7078);
+--k0:light-dark(#257de0,#338ced);--k1:light-dark(#f47230,#e76624);--k2:light-dark(#00b894,#00a888);--k3:light-dark(#f2a600,#d28e05);--k4:light-dark(#ee7fac,#e24d8b);--k5:light-dark(#008a17,#0aac23);--k6:light-dark(#6a4ce2,#9887ef);--k7:light-dark(#ec4647,#eb6263)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -17,45 +18,45 @@ a{color:var(--blue)}code{overflow-wrap:anywhere;font-size:14px}
 header{padding:28px 16px 8px;max-width:1240px;margin:auto}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800}
 .sub{color:var(--mute);margin:0;max-width:70ch}
-.line{height:10px;background:var(--blue);margin:18px 0 0}
+.line{height:1px;background:var(--line);margin:20px 0 0}
 main{max-width:1240px;margin:auto;padding:0 16px 48px}
-.strip{display:flex;align-items:flex-end;gap:2px;height:170px;padding:12px 0 4px;border-bottom:3px solid var(--ink)}
+.strip{display:flex;align-items:flex-end;gap:8px;height:140px;padding:12px 0 4px;border-bottom:1px solid var(--line)}
 .wk{flex:1;display:flex;flex-direction:column-reverse;cursor:pointer;border:0;background:none;padding:0;height:100%;justify-content:flex-start}
-.wk span{display:block;width:100%}.wk:hover,.wk.on{outline:2px solid var(--ink);outline-offset:1px}
+.wk span{display:block;width:100%;border-top:2px solid var(--bg)}.wk span:last-child{border-radius:4px 4px 0 0}.wk:hover{background:var(--soft)}.wk.on{background:var(--soft);box-shadow:inset 0 -2px 0 var(--ink)}
 .ticks{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin:4px 0 14px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-bottom:14px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .tabs{display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap}
-.tabs button,.ctl select,.ctl input,.more{font:600 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs button,.ctl select,.ctl input,.more{font:600 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.tabs button:hover,.more:hover{border-color:var(--mute)}
 .tabs b{font-weight:800}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .ctl input{flex:1 1 260px;border-radius:10px;font-weight:400}
 .ctl select{border-radius:10px;font-weight:400}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .count{color:var(--mute);font-size:14px;margin:4px 0 8px}
 ul{list-style:none;margin:0;padding:0}
 li.r{border-top:1px solid var(--line)}
 li.r>button{all:unset;display:grid;grid-template-columns:7.5em 10px minmax(0,1fr) auto;gap:12px;align-items:baseline;width:100%;padding:12px 4px;cursor:pointer;box-sizing:border-box}
-li.r>button:focus-visible{outline:3px solid var(--amber)}
+li.r>button:focus-visible{outline:2px solid var(--blue)}li.r>button:hover{background:var(--card)}
 .d{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
 .dot{width:10px;height:10px;border-radius:50%;align-self:center}
 .t{font-weight:600}
 .badge{font-size:13px;color:var(--mute);white-space:nowrap}
 .st-superseded .t,.st-duplicate .t,.st-withdrawn .t{text-decoration:line-through;text-decoration-color:var(--mute);color:var(--mute)}
-.det{background:var(--card);border-left:6px solid var(--blue);padding:14px 16px;margin:0 0 12px;display:grid;gap:10px}
+.det{background:var(--card);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:14px 16px;margin:0 0 12px;display:grid;gap:10px}
 .det h3{margin:0;font-size:14px;color:var(--mute);font-weight:600}
 .det p{margin:0;max-width:75ch}
 .opts li{padding:2px 0}.opts .c{font-weight:700}.opts .c::before{content:"✓ ";color:var(--green)}.opts .n::before{content:"○ ";color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:2px 10px}
 .links li{font-size:15px}
-.q{display:none;font-style:italic;color:var(--mute);border-left:3px solid var(--amber);padding-left:10px}
+.q{display:none;font-style:italic;color:var(--mute);border-left:2px solid var(--line);padding-left:10px}
 body.showq .q{display:block}
 .toggle{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;min-height:44px}
 .toggle input{width:20px;height:20px}
 .empty{padding:28px 0;color:var(--mute)}
-li.ep{padding:16px 0 4px;font-weight:800;border-top:3px solid var(--ink)}li.ep small{font-weight:400;color:var(--mute);margin-left:8px}
+li.ep{padding:16px 0 4px;font-weight:800;border-top:1px solid var(--ink)}li.ep small{font-weight:400;color:var(--mute);margin-left:8px}
 li.ms{padding:8px 0;font-size:20px;font-weight:800}
 .in li.r>button{padding-left:28px}.in li.r>button .t::before{content:"↳ ";color:var(--mute)}
 .more{display:block;margin:16px auto}
@@ -100,11 +101,12 @@ const AUTH={"own-tap":"Own tap","own-words":"Own words","standing-rule":"Standin
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let D=[],byId={},view="closed",week=null,shown=19,open=new Set();
-const kinds=[];const color=k=>`var(--k${Math.max(0,kinds.indexOf(k))%5})`;
+const kinds=[];const KSLOT=["ruling","working-instruction","standing-rule","change-set","named-choice","editorial","research-direction","scope"];const color=k=>{const i=KSLOT.indexOf(k);return i<0?"var(--other)":`var(--k${i})`};
 const wkOf=d=>{const t=new Date(d+"T00:00:00Z");const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day);return t.toISOString().slice(0,10)};
 function init(data){
   D=data.sort((a,b)=>(b.decidedAt||b.raisedAt||"").localeCompare(a.decidedAt||a.raisedAt||"")||b.id.localeCompare(a.id));
   for(const r of D){byId[r.id]=r;if(!kinds.includes(r.kind))kinds.push(r.kind)}
+  kinds.sort((a,b)=>(KSLOT.indexOf(a)+1||99)-(KSLOT.indexOf(b)+1||99));
   const opt=(sel,vals,lab)=>{$(sel).insertAdjacentHTML("beforeend",vals.map(v=>`<option value="${esc(v)}">${esc(lab?lab[v]||v:v)}</option>`).join(""))};
   opt("kind",kinds,KIND);
   const tc={};for(const r of D)for(const t of r.topics||[])tc[t]=(tc[t]||0)+1;

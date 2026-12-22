@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2304.02527v2",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Quantum and classical spin network algorithms for $q$-deformed Kogut-Susskind gauge theories",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "basis": "arXiv abstract page https://arxiv.org/abs/2304.02527 licence link, read 2026-12-18. Not an open licence: arXiv may distribute, this folio may not. Referenced (fair-use) entry only; PDF not committed to public qou, held in litlfred/qou-private.",
+    "written_by": "alpha-s conditional literature ingest (2026-12-18)"
+  },
+  "meta": {
+    "doc_id": "arxiv-2304.02527v2",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-2304.02527v2.pdf",
+    "source_sha256": "8f3b2dc8a1f218f0d87ff568a406f00b25811c12287627d356d377b3dff7e126",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

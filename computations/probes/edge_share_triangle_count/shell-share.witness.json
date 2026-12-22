@@ -1,6 +1,8 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/edge_share_triangle_count/shell_probe.py",
+ "scriptFile": "computations/probes/edge_share_triangle_count/shell_probe.py",
+ "evaluatorCommit": "7462baabbb",
+ "evaluatorNote": "Preregistered test of the binding evaluator as merged by PR 12115 (computations/tetrahedral_3d_simplicial_binding.py at 7462baabbb). The production evaluator changed after this run, so a re-run on later main tests a different evaluator. Owner card 2026-12-19: keep as recorded.",
  "audit_only": true,
  "free_parameters": 0,
  "q0Anchor": "proton",

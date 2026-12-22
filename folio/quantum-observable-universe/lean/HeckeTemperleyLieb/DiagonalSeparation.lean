@@ -42,7 +42,6 @@ theorem single_self_mem_of_separating_of_isUnit (A : Subalgebra R (Matrix ι ι 
     (d : ι → V → R) (hmem : ∀ v : V, Matrix.diagonal (fun i => d i v) ∈ A)
     (hsep : ∀ i j : ι, i ≠ j → ∃ v : V, IsUnit (d i v - d j v)) (i : ι) :
     Matrix.single i i (1 : R) ∈ A := by
-  classical
   -- a separating index for every `j`, total (arbitrary and unused at `j = i`)
   have htot : ∀ j : ι, ∃ v : V, j ≠ i → IsUnit (d i v - d j v) := by
     intro j

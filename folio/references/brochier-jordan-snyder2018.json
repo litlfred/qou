@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brochier-jordan-snyder2018",
+  "type": "article",
+  "title": "On dualizability of braided tensor categories",
+  "author": [
+    {
+      "family": "Brochier",
+      "given": "Adrien"
+    },
+    {
+      "family": "Jordan",
+      "given": "David"
+    },
+    {
+      "family": "Snyder",
+      "given": "Noah"
+    }
+  ],
+  "container-title": "Compositio Mathematica",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "number": "arXiv:1804.07538",
+  "URL": "https://arxiv.org/abs/1804.07538",
+  "DOI": "10.1112/S0010437X20007630",
+  "note": "ACCESS: arXiv abstract page opened 2026-12-18 (title, authors, year, identifiers from it); licence not checked; light ingest, nothing placed in library/. E2-algebras = braided tensor categories; dualizability. Bridge A prior art. Journal name from the DOI prefix; volume/pages UNVERIFIED."
+}

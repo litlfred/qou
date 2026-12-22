@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-assembly share test on corpus Coulomb (PREREGISTRATION_CORPUS_COULOMB.md). Needs evaluator in /tmp/ev (== origin/main)."""
+"""One-assembly share test on corpus Coulomb (PREREGISTRATION_CORPUS_COULOMB.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 import statistics, json
 from common import *
 RULES=("R0","R1","N1","N5")
@@ -33,4 +33,4 @@ for col in ("A","B"):
     o["max_perA_band"]={r:max(abs(statistics.median([x[r+"_"+col] for x in vs])) for A,vs in byA.items() if A>=7) for r in RULES}
     out[col]=o
 print(json.dumps(out,indent=1,default=str))
-(HERE/"corpus-coulomb-share.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/corpus_coulomb_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","coulomb":"coulomb_energy.coulomb_energy_mev","result":out},indent=1,default=str)+"\n")
+(HERE/"corpus-coulomb-share.witness.json").write_text(json.dumps({"schema":"witness/v1","scriptFile":"computations/probes/edge_share_triangle_count/corpus_coulomb_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","coulomb":"coulomb_energy.coulomb_energy_mev","result":out},indent=1,default=str)+"\n")
