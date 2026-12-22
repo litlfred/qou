@@ -360,7 +360,7 @@
   "QOU/Transcendental/MathlibExt/WeierstrassFactorEstimate.lean": 7,
   "QOU/Transcendental/Nuclear/AfreeThetaConstraintReal.lean": 1,
   "QOU/Transcendental/Nuclear/BarEvenJetArchimedean.lean": 0,
-  "QOU/Transcendental/Nuclear/BetaVertexBudget.lean": 2,
+  "QOU/Transcendental/Nuclear/BetaVertexBudget.lean": 0,
   "QOU/Transcendental/Nuclear/BondScaleUniversality.lean": 2,
   "QOU/Transcendental/Nuclear/BondWordOptionsReal.lean": 2,
   "QOU/Transcendental/Nuclear/BraidImageEigenphaseExclusion.lean": 8,

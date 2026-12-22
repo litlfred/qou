@@ -5675,6 +5675,8 @@ import QOU.Transcendental.Nuclear.BarOddLadderShape.EventuallySignFlipA
 import QOU.Transcendental.Nuclear.BarOddLadderShape.EventuallySignFlipS
 import QOU.Transcendental.Nuclear.BarOddLadderShape.HasDerivAtSAtQstar
 import QOU.Transcendental.Nuclear.BetaVertexBudget
+import QOU.Transcendental.Nuclear.BetaVertexBudget.QbetaBLt
+import QOU.Transcendental.Nuclear.BetaVertexBudget.VertexNeededB
 import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
 import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Transcendental.Nuclear.BondScaleUniversality
