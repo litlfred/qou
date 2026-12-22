@@ -12,7 +12,7 @@ export default conjecture({
       kind: "status",
       date: "2026-12-22",
       body:
-        "Narrowed (owner card 2026-12-22 10:57Z, \"PR and narrow the conjecture\"; owner 10:59Z, \"We are supposed to work over quadratic extension of vacuum ring with q\"): the conjecture is now a condition on the vacuum ring, delta + 2 or delta - 2 a unit square, Lean class `VacuumRingLoopSquare`, no instance. prop:vacuum-ring-sqrt-q-criterion proves it equivalent, over a domain, to a unit square root of q in the aether ring `AetherExt K δ` (`vacuumRingSqrtQ_iff`), and refutes it at the Kauffman value A = 2 over Q. Issue #17190.",
+        "Narrowed (owner card 2026-12-22 10:57Z, \"PR and narrow the conjecture\"; owner 10:59Z, \"We are supposed to work over quadratic extension of vacuum ring with q\"): the conjecture is now a condition on the vacuum ring, over any commutative ring: epsilon^2 = 1 and a unit t with t^2 = delta + 2 epsilon (over a domain, delta + 2 or delta - 2 a unit square), Lean class `VacuumRingLoopSquare`, no instance. prop:vacuum-ring-sqrt-q-criterion proves it equivalent, over any commutative ring (owner 11:19Z, \"And what not commring R?\"), to a unit square root of q in the aether ring `AetherExt K δ` (`vacuumRingSqrtQ_iff`), and refutes it at the Kauffman value A = 2 over Q. Issue #17190.",
     },
     {
       kind: "note",

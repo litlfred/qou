@@ -16,7 +16,7 @@ export default proposition({
     {
       kind: "status",
       date: "2026-12-22",
-      body: "Machine-checked (lean-direct, `0` `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only) over the canonical aether ring `AetherExt K δ` (owner ruling 2026-12-17) in `QOU/Observations/VacuumRingSqrtQCriterion.lean`: `one_add_sq`, `sub_one_sq`, `qRoot_relation`, `sqrt_of_loopSquare`, `loopSquare_of_sqrt`, `exists_mul_self_eq_qRoot_iff`, `qRoot_isUnit`, `vacuumRingSqrtQ_iff`, `kauffman_add_two`, `kauffman_sub_two`, `kauffman_root`, `not_loopSquare_at_A_two`, `not_vacuumRingSqrtQ_at_A_two`. Owner card 2026-12-22 10:57Z, \"PR and narrow the conjecture\"; owner 10:59Z, \"We are supposed to work over quadratic extension of vacuum ring with q\". Issue #17190.",
+      body: "Machine-checked (lean-direct, `0` `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound` only) over the canonical aether ring `AetherExt K δ` (owner ruling 2026-12-17) in `QOU/Observations/VacuumRingSqrtQCriterion.lean`: `one_add_sq`, `sub_one_sq`, `qRoot_relation`, `sqrt_of_loopSquare`, `loopSquare_of_sqrt`, `exists_mul_self_eq_qRoot_iff` (any commutative ring), `loopSquare_iff_of_isDomain`, `qRoot_isUnit`, `vacuumRingSqrtQ_iff`, `kauffman_add_two`, `kauffman_sub_two`, `kauffman_root`, `not_loopSquare_at_A_two`, `not_vacuumRingSqrtQ_at_A_two`. Owner card 2026-12-22 10:57Z, \"PR and narrow the conjecture\"; owner 10:59Z, \"We are supposed to work over quadratic extension of vacuum ring with q\"; owner 11:19Z, \"And what not commring R?\". Issue #17190.",
     },
   ],
 });
