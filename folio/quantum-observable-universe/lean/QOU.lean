@@ -6097,6 +6097,8 @@ import QOU.Transcendental.Nuclear.WindingGFTransform.SummableWindingOfSqDominate
 import QOU.Transcendental.Observations.BraneTowerResolvent
 import QOU.Transcendental.Observations.BraneTowerResolvent.PlusTowerNotSummable
 import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
+import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal.EnergyPerAreaDerivPi
+import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal.ForcePerAreaOfFunctor
 import QOU.Transcendental.Observations.ConjecturesReal
 import QOU.Transcendental.Observations.ConjecturesReal.ClassicalLimitConst
 import QOU.Transcendental.Observations.ConjecturesReal.ClassicalLimitId
