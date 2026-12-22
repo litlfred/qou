@@ -35,8 +35,8 @@ from codata_constants import M_E_MEV
 from hecke_engine import HeckeRational
 from q_parameter import Q_50_DIGIT_STR, Q_RAT_DEN, Q_RAT_NUM
 
-mp.mp.dps = 60
-CODATA_NP_MEV = mp.mpf("1.29333378")  # CODATA 2022 neutron−proton mass diff
+with mp.workdps(max(60, mp.mp.dps)):
+    CODATA_NP_MEV = mp.mpf("1.29333378")  # CODATA 2022 neutron−proton mass diff
 
 
 def _engine_phi_product(order):
@@ -73,6 +73,11 @@ def _closed_forms():
 
 
 def main() -> None:
+    with mp.workdps(max(60, mp.mp.dps)):
+        _run_main()
+
+
+def _run_main() -> None:
     q, cf_uud, cf_udd = _closed_forms()
 
     print("(a) |ΔΦ| cross-method @ 50 dps")

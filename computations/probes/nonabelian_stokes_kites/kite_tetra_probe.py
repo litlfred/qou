@@ -76,15 +76,15 @@ out["shape z' = 1/(1-z) equals z"] = sp.simplify(1/(1 - zr) - zr) == 0
 out["shape z'' = 1-1/z equals z"] = sp.simplify(1 - 1/zr - zr) == 0
 out['edge eq z^2 z\' w^2 w\' (w=z) = 1'] = sp.simplify(zr**2*(1/(1-zr))*zr**2*(1/(1-zr))) == 1
 # Bloch-Wigner at 80 dps (mpmath, not float64)
-mp.mp.dps = 80
-def D(x):
-    return mp.im(mp.polylog(2, x)) + mp.arg(1 - x) * mp.log(abs(x))
-zz = mp.exp(1j * mp.pi / 3)
-vol = 2 * D(zz)
-cl2 = mp.clsin(2, mp.pi / 3)
-out['2 D(e^{i pi/3}) (80 dps)'] = mp.nstr(vol, 40)
-out['2 Cl2(pi/3)    (80 dps)'] = mp.nstr(2 * cl2, 40)
-out['|2D - 2Cl2|'] = mp.nstr(abs(vol - 2 * cl2), 5)
+with mp.workdps(max(80, mp.mp.dps)):
+    def D(x):
+        return mp.im(mp.polylog(2, x)) + mp.arg(1 - x) * mp.log(abs(x))
+    zz = mp.exp(1j * mp.pi / 3)
+    vol = 2 * D(zz)
+    cl2 = mp.clsin(2, mp.pi / 3)
+    out['2 D(e^{i pi/3}) (80 dps)'] = mp.nstr(vol, 40)
+    out['2 Cl2(pi/3)    (80 dps)'] = mp.nstr(2 * cl2, 40)
+    out['|2D - 2Cl2|'] = mp.nstr(abs(vol - 2 * cl2), 5)
 
-for k, v in out.items():
-    print(f'{k}: {v}')
+    for k, v in out.items():
+        print(f'{k}: {v}')
