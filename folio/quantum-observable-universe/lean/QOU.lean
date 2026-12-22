@@ -4206,6 +4206,7 @@ import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.Kappa41Relation
 import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.KappaTailAnnihilated
 import QOU.Transcendental.BringsSurface.OhtsukiKappaDependence.Ohtsuki41GradeZero
 import QOU.Transcendental.BringsSurface.QRHReebPeriodicityAndExplicitTail
+import QOU.Transcendental.BringsSurface.SWPeriodResidueSum
 import QOU.Transcendental.BringsSurface.ScratchZeta5
 import QOU.Transcendental.BringsSurface.ScratchZeta5.Zeta5Reductions
 import QOU.Transcendental.BringsSurface.ScratchZeta5.GaussSum5Reduced
