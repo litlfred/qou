@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T18:31:52Z
+updated_at: 2026-12-22T20:24:46Z
 parent: qou-tnz0
 ---
 
@@ -31,3 +31,5 @@ Claimed by thread "Clear stalled milestone items, part 2". Census on current mai
 The algebra of CechPLComplex, CechEdgeSubdiv, CechSubdivMesh and CechGenus4Space moved to QOU/Core/Cech (SimplexPieces, EdgeSubdivMaps, SquaredLength) over an ordered commutative ring; CechGenus4Space now uses the general complex instead of its own copy. All 60 affected modules compile. PR waits on the owner's card. Largest left: SmoothVectorFields 27, PLDeltaMove 22, CechChernGoodCoverLift 20, PLMoveVertexNear 20, PLRegularProjection 18, CechSubdivCover 18, PLParamSample 17, PLC1Bridge 17, PLAlexander 17. LocalCocycleTransport is on PR 16069.
 
 2026-12-22: first batch is in PR #17495 (issue #17494), checks green; waits on the owner's merge card.
+
+2026-12-22: second batch on branch claude/polygon-link-algebra-2026-12-22 (commit 1ee37ac179), no PR until the owner's card is answered. Corner, triangle and projection algebra of polygonal links over ordered commutative rings; strand-polygon and re-indexing lemmas out of the transcendental folder; 26 chain modules removed. 125 dependents compile, 14 ratchets clean, KG check passes. Next: PLDeltaMove, PLParamSample, PLC1Bridge, PLAlexander, SmoothVectorFields; PLListPolygon, PLCollinear and PLMoveVertex still over the reals.
