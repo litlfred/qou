@@ -2,13 +2,13 @@
 # qou-lzzi
 $schema: bean/1.0.0
 title: 'Route C M3: the pretzel''s level-2 Stokes matrix and the s(x) adjoint-weight test'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T17:46:35Z
-updated_at: 2026-12-22T11:16:12Z
+updated_at: 2026-12-22T11:28:12Z
 parent: qou-v2om
 ---
 
@@ -146,3 +146,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8334, closed o
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-14: "audit(qou-lzzi): close the obvious escape -- sigma cannot cancel in the pairing"). The work may be partly or fully done. Read the bean before you close it.
 
 _2026-12-22T11:16:12Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open, released.** No work on main since its last recorded section; what remains is a derivation, a re-scope of content, or a new probe, which needs the owner's pick under the ask-before-changing rule. The owner's lane card (2026-12-22, "Fix the three defects, keep rest") keeps research beans open with a note.
+Checked against qou `main` at `7411057e3e`.
