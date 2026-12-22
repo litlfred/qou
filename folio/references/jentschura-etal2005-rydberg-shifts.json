@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jentschura-etal2005-rydberg-shifts",
+  "type": "article-journal",
+  "title": "Relativistic and radiative energy shifts for Rydberg states",
+  "author": [
+    {
+      "family": "Jentschura",
+      "given": "U. D."
+    },
+    {
+      "family": "Le Bigot",
+      "given": "E.-O."
+    },
+    {
+      "family": "Evers",
+      "given": "J."
+    },
+    {
+      "family": "Mohr",
+      "given": "P. J."
+    },
+    {
+      "family": "Keitel",
+      "given": "C. H."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "number": "arXiv:physics/0406015",
+  "note": "ACCESS: arXiv open access; ingested to library/arxiv-physics-0406015v1/ (owner upload 2026-12-19). Journal: J. Phys. B 38 (2005) S97-S105, doi 10.1088/0953-4075/38/2/008 (from the arXiv record). Relevance: large-n expansions of ln k0 for S, P and circular states (eqs. 9-11); fitted 1/n coefficient 0.000000(5) for S and P."
+}
