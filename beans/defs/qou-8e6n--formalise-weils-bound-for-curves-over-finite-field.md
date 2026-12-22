@@ -60,3 +60,12 @@ QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 
   function field F/F_q via Mathlib's Dedekind/HeightOneSpectrum machinery on the integral closures
   of F_q[x] and F_q[1/x]; divisors, L(D), Riemann's inequality; Weil repartitions for
   Riemann–Roch; then Bombieri's proof of RH; then rationality/functional equation and IsWeilZeta.
+
+- 2026-12-22 (later): M3 Riemann–Roch done in scratch, sorry-free, axioms propext/choice/Quot.sound.
+  `RiemannRoch.riemannRoch`: F finite separable over k(x), k algebraically closed in F; two charts
+  (integral closures of k[x] and of the degree ≤ 0 ring at infinity); genus g = dim H¹(0); there is W
+  with l(D) − l(W − D) = deg D + 1 − g for all D, deg W = 2g − 2, l(W) = g. Route: Euler
+  characteristic by induction on divisors, deg (f) = 0, Weil differentials Ω(A) = (U₁ + U₂)^⊥,
+  Ω is an F-line (Riemann count), canonical divisor = largest A with ω ∈ Ω(A). 17 files, ~2,040 lines,
+  copies in the project folder weil-riemann-roch/ (R1–R16, T1). Not yet in the repo: waits for #17603.
+  Next: Frobenius and Bombieri's upper bound, then constant field extensions and the zeta function.
