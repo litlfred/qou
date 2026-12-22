@@ -12,7 +12,7 @@
   ],
   "label": "rem:q-angular-momentum-interpretation",
   "kind": "remark",
-  "title": "Jones polynomial connection, building block values, and nuclear $q$-angular momentum",
+  "title": "Jones polynomial connection, building block values, and $q$-angular momentum of block links",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-q-angular-momentum"
   ],

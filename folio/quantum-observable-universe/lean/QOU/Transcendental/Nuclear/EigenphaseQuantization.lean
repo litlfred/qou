@@ -75,6 +75,8 @@ Scope (b) — a structural exclusion citing a proved invariant (`Real.cos_le_one
 not a numerical miss.  What it does *not* say: that the ladder is wrong, or that
 no `Q_β` closure exists.  It says the gap lives in the **base**, not in any rung,
 so the `Q_β` L2 residual is not a phase problem and must not be worked as one.
+
+Archimedean step: T3 `cos_rung_lt_of_base_short`. The remaining 5 statement(s) of this file are one per module in the `EigenphaseQuantization/` chain; import `QOU.Transcendental.Nuclear.EigenphaseQuantization.BraidEigenphaseQuantized` for all of them.
 -/
 
 namespace QOU.QBeta.EigenphaseQuantization
@@ -101,38 +103,6 @@ theorem cos_rung_lt_of_base_short
     _ = Qbase * d := by ring
     _ < Qtarget := hshort
 
-/-- The same statement with the damping factor written as `1 - u^2`, the shape
-the committed ladder actually uses at `c₂ = -1`. -/
-theorem cos_rung_lt_of_base_short_ladder
-    {Qbase Qtarget u α : ℝ}
-    (hQ : 0 < Qbase) (hu : u ^ 2 < 1)
-    (hshort : Qbase * (1 - u ^ 2) < Qtarget) :
-    Qbase * Real.cos α * (1 - u ^ 2) < Qtarget :=
-  cos_rung_lt_of_base_short hQ (by linarith) hshort
-
-/-- **Quantization of a `q`-uniform braid-image eigenphase on `V_(2,1)`.**
-
-A character of the braid image lies in `ℤ[q,q⁻¹]`; if it is additionally bounded
-on `(0,∞)` it is a constant integer, and on the two-dimensional irrep the bound
-is `2`.  So `2 cos α` is an integer in `[-2,2]`, leaving five possible cosines. -/
-theorem two_cos_eq_int_cases {α : ℝ} {c : ℤ}
-    (h : 2 * Real.cos α = (c : ℝ)) :
-    Real.cos α = -1 ∨ Real.cos α = -1/2 ∨ Real.cos α = 0
-      ∨ Real.cos α = 1/2 ∨ Real.cos α = 1 := by
-  have hlo : (-2 : ℝ) ≤ (c : ℝ) := by
-    have := Real.neg_one_le_cos α; linarith
-  have hhi : ((c : ℝ)) ≤ 2 := by
-    have := Real.cos_le_one α; linarith
-  have hlo' : (-2 : ℤ) ≤ c := by exact_mod_cast hlo
-  have hhi' : c ≤ 2 := by exact_mod_cast hhi
-  interval_cases c <;> push_cast at h <;>
-    first
-      | (left; linarith)
-      | (right; left; linarith)
-      | (right; right; left; linarith)
-      | (right; right; right; left; linarith)
-      | (right; right; right; right; linarith)
-
 /-- A real strictly between two consecutive integers is not an integer.
 
 This is the exclusion mechanism: the required phase has
@@ -143,21 +113,6 @@ theorem not_isInt_of_mem_Ioo_one_two {x : ℝ} (h1 : 1 < x) (h2 : x < 2) :
   have hc1 : (1 : ℤ) < c := by exact_mod_cast h1
   have hc2 : c < (2 : ℤ) := by exact_mod_cast h2
   omega
-
-/-- **The required ladder phase is not a `q`-uniform braid-image eigenphase.**
-
-Given only that `2 cos α` lies strictly between `1` and `2` — which is what the
-measured `α_req` satisfies, `2 cos α_req = 1.99725…` — the phase cannot be the
-eigenphase of any braid-image matrix on `V_(2,1)` that is elliptic uniformly in
-`q`, because such a character is a constant *integer*.
-
-Note this covers a **constant** `α` as well as a `q`-varying one, which is
-exactly the case the boundedness-only argument leaves open. -/
-theorem not_braid_eigenphase_of_two_cos_mem_Ioo {α : ℝ}
-    (h1 : 1 < 2 * Real.cos α) (h2 : 2 * Real.cos α < 2) :
-    ¬ ∃ c : ℤ, 2 * Real.cos α = (c : ℝ) :=
-  not_isInt_of_mem_Ioo_one_two h1 h2
-
 
 /-! ### The five-element PHASE set, and why Kronecker is not load-bearing
 
@@ -190,45 +145,5 @@ functions ⟹ finitely many monic integer polynomials of that degree and height
 ⟹ pigeonhole on powers ⟹ finite order. Days, not hours — and for a
 generalisation nothing downstream consumes.
 -/
-
-/-- **The five-element phase set.** On `[0, π]`, the five quantised cosine
-values pin `α` to exactly `{0, π/3, π/2, 2π/3, π}`.
-
-`Real.injOn_cos` is what makes this an equality rather than a containment. -/
-theorem phase_quantized {α : ℝ} (hmem : α ∈ Set.Icc 0 π)
-    (h : Real.cos α = -1 ∨ Real.cos α = -1/2 ∨ Real.cos α = 0
-      ∨ Real.cos α = 1/2 ∨ Real.cos α = 1) :
-    α = 0 ∨ α = π/3 ∨ α = π/2 ∨ α = 2*π/3 ∨ α = π := by
-  have hpi := Real.pi_pos
-  have h0 : (0:ℝ) ∈ Set.Icc 0 π := ⟨le_refl _, le_of_lt hpi⟩
-  have h3 : π/3 ∈ Set.Icc 0 π := ⟨by linarith, by linarith⟩
-  have h2 : π/2 ∈ Set.Icc 0 π := ⟨by linarith, by linarith⟩
-  have h23 : 2*π/3 ∈ Set.Icc 0 π := ⟨by linarith, by linarith⟩
-  have hp : π ∈ Set.Icc 0 π := ⟨le_of_lt hpi, le_refl _⟩
-  have hcos23 : Real.cos (2*π/3) = -(1/2) := by
-    have e : (2 * π / 3) = π - π / 3 := by ring
-    rw [e, Real.cos_pi_sub, Real.cos_pi_div_three]
-  rcases h with h | h | h | h | h
-  · right; right; right; right
-    exact Real.injOn_cos hmem hp (by rw [h, Real.cos_pi])
-  · right; right; right; left
-    exact Real.injOn_cos hmem h23 (by rw [h, hcos23]; ring)
-  · right; right; left
-    exact Real.injOn_cos hmem h2 (by rw [h, Real.cos_pi_div_two])
-  · right; left
-    exact Real.injOn_cos hmem h3 (by rw [h, Real.cos_pi_div_three])
-  · left
-    exact Real.injOn_cos hmem h0 (by rw [h, Real.cos_zero])
-
-/-- **The corpus's Part-1 conclusion, as one theorem.**  A `q`-uniform
-braid-image eigenphase on `V_(2,1)` — i.e. one whose character is a constant
-integer — lies in `{0, π/3, π/2, 2π/3, π}`.
-
-This is the `d = 2` case and it needs no Kronecker step; see the section
-docstring above. -/
-theorem braid_eigenphase_quantized {α : ℝ} {c : ℤ}
-    (hmem : α ∈ Set.Icc 0 π) (h : 2 * Real.cos α = (c : ℝ)) :
-    α = 0 ∨ α = π/3 ∨ α = π/2 ∨ α = 2*π/3 ∨ α = π :=
-  phase_quantized hmem (two_cos_eq_int_cases h)
 
 end QOU.QBeta.EigenphaseQuantization

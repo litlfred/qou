@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-09-03T04:48:37.302913+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "computedAt": "2026-12-20T21:53:53.495892+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "std_character_is_2_h_h_minus1_minus1_0",
@@ -38,26 +38,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 29,
   "computation": "nf-channel-exact-repair-options",
   "scriptFile": "nf_channel_exact_repair_options_probe.py",
-  "scriptHash": "1ef21f07ab7f",
-  "scriptCommitSha": "56b499230346e0ee6c8b854fe198ae1fc811fa8f",
+  "scriptHash": "5eef8fc43d92",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

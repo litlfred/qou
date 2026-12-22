@@ -534,15 +534,31 @@ function isConjectureBlock(leanAbs: string): boolean {
 
 const TRIVIAL_BODY = /^\s*(trivial|by\s+trivial|sorry|by\s+sorry|⟨⟩|by\s+exact\s+trivial)\s*$/;
 
+/** Do the first and last characters of `s` form one matching bracket pair? */
+function enclosed(s: string): boolean {
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    if ("([{⟨⦃".includes(s[i])) depth++;
+    else if (")]}⟩⦄".includes(s[i])) depth--;
+    if (depth === 0) return i === s.length - 1;
+  }
+  return false;
+}
+
 /** Split on top-level `∧`, ignoring any nested inside brackets. */
 function splitTopLevelAnd(s: string): string[] {
+  return splitTopLevel(s, "∧");
+}
+
+/** Split on a top-level separator, ignoring any nested inside brackets. */
+function splitTopLevel(s: string, sep: string): string[] {
   const parts: string[] = [];
   let depth = 0;
   let cur = "";
   for (const c of s) {
     if ("([{⟨⦃".includes(c)) depth++;
     else if (")]}⟩⦄".includes(c)) depth--;
-    if (c === "∧" && depth === 0) {
+    if (c === sep && depth === 0) {
       parts.push(cur);
       cur = "";
       continue;
@@ -574,6 +590,21 @@ function reflexiveKind(s: string): "plain" | "ascribed" | "true" | null {
   const nr = unascribeLit(rhs);
   if (nl && nl === nr && (nl !== lhs || nr !== rhs)) return "ascribed";
   return null;
+}
+
+/**
+ * Is this proposition `∃ …, True`, bare or parenthesised, possibly under one
+ * leading `∀ …,`? The `True` must be the whole body: `∃ k, True ∧ e k = m`
+ * and `∃ k, p k ∨ True` are not this shape.
+ */
+function isExistsTrue(s: string): boolean {
+  let t = s.trim();
+  if (t.startsWith("(") && splitTopLevel(t, ",").length === 1 && enclosed(t))
+    t = t.slice(1, -1).trim();
+  if (t.startsWith("∀")) t = splitTopLevel(t, ",").slice(1).join(",").trim();
+  if (!t.startsWith("∃")) return false;
+  const parts = splitTopLevel(t, ",");
+  return parts.length >= 2 && parts[parts.length - 1] === "True";
 }
 
 function detectTrivialTrue(
@@ -684,6 +715,14 @@ function detectTrivialTrue(
       // both are tautologies asserting nothing. Paren-stripped so a `∨ True`
       // nested inside a real conjunct is not a false positive.
       if (/^∃.*\bTrue\s*$/.test(conclTA)) {
+        return mk(d, "proof-no-trivial-true", "exists-true-tautology", false);
+      }
+      // The same claim behind a `∀`, or as every conjunct of a conjunction
+      // (bean `qou-si72`). One conjunct with content is enough to pass.
+      // The length test matters: an unparsed conclusion splits into no parts,
+      // and `every` holds on an empty list.
+      const claims = splitTopLevelAnd(conclTA);
+      if (isExistsTrue(conclTA) || (claims.length > 0 && claims.every(isExistsTrue))) {
         return mk(d, "proof-no-trivial-true", "exists-true-tautology", false);
       }
       let bare = conclTA, prev = "";
@@ -2970,6 +3009,23 @@ function detectTrivialTypeMismatch(d: Decl): Hit | undefined {
   return mk(d, "proof-no-trivial-type-mismatch", "term-trivial-nontrue-type", false);
 }
 
+/** A `theorem` (or `lemma`, …) whose declared type is `Prop` — or any
+ * other universe, `Type _` / `Sort _`, possibly after binders or arrows — is
+ * a proposition, not a proof of one. Lean rejects it ("type of theorem … is
+ * not a proposition"), so like the detector above this is a guaranteed error,
+ * not a heuristic. It is the mirror of `def`-disguised-`True`: a `def` wearing
+ * a `theorem` label. The fix is to make it a `def … : Prop` that states the
+ * claim about its subject (bean `qou-4ekg`, which fixed the two instances). */
+const THEOREM_KIND = /^(theorem|lemma|proposition|corollary)\b/;
+const UNIVERSE_CONCLUSION =
+  /(?:^|→\s*)(?:Prop|Type\*?|Sort\*?|(?:Type|Sort)\s+[\w_.()+ ]+)\s*$/;
+function detectTheoremReturningProp(d: Decl): Hit | undefined {
+  if (!THEOREM_KIND.test(d.kind)) return undefined;
+  const concl = conclusionTypeAscription(d.sig).replace(/\s+/g, " ").trim();
+  if (!concl || !UNIVERSE_CONCLUSION.test(concl)) return undefined;
+  return mk(d, "proof-no-trivial-type-mismatch", "theorem-returning-prop", false);
+}
+
 /** Lean 4 requires every `import` to precede all commands (a `/-!` module
  * docstring counts as a command). A `/-!`-before-`import`, or any command
  * before an `import`, is a hard parse error — the file never compiles. Latent
@@ -3100,6 +3156,7 @@ function scanFile(absPath: string, onlyCat: Category | undefined): Hit[] {
     push(detectFalsePremise(d));
     push(detectProvableAxiom(d, origLines));
     push(detectTrivialTypeMismatch(d));
+    push(detectTheoremReturningProp(d));
     // Conjecture-discipline *content* detectors operate on the
     // `class`/`structure` carrier + its raw doc block. The primary-vs-
     // dependent classification is NOT a per-file check — it is derived

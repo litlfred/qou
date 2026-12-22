@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-03T04:44:48.324603+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-21T11:38:46.965033+00:00",
+  "commitSha": "290d0e9f32eb517efd4fccbf993796fd87c02a9a",
   "assertions": [
     {
       "name": "A1_three_fold_tie_is_an_identity_in_q",
@@ -54,26 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 29,
+  "durationMs": 11,
   "computation": "binding_window_is_a_dual_vertex_hysteresis_probe",
   "scriptFile": "binding_window_is_a_dual_vertex_hysteresis_probe.py",
-  "scriptHash": "b3a02b120ff5",
-  "scriptCommitSha": "e284e262f79ba2fc079f5a32d70b7c092087cd98",
+  "scriptHash": "940194ee5e7b",
+  "scriptCommitSha": "ec9b041c0b7560eb54a92535c115a78dbc2e5b8d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -83,6 +84,109 @@
   },
   "description": "Dissolves the question of why the substrate sits on the critical face of the binding LP. Two boundaries were conflated. In cost space the Markov cost lies on the boundary at EVERY q, because the argmin of t_i/G[i,2] is 3-fold tied on {s1, L+, L-} by the identity G[3,2] = z G[2,2] (residual 1.2e-31 at 40 dps) — the Markov property written in the Gram — so there is no fine-tuning of q_0. In q, what turns binding on is that the proton and neutron each switch dual vertex from lam e_2 to e_0 at their own h (0.47718474189158 and 0.56984033), and the binding window is exactly the interval between, matching to 4e-15 and 4.4e-8 the edges bisected independently from the gap in nfold_ip_coupling_duality_gap_probe. Binding is the split between the two nucleons' transitions. q_0 sits a factor 2.28 below the first one with margins of +9.33% and +23.29%, so the zero is robust. Also corrects an earlier over-reading: t = G e_1 is neither necessary nor sufficient for the zero — rows 1, 3, 5 of G open gaps and 150/150 random costs Gw do too; its actual role is to make e_0 a dual vertex with all six rows tight.",
   "data": {
+    "lp_duals": {
+      "proton": {
+        "lp_form": "gram-cover",
+        "lp_statement": "min c.x s.t. G x >= b, x >= 0; dual max b.y s.t. G^T y <= c, y >= 0",
+        "backend": "mpmath-simplex",
+        "precision_bits": 167,
+        "input_precision": "float64",
+        "x_star": [
+          "0.0",
+          "0.0",
+          "0.94905729244970362547686688904981818852079999138015",
+          "0.21394091627692657368174817277262103614812235769823",
+          "0.085964290063933442113918097600161585410349305224973",
+          "0.0"
+        ],
+        "y_star": [
+          "0.0",
+          "0.0",
+          "0.54312042411829703740322978481761492361964802890609",
+          "1.4083238398182652505072561264124561545696955018797e-16",
+          "1.4083238398182652505072561264124561545696955017338e-16",
+          "0.0"
+        ],
+        "active_set": [
+          2,
+          3,
+          4
+        ],
+        "primal_obj": "0.69405645463693254535455514809433137927991574538251",
+        "dual_obj": "0.69405645463693254535455514809433137927991574538251",
+        "duality_gap": "7.7788e-62",
+        "primal_infeasibility": "0.0",
+        "dual_infeasibility": "0.0",
+        "complementary_slackness": "1.0955e-77"
+      },
+      "neutron": {
+        "lp_form": "gram-cover",
+        "lp_statement": "min c.x s.t. G x >= b, x >= 0; dual max b.y s.t. G^T y <= c, y >= 0",
+        "backend": "mpmath-simplex",
+        "precision_bits": 167,
+        "input_precision": "float64",
+        "x_star": [
+          "0.0",
+          "0.0",
+          "0.89112413734407639965404004872803994995271542384351",
+          "0.19553574988508374211502704692529765198212819498769",
+          "0.0",
+          "0.0"
+        ],
+        "y_star": [
+          "0.0",
+          "0.0",
+          "0.54312042411829711389217390261811439616143390474879",
+          "0.0",
+          "1.5682318549365688283864490779143027368301297565455e-16",
+          "0.0"
+        ],
+        "active_set": [
+          2,
+          4
+        ],
+        "primal_obj": "0.61938260492569147358953552299790618861818585769316",
+        "dual_obj": "0.61938260492569147358953552299790618861818585769316",
+        "duality_gap": "7.7788e-62",
+        "primal_infeasibility": "1.5558e-61",
+        "dual_infeasibility": "3.8894e-62",
+        "complementary_slackness": "8.4496e-62"
+      },
+      "atom_pn": {
+        "lp_form": "gram-cover",
+        "lp_statement": "min c.x s.t. G x >= b, x >= 0; dual max b.y s.t. G^T y <= c, y >= 0",
+        "backend": "mpmath-simplex",
+        "precision_bits": 167,
+        "input_precision": "float64",
+        "x_star": [
+          "0.0",
+          "0.0",
+          "1.8616048196266665277330016074794719402650642576989",
+          "0.41395544644168930391809753183246438085245364777374",
+          "0.046519281403716440273776724375513280170760286915193",
+          "0.0"
+        ],
+        "y_star": [
+          "0.0",
+          "0.0",
+          "0.54312042411829703740322978481761492361964802890609",
+          "1.4083238398182652505072561264124561545696955030465e-16",
+          "1.408323839818265250507256126412456154569695501588e-16",
+          "0.0"
+        ],
+        "active_set": [
+          2,
+          3,
+          4
+        ],
+        "primal_obj": "1.3134390595626237970397871108282708540165603863912",
+        "dual_obj": "1.3134390595626237970397871108282708540165603863912",
+        "duality_gap": "0.0",
+        "primal_infeasibility": "1.5558e-61",
+        "dual_infeasibility": "7.7788e-62",
+        "complementary_slackness": "2.191e-77"
+      }
+    },
     "ratio_vector_at_q0": {
       "gamma": "1.632151991505",
       "s0": "1.632151991505",

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "deshpande-keith-pal1993",
+  "type": "article-journal",
+  "title": "Implications of LEP results for SO(10) grand unification with two intermediate stages",
+  "author": [
+    {
+      "family": "Deshpande",
+      "given": "N. G."
+    },
+    {
+      "family": "Keith",
+      "given": "E."
+    },
+    {
+      "family": "Pal",
+      "given": "Palash B."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "volume": "47",
+  "page": "2892-2896",
+  "DOI": "10.1103/PhysRevD.47.2892",
+  "URL": "https://doi.org/10.1103/PhysRevD.47.2892",
+  "note": "arXiv:hep-ph/9211232. Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

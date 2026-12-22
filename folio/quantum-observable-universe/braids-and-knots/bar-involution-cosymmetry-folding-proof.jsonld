@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/thm-bar-involution-cosymmetry-folding"
   ],
   "leanRef": "qou:QOU.PreTranscription.BarInvolutionCosymmetryFolding.bar_involution_cosymmetry_folding_package",
+  "leanVerified": true,
   "text": "bar-involution-cosymmetry-folding-proof.md",
   "provenance": "authored"
 }

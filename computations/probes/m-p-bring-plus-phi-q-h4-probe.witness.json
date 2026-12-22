@@ -43,7 +43,7 @@
     "reproduce": "python3 -u computations/probes/m_p_bring_plus_phi_q_h4_probe.py"
   },
   "description": "Probe of the combined Bring color-tube + compact-q-dilog h⁴ form for linking_weight(q). Per the h⁴ categorical-driver probe, two of the 13 drivers converge on +1·h⁴ as the leading correction: (i) iterated compact-q-dilog `1/(1−h⁴) − 1` and (xiii) KLR positivity (smallest non-trivial non-negative integer). Both are compact q-dilog functional-equation ratios at substrate-natural z values (z_1 = h·q^10 for Bring color-tube; z_2 = h⁴ for KLR canonical-basis). Tests three composition rules — additive, multiplicative, bring-only — at q_0 against CODATA m_p, m_n.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 80,
     "q_0": "1.1099785827513808075916690956107688798744991218736",

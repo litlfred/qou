@@ -1,0 +1,360 @@
+{
+ "grid_sin2_th13": [
+  "0.005",
+  "0.010",
+  "0.015",
+  "0.020",
+  "0.025",
+  "0.030"
+ ],
+ "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P12",
+ "q0": "1.10997858275138080759166909561",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "rows": [
+  {
+   "arm": "B'",
+   "fixed_strand": 1,
+   "g": [
+    1,
+    3,
+    4,
+    2
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "9.0889e-102",
+   "word": [
+    2,
+    3
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 1,
+   "g": [
+    1,
+    3,
+    4,
+    2
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "1.5723e-101",
+   "word": [
+    2,
+    3
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 1,
+   "g": [
+    1,
+    4,
+    2,
+    3
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "3.1347e-102",
+   "word": [
+    3,
+    2
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 1,
+   "g": [
+    1,
+    4,
+    2,
+    3
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "1.305e-102",
+   "word": [
+    3,
+    2
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 2,
+   "g": [
+    3,
+    2,
+    4,
+    1
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "9.0889e-102",
+   "word": [
+    1,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 2,
+   "g": [
+    3,
+    2,
+    4,
+    1
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "1.5723e-101",
+   "word": [
+    1,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 2,
+   "g": [
+    4,
+    2,
+    1,
+    3
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q0",
+   "reactor_at_theta0": "3.1347e-102",
+   "word": [
+    1,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "arm": "B'",
+   "fixed_strand": 2,
+   "g": [
+    4,
+    2,
+    1,
+    3
+   ],
+   "points": [
+    {
+     "reachable": false,
+     "sin2_th13": "0.005"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.010"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.015"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.020"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.025"
+    },
+    {
+     "reachable": false,
+     "sin2_th13": "0.030"
+    }
+   ],
+   "q": "q_to_1",
+   "reactor_at_theta0": "1.305e-102",
+   "word": [
+    1,
+    3,
+    2,
+    1
+   ]
+  }
+ ]
+}

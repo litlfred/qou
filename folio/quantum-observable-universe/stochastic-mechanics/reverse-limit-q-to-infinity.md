@@ -1,4 +1,4 @@
-The Kashiwara crystal limit $q \to 0$ ([Crystal-limit isospin degeneracy](#conj:crystal-isospin-degeneracy)) has a counterpart at $q \to \infty$, obtained from it by the bar involution $q \mapsto q^{-1}$ ([Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](#def:bar-involution), D1). This block defines that counterpart and proves that it is a crystal with the same graph.
+The Kashiwara crystal limit $q \to 0$ ([the crystal-graph realization](#conj:crystal-graph-realization)) has a counterpart at $q \to \infty$, obtained from it by the bar involution $q \mapsto q^{-1}$ ([Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](#def:bar-involution), D1). This block defines that counterpart and proves that it is a crystal with the same graph.
 
 **Setting.** Let $U_q(\mathfrak{g})$ be the quantised enveloping algebra of a symmetrisable Kac--Moody algebra over $\mathbb{Q}(q)$, with generators $E_i, F_i, K_i$. Its bar involution is the ring automorphism with $\bar q = q^{-1}$, $\bar E_i = E_i$, $\bar F_i = F_i$, $\bar K_i = K_i^{-1}$. For a dominant integral weight $\lambda$, the irreducible module $V(\lambda)$ with highest-weight vector $v_\lambda$ carries the bar involution $\psi(u\,v_\lambda) = \bar u\,v_\lambda$ \cite{lusztig1990}, \cite{kashiwara1991}. Write $A_0$ and $A_\infty$ for the rational functions in $q$ regular at $0$ and at $\infty$. The field map $f \mapsto \bar f$ sends $A_0$ onto $A_\infty$ and $qA_0$ onto $q^{-1}A_\infty$. Let $(L(\lambda), B(\lambda))$ be Kashiwara's crystal base of $V(\lambda)$ at $q = 0$, with Kashiwara operators $\tilde e_i, \tilde f_i$ \cite{kashiwara1991}.
 
@@ -20,7 +20,7 @@ By the first and third facts, $L^\infty(\lambda)$ is stable under $\tilde e_i, \
 
 **What the Lean covers.** `QOU.StochasticMechanics.ReverseCrystal` proves the three facts for an abstract module with a semilinear $\psi$: `smul_mem_image` ($\psi L$ is stable under $A_\infty$), `weight_preserved` (weights) and `kashiwara_commute` ($\tilde f_i$; the same argument for $\tilde e_i$, which needs the string decomposition restricted to non-zero terms, is in the prose only). The existence of the crystal base, the bar involution of $V(\lambda)$ and the uniqueness of the string decomposition are the cited inputs. Freeness of $\psi L$, the identity $\psi(qL) = q^{-1}\psi L$ and the induced isomorphism $L/qL \to \psi L/q^{-1}\psi L$ are argued in the prose only. The Hecke-algebra fragment of the same duality, the isomorphism intertwining the $q \to 0$ and $q \to \infty$ $0$-Hecke specialisations, is `HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA`.
 
-## The four canonical limits of $H_n(q)$
+**The four canonical limits of $H_n(q)$**
 
 | Limit | Categorical content | Pairing via bar |
 |-------|---------------------|-----------------|
@@ -29,11 +29,11 @@ By the first and third facts, $L^\infty(\lambda)$ is stable under $\tilde e_i, \
 | **$q \to 0$** (Kashiwara) | crystal basis, 0-Hecke quotient | bar-paired with $q \to \infty$ (this proposition) |
 | **$q \to \infty$** (reverse limit) | reverse crystal | bar-paired with $q \to 0$ |
 
-## Significance
+**Significance**
 
-If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), antimatter corresponds to reverse-crystal fixed points (at $q \to \infty$), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation orthogonal to the colour-tube charge-conjugation action of [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../brings-surface/c-from-color-flavor-swap.md).
+If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), antimatter corresponds to reverse-crystal fixed points (at $q \to \infty$), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation orthogonal to the colour-tube charge-conjugation action of [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../nuclear-interactions/c-from-color-flavor-swap.md).
 
-## Diagnostics
+**Diagnostics**
 
 - **GB filtration level**: same as the Kashiwara crystal at $q \to 0$.
 - **Jet order**: $h^0$.

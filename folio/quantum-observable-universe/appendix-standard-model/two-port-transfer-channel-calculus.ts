@@ -13,6 +13,15 @@ export default proposition({
     "prop:kron-reduction",
   ],
   proofs: ["prf:two-port-transfer-channel-calculus"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/ntable_n64_su2_jpsi_fluxtube_probe.py",
+    witness:
+      "computations/standard_model/ntable-n64-su2-jpsi-fluxtube.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   tags: [
     "appendix",
     "standard-model",

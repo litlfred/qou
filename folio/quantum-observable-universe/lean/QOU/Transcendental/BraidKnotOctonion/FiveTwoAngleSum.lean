@@ -19,25 +19,19 @@
 
   Archimedean (ℝ): `arg`, `Λ` — §7c.
 
+  The tetrahedron's angle facts Rivin concavity takes are the structure fields themselves:
+  `fiveTwoTet.angle_sum` (the angles sum to `π`) and `fiveTwoTet.angleᵢ_mem.1` (each angle is
+  positive). Their named copies are in the fsh-guts bin (per-theorem strangler, shard S1).
+
   -- Ref: [neumann-zagier1985] Volumes of hyperbolic three-manifolds
   -- Ref: [leitner2026] bean qou-52ch
 -/
 
-import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant
+import QOU.Transcendental.BraidKnotOctonion.FiveTwoVolumeConstant.EdgeTwo
 
 namespace QOU.Knot.FiveTwoVolume
 
 open Real QOU.Archimedean _root_.DilogReflection _root_.ClausenFunctionMathlibFiller _root_.BlochWignerLobachevsky _root_.ConstantOffOnePoint
-
-/-- The 5₂ tetrahedron's three dihedral angles sum to `π` — one of the two
-hypotheses Rivin concavity takes. -/
-theorem fiveTwoTet_angle_sum :
-    fiveTwoTet.angle₁ + fiveTwoTet.angle₂ + fiveTwoTet.angle₃ = π :=
-  fiveTwoTet.angle_sum
-
-theorem fiveTwoTet_angle₁_pos : 0 < fiveTwoTet.angle₁ := fiveTwoTet.angle₁_mem.1
-theorem fiveTwoTet_angle₂_pos : 0 < fiveTwoTet.angle₂ := fiveTwoTet.angle₂_mem.1
-theorem fiveTwoTet_angle₃_pos : 0 < fiveTwoTet.angle₃ := fiveTwoTet.angle₃_mem.1
 
 /-- **`VOL_5_2` is three times the Λ-sum over the 5₂ dihedral angles.**
 

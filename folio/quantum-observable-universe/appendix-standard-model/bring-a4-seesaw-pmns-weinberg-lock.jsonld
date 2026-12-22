@@ -12,7 +12,7 @@
   ],
   "label": "thm:bring-a4-seesaw-pmns-weinberg-lock",
   "kind": "theorem",
-  "title": "Pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free Bring-$A_4$ tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
+  "title": "Pre-fibre $\\Lambda^0 K^5$ Type-I seesaw splitting, radical-free tribimaximal projector decomposition, and charged-lepton skew-Cayley PMNS reactor--solar--Jarlskog transfer",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
@@ -26,7 +26,10 @@
   "cites": [
     "references/minkowski1977",
     "references/harrison2002",
-    "references/altarelli-feruglio2006"
+    "references/altarelli-feruglio2006",
+    "references/ma-rajasekaran2001",
+    "references/lam2008-horizontal-symmetry",
+    "references/antusch-king2005-charged-lepton"
   ],
   "tags": [
     "appendix",

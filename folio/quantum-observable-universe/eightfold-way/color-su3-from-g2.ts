@@ -58,6 +58,15 @@ export default proposition({
     "boyle2020",
   ],
   lean: { ref: "qou:QOU.Eightfold.Sym2GateFSTrichotomy.gate_forces_complex_of_dim_three" },
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_colourweight_threegen_su3fibre_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-colourweight-threegen-su3fibre.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "note", date: "2026-12-14", body: "Relocated from the block prose by the jargon/voice drain (2026-12-14): Two steps are machine-checked. | proof and by exact-arithmetic computation, not in Lean." },
     { kind: "note", date: "2026-12-07", body: "Statement fix (review ew.json, verdict disagree): added a Scope note under the headline naming the two machine-checked steps (the $\\mathrm{Sym}^2$ gate at dimension three forces complex type, in the Frobenius--Schur singlet-count model cited as frobenius-schur1906; the Günaydin--Gürsey triple is complex type) and marking the Fano/$\\mathrm{PSL}(2,7)$/$S_4$/degeneration content as argument plus exact-arithmetic computation, not Lean. The proof and the body called the triple's complex type a cited input; `OctonionColourTripletComplexType.lean` proves it sorry-free, so both now cite `colourTriple_not_selfConjugate` and `colourTriple_sym2_singlet_eq_zero`, consistent with prop:schur-weyl-eightfold." },

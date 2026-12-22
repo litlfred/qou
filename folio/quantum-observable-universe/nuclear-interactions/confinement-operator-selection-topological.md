@@ -8,7 +8,7 @@ The [proposition](#prop:confinement-operator-selection) is a statement about bra
 
 **Candidate operator comparison.** Nine candidate confinement operators are compared by applying each to the typed crossings and recording three quantities:
 
-1. **Net constraint**: $|\mathrm{net}(\Phi \cdot \mathrm{crossings}) - \mathrm{net}_{\mathrm{target}}|$
+1. **Character channels**: $\chi_\lambda(\Phi \cdot \mathrm{crossings})$ for $\lambda = (3), (2,1), (1,1,1)$, evaluated on the irreducible representations of $H_3(q)$
 2. **Markov trace**: $\mathrm{tr}_M(\Phi \cdot \mathrm{crossings})$ (categorical action)
 3. **Demand channels**: number of negative NF coefficients in the confined state
 

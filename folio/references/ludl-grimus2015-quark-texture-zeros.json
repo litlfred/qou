@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ludl-grimus2015-quark-texture-zeros",
+  "type": "article-journal",
+  "title": "A complete survey of texture zeros in general and symmetric quark mass matrices",
+  "author": [
+    {
+      "family": "Ludl",
+      "given": "P. O."
+    },
+    {
+      "family": "Grimus",
+      "given": "W."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1501.04942",
+  "note": "Metadata verified 2026-12-18 by web fetch (arXiv 1501.04942 and DOAJ record; volume, pages and DOI not verified, left out). Added as prior art for conj:common-scale-skew-cayley-ckm-texture (docs/audits/2026-12-18-sm-conditional-ckm.md); owner tap 2026-12-18 'Open both PRs'."
+}

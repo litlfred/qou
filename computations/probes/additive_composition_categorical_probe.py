@@ -232,7 +232,7 @@ def main() -> int:
         "108 ppm vs multiplicative 1243 ppm at q_0) is consistent with the "
         "categorical prediction."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     # Hoisted out of the `add_data` call so the witness assertion below can
     # count it. Previously the list was written straight into `add_data` and
     # the assertion re-typed its length as `computed=4, expected=4`, so the

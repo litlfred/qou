@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-context",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-context"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f1b4e571e5c6",
+          "ts": "e8d0c159da37"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R5-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:58:08.332Z",
+        "reviewed_sha": "99ff8ab3b064507b7a5718cc8cbfbdeffa60052b",
+        "evidence": "Remark: (I),(P) for general n cite BraidKnotOctonion/WtraceTwistedPositivity.lean:459 wtrace_dag and :467 wtrace_mul_dag_nonneg (ordered field, 1 < q), as the text says; the null-cone identification is marked not formalised (bean qou-ifuw). TBetaMarkovFrobeniusCollapse.lean docstring updated to match; file recompiles."
+      },
+      {
+        "field_hash": {
+          "md": "9773975270d3",
+          "ts": "d6e79bc90ab2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:46:22.320Z",
+        "reviewed_sha": "11d9a7dc1f237c722a71a02cdce51677c1e5544a",
+        "evidence": "Remark only repointed: first section now cites prop:t-beta-markov-frobenius-collapse-convention-d for (I), (P) and the null cone at general n, q>1, and the null cone wording ('elements acting by zero on every block with at most two rows') matches wtrace_mul_dag_eq_zero_iff; the old 'not yet formalised; bean qou-ifuw' sentence is gone and the .ts uses[] has the new label. Consistent with the Lean."
+      }
+    ]
+  }
+}

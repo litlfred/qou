@@ -8,7 +8,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 `QOU.FlavorSplit.topological_flavor_split_of_central`
 (`mass-theory/flavor-split-habiro-derivation.lean`) proves that the proton/neutron
 crossing reversal `σ³ − σ⁻³` is the **central scalar** `h(h² + 3) = q³ − q⁻³`, and
-`conj:flavor-split-habiro-derivation` builds on that to propose an `H₄`
+`ident:flavor-split-habiro-derivation` builds on that to propose an `H₄`
 alternating-channel route to the substrate flavour split
 
     δ  =  (q−1)²(1 − q⁻⁴)/3  =  ℏ_q² · h · [2]_q / 3 ,   [2]_q = q + q⁻¹ .
@@ -55,7 +55,7 @@ fails in `H_n(q)` for `n ≥ 3`.
 **Scope (b), invariant named** (the parity above), and **narrow**: within the
 single-generator family `σ^k − σ^{−k}` only.  Nothing here excludes `h·[2]_q`
 arising from some other Hecke element — it says that the *one* exact result
-`conj:flavor-split-habiro-derivation` rests on does not reach it, and names the
+`ident:flavor-split-habiro-derivation` rests on does not reach it, and names the
 step (channel selection) that any repair must supply.
 
 **What is proved here is the parity's INSTANCES at `k = 2, 4` (even) and `k = 5`
@@ -89,7 +89,7 @@ this is not a claim about the literature.
 **Superseded 2026-09-13, in the same arc.  The mathematics below is untouched and
 correct; the sentence that read it onto the block was wrong.**
 
-What this section said: that `conj:flavor-split-habiro-derivation` "states its
+What this section said: that `ident:flavor-split-habiro-derivation` "states its
 channel choice, and it is the *alternating* one", quoting *"The weak interaction
 is strictly left-handed, so it projects onto the fully alternating channel of
 `H₄`"*, and concluded that the block's own channel therefore gives the flavour
@@ -140,7 +140,7 @@ that section — is over `ℝ`, because the sign statements use the ordering `1 
 that is the archimedean side of the wall and is where it belongs.  Sorry-free
 throughout.
 
--- Ref: [leitner2026] conj:flavor-split-habiro-derivation
+-- Ref: [leitner2026] ident:flavor-split-habiro-derivation
 -/
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.NoncommRing
@@ -220,7 +220,7 @@ theorem reversal_two (hcen : ∀ x : R, h * x = x * h)
 resolvent `u = σ + σ⁻¹` — hence `σ` itself — to be central.  In `H_n(q)` with
 `n ≥ 3` the generators do not commute, so `σ` is not central and the square
 reversal is not a scalar.  This is what the `k = 2` route into `δ` has to get
-past, and it is the step `conj:flavor-split-habiro-derivation` does not supply. -/
+past, and it is the step `ident:flavor-split-habiro-derivation` does not supply. -/
 theorem reversal_two_forces_resolvent_central (hcen : ∀ x : R, h * x = x * h)
     (hq : σ ^ 2 = h * σ + 1) (hl : σinv * σ = 1) (hinv : R)
     (hhinv : hinv * h = 1) (z : R) (hz : σ ^ 2 - σinv ^ 2 = z) :
@@ -355,7 +355,7 @@ and that is all they have ever been.  The `k = 2` reversal evaluates on them to
 exact negatives (`alternating_eq_neg_symmetric`), so the symmetric one is
 positive and the alternating one negative for every `q > 1`.
 
-They are **not** a claim about what `conj:flavor-split-habiro-derivation`
+They are **not** a claim about what `ident:flavor-split-habiro-derivation`
 asserts.  An earlier version of this paragraph read the block's "the weak
 interaction is strictly left-handed, so it projects onto the fully alternating
 channel of `H₄`" as its channel choice *for the flavour split*.  It is the
@@ -384,7 +384,7 @@ section Archimedean
 noncomputable def symmetricValue (q : ℝ) : ℝ := q ^ 2 - (q ^ 2)⁻¹
 
 /-- The `k = 2` reversal evaluated on the **alternating** (sign) eigenvalue
-`σ ↦ −q⁻¹` — the channel `conj:flavor-split-habiro-derivation` selects. -/
+`σ ↦ −q⁻¹` — the channel `ident:flavor-split-habiro-derivation` selects. -/
 noncomputable def alternatingValue (q : ℝ) : ℝ := (q ^ 2)⁻¹ - q ^ 2
 
 /-- The two channels differ by a sign and nothing else: same magnitude. -/

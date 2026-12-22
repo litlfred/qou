@@ -2,11 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:convention-d-is-hecke-twist",
-  title: "Convention D is the ribbon twist of the Hecke crossing",
+  title: "The two-row Markov parameter is the ribbon twist of the Hecke crossing",
   lean: { ref: "qou:QOU.ConventionDRibbon.convention_d_of_markov" },
   uses: ["rem:exclusion-forces-convention-d", "conj:vacuum-ring-sqrt-q"],
   cites: ["turaev1994", "kassel1995", "jones1985", "goodman-delaharpe-jones1989"],
-  tags: ["convention-d", "ribbon", "twist", "markov-trace", "temperley-lieb", "vacuum-ring", "ring-first"],
+  tags: ["two-row-markov-trace", "ribbon", "twist", "markov-trace", "temperley-lieb", "vacuum-ring", "ring-first"],
   authorNotes: [
     {
       kind: "note",

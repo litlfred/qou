@@ -5,4 +5,5 @@ export default remark({
   interprets: "cor:spectral-decomposition-qvalue",
   title: "Comparison of the degree-2 shell factor at the aether parameter",
   uses: ["cor:spectral-decomposition-qvalue"],
+  computation: { engine: "python", status: "verified", script: "computations/spectral_decomposition_qvalue_d.py", witness: ["computations/spectral-decomposition-qvalue-d.witness.json"] },
 });

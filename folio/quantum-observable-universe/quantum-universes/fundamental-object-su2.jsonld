@@ -18,10 +18,14 @@
     "papers/quantum-observable-universe/blocks/ex-quantum-universe-su2"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-fundamental-object",
+  "cites": [
+    "references/hilbert1890"
+  ],
   "tags": [
     "su2",
     "fundamental-object",
-    "self-dual"
+    "self-dual",
+    "vacuum-algebra"
   ],
   "text": "fundamental-object-su2.md",
   "provenance": "authored"

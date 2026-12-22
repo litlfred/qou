@@ -1,4 +1,4 @@
-This remark records a measurement made on the [jet-stratified reduction](#def:jet-stratified-reduction); it is not a mathematical statement, and nothing in the definition or in any proof depends on it.
+The following is a measurement made on the [jet-stratified reduction](#def:jet-stratified-reduction), not a mathematical statement; nothing in the definition or in any proof depends on it.
 
 The Hecke algebra $H_n(q)$ at $q = q_0 = 1.109978595642739\ldots$ (the value of $q$ enters only
 through the coefficient $q - q^{-1}$ of the Hecke relation, so none of the counts below depends on it), starting from

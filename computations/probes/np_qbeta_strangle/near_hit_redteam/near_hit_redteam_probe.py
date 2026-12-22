@@ -22,6 +22,9 @@ from mpmath import mp  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 
+sys.path.insert(0, str(_ROOT / "computations" / "substrate"))
+from knot_volumes import vol_at  # noqa: E402 — canonical volume registry
+
 mp.dps = 60
 M6 = mp.mpf(10) ** 6
 
@@ -148,10 +151,9 @@ for v in sc2.values():
             M2.append(rel_q - me)       # assignment: same number compared to Dm_np <=> Q = number - m_e
 print(f"  (R1 = 2 ln q0 = {ns(rules['R1'], 10)}; R2 = {ns(rules['R2'], 10)}; R3 = {ns(rules['R3'], 10)} release/Lambda, read from the KMS witness)")
 lee("M2 (a): 6 scales x 3 rules x C9-H x {Q_beta, Dm_np}", M2, epsA)
-VOL = {"4_1": "2.0298832128193072500", "5_2": "2.8281220883307827027", "6_1": "3.1639632288831439230",
-       "6_2": "4.4008325161230503040", "6_3": "5.6930209457744484840", "7_4": "5.1379412018734177840",
-       "whitehead": "3.6638623767088760602"}
-vols = [mp.mpf(v) for v in VOL.values()] + [G8]
+# Knot volumes from the canonical registry (computations/substrate/knot_volumes.py, SnapPy HP 50 dps);
+# the Whitehead link is not in the registry and stays a decimal string.
+vols = [vol_at(k, mp.dps) for k in ("4_1", "5_2", "6_1", "6_2", "6_3", "7_4")] + [mp.mpf("3.6638623767088760602"), G8]
 M3 = [2 * f * v * me * L for v in vols for f in (mp.mpf(1) / 2, 1, 2)]
 lee("M3 (a): corpus volumes x {1/2,1,2} (8G-derivation menu)", M3, epsA)
 M23 = M2 + [x for x in M3 if x not in M2]

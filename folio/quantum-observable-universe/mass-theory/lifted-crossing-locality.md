@@ -1,4 +1,4 @@
-## Lifted-crossing locality hypothesis
+**Lifted-crossing locality hypothesis**
 
 *The joint mass contribution of lifted crossings factorizes into independent local evaluations:*
 

@@ -93,6 +93,22 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e470843be7c5",
+          "ts": "21ed4f23c3bd",
+          "lean": "851d5c6a09d7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15325",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T02:17:07.272Z",
+        "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
+        "notes": "Re-review after jargon purge (#15325): .md:25 replaced 'is convention D' with 'is the two-row Markov parameter' in the explanatory paragraph between the italic statement and Proof. Items 1-2, hypotheses, proof steps, and BraidKnotOctonion/OcneanuWeightColourPoint.lean (ocneanuWeight_colourPoint_eq_zero_of_four_rows, ocneanuWeight_colourPoint_oneCubed_isUnit, ocneanuWeight_colourPoint_oneCubed_ne_zero) are unchanged; agreement holds."
       }
     ]
   }

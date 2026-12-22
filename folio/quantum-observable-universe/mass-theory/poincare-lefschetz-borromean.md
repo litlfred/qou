@@ -16,7 +16,7 @@ class (top homology), giving the natural categorical home for
 $\mathrm{Vol}(\mathcal{B}_3) = 8G$ as a Poincaré–Lefschetz
 pairing.*
 
-## Relationship to the Bloch-group route
+**Relationship to the Bloch-group route**
 
 The K-theoretic Bloch-group element
 ([Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](#conj:borromean-bloch-group-element))
@@ -29,7 +29,7 @@ The two are the same number ($8G = \mathrm{Vol}(\mathcal{B}_3)$),
 but expressed through distinct dualities: Poincaré–Lefschetz is the
 topological-cohomological route, the Bloch group the K-theoretic one.
 
-## Structural invariants
+**Structural invariants**
 
 
 - **GB filtration**: N/A — manifold-with-boundary duality is at the
@@ -39,7 +39,7 @@ topological-cohomological route, the Bloch group the K-theoretic one.
 - **Bar-symmetry**: bar-symmetric (the duality is independent of
   q-parameter; both sides are classical-topology constructions).
 
-## What remains open
+**What remains open**
 
 1. Verify that the Borromean volume $8G$ arises as a Poincaré–
    Lefschetz pairing.
@@ -49,7 +49,7 @@ topological-cohomological route, the Bloch group the K-theoretic one.
 3. Closing the conjecture needs Poincaré–Lefschetz duality for
    manifolds with cusps, in the form used above.
 
-## Cross-references
+**Cross-references**
 
 - [Borromean rings represent a non-trivial element of $K_3(\mathbb{C})$ / Bloch group with regulator $r_2 = 8G$](borromean-bloch-group-element.md)
   — K-theoretic regulator route to the same $8G$

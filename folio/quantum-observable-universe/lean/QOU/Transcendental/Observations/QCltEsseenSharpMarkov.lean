@@ -1,5 +1,6 @@
-import QOU.Transcendental.Observations.QCltEsseenSharp
+import QOU.Transcendental.Observations.QCltEsseenSharp.KolmogorovRateSharp
 import QOU.Transcendental.Observations.QCltEsseenMarkov
+import QOU.Transcendental.Observations.QCltEsseenMarkov.JonesKolmogorovRootProved
 
 /-!
 # Sharp (`n^{−1/2}`) Berry–Esseen bounds for the Temperley–Lieb generator sum

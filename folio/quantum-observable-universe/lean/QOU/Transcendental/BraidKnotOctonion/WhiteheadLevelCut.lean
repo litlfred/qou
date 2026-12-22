@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadChainVolume.TendstoLogWhiteheadKashaevVol
 
 /-
   Vol(Whitehead octahedron) AS A CUT, ONE LEVEL AT A TIME — the explicit

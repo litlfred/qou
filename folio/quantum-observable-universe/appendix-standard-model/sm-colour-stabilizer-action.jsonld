@@ -22,7 +22,8 @@
     "references/baez2002",
     "references/dubois-violette2016",
     "references/furey2016",
-    "references/dubois-violette-todorov2018"
+    "references/dubois-violette-todorov2018",
+    "references/kuperberg1996spiders"
   ],
   "tags": [
     "appendix",
@@ -31,7 +32,7 @@
     "octonion",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.StandardModel.JimboColour.ColourBridgeQ",
+  "leanRef": "qou:QOU.StandardModel.JimboColour.ColourCrossingGaugeAction",
   "text": "sm-colour-stabilizer-action.md",
   "provenance": "authored"
 }

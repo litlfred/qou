@@ -51,6 +51,7 @@ theorem hoefsmit_b_sq_in_u (q : ℝ) (hq : q ≠ 0) :
     hoefsmit_b_sq q
       = ((uCoord q)^2 + uCoord q + 1) / (uCoord q + 1)^2 := by
   unfold hoefsmit_b_sq hoefsmit_d1 hoefsmit_d2 uCoord
+  simp only [Ring.inverse_eq_inv']
   have hq2 : (q^2 + 1 : ℝ) ≠ 0 := by positivity
   field_simp
   ring

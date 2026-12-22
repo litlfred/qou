@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-lifting-zadachi-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:lifting-zadachi-intro",
+  "kind": "prose",
+  "title": "ÐÐ°Ð´Ð°ÑÐ¸: descent and lifting for $\\mathrm{SU}(2)$",
+  "text": "lifting-zadachi-intro.md",
+  "provenance": "authored"
+}

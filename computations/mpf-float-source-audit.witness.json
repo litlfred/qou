@@ -4,9 +4,9 @@
   "description": "Source-level mpf(<float>) detection. DEFECT = the literal is not exactly a binary64, so precision is lost before mpmath sees it. Complements the witness-level float64-padding audit by catching the defect at authoring time.",
   "data": {
     "counts": {
-      "advisory-cast": 20,
+      "advisory-cast": 21,
       "marked-cast": 1,
-      "benign": 18
+      "benign": 17
     },
     "defects": [],
     "rows": [
@@ -28,7 +28,7 @@
       },
       {
         "file": "computations/audits/assertion_drain_verify.py",
-        "line": 266,
+        "line": 267,
         "class": "marked-cast",
         "arg": "float(...)",
         "source": "(\"reserialized-double\", classify(0.1, mp.nstr(mpf(float(0.1)), 40)),",
@@ -36,7 +36,7 @@
       },
       {
         "file": "computations/audits/e0_calibration_audit.py",
-        "line": 293,
+        "line": 300,
         "class": "benign",
         "arg": "1000000000.0",
         "source": "Q_BETA_N_REL * mpf(1e9)",
@@ -44,7 +44,7 @@
       },
       {
         "file": "computations/audits/e0_calibration_audit.py",
-        "line": 279,
+        "line": 286,
         "class": "benign",
         "arg": "1000000000.0",
         "source": "\"rel_err_ppb\": str(Q_BETA_N_REL * mpf(1e9)),",
@@ -52,7 +52,7 @@
       },
       {
         "file": "computations/audits/e0_calibration_audit.py",
-        "line": 226,
+        "line": 233,
         "class": "benign",
         "arg": "1000000000.0",
         "source": "f\"({mp.nstr(Q_BETA_N_REL * mpf(1e9), 3)} ppb)\")",
@@ -60,7 +60,7 @@
       },
       {
         "file": "computations/audits/e0_calibration_audit.py",
-        "line": 284,
+        "line": 291,
         "class": "benign",
         "arg": "1000000000.0",
         "source": "f\"(~{mp.nstr(Q_BETA_N_REL * mpf(1e9), 3)} ppb). 1 ppb is \"",
@@ -68,7 +68,7 @@
       },
       {
         "file": "computations/deltalambda/he4_binding_k_presentation_correction_probe.py",
-        "line": 175,
+        "line": 182,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "delta = mp.mpf(float(_avg_color_delta()))",
@@ -83,16 +83,8 @@
         "fix": null
       },
       {
-        "file": "computations/deltalambda/he4_stage2_ranking_seminormal_xcheck.py",
-        "line": 117,
-        "class": "advisory-cast",
-        "arg": "float(...)",
-        "source": "delta = mp.mpf(float(_avg_color_delta()))",
-        "fix": null
-      },
-      {
         "file": "computations/deltalambda/rev_energy_gap_rigidity_probe.py",
-        "line": 159,
+        "line": 166,
         "class": "benign",
         "arg": "1.5",
         "source": "pred = (mp.mpf(2 * n) ** mp.mpf(1.5)) * (phi - 2) / 6",
@@ -100,7 +92,7 @@
       },
       {
         "file": "computations/deltalambda/threerow_sign_crossing_probe.py",
-        "line": 133,
+        "line": 134,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "return mp.mpf(float(np.trace(prod)))",
@@ -108,7 +100,7 @@
       },
       {
         "file": "computations/flavor_split_xq_refinement.py",
-        "line": 189,
+        "line": 198,
         "class": "benign",
         "arg": "100000.0",
         "source": "elif abs(best[2]) < mp.mpf(1e5):",
@@ -140,7 +132,7 @@
       },
       {
         "file": "computations/hyperbolic_volume_literal_audit.py",
-        "line": 342,
+        "line": 349,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "and mp.mpf(lit) == mp.mpf(float(lit)))",
@@ -148,7 +140,7 @@
       },
       {
         "file": "computations/nuclide_braid_pipeline.py",
-        "line": 184,
+        "line": 203,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "chi_re = mp.mpf(float(chi_lambda_fast(shape, word, q_val=q0_chi,",
@@ -219,8 +211,16 @@
         "fix": "mpf(\"1.5\")"
       },
       {
+        "file": "computations/probes/port_cap_channel_weighted/classical_arms_probe.py",
+        "line": 62,
+        "class": "advisory-cast",
+        "arg": "float(...)",
+        "source": "best = min(cands, key=lambda k: abs(cands[k] - mp.mpf(float(val))))",
+        "fix": null
+      },
+      {
         "file": "computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py",
-        "line": 444,
+        "line": 446,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "rho_is_unique_max = abs(mods[0] - 1 / mp.mpf(float(x_star))) < 1e-12 and second < mods[0] - 0.5",
@@ -236,19 +236,11 @@
       },
       {
         "file": "computations/strip_float64_padding.py",
-        "line": 73,
+        "line": 80,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "return x != 0 and abs(x - mpf(float(x))) / abs(x) < F64_GAP",
         "fix": null
-      },
-      {
-        "file": "computations/substrate/lever1_color_eq_intrinsic_tau_rapidity.py",
-        "line": 38,
-        "class": "benign",
-        "arg": "1.5",
-        "source": "r = (20*(q - 1)**3/(27*q**mp.mpf(1.5)) + 5*(q - 1)**2/(9*q)",
-        "fix": "mpf(\"1.5\")"
       },
       {
         "file": "computations/witness_float64_padding_audit.py",
@@ -292,10 +284,18 @@
       },
       {
         "file": "tools/pyhecke/tests/test_gram_values.py",
-        "line": 236,
+        "line": 241,
         "class": "advisory-cast",
         "arg": "float(...)",
         "source": "worst = max(abs(mp.mpf(float(pyhecke_gram.G_PINV[i, j])) - P[i, j])",
+        "fix": null
+      },
+      {
+        "file": "tools/pyhecke/tests/test_trace_formal.py",
+        "line": 63,
+        "class": "advisory-cast",
+        "arg": "float(...)",
+        "source": "assert _close_mp(val_spec, mp.mpf(float(gram.TR_M[i])), mp.mpf(\"1e-14\"))",
         "fix": null
       },
       {
@@ -325,11 +325,11 @@
     ]
   },
   "scriptFile": "mpf_float_source_audit.py",
-  "scriptHash": "b2ced3d887e7",
-  "scriptCommitSha": "45526a636d6f6b5fdc3bddbad49ab3ced5b1e6b7",
-  "commitSha": "e0b6e10900975f82f71ab6ecf47026563448bca1",
+  "scriptHash": "a095bb87977e",
+  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
+  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
   "engine": "python",
-  "computedAt": "2026-12-06T20:06:05.091162+00:00",
+  "computedAt": "2026-12-19T16:17:59.286922+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

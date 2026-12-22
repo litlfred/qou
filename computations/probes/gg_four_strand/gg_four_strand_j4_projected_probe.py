@@ -78,7 +78,7 @@ def main() -> int:
     for k, r in rows.items():
         log(f"  {k:24s} pass={r['projected_pass']!s:5s} d_a={r['d_a']:>16s} d_b={r['d_b']:>16s} d_R={r['d_R']:>16s} flip={r['flip']}")
     wb = WitnessBuilder("gg-four-strand-j4-projected", engine="mpmath", output_dir=HERE)
-    wb.add_assertion("T1_trace_matches_chi31", computed="1", expected="1", source="gg-four-strand.witness.json")
+    wb.add_assertion("T1_trace_matches_chi31", computed=str(int(bool(t1))), expected="1", source="gg-four-strand.witness.json")
     wb.save({"q0Anchor": "proton", "q0AnchorReason": "via h2_gg_atom (base.Q, proton pin)",
              "description": "PROBE (beans qou-a1hh/qou-wkcd, hypothesis): J4-projected reading 3 on m=6 passing gg words "
                             "containing a site-1 vertex, in the explicit (3,1) rep of PR #7957. Pre-registered (amendment 2).",

@@ -1,0 +1,10 @@
+K1 C=-2c_so, D=-c_reeb                C/D=18.1853589123  plain_140:6 plain_168:6 plain_184:6 centroid_140:6 centroid_168:6 centroid_184:6
+K2 C=-c_so, D=-c_reeb                 C/D=9.09267945615  plain_140:5 plain_168:5 plain_184:4 centroid_140:4 centroid_168:4 centroid_184:3
+K3 C=-2c_so, D=-c_reeb/2              C/D=36.3707178246  plain_140:4 plain_168:4 plain_184:4 centroid_140:3 centroid_168:3 centroid_184:3
+K4 C=-(q-1), D=-(q-1)^2 [control]     C/D=9.09267945615  plain_140:6 plain_168:6 plain_184:6 centroid_140:5 centroid_168:5 centroid_184:4
+K5 C=-(q-1/q), D=-(q-1/q)^2/4         C/D=19.1332358322  plain_140:4 plain_168:4 plain_184:4 centroid_140:5 centroid_168:5 centroid_184:5
+K6 C=-2c_so, D=-c_so/2                C/D=       4.0  plain_140:3 plain_168:3 plain_184:3 centroid_140:5 centroid_168:5 centroid_184:4
+K7 C=-(1-1/q), D=-(1-1/q)/4           C/D=       4.0  plain_140:6 plain_168:6 plain_184:6 centroid_140:6 centroid_168:6 centroid_184:6
+K8 C=-(q-1), D=-(q-1)/4 [control]     C/D=       4.0  plain_140:6 plain_168:6 plain_184:6 centroid_140:7* centroid_168:6 centroid_184:6
+predictions: {'P10_no_K1_K7_at_184': True, 'P11_K4_at_most_5': False, 'P12_K8_control': True, 'n_scored': 48}
+✓ Witness: so-source-hunt.witness.json  (1 assertions, all passed)

@@ -12,12 +12,11 @@
   ],
   "label": "prop:shell-filling-rule",
   "kind": "proposition",
-  "title": "Shell filling minimises $\\Phi_1$: the LP dual of the electron assignment",
+  "title": "Shell filling as a linear program: the LP dual of the electron assignment",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity"
   ],
   "tags": [
-    "aufbau",
     "shell-filling",
     "LP-dual",
     "electron-configuration"

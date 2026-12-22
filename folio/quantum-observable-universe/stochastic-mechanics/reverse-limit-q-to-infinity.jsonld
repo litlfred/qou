@@ -15,7 +15,7 @@
   "title": "The reverse crystal at $q \\to \\infty$ is the bar image of the Kashiwara crystal",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-bar-involution",
-    "papers/quantum-observable-universe/blocks/conj-crystal-isospin-degeneracy"
+    "papers/quantum-observable-universe/blocks/conj-crystal-graph-realization"
   ],
   "cites": [
     "references/kashiwara1991",

@@ -4,6 +4,32 @@ Extracts the extended Delta_lambda tower from mass-table-ppb.witness.json.
 This includes both the canonical short tower and the alpha-cluster tower.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import json
 import math
@@ -65,7 +91,7 @@ def main() -> int:
     w.set_description("Extended tower extracted from mass-table-ppb.witness.json.")
     w.add_data("q0", q0)
     w.add_data("rows", rows)
-    out = w.save()
+    out = _save_silent_witness(w)
     
     print(f"{'atom':>5} {'A':>2} {'Δ_λ':>10} {'log_q0':>8} {'10A−5':>6} {'dev':>6}")
     for r in rows:

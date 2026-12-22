@@ -1,7 +1,9 @@
 import QOU.BraidsAndKnots.ZigZagAlgebra
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.Transcendental.BraidsAndKnots.KZFunctorial
+import QOU.Transcendental.BraidsAndKnots.KZFunctorial.MapΦ
 import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral
+import QOU.Transcendental.BraidsAndKnots.KZHexagonCentral.HexagonRearranged
 import QOU.Transcendental.BraidsAndKnots.GLnKZ
 
 /-!
@@ -39,6 +41,8 @@ flip conjugation `conj13` and its values are algebraic and live in
 Archimedean step: T2 zig_ne_zero (the zigzag scalar of `Φ_KZ` is nonzero, from the norm bound
 `‖Φ_KZ − 1‖ < 1/2` for `|ℏ| ≤ 1/12`; the KZ associator is the family's T2 step).
 -/
+
+
 
 noncomputable section
 
@@ -221,3 +225,5 @@ theorem zigzag_identities (hc : ‖c‖ ≤ 1 / 12) :
 end Main
 
 end QOU.KZ.ZigZag
+
+end

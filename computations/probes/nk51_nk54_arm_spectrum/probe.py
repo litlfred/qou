@@ -13,6 +13,10 @@ import sympy as sp
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
+_QOU_SUB_PY = str(HERE.parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in sys.path:
+    sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 
@@ -109,6 +113,6 @@ for nm, r in R.items():
     out["rows"][nm] = {k: (F(v) if isinstance(v, mp.mpf) else v) for k, v in r.items()}
 out["max_gap_identity_resid"] = F(max(r["gap_id_resid"] for r in R.values()))
 out["max_bcs_resid"] = F(max(r["bcs_resid"] for r in R.values()))
-(HERE / "probe.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-print(json.dumps({a: (v["median_abs_dex"], v["mean_abs_dex"]) for a, v in out["arms"].items()}, indent=1))
+atomic_write_json(HERE / "probe.json", out, indent=1, ensure_ascii=False)
+print(json.dumps({a: (v["median_abs_dex"], v["mean_abs_dex"]) for a, v in out["arms"].items()}, indent=1, default=_mpf_strict_json_default))
 print("210Po s:", {k: out["rows"]["210Po"][k] for k in ("s_P0", "s_S", "s_GS")})

@@ -2,25 +2,25 @@
   "computation": "qbeta_qbessel_crossanchor_smoothness_refutation",
   "description": "Formalize-first refutation of a substrate-fixed real-x q-Bessel sinh(x·sinh η) as a c_3 residue-A cross-anchor closed form. The proton/muon anchors differ by Δq₀≈1.28e-8 but c_3 differs ~2.37% (dc_3/dq₀≈3.84e6, the PR #1821 wall); any physical-scale x under-predicts the swing ≥2e4×, matching it needs x≈2.5e6. Closes the one open gate PR #2279 named; confirms its no-closure caution. docs/audits/2026-06-14-qbessel-c3-crossanchor-smoothness-refutation.md.",
   "discipline": "no fit (x pinned, K cancels); derive-or-refute; TIERED; c_3 cal-anchored; nothing wired",
-  "precision_dps": 70,
+  "precision_dps": 85,
   "results": {
     "anchors": {
       "q0_proton": "1.10997858275138080759166909561",
-      "q0_muon": "1.10997859555418057528159407961",
-      "delta_q0": "1.28028e-8",
-      "rel_delta_q0": "1.1534276e-8",
+      "q0_muon": "1.10997859564273904668179512938",
+      "delta_q0": "1.2891358e-8",
+      "rel_delta_q0": "1.161406e-8",
       "eta": "0.10434072032"
     },
     "empirical_slope": {
       "live/registry": {
         "c3_muon": "-2.0202",
         "rel_swing": "0.14754434",
-        "dc3_dq0": "-20288152.0"
+        "dc3_dq0": "-20148780.0"
       },
       "superseded": {
         "c3_muon": "-2.0097",
         "rel_swing": "0.14157997",
-        "dc3_dq0": "-19468018.0"
+        "dc3_dq0": "-19334281.0"
       }
     },
     "forward_pinned_x": {
@@ -28,29 +28,29 @@
       "cases": {
         "x=1": {
           "x": "1.0",
-          "predicted_swing": "1.1134901e-7",
-          "observed_over_predicted": "1325062.0"
+          "predicted_swing": "1.1211922e-7",
+          "observed_over_predicted": "1315959.3"
         },
         "x=1/sqrt(u)≈10.8": {
           "x": "10.833785",
-          "predicted_swing": "1.547569e-7",
-          "observed_over_predicted": "953394.24"
+          "predicted_swing": "1.5582737e-7",
+          "observed_over_predicted": "946844.8"
         },
         "x=1/u≈117.4": {
           "x": "117.37089",
-          "predicted_swing": "1.3611653e-6",
-          "observed_over_predicted": "108395.61"
+          "predicted_swing": "1.3705806e-6",
+          "observed_over_predicted": "107650.97"
         }
       }
     },
     "inverse_required_x": {
       "live/registry": {
-        "required_x": "12722498.0",
-        "jacobi_anger_arg": "1329884.6"
+        "required_x": "12635099.0",
+        "jacobi_anger_arg": "1320748.8"
       },
       "superseded": {
-        "required_x": "12208200.0",
-        "jacobi_anger_arg": "1276125.0"
+        "required_x": "12124335.0",
+        "jacobi_anger_arg": "1267358.6"
       }
     }
   },
@@ -65,11 +65,11 @@
   "allPassed": false,
   "verdict": "REFUTED (real x). A substrate-fixed real amplitude x in the bar-odd q-Bessel / Jacobi–Anger object sinh(x·sinh η) CANNOT reproduce the c_3 cross-anchor swing: the two anchors differ by Δq₀≈1.28e-8 while c_3 differs ~2.37%, so dc_3/dq₀≈3.84e6 — the PR #1821 smoothness wall. Pinning x at any physical brane-tower scale (1…117) under-predicts the swing by ≥2e4×; matching it needs x≈2.5e6 (argument ≈2.6e5), physically absurd. This CONFIRMS PR #2279's stated caution (no c_3 closure claimed) and is consistent with PR #1887 (fixed-ℓ swing-lock) and the Im(q) fibre-vs-observable rule: the q-Bessel is the right FIBRE language, not a real closed form c_3(q₀). Productive direction stays the fibre-level Q_β Habiro element (α_EM [2]_q·(1−h²α) template). No fit; nothing wired; c_3 cal-anchored.",
   "scriptFile": "qbeta_qbessel_crossanchor_smoothness_refutation.py",
-  "scriptHash": "f36d8bbd5e3a",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "scriptHash": "6c98ee78d2c2",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "engine": "python",
-  "computedAt": "2026-12-06T04:48:33.123588+00:00",
+  "computedAt": "2026-12-16T02:09:02.177452+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

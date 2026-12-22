@@ -27,7 +27,7 @@
         "local_pdf": "uploads/lloyd2000.pdf",
         "relevance": {
           "verdict": "undetermined",
-          "rationale": "FILE ABSENT from uploads/ and git; identity unverifiable. CORPUS-SIDE AUDIT \u2014 worth flagging: exactly ONE site in the whole corpus, and it is a bare cites[] entry with no prose or Lean anchor: folio/quantum-observable-universe/information-theory/information-causality.ts:18. The sibling .md never names the author and attributes nothing to the source; it treats the Bremermann limit (lines 18-19) and the Margolus-Levitin rate (line 41) as generic named bounds. This is the cited-once-in-passing pattern the triage exists to surface: the key is topically appropriate for exactly those two bounds, but nothing in the corpus depends on it and a reader cannot see what it supports.",
+          "rationale": "FILE ABSENT from uploads/ and git; identity unverifiable. CORPUS-SIDE AUDIT \u2014 worth flagging: exactly ONE site in the whole corpus, and it is a bare cites[] entry with no prose or Lean anchor: folio/quantum-observable-universe/mechanics-of-the-aether/information-causality.ts:18. The sibling .md never names the author and attributes nothing to the source; it treats the Bremermann limit (lines 18-19) and the Margolus-Levitin rate (line 41) as generic named bounds. This is the cited-once-in-passing pattern the triage exists to surface: the key is topically appropriate for exactly those two bounds, but nothing in the corpus depends on it and a reader cannot see what it supports.",
           "keyResults": [],
           "proposedActions": [
             {

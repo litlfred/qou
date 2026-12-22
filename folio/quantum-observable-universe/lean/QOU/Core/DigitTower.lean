@@ -1,6 +1,9 @@
 import QOU.Core.LawvereCut
 import Mathlib.Data.Nat.Factorial.Basic
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # QOU.Core.DigitTower — the Liouville digit tower over any commutative ring
@@ -243,5 +246,103 @@ theorem piOne_iff_not_eventuallyZero (P : ℕ → Bool) :
     exact ⟨m, List.mem_range.2 (by omega), hm⟩
 
 end PiOne
+
+section Rate
+
+/-- `(n+1)! + 1 ≤ (n+2)!`, the factorial step gap behind the geometric tail bound. -/
+theorem factorial_succ_lt (n : ℕ) : (n + 1).factorial + 1 ≤ (n + 2).factorial := by
+  have h1 : 1 ≤ (n + 1).factorial := Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero _)
+  have h2 : (n + 2).factorial = (n + 1) * (n + 1).factorial + (n + 1).factorial := by
+    rw [Nat.factorial_succ (n + 1), Nat.succ_mul]
+  have h3 : 1 ≤ (n + 1) * (n + 1).factorial :=
+    le_trans h1 (Nat.le_mul_of_pos_left _ (Nat.succ_pos n))
+  omega
+
+/-- The exponent gap behind the Liouville estimate: `n · N! + 1 ≤ (N+1)!` for `n ≤ N`. -/
+theorem exponent_gap {n N : ℕ} (h : n ≤ N) : n * N.factorial + 1 ≤ (N + 1).factorial := by
+  have h1 : 1 ≤ N.factorial := Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero _)
+  have h2 : n * N.factorial ≤ N * N.factorial := Nat.mul_le_mul_right _ h
+  have h3 : (N + 1).factorial = N * N.factorial + N.factorial := by
+    rw [Nat.factorial_succ, Nat.succ_mul]
+  omega
+
+/-- Over any commutative ring where `t · B = 1` (`B : ℤ`), stage `N` cleared by `B^{N!}` is an
+integer. -/
+theorem stage_mul_pow_int {R : Type*} [CommRing R] {B : ℤ} {t : R}
+    (htB : t * (B : R) = 1) (d : ℕ → Bool) (N : ℕ) :
+    ∃ a : ℤ, stage t d N * (B : R) ^ N.factorial = a := by
+  induction N with
+  | zero =>
+    refine ⟨if d 0 then 1 else 0, ?_⟩
+    rw [stage_zero]
+    simp only [Nat.factorial_zero, pow_one]
+    split_ifs
+    · rw [htB, Int.cast_one]
+    · rw [zero_mul, Int.cast_zero]
+  | succ N ih =>
+    obtain ⟨a, ha⟩ := ih
+    have hle : N.factorial ≤ (N + 1).factorial := Nat.factorial_le (Nat.le_succ N)
+    refine ⟨a * B ^ ((N + 1).factorial - N.factorial) + if d (N + 1) then 1 else 0, ?_⟩
+    have hsplit : (B : R) ^ (N + 1).factorial =
+        (B : R) ^ N.factorial * (B : R) ^ ((N + 1).factorial - N.factorial) := by
+      rw [← pow_add, Nat.add_sub_cancel' hle]
+    rw [stage_succ, add_mul, hsplit, ← mul_assoc, ha, Int.cast_add, Int.cast_mul, Int.cast_pow]
+    congr 1
+    split_ifs
+    · rw [← hsplit, ← mul_pow, htB, one_pow, Int.cast_one]
+    · rw [zero_mul, Int.cast_zero]
+
+theorem r_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {t b : R} (hb : 0 < b) (htb : t * b = 1) : 0 < t := by
+  by_contra h
+  push_neg at h
+  have hle : t * b ≤ 0 := mul_nonpos_of_nonpos_of_nonneg h hb.le
+  rw [htb] at hle
+  exact absurd hle (not_le.mpr zero_lt_one)
+
+theorem r_le_one {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {t b : R} (hb : 1 ≤ b) (htb : t * b = 1) : t ≤ 1 := by
+  have ht0 : 0 < t := r_pos (lt_of_lt_of_le zero_lt_one hb) htb
+  have hmul : t * 1 ≤ t * b := mul_le_mul_of_nonneg_left hb ht0.le
+  rw [mul_one, htb] at hmul
+  exact hmul
+
+theorem stage_mono {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {t : R} (ht : 0 ≤ t) (d : ℕ → Bool) : Monotone (stage t d) := by
+  refine monotone_nat_of_le_succ fun n => ?_
+  rw [stage_succ]
+  split_ifs
+  · linarith [pow_nonneg ht (n + 1).factorial]
+  · linarith
+
+/-- Tail bound `s_m − s_n ≤ 2 t^{(n+1)!} − 2 t^{(m+1)!}` over any strictly ordered commutative ring
+when `0 ≤ t` and `2 t ≤ 1`. -/
+theorem stage_sub_le {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {t : R} (ht0 : 0 ≤ t) (ht2 : 2 * t ≤ 1) (d : ℕ → Bool) (n : ℕ) :
+    ∀ m, n ≤ m → stage t d m - stage t d n ≤ 2 * t ^ (n + 1).factorial
+      - 2 * t ^ (m + 1).factorial := by
+  have ht1 : t ≤ 1 := by linarith
+  intro m hm
+  induction m, hm using Nat.le_induction with
+  | base => linarith
+  | succ m hm ih =>
+    have hp : 0 ≤ t ^ (m + 1).factorial := pow_nonneg ht0 _
+    have hgap : t ^ (m + 2).factorial ≤ t ^ (m + 1).factorial * t := by
+      rw [← pow_succ]
+      exact pow_le_pow_of_le_one ht0 ht1 (factorial_succ_lt m)
+    have hgap2 : 2 * t ^ (m + 2).factorial ≤ t ^ (m + 1).factorial := by
+      calc 2 * t ^ (m + 2).factorial ≤ 2 * (t ^ (m + 1).factorial * t) :=
+            mul_le_mul_of_nonneg_left hgap (by linarith [zero_le_one (α := R)])
+        _ = t ^ (m + 1).factorial * (2 * t) := by ring
+        _ ≤ t ^ (m + 1).factorial * 1 := mul_le_mul_of_nonneg_left ht2 hp
+        _ = t ^ (m + 1).factorial := mul_one _
+    have hinc : (if d (m + 1) then t ^ (m + 1).factorial else 0) ≤ t ^ (m + 1).factorial := by
+      split_ifs
+      · exact le_rfl
+      · exact hp
+    rw [stage_succ]
+    linarith
+
+end Rate
 
 end QOU.Core.DigitTower

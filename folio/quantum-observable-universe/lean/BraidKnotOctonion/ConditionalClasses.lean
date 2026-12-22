@@ -30,13 +30,13 @@ namespace QOU.BraidKnot
     `QOU.Archimedean.SingleVolumeIrrational` class, packaging the
     irrationality-of-single-knot-volume hypothesis as a Lean
     instance.  Concrete content: the rigid-dualizing pairing's
-    Frobenius self-pairing is unitary on every nuclear knot type
+    Frobenius self-pairing is unitary on every nuclear word type
     (a structural consequence of irrationality / non-commensurability
     of hyperbolic volumes). -/
 -- Ref: [leitner2026] conj:hyperbolic-volume-transcendence
 class SingleVolumeIrrational : Prop where
   /-- The Frobenius self-pairing on the rigid dualizing complex
-      is unitary on every nuclear knot type. -/
+      is unitary on every nuclear word type. -/
   pairing_unitary :
     ∀ (q vol : ℝ), q > 1 → vol > 0 →
       let hbar_q2 := (1 - 1/q) ^ 2

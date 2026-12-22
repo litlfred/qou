@@ -1,6 +1,6 @@
 {
   "schema": "qou-witness/v1",
-  "computedAt": "2026-11-20T15:19:07.031686+00:00",
+  "computedAt": "2026-12-19T06:41:31.155914+00:00",
   "computation": "rev_optimal_gap_profile_probe.py",
   "bean": "qou-hok7",
   "anchor": "physical_proton",
@@ -278,5 +278,8 @@
       "detail": "the model prefers G = 5 (net +0.9297); no measured optimum uses a gap above 3. It holds l FIXED, which forces the compensating shift uniformly across rows; the real optimum moves l instead and pays with explicit 1-gaps. Recorded as refuted rather than published as a story"
     }
   ],
-  "verdict": "The maximiser is a unit perturbation of the staircase: 3s at the top, 1s at the bottom, no gap above 3, deviating fraction falling with n. A single-widened-gap model predicting G=5 is refuted. No pair-term lower bound is claimed, and the {1,2,3} structure is measured, not proved forced."
+  "verdict": "The maximiser is a unit perturbation of the staircase: 3s at the top, 1s at the bottom, no gap above 3, deviating fraction falling with n. A single-widened-gap model predicting G=5 is refuted. No pair-term lower bound is claimed, and the {1,2,3} structure is measured, not proved forced.",
+  "engine": "python",
+  "scriptHash": "87f54a6385b2",
+  "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

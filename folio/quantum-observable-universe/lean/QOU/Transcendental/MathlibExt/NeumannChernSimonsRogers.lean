@@ -1,6 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
@@ -34,6 +33,10 @@ theorem dilog_zero : dilog 0 = 0 := by simp [dilog]
 def logVec {n : ℕ} (z : Fin n → ℂ) : Fin (n + n) → ℂ :=
   Fin.append (fun j => Complex.log (z j)) fun j => Complex.log (1 - z j)
 
+/-- Linear evaluation of an integral gluing table `U : Fin r → Fin c → ℤ` on a complex vector `v`. -/
+def evalGluing {r c : ℕ} (U : Fin r → Fin c → ℤ) (v : Fin c → ℂ) : Fin r → ℂ :=
+  fun k => ∑ j : Fin c, (U k j : ℂ) * v j
+
 /-- An ideal triangulation of an oriented complete cusped hyperbolic 3-manifold with its gluing
 data and complex volume (foundation structure; Mathlib has none of these objects). -/
 structure IdealTriangulatedCusped where
@@ -44,12 +47,12 @@ structure IdealTriangulatedCusped where
   /-- shape parameters of the complete structure -/
   z0 : Fin n → ℂ
   z0_im_pos : ∀ j, 0 < (z0 j).im
-  /-- the integral consistency/cusp matrix `U` (rows: `n` edges, then `2h` cusp rows) -/
-  Ugl : Matrix (Fin (n + (h + h))) (Fin (n + n)) ℤ
+  /-- the integral consistency/cusp gluing coefficients `U` (rows: `n` edges, then `2h` cusp rows) -/
+  Ugl : Fin (n + (h + h)) → Fin (n + n) → ℤ
   /-- the integral vector `d` -/
   d : Fin (n + (h + h)) → ℤ
   /-- the gluing equations `U Z⁰ = πi d` -/
-  gluing : (Ugl.map (Int.cast : ℤ → ℂ)).mulVec (logVec z0) = fun k => Real.pi * I * d k
+  gluing : evalGluing Ugl (logVec z0) = fun k => Real.pi * I * d k
   /-- `Vol(M)` -/
   vol : ℝ
   vol_pos : 0 < vol
@@ -66,7 +69,7 @@ structure DehnSurgery (M : IdealTriangulatedCusped) where
   z_im_pos : ∀ j, 0 < (z j).im
   /-- the edge-consistency rows of `U Z = πi d` still hold -/
   edge : ∀ k : Fin M.n,
-    (M.Ugl.map (Int.cast : ℤ → ℂ)).mulVec (logVec z) (Fin.castAdd (M.h + M.h) k) =
+    evalGluing M.Ugl (logVec z) (Fin.castAdd (M.h + M.h) k) =
       Real.pi * I * M.d (Fin.castAdd (M.h + M.h) k)
   /-- which cusps are filled -/
   filled : Fin M.h → Prop
@@ -99,7 +102,7 @@ def ModIPiSq (x y : ℂ) : Prop := ∃ k : ℤ, x = y + k * (Real.pi ^ 2 * I)
 
 /-- `c = (c′, c″)` solves `U c = d`. -/
 def SolvesStar (M : IdealTriangulatedCusped) (c : Fin (M.n + M.n) → ℂ) : Prop :=
-  (M.Ugl.map (Int.cast : ℤ → ℂ)).mulVec c = fun k => (M.d k : ℂ)
+  evalGluing M.Ugl c = fun k => (M.d k : ℂ)
 
 /-- The simplicial sum `Σ_ν (R(z_ν) − (iπ/2)(c′_ν log(1 − z_ν) − c″_ν log z_ν))`. -/
 def simplicialSum {n : ℕ} (c : Fin (n + n) → ℂ) (z : Fin n → ℂ) : ℂ :=

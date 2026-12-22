@@ -21,7 +21,7 @@ The Littlewood–Richardson cross-level embedding (Rust R5min) provides the
 algebraic guarantee that this recursion is consistent with the joint-tower
 SDP: T_w(nα) = LR_embed(⊗ T_w(⁴He)^n) · c_αα-couplings.
 
-Reference: prop:atom-knot-mass-derivation, recursive-atom-knot-atlas.md.
+Reference: prop:atom-word-mass-derivation, recursive-atom-atlas.md.
 See docs/b-over-a-error-budget.md Appendix C.
 """
 from __future__ import annotations

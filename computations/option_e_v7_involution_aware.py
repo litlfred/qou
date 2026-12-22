@@ -35,7 +35,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from mpmath import mpf, mp, fabs, acos
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
@@ -45,10 +46,11 @@ from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME regist
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 50
+set_compute_dps(85)
 
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 M_PI_MEV = mpf("139.57039")  # PDG charged pion mass
 # ARCHIVAL: the v9-era substrate literal, 243,000 ppb (0.024 %) from
 # both live pins. NOT migrated on purpose — these files ARE the record
@@ -211,7 +213,7 @@ def compute_involution_quantities(chi_free, chi_atom, y_lambda):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     repo_root = Path(__file__).resolve().parent.parent
 
     print(f"=== Scales ===")
@@ -263,8 +265,8 @@ def main() -> int:
             for atom in ["D", "T", "3He"]:
                 value = scale * atom_invol[atom][ikey]
                 target = AME_MeV[atom]
-                err = float((value - target) / target * 100)
-                row[atom] = {"B_pred": float(value), "err_pct": err}
+                err = (value - target) / target * 100
+                row[atom] = {"B_pred": value, "err_pct": err}
             # Take max abs err across 3 atoms
             max_err = max(abs(row[a]["err_pct"]) for a in ["D", "T", "3He"])
             row["max_err_pct"] = max_err
@@ -275,9 +277,9 @@ def main() -> int:
     print(f"  {'Formula':45s}  D err     T err     ³He err   max")
     for name, r in sorted_results[:10]:
         marker = "  ✓✓" if r["max_err_pct"] <= 2 else "  ✓" if r["max_err_pct"] <= 10 else "   "
-        print(f"{marker} {name:45s}  {r['D']['err_pct']:+7.1f}%  "
-              f"{r['T']['err_pct']:+7.1f}%  {r['3He']['err_pct']:+7.1f}%  "
-              f"{r['max_err_pct']:5.1f}%")
+        print(f"{marker} {name:45s}  {float(r['D']['err_pct']):+7.1f}%  "
+              f"{float(r['T']['err_pct']):+7.1f}%  {float(r['3He']['err_pct']):+7.1f}%  "
+              f"{float(r['max_err_pct']):5.1f}%")
 
     # Mirror pair specifically
     print(f"\n=== Mirror pair ³H - ³He difference (target {float(AME_MeV['T'] - AME_MeV['3He']):.4f} MeV) ===")
@@ -288,16 +290,24 @@ def main() -> int:
             v_T = scale * atom_invol["T"][ikey]
             v_He = scale * atom_invol["3He"][ikey]
             diff = v_T - v_He
-            err = float((diff - diff_target) / diff_target * 100)
+            err = (diff - diff_target) / diff_target * 100
             mirror_results[f"{sname} · ({ikey})"] = {
-                "diff_MeV": float(diff),
+                "diff_MeV": diff,
                 "err_pct": err,
             }
     sorted_mirror = sorted(mirror_results.items(), key=lambda x: abs(x[1]["err_pct"]))
     print(f"  {'Formula':50s}  diff      err")
     for name, r in sorted_mirror[:10]:
         marker = "  ✓✓" if abs(r["err_pct"]) <= 2 else "  ✓" if abs(r["err_pct"]) <= 10 else "   "
-        print(f"{marker} {name:50s}  {r['diff_MeV']:+9.4f}  {r['err_pct']:+8.2f}%")
+        print(f"{marker} {name:50s}  {float(r['diff_MeV']):+9.4f}  {float(r['err_pct']):+8.2f}%")
+
+    scale_strs = {
+        "m_e": fmt_datum(M_E_MEV, 11),
+        "μ₀": fmt(MU_0),
+        "μ₀·ℏ_q": fmt(MU_0 * H_Q),
+        "m_π": fmt_datum(M_PI_MEV, 8),
+        "m_π·ℏ_q": fmt(M_PI_MEV * H_Q),
+    }
 
     # Write witness
     witness = {
@@ -313,8 +323,8 @@ def main() -> int:
             "using involution / bar / skew symmetry appropriately?'"
         ),
         "scriptFile": "option_e_v7_involution_aware.py",
-        "precisionMetadata": {"compute_dps": 50, "output_dps": 30},
-        "scales": {sname: str(s) for sname, s in scales},
+        "precisionMetadata": {"compute_dps": 85, "output_dps": 60},
+        "scales": scale_strs,
         "partition_classification": {
             atom: {
                 "n_self_conj": r["n_self_conj"],
@@ -324,19 +334,19 @@ def main() -> int:
             for atom, r in atom_invol.items()
         },
         "absolute_energy_results_top10": [
-            {"formula": name, **{a: {"B_pred": r[a]["B_pred"], "err_pct": r[a]["err_pct"]}
+            {"formula": name, **{a: {"B_pred": fmt(r[a]["B_pred"]), "err_pct": fmt(r[a]["err_pct"])}
                                     for a in ["D", "T", "3He"]},
-             "max_err_pct": r["max_err_pct"]}
+             "max_err_pct": fmt(r["max_err_pct"])}
             for name, r in sorted_results[:10]
         ],
         "mirror_pair_results_top10": [
-            {"formula": name, "diff_MeV": r["diff_MeV"], "err_pct": r["err_pct"]}
+            {"formula": name, "diff_MeV": fmt(r["diff_MeV"]), "err_pct": fmt(r["err_pct"])}
             for name, r in sorted_mirror[:10]
         ],
         "best_absolute": sorted_results[0][0],
-        "best_absolute_max_err": sorted_results[0][1]["max_err_pct"],
+        "best_absolute_max_err": fmt(sorted_results[0][1]["max_err_pct"]),
         "best_mirror": sorted_mirror[0][0],
-        "best_mirror_err": sorted_mirror[0][1]["err_pct"],
+        "best_mirror_err": fmt(sorted_mirror[0][1]["err_pct"]),
     }
 
     out_path = (
@@ -357,13 +367,13 @@ def main() -> int:
         out_path,
         witness,
         indent=2,
-        ensure_ascii=True,
+        ensure_ascii=False,
     )
     print(f"\nWrote {out_path}")
 
     print(f"\n=== Summary ===")
-    print(f"  Best absolute closure: {sorted_results[0][0]} (max err {sorted_results[0][1]['max_err_pct']:.1f}%)")
-    print(f"  Best mirror closure:   {sorted_mirror[0][0]} (err {sorted_mirror[0][1]['err_pct']:+.2f}%)")
+    print(f"  Best absolute closure: {sorted_results[0][0]} (max err {float(sorted_results[0][1]['max_err_pct']):.1f}%)")
+    print(f"  Best mirror closure:   {sorted_mirror[0][0]} (err {float(sorted_mirror[0][1]['err_pct']):+.2f}%)")
     return 0
 
 

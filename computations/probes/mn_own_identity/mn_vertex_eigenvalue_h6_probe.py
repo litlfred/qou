@@ -1,6 +1,13 @@
 """H6 eigenvalue phases of gamma-gamma words. Pre-registered 857ea510990. mpmath 30 dps."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json, itertools, mpmath as mp
-from qou_substrate.constants import Q_50_DIGIT_STR  # proton pin, not a typed copy
+from qou_substrate.constants import Q_MP  # proton pin, not a typed copy
 mp.mp.dps = 30
 N = 6
 def partitions(n, m=None):
@@ -61,7 +68,7 @@ def phases(M):
                 ev = mp.polyroots(c, maxsteps=400, extraprec=400)
     return sorted(mp.mpf(mp.nstr(mp.arg(e)/(2*mp.pi), 12)) for e in ev), [mp.nstr(abs(e), 8) for e in ev]
 out = {"preregistration": "857ea510990", "results": {}}
-for label, q in (("q0", mp.mpf(Q_50_DIGIT_STR)), ("q~1", 1 + mp.mpf('1e-25'))):
+for label, q in (("q0", Q_MP), ("q~1", 1 + mp.mpf('1e-25'))):
     res = {}
     for lam in partitions(N):
         g = rep(lam, q); e = check(g, q)
@@ -72,7 +79,7 @@ for label, q in (("q0", mp.mpf(Q_50_DIGIT_STR)), ("q~1", 1 + mp.mpf('1e-25'))):
             row[wn] = {"phase/2pi": [mp.nstr(x, 10) for x in ph], "max|lambda|-1": mp.nstr(max(abs(mp.mpf(m)-1) for m in mods), 4)}
         res[str(lam)] = row
     out["results"][label] = res
-json.dump(out, open(__file__.replace('.py', '.out.json'), 'w'), indent=1)
+atomic_write_json(__file__.replace('.py', '.out.json'), out, indent=1, ensure_ascii=True)
 # compact summary: distinct phases per word
 for label in out["results"]:
     print("==", label)

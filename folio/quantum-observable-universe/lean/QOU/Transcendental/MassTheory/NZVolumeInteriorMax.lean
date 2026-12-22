@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.NZVolumeCritical
+import QOU.Transcendental.MassTheory.NZVolumeCritical.ExistsNzSolutionOfInteriorMax
 import QOU.MassTheory.RaLAngleStructure
 import QOU.MassTheory.TetraplecticNahmQuadraticClassification
 
@@ -317,7 +318,7 @@ theorem eventually_bddBelow_tetV_chord {a b a' b' : ℝ}
 
 
 /-- Convexity of `closedPolytope A B` along any segment `[0, 1]`. -/
-theorem chord_mem_closedPolytope {ι : Type*} [Fintype ι] {A B : Matrix ι ι ℤ}
+theorem chord_mem_closedPolytope {ι : Type*} [Fintype ι] [DecidableEq ι] {A B : Module.End ℤ (ι → ℤ)}
     {p q : (ι → ℝ) × (ι → ℝ)} (hp : p ∈ closedPolytope A B) (hq : q ∈ closedPolytope A B)
     {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     ((fun j => (1 - t) * p.1 j + t * q.1 j),
@@ -326,10 +327,10 @@ theorem chord_mem_closedPolytope {ι : Type*} [Fintype ι] {A B : Matrix ι ι �
   · obtain ⟨pa, pb, pab⟩ := hp.1 j
     obtain ⟨qa, qb, qab⟩ := hq.1 j
     refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
-  · have hk : ∑ j, ((A k j : ℝ) * ((1 - t) * p.1 j + t * q.1 j) -
-        (B k j : ℝ) * ((1 - t) * p.2 j + t * q.2 j)) =
-      (1 - t) * (∑ j, ((A k j : ℝ) * p.1 j - (B k j : ℝ) * p.2 j)) +
-        t * (∑ j, ((A k j : ℝ) * q.1 j - (B k j : ℝ) * q.2 j)) := by
+  · have hk : ∑ j, ((ent A k j : ℝ) * ((1 - t) * p.1 j + t * q.1 j) -
+        (ent B k j : ℝ) * ((1 - t) * p.2 j + t * q.2 j)) =
+      (1 - t) * (∑ j, ((ent A k j : ℝ) * p.1 j - (ent B k j : ℝ) * p.2 j)) +
+        t * (∑ j, ((ent A k j : ℝ) * q.1 j - (ent B k j : ℝ) * q.2 j)) := by
       rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun j _ => by ring
     rw [hk, hp.2 k, hq.2 k]; ring
@@ -340,7 +341,7 @@ Whenever `(A, B)` admits a strictly positive angle structure `(α_in, β_in)`, e
 `p ∈ closedPolytope A B` of `totV` satisfies `TetDichotomy (p.1 j) (p.2 j)` for every
 tetrahedron `j` (no tetrahedron can have a single zero angle). -/
 theorem no_semiflat_at_max {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {A B : Matrix ι ι ℤ} {α_in β_in : ι → ℝ}
+    {A B : Module.End ℤ (ι → ℤ)} {α_in β_in : ι → ℝ}
     (hpos_in : Pos α_in β_in) (hglue_in : Glue A B α_in β_in)
     {p : (ι → ℝ) × (ι → ℝ)} (hp : p ∈ closedPolytope A B)
     (hmax : IsMaxOn (fun q => totV q.1 q.2) (closedPolytope A B) p) (j₀ : ι) :
@@ -387,8 +388,8 @@ theorem no_semiflat_at_max {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- Any maximizer on `closedPolytope A B` has strictly positive total volume whenever a
 strictly positive angle structure exists and `[Nonempty ι]`. -/
-theorem totV_pos_of_isMaxOn {ι : Type*} [Fintype ι] [Nonempty ι]
-    {A B : Matrix ι ι ℤ} {α_in β_in : ι → ℝ}
+theorem totV_pos_of_isMaxOn {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {A B : Module.End ℤ (ι → ℤ)} {α_in β_in : ι → ℝ}
     (hpos_in : Pos α_in β_in) (hglue_in : Glue A B α_in β_in)
     {p : (ι → ℝ) × (ι → ℝ)}
     (hmax : IsMaxOn (fun q => totV q.1 q.2) (closedPolytope A B) p) :
@@ -407,11 +408,14 @@ theorem totV_pos_of_isMaxOn {ι : Type*} [Fintype ι] [Nonempty ι]
 /-- Adjugate combination of `Glue A B α β`: for every `i`,
 `det B * β i = ∑_j (adj B · A)_{i j} * α j`. -/
 theorem glue_adjugate {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {A B : Matrix ι ι ℤ} {α β : ι → ℝ} (hg : Glue A B α β) (i : ι) :
+    {A B : Matrix ι ι ℤ} {α β : ι → ℝ} (hg : Glue (toLin' A) (toLin' B) α β) (i : ι) :
     (B.det : ℝ) * β i = ∑ j, ((B.adjugate * A) i j : ℝ) * α j := by
   have h0 : ∑ k, (B.adjugate i k : ℝ) *
       ∑ j, ((A k j : ℝ) * α j - (B k j : ℝ) * β j) = 0 :=
-    Finset.sum_eq_zero fun k _ => by rw [hg k, mul_zero]
+    Finset.sum_eq_zero fun k _ => by
+      have hk := hg k
+      simp only [← toMatrix'_apply_eq_ent, LinearMap.toMatrix'_toLin'] at hk
+      rw [hk, mul_zero]
   have hCB : ∀ j : ι, ((B.adjugate * B) i j : ℝ) = if i = j then (B.det : ℝ) else 0 := by
     intro j
     have hij := congrArg (fun M => M i j) (adjugate_mul B)
@@ -437,7 +441,7 @@ assignment satisfying `Glue A B α β` we have `(d : ℝ) * β i = ∑_j (v j : 
 theorem glue_scalar_of_mulVec {ι : Type*} [Fintype ι] [DecidableEq ι]
     {A B : Matrix ι ι ℤ} (hS : (A * Bᵀ).IsSymm) (hd : B.det ≠ 0)
     {v : ι → ℤ} {d : ℤ} {i : ι} (hv : B.mulVec v = d • (fun k => A k i))
-    {α β : ι → ℝ} (hg : Glue A B α β) :
+    {α β : ι → ℝ} (hg : Glue (toLin' A) (toLin' B) α β) :
     (d : ℝ) * β i = ∑ j, (v j : ℝ) * α j := by
   have hadj : B.adjugate.mulVec (B.mulVec v) = B.adjugate.mulVec (d • (fun k => A k i)) :=
     congrArg B.adjugate.mulVec hv
