@@ -1,5 +1,6 @@
 ---
 # qou-hpwf
+$schema: bean/1.0.0
 title: Why does the short-model Δ_S match Q_β(n) when the 11-crossing production Δ misses by 21.5%?
 status: todo
 type: task
