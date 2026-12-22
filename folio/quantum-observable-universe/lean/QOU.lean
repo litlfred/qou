@@ -1762,6 +1762,7 @@ import QOU.LiftingDescent.BBStratification
 import QOU.LiftingDescent.CrossedModuleSurfaceHolonomy
 import QOU.LiftingDescent.DescendedLevelZeroTelescope
 import QOU.LiftingDescent.DescentByNaturality
+import QOU.LiftingDescent.EulerCharStabilityPivotal
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.HomologicalCondensation

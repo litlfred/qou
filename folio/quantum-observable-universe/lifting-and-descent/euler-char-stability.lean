@@ -1,4 +1,3 @@
-import Mathlib.CategoryTheory.Preadditive.Biproducts
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.Algebra.Module.Basic
 
@@ -86,36 +85,6 @@ theorem trace_id_tower {R : Type u} [CommRing R]
     have h := trace_conj' (R := R) (LinearMap.id : A (n + 1) →ₗ[R] A (n + 1)) (e n)
     rw [LinearEquiv.conj_id] at h
     rw [← h, ← LinearMap.prodMap_id, trace_prodMap']
-  refine ⟨step, fun h0 n => ?_⟩
-  induction n with
-  | zero => rfl
-  | succ k ih => rw [step k, h0 k, add_zero, ih]
-
-end QOU.Torsion
-
-namespace QOU.Torsion
-
-open CategoryTheory
-
-universe v u w
-
-/-- **Trace additivity along the jet tower (item 1).** Let `tr X : End X →+ R` be additive and
-    cyclic, `tr (f ≫ g) = tr (g ≫ f)`, as the trace of a pivotal category is. If
-    `A (n+1)` splits as `A n ⊕ C n`, then `tr(id_{A (n+1)}) = tr(id_{A n}) + tr(id_{C n})`;
-    if every `tr(id_{C n})` vanishes, `tr(id_{A n})` is constant along the tower. -/
-theorem trace_id_tower_of_cyclic {𝒞 : Type u} [Category.{v} 𝒞] [Preadditive 𝒞]
-    {R : Type w} [AddCommGroup R] (tr : ∀ X : 𝒞, (X ⟶ X) →+ R)
-    (hcyc : ∀ {X Y : 𝒞} (f : X ⟶ Y) (g : Y ⟶ X), tr X (f ≫ g) = tr Y (g ≫ f))
-    (A C : ℕ → 𝒞) (b : ∀ n, Limits.BinaryBicone (A n) (C n))
-    (hb : ∀ n, (b n).IsBilimit) (e : ∀ n, A (n + 1) ≅ (b n).pt) :
-    (∀ n, tr (A (n + 1)) (𝟙 _) = tr (A n) (𝟙 _) + tr (C n) (𝟙 _)) ∧
-    ((∀ n, tr (C n) (𝟙 _) = 0) → ∀ n, tr (A n) (𝟙 _) = tr (A 0) (𝟙 _)) := by
-  have step : ∀ n, tr (A (n + 1)) (𝟙 _) = tr (A n) (𝟙 _) + tr (C n) (𝟙 _) := by
-    intro n
-    have htot : (b n).fst ≫ (b n).inl + (b n).snd ≫ (b n).inr = 𝟙 (b n).pt :=
-      Limits.IsBilimit.binary_total (hb n)
-    rw [← (e n).hom_inv_id, hcyc, (e n).inv_hom_id, ← htot, map_add, hcyc, hcyc (b n).snd,
-      (b n).inl_fst, (b n).inr_snd]
   refine ⟨step, fun h0 n => ?_⟩
   induction n with
   | zero => rfl
