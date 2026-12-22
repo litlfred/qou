@@ -1,4 +1,5 @@
 import Mathlib.NumberTheory.GaussSum
+import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
 
@@ -27,7 +28,7 @@ open Finset
 
 variable {F : Type*} [Field F] [Fintype F]
 
-/-- An additive character of a finite ring takes values on the unit circle, so complex
+/-- An additive character of a finite field takes values on the unit circle, so complex
 conjugation inverts it. -/
 lemma star_addChar_apply (ψ : AddChar F ℂ) (a : F) : star (ψ a) = ψ⁻¹ a := by
   have h : ψ a ^ Fintype.card F = 1 := by
@@ -67,15 +68,55 @@ lemma norm_sq_gaussSum {χ : MulChar F ℂ} (hχ : χ ≠ 1) {ψ : AddChar F ℂ
 
 /-- The order of a multiplicative character of `F` is prime to the characteristic: it divides
 `q - 1`, and `q = 0` in `F`. -/
-lemma natCast_orderOf_ne_zero [DecidableEq F] (ρ : MulChar F ℂ) : ((orderOf ρ : ℕ) : F) ≠ 0 := by
+lemma natCast_orderOf_ne_zero {R : Type*} [CommMonoidWithZero R] (ρ : MulChar F R) :
+    ((orderOf ρ : ℕ) : F) ≠ 0 := by
   intro h0
-  obtain ⟨k, hk⟩ : orderOf ρ ∣ Fintype.card Fˣ := orderOf_dvd_of_pow_eq_one ρ.pow_card_eq_one
-  rw [Fintype.card_units] at hk
+  have hp : ρ ^ Nat.card Fˣ = 1 := by
+    ext u
+    rw [MulChar.pow_apply_coe, ← map_pow, ← Units.val_pow_eq_pow_val, pow_card_eq_one',
+      Units.val_one, map_one, MulChar.one_apply_coe]
+  obtain ⟨k, hk⟩ := orderOf_dvd_of_pow_eq_one hp
+  rw [Nat.card_units, Nat.card_eq_fintype_card] at hk
   have hq : ((Fintype.card F : ℕ) : F) = 0 := FiniteField.cast_card_eq_zero F
   have hq1 : ((Fintype.card F - 1 : ℕ) : F) = 0 := by rw [hk, Nat.cast_mul, h0, zero_mul]
   have h1 := congrArg (Nat.cast : ℕ → F) (Nat.sub_add_cancel (Fintype.card_pos (α := F)))
   rw [Nat.cast_add, hq1, hq, zero_add, Nat.cast_one] at h1
   exact one_ne_zero h1
+
+omit [Fintype F] in
+/-- A multiplicative character of a finite field is determined by its value at a generator
+of `Fˣ`. -/
+lemma mulChar_eq_of_apply_generator {K : Type*} [CommRing K] {g : Fˣ}
+    (hg : ∀ y : Fˣ, y ∈ Subgroup.zpowers g) {χ χ' : MulChar F K} (h : χ g = χ' g) : χ = χ' := by
+  rw [← Equiv.apply_eq_iff_eq MulChar.equivToUnitHom, MonoidHom.eq_iff_eq_on_generator hg,
+    Units.ext_iff, MulChar.coe_equivToUnitHom, MulChar.coe_equivToUnitHom]
+  exact h
+
+/-- **`χ^n ≠ 1` is automatic.** If `ρ` has order `n` and no `χ ρ^j` with `j < n` is trivial,
+then `χ^n ≠ 1`: the characters killed by `n` are the powers of `ρ`, since `Fˣ` is cyclic and
+`ρ` sends a generator to a primitive `n`-th root of unity. -/
+lemma pow_ne_one_of_mul_pow_ne_one {K : Type*} [CommRing K] [IsDomain K] {n : ℕ}
+    (χ : MulChar F K) {ρ : MulChar F K} (hρ : orderOf ρ = n) (h : ∀ j < n, χ * ρ ^ j ≠ 1) :
+    χ ^ n ≠ 1 := by
+  intro hχ
+  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := Fˣ)
+  have hn : 0 < n := hρ ▸ MulChar.orderOf_pos ρ
+  have hprim : IsPrimitiveRoot (ρ g) n := by
+    refine IsPrimitiveRoot.mk_of_lt _ hn ?_ ?_
+    · rw [← MulChar.pow_apply_coe, ← hρ, pow_orderOf_eq_one, MulChar.one_apply_coe]
+    · intro l hl0 hln hl
+      have : ρ ^ l = 1 := mulChar_eq_of_apply_generator hg
+        (by rw [MulChar.pow_apply_coe, hl, MulChar.one_apply_coe])
+      exact (pow_ne_one_of_lt_orderOf hl0.ne' (hρ ▸ hln)) this
+  have hχg : (χ g) ^ n = 1 := by
+    rw [← MulChar.pow_apply_coe, hχ, MulChar.one_apply_coe]
+  haveI : NeZero n := ⟨hn.ne'⟩
+  obtain ⟨i, hi, hi'⟩ := hprim.eq_pow_of_pow_eq_one hχg
+  have hχρ : χ = ρ ^ i := mulChar_eq_of_apply_generator hg (by rw [MulChar.pow_apply_coe, hi'])
+  rcases Nat.eq_zero_or_pos i with rfl | hi0
+  · exact h 0 hn (by simpa using hχρ)
+  · apply h (n - i) (by omega)
+    rw [hχρ, ← pow_add, Nat.add_sub_cancel' hi.le, ← hρ, pow_orderOf_eq_one]
 
 /-- **The left side.** `|∏_{j<n} g(χ ρ^j)|² = q^n` when no `χ ρ^j` is trivial. -/
 theorem norm_sq_lhs (n : ℕ) (χ ρ : MulChar F ℂ) {ψ : AddChar F ℂ} (hψ : ψ.IsPrimitive)
@@ -85,11 +126,12 @@ theorem norm_sq_lhs (n : ℕ) (χ ρ : MulChar F ℂ) {ψ : AddChar F ℂ} (hψ 
     prod_const, card_range]
 
 /-- **The right side.** `|χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j)|² = q^n` when `ρ` has order
-`n ≥ 1` and `χ^n ≠ 1`. -/
-theorem norm_sq_rhs [DecidableEq F] {n : ℕ} (hn : 0 < n) (χ : MulChar F ℂ) {ρ : MulChar F ℂ} (hρ : orderOf ρ = n)
+`n` and `χ^n ≠ 1`. -/
+theorem norm_sq_rhs {n : ℕ} (χ : MulChar F ℂ) {ρ : MulChar F ℂ} (hρ : orderOf ρ = n)
     (hχ : χ ^ n ≠ 1) {ψ : AddChar F ℂ} (hψ : ψ.IsPrimitive) :
     ‖(χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ‖ ^ 2 =
       (Fintype.card F : ℝ) ^ n := by
+  have hn : 0 < n := hρ ▸ MulChar.orderOf_pos ρ
   have hn0 : (n : F) ≠ 0 := hρ ▸ natCast_orderOf_ne_zero ρ
   rw [norm_mul, norm_mul, norm_pow, norm_mulChar_apply _ hn0, one_pow, one_mul, mul_pow,
     norm_sq_gaussSum hχ hψ, norm_prod, ← prod_pow,
@@ -115,30 +157,17 @@ lemma orderOf_ringHomComp {R K R' : Type*} [CommRing R] [CommRing K] [CommRing R
       map_mul' := fun a b => MulChar.ringHomComp_mul a b σ }
   exact orderOf_injective f (MulChar.injective_ringHomComp hσ) ρ
 
-omit [Fintype F] in
-/-- An injective ring homomorphism keeps an additive character of a field primitive. -/
-lemma isPrimitive_compAddChar {K R' : Type*} [CommRing K] [CommRing R'] {σ : K →+* R'}
-    (hσ : Function.Injective σ) {ψ : AddChar F K} (hψ : ψ.IsPrimitive) :
-    (σ.toMonoidHom.compAddChar ψ).IsPrimitive := by
-  refine AddChar.IsPrimitive.of_ne_one fun h => ?_
-  have h1 := hψ (one_ne_zero (α := F))
-  rw [AddChar.mulShift_one] at h1
-  apply h1
-  ext a
-  have := congrArg (fun φ : AddChar F R' => φ a) h
-  simp only [MonoidHom.compAddChar_apply, Function.comp_apply, AddChar.one_apply] at this
-  rw [AddChar.one_apply]
-  exact hσ (by rw [map_one]; exact this)
-
 /-- **Both sides have equal absolute values under every embedding into `ℂ`.** Let the
-characters take values in a field `K`, and let `σ : K →+* ℂ`. With `ρ` of order `n ≥ 1`,
-`χ ρ^j ≠ 1` for `j < n` and `χ^n ≠ 1`,
-`|σ(∏_{j<n} g(χ ρ^j))| = |σ(χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j))| = q^{n/2}`. For `K` a number
+characters take values in a field `K`, and let `σ : K →+* ℂ`. With `ρ` of order `n` and
+`χ ρ^j ≠ 1` for `j < n` (the hypotheses of the product formula),
+`|σ(∏_{j<n} g(χ ρ^j))| = |σ(χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j))|`; both are `q^{n/2}` by
+`norm_sq_lhs` and `norm_sq_rhs` applied to the composed characters, with `χ^n ≠ 1` from
+`pow_ne_one_of_mul_pow_ne_one`. For `K` a number
 field, it says that every conjugate of the quotient of the two sides has absolute value `1`,
 which with integrality makes the quotient a root of unity (Kronecker). -/
-theorem norm_map_lhs_eq_norm_map_rhs [DecidableEq F] {K : Type*} [Field K] (σ : K →+* ℂ)
-    {n : ℕ} (hn : 0 < n) (χ : MulChar F K) {ρ : MulChar F K} (hρ : orderOf ρ = n)
-    (h : ∀ j < n, χ * ρ ^ j ≠ 1) (hχ : χ ^ n ≠ 1) {ψ : AddChar F K} (hψ : ψ.IsPrimitive) :
+theorem norm_map_lhs_eq_norm_map_rhs {K : Type*} [Field K] (σ : K →+* ℂ)
+    {n : ℕ} (χ : MulChar F K) {ρ : MulChar F K} (hρ : orderOf ρ = n)
+    (h : ∀ j < n, χ * ρ ^ j ≠ 1) {ψ : AddChar F K} (hψ : ψ.IsPrimitive) :
     ‖σ (∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ)‖ =
       ‖σ ((χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ)‖ := by
   set χ' := χ.ringHomComp σ
@@ -156,36 +185,36 @@ theorem norm_map_lhs_eq_norm_map_rhs [DecidableEq F] {K : Type*} [Field K] (σ :
     congr 1
     refine prod_congr rfl fun j _ => ?_
     rw [map_gaussSum, MulChar.ringHomComp_pow]
-  have hψ' : ψ'.IsPrimitive := isPrimitive_compAddChar σ.injective hψ
+  have hψ' : ψ'.IsPrimitive := hψ.compMulHom_of_isPrimitive (f := σ.toMonoidHom) σ.injective
   have hρ' : orderOf ρ' = n := (orderOf_ringHomComp σ.injective ρ).trans hρ
   have h' : ∀ j < n, χ' * ρ' ^ j ≠ 1 := fun j hj => by
     rw [MulChar.ringHomComp_pow, ← MulChar.ringHomComp_mul,
       MulChar.ringHomComp_ne_one_iff σ.injective]
     exact h j hj
-  have hχ' : χ' ^ n ≠ 1 := by
-    rw [MulChar.ringHomComp_pow, MulChar.ringHomComp_ne_one_iff σ.injective]; exact hχ
+  have hχ' : χ' ^ n ≠ 1 := pow_ne_one_of_mul_pow_ne_one χ' hρ' h'
   rw [hl, hr]
   refine (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
-  rw [norm_sq_lhs n χ' ρ' hψ' h', norm_sq_rhs hn χ' hρ' hχ' hψ']
+  rw [norm_sq_lhs n χ' ρ' hψ' h', norm_sq_rhs χ' hρ' hχ' hψ']
 
 /-- **The quotient of the two sides is a root of unity, once it is integral.** Let the
 characters take values in a number field `K`, with the hypotheses of
 `norm_map_lhs_eq_norm_map_rhs`. If `∏_{j<n} g(χ ρ^j) = R · χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j)`
 with `R` an algebraic integer, then `R^m = 1` for some `m > 0`. -/
-theorem exists_pow_eq_one_of_lhs_eq_mul_rhs [DecidableEq F] {K : Type*} [Field K]
-    [NumberField K] {n : ℕ} (hn : 0 < n) (χ : MulChar F K) {ρ : MulChar F K}
-    (hρ : orderOf ρ = n) (h : ∀ j < n, χ * ρ ^ j ≠ 1) (hχ : χ ^ n ≠ 1) {ψ : AddChar F K}
+theorem exists_pow_eq_one_of_lhs_eq_mul_rhs {K : Type*} [Field K]
+    [NumberField K] {n : ℕ} (χ : MulChar F K) {ρ : MulChar F K}
+    (hρ : orderOf ρ = n) (h : ∀ j < n, χ * ρ ^ j ≠ 1) {ψ : AddChar F K}
     (hψ : ψ.IsPrimitive) {R : K} (hRi : IsIntegral ℤ R)
     (hR : ∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ =
       R * ((χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ)) :
     ∃ (m : ℕ) (_ : 0 < m), R ^ m = 1 := by
   refine NumberField.Embeddings.pow_eq_one_of_norm_eq_one K ℂ hRi fun σ => ?_
-  have he := norm_map_lhs_eq_norm_map_rhs σ hn χ hρ h hχ hψ
+  have hχ : χ ^ n ≠ 1 := pow_ne_one_of_mul_pow_ne_one χ hρ h
+  have he := norm_map_lhs_eq_norm_map_rhs σ χ hρ h hψ
   set r := (χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ
   have hpos : 0 < ‖σ r‖ := by
-    have hsq := norm_sq_rhs hn (χ.ringHomComp σ) ((orderOf_ringHomComp σ.injective ρ).trans hρ)
+    have hsq := norm_sq_rhs (χ.ringHomComp σ) ((orderOf_ringHomComp σ.injective ρ).trans hρ)
       (by rw [MulChar.ringHomComp_pow, MulChar.ringHomComp_ne_one_iff σ.injective]; exact hχ)
-      (isPrimitive_compAddChar σ.injective hψ)
+      (hψ.compMulHom_of_isPrimitive (f := σ.toMonoidHom) σ.injective)
     have hq : (0 : ℝ) < (Fintype.card F : ℝ) ^ n := pow_pos (by exact_mod_cast Fintype.card_pos) n
     have hl := he
     rw [hR, map_mul, norm_mul] at hl
