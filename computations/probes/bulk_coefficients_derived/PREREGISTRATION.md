@@ -238,3 +238,115 @@ Q = B(Z−2, N−2) + B(⁴He) − B(Z, N).
   part.
 * From W to WX the Coulomb part changes the median r_α by under a third of the P → W change. So Q_α's loss is mainly
   the derived volume and surface, not the Coulomb.
+
+## Addendum 10: the Coulomb α step (diagnostic D4), bean qou-xb2h; recommended option on the owner's open Q_α card, pushed before it runs
+
+D3 (RESULTS §14) put the WX Q_α overshoot on the Coulomb change from parent to daughter (+2.8 to +4.3 MeV over the
+ball) and on ⁴He's model binding (+1.0 MeV). Along isobars, the site sum's Z-step is supported by mirror displacement
+energies, which are pure Coulomb: median signed −0.62 % for A ≥ 7 (`coulomb_fcc_site_radii` §3). This diagnostic asks
+where on the α line the overshoot sits. Nothing is fitted and nothing is wired.
+
+**D4.** It uses the same decays as D3 (A ≥ 100, daughter in AME, Q_AME > 0) and arms W (ball Coulomb) and WXLT
+(site sum plus exchange). Write each arm's Coulomb part as E_C = Z(Z−1)·f(Z, A), an effective per-pair factor that
+absorbs the exchange term. The α step then splits exactly as
+ΔE_C = E_C(Z, A) − E_C(Z−2, A−4) = (4Z − 6)·f(Z, A) + (Z−2)(Z−3)·[f(Z, A) − f(Z−2, A−4)],
+a **Z step** (more charge at the parent's size) plus an **A step** (the size change). Report the band medians of
+both parts, of their site-minus-ball differences, and of the ratio f_site/f_ball at the parent.
+Also report the median r_α of WXLT with ⁴He set to AME (the ⁴He part removed), as a counterfactual. It is not an arm.
+
+**Predictions.**
+* P1: for A ≥ 151, site sum minus ball in the α step is +3 to +5 MeV, and the Z-step part carries at least 70 % of it.
+* P2: f_site/f_ball at the parent is 1.10–1.20 for A ≥ 151 (E_C(²⁰⁸Pb) 781 against 674 MeV).
+* P3: with ⁴He at AME, WXLT's median r_α stays above +1.5 MeV in every band, so ⁴He alone does not explain Q_α.
+* If P1 and P2 hold, Q_α asks for an f about 10–15 % smaller than the site sum, while the mirror energies ask for the
+  site sum's f. That conflict is an A-range question: the mirrors cover A ≤ 75, the α emitters A ≥ 100.
+
+## Addendum 11: self-consistent Coulomb (arm WXLT-Z2), owner card 2026-12-22 09:25Z "Draft PR + Z-squared Coulomb arm", pushed before it runs
+
+D4 (RESULTS §16) found the proton self-energy removed twice: once by the pair count Z(Z−1) of the site sum, and again
+by the Slater exchange, which is a local-density Fock term and cancels the self-energy of a Z² Hartree term. The
+consistent derived form keeps the exchange and restores the Hartree count:
+E_C = Z²·f(A) + E_x^Slater(Z, A) for Z ≥ 2, with f(A) = S(A)/(A(A−1)) the site sum's per-pair factor (= E_C^site(2, A)/2).
+A single proton keeps E_C = 0, its exact value. Every other term is as in WXLT. Nothing is fitted.
+
+**Predictions** (WXLT: binding 1.24 %, Q_α 54.0 %, Q_β 14.9 %, signed dB −8.0 / −19.8 / −30.2 MeV):
+* E_C(⁴He) goes from −0.32 to +0.25 MeV, so ⁴He's model binding falls by 0.57 MeV, to +1.22 above AME.
+* The D3 median r_α falls by 0.6–0.9 MeV in every band: ⁴He accounts for 0.57, and the parent-to-daughter
+  2f + (Z−2)Δf for about 0.2.
+* The Q_α median falls by at least 4 points below WXLT's 54.0 %. **This is the pass bar.**
+* Q_β moves by under 1.5 points, since the isobar step changes by only f ≈ 0.1 MeV.
+* Binding worsens. The signed dB moves down by about Z·f, roughly −3 / −6 / −9 MeV by band, so the binding median
+  rises above WXLT's 1.24 %. That cost is recorded, not used to choose.
+
+## Addendum 12: D5, the shape of the bulk underbinding (coordinator relay 2026-12-22 09:28Z citing the owner, "Keep sibling queues filled"), pushed before it runs
+
+WXLT-Z2's signed dB is −14.3 / −29.1 / −40.5 MeV. D5 asks which term's shape the underbinding follows. It uses the
+bulk sample that D1 uses (A ≥ 57, bulk phase). For every single term t and every pair {t, u} of the model's own parts
+{vol, surf, sym, coulomb}, it solves dB ≈ k_t·t (+ k_u·u) by the exact normal equations. It reports, for each basis:
+the k values; the band-median rms after removal (as D1 does); the plain rms over all nuclides; and, for the pairs
+with coulomb, the share of the >208 median dB that the coulomb column carries.
+**It is a diagnostic. No k is used anywhere, and no term is rescaled.**
+
+Already seen when I wrote this: the D1 band medians and D1's single-term scales for WXLT-Z2 (vol 1.011, coulomb 0.956).
+A two-column solve on three band medians, done by hand, gave about 0.3 % of vol plus 3.3 % of coulomb. The predictions
+are made with that in view, so they test whether it holds nuclide by nuclide, not just on the medians:
+* P1: of the six pairs, {vol, coulomb} has the lowest plain rms.
+* P2: in that pair, the coulomb column carries ≥ 60 % of the >208 median dB, and k_coulomb lies between 0.02 and 0.05.
+  That is, the site-sum Coulomb with exchange is 2–5 % too strong for binding.
+* P3, by reading the gap-3 radii witness: the Y½·D2 charge radius is already +1.4 % too large at A ≥ 200 (gap 3
+  RESULTS §1). So a too-small radius cannot explain a 2–5 % Coulomb overshoot, and the lead is the energy functional,
+  not the geometry.
+
+## Addendum 13: D6, which cell class could carry D5's volume and surface demand (coordinator relay 2026-12-22 09:32Z, ordering by my own recommendation), pushed before it runs
+
+D5 asks for Δa_vol ≈ +0.0208 × 15.379 = +0.320 MeV and Δa_surf ≈ +0.0479 × 18.360 = +0.879 MeV. Their ratio is
+R* = Δa_s/Δa_v ≈ 2.75. D6 splits the derived pair (a_vol∞, a_surf^W) by cell class c ∈ {bond (b_pair, b_like), face,
+tet, hinge, oct}. For each class alone (all other weights zero, caps and placement unchanged), it computes:
+* the bulk density v_c, read on the mid-plane of the (111) slab, the same check that gives a_vol∞ in §6;
+* σ_f,c for the three facets, with wulff.py's slab, T = 8, L = 7, c = 3.
+
+With the Wulff shape held fixed, a_surf is first-order exact in the σ's (it is stationary in the shape), so
+s_c = a_surf^W · Σ_f e_f σ_f,c / σ_f, where e_f are the production facet energy shares. Checks: Σ v_c = a_vol∞ and
+Σ σ_f,c = σ_f, to 10⁻²⁰. Then r_c = s_c / v_c. Scaling class c's weight by (1 + λ) moves the pair by λ(v_c, s_c), so
+one class can carry the demand only if r_c is near R*.
+**Diagnostic only. No λ is computed or used.** What I know beforehand: the O1 change of the oct weight moved
+(a_v, a_s) by (0.658, 1.323), so r_oct ≈ 2.01; and Σ s_c / Σ v_c = 1.194.
+
+* P1: the order is r_bond < r_face < r_tet ≤ r_hinge ≤ r_oct, so the higher a cell's order, the more of it is lost at the surface.
+* P2: no class has r_c within ±15 % of R* = 2.75, that is, in [2.34, 3.16]. So no single weight rescale reproduces D5.
+  The lead would then be how cells are capped at the surface (the three-strand port caps min(1, 3/deg)), not a weight.
+* **Decision rule:** if P2 fails, the class whose r_c is in the window becomes the lead, and I will look for a derivation
+  of its weight. If P2 holds, the lead is the surface caps.
+
+## Addendum 14: the Turaev–Viro-to-additive hinge bridge (owner card 2026-12-22 10:00Z, "Build a TV-to-additive bridge"), pushed before any bridge number is computed
+
+**Conventions.** Kauffman–Lins spin networks with integer labels n = 2j. [n] is the q-integer, Δ_n = (−1)^n [n+1], and
+θ(a, b, c) and Tet[A B E; C D F] are as in Kauffman and Lins, *Temperley–Lieb Recoupling Theory* (1994), ch. 8–9.
+The state-sum density of a complex is Π_e Δ_e · Π_t Tet_t / Π_f θ_f, the Turaev–Viro form without the global vertex
+factor, which diverges at generic q. Everything is a rational function of q, evaluated at q₀ (`constants.q_at`), with
+no logarithm.
+
+**Already found, before any bridge number:** the production factor is η_TV = [2]²/([3]²[4]) = −1/(Δ₂·θ(2,2,2)), checked
+exactly by sympy. So the corpus's labelling is spin 1 (n = 2) on every edge, and η_TV is the inverse of one spin-1
+edge dimension times one (2,2,2) θ-net. This fixes the labelling the bridge uses: every edge has n = 2.
+
+**The bridge.**
+* **B0, all labels fixed.** The density is a product over cells, so the amplitude of two tetrahedra sharing an edge
+  equals the product of their amplitudes divided by the shared edge's own. The connected (Möbius) ratio
+  η₀ = Z(h)·Z(e)/(Z(t₁)·Z(t₂)) is exactly 1, and the hinge's additive weight is 0. That is a statement of locality.
+  Its consequence, a weight of 0, is already excluded (§23).
+* **B1, primary: the shared edge's label summed.** The other ten edges keep n = 2, and the shared edge's label j runs
+  over the admissible set {0, 2, 4}, which is finite because the faces (2, 2, j) must be admissible. For one
+  tetrahedron, g(j) = Tet[2 2 j; 2 2 2] / θ(2, 2, j)², taken with the face holding j in Tet's E slot, after removing the
+  factors that do not depend on j. Then Z(t) = Σ_j Δ_j g(j), Z(h) = Σ_j Δ_j g(j)², Z(e) = Σ_j Δ_j, and
+  η₁ = Z(h)·Z(e)/Z(t)². The additive weight is the first-order connected part, **w_hinge^B1 = w_tet · (η₁ − 1)**: zero
+  when the tetrahedra are independent, in line with B0.
+* **Scoring, by D6's exact linearity:** Δ(a_vol, a_surf) = (w^B1/w_hinge − 1)·(0.5406, 1.7050) MeV, against D5's demand
+  of (+0.320, +0.879).
+
+**Predictions:**
+* P1: if every Δ_j > 0 and g is real, then η₁ ≥ 1 by Cauchy–Schwarz, so w^B1 ≥ 0. I check that the Δ_j are positive
+  at q₀.
+* P2: no numeric prediction for η₁. I have not evaluated it, and any guess would be a guess.
+* **Pass:** each of Δa_vol and Δa_surf lies within a factor of 2 of the demand, between half and twice it.
+* **Fail, recorded as such:** anything else. Nothing is wired either way.

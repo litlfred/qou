@@ -14,5 +14,12 @@
   "O2_nist": "5.23808393",
   "rel": "0.000015",
   "bar": "0.05",
-  "passed": true
+  "passed": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: exact Coulomb dipole radial integrals in closed form, rationals only",
+  "engine": "python",
+  "computedAt": "2026-12-22T10:13:09.097775+00:00",
+  "scriptFile": "balmer_a_ratio_zf1b.py",
+  "scriptHash": "ff8e7084c6f1",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
 }

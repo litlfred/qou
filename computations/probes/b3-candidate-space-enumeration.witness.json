@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:44:32.774344+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "computedAt": "2026-12-21T22:22:19.172759+00:00",
+  "commitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
   "assertions": [
     {
       "name": "all_su_n_antisym_casimirs_are_two_body",
@@ -24,26 +24,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "b3-candidate-space-enumeration",
   "scriptFile": "b3_candidate_space_enumeration_probe.py",
-  "scriptHash": "b93b21612bae",
-  "scriptCommitSha": "c67ed84e7f3e20e38d757db4bc6f8b1d6ee9f01d",
+  "scriptHash": "0a9d63a1eaa9",
+  "scriptCommitSha": "b851ad18a156628041195d57f47c8a05971ef5fc",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
