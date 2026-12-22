@@ -2,7 +2,7 @@
 # qou-n226
 $schema: bean/1.0.0
 title: GeometricShape's shape_ne_zero and shape_ne_one are redundant given im_pos
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -29,3 +29,5 @@ NOT A DEFECT. The redundant fields are true and document intent (Thurston's two 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 closed (lane A drain), re-measured on main 9676a20141: the redundancy is now witnessed on main, `folio/quantum-observable-universe/mass-theory/algebraic-geometric-dilog-equivalence.lean:162` `theorem shape_ne_zero_ne_one (z : ℍ) : (z : ℂ) ≠ 0 ∧ (z : ℂ) ≠ 1`. The `GeometricShape` structure (shared-denominator-cusp-holonomy.lean:93) keeps its three fields by the bean's own verdict ("NOT A DEFECT", author-revised block qou-z9ws). Nothing left to do.
