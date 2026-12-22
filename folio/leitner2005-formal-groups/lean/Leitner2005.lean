@@ -8,6 +8,7 @@ import Leitner2005.RingTheory.GroebnerShirshov.BuchbergerCriterion
 import Leitner2005.RingTheory.GroebnerShirshov.FieldNormalForms
 import Leitner2005.RingTheory.GroebnerShirshov.LiePBW
 import Leitner2005.Thesis.Basic
+import Leitner2005.Thesis.ChangeOfBasis
 import Leitner2005.Thesis.DistCommutativeModel
 import Leitner2005.Thesis.DistCommutator
 import Leitner2005.Thesis.DistFiltration
@@ -55,6 +56,8 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.Multiplicative` (imports `QOU`): the multiplicative law `x + y + xy` (Ex. 4.1.9);
 * `Thesis.DistFiltration` (imports `QOU`): `Dist(G)` is a filtered algebra; Rem. 4.2.10;
   (5.1.1.1.2);
+* `Thesis.ChangeOfBasis` (imports `QOU`): the change-of-basis algorithm of Prop. 5.1.3 ends and
+  returns the coordinates in the multiplicative basis;
 * `Thesis.DistMultBasis` (imports `QOU`): the multiplicative basis of `Dist(G)` (Prop. 5.1.3);
 * `Thesis.DistProduct` (imports `QOU`): `δ_I δ_J = δ_{I+J}` for products of one-dimensional laws
   (Lemma 6.2.11);
