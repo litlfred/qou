@@ -2,13 +2,13 @@
 # e4cz
 $schema: bean/1.0.0
 title: 'Integration: I14 and I-cal-input aggregate full-corpus re-runs'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-21T21:41:08Z
-updated_at: 2026-12-19T05:49:03Z
+updated_at: 2026-12-22T17:31:08Z
 parent: qou-trd0
 ---
 
@@ -64,3 +64,11 @@ Remaining work in this bean: triage of the 9 over-count scripts only.
 
 ## 2026-12-19 triage of the 9 (read-only)
 All 9 scripts that use both m_p and m_n do so on the measured side: comparison targets, measured Q_obs, round-trip checks, an empirical inversion, and the registry cross-check. None is an over-count. The I14 drain continues under qou-7aum (PR 15831, 168 → 126).
+
+## 2026-12-22 — closed (thread "Drain the stability backlog chores")
+
+Both halves are settled. Re-measured on main 685a290650 with `computations/audits/canonical_script_input_audit.py`, which audits 7,367 scripts:
+- 4-input-mp-and-mn: **9**, the same count the 2026-12-19 read-only triage cleared. All 9 use m_p and m_n on the measured side: comparison targets, measured Q_obs, round-trip checks, an empirical inversion, and a registry cross-check. None is a calibration over-count.
+- 3-input canonical: 21 (+1 via substrate splitting). vol-hyp-fitted: 21. The rest are no-hadronic-input or single-input.
+
+The I14 provenance half is a drain with its own live tracker, qou-7aum (PROV_MISSING 168 → 126 in PR 15831). This item asked for the aggregate re-runs and the over-count triage, and both are done. The audit run re-wrote its witness locally; that change was not committed.

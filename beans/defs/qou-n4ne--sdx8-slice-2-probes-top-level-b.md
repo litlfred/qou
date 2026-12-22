@@ -1,5 +1,6 @@
 ---
 # qou-n4ne
+$schema: bean/1.0.0
 title: 'sdx8 slice 2/8: exact roots, fits and identifications in probes top-level B (54 files)'
 status: in-progress
 type: task
