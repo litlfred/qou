@@ -33,3 +33,11 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-22 19:46Z claimed by thread "Complete the mass theory results, I–P"
 (https://claude.ai/code/session_01Qmmkt4y4ks9fy9jda4aR4p) Taking the first batch, mass-theory files first. Re-measuring on main c7b77f9d95.
+
+## 2026-12-22: first batch done, owner card open
+Re-measured on main c7b77f9d95: 39 term-mode candidates (`lean-self-assuming-audit.py`) and 25 tactic-mode ones (`lean-self-assuming-tactic-mode-audit.py`). Joined against every block's lean.ref by last name segment: none of the 39 and 5 of the 25 back a paper block.
+- `rem:reidemeister-action-table`: proved (`QOU.MassTheory.Backing.BraidMoveTraces.reidemeister_trace_column`).
+- `prop:q-beta-cos-resummation`: proved from the posited spectrum (`q_beta_cos_resummation_full`).
+- `prop:isovector-chiral-residue`: text now states the assumption the Lean carries.
+- `conj:root-of-unity-truncation`, magic-A binding: already conjectures, no change.
+Branch claude/project-thread-e5cdx0-assumed-lean, head 15216947770c, no PR until the owner answers the card. The rest are library lemmas no block cites, mostly congruence helpers; they were listed, not each adjudicated.
