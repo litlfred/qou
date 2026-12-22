@@ -1,5 +1,9 @@
 import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.FinCases
+import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Dirac-Coulomb level formula as an algebraic reduction to the Coulomb ladder
@@ -113,5 +117,99 @@ theorem X_21 (k a v : R) :
     a * (v ^ 2 + k - v * (v + 1)) + (v ^ 2 - k - v * (v - 1)) * a = 0 := by ring
 theorem X_22 (k a v : R) (h : v ^ 2 = k ^ 2 - a ^ 2) :
     a * (-a) + (v ^ 2 - k - v * (v - 1)) * (v ^ 2 - k - v * (v + 1)) = 0 := by linear_combination (-1 : R) * h
+
+/-! ### The squared radial system, derived from the first-order pair
+
+The differentiation step of Addendum 3. Let `d` be a derivation of `R`, `t` an element with
+`d t = -t^2` (the reading `t = 1/r`), and `M` a constant matrix pencil. If a column `y` satisfies the
+first-order pair `d y = (t N + C) y`, then `d (d y) = (t^2 (N^2 - N) + t (N C + C N) + C^2) y`. For the
+Dirac-Coulomb pencil `N = [[-kappa, alpha], [-alpha, kappa]]`, `C = [[0, E + 1], [-(E - 1), 0]]` the last
+two coefficients are scalars: `N C + C N = -2 alpha E` and `C^2 = 1 - E^2`. So only the inverse-square
+coefficient `N^2 - N` is a matrix, and its eigenvalues are `nu (nu -+ 1)` by `X_11` to `X_22`. -/
+
+section Squared
+
+open Matrix
+
+variable {n : Type*} [Fintype n] [DecidableEq n]
+
+/-- Entrywise derivative of a column. -/
+def dv (d : Derivation ℤ R R) (y : n → R) : n → R := fun i => d (y i)
+
+omit [DecidableEq n] in
+/-- Leibniz for a matrix times a column, when the matrix entries are constants scaled by `s`. -/
+theorem dv_smul_mulVec (d : Derivation ℤ R R) (s : R) (M : Matrix n n R)
+    (hM : ∀ i j, d (M i j) = 0) (y : n → R) :
+    dv d ((s • M) *ᵥ y) = (d s • M) *ᵥ y + (s • M) *ᵥ dv d y := by
+  funext i
+  simp only [dv, mulVec, dotProduct, Matrix.smul_apply, smul_eq_mul, Pi.add_apply, map_sum,
+    ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [Derivation.leibniz, Derivation.leibniz, hM i j]
+  simp only [smul_eq_mul]; ring
+
+omit [DecidableEq n] in
+theorem dv_mulVec (d : Derivation ℤ R R) (M : Matrix n n R)
+    (hM : ∀ i j, d (M i j) = 0) (y : n → R) :
+    dv d (M *ᵥ y) = M *ᵥ dv d y := by
+  have := dv_smul_mulVec d 1 M hM y
+  simpa [one_smul, Derivation.map_one_eq_zero, zero_smul, zero_mulVec] using this
+
+omit [Fintype n] [DecidableEq n] in
+theorem dv_add (d : Derivation ℤ R R) (y z : n → R) : dv d (y + z) = dv d y + dv d z := by
+  funext i; simp [dv]
+
+omit [DecidableEq n] in
+/-- **The squared first-order system.** If `d t = -t^2`, `N`, `C` are constant and
+`d y = (t N + C) y`, then `d (d y) = (t^2 (N^2 - N) + t (N C + C N) + C^2) y`. -/
+theorem squared_system (d : Derivation ℤ R R) (t : R) (ht : d t = -(t ^ 2))
+    (N C : Matrix n n R) (hN : ∀ i j, d (N i j) = 0) (hC : ∀ i j, d (C i j) = 0)
+    (y : n → R) (hy : dv d y = (t • N + C) *ᵥ y) :
+    dv d (dv d y) = (t ^ 2 • (N * N - N) + t • (N * C + C * N) + C * C) *ᵥ y := by
+  rw [hy, add_mulVec, dv_add, dv_smul_mulVec d t N hN, dv_mulVec d C hC, hy, ht]
+  simp only [mulVec_mulVec, ← add_mulVec]
+  congr 1
+  simp only [mul_add, smul_mul_assoc, mul_smul_comm, smul_smul, smul_add, sub_eq_add_neg,
+    neg_smul, smul_neg]
+  rw [show t * t = t ^ 2 by ring]
+  abel
+
+/-- The Dirac-Coulomb pencil: the `1/r` part. -/
+def pencilN (kappa alpha : R) : Matrix (Fin 2) (Fin 2) R := !![-kappa, alpha; (-alpha), kappa]
+
+/-- The Dirac-Coulomb pencil: the constant part (units `m c^2 = 1`). -/
+def pencilC (E : R) : Matrix (Fin 2) (Fin 2) R := !![0, E + 1; (-(E - 1)), 0]
+
+/-- The cross term is the scalar Coulomb coupling `-2 alpha E`. -/
+theorem pencil_cross (kappa alpha E : R) :
+    pencilN kappa alpha * pencilC E + pencilC E * pencilN kappa alpha
+      = (-2 * alpha * E) • (1 : Matrix (Fin 2) (Fin 2) R) := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [pencilN, pencilC] <;> ring
+
+/-- The constant term is the scalar `1 - E^2`. -/
+theorem pencil_const (E : R) :
+    pencilC E * pencilC E = (1 - E ^ 2) • (1 : Matrix (Fin 2) (Fin 2) R) := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [pencilC, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
+
+/-- **H1 from the first-order pair.** For the Dirac-Coulomb pencil the squared system is
+`d (d y) = (t^2 (N^2 - N) - 2 alpha E t + (1 - E^2)) y`: a Coulomb equation whose only matrix
+coefficient is the inverse-square one. -/
+theorem dirac_coulomb_squared (d : Derivation ℤ R R) (t kappa alpha E : R) (ht : d t = -(t ^ 2))
+    (hk : d kappa = 0) (ha : d alpha = 0) (hE : d E = 0)
+    (y : Fin 2 → R) (hy : dv d y = (t • pencilN kappa alpha + pencilC E) *ᵥ y) :
+    dv d (dv d y) = (t ^ 2 • (pencilN kappa alpha * pencilN kappa alpha - pencilN kappa alpha)
+      + (-2 * alpha * E * t + (1 - E ^ 2)) • (1 : Matrix (Fin 2) (Fin 2) R)) *ᵥ y := by
+  have hN : ∀ i j, d (pencilN kappa alpha i j) = 0 := by
+    intro i j; fin_cases i <;> fin_cases j <;> simp [pencilN, hk, ha]
+  have hC : ∀ i j, d (pencilC E i j) = 0 := by
+    have h1 : d (1 : R) = 0 := Derivation.map_one_eq_zero d
+    intro i j; fin_cases i <;> fin_cases j <;> simp [pencilC, hE, h1]
+  rw [squared_system d t ht _ _ hN hC y hy, pencil_cross, pencil_const, smul_smul, add_assoc,
+    ← add_smul]
+  congr 3; ring
+
+end Squared
 
 end QOU.Core.DiracCoulombLevelReduction
