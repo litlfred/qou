@@ -1,5 +1,6 @@
 ---
 # qou-urho
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:universal-braid-branching (provedIn wenzl1988)
 status: completed
 type: task

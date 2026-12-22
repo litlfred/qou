@@ -1,5 +1,6 @@
 ---
 # qou-tjpl
+$schema: bean/1.0.0
 title: Formalise weibel1994 in Lean (prop:spectral-sequence-collapse, provedIn)
 status: completed
 type: task

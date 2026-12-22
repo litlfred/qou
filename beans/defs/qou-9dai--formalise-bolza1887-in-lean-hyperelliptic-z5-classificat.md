@@ -1,5 +1,6 @@
 ---
 # qou-9dai
+$schema: bean/1.0.0
 title: Formalise bolza1887 in Lean (thm:hyperelliptic-z5-classification, provedIn)
 status: completed
 type: task

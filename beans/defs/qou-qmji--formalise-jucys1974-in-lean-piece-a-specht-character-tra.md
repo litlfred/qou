@@ -1,5 +1,6 @@
 ---
 # qou-qmji
+$schema: bean/1.0.0
 title: Formalise jucys1974 in Lean (lem:piece-a-specht-character-trace, provedIn)
 status: completed
 type: task

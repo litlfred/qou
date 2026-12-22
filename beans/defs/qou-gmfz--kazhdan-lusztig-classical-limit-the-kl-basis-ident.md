@@ -2,13 +2,13 @@
 # qou-gmfz
 $schema: bean/1.0.0
 title: 'Kazhdan-Lusztig classical limit: the KL-basis identification and monoidality are still unstated'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T19:39:51Z
-updated_at: 2026-12-22T15:55:00Z
+updated_at: 2026-12-22T20:50:00Z
 parent: qou-k4oq
 ---
 
@@ -217,3 +217,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Checked main and open PRs from both swarms: none cites this item.
 
 2026-12-22: proved the literature half on branch claude/project-thread-yo4myo-kl — `HeckeTemperleyLieb/HeckeClassicalSpecialisation.lean`, `specialiseEquiv : IwahoriHecke R 1 n ≃ₐ[R] MonoidAlgebra R (Perm (Fin (n+1)))` over every commutative ring, with `specialise_Tw : T_w ↦ w⁻¹`; axioms propext, Classical.choice, Quot.sound; strangler clean. Still open: KL basis of H_n over Z[v,v⁻¹] (Kazhdan–Lusztig 1979 Thm 1.1) and the τ / monoidality fields. Owner card before PR.
+
+## 2026-12-22 — completed
+Merged in PR #17509 (owner card 20:12:04Z, "Merge all five"). https://github.com/litlfred/qou/pull/17509

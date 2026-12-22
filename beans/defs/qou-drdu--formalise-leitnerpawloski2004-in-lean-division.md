@@ -1,5 +1,6 @@
 ---
 # qou-drdu
+$schema: bean/1.0.0
 title: Formalise leitnerpawloski2004 in Lean (thm:division, provedIn)
 status: completed
 type: task

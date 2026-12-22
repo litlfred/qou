@@ -1,5 +1,6 @@
 ---
 # qou-l513
+$schema: bean/1.0.0
 title: Formalise in Lean the cited change-of-basis reduction procedure prop:change-of-basis (provedIn dieudonne1973)
 status: completed
 type: task

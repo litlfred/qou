@@ -1,5 +1,6 @@
 ---
 # qou-sfpq
+$schema: bean/1.0.0
 title: Formalise Leitner GS Jacobi converse and infinite-basis PBW
 status: completed
 type: task

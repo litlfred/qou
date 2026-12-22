@@ -1,5 +1,6 @@
 ---
 # qou-1eiy
+$schema: bean/1.0.0
 title: Formalise bozejko-speicher1991 in Lean (prop:q-gaussian-obstruction-at-q0, provedIn)
 status: completed
 type: task

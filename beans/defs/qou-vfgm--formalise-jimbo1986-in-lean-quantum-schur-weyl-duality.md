@@ -1,5 +1,6 @@
 ---
 # qou-vfgm
+$schema: bean/1.0.0
 title: Formalise jimbo1986 in Lean (prop:quantum-schur-weyl-duality, provedIn)
 status: completed
 type: task

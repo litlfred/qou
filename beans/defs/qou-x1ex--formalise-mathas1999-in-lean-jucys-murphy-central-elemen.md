@@ -1,5 +1,6 @@
 ---
 # qou-x1ex
+$schema: bean/1.0.0
 title: Formalise mathas1999 in Lean (prop:jucys-murphy-central-elements-qou, provedIn)
 status: completed
 type: task

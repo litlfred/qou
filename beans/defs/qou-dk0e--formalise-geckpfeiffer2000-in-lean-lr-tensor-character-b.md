@@ -1,5 +1,6 @@
 ---
 # qou-dk0e
+$schema: bean/1.0.0
 title: Formalise geckpfeiffer2000 in Lean (cor:lr-tensor-character-bridge, provedIn)
 status: completed
 type: task

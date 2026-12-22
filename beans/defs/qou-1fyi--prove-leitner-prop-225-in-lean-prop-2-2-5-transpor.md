@@ -1,5 +1,6 @@
 ---
 # qou-1fyi
+$schema: bean/1.0.0
 title: Prove Leitner Prop 2.2.5 in Lean (prop_2_2_5, transport along f = id - lambda*phi)
 status: completed
 type: task

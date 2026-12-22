@@ -27,3 +27,6 @@ The identification is proved (Lean or cited), or the owner confirms the narrowed
 
 ## 2026-12-22 — conjecture filed (thread "Define and report the T3 braid conjectures")
 Owner card tap 17:28:37Z, option "Conjecture + start q-holonomic layer". `conj:aether-classical-limit-canonical-ring` (lifting-and-descent/aether-classical-limit-canonical-ring.{md,ts}) on branch claude/project-thread-yo4myo-descent, linked from thm:quantum-gap-collapse and rem:quantum-gap-collapse-serre-duality. Closes when that PR merges; the conjecture then tracks the three open steps.
+
+## 2026-12-22 — conjecture merged
+conj:aether-classical-limit-canonical-ring landed in PR #17463; this work item stays open as its tracker.

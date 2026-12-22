@@ -1,5 +1,6 @@
 ---
 # qou-d6of
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:bn-mtc-action (provedIn kassel1995)
 status: completed
 type: task

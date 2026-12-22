@@ -1,5 +1,6 @@
 ---
 # qou-vs34
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result prop:macdonald-hook-telescope (provedIn wenzl1988)
 status: completed
 type: task

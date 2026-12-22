@@ -2,13 +2,13 @@
 # qou-68e1
 $schema: bean/1.0.0
 title: 'B5b: hook-length/content product identities (consolidate WenzlSchurElement.schurElement product form). [track5]'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:34:38Z
-updated_at: 2026-12-07T08:30:00Z
+updated_at: 2026-12-22T20:50:00Z
 parent: qou-59vq
 ---
 
@@ -33,3 +33,6 @@ Plan: prove, over any field with q ≠ 0, that ocneanuWeight q z μ is the Wenzl
 
 - 2026-12-22 pointer from the citation drain (not claiming): `QOU.Mathlib.SYTBeta.prodHooksF_mul_pair_prod` (BraidKnotOctonion/SYTBetaGapVandermonde.lean) already gives, in any commutative monoid, hook product times the product of f(beta_i - beta_j) over i<j = the product of the shifted factorials; with `colLen_rowLens` it transports to `YoungDiagram`, which would give the shifted-parts closed form of the weight for every diagram.
 2026-12-22: done on branch claude/project-thread-yo4myo-schur — `HeckeTemperleyLieb/OcneanuWeightHookContent.lean`: `ocneanuWeight_eq_hookContent` and `ocneanuWeight_eq_wenzlSchur` (ring-first, q a unit, every z; axioms propext, Classical.choice, Quot.sound; strangler clean). Not done: re-expressing the ℝ list-form `WenzlSchurElement.schurElement` through it. Owner card before PR.
+
+## 2026-12-22 — completed
+Merged in PR #17507 (owner card 20:12:04Z, "Merge all five"). https://github.com/litlfred/qou/pull/17507

@@ -1,5 +1,6 @@
 ---
 # qou-p48p
+$schema: bean/1.0.0
 title: Formalise wenzl1988 in Lean (prop:schur-weyl-mass-decomposition, provedIn)
 status: completed
 type: task

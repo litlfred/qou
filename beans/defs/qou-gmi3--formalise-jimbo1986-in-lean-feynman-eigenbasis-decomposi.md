@@ -1,5 +1,6 @@
 ---
 # qou-gmi3
+$schema: bean/1.0.0
 title: Formalise jimbo1986 in Lean (lem:feynman-eigenbasis-decomposition, provedIn)
 status: in-progress
 type: task

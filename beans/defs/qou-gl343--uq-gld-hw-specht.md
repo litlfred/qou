@@ -1,5 +1,6 @@
 ---
 # qou-gl343
+$schema: bean/1.0.0
 title: 'G3.4c: dim HW_λ = f^λ and HW_λ ≅ S_λ as H-modules'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-md0e
+$schema: bean/1.0.0
 title: Formalise weibel1994 in Lean (cor:hecke-length-limit-page-vanishing, provedIn)
 status: in-progress
 type: task

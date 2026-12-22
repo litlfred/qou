@@ -1,5 +1,6 @@
 ---
 # qou-y3xi
+$schema: bean/1.0.0
 title: 'sdx8 slice 5/8: exact roots, fits and identifications in computations root A (34 files)'
 status: completed
 type: task

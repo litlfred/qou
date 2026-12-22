@@ -1,5 +1,6 @@
 ---
 # qou-s7qb
+$schema: bean/1.0.0
 title: Formalise in Lean the cited result thm:division (provedIn leitnerpawloski2004)
 status: completed
 type: task
