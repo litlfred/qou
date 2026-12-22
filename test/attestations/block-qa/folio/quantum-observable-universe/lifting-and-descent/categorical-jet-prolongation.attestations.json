@@ -295,24 +295,6 @@
         "reviewed_at": "2026-12-08T00:06:45.749Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read statement, prf:categorical-jet-prolongation and TwistedFrobeniusHopf/JetNoBialgebra.lean. jet_polynomial_no_bialgebra: over a char-0 field, a multiplicative Delta on J^1(k[X]) compatible with both jet sections for primitive X gives False, via eq_zero_of_primitive_sq_eq_zero, primitive_mem_sq_of_sections and X_tmul_sub_not_mem_sq, exactly the three steps of the proof. The splitting clause is lem:jet-prolongation-categorical-jet (jetRetract_comp_jetSection)."
-      },
-      {
-        "field_hash": {
-          "md": "761257d55815",
-          "ts": "c9fcbad12632",
-          "lean": "1181b6a94f3b",
-          "lean_statement": "64a5ec72bae1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:lane-r5-f2-2026-12-22",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-22T16:38:11.647Z",
-        "reviewed_sha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
-        "evidence": "lean.ref QOU.LiftingDescent.jet_polynomial_no_bialgebra proves the negative clause: no multiplicative comultiplication on the jet object of k[X], X primitive, compatible with both jet sections in characteristic zero. The splitting clause is JetModuleSplitting.jetRetract_comp_jetSection, linked from lem:jet-prolongation-categorical-jet, which the statement cites. Both compiled 2026-12-22, exit 0, no sorry, axioms propext, Classical.choice, Quot.sound.",
-        "notes": "Refreshes a verdict that was stale because the statement text changed."
       }
     ],
     "proof-rater-strategy-clarity": [
