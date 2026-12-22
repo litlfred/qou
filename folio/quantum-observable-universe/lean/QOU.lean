@@ -6384,6 +6384,7 @@ import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRule
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSumV
 import QOU.Transcendental.QCalculus.FiveTwoComplexPentagon.FiveTwoSaddleSumRuleHolds
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEight
+import QOU.Transcendental.QCalculus.GaroufalidisWheelerFigureEightModular
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerHypergeometric
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerPochhammerModuleReal
 import QOU.Transcendental.QCalculus.GaroufalidisWheelerSlashReal
