@@ -55,6 +55,8 @@ The KZ representation is `KZHolonomy.kzBraidRep (permRepN) κ c` on `(ℂ^d)^{�
   `n = 2` exchange identity, but for its own ODE on a `Fin 4` basis, not for `kzBraidRep`;
   `KZTwoStrandHecke.kzBraidRep_two_σ` computes `kzBraidRep` itself, so the proof here builds on
   that instead and covers every `d`.
+* `kohnoTypeA` (`KohnoThm128/KohnoTypeAAll`) — **`KohnoTypeA d N` for every `d` and every number of
+  strands**, with the conjugator `R Σ_w Ř(T_w) θ_κ(T_{w⁻¹})`, `R` the reversal of the basis.
 
 ## Types B, C, D, over a foundation
 
