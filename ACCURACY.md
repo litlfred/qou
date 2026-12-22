@@ -820,7 +820,7 @@ Evaluated across all `1,010` non-estimated exothermic $\beta^-$ transitions ($Q_
 
 | Mass-Number Band | Transitions $N$ | Predicted Exothermic ($Q_{\mathrm{pred}} > 0$) | Mean $\|\Delta Q\|/Q_{\mathrm{AME}}$ | Median $\|\Delta Q\|/Q_{\mathrm{AME}}$ | Physical Diagnosis |
 |---|---:|---:|---:|---:|---|
-| Free Neutron ($A = 1$) | `1` | `1/1` | `2.2 %` | `2.2 %` | Exothermic (`0.325` vs `0.782 MeV`, `-58.4 %`) |
+| Free Neutron ($A = 1$) | `1` | `1/1` | `2.2 %` | `2.2 %` | Exothermic; the scored C3 neutron (Conditional on C1–C3), as in Key results |
 | Very Low-$A$ ($2\text{--}16$) | `27` | `27/27` | `103.0 %` | `95.2 %` | Missing 3D cluster + symmetry energy |
 | Low/Mid-$A$ ($17\text{--}56$) | `175` | `175/175` | `90.0 %` | `91.8 %` | Missing Pauli asymmetry + Coulomb shift |
 | High-$A$ Med ($57\text{--}150$) | `514` | `514/514` | `93.1 %` | `86.4 %` | Isobaric parabola absent in 1D Q-CLT chain |
