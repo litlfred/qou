@@ -58,7 +58,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp
-import numpy as np
 
 from witness_base import WitnessBuilder, record_upstream
 # Canonical constants — avoid re-typed CODATA / q_0 literals (Copilot PR #787 review).
@@ -106,28 +105,38 @@ def load_chi_deuteron() -> tuple[mp.mpf, list[dict]]:
 
 # ── Color-tube cubic + algebraic residue (per PR #779/#780 framework) ──
 
-def cubic_roots(z: complex) -> np.ndarray:
-    coeffs = [1.0 + 0.0j, 4 * z + 1, 6 * z**2 + 3 * z + 1,
+def _tiny() -> mp.mpf:
+    """Zero threshold scaled to the working precision (replaces the float64 1e-14)."""
+    return mp.mpf(10) ** (-(mp.mp.dps - 10))
+
+
+def cubic_roots(z):
+    coeffs = [mp.mpc(1), 4 * z + 1, 6 * z**2 + 3 * z + 1,
               4 * z**3 + 3 * z**2 + 2 * z + 1]
-    return np.roots(coeffs)
+    return mp.polyroots(coeffs, maxsteps=200, extraprec=2 * mp.mp.prec)
 
 
-def dF_dc(z: complex, c: complex) -> complex:
+def dF_dc(z, c):
     return 3 * c**2 + 2 * (4 * z + 1) * c + (6 * z**2 + 3 * z + 1)
 
 
-def dF_dz(z: complex, c: complex) -> complex:
+def dF_dz(z, c):
     return 4 * c**2 + (12 * z + 3) * c + (12 * z**2 + 6 * z + 2)
 
 
-def dc_dz_at(z: complex, c: complex) -> complex:
+def dc_dz_at(z, c):
     denom = dF_dc(z, c)
-    if abs(denom) < 1e-14:
-        return complex("inf")
+    if abs(denom) < _tiny():
+        return mp.mpc(mp.inf)
     return -dF_dz(z, c) / denom
 
 
-def lambda_SW_k(z: complex, k: int) -> complex:
+def _principal_root(cs):
+    # the root closest to the real axis (was np.argmin over |Im c|)
+    return min(cs, key=lambda c: abs(mp.im(c)))
+
+
+def lambda_SW_k(z, k: int):
     """The k-th jet prolongation of the SW differential, evaluated at z.
 
     k = 0: electron channel (c_0 + z) where c_0 is the principal real root
@@ -136,21 +145,17 @@ def lambda_SW_k(z: complex, k: int) -> complex:
     k = 3: baryon channel (∏_k dc_k/dz)
     """
     if k == 0:
-        cs = cubic_roots(z)
-        c0 = cs[np.argmin(np.abs(cs.imag))]
-        return c0 + z
+        return _principal_root(cubic_roots(z)) + z
     elif k == 1:
         cs = cubic_roots(z)
-        c0 = cs[np.argmin(np.abs(cs.imag))]
-        return dc_dz_at(z, c0)
+        return dc_dz_at(z, _principal_root(cs))
     elif k == 2:
         cs = cubic_roots(z)
-        # Sum of pairwise products of dc_k/dz
         ds = [dc_dz_at(z, c) for c in cs]
         return ds[0] * ds[1] + ds[0] * ds[2] + ds[1] * ds[2]
     elif k == 3:
         cs = cubic_roots(z)
-        p = 1.0 + 0.0j
+        p = mp.mpc(1)
         for c in cs:
             p *= dc_dz_at(z, c)
         return p
@@ -158,40 +163,39 @@ def lambda_SW_k(z: complex, k: int) -> complex:
         raise ValueError(f"k = {k} not implemented")
 
 
-def find_principal_pair() -> list[complex]:
+def find_principal_pair():
     """Innermost conjugate pair of the color-tube discriminant."""
+    # An integer polynomial: its roots are exact CRootOf cuts with rational
+    # isolating rectangles (exact_algebraic, bean qou-y3xi; was mp.polyroots).
+    from exact_algebraic import all_roots_mp
     coeffs = [16, 24, 35, 50, 35, 24, 16]
-    roots = np.roots(coeffs)
+    roots = all_roots_mp(coeffs)
     sorted_by_modulus = sorted(roots, key=lambda z: abs(z))
-    return [complex(sorted_by_modulus[0]), complex(sorted_by_modulus[1])]
+    return [mp.mpc(sorted_by_modulus[0]), mp.mpc(sorted_by_modulus[1])]
 
 
-def residue_via_circle(f, z_c: complex, eps: float = 1e-3, n: int = 400) -> complex:
-    thetas = np.linspace(0.0, 2.0 * np.pi, n, endpoint=False)
-    dtheta = 2.0 * np.pi / n
-    integral = 0.0 + 0.0j
-    for theta in thetas:
-        z = z_c + eps * np.exp(1j * theta)
-        dz = 1j * eps * np.exp(1j * theta) * dtheta
+def residue_via_circle(f, z_c, eps=mp.mpf("1e-3"), n: int = 400):
+    """Trapezoid rule for (1/2πi)∮ f dz on |z − z_c| = eps, in mpmath."""
+    eps = mp.mpf(eps)
+    dtheta = 2 * mp.pi / n
+    integral = mp.mpc(0)
+    for j in range(n):
+        e = mp.expjpi(mp.mpf(2 * j) / n)  # e^{iθ}, θ = 2πj/n
+        z = z_c + eps * e
+        dz = 1j * eps * e * dtheta
         integral += f(z) * dz
-    return integral / (2j * np.pi)
+    return integral / (2j * mp.pi)
 
 
-def base_residue_sum_at_k(k: int) -> complex:
+def base_residue_sum_at_k(k: int):
     """Σ_{p ∈ O_prin} Res^alg_p (λ^(k)_SW), the per-k "base residue".
 
-    ⚠ Numerical precision caveat (Copilot PR #787 review): this contour
-    integral is computed in numpy float64 (~ 17 decimal digits), NOT at
-    the script's mpmath 50-dps target. For ε = 1e-3 and 400 sample
-    points, the noise floor on the residue magnitude is approximately
-    ε · float64_eps ≈ 1e-16 — well above values like the k=0 / k=1
-    base residues (5e-6 / 1e-5 range). The "k=2 residue identically
-    zero" finding in the audit doc is therefore consistent with
-    float64-precision cancellation; an mpmath-quadrature reimplementation
-    would resolve whether k=2 is truly zero or merely smaller than 1e-6.
-    For Phase 1b diagnostic purposes, float64 suffices; Phase 2 should
-    re-run at mpmath precision before claiming the per-k structure is
-    categorically true."""
+    Computed in mpmath at the script's working precision (qou-rlqb). Until
+    2026-12-19 the contour integral ran in numpy float64, so residues near the
+    float64 noise floor could not be told
+    apart from cancellation; the quadrature itself (400-point trapezoid on a
+    circle of radius 1e-3) is unchanged, only the arithmetic is exact to the
+    working precision."""
     principal = find_principal_pair()
     res = sum(residue_via_circle(lambda z, kk=k: lambda_SW_k(z, kk), zc)
               for zc in principal)
@@ -252,7 +256,6 @@ K_MAPS = {
 
 def main() -> int:
     builder = WitnessBuilder("delta-lambda-categorical-verification")
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Phase 1b numerical test of conj:delta-lambda-categorical-closure "
         "on the deuteron (n=6, 11 partitions). Computes B(D) under each "
@@ -262,6 +265,7 @@ def main() -> int:
     # 1. Load empirical χ^λ data
     set_compute_dps(85)
     tr_M, partitions = load_chi_deuteron()
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare AFTER the load: the call snapshots the list (bean qou-orb6)
     builder.add_parameter("q0", fmt(Q0))
     builder.add_parameter("n_partitions", str(len(partitions)))
     builder.add_parameter("tr_M_at_q0_empirical", str_at_true_precision(tr_M))
@@ -271,8 +275,8 @@ def main() -> int:
     # 2. Compute base residues at k = 0, 1, 2, 3
     base_res = {k: base_residue_sum_at_k(k) for k in (0, 1, 2, 3)}
     builder.add_data("base_residues_by_k", {
-        str(k): {"re": repr(float(v.real)), "im": repr(float(v.imag)),
-                 "abs": repr(float(abs(v)))}
+        str(k): {"re": fmt(mp.re(v)), "im": fmt(mp.im(v)),
+                 "abs": fmt(abs(v))}
         for k, v in base_res.items()
     })
 
@@ -287,18 +291,15 @@ def main() -> int:
         per_lambda = []
         for p in partitions:
             k_lambda = k_fn(p["lam"])
-            delta_l = mp.mpf(repr(float(abs(base_res[k_lambda]))))
+            delta_l = abs(base_res[k_lambda])
             term = p["y"] * p["chi"] * delta_l
             B_D_pred += term
             per_lambda.append({
                 "partition": p["partition"],
                 "k_lambda": k_lambda,
-                # str_at_true_precision, not str: delta_l is mp.mpf(<float repr>) —
-                # ~17 digits promoted — and str_at_true_precision renders inputs
-                # without padding fake binary64 tails.
                 "y_lambda": str_at_true_precision(p["y"]),
                 "chi_lambda": str_at_true_precision(p["chi"]),
-                "delta_lambda": str_at_true_precision(delta_l),
+                "delta_lambda": fmt(delta_l),
                 "contribution": fmt(term),
             })
         B_D_pred *= M_E_MEV
@@ -390,17 +391,17 @@ def main() -> int:
     print()
     print("  Base residues |Σ_{z_c^±} Res^alg_z_c (λ^(k)_SW)|:")
     for k, r in base_res.items():
-        print(f"    k = {k}: |{r:.6f}| = {abs(r):.6f}")
+        print(f"    k = {k}: |{mp.nstr(r, 8)}| = {mp.nstr(abs(r), 8)}")
     print()
     print(f"  {'mapping':<22}  {'B_D pred (MeV)':>18}  {'error (rel)':>14}  {'error (ppm)':>16}")
     for map_name, r in results.items():
         marker = "  ←" if map_name == best_map else ""
-        er = float(err_rel_by_map[map_name])
+        er = err_rel_by_map[map_name]
         print(f"  {map_name:<22}  {r['B_D_predicted_MeV'][:18]:>18}  "
-              f"{er:>14.6f}  {er * 1e6:>16.3f}{marker}")
+              f"{mp.nstr(er, 8):>14}  {mp.nstr(er * 10**6, 10):>16}{marker}")
     print()
     print(f"  Verdict: {verdict}")
-    print(f"  Best-fit mapping: {best_map} (relative err = {float(best_err):.6f})")
+    print(f"  Best-fit mapping: {best_map} (relative err = {mp.nstr(best_err, 8)})")
     print()
     print("  See witness JSON for per-λ contributions under each mapping.")
 

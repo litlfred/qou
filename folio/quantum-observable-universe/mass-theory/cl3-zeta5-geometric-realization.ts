@@ -10,7 +10,7 @@ export default remark({
     "conj:joint-galois-braid-action",
     "rem:transcendental-accounting",
   ],
-  cites: ["bloch2000", "kontsevich1995", "zagier1986", "zhao2010-standard-relations"],
+  cites: ["bloch2000", "kontsevich1995", "zagier1986", "zhao2010-standard-relations", "neumann2004"],
   tags: [
     "tier:S",
     "depth-3",

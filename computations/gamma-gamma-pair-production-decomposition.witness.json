@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-20T15:41:48.822312+00:00",
-  "commitSha": "07d241745d799572396e6f32be1e598708a56003",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-20T21:50:01.367957+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "family_a_disagrees_jones_at_h2_corrected",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 7,
   "computation": "gamma-gamma-pair-production-decomposition",
   "scriptFile": "gamma_gamma_pair_production_decomposition.py",
-  "scriptHash": "2aaccf41d9c3",
-  "scriptCommitSha": "0218c9ba9ad273ba5984b06c405cefcf6d2da644",
+  "scriptHash": "0877dfe7684c",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -54,11 +54,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ae1028699afd20c5"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

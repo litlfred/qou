@@ -9,7 +9,7 @@ $$
   \frac{\Phi_1(\beta)}{\hbar_q^{2}}
 $$
 
-   *is the unique element $\mathfrak{m}$ with $\mathfrak{m}\,\hbar_q^{2} = \Phi_1(\beta)$. At the archimedean place, when $\mathrm{Vol}_{q_0}(\beta) \neq 0$, its input is $\Phi_1(\beta) = \tau_{\mathrm{arch}}\bigl(\mathrm{Vol}_q(\beta)\bigr) = \ln\bigl\lvert\mathrm{Vol}_{q_0}(\beta)\bigr\rvert$.*
+   *is the unique element $\mathfrak{m}$ with $\mathfrak{m}\,\hbar_q^{2} = \Phi_1(\beta)$. At the archimedean place, when $\mathrm{Vol}_{q_0}(\beta) \neq 0$, its input is $\Phi_1(\beta) = \tau_{\mathrm{arch}}\bigl(\mathrm{Vol}_q(\beta)\bigr)$, the regulator readout of the Bloch class of $\beta$ (for $4_1$, $\mathrm{Vol}(4_1)$); no logarithm is taken.*
 
 *Both items are unconditional; item 1 rests on the proved [cleared mass trace](#prop:full-pole-structure-mass-trace), item 1. The absolute value and the logarithm are archimedean operations and are applied only after the specialisation $q \mapsto q_0$.*
 

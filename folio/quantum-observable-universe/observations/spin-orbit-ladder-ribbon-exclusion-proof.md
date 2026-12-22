@@ -1,0 +1,9 @@
+All three parts come down to counting states and comparing two linear expressions. The spin-orbit term only matters through $\ell\cdot s$, which is $\tfrac{\ell}{2}$ when $j = \ell + \tfrac12$ and $-\tfrac{\ell+1}{2}$ when $j = \ell - \tfrac12$. Doubling every energy removes the halves, so each comparison is an inequality between integer combinations of $C$ and $D$.
+
+**Closures.** The states of shell $N$ are the degree-$N$ monomials in three variables, $\binom{N+2}{2}$ of them, each with two spin states, so $(N+1)(N+2)$ in all. Adding shell $N+1$ to $3h_N = (N+1)(N+2)(N+3)$ gives $(N+1)(N+2)(N+3) + 3(N+2)(N+3) = (N+2)(N+3)(N+4)$, which is the claim for $N+1$. In shell $N$ the largest $\ell$ is $N$, so the largest $j$ is $N + \tfrac12$, with $2j + 1 = 2N + 2$ states. Adding it to $h_{N-1}$ gives $s_N$. Evaluating gives $h_0, h_1, h_2 = 2, 8, 20$, and $s_3, \dots, s_6 = 20 + 8,\ 40 + 10,\ 70 + 12,\ 112 + 14$.
+
+**Sign.** The two $f$ levels share $N = 3$ and $\ell = 3$, so only the spin-orbit term differs. In doubled energies it is $3C$ for $j = \tfrac72$ and $-4C$ for $j = \tfrac52$. The difference is $7C$, which is negative exactly when $C$ is.
+
+**One ribbon.** In doubled energies, $1p_{1/2}$ ($N = 5$, $\ell = 1$, $2\ell\cdot s = -2$) sits at $10 + 4D - 2C$, and $0i_{11/2}$ ($N = 6$, $\ell = 6$, $2\ell\cdot s = -7$) sits at $12 + 84D - 7C$. On $C = 2D$ these are $10$ and $12 + 70D$. The second is at most the first exactly when $2 + 70D \le 0$, that is, $35D + 1 \le 0$. The orbit-orbit term pulls the $\ell = 6$ level down by $84D$, and on this line the spin-orbit term gives back only $14D$ of it, so the shell-6 level crosses into shell 5 once $D$ passes $-\tfrac1{35}$.
+
+The closures are identities over $\mathbb{N}$, and the two comparisons hold over any ordered commutative ring. $\square$

@@ -10,6 +10,7 @@ import json
 import os
 import sympy as sp
 from mpmath import mp
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 ALPHA_U_INV = {"kashaev": sp.Rational("42.276"), "t_ew": sp.Rational("41.765")}
 ALPHA_S = {
@@ -82,8 +83,8 @@ def main():
     }
     path = os.path.join(os.path.dirname(__file__), "weinberg_period_colour_consistency_probe.out.json")
     with open(path, "w") as f:
-        json.dump(out, f, indent=1)
-    print(json.dumps({k: out[k] for k in ("candidates_t", "t_c_envelope", "verdict", "alpha_s_implied_by_candidate")}, indent=1))
+        json.dump(out, f, indent=1, default=_mpf_strict_json_default)
+    print(json.dumps({k: out[k] for k in ("candidates_t", "t_c_envelope", "verdict", "alpha_s_implied_by_candidate")}, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

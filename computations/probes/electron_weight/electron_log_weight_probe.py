@@ -21,17 +21,18 @@ from mpmath import mp, mpf, sqrt, log
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
 mp.dps = 50
-q = mpf(Q_50_DIGIT_STR)
+q = Q_MP
 h = q - 1 / q
 hbar = 1 - 1 / q
 y3 = (q**4 + 1) / (q**2 + 1)**2
 tau_e = q**3 * y3
 E0 = 1 / (q * (q - 1))                 # E0/m_e
 R = tau_e / hbar**2
-M = mpf("1836.152673426")
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+M = mpf(_codata_value("proton-electron mass ratio"))
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 me_MeV = +_CODATA_M_E
 lbar_p_fm = mpf("0.21030891")

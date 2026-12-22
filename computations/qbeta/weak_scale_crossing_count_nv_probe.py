@@ -12,7 +12,7 @@ That probe closed with:
      but specifically **the rate**."
 
 That is WRONG as written.  `prop:hadron-half-life`
-(folio/quantum-observable-universe/predicted-spectra/hadron-half-life.md)
+(folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.md)
 states a categorical decay RATE:
 
     Gamma_beta = |W(q)|^2 mu_0 / (2 pi^3) * [2]_q * |M_q|^2 * f(Q),
@@ -85,6 +85,8 @@ mp.mp.dps = 60
 
 # ---- inputs (exact decimal strings) ---------------------------------------
 # CODATA 2022
+import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 M_E_MEV = +_CODATA_M_E
 M_E_MEV_ERR = mp.mpf("0.00000000016")

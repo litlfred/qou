@@ -39,7 +39,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
 from witness_base import WitnessBuilder  # noqa: E402
-from codata_constants import M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
+from codata_constants import M_HE3_MEV_VALIDATION, M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 from closed_form_tau_M import compute_tau_M_nucleon_H3, closed_form_tau_M  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
@@ -52,8 +52,8 @@ from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, be
 M_E_MEV = +_CODATA_M_E
 M_P_MEV = mp.mpf(M_P_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
 M_N_MEV = mp.mpf(M_N_MEV_VALIDATION)  # CODATA validation (codata_constants registry)
-M_HE3_MEV = mp.mpf("2808.39160743")
-VOL_BORROMEAN_8G = mp.mpf("7.32772475341775212043682811945907288619319499425")
+M_HE3_MEV = mp.mpf(M_HE3_MEV_VALIDATION)  # CODATA 2022 helion (codata_constants registry)
+VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
 VOL_PHASE4_Z2 = mp.mpf("12.554")
 
 

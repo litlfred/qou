@@ -59,6 +59,7 @@ Archimedean (ℝ): coordinates, `Real.sqrt` via `hemisphere` — §7c.
 -/
 
 import QOU.Transcendental.MassTheory.GeodesicFaceH3
+import QOU.Transcendental.MassTheory.GeodesicFaceH3.NormHemisphereNormal
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import QOU.Core.SignedAreaVerticalPlane
 

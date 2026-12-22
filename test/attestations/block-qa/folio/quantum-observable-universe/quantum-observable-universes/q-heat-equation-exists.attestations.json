@@ -232,6 +232,40 @@
           "agent_model": "claude-opus-5-5",
           "agent_date": "2026-12-15"
         }
+      },
+      {
+        "field_hash": {
+          "md": "84153ff935ad",
+          "ts": "8cf43518ab59",
+          "lean": "291a24b19cbf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-qheat-both",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:51:41.000Z",
+        "reviewed_sha": "173806fb230634bb8a0864acff67308520577dd2",
+        "evidence": "QOU.QHeatEquation.exists_solution_both (q-heat-equation-exists.lean:99-107): first conjunct gives u 0 = u0, IsSolution (dpDeriv is the shift, encoding d/dt t^[n+1] = t^[n]) and u n = (-Delta)^n u0 over any commutative ring; second conjunct, under every n! a unit, gives c 0 = u0, (n+1) c(n+1) = -Delta c n and n! c n = (-Delta)^n u0, pinning the displayed ordinary series. Both narrative claims are in the linked declaration; explicit witnesses, no sorry; axioms propext, Classical.choice, Quot.sound (lean-direct exit 0). The narrative proof follows the Lean steps.",
+        "notes": "Fresh independent review after lean.ref moved to the combined theorem (owner card 2026-12-22) and the tuple was linked to ex:c-quantum-universe. Clears the earlier mismatch (ordinary-series claim not in the old lean.ref)."
+      },
+      {
+        "field_hash": {
+          "md": "4fa2c2ae213f",
+          "ts": "8cf43518ab59",
+          "lean": "291a24b19cbf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-tuple-minimal",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T14:48:30.000Z",
+        "reviewed_sha": "500ff7e99de75b6d93d7ae2f2e8ff9bb0992b519",
+        "evidence": "exists_solution_both (q-heat-equation-exists.lean:99-107): C (for 1_C) and S are introduced; divided-power claim unconditional over a commutative ring with R-linear Delta_q, ordinary-series claim under every n! a unit. The narrative proof follows the Lean recursions.",
+        "notes": "Fresh independent review after the archimedean tuple (C, Theta, G, S) was removed and each block names only the pieces it uses (owner 2026-12-22)."
       }
     ],
     "proof-rater-strategy-clarity": [

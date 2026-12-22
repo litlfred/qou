@@ -35,6 +35,7 @@ from pathlib import Path as _Path_alpha_home  # noqa: E402
 _sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
 import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
 from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+from qou_substrate import library as _library  # noqa: E402  (CODATA 2018 control value)
 
 import sys
 from pathlib import Path
@@ -53,6 +54,7 @@ from q_parameter import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
 from qou_substrate import codata as _codata  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 from witness_base import WitnessBuilder, q0_comparison  # noqa: E402
+from exact_algebraic import schwinger_branch  # noqa: E402
 
 set_compute_dps()
 mp.mp.dps = 80
@@ -64,15 +66,11 @@ def qbal(n: int, q: mpf) -> mpf:
 
 
 def solve_unified_fixed_point(s: mpf, T_const: mpf, H_norm: mpf, c_loop: mpf) -> mpf:
-    """Solve 1/alpha = T_const + s * alpha * H_norm * (1 - c_loop * alpha) for alpha > 0."""
-    def cubic(alpha: mpf) -> mpf:
-        return (
-            -s * c_loop * H_norm * (alpha ** 3)
-            + s * H_norm * (alpha ** 2)
-            + T_const * alpha
-            - mpf(1)
-        )
-    return mp.findroot(cubic, mpf(1) / T_const)
+    """Solve 1/alpha = T_const + s * alpha * H_norm * (1 - c_loop * alpha) for alpha > 0.
+
+    Certified perturbative branch isolated via interval arithmetic (exact_algebraic, sdx8).
+    """
+    return schwinger_branch(T_const, H_norm, c_loop, s=int(s))
 
 
 def main() -> int:
@@ -86,7 +84,7 @@ def main() -> int:
     alpha_inv_c22_sig = mpf(alpha_entry.uncertainty_str)
     alpha_inv_c22_sig_ppb = alpha_inv_c22_sig / alpha_inv_c22 * mpf("1e9")
 
-    alpha_inv_c18 = _ALPHA_EM_INV
+    alpha_inv_c18 = mp.mpf(_library.exact("inverse-fine-structure-constant", entry="codata-2018"))  # ALPHA_EM_INV is CODATA 2022 since 2026-12-22
     alpha_inv_c18_sig = mpf("0.000000021")
 
     m_p_gev = M_P_MEV_VALIDATION / mpf(1000)

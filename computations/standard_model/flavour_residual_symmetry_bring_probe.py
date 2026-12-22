@@ -17,6 +17,7 @@ import json
 from pathlib import Path
 
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "flavour-residual-symmetry-bring.witness.json"
@@ -250,7 +251,7 @@ def main():
         r["n_distinct_ckm_patterns"] = len(r["ckm_patterns"])
         w["T2_T3_S4_" + ("3prime_std_x_sign" if tw else "3_standard")] = r
     w["T4_georgi_jarlskog"] = t4()
-    OUT.write_text(json.dumps(w, indent=1, sort_keys=True) + "\n")
+    OUT.write_text(json.dumps(q0_stamped(w, "independent", 'exact sympy over Q(zeta) on the Bring curve; reads no q0'), indent=1, sort_keys=True) + "\n")
     print(json.dumps(w, indent=1, sort_keys=True))
 
 

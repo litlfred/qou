@@ -1,11 +1,32 @@
-**Argument.** The claim has two halves. That the depth-2 quotient over $F = \mathbb{Q}(\zeta_6)$ is a single line, spanned by the class of $\mathrm{Vol}(4_1)$, follows from classical theorems. That the particular element $\tau_{\mathrm{arch}}(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6))$ is a non-zero point of that line is where the hypothesis of the statement, the trace evaluation, enters.
+**Proof.** The factor $2$ is a count: there are two ways to join four points by non-crossing arcs, and the trace of $e_{(2,2)}$ counts them. The limit is then a statement about one power series on the unit circle.
 
-**The depth-2 quotient over $F$ is a line.** Granting [the depth-2 identification of $G^{(2)}(\mathcal{H}_q)$ with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$](#conj:depth-2-identification-bloch-suslin), the archimedean image of depth-2 grouplikes over a number field $F$, taken modulo $\mathcal{P}_1$, is identified with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$, and the identification is compatible with the Bloch--Suslin regulator built from the Bloch--Wigner dilogarithm $D$ \cite{suslin1991, bloch2000}. The field $\mathbb{Q}(\sqrt{-3})$ has one complex place, so Borel's theorem (cited \cite[§12.2]{borel1974}, used as an input) gives $\dim_\mathbb{Q} K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} = 1$ ([explicit Borel dimensions](#prop:borel-partial-resolution)). The regulator of the Bloch-group element $[\zeta_6]$ is $D(\zeta_6) = \mathrm{Cl}_2(\pi/3) \ne 0$, so this line is $\mathbb{Q} \cdot D(\zeta_6)$. Every element of the depth-2 image over $F$ is therefore a rational multiple of $D(\zeta_6)$, and any non-zero one generates the quotient.
+**The ideal and its unit.** Write $\delta = [2]_q$ and let $u_1, u_2, u_3$ be the Temperley--Lieb generators, with $u_i^2 = \delta u_i$. Call the pattern of two arcs side by side $1$ and the pattern of one arc inside the other $2$. A diagram with no through strand is a pair of patterns, one at the top and one at the bottom, so there are four:
 
-**The line is the volume line.** The figure-eight complement is glued from two regular ideal tetrahedra with shape $\zeta_6$ \cite{thurston1978}, each of volume $D(\zeta_6)$, cited \cite{milnor1982} and used here as an input. So $\mathrm{Vol}(S^3 \setminus 4_1) = 2\,D(\zeta_6) = 2\,\mathrm{Cl}_2(\pi/3)$. Hence $[\mathrm{Vol}(4_1)] = 2[D(\zeta_6)]$ spans the same line in $\mathcal{P}_2/\mathcal{P}_1$. The same number appears on the quantum side: Murakami--Murakami identify Kashaev's invariant with $J^{(N)}_{4_1}(e^{2\pi i/N})$ \cite[Theorem~4.9]{murakami-murakami2001}, and the volume limit $\tfrac{2\pi}{N}\log|J^{(N)}_{4_1}(e^{2\pi i/N})| \to \mathrm{Vol}(4_1)$ is proved for $4_1$ by a saddle-point analysis of the Faddeev--Kashaev quantum dilogarithm \cite{andersen-hansen2006, murakami2008-acta-vietnam}. This asymptotic is what ties the depth-2 class to the coloured Jones data of $4_1$ rather than to an arbitrary element of the line.
+$$
+  c_{11} = u_1 u_3, \quad c_{12} = u_1 u_3 u_2, \quad c_{21} = u_2 u_1 u_3, \quad c_{22} = u_2 u_1 u_3 u_2 .
+$$
 
-**The element on the line.** It remains to place $\tau_{\mathrm{arch}}(e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6))$ on this line away from $0$. It is an element of depth 2 over $F$: $\mathrm{Li}_2^q(\zeta_6)$ is a depth-2 grouplike and $e_{(2,2)} \in Z(H_4(q))$ is the central idempotent of the dominant cell of $4_1$. Being in the depth-2 image, it is a rational multiple of $D(\zeta_6)$ by the first step. The hypothesis says which multiple: the Markov-trace pairing of $e_{(2,2)}$ with $\mathrm{Li}_2^q(\zeta_6)$ is $2\,D(\zeta_6)$. So the image is non-zero and equals $\mathrm{Vol}(4_1)$, and it generates $[\mathrm{Vol}(4_1)]$ in $\mathcal{P}_2/\mathcal{P}_1$. Only non-vanishing is needed for generation; the exact factor $2$ is what makes the generator coincide with the volume itself. The trace evaluation is pending.
+Stacking $c_{ij}$ on $c_{kl}$ glues pattern $j$ to pattern $k$ and leaves $c_{il}$, with one factor $\delta$ for each closed loop. Gluing a pattern to itself closes two loops and gluing different patterns closes one, so $c_{ij}\, c_{kl} = G_{jk}\, c_{il}$ with
 
-The argument uses no part of Goncharov's or Beilinson's conjectures: depth 2 needs only the Bloch--Suslin and Borel theorems, which is why the figure-8 row is reachable while rows that need a depth-3 Chern--Simons partner are not.
+$$
+  G = \begin{pmatrix} \delta^2 & \delta \\ \delta & \delta^2 \end{pmatrix},
+  \qquad \det G = \delta^2 (\delta^2 - 1) .
+$$
 
-Apart from the depth-2 identification, which is itself a conjecture, and the trace evaluation, which is assumed, every input is a cited theorem.
+For $q > 0$ the value $\delta^2 = q^2 + q^{-2} + 2$ is greater than $1$, so $G$ is invertible. The unit of the ideal is $e_{(2,2)} = \sum_{i,j} (G^{-1})_{ij}\, c_{ij}$, because multiplying by $c_{kl}$ on either side cancels $G$ against $G^{-1}$. Explicitly,
+
+$$
+  e_{(2,2)} = \frac{\delta\,(c_{11} + c_{22}) - (c_{12} + c_{21})}{\delta(\delta^2 - 1)} .
+$$
+
+It commutes with each $u_i$: multiplying by $u_i$ on either side keeps a diagram in the ideal, where $e = e_{(2,2)}$ acts as the identity, so $u_i e = e\,(u_i e) = (e u_i)\,e = e u_i$.
+
+**Its trace.** Two properties of $\operatorname{tr}_q$ are used: it is cyclic on Temperley--Lieb diagrams, and each closed loop contributes a factor $\delta$. Closing up $c_{ij}$ glues pattern $i$ to pattern $j$, so $\operatorname{tr}_q(c_{ij}) = G_{ij}$. As $G$ is symmetric,
+
+$$
+  \operatorname{tr}_q\bigl(e_{(2,2)}\bigr) = \sum_{i,j} (G^{-1})_{ij}\, G_{ji} = \operatorname{tr}(I_2) = 2 .
+$$
+
+All dependence on $q$ has cancelled. The number $\mathrm{Li}_2^q(\zeta_6)$ is a scalar, so it comes out of the trace, and this gives the second formula of the statement.
+
+**The limit.** For $q > 0$ the symmetric $q$-integer satisfies $[n]_q \ge n$, with equality at $q = 1$: its terms pair off as $x + x^{-1} \ge 2$, with a middle term $1$ when $n$ is odd. On $|z| \le 1$ the $n$-th term of $\mathrm{Li}_2^q(z)$ is therefore at most $1/n^2$ in absolute value, whatever $q$ is. This bound is summable, and each $[n]_q$ is continuous in $q$ with value $n$ at $q = 1$, so the limit $q \to 1$ may be taken term by term, and $\mathrm{Li}_2^q(z) \to \sum_{n \ge 1} z^n / n^2$. At $z = \zeta_6$ the imaginary part of the $n$-th term is $\sin(n\pi/3)/n^2$, and the sum of these is $\mathrm{Cl}_2(\pi/3)$. Multiplying by the trace gives $2\,\mathrm{Cl}_2(\pi/3)$. $\qquad\blacksquare$

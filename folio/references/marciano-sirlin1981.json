@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "marciano-sirlin1981",
+  "type": "article-journal",
+  "title": "Precise SU(5) predictions for $\\sin^2\\theta_W$, $m_W$ and $m_Z$",
+  "author": [
+    {
+      "family": "Marciano",
+      "given": "William J."
+    },
+    {
+      "family": "Sirlin",
+      "given": "Alberto"
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1981
+      ]
+    ]
+  },
+  "volume": "46",
+  "page": "163",
+  "DOI": "10.1103/PhysRevLett.46.163",
+  "URL": "https://doi.org/10.1103/PhysRevLett.46.163",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

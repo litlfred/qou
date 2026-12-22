@@ -56,8 +56,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L36",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L36",
+      "ref": "docs/coordination/owner-rulings.md#L227",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L227",
       "quote": "Follow-up PR now (Recommended) … Accept (Recommended) … Split Jones–Markov (Recommended) … Ring-level general-n Markov trace (Lean exists) + separate transcribed Schur–Weyl statement … #13369 after lean.ref repoint (Recommended)"
     }
   ],
@@ -86,14 +86,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 36"
+      "note": "from owner-rulings.md line 227"
     }
   ],
   "summary": "Re-base `def:aether-parameter` at ring level: a unit q of a commutative ring with any vertical splitting (an idempotent π_V); the Reeb contact projection and the archimedean value…",
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L36",
+  "targetLabel": "docs/coordination/owner-rulings.md#L227",
   "tags": {
     "roles": [
       "adjudicator",

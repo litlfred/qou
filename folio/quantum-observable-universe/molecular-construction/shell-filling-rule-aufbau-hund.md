@@ -3,3 +3,11 @@ The $\Phi_1$-minimisation of [Shell filling minimises $\Phi_1$: the LP dual of t
 1. Inner-shell sites are cheaper because each additional :refterm[electron]{#electron-knot} in a partly filled inner shell reduces $\Phi_1$ more than any valence electron.
 
 2. Paired slots are dearer because parallel electron trefoils have lower $\Phi_1$ than antiparallel pairs, and the $ee$ crossing ($\sigma$, repulsive) is paid only when two electrons share an orbital.
+
+**Hund's second rule from the Coulomb kernel.** Among the terms of largest spin, Hund's second rule picks the one of largest orbital angular momentum $L$. Unlike the two inequalities above, this choice is derived, under three conditions: first order in the electron repulsion, a single configuration, and the $1/r_{12}$ kernel, which is the Green function of the Laplacian in three dimensions. For every $p$ shell, and for the $d$ shells with one, four, five, six or nine electrons, there is only one term of largest spin, so nothing needs choosing. For $d^2$, $d^3$, $d^7$ and $d^8$ the choice is between an $F$ term and a $P$ term. The classical Slater–Condon energies give
+
+$$
+E(P) - E(F) = \tfrac{15}{49}\,F^2 - \tfrac{25}{147}\,F^4,
+$$
+
+where $F^k$ is the radial Slater integral of the shell. So the $F$ term is lower exactly when $F^4 < \tfrac{9}{5}F^2$ \cite{condon-shortley1935}. The integral $F^k$ weights the non-negative density $P(r_1)^2P(r_2)^2$ by the kernel $r_<^k/r_>^{k+1} = (1/r_>)(r_</r_>)^k$. Since $r_< \le r_>$, this kernel decreases in $k$ at every point, so $F^4 \le F^2$ for every radial function. The threshold $\tfrac{9}{5}$ is never reached. Even at $F^4 = F^2$ the gap is still $\tfrac{20}{147}F^2 > 0$. In the classical treatment this holds "in the physical range of $F^4/F^2$". Here that range is every radial function, because the kernel alone bounds the ratio. The $\tfrac{9}{5}$ criterion, the kernel step and the conclusion hold over any ordered commutative ring. Up to $Z = 36$, the only atoms where this choice arises are Ti, V, Co and Ni. The sign of the spin–orbit constant, which decides $J$ within the chosen term, is not derived; it needs the Pauli reduction of the spin–orbit term.

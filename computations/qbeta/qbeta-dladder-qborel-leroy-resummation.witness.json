@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-13T11:42:04.658378+00:00",
-  "commitSha": "6db441932ff0d712f191491371b278286eae7d8f",
+  "computedAt": "2026-12-22T18:00:50.823782+00:00",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "assertions": [
     {
       "name": "mild_divergence_confirmed_positive_leroy_order_required",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 10,
   "computation": "qbeta-dladder-qborel-leroy-resummation",
   "scriptFile": "qbeta_dladder_qborel_leroy_resummation_probe.py",
-  "scriptHash": "8ad6b8cff5af",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "5af6785c573d",
+  "scriptCommitSha": "8e08ce34d1e274e14e89d589dcf833780d5aace8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,9 +26,18 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_dladder_qborel_leroy_resummation_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_dladder_qborel_leroy_resummation_probe.py"
   },
   "description": "Jackson-q-Borel/Borel–Leroy resummation of the mildly-divergent (q-Gevrey C≈0.06) bar-odd D-ladder (PR #3737, overlap with #3683). Plain ÷k! Borel over-suppresses; correct object is Borel–Leroy order s. Scans s to find the effective Gevrey order s* (smallest s with non-rising root test), then locates the resummed real-axis (Pringsheim) Borel singularity ρ_s* and compares to Vol(4₁)/π & the κ-tower action as consistency-only. Scope-(a); s is the structural summability exponent (not fitted to QOU data); no c_k wired; no tier change.",
   "contentBlock": "prop:phi-b-unitary-bar-odd",

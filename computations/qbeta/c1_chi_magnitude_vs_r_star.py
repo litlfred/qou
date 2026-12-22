@@ -58,7 +58,7 @@ from c3_w2_c1_connection_invariant import build, Pmat, chi_of, theta, Q_STR, DPS
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # The A=3 lift target (real magnitude > 1). Value from option-e.md / the A=3
 # magnitude program; ~ mu3/c3. We only COMPARE against it, never solve for it.

@@ -6,7 +6,8 @@ Re-pin the decay-sector substrate determination q* with the EXTENDED k=31 exact
 `qbeta_dladder_extension_singularity_probe.py`), and quantify how much — if at
 all — the extra ladder terms (k=22…31) sharpen q* and its experimental
 sensitivity dq*/dQ_β, relative to the k≤21-era determination
-(`qbeta_c3_imq_qstar_ladder_amplification_probe.py`, q* ≈ 1.10997859303152).
+(`qbeta_c3_imq_qstar_ladder_amplification_probe.py`, q* ≈ 1.10997859303152 on the
+AME-2020 Q_β; ≈ 1.10997851255862 on the CODATA-2022 registry Q_β used since 2026-12-06).
 
 q* is the S=0 (ε=0, pure bar-even) point — the THIRD, decay-sector
 determination of q₀ (the μ-p-Q_β trio, capstone
@@ -34,7 +35,7 @@ FINDINGS (all measured in this probe; see the VERDICT block):
   1. **q* is reproduced to full precision and is unchanged by the k=31 data.**
      The extractor S = c3_target_at + Vol(4₁) carries NO d_k term — q* is a
      property of the N=2 inversion against the experimental Q_β, not of the
-     bar-odd ladder. q* ≈ 1.10997859303152328840… (matches the committed
+     bar-odd ladder. q* ≈ 1.10997851255862383957… at the CODATA-2022 Q_β (matches the pinned
      k≤21-era witness to > 20 digits).
 
   2. **The bar-odd carrier O_K(q*) SATURATES by k≈12 — far inside the
@@ -102,9 +103,13 @@ QCOD = mp.mpf(str(C.Q_BETA_MEV))
 with mp.workdps(70):
     VOL41 = +(2 * mp.clsin(2, mp.pi / 3))
 
-# Committed k≤21-era determination (qbeta-c3-imq-qstar-ladder-amplification):
-QSTAR_COMMITTED = mp.mpf("1.109978593031523288402328")
-DQ_DQBETA_COMMITTED = mp.mpf("-0.5389653")
+# Reference q* at the registry Q_β (CODATA 2022, owner rulings 2026-11-20 and
+# 2026-12-06; c_3 re-derived on CODATA-2022 Q_β, PRs #12428/#12448). The k≤21-era
+# value 1.10997859303152… was computed on the AME-2020 Q_β (0.78233341 MeV) and
+# moves by dq*/dQ_β · ΔQ_β ≈ -0.539 × 1.49e-7 ≈ -8.05e-8 under the dataset switch,
+# which is a Q_β-dataset move, not a ladder effect. Re-pinned 2026-12-19.
+QSTAR_COMMITTED = mp.mpf("1.109978512558623839574375")
+DQ_DQBETA_COMMITTED = mp.mpf("-0.5389652")
 
 
 def d_coeffs():
@@ -160,11 +165,13 @@ def main() -> int:
 
     # ── 1. q* + dq*/dQ_β (the actual determinants — NO d_k enters) ──
     qp, qm = q_at(70), q_muon_at(70)
-    repro = (abs(S(qp) - mp.mpf("-0.03945936")) < mp.mpf("1e-6")
-             and abs(S(qm) - mp.mpf("0.00968298")) < mp.mpf("1e-6"))
-    qstar = mp.findroot(S, (qp + qm) / 2)
+    # Anchor values of S at the CODATA-2022 registry Q_β (re-pinned 2026-12-19;
+    # on the AME-2020 Q_β they were -0.03945936 / +0.00968298).
+    repro = (abs(S(qp) - mp.mpf("0.26942835")) < mp.mpf("1e-6")
+             and abs(S(qm) - mp.mpf("0.31891043")) < mp.mpf("1e-6"))
+    qstar = mp.findroot(S, (qp + qm) / 2)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     frac = (qstar - qp) / (qm - qp)
-    dq_dQ = mp.diff(lambda Qb: mp.findroot(
+    dq_dQ = mp.diff(lambda Qb: mp.findroot(  # measured-inverse: derivative of q* in the measured Q_beta
         lambda q: c3_target_at(q, Qb, ME) + VOL41, qstar), QCOD)
     match_committed = abs(qstar - QSTAR_COMMITTED)
     print("\n[1] q* (S=0) and its experimental-Q_β sensitivity:")
@@ -208,7 +215,7 @@ def main() -> int:
     spread = abs(Om - Op)
     print("\n[4] the bar-odd carrier is anchor-blind (≠ the swinging empirical S):")
     print(f"    O_31(proton)={mp.nstr(Op,12)}  O_31(muon)={mp.nstr(Om,12)}  spread={mp.nstr(spread,4)}")
-    print(f"    empirical  S(proton)={mp.nstr(S(qp),8)}   S(muon)={mp.nstr(S(qm),8)}  (swings sign)")
+    print(f"    empirical  S(proton)={mp.nstr(S(qp),8)}   S(muon)={mp.nstr(S(qm),8)}  ({'swings sign' if S(qp) * S(qm) < 0 else 'same sign: q* lies outside the mu-p interval'})")
     print("    ⇒ S=h·D(u) is schematic (bar-odd = h × bar-even fn), not a tight identity; the")
     print("      S swing is the 1/u³ extractor (#3636), not the ladder carrier.")
 
@@ -240,7 +247,7 @@ def main() -> int:
         "Re-pin the decay-sector q* (S=0, ε=0 pure bar-even; the μ-p-Q_β trio) "
         "with the extended k=31 exact ℚ(√3) bar-odd D-ladder (#3821), and quantify "
         "the effect of the extra terms 22..31 on q* and dq*/dQ_β vs the k≤21-era "
-        "determination. Result (scope-(a) negative): q*=1.10997859303152… reproduced "
+        "determination. Result (scope-(a) negative): q*=1.10997851255862… (CODATA-2022 Q_β) reproduced "
         "to >20 digits and ladder-order-INDEPENDENT (the extractor c3_target_at+Vol(4₁) "
         "carries no d_k); the bar-odd carrier O_K(q*) SATURATES by k≈12, so the k=22..31 "
         "terms change it by ~1e-27, ≳20 orders below q*'s experimental-Q_β floor "

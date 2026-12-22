@@ -31,6 +31,9 @@ and `qou-tw5z` (MQ2/MQ3):
      relative to `LiTwo x` is `surfaceOrderingShift = -Real.pi ^ 2 / 3`.
 
 All theorems are sorry-free (`0` `sorry`).
+
+Archimedean step: T3 `surfaceOrderingShift_eq_neg_pi_sq_div_three`. The remaining 4 statement(s) of this file are one per module in the `MultiplicativeIntegralCurvature/` chain; import `QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.NaStokesPartBShiftEqSurfaceOrderingShift` for all of them.
+
 -/
 
 namespace QOU.Torsion.MultiplicativeIntegralCurvature
@@ -121,30 +124,5 @@ theorem surfaceOrderingShift_eq_neg_pi_sq_div_three :
   rw [h]
   ring
 
-/-- **Basel / dilogarithmic series representation of `−π²/3` (`qou-tw5z`)**:
-`∑_{n ≥ 1} -2 / n² = -2 ζ(2) = -π²/3`. -/
-theorem hasSum_neg_two_zeta_two :
-    HasSum (fun n : ℕ => -2 * (1 / (n : ℝ) ^ 2)) (-Real.pi ^ 2 / 3) := by
-  have h := hasSum_zeta_two.mul_left (-2 : ℝ)
-  have heq : -2 * (Real.pi ^ 2 / 6) = -Real.pi ^ 2 / 3 := by ring
-  rwa [heq] at h
-
-/-- **`tsum` form of `-2 ζ(2) = -π²/3 = surfaceOrderingShift`.** -/
-theorem tsum_neg_two_zeta_two_eq_surfaceOrderingShift :
-    (∑' n : ℕ, -2 * (1 / (n : ℝ) ^ 2)) = -Real.pi ^ 2 / 3 :=
-  hasSum_neg_two_zeta_two.tsum_eq
-
-/-- Subtracting `LiTwo x` from the assembled W-P1 (`LiTwo x − π²/6`) and W-P2 (`π²/6`) limits
-isolates the exact `−π²/3` shift (`qou-tw5z`). -/
-theorem iterated_partB_shift_eq_neg_pi_sq_div_three (x : ℝ) :
-    (LiTwo x - Real.pi ^ 2 / 6) - Real.pi ^ 2 / 6 - LiTwo x = -Real.pi ^ 2 / 3 := by
-  ring
-
-/-- Under `NaStokesPartBOrdering x`, the shift `physicalPartB - LiTwo x` equals
-`surfaceOrderingShift = -Real.pi ^ 2 / 3`. -/
-theorem naStokes_partB_shift_eq_surfaceOrderingShift (x : ℝ) [nrm : NaStokesPartBOrdering x] :
-    nrm.physicalPartB - LiTwo x = surfaceOrderingShift := by
-  rw [naStokes_physical_partB_value x, surfaceOrderingShift_eq_neg_pi_sq_div_three]
-  ring
 
 end QOU.Torsion.MultiplicativeIntegralCurvature

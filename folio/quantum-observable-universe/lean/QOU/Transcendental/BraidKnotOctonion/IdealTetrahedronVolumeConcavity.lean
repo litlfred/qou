@@ -58,7 +58,9 @@
 
 import Mathlib.Analysis.Convex.Deriv
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
-import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
+import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.DerivDerivLobPos
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
+import QOU.Core.OrderedRingConvexity
 
 namespace IdealTetrahedronConcavity
 
@@ -76,44 +78,16 @@ volume of the ideal tetrahedron is `qou-idvt` T2, which is open. -/
 noncomputable def volChart (p : ℝ × ℝ) : ℝ :=
   Lob p.1 + Lob p.2 + Lob (Real.pi - p.1 - p.2)
 
-/-- A convex combination of two positives is positive.  Needs the case split:
-one of the weights may vanish, so `nlinarith` alone does not see the strictness. -/
-private theorem pos_combo {α β x y : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : α + β = 1)
-    (hx : 0 < x) (hy : 0 < y) : 0 < α * x + β * y := by
-  rcases lt_or_eq_of_le hα with hα' | hα'
-  · have h1 : 0 < α * x := mul_pos hα' hx
-    have h2 : 0 ≤ β * y := mul_nonneg hβ hy.le
-    linarith
-  · have hβ1 : β = 1 := by linarith
-    have h1 : 0 ≤ α * x := mul_nonneg hα hx.le
-    have h2 : 0 < β * y := by rw [hβ1, one_mul]; exact hy
-    linarith
-
-/-- A convex combination of two reals below `c` stays strictly below `c`.
-Obtained from `pos_combo` applied to the slacks `c - x`, `c - y`. -/
-private theorem combo_lt {α β x y c : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : α + β = 1)
-    (hx : x < c) (hy : y < c) : α * x + β * y < c := by
-  rcases lt_or_eq_of_le hα with hα' | hα'
-  · rcases lt_or_eq_of_le hβ with hβ' | hβ'
-    · have hc : α * c + β * c = c := by rw [← add_mul, hαβ, one_mul]
-      have k1 : α * x < α * c := mul_lt_mul_of_pos_left hx hα'
-      have k2 : β * y < β * c := mul_lt_mul_of_pos_left hy hβ'
-      linarith
-    · have hα1 : α = 1 := by linarith
-      rw [hα1, one_mul, ← hβ', zero_mul, add_zero]; exact hx
-  · have hβ1 : β = 1 := by linarith
-    rw [← hα', zero_mul, hβ1, one_mul, zero_add]; exact hy
-
 theorem angleSimplex_convex : Convex ℝ angleSimplex := by
   rintro p ⟨hp1, hp2, hp3⟩ r ⟨hr1, hr2, hr3⟩ α β hα hβ hαβ
   refine ⟨?_, ?_, ?_⟩ <;>
     simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_eq_mul]
-  · exact pos_combo hα hβ hαβ hp1 hr1
-  · exact pos_combo hα hβ hαβ hp2 hr2
+  · exact QOU.Core.OrderedRingConvexity.convex_combo_pos hα hβ hαβ hp1 hr1
+  · exact QOU.Core.OrderedRingConvexity.convex_combo_pos hα hβ hαβ hp2 hr2
   · have : α * p.1 + β * r.1 + (α * p.2 + β * r.2)
         = α * (p.1 + p.2) + β * (r.1 + r.2) := by ring
     rw [this]
-    exact combo_lt hα hβ hαβ hp3 hr3
+    exact QOU.Core.OrderedRingConvexity.convex_combo_lt hα hβ hαβ hp3 hr3
 
 /-- A point of the simplex has all three angles in `(0, π)`. -/
 theorem mem_angleSimplex_lt_pi {p : ℝ × ℝ} (hp : p ∈ angleSimplex) :

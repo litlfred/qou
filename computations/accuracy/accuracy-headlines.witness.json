@@ -21,11 +21,11 @@
     "beta_1013_topological_weld_median_err_pct": "9.7454130063436778181",
     "beta_6_emitter_behrens_buhring_q3d_median_abs_dex": "1.0090218492158275774",
     "beta_6_emitter_behrens_buhring_qexp_median_abs_dex": "0.34133506548200637402",
-    "beta_composite_headline_pauli_median_err_pct": "75.471049000000000000",
+    "beta_composite_headline_pauli_median_err_pct": "57.154445000000000000",
     "beta_composite_lattice_median_err_pct": "59.344229893341540265",
     "beta_composite_median_err_pct": "122.07631197200000000",
     "beta_composite_n": 1009,
-    "beta_composite_pauli_pairing_median_err_pct": "78.126546000000000000",
+    "beta_composite_pauli_pairing_median_err_pct": "55.037857000000000000",
     "beta_composite_shared_a_jm4_spliced_mean_err_keV": "596.37901259489718496",
     "beta_composite_shared_a_wigner_tfs_median_err_pct": "9.9859439966868436869",
     "beta_composite_signed_gm_spin_median_abs_keV": "435.99851483211792621",
@@ -113,17 +113,167 @@
     "ruled_trace_2h_binding_keV": "6.8355903439122055393",
     "ruled_trace_2h_rel_pct": "-99.692722547707853983",
     "sm_molien_d6_warsaw_dof": 84,
-    "triton_halflife_hall_post_mec_rel_pct": "0.32648034177478745445",
+    "triton_halflife_hall_post_mec_rel_pct": "0.32648036379383274331",
     "u238_qalpha_hartree_tfs_tietz_rel_pct": "0.42773687227990537959",
     "u238_wkb_hartree_tfs_tietz_dex": "-0.13689006954954597164",
-    "v_weak_err_ppb": "29.223827315298905216",
-    "v_weak_pred_GeV": "246.21964359865682161",
-    "v_weak_pull": "-0.11362016571014275726",
-    "v_weak_rel_ppb": "-29.223827315298905216",
-    "v_weak_sigma": "0.11362016571014275726",
-    "water_lvap_clementi_raimondi_polar_kJmol": "40.103869040317549302",
+    "v_weak_err_ppb": "2294.1509823851957495",
+    "v_weak_pred_GeV": "246.22021565919112996",
+    "v_weak_pull": "8.9194961347938917253",
+    "v_weak_rel_ppb": "2294.1509823851957495",
+    "v_weak_sigma": "8.9194961347938917253",
+    "water_lvap_clementi_raimondi_polar_kJmol": "40.103869124829744367",
     "wkb_6_emitter_hartree_tfs_tietz_median_abs_dex": "0.78909285038189021858",
-    "wkb_6_emitter_lipkin_nogami_pauli_dn_median_abs_dex": "0.89389658622724916037",
+    "wkb_6_emitter_lipkin_nogami_pauli_dn_median_abs_dex": "0.53838191418432795318",
     "wkb_6_emitter_octupole_y40_median_abs_dex": "0.82893188989405860112"
+  },
+  "estimateStatus": {
+    "description": "The two axes of the estimate status for each scored row id: how the value was made (derivation_status, from computations/scorecard-epistemic-status.witness.json) and how well it agrees with the measurement (agreement, read off |pull| by the Decision_Agreement rule: by-construction, within-1-sigma, within-3-sigma, discrepant, not-compared). Terms: folio/quantum-observable-universe/notation/glossary-estimate-status.md",
+    "rows": {
+      "bbn_mass5_gap": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "bbn_mass8_gap": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "be8_wkb_width": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "19.3780"
+      },
+      "dd_mirror_split_fcc": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "572566.8599"
+      },
+      "dd_mirror_split_watson_fcc": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "13252.4473"
+      },
+      "deconfinement_thresholds": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "delta_m_np": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "45376.5109"
+      },
+      "delta_m_np_borromean_quadrupole": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "21220.4979"
+      },
+      "delta_m_np_strong_type_b": {
+        "derivation_status": "conditional",
+        "agreement": "within-1-sigma",
+        "pull_sigma": "0.6822"
+      },
+      "ew_cartan_sin2tw_boundary": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "fusion_12rxn_signs": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "fusion_li6_sign": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "high_energy_folding_rebound": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "m_e": {
+        "derivation_status": "calibration",
+        "agreement": "by-construction",
+        "pull_sigma": "0.0000"
+      },
+      "m_k": {
+        "derivation_status": "selected",
+        "agreement": "within-1-sigma",
+        "pull_sigma": "0.0020"
+      },
+      "m_mu": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "9.7025"
+      },
+      "m_mu_type_b": {
+        "derivation_status": "selected",
+        "agreement": "within-1-sigma",
+        "pull_sigma": "0.0471"
+      },
+      "m_n": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "35923.0767"
+      },
+      "m_n_borromean_quadrupole": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "16799.5552"
+      },
+      "m_p": {
+        "derivation_status": "calibration",
+        "agreement": "by-construction",
+        "pull_sigma": "0.0000"
+      },
+      "m_pi": {
+        "derivation_status": "calibration",
+        "agreement": "by-construction",
+        "pull_sigma": "0.0000"
+      },
+      "m_tau_over_m_e": {
+        "derivation_status": "conditional",
+        "agreement": "within-1-sigma",
+        "pull_sigma": "0.9231"
+      },
+      "mk_over_mpi": {
+        "derivation_status": "selected",
+        "agreement": "within-1-sigma",
+        "pull_sigma": "0.0020"
+      },
+      "network_cycle_rank_jump": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "nn_1s0_rebound_sign": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "nn_scatt_sign_dichotomy": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "proton_polarizability_signs": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      },
+      "q_beta_borromean_quadrupole": {
+        "derivation_status": "conditional",
+        "agreement": "discrepant",
+        "pull_sigma": "21220.4960"
+      },
+      "tetrahedral_3d_simplicial": {
+        "derivation_status": "conditional",
+        "agreement": "not-compared",
+        "pull_sigma": null
+      }
+    }
   }
 }

@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import QOU.MassTheory.PhotonCartanSplitPeirce
 
 /-!
 # The photon on the `(2,1)` block of `H₃(q)`: Cartan split, `V = σ₁σ₂⁻¹`, and `κ₄`
@@ -71,30 +72,30 @@ variable {q u b}
 theorem s1_quad (hu : q * u = 1) : s1 q u * s1 q u = (q - u) • s1 q u + 1 := by
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [s1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply]
+  · simp [s1, Matrix.mul_apply, Fin.sum_univ_two]
     linear_combination hu
-  · simp [s1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply]
-  · simp [s1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply]
-  · simp [s1, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply]
+  · simp [s1, Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [s1, Matrix.mul_apply, Fin.sum_univ_two]
+  · simp [s1, Matrix.mul_apply, Fin.sum_univ_two]
     linear_combination hu
 
 theorem s2_quad (hu : q * u = 1) (hb : (q + u) * b = 1) :
     s2 q u b * s2 q u b = (q - u) • s2 q u b + 1 := by
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (b^2*q*u - b^2) * hu + (-b*q*u^2 + b*q + b*u^3 + b*u + 1) * hb
       | linear_combination (-(b^2*q*u - b^2)) * hu + (-(-b*q*u^2 + b*q + b*u^3 + b*u + 1)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (0) * hu + (b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u) * hb
       | linear_combination (-(0)) * hu + (-(b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (0) * hu + (b*q - b*u) * hb
       | linear_combination (-(0)) * hu + (-(b*q - b*u)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (b^2*q*u - b^2) * hu + (b*q^3 - b*q^2*u + b*q + b*u + 1) * hb
       | linear_combination (-(b^2*q*u - b^2)) * hu + (-(b*q^3 - b*q^2*u + b*q + b*u + 1)) * hb
@@ -102,19 +103,19 @@ theorem s2_quad (hu : q * u = 1) (hb : (q + u) * b = 1) :
 theorem s2_mul_inv (hu : q * u = 1) (hb : (q + u) * b = 1) : s2 q u b * s2inv q u b = 1 := by
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (b^2*q*u - b^2) * hu + (-b*q*u^2 + b*q + b*u^3 + b*u + 1) * hb
       | linear_combination (-(b^2*q*u - b^2)) * hu + (-(-b*q*u^2 + b*q + b*u^3 + b*u + 1)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (0) * hu + (b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u) * hb
       | linear_combination (-(0)) * hu + (-(b*q^3 - b*q^2*u + b*q*u^2 + b*q - b*u^3 - b*u)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (0) * hu + (b*q - b*u) * hb
       | linear_combination (-(0)) * hu + (-(b*q - b*u)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (b^2*q*u - b^2) * hu + (b*q^3 - b*q^2*u + b*q + b*u + 1) * hb
       | linear_combination (-(b^2*q*u - b^2)) * hu + (-(b*q^3 - b*q^2*u + b*q + b*u + 1)) * hb
@@ -124,19 +125,19 @@ theorem braid (hu : q * u = 1) (hb : (q + u) * b = 1) :
     s1 q u * s2 q u b * s1 q u = s2 q u b * s1 q u * s2 q u b := by
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (-b^2*q^2*u - b^2*q*u^2 - b^2*u^3 - b^2*u) * hu + (b*q^2*u^2) * hb
       | linear_combination (-(-b^2*q^2*u - b^2*q*u^2 - b^2*u^3 - b^2*u)) * hu + (-(b*q^2*u^2)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (0) * hu + (b*q^3*u + b*q*u^3 + b*q*u) * hb
       | linear_combination (-(0)) * hu + (-(b*q^3*u + b*q*u^3 + b*q*u)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (0) * hu + (b*q*u) * hb
       | linear_combination (-(0)) * hu + (-(b*q*u)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (b^2*q^3 + b^2*q^2*u + b^2*q*u^2 + b^2*q) * hu + (-b*q^2*u^2) * hb
       | linear_combination (-(b^2*q^3 + b^2*q^2*u + b^2*q*u^2 + b^2*q)) * hu + (-(-b*q^2*u^2)) * hb
@@ -145,15 +146,15 @@ theorem braid (hu : q * u = 1) (hb : (q + u) * b = 1) :
 theorem V_eq (hu : q * u = 1) (hb : (q + u) * b = 1) : s1 q u * s2inv q u b = V q u b := by
   ext i j
   fin_cases i <;> fin_cases j
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (0) * hu + (q^2 - q*u) * hb
       | linear_combination (-(0)) * hu + (-(q^2 - q*u)) * hb
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     try ring
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     try ring
-  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Matrix.smul_apply, Matrix.sub_apply]
+  · simp [s1, s2, s2inv, V, Matrix.mul_apply, Fin.sum_univ_two]
     first
       | linear_combination (0) * hu + (-q*u + u^2) * hb
       | linear_combination (-(0)) * hu + (-(-q*u + u^2)) * hb
@@ -250,12 +251,12 @@ theorem offdiag_product_diag_conj (t w : R) (htw : t * w = 1) (M : Matrix (Fin 2
     !![1, 0; 0, t] * s1 q u * !![1, 0; 0, w] = s1 q u := by
   rw [Matrix.eta_fin_two M]
   constructor
-  · simp [Matrix.mul_fin_two]
+  · simp
     first
       | linear_combination (M 0 1 * M 1 0) * htw
       | linear_combination (-(M 0 1 * M 1 0)) * htw
   · rw [s1]
-    simp [Matrix.mul_fin_two]
+    simp
     first
       | linear_combination (-u) * htw
       | linear_combination u * htw
@@ -296,7 +297,7 @@ theorem photon_p_part (φ0 φ1 φ01 : R) :
     photon (q := q) (u := u) (b := b) φ0 φ1 φ01 0 1 =
         (φ1 + φ01 * q) * ((q ^ 2 + 1 + u ^ 2) * b) ∧
       photon (q := q) (u := u) (b := b) φ0 φ1 φ01 1 0 = (φ1 - φ01 * u) * b := by
-  constructor <;> (simp [photon, s1, s2, V, Matrix.one_apply]; try ring)
+  constructor <;> (simp [photon, s1, s2, V]; try ring)
 
 /-! ## The transverse mode `σ₁ − σ₂` -/
 
@@ -350,5 +351,98 @@ theorem photon_cartan_split (hu : q * u = 1) (hb : (q + u) * b = 1) :
     ⟨V_offdiag hu hb, (offdiag_eq_neg_tauP_eq_kappa4 hu hb).1,
       (offdiag_eq_neg_tauP_eq_kappa4 hu hb).2⟩,
     ⟨transverse_traceless hu hb, fun _ _ hx hy h => one_dim_braid_eq hx hy h⟩⟩
+
+section Block
+
+open QOU.MassTheory.PhotonCartanSplitPeirce
+
+variable {A : Type*} [Ring A] [Algebra R A]
+
+/-- `σ₀ = diag(q, −q⁻¹)` on `V_[2,1]` satisfies the hypotheses. -/
+theorem hyp_s1 (hu : q * u = 1) (hb : (q + u) * b = 1) : Hyp q u b (s1 q u) :=
+  ⟨hu, hb, s1_quad hu⟩
+
+/-- `J = [2]⁻¹(2σ₀ − h)` on the block. -/
+def Jblk (q u b : R) : Matrix (Fin 2) (Fin 2) R := b • ((2 : R) • s1 q u - (q - u) • 1)
+
+/-- On the block, `J = [2]⁻¹(2σ₀ − h)` is `diag(1, −1)`. -/
+theorem J_s1 (hb : (q + u) * b = 1) :
+    IsK (Jblk q u b) ∧ Jblk q u b 0 0 = 1 ∧ Jblk q u b 1 1 = -1 := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> simp [Jblk, s1] <;> first | linear_combination hb | linear_combination -hb
+
+/-- On the block, `𝔨` (centraliser of `σ₀`) is the diagonal matrices. -/
+theorem inK_s1_iff (hb : (q + u) * b = 1) (X : Matrix (Fin 2) (Fin 2) R) :
+    InK (s1 q u) X ↔ IsK X := by
+  constructor
+  · intro hX
+    have h01 := congrFun (congrFun hX 0) 1
+    have h10 := congrFun (congrFun hX 1) 0
+    simp [s1, Matrix.mul_apply, Fin.sum_univ_two] at h01 h10
+    refine ⟨?_, ?_⟩
+    · linear_combination (-X 0 1) * hb + b * h01
+    · linear_combination (-X 1 0) * hb - b * h10
+  · rintro ⟨h01, h10⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [s1, Matrix.mul_apply, Fin.sum_univ_two, h01, h10] <;> ring
+
+/-- On the block, `𝔭` (the `h`-anticommutant of `σ₀`) is the off-diagonal matrices. -/
+theorem inP_s1_iff (hb : (q + u) * b = 1) (X : Matrix (Fin 2) (Fin 2) R) :
+    InP (q - u) (s1 q u) X ↔ IsP X := by
+  constructor
+  · intro hX
+    have h00 := congrFun (congrFun hX 0) 0
+    have h11 := congrFun (congrFun hX 1) 1
+    simp [s1, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two] at h00 h11
+    refine ⟨?_, ?_⟩
+    · linear_combination (-X 0 0) * hb + b * h00
+    · linear_combination (-X 1 1) * hb - b * h11
+  · rintro ⟨h00, h11⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [s1, Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two, h00, h11] <;> ring
+
+/-- **The photon Cartan split, without a basis** (`prop:photon-cartan-split`). Its first conjunct is
+`PhotonCartanSplit.photon_cartan_split` (the matrices; items 1, 2, 4, 5 and the block part of item 3). The flag-free part of item 3: in any
+`R`-algebra, for `s` with `s² = hs + 1`, `𝔨 = {X | sX = Xs}` and `𝔭 = {X | sX + Xs = hX}` satisfy
+`[𝔨, 𝔭] ⊆ 𝔭` and `[𝔭, 𝔭] ⊆ 𝔨`; every `X` is its Peirce parts for `e = [2]⁻¹(s + q⁻¹)`, and `𝔨 ∩ 𝔭 = 0`.
+On the block, `J = [2]⁻¹(2σ₀ − h)` is `diag(1, −1)` and `𝔨`, `𝔭` are the diagonal and
+off-diagonal matrices. -/
+theorem photon_cartan_split_flag_free {q u b : R} (hu : q * u = 1) (hb : (q + u) * b = 1)
+    (s : A) (hs : s * s = (q - u) • s + 1) :
+    ((s1 q u * s1 q u = (q - u) • s1 q u + 1 ∧
+      s2 q u b * s2 q u b = (q - u) • s2 q u b + 1 ∧
+      s1 q u * s2 q u b * s1 q u = s2 q u b * s1 q u * s2 q u b ∧
+      trace (s2 q u b) = q - u ∧ det (s2 q u b) = -1) ∧
+    (s2 q u b * s2inv q u b = 1 ∧ s1 q u * s2inv q u b = V q u b ∧
+      trace (V q u b) = -(1 + (q - u) ^ 2) ∧ det (V q u b) = 1) ∧
+    ((∀ X Y : Matrix (Fin 2) (Fin 2) R, IsP X → IsP Y → IsK (X * Y - Y * X)) ∧
+      (∀ D X : Matrix (Fin 2) (Fin 2) R, IsK D → IsP X → IsP (D * X - X * D)) ∧
+      (∀ X Y Z : Matrix (Fin 2) (Fin 2) R, IsP X → IsP Y → IsP Z →
+        IsP ((X * Y - Y * X) * Z - Z * (X * Y - Y * X))) ∧
+      IsK (s1 q u) ∧ s2 q u b 1 0 = b ∧ V q u b 1 0 = -u * b ∧
+      (∀ φ0 φ1 φ01 : R,
+        photon (q := q) (u := u) (b := b) φ0 φ1 φ01 0 1 =
+            (φ1 + φ01 * q) * ((q ^ 2 + 1 + u ^ 2) * b) ∧
+          photon (q := q) (u := u) (b := b) φ0 φ1 φ01 1 0 = (φ1 - φ01 * u) * b)) ∧
+    (V q u b 0 1 * V q u b 1 0 = -(1 - b ^ 2) ∧
+      V q u b 0 1 * V q u b 1 0 = -(b * ((q - b) + u)) ∧
+      V q u b 0 1 * V q u b 1 0 = ((q - b) - q) * (q * (q - b) + 1) * u) ∧
+    (trace (s1 q u - s2 q u b) = 0 ∧
+      ∀ x y : R, IsUnit x → IsUnit y → x * y * x = y * x * y → x = y)) ∧
+    ((∀ X Y : A, InK s X → InP (q - u) s Y → InP (q - u) s (X * Y - Y * X)) ∧
+      (∀ X Y : A, InP (q - u) s X → InP (q - u) s Y → InK s (X * Y - Y * X)) ∧
+      (∀ X : A, X = kpart u b s X + ppart u b s X ∧ InK s (kpart u b s X) ∧
+        InP (q - u) s (ppart u b s X)) ∧
+      (∀ X : A, InK s X → InP (q - u) s X → X = 0)) ∧
+    ((IsK (Jblk q u b) ∧ Jblk q u b 0 0 = 1 ∧ Jblk q u b 1 1 = -1) ∧
+      (∀ X, InK (s1 q u) X ↔
+        IsK X) ∧
+      (∀ X, InP (q - u) (s1 q u) X ↔
+        IsP X)) := by
+  have H : Hyp q u b s := ⟨hu, hb, hs⟩
+  exact ⟨photon_cartan_split hu hb, ⟨fun X Y hX hY => comm_k_p _ s X Y hX hY, fun X Y hX hY => comm_p_p _ s X Y hX hY,
+    fun X => ⟨decomp u b s X, kpart_mem H X, ppart_mem H X⟩, fun X hk hp => k_inf_p H X hk hp⟩,
+    ⟨J_s1 hb, inK_s1_iff hb, inP_s1_iff hb⟩⟩
+
+end Block
 
 end QOU.MassTheory.PhotonCartanSplit

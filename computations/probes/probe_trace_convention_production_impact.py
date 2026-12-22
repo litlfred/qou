@@ -101,8 +101,8 @@ def main() -> int:
 
     # S2 — proton anchor: re-pin q0 under BOTH conventions so the
     # m_mu-tension comparison is internal (same anchor on both sides).
-    q0_Dp = mp.findroot(lambda q: m_p_pure_q(q, m_e, F_Bor) - m_p_codata, q0)
-    q0_C = mp.findroot(lambda q: m_p_pure_q(q, m_e, F_Bor_C) - m_p_codata, q0)
+    q0_Dp = mp.findroot(lambda q: m_p_pure_q(q, m_e, F_Bor) - m_p_codata, q0)  # measured-inverse: CODATA m_p
+    q0_C = mp.findroot(lambda q: m_p_pure_q(q, m_e, F_Bor_C) - m_p_codata, q0)  # measured-inverse: CODATA m_p
     dq0 = q0_C - q0
 
     def m_mu_pred(q):

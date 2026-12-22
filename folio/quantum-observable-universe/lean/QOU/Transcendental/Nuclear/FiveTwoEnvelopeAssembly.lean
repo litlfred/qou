@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum.EnvelopeValue
 import QOU.Transcendental.MassTheory.BranchIntegerPinning
 import QOU.Transcendental.MathlibExt.ConstantOffOnePoint
 import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -54,6 +55,9 @@ on the half-open interval — but it is why the statements below are on `Ico`.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T3 `hasDerivAt_of_partial_y_eq_zero`. The remaining 4 statement(s) of this file are one per module in the `FiveTwoEnvelopeAssembly/` chain; import `QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly.EnvelopeIntegrate` for all of them.
+
 -/
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
@@ -83,68 +87,5 @@ theorem hasDerivAt_of_partial_y_eq_zero {F : ℂ × ℂ → ℂ} {F' : (ℂ × �
     simp [smul_eq_mul, mul_comm]
   rwa [hlin] at hcomp
 
-/-! ### 2. The branch pinning, with the `exp` inputs discharged -/
-
-/-- `exp(Σⱼ log(1 − x·yⱼ) − log x) = 1`, from the Vieta product. This is the
-`hexp` hypothesis of `eq_zero_of_continuousOn_of_exp_eq_one`, discharged. -/
-theorem exp_logSumA_sub_log_eq_one {x y₁ y₂ y₃ : ℂ} (hx : x ≠ 0)
-    (hb₁ : (1 : ℂ) - x * y₁ ≠ 0) (hb₂ : (1 : ℂ) - x * y₂ ≠ 0) (hb₃ : (1 : ℂ) - x * y₃ ≠ 0)
-    (h₁ : x * (y₁ + y₂ + y₃) = x ^ 2 + 1)
-    (h₂ : x * (y₁ * y₂ + y₁ * y₃ + y₂ * y₃) = x ^ 2 + x + 1)
-    (h₃ : y₁ * y₂ * y₃ = 1) :
-    Complex.exp ((Complex.log (1 - x * y₁) + Complex.log (1 - x * y₂)
-      + Complex.log (1 - x * y₃)) - Complex.log x) = 1 := by
-  rw [Complex.exp_sub, exp_sum_log_one_sub_x_mul hb₁ hb₂ hb₃ h₁ h₂ h₃, Complex.exp_log hx]
-  exact div_self hx
-
-/-- `exp(Σⱼ log(1 − yⱼ/x) + log x) = 1`, from the other Vieta product. -/
-theorem exp_logSumB_add_log_eq_one {x y₁ y₂ y₃ : ℂ} (hx : x ≠ 0)
-    (hc₁ : (1 : ℂ) - y₁ / x ≠ 0) (hc₂ : (1 : ℂ) - y₂ / x ≠ 0) (hc₃ : (1 : ℂ) - y₃ / x ≠ 0)
-    (h₁ : x * (y₁ + y₂ + y₃) = x ^ 2 + 1)
-    (h₂ : x * (y₁ * y₂ + y₁ * y₃ + y₂ * y₃) = x ^ 2 + x + 1)
-    (h₃ : y₁ * y₂ * y₃ = 1) :
-    Complex.exp ((Complex.log (1 - y₁ / x) + Complex.log (1 - y₂ / x)
-      + Complex.log (1 - y₃ / x)) + Complex.log x) = 1 := by
-  rw [Complex.exp_add, exp_sum_log_one_sub_div hx hc₁ hc₂ hc₃ h₁ h₂ h₃, Complex.exp_log hx]
-  exact inv_mul_cancel₀ hx
-
-/-- **The pinning, reduced to `hcont`.** Given that the branch difference is
-continuous on `[a,b]` and vanishes at `a`, and that its exponential is `1`
-throughout — which the two lemmas above supply from Vieta — it vanishes
-identically.
-
-This is `eq_zero_of_continuousOn_of_exp_eq_one` with its algebraic input
-discharged: **only continuity is left**. -/
-theorem branchDiff_eq_zero_of_continuousOn {G : ℝ → ℂ} {a b φ : ℝ}
-    (hφ : φ ∈ Icc a b) (hcont : ContinuousOn G (Icc a b))
-    (hexp : ∀ s ∈ Icc a b, Complex.exp (G s) = 1) (h0 : G a = 0) :
-    G φ = 0 :=
-  QOU.Archimedean.eq_zero_of_continuousOn_of_exp_eq_one hφ hcont hexp h0
-
-/-! ### 3. The gluing -/
-
-/-- **From `S′ = 2φ` off one point to `S φ = S 0 + φ²`.**
-
-`constant_of_hasDerivWithinAt_zero_off_point` applied to `φ ↦ S φ − φ²`. The one
-exceptional point is `φ₀`, where the discriminant vanishes
-(`exists_unit_circle_disc_zero`) and no differentiable root labelling exists.
-
-At `b = π` this is `S(π) − S(0) = π²`, which is what the transport wants. -/
-theorem envelope_integrate {S : ℝ → ℝ} {b c : ℝ}
-    (hcont : ContinuousOn S (Icc 0 b))
-    (hderiv : ∀ φ ∈ Ico 0 b, φ ≠ c → HasDerivWithinAt S (2 * φ) (Ici φ) φ) :
-    ∀ φ ∈ Icc 0 b, S φ = S 0 + φ ^ 2 := by
-  have key := ConstantOffOnePoint.constant_of_hasDerivWithinAt_zero_off_point
-    (f := fun φ => S φ - φ ^ 2) (a := 0) (b := b) (c := c)
-    (by
-      exact hcont.sub ((continuous_pow 2).continuousOn))
-    (by
-      intro φ hφ hne
-      have hsq : HasDerivWithinAt (fun s : ℝ => s ^ 2) (2 * φ) (Ici φ) φ := by
-        simpa using ((hasDerivAt_pow 2 φ).hasDerivWithinAt (s := Ici φ))
-      simpa using (hderiv φ hφ hne).sub hsq)
-  intro φ hφ
-  have := key φ hφ
-  linarith [this]
 
 end QOU.QBeta.FiveTwoDeformedSaddle

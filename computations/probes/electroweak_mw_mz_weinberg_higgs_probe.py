@@ -58,6 +58,7 @@ from codata_constants import (  # noqa: E402
 )
 from qou_substrate import codata as _codata  # noqa: E402
 from witness_base import WitnessBuilder, q0_comparison  # noqa: E402
+from exact_algebraic import certified_real_root  # noqa: E402
 
 
 # External PDG-2024 / CODATA-2022 comparison targets ONLY (never upstream inputs)
@@ -129,10 +130,9 @@ def _solve_alpha_em(qv: mpf, two_loop_bloch_b3: bool) -> mpf:
     else:
         c2_add = mpf(0)
     c3 = c2_add - h_norm * (hv ** 2)
-    return mp.findroot(
-        lambda a: c3 * (a ** 3) + h_norm * (a ** 2) + t_em * a - one,
-        one / t_em,
-    )
+    # Certified real root of c3 a^3 + H a^2 + T a - 1 in [(1-e)/T, (1+e)/T].
+    e = mpf(1) / 100
+    return certified_real_root([c3, h_norm, t_em, -one], (1 - e) / t_em, (1 + e) / t_em)
 
 
 def _solve_alpha_v(qv: mpf) -> tuple[mpf, mpf, mpf]:
@@ -142,9 +142,10 @@ def _solve_alpha_v(qv: mpf) -> tuple[mpf, mpf, mpf]:
     q2 = _qbal(2, qv)
     t_ew = qv * (q2 / mpf(2)) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / mp.pi
     h_norm = q2 / (mpf(8) * mp.pi)
-    av = mp.findroot(
-        lambda a: h_norm * (hb ** 2) * (a ** 3) - h_norm * (a ** 2) + t_ew * a - one,
-        one / t_ew,
+    e = mpf(1) / 100
+    av = certified_real_root(
+        [h_norm * (((1 / (1 - hb)) - (1 - hb)) ** 2), -h_norm, t_ew, -one],
+        (1 - e) / t_ew, (1 + e) / t_ew,
     )
     return av, one / av, t_ew
 

@@ -1,4 +1,4 @@
-The solution is the exponential of $-t\Delta_q$ applied to $u_0$, and divided powers let us write that exponential without dividing by $n!$. Because $\partial_t$ lowers $t^{[n+1]}$ to $t^{[n]}$, it acts on a divided-power series by shifting its coefficients down by one, and the equation $\partial_t u = -\Delta_q u$ becomes the recursion
+The solution is the exponential of $-t\Delta_q$ applied to $u_0$, and divided powers express that exponential without dividing by $n!$. Because $\partial_t$ lowers $t^{[n+1]}$ to $t^{[n]}$, it acts on a divided-power series by shifting its coefficients down by one, and the equation $\partial_t u = -\Delta_q u$ becomes the recursion
 
 $$
   u_{n+1} \;=\; -\Delta_q\, u_n \qquad (n \geq 0)

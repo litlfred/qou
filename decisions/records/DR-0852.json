@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L915",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L915",
+      "ref": "docs/coordination/owner-rulings.md#L1118",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1118",
       "quote": "Yes, open PR and send to steward"
     },
     {
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 915"
+      "note": "from owner-rulings.md line 1118"
     }
   ],
   "summary": "The one-row and one-column Wenzl weight closed forms and the bridge tr(SymL 0 k) = [k+1]!·w_(k+1) go to a PR and the merge steward",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L915",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1118",
   "tags": {
     "roles": [
       "adjudicator",

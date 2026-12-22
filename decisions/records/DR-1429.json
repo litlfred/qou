@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1429",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`prop:bond-factor-tree-vs-cycle` gains part (3): on a cycle of length t + 2 the closing bond's trace defect is −z̄^t (z − q)(z + q⁻¹), proved for every length; at the corpus z…",
+  "decides": "Add the any-length cycle result to the bond-factor proposition in PR 14941?",
+  "statement": "`prop:bond-factor-tree-vs-cycle` gains part (3): on a cycle of length t + 2 the closing bond's trace defect is −z̄^t (z − q)(z + q⁻¹), proved for every length; at the corpus z, z̄/z = q⁻⁴.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add as part (3) (Rec.)",
+      "chosen": true
+    },
+    {
+      "label": "Separate remark",
+      "chosen": false
+    },
+    {
+      "label": "Lean only",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L113",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L113",
+      "quote": "Add as part (3) (Rec.)"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14941",
+      "url": "https://github.com/litlfred/qou/pull/14941"
+    },
+    {
+      "kind": "file",
+      "ref": "`prop:bond-factor-tree-vs-cycle`; `QOU/Nuclear/BondShareCycleLength.lean`; PR #14941"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 113"
+    }
+  ],
+  "summary": "`prop:bond-factor-tree-vs-cycle` gains part (3): on a cycle of length t + 2 the closing bond's trace defect is −z̄^t (z − q)(z + q⁻¹), proved for every length; at the corpus z…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L113",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14941",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

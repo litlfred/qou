@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L211",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L211",
+      "ref": "docs/coordination/owner-rulings.md#L405",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L405",
       "quote": "1 2"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 211"
+      "note": "from owner-rulings.md line 405"
     }
   ],
   "summary": "Pentagon ascension: relabel the stratification as conditional, and attempt a proof",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L211",
+  "targetLabel": "docs/coordination/owner-rulings.md#L405",
   "tags": {
     "roles": [
       "adjudicator",

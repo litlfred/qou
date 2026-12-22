@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/ckm-fibre-is-h1-multiplicity-plane"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c2ee3126b5d8",
+          "ts": "0555b35b1f11"
+        },
+        "result": "pass",
+        "evidence": "Every identity in the Generality list checked by hand and against BringMultiplicityPlane.lean and CkmVacuumMirrorDeck.lean over CommRing; the isomorphism P -> M is limited to real scalars and proved in the block; cohomology inputs are cited.",
+        "notes": "Independent read by a reviewer agent that did not write the text. A first reviewer failed the generality sentence; its replacement was applied verbatim and this second reviewer passed it.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a76c259a",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "c2ee3126b5d8",
+          "ts": "0555b35b1f11"
+        },
+        "result": "pass",
+        "evidence": "Every identity in the Generality list checked by hand and against BringMultiplicityPlane.lean and CkmVacuumMirrorDeck.lean over CommRing; the isomorphism P -> M is limited to real scalars and proved in the block; cohomology inputs are cited.",
+        "notes": "Independent read by a reviewer agent that did not write the text. A first reviewer failed the generality sentence; its replacement was applied verbatim and this second reviewer passed it.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a76c259a",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule
+import QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule.ReVRealRootEqRogers
 
 /-!
 # 5₂ sum rule, Step A — the log-algebra identity `V − 3ℒ`

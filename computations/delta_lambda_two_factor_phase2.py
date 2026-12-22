@@ -1,4 +1,11 @@
 """
+AUDIT-ONLY INPUT (CLASS-A, bean qou-cuur). This script reads
+`delta-lambda-empirical-tabulation.witness.json`, whose Delta_lambda values
+are TARGETS solved from CODATA masses, Sum c_lambda * Delta_lambda =
+(M_CODATA - constituent) / m_e, not predictions. Everything computed here
+inherits that status: an empirical-fit diagnostic, never a production input.
+See the CLASS-A banner of `delta_lambda_empirical_tabulation.py`.
+
 delta_lambda_two_factor_phase2.py — Phase 2 of the closed-forms workplan.
 
 ⚠ **Class-A discipline status (audit-only, inherited).**  This script's
@@ -163,7 +170,6 @@ def test_two_factor(atoms: dict, V_form: str) -> dict:
 
 def main() -> int:
     builder = WitnessBuilder("delta-lambda-two-factor-phase2")
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Phase 2 of the closed-forms-first-principles workplan: tests "
         "the two-factor closure form Δ_λ(K) = V(K) · c_λ across "
@@ -237,6 +243,7 @@ def main() -> int:
                 "atomic-tr-m-mpfr-50dps-proton.witness.json results[deuteron]"),
     )
 
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
 
     # Console summary

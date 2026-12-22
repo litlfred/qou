@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L906",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L906",
+      "ref": "docs/coordination/owner-rulings.md#L1109",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1109",
       "quote": "Find which Podleś sphere first"
     },
     {
@@ -80,14 +80,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 906"
+      "note": "from owner-rulings.md line 1109"
     }
   ],
   "summary": "Find which Podleś sphere the Bring systole torus gives before any PR; then one PR with both (probe + parameter)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L906",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1109",
   "tags": {
     "roles": [
       "adjudicator",

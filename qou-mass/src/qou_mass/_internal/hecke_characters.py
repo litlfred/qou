@@ -73,7 +73,7 @@ z = q0**3 / (q0**2 + 1)
 # not derivable from the mass-identity prescription.
 from experimental_constants import Q_NEUTRON_MEV  # noqa: E402
 from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-E_0_BETA_DECAY_Q_MEV = Q_NEUTRON_MEV  # CODATA: 0.78233341 ± 6.1e-7 MeV
+E_0_BETA_DECAY_Q_MEV = Q_NEUTRON_MEV  # CODATA: 0.78233356 ± 3.8e-7 MeV
 
 
 # ══════════════════════════════════════════════════════════════
@@ -595,7 +595,12 @@ def chi_lambda_braid(shape, word, q_value=None, precision=None,
     for sign, gen in word_marshalled:
         idx = gen - 1
         if idx < 0 or idx >= len(sigmas):
-            continue
+            # Raise, as the Rust kernel does. Skipping the letter returns the
+            # character of a different, shorter braid.
+            raise ValueError(
+                f"chi_lambda_braid: invalid generator index {gen} for "
+                f"n = {len(sigmas) + 1} (valid range: 1..={len(sigmas)})"
+            )
         if sign > 0:
             M = sigmas[idx]
         else:

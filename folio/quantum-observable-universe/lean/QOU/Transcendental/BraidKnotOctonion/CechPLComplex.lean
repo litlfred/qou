@@ -1,4 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveValues
+import QOU.Core.PL.UniformBarycenter
+import QOU.Transcendental.BraidKnotOctonion.CechNerveValues.NvalPull
 import Mathlib.Analysis.Convex.PathConnected
 
 /-!
@@ -34,6 +36,8 @@ is a citation, and `hχ` (Poincaré–Hopf) stays a hypothesis downstream.
 Bean `qou-skn4`.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
+
+Archimedean step: T3 `mem_star`. The remaining 2 statement(s) of this file are one per module in the `CechPLComplex/` chain; import `QOU.Transcendental.BraidKnotOctonion.CechPLComplex.ConnFamilyStar` for all of them.
 -/
 open Topology TopologicalSpace
 
@@ -185,28 +189,14 @@ theorem piece_isPreconnected {S : Finset V} {L : Set (V → ℝ)} (hS : S.Nonemp
 
 /-! ### Stars -/
 
-noncomputable def unif (S : Finset V) : V → ℝ :=
-  fun v => if v ∈ S then ((S.card : ℝ))⁻¹ else 0
-
-theorem unif_sum {S : Finset V} (hS : S.Nonempty) : ∑ v, unif S v = 1 := by
-  unfold unif
-  rw [Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const, nsmul_eq_mul]
-  have : (S.card : ℝ) ≠ 0 := by exact_mod_cast hS.card_pos.ne'
-  field_simp
-
-theorem unif_pos {S : Finset V} {v : V} (hv : v ∈ S) : 0 < unif S v := by
-  have : 0 < (S.card : ℝ) := by exact_mod_cast Finset.card_pos.mpr ⟨v, hv⟩
-  simp [unif, hv, this]
-
-theorem unif_nonneg (S : Finset V) (v : V) : 0 ≤ unif S v := by
-  unfold unif; split_ifs <;> positivity
-
-theorem unif_pos_mem {S : Finset V} {v : V} (h : 0 < unif S v) : v ∈ S := by
-  by_contra hv; simp [unif, hv] at h
+/-- The uniform weight on `S`: the `K = ℝ` instance of `QOU.Core.PL.unifW`. Its algebraic
+properties (`unifW_sum`, `unifW_pos`, `unifW_nonneg`, `unifW_pos_mem`, `unifW_le_one`) are in
+`QOU.Core.PL.UniformBarycenter`. -/
+noncomputable abbrev unif (S : Finset V) : V → ℝ := QOU.Core.PL.unifW S
 
 theorem unif_mem {S : Finset V} (hS : S.Nonempty) {f : Finset V} (hf : f ∈ F) (hSf : S ⊆ f) :
     unif S ∈ Real4 F :=
-  ⟨unif_nonneg S, unif_sum hS, f, hf, fun _ hi => hSf (unif_pos_mem hi)⟩
+  ⟨QOU.Core.PL.unifW_nonneg (K := ℝ) S, QOU.Core.PL.unifW_sum (K := ℝ) hS, f, hf, fun _ hi => hSf (QOU.Core.PL.unifW_pos_mem (K := ℝ) hi)⟩
 
 /-- Nerve: the stars of `S` meet iff `S` lies in a face. -/
 theorem inter_nonempty_iff {S : Finset V} (hS : S.Nonempty) :
@@ -216,18 +206,13 @@ theorem inter_nonempty_iff {S : Finset V} (hS : S.Nonempty) :
     obtain ⟨-, -, f, hf, hpf⟩ := x.2
     exact ⟨f, hf, fun v hv => hpf v (hx v hv)⟩
   · rintro ⟨f, hf, hSf⟩
-    exact ⟨⟨unif S, unif_mem F hS hf hSf⟩, fun v hv => unif_pos hv, fun _ h => h.elim⟩
+    exact ⟨⟨unif S, unif_mem F hS hf hSf⟩, fun v hv => QOU.Core.PL.unifW_pos (K := ℝ) hv, fun _ h => h.elim⟩
 
 /-- The open star of a vertex. -/
 def star (v : V) : Opens (PSpace F) :=
   ⟨{x | 0 < x.1 v}, isOpen_lt continuous_const ((continuous_apply v).comp continuous_subtype_val)⟩
 
 theorem mem_star {v : V} {x : PSpace F} : x ∈ star F v ↔ 0 < x.1 v := Iff.rfl
-
-theorem stars_cover (x : PSpace F) : ∃ v, x ∈ star F v := by
-  by_contra h; push_neg at h
-  have : ∑ i, x.1 i ≤ 0 := Finset.sum_nonpos fun i _ => not_lt.mp (h i)
-  rw [x.2.2.1] at this; linarith
 
 theorem star_inter2 (i j : V) :
     ((star F i ⊓ star F j : Opens (PSpace F)) : Set (PSpace F)) = piece F {i, j} ∅ := by
@@ -242,12 +227,5 @@ theorem star_inter4 (i j k l : V) :
     ((star F i ⊓ star F j ⊓ star F k ⊓ star F l : Opens (PSpace F)) : Set (PSpace F)) =
       piece F {i, j, k, l} ∅ := by
   ext x; simp [star, piece, and_assoc]
-
-/-- **The open-star cover is a `ConnFamily`.** -/
-theorem connFamily_star : ConnFamily (star F) where
-  pre3 i j k := by
-    rw [star_inter3]; exact piece_isPreconnected F (by simp) (admissible_empty _)
-  pre2 i j := by
-    rw [star_inter2]; exact piece_isPreconnected F (by simp) (admissible_empty _)
 
 end CentralExtension.Cech.PL

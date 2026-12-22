@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:39.653847+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:42:44.698967+00:00",
+  "commitSha": "433028035fb5bed3202893edcd14b05f2d19ddb2",
   "assertions": [
     {
       "name": "evaluator_validated",
@@ -22,19 +22,19 @@
     },
     {
       "name": "dictated_candidate_ratio_recorded",
-      "computed": "1.1196900000000000000",
+      "computed": "1.8844000000000000000",
       "expected": "1.12",
-      "passed": true,
+      "passed": false,
       "tolerance": "0.05",
       "source": "-[3]_q/(8pi)^2 vs required TOTAL O(alpha^2): ratio ~1.12 (near-miss, outside 2 sigma) — recorded as the constrained-class benchmark, not a derivation"
     }
   ],
-  "allPassed": true,
-  "durationMs": 15,
+  "allPassed": false,
+  "durationMs": 19,
   "computation": "alpha-em-theta-graph-two-loop",
   "scriptFile": "alpha_em_theta_graph_two_loop_probe.py",
-  "scriptHash": "01f0371a65e1",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "8716ac1a742e",
+  "scriptCommitSha": "667db730c69994652e270f99019f0c405171b2e0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -43,7 +43,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -63,45 +63,45 @@
   "data": {
     "theta_1_1_2_exact": "(q**4 + q**2 + 1)/q**2",
     "L2_required": {
-      "value": "-0.0043035522",
+      "value": "-0.002557110314",
       "two_sigma": "0.000772014",
       "definition": "(1/alpha_CODATA - T - alpha*[2]q/(8pi))/alpha^2 at proton pin"
     },
     "candidates": {
       "−grammar (8π)² [dictated]": {
         "value": "-0.0048186237",
-        "ratio_to_req": "1.11969",
-        "in_2sigma_window": true
+        "ratio_to_req": "1.8844",
+        "in_2sigma_window": false
       },
       "+grammar (8π)² [dictated]": {
         "value": "0.0048186237",
-        "ratio_to_req": "-1.11969",
+        "ratio_to_req": "-1.8844",
         "in_2sigma_window": false
       },
       "−corpus alt 8π·12π": {
         "value": "-0.0032124158",
-        "ratio_to_req": "0.746457",
-        "in_2sigma_window": false
+        "ratio_to_req": "1.25627",
+        "in_2sigma_window": true
       },
       "+corpus alt 8π·12π": {
         "value": "0.0032124158",
-        "ratio_to_req": "-0.746457",
+        "ratio_to_req": "-1.25627",
         "in_2sigma_window": false
       },
       "−corpus alt 36π²": {
         "value": "-0.0085664421",
-        "ratio_to_req": "1.99055",
+        "ratio_to_req": "3.35005",
         "in_2sigma_window": false
       },
       "+corpus alt 36π²": {
         "value": "0.0085664421",
-        "ratio_to_req": "-1.99055",
+        "ratio_to_req": "-3.35005",
         "in_2sigma_window": false
       }
     },
     "theta_ladder_residuals_ppb": {
-      "proton": "-0.20015278862491064289",
-      "muon": "79.163260839275295433"
+      "proton": "-0.87880657697189872242",
+      "muon": "78.484606997068026028"
     }
   },
   "q0Anchor": "comparison",

@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedSum
 
 /-!
 # The dilogarithm five-term (Abel) relation for `Li₂`, on the unit square

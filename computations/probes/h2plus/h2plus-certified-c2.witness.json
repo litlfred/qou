@@ -1,0 +1,47 @@
+{
+  "computation": "h2plus-certified-c2",
+  "issue": 14736,
+  "points": 6963,
+  "cells": 6962,
+  "bands": {
+    "2/5-1": {
+      "cells": 120,
+      "max_gap_Eh": "0.0003951"
+    },
+    "1-4": {
+      "cells": 5800,
+      "max_gap_Eh": "9.883e-7"
+    },
+    "3/2-7/2": {
+      "cells": 4000,
+      "max_gap_Eh": "5.279e-8"
+    },
+    "4-8": {
+      "cells": 1000,
+      "max_gap_Eh": "1.568e-6"
+    },
+    "8-40": {
+      "cells": 42,
+      "max_gap_Eh": "0.001685"
+    }
+  },
+  "max_gap_Eh": "0.001685",
+  "worst_cell": [
+    "17/2",
+    "9"
+  ],
+  "assertions": [
+    {
+      "name": "every_cell_nonnegative_gap",
+      "passed": true
+    }
+  ],
+  "allPassed": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: certified Born-Oppenheimer H2+ adiabatic potential envelope in atomic units",
+  "engine": "python",
+  "computedAt": "2026-12-22T18:56:38.260672+00:00",
+  "scriptFile": "certify_c2_envelope.py",
+  "scriptHash": "699bc32e80f1",
+  "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+}

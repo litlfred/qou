@@ -1,4 +1,4 @@
-For item 1, the four two-letter words are already linked by conjugations \cite{kassel2008}. The half twist $\Delta = s_0s_1s_0$ exchanges $s_0$ and $s_1$ under conjugation, so it sends $s_0s_1^{-1}$ to $s_1s_0^{-1}$. Conjugating $s_1s_0^{-1}$ by $s_0^{-1}$ gives $s_0^{-1}s_1$, and conjugating $s_0s_1^{-1}$ by $s_1^{-1}$ gives $s_1^{-1}s_0$. The four-letter word reduces to a two-letter one by the braid relation. From $s_0s_1s_0 = s_1s_0s_1$ we get $s_1^{-1}s_0s_1 = s_0s_1s_0^{-1}$, so
+For item 1, the four two-letter words are already linked by conjugations \cite{kassel2008}. The half twist $\Delta = s_0s_1s_0$ exchanges $s_0$ and $s_1$ under conjugation, so it sends $s_0s_1^{-1}$ to $s_1s_0^{-1}$. Conjugating $s_1s_0^{-1}$ by $s_0^{-1}$ gives $s_0^{-1}s_1$, and conjugating $s_0s_1^{-1}$ by $s_1^{-1}$ gives $s_1^{-1}s_0$. The four-letter word reduces to a two-letter one by the braid relation. The relation $s_0s_1s_0 = s_1s_0s_1$ gives $s_1^{-1}s_0s_1 = s_0s_1s_0^{-1}$, so
 $$
   s_1^{-1}s_0s_1s_0^{-1} = s_0\,(s_1s_0^{-1})\,s_0^{-1},
 $$

@@ -1,0 +1,35 @@
+{
+ "m_d_over_m_e": "3670.482967655",
+ "rows": [
+  {
+   "line": "Lyman-alpha",
+   "measured_sigma_D_over_H": "1.00027209111",
+   "model_rmD_over_rmH": "1.00027209918",
+   "rel_diff": "-8.067e-9",
+   "lambda_shift_nm_model": null
+  },
+  {
+   "line": "Lyman-beta",
+   "measured_sigma_D_over_H": "1.00027209192",
+   "model_rmD_over_rmH": "1.00027209918",
+   "rel_diff": "-7.254e-9",
+   "lambda_shift_nm_model": null
+  },
+  {
+   "line": "H-alpha",
+   "measured_sigma_D_over_H": "1.00027209632",
+   "model_rmD_over_rmH": "1.00027209918",
+   "rel_diff": "-2.86e-9",
+   "lambda_shift_nm_model": null
+  }
+ ],
+ "source": "NIST ASD v5.12 H I and D, doi:10.18434/T4W30F, retrieved 2026-12-12; CODATA 2022 m_d/m_e",
+ "status": "diagnostic, nothing wired",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: reduced-mass H/D isotope shift from CODATA 2022 m_p/m_e and m_d/m_e against NIST ASD",
+ "engine": "python",
+ "computedAt": "2026-12-22T18:57:20.696460+00:00",
+ "scriptFile": "hydrogen_deuterium_shift.py",
+ "scriptHash": "ae79a2d6b7a7",
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014"
+}

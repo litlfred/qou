@@ -17,11 +17,11 @@ import mpmath as mp
 ROOT = Path(__file__).resolve().parents[3]
 for p in ("computations/substrate", "computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(ROOT / p))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from qou_substrate.constants import MASS_RATIO_MU_E_STR  # noqa: E402
 
 mp.mp.dps = 30
-q0 = mp.mpf(Q_50_DIGIT_STR)
+q0 = Q_MP
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)
 Z41 = mp.expjpi(mp.mpf(1) / 3)
 MU_E = mp.mpf(MASS_RATIO_MU_E_STR)   # comparison only
@@ -79,7 +79,7 @@ print("n-p cell, derived chart   ", mp.nstr(2 / we, 12), "m_e")
 
 # comparison: CAL-2 re-solved in the derived chart (NOT adopted)
 f = lambda q: W_mu(q) / w_e(q) - MU_E
-q0p = mp.findroot(f, mp.mpf("1.06"))
+q0p = mp.findroot(f, mp.mpf("1.06"))  # measured-inverse: CAL-2 re-solved from the measured m_mu/m_e, comparison only
 print()
 print("-- comparison boundary (measured values enter only here) --")
 print("m_mu/m_e (CODATA)         ", mp.nstr(MU_E, 12))

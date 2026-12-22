@@ -63,10 +63,14 @@ ORD = 43
 core.ORD = ORD
 import qbeta_dladder_generating_function_structure_probe as dlad  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 dlad.ORD = ORD
 
 set_compute_dps()
-VOL41_OVER_PI = mp.mpf("0.6461320971509606")
+VOL41_OVER_PI = 2 * mp.clsin(2, mp.pi / 3) / mp.pi  # Vol(4_1)/pi, Vol(4_1) = 2 Cl_2(pi/3) exactly
 EVEN_A_3683 = mp.mpf("0.657")
 
 
@@ -116,7 +120,7 @@ def _dlog_pade_radius(b, KMAX):
         L = min(M, KMAX - M)
         try:
             p, q = mp.pade(g[:L + M + 1], L, M)
-            roots = mp.polyroots(list(reversed(q)), maxsteps=250, extraprec=250)
+            roots = poly_roots(list(reversed(q)))
         except Exception:
             continue
         roots = [r for r in roots if abs(r) > 1e-6]

@@ -6,11 +6,12 @@ export default proposition({
     "Recipe: $\\lambda \\mapsto y_\\lambda(q)$ — explicit q-rational construction over $\\mathbb{Q}(q)$",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.yLambdaRecipe_eq_ocneanuWeight",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["prop:y-lambda-cyclotomic-factorization"],
   proofs: ["prf:y-lambda-recipe-from-partition"],
   cites: ["wenzl1988", "macdonald1995"],
+  tracking: ["qou-lby1"],
   provedIn: {
     cite: "wenzl1988",
     locator:

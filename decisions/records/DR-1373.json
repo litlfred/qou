@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1373",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the…",
+  "decides": "Add the two proposed conjecture blocks to the paper now?",
+  "statement": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the neutron rows, and `conj:bridge-a-factorizable-action` (class `BridgeAFactorizableAction`) as the primary Bridge A conjecture, with `conj:hecke-monodromy-step-two` as its geometric companion, on every row computed through the Hecke/Markov tower (audit `2026-12-07-bridge-a-one-postulate.md` §6, Tier 1).",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add both, list them on the rows",
+      "chosen": true
+    },
+    {
+      "label": "Only the weak amplitude block",
+      "chosen": false
+    },
+    {
+      "label": "Not now",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1311",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1311",
+      "quote": "Add both, list them on the rows"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgLfyfN1LSWhb45u4Z22jays"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-8ont"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-xp08"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Derive the weak amplitude and Bridge A\"; beans qou-8ont, qou-xp08"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1311"
+    }
+  ],
+  "summary": "The weak-amplitude reading and Bridge A become paper conjectures, listed on the rows that use them: `conj:weak-amplitude-weight-trace` (class `WeakAmplitudeIsWeightTrace`) on the…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1311",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

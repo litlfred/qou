@@ -1,4 +1,5 @@
 import QOU.Observations.QCltMarkovTopWindowMoment
+import QOU.Observations.CrossingChainTangentNumbers
 
 /-!
 # The joint cumulant of a pair word, and the top window, at `ε = 1/δ`
@@ -625,6 +626,13 @@ theorem topWindow_eq_crossChain (hε : δ * ε = 1) (m : ℕ) :
     · rw [if_neg (fun h => hc (this.mp h)), if_neg hc]; push_cast; ring
   · rw [if_neg hw, if_neg (fun h => hw ((isCrossChain_iff w).mp h).1)]
     simp
+
+/-- **The top window in closed form**, at `δ ε = 1`:
+`W_{2k}(k) = (-1)^{k-1} (1 - ε²) k T_{2k-1} / 2^{k-1}`, with `k = m + 1`. -/
+theorem topWindow_tangent (hε : δ * ε = 1) (m : ℕ) :
+    topWindow T (m + 1) = (-1) ^ m * (1 - ε ^ 2) * (topCoeff (m + 1) : K) := by
+  rw [topWindow_eq_crossChain T hε m, CrossingChainTangentNumbers.crossChain_eq_topCoeff,
+    Int.cast_natCast]
 
 end Tower
 

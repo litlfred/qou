@@ -1,4 +1,4 @@
-The **:defterm[bar-involution]{#bar-involution}** $\overline{(\cdot)} \colon H_n(q) \to H_n(q)$ is the ring anti-involution on the Iwahori–Hecke algebra defined by:
+The **:defterm[bar-involution]{#bar-involution}** $\overline{(\cdot)} \colon H_n(q) \to H_n(q)$ is the Kazhdan–Lusztig bar involution \cite{kazhdan-lusztig1979}: the ring involution of the Iwahori–Hecke algebra, multiplicative and semilinear over $q \mapsto q^{-1}$, defined by:
 $$
 \overline{\sigma_i} \;=\; \sigma_i^{-1}, \qquad \overline{q} \;=\; q^{-1}.
 $$

@@ -10,7 +10,10 @@ which of the two documented pins (proton 0.06 ppb / muon) it agrees with. Nothin
 tuned — the form is fixed; only q0 is solved for (like asking what q0 the proton mass
 implies).
 
-FINDING (computed; scope-(a); no coefficient fitted):
+FINDING as first recorded, against CODATA 2018 alpha and the retired muon pin
+(scope-(a); no coefficient fitted). The live numbers, against CODATA 2022, are in
+the witness: proton offset 0.145 ppb, muon offset 11.76 ppb, 1/alpha residual at
+the proton pin 0.994 ppb (docs/audits/2026-11-20-alpha-em-two-term-q0-pull.md):
   q_alpha (alpha_EM-exact q0)  = 1.10997858247973714
   proton pin                   = 1.10997858275138081   ->  q_proton - q_alpha = +0.245 ppb
   muon pin                     = 1.10997859555733471   ->  q_muon   - q_alpha = +11.78 ppb
@@ -85,14 +88,14 @@ def main() -> int:
     wb.set_description(
         "Inverts the pure-q0 alpha_EM fixed-point form for the q0 that reproduces "
         "CODATA (q_alpha), then compares to the proton and muon pins. Finding: "
-        "q_alpha is ~0.245 ppb from the PROTON pin but ~11.8 ppb from the MUON pin "
-        "(= the mu-p tension) — alpha_EM is a THIRD EM-sector cross-check preferring "
+        "q_alpha is well under 1 ppb from the PROTON pin but ~11.8 ppb from the MUON pin "
+        "(= the mu-p tension; live offsets in anchor_deltas_ppb) — alpha_EM is a THIRD EM-sector cross-check preferring "
         "the proton anchor, agreeing with m_p against the muon. No coefficient fitted "
         "(only q0 solved for); scope-(a)."
     )
     wb.set_content_block("prop:em-coupling-bring-zero-mode")
 
-    q_alpha = mp.findroot(lambda q: alpha_inv(q) - CODATA, Q_PROTON)
+    q_alpha = mp.findroot(lambda q: alpha_inv(q) - CODATA, Q_PROTON)  # measured-inverse: target is CODATA 1/alpha (the q0 the measured value implies)
 
     def dppb(q):
         return (q - q_alpha) / q_alpha * mp.mpf(10) ** 9
@@ -103,17 +106,18 @@ def main() -> int:
     print(f"  muon pin                = {mp.nstr(Q_MUON, 18)}   Δ = {mp.nstr(dm, 5)} ppb")
     print(f"  proton-muon gap         = {mp.nstr((Q_MUON-Q_PROTON)/Q_PROTON*10**9, 5)} ppb (mu-p tension)")
     print(f"\n  => α_EM prefers the PROTON anchor by {mp.nstr(abs(dm)/abs(dp), 3)}× "
-          f"(0.245 ppb vs 11.8 ppb).")
+          f"({mp.nstr(abs(dp), 3)} ppb vs {mp.nstr(abs(dm), 3)} ppb).")
 
     print("\n  residuals in 1/α at each pin:")
     for nm, q in [("proton", Q_PROTON), ("muon", Q_MUON)]:
         r = (alpha_inv(q) - CODATA) / CODATA * mp.mpf(10) ** 9
         print(f"    {nm:7s}: {mp.nstr(r, 5)} ppb ({mp.nstr(abs(r) / mp.mpf('0.15'), 3)}× σ_α)")
+    r_p = (alpha_inv(Q_PROTON) - CODATA) / CODATA * mp.mpf(10) ** 9
     # amplification: how much 1/a moves per fractional q0 move
     eps = mp.mpf("1e-9")
     ampl = ((alpha_inv(q_alpha*(1+eps)) - alpha_inv(q_alpha)) / alpha_inv(q_alpha)) / eps
     print(f"  sensitivity d(1/α)/(1/α) per dq0/q0 ≈ {mp.nstr(ampl, 3)}×  "
-          f"=> +1.67 ppb(1/α) at proton = +0.245 ppb in q0-space")
+          f"=> {mp.nstr(r_p, 3)} ppb(1/α) at proton = {mp.nstr(r_p / ampl, 3)} ppb in q0-space")
 
     proton_wins = abs(dp) < abs(dm) and abs(dp) < 1.0
 
@@ -131,10 +135,10 @@ def main() -> int:
         "note": "alpha_EM (EM sector) agrees with proton pin to sub-ppb; muon is the outlier (mu-p tension)"})
     wb.add_assertion("alpha_em_prefers_proton_anchor",
                      computed=("1" if proton_wins else "0"), expected="1", tolerance="0.5",
-                     source="q_alpha within 0.245 ppb of proton pin vs 11.8 ppb of muon pin")
+                     source=f"q_alpha within {mp.nstr(abs(dp), 3)} ppb of proton pin vs {mp.nstr(abs(dm), 3)} ppb of muon pin")
     wb.add_assertion("proton_delta_sub_ppb",
                      computed=fmt(abs(dp), 20), expected="0", tolerance="1",
-                     source="|q_proton - q_alpha| = 0.245 ppb < 1 ppb")
+                     source=f"|q_proton - q_alpha| = {mp.nstr(abs(dp), 3)} ppb < 1 ppb")
     wb.save(q0_comparison(
         muon=Q_MUON, proton=Q_PROTON,
         reason="anchor-preference cross-check: which documented pin the alpha_EM-exact q0 "

@@ -1,10 +1,10 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T04:48:16.859429+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T15:59:44.564157+00:00",
   "computation": "qbeta-ck-basis-constrained-pslq",
   "scriptFile": "qbeta_ck_basis_constrained_pslq.py",
-  "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "description": "PROBE 4 (avenues audit \u00a73.D, 80 dps): two-stage basis-constrained PSLQ audit for Q_\u03b2 ladder coefficients c_3/c_4 against the arithmetic basis {1, \u221a3, \u03c0\u00b2, Vol(4\u2081), \u03b6(3)}. Stage 1 propagates experimental Q_\u03b2 and q\u2080-pin uncertainties through c_3 = (Q_CODATA/Q_N2 \u2212 1)/u\u00b3 (1/u\u00b3 \u2248 1.6e6 amplifier) under the canonical two-strand Markov trace z = q\u00b3/(q\u00b2 + 1) alongside the historical z = \u221aq/(1 + q) cache reference. Even under the 100\u00d7-optimistic \u03c3(Q_\u03b2) = 7.8 ppb, D_eff(c_3) \u2264 4.89 < 9.20 digits (ENTROPY-BLOCKED), so Stage 2 PSLQ is not run. The \u2212974.382 readout under z = q\u00b3/(q\u00b2 + 1) is a sensitivity diagnostic of substituting z = q\u00b3/(q\u00b2 + 1) into \u03b1 = (z \u2212 1)h/2, not a proposed c_3 value; nothing is wired.",
   "precisionMetadata": {
     "compute_dps": 80,
@@ -20,8 +20,8 @@
     "u_substrate": "0.0085172363524248231073582211675081183207789860632576",
     "u_cubed": "0.0000006178685603509054239642012",
     "u_fourth": "5.262532563241122394849089e-9",
-    "c3_reproduced_canonical": "-974.07344512481059014656110719983111127996736007558",
-    "c3_reproduced_proton_two_strand": "-974.12318560543147174718003369957804479651912466006",
+    "c3_reproduced_canonical": "-974.07344512481059014656110719983111127996736007409",
+    "c3_reproduced_proton_two_strand": "-974.12318560543147174718003369957804479651912465857",
     "c3_sensitivity_witness_max_diff": "2.82528199663e-14",
     "c3_trace_shift_vs_historical_sqrt_cache": "972.36247234507863815",
     "c3_cache_value": "-1.710972779731952",
@@ -169,19 +169,19 @@
     "upstream_witness_hashes": [
       {
         "path": "qbeta-ck-cache.witness.json",
-        "sha256": "20ed70c0b845ae79e64f4f5f75ed175a1267607476cb6cfd607049315318183c",
-        "size_bytes": 6259,
-        "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
-        "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
-        "computedAt": "2026-12-06T04:44:59.035448+00:00"
+        "sha256": "08af4ce07cfad0c33700864940261aa6840a8fc215a33c3ab482c0f5c797d8d7",
+        "size_bytes": 6888,
+        "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+        "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+        "computedAt": "2026-12-16T01:58:15.862572+00:00"
       },
       {
         "path": "qbeta-c3-ladder-trace-convention-sensitivity.witness.json",
-        "sha256": "6b2478d59ddfc60b492e464dca7f66a2be960d9228f618ff792f1b65b46ead9f",
-        "size_bytes": 5596,
-        "commitSha": "40f0467827a2c7ce9242364d02a1a871829d7f3c",
-        "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
-        "computedAt": "2026-12-06T04:45:52.077984+00:00"
+        "sha256": "ab51dfdd489a35de651477e807eae44d92ab3834317391672d7be4d9dadec13c",
+        "size_bytes": 5594,
+        "commitSha": "7b9b838ee3acf6e8fcd22812f92b786e60e488ba",
+        "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+        "computedAt": "2026-12-06T13:57:04.320212+00:00"
       }
     ]
   },
@@ -220,8 +220,8 @@
   "allPassed": true,
   "markov_convention": "D",
   "markov_convention_reason": "Evaluates ladder_chain under the canonical two-strand Markov trace z = q**3 / (q**2 + 1) at 80 dps, recording \u2212974.382147... (muon) and \u2212974.431887... (proton) purely as sensitivity diagnostics alongside the historical z = sqrt(q)/(1 + q) cache readouts; Stage 1 is ENTROPY-BLOCKED in both frames and nothing is wired.",
-  "scriptHash": "e7e196606fce",
-  "scriptCommitSha": "e62c172822c66c520e3cbb0f9cf4256175121346",
+  "scriptHash": "d135a677c7b8",
+  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
   "durationMs": 0,
   "q0Anchor": "ambiguous",
   "q0AnchorReason": "Evaluates BOTH canonical pins on purpose at 80 dps: data.q0_canonical (muon) and data.q0_proton (proton) to propagate cross-anchor slope dc_3/dq into the Stage-1 PSLQ entropy bound; listed under `ambiguous` in q0_anchor_manifest.json."

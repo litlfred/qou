@@ -7,13 +7,15 @@ function states the Lean declaration it means, next to itself, and this check
 resolves every such name against the Lean sources. A copied Lean name that is
 never checked drifts; this check is what keeps the copies honest.
 
-It reads five kinds of reference:
+It reads six kinds of reference:
 
   block      a content block's `lean: { ref: "<pkg>:<Decl>" }` (.ts manifests);
   glossary   the "Lean: <pkg>:<Decl>" sentence in a glossary entry's
              scopeNote, compared with the defining block's lean.ref;
   schema     an `"x-leanRef": "<pkg>:<Decl>"` keyword on a JSON Schema
              property (any *.schema.json under schemas/, tool-defs/, folio/);
+  scene      the `lean` name of an object in a qou-scene/v1 file (any *.json
+             under schemas/, folio/, crates/ with that `$schema`);
   tag        a `lean-ref: <pkg>:<Decl>` line in a Rust, Python or TypeScript
              comment or docstring, next to the function it describes;
   doc        a backquoted `QOU.X.Y` name in a Rust doc comment that carries no
@@ -56,14 +58,14 @@ A real Lean environment (doc-gen4 declaration data) is the stronger index and
 can replace `build_index` without changing anything else.
 
 The check is advisory: it exits 0 unless --strict is given, and then fails
-only on `schema` and `tag` references that do not resolve to decl, namespace
+only on `schema`, `scene` and `tag` references that do not resolve to decl, namespace
 or module. Block and glossary drift is reported, never failed, because fixing
 it changes content and needs the owner.
 
 Usage:
   python3 scripts/lean-ref-check.py              # summary + test/results/lean-ref-check/report.json
   python3 scripts/lean-ref-check.py --list KIND  # print every reference of KIND that does not resolve
-  python3 scripts/lean-ref-check.py --strict     # exit 1 on an unresolved schema/tag reference
+  python3 scripts/lean-ref-check.py --strict     # exit 1 on an unresolved schema/scene/tag reference
   python3 scripts/lean-ref-check.py --coverage   # also list every uncovered public API item
 """
 from __future__ import annotations
@@ -89,7 +91,7 @@ PACKAGES = {
 DECL_RE = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)*"
     r"(?:(?:private|protected|noncomputable|nonrec|partial|unsafe|scoped)\s+)*"
-    r"(theorem|lemma|def|abbrev|structure|class|instance|inductive|axiom|opaque)"
+    r"(theorem|lemma|def|abbrev|structure|class|instance|inductive|axiom|opaque|alias)"
     r"\s+(?:\([^)]*\)\s+)?"  # `instance (priority := low)`
     r"([^\s:({\[]+)"
 )
@@ -152,7 +154,8 @@ class Index:
                     stack.pop()
                 continue
             if m := DECL_RE.match(line):
-                name = m.group(2)
+                # `theorem foo.{u}` declares `foo`; the regex stops at `{`.
+                name = m.group(2).rstrip(".")
                 if name.startswith("_root_."):
                     full = name[len("_root_."):]
                 else:
@@ -167,10 +170,12 @@ class Index:
             name = ref
         elif pkg not in PACKAGES:
             return "external"
-        if not name.startswith(("QOU", "UGB", "Leitner2005", "HeckeTemperleyLieb", "MathlibExt")):
-            return "external"
+        # Look first: a package may declare names outside its own root
+        # namespace (`FormalGroups.FormalGroupLaw`), and those are checkable.
         if name in self.decls:
             return "duplicate" if len(self.decls[name]) > 1 else "decl"
+        if not name.startswith(("QOU", "UGB", "Leitner2005", "HeckeTemperleyLieb", "MathlibExt")):
+            return "external"
         if name in self.namespaces:
             return "namespace"
         if name in self.modules:
@@ -243,6 +248,25 @@ def schema_refs():
                 continue
             for ptr, ref, role in walk(data, ""):
                 yield {"kind": "schema", "where": f"{f.relative_to(ROOT)}#{ptr}", "ref": ref, "role": role}
+
+
+def scene_refs(root=None):
+    """The `lean` name of every object in a qou-scene/v1 file."""
+    root = root or ROOT
+    for top in ("schemas", "folio", "crates"):
+        for f in sorted((root / top).rglob("*.json")):
+            try:
+                text = f.read_text()
+                if "qou-scene/v1" not in text:
+                    continue
+                data = json.loads(text)
+            except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+                continue
+            if not isinstance(data, dict) or data.get("$schema") != "qou-scene/v1":
+                continue
+            for i, o in enumerate(data.get("objects") or []):
+                if isinstance(o, dict) and isinstance(o.get("lean"), str):
+                    yield {"kind": "scene", "where": f"{f.relative_to(root)}#/objects/{i}", "ref": o["lean"]}
 
 
 CODE_DIRS = ("crates", "tools", "qou-mass", "computations", "scripts", "schemas")
@@ -491,7 +515,7 @@ def coverage():
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--list", metavar="KIND", help="print unresolved references of this kind")
-    ap.add_argument("--strict", action="store_true", help="exit 1 on an unresolved schema or tag reference")
+    ap.add_argument("--strict", action="store_true", help="exit 1 on an unresolved schema, scene or tag reference")
     ap.add_argument("--coverage", action="store_true",
                     help="list every public API item with no source link, own or inherited (warn only)")
     ap.add_argument("--out", default="test/results/lean-ref-check/report.json")
@@ -501,6 +525,7 @@ def main() -> int:
     refs = list(block_refs())
     refs += list(glossary_refs(block_refs.labels))
     refs += list(schema_refs())
+    refs += list(scene_refs())
     refs += list(code_refs())
     src_idx = SourceIndex(block_refs.paths)
     for r in refs:
@@ -519,7 +544,7 @@ def main() -> int:
     print(f"lean index: {idx.files} files, {len(idx.decls)} declarations, "
           f"{len(idx.namespaces)} namespaces, {len(idx.modules)} modules (source scan, not elaborated)")
     print(f"{'kind':10}" + "".join(f"{c:>11}" for c in order))
-    for kind in ("block", "glossary", "schema", "tag", "doc"):
+    for kind in ("block", "glossary", "schema", "scene", "tag", "doc"):
         print(f"{kind:10}" + "".join(f"{table[kind][c]:>11}" for c in order))
     sorder = ["resolved", "unchecked", "missing"]
     print(f"{'source tag':10}" + "".join(f"{c:>11}" for c in sorder))
@@ -555,9 +580,9 @@ def main() -> int:
         for u in cov_uncovered:
             print(f"no-link    {u['where']}  {u['item']}")
 
-    bad = [r for r in refs if r["kind"] in ("schema", "tag", *SOURCE_KINDS) and r["resolves"] not in good]
+    bad = [r for r in refs if r["kind"] in ("schema", "scene", "tag", *SOURCE_KINDS) and r["resolves"] not in good]
     if args.strict and bad:
-        print(f"FAIL: {len(bad)} schema/tag reference(s) do not resolve", file=sys.stderr)
+        print(f"FAIL: {len(bad)} schema/scene/tag reference(s) do not resolve", file=sys.stderr)
         return 1
     return 0
 

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-15T21:14:07.860801+00:00",
-  "commitSha": "1cb2b55b64fcc5ba63e7d7702c83c6e49d68e0c4",
+  "computedAt": "2026-12-22T10:45:46.539606+00:00",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
   "assertions": [
     {
       "name": "closed_form::identity_H3",
@@ -81,8 +81,8 @@
   "durationMs": 0,
   "computation": "markov-trace-recursive",
   "scriptFile": "markov_trace_recursive.py",
-  "scriptHash": "a7e155ffb60d",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "b183cfbfcb78",
+  "scriptCommitSha": "1e14a65515b14e6db41f9fe2cdf70162df943854",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -90,15 +90,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -179,7 +179,7 @@
       "reference": "z + h z²"
     },
     {
-      "name": "σ_1^7 σ_2^4 (proton)",
+      "name": "σ_1^7 σ_2^4 (grouped, superseded)",
       "n": 3,
       "word": [
         1,

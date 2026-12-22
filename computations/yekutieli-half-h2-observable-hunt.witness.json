@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-21T02:51:10.534933+00:00",
-  "commitSha": "28488bb4f7c533dea5ff310ea41d0cc4c50c6bd8",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:00:56.466630+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "binding_energies_match_ame2020_table",
@@ -33,27 +33,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 9,
   "computation": "yekutieli-half-h2-observable-hunt",
   "scriptFile": "yekutieli_half_h2_observable_hunt.py",
-  "scriptHash": "a1b0d7f7f407",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "3c4f1a0aefbd",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -82,9 +82,9 @@
         "abs_gap_MeV": "4.3e-7"
       },
       "3He": {
-        "mass_defect_MeV": "7.71799337",
+        "mass_defect_MeV": "7.71798968",
         "ame2020_MeV": "7.71804132",
-        "abs_gap_MeV": "4.795e-5"
+        "abs_gap_MeV": "5.164e-5"
       },
       "4He": {
         "mass_defect_MeV": "28.29561274",

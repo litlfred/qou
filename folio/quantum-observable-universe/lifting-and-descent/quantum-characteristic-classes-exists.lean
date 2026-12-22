@@ -6,8 +6,13 @@ import QOU.LiftingDescent.QuantumCharClassCocycle
 /-!
 # QOU.QuantumCharClasses.exists — well-definedness of quantum characteristic classes
 
-κ_n ∈ H²(𝒮, 𝓑) exists via Giraud's classification of central gerbe
-extensions.
+Stated at the Čech level (owner card 2026-12-20): for lifts `ξ` of a group-valued cocycle `g`
+through a homomorphism `π` with central kernel `𝓑`, the defect is `𝓑`-valued, is a Čech
+2-cocycle, and is a `𝓑`-valued coboundary exactly when some lifts of `g` have trivial defect
+(`QuantumCharClasses.defect_is_band_cocycle`). The gerbe form for the brane tower
+(Giraud; Yekutieli 2010, Thm 4.17) is the cited remark `rem:quantum-characteristic-classes-gerbe`.
+`QuantumCharClasses.exists` below is superseded: it only exhibits an inhabitant of a structure
+with no axioms, and is kept for downstream references.
 
 LaTeX: `\label{prop:quantum-characteristic-classes-exists}`
 

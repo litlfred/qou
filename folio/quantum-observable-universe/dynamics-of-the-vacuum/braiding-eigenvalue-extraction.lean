@@ -103,9 +103,10 @@ the braiding on V_1 ⊗ V_1 has eigenvalues q (on V_2 ≅ S²V_1)
 and -q⁻¹ (on V_0 ≅ Λ²V_1 ≅ 𝟙). -/
 
 /-- **The spectral step, with the braiding in it.** Let `A = End(V ⊗ V)` be
-    2-dimensional over a field `R` (a semisimple category in which `V ⊗ V` has two
-    non-isomorphic simple summands, `S²V ⊕ Λ²V`; Kassel 1995 Ch. VIII), and let the
-    braiding `β = c_{V,V} ∈ A` be non-symmetric, i.e. not a scalar. Then `β` satisfies
+    2-dimensional over a field `R` (as when `V ⊗ V = S²V ⊕ Λ²V` with non-zero summands,
+    scalar endomorphisms and no morphisms between them; Kassel 1995 Ch. VIII), and let the
+    braiding `β = c_{V,V} ∈ A` be not a scalar.
+    Then `β` satisfies
     a monic quadratic `β² = a·β + b`, so it acts on each summand by a root of
     `X² − aX − b`; two distinct eigenvalues have product `−b`
     (`QOU.Core.BraidingQuadratic.prod_eigen_eq_neg_one_iff`), and the Hecke value
@@ -211,7 +212,7 @@ theorem hecke_polynomial_roots (bed : BraidingEigenvalueData) :
     rw [bed.det_constraint]; ring
   rw [hzero, mul_zero]
 
-/-- Classical limit: symmetric braiding (c² = id) forces q = 1. -/
+/-- If `λ₊ = 1` then `λ₋ = −1`. -/
 theorem classical_limit (bed : BraidingEigenvalueData)
     (hsym : bed.lamSym = 1) : bed.lamAnti = -1 := by
   have h := bed.det_constraint

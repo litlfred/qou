@@ -1,0 +1,192 @@
+{
+ "commitSha": "b4e73824e0d1dad3ba22b4418874afd7ee4aa014",
+ "comparison_source": "library/nist-asd-2026-12 (NIST ASD 5.12), comparison column only",
+ "computedAt": "2026-12-22T18:57:54.934493+00:00",
+ "description": "Screened (V^{N-1} Hartree-Fock core potential) zeroth order plus second-order core polarisation for one valence electron: Na I, Mg II, K I removal energies.",
+ "engine": "computations/probes/screened_one_valence/screened_mbpt.py",
+ "measured_inputs_in_model": "none",
+ "preregistration": "computations/probes/screened_one_valence/PREREGISTRATION.md",
+ "producer": "computations/probes/screened_one_valence/score_screened.py",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: screened 1/Z sodium-like IP scoring using CODATA 2022 Hartree conversion against NIST ASD",
+ "rows": [
+  {
+   "DeltaE2": "-0.0002241129708",
+   "DeltaE2_by_L": {
+    "2": "-9.135699191e-5",
+    "3": "-0.000213046716",
+    "4": "-0.0002228362025",
+    "5": "-0.0002251228723"
+   },
+   "DeltaE2_tail": "1.0099e-6",
+   "IP_obs": "0.05593627803",
+   "IP_screened_second": "0.0558908724",
+   "Z": 11,
+   "eps_v": "-0.0556667594254",
+   "level": "3d",
+   "min_abs_denominator": "1.56162",
+   "rel_error_HF_pct": "-0.4818",
+   "rel_error_bare_third_pct": "-497.03",
+   "rel_error_second_pct": "-0.08117",
+   "spectrum": "Na I"
+  },
+  {
+   "DeltaE2": "-0.001776808128",
+   "DeltaE2_by_L": {
+    "2": "-0.001489979814",
+    "3": "-0.001685310771",
+    "4": "-0.001742880247",
+    "5": "-0.001762345065"
+   },
+   "DeltaE2_tail": "-1.44631e-5",
+   "IP_obs": "0.1115473649",
+   "IP_screened_second": "0.1112146606",
+   "Z": 11,
+   "eps_v": "-0.109437852489",
+   "level": "3p",
+   "min_abs_denominator": "1.54303",
+   "rel_error_HF_pct": "-1.891",
+   "rel_error_bare_third_pct": "-149.87",
+   "rel_error_second_pct": "-0.2983",
+   "spectrum": "Na I"
+  },
+  {
+   "DeltaE2": "-0.00585301126",
+   "DeltaE2_by_L": {
+    "2": "-0.005023182129",
+    "3": "-0.005594966351",
+    "4": "-0.005743680076",
+    "5": "-0.005798901613"
+   },
+   "DeltaE2_tail": "-5.41096e-5",
+   "IP_obs": "0.1888575948",
+   "IP_screened_second": "0.18765444",
+   "Z": 11,
+   "eps_v": "-0.181801428742",
+   "level": "3s",
+   "min_abs_denominator": "1.68775",
+   "rel_error_HF_pct": "-3.736",
+   "rel_error_bare_third_pct": "-75.332",
+   "rel_error_second_pct": "-0.6371",
+   "spectrum": "Na I"
+  },
+  {
+   "DeltaE2": "-0.001571031832",
+   "DeltaE2_by_L": {
+    "2": "-0.0007011510626",
+    "3": "-0.001587964929",
+    "4": "-0.001705095646"
+   },
+   "DeltaE2_tail": "0.000134064",
+   "IP_obs": "0.2268011646",
+   "IP_screened_second": "0.2263936123",
+   "Z": 12,
+   "eps_v": "-0.224822580436",
+   "level": "3d",
+   "min_abs_denominator": "2.30666",
+   "rel_error_HF_pct": "-0.8724",
+   "rel_error_bare_third_pct": "-103.19",
+   "rel_error_second_pct": "-0.1797",
+   "spectrum": "Mg II"
+  },
+  {
+   "DeltaE2": "-0.005467851939",
+   "DeltaE2_by_L": {
+    "2": "-0.004475497026",
+    "3": "-0.005110973836",
+    "4": "-0.005305909583"
+   },
+   "DeltaE2_tail": "-0.000161942",
+   "IP_obs": "0.3897365395",
+   "IP_screened_second": "0.3892195933",
+   "Z": 12,
+   "eps_v": "-0.383751741378",
+   "level": "3p",
+   "min_abs_denominator": "2.30876",
+   "rel_error_HF_pct": "-1.536",
+   "rel_error_bare_third_pct": "-30.824",
+   "rel_error_second_pct": "-0.1326",
+   "spectrum": "Mg II"
+  },
+  {
+   "DeltaE2": "-0.01028546397",
+   "DeltaE2_by_L": {
+    "2": "-0.00876330424",
+    "3": "-0.009837340005",
+    "4": "-0.01012016721"
+   },
+   "DeltaE2_tail": "-0.000165297",
+   "IP_obs": "0.5525360232",
+   "IP_screened_second": "0.5508660982",
+   "Z": 12,
+   "eps_v": "-0.540580634191",
+   "level": "3s",
+   "min_abs_denominator": "2.62242",
+   "rel_error_HF_pct": "-2.164",
+   "rel_error_bare_third_pct": "-18.689",
+   "rel_error_second_pct": "-0.3022",
+   "spectrum": "Mg II"
+  },
+  {
+   "DeltaE2": "-0.002502879292",
+   "DeltaE2_by_L": {
+    "2": "-0.000903651772",
+    "3": "-0.00249051569",
+    "4": "-0.002712942853"
+   },
+   "DeltaE2_tail": "0.000210064",
+   "IP_obs": "0.06139302167",
+   "IP_screened_second": "0.06055414118",
+   "Z": 19,
+   "eps_v": "-0.0580512618922",
+   "level": "3d",
+   "min_abs_denominator": "0.986092",
+   "rel_error_HF_pct": "-5.443",
+   "rel_error_bare_third_pct": null,
+   "rel_error_second_pct": "-1.366",
+   "spectrum": "K I"
+  },
+  {
+   "DeltaE2": "-0.004619688378",
+   "DeltaE2_by_L": {
+    "2": "-0.003906721636",
+    "3": "-0.004355288153",
+    "4": "-0.004496645088"
+   },
+   "DeltaE2_tail": "-0.000123043",
+   "IP_obs": "0.1001762919",
+   "IP_screened_second": "0.1001714852",
+   "Z": 19,
+   "eps_v": "-0.0955517968272",
+   "level": "4p",
+   "min_abs_denominator": "0.97219",
+   "rel_error_HF_pct": "-4.616",
+   "rel_error_bare_third_pct": null,
+   "rel_error_second_pct": "-0.004798",
+   "spectrum": "K I"
+  },
+  {
+   "DeltaE2": "-0.01224546585",
+   "DeltaE2_by_L": {
+    "2": "-0.01054231029",
+    "3": "-0.01177099862",
+    "4": "-0.01208306495"
+   },
+   "DeltaE2_tail": "-0.000162401",
+   "IP_obs": "0.1595164497",
+   "IP_screened_second": "0.1591999135",
+   "Z": 19,
+   "eps_v": "-0.146954447689",
+   "level": "4s",
+   "min_abs_denominator": "1.07499",
+   "rel_error_HF_pct": "-7.875",
+   "rel_error_bare_third_pct": null,
+   "rel_error_second_pct": "-0.1984",
+   "spectrum": "K I"
+  }
+ ],
+ "schema": "qou-witness/v1",
+ "scriptFile": "score_screened.py",
+ "scriptHash": "0d717fd3f5d0",
+ "units": "hartree"
+}

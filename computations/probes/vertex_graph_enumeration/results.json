@@ -1,0 +1,86 @@
+{
+ "Q1": {
+  "A1_photon_monomials": [
+   4,
+   12,
+   31,
+   75,
+   174,
+   394,
+   879,
+   1944
+  ],
+  "A2_gg_alphabet": [
+   4,
+   15,
+   45,
+   122,
+   313,
+   781,
+   1920,
+   4683
+  ]
+ },
+ "Q2_Q3": {
+  "2": {
+   "nodes": 2,
+   "edges": 2,
+   "up": 1,
+   "down_with_loop": 1,
+   "blocks": 2,
+   "vertex_types_ordered": 2,
+   "vertex_types_unordered": 1,
+   "typed_by_direction": 2
+  },
+  "3": {
+   "nodes": 6,
+   "edges": 12,
+   "up": 6,
+   "down_with_loop": 6,
+   "blocks": 3,
+   "vertex_types_ordered": 4,
+   "vertex_types_unordered": 2,
+   "typed_by_direction": 6
+  },
+  "4": {
+   "nodes": 24,
+   "edges": 72,
+   "up": 36,
+   "down_with_loop": 36,
+   "blocks": 5,
+   "vertex_types_ordered": 10,
+   "vertex_types_unordered": 5,
+   "typed_by_direction": 16
+  },
+  "5": {
+   "nodes": 120,
+   "edges": 480,
+   "up": 240,
+   "down_with_loop": 240,
+   "blocks": 7,
+   "vertex_types_ordered": 18,
+   "vertex_types_unordered": 9,
+   "typed_by_direction": 30
+  },
+  "6": {
+   "nodes": 720,
+   "edges": 3600,
+   "up": 1800,
+   "down_with_loop": 1800,
+   "blocks": 11,
+   "vertex_types_ordered": 34,
+   "vertex_types_unordered": 17,
+   "typed_by_direction": 58
+  },
+  "7": {
+   "nodes": 5040,
+   "edges": 30240,
+   "up": 15120,
+   "down_with_loop": 15120,
+   "blocks": 15,
+   "vertex_types_ordered": 56,
+   "vertex_types_unordered": 28,
+   "typed_by_direction": 98
+  }
+ }
+}

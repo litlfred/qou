@@ -121,6 +121,7 @@ def main():
     Li2_20 = polylog(2, q20 ** (-2))
     Vol20 = 2 * im(polylog(2, mp.expj(pi / 3)))
     pslq_basis = [eps20, h20 ** 4, h20 ** 6, Vol20 * h20 ** 4, Li2_20 * h20 ** 2]
+    # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
     pslq_result = pslq(pslq_basis)
     mp.dps = 50
 

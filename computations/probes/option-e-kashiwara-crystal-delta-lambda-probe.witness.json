@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:51:00.679229+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "computedAt": "2026-12-22T15:41:19.888437+00:00",
+  "commitSha": "25651c4f38cae912a5cadffc25f919379c88ef2e",
   "assertions": [
     {
       "name": "charge_zero_control_sums_to_zero",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 156,
+  "durationMs": 394,
   "computation": "option-e-kashiwara-crystal-delta-lambda-probe",
   "scriptFile": "option_e_kashiwara_crystal_delta_lambda_probe.py",
-  "scriptHash": "d4f62aa54c98",
-  "scriptCommitSha": "0d9aedfc69c9dbd371b6575158a873eed02bc09a",
+  "scriptHash": "13ad51254300",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,11 +30,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
+    "mpmath": "1.3.0",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -621,7 +621,25 @@
         ]
       }
     ],
-    "synthesis_verdict": "All five Kashiwara crystal-statistic candidates REFUTED. The no-fit crystal-statistic family is now closed for deuteron Δ_λ. Combined with the six prior failures in the Δ_λ-gate audit (Frobenius co-Casimir, Demazure-fibre, LP-Plancherel, LP-Frobenius, Occam, Wenzl-bridge), this leaves only research-grade categorical paths (GAP-A-3 categorical brane-tower level selection; GAP-A-4 ρ general rule) as productive directions for Δ_λ binding-energy closure. A seventh fit-based ansatz is forbidden by AGENTS.md."
+    "synthesis_verdict": "All five Kashiwara crystal-statistic candidates REFUTED. The no-fit crystal-statistic family is now closed for deuteron Δ_λ. Combined with the six prior failures in the Δ_λ-gate audit (Frobenius co-Casimir, Demazure-fibre, LP-Plancherel, LP-Frobenius, Occam, Wenzl-bridge), this leaves only research-grade categorical paths (GAP-A-3 categorical brane-tower level selection; GAP-A-4 ρ general rule) as productive directions for Δ_λ binding-energy closure. A seventh fit-based ansatz is forbidden by AGENTS.md.",
+    "upstream_witness_hashes": [
+      {
+        "path": "y-lambda-at-q0.witness.json",
+        "sha256": "0bef1ba9a702fb5d7f1ed92bc20209ccf98b139e5b3181fbf27b616220901564",
+        "size_bytes": 48464,
+        "commitSha": "14f16b7d05582cbc533dfa96bbf9a624c728ae5d",
+        "scriptCommitSha": "268feaabe20efb85124ba6cc162a937676269fec",
+        "computedAt": "2026-09-06T06:52:46.418345+00:00"
+      },
+      {
+        "path": "chi-deuteron-h6-at-q0-50dps.witness.json",
+        "sha256": "5ddd21cea17da333e39700c19e1989ff7b787be217114cd3bfaa2502ab8130df",
+        "size_bytes": 5274,
+        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
+        "computedAt": "2026-11-24T15:45:51.005177+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

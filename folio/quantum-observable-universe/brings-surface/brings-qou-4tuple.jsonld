@@ -12,7 +12,7 @@
   ],
   "label": "rem:brings-qou-4tuple",
   "kind": "remark",
-  "title": "QOU 4-tuple for Bring's surface",
+  "title": "QOU data for Bring's surface",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-c-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-brings-surface",

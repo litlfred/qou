@@ -19,7 +19,12 @@ We prove:
 * `kzForm_isFlatOn`: `ω_κ` is continuously differentiable on `confSet n`, with explicit
   derivative `kzForm'`, and its curvature vanishes: `∂_δ ω(u) - ∂_u ω(δ) = [ω(δ), ω(u)]`.
   The derivative is symmetric in `(δ, u)`, so the left side is zero; the right side is zero
-  because the components `ω(u)`, `ω(v)` commute (`kzOp_commute`, the Arnold relation).
+  because the components `ω(u)`, `ω(v)` commute.
+* `kzFormOf_isFlatOn`: the same holds for the form `kzFormOf Ω κ` with **any** residue family
+  `Ω` satisfying the 4T relations (`General.FourT`), the components commuting by
+  `kzOpOf_dlog_commute` (the Arnold relation plus 4T, Kohno's criterion in the sufficiency
+  direction). `kzForm ρ κ c` is `kzFormOf (resid ρ c) κ` by definition, and `kzForm_isFlatOn` is
+  the case `Ω = resid ρ c`, which satisfies 4T by `kzResidue_fourT`.
 * `kzForm_equivariant`: `ρ(π) ω(z∘π)(u∘π) = ω(z)(u) ρ(π)` for every permutation `π`.
 * `IsTransport.comp_perm`: consequently, if `U` is the transport along a path `γ`, then
   `ρ(π)⁻¹ U ρ(π)` is the transport along the permuted path `γ ∘ π`.
@@ -33,9 +38,13 @@ downstream) are that bridge followed by Core lemmas; `smulRight_smul_eq` is
 `ArnoldFormLinear.smul_decomp` at `w = re w + im w · i`.
 
 The earlier steps of this file are a chain of modules under `KZForm/`, one
-archimedean step each (issue #12834).
+archimedean step each (issue #12834): the 13 numbered steps plus steps 5b (`kzFormOf_apply`) and
+11a (`kzFormOf_isFlatOn`) for general residues.
 
 Archimedean step: T1 IsTransport.comp_perm
+
+Archimedean step: T3 `kzForm_equivariant`. The remaining 2 statement(s) of this file are one per module in the `KZForm/` chain; import `QOU.Transcendental.MathlibExt.KZHolonomy.KZForm.IsTransportCompPerm` for all of them.
+
 -/
 
 open Equiv Finset
@@ -64,30 +73,5 @@ theorem kzForm_equivariant (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (π : E
     ρ π * kzForm ρ κ c (z ∘ π) (u ∘ π) = kzForm ρ κ c z u * ρ π := by
   rw [kzForm_apply, kzForm_apply, mul_smul_comm, smul_mul_assoc, kzOp_equivariant]
 
-lemma kzForm_comp_perm (ρ : Equiv.Perm (Fin n) →* A) (κ c : ℂ) (π : Equiv.Perm (Fin n))
-    (z u : Fin n → ℂ) :
-    kzForm ρ κ c (z ∘ π) (u ∘ π) = ρ π⁻¹ * kzForm ρ κ c z u * ρ π := by
-  have h1 : ρ π⁻¹ * ρ π = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-  rw [mul_assoc, ← kzForm_equivariant, ← mul_assoc, h1, one_mul]
-
-theorem IsTransport.comp_perm {ρ : Equiv.Perm (Fin n) →* A} {κ c : ℂ}
-    (π : Equiv.Perm (Fin n)) {γ γ' : ℝ → Fin n → ℂ} {U : ℝ → A}
-    (hU : IsTransport (kzForm ρ κ c) γ γ' U) :
-    IsTransport (kzForm ρ κ c) (fun t => γ t ∘ π) (fun t => γ' t ∘ π)
-      (fun t => ρ π⁻¹ * U t * ρ π) := by
-  have h1 : ρ π⁻¹ * ρ π = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-  have h2 : ρ π * ρ π⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
-  refine ⟨?_, fun t ht => ?_⟩
-  · simp only [hU.1, mul_one, h1]
-  · refine (((hU.2 t ht).const_mul (ρ π⁻¹)).mul_const (ρ π)).congr_deriv ?_
-    show ρ π⁻¹ * (kzForm ρ κ c (γ t) (γ' t) * U t) * ρ π =
-      kzForm ρ κ c (γ t ∘ π) (γ' t ∘ π) * (ρ π⁻¹ * U t * ρ π)
-    rw [kzForm_comp_perm]
-    symm
-    calc ρ π⁻¹ * kzForm ρ κ c (γ t) (γ' t) * ρ π * (ρ π⁻¹ * U t * ρ π)
-        = ρ π⁻¹ * kzForm ρ κ c (γ t) (γ' t) * (ρ π * ρ π⁻¹) * U t * ρ π := by
-          simp only [mul_assoc]
-      _ = ρ π⁻¹ * (kzForm ρ κ c (γ t) (γ' t) * U t) * ρ π := by
-          rw [h2, mul_one]; simp only [mul_assoc]
 
 end KZHolonomy

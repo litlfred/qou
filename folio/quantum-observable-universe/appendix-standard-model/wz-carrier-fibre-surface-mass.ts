@@ -1,0 +1,33 @@
+import { conjecture } from "../../schema/builders";
+
+export default conjecture({
+  label: "conj:wz-carrier-fibre-surface-mass",
+  title:
+    "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$",
+  lean: {
+    ref: "qou:QOU.StandardModel.CarrierFibreSurfaceMassRatio.WZCarrierFibreSurfaceMass",
+  },
+  uses: [
+    "ident:electroweak-higgs-torus-link-triplet",
+    "prop:torus-link-t2n-genus",
+  ],
+  cites: ["atiyah1988", "kassel2008"],
+  tags: [
+    "appendix",
+    "standard-model",
+    "electroweak",
+    "weinberg-angle",
+    "torus-link",
+    "tqft",
+    "open-problem",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear." },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option \"Promote, record t28 negative\": the sin²θ_W(M_Z) MS-bar row (on-shell M_W/M_Z + full-SM κ̂) is Conditional on this block and on ident:electroweak-higgs-torus-link-triplet. Lean: `QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean` — zero-instance classes `CarrierMassOnFibreSurface`, `StepFromHeckeTrace`, `MassLinear`, bundled as `WZCarrierFibreSurfaceMass`; proved over `[CommRing R]` (`0` `sorry`, no ℝ, no measured value): `wz_mass_ratio`, `wz_mass_ratio_laurent`, `hw_mass_ratio`, `hz_mass_ratio`, `mass_ratio_of_linear`, `fibre_weight_ratio`, `wzCarrierFibreSurfaceMass_consistent`. The sewing lemma that forces the raw Euler weight is in PR #15477 (unmerged) and is cited in prose, not imported. Tracking bean: to file (beans tooling not reachable from this session).",
+    },
+  ],
+});

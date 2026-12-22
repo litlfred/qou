@@ -3,7 +3,7 @@
  "probe": "gswz_program_convention_immunity_probe",
  "engine": "python3-sympy-exact",
  "scriptFile": "gswz_program_convention_immunity_probe.py",
- "commitSha": "5832d956e315e7d0c738dd2f3471e1875917e869",
+ "commitSha": "89e41621c09243b86d9ea3754d24e0433ae4acb1",
  "beans": [
   "qou-y3xv",
   "qou-9p9y"
@@ -31,9 +31,9 @@
   }
  },
  "scope": "scope-(a): MEASURED convention- and anchor-immunity of the eps_m/GSWZ programme (no Markov/Gram layer, no trace parameter, no substrate anchor; the q that appears is the quantum variable and the candidates are integer Laurent elements). Standing gate: it fires if a z- or anchor-dependent input is ever wired in. Does NOT claim the c_k ladder survives convention D (that is qou-cds1); flags the single C-CONDITIONAL item in my merged wording \u2014 the provenance label on the c_k candidates, not the gate verdicts.",
- "scriptHash": "63a5c292e409",
- "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0",
- "computedAt": "2026-08-30T14:10:56.655274+00:00",
+ "scriptHash": "a4e465211576",
+ "scriptCommitSha": "unknown",
+ "computedAt": "2026-12-20T22:19:32.920118+00:00",
  "durationMs": 0,
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"

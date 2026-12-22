@@ -29,19 +29,19 @@ See [Table 2](#tbl:recomputed-low-isotope-mass-table-table2-data).
 
 The framework predicts the $\beta$-decay $Q$-value using only the electron mass ($\mathrm{Cal}_e$) and the aether parameter $q_0$ ($\mathrm{Cal}_q$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)). One injects no CODATA nucleon masses and does not use $\mathfrak{Q}_\beta$ as an input. Rather, $\mathfrak{Q}_\beta$ becomes an output.
 
-Evaluating the single-wrap difference $\Delta$ via the Markov trace at $z = q_0^3/(q_0^2+1)$, with the order-zero scale $E_0 = m_e/(q_0(q_0-1))$, gives:
+Evaluating the neutron–proton difference $\Delta$ of the full-twist nucleon words via the Markov trace at $z = q_0^3/(q_0^2+1)$, with the order-zero scale $E_0 = m_e/(q_0(q_0-1))$, gives:
 
 $$
 \boxed{
 \mathfrak{Q}_\beta^{\Delta} =
-\Bigl|\tfrac{h^2}{2} - h\,z\Bigr|\,E_0
-\approx 0.4447 \text{ MeV}
+\bigl|\mathrm{tr}_M(\Delta)\bigr|\,E_0
+\approx 0.9294 \text{ MeV}
 }
 $$
 
-This yields a $-43.16\%$ residual ($-337.6$ keV) against the CODATA value of $0.7823$ MeV. No $c_k$ precision ladder has yet been derived at $z = q^3/(q^2+1)$, so the residual is reported directly. With the tower-summed $E_0$ the value is $0.4491$ MeV ($-42.59\%$). The scored $\mathfrak{Q}_\beta$ applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$, giving $\mathfrak{Q}_\beta \approx 0.3254$ MeV ($-58.40\%$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)); the $\Delta$ trace above is retained as an unscored comparison.
+This yields a $+18.80\%$ residual ($+147.1$ keV) against the CODATA value of $0.7823$ MeV. No $c_k$ precision ladder has yet been derived at $z = q^3/(q^2+1)$, so the residual is reported directly. With the tower-summed $E_0$ the value is $0.9386$ MeV ($+19.98\%$). The scored $\mathfrak{Q}_\beta$ applies the $T^3$ weight split of the $z = q_0^3/(q_0^2+1)$ trace to the $\gamma\gamma$ base $V^3 = (\sigma_0\sigma_1^{-1})^3$, giving $\mathfrak{Q}_\beta \approx 0.3254$ MeV ($-58.40\%$) ([Symbolic $Q$-value of free neutron decay](../nuclear-interactions/neutron-qvalue-symbolic.md)); the $\Delta$ trace above is retained as an unscored comparison.
 
-The $\Delta$ expression comes from the symbolic normal-form difference between the single-wrap proton ($L_+ - \tfrac{h}{2}\sigma_0$) and neutron ($L_+ - h\sigma_0 - \tfrac{h}{2}\sigma_1 + \tfrac{h^2}{2}\gamma$), namely $\Delta = \tfrac{h^2}{2}\gamma - \tfrac{h}{2}\sigma_0 - \tfrac{h}{2}\sigma_1$ with $h = q_0 - q_0^{-1}$. The Markov trace sends $\gamma \mapsto 1$ and each $\sigma_i \mapsto z$, giving $h^2/2 - h z$, multiplied by $E_0 = m_e/(q_0(q_0-1))$; at single wrap, the $L_+$, $L_-$, and $e^-$ contributions cancel.
+Each nucleon is the fifteen-crossing word of [the counit closed form](#prop:qbeta-counit-closed-form): the Borromean core $(\sigma_0(\sigma_1 - h))^3$, the three typed quark-pair crossings, and the full twist $(\sigma_0\sigma_1)^3$, the gluon on all three strand pairs. The Markov trace of their difference is $\mathrm{tr}_M(\Delta) = \tfrac{h}{4}\bigl(2h^4 + h^2 - 2 + (h^5 - 5h^3 - 10h)z - (h^6 + 9h^4 + 14h^2 + 2)z^2\bigr)$ with $h = q_0 - q_0^{-1}$, multiplied by $E_0 = m_e/(q_0(q_0-1))$. All six normal-form coordinates of $\Delta$ contribute, the $e^-$ coordinate included.
 
 See [Table 3](#tbl:recomputed-low-isotope-mass-table-table3-data).
 
@@ -77,7 +77,7 @@ The proton trace is $q^{-9}$ times a quotient of polynomials with non-zero const
 
 **Cross-references**
 
-- [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](../mass-endomorphism/atomic-mass-gb-nf.md): The master mass formula $\mathfrak{m}(K) = \rho_K m_e |\mathrm{tr}_M|$.
+- [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](../knots-particles-confinement/atomic-mass-gb-nf.md): The master mass formula $\mathfrak{m}(K) = \rho_K m_e |\mathrm{tr}_M|$.
 - [Partition-sum form of $\mathrm{tr}_M$](../mass-endomorphism/q-hecke-seminormal-character-closure.md): Partition-sum and canonical-reducer agreement.
 - [Hecke branching trace decomposition](../mass-endomorphism/hecke-branching-trace-decomposition.md): Operator-valued Littlewood-Richardson block formula.
 - [Per-nucleon additivity of the pole order of the atom trace](../mass-theory/per-nucleon-shift-additive-linearity.md): the pole order at $u = 0$ is $12Z + 20N + 14$.

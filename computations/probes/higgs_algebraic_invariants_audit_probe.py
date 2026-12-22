@@ -53,6 +53,7 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import M_E_MEV_STR, q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+from exact_algebraic import certified_real_root  # noqa: E402
 
 WORK_DPS = 105
 OUT_DPS = 80
@@ -148,13 +149,14 @@ def evaluate_qou_l2a_proton_chain(qv: mp.mpf) -> dict[str, mp.mpf]:
     h_norm = q2 / (mp.mpf(8) * mp.pi)
     delta_b3 = mp.zeta(3) - mp.polylog(3, qv ** (-2))
     c3_em = h_norm * (delta_b3 / (mp.mpf(8) * mp.pi)) - h_norm * (hv**2)
-    alpha0 = mp.findroot(lambda a: c3_em * (a**3) + h_norm * (a**2) + t_em * a - one, one / t_em)
+    e = mp.mpf(1) / 100  # certified isolating bracket around the perturbative 1/T
+    alpha0 = certified_real_root([c3_em, h_norm, t_em, -one], (1 - e) / t_em, (1 + e) / t_em)
 
     # Bring-Schwinger v_weak(q_0)
     t_ew = qv * (q2 / two) * qbal(4, qv) * qbal(6, qv) * qbal(8, qv) + one / mp.pi
-    alpha_v = mp.findroot(
-        lambda a: h_norm * (hb**2) * (a**3) - h_norm * (a**2) + t_ew * a - one,
-        one / t_ew,
+    alpha_v = certified_real_root(
+        [h_norm * (((1 / (1 - hb)) - (1 - hb)) ** 2), -h_norm, t_ew, -one],
+        (1 - e) / t_ew, (1 + e) / t_ew,
     )
     v_ew = mp_gev / alpha_v
 

@@ -224,7 +224,11 @@ def _find(relpath, key):
 def main() -> int:
     E0 = qbeta_e0.canonical()
     REF_DTR = _find("computations/qbeta/qbeta-qbeta-scores-a-difference.witness.json", "recorded_tr_conv_D")
-    REF_E0 = _find("computations/qbeta/qbeta-e0-is-derived.witness.json", "E_0_tower_summed")
+    # E0 reference: the scorecard's ruled-base E0. Since the 2026-12-04 owner ruling
+    # qbeta_e0.canonical() is the U-1 class unit, tower-summed (4.545 MeV); the
+    # qbeta-e0-is-derived witness carries only the older E_0_tower_summed (4.2275 MeV,
+    # now the backup), so it cannot be the reference for canonical().
+    REF_E0 = _find("computations/per-observable-100x-status.witness.json", "E0_MeV")
     # nuc11_interleaved was the scored Q_beta cell until the owner ruling D1 = A
     # (2026-11-20, bean qou-99qc); the scorecard now keeps it as an unscored history
     # cell. Calibrate against that cell, not against the first Q_beta_MeV, which is

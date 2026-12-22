@@ -3,12 +3,12 @@
   "description": "Bean B1 (qou-qcz1): the anti-holomorphic ingredient of the tau-correspondence is the fibre parameter conjugation rho: q->conj(q) \u2014 Hodge-type through the nome (tau->-conj tau), = bar pointwise on |q|=1 (brick 3's exchange was rho's restriction), fixes q0 (fibre-only doubling), and completes the type-consistent dictionary. Conjugation pairs with rho, not the transpose. B2 = the functorial statement. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-b1-fibre-reality-structure.md",
   "tier": "symbolic-exact (sympy; nome analytic types + circle restriction + degenerate actions)",
-  "computedAt": "2026-07-18T15:00:49.146963+00:00",
-  "commitSha": "57f97aed655d539cf6560da2d620b64e000a465b",
+  "computedAt": "2026-12-20T21:32:54.238856+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_b1_fibre_reality_structure_probe.py",
-  "scriptHash": "08208d49a44b",
+  "scriptHash": "c04fa3a9e0fa",
   "assertions": [
     {
       "name": "rho_is_antiholo_hodge_type",
@@ -46,5 +46,9 @@
     "geometric_shadow": "the Lean-locked vertex-family swap (#3942 SigmaJGeometricCarrier)",
     "next": "B2 (qou-tq20): the functorial statement tau(rho) = Hodge conjugation",
     "scope_guard": "derives NO clause; no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

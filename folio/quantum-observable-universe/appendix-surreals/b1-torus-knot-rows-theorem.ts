@@ -10,8 +10,8 @@ export default conjecture({
     ref: "qou:QOU.AppendixSurreals.B1TorusKnotRowsTheorem.b1_torus_knot_rows",
     validation: "leanok",
   },
-  uses: ["conj:b1-figure-8-row-theorem"],
-  cites: ["bloch2000", "suslin1991", "kashaev-tirkkonen2014"],
+  uses: ["rem:b1-figure-8-row-depth-reading"],
+  cites: ["bloch2000", "suslin1991", "kashaev-tirkkonen2014", "neumann2004"],
   authorNotes: [
     { kind: "status", date: "2026-12-08", body: "Demoted from prop: to conj: (owner card 2026-12-08, 'Fix all 16 in one math PR'). The inputs are external theorems (Seifert-fibred complements, rational Chern--Simons values, Kashaev--Tirkkonen), but their placement in the period filtration of the depth correspondence is this paper's step and is not formalised; the Lean ref applies an implication field of the uninstantiated class B1TorusKnotRowsContext. Tracking: qou-si8d." },
   ],

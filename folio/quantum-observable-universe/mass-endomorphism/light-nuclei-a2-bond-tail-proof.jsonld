@@ -12,7 +12,7 @@
   ],
   "label": "prf:light-nuclei-a2-bond-tail",
   "kind": "proof",
-  "title": "Proof of the light-nuclei A = 2 bond-tail traces",
+  "title": "Proof of the $A = 2$ bond-tail traces",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-light-nuclei-a2-bond-tail",
     "papers/quantum-observable-universe/blocks/prop-markov-trace-recursive-reducer",

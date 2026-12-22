@@ -4,7 +4,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-
 from mpmath import mp, mpf, sqrt
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
-AINV = mpf("137.035999177"); EH = mpf("27.211386245981"); ME_U = mpf("5.485799090441e-4")
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
+# Read from the table, not pasted (bean qou-q5pf); the digits are the same.
+AINV = mpf(_codata_value("inverse fine-structure constant")); EH = mpf(_codata_value("Hartree energy in eV"))
+ME_U = mpf(_codata_value("electron mass in u"))
 A = [1,4,7,9,11,12,14,16,19,20,23,24,27,28,31,32,35,40,39,40]
 alpha = 1/AINV
 nist = {}

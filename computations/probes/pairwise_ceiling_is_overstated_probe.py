@@ -128,7 +128,7 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # Measured in this session's probes — H_6/H_9 Markov-trace ratios.
 MEASURED_BOND = {"pp": mp.mpf("0.489899384255"),

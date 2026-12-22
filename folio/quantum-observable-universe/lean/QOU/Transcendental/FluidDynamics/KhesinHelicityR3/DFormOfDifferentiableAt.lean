@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T3 dForm_of_differentiableAt
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 /-- The exterior derivative of the 1-form `z ↦ B z ⬝ᵥ ·`, evaluated on `(u, v)`:

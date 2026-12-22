@@ -5,10 +5,12 @@ radius law by rms matching (see PREREGISTRATION.md). Inputs: m_pi (CAL-3), model
 AME2020 values are comparison only.
 """
 import json, os, sys
-from mpmath import mp, mpf, pi, findroot
-mp.dps = 50
+from mpmath import mp, mpf, pi
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
+sys.path.insert(0, os.path.join(ROOT, "computations"))
+from exact_algebraic import real_root_in  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
@@ -35,7 +37,8 @@ out = {"inputs": {"m_pi_MeV": "139.57039", "m_N_model_MeV": fmt(m_N, 15)}}
 q1 = {}
 for A in (16, 40, 100, 208, 300):
     nt = mpf(A) / 2
-    NF = findroot(lambda x: (x + 1) * (x + 2) * (x + 3) / 3 - nt, mpf(3))
+    # (x+1)(x+2)(x+3)/3 = A/2  <=>  2x^3 + 12x^2 + 22x + 12 - 3A = 0, increasing on x > -1: one root in (0, A)
+    NF = real_root_in([2, 12, 22, 12 - 3 * A], 0, A).approx()
     dHO = 2 * hw(A) / ((NF + 1) * (NF + 2))
     q1[str(A)] = {"hw_MeV": fmt(hw(A), 12), "A_d_HO": fmt(A * dHO, 10), "ratio_to_FG": fmt(A * dHO / (8 * eps_F / 3), 8)}
 out["Q1_spacing"] = q1; out["Q1_A_d_FG"] = fmt(8 * eps_F / 3, 12)

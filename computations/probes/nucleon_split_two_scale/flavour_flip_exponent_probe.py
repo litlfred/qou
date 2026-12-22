@@ -14,15 +14,16 @@ from mpmath import mp, mpf, log
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 
 mp.dps = 50
-q = mpf(Q_50_DIGIT_STR)
+q = Q_MP
 L = log(q)
 tau_e = q**3 * (q**4 + 1) / (q**2 + 1)**2
 c = 1 / (-log(tau_e))
 E0 = 1 / (q * (q - 1))
-M = mpf("1836.152673426")
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+M = mpf(_codata_value("proton-electron mass ratio"))
 print("model, derived unit: flavour cell (k=2) / m_e", mp.nstr(2 * L * c, 15))
 print("model, log chart: proton mass in nats M/|c|", mp.nstr(M / c, 12))
 print()

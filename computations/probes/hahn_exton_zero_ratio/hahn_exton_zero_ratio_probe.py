@@ -26,6 +26,10 @@ for p in (ROOT / "tools" / "qou-substrate" / "python", ROOT / "computations", RO
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+
+set_compute_dps()  # display-only mpf below, but keep the module off the dps=15 default
 
 P = 640                 # interval endpoints are integers / 2^P, rounded OUTWARD (proved bounds)
 ONE = 1 << P
@@ -162,10 +166,10 @@ def main():
         "precision_ok": bool(width < Fraction(1, 10 ** 30)),
     }
     out["checks"] = checks
-    print(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
     (HERE / "hahn-exton-zero-ratio.witness.json").write_text(json.dumps(
         {"id": "hahn-exton-zero-ratio", "prereg": "PREREGISTRATION.md", "q0Anchor": "proton",
-         "q0Value": nstr(q0, 50), "mpmath": mp.__version__, "data": out}, indent=1) + "\n")
+         "q0Value": nstr(q0, 50), "mpmath": mp.__version__, "data": out}, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":
