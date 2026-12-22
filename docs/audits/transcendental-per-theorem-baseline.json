@@ -30,7 +30,7 @@
   "QOU/Transcendental/BraidKnotOctonion/CechSubdivMesh.lean": 13,
   "QOU/Transcendental/BraidKnotOctonion/ContentVarianceLeadingConstant.lean": 5,
   "QOU/Transcendental/BraidKnotOctonion/CyclotomicCl3OrbitSumReal.lean": 0,
-  "QOU/Transcendental/BraidKnotOctonion/DepthStratifiedWeightRequirements.lean": 5,
+  "QOU/Transcendental/BraidKnotOctonion/DepthStratifiedWeightRequirements.lean": 4,
   "QOU/Transcendental/BraidKnotOctonion/EulerMaclaurinFirst.lean": 0,
   "QOU/Transcendental/BraidKnotOctonion/F3_eps6_leading_eq_neg_2b_cubedReal.lean": 3,
   "QOU/Transcendental/BraidKnotOctonion/FigureEightComplexVolume.lean": 0,
