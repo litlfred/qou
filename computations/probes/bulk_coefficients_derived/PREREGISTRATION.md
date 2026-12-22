@@ -317,3 +317,36 @@ one class can carry the demand only if r_c is near R*.
   The lead would then be how cells are capped at the surface (the three-strand port caps min(1, 3/deg)), not a weight.
 * **Decision rule:** if P2 fails, the class whose r_c is in the window becomes the lead, and I will look for a derivation
   of its weight. If P2 holds, the lead is the surface caps.
+
+## Addendum 14: the Turaev–Viro-to-additive hinge bridge (owner card 2026-12-22 10:00Z, "Build a TV-to-additive bridge"), pushed before any bridge number is computed
+
+**Conventions.** Kauffman–Lins spin networks with integer labels n = 2j. [n] is the q-integer, Δ_n = (−1)^n [n+1], and
+θ(a, b, c) and Tet[A B E; C D F] are as in Kauffman and Lins, *Temperley–Lieb Recoupling Theory* (1994), ch. 8–9.
+The state-sum density of a complex is Π_e Δ_e · Π_t Tet_t / Π_f θ_f, the Turaev–Viro form without the global vertex
+factor, which diverges at generic q. Everything is a rational function of q, evaluated at q₀ (`constants.q_at`), with
+no logarithm.
+
+**Already found, before any bridge number:** the production factor is η_TV = [2]²/([3]²[4]) = −1/(Δ₂·θ(2,2,2)), checked
+exactly by sympy. So the corpus's labelling is spin 1 (n = 2) on every edge, and η_TV is the inverse of one spin-1
+edge dimension times one (2,2,2) θ-net. This fixes the labelling the bridge uses: every edge has n = 2.
+
+**The bridge.**
+* **B0, all labels fixed.** The density is a product over cells, so the amplitude of two tetrahedra sharing an edge
+  equals the product of their amplitudes divided by the shared edge's own. The connected (Möbius) ratio
+  η₀ = Z(h)·Z(e)/(Z(t₁)·Z(t₂)) is exactly 1, and the hinge's additive weight is 0. That is a statement of locality.
+  Its consequence, a weight of 0, is already excluded (§23).
+* **B1, primary: the shared edge's label summed.** The other ten edges keep n = 2, and the shared edge's label j runs
+  over the admissible set {0, 2, 4}, which is finite because the faces (2, 2, j) must be admissible. For one
+  tetrahedron, g(j) = Tet[2 2 j; 2 2 2] / θ(2, 2, j)², taken with the face holding j in Tet's E slot, after removing the
+  factors that do not depend on j. Then Z(t) = Σ_j Δ_j g(j), Z(h) = Σ_j Δ_j g(j)², Z(e) = Σ_j Δ_j, and
+  η₁ = Z(h)·Z(e)/Z(t)². The additive weight is the first-order connected part, **w_hinge^B1 = w_tet · (η₁ − 1)**: zero
+  when the tetrahedra are independent, in line with B0.
+* **Scoring, by D6's exact linearity:** Δ(a_vol, a_surf) = (w^B1/w_hinge − 1)·(0.5406, 1.7050) MeV, against D5's demand
+  of (+0.320, +0.879).
+
+**Predictions:**
+* P1: if every Δ_j > 0 and g is real, then η₁ ≥ 1 by Cauchy–Schwarz, so w^B1 ≥ 0. I check that the Δ_j are positive
+  at q₀.
+* P2: no numeric prediction for η₁. I have not evaluated it, and any guess would be a guess.
+* **Pass:** each of Δa_vol and Δa_surf lies within a factor of 2 of the demand, between half and twice it.
+* **Fail, recorded as such:** anything else. Nothing is wired either way.
