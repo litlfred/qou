@@ -590,6 +590,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "eec64ba233cb",
+          "ts": "32a3af049844"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pr17533",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:39:37.584Z",
+        "reviewed_sha": "93dc7257ad194f1803e301de1320888821715760",
+        "evidence": "Statement (.md:1-10) matches QOU.BraidsAndKnots.CemeteryGroupInduction: M in Z_n => M\u2218N, N\u2218M in Z (cemetery_ind_left/right, no extra hypotheses; Lean is general in the form c), tau=0 corollary (tau_eq_zero_of_cemetery), counterexample M=L(ab)+L(ba)<1>, tau(M\u2218L(c))=2 (coarse_kernel_not_closed, same data [1,0]@0,[0,1]@1, c=2). Proof (cemetery-group-emergence-proof.md) explains the regrouping by residue sequence that tauAt_flatMap/regroup formalise; degrees 0,0,1 and 1,2,2 checked by hand against shuffle. Lean compiled (lean-direct-cone, 4 modules ok), no sorry, axioms propext/Classical.choice/Quot.sound only; Cemetery is a concrete predicate, non-vacuous. No measured values.",
+        "notes": "Minor: lean.ref (cemetery-group-emergence.ts:7) names only cemetery_ind_left; the N\u2218M half and the counterexample live in cemetery_ind_right and coarse_kernel_not_closed. The bridge char(M\u2218N)=ind(char M, char N) is cited (Khovanov-Lauda 2009 Prop 2.16, Lemma 2.20), not formalised; the proof states this. CemeteryGroupInduction.lean:132 docstring 'on the right' for cemetery_ind_left reads oddly (M is on the left)."
       }
     ],
     "proof-statement-integrity": [

@@ -7,5 +7,6 @@ export default remark({
   tags: ["klr", "decategorification"],
   uses: [
     "def:cemetery-group",
+    "prop:cemetery-group-emergence",
   ],
 });
