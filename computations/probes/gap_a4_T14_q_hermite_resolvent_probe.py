@@ -226,7 +226,7 @@ def main():
     w.add_assertion(
         "bring_discriminant_at_alpha_1",
         computed=float(classical["bring_discriminant"]),
-        expected=803125.0,
+        expected=256 * 5**5 + 3125,
         tolerance=0.0,
         source=(
             "Δ_Bring(α=1) = 256·5^5 + 3125·1^4 = 800000 + 3125 = 803125. "

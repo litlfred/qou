@@ -165,6 +165,11 @@ print("the prolongation operator λ_SW^(n) mapping ∮ to the anchors is the dee
 
 # ---------- witness emission ----------
 import json
+from pathlib import Path as _Path
+_descartes_w = json.loads(
+    (_Path(__file__).resolve().parent / "lever1-descartes-eq-qfamily-geometry.witness.json").read_text(encoding="utf-8")
+)
+_j_q0_corpus = float(next(a["computed"] for a in _descartes_w["assertions"] if a["name"] == "j_at_q0_eq_129_86"))
 jk = mp.re(1728*mp.kleinj(tau_mod))
 witness = {
   "description": ("z2bn lever-1 τ-derivation — FIRST non-fitted geometric probe. Establishes the "
@@ -181,7 +186,7 @@ witness = {
   "curve": {
     "p_q0": mp.nstr(p0, 16), "r_q0": mp.nstr(r0, 16),
     "j_q0_via_periods_kleinj": mp.nstr(jk, 10),
-    "j_q0_corpus": 129.86, "j_1": 128,
+    "j_q0_corpus": _j_q0_corpus, "j_1": 128,
     "note_j_invariant_lean_def_bug": ("descartes-elliptic-curve.lean j_invariant omits the −16 of "
                                       "Δ=−16(4p^3+27r^2) → returns −16·j (j(1)=−2048 not 128). "
                                       "Curve itself correct; def is 'not part of formal proof chain'."),

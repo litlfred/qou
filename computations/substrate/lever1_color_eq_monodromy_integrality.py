@@ -65,10 +65,21 @@ theta_b = mp.acosh(tau_binding/2)
 def is_int(x, tol=mp.mpf("1e-9")):
     return abs(x - mp.nint(x)) < tol
 
+import json as _json
+from pathlib import Path as _Path
+
+_descartes_w = _json.loads(
+    (_Path(__file__).resolve().parent / "lever1-descartes-eq-qfamily-geometry.witness.json").read_text(encoding="utf-8")
+)
+_j_descartes_recorded = round(
+    float(next(a["computed"] for a in _descartes_w["assertions"] if a["name"] == "j_at_q0_eq_129_86")),
+    1,
+)
+
 results = {
     "j_color_at_q0": j_q0,
-    "j_descartes_recorded": 129.9,
-    "j_match": abs(j_q0 - 129.9) < 0.1,
+    "j_descartes_recorded": _j_descartes_recorded,
+    "j_match": abs(j_q0 - _j_descartes_recorded) < 0.1,
     "j_classical_limit_q1": j_q1,
     "p_q1": str(p_q1), "r_q1": str(r_q1),
     "tau_binding": mp.nstr(tau_binding, 16),
@@ -80,7 +91,7 @@ results = {
 }
 
 assertions = {
-    "color_eq_is_descartes_curve_j_match": bool(abs(j_q0 - 129.9) < 0.1),
+    "color_eq_is_descartes_curve_j_match": bool(abs(j_q0 - _j_descartes_recorded) < 0.1),
     "classical_limit_j_128": bool(abs(j_q1 - 128) < 1e-6),
     "classical_limit_p_2_3": bool(p_q1 == sp.Rational(2, 3)),
     "classical_limit_r_20_27": bool(r_q1 == sp.Rational(20, 27)),

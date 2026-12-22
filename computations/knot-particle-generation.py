@@ -77,8 +77,8 @@ CODATA = {
     "Mg-24":   _NI.AME2020_NUCLEAR_MASS_Mg24_MEV,
     "Al-27":   _NI.AME2020_NUCLEAR_MASS_Al27_MEV,
     "Si-28":   _NI.AME2020_NUCLEAR_MASS_Si28_MEV,
-    "P-31":    28844.002,
-    "S-32":    29770.773,
+    "P-31":    _NI.AME2020_ATOMIC_MASS_P31_MEV - 15 * float(M_E_MEV),
+    "S-32":    _NI.AME2020_ATOMIC_MASS_S32_MEV - 16 * float(M_E_MEV),
     "Fe-56":   _NI.AME2020_NUCLEAR_MASS_Fe56_MEV,
 }
 
@@ -264,7 +264,7 @@ nuclei = [
     Nucleus("Carbon-12",   "¹²C",  6, 6,  "6𝔭 ⋈ 6𝔫 ⋈ 6T_{2,3}",           BINDING_PER_A["C-12"]),
     Nucleus("Nitrogen-14", "¹⁴N",  7, 7,  "7𝔭 ⋈ 7𝔫 ⋈ 7T_{2,3}",           BINDING_PER_A["N-14"]),
     Nucleus("Oxygen-16",   "¹⁶O",  8, 8,  "8𝔭 ⋈ 8𝔫 ⋈ 8T_{2,3}",           BINDING_PER_A["O-16"]),
-    Nucleus("Neon-20",     "²⁰Ne", 10, 10, "10𝔭 ⋈ 10𝔫 ⋈ 10T_{2,3}",       7.0221),
+    Nucleus("Neon-20",     "²⁰Ne", 10, 10, "10𝔭 ⋈ 10𝔫 ⋈ 10T_{2,3}",       _NI.AME2020_BA_Ne20_MEV),
     Nucleus("Sodium-23",   "²³Na", 11, 12, "11𝔭 ⋈ 12𝔫 ⋈ 11T_{2,3}",       _NI.AME2020_BA_Na23_MEV),
     Nucleus("Magnesium-24","²⁴Mg", 12, 12, "12𝔭 ⋈ 12𝔫 ⋈ 12T_{2,3}",       _NI.AME2020_BA_Mg24_MEV),
     Nucleus("Silicon-28",  "²⁸Si", 14, 14, "14𝔭 ⋈ 14𝔫 ⋈ 14T_{2,3}",       _NI.AME2020_BA_Si28_MEV),

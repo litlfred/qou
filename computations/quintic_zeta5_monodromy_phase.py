@@ -86,9 +86,10 @@ def main():
         expected=True,
         source="Picard-Lefschetz integral evaluated over the 5 branch points"
     )
+    from fractions import Fraction
     w.add_assertion(
         "phase_angle_matches_observation",
-        computed=bool(abs(delta_theta - 2.1769) < 1e-3),
+        computed=bool(abs(delta_theta - Fraction(21769, 10000)) < 1e-3),
         expected=True,
         source="H₂S Δθ = (1/√5) * (1/4) * 19.47° ≈ +2.1°"
     )
