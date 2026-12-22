@@ -7,8 +7,8 @@
       "D": "-39/100",
       "N": 60,
       "residual_exact": true,
-      "S_abs2_float": 156048799.3710482,
-      "T2_float": 17731.537880196134,
+      "S_abs2_float": "156048799.3710482",
+      "T2_float": "17731.53788019614",
       "ell_nonzero": true,
       "decided": true
     },
@@ -17,8 +17,8 @@
       "D": "-7/4",
       "N": 60,
       "residual_exact": true,
-      "S_abs2_float": 49.676787682652495,
-      "T2_float": 7.349070502687722e-20,
+      "S_abs2_float": "49.67678768265250",
+      "T2_float": "7.349070502687722e-20",
       "ell_nonzero": true,
       "decided": true
     },
@@ -27,8 +27,8 @@
       "D": "-3",
       "N": 60,
       "residual_exact": true,
-      "S_abs2_float": 4.029232565302004,
-      "T2_float": 3.0312576759434874e-36,
+      "S_abs2_float": "4.029232565302004",
+      "T2_float": "3.031257675943488e-36",
       "ell_nonzero": true,
       "decided": true
     },
@@ -37,8 +37,8 @@
       "D": "-4",
       "N": 60,
       "residual_exact": true,
-      "S_abs2_float": 0.7073140826981666,
-      "T2_float": 1.968030129632109e-58,
+      "S_abs2_float": "0.7073140826981666",
+      "T2_float": "1.968030129632109e-58",
       "ell_nonzero": true,
       "decided": true
     }
@@ -47,16 +47,22 @@
     {
       "q": "1/2",
       "n": 40,
-      "ratio_upper": 3.722312756493703e-24,
+      "ratio_upper": "3.722312756493703e-24",
       "ratio_to_zero": true
     },
     {
       "q": "1/3",
       "n": 40,
-      "ratio_upper": 3.1572313272198426e-38,
+      "ratio_upper": "3.157231327219842e-38",
       "ratio_to_zero": true
     }
   ],
   "allPassed": true,
-  "scriptHash": "56b19ba64221"
+  "scriptHash": "2b992eba2e3d",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "reads no value of q0: exact Q(sqrt D) rational-arithmetic apparent-singularity checks at abstract rational q values",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:19:42.116648+00:00",
+  "scriptFile": "c1_third_site_apparent_probe.py",
+  "commitSha": "1c4d182cf977c456941b09a48bd5e98df4bb324c"
 }
