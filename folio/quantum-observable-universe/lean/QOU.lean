@@ -1576,6 +1576,7 @@ import QOU.Core.VirtualProjection
 import QOU.Core.VolumeConjectureCuts
 import QOU.Core.WeakSpectralCompleteness
 import QOU.Core.WedderburnBlockDecomposition
+import QOU.Core.WeightFiltration
 import QOU.Core.WeightTwoMotivicLayer
 import QOU.Core.WeightTwoPeriodEval
 import QOU.Core.WeightedBorelCoeff
@@ -6412,6 +6413,7 @@ import QOU.Transcendental.Nuclear.V23GapOrder
 import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
 import QOU.Transcendental.Nuclear.WeylLevelLaw
 import QOU.Transcendental.Nuclear.WindingGFTransform
+import QOU.Transcendental.Observations.B1TorusKnotRows
 import QOU.Transcendental.Observations.BetheLogSeries
 import QOU.Transcendental.Observations.BetheLogSeries.BetaPoly
 import QOU.Transcendental.Observations.BetheLogSeries.ContDiff
@@ -6503,6 +6505,8 @@ import QOU.Transcendental.Observations.LambPrefactorFromLadder
 import QOU.Transcendental.Observations.LayeredRLComplete
 import QOU.Transcendental.Observations.LayeredRLSliceMax
 import QOU.Transcendental.Observations.MappingTorusHomeomorph
+import QOU.Transcendental.Observations.PeriodWeight
+import QOU.Transcendental.Observations.PeriodWeight.StepZero
 import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
 import QOU.Transcendental.Observations.QCltFMN
 import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
