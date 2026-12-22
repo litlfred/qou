@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1108",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1108",
+      "ref": "docs/coordination/owner-rulings.md#L1114",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1114",
       "quote": "D. TL cup–cap e = q − σ"
     },
     {
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1108"
+      "note": "from owner-rulings.md line 1114"
     }
   ],
   "summary": "The bond word between two nucleons is the Temperley–Lieb cup–cap e = q − σ (option D), replacing the ruled V³",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1108",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1114",
   "tags": {
     "roles": [
       "adjudicator",

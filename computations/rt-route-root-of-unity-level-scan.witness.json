@@ -139,9 +139,9 @@
     "q_arg_radians": "0.285599332144526658042058489389045716745197218125009620088631",
     "q_root_of_unity": "exp(\u03c0i/11)"
   },
-  "commitSha": "d008450a263dc86a0ef46879a7331467de9e5803",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "compute": "rt_route_root_of_unity_level_scan",
-  "computedAt": "2026-09-06T11:24:48.480830+00:00",
+  "computedAt": "2026-12-22T16:56:53.149358+00:00",
   "description": "Action item #4 from docs/audits/2026-05-24-rt-level-selection-bring-genus-or-embedding-max.md. Scans cross-particle W:Z:H ratios at q = exp(\u03c0i/(k+2)) for k \u2208 {4, 6, 9, 12, 16, 20}. Tests whether Bring genus 4, embedding-max 9, or some other level gives ratios matching SM measurements. Complements rt_route_cross_particle_ratio_quantum_dim.py which used real q_0 instead of root-of-unity q.",
   "durationMs": 0,
   "engine": "python",
@@ -917,9 +917,9 @@
       "q_root_of_unity": "exp(\u03c0i/22)"
     }
   ],
-  "scriptCommitSha": "78c74bc5ed41508eeaae49152a2f301530de648d",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "scriptFile": "rt_route_root_of_unity_level_scan.py",
-  "scriptHash": "352d97b6eef0",
+  "scriptHash": "0d43a96438cd",
   "status": "exploratory",
   "tags": [
     "rt-route",

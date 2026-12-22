@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d839a49a4a6a",
+          "ts": "48bfd35ea3c2",
+          "lean": "05e1353294a3",
+          "lean_statement": "d479d2c7e81b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:41:07.458Z",
+        "reviewed_sha": "576b5bdb147acb7d5a5a87bc4c2aca1ed07350fa",
+        "evidence": "Lean hyperelliptic_z5_classification: IsLeast of the genera >= 2 with a Z5-symmetric curve is 2; bolza (x^5 z - z^6) is such a curve; every genus-2 curve y^2 = F with such a symmetry has a CurveIso to it. The written proof follows the same steps (non-scalar substitution, two eigenvalues, exponents mod 5, normalisation). The existence of the equation y^2 = F for an abstract surface is cited and said so in the status note."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T12:41:07.458Z"
+}

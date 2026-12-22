@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1530",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1530",
+      "ref": "docs/coordination/owner-rulings.md#L1545",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1545",
       "quote": "PR: Lean + reword N66"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1530"
+      "note": "from owner-rulings.md line 1545"
     }
   ],
   "summary": "N66 narrowed: the root-weighted hopping is a domain wall; chirality = the N32 root",
   "createdAt": "2026-12-19",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1530",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1545",
   "tags": {
     "roles": [
       "adjudicator",

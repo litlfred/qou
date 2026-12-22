@@ -14,4 +14,4 @@ The [two-electron balance](#prop:helium-scale-balance) keeps both electrons in o
 
 The row $\omega = 0$ is the balance itself. The bounds fall at every step. At 95 terms the bound agrees to seven digits with the computed nonrelativistic value $-2.903724377\,E_h$ (Pekeris, 1959; Schwartz, 2006).
 
-**Comparison.** The energy is a pure number in units of $E_h$, so neither the calibration of $m_e$ nor $\alpha$ enters. Comparing with the measured ionisation energy of helium needs finite nuclear mass, relativistic and radiative terms, which are not derived here. Probe: `computations/probes/helium_hylleraas/` (preregistered; findings and witness alongside).
+**Comparison.** The energy is a pure number in units of $E_h$, so neither the calibration of $m_e$ nor $\alpha$ enters. Comparing with the measured ionisation energy of helium needs finite nuclear mass, relativistic and radiative terms, which are not derived here. The computation was preregistered.

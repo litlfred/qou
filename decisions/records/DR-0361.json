@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L727",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L727",
+      "ref": "docs/coordination/owner-rulings.md#L731",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L731",
       "quote": "i thought we had average dual to color character or other avering... … i only want derived. i worried agent it fitting"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 727"
+      "note": "from owner-rulings.md line 731"
     }
   ],
   "summary": "Only a DERIVED carried form; no selection among forms by card or by binding",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L727",
+  "targetLabel": "docs/coordination/owner-rulings.md#L731",
   "tags": {
     "roles": [
       "adjudicator",

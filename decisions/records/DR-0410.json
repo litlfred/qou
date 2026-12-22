@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L776",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L776",
+      "ref": "docs/coordination/owner-rulings.md#L780",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L780",
       "quote": "Give updates here are on the ingestiomn of the discusions. what holds? what lean provedable? put in paper wwhat is"
     }
   ],
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 776"
+      "note": "from owner-rulings.md line 780"
     }
   ],
   "summary": "From the ingested discussions, put in the paper what holds and is Lean-proved",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L776",
+  "targetLabel": "docs/coordination/owner-rulings.md#L780",
   "tags": {
     "roles": [
       "adjudicator",

@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1049",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1049",
+      "ref": "docs/coordination/owner-rulings.md#L1053",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1053",
       "quote": "List all four inputs in one audit"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1049"
+      "note": "from owner-rulings.md line 1053"
     }
   ],
   "summary": "The inputs of Y = 1/3 are listed in one audit; N37 and N42 are unchanged in substance",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1049",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1053",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L301",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L301",
+      "ref": "docs/coordination/owner-rulings.md#L305",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L305",
       "quote": "Generic q, plus both halves"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 301"
+      "note": "from owner-rulings.md line 305"
     }
   ],
   "summary": "Quantum Schur–Weyl double centraliser: prove both halves at generic q by change of field",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L301",
+  "targetLabel": "docs/coordination/owner-rulings.md#L305",
   "tags": {
     "roles": [
       "adjudicator",
