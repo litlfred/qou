@@ -97,3 +97,6 @@ Working in batches; each batch is its own PR to the merge steward.
 
 ## 2026-12-22 batch 2 (PR #17459, stacked on #17427)
 Done: alpha_em_dyson_chain, ew_vev_fixed_point_slot_sensitivity, electrical_collision_network, lepton_bundle_nahm, and the bring_cubic_monodromy, bring_monodromy_braid_lift and bring_monodromy_full_twist branch points. colour_cubic_branch_monodromy is excluded with a reason (continuation on a complex loop), as are the loop continuations in the three Bring files. No value moved. 41 files remain; next: the transcendental brackets (bring_residue_energy, hyperbolic_surface_law, allpairs) need a certified-bracket helper; colour_cubic_branch_locus picks polyroots()[0], whose order is unspecified, so check that the chosen root is unchanged.
+
+## 2026-12-22 batch 3 (PR #17508, stacked on #17459)
+Done: colour_cubic_branch_locus (exact double root modulo the discriminant), ground_state_ordering, channel_asymmetry, and the electroweak_mw_mz, higgs_algebraic_invariants and accuracy_conditional_discharge Schwinger cubics (certified_real_root). The M_Z log-running fixed point is excluded with a reason in 2 files. No committed value moved.
