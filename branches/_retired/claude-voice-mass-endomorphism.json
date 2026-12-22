@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-mass-endomorphism",
+  "branch": "claude/voice-mass-endomorphism",
+  "pr": 17362,
+  "prClosedAt": "2026-12-22T19:32:49Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:44:35Z",
+    "commit": "fe1adfefc25b6ce76d957a95f1397e93684759f7",
+    "base": "63191e01e9c280664670a65a72d6d838552c2d84",
+    "builder": "agent"
+  }
+}

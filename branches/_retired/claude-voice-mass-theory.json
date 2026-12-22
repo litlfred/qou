@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-mass-theory",
+  "branch": "claude/voice-mass-theory",
+  "pr": 17363,
+  "prClosedAt": "2026-12-22T19:32:52Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:41:28Z",
+    "commit": "01317293271ec91efb4c1300222adb3dbfc5c1b7",
+    "base": "63191e01e9c280664670a65a72d6d838552c2d84",
+    "builder": "agent"
+  }
+}

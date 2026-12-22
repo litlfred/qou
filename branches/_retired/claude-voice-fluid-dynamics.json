@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-fluid-dynamics",
+  "branch": "claude/voice-fluid-dynamics",
+  "pr": 17357,
+  "prClosedAt": "2026-12-22T19:32:32Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:34:29Z",
+    "commit": "9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85",
+    "base": "63191e01e9c280664670a65a72d6d838552c2d84",
+    "builder": "agent"
+  }
+}

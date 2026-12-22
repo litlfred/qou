@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-measurement-observation",
+  "branch": "claude/voice-measurement-observation",
+  "pr": 17364,
+  "prClosedAt": "2026-12-22T19:32:55Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T18:06:36Z",
+    "commit": "a5b5cdfdbf39f14dcd34fe855df0eeafe2536bd2",
+    "base": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+    "builder": "agent"
+  }
+}

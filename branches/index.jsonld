@@ -22,22 +22,6 @@
       "title": "Blocks for three dilogarithm results the 5\u2082 files already prove"
     },
     {
-      "@id": "./claude-voice-measurement-observation/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-measurement-observation/_build-record.json"
-      },
-      "slug": "claude-voice-measurement-observation",
-      "branch": "claude/voice-measurement-observation",
-      "commit": "a5b5cdfdbf39f14dcd34fe855df0eeafe2536bd2",
-      "builtAt": "2026-12-22T18:06:36Z",
-      "pr": 17364,
-      "title": "docs(measurement-observation): prose without Lean names or \"we\""
-    },
-    {
       "@id": "./claude-voice-particles-defined/",
       "@type": [
         "prov:Entity",
@@ -54,54 +38,6 @@
       "title": "docs(particles-defined): prose without Lean names or \"we\""
     },
     {
-      "@id": "./claude-voice-mechanics-of-the-aether/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-mechanics-of-the-aether/_build-record.json"
-      },
-      "slug": "claude-voice-mechanics-of-the-aether",
-      "branch": "claude/voice-mechanics-of-the-aether",
-      "commit": "512fefe7c05fa88d5b0edf9f6cf0382b5228d9e0",
-      "builtAt": "2026-12-22T17:10:23Z",
-      "pr": 17365,
-      "title": "docs(mechanics-of-the-aether): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-appendix-standard-model/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-appendix-standard-model/_build-record.json"
-      },
-      "slug": "claude-voice-appendix-standard-model",
-      "branch": "claude/voice-appendix-standard-model",
-      "commit": "907ee74207a104349547104e4b409ae92d930bdf",
-      "builtAt": "2026-12-22T17:07:32Z",
-      "pr": 17351,
-      "title": "docs(appendix-standard-model): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-brings-surface/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-brings-surface/_build-record.json"
-      },
-      "slug": "claude-voice-brings-surface",
-      "branch": "claude/voice-brings-surface",
-      "commit": "2a449607b7d214d56b5b4917a83d22fb76b709b5",
-      "builtAt": "2026-12-22T17:01:40Z",
-      "pr": 17354,
-      "title": "docs(brings-surface): prose without Lean names or \"we\""
-    },
-    {
       "@id": "./claude-voice-observations/",
       "@type": [
         "prov:Entity",
@@ -116,54 +52,6 @@
       "builtAt": "2026-12-22T17:01:15Z",
       "pr": 17368,
       "title": "docs(observations): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-gravity-spacetime/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-gravity-spacetime/_build-record.json"
-      },
-      "slug": "claude-voice-gravity-spacetime",
-      "branch": "claude/voice-gravity-spacetime",
-      "commit": "7b86331071aded378428b3e298847d008ceb4c2d",
-      "builtAt": "2026-12-22T16:59:36Z",
-      "pr": 17358,
-      "title": "docs(gravity-spacetime): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-molecular-construction/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-molecular-construction/_build-record.json"
-      },
-      "slug": "claude-voice-molecular-construction",
-      "branch": "claude/voice-molecular-construction",
-      "commit": "94d5552e40dfa0ab7c2781a9ac5fdf2a64a20af3",
-      "builtAt": "2026-12-22T16:58:52Z",
-      "pr": 17366,
-      "title": "docs(molecular-construction): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-information-theory/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-information-theory/_build-record.json"
-      },
-      "slug": "claude-voice-information-theory",
-      "branch": "claude/voice-information-theory",
-      "commit": "c4e14f9be84c0dc91af42b30a0590b3cb06e17b8",
-      "builtAt": "2026-12-22T16:57:52Z",
-      "pr": 17359,
-      "title": "docs(information-theory): prose without Lean names or \"we\""
     },
     {
       "@id": "./claude-voice-nuclear-interactions/",
@@ -214,54 +102,6 @@
       "title": "docs(quantum-universes): prose without Lean names or \"we\""
     },
     {
-      "@id": "./claude-voice-mass-endomorphism/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-mass-endomorphism/_build-record.json"
-      },
-      "slug": "claude-voice-mass-endomorphism",
-      "branch": "claude/voice-mass-endomorphism",
-      "commit": "fe1adfefc25b6ce76d957a95f1397e93684759f7",
-      "builtAt": "2026-12-22T16:44:35Z",
-      "pr": 17362,
-      "title": "docs(mass-endomorphism): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-knots-particles-confinement/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-knots-particles-confinement/_build-record.json"
-      },
-      "slug": "claude-voice-knots-particles-confinement",
-      "branch": "claude/voice-knots-particles-confinement",
-      "commit": "4901d3c83dfb978d79405d34c98f8712e70af101",
-      "builtAt": "2026-12-22T16:42:36Z",
-      "pr": 17361,
-      "title": "docs(knots-particles-confinement): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-appendix-surreals/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-appendix-surreals/_build-record.json"
-      },
-      "slug": "claude-voice-appendix-surreals",
-      "branch": "claude/voice-appendix-surreals",
-      "commit": "9243abb8ffd070203689fe6d7849ea3c9cd070d8",
-      "builtAt": "2026-12-22T16:42:34Z",
-      "pr": 17352,
-      "title": "docs(appendix-surreals): prose without Lean names or \"we\""
-    },
-    {
       "@id": "./claude-voice-quantum-observable-universes/",
       "@type": [
         "prov:Entity",
@@ -292,102 +132,6 @@
       "builtAt": "2026-12-22T16:41:59Z",
       "pr": 17371,
       "title": "docs(quantum-networks-and-entanglement): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-mass-theory/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-mass-theory/_build-record.json"
-      },
-      "slug": "claude-voice-mass-theory",
-      "branch": "claude/voice-mass-theory",
-      "commit": "01317293271ec91efb4c1300222adb3dbfc5c1b7",
-      "builtAt": "2026-12-22T16:41:28Z",
-      "pr": 17363,
-      "title": "docs(mass-theory): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-braids-and-knots/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-braids-and-knots/_build-record.json"
-      },
-      "slug": "claude-voice-braids-and-knots",
-      "branch": "claude/voice-braids-and-knots",
-      "commit": "9e7384a4f38ba5a897e08129138125c956c4acc0",
-      "builtAt": "2026-12-22T16:41:20Z",
-      "pr": 17353,
-      "title": "docs(braids-and-knots): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-eightfold-way/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-eightfold-way/_build-record.json"
-      },
-      "slug": "claude-voice-eightfold-way",
-      "branch": "claude/voice-eightfold-way",
-      "commit": "1ffe64500fb25f669a5cc11b65395b7c1aa9f494",
-      "builtAt": "2026-12-22T16:41:18Z",
-      "pr": 17356,
-      "title": "docs(eightfold-way): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-dynamics-of-the-vacuum/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-dynamics-of-the-vacuum/_build-record.json"
-      },
-      "slug": "claude-voice-dynamics-of-the-vacuum",
-      "branch": "claude/voice-dynamics-of-the-vacuum",
-      "commit": "7e96635bdfc9f7c335c7e4c10ee3ecc61d3b6925",
-      "builtAt": "2026-12-22T16:34:41Z",
-      "pr": 17355,
-      "title": "docs(dynamics-of-the-vacuum): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-fluid-dynamics/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-fluid-dynamics/_build-record.json"
-      },
-      "slug": "claude-voice-fluid-dynamics",
-      "branch": "claude/voice-fluid-dynamics",
-      "commit": "9ec3d40e3046f08b9f2f8d9db87d18a637ce1e85",
-      "builtAt": "2026-12-22T16:34:29Z",
-      "pr": 17357,
-      "title": "docs(fluid-dynamics): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-voice-appendix-knot-periodic-table/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-voice-appendix-knot-periodic-table/_build-record.json"
-      },
-      "slug": "claude-voice-appendix-knot-periodic-table",
-      "branch": "claude/voice-appendix-knot-periodic-table",
-      "commit": "5b10c9ee7b96efcc942b4af340c125cbb567a8fa",
-      "builtAt": "2026-12-22T16:32:32Z",
-      "pr": 17350,
-      "title": "docs(appendix-knot-periodic-table): prose without Lean names or \"we\""
     },
     {
       "@id": "./claude-slim-preview-test-uipv/",

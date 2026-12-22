@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-molecular-construction",
+  "branch": "claude/voice-molecular-construction",
+  "pr": 17366,
+  "prClosedAt": "2026-12-22T19:33:02Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T16:58:52Z",
+    "commit": "94d5552e40dfa0ab7c2781a9ac5fdf2a64a20af3",
+    "base": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+    "builder": "agent"
+  }
+}

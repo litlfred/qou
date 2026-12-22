@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-brings-surface",
+  "branch": "claude/voice-brings-surface",
+  "pr": 17354,
+  "prClosedAt": "2026-12-22T19:32:22Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T17:01:40Z",
+    "commit": "2a449607b7d214d56b5b4917a83d22fb76b709b5",
+    "base": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+    "builder": "agent"
+  }
+}

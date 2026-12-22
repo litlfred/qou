@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-voice-appendix-standard-model",
+  "branch": "claude/voice-appendix-standard-model",
+  "pr": 17351,
+  "prClosedAt": "2026-12-22T19:32:11Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T17:07:32Z",
+    "commit": "907ee74207a104349547104e4b409ae92d930bdf",
+    "base": "893b683db6ff1d616fe1501437533969290aaf2e",
+    "builder": "agent"
+  }
+}
