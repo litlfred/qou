@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1190",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
+  "decides": "Should probes read their measured binding energies from the API's AME lookup too?",
+  "statement": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, where digits match",
+      "chosen": true
+    },
+    {
+      "label": "Leave them as they are",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1209",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1209",
+      "quote": "Yes, where digits match"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg3F3Rd3h7Jfked2mfEhExNF"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13170",
+      "url": "https://github.com/litlfred/qou/pull/13170"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-particle-nuclide-lean-api-audit.md`; PR #13170"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1209"
+    }
+  ],
+  "summary": "Probes read their measured AME2020 binding energies through the particle API wherever the value matches digit for digit; the rest are listed for the owner",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1209",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13170",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
