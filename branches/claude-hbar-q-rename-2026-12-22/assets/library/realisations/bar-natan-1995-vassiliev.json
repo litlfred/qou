@@ -1,0 +1,351 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bar-natan-1995-vassiliev",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1",
+    "pages": "3-5"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2",
+    "pages": "5-6"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "5-6"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4",
+    "pages": "5-6"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "5-6"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "6-8"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7",
+    "pages": "6-8"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "8-9"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9",
+    "pages": "8-9"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#conjecture:1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "1",
+    "pages": "9-10"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10",
+    "pages": "9-10"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:11",
+    "kind": "theorem",
+    "status": "none",
+    "number": "11",
+    "pages": "9-10"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "12",
+    "pages": "9-10"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#conjecture:2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "2",
+    "pages": "9-10"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#example:2.8",
+    "kind": "example",
+    "status": "none",
+    "number": "2.8",
+    "pages": "13-15"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:2.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.10",
+    "pages": "13-15"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:2.11",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.11",
+    "pages": "13-15"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#lemma:3.1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.1",
+    "pages": "15-21"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:3.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.4",
+    "pages": "15-21"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.8",
+    "pages": "15-21"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:3.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.9",
+    "pages": "15-21"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "22-23"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#lemma:4.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.3",
+    "pages": "25-25"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "13",
+    "pages": "26-26"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5",
+    "pages": "28-28"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6",
+    "pages": "29-29"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#lemma:5.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "5.5",
+    "pages": "30-30"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:6.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.5",
+    "pages": "35-35"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:6.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.8",
+    "pages": "36-36"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:14",
+    "kind": "theorem",
+    "status": "none",
+    "number": "14",
+    "pages": "36-36"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:6.18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.18",
+    "pages": "39-39"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#example:6.25",
+    "kind": "example",
+    "status": "none",
+    "number": "6.25",
+    "pages": "40-40"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#example:6.26",
+    "kind": "example",
+    "status": "none",
+    "number": "6.26",
+    "pages": "41-41"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:6.40",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.40",
+    "pages": "43-43"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:6.41",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.41",
+    "pages": "43-43"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#proposition:6.42",
+    "kind": "proposition",
+    "status": "none",
+    "number": "6.42",
+    "pages": "43-43"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#example:6.46",
+    "kind": "example",
+    "status": "none",
+    "number": "6.46",
+    "pages": "44-44"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#lemma:6.48",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.48",
+    "pages": "45-45"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#lemma:6.49",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.49",
+    "pages": "45-45"
+   },
+   {
+    "claim": "bar-natan-1995-vassiliev#theorem:8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8",
+    "pages": "1-2"
+   }
+  ],
+  "tally": {
+   "none": 40
+  },
+  "notListed": {
+   "remark": 20
+  },
+  "citedBy": {
+   "files": 11,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/braids-and-knots",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/braids-and-knots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Vassiliev",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/lean/BraidKnotOctonion/Vassiliev"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/lean/QOU/StandardModel"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On the Vassiliev knot invariants",
+  "reference": "barnatan1995",
+  "authors": [
+   "Dror Bar-Natan"
+  ],
+  "issued": "1995",
+  "container": "Topology",
+  "url": "https://www.math.toronto.edu/~drorbn/papers/OnVassiliev/OnVassiliev.pdf"
+ }
+}

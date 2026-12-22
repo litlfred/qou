@@ -1,0 +1,33 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-q-alg-9503005v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [],
+  "tally": {},
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/7122ae9533255bade82e059041dc691bdd3eedbb/folio/quantum-observable-universe/mass-endomorphism"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The Heisenberg double and the pentagon relation",
+  "reference": "kashaev1996-heisenberg-double",
+  "authors": [
+   "R. M. Kashaev"
+  ],
+  "issued": "1996",
+  "container": "Algebra i Analiz",
+  "url": "https://arxiv.org/abs/q-alg/9503005"
+ }
+}
