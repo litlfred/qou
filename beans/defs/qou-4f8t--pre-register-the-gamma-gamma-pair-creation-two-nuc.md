@@ -2,11 +2,11 @@
 # qou-4f8t
 $schema: bean/1.0.0
 title: Pre-register the gamma-gamma pair-creation / two-nucleon tower vertex (owner ask 2026-10-11, undelivered)
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-11-14T07:02:23Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:03:31Z
 parent: qou-10v9
 ---
 
@@ -78,3 +78,6 @@ Prereg f0b42b212, probe run with no amendments. H1: reading 3 holds in every fla
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed
+Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE. Landing the 2026-12-19 probe run.
