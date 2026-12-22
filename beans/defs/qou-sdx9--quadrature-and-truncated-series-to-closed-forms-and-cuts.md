@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T20:54:01Z
+updated_at: 2026-12-22T20:59:15Z
 parent: qou-sdx0
 ---
 
@@ -49,3 +49,5 @@ _2026-12-22T20:36:15Z_ — Batch 7 READY PR #17631 (Refs #17565, head `a089ef37b
 _2026-12-22T20:37:35Z_ — Batch 5 READY PR #17632 (Refs #17565, head `91cfac67d35c`, 9 non-`probes/` scripts / 18 quadrature+truncation sites -> 0; cumulative **66 scripts, 126 sites** drained across #17567, #17574, #17576, #17582, #17609, #17631, #17632, KG-UPDATE PASS). Rolling into Batch 8 (non-`probes/` quadrature).
 
 _2026-12-22T20:54:01Z_ — Batch 8 READY PR #17638 (Refs #17565, head `4792d377d229`, 7 non-`probes/` scripts / 14 quadrature sites -> 0; cumulative **73 scripts, 140 quadrature/truncation sites** drained across 8 PRs: #17567, #17574, #17576, #17582, #17609, #17631, #17632, #17638, KG-UPDATE PASS). All fast/runnable convertible `quadrature` files across the entire repo are now exhausted (remaining 16 non-probe + 32 probe files triaged as slow/blocked/genuine integral studies). Worker 3 is actively draining pure-`truncation` files.
+
+_2026-12-22T20:59:15Z_ — Truncation Batch 1 READY PR #17639 (Refs #17565, head `b33c7be1490e`, 9 pure-`truncation` probes / **72 truncation sites -> 0** via `euler_qexp_value`, exact Hurwitz zeta + `closed_form_cuts.lobachevsky`, proved Leibniz tail cuts, and 6 exact-termination FP cleanups; cumulative **82 scripts, 212 sites** drained across 9 PRs, KG-UPDATE PASS). Rolling into Truncation Batch 2.
