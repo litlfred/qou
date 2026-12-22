@@ -48,6 +48,8 @@ import BraidKnotOctonion.HeckeCarrierSemisimple
 import BraidKnotOctonion.HeckeCrossing
 import BraidKnotOctonion.HeckeDeltaQ
 import BraidKnotOctonion.HeckeLimitTraceUnique
+import BraidKnotOctonion.HeckeSchurInRam
+import BraidKnotOctonion.HeckeCharacterTable
 import BraidKnotOctonion.HeckeFrobeniusFormula
 import BraidKnotOctonion.HeckeJucysMurphySymmetricCenter
 import BraidKnotOctonion.HeckeMapFaceSize

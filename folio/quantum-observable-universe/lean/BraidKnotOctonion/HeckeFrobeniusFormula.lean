@@ -465,24 +465,27 @@ theorem isRegular_alt_stair :
 
 /-! ## The theorem -/
 
+/-- **The Frobenius formula** in the polynomial ring, for the product of the `σ_i` with `b i`. -/
+theorem frobenius_formula_X (N : ℕ) (left b : ℕ → Bool) (n : ℕ) :
+    ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
+      MvPolynomial.C (character qi hqi hq n L.2 (word q qi left b n)) *
+        bsum L.1 N (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) =
+      runProd (MvPolynomial.C q) (MvPolynomial.C qi) MvPolynomial.X b n 0 := by
+  refine isRegular_alt_stair.left ?_
+  simp only
+  rw [← MvPolynomial.algebraMap_eq, ← boxSum_word qi hqi hq, boxSum, mul_sum]
+  refine sum_congr rfl fun L _ => ?_
+  rw [character_eq_sum, map_sum, sum_mul, mul_sum]
+  refine sum_congr rfl fun T _ => ?_
+  rw [walkF, pow_zero, one_mul, walkAt_zero, altOf_eq, ← bsum_eq_ite]
+  ring
+
 /-- **The Frobenius formula**, for the product of the generators `σ_i` with `b i`. -/
 theorem frobenius_formula (left b : ℕ → Bool) (n : ℕ) (x : Fin N → K) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
         character qi hqi hq n L.2 (word q qi left b n) * bsum L.1 N x =
       runProd q qi x b n 0 := by
-  have h : ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
-      MvPolynomial.C (character qi hqi hq n L.2 (word q qi left b n)) *
-        bsum L.1 N (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) =
-      runProd (MvPolynomial.C q) (MvPolynomial.C qi) MvPolynomial.X b n 0 := by
-    refine isRegular_alt_stair.left ?_
-    simp only
-    rw [← MvPolynomial.algebraMap_eq, ← boxSum_word qi hqi hq, boxSum, mul_sum]
-    refine sum_congr rfl fun L _ => ?_
-    rw [character_eq_sum, map_sum, sum_mul, mul_sum]
-    refine sum_congr rfl fun T _ => ?_
-    rw [walkF, pow_zero, one_mul, walkAt_zero, altOf_eq, ← bsum_eq_ite]
-    ring
-  have h2 := congrArg (MvPolynomial.eval x) h
+  have h2 := congrArg (MvPolynomial.eval x) (frobenius_formula_X qi hqi hq N left b n)
   simpa only [map_sum, map_mul, MvPolynomial.eval_C, map_bsum, map_runProd, MvPolynomial.eval_X]
     using h2
 
@@ -531,6 +534,15 @@ theorem runProd_bits (a c : R) (l : List ℕ) : ∀ m j k,
       rw [← add_assoc, runProd, if_pos (by rw [bits, if_neg (by omega)]; simp; omega), ihj]
       congr 2; omega
 
+theorem runProd_blocks (a c : R) (l : List ℕ) (n : ℕ) (hl : size l = n + 1) :
+    runProd a c x (bits l) n 0 = (l.map fun m => ramPoly a c (m + 1) x).prod := by
+  cases l with
+  | nil => simp [size] at hl
+  | cons m l =>
+    have hs : size (m :: l) = size l + m + 1 := by simp [size]; omega
+    obtain rfl : n = size l + m := by omega
+    rw [runProd_bits, List.map_cons, List.prod_cons, add_zero]
+
 /-- **The Frobenius formula for the characters of the Hecke algebra** (Ram 1991, Thm. 4.14): on
 blocks with `m_1, …, m_ℓ` consecutive generators, that is with `μ_i = m_i + 1` strands,
 `∑_{λ ⊢ n+1} χ^λ(γ_μ) s_λ(x) = ∏_i q̃_{μ_i}(x)`. -/
@@ -538,12 +550,6 @@ theorem frobenius_formula_blocks (left : ℕ → Bool) (l : List ℕ) (n : ℕ) 
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
         character qi hqi hq n L.2 (word q qi left (bits l) n) * bsum L.1 N x =
       (l.map fun m => ramPoly q qi (m + 1) x).prod := by
-  rw [frobenius_formula]
-  cases l with
-  | nil => simp [size] at hl
-  | cons m l =>
-    have hs : size (m :: l) = size l + m + 1 := by simp [size]; omega
-    obtain rfl : n = size l + m := by omega
-    rw [runProd_bits, List.map_cons, List.prod_cons, add_zero]
+  rw [frobenius_formula, runProd_blocks x q qi l n hl]
 
 end QOU.SchurWeyl.HeckeFrobenius
