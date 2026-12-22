@@ -1,0 +1,147 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "huang-2021-chinese-phys-c-45-030002",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "huang-2021-chinese-phys-c-45-030002#prop-page-009-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9",
+    "block": "prop-page-009-01"
+   },
+   {
+    "claim": "huang-2021-chinese-phys-c-45-030002#prop-page-020-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "20-20",
+    "block": "prop-page-020-01"
+   },
+   {
+    "claim": "huang-2021-chinese-phys-c-45-030002#prop-page-025-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "25-25",
+    "block": "prop-page-025-01"
+   },
+   {
+    "claim": "huang-2021-chinese-phys-c-45-030002#prop-page-025-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "25-25",
+    "block": "prop-page-025-02"
+   },
+   {
+    "claim": "huang-2021-chinese-phys-c-45-030002#prop-page-026-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "26-26",
+    "block": "prop-page-026-01"
+   },
+   {
+    "claim": "huang-2021-chinese-phys-c-45-030002#prop-page-031-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "31-31",
+    "block": "prop-page-031-01"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 82,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 30,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/observations"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 24,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 7,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/nuclear-interactions"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-knot-periodic-table",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/appendix-knot-periodic-table"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-mass-binding-algorithms",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/appendix-mass-binding-algorithms"
+    },
+    {
+     "path": "folio/quantum-observable-universe/introduction",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/introduction"
+    },
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/notation",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/notation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/predicted-spectra",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/predicted-spectra"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-formalisation-notes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/appendix-formalisation-notes"
+    },
+    {
+     "path": "folio/quantum-observable-universe/information-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/information-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-endomorphism",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/mass-endomorphism"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions/audit",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/d4a330254a457f505108ab757460256f1198143d/folio/quantum-observable-universe/nuclear-interactions/audit"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The AME 2020 atomic mass evaluation (I). Evaluation of input data, and adjustment procedures",
+  "reference": "ame2020",
+  "authors": [
+   "W. J. Huang",
+   "Meng Wang",
+   "F. G. Kondev",
+   "Georges Audi",
+   "Sarah Naimi"
+  ],
+  "issued": "2021",
+  "container": "Chinese Physics C",
+  "url": "https://doi.org/10.1088/1674-1137/abddb0"
+ }
+}

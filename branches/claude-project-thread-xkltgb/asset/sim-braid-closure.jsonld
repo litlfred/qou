@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-braid-closure.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-xkltgb",
+    "sha": "d4a330254a457f505108ab757460256f1198143d",
+    "pr": "claude/project-thread-xkltgb",
+    "run": "51095130923"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-braid-closure",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-braid-closure",
+      "path": "simulators/braid_closure.html",
+      "assetRole": "simulator"
+    }
+  ]
+}

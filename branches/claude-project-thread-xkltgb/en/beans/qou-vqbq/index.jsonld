@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vqbq",
+  "dcterms:title": "RC drain: fiber-adjoint-involution (agreement stale)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T23:42:04Z",
+  "dcterms:modified": "2026-12-22T16:00:56Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u3jb/",
+    "dcterms:identifier": "qou-u3jb",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks a–m"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vqbq--rc-drain-fiber-adjoint-involution-agreement-stale.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/quantum-observable-universes/fiber-adjoint-involution.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, first half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking work item, a provedIn citation, or an owner-approved restatement.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n\n- 2026-12-22 drum thread (R5-F1-u3jb rows 21–40): re-measured on main 8e2a805994a with `scripts/result-completeness-ratchet.py --paths <block> --json`. The block has no finding: case (a) proved with current agreement, or case (b) conjecture with tracking. It no longer has an entry in docs/audits/result-completeness-baseline.json. Closed: nothing left to drain."
+}
