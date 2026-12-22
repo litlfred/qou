@@ -41,7 +41,6 @@ class BalancedH2Expansion : Prop where
 /-- **Balanced-kernel weak convergence with `hmom` DISCHARGED** via
 `tendsto_balancedNormalizerR_seq`. -/
 theorem balanced_kernel_tendsto_schwinger_of_confluence
-    [FrechetShohatStieltjes] [CarlemanDeterminacyStieltjes]
     (K : ℕ → ProbabilityMeasure ℝ) (qs : ℕ → ℝ)
     (hqs : Tendsto qs atTop (𝓝 1))
     (hsupp : ∀ j, (K j : Measure ℝ) (Set.Iio 0) = 0)

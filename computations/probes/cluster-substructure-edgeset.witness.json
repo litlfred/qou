@@ -26,23 +26,7 @@
     },
     "convention": "D (z = q^3/(q^2+1)), colour-weighted, writhe-normalised",
     "E2_inter_cluster_bond_type": "nn",
-    "production_float64_crosscheck": {
-      "pp": {
-        "prod_float64_repr": "0.6071661568624256",
-        "mpf": "0.60716615686242556486",
-        "abs_diff": "3.514e-17"
-      },
-      "pn": {
-        "prod_float64_repr": "0.6767409298031529",
-        "mpf": "0.67674092980315287023",
-        "abs_diff": "2.977e-17"
-      },
-      "nn": {
-        "prod_float64_repr": "0.7899954929259222",
-        "mpf": "0.78999549292592218722",
-        "abs_diff": "1.278e-17"
-      }
-    }
+    "production_float64_crosscheck": null
   },
   "schemes": {
     "C1": {
@@ -874,5 +858,12 @@
       "C2+E2": []
     },
     "H_partial": "NEITHER_SUPPORTED_NOR_REFUTED"
-  }
+  },
+  "scriptFile": "cluster_substructure_edgeset_prereg_probe.py",
+  "scriptHash": "eb624b3c181f",
+  "scriptCommitSha": "338c2a5960827238d62c0594c337e0f664b28bbd",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engine": "python",
+  "computedAt": "2026-12-22T22:08:55.894474+00:00",
+  "durationMs": 0
 }

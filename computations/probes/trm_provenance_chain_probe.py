@@ -248,6 +248,8 @@ def main() -> int:
         "trm-provenance-chain",
         _script_path=__file__,
     )
+    for c in checks:
+        wb.add_assertion(c["check"], c["pass"], True)
     wb.save(
         {
             "description": (

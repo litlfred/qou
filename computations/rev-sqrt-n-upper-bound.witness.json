@@ -227,8 +227,8 @@
       "H_plus": 26,
       "M_argmax": [
         4,
-        3,
-        1,
+        2,
+        2,
         1
       ],
       "M_n": "3.7028438211686253642",
@@ -378,9 +378,9 @@
       "H_plus": 45,
       "M_argmax": [
         5,
-        3,
+        4,
         2,
-        2,
+        1,
         1
       ],
       "M_n": "6.186449729140816089",
@@ -594,10 +594,10 @@
       "H_plus": 73,
       "M_argmax": [
         6,
-        5,
+        4,
         3,
         2,
-        1,
+        2,
         1
       ],
       "M_n": "9.1562509326704908543",
@@ -1116,9 +1116,9 @@
       "M_argmax": [
         8,
         6,
-        5,
+        4,
         3,
-        2,
+        3,
         2,
         1,
         1
@@ -1418,13 +1418,14 @@
       },
       "H_plus": 180,
       "M_argmax": [
-        9,
+        8,
         7,
         5,
         4,
         3,
         2,
         2,
+        1,
         1
       ],
       "M_n": "16.652156890745474406",
@@ -1683,13 +1684,14 @@
       },
       "H_plus": 213,
       "M_argmax": [
-        9,
+        8,
         7,
         6,
         5,
         4,
         3,
         2,
+        1,
         1
       ],
       "M_n": "18.281918702535425633",
@@ -1822,13 +1824,13 @@
       "H_plus": 231,
       "M_argmax": [
         9,
-        7,
+        8,
         6,
         5,
         4,
         3,
         2,
-        2,
+        1,
         1
       ],
       "M_n": "19.284529877299702462",
@@ -1892,12 +1894,13 @@
       },
       "H_plus": 240,
       "M_argmax": [
-        10,
-        8,
+        9,
+        7,
         6,
         5,
         4,
         3,
+        2,
         2,
         1,
         1
@@ -1964,7 +1967,7 @@
       },
       "H_plus": 249,
       "M_argmax": [
-        10,
+        9,
         8,
         6,
         5,
@@ -1972,6 +1975,7 @@
         3,
         2,
         2,
+        1,
         1
       ],
       "M_n": "20.107157081033632659",
@@ -2114,11 +2118,11 @@
       "M_argmax": [
         10,
         8,
-        6,
+        7,
         5,
         4,
         3,
-        3,
+        2,
         2,
         1,
         1
@@ -2218,7 +2222,7 @@
   "checks": [
     {
       "check": "R1_R_lambda_is_hook_epsilon_sum_minus_F_n",
-      "detail": "R_lambda = sum_c eps_h(c) - F(n) against shape_terms' R for all 914 shapes with n <= 16: worst |difference| = 9.9568e-60 (tolerance 1.0e-45). Every ln q0 and ln(t-1) cancels identically; this is (I') of #7070 before the beta change of variables.",
+      "detail": "R_lambda = sum_c eps_h(c) - F(n) against shape_terms' R for all 914 shapes with n <= 16: worst |difference| = 1.1201e-59 (tolerance 1.0e-45). Every ln q0 and ln(t-1) cancels identically; this is (I') of #7070 before the beta change of variables.",
       "pass": true
     },
     {
@@ -2254,7 +2258,7 @@
   ],
   "checks_passed": 7,
   "checks_total": 7,
-  "computedAt": "2026-10-13T15:21:24.605491+00:00",
+  "computedAt": "2026-12-22T22:10:52.056703+00:00",
   "constants": {
     "C": "6.171405720079135120223184976725402710568",
     "C_over_ln_q0": "59.146665857592522749",
@@ -2354,5 +2358,9 @@
     "(6')": "M_n <= (C + L/2) sqrt(2n) + C^2/(2L) - C",
     "(7)": "REV_n <= (C + L/2 + pi/sqrt3) sqrt(2n) + C^2/(2L) - C = O(sqrt n)",
     "verdict": "REV_n = Theta(sqrt n); the 3/4 exponent (#7018) is not sharp"
-  }
+  },
+  "engine": "python",
+  "scriptFile": "rev_sqrt_n_upper_bound_probe.py",
+  "scriptHash": "eee3fe36dae7",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

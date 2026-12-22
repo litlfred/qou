@@ -1,11 +1,13 @@
 import QOU.Transcendental.MassTheory.RamakrishnanRigidityFails.ExistsKernelClass
 
 /-!
-# The class `RamakrishnanRigidity` is false: the volume map alone is not injective on `B(ℚ̄)`
+# The volume map `D` alone is not injective on `B(ℚ̄)` modulo torsion
 
-`Fig8RamakrishnanRigidity` states, as the named class `RamakrishnanRigidity`, that every class
-of the algebraic Bloch group `algBloch ⊂ P(ℂ)` on which the Bloch–Wigner regulator
-`D` vanishes is torsion. That statement is false (`not_ramakrishnanRigidity`).
+`DOnlyRigidity` says that every class of the algebraic Bloch group `algBloch ⊂ P(ℂ)` on which
+the Bloch–Wigner regulator `D` vanishes is torsion. That statement is false
+(`not_dOnlyRigidity`). It was the earlier form of the class `RamakrishnanRigidity`, which
+now asks only that `ξ − ξ̄` be torsion (owner card 2026-12-22, "Weaken it"); `3[r]` below is
+fixed by conjugation, so it is consistent with that form.
 
 **Counterexample.** Let `r ∈ (0, 1)` be the real root of the `5₂` cubic
 `y³ − 2y² + 3y − 1` (intermediate values). Then:
@@ -30,10 +32,6 @@ part is `0` and only the real part can detect it. So the counterexample refutes 
 version that keeps the imaginary part `D` and drops the real part. It says nothing about the
 conjecture itself, which stays open.
 
-The conditional theorems of `Fig8RamakrishnanRigidity` (`sub_isOfFinAddOrder_of_regulator_rel`,
-`fig8_rel_isOfFinAddOrder`) are therefore vacuous as stated: their hypothesis
-`[RamakrishnanRigidity]` cannot be met.
-
 This also settles the question that `BlochGroupComplex` leaves open: the Bloch–Wigner
 regulator does not have torsion kernel on the Bloch group `B(ℂ)` either, since `3[r]` lies in
 `B(ℂ)`.
@@ -44,18 +42,21 @@ regulator does not have torsion kernel on the Bloch group `B(ℂ)` either, since
 --   Duke Math. J. 96 (1999) 29–59, arXiv:math/9712225, §4 ("Ramakrishnan's Conjecture").
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183.
 
-Archimedean step: T3 not_ramakrishnanRigidity
+Archimedean step: T3 not_dOnlyRigidity
 -/
 
 namespace QOU.Archimedean.RamakrishnanRigidityFails
 
-open QOU.Archimedean.Fig8Motive
+open QOU.Archimedean.Fig8Motive QOU.Archimedean.NahmRegulator
 
-/-- **`RamakrishnanRigidity` (the volume map `D` alone, injective modulo torsion on the
-algebraic Bloch group) is false.** -/
-theorem not_ramakrishnanRigidity : ¬ RamakrishnanRigidity := by
+/-- The volume map `D` alone, injective modulo torsion on the algebraic Bloch group. -/
+def DOnlyRigidity : Prop :=
+  ∀ ξ ∈ algBloch, regulator ξ = 0 → IsOfFinAddOrder ξ
+
+/-- **`DOnlyRigidity` is false.** -/
+theorem not_dOnlyRigidity : ¬ DOnlyRigidity := by
   intro h
   obtain ⟨ξ, hξ, h0, hnt⟩ := exists_mem_algBloch_regulator_eq_zero
-  exact hnt (h.torsion_of_regulator_eq_zero ξ hξ h0)
+  exact hnt (h ξ hξ h0)
 
 end QOU.Archimedean.RamakrishnanRigidityFails

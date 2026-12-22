@@ -302,6 +302,7 @@ def main():
     # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
     from qou_substrate.witness import WitnessBuilder as _WB
     import os as _os  # noqa: E402 -- provenance stamp
+    witness.setdefault("auditOnly", "docs/audits/2026-05-03-nv1-candidate-a-doubleprime-test.md")
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
