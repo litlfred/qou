@@ -5,12 +5,12 @@
   "tier": "error propagation on committed values (no fit)",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669",
-  "computedAt": "2026-12-06T13:57:04.888074+00:00",
-  "commitSha": "7b9b838ee3acf6e8fcd22812f92b786e60e488ba",
+  "computedAt": "2026-12-22T16:46:58.248880+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_c3_slope_filter.py",
-  "scriptHash": "9a7ee4dce461",
+  "scriptHash": "f71dc5bc9430",
   "assertions": [
     {
       "name": "amplification_cancels_in_the_difference",
@@ -61,6 +61,6 @@
     "complements": "registry section 9e \u2014 the swing is correctly a non-independent derivation TARGET. This separates that from its use as a test OBSERVABLE against a proposed c_3(q) shape.",
     "scope": "Scope-(a). No fit; no claim about (H1) either way."
   },
-  "scriptCommitSha": "c0a50e538acfacd921f6f9cc297dd352b02e3f1c",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "durationMs": 0
 }

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L778",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L778",
+      "ref": "docs/coordination/owner-rulings.md#L973",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L973",
       "quote": "Restate with unit hypotheses"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 778"
+      "note": "from owner-rulings.md line 973"
     }
   ],
   "summary": "The canonical quantum integer `qIntBalZ` and the Ocneanu weight `ocneanuWeight` are restated over a commutative ring with unit hypotheses (§7c)",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L778",
+  "targetLabel": "docs/coordination/owner-rulings.md#L973",
   "tags": {
     "roles": [
       "adjudicator",

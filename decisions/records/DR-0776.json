@@ -52,8 +52,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L84",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L84",
+      "ref": "docs/coordination/owner-rulings.md#L274",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L274",
       "quote": "Audit + name the pin as a fit"
     }
   ],
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 84"
+      "note": "from owner-rulings.md line 274"
     }
   ],
   "summary": "The proton pin of q₀ is named as a calibration with a Selected 12, not a value of the mass tower",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L84",
+  "targetLabel": "docs/coordination/owner-rulings.md#L274",
   "tags": {
     "roles": [
       "adjudicator",

@@ -42,12 +42,12 @@ tokens, `0` excluded-middle tactics, `0 sorry`).
    `W_Ah = H^{⊗ 3} ∘ CCZ ∘ H^{⊗ 3} ∘ CCZ` (`aharonovCircuit3`), prove its invariant-plane action
    `4 W_Ah u = -3 u - w`, `4 W_Ah w = 7 u - 3 w` (`(2 W_Ah² + 3 W_Ah + 2 I) u = 0`), and prove via
    parity induction (`ahQ k % 2 ≠ 0`) that `W_Ah^n |111⟩ ≠ |111⟩` for every `n ≥ 1`.
-4. **Polynomial-Overhead Total-Variation Compilation (`§4`, `toffoli_hadamard_computational_universality`):**
+4. **Reduction to a Per-Gate Compiler (`§4`, `toffoli_hadamard_computational_universality`):**
    Using Lagrange–Cauchy–Schwarz (`cauchy_schwarz_sq`), the square-root-free `L²` Minkowski
    triangle inequality (`L2Within_triangle`), the `L²`-to-Born total-variation inequality
    (`totalVariation_marginalBorn_le_of_L2Within`), and the division-free dyadic per-gate budget
    `δ = (s ^ 2) ^ T * ε` (`(T : R) * δ ≤ ε`), every `m`-qubit quantum circuit `C` of size `T` and
-   every `ε > 0` compiles to an `(m + 1)`-qubit Toffoli+Hadamard circuit of size
+   every `ε > 0` compiles, given a per-gate compiler `THUniversalGateCompiler`, to an `(m + 1)`-qubit Toffoli+Hadamard circuit of size
    `≤ T * c_SK * (T + logInvEps) ^ d` (polynomial in `T` and `log(1/ε)`) whose output Born
    distribution on the first `m` qubits is within `ε` of `C` in total variation.
 
@@ -1144,9 +1144,10 @@ structure THUniversalGateCompiler (R : Type*) [CommRing R] [LinearOrder R]
   compileGate_length : ∀ (g : Γ) (δ : R) (logInv : Nat),
     (compileGate g δ logInv).length ≤ c_SK * logInv ^ d
   /-- Per-gate `L²` operator-norm approximation accuracy `‖V_g Φ - U_g Φ‖₂ ≤ δ` on unit states
-  when `logInv` bounds `log₂(1/δ)`. -/
+  when `logInv` bounds `log₂(1/δ)`, that is `1 ≤ 2 ^ logInv * δ`. Without that premise the length
+  bound would not depend on `δ`, and over `ℝ` only gates realised exactly would have a compiler. -/
   compileGate_approx : ∀ (g : Γ) (δ : R) (logInv : Nat),
-    0 < δ → ∀ Φ : RealQState R (m + 1), normSq Φ = 1 →
+    0 < δ → 1 ≤ 2 ^ logInv * δ → ∀ Φ : RealQState R (m + 1), normSq Φ = 1 →
       L2Within (evalTHCircuit s (compileGate g δ logInv) Φ)
         (applyRealOp (encodeRealGate (gateKernel g)) Φ) δ
 
@@ -1184,7 +1185,8 @@ lemma compileCircuitUniform_append_singleton {R : Type*} [CommRing R] [LinearOrd
 /-- Telescopic `T`-step hybrid `L²` error bound (`‖V_C Φ₀ - U_C Φ₀‖₂ ≤ T · δ`). -/
 lemma compileCircuitUniform_L2Within {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] {s : R} (hs : 2 * s ^ 2 = 1) {m : Nat} {Γ : Type*}
-    (comp : THUniversalGateCompiler R s m Γ) {δ : R} (hδ : 0 < δ) (logInv : Nat) :
+    (comp : THUniversalGateCompiler R s m Γ) {δ : R} (hδ : 0 < δ) (logInv : Nat)
+    (hlog : 1 ≤ 2 ^ logInv * δ) :
     ∀ (C : List Γ) (Φ₀ : RealQState R (m + 1)),
       normSq Φ₀ = 1 →
       L2Within (evalTHCircuit s (compileCircuitUniform comp δ logInv C) Φ₀)
@@ -1211,7 +1213,7 @@ lemma compileCircuitUniform_L2Within {R : Type*} [CommRing R] [LinearOrder R]
       rw [evalTHCircuit_normSq_preserved hs, hΦ₀]
     have hstep1 : L2Within (evalTHCircuit s (comp.compileGate g δ logInv) VC)
         (applyRealOp (encodeRealGate (comp.gateKernel g)) VC) δ :=
-      comp.compileGate_approx g δ logInv hδ VC hVC_norm
+      comp.compileGate_approx g δ logInv hδ hlog VC hVC_norm
     have hih : L2Within VC UC ((C.length : R) * δ) := ih Φ₀ hΦ₀
     have hstep2 : L2Within (applyRealOp (encodeRealGate (comp.gateKernel g)) VC)
         (applyRealOp (encodeRealGate (comp.gateKernel g)) UC) ((C.length : R) * δ) := by
@@ -1225,21 +1227,22 @@ lemma compileCircuitUniform_L2Within {R : Type*} [CommRing R] [LinearOrder R]
     rw [← hrad]
     exact htri.2
 
-/-- **Proposition (`prop:toffoli-hadamard-universality` — Shi 2002 Thm. 1.2, Aharonov 2003 Thm. 1):**
-The Toffoli gate and the Hadamard gate together are universal for quantum computation in the
-computational sense: for every `m`-qubit quantum circuit `C : List Γ` of size `T = C.length` over a
+/-- **Universality, given a compiler (Shi 2002 Thm. 1.2, Aharonov 2003 Thm. 1):** for every `m`-qubit quantum circuit `C : List Γ` of size `T = C.length` over a
 universal gate set `Γ`, every normalized initial `m`-qubit state `ψ₀`, and every tolerance `ε > 0`
-(with logarithmic inverse scale `logInvEps`), there exists a concrete Toffoli + Hadamard circuit
+(with `1 ≤ 2 ^ logInvEps * ε`), there exists a concrete Toffoli + Hadamard circuit
 `C_TH : THCircuit (m + 1)` on `m + 1` qubits of size
 `C_TH.length ≤ T * c_SK * (T + logInvEps) ^ d` (polynomial in `T` and `log(1/ε)`) whose output Born
-distribution on the first `m` qubits is within `ε` of `C` in total variation. -/
+distribution on the first `m` qubits is within `ε` of `C` in total variation. This is the reduction to
+a per-gate compiler `comp`, over any ordered commutative ring. The compiler is constructed over `ℝ`
+in `QOU.Transcendental.InformationTheory.ToffoliHadamard`, whose theorem
+`toffoli_hadamard_universality` has no such hypothesis. -/
 theorem toffoli_hadamard_computational_universality
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {s : R} (hs : 2 * s ^ 2 = 1) {m : Nat} {Γ : Type*}
     (comp : THUniversalGateCompiler R s m Γ)
     (C : List Γ) (ψ₀ : ComplexQState R m)
     (hψ₀ : ∑ x : BitVec m, complexBorn ψ₀ x = 1)
-    {ε : R} (hε : 0 < ε) (logInvEps : Nat) :
+    {ε : R} (hε : 0 < ε) (logInvEps : Nat) (hlog : 1 ≤ 2 ^ logInvEps * ε) :
     ∃ C_TH : THCircuit (m + 1),
       C_TH.length ≤ C.length * (comp.c_SK * (C.length + logInvEps) ^ comp.d) ∧
       totalVariation s
@@ -1252,7 +1255,12 @@ theorem toffoli_hadamard_computational_universality
   refine ⟨C_TH, compileCircuitUniform_length_le comp δ (T + logInvEps) C, ?_⟩
   have hΦ₀_norm : normSq (encodeReal ψ₀) = 1 := by
     rw [normSq_encodeReal_eq_sum_complexBorn, hψ₀]
-  have hL2_T := compileCircuitUniform_L2Within hs comp hδ_pos (T + logInvEps) C
+  have hlogδ : 1 ≤ 2 ^ (T + logInvEps) * δ := by
+    have h2T : (2 : R) ^ T * (s ^ 2) ^ T = 1 := by rw [← mul_pow, hs, one_pow]
+    calc (1 : R) ≤ 2 ^ logInvEps * ε := hlog
+      _ = ((2 : R) ^ T * (s ^ 2) ^ T) * (2 ^ logInvEps * ε) := by rw [h2T, one_mul]
+      _ = 2 ^ (T + logInvEps) * δ := by rw [pow_add]; ring
+  have hL2_T := compileCircuitUniform_L2Within hs comp hδ_pos (T + logInvEps) hlogδ C
     (encodeReal ψ₀) hΦ₀_norm
   have hbudget : (T : R) * δ ≤ ε := dyadic_budget_mul_le hs hε T
   have hL2_ε : L2Within (evalTHCircuit s C_TH (encodeReal ψ₀))

@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L990",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L990",
+      "ref": "docs/coordination/owner-rulings.md#L1204",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1204",
       "quote": "Extend the Dec 7 rule to all … Theorems become symbolic in q; numbers move to 'Evaluation at q₀' paragraphs; windowed Lean goes to fsh-guts. One math PR, after this tap."
     },
     {
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 990"
+      "note": "from owner-rulings.md line 1204"
     }
   ],
   "summary": "The Dec 7 q₀-window rule extends to every Lean file: theorems stay symbolic in q, numbers at q₀ move to \"Evaluation at the input q₀\" paragraphs with no Lean, and windowed or…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L990",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1204",
   "tags": {
     "roles": [
       "adjudicator",
