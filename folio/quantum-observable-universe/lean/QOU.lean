@@ -23,6 +23,7 @@ import BraidKnotOctonion.CentralC2Transport
 import BraidKnotOctonion.CentralIdempotentInvolution
 import BraidKnotOctonion.CentralIdempotentLaurent
 import BraidKnotOctonion.CentralIdempotentSignTwist
+import BraidKnotOctonion.CoendRibbonFunctional
 import BraidKnotOctonion.ColLenRowLensBridge
 import BraidKnotOctonion.ColoredJonesRecurrence
 import BraidKnotOctonion.ColourComplexStructure
@@ -417,6 +418,12 @@ import HeckeTemperleyLieb.YoungTableaux
 import HeckeTemperleyLieb.q_oper_hecke
 import MathlibExt.BarParityZeta4Swap
 import MathlibExt.BesselAiry
+import MathlibExt.FibreCoend
+import MathlibExt.FibreCoendAntipode
+import MathlibExt.FibreCoendBraided
+import MathlibExt.FibreCoendFunctional
+import MathlibExt.FibreCoendFunctor
+import MathlibExt.FibreCoendTwist
 import MathlibExt.BindingQHermiteOscillator
 import MathlibExt.BlochSuslinAndGoncharovB3
 import MathlibExt.BoundedOrderWronskian

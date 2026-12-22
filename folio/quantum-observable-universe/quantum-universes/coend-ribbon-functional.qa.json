@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c60afce6fc58",
+          "ts": "a4cc218d2426",
+          "lean": "68e1053b7972",
+          "lean_statement": "e81e7113cf7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T20:32:07.487Z",
+        "reviewed_sha": "84813c4f0e8d55b356faa25ed650bd98f535285c",
+        "evidence": "Coend, Hopf structure, universal form and items 1-4 compared with QOU.CoendRibbon.universal_form, coend_ribbon_functional and twist_functional_pairing; the proof follows the same steps (matrix coefficients, act, act2, conv = composition). Kassel's ribbon and Drinfeld elements are cited, not used."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T20:32:07.487Z"
+}
