@@ -2,13 +2,13 @@
 # qou-avra
 $schema: bean/1.0.0
 title: 'q-Fourier mode-solve: fit D(m) cofactors to one Habiro element via contiguity ratio (root-of-unity spectrum)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-11T14:01:41Z
-updated_at: 2026-11-15T17:33:12Z
+updated_at: 2026-12-22T10:33:05Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -23,3 +23,5 @@ Evidence: Its basis, `docs/audits/2026-06-01-habiro-q-difference-mode-solve.md`,
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+_2026-12-22T10:33:05Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
