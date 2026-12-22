@@ -4,7 +4,7 @@ export default definition({
   label: "def:isotope-word",
   defines: ["isotope-word"],
   title: "Isotopes: atom words with a fixed proton block",
-  lean: { ref: "qou:QOU.BraidsAndKnots.IsotopeWord",
+  lean: { ref: "qou:QOU.BraidsAndKnots.IsotopeWord.isIsotope",
     validation: "leanok",
   },
   uses: [

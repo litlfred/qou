@@ -36,61 +36,12 @@
 
   General mathematics only: no measured number enters any statement.
 
-  Archimedean step: T2 exists_neg_of_eval_zero_of_deriv_neg
-
-  Per-theorem strangler (shard S1-nuclear): items 1 and 3 are group and finite-set
-  statements and live in `QOU.Core.BondRuleGeneralN`; this file keeps the sign of a real
-  polynomial just above `0` (item 2).
+  All of it is algebra over an ordered commutative ring or a group, so the proofs are in
+  `QOU.Core.BondRuleGeneralN`, including the sign of a polynomial just above `0`
+  (item 2), where the range of `x` is explicit. This module re-exports them.
 
   Ref: [leitner2026] thread "Prove the bond rule for any number of particles";
   builds on `QOU.Confinement.ChainLocalDP` (thread "Try polytope methods for
   three particles", PR #10243).
 -/
-import Mathlib.Algebra.Group.Commute.Basic
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import QOU.Confinement.ChainLocalDP
 import QOU.Core.BondRuleGeneralN
-
-namespace QOU.Confinement.BondRuleGeneralN
-
-open Polynomial
-
-/-! Items 1 and 3 (window correction, no adjacent-pair rule) are in
-`QOU.Core.BondRuleGeneralN` (same namespace). -/
-
-section Sign
-
-/-- **Sign just above `x = 0`, vanishing case.**  A real polynomial with
-`p 0 = 0` and `p' 0 < 0` is negative on some interval `(0, ε)`. -/
-theorem exists_neg_of_eval_zero_of_deriv_neg (p : ℝ[X]) (h0 : p.eval 0 = 0)
-    (h1 : p.derivative.eval 0 < 0) :
-    ∃ ε > 0, ∀ x : ℝ, 0 < x → x < ε → p.eval x < 0 := by
-  have hdvd : X ∣ p := by
-    rw [X_dvd_iff, coeff_zero_eq_eval_zero, h0]
-  obtain ⟨r, rfl⟩ := hdvd
-  have hr0 : r.eval 0 < 0 := by
-    simpa [derivative_mul] using h1
-  have hev : ∀ᶠ x in nhds (0 : ℝ), r.eval x < 0 :=
-    r.continuous.continuousAt.eventually_lt continuousAt_const hr0
-  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hev
-  refine ⟨ε, hε, fun x hx hxε => ?_⟩
-  have hrx : r.eval x < 0 := hball (by rw [Real.dist_eq, sub_zero, abs_of_pos hx]; exact hxε)
-  simpa [eval_mul] using mul_neg_of_pos_of_neg hx hrx
-
-/-- **Sign just above `x = 0`, positive case.**  A real polynomial with `p 0 > 0`
-is positive on some interval `[0, ε)`. -/
-theorem exists_pos_of_eval_pos (p : ℝ[X]) (h0 : 0 < p.eval 0) :
-    ∃ ε > 0, ∀ x : ℝ, 0 ≤ x → x < ε → 0 < p.eval x := by
-  have hev : ∀ᶠ x in nhds (0 : ℝ), 0 < p.eval x :=
-    continuousAt_const.eventually_lt p.continuous.continuousAt h0
-  obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hev
-  exact ⟨ε, hε, fun x hx hxε =>
-    hball (by rw [Real.dist_eq, sub_zero, abs_of_nonneg hx]; exact hxε)⟩
-
-end Sign
-
-
-end QOU.Confinement.BondRuleGeneralN

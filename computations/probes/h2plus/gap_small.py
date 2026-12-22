@@ -13,6 +13,7 @@ import certified_separated as CS  # noqa: E402
 import certify_c5_residual as C5  # noqa: E402
 import validated_radial as VR  # noqa: E402
 from certify_c5_expect import sqrt_up  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 
 
 def gap_cell_small(R0, R1, beta, N_ang=12):
@@ -74,5 +75,5 @@ if __name__ == "__main__":
            "below": {"R_max": "1/50", "level_lower_bound": str(united_atom_level(F(1, 50)))},
            "cells": [{"R": [str(a), str(b)], "beta": str(c)} for a, b, c in cells],
            "seconds": int(time.time() - t0), "allPassed": True}
-    (HERE / "h2plus-gap-small.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / "h2plus-gap-small.witness.json").write_text(json.dumps(q0_stamped(out, "independent", "atomic problem at classical coupling; the producer never reads q0"), indent=1) + "\n")
     print(len(cells), "cells; worst beta", min(c for _, _, c in cells), "seconds", out["seconds"])

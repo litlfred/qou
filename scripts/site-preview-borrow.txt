@@ -1,0 +1,16 @@
+# Whole-site data a preview takes from the live site, unless the branch changes
+# its sources. Read by scripts/site-preview-trim.py (its docstring has the rules).
+# One per line: a path or glob under the site root, then the sources it is built
+# from (fnmatch globs from the repository root, where * also matches /), or `-`
+# when nothing in the branch builds it. A step that builds it is also a source.
+#
+# The work plan lives on its own branch, not on the previewed one.
+en/beans                               -
+todo-items                             -
+# Whole-paper Word and PDF files. The PDF is the one main last published.
+en/*/export                            -
+en/folio-assistant-core/bibliography   folio/references/* library/*
+en/folio-assistant-core/glossary       glossary/*
+assets/library/realisations            library/* folio/*.lean
+en/rust-api                            crates/* scripts/build-rust-api-site.py tool-defs/crates.json
+en/python-api                          tools/* computations/*.py scripts/site-step.sh
