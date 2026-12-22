@@ -1,6 +1,9 @@
 import QOU.MassTheory.ColouredJonesQHolonomic
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Algebra.Polynomial.Monic
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
+import Mathlib.LinearAlgebra.Dimension.Finite
 
 /-!
 # Closure properties of `q`-holonomic sequences — first bricks
@@ -123,5 +126,187 @@ theorem isQHolonomic_of_eventually (q : R) {J : ℕ → R} (P : QDiffOp R) (N : 
         rw [hm, eval_prod]
         exact Finset.prod_eq_zero (Finset.mem_range.mpr (not_le.mp hn)) (by simp)
       simp [hz]
+
+/-! ## Closure under sums, over an integral domain -/
+
+section SumClosure
+
+variable {K : Type*} [CommRing K] [IsDomain K]
+
+/-- **Normal form.** An annihilating operator can be cut at its top nonzero coefficient:
+`∑_{j ≤ t} a_j(q^n) J(n+j) = 0` for all `n`, with `a_t ≠ 0` (here `t = 0` is allowed). -/
+omit [IsDomain K] in
+theorem exists_top_recurrence {q : K} {J : ℕ → K} (P : QDiffOp K) (hP : P.Annihilates q J) :
+    ∃ t : ℕ, ∃ a : ℕ → K[X], a t ≠ 0 ∧
+      ∀ n, ∑ j ∈ Finset.range (t + 1), (a j).eval (q ^ n) * J (n + j) = 0 := by
+  classical
+  let a : ℕ → K[X] := fun j => if h : j < P.order + 1 then P.coeff ⟨j, h⟩ else 0
+  set S := (Finset.range (P.order + 1)).filter (fun j => a j ≠ 0) with hS
+  have hne : S.Nonempty := by
+    obtain ⟨j₀, hj₀⟩ := P.nontrivial
+    refine ⟨j₀.val, Finset.mem_filter.mpr ⟨Finset.mem_range.mpr j₀.isLt, ?_⟩⟩
+    simpa [a, j₀.isLt] using hj₀
+  have ht := Finset.mem_filter.mp (S.max'_mem hne)
+  rw [Finset.mem_range] at ht
+  refine ⟨S.max' hne, a, ht.2, fun n => ?_⟩
+  have h := hP n
+  simp only [QDiffOp.act] at h
+  have hbig : ∑ j ∈ Finset.range (P.order + 1), (a j).eval (q ^ n) * J (n + j) = 0 := by
+    rw [← Fin.sum_univ_eq_sum_range (fun j => (a j).eval (q ^ n) * J (n + j))]
+    rw [← h]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp [a, j.isLt]
+  rw [← hbig]
+  have hlt := ht.1
+  refine Finset.sum_subset (fun x hx => ?_) fun j hj hnot => ?_
+  · rw [Finset.mem_range] at hx ⊢
+    omega
+  have hj' : a j = 0 := by
+    by_contra hne'
+    have hmem : j ∈ S := Finset.mem_filter.mpr ⟨hj, hne'⟩
+    have := S.le_max' j hmem
+    rw [Finset.mem_range] at hnot
+    omega
+  simp [hj']
+
+/-- **Every shift is a polynomial combination of the first `t` values**, up to a nonzero
+polynomial factor: for each `k` there are `E ≠ 0` and `r_i` with
+`E(q^n) J(n+k) = ∑_{i<t} r_i(q^n) J(n+i)` for all `n`. -/
+theorem shift_rep {q : K} (hq : q ≠ 0) {J : ℕ → K} (t : ℕ) (a : ℕ → K[X]) (ha : a t ≠ 0)
+    (hrec : ∀ n, ∑ j ∈ Finset.range (t + 1), (a j).eval (q ^ n) * J (n + j) = 0) :
+    ∀ k, ∃ E : K[X], E ≠ 0 ∧ ∃ r : Fin t → K[X],
+      ∀ n, E.eval (q ^ n) * J (n + k) = ∑ i : Fin t, (r i).eval (q ^ n) * J (n + i) := by
+  classical
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  by_cases hk : k < t
+  · refine ⟨1, one_ne_zero, fun i => if (i : ℕ) = k then 1 else 0, fun n => ?_⟩
+    rw [Finset.sum_eq_single ⟨k, hk⟩]
+    · simp
+    · intro b _ hb
+      have : (b : ℕ) ≠ k := fun h => hb (Fin.ext h)
+      simp [this]
+    · simp
+  · push_neg at hk
+    set s := k - t with hs
+    have hsub : ∀ j : Fin t, ∃ E : K[X], E ≠ 0 ∧ ∃ r : Fin t → K[X],
+        ∀ n, E.eval (q ^ n) * J (n + (s + j)) = ∑ i : Fin t, (r i).eval (q ^ n) * J (n + i) :=
+      fun j => ih (s + j) (by omega)
+    choose E hE r hr using hsub
+    have hreg : IsRegular (q ^ s) := isRegular_of_ne_zero (pow_ne_zero s hq)
+    refine ⟨(a t).comp (C (q ^ s) * X) * ∏ j : Fin t, E j,
+      mul_ne_zero (comp_C_mul_X_ne_zero hreg ha)
+        (Finset.prod_ne_zero_iff.mpr fun j _ => hE j),
+      fun i => -∑ j : Fin t, (a j).comp (C (q ^ s) * X)
+          * (∏ j' ∈ Finset.univ.erase j, E j') * r j i, fun n => ?_⟩
+    have hev : ∀ p : K[X], (p.comp (C (q ^ s) * X)).eval (q ^ n) = p.eval (q ^ (n + s)) := by
+      intro p
+      rw [eval_comp, eval_mul, eval_C, eval_X, pow_add, mul_comm]
+    have h := hrec (n + s)
+    rw [Finset.sum_range_succ, ← Fin.sum_univ_eq_sum_range
+      (fun j => (a j).eval (q ^ (n + s)) * J (n + s + j)) t] at h
+    have hkt : n + s + t = n + k := by omega
+    rw [hkt] at h
+    -- each lower term through its representation
+    have hlow : ∀ j : Fin t, (∏ j' : Fin t, E j').eval (q ^ n) * J (n + s + j)
+        = (∏ j' ∈ Finset.univ.erase j, E j').eval (q ^ n)
+            * ∑ i : Fin t, (r j i).eval (q ^ n) * J (n + i) := by
+      intro j
+      rw [← hr j n, ← Finset.mul_prod_erase Finset.univ E (Finset.mem_univ j), eval_mul,
+        add_assoc]
+      ring
+    simp only [eval_mul, eval_neg, eval_finset_sum, hev]
+    calc (a t).eval (q ^ (n + s)) * (∏ j : Fin t, E j).eval (q ^ n) * J (n + k)
+        = (∏ j : Fin t, E j).eval (q ^ n) * ((a t).eval (q ^ (n + s)) * J (n + k)) := by ring
+      _ = (∏ j : Fin t, E j).eval (q ^ n)
+            * -(∑ j : Fin t, (a j).eval (q ^ (n + s)) * J (n + s + j)) := by
+          rw [eq_neg_of_add_eq_zero_right h]
+      _ = -∑ j : Fin t, (a j).eval (q ^ (n + s))
+            * ((∏ j' : Fin t, E j').eval (q ^ n) * J (n + s + j)) := by
+          rw [mul_neg, Finset.mul_sum]
+          exact congrArg Neg.neg (Finset.sum_congr rfl fun j _ => by ring)
+      _ = -∑ j : Fin t, (a j).eval (q ^ (n + s)) * ((∏ j' ∈ Finset.univ.erase j, E j').eval (q ^ n)
+            * ∑ i : Fin t, (r j i).eval (q ^ n) * J (n + i)) := by
+          simp only [hlow]
+      _ = ∑ i : Fin t, -(∑ j : Fin t, (a j).eval (q ^ (n + s))
+            * (∏ j' ∈ Finset.univ.erase j, E j').eval (q ^ n) * (r j i).eval (q ^ n))
+            * J (n + i) := by
+          simp only [Finset.mul_sum, Finset.sum_mul, neg_mul, Finset.sum_neg_distrib]
+          rw [Finset.sum_comm]
+          refine congrArg Neg.neg (Finset.sum_congr rfl fun i _ =>
+            Finset.sum_congr rfl fun j _ => by ring)
+      _ = _ := by simp only [eval_prod]
+
+/-- **Closure under sums.** Over an integral domain with `q ≠ 0`, the sum of two `q`-holonomic
+sequences is `q`-holonomic. The shifts `0, …, t₁ + t₂ + 1` of the sum are, after a common nonzero
+polynomial factor, `K[Q]`-combinations of the `t₁ + t₂` first values of the two sequences; so
+`t₁ + t₂ + 1 + 1` vectors in a free module of rank `t₁ + t₂` are dependent, and the dependence is the
+operator. -/
+theorem isQHolonomic_add {q : K} (hq : q ≠ 0) {J₁ J₂ : ℕ → K}
+    (h₁ : IsQHolonomic K q J₁) (h₂ : IsQHolonomic K q J₂) :
+    IsQHolonomic K q (fun n => J₁ n + J₂ n) := by
+  classical
+  obtain ⟨P₁, hP₁⟩ := h₁
+  obtain ⟨P₂, hP₂⟩ := h₂
+  obtain ⟨t₁, a₁, ha₁, hrec₁⟩ := exists_top_recurrence P₁ hP₁
+  obtain ⟨t₂, a₂, ha₂, hrec₂⟩ := exists_top_recurrence P₂ hP₂
+  have rep₁ := shift_rep hq t₁ a₁ ha₁ hrec₁
+  have rep₂ := shift_rep hq t₂ a₂ ha₂ hrec₂
+  choose E₁ hE₁ r₁ hr₁ using fun k : Fin (t₁ + t₂ + 1 + 1) => rep₁ k
+  choose E₂ hE₂ r₂ hr₂ using fun k : Fin (t₁ + t₂ + 1 + 1) => rep₂ k
+  let F : Fin (t₁ + t₂ + 1 + 1) → K[X] := fun k => E₁ k * E₂ k
+  have hF : ∀ k, F k ≠ 0 := fun k => mul_ne_zero (hE₁ k) (hE₂ k)
+  let G : K[X] := ∏ k, F k
+  let c : Fin (t₁ + t₂ + 1 + 1) → (Fin t₁ ⊕ Fin t₂ → K[X]) := fun k =>
+    Sum.elim (fun i => E₂ k * r₁ k i * ∏ k' ∈ Finset.univ.erase k, F k')
+      (fun i => E₁ k * r₂ k i * ∏ k' ∈ Finset.univ.erase k, F k')
+  let v : ℕ → (Fin t₁ ⊕ Fin t₂ → K) := fun n => Sum.elim (fun i => J₁ (n + i)) (fun i => J₂ (n + i))
+  have hrep : ∀ (k : Fin (t₁ + t₂ + 1 + 1)) (n : ℕ), G.eval (q ^ n) * (J₁ (n + k) + J₂ (n + k))
+      = ∑ x, (c k x).eval (q ^ n) * v n x := by
+    intro k n
+    rw [Fintype.sum_sum_type]
+    simp only [c, v, Sum.elim_inl, Sum.elim_inr, eval_mul]
+    have hG : G = F k * ∏ k' ∈ Finset.univ.erase k, F k' :=
+      (Finset.mul_prod_erase Finset.univ F (Finset.mem_univ k)).symm
+    rw [hG, eval_mul]
+    simp only [F, eval_mul]
+    have e1 := hr₁ k n
+    have e2 := hr₂ k n
+    calc (E₁ k).eval (q ^ n) * (E₂ k).eval (q ^ n) * (∏ k' ∈ Finset.univ.erase k, F k').eval (q ^ n)
+          * (J₁ (n + k) + J₂ (n + k))
+        = (E₂ k).eval (q ^ n) * (∏ k' ∈ Finset.univ.erase k, F k').eval (q ^ n)
+            * ((E₁ k).eval (q ^ n) * J₁ (n + k))
+          + (E₁ k).eval (q ^ n) * (∏ k' ∈ Finset.univ.erase k, F k').eval (q ^ n)
+            * ((E₂ k).eval (q ^ n) * J₂ (n + k)) := by ring
+      _ = _ := by
+        rw [e1, e2, Finset.mul_sum, Finset.mul_sum]
+        congr 1 <;> exact Finset.sum_congr rfl fun i _ => by ring
+  have hdep : ¬ LinearIndependent K[X] c := by
+    intro hli
+    have hle := LinearIndependent.fintype_card_le_finrank hli
+    rw [Module.finrank_fintype_fun_eq_card, Fintype.card_sum, Fintype.card_fin,
+      Fintype.card_fin, Fintype.card_fin] at hle
+    omega
+  rw [Fintype.not_linearIndependent_iff] at hdep
+  obtain ⟨g, hg, k₀, hk₀⟩ := hdep
+  have hG0 : G ≠ 0 := Finset.prod_ne_zero_iff.mpr fun k _ => hF k
+  refine ⟨⟨t₁ + t₂ + 1, by omega, fun k => g k * G, ⟨k₀, mul_ne_zero hk₀ hG0⟩⟩, fun n => ?_⟩
+  simp only [QDiffOp.act]
+  have hx : ∀ x, ∑ k, g k * c k x = 0 := by
+    intro x
+    have := congrFun hg x
+    simpa [Finset.sum_apply] using this
+  calc ∑ k : Fin (t₁ + t₂ + 1 + 1), (g k * G).eval (q ^ n) * (J₁ (n + k) + J₂ (n + k))
+      = ∑ k : Fin (t₁ + t₂ + 1 + 1), (g k).eval (q ^ n) * ∑ x, (c k x).eval (q ^ n) * v n x := by
+        refine Finset.sum_congr rfl fun k _ => ?_
+        rw [eval_mul, mul_assoc, hrep k n]
+    _ = ∑ x, (∑ k, g k * c k x).eval (q ^ n) * v n x := by
+        simp only [Finset.mul_sum, eval_finset_sum, eval_mul, Finset.sum_mul]
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun k _ => by ring
+    _ = 0 := by simp [hx]
+
+end SumClosure
 
 end QOU.MassTheory.ColouredJonesQHolonomic
