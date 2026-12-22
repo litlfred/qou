@@ -2,13 +2,13 @@
 # qou-x09d
 $schema: bean/1.0.0
 title: 'GAP: derive the exterior-quotient antisymmetry (sign on Λ²V, Hecke relation, Λ²W ≅ Wᘁ)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - 8f-decide
 created_at: 2026-11-27T20:00:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:03:21Z
 parent: qou-x08k
 ---
 
@@ -41,3 +41,6 @@ Open (keep this bean open until the math closes):
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claim
+Claimed by thread "Clear stalled milestone items, part 2". Working the two open points: loop positivity, and item 4 (multi-fibre groupoid).

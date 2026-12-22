@@ -2,7 +2,7 @@
 # qou-rhs1
 $schema: bean/1.0.0
 title: 'STRANGLE: RH-thread analytic modules admitted over the per-theorem ratchet (Carlson, ζ growth, Hasse convergence, ...)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - rh
     - paper-qou
 created_at: 2026-12-04T22:35:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:03:21Z
 parent: qou-tnz0
 ---
 
@@ -60,3 +60,6 @@ Current per-theorem debt on origin/main 82523a7fc5a: HasseConvergence 13 (was 26
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claim
+Claimed by thread "Clear stalled milestone items, part 2". Re-measuring the per-theorem debt on current main first.
