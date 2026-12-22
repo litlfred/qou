@@ -2,14 +2,14 @@
 # qou-fi1p
 $schema: bean/1.0.0
 title: DeuteronKernel.bondL's writhe sign is opposite to InterfaceScalar's — latent, 3.57x on the mirror split
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-09-13T10:54:22Z
-updated_at: 2026-11-27T14:18:31Z
+updated_at: 2026-12-22T11:40:48Z
 parent: qou-v2om
 ---
 
@@ -118,3 +118,5 @@ Status unchanged. Math or content, not a chore. Lean-formalisation group: card "
 
 ## 2026-12-15 — held (owner tap "A. Hold it, move on to sl3", 16:35Z)
 The sign of bondL (DeuteronTwoBodyKernel.lean:209) vs the +1/2 power of InterfaceScalar is not fixed now: both carriers rest on the superseded pp/nn letter assignment (γγ / V(2)³ ruling 2026-12-14). Resume once the bond-letter rewrite lands; flipping today would break bondL_strictMono on a superseded assignment.
+
+_2026-12-22T11:40:48Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
