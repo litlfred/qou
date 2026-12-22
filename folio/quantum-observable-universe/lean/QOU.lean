@@ -6379,6 +6379,8 @@ import QOU.Transcendental.Realisation.CutArithmeticSignedRealisation
 import QOU.Transcendental.Realisation.CutOrderRealisation
 import QOU.Transcendental.Realisation.CutRealisation
 import QOU.Transcendental.Realisation.KestenNormRealisation
+import QOU.Transcendental.Realisation.KestenNormRealisation.HalfLineNormEqTwo
+import QOU.Transcendental.Realisation.KestenNormRealisation.FusionNormLe
 import QOU.Transcendental.Realisation.ModularSlotRealisation
 import QOU.Transcendental.Realisation.ModularSlotRealisation.QOscTermFibreK
 import QOU.Transcendental.Realisation.ModularSlotRealisation.QOscTermFibreN
