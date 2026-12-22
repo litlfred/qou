@@ -94,3 +94,21 @@ A Steinberg/Rogers route on complex factors (1-ζ^k X) does not integrate direct
 Parent set to `qou-gwte`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.
 
 _2026-12-22T20:00:13Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PROOF FOUND of I_n(1) = pi^2/(4n), for every real n > 1 (numerics agree to 22 digits at n = 2.5, 5); Lean in progress.
+Curve: (1-t^n)/(1-t) = (1+y^n)/(1+y), 0<t<1, y>1; a = -log t, b = log y, J = area under b(a).
+Put kappa = (1-t)/(1+y) = (1-t^n)/(1+y^n) and theta = (a + kappa b) dkappa/(kappa(1-kappa)). Since dkappa/(kappa(1-kappa)) = dlog((1-t)/(t+y)) and dkappa/(1-kappa) = -dlog((t+y)/(1+y)),
+theta = a dlog(1-t) + b dlog(1+y) - (a+b) dlog(t+y) = dG + b da, where G(a,b) = P(a) - E(b) + E(a+b) - ab, P' = a/(e^a - 1), E' = c/(e^c + 1).
+kappa is the same at (a,b) and (na,nb), and theta is linear in (a,b), so theta(na,nb) = n theta(a,b). Integrating along the curve: Delta G(na,nb) + n^2 J = n (Delta G(a,b) + J).
+At a=0 (b finite) G = 0; at a -> infinity, b -> 0, G -> P(inf) + E(inf) = pi^2/6 + pi^2/12 = pi^2/4, for both points. Hence (n^2 - n) J = (n-1) pi^2/4.
+This settles the side identity only. The bean's main goal (the connection on E_i) stays open.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+LEAN DONE for the side identity: QOU/Transcendental/MathlibExt/TwoPowerCurveArea.lean (TwoPowerCurve.integral_log_div_eq, every real n > 1; exists_isPowerCurve, IsPowerCurve.integrableOn), standard axioms, 14 ratchets clean. Patch: /mnt/project-files/open-conjectures-lane/two-power-curve-area.patch (on top of six-one-recursion.patch). Awaits the owner's card, issue #17575. The bean's main goal, the connection on E_i, stays open; released to todo.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Correction: the curve-area theorem has its own issue, #17606 (not #17575). Owner approved one PR for it, 2026-12-22 20:29Z.

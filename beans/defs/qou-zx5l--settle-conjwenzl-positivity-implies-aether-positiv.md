@@ -2,13 +2,13 @@
 # qou-zx5l
 $schema: bean/1.0.0
 title: 'Settle conj:wenzl-positivity-implies-aether-positivity: Wenzl positivity at $q_0$ implies aether $C^*$-Frobenius positivity'
-status: in-progress
+status: completed
 type: task
 tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:29Z
-updated_at: 2026-12-22T18:07:00Z
+updated_at: 2026-12-22T20:35:00Z
 parent: b9cj
 ---
 
@@ -23,3 +23,7 @@ DISPROVED as stated, in Lean, not yet in a PR (patch: /mnt/project-files/open-co
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Owner approved (card tap 17:29:58Z 2026-12-22, DR-1843). PR #17444 is open and with the merge steward; complete this bean when it merges. The paper page itself is unchanged there, because PR #14979 had replaced the conjecture by prop:haploid-aether-q-system; the counterexample proposition follows in its own PR (card tap 17:55:13Z).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17444 merged to main (826917c19c, 2026-12-22). Done.

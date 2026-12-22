@@ -8,7 +8,7 @@ tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:34Z
-updated_at: 2026-12-22T18:07:00Z
+updated_at: 2026-12-22T20:35:00Z
 parent: b9cj
 ---
 
@@ -27,3 +27,7 @@ Included in the owner card of 2026-12-22 on the dilogarithm limit, as a Lean-onl
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Owner approved (card tap 17:51:27Z 2026-12-22, "Open it, make it a theorem"). The PR is prepared (patch: /mnt/project-files/open-conjectures-lane/pr2-dilogarithm-theorem.patch) and opens when #17444 merges, because both use the same branch. Complete this bean when it merges.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17630 open (issue #17545), owner approved; complete when it merges.

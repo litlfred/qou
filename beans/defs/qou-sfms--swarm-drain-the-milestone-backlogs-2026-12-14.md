@@ -625,3 +625,6 @@ qou-s8gi (6_1 recursion) and qou-fl77 (Tait edge weight) both proved; one owner 
 2026-12-22 20:35Z (lane R5-N7): PR #17613 with the merge steward (Klein, Khesin, DeTurck-Gluck on R^3, unknotting by crossing changes, residue theorem, twelve corrected Lean links). Proved since and waiting for one owner card: Hermite-Lindemann with pi and Baker for rational coefficients (qou-hlr1), Zagier's bound (qou-kzs1), the method of moments (qou-mfs1), the hexagon's even depth-one values (qou-hxg1).
 
 ## 2026-12-22 — R5-N1: second batch is PR #17618; Toledano Laredo Theorem 6.5 proved for any number of columns (local)
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17444 merged. PR #17630 (dilogarithm theorem) with the merge steward. Approved and waiting for the branch: counterexample proposition + shell-conjecture fix; 6_1 recursion + Tait weight (#17575); pi^2/(4n) curve area, proved in Lean for every real n > 1 (#17606).

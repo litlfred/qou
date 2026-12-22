@@ -2,13 +2,13 @@
 # qou-e1uf
 $schema: bean/1.0.0
 title: 'Constructive 6: moments and q-CLT as combinatorial identities'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - constructive
 created_at: 2026-11-27T14:50:13Z
-updated_at: 2026-12-22T18:07:00Z
+updated_at: 2026-12-22T20:35:00Z
 parent: qou-dk7p
 ---
 
@@ -37,3 +37,7 @@ Steps 3 to 5 proved in Lean, not yet in a PR (patch: /mnt/project-files/open-con
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Owner approved (card tap 17:29:58Z 2026-12-22, DR-1843). PR #17444 is open and with the merge steward; complete this bean when it merges. The paper page itself is unchanged there, because PR #14979 had replaced the conjecture by prop:haploid-aether-q-system; the counterexample proposition follows in its own PR (card tap 17:55:13Z).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17444 merged to main (826917c19c, 2026-12-22). Done.
