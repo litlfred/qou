@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T04:14:19Z
-updated_at: 2026-12-22T16:17:18Z
+updated_at: 2026-12-22T16:18:15Z
 parent: qou-59vq
 ---
 
@@ -122,3 +122,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8394, closed o
 
 
 - 2026-12-22 drum thread: claim released after checking main. No Lean Murnaghan–Nakayama rule for Hecke characters exists. The general-n per-block characters are available as traces of the seminormal representations (`seminormalRepEndOf`, and trace_restrict for branching once lane 2's PR lands), but the closed form (Jing–Liu) is a substantial formalisation. Left for a dedicated lane.
+
+
+
+2026-12-22 16:18Z (T3 braid thread): main has no real Hecke Murnaghan–Nakayama rule. qmn_recursive_memoized.lean carries it only as a class field.
