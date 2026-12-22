@@ -2,13 +2,13 @@
 # rtkb
 $schema: bean/1.0.0
 title: 'RT-3: Kirby calculus (surgery presentation + Kirby-move invariance of the RT sum)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-12-07T19:30:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-o9ge
 ---
 
@@ -53,3 +53,6 @@ Branch `claude/rtxm-kirby2-20261207`, file `BraidKnotOctonion/KirbyPlumbingTree.
 - Σ(2,3,5): `PTree.linkMat`, `e8Tree`, `e8_linkMat_mul_inv`, `isUnit_det_linkMat_e8`, `H1_e8_subsingleton`; star (−1;−2,−3,−5): `isUnit_det_linkMat_star235` (opposite orientation in Neumann normal form; only homology proved).
 - Instance `tlPlumbing` (SU(2)_k over any field with primitive 4(k+2)-th root); `qIntBal_succ_ne_zero`.
 - Still open: signature b± (Sylvester inertia not in Mathlib); `RTKirbyInvariance` for arbitrary links (bean rttg).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

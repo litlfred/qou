@@ -2,7 +2,7 @@
 # qou-pqmw
 $schema: bean/1.0.0
 title: Add disclosure — 78 bare projections currently exempt (tracked, triage pending)
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
@@ -10,7 +10,7 @@ tags:
     - issue-2472
     - reorg-2026-10-04
 created_at: 2026-08-10T01:47:54Z
-updated_at: 2026-12-15T13:48:16Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-6qbv
 ---
 
@@ -400,3 +400,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 Drain queue 1 -> 0: H2S holonomy conjecture refuted at ⟨1,0⟩ (not_h2sAngleS3HolonomyConjecture_one_zero) and opening_eq_holonomy_of_conj disclosed, PR #14710.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,11 +2,11 @@
 # qou-4f8t
 $schema: bean/1.0.0
 title: Pre-register the gamma-gamma pair-creation / two-nucleon tower vertex (owner ask 2026-10-11, undelivered)
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-11-14T07:02:23Z
-updated_at: 2026-12-19T13:46:51Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-10v9
 ---
 
@@ -75,3 +75,6 @@ The parity-letter open item is superseded by the 2026-12-03 and 2026-12-18 rulin
 
 ## 2026-12-19 run (probe local until PR 15911 merges)
 Prereg f0b42b212, probe run with no amendments. H1: reading 3 holds in every flavour sector (58 one-nucleon words, 32 two-nucleon words, all levels, q = 11/10, 23/20, q0). H2: R-matrix equals the Kostka formula exactly (1276/1276). H3: m = 3 p/n split equals front G exactly. Mirror identity S_(b,a) = q^(2(a-b)) S_(a,b) holds for every word, so the word cannot tell p from n beyond the pivotal factor. H4: the interface V5^3 moves the m = 6 sectors only at h-order 4 (48/48). Files: /mnt/project-files/qou-4f8t-flavour-sector-tower/. Next: fresh PR after 15911 merges; optional bean for a general-n Lean mirror/Kostka identity.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

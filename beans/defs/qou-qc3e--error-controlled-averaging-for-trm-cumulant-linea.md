@@ -2,13 +2,13 @@
 # qou-qc3e
 $schema: bean/1.0.0
 title: 'Error-controlled averaging for tr_M at many strands: cumulant linearity, cited Berry-Esseen, transfer matrix'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - qclt
 created_at: 2026-11-29T12:00:00Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-dk7p
 ---
 
@@ -81,3 +81,6 @@ Parent `qou-e1uf` -> `qou-dk7p`. The old parent `qou-e1uf` is a task; its parent
 
 ## 2026-12-03 — triage (dk7p dispatch)
 Last touched 2026-11-29, and no open PR cites it. Child qou-4r7y is advanced in PR #10949: the cumulant series sums to log τ_n(e^{tS_n}) for |t| < 1/(24eA), uniformly in n, and (1/n)·log → the slope series Σ c_r t^r/r!. Still open: (D) N_k = k·T_{2k−1}/2^{k−1} (discrete bijection / Entringer recursion), C2 (odd windows), and FMN Cor 30 as stated (cited). (D) was not attempted this session. Keep in-progress. Do not close: C1/C2 are open conjectures.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,14 +2,14 @@
 # qou-wka6
 $schema: bean/1.0.0
 title: DP-7 Chen iterated sums and GRT exponential over R
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - constructive
     - divided-powers
 created_at: 2026-11-29T14:24:43Z
-updated_at: 2026-12-07T04:25:47Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-ifwe
 ---
 
@@ -24,3 +24,6 @@ LiftingDescent/ChenMultiplicativeIntegralBridge (wordProd x w / |w|!; the word-p
 - **2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR):** Chen part done in PR #12754 (issue #12753): ChenDividedPowerSignature.lean, DP group-likeness + concatenation over CommRing via Hurwitz lift C(S w)·γ_|w|. GRT exponential (ExpHalfTrunc/GRTFlow) next.
 
 - **2026-12-07 (session_01Qmmkt7b4Fs8C9ztoj6BeGR), GRT triage:** GRTFlow/ExpHalfTrunc are not a mechanical restatement. The rational associator has genuine denominators (phiPoly (1/24)), the doubling lemma evaluates at x ∈ ℚ and inverts 2^j − 2, and Exp(y) = Σ L_y^k(1)/k! is integral only if L_y has divided powers on the free algebra, which is a research question. The division-free form k!·e_k = L_y^k(1) is already factorial_smul_expTerm. Owner card posted: keep over ℚ, or attempt the integral DP form.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

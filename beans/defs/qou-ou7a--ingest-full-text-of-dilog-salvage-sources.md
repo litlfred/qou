@@ -2,14 +2,14 @@
 # qou-ou7a
 $schema: bean/1.0.0
 title: Ingest full text of the dilog-salvage sources into library/ (located, not fetched)
-status: in-progress
+status: todo
 type: task
 priority: low
 tags:
     - ingestion
     - library
 created_at: 2026-12-10T19:20:00Z
-updated_at: 2026-12-19T15:20:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-1qhv
 ---
 
@@ -26,3 +26,6 @@ Thread "Finish library ingests and translations" (claimed under qou-nr6r).
 - `arxiv-q-alg-9503005v1` (Kashaev, assumed 1991-2003) and `arxiv-1609.05557v1` (Gangl, non-exclusive distribution): recorded by reference, no text, paraphrased result index.
 - PDFs in litlfred/qou-private branch `claude/dilog-salvage-pdfs-2026-12-19` (needs merging there).
 - Still open: the two Ohtsuki journal papers, no open copy reachable. Owner decides qou-private copy or fair-use snapshot of the cited theorem. Bean stays open until #15982 merges and those two are settled.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

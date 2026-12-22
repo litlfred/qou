@@ -2,7 +2,7 @@
 # qou-ct0m
 $schema: bean/1.0.0
 title: 'M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - hyperbolic-geometry
     - 3-manifolds
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-01T14:59:46Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-dxbw
 ---
 
@@ -88,3 +88,6 @@ Poincare-polyhedron part delivered: P4h #14921 (fundamental domain), P5 #14934 (
 Claimed (backup qou-eao2). Re-ran the gap audit: AngleStructure (QOU/Observations/AngleStructureFeasibility.lean) is still uninhabited, and its sufficiency carrier `AngleStructureFeasibilityContext` has no consumers.
 Finding: that carrier's field is FALSE as a general statement, so it cannot be Rivin's theorem. Counterexample, sorry-free and lean-direct exit 0 (axioms propext, Classical.choice, Quot.sound): V = Fin 2, E = Fin 5, star 0 = {0,1,2}, star 1 = all five. Hall expansion holds (3>2, 5>2, 5>4, by decide), yet vertex sums force A3 + A4 = 0, contradicting positivity. So `¬ Nonempty (AngleStructureFeasibilityContext (Fin 2) (Fin 5) R starCex pi hpi)` for every ordered ring R. The model lets an edge meet any number of vertices; Rivin's setting (each edge meets two vertices, and the cutset condition rather than Hall expansion) is not what the class states.
 File: /mnt/project-files/handoff/ct0m-rivin-carrier-counterexample-2026-12-19.lean. Math PR waits on owner card.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

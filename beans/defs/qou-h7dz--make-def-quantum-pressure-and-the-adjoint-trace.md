@@ -2,13 +2,13 @@
 # qou-h7dz
 $schema: bean/1.0.0
 title: 'Make def:quantum-pressure and the adjoint trace well-formed definitions'
-status: in-progress
+status: todo
 type: task
 priority: medium
 tags:
     - structural-gap-audit-2026-12-07
 created_at: 2026-12-07T21:10:00Z
-updated_at: 2026-12-07T21:08:44Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-lpep
 ---
 
@@ -25,3 +25,6 @@ Source: structural gap audit 2026-12-07 (thread "Audit QOU for remaining structu
 - tr_Ad: thread "Define the adjoint trace for quantum pressure". Owner card 18:24Z picked tr_M for the pressure; rem:adjoint-trace is being repaired as the spin-1 term of tr_M.
 - Boundary term of rem:quantum-pressure-remark: PR #13054 builds the pairing (Lean BoundaryPairing.lean), switches it to tr_M, and adds action_eq_interior_add_dtn: a quadratic (Gaussian) action's dependence on boundary values is exactly the Kron/DtN form.
 Done when #12983 and the tr_Ad repair merge.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,7 +2,7 @@
 # qou-rhs1
 $schema: bean/1.0.0
 title: 'STRANGLE: RH-thread analytic modules admitted over the per-theorem ratchet (Carlson, ζ growth, Hasse convergence, ...)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - rh
     - paper-qou
 created_at: 2026-12-04T22:35:00Z
-updated_at: 2026-12-11T15:30:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-tnz0
 ---
 
@@ -57,3 +57,6 @@ Targets are all still on open PRs (none of #11465/#11498/#11505/#11515/#11566 me
 All 20 RH-thread PRs landed on main via merge train #11812 (2026-12-05). The two RH-thread debt branches (claude/rhs1-hasse-newton-core-1796429523, claude/rhs1-gamma-lattice-core-1796429523) are SUPERSEDED: main already carries the same moves and more (Core/NewtonDifference 947912edb0c; Core/GammaMonomial{Algebra,Reduction} 3618c7e6ca5, 3a8bc86c363, f946e312744; strangler hand-split 483a1670fc6). No PRs opened from them; branches kept, not to be merged.
 
 Current per-theorem debt on origin/main 82523a7fc5a: HasseConvergence 13 (was 26), CarlsonTheorem 16 (was 24), CarlsonReduction 0 (split, was 10), ZetaGrowth 7, ContinuationBoundary 6, PadicZetaKummer 6 (was 9), GammaMultiplication 11, SpectralLinearIndependence 5 (was 11), WeilPositivity 5 (was 9). Remaining work: the modules above.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

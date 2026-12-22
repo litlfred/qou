@@ -2,11 +2,11 @@
 # qou-xs4g
 $schema: bean/1.0.0
 title: 'Koide''s relation in QOU: state the CV and power-mean forms in Lean; record the Z3-orbit vs reflection result'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T16:44:49Z
-updated_at: 2026-12-15T12:47:13Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-8lxd
 ---
 
@@ -17,3 +17,6 @@ Source: /mnt/project-files/koide-2026-11-29/report.md (filed 2026-11-29 by the t
 2026-12-15: CV and power-mean forms proved in Lean (koide_iff_variance_eq_mean_sq, koide_iff_power_mean) in PR #14658 / issue #14657. The Z3-orbit vs reflection record is not done here. Complete on merge only if that part is judged covered.
 
 2026-12-15: PR #14658 merged (CV and power-mean forms). The Z3-orbit vs reflection record remains, so the bean stays open.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

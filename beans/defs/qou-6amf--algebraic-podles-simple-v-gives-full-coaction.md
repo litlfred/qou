@@ -2,12 +2,12 @@
 # qou-6amf
 $schema: bean/1.0.0
 title: 'Algebraic Podleś: V simple implies End(V⊗V) = R×R for Hopf quotients of O_q(SL2)'
-status: in-progress
+status: todo
 type: task
 priority: medium
 parent: qou-xp08
 created_at: 2026-12-14T21:25:00Z
-updated_at: 2026-12-14T21:25:00Z
+updated_at: 2026-12-22T16:05:00Z
 ---
 
 Tracks conj:fusion-from-simple-fundamental-object (PR #14406). Prove in Lean, ring-first, over a
@@ -17,3 +17,6 @@ End_H(V⊗V) = span{id, e}. Owner card 2026-12-14 "Algebraic lemma we need".
 Plan and partial results: docs/audits/2026-12-14-algebraic-podles.md (reduction to End_H(W) = k;
 Borel check; q-normaliser collapse at q² ≠ 1; semi-invariant case set up, general P open).
 No published algebraic classification exists (arXiv:1912.03113 §8.1 lists it as open).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

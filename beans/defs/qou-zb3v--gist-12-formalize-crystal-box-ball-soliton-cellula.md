@@ -2,7 +2,7 @@
 # qou-zb3v
 $schema: bean/1.0.0
 title: 'Gist §1.2: Formalize crystal Box-Ball soliton cellular automaton deterministic two-soliton phase delay'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - crystals
     - lean
 created_at: 2026-12-08T14:04:37Z
-updated_at: 2026-12-19T06:30:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-o9iw
 ---
 
@@ -40,3 +40,6 @@ all a, and starting gap e + n(L − s) with s ≤ e < L, after T steps the short
 `phase_shift_instance` ties it to the earlier 8-step check.
 Remaining: merge (owner PR card pending); equal lengths L = s never collide and are not covered.
 The interpretive bridge to QOU collision linger steps is prose, not part of this bean's math.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

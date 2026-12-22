@@ -2,7 +2,7 @@
 # qou-ghum
 $schema: bean/1.0.0
 title: '[CONTENT C3] (platform, cat-harness): computation.consumers, and nested unknown-field reporting'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - content
     - upstream-fa
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-12-20T12:30:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5lsb
 ---
 
@@ -26,3 +26,6 @@ Category: migration (owner-gated, cross-repo). Verdict: open; owner-gated platfo
 
 ## 2026-12-20 fix up (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
 cat-harness-tools PR 2705 (issue 2704) declares `computation.consumers` and makes the validator report nested unknown fields with their paths. Across qou the nested check adds 0 warnings. P-C holds: no qou edits. Close when it merges and qou re-pins.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

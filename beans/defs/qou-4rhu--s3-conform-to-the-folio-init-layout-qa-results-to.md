@@ -2,13 +2,13 @@
 # qou-4rhu
 $schema: bean/1.0.0
 title: S3 Conform to the folio_init layout; QA results to the cat-harness qa-reports branch
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-14T17:06:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-n4r9
 ---
 
@@ -59,3 +59,6 @@ Part 1 (QA to qa-reports) landed in #7518. Part 2 had slipped (5 README sections
 ## 2026-12-14
 - README part done: #12959 and cat-harness-tools#2649 merged (qou picks up #2649 at the next re-pin). Part 4 (layout norms) stays an owner call.
 - 2026-12-14: #14288 merged, so #2649 is live in qou. The README part is done; part 4 (layout norms) remains for the owner.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

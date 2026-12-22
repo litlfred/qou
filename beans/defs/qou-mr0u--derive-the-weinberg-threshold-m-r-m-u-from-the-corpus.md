@@ -2,7 +2,7 @@
 # qou-mr0u
 $schema: bean/1.0.0
 title: Derive the electroweak threshold M_R / M_U (sin^2 theta_W running scale) instead of listing candidates
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - electroweak
     - zero-fit
 created_at: 2026-12-11T00:30:00Z
-updated_at: 2026-12-13T14:38:29Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-d69e
 ---
 
@@ -25,3 +25,6 @@ Opened 2026-12-11 by the producers/B4/C5 sibling on the owner card 2026-12-10 (v
 2026-12-13 (Opus thread, PR #14065): under premises P-gen (period = q-dimension of H^{1,0}(Bring)), P-dim (q-hook dims), P-bar (bar-even), the period is [4]_q, c = 5/2; [2]^2 is the q-dim of no 4-dim S5-module (Lean fibre_ne_dim4_s5_qdims). P-gen is NOT derived, so selected = none stays. Structural survivor [4] gives 0.2288/0.2299 vs PDG 0.23122 (comparison only), farther than [2]^2. Next: derive or refute P-gen (an index/trace on H^1(Bring) equal to the GQW running length). k = 14 in M_R = M_Z(q0^2-1)^-14 was picked from a menu by closeness to sin^2 theta_W (weinberg_two_stage_chiral_threshold_probe.py), not derived.
 
 2026-12-13 F5: the Sweedler period t_S = 2 log(1/(Q-1))/pi is excluded under the named premise U-fam: the one-loop form holds on all of (1,Q0) with alpha^-1 bounded. Proved in Lean: it forces sin^2 < 0 somewhere on the family (QOU/StandardModel/WeinbergPeriodFiniteLimit.lean, commit e4e7c60fb, PR 14065). U-fam replaces 'finite classical limit'. The choice among c in {0,1,5/2} is still open. Next: two-loop running as a 2-dim group law.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

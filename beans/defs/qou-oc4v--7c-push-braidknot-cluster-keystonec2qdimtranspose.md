@@ -2,14 +2,14 @@
 # qou-oc4v
 $schema: bean/1.0.0
 title: '§7c push: BraidKnot cluster (KeystoneC2QDimTranspose, DepthStratifiedFrobeniusReciprocity, knot_mass_unified, hoefsmit_*, KnotFactor*, QBetaWenzlDecomposition, six_term_mass_formula) to generic R'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-15T13:48:18Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-rtxm
 ---
 
@@ -62,3 +62,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 PR #14728: KeystoneC2QDimTranspose core proved ring-free (hookProd_conj_map over any CommMonoid); q-statements stay ℝ because qBracket/qDim divide (field-bound stack). QBetaWenzlDecomposition inherits q^{1/2} from JonesMarkovWenzl.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

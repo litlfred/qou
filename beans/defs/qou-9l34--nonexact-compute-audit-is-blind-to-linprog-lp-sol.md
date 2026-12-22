@@ -2,14 +2,14 @@
 # qou-9l34
 $schema: bean/1.0.0
 title: 'nonexact-compute audit is blind to linprog: LP solves never counted'
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
     - strangler
     - exact-solutions
 created_at: 2026-12-11T16:40:00Z
-updated_at: 2026-12-11T19:30:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-sdx0
 ---
 
@@ -22,3 +22,6 @@ Fix: add `linprog` and `milp` (and float-returning cvxpy / Clarabel solves, if a
 Done when: a float64 `linprog` in `computations/` counts as a hit and the baseline carries the measured counts.
 
 - 2026-12-11T19:30:00Z (thread 'Drain the strangulation milestones', session_01VQDpPg2RGjqg4fd6gi7hFe): done on PR #13529 (commit b5685c28c1). linprog and milp, plus cvxpy cp.Problem and clarabel.DefaultSolver, now count in `fit` (owner card 'Also cvxpy/Clarabel'). New owner-card-only `--rebaseline --admit` admitted 10 new files and 11 grown (51 hits), with a Strangler-admit line in the PR body. Gate green; KG PASS; strangler diff clean. Close when #13529 lands.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

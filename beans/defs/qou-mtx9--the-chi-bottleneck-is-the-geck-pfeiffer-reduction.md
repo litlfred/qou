@@ -2,13 +2,13 @@
 # qou-mtx9
 $schema: bean/1.0.0
 title: the chi bottleneck is the Geck-Pfeiffer reduction, it scales with WORD LENGTH, and a batched entry point already exists unused in 9 producers
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T07:11:37Z
-updated_at: 2026-12-07T02:45:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -316,3 +316,6 @@ Five producers now make one `chi_lambdas_via_gp` call per word (⁴He lossless c
 
 ## 2026-12-07 06:25Z — ⁵Li exact recompute in progress
 One batched `chi_lambdas_via_gp` on the canonical ⁵Li word (n = 15, 176 shapes), single core, running since ~04:00Z (>2.5 h, not finished; no progress signal). Output will land at /tmp/li5_laurents.json in the "Batch the chi computations" thread's container; branch `claude/catalogue-li5-1796616835` holds the builder change (skip atoms already canonical). Decision card in the thread offers: keep running here / run on the owner's computer / leave ⁵Li refused.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

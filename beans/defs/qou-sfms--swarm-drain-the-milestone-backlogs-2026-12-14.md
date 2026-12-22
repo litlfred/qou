@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T15:32:19Z
+updated_at: 2026-12-22T16:06:00Z
 parent: qou-swrm
 ---
 
@@ -478,3 +478,7 @@ B1 lane: PR #17306 open with the merge steward. qou-e1uf proved and qou-zx5l dis
 
 ## 2026-12-22 16:00Z — D4 / R5 progress (thread "Drain the stability backlog chores")
 Closed with evidence: qou-wv8g (all 12 salvage modules on main), qou-ng5n (17 retired-pin live hits all legitimate), qou-vexw (938/0 content-sibling sweep supersedes the 382 list). PRs to the steward: #17343 (decision log back-fill, 620 rulings, qou-ijse), #17347 (references library re-sync, 423 entries, qou-4ads). Since this morning: #17156, #17166, #17187, #17205 merged.
+
+
+## 2026-12-22 16:05Z stale-claim sweep (lattice-stiffness thread)
+287 in-progress beans quiet >48 h, outside the round-5 lane files and not named by any open PR, reset to todo with a note (owner rule 2026-11-29). Held: 20 in lane files, 19 named by open PRs, handoff/swarm/sprint beans and prn1. Freed ids by area: /mnt/project-files/milestone-drain-2026-12-22/round5/freed-2026-12-22-stale-claims.tsv

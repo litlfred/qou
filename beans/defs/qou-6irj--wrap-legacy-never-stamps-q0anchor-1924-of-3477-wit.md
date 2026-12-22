@@ -2,13 +2,13 @@
 # qou-6irj
 $schema: bean/1.0.0
 title: 'wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-19T16:41:28Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -158,3 +158,6 @@ Next: the "did not stamp" group needs a producer-side declaration (q0_anchor_man
 Six producers declare q0Anchor at save(extra): proton (mass-from-q-symbolic, binding_production_route_C_vs_D_probe, binding_sum_C_vs_D_per_isotope_probe), comparison (qbeta_delta_tau_M_canonical_explicit_instance), independent (borromean_chi_independent_crosscheck, derived_chi_catalogue_consumer_demo). No value moved. Baseline 1448 to 1444. Left: delta_lambda_q_sweep_2row_dominance (custom atomic writer, needs a WitnessBuilder route), probe_trace_convention_production_impact (solves the muon pin from the CODATA-2018 ratio 206.7682830, so stamping it muon would mislabel; needs the owner of that probe), q_beta_complex_q_test1_phaseA_v2 (complex-q test, anchor unclear).
 
 2026-12-19 16:41Z: partial drain merged in PR #15771; the remainder is still open.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

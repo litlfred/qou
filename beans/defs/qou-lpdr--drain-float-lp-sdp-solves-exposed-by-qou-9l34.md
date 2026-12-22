@@ -2,7 +2,7 @@
 # qou-lpdr
 $schema: bean/1.0.0
 title: 'Drain the float LP/SDP solves the widened nonexact-compute ratchet exposed'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - nonexact-compute
     - exact-solutions
 created_at: 2026-12-11T19:55:00Z
-updated_at: 2026-12-11T21:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-sdx0
 ---
 
@@ -21,3 +21,6 @@ Done when: each drained file's `fit` count drops, its witness is re-stamped with
 Claimed 2026-12-11T19:55:00Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977`, via a background sibling. Owner card 'Drain new LP hits (Recommended)', then 'do all. launch sibling'.
 
 - 2026-12-11T21:00:00Z (thread 'Drain the strangulation milestones'): Partly done on PR #13529 (sibling commits 9e04ae2ea0..857e2adfa0): new pyhecke/exact_simplex.py (exact rational simplex, KKT re-checked in Q); pn_alpha_lp_dual fit 3→0, lp_dual_solver fit 5→0, rebaselined; pyhecke tests 17/17. Owner card 'Land all (Recommended)'. Held: compound_shift_nf, k_versus_selected_operator (degenerate optimum, bean qou-dglp); stopped: positive_sector_* (1296-variable LPs, needs sparse solver), deuteron_real_sdp (pre-existing crash), sdp_moment_lift / electron_sigma_f_chain (true SDPs), sdp_cross_channel (feeds binding_energy), deuteron_negative_occupation_locality (measures HiGHS vertex choice).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

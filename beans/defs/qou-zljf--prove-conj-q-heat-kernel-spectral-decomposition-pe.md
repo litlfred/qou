@@ -2,11 +2,11 @@
 # qou-zljf
 $schema: bean/1.0.0
 title: Prove conj:q-heat-kernel-spectral-decomposition (Peter-Weyl decomposition of the q-heat kernel)
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:04Z
-updated_at: 2026-12-20T11:39:02Z
+updated_at: 2026-12-22T16:05:00Z
 parent: b9cj
 ---
 
@@ -19,3 +19,6 @@ Theme: q-fluid conjectures (card G2).
 
 
 2026-12-20 (drum thread): finite part proved, uncited, on branch claude/qou-zljf-functional-calculus (b822608dcb5): lean/QOU/Core/IdempotentFunctionalCalculus.lean — mul_idem_of_eq_sum, aeval_eq_sum_of_eq_sum (via twist_projector), truncated_series_eq_sum (divided-power-ready truncated heat series acts blockwise). Next: owner card to split the conjecture into a finite Hecke part (provable now) and an archimedean part.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

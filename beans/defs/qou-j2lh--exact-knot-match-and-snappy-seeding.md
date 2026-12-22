@@ -2,14 +2,14 @@
 # qou-j2lh
 $schema: bean/1.0.0
 title: 'Exact knot matching in intermediate_knot_detection; exact or verified shapes in snappy_cusp_seeding'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-11T20:30:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-n72n
 ---
 
@@ -25,3 +25,6 @@ Found by the qou-zxm2 runtime call count (2026-12-11, main 143504f39); see qou-z
 ## Progress (2026-12-11, PR 13585)
 
 intermediate_knot_detection: the knot label is certified. NFs are built in mpmath iv at 400 dps around the pin's exact q, and the winner's margin interval must exclude 0. All labels are unchanged; the smallest margin is 2.8e-4. Exact rationals do not finish for Ca-40. snappy_cusp_seeding is still open (snappy not installed in the cloud container).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

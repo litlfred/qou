@@ -2,14 +2,14 @@
 # qou-kp44
 $schema: bean/1.0.0
 title: 'Prove or refute: discrete vortex spectrum items 1-3 (q-Laplacian eigenvalues, intensity levels, ladder transitions)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:44Z
-updated_at: 2026-12-20T15:23:36Z
+updated_at: 2026-12-22T16:05:00Z
 parent: b9cj
 ---
 
@@ -32,3 +32,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 
 2026-12-20: owner card "Square of q-Euler operator". PR #16284: item 1 is now prop:vortex-filament-q-laplacian (proved, Lean vortex_filament_q_laplacian); items 2-3 (renumbered 1-2) stay conjectural under this work item.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

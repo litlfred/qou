@@ -2,13 +2,13 @@
 # qou-odi6
 $schema: bean/1.0.0
 title: 'SM gap: instance of EWHiggsTorusLinkTriplet, and the weak carrier reading T(2,4) versus T(3,5) (ledger C6)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:32Z
-updated_at: 2026-12-13T12:43:44Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-4iop
 ---
 
@@ -44,3 +44,6 @@ PR #14098 merged. PR #14156 (issue #14155): C1 and C2 reduce to one premise, the
 2026-12-13 ~18:05Z (thread "Settle weak carrier and EM exponent", PR #14160 head 9501519caf): Higgs rows in braided monoidal terms, Lean sorry-free: HiggsCupCapChannel, HiggsExchangeSign, GoldstoneChargeGrading, HiggsSelfConjugate, HiggsChiralConnection, HiggsFrobeniusNakayama. Owner read the "weird duality" as "own antiparticle" (owner-rulings row). Field vs boson: Frobenius unit/counit (nu-fixed) vs ripple along the unit; Goldstones = counit-traceless. Open: P1 (h) vs P2 ([2]) vacuum scalar disagree; "Higgs highest" only from the shared-slot postulate; 4_1 not forced. Audit docs/audits/2026-12-13-higgs-braided-properties.md.
 
 2026-12-13 ~18:30Z (PR 14160, b4554cf013): EWCarrierLadder.lean proves the bare ladder order 2P_2<2P_3<2P_4 at both roots (d^2 != 4); paper prop:ew-trace-ladder-order. Observable checks (audit 2026-12-13-higgs-braided-properties.md): m_Z/m_W = (P3/P2)([2]/2)^2 is +170 ppm vs PDG 2024 (1.0 sigma), 0.5-0.7 sigma vs ATLAS/CMS 2024, 8.3 sigma vs CDF 2022; dressing power k=0,1,3 is 32-64 sigma off, but k is still underived (choosing it by fit is selection). Weinberg block cot = q^-4 fails (0.66 vs 1.82). Caution: pole masses carry ~1% radiative corrections.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

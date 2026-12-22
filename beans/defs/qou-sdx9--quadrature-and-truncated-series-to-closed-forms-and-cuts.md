@@ -2,14 +2,14 @@
 # qou-sdx9
 $schema: bean/1.0.0
 title: 'Quadrature and truncated series to closed forms or closed-form cuts'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-07T04:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-sdx0
 ---
 
@@ -28,3 +28,6 @@ Claimed by `claude/series-remainder-cuts-2026-12-07` (PR #12701, issue #12700), 
 ## 2026-12-07 — three families done, PR #12701 handed to the merge steward
 
 Head `0df26c0d966c`. Hasse series at real s>0 has a geometric exact cut (`HasseGeometricCut.eta_geometric_cut`); renewal/slot tails (`RenewalTail`); Euler q-exp cuts in Python. Helpers: `qou_substrate.series_cuts`. Two sites converted (peter-weyl q_exp_euler, keystone qpoch_inf). Remaining for this bean: the other quadrature/truncation families (Borel–Padé, state integrals, Li2^q at q>1) and the identifier-based `trunc` hits, most of which are exact formal truncations. Results: `docs/audits/2026-12-07-series-remainder-cuts-RESULTS.md`.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

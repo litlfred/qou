@@ -2,12 +2,12 @@
 # qou-lr2s
 $schema: bean/1.0.0
 title: 'Supra-Planck causal-cone rebound cores and JWST Little Red Dots open-problem section (folio/speculative-open-problems/)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 parent: qou-spz0
 created_at: 2026-12-08T20:06:35Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-22T16:05:00Z
 ---
 
 Open coupled Fefferman-gravity + causal-cone `PolynomialQuantumStress` balance for supra-Planck rebound radius $R_{\mathrm{rebound}}(M, q_0) \gg \ell_P$ (barriers at row truncation, $q = \varphi$, and spiroid saddle $q = \varphi^2$) + two falsifiable JWST LRD bridges ($z > 10$ heavy seeds from local-aeon/rebound cores; suppressed hard-X-ray corona & jetlessness from thermalization at $R_{\mathrm{core}} \gtrsim r_S$ vs Compton-thick gas cocoons), citing CrossRef-verified `matthee2024` (*ApJ* 963, 129) and `greene2024` (*ApJ* 964, 39) with explicit core-vs-$30\text{--}150\,\mathrm{pc}$-cocoon scale separation (pairs with `qou-cs3t`).
@@ -33,3 +33,6 @@ Front matter carried a redundant `id: qou-lr2s` beside its `# qou-lr2s` line; re
 
 ## Progress 2026-12-20 (thread "Explore q phase transitions for BAO and little red dots")
 - Step 2 (differential-q redshift lever) already exists in `GabrielsHornDifferentialRedshift.lean`; nothing to add. LRD throat (u ≤ 1e-3) crosses no q-ILP edge (audit `docs/audits/2026-12-15-baryon-pressure-ladder.md` §3, PR #15012).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

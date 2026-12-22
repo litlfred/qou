@@ -2,13 +2,13 @@
 # qou-bypn
 $schema: bean/1.0.0
 title: 'TRIAGE: 13 ideal_muon producers carry no anchor rationale in their own source'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:40:03Z
-updated_at: 2026-12-15T12:35:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-2002
 ---
 
@@ -151,3 +151,6 @@ Manifest ideal_muon is down to 6 stems; group A's five left it in the 2026-11-28
 - 2026-12-15T14:25Z (claude, thread "Migrate muon-q0 records to the proton anchor"): all six migration PRs merged (#14700, #14742, #14744, #14754, #14771, #14777). Census on main: 183 witnesses still hold a muon-valued anchor (206 at start). Remaining: labelled comparison/E1-E2 records, *-muon switch variants, ideal/anchor-defining records, docs/audits; producers failing on main and 6 orphan witnesses reported; float64 producers tracked in issue #14781 (owner card pending).
 
 - 2026-12-15T15:40Z (claude, thread "Migrate muon-q0 records to the proton anchor"): owner said "fix" on the remaining-work card. PRs to the steward: #14813 (4 producers that failed on main: habiro_ladder_bridge, qbeta jackson probe, lr_hecke_character_probe, garside-irrep-qvalues), #14823 (closes #14781: 6 production float64 producers ported to exact arithmetic at the proton pin; the Jones-Markov atlas now uses the closed-form convention-D y_lambda, agreeing with tr_m_atomic_mpfr to 1e-69; 2 exploratory producers tiered), #14831 (muon duplicate of hecke-core-symbolic-migration to fsh-guts). Still blocked: build_six_term_substrate_model_b (qou-imkb), delta_n2_placeholder_audit (qou-s1yn), keystone plancherel-4count (qou-tekx, missing #2603 witness).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

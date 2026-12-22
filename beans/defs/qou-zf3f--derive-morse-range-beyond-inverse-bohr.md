@@ -2,13 +2,13 @@
 # qou-zf3f
 $schema: bean/1.0.0
 title: 'Derive the Morse range beyond a = 1/a0'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T21:15:00Z
-updated_at: 2026-12-14T20:55:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-zfe3
 ---
 
@@ -25,3 +25,6 @@ Preregistered (59b1baf85) per-atom width g_X = q^{-(p_X-1)/2}, a = sqrt(g_A g_B)
 
 ## Progress 2026-12-14c (PR litlfred/qou#14376, heavy-atom rule)
 Preregistered (4af77aee6 + amendments) a = min(g_A, g_B)/a0, rivals q-mean / K0 mean / geometric. Held out on owner-uploaded NIST sheets: BrCl -1.4% (pass), PH +12.5% (pass), SiH +41.5%, GeH +19.7%, SH -16.5% (fail); means also pass 2 of 5. Within period 3 the hydride width rises across the row (SiH 0.76, PH 0.85, HCl 0.93, SH 0.99 a0^-1), so the group (or open-shell state) is a second variable. Isotope check SD vs SH agrees to 0.03 points. Halogen pairs (Cl2, Br2, I2, ICl, BrCl) stay within 7%. Open: derive q^{-1/2} per period, the group dependence, first-row excess, alkali deficit. Findings: docs/audits/diatomic/2026-12-14-morse-heavy-atom-findings.md.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

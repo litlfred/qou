@@ -2,14 +2,14 @@
 # qou-c45y
 $schema: bean/1.0.0
 title: 'co_bond_order_active_set: lift the Phi_1 marginals off float64 (math.log chain)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T16:40:00Z
-updated_at: 2026-12-11T19:05:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-n72n
 ---
 
@@ -22,3 +22,6 @@ Done when: no float64 enters `marginals_phi1` / `sigma_channel_eV`, and the cons
 Claimed 2026-12-11T18:45Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977` (joins PR #13529). Owner picked it on a card the same day.
 
 - 2026-12-11T19:05:00Z (thread 'Drain the strangulation milestones'): done on PR #13529 (merge head 218f0b8c10), re-ported onto main's exact_lp.box_lp_max with mpf tolerance 10^-(dps-10). No float64 enters the Phi_1 chain. sigma_channel_eV = 0.864534682436944199857818451789…; active sets O2/N2/CO = 2/3/2 unchanged. The embeddable-knot-operator consumer is re-stamped. Owner ruling 'Re-stamp + fix text (Recommended)': the model underbinds (3 b_sigma = 0.265 D0(N2)), and two block sentences are rewritten to say the energy is open. Checks: KG PASS, strangler clean, deletion guard OK. The two blocks' .qa.json need an independent re-review. Close when #13529 lands.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

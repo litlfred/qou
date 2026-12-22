@@ -2,11 +2,11 @@
 # qou-az9l
 $schema: bean/1.0.0
 title: 'Working assumption: braid-built n-p vanishes at q=1 (isospin breaking is O(h)); prove and formalise in general'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-22T09:23:07Z
-updated_at: 2026-12-15T12:21:27Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-10v9
 ---
 
@@ -63,3 +63,6 @@ Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.
 
 ## 2026-12-19 (thread "Finish Δm_np and β-decay readout PRs")
 Item 1 first half PROVED: QOU/MassTheory/FlipSymmetryGenInverse.lean (gen_sq, gen_mul_invLetter, invLetter_mul_gen, gen_invLetter_of_mul_inv), generic CommRing, sorry-free, lean-direct exit 0. Draft PR #15821, issue #15820. Adds a Matrix crossing (same class as #15489's card). Second half (gen matches corpus Rc) and items 2-5 still open.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

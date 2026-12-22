@@ -2,13 +2,13 @@
 # qou-vn63
 $schema: bean/1.0.0
 title: Re-run and drain the genuinely-stale B-population producers
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-28T15:06:29Z
-updated_at: 2026-12-19T16:41:28Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -47,3 +47,6 @@ Left, because the re-run moves values (needs the owner of each to accept):
 Not re-run: sublemma-2-1-deuteron-branching (no producer writes that file name; sublemma_2_1_alpha_shift_extract writes a different witness), bpp-higher-a-sparse (resumable long driver).
 
 2026-12-19 16:41Z: partial drain merged in PR #15771; the remainder is still open.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,7 +2,7 @@
 # qou-89sw
 $schema: bean/1.0.0
 title: 'conj:ckm-hodge-dual-coupling bridge 2: identify the rank-two fibre tau(V) with the S5-multiplicity plane of H^1(Bring)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - ckm
     - vacuum-algebra
 created_at: 2026-12-18T21:15:00Z
-updated_at: 2026-12-20T13:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-8lxd
 ---
 
@@ -38,3 +38,6 @@ Literature: Riera–Rodríguez 1992 (Aut(B) = S5 holomorphic, signature (2,4,5);
 Narrowed open part: bridge 2 is derived once τ(V) is shown to carry a complex structure J and a J-anticommuting involution (its mirror). The S5-equivariance in "Done when" is automatic: S5 acts only on the 4' factor. Content change (block + Lean) needs an owner card before any PR (math repo rule).
 
 Sharper (same day): the block already gives τ(V) its rotation J (J² = −1), and [2,1,1,1] in the block is exactly 4' = 4 ⊗ sgn, matching step 1. Any two real planes with a complex structure are isomorphic J ↦ J, the isomorphism unique up to R[J]^× (maps commuting with J are r + sJ). Transport c* back along it: τ(V) gets a reflection σ anticommuting with J, with angle (a,b) fixed only up to that R[J]^× choice, which is why the block's (a,b) is free. So bridge 2 as worded is a theorem, not an interpretation step; the physical content sits in bridge 1 (isometries of B acting on τ(V)). Proposed restatement: Proposition + ring-first Lean (reflection normal form, P = 1 + σσ₀ intertwiner, J-centraliser = R[J]); H¹ character cited via Riera–Rodríguez signature (2,4,5). Awaiting owner card.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

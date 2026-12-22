@@ -2,10 +2,10 @@
 # qou-j0w1
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic QOU.Transcendental (392 modules)
-status: in-progress
+status: todo
 type: task
 created_at: 2026-11-28T20:58:26Z
-updated_at: 2026-12-05T10:10:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-qm2d
 ---
 
@@ -31,3 +31,6 @@ PR 11990. Blocks: lem:rogers-dilogarithm-reflection, thm:rogers-abel-five-term, 
 - 12001 level-seven log correction sums to -pi^2 (proved)
 - Finding: FiveTwoLevelSevenBridge.lean / FiveTwoLevelSevenAssembly.lean headers say the 5_2 sum rule is both open and proved, and carry working-log phrases; stale text, not edited.
 - Remaining 5_2 chain: Envelope{Assembly,Instance,Sum,Wiring}, ExtendIdentification, FlattenedPentagon, RootLabelling, Transport, ReflectionDischarged, BranchPinned{,B}, CurveDeriv, DeformedSaddleBranch, StepALogAlgebra, SumRuleIntegrandReal, DiscriminantReal, Horn/Inner*.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

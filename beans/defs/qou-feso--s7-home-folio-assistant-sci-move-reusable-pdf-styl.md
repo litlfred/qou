@@ -2,13 +2,13 @@
 # qou-feso
 $schema: bean/1.0.0
 title: 'S7 (home: folio-assistant-sci) Move PDF generation tooling and reusable styling to sci'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:17Z
-updated_at: 2026-12-14T17:13:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-n4r9
 ---
 
@@ -62,3 +62,6 @@ litlfred/folio-assistant-sci#293 takes the generic hunks of qou's build-pdf and 
 
 ## 2026-12-14 Q3 done
 - Q3 (qou PDF/rendering skill forks become overlays) is done: sci#293 and #301 merged, re-pin #14288 merged, qou#13049 merged. P2, P5, Q2 and Q4 remain.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

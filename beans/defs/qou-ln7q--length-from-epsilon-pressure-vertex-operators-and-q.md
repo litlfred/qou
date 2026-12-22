@@ -2,11 +2,11 @@
 # qou-ln7q
 $schema: bean/1.0.0
 title: 'Length from epsilon, pressure, vertex operators and q-roots: unit plus pure number, depth-ratio route'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-12T17:55:00Z
-updated_at: 2026-12-12T17:55:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-mib7
 ---
 
@@ -31,3 +31,6 @@ Z^(1/3) retired: fails held-out chalcogen (13.6 %) and pnictogen (18.8 %) series
 - "Lean for 3 CAL = 3 length units ... not written": now written, QOU/FluidDynamics/CalibrationLengths.lean (prop:calibration-lengths), and it shows the calibration masses give two length units, not three; the Cal_q length is L_beta = f_beta(q) lambda_C.
 - "CAL-2 has no corpus length target": L_beta is that target. The q-root search could be re-run against L_beta (preregister first).
 Source: thread "Find open derivations the length scale closes", https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgCvJrPWRLBAuNwt7puBLHLm.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

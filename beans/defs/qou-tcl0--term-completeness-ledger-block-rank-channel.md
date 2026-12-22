@@ -2,14 +2,14 @@
 # qou-tcl0
 $schema: bean/1.0.0
 title: 'Term completeness: block × rank × channel ledger for mass/binding/decay'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
     - compute-accuracy
     - term-completeness
 created_at: 2026-11-27T20:25:00Z
-updated_at: 2026-12-19T17:12:12Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-myts
 ---
 
@@ -29,3 +29,6 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
 
 ## 2026-12-19 claimed by SM-36 audit thread; tcl1 own-length and gap arms recorded on PR 13817 (scope a).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

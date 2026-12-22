@@ -2,13 +2,13 @@
 # qou-akdup
 $schema: bean/1.0.0
 title: alpha-k witnesses duplicated at root and alpha/, in DIFFERENT conventions
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T20:30:00Z
-updated_at: 2026-12-19T04:53:16Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -148,3 +148,6 @@ Root h3 copy gone, codata_reconciliation reads alpha/...-h3. Root alpha-k-jones-
 
 ## 2026-12-19 (this thread)
 Root h4 witness is convention D since 12-16 (sibling finding). Old card withdrawn. h4_markov_weights_closed_form re-transcribed to the D record, exit 0, worst rel 1.05e-59 (commit 7915735ae1, PR 15767). Open owner choice: repoint XCHECK_SOURCE to alpha/ and retire root duplicate, or restore C-era record as a named fixture (would also restore consumer_control_arm_audit --selftest known positive, now failing).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

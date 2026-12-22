@@ -2,14 +2,14 @@
 # qou-v1me
 $schema: bean/1.0.0
 title: 'SM gap: four electroweak quartic vertices WWWW, WWgammagamma, WWgammaZ, WWZZ'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:41Z
-updated_at: 2026-12-19T01:02:36Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -37,3 +37,6 @@ Owner thread: https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?threa
 2026-12-13 results (branch claude/project-thread-9559u2 @907f09d402, issue #14090, audit docs/audits/2026-12-13-gauge-self-coupling-brackets.md). Reading B (vertex = trace of brackets), exact compute, 10/10 preregistered predictions held. WWgamma = phi01 * (-f4^2 [3]) != 0, order h^2. WWZ = 0 for a single-pair Z (same-pair words commute); nonzero (order h^3) when Z goes through a chirality sandwich. Quartics obey the sl2 identity; WWZZ same-pair = 0. ggg needs 4 strands: gluon words generate sl3 in the (3,1) block of H4. Lean GaugeSelfCouplingBracket.lean sorry-free (bracket_pow, wwgamma_reduces, wwz_vanish, sandwich_sq, sandwich_ad); generator triple value is compute-only. NOT derived: free factors y_(2,1), phi01, W placement; Z word still open (qou-faa1). Stays open.
 
 2026-12-18: PR #14112 merged (probe, audit, sorry-free GaugeSelfCouplingBracket.lean). Bean stays open: weights y_(2,1), phi01 and W placement are free choices; Z word waits on qou-faa1.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,13 +2,13 @@
 # qou-bake
 $schema: bean/1.0.0
 title: 'GAP: five keystone witnesses are hand-written — no script emits them, and probes read them as inputs'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:36:18Z
-updated_at: 2026-12-19T05:05:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -100,3 +100,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-19 — claimed and finished in PR https://github.com/litlfred/qou/pull/15816 (session https://claude.ai/code/session_0151ZZJxXqwNyFCdQEmYHcSo)
 On main the premise is mostly overtaken. qdeform-projector-shift emits via WitnessBuilder (PR 8226). The other four witnesses were retired as orphans to fsh-guts on 2026-12-15 (647d6e5, qou-q0dr), and no live script reads them. The remaining defect was the plancherel 4-count probe: it hardcoded the WRT components from the retired witness at the frozen CODATA-2018 muon pin, in float64. PR 15816 computes those components live via psi_component, moves the probe to the proton pin, carries mpmath end to end and writes through WitnessBuilder. At the old pin the components reproduce the transcribed values to 2e-14, so there was no transcription error. At the proton pin they move by about 2e-8, and the verdict is unchanged. Complete this bean when 15816 merges.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

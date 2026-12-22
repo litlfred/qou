@@ -2,11 +2,11 @@
 # qou-sbgk
 $schema: bean/1.0.0
 title: 'Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-15T05:30:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-10v9
 ---
 
@@ -22,3 +22,6 @@ Not found in Lean on main: no bound on the neutron R(1) under the weak vertex. S
 
 ## 2026-12-19T18:06Z — claimed (thread "Finish mixing and electroweak PRs")
 Done on branch claude/sbgk-weak-vertex-count-bound-2026-12-19 (f7f3a2001a): `QOU/Nuclear/WeakVertexCountingBound.lean`, sorry-free, shadow sweep green. It proves `8·C(N,j) ≤ 3·2^N` for N ≥ 3 and all j (equality at (3,1), (3,2), (4,2)), so the q=1 counting 2·C(N,j)/2^N ≤ 3/4. Not done: the per-word values (T(3,5)V³ → 0, e⁻V³ → 1/4, W* loop → 3/4, nucleon⊔electron → 3/32) and W*-invariance. The PREREG/results dir "neutron-weak-vertex/" is NOT on main (it came from a batch PR closed unmerged), so those values are unverified here. ACCURACY note not added. PR waits on the owner card (math PR rule).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

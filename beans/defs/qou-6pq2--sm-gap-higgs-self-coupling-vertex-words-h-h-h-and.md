@@ -2,14 +2,14 @@
 # qou-6pq2
 $schema: bean/1.0.0
 title: 'SM gap: Higgs self-coupling vertex words H H H and H H H H'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:43Z
-updated_at: 2026-12-13T12:44:15Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -35,3 +35,6 @@ Claimed by thread "Derive Higgs prefactor and weak-scale integer" (https://claud
 
 ## Result 2026-12-13T12:44:15Z (PR #14095, commit bdd9365af)
 Six words built under the chain Reading (k-leg vertex = leg words on consecutive crossings of H_(k+1)); connected order = legs; leading coefficient h^k * prod k_i; one extra Higgs leg multiplies by 4 universally (follows from placement, not derived). Scope-(a) negative: strength proportional to the leading coefficient gives g_HWW/g_HZZ = 4/9 vs m_W^2/m_Z^2 0.77679 (-42.8 %); the square-root reading gives -14.2 %. Coupling values still only from the Higgs class (Conditional). Bean stays open: no rule from word to coupling number. Lean HiggsVertexWordLeadingOrder.lean sorry-free. Audit docs/audits/2026-12-13-higgs-self-coupling-vertex-words.md.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

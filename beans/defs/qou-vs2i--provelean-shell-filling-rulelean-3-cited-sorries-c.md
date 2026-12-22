@@ -2,7 +2,7 @@
 # qou-vs2i
 $schema: bean/1.0.0
 title: 'PROVE(lean): shell_filling_rule.lean — 3 cited sorries [cited bertsimas1997,manuscript]'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -14,7 +14,7 @@ tags:
     - cite-bertsimas1997
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:06Z
-updated_at: 2026-11-29T10:24:18Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-wp6m
 ---
 
@@ -62,3 +62,6 @@ The three cited sorries are gone on main: shell_filling_rule.lean (now QOU/Obser
 
 ## 2026-12-15 — conjectures stated, reduction proved (PR #14931, issue #14930)
 Owner taps "A. Shell filling as conjectures" and "work conjectures". prop:shell-filling-exchange (Lean QOU/Observations/ShellFillingExchange.lean, 0 sorry) proves aufbau from CostSeparation and Hund from PairingGap via one exchange lemma. Open, tracked here: conj:shell-filling-cost-separation and conj:shell-filling-pairing-gap (the Φ₁ site-cost inequalities). Scope caution recorded on the separation conjecture: with principal-level shells of capacity 2n², observed Z ≥ 19 ground states contradict it; the shell index must follow fill order. Next: derive either inequality from the braid's Φ₁ once site costs are defined.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

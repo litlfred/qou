@@ -2,14 +2,14 @@
 # qou-9li9
 $schema: bean/1.0.0
 title: 'Prove or refute: q-spectral Sobolev bound and eigenvalue formula [k]_q (compact resolvent)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:43Z
-updated_at: 2026-12-20T11:39:02Z
+updated_at: 2026-12-22T16:05:00Z
 parent: b9cj
 ---
 
@@ -25,3 +25,6 @@ Theme: q-fluid conjectures (card G2).
 
 
 2026-12-20 (drum thread): part (b) proved, uncited, on branch claude/qou-9li9-qint-bounds (6eb99f37d4c): lean/QOU/FluidDynamics/QIntSquareBounds.lean — qInt_nonneg, qInt_le_succ, pow_pred_le_qInt, pow_le_qInt_sq, sub_sq_mul_qInt_sq_le (ring-first, Laurent-sum qInt). Next: owner card to split (b) off as a proved proposition and discharge the class fields of p1_spectral_sobolev.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

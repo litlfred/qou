@@ -2,13 +2,13 @@
 # qou-qqm4
 $schema: bean/1.0.0
 title: 'DERIVE c2: the second-order hbar_q coefficient of the trace difference -- and why the pairwise chain is nearly additive at that order'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-v2om
 ---
 
@@ -2057,3 +2057,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 ## 2026-12-15 — c2 = 0 for every A, Z, N on gamma-gamma bonds (addendum C)
 Thread "Derive the alpha-step shell term from the trace". Branch claude/qqm4-c2-all-a-2026-12-15 (head 3c9c7b88cf8). Preregistered (7fa52f3e414) then run: computations/probes/qqm4_gg_c2/results-all-A.md. For split nucleon words and any set of bonds g V(s)^3 g^-1 joining different nucleons, c2 = 4 sum_b (tr1(Y c_b^-1) - tr1(Y c_b)) = 0, because #cycles(Y c) = #cycles(Y c^-1) for Y in S3^A and a 3-cycle meeting two or more nucleons; untouched nucleons cancel, so A <= 3 exhaustive checks prove it for all A. Closed form in (Z,N): c2 == 0. Open: the leading nonzero order (eps^4 / eps^5 at A = 2); Markov trace at q = 1 cited, not formalised. PR waits on an owner card.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

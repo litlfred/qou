@@ -2,13 +2,13 @@
 # qou-srvu
 $schema: bean/1.0.0
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-16T11:10:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -223,3 +223,6 @@ PR #14494 merged (9ef680d40b623cae0eb9078b60074c65d54e482a): the ratchet now run
 Category: witness. Verdict: open; card W (producer re-runs move digits). Re-measured on main 13a638a0c2: 362 live witnesses (outside fsh-guts) have an empty assertions list and allPassed=true; it was 470. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
 
 - 2026-12-16T12:41:49Z: PR #15170 (`54104fb3780`) shrunk `docs/audits/vacuous-green-baseline.json` from 47 -> 22 (-25 scripts); remaining 22 scripts audited as structural probes / library helpers.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

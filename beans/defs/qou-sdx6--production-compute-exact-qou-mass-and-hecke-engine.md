@@ -2,14 +2,14 @@
 # qou-sdx6
 $schema: bean/1.0.0
 title: 'Production compute exact: qou-mass and hecke-engine over Q(q), evaluate only at the end'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-07T13:50:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-sdx0
 ---
 
@@ -30,3 +30,6 @@ PR 12883 is merged, so no draft files to avoid. Slice taken: the four global `mp
 ## 2026-12-19 — chi transfer slice (thread "Run gap backups…")
 
 PR 15889 (canonical_trm_reference) merged. Next slice: the five `if mp.mp.dps < dps: mp.mp.dps = dps` idioms in `chi_atom_transfer` (2), `chi_monotone_transfer`, `chi_window_transfer`, `chi_general_word` now use a `dps_floor` decorator (`computations/_dps_floor.py`, `mp.workdps(max(current, dps))`). Values identical (checked nucleon χ to 40 digits); the only change is that the caller's global dps is no longer left raised. Ratchet −12 lines. Mirror under qou-mass/_internal still waits on the owner. Remaining in this bean: hecke-engine f64.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

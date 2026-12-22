@@ -2,11 +2,11 @@
 # qou-q06e
 $schema: bean/1.0.0
 title: 'FLR 5: round-trip verdict node zod schema + checker (statement + result; sha256 staleness)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:33:20Z
-updated_at: 2026-12-20T13:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-d61a
 ---
 
@@ -17,3 +17,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-20 schema and staleness check up (tooling lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
 folio-assistant-sci PR 328 (issue 327): `schemas/literature-verdict.ts` holds the strict Zod schema with the skill's four verdicts, three sha256 hashes, `verdictHash`/`axiomsHash`, and `verdictStaleness`, which says which verdict a changed hash invalidates. 6 tests pass. The gate wiring (Lean computes the signature and axiom hashes) is FLR 6–7. Close this bean when PR 328 merges.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

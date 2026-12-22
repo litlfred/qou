@@ -2,7 +2,7 @@
 # qou-b1k4
 $schema: bean/1.0.0
 title: 'GAP: m_b, m_t — no carrier for t; b = T(2,7)^σ has Vol=0; nothing derived at any order'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-03T08:31:18Z
-updated_at: 2026-12-13T12:33:55Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-8lxd
 blocked_by:
     - qou-qpj9
@@ -38,3 +38,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8232, closed o
 2026-12-13 (qou-zjf8, PR #14074): the row this bean tracks is now scored Conditional in the scorecard witness; read the bean's 'Derived' wording as superseded. Status left unchanged.
 
 2026-12-13 (session_0151ZZJwABRqvAvZrzDH2Ufz, PR #14081): ScaleLadderCoverage.lean proves any geometric ladder with step at most W^2 has a rung within factor W of any target. Sweedler single step 4.31 gives W=2.08, so k=14 near-matches are expected by coverage. k=14 first appears in the two-stage probe (bb585ff3c4); the 7-hop Lean file only has k=8,12. Scale stays a comparison, not a derivation. Next: derive hop count structurally.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

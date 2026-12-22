@@ -2,11 +2,11 @@
 # qou-ft38
 $schema: bean/1.0.0
 title: 'RECHECK: colour-weighting trace magnitude fails on β_Bor (reference witness on the other word)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-19T14:06:50Z
-updated_at: 2026-12-19T15:08:47Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -16,3 +16,6 @@ Re-scored on β_Bor in PR #15964. computations/probes/colour-weighting-trace-mag
 
 ## 2026-12-19 result (PR 15991)
 The reference witness was already on beta_Bor (2026-12-16); the probe hardcoded the grouped-word deuteron value. Copy converted to a live read of atomic-tr-m-mpfr-50dps-proton; re-run 5/5 pass. Gap 1.41494661063e-4 unchanged. Side finding: canonical_tr_m_via_rust BIN_CANDIDATES points at tools/hecke-engine/target, binary now builds to target/release.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

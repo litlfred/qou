@@ -2,11 +2,11 @@
 # qou-osvc
 $schema: bean/1.0.0
 title: 'GAP: flavour texture parameters (CKM/PMNS/GJ classes) need named premises'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:35:57Z
-updated_at: 2026-12-13T18:21:58Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-4iop
 ---
 
@@ -52,3 +52,6 @@ Conjectures remain open, so this bean stays in-progress.
 - σ₃ is the only generator that moves the weak strand (Lean, by decide).
 - The P5 equivariance premise with G_ν=⟨(34)⟩ forces G_e to fix strand 1 or 2, and that gives θ₁₃=0. With A′, this makes the premise incompatible with θ₁₃≠0, so the premise is dropped.
 - Still open: the strand-3/4 lift choice (named), the size of θ₁₃ (untested, no mechanism), and the antilinear part of CP (identification). The bean stays in-progress.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

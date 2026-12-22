@@ -2,13 +2,13 @@
 # qou-aj91
 $schema: bean/1.0.0
 title: 'ARCHITECTURE: 85 producers read the anchor-defining witness directly, bypassing q_parameter'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T17:35:38Z
-updated_at: 2026-12-19T05:30:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -1004,3 +1004,6 @@ Re-measured on main: 22 producers read derived_50_digit.q (the muon field) in co
 Re-measured on main: 20 files subscript `derived_50_digit` (not 85; #15022 and #15023 fixed most). PR #15829 routes 12 through `qou_substrate.constants.q_muon_at(70)`, which returns the byte-identical string. Run on main and on the branch: stdout, witness payloads and return values all identical. `muon_anchor_reader_invisible_staleness_audit` named readers 63 → 51.
 The other 8 stay direct readers on purpose: `cross_check_trM_1ppb`, `atomic_tr_m_mpfr_50dps`, `q1_mass_gap_probe`, `muon_pin_A_residual_surface_audit`, `test_qbeta_habiro_anchor_guard`, `qbeta_habiro_residual_probe`, `qbeta_trm_crosscheck_convention_pin_split_probe` (each checks against the file itself), and `_li_2_q_util` (generated vendored mirror; separate change).
 Done when #15829 merges. Then complete this bean, unless the owner wants `_li_2_q_util` routed too.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

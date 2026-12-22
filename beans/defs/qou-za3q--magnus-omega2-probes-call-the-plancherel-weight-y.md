@@ -2,11 +2,11 @@
 # qou-za3q
 $schema: bean/1.0.0
 title: magnus-Omega2 probes call the Plancherel weight y_lambda; 91% of their work is on shapes tr_M annihilates
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-09-06T10:49:41Z
-updated_at: 2026-12-07T02:45:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-x631
 ---
 
@@ -622,3 +622,6 @@ Claimed by branch `claude/project-thread-v9j24d`, session https://claude.ai/code
 Five producers now make one `chi_lambdas_via_gp` call per word (⁴He lossless cache, general lossless gp backend, matrix-M cross-check, catalogue consumer, catalogue sweep default). Preregistered P1–P3 pass: exact Laurent equality per shape on D/T/³He/⁴He; 11 witnesses identical on main vs branch with timing fields dropped; ⁴He 466 s → 6.6 s (71×), 4-thread sweep 116 s → 6.6 s. Row cap already applied where exact; `support_split` does not apply to per-λ characters (atomic words also have full support). Evidence: `computations/probes/chi_batched_gp/RESULTS.md`. Left alone: per-shape benchmark harnesses and the n ≤ 6 bridge-factor harness. za3q's Plancherel-weight decision 1 is untouched (still open).
 
 - 2026-12-16T12:41:49Z: PR #15170 (`54104fb3780`) shrunk `docs/audits/y-lambda-undeclared-column-baseline.json` from 3 -> 2 (-1 script).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

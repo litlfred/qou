@@ -2,7 +2,7 @@
 # qou-m3ad
 $schema: bean/1.0.0
 title: 'M3: H_Ad is the dtMin projection (R1 is dtMax) -- not a re-description; but support is ONE data point and rival H_floor survives'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - route-c
     - reorg-2026-10-04
 created_at: 2026-08-18T21:00:00Z
-updated_at: 2026-12-19T18:59:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: b9cj
 ---
 
@@ -258,3 +258,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-19 — claimed by thread 'Build the q-Clifford spin lift on SU_q(2)'
 Coordinator assignment (backup qou-r8nu). Session https://claude.ai/code/session_0151ZZK1AQgPjHBPvrXKF3Ma. Starting from Part 11's missing input: the region matrices M_R(x;q) for the six certified (-2,3,7) blocks (qou-x3iv Part 18/19).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

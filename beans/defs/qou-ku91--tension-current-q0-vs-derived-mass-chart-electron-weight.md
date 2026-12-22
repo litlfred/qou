@@ -2,11 +2,11 @@
 # qou-ku91
 $schema: bean/1.0.0
 title: 'Tension: current q0 (hand-placed electron weight) vs derived mass-chart weight w_e'
-status: in-progress
+status: todo
 type: task
 priority: high
 created_at: 2026-11-27T22:16:00Z
-updated_at: 2026-12-05T10:05:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-wxhi
 ---
 
@@ -37,3 +37,6 @@ Status todo → in-progress. First pass (analysis, docs/coordination/2026-12-05-
 
 ## 2026-12-05 10:00Z — second pass (PR #11765): narrowed, stays open
 Live q₀ (Arm P) carries the electron as 12·m_e, a count of values (weight 1), as def:mass-identity's value reading prescribes; w_e never enters the pin, so the 11-27 shadow mixed readings. SU(2) frame tested: ring mass frame-independent (negative, scope a). Open: a value-reading origin of the slope Vol(4₁)/ħ_q² (energy-type object G, PR #9692), same item as the held muon arm (T(2,4) carrier).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

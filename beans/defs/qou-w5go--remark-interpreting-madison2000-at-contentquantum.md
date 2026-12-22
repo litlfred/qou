@@ -2,13 +2,13 @@
 # qou-w5go
 $schema: bean/1.0.0
 title: Remark interpreting [madison2000] at folio/quantum-observable-universe/observations/bec-vortex-…
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T23:35:42Z
-updated_at: 2026-12-19T16:15:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-vva9
 ---
 
@@ -35,3 +35,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8425, closed o
 ## 2026-12-19 — locators added (PR #15993)
 
 Sources read from arXiv (now reachable). Complete when #15993 merges. See the PR body for an open question on the madison2000 sentence (Rb only, circulation stated not measured).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,13 +2,13 @@
 # qou-ad4t
 $schema: bean/1.0.0
 title: 111 committed witnesses carry a recorded assertion failure and nothing reads them
-status: in-progress
+status: todo
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-19T06:44:32Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -446,3 +446,6 @@ Precision pinned in 4 producers; mirror-split -0.23% claim corrected to live -81
 
 
 2026-12-19 (78 code/doc-read witnesses): all 78 re-run with full env. ~50 reproduce committed red; 11 are corpus-scan audits (red by design); 4 mechanical producer fixes landed on PR 15767 @49bca46dac (compliance format crash, difference-knot missing import, h1 + keystone float64 leaks). 6 move numbers/verdicts (all-nuclides-v2 turns green, probe-4c-li6 verdict flips, light-band-oes P29/P30 flip, perknot-pn one check passes, difference-knot volumes move, lean-ref new fothleitner2003 prefix finding) -> owner card. 6 hit 10-min cap; 2 refuse by design; e-0-lp-dual-h3 input beta-decay-energy-scale.witness.json is missing with no bin copy (7 readers). Report: /mnt/project-files/ad4t-triage-2026-12-19/regen-78/report.md
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

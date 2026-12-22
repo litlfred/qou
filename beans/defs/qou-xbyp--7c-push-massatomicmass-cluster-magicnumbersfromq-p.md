@@ -2,13 +2,13 @@
 # qou-xbyp
 $schema: bean/1.0.0
 title: '§7c push: Mass/AtomicMass cluster (MagicNumbersFromQ, PaddedShapeLevelRational, RogersSzegoInhabited, TauQuantumIntegerForm, mass_categorical_descent) to generic R'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-15T13:48:17Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-rtxm
 ---
 
@@ -46,3 +46,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 PR #14727: RogersSzegoInhabited and BindingQHermiteOscillator to [CommRing]; base-ring baseline shrunk. PaddedShapeLevelRational: [Field] port compiles but trips base-ring + pre-transcription ratchets; needs the QPartitionCombinatorics bracket restated over a ring first. MagicNumbersFromQ: strict inequalities need an ordered field.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

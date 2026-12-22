@@ -2,13 +2,13 @@
 # qou-kdos
 $schema: bean/1.0.0
 title: Open conjecture conj:categorical-fourier-exists — Wick-rotated Laplace transform is a categorical Fourier transform
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - result-completeness
 created_at: 2026-12-08T00:26:42Z
-updated_at: 2026-12-20T12:21:23Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-u3jb
 ---
 
@@ -17,3 +17,6 @@ Block categorical-fourier-transform-exists (now conj:categorical-fourier-exists)
 
 
 2026-12-20: owner card "Open it, rebase on Mathlib". PR #16125 (no-go + R[G] model); a follow-up PR rebuilds the structure on MonoidAlgebra.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

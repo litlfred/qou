@@ -2,11 +2,11 @@
 # qou-z4wf
 $schema: bean/1.0.0
 title: 'Strong-CP and colour-bridge classes: drop EDM input, U_q colour bridge'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-13T22:59:55Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-4iop
 ---
 
@@ -117,3 +117,6 @@ Card cmsg_011bkBLBMGfXd4kzKFRJBWKuU89pRqNsy7Yi5Bx1une5Es: options 3 full tower H
 
 2026-12-13 23:05Z T10 (backup, option 2 gl6 on colour x flavour): HELD, no new Lean needed. The gl6 point is level r=6, z6 = wenzlZR q 6. By ocneanuWeight_wenzlZR (ring bridge) and wenzlWeight_eq_zero_iff / wenzlWeight_ne_zero_of_le_rows (WenzlWeightLevelR.lean, field, generic q), the weight vanishes exactly on shapes with more than 6 rows. Every shape of n <= 6 has at most 6 rows, so at three strands the gl6 trace keeps all of (3), (2,1), (1,1,1): it separates nothing, and picking out colour or flavour would need a new selection rule (the coideal of D2 option 1). Scope (a): not a refutation of the gl6 route, a statement that the trace alone does not supply the split.
 Backup 4 (keep sl2 only): already proved in PR 14214 (no braid-compatible colour action at the two-row point); nothing to run.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

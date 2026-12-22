@@ -2,7 +2,7 @@
 # qou-pj82
 $schema: bean/1.0.0
 title: 'GAP: CKM sector (4) — categorical flavour basis unposed; no mixing-matrix object'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-ew
 created_at: 2026-07-31T20:15:07Z
-updated_at: 2026-12-13T12:40:34Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-20sx
 blocked_by:
     - qou-y7vg
@@ -44,3 +44,6 @@ Taking S4 after S3. Finding from PR 14057 (colour-invariant H1 classes vanish): 
 
 
 2026-12-13 (relayed from the generations thread, PR 14057 audit addendum, commit effea2010a): H^0(K) of Bring's curve is V4 (x) sign, irreducible on A5; a 3-dim generation summand needs the named premise of choosing a point stabiliser S4 (PR 14089).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,14 +2,14 @@
 # qou-afvn
 $schema: bean/1.0.0
 title: 'master_atlas --render-markdown is stale: it reverts owner-ruled Annex A table text (aether, muon/tau rows)'
-status: in-progress
+status: todo
 type: bug
 priority: high
 tags:
     - stability
     - annex-a
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-11T21:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -30,3 +30,6 @@ Done when: `--render-markdown` on main produces no diff, or the flag is retired.
 Claimed 2026-12-11T19:55:00Z by thread 'Drain the strangulation milestones' (session_01VQDpPg2RGjqg4fd6gi7hFe), branch `claude/sleepy-sagan-34c977`, via a background sibling. Owner: 'do all. launch sibling'.
 
 - 2026-12-11T21:00:00Z (thread 'Drain the strangulation milestones'): Done on PR #13529: sibling commit 95d542e309 ports main's hand edits into render_annex_a_tables (aether, :refterm links, muon/tau/electron rows, A.5 split sigma); commit b5b9574d24 regenerates the 8 stale cells and computes the two labels from the witness (fails ×1.023, residual −18.35 ppm), owner card 'Regenerate + fix labels (Recommended)'. --render-markdown on the branch now gives zero diff. KG PASS. Close when #13529 lands.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

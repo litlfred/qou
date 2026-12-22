@@ -2,13 +2,13 @@
 # qou-baye
 $schema: bean/1.0.0
 title: 21 dirty witnesses sit at a path NO producer writes — 1550 baseline fields undrainable, and the paper cites two of them
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T17:37:47Z
-updated_at: 2026-12-19T05:01:38Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -236,3 +236,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 
 2026-12-19 (thread Derive N26 one strand per constituent): re-measured. 7 of the 21 orphans were already gone from main. Retired the 13 with a live twin to fsh-guts (bin d92a7cc2de3, retired-witnesses/root-orphans) and dropped their rows: raw-float64 baseline 15118 -> 14253 fields, q0-anchor-missing baseline 13 rows. Local commit 21fa364542d on claude/orphan-witness-retire-2026-12-19, to be carried onto the thread branch after PR 14243 merges. Left: he4-sdp-compositional-probe (cited by he4-channel-active-set; PR 13401 retires it). Ratchets give the same result as main.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

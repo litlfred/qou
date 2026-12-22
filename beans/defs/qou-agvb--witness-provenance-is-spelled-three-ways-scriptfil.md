@@ -2,14 +2,14 @@
 # qou-agvb
 $schema: bean/1.0.0
 title: Witness provenance is spelled THREE ways (scriptFile / computation / producer) — 139 live witnesses carry none; every orphan count so far keyed on one field
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-19T10:14:29Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -136,3 +136,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 - NOT REWRITTEN (3-min cap, needs args, or writes elsewhere): computations/chi-helium-4-h12-at-qinv-50dps-colour-weighted.witness.json computations/chi-helium-4-h12-at-qinv-50dps.witness.json computations/deltalambda/helium-four-body-cluster.witness.json computations/h4-markov-character-decomposition.witness.json computations/probes/aomega-m3-pretzel-block-orthogonality.witness.json computations/probes/edge_share_triangle_count/weighted-network.witness.json computations/probes/large-a-trace-network-extension.witness.json folio/quantum-observable-universe/computations/probes/np-two-term-qed-mup-tension-probe.witness.json computations/probes/qcd_octonion_colour_strand/g2-hecke-search.witness.json computations/probes/word-level-epsilon.witness.json docs/audits/2026-08-26-borrowed-name-audit.witness.json 
 - Non-Python producers not touched: tools/hecke-engine two_row_tower_trace.rs / tower_trace.rs, scripts/lean audit-driver; chi-helium-4-h12-at-q0-50dps-binding names 'chi-q-atomic-binding-lossless' (no such file).
 Lists: /mnt/project-files/ad4t-triage-2026-12-19/agvb/.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

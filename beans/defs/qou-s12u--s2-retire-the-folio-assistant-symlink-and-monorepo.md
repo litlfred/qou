@@ -2,12 +2,12 @@
 # qou-s12u
 $schema: bean/1.0.0
 title: S2 Retire the folio-assistant symlink and monorepo paths
-status: in-progress
+status: todo
 type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-07T20:45:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-n4r9
 ---
 
@@ -34,3 +34,6 @@ qou#13039 repoints the 34 imports (19 .ts files) and qou.config.json adapterModu
 - Remaining after #13090: retire the `folio-assistant/` compatibility shim (platform-root.sh, setup-folio-assistant.sh, mount-*.sh, qa-writer.sh).
 - Part 2 merged (#13090) and part 3 merged (#13131: scripts and slash commands resolve the platform through the root mounts).
 - Remaining: stop creating the `folio-assistant/` shim (platform-root.sh `qou_platform_shim`, setup-folio-assistant.sh, mount-platform-lite.sh link). The light platform still installs behind that link, so it must first install to a root-mount layout.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

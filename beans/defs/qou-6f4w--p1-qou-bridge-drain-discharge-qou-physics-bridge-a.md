@@ -2,7 +2,7 @@
 # qou-6f4w
 $schema: bean/1.0.0
 title: 'P1 [QOU Bridge Drain]: Discharge QOU Physics-Bridge Axiom-Field Classes, Shim Guards & Toy Instances'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - axiom-field-audit
     - de-vacuification
 created_at: 2026-11-19T08:19:51Z
-updated_at: 2026-12-19T17:54:01Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-dxbw
 ---
 
@@ -150,3 +150,6 @@ scripts/lean-axiom-field-audit.py regenerates the witness (syntactic; selftest c
 | `MostowRigidity Unknot` (Confinement/MostowRigidity.lean:78) | volume=0 | **genuine defect, in the class rather than the zero** | volume 0 is right for the unknot. But `mostow_gap` is documented as a lower bound on the distance to the next volume in the hyperbolic-volume spectrum, and the class never states that property: `mostow_gap_pos` is the only constraint, so the instance's `mostow_gap := 1` is unconstrained, and `mass_eigenvalue_isolated` just restates the field. This is the `proof-claims-unencoded` shape. The fix changes math content, so it goes to the owner on a card |
 
 Net: 4 legit, 1 real defect (MostowRigidity). No Lean changed.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,13 +2,13 @@
 # qou-cgbd
 $schema: bean/1.0.0
 title: 'CONSISTENCY: pick CODATA-2022 or AME per quantity in compute and stop mixing'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T06:53:56Z
-updated_at: 2026-12-20T11:23:10Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-2002
 ---
 
@@ -63,3 +63,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-20 — live mixing instance fixed in PR #16098 (accuracy lane, https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 probe_q_beta_operator_valued_N3.py: Q_AME (built from the CODATA-2022 table) renamed Q_BETA_CODATA; witness gains Q_beta_CODATA2022_MeV, legacy key Q_AME kept as alias for its four readers. Values unchanged. Issue #16097.
 Remaining: no other variable-name/dataset mismatch was searched for corpus-wide; the per-quantity CODATA-vs-AME choice for m_n (constants.M_N_MEV is AME-derived) waits on the c1fz dataset decision.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

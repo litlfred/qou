@@ -2,13 +2,13 @@
 # qou-91r5
 $schema: bean/1.0.0
 title: 'qou-scene: qou-scene/v1 types, schema, status validator'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
     - compute
 created_at: 2026-12-03T21:56:06Z
-updated_at: 2026-12-03T22:09:55Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-2swo
 ---
 
@@ -17,3 +17,6 @@ Issue #11112. Skeleton landing: types, schemas/qou-scene/qou-scene.schema.json, 
 2026-12-03: skeleton in PR #11114 (branch claude/project-thread-nw8u73). Stays open for the remaining items listed above.
 
 2026-12-03 22:09Z: skeleton merged to main (PR #11114). Remaining items above still open.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

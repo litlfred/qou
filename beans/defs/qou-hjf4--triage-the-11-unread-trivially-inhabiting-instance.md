@@ -2,13 +2,13 @@
 # qou-hjf4
 $schema: bean/1.0.0
 title: Triage the 11 unread trivially-inhabiting-instance candidates
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T14:36:01Z
-updated_at: 2026-12-15T13:48:17Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-6qbv
 ---
 
@@ -259,3 +259,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 Census 7 actionable: 2 demoted to defs (lifted-crossing-locality canonical -> trivialLinkSkeleton; instR5FullWitness_helium3 -> def + local instance), PR #14715. 5 kept with reasons in the PR body (HasHoefsmitData vacuum-only, He4 active set and heckeTwo LP duality certified, CanonicalMarkovWeightsH3 forced, MostowRigidity Unknot degenerate example).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,13 +2,13 @@
 # qou-offl
 $schema: bean/1.0.0
 title: 'Route 1 (parent: qnnq): off-lattice ϑ_K = cone-manifold / generalized-Dehn-filling deformation. Non-integer (m,ℓ) is standard geometry: Thurston generalized Dehn surgery coefficients ∈ ℝ², Hodgson–Kerckhoff cone-manifold rigidity, Gukov/Murakami generalized volume conjecture (continuous parameter u off the complete structure). Probe: fit probed ϑ values (4₁: proton 0.203, muon 0.059) to real filling coefficients on the NZ volume function; Lean: conditional NZ dVol/du statement.'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-31T19:30:00Z
-updated_at: 2026-11-29T10:25:36Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-n4nr
 ---
 
@@ -155,3 +155,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-19 — claimed (thread "Run gap backups braid-word and CM theory"; https://claude.ai/code/session_0151ZZJwvdNNeD6fGPbYKf4n)
 Claimed as the backup leg of qou-2q85. Scope per the 2026-11-22 RESCOPE: formal geometry only (cone-manifold / generalized Dehn filling deformation of 4_1 and the Borromean rings), no comparison to T4-inverted values. First step: state which meridian matching escapes |u| >= 2*pi (the FigureEightDeformedMeridianWinding exclusion) with literature first, preregistered before any computation. Conditional only; no closure of the bean.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

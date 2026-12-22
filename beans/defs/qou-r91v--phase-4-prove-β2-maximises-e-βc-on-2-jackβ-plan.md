@@ -2,13 +2,13 @@
 # qou-r91v
 $schema: bean/1.0.0
 title: 'Phase 4: prove β=2 maximises E_β[C₂] on [2,∞) (Jack/β-Plancherel concentration or lit match)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:31:07Z
-updated_at: 2026-12-19T18:08:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-m6dn
 ---
 
@@ -106,3 +106,6 @@ Verdict: APPLIES. beta-Plancherel concentration; pure combinatorics, no premise 
 2026-12-19 17:55Z claimed by thread 'Run zero-fit benchmarks' (session_0151ZZK1CwUEdEf66ZhhyGdW).
 
 2026-12-19 (PR 16056, issue 16055): route elimination, scope a. theta_k(mu) = sum (f^lambda)^2 chi^lambda(mu) is NOT non-positive on all even non-identity classes (5-cycle at k=5 gives +6; (4,2) positive for all 6<=k<=16; 196 positive even pairs by k=16). So a class-uniform property of theta_k cannot prove the kernel; a proof must use the 3-cycle specifically. Kernel reproduced vs Lean kernelValue k=3..14, untouched. Stable-negative classes in range: (3),(2,2),(3,3),(4,4),(2^4). Open conjecture stays open.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

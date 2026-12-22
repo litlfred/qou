@@ -2,14 +2,14 @@
 # qou-huev
 $schema: bean/1.0.0
 title: 'SM gap: Higgs-gauge vertex words H W W, H Z Z, H H W W, H H Z Z and the custodial relation rho = 1'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:43Z
-updated_at: 2026-12-13T12:59:12Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -40,3 +40,6 @@ PR #14082, issue #14080 (2026-12-13).
 2026-12-13: owner card 'Y3 sandwich + JM element'. Conditional class YukawaCovariantReading (f6d178ed32). Conditional->Derived routes (2a83c10994): D forced by covariance + classical vanishing up to a central coefficient (centraliser cited, dim checked exactly); Yukawa = grading-odd part (Chamseddine-Connes 2007). Rows stay Conditional; Derived needs the covariance and grading premises from the corpus.
 
 2026-12-13 (9b5658ca45): tower premises in Lean: Δ3²=Δ2²J2 + centrality (covariance derived), OV centraliser count H2⊂H3 (basis hypothesis), chirality split = unique crossing idempotents. Open: general k; Higgs word and vertex counts; identification stays an ansatz.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

@@ -2,11 +2,11 @@
 # qou-splp
 $schema: bean/1.0.0
 title: 'Probes: splay after spectral transform (formal-group splay u = E^-1(J_k); character splay [2,1]*[2,1] in TL_6)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-30T19:15:00Z
-updated_at: 2026-12-20T12:41:21Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-mfx2
 ---
 
@@ -25,3 +25,6 @@ Still open: Probe B (character splay [2,1]*[2,1] in TL_6); binding work paused w
 
 
 2026-12-20: Probe B run, PR #16135. TL_6: [4,2]+[3,3] each once (claim holds). TL_12: [8,4]+3[7,5]+2[6,6], so [6,6] has multiplicity 2 and is not the only component. Complete on merge; binding stays paused.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

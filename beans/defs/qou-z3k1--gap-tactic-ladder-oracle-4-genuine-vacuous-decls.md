@@ -2,7 +2,7 @@
 # qou-z3k1
 $schema: bean/1.0.0
 title: 'GAP: tactic-ladder oracle finds 3 vacuous decls the vacuity audit misses (+2 definitional restatements)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - lean
 created_at: 2026-08-08T00:05:00Z
-updated_at: 2026-12-15T12:45:05Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-6qbv
 ---
 
@@ -312,3 +312,6 @@ Commit 8b47cab3e1 on local branch local-z3k1 (patch in /mnt/project-files/handof
 - Item 5 `borel_partial`: had no consumer (lean.ref targets `borel_partial_resolution_table`); replaced by the case lemmas `borelRankPredicted_of_even/_of_odd`. Block caveat updated.
 - Checks on 8b47cab3e1: strangler clean vs 5648645201 (14 ratchets), nonexact-compute green, kg-update-check PASS, lean-direct exit 0 on both files.
 Still open, so stays in-progress: item 1 `LevelSufficiency` (needs a real Markov trace from the Hecke character tower) and item 2-bis `mass_tower_coefficient_stratification` (needs the Frobenius-integral machinery; honestly scoped as well-definedness).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

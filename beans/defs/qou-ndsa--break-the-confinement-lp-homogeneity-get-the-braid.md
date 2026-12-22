@@ -2,13 +2,13 @@
 # qou-ndsa
 $schema: bean/1.0.0
 title: 'Break the confinement-LP homogeneity: get the braid into t or G, not just n_target'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:16:15Z
-updated_at: 2026-12-19T15:40:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-v2om
 ---
 
@@ -235,3 +235,6 @@ Owner card cmsg_011bkBLBMGfXd4kzKFRJBWKuS7AUnNmBhTGyUvg5eHapgc: A close as a pro
 
 ## 2026-12-19 16:20Z — owner chose A; PR 16025
 Owner card 15:34Z: "Close as proved negative". The owner also asked "Using all strands?"; the answer is yes. The new module `QOU/Confinement/MarkovCostBlindToSignBlock.lean` is stated over an arbitrary algebra and an arbitrary braid element, so it covers Hₙ(q) for every n, with S = the sum of the blocks with three or more rows. Sweep green; axioms clean; strangler, non-exact and KG checks clean. PR https://github.com/litlfred/qou/pull/16025 is with the merge steward. Complete this bean when it merges.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

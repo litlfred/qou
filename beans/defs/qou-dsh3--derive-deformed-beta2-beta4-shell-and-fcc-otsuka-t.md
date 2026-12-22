@@ -2,7 +2,7 @@
 # qou-dsh3
 $schema: bean/1.0.0
 title: 'Derive deformed (β₂, β₄) shell & FCC Otsuka tensor terms from QOU without standard ansätze'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - q-alpha
     - anti-fit
 created_at: 2026-12-15T19:48:00Z
-updated_at: 2026-12-15T20:57:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-10v9
 related:
     - qou-nt00
@@ -53,3 +53,6 @@ Filed on owner directive 2026-12-15 (*"is ooption 2 was deriveable do it"*; *"sa
   1. **Un-derived clamps/gates refuted:** Removing `k_skew = 4` (`B1s`: `Qa1051` `17.912% -> 20.150%`, `208Pb` `+0.2598 -> -2.5905 MeV`) and removing `min(0, Φ_4)` + `θ₂²/(1+θ₂²)` on polar-cap `Φ_4` (`B3`: `Qa1051` `17.912% -> 18.887%`, `Pb 108..122` `-1.839 -> -2.220 MeV`) both fail, confirming `#15027`'s diagnostic `arm_4`/`arm_5` gains depended on those clamps and `uo_zm` subtraction.
   2. **Charge-symmetric second-order FCC spin-flip variance (`A5`, `+(1/2) V_0^{OPE} \overline{Y}_2 (\widehat{u}(Z) - \widehat{u}(N))^2`):** Cuts `1,051` $Q_\alpha$ median `17.912% -> 17.395%` (`-0.517 pp`), cuts 6-emitter WKB `1.353 -> 1.091 dex` (`-0.262 dex`), lifts $^{208}\mathrm{Pb}$ $Q_\alpha$ `+0.2598 -> +0.3554 MeV` (vs AME `+0.5167 MeV`), improves $\mathrm{Po}$ $N=126$ cliff `3.683 -> 3.618 MeV` (vs `3.547 MeV`), and improves `2,548` $B$ `0.5571% -> 0.5561%`; misses `P2` C2/C4 (`150..209` `23.01% -> 23.31%`; `Qb1013` `9.616% -> 9.951%` from integer step-function subshell fillings $\widehat{u}(M)$ without BCS pairing occupation smoothing).
   3. **Unclamped geometric FCC cluster 2D `(\beta_2, \beta_4)` (`B2`):** Passes `P2` C1 & C2 (`Qa1051` `17.912% -> 17.710%`, `150..209` `23.014% -> 22.779%`, `>=210` `8.807% -> 8.741%`, 6-WKB `1.353 -> 1.304 dex`) with `0` clamps/gates; misses C3 & C4 (`B2548` `0.5571% -> 0.5936%`, `Qb1013` `9.616% -> 10.328%`) because positive two-sided hexadecapole binding stacks onto `#13354`'s pre-existing `+7.58..+30.14 MeV` heavy bulk/ball-Coulomb overbinding (whereas `#14965`'s derived `WXL` bulk base underbinds heavies by `-9.2..-10.0 MeV`, flipping `B2` into the improving direction).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

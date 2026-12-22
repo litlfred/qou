@@ -2,13 +2,13 @@
 # qou-wzjf
 $schema: bean/1.0.0
 title: Re-home Corollary / Practical consequence of prf:spectral-sequence-collapse as a remark
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:46Z
-updated_at: 2026-12-20T15:23:36Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-uisz
 ---
 
@@ -23,3 +23,6 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 
 2026-12-20: owner card "Restate as a remark, today's form". PR #16282 (rem:spectral-sequence-collapse-centre-projection); handed to the merge steward.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

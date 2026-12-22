@@ -2,11 +2,11 @@
 # qou-8kr1
 $schema: bean/1.0.0
 title: Derive light-nucleus fusion resonances from the collision landscape
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-28T21:18:54Z
-updated_at: 2026-12-01T22:32:53Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-v2om
 ---
 
@@ -26,3 +26,6 @@ Owner 2026-11-28 (thread Derive light-nucleus fusion resonances, not for paper).
   5. **`PR #10804`** (`749e4fd25a50` -> **`18df0a5863fc68a115f8e8324888c0c24a0f55d9`**): Child D `qou-94jv` `completed` (`whole_nucleus_weight_state_probe` $K_3/K_4$ loop routing + `owner-rulings.md` rescue; follow-up Child G `qou-rmkn` minted).
   6. **`PR #10824`** (`17e4fbc0312e` -> **`eabac6f6f8347f6492b4df4f7f048b43bcbb1878`**): `/en/beans/` & `/en/accuracy/` link fixes.
   7. **`PR #10825`** (`1b18de02c6bd` -> **`b592952fd42fb7beef15ee3a6f8338ed088acd8b`**): Child E `qou-bb5h` `completed` (`GammaGammaEndpointSelection.lean` & Hopf meson $\sigma_0^{\pm 2}$; superseded draft `#10153` closed). All 6 initial child beans (`A..F`) of `qou-ijm3` are now `completed`!
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

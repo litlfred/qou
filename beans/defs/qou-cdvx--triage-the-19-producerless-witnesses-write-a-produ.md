@@ -2,13 +2,13 @@
 # qou-cdvx
 $schema: bean/1.0.0
 title: 'Triage the 19 producerless witnesses: write a producer, or retire — evidence per witness, no corpus-wide convention change'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:22:21Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-5vkl
 ---
 
@@ -25,3 +25,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 
 ## 2026-12-20: measured, resolver fixed (PR #16186)
 The static audit reported 21 witnesses as PRODUCER_NOT_FOUND. 19 of them have their producer beside the witness, and the resolver did not look there. After the fix 2 are left: chi-helium-4-h12-at-q0-50dps-binding (its scriptFile names a route, and chi_4he_binding_lossless.py refers to it) and q-beta-predicted (its producer is retired).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

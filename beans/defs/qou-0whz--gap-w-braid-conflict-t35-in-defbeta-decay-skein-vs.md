@@ -2,11 +2,11 @@
 # qou-0whz
 $schema: bean/1.0.0
 title: 'GAP: W braid conflict — T(3,5) in def:beta-decay-skein vs T(2,4)=σ₁⁴ in weak-spectral-completeness'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-15T19:00:22Z
-updated_at: 2026-12-20T12:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-avtq
 ---
 
@@ -49,3 +49,6 @@ Claimed. The title conflict is settled by owner rulings, checked on origin/main 
 What remains open (narrowed scope):
 1. C3 is not reflected in def:beta-decay-skein: a 3-strand closure has at most 3 components, while N(Z+1,N-1) ⊔ e⁻ ⊔ unknot has at least 5, so the "reduce" arrow cannot be a link equality; lepton emission needs strand creation (coevaluation). Wording fix is content: owner card needed.
 2. The W process morphism itself (E/F flavour changer ⊗ lepton creation) is not written anywhere.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

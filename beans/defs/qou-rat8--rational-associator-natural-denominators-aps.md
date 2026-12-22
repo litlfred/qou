@@ -2,11 +2,11 @@
 # qou-rat8
 $schema: bean/1.0.0
 title: 'Rational associator tower: explicit even forms + APŠ natural denominators'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 created_at: 2026-12-05T00:40:00Z
-updated_at: 2026-12-05T00:40:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-3fdg
 ---
 
@@ -18,3 +18,6 @@ Next:
 1. Lean certificate: AssocU4 9 (expHalfTrunc 9) Phi_8 (normal-form evaluator in U(t_4), not `module`). Makes GeneralStep's d = 6, 7, 8 steps unconditional.
 2. Degrees 10, 12 by the same solver (hours); check whether even + natural stay compatible.
 3. Not removed: the archimedean step (APŠ uses GT_p surjectivity via KZ).
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

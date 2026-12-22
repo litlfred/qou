@@ -2,7 +2,7 @@
 # qou-pjfi
 $schema: bean/1.0.0
 title: '[REST S-REST-1] Declare qou''s undeclared directories'
-status: in-progress
+status: todo
 type: feature
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - rest
     - upstream-fa
 created_at: 2026-10-04T16:35:58Z
-updated_at: 2026-12-07T19:00:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-n4r9
 ---
 
@@ -46,3 +46,6 @@ The `notes` kind now exists (cat-harness-tools 3641e0f, graph-typology-registry.
 
 ## 2026-12-07 progress
 - `uploads/` declared in qou.json (#12958, merged). `schemas/` and `docs/` declarations remain.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

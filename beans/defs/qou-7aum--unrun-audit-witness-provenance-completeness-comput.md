@@ -2,13 +2,13 @@
 # qou-7aum
 $schema: bean/1.0.0
 title: 'Unrun audit: witness provenance COMPLETENESS (computations/audits/) is red at 55 and is in no gate array'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-trd0
 ---
 
@@ -125,3 +125,6 @@ Drained 5: whitehead-c-sigma-hiprec (re-run with its original args `100 400,600,
 ## 2026-12-19 findings on two PAYLOAD_CHANGED witnesses (not drained)
 - deltalambda/rev-e-infinity-xbot-lnatural: a full 42-min re-run moves 48 fields, every one at rounding level (best_plus_gain / best_minus_gain in frames_M5, shift_identity_max_err), all |x| <= 1.1e-23 at mp.dps = 25. Several gains flip sign (old -8.3e-25, new +5.8e-24). So the recorded "best move" gains are zero to working precision and their sign is noise; 10/10 checks still pass. Left undrained, since strict payload equality fails. A precision raise (dps 25 to 50) would make the gains a real signal; the probe asserts dps == 25 to match the relaxation probe, so that change would need both probes moved together. Before/after copies: /tmp/xbot-before.json, /tmp/xbot-after.json (container only).
 - ground-state-ordering-argmin-sweep: re-run with its original `--max-a 16` still moves the physics. Every phi value shifts (e.g. results[0] -0.9294 -> -0.6770) and several argmin orderings change. This is upstream import-cone drift, not a provenance gap. Re-running would rewrite a result, so it needs the owning thread's call, not a drain.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

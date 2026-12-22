@@ -2,13 +2,13 @@
 # qou-4lft
 $schema: bean/1.0.0
 title: 'SW-10: the root-of-unity regime — H_n(q) at q^2 = 1, where seminormal form fails'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-19T13:43:42Z
-updated_at: 2026-12-07T17:26:26Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-59vq
 ---
 
@@ -127,3 +127,6 @@ Open, in order: (1) Mathas Lemma 3.14 straightening, which discharges spanning (
 2026-12-14: Mathas Lemma 3.12 algebra half proved in Lean (PR #14264, theorem
 HeckeCellularLemma312.lemma_3_12, sorry-free). Remaining for 3.14: x_nu into the
 dominating-shape span (3.9 + lex induction), then discharge basisOfSpanning.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

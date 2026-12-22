@@ -2,14 +2,14 @@
 # qou-hytc
 $schema: bean/1.0.0
 title: 64 COMPUTED assertion tolerances are still raw float64 — a producer fix, not a serialization one
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T19:42:44Z
-updated_at: 2026-12-15T12:21:31Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-9nnz
 ---
 
@@ -79,3 +79,6 @@ Molecular-trefoil-scan tolerances are exact decimal strings now; the producer wa
 
 ## 2026-12-20: three PRs open, one item left
 PR #16166 fixes molecular-trefoil-scan, PR #16172 fixes binding-energy-scale-probe (mpf end to end) and PR #16174 fixes the qbeta-5two-masbaum-block-row tolerance (mpf). Once they merge, these are left: aoperator_a5_crosscheck `denom*1e-8`, which belongs to a float64 fast-path crosscheck by design (its source comment defers it), and q-beta-predicted, whose producer is retired. Done when: the three PRs merge and the owner decides whether the aoperator crosscheck tolerance stays float64.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

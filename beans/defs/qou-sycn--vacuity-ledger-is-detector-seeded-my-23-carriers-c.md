@@ -2,13 +2,13 @@
 # qou-sycn
 $schema: bean/1.0.0
 title: Vacuity ledger is DETECTOR-SEEDED — my 23 carriers cannot be added, only detected
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T19:47:19Z
-updated_at: 2026-12-15T13:48:16Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-6qbv
 ---
 
@@ -92,3 +92,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-15 (thread 'Pinpoint outstanding decay, binding and mass errors', card 3a option B, issue litlfred/qou#14683)
 Prop-carrier probe RED (3 'new') was path moves from #14203; baseline re-keyed with moved_note in PR #14687. Probe: all 6 self-contained carriers in baseline.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

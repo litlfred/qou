@@ -2,10 +2,10 @@
 # qou-5pw4
 $schema: bean/1.0.0
 title: Backfill KG nodes for Lean topic UGB (25 modules)
-status: in-progress
+status: todo
 type: task
 created_at: 2026-11-28T20:58:31Z
-updated_at: 2026-11-28T20:58:31Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-qm2d
 ---
 
@@ -25,3 +25,6 @@ Library modules in topic `UGB` with no block in the paper: 25 need a block, 16 a
 - PR #16064: five QOU blocks in braids-and-knots (gs-diamond-lemma, gs-confluence, gs-normal-form-basis as provedIn Bergman 1978 / Bokut-Chen-Li 2011; remarks gs-composition-diamond-converse, qserre-naive-pbw-not-normal). Theorem 2 not relinked.
 - lean-kg-coverage --topic UGB: DiamondLemma, CompositionLemma, NormalFormBasisProof, Quotient, NormalForms now covered. Left in needs-block: NormalFormsRing, and s_polynomial_decomposition (has a sorry, superseded by Prop. 7; owner call still open).
 - Complete when #16064 merges, except the s_polynomial_decomposition question.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.

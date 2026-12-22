@@ -2,10 +2,10 @@
 # qou-o16c
 $schema: bean/1.0.0
 title: 'GAP: binding asymmetry term is about half the textbook size in the 3D tetrahedral network'
-status: in-progress
+status: todo
 type: task
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2026-12-22T16:05:00Z
 parent: qou-v2om
 ---
 
@@ -24,3 +24,6 @@ Corpus oscillator shells (N+1)(N+2) with radius-law hbar*omega give A*d 59/56/53
 ## 2026-12-19 — bean hygiene (qou-w3yy)
 
 Had no parent (orphan). Parent set to `qou-v2om` by the owner-approved 2026-11-22 rule (orphans get a topical epic): binding asymmetry GAP; same epic. Old parent: none.
+
+## 2026-12-22 claim released
+Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
