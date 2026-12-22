@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-21T22:40:00Z
+updated_at: `UGB.UnitalGroebner.GeneratorChoice.generator_choice` (folio/unital-groebner-bases/lean/UGB/UnitalGroebner/GeneratorChoice.lean), any commutative ring R, any algebra with a well-ordered R-basis: a divisor h in I in one division step can be replaced by a generator. Axioms propext, Classical.choice, Quot.sound. lean.ref added, provedIn removed. 
 parent: qou-pcit
 ---
 
@@ -30,3 +30,7 @@ Lean proves the statement kassel1995 gives at the locator above, in the form the
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Already met on main 2ac0bf9141 (read from the block, its authorNotes and the Lean source; not recompiled here). lean.ref `qou:UqSl2Mod.spin_labels`, block note 2026-12-15: "proves the classification exactly as cited, in both settings, over a field".
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): closed, met on main: lean.ref is `UqSl2Mod.spin_labels` (MathlibExt/SpinLabelsClassification.lean), which classifies the simple finite-dimensional modules over a field, at q = 1 in characteristic 0 (Kassel Ch. V) and for q not a root of unity (Ch. VI). Recompiled 2026-12-22, axioms propext, Classical.choice, Quot.sound. The caveat in the block is marked resolved. C = Rep(SU_q(2)) is a hypothesis of the statement.
