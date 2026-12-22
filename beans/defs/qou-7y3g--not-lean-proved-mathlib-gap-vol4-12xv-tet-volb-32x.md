@@ -133,3 +133,7 @@ First half done on main: `QOU.Archimedean.KnotComplementPoincare.quotientVolume_
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (lane 2): both halves are proved in Lean. 4_1: `quotientVolume_figureEight_proved`. Borromean rings: `QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling` (ideal tiling of the image of the Borromean group by eight tetrahedra of shape i over Z[i]; volume 8 D(i) = 8G; standard axioms only). Still cited: Artin's theorem on the group of a closed braid and faithfulness of the representation. Not on main yet: local branch lane2-borromean, patch at /mnt/project-files/borromean-2026-12-22/borromean.patch (applies on PR #17002). Waiting for the owner's card before a PR.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 02:20Z (lane 2): the owner chose "Open it with the proposition" (DR-1162, issue #17029). Branch lane2-borromean at 2bc6a80e73 (local; patch and PR body in /mnt/project-files/borromean-2026-12-22/) passes the Lean cone, KG-UPDATE, strangler and paper-preflight against main 9676a20141. The PR opens once #17002 merges; that merge waits on the owner's card.
