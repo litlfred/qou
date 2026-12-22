@@ -4,8 +4,8 @@ import QOU.Transcendental.BraidKnotOctonion.QGaussianObstruction.IntegralTwoGaus
 # A probability measure with the crossing moments, for `q > 1`
 
 Let `v = (log q) / 4` and let `ξ` be Gaussian with variance `v` and mean `v` or
-`-v`, each with probability one half.  The `N`-th moment of
-`x = 2 sinh ξ / √(q - 1)` is the generating function of the perfect matchings of `N`
+`-v`, each with probability one half.  With `s ^ 2 = q - 1`, the `N`-th moment of
+`x = 2 sinh ξ / s` is the generating function of the perfect matchings of `N`
 points by crossings.
 
 Archimedean step: T2 exists_probability_crossingMoment
@@ -24,9 +24,8 @@ theorem exists_probability_crossingMoment {q : ℝ} (hq : 1 < q) :
     ⟨⟨log q / 4, by positivity⟩, by
       show exp (4 * (log q / 4)) = q
       rw [mul_div_cancel₀ _ four_ne_zero, exp_log (by linarith)]⟩
-  set s := √(q - 1)
-  have hs0 : s ≠ 0 := (sqrt_pos.2 (by linarith)).ne'
-  have hs := sq_sqrt (show 0 ≤ q - 1 by linarith)
+  obtain ⟨s, hs⟩ : ∃ s : ℝ, s ^ 2 = q - 1 := ⟨_, sq_sqrt (by linarith)⟩
+  have hs0 : s ≠ 0 := by rintro rfl; linarith [zero_pow (M₀ := ℝ) two_ne_zero]
   have hprob : IsProbabilityMeasure (twoGaussians v) := by
     constructor
     have h : ((gaussianReal (v : ℝ) v).map fun ξ => -ξ) Set.univ = 1 := by
