@@ -1,7 +1,7 @@
 Bose--Einstein condensates (BECs) provide the cleanest experimental realisation of quantised vortex dynamics \cite{fetter2009,navon2021}.
 
 **1. Quantised circulation.**
-In ${}^{87}\mathrm{Rb}$ and ${}^{23}\mathrm{Na}$ BECs, vortex circulation is measured to be $\Gamma_n = n \cdot h/m$, with $n$ an integer \cite[p.~1, Fig.~1]{madison2000}. No intermediate values have ever been observed. In the QOU framework, this is the $q \to 1$ limit of the $\mathrm{SU}_q(2)$ Casimir quantisation. The spin label $j$ reduces to the winding number $n$, and $[j]_q[j+1]_q \to j(j+1) = n(n+1)$ gives the discrete circulation levels. The BEC data confirms the selection rule $|\Delta n| = 1$ predicted by the ladder-mode transition mechanism.
+Stirring a ${}^{87}\mathrm{Rb}$ condensate creates up to four vortices \cite[p.~1, Fig.~1]{madison2000}. Each carries circulation $\Gamma_n = n \cdot h/m$ with $n$ an integer, because the phase of the condensate wave function is single-valued. In the QOU framework, this is the $q \to 1$ limit of the $\mathrm{SU}_q(2)$ Casimir quantisation. The spin label $j$ reduces to the winding number $n$, and $[j]_q[j+1]_q \to j(j+1) = n(n+1)$ gives the discrete circulation levels. The BEC data confirms the selection rule $|\Delta n| = 1$ predicted by the ladder-mode transition mechanism.
 
 **2. Vortex lattice formation.**
 Above a critical rotation frequency $\Omega_c$, BECs nucleate regular lattices of singly-quantised vortices \cite{abo-shaeer2001}. The number of vortices follows the Feynman rule $N_v = m \Omega A / (\pi\hbar)$, where $A$ is the condensate area. This is consistent with the $q \to 1$ limit of the $q$-Feynman rule, in which the vortex count is controlled by $\hbar_q$.
@@ -16,7 +16,7 @@ Gauthier et al. \cite[Figs.~2--3]{gauthier2019} observed giant clusters of same-
 
 | Observable | Measured value | $q \to 1$ limit |
 |---|---|---|
-| Circulation quantum | $\Gamma_n = nh/m$, integer $n$ only | $[j]_q[j+1]_q \to j(j+1)$ |
+| Circulation quantum | $\Gamma_n = nh/m$, integer $n$ (theory) | $[j]_q[j+1]_q \to j(j+1)$ |
 | Vortex lattice count | Feynman rule $N_v$ | $N_v^{(q)} \to N_v$ |
 | Kelvin $k=1$ frequency | $2\pi \times 6.2$ Hz | $[1]_q^2 \to 1$ |
 | Vortex clusters | giant clusters of same-sign vortices | $\mathrm{SU}_q(2) \to \mathrm{SU}(2)$ Clebsch--Gordan |

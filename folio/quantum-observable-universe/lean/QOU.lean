@@ -1245,6 +1245,7 @@ import QOU.Core.HeckeNormalFormBasis
 import QOU.Core.HeckeWedderburnData
 import QOU.Core.HeckeWedderburnSymbolic
 import QOU.Core.HeckeIdempotentExistence
+import QOU.Core.IdempotentFunctionalCalculus
 import QOU.Core.ToddAhatHalfDensity
 import QOU.Core.KenyonDiracLaplacian
 import QOU.Core.HermFormBoundary
@@ -1716,6 +1717,7 @@ import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.FluidDynamics.PolynomialQuantumStress
+import QOU.FluidDynamics.QIntSquareBounds
 import QOU.FluidDynamics.QuantumPressureStability
 import QOU.FluidDynamics.RelationalQuantumPressureGradient
 import QOU.FluidDynamics.SurfaceBraidMarkovCharacter
@@ -2574,6 +2576,7 @@ import QOU.Nuclear.OhtsukiTowerBarParity
 import QOU.Nuclear.OneDensityOneLength
 import QOU.Nuclear.OneRadiusLawMoments
 import QOU.Nuclear.OneSidedVertexNormalisation
+import QOU.Nuclear.WeakVertexCountingBound
 import QOU.Nuclear.WeakVertexOnTripletChannel
 import QOU.Nuclear.OneStateBAndQ
 import QOU.Nuclear.OptionELevelAcceptanceTest
@@ -6644,6 +6647,7 @@ import ToricConicOpt.ElectricalCollisionSaddle
 import ToricConicOpt.FusionResonance
 import ToricConicOpt.L6a4AngleStructure
 import ToricConicOpt.M004AngleStructure
+import ToricConicOpt.OperatorSelectionStrongDuality
 import TwistedFrobeniusHopf.BlockMeasureFromFrobeniusPairing
 import TwistedFrobeniusHopf.FrobeniusSchurExpectationCancellation
 import TwistedFrobeniusHopf.HopfCubicOddCarrier
