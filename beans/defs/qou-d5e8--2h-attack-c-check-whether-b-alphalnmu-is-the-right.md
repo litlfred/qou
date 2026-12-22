@@ -2,13 +2,13 @@
 # qou-d5e8
 $schema: bean/1.0.0
 title: '2H ATTACK C: check whether B = -alpha*ln(mu) is the right functional at all - qou-kj4v says the degeneracy argues no flavour-only mu can be'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T18:37:51Z
-updated_at: 2026-12-22T10:34:54Z
+updated_at: 2026-12-22T10:39:29Z
 parent: qou-10v9
 ---
 
@@ -146,3 +146,7 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 Scope: 2H ATTACK C: check whether B = -alpha*ln(mu) is the right functional at all - qou-kj4v says the degeneracy argues no flavour-only mu can be. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
 
 _2026-12-22T10:34:54Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Completed: the question is answered in the paper.** `prop:binding-functional-is-the-log` (nuclear-interactions) is on main with proof `prf:binding-functional-is-the-log`, which uses `prop:cauchy-log-uniqueness`, so the Cauchy uniqueness step this bean left open is now a paper result. The redirect to the braid word is carried by the deuteron work of its parent.
+Checked against qou `main` at `9f00384e0b`.
