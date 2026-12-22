@@ -277,3 +277,22 @@ A single proton keeps E_C = 0, its exact value. Every other term is as in WXLT. 
 * Q_β moves by under 1.5 points, since the isobar step changes by only f ≈ 0.1 MeV.
 * Binding worsens. The signed dB moves down by about Z·f, roughly −3 / −6 / −9 MeV by band, so the binding median
   rises above WXLT's 1.24 %. That cost is recorded, not used to choose.
+
+## Addendum 12: D5, the shape of the bulk underbinding (coordinator relay 2026-12-22 09:28Z citing the owner, "Keep sibling queues filled"), pushed before it runs
+
+WXLT-Z2's signed dB is −14.3 / −29.1 / −40.5 MeV. D5 asks which term's shape the underbinding follows. It uses the
+bulk sample that D1 uses (A ≥ 57, bulk phase). For every single term t and every pair {t, u} of the model's own parts
+{vol, surf, sym, coulomb}, it solves dB ≈ k_t·t (+ k_u·u) by the exact normal equations. It reports, for each basis:
+the k values; the band-median rms after removal (as D1 does); the plain rms over all nuclides; and, for the pairs
+with coulomb, the share of the >208 median dB that the coulomb column carries.
+**It is a diagnostic. No k is used anywhere, and no term is rescaled.**
+
+Already seen when I wrote this: the D1 band medians and D1's single-term scales for WXLT-Z2 (vol 1.011, coulomb 0.956).
+A two-column solve on three band medians, done by hand, gave about 0.3 % of vol plus 3.3 % of coulomb. The predictions
+are made with that in view, so they test whether it holds nuclide by nuclide, not just on the medians:
+* P1: of the six pairs, {vol, coulomb} has the lowest plain rms.
+* P2: in that pair, the coulomb column carries ≥ 60 % of the >208 median dB, and k_coulomb lies between 0.02 and 0.05.
+  That is, the site-sum Coulomb with exchange is 2–5 % too strong for binding.
+* P3, by reading the gap-3 radii witness: the Y½·D2 charge radius is already +1.4 % too large at A ≥ 200 (gap 3
+  RESULTS §1). So a too-small radius cannot explain a 2–5 % Coulomb overshoot, and the lead is the energy functional,
+  not the geometry.
