@@ -2,11 +2,11 @@
 # qou-hr80
 $schema: bean/1.0.0
 title: 'Lit-formalise: enstrophy decay >= 2 nu lambda1 on Bring (prove gap 5-sqrt5 in Lean) as content block'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:37Z
-updated_at: 2026-12-22T12:00:00Z
+updated_at: 2026-12-22T13:40:00Z
 parent: qou-i6e2
 ---
 
@@ -27,3 +27,7 @@ Restated with explicit sums over `K` (no `Matrix`, no `LinearMap`), branch `clau
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PR #17226 merged 2026-12-22T13:37Z: the Lean part is done. Released to todo: the content block is left. On the merge card the owner chose the option without paper text, so ask before drafting it.

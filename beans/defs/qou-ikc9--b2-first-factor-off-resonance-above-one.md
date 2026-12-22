@@ -2,11 +2,11 @@
 # qou-ikc9
 $schema: bean/1.0.0
 title: 'B2: first-factor estimate for the off-resonance limit above x = 1'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-07T15:10:00Z
-updated_at: 2026-12-22T12:00:00Z
+updated_at: 2026-12-22T13:40:00Z
 parent: qou-adgd
 ---
 
@@ -23,3 +23,7 @@ Proved on branch `claude/project-thread-b1d7sm`, commit 444b8e376a: `rescaled_lo
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 PR #17226 (issue #17221). Owner tapped "Open it, merge when checked" (DR-1171).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Completed: PR #17226 merged 2026-12-22T13:37Z (merge commit f77aa590c3).
