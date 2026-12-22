@@ -31,3 +31,7 @@ Over prime fields, A + C + D + E prove the formula; B is needed for general F.
 
 ## Claimed
 2026-12-22 22:40Z by thread "Complete the surreals appendix results" (session https://claude.ai/code/session_01Qmmkt6phGnFTJXWX45QCxS). Starting slice A. Owner card before any PR.
+
+## Progress 2026-12-22 23:05Z
+- Slice A done on branch `claude/hasse-davenport-stickelberger` (head below): `MathlibExt/StickelbergerCongruence.lean`, namespace `Stickelberger`. `gaussSum_congr`: for an ideal I with p ∈ I, λ^(a+1) ∈ I and ω(x) ≡ x mod I, a!·Σ_{x<p} ω(x)^(p-1-a)(1+λ)^x + λ^a ∈ I (0 ≤ a ≤ p-2). Ring-first, any CommRing, no division, no `classical`; axioms propext/Classical.choice/Quot.sound only. Strangler diff clean vs e279a1d3e1; KG PASS.
+- Next: owner card for a PR; independent agreement review; then slice C.
