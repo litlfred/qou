@@ -6,6 +6,22 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-q-dilogarithm-refutation/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-q-dilogarithm-refutation/_build-record.json"
+      },
+      "slug": "claude-q-dilogarithm-refutation",
+      "branch": "claude/q-dilogarithm-refutation",
+      "commit": "7eb1a2d51e2204683ab26b9e7372e804e7b9cab9",
+      "builtAt": "2026-12-22T17:32:39Z",
+      "pr": 17326,
+      "title": "Replace the q-dilogarithm uniqueness conjecture by its refutation"
+    },
+    {
       "@id": "./claude-voice-particles-defined/",
       "@type": [
         "prov:Entity",
@@ -372,22 +388,6 @@
       "builtAt": "2026-12-22T16:32:32Z",
       "pr": 17350,
       "title": "docs(appendix-knot-periodic-table): prose without Lean names or \"we\""
-    },
-    {
-      "@id": "./claude-q-dilogarithm-refutation/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-q-dilogarithm-refutation/_build-record.json"
-      },
-      "slug": "claude-q-dilogarithm-refutation",
-      "branch": "claude/q-dilogarithm-refutation",
-      "commit": "3fbd31cbe086249de17f51b2cf7ad9724d189b3e",
-      "builtAt": "2026-12-22T16:13:53Z",
-      "pr": 17326,
-      "title": "Replace the q-dilogarithm uniqueness conjecture by its refutation"
     },
     {
       "@id": "./claude-project-thread-7qhxct/",
