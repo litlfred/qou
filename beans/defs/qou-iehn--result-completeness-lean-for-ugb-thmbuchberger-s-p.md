@@ -2,11 +2,11 @@
 # qou-iehn
 $schema: bean/1.0.0
 title: 'Result-completeness: Lean for UGB thm:buchberger (S-polynomial criterion) and Leitner prop:integration (SPL1 hypotheses)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-12T12:13:38Z
-updated_at: 2026-12-14T23:39:30Z
+updated_at: 2026-12-22T16:20:00Z
 parent: qou-1o8n
 ---
 
@@ -16,3 +16,6 @@ Lean refs prove related statements: compositionDiamond_of_unit_lc (GS <-> NF bas
 
 ## 2026-12-22
 Buchberger half: the forward direction is linked (`buchberger_forward`), the converse is qou-bk8c. Left here: Leitner `prop:integration` under the SPL1 hypotheses. Released.
+
+## 2026-12-22
+Leitner half claimed and proved: `prop:integration` = `DistIntegration.integration` under the SPL1 hypotheses (https://github.com/litlfred/qou/blob/55e652866a/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/DistIntegration.lean). Branch `claude/project-thread-6o5ijh` at 55e652866a, no sorry, axioms propext/Classical.choice/Quot.sound only. The math PR waits for the owner's card. Thread "Prove cited formal-group results in Lean".

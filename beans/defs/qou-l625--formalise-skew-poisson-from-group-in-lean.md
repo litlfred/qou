@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-15T18:00:00Z
-updated_at: 2026-12-22T15:20:00Z
+updated_at: 2026-12-22T16:20:00Z
 ---
 
 Block `prop:skew-poisson-from-group` (folio/leitner2005-formal-groups/commutative-approximation/skew-poisson-from-group.ts) is provedIn `leitner2005` (§6.2, Prop. 6.2.5). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit (cross-referenced with `qou-y5ov`); the block carries `tracking: ["qou-l625", "qou-y5ov"]`.
@@ -22,3 +22,6 @@ A ring-first Lean theorem in `Leitner2005/Thesis/` (over a commutative $\mathbb{
 ## Claimed 2026-12-22
 
 Claimed by thread "Prove cited formal-group results in Lean" (round-5 lane R5-N3): working now.
+
+## 2026-12-22
+Proved: `skew_poisson_from_group` (https://github.com/litlfred/qou/blob/55e652866a/folio/leitner2005-formal-groups/lean/Leitner2005/Thesis/DistSkewPoisson.lean). Branch `claude/project-thread-6o5ijh` at 55e652866a, no sorry, axioms propext/Classical.choice/Quot.sound only. The math PR waits for the owner's card. Thread "Prove cited formal-group results in Lean".
