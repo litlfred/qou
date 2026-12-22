@@ -15,7 +15,7 @@ import BraidKnotOctonion.QuantumSl2SchurWeyl
   commutants; the nonzero `M_λ` are simple `U_q(sl₂)`-modules, pairwise non-isomorphic; and
   `M_λ = 0` exactly when `λ` has more than two rows.
 
-Not proved here: that `M_λ` has highest weight `λ₁ − λ₂`.
+That `M_λ` has highest weight `λ₁ − λ₂` is `mult_spin` in `QuantumGLHighestWeight`.
 
 ## Base ring (§7c)
 

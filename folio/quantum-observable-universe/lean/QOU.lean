@@ -133,6 +133,7 @@ import BraidKnotOctonion.QSchurFreeBasis
 import BraidKnotOctonion.QSchurMoves
 import BraidKnotOctonion.QSchurUpperBound
 import BraidKnotOctonion.QSchurWeightIdempotent
+import BraidKnotOctonion.QuantumGLHighestWeight
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 import BraidKnotOctonion.QuantumSl2NotRootOfUnity
 import BraidKnotOctonion.RSKSubstrateInstances

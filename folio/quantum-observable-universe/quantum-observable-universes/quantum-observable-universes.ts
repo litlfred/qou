@@ -112,6 +112,7 @@ export default chapter({
       blocks: [
         "vectors-hadrons-intro",
         "quantum-schur-weyl-duality",
+        "quantum-schur-weyl-duality-proof",
         "adjoint-trace",
         "pawlowski-leitner-basis",
         "pawlowski-leitner-basis-proof",

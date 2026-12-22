@@ -12,8 +12,7 @@ import BraidKnotOctonion.QuantumGLIsotypic
   `d` rows;
 * `quantum_schur_weyl_duality`: these with the decomposition `V^{⊗(m+1)} ≅ ⊕ M_λ ⊗ S_λ`.
 
-Not proved here: that the highest weight of `M_λ` is `λ`. Only its graded trace
-`s_λ(1, q², …)` is.
+That the highest weight of `M_λ` is `λ` is `mult_highestWeight` in `QuantumGLHighestWeight`.
 
 `QuantumGLGenericField` had this over an ordered field, and for `q` transcendental over `ℚ`.
 
@@ -227,8 +226,16 @@ theorem hwRes_unitComb_injective :
   exact (smul_eq_zero.mp h1).resolve_right fun h2 =>
     mult_ne_bot_of_rows q hq hq2 m i.1.1 i.1.2 (LinearMap.range_eq_bot.mpr h2)
 
+include hq hq2 in
+/-- `Σ_{ℓ(λ) ≤ d} (f^λ)² ≤ dim ∏_μ End(HW_μ)`. -/
+theorem finrank_le_finrank_hwEnd :
+    Module.finrank K (UnitIdx d m → K) ≤ Module.finrank K ((μ : occWeights d m) →
+        (hwSpaceOf q q⁻¹ m μ.1 →ₗ[K] hwSpaceOf q q⁻¹ m μ.1)) :=
+  LinearMap.finrank_le_finrank_of_injective (hwRes_unitComb_injective q hq hq2 m)
+
 omit [NeZero d] in
 include hq hq2 in
+/-- `dim ∏_μ End(HW_μ) ≤ Σ_{ℓ(λ) ≤ d} (f^λ)²`. -/
 theorem finrank_hwEnd_le :
     Module.finrank K ((μ : occWeights d m) →
         (hwSpaceOf q q⁻¹ m μ.1 →ₗ[K] hwSpaceOf q q⁻¹ m μ.1))
@@ -249,8 +256,7 @@ theorem hwRes_unitComb_surjective :
       (hwSpaceOf q q⁻¹ m μ.1 →ₗ[K] hwSpaceOf q q⁻¹ m μ.1)) := Pi.addCommGroup
   exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
     (V₂ := (μ : occWeights d m) → (hwSpaceOf q q⁻¹ m μ.1 →ₗ[K] hwSpaceOf q q⁻¹ m μ.1))
-    (le_antisymm (LinearMap.finrank_le_finrank_of_injective hinj)
-      (finrank_hwEnd_le q hq hq2 m))).mp hinj
+    (le_antisymm (finrank_le_finrank_hwEnd q hq hq2 m) (finrank_hwEnd_le q hq hq2 m))).mp hinj
 
 include hq2 in
 /-- **Step 2.** Every family of endomorphisms of the highest-weight spaces comes from `H`. -/
@@ -417,6 +423,15 @@ theorem genClosure_hw_eq_top_notRoot :
   obtain ⟨z, hz, hzv⟩ := exists_dot_ne_zero q hq hq2 m hvμ hv0
   exact hzv (hvP z (QuantumGLRing.le_genClosure _ _ (Submodule.mem_iSup_of_mem μ hz)))
 
+include hq hq2 in
+/-- An operator of the commutant is determined by its restriction to the highest-weight spaces. -/
+theorem resHW_injective_notRoot : Function.Injective (QuantumGLRing.resHW (d := d) q q⁻¹ m) := by
+  intro Y Y' hY
+  have h := QuantumGLRing.apply_eq_zero_of_genClosure (sub_mem Y.2 Y'.2)
+    (QuantumGLRing.apply_hwAll_eq_zero hY)
+  rw [genClosure_hw_eq_top_notRoot q hq hq2 m] at h
+  exact Subtype.ext (LinearMap.ext fun v => sub_eq_zero.mp (h v Submodule.mem_top))
+
 include hq2 in
 /-- **Schur–Weyl, the `H` side, at every `q ≠ 0` that is not a root of unity**, over any field:
 the image of `H_{m+1}(q)` on `V^{⊗(m+1)}` is the whole commutant of `U_q(gl_d)`. -/
@@ -426,12 +441,8 @@ theorem range_rho_eq_commutant_notRoot :
   · rintro _ ⟨x, rfl⟩
     exact rho_mem_commutant q hq m x
   obtain ⟨x, hx⟩ := hwRes_surjective (d := d) q hq hq2 m (QuantumGLRing.resHW q q⁻¹ m ⟨Y, hY⟩)
-  refine ⟨x, LinearMap.ext fun v => sub_eq_zero.mp ?_⟩
-  refine QuantumGLRing.apply_eq_zero_of_genClosure (sub_mem (rho_mem_commutant q hq m x) hY)
-    (QuantumGLRing.apply_hwAll_eq_zero (Y := ⟨_, rho_mem_commutant q hq m x⟩) (Y' := ⟨Y, hY⟩) hx)
-    v ?_
-  rw [genClosure_hw_eq_top_notRoot q hq hq2 m]
-  exact Submodule.mem_top
+  exact ⟨x, congrArg Subtype.val (resHW_injective_notRoot q hq hq2 m
+    (a₁ := ⟨_, rho_mem_commutant q hq m x⟩) (a₂ := ⟨Y, hY⟩) hx)⟩
 
 /-! ### Semisimplicity and the commutant of `H` -/
 
