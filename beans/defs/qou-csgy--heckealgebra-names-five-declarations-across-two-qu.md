@@ -2,7 +2,7 @@
 # qou-csgy
 $schema: bean/1.0.0
 title: HeckeAlgebra names five declarations across two quadratic conventions
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -90,3 +90,4 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8402, closed o
 
 - 2026-12-22 claimed by thread "Build knot-theory Lean layer" (lane A drain): re-measured on main, 4 declarations remain (HeckeTemperleyLieb/{Algebra,MarkovTraceOnHecke,IwahoriHeckeAlgebra}.lean); doing option 1 (qualify citation sites).
 - 2026-12-22: PR #17095 (issue #17094) adds the cross-reference at both declarations; with the earlier TwFullRank/FullRank fixes, option 1 is complete once it merges.
+- 2026-12-22: PR #17095 merged; option 1 complete (both declarations cross-reference each other; the TwFullRank/FullRank sentences were already qualified). Closed.
