@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-28T21:24:52.291168+00:00",
-  "commitSha": "0c84f11a29bad2d96eb540eca45ceaceebdd6298",
+  "computedAt": "2026-12-22T09:46:22.747564+00:00",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
   "assertions": [
     {
       "name": "2H_R_at_q1_is_1",
@@ -97,11 +97,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 10,
   "computation": "gg-binding-mass-chart",
   "scriptFile": "gg_binding_mass_chart_probe.py",
-  "scriptHash": "4eff345336f3",
-  "scriptCommitSha": "b33d881485b0fda5b098449d9c53492c000a66e5",
+  "scriptHash": "b14b02031bdf",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -110,8 +110,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "numpy": "2.5.3",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",
     "cvxpy": "absent"
@@ -125,32 +124,32 @@
   "description": "Light-nucleus binding on the ruled gamma-gamma chain in the log and mass (ring-energy) charts; AME only for comparison.",
   "data": {
     "U_e": "2.4846281354429635918",
-    "E0_MeV": "4.22748335563",
+    "E0_MeV": "4.54503176348",
     "cells": {
       "2H": {
         "R": "1.0006111914068807796",
-        "B_log_keV": "-2.5830122",
+        "B_log_keV": "-2.7770358",
         "B_mass_keV": "6.0432254",
         "AME_keV": "2224.566",
         "AME_over_B_mass": "368.109"
       },
       "3H": {
         "R": "1.0012227563686974041",
-        "B_log_keV": "-5.1660244",
+        "B_log_keV": "-5.5540716",
         "B_mass_keV": "12.086451",
         "AME_keV": "8481.798",
         "AME_over_B_mass": "701.761"
       },
       "3He": {
         "R": "1.0016695904413068312",
-        "B_log_keV": "-7.0522802",
+        "B_log_keV": "-7.5820139",
         "B_mass_keV": "14.787287",
         "AME_keV": "7718.043",
         "AME_over_B_mass": "521.938"
       },
       "4He": {
         "R": "1.0022818022875183479",
-        "B_log_keV": "-9.6352925",
+        "B_log_keV": "-10.35905",
         "B_mass_keV": "20.830512",
         "AME_keV": "28295.673",
         "AME_over_B_mass": "1358.38"

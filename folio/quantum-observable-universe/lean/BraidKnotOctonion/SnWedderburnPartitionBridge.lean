@@ -306,7 +306,6 @@ theorem snBlocks_of_algEquiv (n : ℕ)
       (∀ i, LinearMap.IsProj (p i) (proj i)) ∧
       (∀ i, Module.finrank R (p i) = (d i) ^ 2) ∧
       (∑ i, proj i = LinearMap.id) := by
-  classical
   -- The R-linear part of the algebra equivalence.
   let eL : MonoidAlgebra R (Equiv.Perm (Fin n)) ≃ₗ[R]
       (∀ i : SpechtClassification.PartitionIndex n, Matrix (Fin (d i)) (Fin (d i)) R) :=
@@ -473,7 +472,6 @@ theorem snBlocks_c2_aligned (n : ℕ) [SnIsotypicSpechtSplit R] :
       (∑ i, proj i = LinearMap.id) ∧
       LinearMap.mulLeft R (RegularRepTrace.centralC2 n)
         = ∑ i, ((JucysMurphy.contentSqSum i.diagram : ℤ) : R) • proj i := by
-  classical
   obtain ⟨e, he⟩ := sn_isotypic_specht_split (R := R) n
   set Bi := fun i : SpechtClassification.PartitionIndex n =>
     Matrix (Fin (Module.finrank R (Specht.SpechtSubmodule (k := R) i.diagram)))
