@@ -2,11 +2,11 @@
 # qou-ese5
 $schema: bean/1.0.0
 title: 'Result-completeness: main-equivalence (Leitner Thm 1.0.1) needs the two natural isomorphisms written and formalised'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-12T12:13:38Z
-updated_at: 2026-12-22T20:50:00Z
+updated_at: 2026-12-22T23:35:00Z
 parent: qou-rtxm
 ---
 
@@ -22,3 +22,5 @@ Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822
 2026-12-22 17:51Z: owner approved (cards 17:50Z and 17:51Z, DR-1844 and DR-1845). Goes into one PR after 17436 merges. Texts read by two independent reviewers; gaps they found are closed.
 
 2026-12-22 20:50Z: PR https://github.com/litlfred/qou/pull/17623 is open and ready, handed to the merge steward. The approvals are recorded as DR-1902 and DR-1903 (renumbered). Close when it merges.
+
+2026-12-22 23:35Z: completed. PR https://github.com/litlfred/qou/pull/17623 merged (91fbfa542918). Theorem 1.0.1 is a theorem on main, with its written proof and Lean `DistEquivalence.toSPL1_isEquivalence`.

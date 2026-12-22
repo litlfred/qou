@@ -2,13 +2,13 @@
 # qou-pso0
 $schema: bean/1.0.0
 title: 'Verify math claim: GS normal-form on Dist(G) [fred2005] => flatness of specialisation'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-07T21:28:09Z
-updated_at: 2026-12-22T20:50:00Z
+updated_at: 2026-12-22T23:35:00Z
 parent: 08a2
 ---
 
@@ -27,3 +27,5 @@ Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822
 2026-12-22 17:51Z: owner approved (cards 17:50Z and 17:51Z, DR-1844 and DR-1845). Goes into one PR after 17436 merges. Texts read by two independent reviewers; gaps they found are closed.
 
 2026-12-22 20:50Z: PR https://github.com/litlfred/qou/pull/17623 is open and ready, handed to the merge steward. The approvals are recorded as DR-1902 and DR-1903 (renumbered). Close when it merges.
+
+2026-12-22 23:35Z: completed. PR https://github.com/litlfred/qou/pull/17623 merged (91fbfa542918). Answered on main: `DistFlatness.blam_flat_tfae` (five equivalent conditions) and `affine_blam_not_flat` (the affine group is a counterexample).

@@ -2,13 +2,13 @@
 # qou-tvsp
 $schema: bean/1.0.0
 title: 'Remark at cor:pbw: freeness is necessary — PBW fails for Lie algebras over a general commutative ring'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T18:29:19Z
-updated_at: 2026-12-22T20:50:00Z
+updated_at: 2026-12-22T23:35:00Z
 parent: qou-q4oa
 ---
 
@@ -56,3 +56,5 @@ Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822
 2026-12-22 17:51Z: owner approved (cards 17:50Z and 17:51Z, DR-1844 and DR-1845). Goes into one PR after 17436 merges. Texts read by two independent reviewers; gaps they found are closed.
 
 2026-12-22 20:50Z: PR https://github.com/litlfred/qou/pull/17623 is open and ready, handed to the merge steward. The approvals are recorded as DR-1902 and DR-1903 (renumbered). Close when it merges.
+
+2026-12-22 23:35Z: completed. PR https://github.com/litlfred/qou/pull/17623 merged (91fbfa542918). The remark and its counterexample are on main: `PBWFreeness.iota_not_injective`.
