@@ -148,9 +148,11 @@ export default chapter({
         "fiber-adjoint-involution",
         "fai-projector-coadjoint-orbit",
         "fai-projector-coadjoint-orbit-proof",
-        "fai-projector-coadjoint-orbit-conjecture",
+        "fai-projector-coadjoint-orbit-full",
+        "fai-projector-coadjoint-orbit-full-proof",
         "fiber-adjoint-involution-proof",
-        "fiber-adjoint-involution-conjecture",
+        "fiber-adjoint-orbit-observability",
+        "fiber-adjoint-orbit-observability-proof",
       ],
     }),
 
@@ -472,6 +474,7 @@ export default chapter({
         "categorical-instanton",
         "categorical-instanton-exists",
         "categorical-irreducible",
+        "categorical-irreducible-proof",
         "categorical-self-duality",
         "categorical-self-duality-proof",
         "hopf-non-cocommutativity",
@@ -485,8 +488,11 @@ export default chapter({
       blocks: [
         "dq-squared-intro",
         "categorical-dq-squared-horizontal",
+        "categorical-dq-squared-horizontal-proof",
         "categorical-dq-squared-curvature",
+        "categorical-dq-squared-curvature-proof",
         "categorical-q-connection-gauge-inheritance",
+        "categorical-q-connection-gauge-inheritance-proof",
       ],
     }),
 
@@ -598,6 +604,7 @@ export default chapter({
         "categorical-coordinate-ring",
         "categorical-coordinate-ring-proof",
         "categorical-chart-transition-semidirect",
+        "categorical-chart-transition-semidirect-proof",
       ],
     }),
 
