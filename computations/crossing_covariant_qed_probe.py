@@ -45,14 +45,15 @@ sys.path.insert(0, str(COMPUTE_DIR / "substrate"))
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 70
+_WORK_DPS = 70
 
 from _precision import fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from meson_em_sinh_closed_form import alpha_em_inv_derived  # noqa: E402
 
-MU_P_GAP_KEV = mp.mpf("0.2288")  # comparison point only (two-term arc, PR #8549/#8554)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    MU_P_GAP_KEV = mp.mpf("0.2288")  # comparison point only (two-term arc, PR #8549/#8554)
 
 
 # --------------------------------------------------------------------------------------------
@@ -179,6 +180,11 @@ def commutant_classification():
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(Q_50_DIGIT_STR)
     one, zero = mp.mpf(1), mp.mpf(0)
     G = gens(q0, one, zero)

@@ -112,7 +112,7 @@ import sympy as sp  # noqa: E402
 
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 50
 
 q = sp.symbols("q", positive=True)
 # t is the REAL flow parameter and must include 0 in its domain: the whole point
@@ -127,6 +127,11 @@ def fmt(x, n=10):
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("kms_length_dynamics_exclusion_probe")
     print("=" * 78)
     print("THE GAP (bean qou-unqc, block markov-trace-gibbs-free-energy):")

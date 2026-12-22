@@ -40,9 +40,10 @@ import mpmath as mp
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.mp.dps = 60
+_WORK_DPS = 60
 
-VOL_4_1 = 2 * mp.clsin(2, mp.pi / 3)  # Vol(4_1) EXACT = 2*Cl_2(pi/3) = 6*Lambda(pi/3).
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    VOL_4_1 = 2 * mp.clsin(2, mp.pi / 3)  # Vol(4_1) EXACT = 2*Cl_2(pi/3) = 6*Lambda(pi/3).
 # The literal that was here printed 49 digits and was correct to 20 --
 #   was    2.02988321281930725001 1597804990447526446605015756
 #   exact  2.02988321281930725004 2405108549040571883378615060599584
@@ -62,7 +63,11 @@ def kashaev_4_1(N: int) -> mp.mpf:
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print(f"\n  FIGURE-EIGHT (4₁ = Higgs) Kashaev volume — root-of-unity (Φ_q) saddle")
     print(f"  Target Vol(4₁) = {float(VOL_4_1):.10f}\n")
     print(f"  {'N':>5}  {'(2π/N)·log⟨4₁⟩_N':>18}  {'Richardson(logN/N)':>20}  {'err vs Vol':>12}")

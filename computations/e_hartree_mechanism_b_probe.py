@@ -59,7 +59,7 @@ from witness_base import WitnessBuilder
 import itertools
 from mpmath import mp
 
-mp.dps = 60
+_WORK_DPS = 70
 
 try:
     from q_parameter import Q as q0, Q_INV as qi, HA
@@ -153,6 +153,11 @@ def best_ordering(eps):
 
 
 def main() -> None:
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main() -> None:
     w = WitnessBuilder("e-hartree-mechanism-b-probe", engine="python")
 
     # separated-atom reference = optimal ordering at eps -> 0 limit (eps=0 exactly)

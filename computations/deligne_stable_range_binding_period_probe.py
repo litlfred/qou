@@ -111,7 +111,11 @@ def dim_q_numeric(lam: tuple[int, ...], q0: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
-    mp.mp.dps = DPS
+    with mp.workdps(max(70, DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(str(Q0))
     q = sp.Symbol("q")
 

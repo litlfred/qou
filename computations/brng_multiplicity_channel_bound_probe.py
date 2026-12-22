@@ -101,15 +101,14 @@ from qou_substrate import constants as _c  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 DPS = 70
-mp.mp.dps = DPS
-
-Q0 = mp.mpf(_c.Q_50_DIGIT_STR)
-M_E = mp.mpf(str(_c._E_MEV.value))
-HBAR = (Q0 - 1) / Q0
-#: Same closed form as the sibling `qbeta_bond_cut_symmetry_shape_probe.py`
-#: (#7165), so the two arcs quote one E_0. It is a CARRIED constant here, not
-#: a derived one, and R5 does not use it.
-E0 = M_E / (Q0 * (Q0 - 1)) / (1 - HBAR**2)
+with mp.workdps(max(DPS, mp.mp.dps)):
+    Q0 = mp.mpf(_c.Q_50_DIGIT_STR)
+    M_E = mp.mpf(str(_c._E_MEV.value))
+    HBAR = (Q0 - 1) / Q0
+    #: Same closed form as the sibling `qbeta_bond_cut_symmetry_shape_probe.py`
+    #: (#7165), so the two arcs quote one E_0. It is a CARRIED constant here, not
+    #: a derived one, and R5 does not use it.
+    E0 = M_E / (Q0 * (Q0 - 1)) / (1 - HBAR**2)
 
 #: Strands per nucleon: `atom_braid_word_3A`'s own indexing (`base_g0 = 3*k`).
 STRANDS_PER_NUCLEON = 3
@@ -175,6 +174,11 @@ def ame_binding_mev(Z: int, A: int) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.monotonic()
     a: list[dict] = []
 
