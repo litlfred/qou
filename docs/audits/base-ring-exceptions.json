@@ -26,6 +26,11 @@
    "pr": "#11896 (base-ring sweep batch 3)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (14 errors; first: failed to synthesize Field K). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
+  "BraidKnotOctonion/HeckeLittlewoodRichardson.lean": {
+   "field-class": 1,
+   "pr": "branch claude/hecke-littlewood-richardson",
+   "reason": "Hand-reviewed 2026-12-22: the Littlewood-Richardson identity for characters of words, and the uniqueness of its coefficients, are over any commutative ring in which q and the 1 - q^m are units, in the same file. Only the identification with the restriction multiplicity is over a field: the multiplicity is the finrank of a subspace (lrMult), and heckeWedderburnF is proved only over fields."
+  },
   "BraidKnotOctonion/HeckeMixedBlockWeight.lean": {
    "field-class": 1,
    "field-tactic": 10,
