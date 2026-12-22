@@ -2,13 +2,13 @@
 # qou-tvsp
 $schema: bean/1.0.0
 title: 'Remark at cor:pbw: freeness is necessary — PBW fails for Lie algebras over a general commutative ring'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T18:29:19Z
-updated_at: 2026-11-22T21:16:34Z
+updated_at: 2026-12-22T17:25:00Z
 parent: qou-q4oa
 ---
 
@@ -47,3 +47,6 @@ Ruling check (owner-rulings.md on main 2ae54ab401, 2026-11-21): no superseded pr
 Not done in PR #9127. Waits on qou-pwd4, which changes the hypotheses of cor:pbw; the remark should land with or after that fix.
 
 Session: https://claude.ai/code/session_01Qmmkt5c8TSSh1GGk4PoPDu
+
+## 2026-12-22
+Claimed by thread "Prove cited formal-group results in Lean" (session_01Qmmkt822gyrRKyTarTKy9o). Plan: a Lean proof of the p = 2 case of the family above, so the remark rests on a proof and not on a survey paragraph.
