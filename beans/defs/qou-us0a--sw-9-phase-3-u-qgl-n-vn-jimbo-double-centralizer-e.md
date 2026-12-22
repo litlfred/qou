@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T19:33:08Z
-updated_at: 2026-12-22T18:35:36Z
+updated_at: 2026-12-22T22:17:46Z
 parent: qou-59vq
 blocked_by:
     - qou-0h5k
@@ -87,3 +87,6 @@ Proved in PR 17382 (open, waiting for the owner's merge card): BraidKnotOctonion
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17382 merged into main at 2026-12-22T18:32:48Z (54dfa23a97). The remaining any-field case is on main: `QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality`. U_q(gl_d) enters through its operators on V^{⊗n}. A root of unity was outside the re-scoped goal. Closed.
+
+## 2026-12-22 — completed (re-measured on main)
+The remaining scope was the any-field case, q not a root of unity. It is on main: `BraidKnotOctonion/QuantumGLNotRootOfUnity.lean` (c6d3c193ccc, 2026-12-22), over any field with q nonzero and not a root of unity: `range_rho_eq_commutant_notRoot` (image of H_{m+1}(q) = commutant of U_q(gl_d)), `uqImage_eq_centralizer_notRoot` (the other half), `quantum_schur_weyl_duality` (both with the decomposition). Highest weights: `mult_highestWeight`. No characteristic hypothesis.
