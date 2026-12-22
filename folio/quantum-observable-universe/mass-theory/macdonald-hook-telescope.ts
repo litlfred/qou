@@ -27,6 +27,7 @@ export default proposition({
       "Thm. 3.4 and Cor. 3.5 (two-variable hook-content closed form for Ocneanu–Markov trace weights y_λ(q,z); Schur principal specialisation and Frobenius identity p_1^n = Σ f^μ s_μ in macdonald1995, Ch. I, §3, Ex. 1–3 and stanley1999, Ch. 7)",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Update to the 2026-12-15 note: the two-variable form at generic $X$ is now formalised for real $Q > 1$ with $Q^k \\neq 1$ for $k \\neq 0$, as `QOU.MathlibExt.MacdonaldTelescopeGeneralX.telescope_generalX` (`lean/BraidKnotOctonion/MacdonaldTelescopeGeneralX.lean`): both sides are polynomials in $X$ that agree at every $X = Q^{r+1}$, an infinite set. The second boxed closed form for $y_\\lambda$ is still not formalised separately. Owner card 2026-12-22, \"All three\"; bean qou-6l9x." },
     { kind: "status", date: "2026-12-15", body: "`lean.ref` now points at `macdonald_hook_telescope_lattice` (sibling `.lean`, via `QOU.SchurWeyl.sum_dim_schurPrincipal`): $Z_n = [r]_Q^{\\,n}$ at every integer Wenzl level $X = Q^r$, for $Q \\neq 0, 1$ not a root of unity and $[r]_Q \\neq 0$ (so $r \\ge 1$). The two-variable form at generic $X$ is not formalised and stays cited, and the second boxed closed form for $y_\\lambda$ is not formalised separately, even on the lattice. The previous `lean.ref` rested on a class with no instance (`wenzlNormalizationOfShape` was the constant 0, so its field claimed $0 = ((1-X)/(1-Q))^n$); it is marked superseded (independent review 2026-12-15)." },
     {
       kind: "status",
