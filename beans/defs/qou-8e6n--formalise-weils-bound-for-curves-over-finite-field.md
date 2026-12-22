@@ -44,3 +44,11 @@ QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 
   PR not opened yet: waiting on the owner's card.
 
 - 2026-12-22 20:25Z: owner tapped "Open PR, admit the new files". Draft PR #17603, issue #17602, head be4b45c6c5; 10 files admitted at T4 (owner-rulings row). Not merged: merge steward after owner merge yes.
+
+- 2026-12-22 21:10Z, literature first for M3: AxiomMath/Weil (github.com/AxiomMath/Weil, Apache-2.0,
+  announced 2026-11-06) proves the Weil conjectures for smooth proper varieties in Lean, sorry-free,
+  standard axioms, ~980 AI-written modules on a Stacks port, Lean v4.34.0-rc2, not yet human-reviewed.
+  math-inc/RiemannHypothesisCurves covers hyperelliptic y^2 = f(x) only (Bombieri–Stepanov,
+  Iwaniec–Kowalski ch. 11). qou is on Lean v4.24 with no Riemann–Roch in its Mathlib. Owner asked on
+  a card: cite the external Lean proof / upgrade Lean and depend on it / build Riemann–Roch in qou.
+  PR #17603 (M1+M2) is conflict-free at 8d65facfa8; merge card posted.
