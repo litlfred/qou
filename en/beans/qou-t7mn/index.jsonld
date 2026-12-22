@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-10T19:33:05Z",
-  "dcterms:modified": "2026-12-10T19:33:05Z",
+  "dcterms:modified": "2026-12-22T11:20:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t7mn--trace-monoid-remark-on-braid-words.md"
   },

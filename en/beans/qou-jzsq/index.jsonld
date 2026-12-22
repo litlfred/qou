@@ -9,8 +9,9 @@
   "dcterms:title": "Settle conj:watson-fcc-thomson-blob-coulomb: Watson–FCC Thomson ground state with the annular blob",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:46:47Z",
-  "dcterms:modified": "2026-12-07T23:46:47Z",
+  "dcterms:modified": "2026-12-22T11:22:40Z",
   "dcterms:isPartOf": {
     "@id": "../qou-dtrs/",
     "dcterms:identifier": "qou-dtrs",
@@ -19,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jzsq--settle-conjwatson-fcc-thomson-blob-coulomb-watsonf.md"
   },
-  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.ts` (conj:watson-fcc-thomson-blob-coulomb, \"Watson–FCC Thomson ground state with the annular blob\"). Lean carrier: `QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs)."
+  "dcterms:description": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/watson-fcc-thomson-blob-coulomb.ts` (conj:watson-fcc-thomson-blob-coulomb, \"Watson–FCC Thomson ground state with the annular blob\"). Lean carrier: `QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is promoted to a proved result (narrative statement, explanatory narrative proof, agreeing Lean), or (b) it is refuted or superseded and, with the owner's consent, retired to fsh-guts. Owner decides any change of statement.\n\nCreated by the observations result-completeness drain (epic qou-dtrs).\n\nClaimed 2026-12-22 by thread \"Prove Bragg spacing for crystals\" (milestone drain round 4, FCC slice).\n\n## 2026-12-22 re-measured on main (thread \"Prove Bragg spacing for crystals\", drain round 4)\n\nStill an active Conditional row on main: the scorecard reads it (coulomb_3h_3he_watson_fcc, mirror_coulomb_watson_fcc, dd_mirror_split_watson_fcc; d_Bor = 8 G_q hbar c / m_p with the q0^-2 blob). The conjectural content is the length d_Bor with the annular blob and the 3He single-pair ground state; the Green-function facts are cited. No derivation of d_Bor or of the blob weight from the axioms exists on main.\nReleased to todo: no proof route from the QOU axioms is available now, and no change of statement is proposed, so there is nothing to put on an owner card.\n\n\n\nAlso tracks GitHub issue https://github.com/litlfred/qou/issues/12015 (#12015: Option 1: exact FCC cluster Coulomb energy as a lattice response (Watson Green's function), exact ordering and bordered-inverse update), linked 2026-12-22 when the owner chose \"File all of them\"."
 }

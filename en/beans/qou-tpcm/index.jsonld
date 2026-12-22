@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-12-19T10:30:00Z",
-  "dcterms:modified": "2026-12-19T10:30:00Z",
+  "dcterms:modified": "2026-12-22T11:20:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tpcm--build-np-coordinate-operators-from-tensor-powers.md"
   },

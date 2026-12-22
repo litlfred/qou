@@ -9,8 +9,14 @@
   "dcterms:title": "Lean: integrated two-loop Phi identity and Lambert W inversion",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-18T18:51:10Z",
-  "dcterms:modified": "2026-12-18T18:51:10Z",
+  "dcterms:modified": "2026-12-22T11:20:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nm1o--lean-integrated-two-loop-phi-identity-and-lambert.md"
   },

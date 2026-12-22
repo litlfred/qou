@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-12T12:10:00Z",
-  "dcterms:modified": "2026-12-12T12:10:00Z",
+  "dcterms:modified": "2026-12-22T11:22:33Z",
   "dcterms:isPartOf": {
     "@id": "../qou-bukc/",
     "dcterms:identifier": "qou-bukc",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4eki--em--derived-coupling-exponent-and-fall-off.md"
   },
-  "dcterms:description": "Part of milestone qou-bukc. Missing: the U(1) exponent a in q^{a Q1 Q2} and the 3D 1/r shape (imported lattice Green function). Route: chain Green function over a commutative ring (PR 13813) plus hypercharge class HyperchargeInputs.\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/audits/2026-12-12-forces-and-vertex-operators-catalogue.md (section 0 table)."
+  "dcterms:description": "Part of milestone qou-bukc. Missing: the U(1) exponent a in q^{a Q1 Q2} and the 3D 1/r shape (imported lattice Green function). Route: chain Green function over a commutative ring (PR 13813) plus hypercharge class HyperchargeInputs.\n\nOwner thread: cmsg_011bkBLBMGfXd4kzKFRJBWKuP2KymjvFMVbMkdYFwmjtWE (catalogue thread). Status: todo. PR: https://github.com/litlfred/qou/pull/13815. Table: docs/audits/2026-12-12-forces-and-vertex-operators-catalogue.md (section 0 table).\n\n\n\nAlso tracks GitHub issue https://github.com/litlfred/qou/issues/14060 (#14060: Catalogue gap T1: EM exponent a — negative (scope a)), linked 2026-12-22 when the owner chose \"File all of them\"."
 }

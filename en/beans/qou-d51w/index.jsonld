@@ -9,8 +9,14 @@
   "dcterms:title": "GAP: bare 1/Z K-like route needs Layzer-complex degenerate PT (3d degenerate with 3s3p core)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-19T15:17:54Z",
-  "dcterms:modified": "2026-12-19T15:17:54Z",
+  "dcterms:modified": "2026-12-22T11:20:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-d51w--gap-bare-1z-k-like-route-needs-layzer-complex-dege.md"
   },

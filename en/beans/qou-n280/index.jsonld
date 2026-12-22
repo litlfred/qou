@@ -9,8 +9,14 @@
   "dcterms:title": "Drain temporary T3 admission: cup-algebra Hilbert files (PR 15926)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-19T13:44:13Z",
-  "dcterms:modified": "2026-12-19T13:44:13Z",
+  "dcterms:modified": "2026-12-22T11:20:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n280--drain-temporary-t3-admission-cup-algebra-hilbert-f.md"
   },

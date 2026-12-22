@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-s3mt",
   "dcterms:title": "α preformation: derive the radial-overlap constant κ (only the quasi-spin ratios S(212Po)/S(210Po)=5, S(214Po)/S(210Po)=8 are derived)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "scrapped",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-20T11:05:48Z",
-  "dcterms:modified": "2026-12-20T11:05:48Z",
+  "dcterms:modified": "2026-12-22T11:55:46Z",
   "dcterms:isPartOf": {
     "@id": "../qou-myts/",
     "dcterms:identifier": "qou-myts",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-s3mt--%CE%B1-preformation-derive-the-radial-overlap-constant.md"
   },
-  "dcterms:description": "Split from qou-q0gw (2026-12-20). Quasi-spin W = N(Ω−N+1) fixes ratios (−0.21, −0.22 dex vs empirical 8.09, 13.14); the absolute radial-overlap constant κ is not derived. Witness computations/probes/coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json (P1). Lean QOU/Nuclear/AlphaSeniorityPreformation.lean. Derive, no fit."
+  "dcterms:description": "Split from qou-q0gw (2026-12-20). Quasi-spin W = N(Ω−N+1) fixes ratios (−0.21, −0.22 dex vs empirical 8.09, 13.14); the absolute radial-overlap constant κ is not derived. Witness computations/probes/coulomb_alpha_one_radius/coulomb-alpha-one-radius.witness.json (P1). Lean QOU/Nuclear/AlphaSeniorityPreformation.lean. Derive, no fit.\n\n_2026-12-22T11:53:42Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).\n\n## 2026-12-22 — duplicate merge (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)\n**Scrapped as a duplicate of `qou-o6v0`** (kept, not deleted). Both were split from `qou-q0gw` on 2026-12-20 within seconds of each other, with the same parent `qou-myts` and the same body up to wording. Diff of the two bodies, apart from claim lines, is one sentence:\n> qou-s3mt: \"Quasi-spin W = N(Ω−N+1) fixes ratios (−0.21, −0.22 dex …)\" vs qou-o6v0: \"Quasi-spin W = N(Ω−N+1) fixes S(212Po)/S(210Po)=5 and S(214Po)/S(210Po)=8 (−0.21, −0.22 dex …)\".\n`qou-q0gw` line 67 names `qou-o6v0` as the bean for this question, so that one is kept. This bean's content is copied onto `qou-o6v0`."
 }

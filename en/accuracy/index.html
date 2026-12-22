@@ -1920,7 +1920,7 @@
 <td style="text-align:left">A10</td>
 <td style="text-align:left"><code>StrongChargeSymmetric</code>: strong part evaluated with min(Z, N) (mirror placement)</td>
 <td style="text-align:left"><code>QOU/Nuclear/MirrorPlacementSymmetry.lean</code></td>
-<td style="text-align:left">Conditional (paper conjecture <code>conj:strong-charge-symmetric</code>). Wired in production: <code>strong_contact_budget_mev</code> places min(Z, N) protons, so every row on the production strong part rests on it.</td>
+<td style="text-align:left">Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (<code>StrongChargeSymmetryFromWeightMirror.lean</code>); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: <code>strong_contact_budget_mev</code> places min(Z, N) protons, so every row on the production strong part rests on this identification and choice.</td>
 <td style="text-align:left"><code>tetrahedral_3d_simplicial</code>, <code>nuclear_rest_mass_3d</code>, <code>binding_pauli_ladder</code>, <code>q_beta_pauli_ladder</code>, <code>q_beta_pauli_pairing</code>, <code>binding_one_density</code>, <code>binding_one_density_octahedral</code></td>
 </tr>
 <tr>
@@ -5387,7 +5387,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard</code></pre>
 </tr>
 <tr>
 <td style="text-align:left"><a href="https://github.com/litlfred/qou/blob/main/computations/scorecard-epistemic-status.witness.json"><code>computations/scorecard-epistemic-status.witness.json</code></a></td>
-<td style="text-align:right"><code>d81dff3ce623</code></td>
+<td style="text-align:right"><code>5e8781c6136e</code></td>
 <td style="text-align:left"><code>allPassed: true</code></td>
 <td style="text-align:left">§2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels)</td>
 </tr>

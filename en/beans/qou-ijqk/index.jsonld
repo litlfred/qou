@@ -9,8 +9,14 @@
   "dcterms:title": "Conjecture: rank-2 fibre forces colour as a Deligne factor (flavour ⊠ Sp(A2))",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-18T19:23:54Z",
-  "dcterms:modified": "2026-12-18T19:23:54Z",
+  "dcterms:modified": "2026-12-22T11:20:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ijqk--conjecture-rank-2-fibre-forces-colour-as-a-deligne.md"
   },

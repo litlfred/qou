@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T09:40:22Z",
-  "dcterms:modified": "2026-12-04T09:40:22Z",
+  "dcterms:modified": "2026-12-22T11:22:39Z",
   "dcterms:isPartOf": {
     "@id": "../qou-10v9/",
     "dcterms:identifier": "qou-10v9",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2tzh--campaign-2026-12-04-strangle-the-accuracy-and-beta.md"
   },
-  "dcterms:description": "Campaign lead thread 'Run research campaign on accuracy and beta decay gaps'. Ranked gap table: docs/audits/2026-12-04-accuracy-gap-campaign.md (branch claude/project-thread-0y7yza). Child threads: E0 scale, extensive many-body term, shell+Coulomb shape, n-p/Q_beta, asymmetry+pairing, composite beta, error attribution (issue #11256)."
+  "dcterms:description": "Campaign lead thread 'Run research campaign on accuracy and beta decay gaps'. Ranked gap table: docs/audits/2026-12-04-accuracy-gap-campaign.md (branch claude/project-thread-0y7yza). Child threads: E0 scale, extensive many-body term, shell+Coulomb shape, n-p/Q_beta, asymmetry+pairing, composite beta, error attribution (issue #11256).\n\n\n\nAlso tracks GitHub issue https://github.com/litlfred/qou/issues/12862 (#12862: Model accuracy: β-decay, charge and mass issues, owners and the direct Q route), linked 2026-12-22 when the owner chose \"File all of them\".\n\n\n\nAlso tracks GitHub issue https://github.com/litlfred/qou/issues/12042 (#12042: Mass accuracy gaps: measured status and owners (2026-12-05)), linked 2026-12-22 when the owner chose \"File all of them\".\n\n\n\nAlso tracks GitHub issue https://github.com/litlfred/qou/issues/11265 (#11265: Accuracy and beta-decay gap campaign: ranked unknowns), linked 2026-12-22 when the owner chose \"File all of them\"."
 }

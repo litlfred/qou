@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:29:32Z",
-  "dcterms:modified": "2026-12-08T01:15:04Z",
+  "dcterms:modified": "2026-12-22T11:20:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jaqj--drain-result-completeness-molecular-construction.md"
   },

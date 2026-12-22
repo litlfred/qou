@@ -9,8 +9,14 @@
   "dcterms:title": "Lean: one Markov factor z per inter-block connector (connected-sum multiplicativity of the Ocneanu trace)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-15T17:46:21Z",
-  "dcterms:modified": "2026-12-15T17:46:21Z",
+  "dcterms:modified": "2026-12-22T11:20:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4dm5--lean-one-markov-factor-z-per-inter-block-connector.md"
   },

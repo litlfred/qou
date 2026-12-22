@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-lpl9",
   "dcterms:title": "B4: assemble an instance of OffResonanceArchimedeanLimit",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T15:10:00Z",
-  "dcterms:modified": "2026-12-07T15:10:00Z",
+  "dcterms:modified": "2026-12-22T12:00:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-adgd/",
     "dcterms:identifier": "qou-adgd",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lpl9--b4-assemble-off-resonance-instance-above-one.md"
   },
-  "dcterms:description": "Split `D_n(x; q)` at `s = log x / (−log q)`. Write `1 − x qᵏ = −x qᵏ (1 − x⁻¹ q⁻ᵏ)` for `k < s`, sum the linear terms (`→ log²x/2`), and combine B1 (`archimedeanLimit_band`), B2 and B3 into `instance : OffResonanceArchimedeanLimit x η` for `x > 1`, `η > 0`. Mind the strangler: keep one theorem per module, with helpers inline.\n\nContext: PR https://github.com/litlfred/qou/pull/12892, `docs/audits/2026-12-07-archimedean-limit-above-one.md` (proof route and progress table). Owner card 2026-12-07 14:16Z asked to state the off-resonance conjecture and try to prove it. Session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV."
+  "dcterms:description": "Split `D_n(x; q)` at `s = log x / (−log q)`. Write `1 − x qᵏ = −x qᵏ (1 − x⁻¹ q⁻ᵏ)` for `k < s`, sum the linear terms (`→ log²x/2`), and combine B1 (`archimedeanLimit_band`), B2 and B3 into `instance : OffResonanceArchimedeanLimit x η` for `x > 1`, `η > 0`. Mind the strangler: keep one theorem per module, with helpers inline.\n\nContext: PR https://github.com/litlfred/qou/pull/12892, `docs/audits/2026-12-07-archimedean-limit-above-one.md` (proof route and progress table). Owner card 2026-12-07 14:16Z asked to state the off-resonance conjecture and try to prove it. Session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV.\n\n_2026-12-22T11:04:20Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).\n\n## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)\n\nProved on branch `claude/project-thread-b1d7sm`, commit 444b8e376a: `offResonanceArchimedeanLimit : 1 < x → 0 < η → OffResonanceArchimedeanLimit x η` in `QOU/Transcendental/MassTheory/ArchimedeanLimitAboveOne/OffResonanceLimit.lean`. Axioms: `propext, Classical.choice, Quot.sound`. Strangler diff clean, KG check PASS. No PR yet: it waits for the owner card in this thread. Close this bean when the PR merges. The paper block `conj:dilogarithm-archimedean-limit` still calls the limit open; that text needs the owner.\n\n## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)\n\nPR #17226 (issue #17221). Owner tapped \"Open it, merge when checked\" (DR-1171)."
 }

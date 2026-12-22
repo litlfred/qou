@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-nq50",
   "dcterms:title": "N50: The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production…",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T16:30:00Z",
-  "dcterms:modified": "2026-12-11T16:30:00Z",
+  "dcterms:modified": "2026-12-22T11:00:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-nt14/",
     "dcterms:identifier": "qou-nt14",
@@ -39,5 +39,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nq50--n50-the-nilsson-l-2-coefficient-d-n-tfrac-11-500-i.md"
   },
-  "dcterms:description": "Open question DR-1112 in the decision log (decisions/records/DR-1112.json): can named choice N50 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N47. Changing or retiring the choice needs the owner's card."
+  "dcterms:description": "Open question DR-1112 in the decision log (decisions/records/DR-1112.json): can named choice N50 be derived, merged or retired, or must it stay a choice?\n\nRegister row: folio/quantum-observable-universe/introduction/intro-named-choices.md (group \"Production nuclear arm (selected constants)\"). Rests on: N47. Changing or retiring the choice needs the owner's card.\n\n## 2026-12-22 — claimed (drain round 4; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\n\nCompleted (re-measured on main 2ac0bf91411): N50 is retired. Its decision record DR-1112 is `status: closed` with the statement \"N50: Derived from N43 clauses (b) and (d) (eliminating the rounded literature fit 11/500)\", the register lists N50 among the retired IDs, and the producer uses `d_nilsson_unit = (q0 - one) / (four * (q0 ** 2))` (commit b86e500629a; owner-approved drain DR-1153, commit 7100f93137a)."
 }

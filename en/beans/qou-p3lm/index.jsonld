@@ -9,8 +9,14 @@
   "dcterms:title": "Drain a–h mass-theory: 5 cited results lacking provedIn, proof or Lean",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:30:26Z",
-  "dcterms:modified": "2026-12-07T23:30:26Z",
+  "dcterms:modified": "2026-12-22T11:20:19Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p3lm--drain-ah-mass-theory-5-cited-results-lacking-prove.md"
   },

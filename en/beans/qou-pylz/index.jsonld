@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T16:46:11Z",
-  "dcterms:modified": "2026-12-13T18:17:18Z",
+  "dcterms:modified": "2026-12-22T11:20:27Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pylz--gap-identify-the-haar-averaging-on-endl-with-an-in.md"
   },

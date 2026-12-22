@@ -9,8 +9,14 @@
   "dcterms:title": "A=3 magnitude: which r* (1.549 grouped / 2.458 borromean, convention D) does the paper target; spread_exceeds_gap flips at 2.458",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-19T11:30:45Z",
-  "dcterms:modified": "2026-12-19T11:30:45Z",
+  "dcterms:modified": "2026-12-22T11:20:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mrir--a3-magnitude-which-r-1549-grouped-2458-borromean-c.md"
   },

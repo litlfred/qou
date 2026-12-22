@@ -9,8 +9,14 @@
   "dcterms:title": "Prove the A^(-2/3) coefficient 5M/3 of prop:fcc-site-sum-ball-limit (full proof, van der Corput)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-15T14:45:00Z",
-  "dcterms:modified": "2026-12-15T20:30:00Z",
+  "dcterms:modified": "2026-12-22T11:20:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5m3c--prove-the-fcc-madelung-coefficient-5m-3.md"
   },

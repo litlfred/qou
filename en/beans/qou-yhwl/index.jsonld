@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T14:40:00Z",
-  "dcterms:modified": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-22T11:34:54Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yhwl--formalise-birman1974-in-lean-closed-braid-connected-sum.md"
   },
-  "dcterms:description": "`prop:closed-braid-connected-sum` (`folio/quantum-observable-universe/braids-and-knots/closed-braid-connected-sum.ts`) is provedIn **birman1974**: Ch. 2 (closed-braid connected sum along a shared strand).\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- No lean.ref.\n- Block caveat: Lean pending: needs braid-closure and Markov-move types (F14) with a geometric link carrier carrying connected sum. Tracked in bean yhwl.\n\nThe block's caveat already says \"Tracked in bean yhwl\", but no such bean existed. This bean takes that id so the reference resolves.\n\n## Done when\n\nLean proves the statement birman1974 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat."
+  "dcterms:description": "`prop:closed-braid-connected-sum` (`folio/quantum-observable-universe/braids-and-knots/closed-braid-connected-sum.ts`) is provedIn **birman1974**: Ch. 2 (closed-braid connected sum along a shared strand).\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- No lean.ref.\n- Block caveat: Lean pending: needs braid-closure and Markov-move types (F14) with a geometric link carrier carrying connected sum. Tracked in bean yhwl.\n\nThe block's caveat already says \"Tracked in bean yhwl\", but no such bean existed. This bean takes that id so the reference resolves.\n\n## Done when\n\nLean proves the statement birman1974 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nChecked, still open: the closure is the class of a braid under Markov moves; the connected sum of links in the 3-sphere is not defined."
 }

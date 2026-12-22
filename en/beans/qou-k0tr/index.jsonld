@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-19T15:30:00Z",
-  "dcterms:modified": "2026-12-19T17:35:00Z",
+  "dcterms:modified": "2026-12-22T11:20:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k0tr--is-the-1s-bethe-log-constant-k0-transcendental.md"
   },

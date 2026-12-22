@@ -26,7 +26,11 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
     "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d"
+  ],
+  "cites": [
+    "references/kazhdanwenzl1993"
   ],
   "text": "h3-markov-wenzl-weights-proof.md",
   "provenance": "authored"
@@ -92,10 +96,13 @@ value is exactly the normalising <code class="language-math math-inline">[2]_q^2
   1 - y_{(2,1)}(q)\,\bigl(3h^4 + h^6\bigr).</code></pre>
 <p>Comparing with the closed form
 <code class="language-math math-inline">\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2+4)
-= 1 - (3h^4 + h^6)/(h^2 + 4)</code>, and noting <code class="language-math math-inline">3h^4 + h^6 \neq 0</code> for
-<code class="language-math math-inline">h \neq 0</code>:</p>
+= 1 - (3h^4 + h^6)/(h^2 + 4)</code>, and noting that
+<code class="language-math math-inline">3h^4 + h^6 = h^4\,[3]_q</code> is invertible when <code class="language-math math-inline">h</code> and <code class="language-math math-inline">[3]_q</code> are:</p>
 <pre><code class="language-math math-display">  y_{(2,1)}(q) \;=\; \frac{1}{h^2 + 4} \;=\; \frac{1}{[2]_q^{2}}
-  \qquad\text{(uniquely, for all } q \neq 1\text{; at } q = 1 \text{ take the specialisation } 1/4\text{)}.</code></pre>
+  \qquad\text{(uniquely, when } h \text{ and } [3]_q \text{ are invertible)}.</code></pre>
+<p>The formula itself holds wherever <code class="language-math math-inline">[2]_q</code> is invertible, by the direct computation on
+the normal-form basis in the Lean proof; at <code class="language-math math-inline">q = 1</code> it gives <code class="language-math math-inline">1/4</code>. The Lean proof also gives uniqueness of the
+three weights whenever <code class="language-math math-inline">[3]_q</code> is invertible, without the condition on <code class="language-math math-inline">h</code>.</p>
 <p>Then Step 2 gives <code class="language-math math-inline">y_{(3)} = 1 - 2/[2]_q^2 = ([2]_q^2 - 2)/[2]_q^2
 = [4]_q / [2]_q^3</code> using Step 1's identity.</p>
 <p><strong>Direction of the argument.</strong> Step 3 determines <code class="language-math math-inline">y_{(2,1)}</code> <em>from</em> the
@@ -110,12 +117,47 @@ of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-obser
 the rank by two, the volume form excludes rank zero, and two-strand chirality,
 condition 5, excludes rank one
 (<code>QOU.QuantumObservableUniverse.fibreRank_eq_two_of_chiral</code>). The second is
-not yet derived: the fibre braiding must be the standard one, on which the
-<code class="language-math math-inline">q</code>-antisymmetriser of <code class="language-math math-inline">\mathrm{H}_3(q)</code> acts as zero on <code class="language-math math-inline">V^{\otimes 3}</code>, as
-in <a href="../../../../../en/quantum-observable-universe/#rem:exclusion-forces-convention-d">the exclusion remark</a>. Rank two alone
-does not give this, since a <code class="language-math math-inline">\mathrm{GL}(1|1)</code>-type Hecke braiding on a
-rank-two fibre is also chiral and does not annihilate the
-<code class="language-math math-inline">q</code>-antisymmetriser. <code class="language-math math-inline">\square</code></p>
+that the fibre braiding is the Kauffman crossing <code class="language-math math-inline">p + p^{-1}U</code> found below, on
+which the <code class="language-math math-inline">q</code>-antisymmetriser of <code class="language-math math-inline">\mathrm{H}_3(q)</code>, <code class="language-math math-inline">q = p^2</code>, acts as zero on
+<code class="language-math math-inline">V^{\otimes 3}</code>. It acts as zero also for the crossing of
+<a href="../../../../../en/quantum-observable-universe/#rem:exclusion-forces-convention-d">the exclusion remark</a>, which satisfies the
+same Hecke relation up to the scalar <code class="language-math math-inline">p</code> but has different off-diagonal entries. Over a domain, and
+for a fibre free of finite rank, the Kauffman form follows from the coform once
+the crossing satisfies a Hecke relation with two eigenvalues: the one that
+condition 5 gives the volume form, and <code class="language-math math-inline">p</code> with <code class="language-math math-inline">p^4 \neq 1</code>. That relation
+remains a premise: it is not one of the axioms.</p>
+<p>The reason is a quarter turn. Write <code class="language-math math-inline">B</code> for the crossing of <code class="language-math math-inline">V</code> with itself,
+<code class="language-math math-inline">\varepsilon : V \otimes V \to \mathbf 1</code> for the volume form,
+<code class="language-math math-inline">\eta : \mathbf 1 \to V \otimes V</code> for the coform, dual to <code class="language-math math-inline">\varepsilon</code> by the
+two snake identities (<a href="../../../../../en/quantum-observable-universe/#def:fundamental-object">fundamental object</a>), and <code class="language-math math-inline">U = \eta\varepsilon</code>
+for the cup–cap. Bending one strand of a crossing around with <code class="language-math math-inline">\eta</code> and
+<code class="language-math math-inline">\varepsilon</code> gives, by naturality of the braiding, the inverse crossing
+<code class="language-math math-inline">B^{-1}</code>; bending one strand of the identity gives <code class="language-math math-inline">U</code>. So a quadratic relation
+<code class="language-math math-inline">B^2 = aB + b</code>, written as <code class="language-math math-inline">B = a + bB^{-1}</code>, turns into <code class="language-math math-inline">B^{-1} = bB + aU</code>, which ties the crossing to the
+cup–cap. Now suppose the relation is <code class="language-math math-inline">(B - p)(B + s^{-1}) = 0</code>, where
+<code class="language-math math-inline">-s^{-1}</code> is the eigenvalue that condition 5 puts on the volume form. Multiplying
+the formula for <code class="language-math math-inline">B^{-1}</code> by <code class="language-math math-inline">B</code> gives a linear relation between <code class="language-math math-inline">B</code>, <code class="language-math math-inline">1</code> and
+<code class="language-math math-inline">U</code>, and eliminating <code class="language-math math-inline">U</code> leaves <code class="language-math math-inline">(1 - p^3 s^{-1})(B + s^{-1}) = 0</code>. The crossing
+is not a scalar, since a scalar crossing would make <code class="language-math math-inline">V \otimes V</code> factor through
+<code class="language-math math-inline">\mathbf 1</code>, which rank two forbids. So over a domain, where the free
+fibre makes the endomorphisms of <code class="language-math math-inline">V \otimes V</code> torsion-free, <code class="language-math math-inline">s = p^3</code>
+(<code>QOU.QuantumObservableUniverse.twistScalar_eq_cube</code>). If also
+<code class="language-math math-inline">p^4 \neq 1</code>, the linear relation can be solved for <code class="language-math math-inline">B</code>:</p>
+<pre><code class="language-math math-display">  B \;=\; p + p^{-1}\,U ,</code></pre>
+<p>the Kauffman crossing (<code>QOU.QuantumObservableUniverse.braiding_eq_kauffman</code>). With <code class="language-math math-inline">q = p^2</code> the generators of <code class="language-math math-inline">\mathrm{H}_3(q)</code> act
+as <code class="language-math math-inline">pB_i = q + U_i</code>. Expanding the <code class="language-math math-inline">q</code>-antisymmetriser in the <code class="language-math math-inline">U_i</code> and using
+<code class="language-math math-inline">U_i^2 = -[2]_q\,U_i</code> and <code class="language-math math-inline">U_1U_2U_1 = U_1</code>, every coefficient cancels, so it
+acts as zero on <code class="language-math math-inline">V^{\otimes 3}</code>
+(<code>QOU.QuantumObservableUniverse.antisymmetriser_eq_zero</code>). This is what the
+trace needs in order to factor through <code class="language-math math-inline">\mathrm{TL}_3</code>. Rank two without the
+coform would not be enough. The <code class="language-math math-inline">\mathrm{GL}(1|1)</code>-type Hecke crossing also acts
+on a rank-two fibre, and, with <code class="language-math math-inline">q</code> now its own Hecke parameter, a direct computation, not part of the Lean proof, shows
+that its <code class="language-math math-inline">q</code>-antisymmetriser has entries such as <code class="language-math math-inline">1 + q^{-2}</code>. For
+<code class="language-math math-inline">q^4 \neq 1</code> it is therefore non-zero, and by the argument above this crossing
+admits no such coform. The semisimple rigid monoidal categories with the fusion rules of
+<code class="language-math math-inline">\mathrm{SL}_N</code> are classified in <span class="cite" data-keys="kazhdanwenzl1993">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kazhdanwenzl1993/">Kazhdan and Wenzl 1993</a>]</span>; the argument here
+uses neither that classification nor the fusion rules.
+<code class="language-math math-inline">\square</code></p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 
@@ -126,7 +168,8 @@ rank-two fibre is also chiral and does not annihilate the
 <dt>label</dt><dd>prf:h3-markov-wenzl-weights</dd>
 <dt>kind</dt><dd>proof</dd>
 <dt>title</dt><dd>Proof of Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-h3-markov-wenzl-weights</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-fundamental-object</li><li>papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d</li></ul></dd>
+<dt>cites</dt><dd>references/kazhdanwenzl1993</dd>
 <dt>text</dt><dd>h3-markov-wenzl-weights-proof.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
