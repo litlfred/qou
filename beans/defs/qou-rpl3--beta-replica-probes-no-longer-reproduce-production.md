@@ -1,0 +1,22 @@
+---
+# qou-rpl3
+$schema: bean/1.0.0
+title: Three beta probes no longer reproduce the production B_pred they copy
+status: todo
+type: bug
+priority: normal
+tags:
+    - stabilization
+created_at: 2026-12-22T22:15:00Z
+updated_at: 2026-12-22T22:15:00Z
+parent: qou-agvb
+---
+
+beta_conversion_strong_split_probe, mirror_placement_probe and error_attribution_probe rebuild the production binding B_pred from its pieces, and each one checks that the pieces add up to production. On main the check fails:
+- beta-conversion-strong-split: the identity is off by 5.405 MeV, against a tolerance of 1e-5.
+- mirror-placement: off by 73.42 MeV.
+- error-attribution: reproduces_production_B_pred is false.
+
+Production changed underneath them: the site-sum Coulomb (owner card 2026-12-07, #12889) and the shell-term Richardson extrapolation (owner card 2026-12-11). Update each probe's copy of the formula, preferably by importing the production pieces instead of copying them. Then re-run and refresh the witnesses, and re-read the audits that cite them (2026-12-05-beta-conversion-strong-split, 2026-12-04-error-attribution, 2026-12-04-layer-fold-error-attribution).
+
+Owner card 2026-12-22 ("Refresh, work items for bugs"): these three are not refreshed until the probes are fixed. Details: /mnt/project-files/moved-results-2026-12-22/README.md.
