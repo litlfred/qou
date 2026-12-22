@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T09:34:11.020521+00:00",
-  "commitSha": "2c8fc516b2cd4a111af3cb997a8e97dc5d9336b3",
+  "computedAt": "2026-12-22T10:21:03.356274+00:00",
+  "commitSha": "ed8dfce00333e94b151598c4c7be761bb6588b30",
   "assertions": [
     {
       "name": "A1_three_fold_tie_is_an_identity_in_q",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 30,
   "computation": "binding_window_is_a_dual_vertex_hysteresis_probe",
   "scriptFile": "binding_window_is_a_dual_vertex_hysteresis_probe.py",
   "scriptHash": "940194ee5e7b",
