@@ -369,3 +369,4 @@ Owner tap "A. Regenerate, old copies to the bin". Old copies: fsh-guts retired-w
 - light_end_orbit_entropy_probe.py: with scipy installed, the rerun fails its preregistered checks K4_junction_deformation_under_5pct at A2 and A3, which the committed witness records as passed. An upstream change moved the junction deformation past 5 % for the two lightest cases. Recorded, not edited (a preregistered verdict).
 - ew_interface_knot_probe.py (cited by conj:hoefsmit-ew-cell-content): rerun values identical; only metadata keys differ (auditOnly dropped, q0Anchor/q0Value added). No paper number would change; no refresh needed.
 - c_knot_cancellation_conditioning_probe.py: gone from main.
+- 2026-12-22 later: light_end_orbit K4 failure traced to an E0 source mismatch (ruled-base 4.545 vs tower 4.2275 used for JUNC_Q0); fixed in PR #17192, all values unchanged.
