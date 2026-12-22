@@ -61,7 +61,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCAN = ROOT / "folio"
 WITNESS = ROOT / "computations/audits/lean-axiom-field-and-mathlib-gap-audit.witness.json"
 
-INHABITED_CONTROLS = ["SkeinMultisetInvariant", "ConfinementSDPData",
+INHABITED_CONTROLS = ["MatrixFarkas", "ConfinementSDPData",
                       "QIntRatioBoundSmall", "Term7ShellCorrectionClass"]
 UNINHABITED_CONTROLS = ["QouPNeqNp", "BringZeroModeBlochClass"]
 

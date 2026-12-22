@@ -8,9 +8,9 @@
   "reading_A_imaginary_part": "-sin(2*phi) - sin(3*phi)",
   "reading_B_zero_set": "phi in {0, pi/2, pi, 3pi/2}  (N = 4)",
   "reading_B_imaginary_part": "(2*cos(phi) + 3)*sin(phi)*cos(phi)",
-  "theta_required": "0.056617300794061032363",
-  "reading_A_nearest_over_theta": "22.195283841008089312",
-  "reading_B_nearest_over_theta": "27.74410480126011164",
+  "theta_required": "0.056613933381208563911",
+  "reading_A_nearest_over_theta": "22.19660402280091991",
+  "reading_B_nearest_over_theta": "27.745755028501149888",
   "q0": "1.1099785827513808076",
   "q0_pin": "proton (q_at)",
   "q0Anchor": "proton",
@@ -35,8 +35,13 @@
     {
       "name": "required_phase_is_in_NEITHER_admissible_set",
       "passed": true,
-      "detail": "the required phase is 22.2x below reading A's nearest admissible phase and 27.74x below reading B's, so it is in neither set -- and N = 111 is excluded under both, CONDITIONAL on requiring Q_A real ON the fibre locus"
+      "detail": "the required phase is 22.2x below reading A's nearest admissible phase and 27.75x below reading B's, so it is in neither set -- and N = 111 is excluded under both, CONDITIONAL on requiring Q_A real ON the fibre locus"
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "engine": "python",
+  "computedAt": "2026-12-22T22:10:00.186133+00:00",
+  "scriptFile": "qbeta_fibre_reality_selects_n_probe.py",
+  "scriptHash": "16832e053e77",
+  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4"
 }

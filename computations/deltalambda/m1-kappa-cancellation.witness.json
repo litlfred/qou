@@ -83,5 +83,10 @@
  ],
  "passed": 4,
  "total": 4,
- "ms": 20232
+ "ms": 32233,
+ "engine": "python",
+ "computedAt": "2026-12-22T18:32:37.545023+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_kappa_cancellation.py",
+ "scriptHash": "456eb04260c1",
+ "commitSha": "516dacf7ec0e1f64b3a666d11ba2cd3e8ddab96d"
 }

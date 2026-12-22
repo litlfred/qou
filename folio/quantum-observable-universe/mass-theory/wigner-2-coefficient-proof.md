@@ -62,9 +62,8 @@ $$
 This is independent of $g$, as it must be: all generators $\sigma_g$ are
 conjugate in the braid group, and the trace is conjugation-invariant.
 
-**Corollary (BW coefficient).**
-Conditionally on the [shadow-price conjecture](#conj:mass-coefficient-shadow-price),
-$C_\lambda = w_\lambda \cdot \mathrm{tr}(\sigma_g)/\dim$.
+**Corollary (scaled weight).**
+By definition $C_\lambda = w_\lambda \cdot \mathrm{tr}(\sigma_g)/\dim$.
 Substituting $\mathrm{tr}/\dim = h/2$:
 
 $$
