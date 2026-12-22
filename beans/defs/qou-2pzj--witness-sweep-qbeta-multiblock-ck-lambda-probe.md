@@ -9,7 +9,7 @@ tags:
     - stabilization
     - witness-sweep
 created_at: 2026-12-22T17:20:00Z
-updated_at: 2026-12-22T17:45:49Z
+updated_at: 2026-12-22T18:41:36Z
 parent: qou-5glq
 ---
 
@@ -30,3 +30,5 @@ ZeroDivisionError
 Done when the producer runs on main and its witness is regenerated, or the producer is retired to fsh-guts with its witness (scripts/retire-to-fsh-guts.sh).
 
 _2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 1 — branch antigravity/fix-witness-sweep-qbeta-2026-12-22).
+
+_2026-12-22T18:41:36Z_ — READY PR #17544 (issue #17542, head `0c282f7a5fb0`): fixed ZeroDivisionError under conv D (`(1,1,1)` zero weight), 80 dps, 0 raw float64 (drained 15 -> 0), q0Anchor=comparison, 4/4 pass, KG-UPDATE PASS. Ready for merge manager.
