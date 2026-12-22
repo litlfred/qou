@@ -5726,6 +5726,7 @@ import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoLogbConst
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TendstoTerm
 import QOU.Transcendental.MathlibExt.QGevreyOrder.TermCoeffLe
 import QOU.Transcendental.MathlibExt.QGevreyOrder.ThetaEqHalfGsBridge
+import QOU.Transcendental.MathlibExt.RamanujanMaster.GrowthConditionSharp
 import QOU.Transcendental.MathlibExt.RatioEntireOfSameDivisor
 import QOU.Transcendental.MathlibExt.RigidityReductionScope
 import QOU.Transcendental.MathlibExt.RootsOfUnityProduct
@@ -6604,6 +6605,7 @@ import QOU.Transcendental.Zeta.GammaMultiplication.OneSubExpTwoMul
 import QOU.Transcendental.Zeta.GammaMultiplication.PPos
 import QOU.Transcendental.Zeta.HasseDifferenceNonneg
 import QOU.Transcendental.Zeta.HasseFractionalDividedPower.InjOnSub
+import QOU.Transcendental.Zeta.HasseFractionalDividedPower.RamanujanMasterTheoremHolds
 import QOU.Transcendental.Zeta.HasseGeometricCut
 import QOU.Transcendental.Zeta.KowalskiFamilyLimit
 import QOU.Transcendental.Zeta.KowalskiFamilyLimitHigherGenus
