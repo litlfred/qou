@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T17:45:49Z
+updated_at: 2026-12-22T18:40:52Z
 parent: qou-sdx8
 ---
 
@@ -87,3 +87,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/probes/xq_habiro_multiblock_probe.py`: identify 1
 
 _2026-12-22T17:45:49Z_ — Claimed by Antigravity swarm (Wave 1, Worker 3 — branch antigravity/sdx8-slice3-batch1-2026-12-22).
+
+_2026-12-22T18:40:52Z_ — Batch 1 READY PR #17541 (issue #17539, head `c5cb0825bf70`, 8 probes / 18 rootfind call sites -> 0, 8/8 witnesses bit-for-bit identical to main, 4 also gained q0Anchor stamp, KG-UPDATE PASS). Rolling into Batch 2.
