@@ -455,5 +455,12 @@
    "full": "36/36"
   },
   "full_misses": []
- }
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "reads no value of q0: L, J and parity from integer shell occupancies",
+ "engine": "python",
+ "computedAt": "2026-12-22T10:13:09.567553+00:00",
+ "scriptFile": "ground_terms_LJ_zf2b.py",
+ "scriptHash": "612776047e00",
+ "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
 }

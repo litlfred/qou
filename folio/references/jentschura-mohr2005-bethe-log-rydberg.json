@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jentschura-mohr2005-bethe-log-rydberg",
+  "type": "article-journal",
+  "title": "Calculation of hydrogenic Bethe logarithms for Rydberg states",
+  "author": [
+    {
+      "family": "Jentschura",
+      "given": "Ulrich D."
+    },
+    {
+      "family": "Mohr",
+      "given": "Peter J."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "number": "arXiv:quant-ph/0504001",
+  "note": "ACCESS: arXiv open page; owner-supplied copy 2026-12-13, not placed in library/ (reference only, per light-ingest ruling 2026-12-04). UNVERIFIED: recalled Phys. Rev. A 72 (2005) 012110. Relevance: integral representation of ln k0(n,l) with Phi(n,t) = 2F1(1,-nt;1-nt;x^2), x=(1-t)/(1+t) (eq. 4-6); used by QOU/Observations/BetheLogSpectralChart.lean."
+}
