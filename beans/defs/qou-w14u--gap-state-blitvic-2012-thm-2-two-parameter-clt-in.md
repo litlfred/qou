@@ -2,10 +2,10 @@
 # qou-w14u
 $schema: bean/1.0.0
 title: 'GAP: state Blitvic 2012 Thm 2 (two-parameter CLT) in Lean; fix hecke-satisfies-blitvic-hypothesis misreading'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T17:45:00Z
+updated_at: 2026-12-22T21:12:00Z
 parent: qou-5tog
 ---
 
@@ -22,3 +22,5 @@ Owner chose "Fix wording", but on origin/main the wording is already fixed: heck
 State-only Lean statement of Thm 2.
 
 - 2026-12-22 17:45Z: Theorem 2 stated (not proved) in QOU/Transcendental/Analysis/BlitvicTwoParameterClt.lean, branch claude/blitvic-thm2-statement-2026-12-22 (2ece4a7350); compiles, standard axioms, strangler clean. Owner card posted before the PR. Definition 2 text read from library sec-005 l. 76-92.
+
+- 2026-12-22 21:12Z: closed. PR #17529 merged; the statement is on main (QOU/Transcendental/Analysis/BlitvicTwoParameterClt.lean, `Statement`). The misreading fix was already on main. A proof stays out of reach and is not claimed.
