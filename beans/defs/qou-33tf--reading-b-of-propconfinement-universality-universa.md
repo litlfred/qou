@@ -2,7 +2,7 @@
 # qou-33tf
 $schema: bean/1.0.0
 title: 'Reading (b) of prop:confinement-universality: universality over the photon states that produce the nucleon flavours'
-status: todo
+status: scrapped
 type: task
 tags:
     - quark-state
@@ -19,3 +19,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8439, closed o
 
 ## 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), narrowed
 The block now uses the 4-term photon (1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1), and reading (a) holds by construction. Reading (b) still cannot be stated: it needs a flavour extraction map F from the gamma-gamma pair NF to quark flavours, and no corpus block defines one. qou-usxh was closed by PR 15227 without defining F, and the 2026-11-15 audit section 1 shows that once F exists, constancy on Phi_N is automatic, so all the content is in choosing F. So (b) is a new named choice (F), not an open proof. Asked the owner on a card in the Bohr thread whether to retire (b) to fsh-guts or keep it open as a choice.
+
+## 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), retired
+Owner card 18:02Z: "Retire (b) to fsh-guts". Text moved to fsh-guts/retired-readings/knots-particles-confinement/ (bin commit a21058e0266); block note and owner-rulings row on PR 17511 (issue 17510).
