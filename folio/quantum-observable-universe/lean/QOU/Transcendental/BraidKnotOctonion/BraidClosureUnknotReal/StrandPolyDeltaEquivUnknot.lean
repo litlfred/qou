@@ -1,7 +1,7 @@
-import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal.FlatRotate
+import QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal
 
 /-!
-# `BraidClosureUnknotReal`, step 9 of 12: `strandPoly_deltaEquiv_unknot`
+# `BraidClosureUnknotReal`, step 2 of 4: `strandPoly_deltaEquiv_unknot`
 
 Split from `QOU.Transcendental.BraidKnotOctonion.BraidClosureUnknotReal` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file
@@ -37,12 +37,12 @@ theorem strandPoly_deltaEquiv_unknot (ha : 1 ≤ a) {S : ℕ → ℝ × ℝ} (hS
     · refine continuous_pi fun j => ?_
       fin_cases j <;> simp [St] <;> fun_prop
     · exact continuous_const
-  have hs : ∀ t, (polyOf (V t)).IsSimple := fun t => strandPoly_isSimple ha (hSt0 t) (hSty t)
+  have hs : ∀ t, (polyOf ℝ (V t)).IsSimple := fun t => strandPoly_isSimple ha (hSt0 t) (hSty t)
   have hp := single_deltaEquiv_of_path V hV hs 0 1
-  have e0 : polyOf (V 0) = strandPoly m a S := by
+  have e0 : polyOf ℝ (V 0) = strandPoly m a S := by
     show strandPoly m a (St 0) = strandPoly m a S
     congr 1; funext k; simp [St]
-  have e1 : polyOf (V 1) = strandPoly m a (flatS a) := by
+  have e1 : polyOf ℝ (V 1) = strandPoly m a (flatS a) := by
     show strandPoly m a (St 1) = strandPoly m a (flatS a)
     congr 1; funext k; simp [St, flatS, flatSK]
   rw [PolygonalLink.single_congr e0 (hs 0) (strandPoly_isSimple ha hS0 hSy)] at hp

@@ -91,6 +91,8 @@
 #              entries from the whole search index. A final step, so the CI
 #              publish (stage-local) applies it too: until 2026-12-15 only
 #              build-site.sh did, and every CI deploy shipped them.
+#              On a preview it also leaves out the whole-site data the branch
+#              did not change (scripts/site-preview-trim.py; #17614).
 #   qa-fetch   (pre) the derived QA corpus from the cat/cat-harness/qa-reports
 #              branch into test/results/ (qa-store fetch --ref main), so the
 #              QA pages report the published results instead of "QA: not
@@ -464,6 +466,9 @@ deploy-exclude)
   # The same ruling for the whole search index: drop the excluded locales'
   # entries, so the file stays under GitHub's 100 MiB limit (GH001, 2026-12-15).
   python3 scripts/site-search-data-trim.py --site "$DIR" --exclude scripts/site-deploy-exclude.txt
+  # A preview leaves out the whole-site data its branch did not change; the live
+  # site serves it (200 MB cap on a preview). A no-op for the main site.
+  python3 -I scripts/site-preview-trim.py --site "$DIR"
   ;;
 *) echo "site-step: unknown step $STEP" >&2; exit 2 ;;
 esac
