@@ -31,6 +31,8 @@ check("W1 = W2 (sigma1 <-> sigma2 symmetry of tau_D)", sp.simplify(R["W1 J(s1)"]
 check("W3 = 1/y_D exactly", sp.simplify(R["W3 J(s1)J(s2)"] - 1/yD[0]) == 0)
 check("W1 closed form", sp.simplify(R["W1 J(s1)"] - (q**8 + 2*q**6 + 4*q**4 + 2*q**2 + 1)/((q**2 + 1)**2*(q**4 + 1))) == 0)
 check("W4, W5 closed forms", sp.simplify(R["W4 subst W_L"] + (q**6 - q**4 - q**2 - 3)/(q**2 + 1)**3) == 0 and sp.simplify(R["W5 subst W_R"] - (q**6 - q**4 + 3*q**2 + 1)/(q**2 + 1)**3) == 0)
+import pathlib as _cc_pl, sys as _cc_sys  # noqa: E402  codata_constants lives in computations/substrate (bean qou-q5pf)
+_cc_sys.path.insert(0, str(next(_p for _p in _cc_pl.Path(__file__).resolve().parents if (_p / "computations" / "substrate" / "codata_constants.py").is_file()) / "computations" / "substrate"))
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 mp.mp.dps=40; qq=mp.mpf(str(q_at())); me=+_CODATA_M_E; Qc=mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))
 pref=(qq-1/qq)*(qq+1/qq)/2; E00=me/(qq*(qq-1)); E0t=E00/(1-(1-1/qq)**2)

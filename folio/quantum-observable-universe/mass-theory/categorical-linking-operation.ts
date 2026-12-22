@@ -20,6 +20,7 @@ export default conjecture({
     "tier-a",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Bar-compatible traces defined (owner card tap 17:28:37Z 2026-12-15, option \"Bar-compatible spherical trace\", thread \"Define and report the T3 braid conjectures\", issue #14939). Under that definition, property 5 is proved (Lean `lk_barCompatible`). Property 4 is false: `traceCutSymmetric_fails` gives bar-compatible data over Z where it fails. The post-trace half of property 3 stays open (`postTraceMultiplicative_fails` shows it is a real condition)." },
     { kind: "note", date: "2026-12-07", body: "Tracking: bean qou-cj01 holds the open work on this conjecture (result-completeness case (b), issue #13032)." },
     {
       kind: "status",

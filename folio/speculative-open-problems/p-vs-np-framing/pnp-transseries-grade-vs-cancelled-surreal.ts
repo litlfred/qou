@@ -17,7 +17,7 @@ export default remark({
   ],
   uses: [
     "rem:p-vs-np-event-horizon",
-    "quantum-observable-universe:prop:p-bandwidth-bound",
+    "quantum-observable-universe:conj:p-bandwidth-bound",
     "quantum-observable-universe:thm:geometry-of-incompleteness",
     "quantum-observable-universe:prop:skein-transseries-grade-and-counting-decision-barrier",
   ],

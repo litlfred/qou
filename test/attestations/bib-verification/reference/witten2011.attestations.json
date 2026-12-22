@@ -19,12 +19,11 @@
         },
         "fixes_applied": 7,
         "fix_commit": "(this commit)",
-        "note": "Witten, Analytic Continuation of Chern-Simons Theory, arXiv:1001.2933. 7 bare-URL Refs \u2192 title+arxiv form. | PDF verified: 'Analytic Continuation Of Chern-Simons Theory' by Edward Witten, arXiv:1001.2933v4 (hep-th, 2010 Aug rev). Matches references.ts.",
+        "note": "Witten, Analytic Continuation of Chern-Simons Theory, arXiv:1001.2933. 7 bare-URL Refs \u2192 title+arxiv form. | PDF verified: 'Analytic Continuation Of Chern-Simons Theory' by Edward Witten, arXiv:1001.2933v4 (hep-th, 2010 Aug rev). Matches references.ts. | UPDATE 2026-12-22: uploads/witten2011.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:1001.2933v4); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/witten2011.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/1001.2933"
         },
-        "local_pdf": "uploads/witten2011.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "DOCUMENT ABSENT \u2014 cannot verify the join. Path does not exist, never committed; no substitute under the arXiv id recorded in the prior ledger row is present in uploads/. 10 corpus hits. The prior row records 7 bare-URL `-- Ref:` upgrades to title+arXiv form, which is the healthy pattern, but the underlying claim-level check is unreproducible without the PDF. Separately worth noting for the merge pass: the key's year digit and the year implied by the registered arXiv id differ by one, so a reader joining on year will mis-resolve.",

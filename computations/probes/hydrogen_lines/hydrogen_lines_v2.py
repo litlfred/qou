@@ -2,6 +2,7 @@
 Arm B: Bohr+reduced mass. Arm D: Dirac levels (OUT-OF-MODEL). Arm L: 1/n^3 S-shift stand-in (OUT-OF-MODEL, one scale from 1S-2S)."""
 import json, sys, os
 from mpmath import mp, mpf, sqrt
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 with mp.workdps(50):  # scoped precision, no global mp.dps assignment
     def load():
         w = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../master-atlas-80dps.witness.json")))
@@ -10,7 +11,7 @@ with mp.workdps(50):  # scoped precision, no global mp.dps assignment
     RY, AINV = load()
     ALPHA = 1 / AINV
     MEC2 = 2 * RY / ALPHA**2                      # eV, model-consistent
-    MP_ME = mpf("1836.152673426")                 # calibration ratio (CODATA 2022)
+    MP_ME = mpf(_codata_value("proton-electron mass ratio"))                 # calibration ratio (CODATA 2022)
     RM = 1 / (1 + 1 / MP_ME)                      # reduced-mass factor
     EV_J = mpf("1.602176634e-19"); H = mpf("6.62607015e-34"); C = mpf(299792458)
     HC_EV_NM = H * C / EV_J * mpf(10)**9
