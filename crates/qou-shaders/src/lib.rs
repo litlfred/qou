@@ -1,9 +1,13 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
-//! # `qou-shaders` (skeleton)
+//! # `qou-shaders`
 //!
 //! WGSL sources shared by the WebGPU and `wgpu` renderers, and the CPU
 //! reference kernels that are their test oracles (issue #11112).
+//!
+//! The tests here parse and validate every shader with `naga`, the WGSL compiler
+//! `wgpu` uses. Running the compute shaders on a GPU, or on a software one, and
+//! comparing them with [`cpu`] is the job of the `qou-shaders-native` crate.
 
 /// A shader program and its entry point.
 #[derive(Clone, Copy, Debug)]
@@ -47,15 +51,40 @@ pub const SWEEP_MOD_P: Shader = Shader {
 pub const ALL: [Shader; 3] = [STATUS_STYLE, SUBDIVIDE_EXPAND, SWEEP_MOD_P];
 
 pub mod cpu;
+pub mod palette;
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use naga::valid::{Capabilities, ValidationFlags, Validator};
+
+    fn validated(s: &Shader) -> naga::Module {
+        let module = naga::front::wgsl::parse_str(s.source)
+            .unwrap_or_else(|e| panic!("{}: {}", s.name, e.emit_to_string(s.source)));
+        Validator::new(ValidationFlags::all(), Capabilities::empty())
+            .validate(&module)
+            .unwrap_or_else(|e| panic!("{}: {e:?}", s.name));
+        module
+    }
 
     #[test]
-    fn every_entry_point_is_defined() {
+    fn every_shader_validates_and_has_its_entry_point() {
         for s in ALL {
-            assert!(s.source.contains(&format!("fn {}(", s.entry)), "{}", s.name);
+            let m = validated(&s);
+            assert!(m.entry_points.iter().any(|e| e.name == s.entry), "{}", s.name);
         }
+    }
+
+    /// The uniform the CPU writes has the size the shader declares.
+    #[test]
+    fn palette_uniform_has_the_declared_size() {
+        let m = validated(&STATUS_STYLE);
+        let (_, var) = m
+            .global_variables
+            .iter()
+            .find(|(_, v)| v.space == naga::AddressSpace::Uniform)
+            .expect("the palette uniform");
+        let size = m.types[var.ty].inner.size(m.to_ctx());
+        assert_eq!(size as usize, palette::UNIFORM_BYTES);
     }
 }

@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "1c44c86c9c7e512facd14bc6649be51f848478ab",
+          "ref": "2a48a9ce590dce9157b112ca316305d28f0eff51",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -102,8 +102,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-22",
-              "ref": "1c44c86c9c7e512facd14bc6649be51f848478ab",
-              "evidence": "litlfred tapped \"Re-pin sci now\" at 2026-12-22 10:47Z on the decision card \"Re-pin folio-assistant-sci to bring in the misstatement check?\" in the QOU project thread \"Make site navigation follow MEQOU volumes\" (brings folio-assistant-sci PR 311)"
+              "ref": "2a48a9ce590dce9157b112ca316305d28f0eff51",
+              "evidence": "litlfred 2026-12-22 21:24Z in the QOU project thread \"Catch unresolved value tokens in rendering\" tapped \"Yes, merge both and re-pin\" on the decision card \"Merge sci PRs 328 and 332, then re-pin qou's sci?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgDb6Nsxfjc3VH7GHGAdGWvk): merge litlfred/folio-assistant-sci#328 (literature-formalisation-verdict/v1) and #332 (staged-conjecture-log/v1), then re-pin qou's folio-assistant-sci to them."
             }
           }
         }
@@ -114,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "0a9d29a0b0c69ebe9130755e87f6a11771220bd9",
+          "ref": "b8a027f2a9a2c2e2e203b3ce587a71a3cebb21e7",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -136,8 +136,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-22",
-              "ref": "0a9d29a0b0c69ebe9130755e87f6a11771220bd9",
-              "evidence": "litlfred tapped \"Merge both, then re-pin\" at 2026-12-22 10:16Z on the decision card \"Merge the two volume-page platform PRs, then re-pin qou?\" in the QOU project thread \"Make site navigation follow MEQOU volumes\" (bean qou-uivm)"
+              "ref": "b8a027f2a9a2c2e2e203b3ce587a71a3cebb21e7",
+              "evidence": "litlfred 2026-12-22 14:48Z in the QOU project thread \"Catch unresolved value tokens in rendering\" tapped \"Yes, all three to main\" on the decision card \"Move qou's core and cat-harness-tools pins to main too?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg7cDQmNPriPaNnxPS3RSgFw), after \"Yes, merge and re-pin\" at 12:45Z on \"Merge sci PR 330, then re-pin qou to it?\": re-pin folio-assistant-sci, folio-assistant-core and cat-harness-tools to their main (sci #330, core #1001; bean qou-aq9i T11)."
             }
           }
         }

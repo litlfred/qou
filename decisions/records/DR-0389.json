@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L562",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L562",
+      "ref": "docs/coordination/owner-rulings.md#L759",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L759",
       "quote": "can we do redo not in \\R but w/ cat R and Lauwere/dedekind cuts like? ith no sorry, that the tower's conditional-expectation operators have real spectra. Unit-modulus eigenvalues, the angles an isoradial layout needs"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 562"
+      "note": "from owner-rulings.md line 759"
     }
   ],
   "summary": "Redo the spectra results over the categorical reals",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L562",
+  "targetLabel": "docs/coordination/owner-rulings.md#L759",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,4 +1,4 @@
-[Theorem](#thm:quantum-gap-collapse) records four degenerations under the classical limit functor $\mathcal{L}$. A fifth statement is expected but pending: $\mathcal{L}$ should send the aether algebra $A_q$ to the canonical ring
+[Theorem](#thm:quantum-gap-collapse) records four degenerations under the classical limit functor $\mathcal{L}$. A fifth statement is expected but pending, and is stated as [a conjecture](#conj:aether-classical-limit-canonical-ring): $\mathcal{L}$ should send the aether algebra $A_q$ to the canonical ring
 $$
 A_1 = R = \bigoplus_{k \ge 0} H^0(\mathcal{B}_{\mathrm{cl}}, \omega^{\otimes k})
 $$

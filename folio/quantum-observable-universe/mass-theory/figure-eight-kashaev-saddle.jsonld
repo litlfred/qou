@@ -28,7 +28,7 @@
     "clausen",
     "figure-eight"
   ],
-  "leanRef": "qou:QOU.Knot.FigureEightVolume.neg_Cl_2_pi_div_three_le",
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.kashaev_saddle",
   "text": "figure-eight-kashaev-saddle.md",
   "provenance": "authored"
 }

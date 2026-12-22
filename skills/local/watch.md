@@ -15,7 +15,7 @@ walk the §3 integration checklist and either act, defer, or flag the
 user.
 
 > **Merge Steward vs Sibling Watcher Routing (`STRICT`):**
-> - If you hold the active **`merge-steward`** lane watching the merge queue, follow [`folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-manager-watcher.md), [`merge-queue.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-queue.md) (`Process_MergeTrain` + `merge-overlap`), [`merge-to-main.md`](../../folio-assistant/cat-harness/sdlc/skills/sdlc-core/merge-to-main.md) (`Process_MergeToMain`), and [`prepare-merge-auto.md`](prepare-merge-auto.md) — **never** poll in an intra-turn loop.
+> - If you hold the active **`merge-steward`** lane watching the merge queue, follow [`cat-harness:sdlc/skills/sdlc-core/merge-manager-watcher.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-manager-watcher.md), [`merge-queue.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-queue.md) (`Process_MergeTrain` + `merge-overlap`), [`merge-to-main.md`](https://github.com/litlfred/cat-harness/blob/main/sdlc/skills/sdlc-core/merge-to-main.md) (`Process_MergeToMain`), and [`prepare-merge-auto.md`](prepare-merge-auto.md) — **never** poll in an intra-turn loop.
 > - If you are a **`sibling-session`** watching your submitted Ready PR in the queue, follow `merge-queue.md` §"After submitting: do not spend CI you do not need yet": **never self-merge onto `main`**, and stand still (do not churn rebases on non-overlapping `main` advances) unless your PR conflicts or the `merge-steward` notifies you that your PR is in the next train.
 
 ## Invocation

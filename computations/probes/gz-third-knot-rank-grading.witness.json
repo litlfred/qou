@@ -231,10 +231,10 @@
       "note": "PREDICTION (unverified, stated with its hypothesis): r(9_12) = 17, |P_K| = 18. Far more falsifiable than the small cases -- a wrong rule has 17 ways to miss here rather than 4. STILL NOT VERIFIED, said plainly: (-2,3,9)'s predicted r = 5 from T16 remains open. Census identification needs SnapPy (absent here) and no (-2,3,9) saddle data is in the corpus, so neither the T18 nor the T23 route is available. 9_12 does NOT substitute for it."
     }
   ],
-  "scriptHash": "7538ad0b99ed",
-  "scriptCommitSha": "a6af40d258717fa1f5602a25c43924dfdbe68036",
-  "commitSha": "2dd86523d948974d9967d468cadde3985155c831",
-  "computedAt": "2026-08-23T19:27:44.933867+00:00",
-  "durationMs": 104,
-  "engineVersion": "3.11.15"
+  "scriptHash": "14a056e4994f",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2026-12-22T16:37:10.009566+00:00",
+  "durationMs": 444,
+  "engineVersion": "3.13.18"
 }

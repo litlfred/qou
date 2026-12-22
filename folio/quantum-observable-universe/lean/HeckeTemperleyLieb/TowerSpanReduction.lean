@@ -42,19 +42,12 @@ whose middle factor is `SandwichReduces` applied to `w * v' ∈ B`. Everything e
 is `mul_base_left` / `mul_base_right`. With multiplication closure, `P` becomes a
 subalgebra via `Submodule.toSubalgebra` and `Algebra.adjoin_le` finishes.
 
-## 🛑 What is NOT established
+## Where the hypothesis is discharged
 
-**`SandwichReduces` is not proved for any tower with a growing filtration.** This
-file moves the hypothesis; it does not discharge it. Per AGENTS.md
-§"Axiomatization is NOT a Proof", a reduction between two unproved statements is
-progress in *shape* only, and the honest summary of `qou-301d` remains: the
-disjoint-block law, and hence the bond-product reading of the atom word, is
-**measured, not derived**.
-
-The inhabitation caveat from `DisjointBlockTraceLaw.towerSpan_unit` carries over
-unchanged — the only witness has a constant filtration, and
-`towerSpan_of_constant` shows such a witness satisfies `TowerSpan` for reasons
-that have nothing to do with any of this.
+This file moves the hypothesis from `TowerSpan` to `SandwichReduces`; it does not prove the
+latter. `HeckeSandwichReduces.sandwichReduces_all` proves it from the quadratic, far and braid
+relations, and `QOU.SchurWeyl.HeckeColimitMarkovTrace.disjointBlock_heckeColimit` is the resulting
+law on the Iwahori–Hecke colimit.
 
 -- Ref: [leitner2026] bean qou-301d; Kassel–Turaev, *Braid Groups*, ch. 4.
 -/
@@ -203,8 +196,7 @@ theorem towerSpan_of_sandwichReduces
 rewriting rule alone (plus the quadratic relation), by composing this file's
 reduction with `DisjointBlockTraceLaw.disjointBlock_of_towerSpan`.
 
-🛑 Still conditional: `SandwichReduces` is not proved for any tower with a
-growing filtration. -/
+`HeckeSandwichReduces.sandwichReduces_all` supplies `hred` on any braided tower. -/
 theorem disjointBlock_of_sandwichReduces
     (hquad : ∀ m : ℕ, ∃ h : R, T.g m * T.g m = h • T.g m + 1)
     (hred : ∀ n M : ℕ, SandwichReduces T (shiftedUpTo T n M) (M + 1)) :

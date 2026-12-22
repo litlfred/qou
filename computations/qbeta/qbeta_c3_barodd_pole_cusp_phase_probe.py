@@ -69,6 +69,10 @@ set_compute_dps(85)
 from q_parameter import q_at  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 # --- measured targets (anchor-blind witness) ---
 # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 36 digits, correct to 17 (qou-ckbv)
@@ -88,7 +92,12 @@ def gluing_residual(z, m):
 
 
 def solve_shape(m, seed=Z0):
-    return mp.findroot(lambda z: gluing_residual(z, m), seed)
+    """The geometric-branch shape: the root of the gluing quartic
+    m^4 z^4 - (m^4 + m^2) z^3 + m^2 z^2 - 1 nearest the complete shape ``seed``,
+    from the certified roots of the quartic (certified_roots.poly_roots)."""
+    m2 = m * m
+    return min(poly_roots([m2 * m2, -(m2 * m2 + m2), m2, 0, -1]),
+               key=lambda r: abs(r - seed))
 
 
 def bloch_wigner(z):

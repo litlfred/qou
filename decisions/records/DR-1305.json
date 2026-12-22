@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1305",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
+  "decides": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
+  "statement": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹ ≥ 10900`, `23862 α_EM⁻¹ > 2943000 · scale`), and parametric forms with free window edge and target are added.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "site",
+    "alpha-em",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add them and rewrite all three 127s",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1279",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1279",
+      "quote": "Add them and rewrite all three 127s"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuVf5bazhCa9PVUtoRG4HMgv"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-r127"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-4iop"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-r127`, epic `qou-4iop`"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1279"
+    }
+  ],
+  "summary": "The measured bound `127 < α_EM⁻¹` leaves the RG obstruction lemmas; each takes the threshold derived from its one-loop coefficients instead (`23862 α_EM⁻¹ > 2834000`, `108 α_EM⁻¹…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1279",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

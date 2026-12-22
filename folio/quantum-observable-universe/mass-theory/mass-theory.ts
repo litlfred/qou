@@ -380,6 +380,7 @@ export default chapter({
       blocks: [
         "hoefsmit-binding-genfun-closure-intro",
         "jet-prefix-gb-filtration",
+        "cluster-n-body-term",
         "bond-order-eq-jet-degree",
         "binding-manybody-jet-filtration",
         "binding-genfun-qdifference",
@@ -855,6 +856,7 @@ export default chapter({
         "degree-one-braid-trivial-volume-proof",
         "phi-q-tower-jsj-bridge",
         "dilogarithm-archimedean-limit",
+        "dilogarithm-archimedean-limit-proof",
         "algebraic-geometric-dilog-equivalence",
         "phi-q-wkb-greens-function",
         "shared-denominator-cusp-holonomy",

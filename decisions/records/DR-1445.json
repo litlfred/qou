@@ -1,0 +1,110 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1445",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Make the three small corrections from the accuracy-witness batch: drop the bar-odd label on the $Q_\\beta$ column of the complex-volume intro (bean qou-bf19; no $Q_\\beta$…",
+  "decides": "Make all three small corrections from card M?",
+  "statement": "Make the three small corrections from the accuracy-witness batch: drop the bar-odd label on the $Q_\\beta$ column of the complex-volume intro (bean qou-bf19; no $Q_\\beta$ functional on record has a definite bar parity, audit 2026-11-15 §4), move the nl84 provenance probe and its record to fsh-guts (qou-v4ux; HELD: the card's premise for this item was wrong, since the probe is green and its finding, that N_ℓ = 84 has no producer, still stands; put back to the owner on a follow-up card), and restate the he_nu SDP obstruction probe's premise to match its own record (qou-9bei). No number moves.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "paper",
+    "accuracy",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, all three",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L131",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L131",
+      "quote": "Yes, all three"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-bf19"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-v4ux"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-9bei"
+    },
+    {
+      "kind": "file",
+      "ref": "beans qou-bf19, qou-v4ux, qou-9bei; `/mnt/project-files/milestone-drain-2026-12-15/batch-accuracy-witness-cards/card-M-three-small.json`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 131"
+    }
+  ],
+  "summary": "Make the three small corrections from the accuracy-witness batch: drop the bar-odd label on the $Q_\\beta$ column of the complex-volume intro (bean qou-bf19; no $Q_\\beta$…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L131",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

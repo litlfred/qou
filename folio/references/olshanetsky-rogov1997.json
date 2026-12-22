@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "olshanetsky-rogov1997",
+  "library": {
+    "docId": "arxiv-q-alg-9712055v2",
+    "dir": "library/arxiv-q-alg-9712055v2",
+    "pdf": "library/arxiv-q-alg-9712055v2/9712055v2.pdf",
+    "stage": "candidates",
+    "pages": 18,
+    "sections": 5,
+    "arxiv": "q-alg/9712055v2"
+  },
+  "type": "article",
+  "title": "The $q$-Fourier transform of $q$-distributions",
+  "author": [
+    {
+      "family": "Olshanetsky",
+      "given": "M."
+    },
+    {
+      "family": "Rogov",
+      "given": "V."
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "number": "arXiv:q-alg/9712055",
+  "URL": "https://arxiv.org/abs/q-alg/9712055",
+  "note": "PDF library/arxiv-q-alg-9712055v2/ — title, authors and arXiv id read from the arXiv abstract page on 2026-12-22. The arXiv page gives no journal reference."
+}

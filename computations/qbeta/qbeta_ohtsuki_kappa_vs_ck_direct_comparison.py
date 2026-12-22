@@ -230,7 +230,7 @@ def main() -> int:
     def S_of(qq):
         return c3_target_at(qq, Qc, me) + Vol41
     # Find q* (S zero) near q₀.
-    qstar = mp.findroot(S_of, q)
+    qstar = mp.findroot(S_of, q)  # measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     print(f"  S(q) = c₃-target(q) + Vol(4₁);  S-zero  q* = {mp.nstr(qstar, 20)}")
     dS = mp.diff(S_of, q)
     print(f"  S(q₀) = {mp.nstr(S_of(q), 8)}   dS/dq|q₀ = {mp.nstr(dS, 8)}  "

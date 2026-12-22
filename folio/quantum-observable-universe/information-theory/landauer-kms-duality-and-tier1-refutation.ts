@@ -11,7 +11,7 @@ export default remark({
     "def:quantum-pressure",
     "prop:q-game-of-life",
     "rem:markov-trace-gibbs-free-energy",
-    "thm:weak-kms-passivity-and-neutron-lifetime",
+    "prop:weak-kms-passivity-and-neutron-lifetime",
   ],
   cites: [
     "landauer1970",

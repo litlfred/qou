@@ -306,6 +306,24 @@
         "reviewed_at": "2026-12-11T15:39:15.198Z",
         "reviewed_sha": "6c67db3ea0d6beb4392fcf5277155c1d2d74570b",
         "evidence": "Fresh review after relabel to conj:mi-sw-abelianisation. md: hypotheses 1-2 explicit; the conjecture is cited only as predicting |a_D^(n)| and is not used (md:19, proof para 3). Lean jet-sw-tau-decomposition.lean:114 jet_sw_tau_linear_residue_expansion: linearity of tau over the finite jet sum + sum swap, with tau_piece_eq_residue the field combining hyp 2 and the residue sum of prop:sw-period-residue-sum. Agree. Axioms standard."
+      },
+      {
+        "field_hash": {
+          "md": "c81bf731431d",
+          "ts": "422785c1d5a4",
+          "lean": "e06ce0940ec0",
+          "lean_statement": "e73bbbfa9106"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:07:08.000Z",
+        "reviewed_sha": "ee48aad2c110cb797911dd48a59d92c6327a819b",
+        "evidence": "lean.ref jet_sw_tau_linear_residue_expansion: for a C-linear tau on a finite sum of jet pieces (hypothesis 1 is mi_eq_jet_sum), with tau of each piece equal to 2 pi i times the enclosed residue sum (hypothesis 2 combined with prop:sw-period-residue-sum, field tau_piece_eq_residue), it derives the graded sum and the interchange of the two finite sums, as displayed. The change of 2026-12-22 touches only the comparison with conj:mi-sw-abelianisation, which neither the statement nor the Lean uses.",
+        "notes": "Refreshes a verdict that was stale because the statement text changed. Written by the author of that text change."
       }
     ],
     "proof-rater-strategy-clarity": [

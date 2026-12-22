@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L346",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L346"
+      "ref": "docs/coordination/owner-rulings.md#L543",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L543"
     }
   ],
   "effects": [
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 346"
+      "note": "from owner-rulings.md line 543"
     }
   ],
   "summary": "Hadron formulas use the rescaled generator −q·X = b on colour singlets",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L346",
+  "targetLabel": "docs/coordination/owner-rulings.md#L543",
   "tags": {
     "roles": [
       "adjudicator",

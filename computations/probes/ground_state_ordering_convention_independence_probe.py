@@ -36,8 +36,14 @@ as a symbol until the very last substitution, and the anchor is read from the
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import sympy as sp
 from mpmath import mp
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from exact_algebraic import real_roots  # noqa: E402
 
 mp.dps = 60
 
@@ -169,9 +175,20 @@ for name in ("C", "D"):
         f"  c+c- = {mp.nstr(a * b, 12)}  hU = {mp.nstr(v, 12)}"
     )
 
+def first_root_above_one(expr):
+    """The window edge, exactly: the least s > 1 at which the numerator of
+    ``expr`` (rewritten at q = s^2, a polynomial in s over Z) vanishes,
+    returned as q = s^2.  An exact algebraic number (exact_algebraic), not an
+    iterate; the window is (1, edge) because no root lies in between."""
+    num, _ = sp.fraction(sp.together(sp.simplify(expr.subs(q, s**2))))
+    coeffs = [int(c) for c in sp.Poly(sp.expand(num), s).all_coeffs()]
+    edge = next(r.root for r in real_roots(coeffs) if r.root > 1)  # ascending, exact
+    return edge**2
+
+
 for name, expr in (("C", hU_C), ("D", hU_D)):
-    root = sp.nsolve(expr, q, sp.Rational(6, 5))
-    print(f"    hU window, convention {name}:  1 < q < {sp.N(root, 12)}")
+    root = first_root_above_one(expr)
+    print(f"    hU window, convention {name}:  1 < q < {mp.nstr(mp.mpf(str(sp.N(root, 40))), 12)}")
 
 # `hU` is SUFFICIENT, not necessary: it is what turns the gap identity into an
 # inequality between absolute values, and the conclusion outlives it.  The two
@@ -180,9 +197,10 @@ for name, expr in (("C", hU_C), ("D", hU_D)):
 # "corrected" to the hU window 1.13699..., which is a different quantity.
 absgap = sp.Abs(prescribedV0 * prescribedV1) - sp.Abs(sortedV0 * sortedV1)
 print()
-for name, zx, guess in (("C", zC, sp.Rational(123, 100)), ("D", zD, sp.Rational(8, 5))):
-    f = sp.lambdify(q, absgap.subs(z, zx), "mpmath")
-    root = mp.findroot(f, mp.mpf(guess))
-    print(f"    conclusion window, convention {name}:  1 < q < {mp.nstr(root, 12)}")
+# |A| - |B| changes sign only where A^2 - B^2 = (A + B)(A - B) vanishes.
+pA, pB = prescribedV0 * prescribedV1, sortedV0 * sortedV1
+for name, zx in (("C", zC), ("D", zD)):
+    root = first_root_above_one(((pA + pB) * (pA - pB)).subs(z, zx))
+    print(f"    conclusion window, convention {name}:  1 < q < {mp.nstr(mp.mpf(str(sp.N(root, 40))), 12)}")
 
 raise SystemExit(0 if n_ok == len(results) else 1)

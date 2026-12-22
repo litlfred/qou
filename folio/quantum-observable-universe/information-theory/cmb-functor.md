@@ -17,8 +17,8 @@ Evaluated on an aeon $\mathcal{A}$, the functor yields:
 $$
   \mathrm{CMB}(\mathcal{A})
   = 
-  \varinjlim_{\mathcal{S} \in \partial(\mathcal{A})}
-  \bigl(A_1/A_0 \oplus A_2/A_0\bigr)\big|_{\mathcal{S}}.
+  \varinjlim_{\mathcal{Y} \in \partial(\mathcal{A})}
+  \bigl(A_1/A_0 \oplus A_2/A_0\bigr)\big|_{\mathcal{Y}}.
 $$
 
 The target category $\mathbf{Mod}_R$ consists of $R$-modules corresponding to sections of the jet quotient sheaves over the boundary.
@@ -30,6 +30,6 @@ The target category $\mathbf{Mod}_R$ consists of $R$-modules corresponding to se
 
 One takes the colimit over the directed system of all diagrams in $\mathcal{A}$ converging to boundary objects. This aggregates the degree $\geq 1$ data from every light cone reaching the boundary, not just a single computation sequence.
 
-For a single boundary object $\mathcal{S}_0 \in \partial(\mathcal{A})$, the pointwise CMB  $\mathrm{CMB}(\mathcal{S}_0) = (A_1/A_0, A_2/A_0)|_{\mathcal{S}_0}$ is the stalk of the CMB functor at $\mathcal{S}_0$. The full CMB functor is the sheafification over the entire boundary.
+For a single boundary object $\mathcal{Y}_0 \in \partial(\mathcal{A})$, the pointwise CMB  $\mathrm{CMB}(\mathcal{Y}_0) = (A_1/A_0, A_2/A_0)|_{\mathcal{Y}_0}$ is the stalk of the CMB functor at $\mathcal{Y}_0$. The full CMB functor is the sheafification over the entire boundary.
 
 By conformal invariance , the CMB functor does not depend on the choice of generator for the horizon ideal $\mathfrak{h} \subset A_0$. It depends solely on the vanishing locus—the conformal class of $A_0$.

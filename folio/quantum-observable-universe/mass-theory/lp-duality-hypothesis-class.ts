@@ -8,9 +8,10 @@ import { definition } from "../../schema/builders";
  * `confinement-nf-partial-proof.lean` (theorems `strong_duality` +
  * `complementary_slackness`): instead of two free-standing
  * top-level `sorry`s, the LP-theory inputs become two fields of
- * a hypothesis class `HasFiniteLPDuality lp`.  When Mathlib gets
- * a finite-dim LP-duality library, the trivial-model sorrys can
- * be discharged unconditionally.
+ * a hypothesis class `HasFiniteLPDuality lp`.  The class is inhabited
+ * exactly when the LP is feasible and bounded below:
+ * `nonempty_hasFiniteLPDuality_iff`
+ * (`lean/ToricConicOpt/OperatorSelectionStrongDuality.lean`).
  *
  * The class is purely infrastructure — does not advance the math
  * of #567's crystal-R-matrix work, but provides a clean Lean
@@ -42,6 +43,7 @@ export default definition({
     "infrastructure",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "The class is inhabited exactly when the program is feasible and bounded below: `QOU.BraidKnot.OperatorSelectionLP.nonempty_hasFiniteLPDuality_iff` (`ToricConicOpt/OperatorSelectionStrongDuality.lean`). Owner card tap 17:52:07Z 2026-12-22, option \"Proofs and their statements\"; bean qou-0yxl." },
     {
       kind: "note",
       date: "2026-11-24",

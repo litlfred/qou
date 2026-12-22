@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L459",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L459",
+      "ref": "docs/coordination/owner-rulings.md#L656",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L656",
       "quote": "Keep C0, C2a first backup"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 459"
+      "note": "from owner-rulings.md line 656"
     }
   ],
   "summary": "C2a = σ₀⁶σ₁⁻¹ is the first τ backup; C0 stays ruled",
   "createdAt": "2026-11-29",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L459",
+  "targetLabel": "docs/coordination/owner-rulings.md#L656",
   "tags": {
     "roles": [
       "adjudicator",

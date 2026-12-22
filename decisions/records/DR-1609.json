@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1609",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
+  "decides": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
+  "statement": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe). N46 retires as derived; count 15 → 14.",
+  "topics": [
+    "lean",
+    "named-choices",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1492",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1492",
+      "quote": "Add that as the axiom. that is PERFECT!! the vacuum ring R⟨τ(V)⟩/(τ(coev)) is Noetherian. … thats an observaibility axiom … make sure though that statements in QU (w/o observability) are stated in the vacuum ring fomalism."
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMAzdCQ86fqdeQ3g7x5a6Rus"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMHBs2tw164qZMGShu8hEGsB"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "N46, def:quantum-observable-universe, def:fundamental-object"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1492"
+    }
+  ],
+  "summary": "New axiom: the vacuum ring is Noetherian (condition 3(b), Observability, of def:quantum-observable-universe)",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1492",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

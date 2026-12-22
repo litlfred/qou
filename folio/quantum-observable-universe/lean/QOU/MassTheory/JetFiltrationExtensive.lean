@@ -72,4 +72,13 @@ theorem jetBinding_lt_succ {me : ℝ} {aD w : ℕ → ℝ}
   rw [Finset.sum_Icc_succ_top hA]
   linarith
 
+/-- **Both parts of `prop:jet-filtration-binding-extensive`**: the binding is monotone in
+the cutoff, and strictly increasing at a body order with a positive contribution. -/
+theorem jetBinding_extensive {me : ℝ} {aD w : ℕ → ℝ}
+    (hme : 0 ≤ me) (haD : ∀ n, 0 ≤ aD n) (hw : ∀ n, 0 ≤ w n) :
+    (∀ A A' : ℕ, A ≤ A' → jetBinding me aD w A ≤ jetBinding me aD w A') ∧
+    (∀ A : ℕ, 2 ≤ A + 1 → 0 < me * aD (A + 1) * w (A + 1) →
+      jetBinding me aD w A < jetBinding me aD w (A + 1)) :=
+  ⟨fun _ _ h => jetBinding_mono hme haD hw h, fun _ h hpos => jetBinding_lt_succ h hpos⟩
+
 end QOU.Mass

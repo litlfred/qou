@@ -1,0 +1,87 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1894",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Open one PR with nine Lean proofs of cited results and the corrections of QU-to-QOU item 3 and the Verma trace-log sign",
+  "decides": "Open one PR with these Lean proofs and corrections?",
+  "statement": "Nine Lean proofs go in together with the wording they prove. Item 3 of thm:qu-to-qou uses the Euler number e of the bundle, not the Euler characteristic of the surface; the Verma trace-log coefficient carries the sign (-1)^(n+1) for |x|q^lambda < 1; prop:su2-bundle-sphere-trivial is added. The merge is asked separately.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:backlog-lane-3-thread",
+      "name": "Backlog lane 3 thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Open the PR",
+      "chosen": true
+    },
+    {
+      "label": "Lean only",
+      "chosen": false
+    },
+    {
+      "label": "Hold it",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgGsxQxq8KPhEHbSAUZvZGUb"
+    }
+  ],
+  "effects": [],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open one PR with nine Lean proofs of cited results and the corrections of QU-to-QOU item 3 and the Verma trace-log sign",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "backlog-lane-3-thread",
+        "displayName": "Backlog lane 3 thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}
