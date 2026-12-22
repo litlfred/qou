@@ -112,16 +112,21 @@ theorem tqp_eq_of_stationary (κ U : V → V → K) (a : V → K) (Vp : V → K)
   rw [h']
   linear_combination (E - Vp A) * h1
 
-/-- **`prop:twisted-discrete-quantum-pressure`**, bundled. -/
+/-- **`prop:twisted-discrete-quantum-pressure`**, bundled: every claim of items (a)–(e) in order,
+the Laplacian and pressure halves of (a) and (b) each as its own conjunct. -/
 theorem twisted_quantum_pressure (κ : V → V → K) :
+    (∀ a A, tlap κ (fun _ _ => 1) a A = lap κ a A) ∧
     (∀ a A, tqp κ (fun _ _ => 1) a A = qp κ a A) ∧
+    (∀ U a (g : V → Kˣ) A,
+      tlap κ (gaugeU g U) (fun B => (g B : K) * a B) A = (g A : K) * tlap κ U a A) ∧
     (∀ U a (g : V → Kˣ) A, tqp κ (gaugeU g U) (fun B => (g B : K) * a B) A = tqp κ U a A) ∧
     (∀ a (g : V → Kˣ) A,
       tqp κ (fun A B => ((g A)⁻¹ : Kˣ) * (g B : K)) a A = qp κ (fun B => (g B : K) * a B) A) ∧
     (∀ U (g : V → Kˣ) A B C, hol3 (gaugeU g U) A B C = hol3 U A B C) ∧
     (∀ U a (Vp : V → K) (E : K) A, IsUnit (a A) → -tlap κ U a A + Vp A * a A = E * a A →
       tqp κ U a A = E - Vp A) :=
-  ⟨fun a A => tqp_one κ a A, fun U a g A => tqp_gauge κ U a g A,
+  ⟨fun a A => tlap_one κ a A, fun a A => tqp_one κ a A,
+   fun U a g A => tlap_gauge κ U a g A, fun U a g A => tqp_gauge κ U a g A,
    fun a g A => tqp_pure_gauge κ a g A, fun U g A B C => hol3_gauge U g A B C,
    fun U a Vp E A hA h => tqp_eq_of_stationary κ U a Vp E A hA h⟩
 

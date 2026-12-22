@@ -1,0 +1,32 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure",
+    "path": "folio/quantum-observable-universe/mechanics-of-the-aether/twisted-discrete-quantum-pressure"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ded533592c6e",
+          "ts": "d53e1d1d59eb",
+          "lean": "ddb173737968"
+        },
+        "result": "fail",
+        "severity": "minor",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:21:03.000Z",
+        "reviewed_sha": "6446cd406f70d5b2efdb0d4383fefaf92b025f61",
+        "agreement": "disagree",
+        "evidence": "Cited decl QOU.FluidDynamics.TwistedQuantumPressure.twisted_quantum_pressure is a 5-conjunct bundle in item order, over [CommRing K][Fintype V], kappa, U : V->V->K, tlap = sum_B kappa_AB (U_AB a_B - a_A), tqp = -tlap * Ring.inverse(a_A) (definitions match the statement's displayed formulas; qp/lap in DiscreteQuantumPressure.lean are the untwisted ones). (a) pressure half = conjunct 1 (tqp_one); LAPLACIAN HALF ('Delta_U ... [is] the Laplacian') is NOT in the bundle: it is tlap_one, proved in the same file but not cited. (b) 'leaves Q^U_A(a) unchanged' = conjunct 2 (tqp_gauge, gaugeU g U = g_A U_AB g_B^-1, amplitude g*a); 'multiplies (Delta_U a)_A by g_A' is NOT in the bundle: it is tlap_gauge, same file, not cited. (c) = conjunct 3 (tqp_pure_gauge, U_AB = g_A^-1 g_B, conclusion qp(g*a)). (d) = conjunct 4 (hol3_gauge, hol3 = U_AB U_BC U_CA). (e) = conjunct 5 (tqp_eq_of_stationary, IsUnit(a_A) hypothesis, -tlap + W a = E a => tqp = E - W). Lean is otherwise at least as general: (b),(c) need no unit hypothesis on a_A thanks to Ring.inverse. Non-vacuous: hypotheses satisfiable (any ring, any kappa, U, units g; (e) e.g. a=1, U=1, kappa=0, W=E). Narrative proof follows the Lean route: (a) termwise U=1 (simp tlap/lap); (b) per-edge cancellation g_B^-1 g_B (tlap_gauge's linear_combination with Units.inv_mul), then the ratio (Ring.mul_inverse_rev + g_A unit); (c) applies (b) to U=g^-1 g, transformed twist 1, then (a) (exactly the rw [<- tqp_one, <- hU, tqp_gauge] chain); (d) telescoping cancellation by commutativity (ring + Units.mul_inv/inv_mul); (e) divide by unit a_A (Ring.mul_inverse_cancel). Explanatory, opens with the ratio mechanism. Sorry/admit/axiom grep: none (only the docstring word 'sorry-free'). Elaborated: scripts/lean-direct-cone.sh QOU.FluidDynamics.TwistedQuantumPressure -B -j2 -> cone 2 modules, done ok=2.",
+        "notes": "Mismatch (minor): the cited lean.ref bundle omits the Laplacian claims of two items. Sentences: (a) 'With U_AB = 1 on every edge, Delta_U and Q^U are the Laplacian and the discrete quantum pressure' -- only the Q^U part is in twisted_quantum_pressure; (b) '... multiplies (Delta_U a)_A by g_A and leaves Q^U_A(a) unchanged' -- only the Q^U part is in the bundle. Both omitted facts are proved sorry-free in the same file (tlap_one, tlap_gauge) and used to prove the bundled conjuncts, so the math is formalised; the fix is to add (forall a A, tlap kappa 1 a A = lap kappa a A) and (forall U a g A, tlap kappa (gaugeU g U) (g*a) A = g_A * tlap kappa U a A) as conjuncts of twisted_quantum_pressure, after which this criterion would pass. Advisory, not counted: the closing commentary 'every gauge transform of the trivial twist has all its holonomies equal to 1' is an immediate corollary of hol3_gauge (hol3 of the constant-1 twist is 1) but is not stated in Lean; 'cannot be [removed]' is informal and not formalised."
+      }
+    ]
+  }
+}
