@@ -2,13 +2,13 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import MathlibExt.CechH2ContinuousBand
+import QOU.Transcendental.LiftingDescent.CechH2ContinuousBand
 import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface.ContinuousExpUnits
 
 /-!
 # Čech `H²` with band `C(-, ℂˣ)` vanishes on a cover of dimension two
 
-The case `e = exp : ℂ → ℂˣ` of `CentralExtension.Cech.class_eq_one`: no four distinct members of
+The case `e = exp : ℂ → ℂˣ` of `CechBand.class_eq_one`: no four distinct members of
 the cover meet, and nowhere-zero continuous functions on triple intersections have continuous
 logarithms.
 
@@ -38,7 +38,7 @@ theorem class_eq_one_units (hU : ∀ x, ∃ i, x ∈ U i)
       ∃ L : X → ℂ, ContinuousOn L {x | x ∈ U i ∧ x ∈ U j ∧ x ∈ U k} ∧
         ∀ x, x ∈ U i ∧ x ∈ U j ∧ x ∈ U k → Complex.exp (L x) = f x)
     (c : CentralExtension.CechGerbe.TwoCocycle U (contPresheaf X ℂˣ)) : c.class = 1 := by
-  refine class_eq_one hU h4 expUnits continuous_expUnits (fun i j k h h' h'' f hf => ?_) c
+  refine CechBand.class_eq_one hU h4 expUnits continuous_expUnits (fun i j k h h' h'' f hf => ?_) c
   obtain ⟨L, h1, h2⟩ := hlog i j k h h' h'' (fun x => ((f x).toMul : ℂˣ))
     (Units.continuous_val.comp_continuousOn (continuous_toMul.comp_continuousOn hf))
     fun x _ => Units.ne_zero _

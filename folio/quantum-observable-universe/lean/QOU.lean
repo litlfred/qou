@@ -383,7 +383,8 @@ import MathlibExt.BoundedOrderWronskian
 import MathlibExt.CategoricalPolyJets
 import MathlibExt.CauchyBinet
 import MathlibExt.CechH2ColimitAndBundleClassification
-import MathlibExt.CechH2ContinuousBand
+import MathlibExt.CechAveragedCochain
+import MathlibExt.CartanAdjointTraceForm
 import MathlibExt.CellularEulerFibration
 import MathlibExt.ColourCubicDiscriminant
 import MathlibExt.CombinatorialMapEuler
@@ -4146,6 +4147,7 @@ import QOU.Transcendental.BringsSurface.BringUTContactChirality.ReebPositivelyTr
 import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit
 import QOU.Transcendental.BringsSurface.CartanCirclePeriodLimit.IntegralCirclePullback
 import QOU.Transcendental.BringsSurface.CartanOrderedProductLimit
+import QOU.Transcendental.BringsSurface.CartanPeriodAmbiguity
 import QOU.Transcendental.BringsSurface.ChartStep
 import QOU.Transcendental.BringsSurface.ChartStep.SymmZero
 import QOU.Transcendental.BringsSurface.ChartStep.IsCyclicStabilizerOfChart
@@ -4380,6 +4382,8 @@ import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.TsumNeg
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.IteratedPartBShiftEqNegPiSqDivThree
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.NaStokesPartBShiftEqSurfaceOrderingShift
 import QOU.Transcendental.LiftingDescent.tm_dilogarithm_evaluation
+import QOU.Transcendental.LiftingDescent.CechH2ContinuousBand
+import QOU.Transcendental.LiftingDescent.CechH2ContinuousBand.ContinuousOnAverage
 import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface
 import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface.ClassEqOneUnits
 import QOU.Transcendental.LiftingDescent.YekutieliGerbeTowerSurface.ComplexLogOfContractible
