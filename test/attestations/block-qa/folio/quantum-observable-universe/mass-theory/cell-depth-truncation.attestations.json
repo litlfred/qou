@@ -77,6 +77,24 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Items 1–3 are the general stratum statements: Lean stratum, le_kstar / stratum_eq_zero_of_gt (item 1), tower_stable (item 2, any weights, any K ≥ k⋆), tower_total (item 3, Σ e_λ = 1). Item 4 is kstar_eq_of_max_in_supp, with the Kazhdan–Lusztig input that braid images meet the top cell cited, as the statement says. Item 5 is phiTrunc_succ_ne and no_stable_phi_tower over a field with the same no-pole hypothesis. Sorry-free.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "7ea59058576e",
+          "ts": "593ec8e0fdd6",
+          "lean": "8a297cfb6c42",
+          "lean_statement": "212dcc43f995"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:mass-theory-i-p",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T18:09:07.076Z",
+        "reviewed_sha": "3968246c1b3f02154943119d47183249fc06017d",
+        "evidence": "Read item by item against QOU.MassCore.CellDepthTruncation.cell_depth_truncation. Items 1-3 are the three conjuncts on kStar and depthIdem for an additive trace with tau(c x) = c tau(x) and tau(xy) = tau(yx); item 4 is the conjunct over every signed word in the generators, which covers T_w and images of braids; item 5 is phiTrunc_succ_ne with no_stable_phi_tower, stated for a separate field. Lean assumes a commutative ring where the generic units and the differences of content power sums are invertible; the paper states the field case, characteristic 0 with q not a root of unity, where both hold. The narrative proof is the same argument as the Lean. Axioms: propext, Classical.choice, Quot.sound.",
+        "notes": "The reviewer also wrote the change; an independent second reading is asked for in the PR."
       }
     ]
   }
