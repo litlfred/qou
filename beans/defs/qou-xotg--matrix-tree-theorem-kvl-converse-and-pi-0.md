@@ -19,3 +19,6 @@ Theme: Bring graph theory (card G1).
 
 ## 2026-12-22 claimed
 Thread "Work the backlog, lane 1 of 3 (evening)": item (1), the matrix-tree theorem, in MathlibExt/Electrical.
+
+### Result
+Item (1) proved: `MathlibExt/Electrical/MatrixTree.lean` on local branch wip-mtree (copy: /mnt/project-files/backlog-lanes-2026-12-20/lane1-MatrixTree.lean). `MatrixTree.matrix_tree` (LinearMap.det of the grounded Laplacian = sum over spanning trees), `det_groundLap` (Tutte, directed), `RNetwork.det_redLap_eq_trees`. Any CommRing, standard axioms, ratchets clean. Owner card asks whether to open the PR. Item (3) (per-level invariants of the towers) is not done.

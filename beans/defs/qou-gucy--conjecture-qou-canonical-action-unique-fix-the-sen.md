@@ -16,3 +16,6 @@ Tracks conj:qou-canonical-action-unique (folio/quantum-observable-universe/quant
 
 ## 2026-12-22 claimed
 Thread "Work the backlog, lane 1 of 3 (evening)".
+
+### Result
+The uniqueness fails: rescaling the Frobenius form by lam scales the coupling only. Exact condition proved in Lean (`QOU.CanonicalAction.proportional_iff`, `not_unique_up_to_scalar`), draft text on local branch wip-cau, patch in /mnt/project-files/backlog-lanes-2026-12-20/lane1-canonical-action.patch. Owner card asks whether to replace the conjecture.
