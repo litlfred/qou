@@ -1,4 +1,5 @@
 import QOU.MathlibExt.Bombieri.FrobSum
+import QOU.MathlibExt.CurveZeta.RiemannRochGeneral
 import Mathlib.FieldTheory.Finite.Basic
 
 /-!
@@ -31,13 +32,6 @@ theorem mul_mem_L {A B : Divisor R₁ R₂} {x y : F} (hx : x ∈ L k F A) (hy :
   · change x * y ∈ chartIdeal (K := F) (A.2 + B.2)
     rw [chartIdeal_add]; exact FractionalIdeal.mul_mem_mul hx.2 hy.2
 
-theorem one_mem_L_zero' : (1 : F) ∈ L k F (0 : Divisor R₁ R₂) := by
-  refine ⟨?_, ?_⟩
-  · change (1 : F) ∈ chartIdeal (K := F) (0 : HeightOneSpectrum R₁ →₀ ℤ)
-    rw [chartIdeal_zero']; exact (FractionalIdeal.mem_one_iff _).2 ⟨1, map_one _⟩
-  · change (1 : F) ∈ chartIdeal (K := F) (0 : HeightOneSpectrum R₂ →₀ ℤ)
-    rw [chartIdeal_zero']; exact (FractionalIdeal.mem_one_iff _).2 ⟨1, map_one _⟩
-
 theorem pow_mem_L {A : Divisor R₁ R₂} {x : F} (hx : x ∈ L k F A) (n : ℕ) :
     x ^ n ∈ L k F (n • A) := by
   induction n with
@@ -57,21 +51,6 @@ theorem nonneg_of_one_mem {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra
 
 variable [∀ v : HeightOneSpectrum R₁, FiniteDimensional k (R₁ ⧸ v.asIdeal)]
   [∀ v : HeightOneSpectrum R₂, FiniteDimensional k (R₂ ⧸ v.asIdeal)]
-
-theorem L_eq_bot_of_deg_neg (c : ℤ) (hχ : ∀ D : Divisor R₁ R₂, EulerChar k F c D)
-    {E : Divisor R₁ R₂} (hE : deg k E < 0) : L k F E = ⊥ := by
-  rw [eq_bot_iff]
-  intro x hx
-  rw [Submodule.mem_bot]
-  by_contra hx0
-  have hinv : x⁻¹ ≠ 0 := inv_ne_zero hx0
-  have h1 : (1 : F) ∈ L k F (E + pdiv R₁ R₂ x⁻¹) := by
-    rw [L_pdiv E hinv]
-    exact ⟨x, hx, by simp [mulEquiv', inv_mul_cancel₀ hx0]⟩
-  have h0 : 0 ≤ E + pdiv R₁ R₂ x⁻¹ := ⟨nonneg_of_one_mem h1.1, nonneg_of_one_mem h1.2⟩
-  have hd := deg_nonneg (k := k) h0
-  rw [deg_add, deg_pdiv_of c hinv 0 (hχ 0) (hχ _)] at hd
-  omega
 
 theorem finrank_L_eq_of_deg (c : ℤ) (hχ : ∀ D : Divisor R₁ R₂, EulerChar k F c D)
     (hL0 : L k F (0 : Divisor R₁ R₂) = Submodule.span k {1}) (P : HeightOneSpectrum R₁)
