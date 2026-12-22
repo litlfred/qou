@@ -34,6 +34,7 @@ export default chapter({
         "interactions-are-pairwise-intro",
         "pairwise-interaction-decomposition",
         "pairwise-interaction-decomposition-proof",
+        "crossing-energy-pair-cancellation",
       ],
     }),
 
@@ -88,6 +89,10 @@ export default chapter({
         "derived-atom",
         "confinement-layer-operator-selection",
         "nucleon-from-photons-summary",
+        "rj-canonical-inner-product",
+        "rj-canonical-inner-product-proof",
+        "knot-operator-selection",
+        "knot-operator-selection-proof",
       ],
     }),
 
@@ -161,6 +166,8 @@ export default chapter({
             "lepton-ladder-confinement-chirality",
             "cohomological-embedding-hadron-remark",
             "torus-knot-generators-interpretation",
+            "weak-vertex-left-projector",
+            "weak-vertex-left-projector-proof",
           ],
         }),
       ],
@@ -192,6 +199,10 @@ export default chapter({
         "shell-transition-knot-table3-data",
         "proton-borromean-assembly",
         "proton-normaliser-colour-closure",
+        "cp-violation-spectral-form",
+        "cp-violation-spectral-form-proof",
+        "proton-borromean-assembly-pre-archimedean",
+        "proton-borromean-assembly-pre-archimedean-proof",
       ],
     }),
 
@@ -229,6 +240,7 @@ export default chapter({
         "hoefsmit-binding-amplitude-pion-reading",
         "meson-qcg-fusion-identity-mass-reading",
         "meson-em-sinh-ratio-reading",
+        "figure-eight-muon-anchor-reading",
       ],
     }),
 
@@ -254,6 +266,9 @@ export default chapter({
         "electroweak-triplet-far-commuting-minimal",
         "electroweak-triplet-far-commuting-minimal-proof",
         "electroweak-triplet-far-commuting-minimal-scope",
+        "even-twist-action-convexity",
+        "even-twist-action-convexity-proof",
+        "even-twist-action-convexity-reading",
         "torus-knot-genus-four-unique",
         "torus-knot-genus-four-unique-proof",
         "force-carrier-bring-uniqueness",
@@ -264,6 +279,7 @@ export default chapter({
         "three-generations-even-ladder-proof",
         "lepton-boson-strand-label",
         "hoefsmit-ew-cell-content-context",
+        "hoefsmit-ew-cell-content-table1-data",
         "self-dual-higgs-real-volume",
         "self-dual-higgs-real-volume-reading",
         "self-dual-higgs-real-volume-proof",
@@ -286,6 +302,7 @@ export default chapter({
         "electroweak-higgs-torus-link-triplet-table2-data",
         "electroweak-higgs-torus-link-triplet-table3-data",
         "higgs-vacuum-residual-idempotent",
+        "higgs-bidoublet-vacuum",
         "higgs-singlet-adjoint-channels",
         "higgs-singlet-adjoint-channels-proof",
         "higgs-frobenius-nakayama",
@@ -300,6 +317,8 @@ export default chapter({
         "g-action-on-substrate-table1-data",
         "g-action-on-substrate-table2-data",
         "unmapped-torus-knots",
+        "qem-cartan-line-projection",
+        "qem-cartan-line-projection-proof",
       ],
     }),
 
@@ -362,6 +381,7 @@ export default chapter({
         "isotope-word-properties",
         "isotope-word-equivalence",
         "isotope-word-equivalence-proof",
+        "atomic-mass-gb-nf",
         // Relocated from braids-and-knots sec:knot-fundamental-groups
         // 2026-08-09 (decision 5), where it had landed as a 2026-07-12
         // Ledger §5 orphan integration. The conjecture is stated over
@@ -427,6 +447,19 @@ export default chapter({
       ],
     }),
 
+    section({
+      title: "Torus Links, Crossing Coefficients, and Composite Stability",
+      label: "sec:torus-link-crossing-coefficients-stability",
+      blocks: [
+        "chebyshev-torus-coefficients",
+        "torus-link-t2n-genus",
+        "torus-link-t2n-genus-proof",
+        "torus-hopf-stability",
+        "torus-hopf-stability-proof",
+        "two-component-seifert-orbital-and-spin-stats",
+        "two-component-seifert-orbital-and-spin-stats-proof",
+      ],
+    }),
     section({
       title: "Задачи: Hecke elements and normal form of the proton and neutron",
       label: "sec:kpc-zadachi",

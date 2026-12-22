@@ -1,0 +1,80 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a85f42130af",
+          "ts": "e91a05aae145",
+          "lean": "684f2fff6ab8",
+          "lean_statement": "b696e2160cab"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:46:27.937Z",
+        "reviewed_sha": "219885717d84372a9dd846b04ab0b4c8db7db045",
+        "severity": "minor",
+        "evidence": "Items 1-4 of the italic statement agree with QOU.Observations.BohrModel (bohr_model_statement bundles levels, n^2 E_n = E_1, r_n = n^2 r_1, 2E_n = V_n, cleared Rydberg; the cleared level 4 tau n^2 E_n = -kappa^2, kappa r_n = 2 tau n^2 and 2T+V=0, E_n=-T are bohr_level_cleared, bohr_radius_cleared, bohr_virial in the same module), the arithmetic checks, lean-verify exit 0 sorry-free, and the -proof.md narrative explains the mechanism. Fails on one false sentence that goes beyond the Lean: bohr-model-from-scale-balance.md last paragraph 'When K is ordered and tau, s > 0, E_n is the minimum of E_n(s)'. Without kappa > 0 this is false: for kappa < 0 the minimiser r_n = 2 tau n^2/kappa is negative, outside s > 0, and K/s^2 - kappa/s > 0 for all s > 0, so E_n < 0 is not even the infimum. scaleEnergy_ge (RydbergContentLadder) gives only the lower bound; attainment at a positive scale needs kappa > 0 (rydberg-scale-balance.md correctly says tau, kappa > 0). Also minor: item 4 'when 4 tau is a unit' is redundant (2 and tau are units by hypothesis) and the divided form is not in the Lean.",
+        "notes": "Fix: 'When K is ordered and tau, kappa > 0, then r_n > 0 and E_n is the minimum of E_n over s > 0'. Optionally drop 'when 4 tau is a unit', and add the cleared level, cleared radius and full virial triple to bohr_model_statement so lean.ref covers every item."
+      },
+      {
+        "field_hash": {
+          "md": "c35f54a13888",
+          "ts": "e91a05aae145",
+          "lean": "4e27192b7d42",
+          "lean_statement": "1ad8337a9233"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:18:19.331Z",
+        "reviewed_sha": "b171fca06f00843475d8e5ba417af7a1c326978a",
+        "severity": "minor",
+        "evidence": "Mathematics agrees: items 1-4 are exactly the seven conjuncts of BohrModel.bohr_model_statement (2, tau, kappa units; n >= 1; m, n units; E_n(r_n) via fourCasimir (n-1) 0 + 1 = n^2 / every_n_occurs), the proof follows the Lean route (scaleEnergy_at_min, cancel 4 tau, kappa r_n = 2 tau n^2 gives T = kappa/(2r), the n^2/m^2 linear combination) and explains it; the ordered-K remark now has tau, kappa > 0 and is outside the italic statement; no measured value. Two wording defects a hostile reader rejects: (1) bohr-model-from-scale-balance.md item 1: 'E_n(r_n) = E_n, that is 4 tau n^2 E_n = -kappa^2' -- 'that is' equates the content claim (value of the balance at r_n) with the cleared definition of E_n, which holds by definition and is a separate conjunct (bohr_level vs bohr_level_cleared). (2) bohr-model-from-scale-balance-proof.md first and second paragraphs reuse K, the commutative ring of the statement, as the coefficient: 'a balance of the form K/s^2 - kappa/s with K = tau n^2' and 'For K/s^2 - kappa/s the value at s = 2K/kappa is -kappa^2/(4K)'.",
+        "notes": "Fix (1): replace 'E_n(r_n) = E_n, that is 4 tau n^2 E_n = -kappa^2, and n^2 E_n = E_1' by 'E_n(r_n) = E_n; in cleared form 4 tau n^2 E_n = -kappa^2; and n^2 E_n = E_1'. Fix (2): in the -proof.md use a fresh letter for the coefficient, e.g. a: 'a balance of the form a/s^2 - kappa/s with a = tau n^2' and 'For a/s^2 - kappa/s the value at s = 2a/kappa is -kappa^2/(4a)' (and 'with a = tau n^2 this point is r_n')."
+      },
+      {
+        "field_hash": {
+          "md": "56a69b42659f",
+          "ts": "e91a05aae145",
+          "lean": "4e27192b7d42",
+          "lean_statement": "1ad8337a9233"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:29:58.327Z",
+        "reviewed_sha": "9fc2b56d460c8d7d54c2b333b591d8e97f04d7a4",
+        "notes": "Statement items 1-4 match BohrModel.bohr_model_statement conjunct by conjunct (2, tau, kappa, n, m units; n>=1). Proof (bohr-model-from-scale-balance-proof.md) follows the Lean route: scaleEnergy_at_min with a = tau n^2, cleared level, ladder by subtraction and cancelling unit 4tau, radius scaling, virial via kappa r_n = 2 tau n^2, Rydberg as n^2*(m-identity) - m^2*(n-identity); algebra checked by hand. No measured value. Non-blocking nit: the remark 'E_n is the minimum of E_n over s > 0' rests on scaleEnergy_ge, which quantifies over unit s; say 'over unit s > 0' or 'when K is an ordered field'."
+      },
+      {
+        "field_hash": {
+          "md": "f5062efe0071",
+          "ts": "e91a05aae145",
+          "lean": "24289d07b77e",
+          "lean_statement": "84789af21d41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:35:29.868Z",
+        "reviewed_sha": "97351e844de5ddb30b7c81b30a9b9f5152ed14f0",
+        "notes": "Fresh review 2026-12-15. Italic items 1-4 are exactly the seven conjuncts of BohrModel.bohr_model_statement (hypotheses: 2, tau, kappa units; n >= 1, n and m units; E_n(r_n) via fourCasimir (n-1) 0 + 1 = n^2 from every_n_occurs). Checked by hand: value of a/s^2 - kappa/s at 2a/kappa is -kappa^2/(4a); ladder by subtracting the n=1 cleared identity and cancelling 4 tau; T = kappa/(2 r_n) from kappa r_n = 2 tau n^2, E = T + V gives E = -T, 2E = V; Rydberg n^2*(m-identity) - m^2*(n-identity). Proof (-proof.md) follows the Lean route (scaleEnergy_at_min, bohr_level_cleared, bohr_level_ladder, bohr_radius_cleared/scaling, bohr_virial, rydberg_formula_cleared) and explains the mechanism. No measured value. Remark after the statement (divided Rydberg form; minimum over unit s > 0 for tau, kappa > 0 via scaleEnergy_ge, which holds for every unit s) is correct and outside the italics. Non-blocking nit: the closing identification 'so these are the Bohr levels and radii ..., the virial theorem, and the Rydberg formula' carries no 'Read physically' label as the sibling blocks do."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:35:29.868Z"
+}

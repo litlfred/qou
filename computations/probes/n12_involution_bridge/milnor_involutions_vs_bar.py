@@ -37,6 +37,7 @@ polynomial Phi_n(Z), which is an exact normal form in Q(zeta_n).
 """
 import json, os
 import sympy as sp
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 x, y = sp.symbols("x y")
 out = {"k": {}}
@@ -127,4 +128,4 @@ ok = all(all(v[p] for p in ("P1", "P2", "P3", "P4", "P5")) for v in out["k"].val
 out["pass"] = ok
 print("PASS" if ok else "FAIL")
 with open(os.path.join(os.path.dirname(__file__), "milnor-involutions-vs-bar.witness.json"), "w") as fh:
-    json.dump(out, fh, indent=1, default=str)
+    json.dump(q0_stamped(out, "independent", 'exact algebra on the Bring curve (sympy/flint); reads no q0'), fh, indent=1, default=str)

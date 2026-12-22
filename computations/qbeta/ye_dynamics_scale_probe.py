@@ -2,9 +2,9 @@
 All arithmetic in mpmath (no float64). No measured data is read."""
 from mpmath import mp, mpf, log, pi, sqrt, inf, matrix, eig
 from qou_substrate.precision import set_compute_dps  # noqa: E402
-from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+from qou_substrate.constants import Q_MP  # noqa: E402
 set_compute_dps(50)
-q = mpf(Q_50_DIGIT_STR)
+q = Q_MP
 h = q - 1/q
 
 # P2: shell transfer matrix invariants tr = h, det = -1 -> eigenvalues

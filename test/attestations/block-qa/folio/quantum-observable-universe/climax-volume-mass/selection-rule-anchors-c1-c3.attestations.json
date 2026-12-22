@@ -1,731 +1,749 @@
 {
-  "$schema": "qa-attestations/v1",
-  "family": "block-qa",
-  "subject": {
-    "kind": "block",
-    "id": "folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3",
-    "path": "folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3"
-  },
-  "criteria": {
-    "voice-scholarly-default": [
-      {
-        "field_hash": {
-          "md": "648a0044f7c0",
-          "ts": "3a169738c514",
-          "lean": "235954b6d4ab"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "voice-ai-slop": [
-      {
-        "field_hash": {
-          "md": "648a0044f7c0",
-          "ts": "3a169738c514",
-          "lean": "235954b6d4ab"
-        },
-        "result": "pass",
-        "notes": "Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "milnor-amalgamated-flow": [
-      {
-        "result": "pass",
-        "notes": "Rewrote climax-volume-mass_seq3.md. Reduced word count, used stronger verbs, replaced weak passive constructions, maintained strict adherence to Lean/Math context.",
-        "reviewed_at": "2026-07-07T14:26:57.028080Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "milnor-editor",
-          "version": "v1",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:57.028080Z"
-        },
-        "field_hash": {
-          "md": "aef079d1c172",
-          "ts": "3a169738c514",
-          "lean": "235954b6d4ab"
-        }
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
-        "reviewed_at": "2026-07-08T00:54:12.000Z",
-        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {
-          "md": "e6b8a1814d53",
-          "ts": "2f3dbf69461c",
-          "lean": "896ce6cd4976",
-          "lean_statement": "e755cff696a1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-15",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-15T22:00:12.890Z",
-        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "[sidecar review 2026-11-15, issue #8030] Verified symbolically: dim_q (3,1) = (2,1,1) = [3]_q, (2,2) = [4]_q/[2]_q = q² + q⁻², sum 4 + 3q² + 3q⁻², /4 = 5/2 + (3/4)h². c = 1: (1 + 1)/2 = 1. Lean `dimQ` is built from hook multisets (symmetric q-integers), both anchors present (`selection_rule_c1_anchor_derived`, `…c3…`). Note for the binding thread, not a verdict: the md calls this \"not a fit\", but the c = 3 target is the Family-A λ_A, which AGENTS.md lists as a CODATA-implied fit. A rule chosen because it reproduces a fitted value is selection against the target; the algebra is right, the \"derivation-tight\" wording is the question."
-      },
-      {
-        "field_hash": {
-          "md": "17e32073e5da",
-          "ts": "8f66ff4fe94e",
-          "lean": "896ce6cd4976",
-          "lean_statement": "e755cff696a1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:sidecar-review-2026-11-21",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-21T07:55:50.812Z",
-        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
-        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean names replaced by plain wording, and the sentence calling the anchors 'derivation-tight ... not a fit' was removed, which addresses the earlier note about the Family-A target. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Verified symbolically: dim_q (3,1) = (2,1,1) = [3]_q, (2,2) = [4]_q/[2]_q = q² + q⁻², sum 4 + 3q² + 3q⁻², /4 = 5/2 + (3/4)h². c = 1: (1 + 1)/2 = 1. Lean `dimQ` is built from hook multisets (symmetric q-integers), both anchors present (`selection_rule_c1_anchor_derived`, `…c3…`). Note for the binding thread, not a verdict: the md calls this \"not a fit\", but the c = 3 target is the Family-A λ_A, which AGENTS.md lists as a CODATA-implied fit. A rule chosen because it reproduces a fitted value is selection against the target; the algebra is right, the \"derivation-tight\" wording is the question."
-      },
-      {
-        "field_hash": {
-          "md": "1db4ab48ea5a",
-          "ts": "ec8c6e074e90",
-          "lean": "a0c374ae84e7",
-          "lean_statement": "e755cff696a1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:qou-snrz-drain-review",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-08T00:06:50.326Z",
-        "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
-        "evidence": "Read statement, prf:selection-rule-anchors-c1-c3 and selection-rule-anchors-c1-c3.lean. selection_rule_c1_anchor_derived and selection_rule_c3_anchor_derived state lw(1)=1 and lw(3)=5/2+(3/4)(q-1/q)^2 for 0<q in an ordered field, with dim_q computed by dimQ = [n]_q!/prod of hook q-integers from the shape (HeckeTemperleyLieb/QHookDimension.lean), exactly the hook-length route of the proof; the (3q^2+4+3q^-2)/4 form is family_a_q_form_eq_h_form."
-      },
-      {
-        "field_hash": {
-          "md": "d7a7f14accb1",
-          "ts": "ec8c6e074e90"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:format-carryforward-2026-12-18",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-12-18T14:16:51.870479Z",
-        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
-        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:qou-snrz-drain-review at 2026-12-08T00:06:50.326Z (md hash 1db4ab48ea5a) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
-        "carried_from": {
-          "reviewer": "agent:qou-snrz-drain-review",
-          "reviewed_at": "2026-12-08T00:06:50.326Z",
-          "md": "1db4ab48ea5a"
-        }
-      }
-    ],
-    "proof-statement-integrity": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "proof-no-self-assuming-projection": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "proof-no-trivial-true": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "proof-no-false-premise": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "proof-no-decide-masking": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "proof-no-unused-hypotheses": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "proof-rater-strategy-clarity": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        },
-        "score": {
-          "value": 0.85
-        }
-      }
-    ],
-    "proof-rater-goal-plausibility": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        },
-        "score": {
-          "value": 0.85
-        }
-      }
-    ],
-    "proof-rater-novelty": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        },
-        "score": {
-          "value": 0.85
-        }
-      }
-    ],
-    "fit-section-chapter": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      },
-      {
-        "field_hash": {},
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
-        "reviewed_at": "2026-07-19T17:19:09.000Z",
-        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
-        "reviewer": {
-          "kind": "agent",
-          "id": "one-voice-audit",
-          "version": "gemini-3.1-pro"
-        }
-      }
-    ],
-    "da-false-claim": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-vacuous": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-circular": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-overclaim": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-hidden-dof": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-non-sequitur": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-lean-narrative-divergence": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-citation-misuse": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-definitional-ambiguity": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-empirical-fragility": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-physical-implausibility": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-reproducibility": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "da-referee-verdict": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "expo-milnor-clarity": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
-        "reviewed_at": "2026-07-19T17:16:30.000Z",
-        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-19"
-        }
-      }
-    ],
-    "milnor-brevity": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
-        "reviewed_at": "2026-07-08T13:14:01.000Z",
-        "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain",
-          "agent_skill": "local/qa-agent-drain",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
-      }
-    ],
-    "voice-branch-jargon": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Both leaks are gone: the \"It is AGENTS.md §7c-compliant\" claim and the `docs/audits/2026-06-03-habiro-per-knot-lambda-derivation.md` cross-reference no longer appear. (The C1/C3 of the title are the selection rule's component counts $c=1$, $c=3$, defined in the block.)",
-        "reviewed_at": "2026-08-08T12:00:00Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/branch-jargon-rereview",
-          "agent_skill": "local/one-voice-audit"
-        }
-      }
-    ],
-    "trap-negation-contrast": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.519Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "'(they are not a fit; both follow from the q-deformed hook-length formula)' is the repo's derivation-tight/fitted epistemic-tier distinction; substantive."
-      }
-    ],
-    "trap-rhetorical-pivot": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.561Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Agent full-block read; no rhetorical-pivot construction present in context."
-      }
-    ],
-    "trap-em-dash": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.602Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Agent full-block read; no load-bearing em-dash construction present in context."
-      }
-    ],
-    "trap-triples": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.646Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Agent full-block read; no compulsive-triple construction present in context."
-      }
-    ],
-    "trap-closing-aphorism": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.688Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Agent full-block read; no closing-aphorism construction present in context."
-      }
-    ],
-    "trap-meta-commentary": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.732Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Agent full-block read; no meta-commentary construction present in context."
-      }
-    ],
-    "trap-thesis-restatement": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.774Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Agent full-block read; no thesis-restatement construction present in context."
-      }
-    ],
-    "trap-performed-warmth": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.817Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Agent full-block read; no performed-warmth construction present in context."
-      }
-    ],
-    "trap-superlative": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.861Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Agent full-block read; no superlative-inflation construction present in context."
-      }
-    ],
-    "trap-nonspeakable": [
-      {
-        "field_hash": {
-          "md": "43e2178b1865",
-          "ts": "3a169738c514"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:q09",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-08-15T21:19:32.907Z",
-        "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
-        "evidence": "Algebra verified: sum 4+3q^2+3q^-2, /4 = 5/2+(3/4)h^2 with q^2+q^-2 = h^2+2; correct.",
-        "notes": "fix applied (render hazard, KaTeX-banned macro): cross-refs '$\\operatorname{def:coulomb-charge}$' and '$\\operatorname{prop:coulomb-strong-ratio-q-rational}$' -> markdown links."
-      }
-    ]
-  }
+ "$schema": "qa-attestations/v1",
+ "family": "block-qa",
+ "subject": {
+  "kind": "block",
+  "id": "folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3",
+  "path": "folio/quantum-observable-universe/climax-volume-mass/selection-rule-anchors-c1-c3"
+ },
+ "criteria": {
+  "voice-scholarly-default": [
+   {
+    "field_hash": {
+     "md": "648a0044f7c0",
+     "ts": "3a169738c514",
+     "lean": "235954b6d4ab"
+    },
+    "result": "pass",
+    "notes": "Agentic heuristic check: pass.",
+    "reviewed_at": "2026-07-19T17:19:09.000Z",
+    "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+    "reviewer": {
+     "kind": "agent",
+     "id": "one-voice-audit",
+     "version": "gemini-3.1-pro"
+    }
+   }
+  ],
+  "voice-ai-slop": [
+   {
+    "field_hash": {
+     "md": "648a0044f7c0",
+     "ts": "3a169738c514",
+     "lean": "235954b6d4ab"
+    },
+    "result": "pass",
+    "notes": "Agentic heuristic check: pass.",
+    "reviewed_at": "2026-07-19T17:19:09.000Z",
+    "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+    "reviewer": {
+     "kind": "agent",
+     "id": "one-voice-audit",
+     "version": "gemini-3.1-pro"
+    }
+   }
+  ],
+  "milnor-amalgamated-flow": [
+   {
+    "result": "pass",
+    "notes": "Rewrote climax-volume-mass_seq3.md. Reduced word count, used stronger verbs, replaced weak passive constructions, maintained strict adherence to Lean/Math context.",
+    "reviewed_at": "2026-07-07T14:26:57.028080Z",
+    "reviewer": {
+     "kind": "agent",
+     "id": "milnor-editor",
+     "version": "v1",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-07T14:26:57.028080Z"
+    },
+    "field_hash": {
+     "md": "aef079d1c172",
+     "ts": "3a169738c514",
+     "lean": "235954b6d4ab"
+    }
+   }
+  ],
+  "proof-narrative-lean-equiv": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+    "reviewed_at": "2026-07-08T00:54:12.000Z",
+    "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   },
+   {
+    "field_hash": {
+     "md": "e6b8a1814d53",
+     "ts": "2f3dbf69461c",
+     "lean": "896ce6cd4976",
+     "lean_statement": "e755cff696a1"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:sidecar-review-2026-11-15",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-11-15T22:00:12.890Z",
+    "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+    "evidence": "[sidecar review 2026-11-15, issue #8030] Verified symbolically: dim_q (3,1) = (2,1,1) = [3]_q, (2,2) = [4]_q/[2]_q = q² + q⁻², sum 4 + 3q² + 3q⁻², /4 = 5/2 + (3/4)h². c = 1: (1 + 1)/2 = 1. Lean `dimQ` is built from hook multisets (symmetric q-integers), both anchors present (`selection_rule_c1_anchor_derived`, `…c3…`). Note for the binding thread, not a verdict: the md calls this \"not a fit\", but the c = 3 target is the Family-A λ_A, which AGENTS.md lists as a CODATA-implied fit. A rule chosen because it reproduces a fitted value is selection against the target; the algebra is right, the \"derivation-tight\" wording is the question."
+   },
+   {
+    "field_hash": {
+     "md": "17e32073e5da",
+     "ts": "8f66ff4fe94e",
+     "lean": "896ce6cd4976",
+     "lean_statement": "e755cff696a1"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:sidecar-review-2026-11-21",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-11-21T07:55:50.812Z",
+    "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+    "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: Lean names replaced by plain wording, and the sentence calling the anchors 'derivation-tight ... not a fit' was removed, which addresses the earlier note about the Family-A target. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Verified symbolically: dim_q (3,1) = (2,1,1) = [3]_q, (2,2) = [4]_q/[2]_q = q² + q⁻², sum 4 + 3q² + 3q⁻², /4 = 5/2 + (3/4)h². c = 1: (1 + 1)/2 = 1. Lean `dimQ` is built from hook multisets (symmetric q-integers), both anchors present (`selection_rule_c1_anchor_derived`, `…c3…`). Note for the binding thread, not a verdict: the md calls this \"not a fit\", but the c = 3 target is the Family-A λ_A, which AGENTS.md lists as a CODATA-implied fit. A rule chosen because it reproduces a fitted value is selection against the target; the algebra is right, the \"derivation-tight\" wording is the question."
+   },
+   {
+    "field_hash": {
+     "md": "1db4ab48ea5a",
+     "ts": "ec8c6e074e90",
+     "lean": "a0c374ae84e7",
+     "lean_statement": "e755cff696a1"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:qou-snrz-drain-review",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-12-08T00:06:50.326Z",
+    "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
+    "evidence": "Read statement, prf:selection-rule-anchors-c1-c3 and selection-rule-anchors-c1-c3.lean. selection_rule_c1_anchor_derived and selection_rule_c3_anchor_derived state lw(1)=1 and lw(3)=5/2+(3/4)(q-1/q)^2 for 0<q in an ordered field, with dim_q computed by dimQ = [n]_q!/prod of hook q-integers from the shape (HeckeTemperleyLieb/QHookDimension.lean), exactly the hook-length route of the proof; the (3q^2+4+3q^-2)/4 form is family_a_q_form_eq_h_form."
+   },
+   {
+    "field_hash": {
+     "md": "d7a7f14accb1",
+     "ts": "ec8c6e074e90"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:format-carryforward-2026-12-18",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-12-18T14:16:51.870479Z",
+    "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+    "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:qou-snrz-drain-review at 2026-12-08T00:06:50.326Z (md hash 1db4ab48ea5a) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+    "carried_from": {
+     "reviewer": "agent:qou-snrz-drain-review",
+     "reviewed_at": "2026-12-08T00:06:50.326Z",
+     "md": "1db4ab48ea5a"
+    }
+   },
+   {
+    "field_hash": {
+     "md": "e485eb53d8c5",
+     "ts": "ec8c6e074e90",
+     "lean": "a0c374ae84e7",
+     "lean_statement": "e755cff696a1"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:claude-opus-5-5",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-12-19T03:52:11.987Z",
+    "reviewed_sha": "65aafcb5adcdb90fac1da14c22517372bb642891",
+    "evidence": "Re-reviewed after the Vol I particle-name rewording: only the particle labels (proton, lepton, gluon, deuteron) were replaced by the link or word names; the mathematical statement, its hypotheses and conclusion are unchanged, and the Lean sibling is untouched, so the narrative and Lean still state the same claim.",
+    "notes": "Vol I particle-name sweep"
+   }
+  ],
+  "proof-statement-integrity": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "proof-no-self-assuming-projection": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "proof-no-trivial-true": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "proof-no-false-premise": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "proof-no-decide-masking": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "proof-no-unused-hypotheses": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "proof-rater-strategy-clarity": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    },
+    "score": {
+     "value": 0.85
+    }
+   }
+  ],
+  "proof-rater-goal-plausibility": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    },
+    "score": {
+     "value": 0.85
+    }
+   }
+  ],
+  "proof-rater-novelty": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+    "reviewed_at": "2026-07-08T00:35:07.000Z",
+    "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain-heuristic",
+     "agent_skill": "local/qa-agent-drain-heuristic",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    },
+    "score": {
+     "value": 0.85
+    }
+   }
+  ],
+  "fit-section-chapter": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   },
+   {
+    "field_hash": {},
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+    "reviewed_at": "2026-07-19T17:19:09.000Z",
+    "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+    "reviewer": {
+     "kind": "agent",
+     "id": "one-voice-audit",
+     "version": "gemini-3.1-pro"
+    }
+   }
+  ],
+  "da-false-claim": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-vacuous": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-circular": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-overclaim": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-hidden-dof": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-non-sequitur": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-lean-narrative-divergence": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-citation-misuse": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-definitional-ambiguity": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-empirical-fragility": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-physical-implausibility": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-reproducibility": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "da-referee-verdict": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "expo-milnor-clarity": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+    "reviewed_at": "2026-07-19T17:16:30.000Z",
+    "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-19"
+    }
+   }
+  ],
+  "milnor-brevity": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound, Lean-backed exact proof demonstrating that the hook-length formula rigidly matches the c=1 and c=3 anchors.",
+    "reviewed_at": "2026-07-08T13:14:01.000Z",
+    "reviewed_sha": "2a377d27851ae44dd6be75c95794c71211d7da1e",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/qa-agent-drain",
+     "agent_skill": "local/qa-agent-drain",
+     "agent_model": "gemini-3.1-pro",
+     "agent_date": "2026-07-08"
+    }
+   }
+  ],
+  "voice-branch-jargon": [
+   {
+    "result": "pass",
+    "notes": "[EXPIRED-NO-FIELD-HASH] Both leaks are gone: the \"It is AGENTS.md §7c-compliant\" claim and the `docs/audits/2026-06-03-habiro-per-knot-lambda-derivation.md` cross-reference no longer appear. (The C1/C3 of the title are the selection rule's component counts $c=1$, $c=3$, defined in the block.)",
+    "reviewed_at": "2026-08-08T12:00:00Z",
+    "reviewer": {
+     "kind": "agent",
+     "id": "local/branch-jargon-rereview",
+     "agent_skill": "local/one-voice-audit"
+    }
+   }
+  ],
+  "trap-negation-contrast": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.519Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "'(they are not a fit; both follow from the q-deformed hook-length formula)' is the repo's derivation-tight/fitted epistemic-tier distinction; substantive."
+   }
+  ],
+  "trap-rhetorical-pivot": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.561Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Agent full-block read; no rhetorical-pivot construction present in context."
+   }
+  ],
+  "trap-em-dash": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.602Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Agent full-block read; no load-bearing em-dash construction present in context."
+   }
+  ],
+  "trap-triples": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.646Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Agent full-block read; no compulsive-triple construction present in context."
+   }
+  ],
+  "trap-closing-aphorism": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.688Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Agent full-block read; no closing-aphorism construction present in context."
+   }
+  ],
+  "trap-meta-commentary": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.732Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Agent full-block read; no meta-commentary construction present in context."
+   }
+  ],
+  "trap-thesis-restatement": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.774Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Agent full-block read; no thesis-restatement construction present in context."
+   }
+  ],
+  "trap-performed-warmth": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.817Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Agent full-block read; no performed-warmth construction present in context."
+   }
+  ],
+  "trap-superlative": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.861Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Agent full-block read; no superlative-inflation construction present in context."
+   }
+  ],
+  "trap-nonspeakable": [
+   {
+    "field_hash": {
+     "md": "43e2178b1865",
+     "ts": "3a169738c514"
+    },
+    "result": "pass",
+    "reviewer": {
+     "kind": "agent",
+     "id": "agent:q09",
+     "version": "v1"
+    },
+    "reviewed_at": "2026-08-15T21:19:32.907Z",
+    "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
+    "evidence": "Algebra verified: sum 4+3q^2+3q^-2, /4 = 5/2+(3/4)h^2 with q^2+q^-2 = h^2+2; correct.",
+    "notes": "fix applied (render hazard, KaTeX-banned macro): cross-refs '$\\operatorname{def:coulomb-charge}$' and '$\\operatorname{prop:coulomb-strong-ratio-q-rational}$' -> markdown links."
+   }
+  ]
+ }
 }

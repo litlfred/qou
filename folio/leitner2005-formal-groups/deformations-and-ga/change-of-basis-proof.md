@@ -1,0 +1,10 @@
+The idea is that the ordered products $\delta^I_<$ look like the additive basis elements $\delta_{x^I}$ up to a unit and lower-order terms, and a family that is triangular with unit diagonal for a filtration is a basis.
+
+*Step 1: leading term of $\delta^I_<$.* The element $\delta^I_<$ is the product, in the order fixed by $x_<$, of the elements $\delta_{x_i^{p^r}}$ with multiplicity given by the $p$-adic digits of $I$. Multiply two such factors using the convolution formula for distributions on a formal group. Modulo terms of lower total degree, the product of $\delta_{x^a}$ and $\delta_{x^b}$ is $\binom{a+b}{a}\,\delta_{x^{a+b}}$. In characteristic $p$, Lucas' theorem computes these binomial coefficients from the $p$-adic digits, and the digits multiply out to the $p$-factorial $I!_p$. Hence
+$$\delta^I_< = I!_p\,\delta_{x^I} + (\text{terms of total degree} < |I|).$$
+
+*Step 2: the diagonal is a unit.* The $p$-factorial $I!_p$ is a product of factorials of $p$-adic digits, each smaller than $p$. These are units of $k$, because $k$ is an $\mathbb{F}_p$-algebra and a factorial of a number below $p$ is a unit of $\mathbb{F}_p$. So $I!_p$ is a unit.
+
+*Step 3: triangular with unit diagonal gives a basis.* Argue by induction on the total degree $n$. Every $\delta_{x^J}$ with $|J| = n$ equals $(J!_p)^{-1}\delta^J_<$ minus terms of degree $< n$, and by the inductive hypothesis those lie in the span of the $\delta^K_<$. So the $\delta^K_<$ span $\mathrm{Dist}(G)$. The same triangularity shows they are linearly independent: in a nontrivial relation, look at a term of top degree and its leading coefficient, which is a unit times a nonzero scalar. Therefore $\{\delta^I_<\}$ is a $k$-basis.
+
+*Step 4: the algorithm.* Line 5 subtracts $\gamma^<_{I,J}\delta^J_<$ with $\gamma^<_{I,J} = \mathrm{LC}(f)/J!_p$ (erratum E5.5), which by Step 1 cancels the leading term of $f$ exactly and changes only terms of lower order. So the leading monomial strictly decreases in the graded lexicographic order. That order is a well-order on multi-indices of bounded degree, so the loop ends, with the output $\delta_I = \sum_J \gamma^<_{I,J}\delta^J_<$ as stated. $\square$

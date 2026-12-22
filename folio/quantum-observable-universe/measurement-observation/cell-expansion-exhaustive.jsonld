@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:cell-expansion-exhaustive",
+  "kind": "theorem",
+  "title": "The cell expansion of an observable is exhaustive and unique",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-cell-term"
+  ],
+  "tags": [
+    "cell-expansion",
+    "mobius-inversion",
+    "completeness",
+    "uniqueness"
+  ],
+  "leanRef": "qou:QOU.Core.CellExpansion.sum_cellTerm",
+  "text": "cell-expansion-exhaustive.md",
+  "provenance": "authored"
+}

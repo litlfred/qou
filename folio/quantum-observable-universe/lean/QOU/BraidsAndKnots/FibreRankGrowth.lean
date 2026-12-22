@@ -238,4 +238,35 @@ theorem rankNaturality_of_polyBounded {n s : ℕ} {d : ℕ → ℤ}
   subst hs
   exact ⟨by norm_num, by norm_num⟩
 
+/-- **Named choice N46 (`conj:fibre-polynomial-growth`) as a carrier class.**
+`FibrePolynomialGrowth n d` is the premise that the fibre ranks `d k = rank τ(V_k)`
+of a fibre functor with `τ(V) ≅ Rⁿ` follow the Clebsch–Gordan recurrence, are
+non-negative, and grow at most polynomially. It is a premise, not derived here:
+no instance is asserted for the framework. A theorem that rests on N46 takes it
+as an instance argument, so the dependency is visible in its type
+(owner card 2026-12-19, "Yes, add the carrier class"). -/
+class FibrePolynomialGrowth (n : ℕ) (d : ℕ → ℤ) : Prop where
+  ranks : FibreRanks (n : ℤ) d
+  nonneg : ∀ k, 0 ≤ d k
+  poly : PolyBounded d
+
+/-- Under N46 the fibre has rank two. -/
+theorem FibrePolynomialGrowth.eq_two {n : ℕ} {d : ℕ → ℤ}
+    (h : FibrePolynomialGrowth n d) : n = 2 := by
+  have h2 : (n : ℤ) = 2 := eq_two_of_polyBounded h.ranks h.nonneg h.poly
+  exact_mod_cast h2
+
+/-- N46 gives rank-naturality with antisymmetric rank one, for the symmetric rank
+`s` fixed by the span `s + 1 = n²`. -/
+theorem FibrePolynomialGrowth.rankNaturality {n s : ℕ} {d : ℕ → ℤ}
+    (h : FibrePolynomialGrowth n d) (hspan : s + 1 = n ^ 2) :
+    QOU.BraidsAndKnots.WeakDoublet.RankNaturality n s 1 :=
+  rankNaturality_of_polyBounded h.ranks h.nonneg h.poly hspan
+
+/-- The carrier is consistent: the rank-two fibre, `d k = k + 1`, satisfies it. -/
+theorem fibrePolynomialGrowth_two : FibrePolynomialGrowth 2 (fun k => (k : ℤ) + 1) where
+  ranks := ⟨by norm_num, by norm_num, fun k => by push_cast; ring⟩
+  nonneg := fun k => by positivity
+  poly := ⟨1, 1, fun k => by simp⟩
+
 end QOU.BraidsAndKnots.FibreRankGrowth

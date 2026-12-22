@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/spin-orbit-ladder-ribbon-exclusion",
+    "path": "folio/quantum-observable-universe/observations/spin-orbit-ladder-ribbon-exclusion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c77e51e35fcb",
+          "ts": "ce40da572a1c",
+          "lean": "ba52104cd4c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T14:16:07.548Z",
+        "reviewed_sha": "dee3e18883c55d6df21c2069c26e79c9aafffea7",
+        "evidence": "Read statement, proof and SpinOrbitLadder.lean in full. (1) closures: hoClosure recursion with shell degeneracy (N+1)(N+2), three_mul_hoClosure and magic_ladder match the stated 3h_N formula and the seven values; soClosure = hoClosure(N-1)+2(N+1) as stated. (2) f_split_iff: doubled energies 3C vs -4C, strict iff C<0, as stated. (3) ribbon_inversion_iff: on C=2D, levelE2 for 0i11/2 <= 1p1/2 iff 35D+1<=0, matching 'at or below'. The Lean holds over any ordered commutative ring; the narrative explains the counting the Lean takes as definitions. Non-vacuous: each is an iff about explicit linear forms."
+      }
+    ]
+  }
+}

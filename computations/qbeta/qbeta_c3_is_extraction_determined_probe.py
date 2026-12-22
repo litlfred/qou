@@ -97,7 +97,12 @@ ME = mp.mpf(str(M_E_MEV))
 QEXP = mp.mpf(str(Q_NEUTRON_MEV))
 Q_AME = (mp.mpf(str(M_N_MEV_VALIDATION)) - mp.mpf(str(M_P_MEV_VALIDATION))
          - mp.mpf(str(M_E_MEV)))
-MUON_WITNESS = HERE.parent / "q-pinning-50-digit.witness.json"
+# The muon (ideal / CAL-2) pin, through the q_parameter API rather than a
+# direct read of the anchor-defining witness (bean qou-aj91). q_muon_at(70)
+# is the same 70-digit string as q-pinning-50-digit.witness.json:
+# derived_50_digit.q, so no number moves.
+from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
+Q_MUON_LIVE_STR = mp.nstr(_q_muon_at(70), 70, strip_zeros=False)
 
 CANDIDATE_C3 = mp.mpf(-2)          # J_Hopf(q=1) = (-2)^(components-1), components=2
 
@@ -145,8 +150,7 @@ def main() -> int:
         print(f"  [{'PASS' if passed else 'FAIL'}] {name}\n      {note}")
 
     q_pr = Q_MP
-    q_mu = mp.mpf(str(json.loads(MUON_WITNESS.read_text())
-                      ["derived_50_digit"]["q"]))
+    q_mu = mp.mpf(Q_MUON_LIVE_STR)
     zC = lambda x: mp.sqrt(x) / (x + 1)          # noqa: E731
     zD = lambda x: x**3 / (x**2 + 1)             # noqa: E731
 

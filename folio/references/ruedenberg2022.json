@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ruedenberg2022",
+  "library": {
+    "docId": "ruedenberg2022-jcp-5-0124417",
+    "dir": "library/ruedenberg2022-jcp-5-0124417",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "Perspective: Atoms and bonds in molecules as synergisms of interactions between electrons and nuclei",
+  "author": [
+    {
+      "family": "Ruedenberg",
+      "given": "Klaus"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "container-title": "The Journal of Chemical Physics",
+  "DOI": "10.1063/5.0124417",
+  "URL": "https://doi.org/10.1063/5.0124417",
+  "note": "Ingested at library/ruedenberg2022-jcp-5-0124417/ as a referenced (fair-use) entry; PDF held in litlfred/qou-private library/ruedenberg2022-jcp-5-0124417/ (owner upload 2026-12-11). Intake table: docs/external/2026-12-11-h2-binding-intake.md."
+}

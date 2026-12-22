@@ -3,12 +3,12 @@
   "description": "Bean qou-tq20 tranche 7: modular-family hypothesis (honestly labeled a program inference, not literature) tested under the EXACT nome dictionary tau = i|ln q|/(2pi) \u2014 zero free constants. All three canonical per-factor weight families killed (harmonic const 3; area const 15; det'Delta divergent ~1e45 at the anchor). With #4022/#4027 the parameter-free numerical program is EXHAUSTED: the wall is irreducibly categorical (the dictionary is the archimedean tau-functor itself). Lift stays open. Nothing wired.",
   "auditOnly": "docs/audits/2026-07-18-alpha-em-modular-family.md",
   "tier": "exact-dictionary adjudication (30-dps eta/theta + exact Markov ratio); scope-(a) kills; program-closing synthesis",
-  "computedAt": "2026-08-23T08:49:17.053107+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-20T21:33:18.029855+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "engine": "sympy+mpmath",
   "engineVersion": "1.14.0/1.4.1",
   "scriptFile": "alpha_em_modular_family_probe.py",
-  "scriptHash": "78454db014bd",
+  "scriptHash": "5e896f52e475",
   "assertions": [
     {
       "name": "harmonic_family_killed",
@@ -46,5 +46,9 @@
     "bean": "qou-tq20 (B2 lift) tranche 7 \u2014 closes the numerical program",
     "hypothesis_label": "modular family = program inference (elimination + nome-native), NOT literature; owner question 2026-07-18",
     "scope_guard": "scope-(a); zero free constants; no fit; nothing wired; 1/(8pi) stays phase-4"
-  }
+  },
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "durationMs": 0,
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

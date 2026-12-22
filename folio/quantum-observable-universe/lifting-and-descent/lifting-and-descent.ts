@@ -72,6 +72,7 @@ export default chapter({
         "quantum-characteristic-classes-unique",
         "quantum-characteristic-classes-unique-proof",
         "quantum-characteristic-classes-exists-proof",
+        "quantum-characteristic-classes-gerbe",
         "yekutieli-lifting",
         "yekutieli-lifting-proof",
         "unit-tangent-euler-number",

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "bib-verification",
+  "subject": {
+    "kind": "reference",
+    "id": "levine2020",
+    "path": null
+  },
+  "verifications": [
+    {
+      "position": 564,
+      "verifier": "unknown",
+      "entry": {
+        "source": {
+          "kind": "upload",
+          "file": "library/levine-headgordon2020-natcommun/levine-headgordon2020-natcommun.pdf"
+        },
+        "id": "levine2020",
+        "status": "unreviewed",
+        "note": "Examined: library/levine-headgordon2020-natcommun. Source: https://doi.org/10.1038/s41467-020-18670-8. Owner upload 2026-12-11; PDF public in qou (CC BY 4.0).",
+        "relevance": {
+          "verdict": "supporting",
+          "rationale": "Absolutely-localised-MO energy decomposition of covalent bond formation for many bonds: H2+ and H2 lower the kinetic energy on first encounter, but bonds between heavier atoms often raise it, because of Pauli repulsion with core electrons. Constructive interference, not kinetic lowering, is the common origin.",
+          "keyResults": [
+            {
+              "locator": "Abstract; Results",
+              "statement": "Kinetic energy rises on initial approach for H3C-CH3, F-F, H3C-OH, H3C-SiH3, F-SiF3, unlike H2+ and H2."
+            }
+          ],
+          "proposedActions": [
+            {
+              "action": "new-remark",
+              "rationale": "Counterpoint to ruedenberg2022: kinetic-energy lowering is not general (H3C-CH3, F-F raise KE through Pauli repulsion with cores); the common origin is constructive interference. Any QOU reading of the bond via kinetic pressure must hold for H2 only, or explain this."
+            }
+          ],
+          "assessed_by": {
+            "kind": "agent",
+            "model": "claude-opus-5-5"
+          },
+          "assessed_at": "2026-12-11T20:30:00.000Z"
+        }
+      }
+    }
+  ]
+}

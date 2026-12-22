@@ -1,5 +1,6 @@
 import QOU.Core.Cech.DominantCover
 import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
+import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface.BringKummerTrivialIff
 import QOU.Core.CutLimit
 
 /-!

@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5dbb19dbe7be",
+          "ts": "e1a95a425cf4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:18.183Z",
+        "reviewed_sha": "6b7ff8cb98e0ecb804a1d538a9fd958c95f159e4",
+        "evidence": "The narrative explains the Lean well and maps step by step: Semisimplicity = descartes_seminormalRep_surjective via AnyChar.heckeWedderburnF (lean:1076); Decomposition = isotypicDecomp, jimbo_isotypicDecomp, mult_eq_bot_iff, exists_uqImage_map, trace_kOp_mult; Detection = descartesWtrace_eq_qtr (lean:1141) + descartesWtraceSummand_one_ne_zero_iff (lean:1157); Spanning = descartes_directLimit_eq_sum_isoComp (lean:1122). Not equivalent: (a) the Decomposition paragraph argues that the U_q(gl2) and U_q(sl2) images coincide (K1K2 scalar, K1 polynomial in K1K2^-1) and that M_lambda is the V_lambda of the statement; neither is in the Lean; (b) it proves only the real case ('This step uses the order on ℝ') while the corollary claims every q that is not a root of unity. Resolve together with the statement (see cor verdict); no reviewer edit made."
+      },
+      {
+        "field_hash": {
+          "md": "e067da2cc207",
+          "ts": "e1a95a425cf4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R11-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:45:03.427Z",
+        "reviewed_sha": "48da8eb332ba366ee509e835b50cb9e621785977",
+        "evidence": "R11 at 48da8eb332. Narrative maps onto descartes-knot-eigenbasis.lean:1080-1230 and explains it: semisimplicity from the Wedderburn isomorphism (descartes_seminormalRep_surjective), decomposition by matrix units (isotypicDecomp), which shapes occur by the sum-of-squares/trace-form argument over the ordered reals (mult_eq_bot_iff), simplicity of V_lambda by the double centraliser applied to the transpose-closed gl2 image (uqImage_eq_centralizer_ordered + exists_uqImage_map), detection via qtr/(1+q^2)^n and the content factor at content -2 (descartesWtrace_eq_qtr, descartesWtraceSummand_one_ne_zero_iff), spanning via a single stage of the direct limit. The two uses of the order on R are named; the proof says explicitly it stops at the U_q(gl2) image, so the earlier prose-only gl2=sl2 step is gone. Real q>0, q!=1 only, matching the statement. Explanatory, not a Lean copy."
+      }
+    ]
+  }
+}

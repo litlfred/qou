@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T02:46:31.960Z",
+  "generated": "2026-12-19T13:03:01.870Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -832,9 +832,9 @@
     },
     {
       "slug": "chebyshev-torus-coefficients",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Chebyshev crossing coefficients and inter-shell torus operators",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Torus Links, Crossing Coefficients, and Composite Stability",
       "block": "def:chebyshev-torus-coefficients",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.chebyshevTorusCoefficients"
@@ -1128,6 +1128,15 @@
       "lean": "qou:QOU.BraidsAndKnots.ConfinementCategory"
     },
     {
+      "slug": "confinement-ilp",
+      "chapter": "quantum-networks-and-entanglement",
+      "chapterTitle": "Quantum Networks and Entanglement",
+      "section": "The confinement ILP",
+      "block": "def:confinement-ilp",
+      "kind": "definition",
+      "lean": "qou:QOU.PreTranscription.ConfinementConeILP.Feasible"
+    },
+    {
       "slug": "confinement-level",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
@@ -1291,9 +1300,9 @@
     },
     {
       "slug": "decay-functional",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The weak bosons and the Higgs",
       "block": "def:decay-functional-weight-trace",
       "kind": "definition",
       "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.weightTraceFunctional"
@@ -1417,9 +1426,9 @@
     },
     {
       "slug": "double-slit-q-phase",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Double-slit experiment",
+      "chapter": "measurement-observation",
+      "chapterTitle": "Measurement and Observation",
+      "section": "State-bundle initial conditions and projective observation",
       "block": "def:double-slit-q-phase",
       "kind": "definition",
       "lean": "qou:QOU.Experimental.double_slit_q_phase"
@@ -1813,9 +1822,9 @@
     },
     {
       "slug": "gibbs-weight",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "chapter": "stochastic-mechanics",
+      "chapterTitle": "Stochastic Mechanics",
+      "section": "The stochastic reading",
       "block": "def:gibbs-weight",
       "kind": "definition",
       "lean": "qou:QOU.Nuclear.GibbsVertexState.gibbsUp"
@@ -1993,9 +2002,9 @@
     },
     {
       "slug": "gs-quotient-ideals-i8-i9",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Quotient ideals $I_8, I_9$ and palindromic valley histograms",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Gröbner–Shirshov Axiomatic Backing",
       "block": "def:gs-quotient-ideals-I8-I9",
       "kind": "definition",
       "lean": "qou:QOU.OptimalNF.GSQuotientIdealsI8I9"
@@ -2047,18 +2056,18 @@
     },
     {
       "slug": "hadron-half-life",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Hadron half-life, KMS passivity, and linking-density self-deformation",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
       "block": "def:hadron-half-life",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.hadron_half_life"
     },
     {
       "slug": "hadron-q-self-correction",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Hadron half-life, KMS passivity, and linking-density self-deformation",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
       "block": "def:hadron-q-self-correction",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.hadron_q_self_correction"
@@ -2235,6 +2244,24 @@
       "lean": null
     },
     {
+      "slug": "ilp-feasible-set",
+      "chapter": "quantum-networks-and-entanglement",
+      "chapterTitle": "Quantum Networks and Entanglement",
+      "section": "The confinement ILP",
+      "block": "def:confinement-ilp",
+      "kind": "definition",
+      "lean": "qou:QOU.PreTranscription.ConfinementConeILP.Feasible"
+    },
+    {
+      "slug": "ilp-ground-state",
+      "chapter": "quantum-networks-and-entanglement",
+      "chapterTitle": "Quantum Networks and Entanglement",
+      "section": "The confinement ILP",
+      "block": "def:confinement-ilp",
+      "kind": "definition",
+      "lean": "qou:QOU.PreTranscription.ConfinementConeILP.Feasible"
+    },
+    {
       "slug": "information-bandwidth",
       "chapter": "mechanics-of-the-aether",
       "chapterTitle": "Mechanics of the Aether",
@@ -2281,9 +2308,9 @@
     },
     {
       "slug": "inter-shell-operator",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Chebyshev crossing coefficients and inter-shell torus operators",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Nuclear Binding Regimes and Magic Numbers",
       "block": "def:inter-shell-operator",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.InterShellOperator"
@@ -3469,9 +3496,9 @@
     },
     {
       "slug": "nucleon-decay-elements",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
       "block": "def:nucleon-elements-gamma-gamma-base",
       "kind": "definition",
       "lean": "qou:QOU.Nuclear.BetaDecayConjectureAudit.nucleonElementsAreGammaGammaBase_of_def"
@@ -4047,7 +4074,7 @@
       "slug": "q-value",
       "chapter": "nuclear-interactions",
       "chapterTitle": "Nuclear Interactions and Binding",
-      "section": "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability",
+      "section": "Deeper Brane-Tower Terms and Deficit Observability",
       "block": "def:Q-value-transition",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.QqValue.value"
@@ -4485,6 +4512,15 @@
       "lean": null
     },
     {
+      "slug": "row-binding-deformed-level-pairing",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "row-binding-edge-share-unknown-mechanism",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
@@ -4719,6 +4755,15 @@
       "lean": null
     },
     {
+      "slug": "row-q-alpha-deformed-level-pairing",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "row-q-beta-borromean-quadrupole",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
@@ -4900,9 +4945,9 @@
     },
     {
       "slug": "schwinger-measure-unit",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Categorical fine-structure and color falsifiability",
+      "chapter": "information-theory",
+      "chapterTitle": "Information-Theoretic Perspectives",
+      "section": "Horizon functors and conformal cyclic boundaries",
       "block": "def:schwinger-measure-unit",
       "kind": "definition",
       "lean": "qou:QOU.Archimedean.SchwingerMeasureUnit.density"
@@ -5179,9 +5224,9 @@
     },
     {
       "slug": "tau-decay-q-value",
-      "chapter": "predicted-spectra",
-      "chapterTitle": "Predicted Particle Spectra",
-      "section": "Pair production and knot-operator selection",
+      "chapter": "nuclear-interactions",
+      "chapterTitle": "Nuclear Interactions and Binding",
+      "section": "Typed Garside Element and Gram-Weighted $\\mathcal{Q}_q$-Value",
       "block": "def:tau-decay-q-value",
       "kind": "definition",
       "lean": "qou:QOU.TauDecay.qValue"
@@ -5440,9 +5485,9 @@
     },
     {
       "slug": "vertex-factor",
-      "chapter": "observations",
-      "chapterTitle": "Physical Observations",
-      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "chapter": "stochastic-mechanics",
+      "chapterTitle": "Stochastic Mechanics",
+      "section": "The stochastic reading",
       "block": "def:vertex-factor",
       "kind": "definition",
       "lean": "qou:QOU.Nuclear.GibbsVertexState.legWeight"
@@ -5626,6 +5671,51 @@
       "block": "def:z-habiro-ring",
       "kind": "definition",
       "lean": "qou:QOU.HabiroRing.ZHabiroElement"
+    },
+    {
+      "slug": "common-frame",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
+      "block": "def:particle-conjugacy-class",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
+    },
+    {
+      "slug": "dequantised-action",
+      "chapter": "quantum-observable-universes",
+      "chapterTitle": "Quantum Observable Universes",
+      "section": "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator",
+      "block": "def:dequantised-action",
+      "kind": "definition",
+      "lean": "qou:QOU.DequantisedAction"
+    },
+    {
+      "slug": "named-choice-n69",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "particle-class",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "The photon",
+      "block": "def:particle-conjugacy-class",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.ParticleUpToConjugacy.conj"
+    },
+    {
+      "slug": "qbeta-d-frame-ck-ladder",
+      "chapter": "mass-endomorphism",
+      "chapterTitle": "The Mass Endomorphism",
+      "section": "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms",
+      "block": "def:qbeta-d-frame-ck-ladder",
+      "kind": "definition",
+      "lean": "qou:QOU.QBeta.DFrameCkLadder.sixRungs"
     }
   ],
   "duplicates": {

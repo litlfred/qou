@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.MobiusRegulator
+import QOU.Transcendental.MassTheory.MobiusRegulator.RegulatorShift
 import QOU.Core.CutLimit
 
 /-!

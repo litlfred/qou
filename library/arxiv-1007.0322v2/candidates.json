@@ -1,0 +1,86 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1007.0322v2",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "55bc19137751110a2162f1aaa2268ff8577d2282dad77e9e89f7872743d3dd6e",
+    "file": "arxiv-1007.0322v2.pdf"
+  },
+  "provenance": {
+    "title": "Born-Oppenheimer potential for H2",
+    "authors": "Krzysztof Pachucki",
+    "document_number": "arXiv:1007.0322v2",
+    "url": "https://arxiv.org/abs/1007.0322"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "core",
+    "group": "ground",
+    "rationale": "The X 1Sigma_g+ Born-Oppenheimer curve of H2 to about 1e-15 over 0.1-20 a0, from analytic two-centre integrals. It is the benchmark for every ground-state H2 observable the ladder thread scores (r_e, D_e, omega_e, omega_e x_e), and it confirms numerically the Herring-Flicker exchange asymptote E_u - E_g ~ gamma R^(5/2) e^(-2R), gamma = 1.6365714602..., an exact large-R law with no fitted parameter."
+  },
+  "summary": {
+    "candidates": 3,
+    "by_kind": {
+      "result": 3
+    },
+    "formalization_candidates": 1
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "BO energy at r = 1.4011 a0 is -1.1744759314002167(3) hartree.",
+      "section_file": null,
+      "section_title": "Abstract; Table I, p. 9",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Measured-like numerical benchmark: comparison only, never in a proof.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "The singlet-triplet exchange splitting behaves as e^(-2r) r^(5/2) (gamma + O(r^(-1/2))) with gamma = 1.6365714602...; the fit to the 6-20 a0 data gives gamma = 1.6(1).",
+      "section_file": null,
+      "section_title": "Sec. IV, p. 9 (citing Herring-Flicker 1964)",
+      "pages": null,
+      "evidence_location": "elsewhere",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": true,
+      "formalization_note": "The asymptotic law is Herring-Flicker's (PR 134, A362), not this paper's; a Lean statement would be a named hypothesis in QOU/Transcendental.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "James-Coolidge basis at short range and Heitler-London-times-polynomial basis at long range, with recursions for two-centre two-electron exponential integrals.",
+      "section_file": null,
+      "section_title": "Secs. II-III, pp. 3-7",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Method.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

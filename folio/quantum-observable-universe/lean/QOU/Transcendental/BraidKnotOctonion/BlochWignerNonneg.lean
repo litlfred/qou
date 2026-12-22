@@ -48,7 +48,9 @@
   -- Ref: [neumann-zagier1985] §2
 -/
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
+import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.VolumeConst
 import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity
+import QOU.Transcendental.BraidKnotOctonion.LobMonotonicity.LobSumNonneg
 
 namespace QOU.Archimedean.BlochWignerNonneg
 

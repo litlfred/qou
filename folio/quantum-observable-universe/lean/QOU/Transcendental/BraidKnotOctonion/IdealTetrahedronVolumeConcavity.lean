@@ -58,7 +58,8 @@
 
 import Mathlib.Analysis.Convex.Deriv
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
-import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity
+import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative.DerivDerivLobPos
+import QOU.Transcendental.MathlibExt.IdealTetrahedronConcavity.DetEqOneAtOctahedron
 import QOU.Core.OrderedRingConvexity
 
 namespace IdealTetrahedronConcavity

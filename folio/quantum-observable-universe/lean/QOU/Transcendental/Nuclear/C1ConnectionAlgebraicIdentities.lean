@@ -42,8 +42,8 @@ Archimedean step: T2 isQGevreyOrderLE_of_order_add_eps
 
 namespace QOU.QBeta.C1ConnectionAlgebra
 
-open scoped BigOperators Matrix Polynomial
-open Polynomial Matrix Filter Topology
+open scoped BigOperators Polynomial
+open Polynomial Filter Topology
 
 /-! ## §3. Real-axis unit modulus -/
 

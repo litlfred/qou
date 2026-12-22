@@ -56,4 +56,6 @@ res["S2"] = {"n_candidates": len(cands), "n_distinct_values": len(set(cands.valu
              "fcc": {k: base[k] for k in ("fcc_edges", "fcc_triangles", "fcc_tetrahedra")},
              "hits_in_window": hits, "n_hits": len(hits),
              "chance_expected_uniform_1_100": fx(mp.mpf(len(cands))*(mp.mpf("31.0")-mp.mpf("28.5"))/99, 2)}
+from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+_WB_prov.stamp_staleness_metadata(res, script_path=__file__, engine=res.get("engine") or "python", q0_anchor=False)
 print(json.dumps(res, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(res, "independent", "reads only AME2020 data; never reads q0"), open(os.path.join(HERE, "structure.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

@@ -14,7 +14,6 @@ Archimedean step: T2 abs_depletionKernel_le_unit
 -/
 namespace QOU.FluidDynamics.GeometricDepletion
 
-open Matrix
 
 section Real
 

@@ -51,6 +51,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 
 def p1():
@@ -210,7 +211,7 @@ def main():
     wit = {"P1": {str(k): v for k, v in d.items()}, "P2": m, "P3_alone": alone, "P3_survivors": surv,
            "P4": t, "P5_balanced": bal, "checks": checks, "PASS": all(checks.values())}
     out = Path(__file__).with_name("quotient-fibre-tiling-of-bring.witness.json")
-    out.write_text(json.dumps(wit, indent=1, default=list) + "\n")
+    out.write_text(json.dumps(q0_stamped(wit, "independent", 'exact algebra on the Bring curve (sympy/flint); reads no q0'), indent=1, default=list) + "\n")
     print(json.dumps(wit, indent=1, default=list))
     return 0 if wit["PASS"] else 1
 

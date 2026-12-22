@@ -1,0 +1,143 @@
+target P = (s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**8 - s**4 + 1)/s**15  P(1) = 12
+xcheck J2(2,2): channel==[ab]: True; R-matrix==channel: True (R-matrix=(s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)/s**9)
+xcheck J2(2,3): channel==[ab]: True; R-matrix==channel: True (R-matrix=(s**2 + 1)*(s**4 - s**2 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**12 - s**6 + 1)/s**15)
+xcheck J2(3,3): channel==[ab]: True; R-matrix==channel: True (R-matrix=(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**18 - s**9 + 1)*(s**18 + s**9 + 1)/s**24)
+xcheck J2(2,4): channel==[ab]: True; R-matrix==channel: True (R-matrix=(s**2 + 1)*(s**4 + 1)*(s**8 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)/s**21)
+xcheck J2(3,4): channel==[ab]: True; R-matrix==channel: True (R-matrix=(s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**8 - s**4 + 1)*(s**12 - s**6 + 1)*(s**24 - s**12 + 1)/s**33)
+sl3 dim_q W == [3]: True
+sl3 dim_q Sym^2 == [3][4]/[2]: True
+sl3 J3 symmetric on (1,0),(0,2): True
+sl3 J3((2,0),(0,4)) symmetric: True
+sl3 theta_W = q^{8/3}: True
+
+H1: C1 J unnormalised
+   I(K)  = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**4 - s**3 + s**2 - s + 1)*(s**4 + s**3 + s**2 + s + 1)*(s**8 - s**7 + s**5 - s**4 + s**3 - s + 1)*(s**8 + s**7 - s**5 - s**4 - s**3 + s + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/s**42
+   I(pi) = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**18 - s**9 + 1)*(s**18 + s**9 + 1)/s**24   [I(pi) at q=1: 9]
+   R     = (s**4 - s**3 + s**2 - s + 1)*(s**4 + s**3 + s**2 + s + 1)*(s**8 - s**7 + s**5 - s**4 + s**3 - s + 1)*(s**8 + s**7 - s**5 - s**4 - s**3 + s + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/(s**18*(s**18 - s**9 + 1)*(s**18 + s**9 + 1))
+   R(1) = 5/3   passA=False tierB=False tierC=False mirror_AorB=False
+H2: C1 J/(U U) monodromy charge
+   I(K)  = (s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/s**24
+   I(pi) = (s**18 - s**9 + 1)*(s**18 + s**9 + 1)/(s**12*(s**6 - s**3 + 1)*(s**6 + s**3 + 1))   [I(pi) at q=1: 1]
+   R     = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/(s**12*(s**18 - s**9 + 1)*(s**18 + s**9 + 1))
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+H3: C1 S_ab/S_0b = J/U(antiquark)
+   I(K)  = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/s**30
+   I(pi) = (s**18 - s**9 + 1)*(s**18 + s**9 + 1)/s**18   [I(pi) at q=1: 3]
+   R     = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/(s**12*(s**18 - s**9 + 1)*(s**18 + s**9 + 1))
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+H4: C1 J/U(quark)
+   I(K)  = (s**4 - s**3 + s**2 - s + 1)*(s**4 + s**3 + s**2 + s + 1)*(s**8 - s**7 + s**5 - s**4 + s**3 - s + 1)*(s**8 + s**7 - s**5 - s**4 - s**3 + s + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/s**36
+   I(pi) = (s**18 - s**9 + 1)*(s**18 + s**9 + 1)/s**18   [I(pi) at q=1: 3]
+   R     = (s**4 - s**3 + s**2 - s + 1)*(s**4 + s**3 + s**2 + s + 1)*(s**8 - s**7 + s**5 - s**4 + s**3 - s + 1)*(s**8 + s**7 - s**5 - s**4 - s**3 + s + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/(s**18*(s**18 - s**9 + 1)*(s**18 + s**9 + 1))
+   R(1) = 5/3   passA=False tierB=False tierC=False mirror_AorB=False
+H5: C2 J unnormalised
+   I(K)  = (s**2 + 1)*(s**4 + 1)*(s**8 + 1)*(s**4 - s**2 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**8 - s**4 + 1)*(s**12 - s**6 + 1)*(s**16 - s**8 + 1)*(s**24 - s**12 + 1)*(s**48 - s**24 + 1)/s**69
+   I(pi) = (s**2 + 1)*(s**4 + 1)*(s**8 + 1)*(s**16 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)*(s**32 - s**16 + 1)/s**45   [I(pi) at q=1: 16]
+   R     = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**12 - s**6 + 1)*(s**24 - s**12 + 1)*(s**48 - s**24 + 1)/(s**24*(s**16 + 1)*(s**32 - s**16 + 1))
+   R(1) = 3/2   passA=False tierB=False tierC=False mirror_AorB=False
+H6: C2 J/(U U) monodromy charge
+   I(K)  = (s**8 + 1)*(s**16 - s**8 + 1)*(s**24 - s**12 + 1)*(s**48 - s**24 + 1)/(s**45*(s**2 + 1)*(s**4 - s**2 + 1))
+   I(pi) = (s**8 + 1)*(s**16 + 1)*(s**16 - s**8 + 1)*(s**32 - s**16 + 1)/(s**27*(s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1))   [I(pi) at q=1: 1]
+   R     = (s**4 + 1)*(s**8 - s**4 + 1)*(s**24 - s**12 + 1)*(s**48 - s**24 + 1)/(s**18*(s**16 + 1)*(s**32 - s**16 + 1))
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+H7: C2 S_ab/S_0b = J/U(antiquark)
+   I(K)  = (s**4 + 1)*(s**8 + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)*(s**24 - s**12 + 1)*(s**48 - s**24 + 1)/s**54
+   I(pi) = (s**8 + 1)*(s**16 + 1)*(s**16 - s**8 + 1)*(s**32 - s**16 + 1)/s**36   [I(pi) at q=1: 4]
+   R     = (s**4 + 1)*(s**8 - s**4 + 1)*(s**24 - s**12 + 1)*(s**48 - s**24 + 1)/(s**18*(s**16 + 1)*(s**32 - s**16 + 1))
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+H8: C2 J/U(quark)
+   I(K)  = (s**8 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**12 - s**6 + 1)*(s**16 - s**8 + 1)*(s**24 - s**12 + 1)*(s**48 - s**24 + 1)/s**60
+   I(pi) = (s**8 + 1)*(s**16 + 1)*(s**16 - s**8 + 1)*(s**32 - s**16 + 1)/s**36   [I(pi) at q=1: 4]
+   R     = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**12 - s**6 + 1)*(s**24 - s**12 + 1)*(s**48 - s**24 + 1)/(s**24*(s**16 + 1)*(s**32 - s**16 + 1))
+   R(1) = 3/2   passA=False tierB=False tierC=False mirror_AorB=False
+H9: C3 J unnormalised
+   I(K)  = (s**2 + 1)*(s**4 + 1)*(s**8 + 1)*(s**16 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)*(s**32 - s**16 + 1)/s**45
+   I(pi) = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**18 - s**9 + 1)*(s**18 + s**9 + 1)/s**24   [I(pi) at q=1: 9]
+   R     = (s**2 + 1)*(s**4 + 1)*(s**8 + 1)*(s**16 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)*(s**32 - s**16 + 1)/(s**21*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**18 - s**9 + 1)*(s**18 + s**9 + 1))
+   R(1) = 16/9   passA=False tierB=False tierC=False mirror_AorB=False
+H10: C3 J/(U U)
+   I(K)  = (s**8 + 1)*(s**16 + 1)*(s**16 - s**8 + 1)*(s**32 - s**16 + 1)/(s**27*(s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1))
+   I(pi) = (s**18 - s**9 + 1)*(s**18 + s**9 + 1)/(s**12*(s**6 - s**3 + 1)*(s**6 + s**3 + 1))   [I(pi) at q=1: 1]
+   R     = (s**8 + 1)*(s**16 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**16 - s**8 + 1)*(s**32 - s**16 + 1)/(s**15*(s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)*(s**18 - s**9 + 1)*(s**18 + s**9 + 1))
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+T1: C1 twist product theta_a theta_b
+   I(K)  = s**48
+   I(pi) = s**24   [I(pi) at q=1: 1]
+   R     = s**24
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+T2: C1 Casimir energy (a^2+b^2-2)/2 (q=1 test only)
+   I(K)  = 16
+   I(pi) = 8   [I(pi) at q=1: 8]
+   R     = 2
+   R(1) = 2   passA=False tierB=False tierC=False mirror_AorB=None
+T3: C2 Casimir energy (q=1 test only)
+   I(K)  = 25
+   I(pi) = 15   [I(pi) at q=1: 15]
+   R     = 5/3
+   R(1) = 5/3   passA=False tierB=False tierC=False mirror_AorB=None
+T4: C1 lowest-channel monodromy
+   I(K)  = s**(-36)
+   I(pi) = s**(-24)   [I(pi) at q=1: 1]
+   R     = s**(-12)
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+S1: C4 colour-only J(W,Wbar)
+   I(K)  = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**18 + s**12 + 1)/s**16
+   I(pi) = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**18 + s**12 + 1)/s**16   [I(pi) at q=1: 9]
+   R     = 1
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+S2: C4 singlet-channel monodromy
+   I(K)  = s**(-16)
+   I(pi) = s**(-16)   [I(pi) at q=1: 1]
+   R     = 1
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+S3: sl3 flavour Cartan factor q^{2(wt,wt)} u.dbar vs u.sbar
+   I(K)  = s**2
+   I(pi) = s**2   [I(pi) at q=1: 1]
+   R     = 1
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+S4: C5 sl3 Sym colouring J
+   I(K)  = (s**4 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**8 - s**4 + 1)*(s**12 - s**6 + 1)*(s**4 - s**3 + s**2 - s + 1)*(s**4 + s**3 + s**2 + s + 1)*(s**8 - s**7 + s**5 - s**4 + s**3 - s + 1)*(s**8 + s**7 - s**5 - s**4 - s**3 + s + 1)*(s**60 + s**54 - s**42 + s**30 + s**24 - s**12 + 1)/s**68
+   I(pi) = (s**4 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**8 - s**4 + 1)*(s**48 + s**42 + s**36 + s**24 + s**18 + 1)/s**40   [I(pi) at q=1: 36]
+   R     = (s**12 - s**6 + 1)*(s**4 - s**3 + s**2 - s + 1)*(s**4 + s**3 + s**2 + s + 1)*(s**8 - s**7 + s**5 - s**4 + s**3 - s + 1)*(s**8 + s**7 - s**5 - s**4 - s**3 + s + 1)*(s**60 + s**54 - s**42 + s**30 + s**24 - s**12 + 1)/(s**28*(s**48 + s**42 + s**36 + s**24 + s**18 + 1))
+   R(1) = 5/2   passA=False tierB=False tierC=False mirror_AorB=False
+S5: C5 J/(U U)
+   I(K)  = (s**60 + s**54 - s**42 + s**30 + s**24 - s**12 + 1)/(s**32*(s**6 - s**3 + 1)*(s**6 + s**3 + 1))
+   I(pi) = (s**48 + s**42 + s**36 + s**24 + s**18 + 1)/(s**16*(s**4 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**8 - s**4 + 1))   [I(pi) at q=1: 1]
+   R     = (s**4 + 1)*(s**8 - s**4 + 1)*(s**60 + s**54 - s**42 + s**30 + s**24 - s**12 + 1)/(s**16*(s**48 + s**42 + s**36 + s**24 + s**18 + 1))
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+S6a: C6 sl2xsl3 J unnormalised
+   I(K)  = (s**6 - s**3 + 1)**2*(s**6 + s**3 + 1)**2*(s**18 + s**12 + 1)*(s**4 - s**3 + s**2 - s + 1)*(s**4 + s**3 + s**2 + s + 1)*(s**8 - s**7 + s**5 - s**4 + s**3 - s + 1)*(s**8 + s**7 - s**5 - s**4 - s**3 + s + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/s**58
+   I(pi) = (s**6 - s**3 + 1)**2*(s**6 + s**3 + 1)**2*(s**18 - s**9 + 1)*(s**18 + s**9 + 1)*(s**18 + s**12 + 1)/s**40   [I(pi) at q=1: 81]
+   R     = (s**4 - s**3 + s**2 - s + 1)*(s**4 + s**3 + s**2 + s + 1)*(s**8 - s**7 + s**5 - s**4 + s**3 - s + 1)*(s**8 + s**7 - s**5 - s**4 - s**3 + s + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/(s**18*(s**18 - s**9 + 1)*(s**18 + s**9 + 1))
+   R(1) = 5/3   passA=False tierB=False tierC=False mirror_AorB=False
+S6b: C6 sl2xsl3 J/(U U)
+   I(K)  = (s**18 + s**12 + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/(s**28*(s**6 - s**3 + 1)*(s**6 + s**3 + 1))
+   I(pi) = (s**18 - s**9 + 1)*(s**18 + s**9 + 1)*(s**18 + s**12 + 1)/(s**16*(s**6 - s**3 + 1)**2*(s**6 + s**3 + 1)**2)   [I(pi) at q=1: 1]
+   R     = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**24 - s**21 + s**15 - s**12 + s**9 - s**3 + 1)*(s**24 + s**21 - s**15 - s**12 - s**9 + s**3 + 1)/(s**12*(s**18 - s**9 + 1)*(s**18 + s**9 + 1))
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+Y1: [c] ratio, c=6,8
+   I(K)  = (s**2 + 1)*(s**4 + 1)*(s**8 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)/s**21
+   I(pi) = (s**2 + 1)*(s**4 - s**2 + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**12 - s**6 + 1)/s**15   [I(pi) at q=1: 6]
+   R     = (s**4 + 1)*(s**8 + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)/(s**6*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**12 - s**6 + 1))
+   R(1) = 4/3   passA=False tierB=False tierC=False mirror_AorB=False
+Y2: Alexander T(2,c), t=q^2
+   I(K)  = -(s - 1)*(s + 1)*(s**4 + 1)*(s**8 + 1)*(s**2 - s + 1)*(s**2 + s + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)
+   I(pi) = -(s - 1)*(s + 1)*(s**2 - s + 1)*(s**2 + s + 1)*(s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**12 - s**6 + 1)   [I(pi) at q=1: 0]
+   R     = (s**4 + 1)*(s**8 + 1)*(s**8 - s**4 + 1)*(s**16 - s**8 + 1)/((s**6 - s**3 + 1)*(s**6 + s**3 + 1)*(s**12 - s**6 + 1))
+   R(1) = 4/3   passA=False tierB=False tierC=False mirror_AorB=False
+Y3: Jones/Markov trace of sigma^c, V2 colours
+   I(K)  = (s**2 + 1)*(s**4 - s**2 + 1)*(s**48 + s**36 - s**30 + s**24 - s**18 + s**12 - s**6 + 1)/s**36
+   I(pi) = (s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)*(s**24 - s**6 + 1)/s**27   [I(pi) at q=1: 4]
+   R     = (s**48 + s**36 - s**30 + s**24 - s**18 + s**12 - s**6 + 1)/(s**9*(s**4 + 1)*(s**8 - s**4 + 1)*(s**24 - s**6 + 1))
+   R(1) = 1   passA=False tierB=False tierC=False mirror_AorB=False
+Y4: [c/2] ratio
+   I(K)  = (s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)/s**9
+   I(pi) = (s**6 - s**3 + 1)*(s**6 + s**3 + 1)/s**6   [I(pi) at q=1: 3]
+   R     = (s**2 + 1)*(s**4 + 1)*(s**4 - s**2 + 1)*(s**8 - s**4 + 1)/(s**3*(s**6 - s**3 + 1)*(s**6 + s**3 + 1))
+   R(1) = 4/3   passA=False tierB=False tierC=False mirror_AorB=False
+
+Y1: cyclotomic indices numerator {8: 1, 16: 1}, denominator {6: 1, 3: 1, 12: 1}
+Y2: cyclotomic indices numerator {8: 1, 16: 1}, denominator {6: 1, 3: 1, 12: 1}
+Y4: cyclotomic indices numerator {4: 1, 8: 1}, denominator {6: 1, 3: 1}
+target: cyclotomic indices numerator {6: 1, 4: 1, 3: 1, 8: 1}, denominator {}
+ALL passA: [] tierB: [] tierC: []
