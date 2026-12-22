@@ -153,6 +153,14 @@ theorem fixedMap_smul (S : Subgroup G) (C : Rep k G) (n : ℕ) (g : G)
   change C.ρ g ((1 : k) • (x : C)) = y
   rw [one_smul, hy]
 
+/-- If `g` commutes with `S`, the translate `g x` is fixed by `S` and gives the same map as `x`. -/
+theorem exists_translate (S : Subgroup G) (C : Rep k G) (n : ℕ) (g : G)
+    (hg : ∀ s ∈ S, g * s = s * g) (x : fixedBy S C) :
+    ∃ y : fixedBy S C, (y : C) = C.ρ g x ∧ fixedMap S C n y = fixedMap S C n x := by
+  have h : ∀ s ∈ S, C.ρ s (C.ρ g x) = C.ρ g x := fun s hs => by
+    rw [← Module.End.mul_apply, ← map_mul, ← hg s hs, map_mul, Module.End.mul_apply, x.2 s hs]
+  exact ⟨⟨C.ρ g x, h⟩, rfl, fixedMap_smul S C n g hg x ⟨C.ρ g x, h⟩ rfl⟩
+
 /-! ### Shapiro's lemma for an orbit -/
 
 section Orbit
