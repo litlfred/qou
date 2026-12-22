@@ -18,3 +18,6 @@ Split from prop:knot-eigenbasis-complete item 3 on owner card 2026-12-11, verbat
 ## Done when
 
 Proved in Lean from the decomposition (bean qou-vaxh) and the branching rule, or refuted and retired with the owner's consent.
+
+## 2026-12-22
+Once the decomposition of bean qou-vaxh (lane 2, branch lane2-markov-weights) is on main, this is a direct-limit argument: every vector of V_phys comes from some V^{⊗n}. Best done on top of that branch.

@@ -2,7 +2,7 @@
 # qou-45cr
 $schema: bean/1.0.0
 title: Formalise the TL Bratteli walk as a process and its almost-sure infinite reversals
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -21,3 +21,6 @@ Define the walk as a Markov chain on the two-row Bratteli diagram (a filtration 
 ## Done when
 
 A sorry-free Lean theorem states that almost every path has infinitely many down steps, and the block's ref or narrative cites it.
+
+## 2026-12-22: claimed
+Thread "Work the backlog, lane 1 of 3 (evening)".
