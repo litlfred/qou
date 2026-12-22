@@ -35,6 +35,7 @@ import BraidKnotOctonion.FigureEightDeformedMeridianWinding
 import BraidKnotOctonion.FourOneQZeilbergerBarParity
 import BraidKnotOctonion.G2FrameDimensions
 import BraidKnotOctonion.GBRewriteDifferential
+import BraidKnotOctonion.GBSpectralSequenceLimitPage
 import BraidKnotOctonion.GeneratedCertified
 import BraidKnotOctonion.GeneratedCertifiedHigh
 import BraidKnotOctonion.GeneratedCusp
@@ -58,7 +59,9 @@ import BraidKnotOctonion.HookLengthFormula
 import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
 import BraidKnotOctonion.IdentityIHLFBridge
 import BraidKnotOctonion.IntegralSeminormalJucysMurphy
+import BraidKnotOctonion.JonesMarkovTraceAllStrands
 import BraidKnotOctonion.JonesMobiusDiagonal
+import BraidKnotOctonion.JucysMurphySpectrum
 import BraidKnotOctonion.KashaevWindowIndex
 import BraidKnotOctonion.KeystoneDefectGeneral
 import BraidKnotOctonion.KnotOperatorRecurrence
@@ -609,7 +612,6 @@ import QOU.BraidsAndKnots.GBSpectralSequenceFiltration
 import QOU.BraidsAndKnots.GBSpectralSequenceFirstPage
 import QOU.BraidsAndKnots.GBSpectralSequenceHecke
 import QOU.BraidsAndKnots.GBSpectralSequenceHeckeExists
-import QOU.BraidsAndKnots.GBSpectralSequenceLimitPage
 import QOU.BraidsAndKnots.GBSpectralSequencePerm
 import QOU.BraidsAndKnots.GLnKZAlgebra
 import QOU.BraidsAndKnots.GLnResidues

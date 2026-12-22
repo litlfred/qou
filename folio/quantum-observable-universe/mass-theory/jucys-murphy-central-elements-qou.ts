@@ -32,6 +32,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-22",
+      body: "`lean.ref` now points at `jm_esymm_central_and_spectrum` (`lean/BraidKnotOctonion/JucysMurphySpectrum.lean`), which proves the spectrum as well as the centrality, for every $n$ and every degree $\\ell$: on the seminormal representation of shape $\\lambda \\vdash n$, $e_\\ell(J_1, \\dots, J_n)$ is the scalar $e_\\ell(\\{q^{2c(\\square)} : \\square \\in \\lambda\\})$. Centrality holds over any commutative ring in which $q$ is a unit; the spectrum also needs every $1 - q^m$, $m \\neq 0$, to be a unit. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. Bean qou-x1ex. This supersedes the notes below, which describe the spectrum as cited; the `HeckeJMSpectrum` structure that assumes it stays in the sibling file.",
+    },
+    {
+      kind: "status",
       date: "2026-12-09",
       body: "While commutation and symmetric-polynomial centrality of the multiplicative Jucys–Murphy elements in $H_n(q)$ are proved in Lean (`jm_elements_commute_hecke`, `jm_esymm_central_hecke`), their closed-form content spectrum $e_\\ell(\\{q^{2c(\\square)} : \\square \\in \\lambda\\})$ on each Specht/Wedderburn block is cited (`provedIn`) to Mathas Ch. 3, Thm. 3.20 and Cor. 3.29 (after Murphy 1992).",
     },
@@ -40,7 +45,7 @@ export default proposition({
   title:
     "Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block",
   lean: {
-    ref: "qou:QOU.BraidKnot.jm_esymm_central_hecke",
+    ref: "qou:QOU.SchurWeyl.JucysMurphySpectrum.jm_esymm_central_and_spectrum",
     validation: "not_checked",
   },
   uses: ["rem:hecke-algebra-from-braiding"],

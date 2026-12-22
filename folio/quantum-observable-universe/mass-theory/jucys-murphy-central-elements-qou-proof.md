@@ -1,3 +1,5 @@
+Two facts are needed. The symmetric polynomials are central because each generator $\sigma_k$ commutes with the sum and the product of the two elements it relates. Their value on a block can be read off in the seminormal basis, where every $J_k$ is diagonal, and it is the same on every basis vector because a standard tableau of shape $\lambda$ visits each cell of $\lambda$ exactly once.
+
 Write $h = q - q^{-1}$. The Hecke relation gives
 $\sigma_k^{-1} = \sigma_k - h$.
 
@@ -27,37 +29,37 @@ Also $\sigma_k J_k J_{k+1} = J_{k+1}\sigma_k^{-1}\,\sigma_k J_k \sigma_k
 = J_{k+1} J_k \sigma_k = J_k J_{k+1}\sigma_k$, using Step 1.
 Hence $P_\ell \in Z(H_n(q))$ for all $1 \le \ell \le n$.
 
-**Step 3: Spectrum on Wedderburn blocks.** The seminormal
-basis $\{v_T\}_T$ (T = standard Young tableau of shape
-$\lambda$) diagonalises every $J_k$:
+**Step 3: The spectrum on the blocks.** For generic $q$ the block $V_\lambda$ has the [seminormal basis](#prop:hoefsmit-seminormal-form) $\{v_T\}$, indexed by the standard tableaux $T$ of shape $\lambda$. Let $\square_k(T)$ be the cell of $T$ containing $k$. We show by induction on $k$ that
 
 $$
-  J_k v_T = q^{2 c(\square_k(T))}\, v_T
+  J_k v_T = q^{2 c(\square_k(T))}\, v_T .
 $$
 
-(at $n = 2$: $J_2 = \sigma_1^2$ has eigenvalues $q^2$ and $q^{-2}$,
-the contents $\pm 1$)
+For $k = 1$ the cell is $(1,1)$, of content $0$, and $J_1 = 1$. For the step, write $c_k = c(\square_k(T))$ and $d = c_{k+1} - c_k$. The diagonal entry of $\sigma_k$ at $v_T$ is $a(d) = (q - q^{-1})/(1 - q^{-2d})$.
 
-where $\square_k(T)$ is the cell of $T$ containing $k$ and
-$c(\square) = j - i$. (This is the Hoefsmit–Wenzl formula;
-see Kassel 1995 §VI.6 for the $H_n(q)$ version.)
+If exchanging $k$ and $k+1$ does not give a standard tableau, the two numbers are neighbours in a row or a column, so $d = \pm 1$ and $\sigma_k v_T = a(d) v_T$ with $a(1) = q$, $a(-1) = -q^{-1}$. Then $J_{k+1} v_T = a(d)^2 q^{2c_k} v_T = q^{2(c_k + d)} v_T$, as claimed.
 
-The seminormal basis decomposes $V_\lambda$ as a direct sum
-over standard tableaux of shape $\lambda$. Symmetric polynomials
-in $\{q^{2c(\square_k(T))} : k = 1, \ldots, n\}$ depend only on
-the multiset of contents — which is the multiset
-$\{c(\square) : \square \in \lambda\}$, *independent* of the
-particular tableau $T$. Hence
+Otherwise let $T'$ be the exchanged tableau. On the plane spanned by $v_T, v_{T'}$ the operator $J_k$ is diagonal with entries $q^{2c_k}$ and $q^{2c_{k+1}}$, by the induction hypothesis applied to both tableaux. The claim is that $\sigma_k J_k \sigma_k$ is diagonal with the two entries exchanged. Since $\sigma_k^{-1} = \sigma_k - h$, this is the same as
+
+$$
+  \sigma_k \begin{pmatrix} q^{2c_k} & 0 \\ 0 & q^{2c_{k+1}} \end{pmatrix}
+  = \begin{pmatrix} q^{2c_{k+1}} & 0 \\ 0 & q^{2c_k} \end{pmatrix} (\sigma_k - h).
+$$
+
+The off-diagonal entries of the two sides agree whatever the entries of $\sigma_k$ are. The diagonal entries agree when $a(d)\, q^{2c_k} = q^{2c_{k+1}}(a(d) - h)$, that is $a(d)(1 - q^{-2d}) = h$, which is the formula for $a(d)$; the second diagonal entry is the same statement with $-d$ in place of $d$. At $n = 2$ this says that $J_2 = \sigma_1^2$ has the eigenvalues $q^2$ and $q^{-2}$, for the contents $\pm 1$.
+
+**Step 4: The symmetric polynomials.** All the $J_k$ are diagonal in the basis $\{v_T\}$, so $P_\ell$ is too, and
 
 $$
   P_\ell v_T =
-  e_\ell\!\left(\{q^{2c(\square)} : \square \in \lambda\}\right)
-  v_T
+  e_\ell\bigl(q^{2c(\square_1(T))}, \dots, q^{2c(\square_n(T))}\bigr)\, v_T .
 $$
 
-acts as the same scalar $c_\ell(\lambda)$ on every $v_T$
-of shape $\lambda$.
+The numbers $1, \dots, n$ fill the cells of $\lambda$ once each. So the arguments, taken together, are the multiset $\{q^{2c(\square)} : \square \in \lambda\}$, and only their order depends on $T$. Since $e_\ell$ is symmetric,
 
-By Schur's lemma (each $V_\lambda$ is irreducible), this is
-the unique scalar action of the central element $P_\ell$ on
-$V_\lambda$. $\square$
+$$
+  P_\ell v_T =
+  e_\ell\!\left(\{q^{2c(\square)} : \square \in \lambda\}\right) v_T = c_\ell(\lambda)\, v_T
+$$
+
+for every $T$, and $P_\ell$ is the scalar $c_\ell(\lambda)$ on $V_\lambda$. $\square$
