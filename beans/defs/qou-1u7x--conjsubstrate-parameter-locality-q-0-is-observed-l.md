@@ -2,7 +2,7 @@
 # qou-1u7x
 $schema: bean/1.0.0
 title: 'conj:substrate-parameter-locality — q_0 is observed-local (not derived); state d log(O_i)/d log q_0 co-variation as the falsifiable varying-constants signature (Webb alpha / quasar mu bounds). NOT yet in corpus.'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -29,3 +29,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Re-measured 2026-12-22 on main (34df18fb90d)
 
 The Lean landed on main without PR #8158 (closed unmerged): `QOU/Observations/SubstrateParameterLocality.lean`, 0 `sorry` (`kappaMu_eq_neg_two_cq`, `linear_response_covariation_eliminates_dq`, ...). No content block cites it: `grep` for `parameter-locality` over `folio/**/*.ts` finds nothing, so the title's "NOT yet in corpus" still holds. Adding the conjecture block is a content change: offered on an owner card from drain lane D3 (thread "Prove the 3D binding network conjectures"). Name it with *aether*, not substrate (owner ruling).
+
+## 2026-12-22 claim (thread "Prove the 3D binding network conjectures")
+
+Claimed after the owner tapped "Do all three" on the drain card. Draft PR to follow.
