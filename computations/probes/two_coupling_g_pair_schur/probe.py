@@ -5,6 +5,7 @@ import mpmath as mp
 from mpmath import mpf, matrix
 from qou_substrate.precision import set_compute_dps
 import tetrahedral_3d_simplicial_binding as T
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 set_compute_dps(30)
 HERE = pathlib.Path(__file__).resolve().parent
 r = json.loads((HERE.parent / "two_coupling_scale_g" / "result.json").read_text(), parse_float=str)
@@ -46,4 +47,4 @@ for tag, wt in (("weighted", True), ("unweighted_control", False)):
                 "spread_g_over_inv_mean_R": mp.nstr(spread([x / c[1] for x, c in zip(g, C)]), 6)}
 out["control_1_over_Aminus1_spread"] = mp.nstr(spread([x * (a - 1) for x, a in zip(g, bands)]), 6)
 out["pass_bar_1.3"] = bool(min(mpf(out["weighted"]["spread_g_over_Ceff"]), mpf(out["weighted"]["spread_g_over_inv_mean_R"])) <= mpf("1.3"))
-(HERE / "result.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out, indent=1))
+(HERE / "result.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default)); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

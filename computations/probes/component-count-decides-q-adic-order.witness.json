@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-20T15:40:27.438958+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "computedAt": "2026-12-20T22:16:39.078499+00:00",
+  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
   "assertions": [
     {
       "name": "τ(w₃)_for_the_corpus_band_word_matches_the_Lean_closed_form_(4+h²−3h⁴−h⁶)/(h²+4)",
@@ -86,26 +86,29 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 6,
   "computation": "component-count-decides-q-adic-order",
   "scriptFile": "component_count_decides_q_adic_order_probe.py",
-  "scriptHash": "37799a42b6a6",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "60584662fa7d",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

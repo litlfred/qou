@@ -43,4 +43,10 @@ export default remark({
         "Consolidated audit record: [docs/audits/2026-07-14-model-g-consolidated-record.md](../../../docs/audits/2026-07-14-model-g-consolidated-record.md) (rounds 4–7: #3780/#3784/#3786/#3789). Promoted to a content block per owner direction with STRICT phenomenological labelling — the fit is recorded, not laundered as a derivation. The ab-initio piece for the cluster bases is the separate bond-count tower (³H ≈ −0.16%; ⁴He open, the Vol₄ census gap).",
     },
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/deltalambda/inter_cluster_bond_term_probe.py",
+    witness: "computations/deltalambda/inter-cluster-bond-term.witness.json",
+    status: "experimental",
+  },
 });

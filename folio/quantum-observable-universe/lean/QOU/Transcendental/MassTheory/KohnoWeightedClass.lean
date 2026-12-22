@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KohnoWeighted
+import QOU.Transcendental.MassTheory.KohnoWeighted.BraidTraceEqKz
 import BraidKnotOctonion.MassTraceMarkovClass
 
 set_option autoImplicit false

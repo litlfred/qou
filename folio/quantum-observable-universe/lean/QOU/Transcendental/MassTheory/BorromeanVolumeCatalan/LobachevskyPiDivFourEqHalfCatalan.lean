@@ -3,6 +3,7 @@ import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.PairwiseDisti
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 import QOU.Transcendental.MassTheory.CatalanClausenBridge
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Analysis.SpecificLimits.Basic

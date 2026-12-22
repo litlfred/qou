@@ -60,7 +60,7 @@ is the content of `PolyhedralDomination.Face`, and picking the face is picking
 which bound you get.
 
 **Worked calibration of exactly that, already in the corpus.** The Morgan–Voyce
-continuant of the lepton tower ([`lepton-continuant-recurrence`](../../../quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.md))
+continuant of the lepton tower ([`lepton-continuant-recurrence`](../../../quantum-observable-universe/particles-defined/lepton-continuant-recurrence.md))
 is `b_{n+1} = h·b_n + b_{n-1}` with `h = q − q⁻¹` — constant kernel, slope 0, in
 scope here. The `ℓ¹` face gives `R = 1 + |h| ≈ 1.209` at `q₀`. The *sharp* face
 gives the characteristic roots of `x² − (q−q⁻¹)x − 1`, which are exactly `q` and

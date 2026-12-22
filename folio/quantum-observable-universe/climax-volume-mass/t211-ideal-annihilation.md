@@ -1,4 +1,4 @@
-The torus knot $T_{2,11}$ claims Seifert genus $g = 5 > 4$ and represents the **first excluded generator** — the knot that would furnish a fourth lepton generation if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ ([genus-filtration ideal](#prop:genus-filtration-ideal)). The Hecke coefficient $a_{11}(u) = u^5 + 9u^4 + \cdots$ asserts degree $5 > 4$, forcing $a_{11} \in (u^5)$.
+The torus knot $T_{2,11}$ claims Seifert genus $g = 5 > 4$ and represents the **first excluded generator** — the knot that would extend the torus-knot generator set if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ ([genus-filtration ideal](#prop:genus-filtration-ideal)). The Hecke coefficient $a_{11}(u) = u^5 + 9u^4 + \cdots$ asserts degree $5 > 4$, forcing $a_{11} \in (u^5)$.
 
 This remark maps the **consequences** of that algebraic annihilation across the jet bundle, shell structure, and symmetry group.
 

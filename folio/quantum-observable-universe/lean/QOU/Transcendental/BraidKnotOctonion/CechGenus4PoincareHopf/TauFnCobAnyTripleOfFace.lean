@@ -1,83 +1,89 @@
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf.TauFnCobOnFace
 import QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf
 
-/-! Chain step of `QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf`: `tauFn_cob_any_triple_of_face`. Statement and proof unchanged. -/
+/-! Chain step of `QOU.Transcendental.BraidKnotOctonion.CechGenus4PoincareHopf`: `tauFn_cob_any_triple_of_face`, stated for any valid `TriSurface`. -/
+
+set_option autoImplicit false
 
 open CategoryTheory Opposite TopologicalSpace
-namespace CentralExtension.Cech.Genus4
+
+namespace CentralExtension.Cech.TriSurface
+
+variable {nV nE nF : ℕ} (S : TriSurface nV nE nF) [NeZero nF] [hS : S.Valid]
+
 open CechGerbe
 
-theorem tauFn_cob_any_triple_of_face (f : Fin 50) {i j k : Fin 19}
-    (hi : i ∈ face4 f) (hj : j ∈ face4 f) (hk : k ∈ face4 f)
-    (x : Surf) (hxi : x ∈ U4 i) (hxj : x ∈ U4 j) (hxk : x ∈ U4 k) :
-    tauFn i j x.1 + tauFn j k x.1 - tauFn i k x.1 = (tripleChernOnFace f i j k : ℝ) := by
+theorem tauFn_cob_any_triple_of_face (f : Fin nF) {i j k : Fin nV}
+    (hi : i ∈ S.face f) (hj : j ∈ S.face f) (hk : k ∈ S.face f)
+    (x : S.Surf) (hxi : x ∈ S.openStar i) (hxj : x ∈ S.openStar j) (hxk : x ∈ S.openStar k) :
+    S.tauFn i j x.1 + S.tauFn j k x.1 - S.tauFn i k x.1 = (S.tripleChernOnFace f i j k : ℝ) := by
   by_cases hdeg : i = j ∨ j = k ∨ i = k
-  · rw [tripleChernOnFace, if_pos hdeg, Int.cast_zero]
+  · rw [TriSurface.tripleChernOnFace, if_pos hdeg, Int.cast_zero]
     rcases hdeg with rfl | rfl | rfl
-    · rw [tauFn_self]; ring
-    · rw [tauFn_self]; ring
-    · rw [tauFn_antisymm j i, tauFn_self]; ring
-  · rw [tripleChernOnFace, if_neg hdeg]
+    · rw [S.tauFn_self]; ring
+    · rw [S.tauFn_self]; ring
+    · rw [S.tauFn_antisymm j i, S.tauFn_self]; ring
+  · rw [TriSurface.tripleChernOnFace, if_neg hdeg]
     push_neg at hdeg
     obtain ⟨hij, hjk, hik⟩ := hdeg
-    simp only [face4, Finset.mem_insert, Finset.mem_singleton] at hi hj hk
+    simp only [TriSurface.face, Finset.mem_insert, Finset.mem_singleton] at hi hj hk
     rcases hi with rfl | rfl | rfl <;> rcases hj with rfl | rfl | rfl <;>
       rcases hk with rfl | rfl | rfl
     all_goals (try exact absurd rfl hij)
     all_goals (try exact absurd rfl hjk)
     all_goals (try exact absurd rfl hik)
-    -- 6 permutations of (fA f, fB f, fC f):
+    -- 6 permutations of (S.fA f, S.fB f, S.fC f):
     · -- (A, B, C)
       rw [if_pos (Or.inl ⟨rfl, rfl, rfl⟩)]
-      exact tauFn_cob_on_face f x hxi hxj hxk
+      exact S.tauFn_cob_on_face f x hxi hxj hxk
     · -- (A, C, B)
-      obtain ⟨dab, dbc, dac⟩ := face_distinct f
-      have hf : ¬ ((fA f = fA f ∧ fC f = fB f ∧ fB f = fC f) ∨
-          (fA f = fB f ∧ fC f = fC f ∧ fB f = fA f) ∨
-          (fA f = fC f ∧ fC f = fA f ∧ fB f = fB f)) := by
+      obtain ⟨dab, dbc, dac⟩ := hS.face_distinct f
+      have hf : ¬ ((S.fA f = S.fA f ∧ S.fC f = S.fB f ∧ S.fB f = S.fC f) ∨
+          (S.fA f = S.fB f ∧ S.fC f = S.fC f ∧ S.fB f = S.fA f) ∨
+          (S.fA f = S.fC f ∧ S.fC f = S.fA f ∧ S.fB f = S.fB f)) := by
         rintro (⟨_, h, _⟩ | ⟨h, _, _⟩ | ⟨h, _, _⟩)
         · exact dbc h.symm
         · exact dab h
         · exact dac h
       rw [if_neg hf, Int.cast_neg]
-      have hbase := tauFn_cob_on_face f x hxi hxk hxj
-      rw [tauFn_antisymm (fB f) (fC f)]
+      have hbase := S.tauFn_cob_on_face f x hxi hxk hxj
+      rw [S.tauFn_antisymm (S.fB f) (S.fC f)]
       linarith
     · -- (B, A, C)
-      obtain ⟨dab, dbc, dac⟩ := face_distinct f
-      have hf : ¬ ((fB f = fA f ∧ fA f = fB f ∧ fC f = fC f) ∨
-          (fB f = fB f ∧ fA f = fC f ∧ fC f = fA f) ∨
-          (fB f = fC f ∧ fA f = fA f ∧ fC f = fB f)) := by
+      obtain ⟨dab, dbc, dac⟩ := hS.face_distinct f
+      have hf : ¬ ((S.fB f = S.fA f ∧ S.fA f = S.fB f ∧ S.fC f = S.fC f) ∨
+          (S.fB f = S.fB f ∧ S.fA f = S.fC f ∧ S.fC f = S.fA f) ∨
+          (S.fB f = S.fC f ∧ S.fA f = S.fA f ∧ S.fC f = S.fB f)) := by
         rintro (⟨h, _, _⟩ | ⟨_, h, _⟩ | ⟨h, _, _⟩)
         · exact dab h.symm
         · exact dac h
         · exact dbc h
       rw [if_neg hf, Int.cast_neg]
-      have hbase := tauFn_cob_on_face f x hxj hxi hxk
-      rw [tauFn_antisymm (fA f) (fB f)]
+      have hbase := S.tauFn_cob_on_face f x hxj hxi hxk
+      rw [S.tauFn_antisymm (S.fA f) (S.fB f)]
       linarith
     · -- (B, C, A)
       rw [if_pos (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))]
-      have hbase := tauFn_cob_on_face f x hxk hxi hxj
-      rw [tauFn_antisymm (fA f) (fC f), tauFn_antisymm (fA f) (fB f)]
+      have hbase := S.tauFn_cob_on_face f x hxk hxi hxj
+      rw [S.tauFn_antisymm (S.fA f) (S.fC f), S.tauFn_antisymm (S.fA f) (S.fB f)]
       linarith
     · -- (C, A, B)
       rw [if_pos (Or.inr (Or.inr ⟨rfl, rfl, rfl⟩))]
-      have hbase := tauFn_cob_on_face f x hxj hxk hxi
-      rw [tauFn_antisymm (fA f) (fC f), tauFn_antisymm (fB f) (fC f)]
+      have hbase := S.tauFn_cob_on_face f x hxj hxk hxi
+      rw [S.tauFn_antisymm (S.fA f) (S.fC f), S.tauFn_antisymm (S.fB f) (S.fC f)]
       linarith
     · -- (C, B, A)
-      obtain ⟨dab, dbc, dac⟩ := face_distinct f
-      have hf : ¬ ((fC f = fA f ∧ fB f = fB f ∧ fA f = fC f) ∨
-          (fC f = fB f ∧ fB f = fC f ∧ fA f = fA f) ∨
-          (fC f = fC f ∧ fB f = fA f ∧ fA f = fB f)) := by
+      obtain ⟨dab, dbc, dac⟩ := hS.face_distinct f
+      have hf : ¬ ((S.fC f = S.fA f ∧ S.fB f = S.fB f ∧ S.fA f = S.fC f) ∨
+          (S.fC f = S.fB f ∧ S.fB f = S.fC f ∧ S.fA f = S.fA f) ∨
+          (S.fC f = S.fC f ∧ S.fB f = S.fA f ∧ S.fA f = S.fB f)) := by
         rintro (⟨h, _, _⟩ | ⟨h, _, _⟩ | ⟨_, h, _⟩)
         · exact dac h.symm
         · exact dbc h.symm
         · exact dab h.symm
       rw [if_neg hf, Int.cast_neg]
-      have hbase := tauFn_cob_on_face f x hxk hxj hxi
-      rw [tauFn_antisymm (fB f) (fC f), tauFn_antisymm (fA f) (fB f), tauFn_antisymm (fA f) (fC f)]
+      have hbase := S.tauFn_cob_on_face f x hxk hxj hxi
+      rw [S.tauFn_antisymm (S.fB f) (S.fC f), S.tauFn_antisymm (S.fA f) (S.fB f), S.tauFn_antisymm (S.fA f) (S.fC f)]
       linarith
 
-end CentralExtension.Cech.Genus4
+end CentralExtension.Cech.TriSurface

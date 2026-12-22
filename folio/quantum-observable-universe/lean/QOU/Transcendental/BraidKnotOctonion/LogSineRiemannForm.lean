@@ -64,6 +64,7 @@ Audit: `docs/audits/2026-08-19-l41-was-already-proved-on-main.md`.
 -/
 
 import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart
+import QOU.Transcendental.BraidKnotOctonion.LogSineSmoothPart.SmoothDefectSqueeze
 
 namespace QOU.Knot.FigureEightVolume
 

@@ -273,3 +273,15 @@ Literature/corpus: Jimbo q-Schur-Weyl; Wigner SU(4); corpus edge-isospin-channel
 | T3 one doublet fits deuteron AND the like-pair count (27 share 0.7606 vs y_(2), 1.05 %) | fails: the count needs like pair -> y_(2) (isospin), the deuteron needs spin; spin would send the like pair to y_(1,1) (208 % off) |
 
 Result (scope (a)): no single doublet reproduces both. The corpus Hecke strand is the isospin doublet (derived there), so the deuteron cell holding at 0.084 % is not explained by it; the y_(2)=[3]/[2]^2 identity holds for either doublet and so cannot decide. A decision needs the SU(4) spin-isospin object (class `UqSU4CasimirOfYoungShape`, not written). No Lean class added (nothing derived); nothing wired. Disclosure: the first probe run (wrong e) preceded the prereg commit; the prediction (T3 fails) was written before the corrected run.
+
+## Addendum 17 — SU(4) spin-isospin (Wigner) reframing (prereg 17, scope (a))
+
+Prereg [PREREGISTRATION_SU4.md](../../computations/probes/pairing_strand_scale/PREREGISTRATION_SU4.md) committed before [su4_probe.py](../../computations/probes/pairing_strand_scale/su4_probe.py). Structural point: in s-wave both the deuteron (S=1,T=0) and the like pair (S=0,T=1) lie in the SAME SU(4) irrep, the 6 (Young [1,1]); the 10 holds (1,1)+(0,0). So one irrep weight cannot give them different weights; they differ only in the sl2 x sl2 branching.
+
+| trial | result |
+|---|---|
+| U1 sl4 shares sym [5]/([2][4]) = 0.6317, anti [3]/([2][4]) = 0.3683 vs y_(2), y_(1,1) | 16.1 %, 48.9 % off: fail |
+| U2 dim_q^{sl4}(6) = 6.2204 vs 2[3] = 6.0874 (sl2 x sl2 branching at one q) | 2.19 % off: fail |
+| U3 | fails structurally (U1 fails) |
+
+Result: the prediction held. The y_(2)=[3]/[2]^2 identity is sl2-specific and does not lift to sl4; a single-q U_q(sl4) trace does not branch to U_q(sl2) x U_q(sl2) q-dimensions. Target for `UqSU4CasimirOfYoungShape`: the class must carry a branching rule 6 -> (1,0)+(0,0..) with weights assigning the deuteron y_(2)-type and like pair y_(1,1)-type weights, or state that they come from the sl2 factors separately. Nothing wired.

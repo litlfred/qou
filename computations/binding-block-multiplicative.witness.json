@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T01:58:02.232379+00:00",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T07:00:00.712216+00:00",
+  "commitSha": "c8987eabca67062b9b72d6d34eef051108bfbc46",
   "assertions": [
     {
       "name": "block_trace_p_equals_lean_trP",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 68,
+  "durationMs": 30,
   "computation": "binding-block-multiplicative",
   "scriptFile": "binding_block_multiplicative.py",
-  "scriptHash": "f9372918dc30",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "dd620cc5e4cd",
+  "scriptCommitSha": "417fabe672f2690062aceab7826464b0f9b214c9",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -45,15 +45,13 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -483,7 +481,17 @@
     ],
     "max_over_min_abs_first_order": "12.3689374639169713256591636904344726217364494285007498563062",
     "all_signs_correct_first_order": true,
-    "verdict": "PARTIAL — max/min^(1) = 12.369, signs correct. T3 pair-term closure pending for finer agreement."
+    "verdict": "PARTIAL — max/min^(1) = 12.369, signs correct. T3 pair-term closure pending for finer agreement.",
+    "upstream_witness_hashes": [
+      {
+        "path": "binding-via-interface-knot.witness.json",
+        "sha256": "10ecad07af9d7b0c6926683a43c9310ab89fcd5e0598d09726372f45686ac9fe",
+        "size_bytes": 14964,
+        "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+        "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+        "computedAt": "2026-12-16T00:55:05.572377+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

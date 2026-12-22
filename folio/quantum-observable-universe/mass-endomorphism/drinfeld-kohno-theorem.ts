@@ -8,6 +8,7 @@ export default proposition({
   cites: ["kohno1987", "drinfeld1990", "kassel1995"],
   tags: ["drinfeld-kohno", "kz-connection", "monodromy", "r-matrix", "classical"],
   authorNotes: [
+    { kind: "status", date: "2026-12-20", body: "Proved in Lean for the defining module $V = \\mathbb{C}^2$ at every generic coupling. `QOU.Mass.KohnoAssembly.kz_conj_jimbo_complex_σ` (`lean/QOU/Transcendental/MassTheory/KohnoAssembly/KzConjJimboComplexSigma.lean`): if $q = e^{2\\pi i \\kappa}$ is not a root of unity, one invertible matrix conjugates every rescaled KZ monodromy generator $e^{2\\pi i\\kappa c}\\,\\theta_\\kappa(\\sigma_j)$ on $(\\mathbb{C}^2)^{\\otimes(m+1)}$ to Jimbo's $\\check R_{j,j+1}(q)$; `kz_conj_jimbo_real` covers every real $q > 0$. The residues are $P - c$ for any scalar $c$, which includes the $\\mathfrak{sl}_2$ Casimir $P - \\tfrac12$ (trace form); the Lean coupling $\\kappa$ (with $q = e^{2\\pi i\\kappa}$) and the statement's $\\lambda$ (with $q = e^{-\\pi i\\lambda}$) differ by a fixed rescaling set by the normalisation of $\\Omega$, which is not formalised. Flatness is `KZHolonomy.kzOp_commute`. `KohnoAssemblyGL.kz_conj_jimboN_complex_σ` gives the same for $\\mathbb{C}^d$ and $\\mathfrak{gl}_d$. Still cited (Kohno 1987; Drinfeld 1990): a general $\\mathfrak{sl}_2$-module $V$ (higher spin), formal $\\lambda$, and roots of unity." },
     { kind: "caveat", date: "2026-12-01", body: "Lean pending: needs KZ connection and monodromy types (no front yet). Tracked in bean rzug." },
   ],
 });

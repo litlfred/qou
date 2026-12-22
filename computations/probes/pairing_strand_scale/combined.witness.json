@@ -28,5 +28,7 @@
   "slope": "0.0",
   "passes": false
  },
- "target_slope": "-0.2332"
+ "target_slope": "-0.2332",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

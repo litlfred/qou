@@ -30,14 +30,14 @@ sys.path.insert(0, str(COMPUTE_DIR / "substrate"))
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp  # noqa: E402
 from mpmath import mpf  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 
 mp.mp.dps = 60
 
 
 def main() -> int:
-    q = mpf(Q_50_DIGIT_STR)  # proton pin
+    q = Q_MP  # proton pin
     qi = 1 / q
     h = q - qi
     hbar = 1 - qi

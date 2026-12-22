@@ -1,9 +1,10 @@
-import MathlibExt.CechGenus4Degree
+import QOU.Core.Cech.TriSurface
 import QOU.Transcendental.BraidKnotOctonion.CechNerveValues
+import QOU.Transcendental.BraidKnotOctonion.CechNerveValues.NvalPull
 import Mathlib.Analysis.Convex.PathConnected
 
 /-!
-# The genus-4 surface as a space, and its open-star cover (route R3, step S2a)
+# A triangulated surface as a space, and its open-star cover (route R3, step S2a)
 
 `Space face` is the geometric realisation of a finite simplicial 2-complex with
 vertices `Fin N` and faces `face : Fin m → Finset (Fin N)`: barycentric points of
@@ -17,8 +18,8 @@ star of a vertex `v` is the set where the `v`-coordinate is positive.
 * `inter_starConvex`, `stars_isPreconnected`: every intersection of stars is
   star-convex about the barycentre of `S`, hence preconnected.
 * `stars_cover`: the stars cover the space.
-* For the genus-4 triangulation of `CechGenus4Nerve` (faces `{fA f, fB f, fC f}`):
-  `connFamily_star` (the star cover is a `ConnFamily`) and
+* For any triangulated surface `S : TriSurface` (faces `{fA f, fB f, fC f}`), on its
+  realisation `S.Surf` with star cover `S.openStar`: `connFamily_star` (a `ConnFamily`) and
   `star3_nonempty_iff` (a triple of stars meets iff the three vertices lie in
   one face).
 
@@ -136,37 +137,45 @@ theorem stars_cover (x : Space face) : ∃ v, x ∈ star face v := by
 
 end Realize
 
-/-! ### The genus-4 instance -/
+end CentralExtension.Cech.Genus4
 
-/-- The genus-4 surface: realisation of the 50-face triangulation. -/
-abbrev Surf := Space face4
+/-! ### The realisation of a triangulated surface -/
+
+namespace CentralExtension.Cech.TriSurface
+
+open Genus4 (Space star star_set_eq stars_isPreconnected stars_cover inter_nonempty_iff)
+
+variable {nV nE nF : ℕ} (S : TriSurface nV nE nF)
+
+/-- The realised surface of `S`. -/
+abbrev Surf := Space S.face
 
 /-- The open-star cover, one open set per vertex. -/
-def U4 : Fin 19 → TopologicalSpace.Opens Surf := star face4
+def openStar : Fin nV → TopologicalSpace.Opens S.Surf := star S.face
 
-theorem U4_inter3 (i j k : Fin 19) :
-    ((U4 i ⊓ U4 j ⊓ U4 k : TopologicalSpace.Opens Surf) : Set Surf) =
-      {x : Surf | ∀ v ∈ ({i, j, k} : Finset (Fin 19)), 0 < x.1 v} := by
-  ext x; simp [U4, star, and_assoc]
+theorem U_inter3 (i j k : Fin nV) :
+    ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k : TopologicalSpace.Opens S.Surf) : Set S.Surf) =
+      {x : S.Surf | ∀ v ∈ ({i, j, k} : Finset (Fin nV)), 0 < x.1 v} := by
+  ext x; simp [TriSurface.openStar, Genus4.star, and_assoc]
 
-theorem U4_inter2 (i j : Fin 19) :
-    ((U4 i ⊓ U4 j : TopologicalSpace.Opens Surf) : Set Surf) =
-      {x : Surf | ∀ v ∈ ({i, j} : Finset (Fin 19)), 0 < x.1 v} := by
-  ext x; simp [U4, star]
+theorem U_inter2 (i j : Fin nV) :
+    ((S.openStar i ⊓ S.openStar j : TopologicalSpace.Opens S.Surf) : Set S.Surf) =
+      {x : S.Surf | ∀ v ∈ ({i, j} : Finset (Fin nV)), 0 < x.1 v} := by
+  ext x; simp [TriSurface.openStar, Genus4.star]
 
-theorem connFamily_star : ConnFamily U4 where
+theorem connFamily_star : ConnFamily S.openStar where
   pre3 i j k := by
-    rw [U4_inter3]; exact stars_isPreconnected face4 _ (by simp)
+    rw [U_inter3]; exact stars_isPreconnected S.face _ (by simp)
   pre2 i j := by
-    rw [U4_inter2]; exact stars_isPreconnected face4 _ (by simp)
+    rw [U_inter2]; exact stars_isPreconnected S.face _ (by simp)
 
-theorem U4_covers (x : Surf) : ∃ v, x ∈ U4 v := stars_cover face4 x
+theorem U_covers (x : S.Surf) : ∃ v, x ∈ S.openStar v := stars_cover S.face x
 
 /-- **Nerve.** Three stars meet iff the three vertices lie in one face. -/
-theorem star3_nonempty_iff (i j k : Fin 19) :
-    ((U4 i ⊓ U4 j ⊓ U4 k : TopologicalSpace.Opens Surf) : Set Surf).Nonempty ↔
-      ∃ f, ({i, j, k} : Finset (Fin 19)) ⊆ face4 f := by
-  rw [U4_inter3, ← inter_nonempty_iff face4 (by simp : ({i, j, k} : Finset (Fin 19)).Nonempty),
+theorem star3_nonempty_iff (i j k : Fin nV) :
+    ((S.openStar i ⊓ S.openStar j ⊓ S.openStar k : TopologicalSpace.Opens S.Surf) : Set S.Surf).Nonempty ↔
+      ∃ f, ({i, j, k} : Finset (Fin nV)) ⊆ S.face f := by
+  rw [U_inter3, ← inter_nonempty_iff S.face (by simp : ({i, j, k} : Finset (Fin nV)).Nonempty),
     ← star_set_eq, Set.image_nonempty]
 
-end CentralExtension.Cech.Genus4
+end CentralExtension.Cech.TriSurface

@@ -19,7 +19,7 @@ read the writhe-10 word, and they fix no value.
 
 namespace QOU.AlphaEM.PhotonElectron
 
-open Matrix QOU.AlphaEM.IotaOdd QOU.AlphaEM.ElectronWord
+open QOU.AlphaEM.IotaOdd QOU.AlphaEM.ElectronWord
 
 variable {K : Type*} [Field K]
 

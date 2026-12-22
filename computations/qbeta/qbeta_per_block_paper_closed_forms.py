@@ -60,18 +60,21 @@ def main() -> None:
     q = sp.Symbol("q", positive=True)
     h = q - 1 / q
     hbar = (q - 1) / q
+    P21 = 2*q**12 - 5*q**10 + 5*q**8 - 5*q**6 + 5*q**4 - 5*q**2 + 2
 
     # Paper's closed forms
     chi_diff_paper = {
         "(3)":     -(q**2 + 1)**2 * (q**2 - 1) / (4 * q),
-        "(2,1)":   -(q**4 + 1) * (q**2 - 1) / (4 * q**3),
+        # canonical alternating-core words (2026-09-05 word ruling); restated
+        # 2026-12-20 (owner card "Restate for current word")
+        "(2,1)":   (q**4 + 1) * (q**2 - 1) * P21 / (4 * q**9),
         "(1,1,1)": -(q**2 + 1)**2 * (q**2 - 1) / (4 * q**5),
     }
 
     # Cleaner form factoring ℏ_q out
     chi_diff_clean = {
         "(3)":     -(q**2 + 1)**2 * (q + 1) * hbar / 4,
-        "(2,1)":   -(q**4 + 1) * (q + 1) * hbar / (4 * q**2),
+        "(2,1)":   (q**4 + 1) * (q + 1) * hbar * P21 / (4 * q**8),
         "(1,1,1)": -(q**2 + 1)**2 * (q + 1) * hbar / (4 * q**4),
     }
 

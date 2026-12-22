@@ -3,8 +3,8 @@ import QOU.BraidsAndKnots.GBSpectralSequenceHeckeExists
 /-!
 # `QOU.BraidKnot.FirstPage.PermLength` — the symmetric group with the inversion length is Coxeter length data
 
-LaTeX label: `rem:gb-spectral-sequence-first-page` (interpreting `prop:gb-spectral-sequence`;
-bean `qou-6ks0`). `GBSpectralSequenceHecke` proves the first-page statement for any
+LaTeX label: `prop:gb-spectral-sequence`, part (2)
+(bean `qou-6ks0`). `GBSpectralSequenceHecke` proves the first-page statement for any
 `CoxeterLengthData W I` carrying Hecke structure constants. This file supplies that data for
 the symmetric group `S_{n+1} = Equiv.Perm (Fin (n+1))` with no Coxeter presentation: the
 simple reflections are the adjacent transpositions `s_k = (k k+1)`, `k : Fin n`, and the

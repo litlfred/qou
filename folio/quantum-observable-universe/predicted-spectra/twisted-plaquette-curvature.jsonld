@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-twisted-plaquette-curvature",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twisted-plaquette-curvature",
+  "kind": "proposition",
+  "title": "Curvature of a twisted face is the holonomy minus one",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-curved-hodge-dirac-square",
+    "papers/quantum-observable-universe/blocks/prop-cellular-dirac-bridge"
+  ],
+  "tags": [
+    "dirac",
+    "curvature",
+    "holonomy",
+    "peierls",
+    "twist",
+    "cell-complex"
+  ],
+  "leanRef": "qou:QOU.Observations.TwistedCellDirac.plaquette_flat_iff",
+  "text": "twisted-plaquette-curvature.md",
+  "provenance": "authored"
+}

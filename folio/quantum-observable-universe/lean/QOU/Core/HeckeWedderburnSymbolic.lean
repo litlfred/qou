@@ -22,8 +22,8 @@ every seminormal representation (`IsPrimIdem`: `E_l v_m = δ_{ml} v_m`), then
 `tr(E_l E_{l'}) = δ_{ll'} w_{λ(l)}`. The hypothesis is met in `H_2(2)` by
 `E_{(2)} = (σ + q⁻¹)/(q + q⁻¹)` and `E_{(1,1)} = (q − σ)/(q + q⁻¹)` (`isPrimIdem_row`,
 `isPrimIdem_col`, checked in the kernel). That such elements exist in `H_{n+1}(q)` for every
-tableau is Hoefsmit's and Ram's construction ([hoefsmit1974], [ram1997] §3); it is not proved
-here, which is item 2 of `qou-ja3t`.
+tableau is Hoefsmit's and Ram's construction ([hoefsmit1974], [ram1997] §3), proved in
+`QOU.Core.HeckeIdempotentExistence` (item 2 of `qou-ja3t`).
 -/
 
 set_option autoImplicit false
