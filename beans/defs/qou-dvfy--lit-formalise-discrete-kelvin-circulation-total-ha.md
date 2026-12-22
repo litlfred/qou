@@ -2,11 +2,11 @@
 # qou-dvfy
 $schema: bean/1.0.0
 title: 'Lit-formalise: discrete Kelvin circulation (total + harmonic) as content block'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T16:27:37Z
-updated_at: 2026-12-22T15:11:57Z
+updated_at: 2026-12-22T19:20:00Z
 parent: qou-i6e2
 ---
 
@@ -28,3 +28,5 @@ Written as part of prop:discrete-energy-circulation (statement, proof, remark, L
 ## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 PR #17325 open (issue #17324). The decision record is DR-1178, not DR-1171.
+
+2026-12-22: done, merged in PR #17325 (ef4f724a03).
