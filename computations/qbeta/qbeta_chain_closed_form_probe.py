@@ -140,8 +140,13 @@ R_NUM = (_q**22 + _q**20 + 2*_q**18 + 2*_q**16 + 3*_q**14 + 2*_q**12
          + _q**10 - _q**8 - _q**4 - _q**2 - 1)
 R_DEN = 4*_q**6*(_q**6 + 3*_q**4 + 3*_q**2 + 1)
 
+# Grouped-era pair (qou-4383): matches MEAS_FREE, MEAS_ATOM, and MEAS_FREE_HOMOG
+# below. Previously line 144 read cross-check-trM-wenzl-lr-1ppb.witness.json
+# rows[7], which moved to canonical borromean t_n = 0.4751335... and broke
+# T_P^Z * T_N^N by mixing borromean t_n with grouped t_p and grouped MEAS_FREE
+# (bean qou-gq09; canonical borromean factorisation is verified in docstring).
 T_P = mp.mpf("1.1457596924573008697")
-T_N = mp.mpf(json.loads((Path(__file__).resolve().parents[1] / "cross-check-trM-wenzl-lr-1ppb.witness.json").read_text())["rows"][7]["value_a"])
+T_N = mp.mpf("0.98774368811580957163")
 # measured on pure-proton chains, n = 3, 6, 9
 # A = 1 and A = 2 are what r(q) was DERIVED from; A = 3 and A = 4 are
 # out-of-sample predictions. A = 4 cost 1958.9 s (33 min) by the matrix route.

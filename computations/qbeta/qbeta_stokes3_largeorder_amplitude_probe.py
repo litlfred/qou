@@ -55,6 +55,10 @@ import subprocess
 import sys
 
 import mpmath as mp
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 DPS = 300
 mp.mp.dps = DPS
@@ -237,7 +241,7 @@ def main() -> int:
         pnum, pden = mp.pade(b_coeffs, L, L)
         # roots of denominator = poles of B
         poly = [pden[i] for i in range(len(pden))]
-        roots = mp.polyroots(list(reversed(poly)), maxsteps=200, extraprec=200)
+        roots = poly_roots(list(reversed(poly)))
         roots = sorted(roots, key=lambda z: abs(z))
         print(f"  diagonal Padé [{L}/{L}] pole moduli (nearest first):")
         for z in roots[:4]:

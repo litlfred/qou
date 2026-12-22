@@ -58,6 +58,7 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import json
 import math
 import os
 import subprocess
@@ -78,9 +79,6 @@ KAPPA_EXACT_PRIOR = {
     4: sp.Rational(98, 729) * sp.pi ** 4,
     5: sp.Rational(110011, 688905) * sp.sqrt(3) * sp.pi ** 5,
 }
-# Today's kappa5-exact extraction numerics (40 / 33 confident digits).
-KAPPA5_NUMERIC = "84.6421656050384435275283130292"
-KAPPA6_NUMERIC = "676.946678964105031492781861098"
 
 
 def _repo_root():
@@ -91,6 +89,21 @@ def _repo_root():
             return d
         d = os.path.dirname(d)
     raise RuntimeError("repo root not found")
+
+
+# Load full 40/33-digit extraction strings directly from the committed
+# qbeta-ohtsuki-kappa5-exact witness (fixes prior 30-digit truncation that
+# could never satisfy the 1e-38 tolerance; bean qou-gq09).
+with open(
+    os.path.join(
+        _repo_root(),
+        "docs", "audits", "scripts", "qbeta-ohtsuki-kappa5-exact.witness.json",
+    ),
+    encoding="utf-8",
+) as _kf:
+    _k5_rungs = json.load(_kf)["result"]["rungs"]
+KAPPA5_NUMERIC = _k5_rungs["5"]["kappa"]
+KAPPA6_NUMERIC = _k5_rungs["6"]["kappa"]
 
 
 def _head_sha():

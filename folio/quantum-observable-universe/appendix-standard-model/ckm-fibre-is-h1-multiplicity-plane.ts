@@ -18,6 +18,7 @@ export default proposition({
   },
   tags: ["appendix", "standard-model", "ckm", "brings-surface", "hodge"],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: **Formalisation.** The plane algebra is checked over any commutative ring, with no fractions, in `QOU.StandardModel.BringMultiplicityPlane`: item 1 is `reflection_normal_form`, item 2 is `hodgeJ_centraliser`, the intertwiner $Q$ of item 3 is `reflection_intertwiner`, and the opposite case is `hodgeJ_intertwines_opposite`. The weighted cup of item 4 is `two_vacuumE_eq_cup_weight` in `QOU.StandardModel.CkmVacuumMirrorDeck`. The character" },
     {
       kind: "status",
       date: "2026-12-22",
