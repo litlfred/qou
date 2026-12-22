@@ -6,7 +6,7 @@ Date 2026-12-19. Preregistration: `2026-12-19-all-four-attacks-preregistration.m
 
 ## A2. ln k₀(nS) from the so(4,2) double integral (held)
 
-Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_so42_probe.py`. The route is Maclay 2023 (arXiv 2305.18229, eqs. 297–302) and Alber 2026 (arXiv 2604.06806, eqs. 25–32), in the dipole approximation.
+Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_so42_probe.py` (retired to fsh-guts 2026-12-22, `fsh-guts/retired-probes/hydrogen_spectral_algebra/`: it is a numerical cross-check, and the certified series below replaces it). The route is Maclay 2023 (arXiv 2305.18229, eqs. 297–302) and Alber 2026 (arXiv 2604.06806, eqs. 25–32), in the dipole approximation.
 - The only inputs are the SU(1,1) matrix element of the evolution in boost time and the ladder E_n = −1/(2n²).
 - There is no sum over intermediate states.
 - The ln N regularisation comes from F → 2N, which gives ln k₀ = −(1/N)∫₀^∞ (F − 2N) dφ − 2 ln N.
@@ -79,7 +79,7 @@ Probe: `bethe_log_slope_probe.py`. The model slope with the so(4,2) S-state valu
 
 ## L1–L3. Dilog (Bloch–Wigner) layer vs Γ/γ layer (rerun on corrected values: no relation)
 
-Preregistration: `2026-12-19-bloch-and-layer-preregistration.md`. Probe: `bethe_log_layer_pslq_probe.py`. Inputs: 1S is the series value to 90 digits; 2S is the corrected so(4,2) value to 45 digits.
+Preregistration: `2026-12-19-bloch-and-layer-preregistration.md`. Probe: `bethe_log_layer_pslq_probe.py` (retired to fsh-guts 2026-12-22, `fsh-guts/retired-probes/hydrogen_spectral_algebra/`: it is a numerical cross-check, and the certified series below replaces it). Inputs: 1S is the series value to 90 digits; 2S is the corrected so(4,2) value to 45 digits.
 
 | test | basis | digits, bound | result |
 |---|---|---|---|
@@ -146,6 +146,29 @@ and Σ_k (2 − G(kε))/k = Σ_k (2e^{−4kε} − 8kε e^{−4kε})/k = −2 ln
 
 The constant read off numerically is reproduced exactly. Status: derived (an analytic argument with the error bounds sketched above), checked to 32 digits against the independent so(4,2) route. It is not formalised. A Lean proof would need the uniform convergence on [ε, 1] and the remainder bound. The 2 comes from the boundary weight 8t e^{−4t}, and 4 ln 2 = 2 ln 4 comes from the scale 4ky of (1−y)^{2k}/(1+y)^{2k} ≈ e^{−4ky}.
 
+## A proved tail bound for the 1S series (derived 2026-12-22, owner: "Derive tail bound")
+
+The series value above came from Levin acceleration, which gives no error bound. The bound below makes the sum certified. Probe: `bethe_log_series_probe.py` (exact rationals plus arb ball arithmetic; no quadrature, no acceleration).
+
+**Lemma 1 (each term, k ≥ 2).** With A(k) = 3k/((4k² − 1)(k² − 1)),
+t_k = 2/k − I_k = A(k) − 2 ∫₀¹ w^{2k−2} (1+w)² (1−w) / ((k−1) + (k+1)w) dw.
+*Proof.* Write (w² − a)/(w + a) = ((k+1)w² − (k−1))/((k+1)w + (k−1)). Subtracting the new integrand from that of I_k leaves w^{2k−3}(1+w)² N(w)/((k+1)w + k − 1), with N(w) = k(1+w)((k+1)w² − k + 1) − 2w(1−w). N vanishes at w = −a, and the quotient is exactly kw² + 2w − k. The remaining integrand is a polynomial, and its integral over [0,1] is 2/k − A(k). (The probe checks the division and the integral symbolically for general k.)
+
+**Lemma 2 (rational bracket).** Put s = 1 − w and ρ = (k+1)/(2k) ∈ (1/2, 3/4]. Then (k−1) + (k+1)w = 2k(1 − ρs). Cut 1/(1 − ρs) after L terms. The remainder (ρs)^L/(1 − ρs) lies in [0, ρ^L s^L/(1 − ρ)], and (1+w)² ≤ 4. With B(2k−1, m+1) = ∫₀¹ w^{2k−2} s^m dw = m!/∏_{i=0}^{m}(2k−1+i), this gives
+F_L(k) − 8ρ^L B(2k−1, L+2)/(k−1) ≤ t_k ≤ F_L(k),
+F_L(k) = A(k) − (1/k) Σ_{j<L} ρ^j [4B(2k−1, j+2) − 4B(2k−1, j+3) + B(2k−1, j+4)].
+Here F_L is a rational function of k, and the gap is at most 8ρ^L(L+1)!/((k−1)(2k−1)^{L+2}). At L = 1 this already gives t_k = −1/(4k³) + O(k⁻⁵).
+
+**Tail and enclosure.** For k > K, the sum of F_L(k) is exact: its partial fractions have rational poles, so it is a finite sum of Hurwitz zeta values ζ(p, K+1−r). The simple-pole residues add to zero, so those terms collapse to digamma values. The gaps add up to at most ρ_max^L · 8(L+1)!/(2K(L+1)(2K−1)^{L+1}), where ρ_max = (K+2)/(2(K+1)). The head t_1, …, t_K comes from the exact closed form of I_k. Each term is a rational plus a rational times ln(2k/(k−1)); the rationals are summed exactly and the logs in arb.
+
+**Result** (K = 200, L = 24, 6 s). The remainder bound is 7.9e-51, and
+ln k₀(1S) ∈ [2.984128555765497610759777090013797969975180566 ± 1.7e-46].
+This agrees with the corrected so(4,2) value to 7.3e-33 and with the 90-digit series value above. It assumes the identity ln k₀(1S) = 2 + 4 ln 2 + Σ t_k (previous section). The bound certifies the sum, not that identity.
+
+The three numerical cross-checks (PSLQ, quadrature, Levin for nS) are retired to fsh-guts. Their numbers stay in this document.
+
+Not yet in Lean: Lemma 1 is a polynomial identity plus `Ik_integral`, and Lemma 2 is a geometric-series bound on [0,1]. Both are first-order and good candidates for formalisation.
+
 ## The same series for every nS (derived constant; checked n = 1..4)
 
 For the state nS with N = n, the same steps give
@@ -181,7 +204,7 @@ ln k₀(4S) = 2.74981184045405742214077976487 (φ cutoff fixed).
 exchange of sum and integral, the remainder bound) are not in Lean; the algebraic substitution
 and division steps are (QOU/Transcendental/Observations/BetheLogSeries.lean).
 
-Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_series_nS_probe.py`.
+Probe: `computations/probes/hydrogen_spectral_algebra/bethe_log_series_nS_probe.py` (retired to fsh-guts 2026-12-22, `fsh-guts/retired-probes/hydrogen_spectral_algebra/`: it is a numerical cross-check, and the certified series below replaces it).
 
 ### Closed form of r_N in n (derived, not fitted)
 
