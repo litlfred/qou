@@ -138,3 +138,6 @@ what is backed. Item 6 needs someone to decide which of the formula and the
 table is right, which is a math call. Item 7 is an owner decision.
 
 Claimed 2026-12-22 by thread 'Refresh the QOU abstract and key results' (session_01Qmmkt7R8iGB3rNQ7ibHJSK), handed over by the milestone-backlog thread.
+
+## 2026-12-22 evening — owner card applied (PR #17341, head ef4ffafb15)
+Owner tapped "Take all three recommendations" (17:26Z). Rep is now roman corpus-wide and in the skills. §2 and §3 above were measured wrong: the "exact" z(q₀) here is z at the float64 pin; at the 50-digit proton pin (`Q_50_DIGIT_STR`) z_D = 0.612688037146465251595…, so the printed 20 digits are correct. The register already prints the live CODATA-2022 muon q₀ 1.109978595642739…; 1.109978595554181 is the CODATA-2018 pin and survives only in labelled history caveats. No digit cut. §5 ratio: 9.41 = 1/|tr_M(𝔫−𝔭)| belongs to 𝔈₀^(cal) ≈ 7.364 MeV, 5.35 to the N=0 form; the sentence now states both. All seven items are addressed on PR #17341; close this bean when it merges.
