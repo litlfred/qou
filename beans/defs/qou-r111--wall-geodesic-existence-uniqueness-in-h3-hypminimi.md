@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T11:11:36Z
-updated_at: 2026-12-22T13:41:59Z
+updated_at: 2026-12-22T13:40:00Z
 parent: qou-n4nr
 ---
 
@@ -37,3 +37,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 library-adjacent: Geodesic existence/uniqueness in H3 uses the same upper-half-space model (Core PoincareDistanceInvariant, PR #14576) but is not a P1-P5 milestone. Candidate follow-up; stays open.
 
 _2026-12-22T13:41:59Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Uniqueness is already proved on main: `hyp_minimizer_unique_pointwise` and `hypMinimizerUnique_derived` (`HyperbolicGeodesicUniqueness/HypMinimizerUniquePointwise.lean`), with the instance `instHypMinimizerUnique` in `TotallyGeodesicUnconditional/`. Existence, the other half of this bean, was not on main. It is now proved on branch `claude/project-thread-b1d7sm` (commit da1248c30b): `vseg_isHypMinimizer` and `exists_unique_hypMinimizer`, axioms propext, Classical.choice, Quot.sound. Waiting for the owner's card on opening the PR; complete this bean when it merges.

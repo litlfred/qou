@@ -449,3 +449,7 @@ Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vf
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: PR #17226 merged 13:37Z. Completed qou-p6tm, qou-asp7, qou-ikc9, qou-rgmv, qou-lpl9, qou-adgd, qou-jplv; qou-hr80 released (content block needs the owner).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Lane B1: screened qou-r111, 524t, 085a, t28w, p494, y7o7, hrom, a6vt, cons, yl86, 1n7g, yi7h. qou-r111 and qou-cons are proved on `claude/project-thread-b1d7sm` and wait for the owner's card; hrom item (1) was already on main; the others stay open mathematics.
