@@ -18,8 +18,25 @@
         "reviewed_at": "2026-12-22T15:46:34.459Z",
         "reviewed_sha": "152b5d8d8b7c2f8d85bac99e43c8db5aa927e8cd",
         "notes": "Read statement, narrative proof Steps 1-5 and the Lean (ExteriorSquarePermIrreducible + HeckeTemperleyLieb.ExteriorSquareSpechtHooks). Step 5 narrative = hook1_specht_equiv / hook2_specht_equiv: tabloid maps, polytabloid images, transposition cancellation (sum_sign_eq_zero), rigidity (colStab_rigid), Specht simplicity for injectivity. lean.ref exterior_square_borromean_S10 states decomposition + both Specht identifications over C."
+      },
+      {
+        "field_hash": {
+          "md": "7cd6c901f33d",
+          "ts": "9d03ddd66e91",
+          "lean": "6592efc8a5f8",
+          "lean_statement": "31be83cf666c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt85ToaaBtxQ34JPSN2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:53:39.762Z",
+        "reviewed_sha": "26055128f4d0f9432a828057173211f101ea15d6",
+        "notes": "Re-review after ring-first restatement: statement and Step 5 narrative match hook1/hook2_specht_equiv; exterior_square_borromean_S10 discharges the unit and Specht-simplicity hypotheses over C."
       }
     ]
   },
-  "updated_at": "2026-12-22T15:46:34.459Z"
+  "updated_at": "2026-12-22T15:53:39.762Z"
 }

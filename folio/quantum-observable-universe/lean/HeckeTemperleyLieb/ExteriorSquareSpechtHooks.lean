@@ -25,9 +25,12 @@ only on the tabloid (`tlab`), and the symmetric group moves it as it moves label
 * `m = 2`. The map `Φ₂ {t} = δ_b ∧ δ_c` (labels `b`, `c` in rows 1 and 2) sends the
   polytabloid of a tableau with first column `a, b, c` to the triangle cycle `t_{abc}`, so
   `S^(n-2,1,1)` onto `Λ²V_std`; it is injective on `S^(n-2,1,1)` because the Specht module
-  is simple (`specht_isSimple`) and `Φ₂ e_t ≠ 0` (`hook2_specht_equiv`).
+  is simple (`specht_isSimple`, a hypothesis of `hook2_specht_equiv` discharged over `ℂ`) and
+  `Φ₂ e_t ≠ 0`.
 
-Both maps commute with the symmetric group (`phi1_rep`, `phi2_rep`). For `n = 10` this gives
+Both maps commute with the symmetric group (`phi1_rep`, `phi2_rep`). Ring-first: the general
+statements hold over a commutative domain of characteristic `0`, the field steps being the
+hypotheses that nonzero scalars are units and that Specht modules are simple, both true over `ℂ`. For `n = 10` this gives
 `V_std ≅ S^(9,1)` and `Λ²V_std ≅ S^(8,1,1)` (`exterior_square_specht_S10`).
 
 The vanishing sums use only that the column stabiliser contains a transposition fixing the
@@ -158,8 +161,8 @@ theorem colStab_rigid (hμ : HookLeg μ m) (t : Tableau μ) {π : Equiv.Perm (Fi
 
 /-- A signed sum over the column stabiliser vanishes when a transposition in it leaves the
 summand unchanged. -/
-theorem sum_sign_eq_zero {k : Type} [Field k] [CharZero k] {W : Type*} [AddCommGroup W]
-    [Module k W] (t : Tableau μ) {a b : Fin (nOf μ)} (hab : a ≠ b)
+theorem sum_sign_eq_zero {k : Type} [CommRing k] [IsDomain k] [CharZero k] {W : Type*}
+    [AddCommGroup W] [Module k W] [NoZeroSMulDivisors k W] (t : Tableau μ) {a b : Fin (nOf μ)} (hab : a ≠ b)
     (hmem : Equiv.swap a b ∈ colStab t) (f : Equiv.Perm (Fin (nOf μ)) → W)
     (hf : ∀ π, f (π * Equiv.swap a b) = f π) :
     ∑ π : colStab t, (Equiv.Perm.sign (π : Equiv.Perm (Fin (nOf μ))) : ℤ) • f π = 0 := by
@@ -177,7 +180,7 @@ theorem sum_sign_eq_zero {k : Type} [Field k] [CharZero k] {W : Type*} [AddCommG
 
 /-! ## Maps out of the permutation module -/
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [IsDomain k] [CharZero k]
 
 /-- The linear map `M^μ → W` sending the tabloid `d` to `g d`. -/
 noncomputable def ext {W : Type*} [AddCommGroup W] [Module k W] (g : Tabloid μ → W) :
@@ -304,7 +307,8 @@ theorem phi1_injective (hμ : HookLeg μ 1) : Function.Injective (phi1 (k := k) 
 
 /-- **`S^(n-1,1) ≅ V_std`.** `Φ₁` commutes with the symmetric group, is injective, and maps
 the Specht module of the hook `(n-1,1)` onto `V_std = {v : Σ vᵢ = 0}`. -/
-theorem hook1_specht_equiv (hμ : HookLeg μ 1) (t₀ : Tableau μ) :
+theorem hook1_specht_equiv (hunit : ∀ c : k, c ≠ 0 → IsUnit c) (hμ : HookLeg μ 1)
+    (t₀ : Tableau μ) :
     (∀ σ x, phi1 (k := k) hμ (Mtab.rep μ σ x) = act1 σ (phi1 hμ x)) ∧
     Function.Injective (phi1 (k := k) hμ) ∧
     (∀ x ∈ SpechtSubmodule (k := k) μ, InStd (phi1 hμ x)) ∧
@@ -328,7 +332,7 @@ theorem hook1_specht_equiv (hμ : HookLeg μ 1) (t₀ : Tableau μ) :
       act := fun σ _ ⟨x, hx, hxv⟩ =>
         ⟨Mtab.rep μ σ x, QOU.BraidKnot.JucysMurphy.rep_mem_spechtSubmodule σ hx,
           by rw [phi1_rep, hxv]⟩ }
-  refine std_irreducible (fun c hc => isUnit_iff_ne_zero.2 hc) hW
+  refine std_irreducible hunit hW
     (fun v ⟨x, hx, hxv⟩ => hxv ▸ hinto x hx) ⟨_, ⟨_, polytabloid_mem_specht t₀, rfl⟩, ?_⟩
   intro h0
   have := phi1_polytabloid_self (k := k) hμ t₀
@@ -438,7 +442,11 @@ theorem phi2_polytabloid_ne (hμ : HookLeg μ 2) (t : Tableau μ) :
 
 /-- **`S^(n-2,1,1) ≅ Λ²V_std`.** `Φ₂` commutes with the symmetric group, is injective on the
 Specht module of the hook `(n-2,1,1)`, and maps it onto `Λ²V_std`. -/
-theorem hook2_specht_equiv (hμ : HookLeg μ 2) (t₀ : Tableau μ) :
+theorem hook2_specht_equiv (hunit : ∀ c : k, c ≠ 0 → IsUnit c)
+    (hsimple : ∀ N : Submodule k (Mtab (k := k) μ), N ≤ SpechtSubmodule (k := k) μ →
+      (∀ σ : Equiv.Perm (Fin (nOf μ)), ∀ x ∈ N, Mtab.rep μ σ x ∈ N) →
+      N = ⊥ ∨ N = SpechtSubmodule (k := k) μ)
+    (hμ : HookLeg μ 2) (t₀ : Tableau μ) :
     (∀ σ x, phi2 (k := k) hμ (Mtab.rep μ σ x) = act σ (phi2 hμ x)) ∧
     (∀ x ∈ SpechtSubmodule (k := k) μ, ∀ y ∈ SpechtSubmodule (k := k) μ,
       phi2 hμ x = phi2 hμ y → x = y) ∧
@@ -468,8 +476,7 @@ theorem hook2_specht_equiv (hμ : HookLeg μ 2) (t₀ : Tableau μ) :
       rw [phi2_rep]
       have : phi2 (k := k) hμ x = 0 := hxK
       rw [this]; funext i j; rfl
-    rcases QOU.BraidKnot.SpechtIrreducible.specht_isSimple (k := k) μ N inf_le_left hstab
-      with hN | hN
+    rcases hsimple N inf_le_left hstab with hN | hN
     · intro x hx y hy hxy
       have : x - y ∈ N := ⟨sub_mem hx hy, by
         show phi2 hμ (x - y) = 0; rw [map_sub, hxy, sub_self]⟩
@@ -486,7 +493,7 @@ theorem hook2_specht_equiv (hμ : HookLeg μ 2) (t₀ : Tableau μ) :
         act := fun σ _ ⟨x, hx, hxv⟩ =>
           ⟨Mtab.rep μ σ x, QOU.BraidKnot.JucysMurphy.rep_mem_spechtSubmodule σ hx,
             by rw [phi2_rep, hxv]⟩ }
-    exact lam2Std_irreducible (fun c hc => isUnit_iff_ne_zero.2 hc) hW
+    exact lam2Std_irreducible hunit hW
       (fun f ⟨x, hx, hxf⟩ => hxf ▸ hinto x hx)
       ⟨_, ⟨_, polytabloid_mem_specht t₀, rfl⟩, phi2_polytabloid_ne hμ t₀⟩
 
@@ -526,25 +533,28 @@ theorem nOf_mu811 : nOf mu811 = 10 := by decide
 noncomputable def someTableau (μ : YoungDiagram) : Tableau μ :=
   (Fintype.equivFinOfCardEq (by simp [nOf])).symm
 
-/-- **The block's partition labels, proved.** Over a field of characteristic `0`, for the
+/-- **The block's partition labels, proved.** Over `ℂ`, for the
 symmetric group on the `10` labels of the hooks `(9,1)` and `(8,1,1)`: `V_std ≅ S^(9,1)` and
 `Λ²V_std ≅ S^(8,1,1)`, by equivariant maps out of the Specht modules. -/
 theorem exterior_square_specht_S10 :
     nOf mu91 = 10 ∧ nOf mu811 = 10 ∧
     (∀ (σ : Equiv.Perm (Fin (nOf mu91))) x,
-        phi1 (k := k) hookLeg_mu91 (Mtab.rep mu91 σ x) = act1 σ (phi1 hookLeg_mu91 x)) ∧
-    Function.Injective (phi1 (k := k) hookLeg_mu91) ∧
-    (∀ x ∈ SpechtSubmodule (k := k) mu91, InStd (phi1 hookLeg_mu91 x)) ∧
-    (∀ v, InStd v → ∃ x ∈ SpechtSubmodule (k := k) mu91, phi1 hookLeg_mu91 x = v) ∧
+        phi1 (k := ℂ) hookLeg_mu91 (Mtab.rep mu91 σ x) = act1 σ (phi1 hookLeg_mu91 x)) ∧
+    Function.Injective (phi1 (k := ℂ) hookLeg_mu91) ∧
+    (∀ x ∈ SpechtSubmodule (k := ℂ) mu91, InStd (phi1 hookLeg_mu91 x)) ∧
+    (∀ v, InStd v → ∃ x ∈ SpechtSubmodule (k := ℂ) mu91, phi1 hookLeg_mu91 x = v) ∧
     (∀ (σ : Equiv.Perm (Fin (nOf mu811))) x,
-        phi2 (k := k) hookLeg_mu811 (Mtab.rep mu811 σ x) = act σ (phi2 hookLeg_mu811 x)) ∧
-    (∀ x ∈ SpechtSubmodule (k := k) mu811, ∀ y ∈ SpechtSubmodule (k := k) mu811,
+        phi2 (k := ℂ) hookLeg_mu811 (Mtab.rep mu811 σ x) = act σ (phi2 hookLeg_mu811 x)) ∧
+    (∀ x ∈ SpechtSubmodule (k := ℂ) mu811, ∀ y ∈ SpechtSubmodule (k := ℂ) mu811,
       phi2 hookLeg_mu811 x = phi2 hookLeg_mu811 y → x = y) ∧
-    (∀ x ∈ SpechtSubmodule (k := k) mu811, InLam2Std (phi2 hookLeg_mu811 x)) ∧
-    (∀ f, InLam2Std f → ∃ x ∈ SpechtSubmodule (k := k) mu811, phi2 hookLeg_mu811 x = f) :=
+    (∀ x ∈ SpechtSubmodule (k := ℂ) mu811, InLam2Std (phi2 hookLeg_mu811 x)) ∧
+    (∀ f, InLam2Std f → ∃ x ∈ SpechtSubmodule (k := ℂ) mu811, phi2 hookLeg_mu811 x = f) :=
   by
-  obtain ⟨a1, a2, a3, a4⟩ := hook1_specht_equiv (k := k) hookLeg_mu91 (someTableau _)
-  obtain ⟨b1, b2, b3, b4⟩ := hook2_specht_equiv (k := k) hookLeg_mu811 (someTableau _)
+  have hunit : ∀ c : ℂ, c ≠ 0 → IsUnit c := fun c hc => isUnit_iff_ne_zero.2 hc
+  obtain ⟨a1, a2, a3, a4⟩ := hook1_specht_equiv hunit hookLeg_mu91 (someTableau _)
+  obtain ⟨b1, b2, b3, b4⟩ := hook2_specht_equiv hunit
+    (QOU.BraidKnot.SpechtIrreducible.specht_isSimple (k := ℂ) mu811) hookLeg_mu811
+    (someTableau _)
   exact ⟨nOf_mu91, nOf_mu811, a1, a2, a3, a4, b1, b2, b3, b4⟩
 
 /-- **Block `prop:exterior-square-borromean`, all of it.** Over `ℂ`: the decomposition
@@ -564,7 +574,7 @@ theorem exterior_square_borromean_S10 :
       phi2 hookLeg_mu811 x = phi2 hookLeg_mu811 y → x = y) ∧
     (∀ f, InLam2Std f ↔ ∃ x ∈ SpechtSubmodule (k := ℂ) mu811, phi2 hookLeg_mu811 x = f) := by
   obtain ⟨d1, d2, -⟩ := ExteriorSquarePerm.exterior_square_nat_decomposition_S10
-  obtain ⟨-, -, -, a2, a3, a4, -, b2, b3, b4⟩ := exterior_square_specht_S10 (k := ℂ)
+  obtain ⟨-, -, -, a2, a3, a4, -, b2, b3, b4⟩ := exterior_square_specht_S10
   refine ⟨⟨d1, d2⟩, fun x _ y _ h => a2 h, fun v => ⟨a4 v, ?_⟩, b2,
     fun f => ⟨b4 f, ?_⟩⟩
   · rintro ⟨x, hx, rfl⟩; exact a3 x hx
