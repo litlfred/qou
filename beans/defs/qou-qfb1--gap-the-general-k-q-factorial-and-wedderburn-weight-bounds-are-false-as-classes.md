@@ -1,11 +1,15 @@
 ---
+# qou-qfb1
+$schema: bean/1.0.0
 title: 'GAP: QFactRatioBound and WedderburnWeightPerturbation are false for large k; prove the correct general bounds'
 status: in-progress
 type: task
 priority: normal
+tags:
+    - lean-formalisation
 created_at: 2026-12-22T22:08:00Z
 updated_at: 2026-12-22T22:08:00Z
-parent: qou-sfms
+parent: qou-a30t
 ---
 
 `HeckeTemperleyLieb/QHookBound.lean` carries two classes that no instance can supply for every k: `QFactRatioBound` (at fixed q > 1 the left side grows like q^(k^2/2), the right side like k^3) and `WedderburnWeightPerturbation` (cubic in h^2 k on the left, linear on the right).
