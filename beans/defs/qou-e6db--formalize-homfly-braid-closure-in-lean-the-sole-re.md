@@ -793,3 +793,4 @@ HOMFLY on braid classes is on main. Remaining: step 4 (MFW window on actual brai
 
 - 2026-12-22: step 4 input (a) is built: Markov trace over any ring, incl. the Laurent ring, at any z (qou-r765, branch claude/project-thread-c0sy35-r765, `OcneanuTraceAnyRing.ocneanuTraceFamily`). No inverse of the unlink factor is needed for the trace itself.
 - 2026-12-22 15:10Z claimed by thread "Build knot-theory Lean layer" (step 4: MFW window on actual braids, using OcneanuTraceAnyRing).
+- 2026-12-22: step 4 done on branch claude/project-thread-c0sy35-mfw: `HomflyMFW.homfly_window` proves both MFW inequalities for every braid word; `BraidKnotOctonion/MFWFromHomfly.mfwWitness` discharges the witness. PR waits on the owner card.
