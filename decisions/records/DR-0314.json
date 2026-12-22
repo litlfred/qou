@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L680",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L680",
+      "ref": "docs/coordination/owner-rulings.md#L684",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L684",
       "quote": "Character route (Recommended) … character/spectral route (Recommended). Build the slot sum from conjugation-invariant data,---> i though that was what was being done in the first place. only now realized not. thats why we have all the machinery"
     }
   ],
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 680"
+      "note": "from owner-rulings.md line 684"
     }
   ],
   "summary": "Conjugation invariance by the character/spectral route: build the slot sum from conjugation-invariant data (the Wedderburn-block spectra of ρ_λ(x), Ocneanu weights), plus the…",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L680",
+  "targetLabel": "docs/coordination/owner-rulings.md#L684",
   "tags": {
     "roles": [
       "adjudicator",

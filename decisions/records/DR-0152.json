@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L583",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L583",
+      "ref": "docs/coordination/owner-rulings.md#L587",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L587",
       "quote": "1 switch … A ruled tower"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 583"
+      "note": "from owner-rulings.md line 587"
     }
   ],
   "summary": "The four remaining log-law probes also use the ruled tower E₀",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L583",
+  "targetLabel": "docs/coordination/owner-rulings.md#L587",
   "tags": {
     "roles": [
       "adjudicator",

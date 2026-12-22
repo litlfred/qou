@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L552",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L552",
+      "ref": "docs/coordination/owner-rulings.md#L556",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L556",
       "quote": "there is a accuracy dashboard that should be here instead (and call it such, no 'How close the numbers are.') … 1"
     }
   ],
@@ -48,14 +48,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 552"
+      "note": "from owner-rulings.md line 556"
     }
   ],
   "summary": "The authors' note carries the generated Accuracy dashboard, and its binding rows keep the scorecard's labels",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L552",
+  "targetLabel": "docs/coordination/owner-rulings.md#L556",
   "tags": {
     "roles": [
       "adjudicator",

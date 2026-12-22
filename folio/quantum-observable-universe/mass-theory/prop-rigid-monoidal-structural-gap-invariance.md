@@ -1,4 +1,4 @@
-*Let $\mathbf{C} = \mathbf{Rep}(\mathrm{SU}_q(2))$ be the :refterm[rigid monoidal category]{#rigid-monoidal-category}. Let $\tau \colon \mathrm{End}_{\mathbf{C}}(A^{\otimes n}) \to \mathbb{C}_q$ be the canonical Markov trace. Let $F$ be a function on :refterm[confined particles]{#confined-particle} and $G \colon \mathbb{R}_{\geq 0} \to \mathbb{R}$ a function, both independent of the operator-volume convention, and set*
+*Let $\mathbf{C} = \mathrm{Rep}(\mathrm{SU}_q(2))$ be the :refterm[rigid monoidal category]{#rigid-monoidal-category}. Let $\tau \colon \mathrm{End}_{\mathbf{C}}(A^{\otimes n}) \to \mathbb{C}_q$ be the canonical Markov trace. Let $F$ be a function on :refterm[confined particles]{#confined-particle} and $G \colon \mathbb{R}_{\geq 0} \to \mathbb{R}$ a function, both independent of the operator-volume convention, and set*
 
 $$
   \Delta_{F,G}(\mathfrak{H}) := F(\mathfrak{H}) - G\bigl(\bigl|\tau(\beta_{\mathfrak{H}})\bigr|\bigr).

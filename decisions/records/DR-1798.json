@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1079",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1079",
+      "ref": "docs/coordination/owner-rulings.md#L1085",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1085",
       "quote": "Merge, then re-pin"
     },
     {
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1079"
+      "note": "from owner-rulings.md line 1085"
     }
   ],
   "summary": "Merge cat-harness-tools PR 2713 (chapter titles with formulas get their PDF), then re-pin qou to it",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1079",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1085",
   "tags": {
     "roles": [
       "adjudicator",

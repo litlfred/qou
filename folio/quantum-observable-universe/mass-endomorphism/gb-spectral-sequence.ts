@@ -11,7 +11,7 @@ export default proposition({
   provedIn: {
     cite: "weibel1994",
     locator:
-      "§9.2 (a separable algebra has HH^k = 0 for k >= 1), used for the last sentence of part (3) and not formalised. Also the source of Thm 5.4.1 (spectral sequence of a filtered complex), the Classical Convergence Thm 5.5.1 and §9.1 (d o d = 0, HH^0 = centre), all of which are proved in Lean here.",
+      "§9.2 (a separable algebra has HH^k = 0 for k >= 1), used for the last sentence of part (3): proved in Lean for any separable algebra over a commutative ring as MathlibExt.HochschildSeparableVanishing.separable_hochschild, and for H_{n+1}(q) at generic q as QOU.SchurWeyl.hecke_hhCohom_succ_subsingleton (BraidKnotOctonion/HeckeHochschildHomologyVanishing.lean), through the Wedderburn isomorphism. Also the source of Thm 5.4.1 (spectral sequence of a filtered complex), the Classical Convergence Thm 5.5.1 and §9.1 (d o d = 0, HH^0 = centre), all of which are proved in Lean here.",
   },
   tracking: ["qou-qek8"],
   uses: ["def:hecke-normal-form"],

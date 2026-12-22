@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L841",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L841",
+      "ref": "docs/coordination/owner-rulings.md#L845",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L845",
       "quote": "conditojnallyiy should be linked to conjeture/stmat/rmk in paper so people can easily see on what."
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 841"
+      "note": "from owner-rulings.md line 845"
     }
   ],
   "summary": "Every conditional claim links to the conjecture, statement or remark it depends on",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L841",
+  "targetLabel": "docs/coordination/owner-rulings.md#L845",
   "tags": {
     "roles": [
       "adjudicator",

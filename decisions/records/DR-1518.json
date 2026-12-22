@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1395",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1395",
+      "ref": "docs/coordination/owner-rulings.md#L1401",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1401",
       "quote": "Add proposition, fix mu_n"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1395"
+      "note": "from owner-rulings.md line 1401"
     }
   ],
   "summary": "Shared spin-isospin: add the proved proposition and restate the conjecture with μ_n = 1/6 − q²G/2",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1395",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1401",
   "tags": {
     "roles": [
       "adjudicator",

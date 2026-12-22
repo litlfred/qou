@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L675",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L675",
+      "ref": "docs/coordination/owner-rulings.md#L679",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L679",
       "quote": "Combine (Recommended)"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 675"
+      "note": "from owner-rulings.md line 679"
     }
   ],
   "summary": "Pair-term reconciliation: combine F1 and F2",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L675",
+  "targetLabel": "docs/coordination/owner-rulings.md#L679",
   "tags": {
     "roles": [
       "adjudicator",
