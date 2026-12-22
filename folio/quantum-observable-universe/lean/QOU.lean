@@ -4079,6 +4079,8 @@ import QOU.Transcendental.Bridges.Gamma.GammaMonomial.RealiseTuplePiGammaZero
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial.RealiseTuplePiGammaSucc
 import QOU.Transcendental.Bridges.Gamma.GammaMonomial.GammaMonomialAlgebraicCutIff
 import QOU.Transcendental.Bridges.Gamma.GammaRat
+import QOU.Transcendental.Bridges.Gamma.GammaRat.AbsGammaSubStageLe
+import QOU.Transcendental.Bridges.Gamma.GammaRat.GammaAddOneOfCuts
 import QOU.Transcendental.Bridges.Liouville.CuspExcursion
 import QOU.Transcendental.Bridges.Liouville.DigitTowerValue
 import QOU.Transcendental.Bridges.Liouville.Liouville

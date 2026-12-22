@@ -1,5 +1,6 @@
 import QOU.Core.GammaAtlas
 import QOU.Transcendental.Bridges.Gamma.GammaRat
+import QOU.Transcendental.Bridges.Gamma.GammaRat.GammaAddOneOfCuts
 
 /-!
 # QOU.Transcendental.Bridges.Gamma.GammaAtlas — `Real.Gamma` names every sheet of the Γ atlas
