@@ -50,7 +50,6 @@ variable {k : Type} [Field k] [CharZero k]
 characteristic zero (`SpechtCrossKappa.polytabloid_ne_zero`). -/
 instance nontrivial_spechtSubmodule (μ : YoungDiagram) :
     Nontrivial (SpechtSubmodule (k := k) μ) := by
-  classical
   obtain ⟨t⟩ := nonempty_tableau μ
   refine ⟨⟨⟨polytabloid (k := k) t, polytabloid_mem_specht t⟩, 0, ?_⟩⟩
   intro h

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6bdab0ae28ad",
+          "ts": "c915970daf26",
+          "lean": "b180ff8a108e",
+          "lean_statement": "fc24adf43f11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-positive-word",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T09:52:07.569Z",
+        "reviewed_sha": "1ad818e0bacf359ce92ca6ee22f30c3fffb013ea",
+        "evidence": "Independent review. lean -DautoImplicit=false compiles clean, no sorry; #print axioms trace_degree = [propext, Classical.choice, Quot.sound]. Sympy rebuild of H3 from T^2=(q-q^-1)T+1: the 18 nonzero entries of q*(T_u T_i) match Lean gen; the six trace values and tau = q(q^2+1)^2 tr_M(T_u) match, each monic of degree len u + 5; for all 127 words of length <= 6, deg tr_M(T_w) = length and q^(l+1)(q^2+1)^2 tr_M(T_w) has degree 2l+5 with positive leading coefficient. trace_degree is the scaled statement; the Equivalently line subtracts the scaling degree l+5. Gen/tau are hand-entered tables; the narrative states the rule each encodes (acceptable gap, now stated in the proof). Narrative invariant M = max(deg+len) = Good; exact-gain-2 step = gen_reach; no cancellation = natDegree_sum_of_pos; scaling = tau_deg/tau_monic. Fixes applied at 1ad818e0bacf359ce92ca6ee22f30c3fffb013ea: basis order comment, nf reversal note, table sentence, dropped conj from uses."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T09:52:07.569Z"
+}

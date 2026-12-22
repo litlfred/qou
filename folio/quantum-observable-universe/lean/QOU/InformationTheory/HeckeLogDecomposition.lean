@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Carl Leitner. All rights reserved.
+Copyright (c) 2026 Frederick Leitner. All rights reserved.
 Released under MIT license. Authors: Claude (Anthropic).
 
 # Algebraic Factorization of the Hecke Skein Deformation `h = ℏ_q · (q + 1)`

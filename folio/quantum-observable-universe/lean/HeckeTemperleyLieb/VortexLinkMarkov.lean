@@ -50,7 +50,7 @@ the entry `C A B` of `VortexLinkTopology`.
 
 ## What is NOT here
 
-* Markov II (stabilisation, which changes the strand count) is not proved.
+* Markov II (stabilisation, which changes the strand count) is in `VortexLinkMarkovII`.
 * No statement about Euler or Navier–Stokes; see `VortexLinkTopology` and the
   audit `docs/audits/2026-10-12-ns-v2-vortex-topology.md`.
 

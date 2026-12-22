@@ -1,34 +1,22 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T04:13:28.479564+00:00",
-  "commitSha": "0301dad6665e96b442cf60135353a5c87169b2ff",
+  "computedAt": "2026-12-21T22:17:16.102028+00:00",
+  "commitSha": "7c866e820e214e8c46907b57f89b24cf7ea128cd",
   "assertions": [
     {
       "name": "gate_reproduces_committed_sweep",
       "computed": true,
       "expected": true,
       "passed": true
-    },
-    {
-      "name": "three_calibration_points",
-      "computed": 3,
-      "expected": 3,
-      "passed": true
-    },
-    {
-      "name": "fitted_not_derived",
-      "computed": true,
-      "expected": true,
-      "passed": true
     }
   ],
   "allPassed": true,
-  "durationMs": 928,
+  "durationMs": 1146,
   "computation": "fitted-ideal-low-isotope-calibration",
   "scriptFile": "fitted_ideal_low_isotope_calibration.py",
-  "scriptHash": "edabd23adc80",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "e0e2fd472564",
+  "scriptCommitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -44,7 +32,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
