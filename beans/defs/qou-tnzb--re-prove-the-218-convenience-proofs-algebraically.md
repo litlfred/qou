@@ -27,3 +27,6 @@ Read and left, because the analysis is real there: the KZ lens memberships (the 
 
 ## 2026-12-22 19:28Z — slice 2, ring-first; branch replaced the first slice's versions
 Branch head a1a5419f14: also `geom_partial_le`, `sum_pow_sub_le`, both `BondRuleGeneralN` sign lemmas and the roots-of-unity product. Everything moved to Core is over an ordered commutative ring (or a domain), as the base-ring ratchet requires. 14 strangler ratchets clean, KG-UPDATE PASS. The PR waits on an owner card.
+
+## 2026-12-22 20:40Z — PR #17592 (issue #17591) open
+Owner tapped "Open it, merge when checks pass". `QPochZEndpoint.lean` repointed to the generic product lemma; dependants being recompiled before the hand-off.
