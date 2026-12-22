@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T19:23:21Z
+updated_at: 2026-12-22T19:46:31Z
 parent: qou-sdx0
 ---
 
@@ -35,3 +35,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 _2026-12-22T19:01:57Z_ — Claimed by Antigravity swarm (Wave 3, Worker 2 — Batch 1 quadrature & truncated series to closed forms/cuts, branch antigravity/sdx9-quadrature-batch1-2026-12-22).
 
 _2026-12-22T19:23:21Z_ — Batch 1 READY PR #17567 (Refs #17565, head `b5dfdc3a8cda`, 8 probes / 17 quadrature/nsum sites -> 0 via exact analytical closed forms, KG-UPDATE PASS). Dispatched disjoint Batches 2 (`probes/`) and 3 (non-`probes/`).
+
+_2026-12-22T19:46:31Z_ — Batch 2 READY PR #17574 (Refs #17565, head `fe803180a5cf`, 10 `probes/` files / 15 quadrature sites -> 0; cumulative **18 probes, 32 quadrature sites** drained across #17567 + #17574, KG-UPDATE PASS). Rolling into Batch 4 (`probes/`).
