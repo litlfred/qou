@@ -5,13 +5,14 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-22T23:55:00Z
+updated_at: 2026-12-22T23:56:00Z
 parent: qou-pcit
 ---
 arxiv-1107.5588v2#theorem:4.7, #lemma:5.11. Owner direction, 2026-12-22 22:52Z, verbatim: "There have been several PRS that were approved with temporary results. They really need to be fully lien proved and not cited. No stories"; and 21:59Z: "No exceptions. Do everything as general as possible".
 
-## Missing
-4.7: the spider move preserves the modified partition function of the dimer model, and is the only map of face weights that does. 5.11: the commutative diagrams for the A- and X-coordinates.
+## Progress (23:56Z)
+PROVED over any commutative ring, standard axioms, branch claude/project-thread-u2h2qw at 6ec4aaa0ef; the PR waits for an owner card.
+4.7 and Lemma 4.8: `MathlibExt.Cluster.SpiderMove.modified_partition_eq`, `faceMutation_of_modified_partition_eq` (uniqueness), `faceMutation_of_isMutX`. 5.11: `MathlibExt.Cluster.StarTriangle.seqE_eq`, `seqA_star`, `seqX_star`, `cube_recurrence_iff`; the nine faces are assumed distinct, as in the figures.
 
 Claimed by thread "Prove all temporarily approved results".
 
