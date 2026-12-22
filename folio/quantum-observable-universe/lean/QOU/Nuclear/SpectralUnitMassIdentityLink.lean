@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import QOU.Nuclear.SpectralMeasureUnit
 import QOU.MassTheory.MTower.ChebyshevStates
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Tactic.Linarith
 
 /-!
 # QOU.Nuclear.SpectralUnitMassIdentityLink — the mass identity and the mode-2 unit
@@ -13,15 +15,16 @@ import Mathlib.LinearAlgebra.Matrix.ToLin
 Preregistration `computations/probes/spectral_unit_i0/PREREGISTRATION-mass-identity-link.md`
 (tests M1–M4); audit `docs/audits/2026-12-22-spectral-unit-mass-identity-link.md`.
 
-* **M1.** The regular trace of the unit of the matrix block `End(R^k)` is `k²`
-  (`regTrace_blockUnit`), so the truncated pole `S₂(x, N) = Σ k² x^{k−1}` is the generating
+* **M1.** The regular trace of left multiplication by `a` on the block `End(R^k)` is
+  `k·tr(a)` (`regTrace_eq`), so the unit of the block has regular trace `k²`
+  (`regTrace_unitBlock`), so the truncated pole `S₂(x, N) = Σ k² x^{k−1}` is the generating
   function of the regular-trace masses of the Peter–Weyl blocks `End(V(k−1))`
   (`casimirGeneratingTrunc_eq_blockMasses`). With a Chebyshev state `δ` the block mass is
   `[k]_δ²` (`stateSpectralSum`); the classical state `δ = 2` gives back `S₂`
   (`stateSpectralSum_classical`).
 * **M3.** The Dirac weight of `X²Y` equals the identity-channel weight `q⁻³` of the mirror
   electron word only at `q = 2` (`modeTwo_eq_mirror_electron_iff`), and never equals the
-  electron's `q³` for `q > 1` in an ordered field (`modeTwo_ne_electron`).
+  electron's `q³` for `q > 1` in an ordered ring (`modeTwo_ne_electron`).
 * **M4.** The unit `c = q³·c_q`, `c_q(q − 1) = 1`, satisfies the premise `c(q − 1) = q³`
   and is the only one when `q − 1` is a unit (`unit_eq_q_cube_mul_speed`).
 
@@ -37,25 +40,40 @@ open QOU.MTower.SuqStates
 
 section M1
 
-variable {R : Type*} [CommRing R] [Nontrivial R]
+variable {R : Type*} [CommRing R] {k : ℕ}
 
-/-- **Block mass.** The regular trace of the unit of `End(R^k)` (left multiplication on the
-matrix block) is `k²`. -/
-theorem regTrace_blockUnit (k : ℕ) :
-    LinearMap.trace R (Matrix (Fin k) (Fin k) R)
-        (LinearMap.mulLeft R (1 : Matrix (Fin k) (Fin k) R)) = (k : R) ^ 2 := by
-  rw [LinearMap.mulLeft_one, LinearMap.trace_id, Module.finrank_matrix]
-  simp [Fintype.card_fin, sq]
+/-- The product of two `k × k` blocks, written out over `R`. -/
+def blockMul (a b : Fin k → Fin k → R) (i j : Fin k) : R := ∑ l, a i l * b l j
+
+/-- The elementary block `e_{ij}`. -/
+def elemBlock (i j : Fin k) : Fin k → Fin k → R := fun r s => if r = i ∧ s = j then 1 else 0
+
+/-- The unit of the block. -/
+def unitBlock : Fin k → Fin k → R := fun i j => if i = j then 1 else 0
+
+/-- The regular trace of left multiplication by `a` on the block, in the basis `e_{ij}`. -/
+def regTrace (a : Fin k → Fin k → R) : R := ∑ i, ∑ j, blockMul a (elemBlock i j) i j
+
+/-- **Regular trace of a block.** `tr_reg(L_a) = k·tr(a)` on `End(R^k)`. -/
+theorem regTrace_eq (a : Fin k → Fin k → R) : regTrace a = (k : R) * ∑ i, a i i := by
+  have h : ∀ i j : Fin k, blockMul a (elemBlock i j) i j = a i i := by
+    intro i j
+    simp [blockMul, elemBlock]
+  simp only [regTrace, h, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    Finset.mul_sum]
+
+/-- **Block mass.** The regular trace of the unit of `End(R^k)` is `k²`. -/
+theorem regTrace_unitBlock : regTrace (unitBlock (R := R) (k := k)) = (k : R) ^ 2 := by
+  rw [regTrace_eq]
+  simp [unitBlock, sq]
 
 /-- **The pole counts block masses.** `S₂(x, N) = Σ_{k=1}^N x^{k−1}·tr_reg(1_{End(R^k)})`. -/
 theorem casimirGeneratingTrunc_eq_blockMasses (x : R) (N : ℕ) :
     casimirGeneratingTrunc x N =
-      ∑ k ∈ Finset.Icc 1 N,
-        LinearMap.trace R (Matrix (Fin k) (Fin k) R)
-          (LinearMap.mulLeft R (1 : Matrix (Fin k) (Fin k) R)) * x ^ (k - 1) := by
+      ∑ k ∈ Finset.Icc 1 N, regTrace (unitBlock (R := R) (k := k)) * x ^ (k - 1) := by
   unfold casimirGeneratingTrunc
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [regTrace_blockUnit]
+  rw [regTrace_unitBlock]
 
 end M1
 
@@ -97,9 +115,9 @@ end M3
 
 section M3Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- **Length coincidence, electron.** In an ordered field, for `q > 1` and `q·ρ = 1`, the Dirac
+/-- **Length coincidence, electron.** In an ordered commutative ring, for `q > 1` and `q·ρ = 1`, the Dirac
 weight of `X²Y` is never the electron's identity-channel weight `q³`: equality would force
 `q − 1 = q⁶`. -/
 theorem modeTwo_ne_electron {q ρ : K} (hq : 1 < q) (hqρ : q * ρ = 1) :

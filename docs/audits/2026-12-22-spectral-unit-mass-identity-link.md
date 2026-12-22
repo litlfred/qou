@@ -29,9 +29,9 @@ as a route: no weight-preserving reading matches them for generic `q`.
 
 | id | prediction | result | Lean |
 |---|---|---|---|
-| M1 | block masses are the pole weights | **Proved.** `tr_reg(1_{End(R^k)}) = k²` over any nontrivial commutative ring, so `S₂(x, N) = Σ x^{k−1}·tr_reg(1_{End(R^k)})`; with a Chebyshev state the weight is `[k]_δ²`, and `δ = 2` gives back `S₂` | `regTrace_blockUnit`, `casimirGeneratingTrunc_eq_blockMasses`, `stateSpectralSum_classical` |
+| M1 | block masses are the pole weights | **Proved.** Over any commutative ring, left multiplication by `a` on the block `End(R^k)` has regular trace `k·tr(a)`, so `tr_reg(1_{End(R^k)}) = k²`, so `S₂(x, N) = Σ x^{k−1}·tr_reg(1_{End(R^k)})`; with a Chebyshev state the weight is `[k]_δ²`, and `δ = 2` gives back `S₂` | `regTrace_eq`, `regTrace_unitBlock`, `casimirGeneratingTrunc_eq_blockMasses`, `stateSpectralSum_classical` |
 | M2 | the pole needs the classical state | **Held** (already proved in the block prose): under the pivotal state the block mass is `[k]_q²`, and the Dirac-weighted sum diverges at `x = q⁻¹` for `q > 1` | block text of `conj:linear-spectral-measure` |
-| M3 | the length coincidence gives no map | **Refuted as a route.** `w(X²Y) = ħ_q q⁻²` equals the mirror electron's identity-channel weight `q⁻³` iff `q = 2`, and never equals the electron's `q³` for `q > 1` (equality would force `q − 1 = q⁶`) | `modeTwo_eq_mirror_electron_iff`, `modeTwo_ne_electron` |
+| M3 | the length coincidence gives no map | **Refuted as a route.** `w(X²Y) = ħ_q q⁻²` equals the mirror electron's identity-channel weight `q⁻³` iff `q = 2`, and never equals the electron's `q³` for `q > 1` in an ordered ring (equality would force `q − 1 = q⁶`) | `modeTwo_eq_mirror_electron_iff`, `modeTwo_ne_electron` |
 | M4 | the unit as `q³·c_q` | **Identity, not a derivation.** With `c_q(q−1) = 1`, the premise `c(q−1) = q³` holds iff `c = q³c_q`, so `I₀² = m_e·q³·c_q`: the causal-cone speed times the inverse of the electron's chiral monomial `q⁻³`. Nothing in the corpus produces that product | `unit_eq_q_cube_mul_speed` |
 
 ## What this changes
