@@ -22,7 +22,7 @@ monoidal functors with monoidal natural transformations and `G = Aut^⊗(τ)`.
 * `transition_change_ref`: other reference isomorphisms change `g` by a coboundary.
 * `cocycle_eq_coboundary`: a cocycle indexed by all pairs of charts is a coboundary.
 * `exists_conjAut_eq`: `Aut x ≅ G` by conjugation, up to an inner automorphism of `G`.
-* `gerbeEquivalence`: if every object is isomorphic to `t`, the groupoid of isomorphisms of `𝒳` is
+* `gerbeFunctor_isEquivalence`: if every object is isomorphic to `t`, the groupoid of isomorphisms of `𝒳` is
   equivalent to the one-object groupoid of `G`, that is, `𝒳` is a `G`-gerbe over a point.
 -/
 
