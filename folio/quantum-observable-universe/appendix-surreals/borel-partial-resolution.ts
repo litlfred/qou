@@ -13,6 +13,7 @@ export default proposition({
   // downstream of a conjecture.
   uses: [],
   provedIn: { cite: "borel1974", locator: "§12.2, Proposition" },
+  tracking: ["qou-g7f9"],
   cites: ["borel1974"],
   tags: [
     "borel-theorem",
