@@ -2,8 +2,8 @@
   "description": "Routes to the Coulomb cell radius c, pre-registered; none is forced. AME enters only the comparison and c-needed diagnostic.",
   "producer": "computations/probes/coulomb_cell_radius_routes/coulomb_cell_radius_routes_probe.py",
   "scriptFile": "coulomb_cell_radius_routes_probe.py",
-  "scriptHash": "5538406f22c1",
-  "computedAt": "2026-12-19T13:10:38.184889+00:00",
+  "scriptHash": "fc5bce450659",
+  "computedAt": "2026-12-22T23:35:58.108441+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "mp_dps": 50,
@@ -148,5 +148,5 @@
     "c = 1 row reproduces 14C Q = -0.981": true
   },
   "engine": "python",
-  "commitSha": "640a5061d13d8b1b6bdf3cc0984226409644c2fb"
+  "commitSha": "d718e8408d9116c01b98a280f481d57e53843976"
 }
