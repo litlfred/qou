@@ -362,6 +362,60 @@
   },
   "computations/standard_model/higgs_self_coupling_words/probe.py": {
    "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/probes/binding_error_anatomy/binding_error_anatomy_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/error_attribution/error_attribution_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/shell_coulomb_attribution/shell_coulomb_attribution_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/shell_coulomb_attribution/dirac_point_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/shell_coulomb_attribution/square_well_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/shell_coulomb_attribution/folded_yukawa_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455); the two argmax calls read the 90%/10% radii of a sampled profile"
+  },
+  "computations/probes/shell_coulomb_attribution/two_strand_range_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455); the two argmax calls read the 90%/10% radii of a sampled profile"
+  },
+  "computations/probes/spin_orbit_from_twist/_strutinsky_shared.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/spin_orbit_from_twist/spin_orbit_from_twist_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/strong_deficit_port_cap/strong_deficit_port_cap_probe.py": {
+   "fit": "diagnostic least-squares regression of the production residual against measured AME2020 shapes (mpmath normal equations); the fit is the object of study, labelled diagnostic in the docstring, nothing wired (qou-k455)"
+  },
+  "computations/probes/icosahedral_volume/frames.py": {
+   "fit": "argmin picks the antipodal vertex among the 12 icosahedron vertices (an exact combinatorial pairing, no optimisation); figure frames only (qou-k455)"
+  },
+  "computations/probes/ohara_link_energy/multistart/ms_analyse.py": {
+   "fit": "argmax picks the larger of two computed component energies to label knot vs unknot; no optimisation (qou-k455)"
+  },
+  "computations/probes/ohara_link_energy/ohara_lib.py": {
+   "fit": "argmax picks the farthest-point seed for a multistart sampler; a search heuristic whose output is the object of study (qou-k455)"
+  },
+  "computations/probes/energy_bridge/log_uniqueness_inputs.py": {
+   "identify": "PSLQ search for an integer relation among ln tau values; the search outcome (relation or none up to height 1e6) is the reported diagnostic, numerical evidence only, used in no proof (qou-k455)"
+  },
+  "computations/probes/facet-q-spiral/sqrt3_threshold_probe.py": {
+   "identify": "SUPERSEDED probe kept as the record of a mislabelled measurement (issue #11170); findpoly/identify only print candidate closed forms, numerically identified, used nowhere (qou-k455)"
+  },
+  "computations/probes/facet-q-spiral/sqrt3_probe_fixcheck.py": {
+   "identify": "labelling check; findpoly prints a candidate polynomial for the sign-change point, numerically identified only, used nowhere (qou-k455)"
+  },
+  "computations/probes/junction_word_long_search/analyse.py": {
+   "identify": "identify prints candidate closed forms beside the decimals of searched weights; numerically identified only, no check passes on it (qou-k455)"
   }
  },
  "rust": {

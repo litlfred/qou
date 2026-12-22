@@ -17,9 +17,6 @@
 "computations/_li_2_q_util.py": {
 "precision": 1
 },
-"computations/a3_magnitude_berezinian_crossterm_probe.py": {
-"literal": 1
-},
 "computations/a3_mirror_residual_reconciliation.py": {
 "literal": 2
 },
@@ -642,8 +639,6 @@
 "precision": 1
 },
 "computations/delta_lambda_categorical_verification.py": {
-"fit": 2,
-"grid": 1,
 "rootfind": 2
 },
 "computations/delta_lambda_empirical_tabulation.py": {
@@ -696,9 +691,6 @@
 },
 "computations/deltalambda/brane_tower_level_coordination_edge_probe.py": {
 "literal": 1
-},
-"computations/deltalambda/c_knot_cancellation_conditioning_probe.py": {
-"precision": 1
 },
 "computations/deltalambda/c_knot_tau_transfer_artifact_probe.py": {
 "precision": 1
@@ -1028,9 +1020,6 @@
 },
 "computations/deltalambda/threerow_qcross_trend_probe.py": {
 "rootfind": 1
-},
-"computations/deltalambda/triangle_bond_submodularity_probe.py": {
-"literal": 2
 },
 "computations/deltalambda/triton_magnus_omega2_sign_probe.py": {
 "precision": 1
@@ -2281,9 +2270,6 @@
 "computations/probes/b3_sign_one_root_probe.py": {
 "precision": 1
 },
-"computations/probes/b_pred_mirror_slope_closed_form.py": {
-"literal": 5
-},
 "computations/probes/baldfn_theta_limit_probe.py": {
 "precision": 10
 },
@@ -2311,11 +2297,7 @@
 "computations/probes/binding_ceiling_q0/binding_ceiling_q0_probe.py": {
 "precision": 1
 },
-"computations/probes/binding_energy_scale_probe.py": {
-"literal": 4
-},
 "computations/probes/binding_error_anatomy/binding_error_anatomy_probe.py": {
-"fit": 3,
 "precision": 1
 },
 "computations/probes/binding_lp_with_inter_nucleon_bonds_probe.py": {
@@ -2616,9 +2598,6 @@
 "computations/probes/collision_gradient_lagrangian_probe.py": {
 "precision": 1
 },
-"computations/probes/collision_lagrangian_height_probe.py": {
-"fit": 3
-},
 "computations/probes/collision_open_issues_canonical_rho_gamow_probe.py": {
 "precision": 2,
 "rootfind": 1
@@ -2797,9 +2776,9 @@
 "precision": 1
 },
 "computations/probes/electron_weight/electron_mass_chart_weight_probe.py": {
+"measured_inverse": 1,
 "precision": 1,
-"quadrature": 1,
-"rootfind": 1
+"quadrature": 1
 },
 "computations/probes/electron_weight/electron_ring_mass_reading_probe.py": {
 "precision": 1
@@ -2824,7 +2803,6 @@
 "precision": 1
 },
 "computations/probes/energy_bridge/log_uniqueness_inputs.py": {
-"identify": 1,
 "precision": 1
 },
 "computations/probes/energy_length_map/casimir_gap_radius_probe.py": {
@@ -2847,7 +2825,6 @@
 "precision": 1
 },
 "computations/probes/error_attribution/error_attribution_probe.py": {
-"fit": 4,
 "precision": 1
 },
 "computations/probes/evans_berger_third_order_winding_probe.py": {
@@ -2866,9 +2843,6 @@
 "precision": 1
 },
 "computations/probes/experimental_constants_codata2022_crosscheck_probe.py": {
-"precision": 1
-},
-"computations/probes/extensive_counter_family_probe.py": {
 "precision": 1
 },
 "computations/probes/extensive_term_contact/extensive_term_contact_probe.py": {
@@ -2890,11 +2864,9 @@
 "precision": 1
 },
 "computations/probes/facet-q-spiral/sqrt3_probe_fixcheck.py": {
-"identify": 1,
 "precision": 1
 },
 "computations/probes/facet-q-spiral/sqrt3_threshold_probe.py": {
-"identify": 2,
 "precision": 1
 },
 "computations/probes/facet-subdivision/flip_probe.py": {
@@ -3329,9 +3301,6 @@
 "precision": 1,
 "rootfind": 1
 },
-"computations/probes/icosahedral_volume/frames.py": {
-"fit": 1
-},
 "computations/probes/identity_word_exchange_sign/identity_word_exchange_sign_probe.py": {
 "precision": 1
 },
@@ -3378,7 +3347,6 @@
 "precision": 1
 },
 "computations/probes/junction_word_long_search/analyse.py": {
-"identify": 2,
 "precision": 1
 },
 "computations/probes/junction_word_long_search/junction_word_long_search.py": {
@@ -3515,8 +3483,9 @@
 "precision": 1
 },
 "computations/probes/light_hadron_error_budget/light_hadron_error_budget_probe.py": {
+"measured_inverse": 3,
 "precision": 1,
-"rootfind": 5
+"rootfind": 2
 },
 "computations/probes/light_nuclei_a2_a3/binding_scale_tl_probe.py": {
 "precision": 1
@@ -3638,9 +3607,6 @@
 "rootfind": 5
 },
 "computations/probes/milnor_mubar_delta2_mellor_melvin_probe.py": {
-"precision": 1
-},
-"computations/probes/mixed_cluster_count_probe.py": {
 "precision": 1
 },
 "computations/probes/mn_dpn_xq_habiro_element_probe.py": {
@@ -4112,15 +4078,11 @@
 "quadrature": 3
 },
 "computations/probes/ohara_link_energy/multistart/ms_analyse.py": {
-"fit": 1,
 "literal": 7,
 "quadrature": 2
 },
 "computations/probes/ohara_link_energy/multistart/ms_lib.py": {
 "grid": 1
-},
-"computations/probes/ohara_link_energy/ohara_lib.py": {
-"fit": 1
 },
 "computations/probes/ohara_link_energy/posthoc_extend.py": {
 "quadrature": 1
@@ -4978,28 +4940,20 @@
 "computations/probes/segment_window_bring_chirality_probe.py": {
 "precision": 2
 },
-"computations/probes/shell_coulomb_attribution/dirac_point_probe.py": {
-"fit": 1
-},
 "computations/probes/shell_coulomb_attribution/folded_yukawa_probe.py": {
-"fit": 3,
 "grid": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/shell_coulomb_attribution_probe.py": {
-"fit": 2,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/square_well_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/two_strand_range_probe.py": {
-"fit": 3,
 "grid": 1,
 "precision": 1
 },
@@ -5036,14 +4990,12 @@
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/_strutinsky_shared.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/dirac_edge_words_probe.py": {
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/spin_orbit_from_twist_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/spin_reading_14c/spin_reading_14c_probe.py": {
@@ -5074,7 +5026,6 @@
 "precision": 1
 },
 "computations/probes/strong_deficit_port_cap/strong_deficit_port_cap_probe.py": {
-"fit": 2,
 "precision": 1
 },
 "computations/probes/structured_combiner_and_triangle_probe.py": {
@@ -6103,9 +6054,6 @@
 "computations/qbeta/qbeta_even_channel_bar_split_probe.py": {
 "precision": 1
 },
-"computations/qbeta/qbeta_extensivity_is_the_failure_probe.py": {
-"precision": 1
-},
 "computations/qbeta/qbeta_fibre_partial_projection_kills_whole_locus_probe.py": {
 "precision": 1,
 "rootfind": 1
@@ -6206,7 +6154,6 @@
 "quadrature": 1
 },
 "computations/qbeta/qbeta_hoefsmit_chi_cross_anchor_stage_b_unblocked_probe.py": {
-"literal": 2,
 "precision": 1
 },
 "computations/qbeta/qbeta_hoefsmit_stage_b_per_block_crossanchor_probe.py": {
@@ -6334,7 +6281,6 @@
 "precision": 1
 },
 "computations/qbeta/qbeta_odd_channel_stokes_borel_probe.py": {
-"precision": 1,
 "rootfind": 1
 },
 "computations/qbeta/qbeta_odd_parity_avatar_reduction_probe.py": {
@@ -6950,9 +6896,6 @@
 "docs/audits/scripts/keystone_wlambda_unitarity_normalization_gate_probe.py": {
 "literal": 1
 },
-"docs/audits/scripts/keystone_wrt_schurweyl_plancherel_4count_probe.py": {
-"literal": 10
-},
 "docs/audits/scripts/mu_p_carrier_order_window_probe.py": {
 "precision": 1
 },
@@ -7033,18 +6976,6 @@
 "qou-mass/src/qou_mass/_internal/active_set_pruning.py": {
 "precision": 1
 },
-"qou-mass/src/qou_mass/_internal/canonical_trm_reference.py": {
-"precision": 2
-},
-"qou-mass/src/qou_mass/_internal/chi_general_word.py": {
-"precision": 1
-},
-"qou-mass/src/qou_mass/_internal/chi_monotone_transfer.py": {
-"precision": 1
-},
-"qou-mass/src/qou_mass/_internal/chi_window_transfer.py": {
-"precision": 1
-},
 "qou-mass/src/qou_mass/_internal/knot_volumes.py": {
 "precision": 2
 },
@@ -7059,16 +6990,13 @@
 "precision": 1
 },
 "qou-mass/src/qou_mass/_internal/q_parameter.py": {
-"precision": 6
+"precision": 1
 },
 "qou-mass/src/qou_mass/_internal/reduced_block_kernel.py": {
 "precision": 1
 },
 "qou-mass/src/qou_mass/_internal/wedderburn_jones_markov.py": {
 "precision": 1
-},
-"qou-mass/src/qou_mass/_internal/y_lambda_su_n.py": {
-"precision": 4
 },
 "qou-mass/src/qou_mass/_internal/y_lambda_wenzl_bridge.py": {
 "precision": 8
@@ -7406,14 +7334,8 @@
 "crates/qou-mesh-wasm/src/lib.rs": {
 "float": 2
 },
-"crates/qou-modular/src/interval.rs": {
-"float": 13
-},
 "crates/qou-scene/src/lib.rs": {
 "float": 1
-},
-"crates/qou-shaders/src/cpu.rs": {
-"float": 2
 },
 "crates/qou-values/src/lib.rs": {
 "float": 1
