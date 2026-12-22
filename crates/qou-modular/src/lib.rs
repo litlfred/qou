@@ -6,9 +6,9 @@
 //! and the multi-modular driver for the "GPU proposes, exact CPU path checks"
 //! rule of the GPU engine design (issue #11112, PR #11101 §10.1).
 //!
-//! Everything here is exact integer arithmetic. Nothing is a float except the
-//! [`interval`] module, which exists only for on-screen readings and is never a
-//! source of a value quoted as proved.
+//! Everything here is integer arithmetic; there is no floating point. The
+//! [`interval`] module rounds outward, exists only for on-screen readings and is
+//! never a source of a value quoted as proved.
 
 pub mod batch;
 pub mod crt;
