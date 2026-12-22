@@ -2,13 +2,13 @@
 # qou-6ers
 $schema: bean/1.0.0
 title: Formalize multiplicative-integral/non-abelian Stokes for tm_transient_localisation
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T18:18:35Z
-updated_at: 2026-11-29T10:26:15Z
+updated_at: 2026-12-22T22:46:32Z
 parent: qou-c8p8
 ---
 
@@ -26,3 +26,5 @@ parent: qou-c8p8
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 2026-12-22 (thread "Complete the lifting and climax-volume results"): `MathlibExt/GridNonabelianStokes.lean` on branch `claude/project-thread-r08moh` proves the lattice form of non-abelian Stokes in any group, with no hypothesis: the holonomy around an m x n grid is the ordered product of the cell holonomies carried to the origin (`GridStokes.boundary_eq_surface`); flat cells give trivial boundary; in a commutative group it is the plain product (`boundary_eq_prod`). The earlier grid lemmas in YekutieliIntegration.lean cover only pure-gauge edges. Open: the continuum limit, still assumed in the class `NonAbelianStokes`. Not claimed; status unchanged.
+
+_2026-12-22T22:46:32Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
