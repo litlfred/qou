@@ -47,8 +47,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L125",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L125",
+      "ref": "docs/coordination/owner-rulings.md#L129",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L129",
       "quote": "Propagator + helium, then Hylleraas"
     },
     {
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 125"
+      "note": "from owner-rulings.md line 129"
     }
   ],
   "summary": "Lamb 11/24 and helium: build the ring-level Dirac propagator and the helium two-electron balance first, then the Hylleraas helium pipeline; the Lamb 5/6 = 11/24 + 3/8 stays joint…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L125",
+  "targetLabel": "docs/coordination/owner-rulings.md#L129",
   "tags": {
     "roles": [
       "adjudicator",

@@ -35,3 +35,11 @@ After the 19 restores, 112 edges are still lost. None of the 24 split or unsure 
 - Six edges both readers were unsure about stay unsure. Three are `conj:archimedean-stpart -> conj:infinitesimal-{frobenius,observability}` and `-> conj:vacuum-epsilon`, where a table row restates each target. The others are `conj:crossing-graded-mass-expansion -> rem:kashaev-volume-density` (the target is superseded) and `def:quark-antiquark-production -> def:{up,down}-quark` (the source names no flavour).
 
 What is left needs a decision, not a reading: the five held-back edges above.
+
+### The five held-back edges, settled (2026-12-22)
+
+Owner ruling of 2026-12-22, recorded in `docs/coordination/owner-rulings.md`:
+- The four forward references are now recorded as `foreshadows[]` on their sources, not as `uses[]`.
+- `prop:level-sufficiency -> def:confinement-category` stays undeclared, because the existing `def:confinement-category -> prop:level-sufficiency` edge keeps its direction.
+
+No edge of issue 16016 is left for a reader to judge.

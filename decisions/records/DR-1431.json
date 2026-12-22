@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L111",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L111",
+      "ref": "docs/coordination/owner-rulings.md#L115",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L115",
       "quote": "That, plus bin refuted blocks"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 111"
+      "note": "from owner-rulings.md line 115"
     }
   ],
   "summary": "The class-B (rest) braid pullback lands as one math PR: Lean plus narrative for four braid-side lemmas (the CP ratio depends only on the writhe, the Hoefsmit seminormal characters…",
   "createdAt": "2026-12-15",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L111",
+  "targetLabel": "docs/coordination/owner-rulings.md#L115",
   "tags": {
     "roles": [
       "adjudicator",

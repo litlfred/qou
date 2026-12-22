@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1484",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1484",
+      "ref": "docs/coordination/owner-rulings.md#L1499",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1499",
       "quote": "Restate over the vacuum ring"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1484"
+      "note": "from owner-rulings.md line 1499"
     }
   ],
   "summary": "`conj:ckm-hodge-dual-coupling` is restated over the rank-two vacuum algebra: the down-to-up coupling is a holomorphic map of τ(V) carrying the vacuum algebra onto its orientation…",
   "createdAt": "2026-12-18",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1484",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1499",
   "tags": {
     "roles": [
       "adjudicator",

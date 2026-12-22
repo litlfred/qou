@@ -1,4 +1,4 @@
-*For any braid $K$ on $3$ strands and any partition $\lambda \vdash k$ with $k \geq 3$, the Frobenius character of $K$ in the irreducible representation $\rho_\lambda$ of $H_k(R, q)$ is:*
+*Let $R$ be a commutative ring in which $q$ and every $1 - q^m$, $m \neq 0$, are invertible. For any braid $K$ on $3$ strands and any partition $\lambda \vdash k$ with $k \geq 3$, the Frobenius character of $K$ in the irreducible representation $\rho_\lambda$ of $H_k(R, q)$ is:*
 
 $$
   \chi(K, \lambda)

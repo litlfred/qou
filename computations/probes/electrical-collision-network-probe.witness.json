@@ -1,23 +1,23 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-01T21:05:38.807306+00:00",
-  "commitSha": "51f588bb0b1b50ce410347b43200c89b1357596b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:39:58.883803+00:00",
+  "commitSha": "e1afad306b3258401bbce938d0b4987a135f73bd",
   "assertions": [
     {
       "name": "A=2 certified LP dual g* matches collision-two-particle-probe",
-      "computed": "11.08806185354257660124765769222554608151",
-      "expected": "11.08806185354257660124766",
+      "computed": "11.0880618535425766012476576922255460815100000000000000000000",
+      "expected": "11.0880618535425766012476600000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "1.0e-20",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-20",
       "source": "computations/probes/collision-two-particle-probe.witness.json"
     },
     {
       "name": "A=3 certified LP dual g* matches collision-lagrangian-height-probe",
-      "computed": "18.52463809544066611919867787652246764037",
-      "expected": "18.52463809544066611132908",
+      "computed": "18.5246380954406661191986778765224676403700000000000000000000",
+      "expected": "18.5246380954406661113290800000000000000000000000000000000000",
       "passed": true,
-      "tolerance": "1.0e-20",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-20",
       "source": "computations/probes/collision-lagrangian-height-probe.witness.json"
     },
     {
@@ -30,10 +30,10 @@
     },
     {
       "name": "Thomson variational residual |(1/2) sum r_e J_e^2 - (1/2) R_eff| on (3,3;1)",
-      "computed": "2.333630729e-61",
+      "computed": "2.33363072900000000000000000000000000000000000000000000000000e-61",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-45",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-45",
       "source": "Thomson's principle (MathlibExt/Electrical/Kirchhoff.lean)"
     },
     {
@@ -54,35 +54,33 @@
     },
     {
       "name": "Equilibrium force residual |F_rebound(y_eq)| vanishes at 60-dps",
-      "computed": "3.111507639e-61",
+      "computed": "3.11150763900000000000000000000000000000000000000000000000000e-61",
       "expected": "0.0",
       "passed": true,
-      "tolerance": "1.0e-45",
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-45",
       "source": "ToricConicOpt/ElectricalCollisionSaddle.lean::rebound_force_from_cushion_saturation"
     }
   ],
   "allPassed": true,
-  "durationMs": 21156,
+  "durationMs": 20464,
   "computation": "electrical-collision-network-probe",
   "scriptFile": "electrical_collision_network_probe.py",
-  "scriptHash": "9b1c7acb22fb",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "6d90e28a4c22",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

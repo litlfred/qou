@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1413",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1413"
+      "ref": "docs/coordination/owner-rulings.md#L1428",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1428"
     }
   ],
   "effects": [
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1413"
+      "note": "from owner-rulings.md line 1428"
     }
   ],
   "summary": "The orbital-Fourier trefoil lives in the unit tangent bundle of Bring's surface; items 1 to 4 are reassessed there",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1413",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1428",
   "tags": {
     "roles": [
       "adjudicator",

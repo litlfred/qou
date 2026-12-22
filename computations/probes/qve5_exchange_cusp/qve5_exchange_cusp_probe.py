@@ -5,6 +5,7 @@ Exact rational arithmetic (fractions.Fraction) throughout this script. The corpu
 energy is read once per nuclide as a 30-digit decimal string and converted to a Fraction.
 """
 import sys, os, json
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from collections import defaultdict
 from fractions import Fraction as Fr
 
@@ -103,5 +104,5 @@ w = {"probe": "qve5_exchange_cusp", "workItem": "qou-qve5", "engine": "exact rat
      "status": "preregistered diagnostic, scope (a); nothing wired", "scriptFile": os.path.basename(__file__),
      "data": out}
 with open(os.path.join(HERE, "qve5-exchange-cusp.witness.json"), "w") as f:
-    json.dump(w, f, indent=1)
+    json.dump(q0_stamped(w, "proton"), f, indent=1)
 print(json.dumps({k: v for k, v in out.items() if k != "per_A"}, indent=1))

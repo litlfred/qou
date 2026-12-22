@@ -3,35 +3,12 @@
   "name": "witness-raw-float64-audit",
   "description": "Witnesses carrying raw float64 JSON numbers. Enforces the stated NO-FLOAT64 rule, which the padding audit does not: that gate catches only FAKE precision (float64 padded past ~17 digits), so honest float64 passes it. Ratchet only \u2014 draining is PR #4677.",
   "data": {
-    "dirty_witnesses": 740,
-    "total_fields": 13729,
-    "lp_dual_carved_out_fields": 17,
-    "lp_dual_carved_out_by_file": {
-      "computations/deuteron-real-sdp.witness.json": 1,
-      "computations/probes/borromean-angle-structure-lp-probe.witness.json": 1,
-      "computations/probes/lpdual-active-set-vs-edge-set-negative.witness.json": 7,
-      "computations/probes/qbk2-reeb-vs-lp-dual-active-channel.witness.json": 7,
-      "computations/whitehead-saddle.witness.json": 1
-    },
-    "lp_dual_carved_out_field_names": [
-      "dual_obj",
-      "duality_gap",
-      "primal_obj",
-      "u_lambda_star",
-      "x_star",
-      "y0_star",
-      "y_star"
-    ],
-    "lp_dual_name_collisions": {
-      "computations/probes/borromean-angle-structure-lp-probe.witness.json": {
-        "path": "/data/comparison_table/sdp_side/beta_bor_nf_lp/duality_gap",
-        "reason": "copy of borromean-axial-coupling's exact duality gap 0 (Q(q) certificate)"
-      },
-      "computations/whitehead-saddle.witness.json": {
-        "path": "/saddle_location/x_star",
-        "reason": "saddle coordinate x* = 1/4 of the Whitehead volume integral, not LP output"
-      }
-    },
+    "dirty_witnesses": 723,
+    "total_fields": 13576,
+    "lp_dual_carved_out_fields": 0,
+    "lp_dual_carved_out_by_file": {},
+    "lp_dual_carved_out_field_names": [],
+    "lp_dual_name_collisions": {},
     "ephemeral_duration_carved_out_fields": 180,
     "ephemeral_duration_carved_out_by_file": {
       "computations/probes/cable_cut_rank/cable-cut-rank.witness.json": 30,
@@ -125,18 +102,18 @@
       "computations/qns-tail-pileup-probe.witness.json": 17
     },
     "f64_integrator_declared_tier": "float64-integrator",
-    "baseline_files": 747,
-    "baseline_fields": 14253,
-    "new_not_baselined": 2,
+    "baseline_files": 746,
+    "baseline_fields": 14247,
+    "new_not_baselined": 3,
     "regressed": 0,
-    "drained_files": 9
+    "drained_files": 35
   },
   "scriptFile": "witness_raw_float64_audit.py",
-  "scriptHash": "c313e794515a",
-  "scriptCommitSha": "1bda02b0a5a57dc764078dfc152a21b89026479d",
-  "commitSha": "e356ef4d0348f88257447bfd23b373a0d5cdada7",
+  "scriptHash": "27cd9764a027",
+  "scriptCommitSha": "45c4551af60d091dcb520f6c9d9c60f23863f17e",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
   "engine": "python",
-  "computedAt": "2026-12-19T16:20:26.000075+00:00",
+  "computedAt": "2026-12-22T17:37:09.552930+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

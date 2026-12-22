@@ -31,7 +31,7 @@
     "skew-poisson",
     "formal-group"
   ],
-  "leanRef": "leitner2005:Leitner2005.skew_poisson_integrates",
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistIntegration.integration",
   "text": "integration.md",
   "provenance": "authored"
 }
