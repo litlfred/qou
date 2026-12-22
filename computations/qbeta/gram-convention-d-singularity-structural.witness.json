@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-18T21:15:23.610308+00:00",
-  "commitSha": "6db536e5b13beef7aad4697ad33bbb9ddb04fe80",
+  "computedAt": "2026-12-22T18:16:05.130824+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "convention_D_determinant_is_exactly_zero_at_every_precision",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 31,
   "computation": "gram-convention-d-singularity-structural",
   "scriptFile": "gram_convention_d_singularity_structural_probe.py",
   "scriptHash": "b1e9ce25570f",
-  "scriptCommitSha": "dd15e7fcc0fec03874ecfc921c02ed5a2acf845b",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,13 +42,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
-    "sympy": "1.12",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/gram_convention_d_singularity_structural_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/gram_convention_d_singularity_structural_probe.py"
   },
   "description": "Bean qou-cds2. Separates the two readings the bean holds at once: the convention-D Markov-Gram det = 3.998e-17 / cond 4.9e16 in float64 is consistent BOTH with an exactly singular form seen through f64 epsilon and with a merely ill-conditioned one, and the bean itself notes np.linalg.inv is 'inverting rounding noise'. Rebuilding the 6x6 Gram at 30/60/120 dps from pyhecke's own _nf_of_word_mp / NF_BASIS with z_D = q^3/(q^2+1) swapped for the hardcoded C spelling (gram.py has no D path; both gram_matrix_mp and z_mp hardcode 1/(sqrt q + sqrt(1/q)), a detector-blind C spelling) shows |det| collapsing with working precision under D while C stays non-singular -- i.e. the singularity is STRUCTURAL, an exact zero, not a conditioning artifact. This validates the aim of the named repair (quotient by the trace radical). Switches no convention, touches gram.py not at all, and proposes no value.",
   "data": {

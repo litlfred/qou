@@ -16,7 +16,8 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-q-heat-kernel-peter-weyl",
     "papers/quantum-observable-universe/blocks/def-categorical-fourier",
-    "papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat"
+    "papers/quantum-observable-universe/blocks/prop-q-gaussian-solves-q-heat",
+    "papers/quantum-observable-universe/blocks/prop-blockwise-functional-calculus"
   ],
   "tags": [
     "q-heat-equation",

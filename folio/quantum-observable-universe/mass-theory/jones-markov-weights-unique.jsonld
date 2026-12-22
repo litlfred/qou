@@ -32,7 +32,7 @@
     "wedderburn",
     "hecke"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.HeckeCharacterTableDet",
+  "leanRef": "qou:QOU.SchurWeyl.markov_eq_sum_iff",
   "text": "jones-markov-weights-unique.md",
   "provenance": "authored"
 }

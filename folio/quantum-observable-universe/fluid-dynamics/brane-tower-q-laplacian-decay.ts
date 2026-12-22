@@ -8,7 +8,7 @@ export default proposition({
   uses: [
     "def:q-heat-equation",
     "def:q-resolvent",
-    "conj:discrete-vortex-spectrum",
+    "prop:vortex-filament-q-laplacian",
   ],
   tags: [
     "brane-tower",

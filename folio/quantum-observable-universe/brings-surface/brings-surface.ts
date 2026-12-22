@@ -290,6 +290,8 @@ export default chapter({
         "fivefold-symmetry",
         "fivefold-symmetry-table2-data",
         "fivefold-symmetry-table1-data",
+        "klein-icosahedral-quotient",
+        "klein-icosahedral-quotient-proof",
         "klein-bring-icosahedral-bridge",
         "kirillov-ostrik-ade-bring",
         "kirillov-ostrik-ade-bring-proof",
