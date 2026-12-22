@@ -775,6 +775,12 @@ import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
 import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import MathlibExt.CupEigenspace
 import MathlibExt.SymplecticLefschetz
+import MathlibExt.Tetrahedron.KunibaOkadoTriad
+import MathlibExt.Tetrahedron.QuantumThreeDR
+import MathlibExt.Tetrahedron.QuantumTetrahedronSlots
+import MathlibExt.Tetrahedron.QuantumTetrahedronModel
+import MathlibExt.Tetrahedron.QuantumRClosedForm
+import MathlibExt.Tetrahedron.QuantumRSymmetry
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
