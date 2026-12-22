@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.11",
-  "computedAt": "2026-08-29T11:11:19.206724+00:00",
-  "commitSha": "a63a9642b80badff001cfa418f19df3b61104d40",
+  "computedAt": "2026-12-22T16:43:45.447759+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "muon_block_folds_to_zero_at_root",
@@ -41,8 +41,8 @@
   "durationMs": 0,
   "computation": "wlambda-q0-continuation",
   "scriptFile": "computations/probes/wlambda_q0_continuation.py",
-  "scriptHash": "e13987597cc5",
-  "scriptCommitSha": "bdb1e593cfef694f79c6244b5cd7e83b407a8649",
+  "scriptHash": "09cee84975af",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "note": "structural facts exact (ℤ[φ] / ℤ[t]); numeric table float64"
   },

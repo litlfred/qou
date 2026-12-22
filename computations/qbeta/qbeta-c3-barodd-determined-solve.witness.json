@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:08:35.721200+00:00",
-  "commitSha": "31d6127b2e4d7cafdf21823ae28147d2c7d0905c",
+  "computedAt": "2026-12-22T16:31:04.550042+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "d_ladder_form_holds",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 32,
+  "durationMs": 19,
   "computation": "qbeta-c3-barodd-determined-solve",
   "scriptFile": "qbeta_c3_barodd_determined_solve_probe.py",
-  "scriptHash": "f498e7a9e9a0",
-  "scriptCommitSha": "31d6127b2e4d7cafdf21823ae28147d2c7d0905c",
+  "scriptHash": "0539f70e4628",
+  "scriptCommitSha": "79b93dbcfb41888448efd0094150da62839bcbff",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
