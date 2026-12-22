@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T20:07:03Z
+updated_at: 2026-12-22T20:18:52Z
 parent: qou-sdx0
 ---
 
@@ -41,3 +41,5 @@ _2026-12-22T19:46:31Z_ — Batch 2 READY PR #17574 (Refs #17565, head `fe803180a
 _2026-12-22T19:56:41Z_ — Batch 3 READY PR #17576 (Refs #17565, head `b09a84be8a2b`, 11 non-`probes/` scripts / 26 quadrature sites -> 0 via exact Mellin/Frullani/Gaussian closed forms + 4 token-collision renames; cumulative **29 scripts, 58 quadrature sites** drained across #17567, #17574, #17576, KG-UPDATE PASS). Rolling into Batch 5 (non-`probes/`).
 
 _2026-12-22T20:07:03Z_ — Batch 4 READY PR #17582 (Refs #17565, head `ccc33f3a6661`, 9 `probes/` files / 11 quadrature sites drained; cumulative **38 scripts, 69 quadrature sites** drained across #17567, #17574, #17576, #17582, KG-UPDATE PASS). Rolling into Batch 6 (`probes/`).
+
+_2026-12-22T20:18:52Z_ — Batch 6 READY PR #17609 (Refs #17565, head `d57d0663e622`, 11 `probes/` files / 24 quadrature sites -> 0; cumulative **49 scripts, 93 quadrature sites** drained across #17567, #17574, #17576, #17582, #17609, KG-UPDATE PASS). Rolling into Batch 7 (`probes/`).
