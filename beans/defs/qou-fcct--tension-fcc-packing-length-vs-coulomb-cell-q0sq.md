@@ -2,7 +2,7 @@
 # qou-fcct
 $schema: bean/1.0.0
 title: 'Tension: FCC packing length vs Coulomb cell q0^2 (one radius law)'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -30,3 +30,7 @@ Rules: no fitting, preregister, no empirical values in proofs.
 2026-12-05 10:41Z owner card ("Add a Lean class, then wire"): Lean class ChargeSurfaceIsStrandPairFold (no instance, 4 theorems, lean-direct exit 0, no sorryAx), conj:charge-surface-is-strand-pair-fold, moller1995 reference, scorecard §3.3a Conditional row `mirror_coulomb_strand_pair_fold` (PR #11829). ACCURACY.md not regenerated: main's generator is broken (binding_min_port_budget dropped by 284522f70); reported to the merge manager.
 
 Claimed 2026-12-22 by thread "Prove Bragg spacing for crystals" (milestone drain round 4, FCC slice).
+
+## 2026-12-22 re-measured on main (thread "Prove Bragg spacing for crystals", drain round 4)
+
+Newer than this bean's last note: commits 44ce9423f6 and 0857e9b218 (2026-12-13), `computations/probes/fcct_range_inversion/` (PREREGISTRATION.md, witness). Solving c_eff(3; a) = q0² for the strand-pair fold range gives a* = 0.49190 λ̄_π, 1.62 % below the production 1/2. None of the five preregistered closed forms (1/2, 1/(1+q0), 1/(2q0), 1/(1+q0²), q0/(1+q0²)) is within the 0.3 % window (expected hits under the null 0.095). Mirror median at a* is 3.58 %, worse than 3.09 % at a = 1/2 (check R2 failed). So the fold's c(3) = 1.2423 vs q0² = 1.2321 (+0.83 %) stays unexplained, and the bean stays open. Main also has the c_fcc O(A) site-sum bound in Lean (c4c6ac0100, qou-ver3). Released to todo: the next step is a derivation of the fold range or of the q0² cell, which is model work for a thread that owns the radius law.
