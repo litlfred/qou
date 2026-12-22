@@ -361,3 +361,29 @@ The C5.4c upper bounds are unchanged, because their trial functions vanish outsi
 **What is left of H_cut.** One qualitative hypothesis remains, H_pos: c ≥ 0 and c_⊥ ≥ 0 outside the window. That is, W_∥(R) ≤ μ/2 ≈ 459 and W_⊥(R)/R² ≤ μ/2 for R < 3/5 and R > 61/10. The probe values are about 0.1. Without H_pos, the effective Hamiltonian is not bounded below, so H_pos is also the condition for the model to make sense.
 
 The earlier requirement was much stronger: W_∥ ≤ about 8 everywhere, together with a Morse shift. A proof of H_pos still needs an R-uniform gap in the Σ_g and Π_g sectors outside the window, together with a bound on ‖∂_Rψ‖. The literature search found no rigorous R-uniform bound for H2+ of this kind (2026-12-22). Two results are near but neither gives one: Gherghe, [arXiv:2407.04640](https://arxiv.org/abs/2407.04640), proves a spectral gap for bosonic neutral molecules; Mátyus, [arXiv:1811.01186](https://arxiv.org/abs/1811.01186), computes the mass correction numerically.
+
+### H_pos above the window: proved (2026-12-22, issue 16411)
+
+Script: [`certify_hpos_large.py`](../../../computations/probes/h2plus/certify_hpos_large.py); witness: `h2plus-hpos-large.witness.json`. Everything is exact rationals. Result: for every R ≥ 61/10, W_∥ ≤ 54.6 and W_⊥/R² ≤ 7.5. The limit H_pos asks for is μ/2 ≈ 459.
+
+**The identity.** Coulomb homogeneity, V(λr; λR) = V(r; R)/λ, gives r·∇V + R ∂_R V = −V. With D = r·∇ and [D, −Δ/2] = Δ, this becomes R ∂_R V = −H − T − [D, H]. Put this into first-order perturbation theory and write 𝓡 = (H − E)⁻¹Q on Σ_g. Then
+
+∂_R ψ = (1/R) [ 𝓡 Q T ψ − Q D ψ ].
+
+This is the decomposition C5.3a already uses. Since D = −([H, r²] + 3)/2, the IMS identity turns the D term into a pure expectation, with no gap in it: ⟨QDψ, 𝓡 QDψ⟩ = ⟨r²⟩/2. Hence
+
+W_∥ ≤ ( √(⟨r²⟩/2) + √(Var V / g³) )² / R².
+
+**The inputs.** All of them are proved:
+- Var V ≤ 32T − E_hi², by Hardy.
+- T ≤ (E_hi − E_lo/s)/(1 − s). This uses scaling and the monotonicity of the electronic energy in R (Lieb–Simon, as cited in C3).
+- √⟨r²⟩ ≤ (1 + √(1 + |E|(1/2 + c)))/|E|, with c = R + R²(T + |E|)/4. This comes from the IMS identity with F = min(r, n).
+- W_⊥ ≤ ⟨L²⟩/(2g_Π), with ⟨L²⟩ ≤ 1 + 2(2√⟨r²⟩ + c), because L²/r² ≤ −Δ.
+
+**The gaps.**
+- Σ_g: the cell certificate `certified_cell.gap_cell` on 46 cells from 6.1 to 29.
+- Beyond 29, for Σ_g, and for Π_g everywhere: an IMS split of electron space at the midplane, against hydrogen at each nucleus. It gives a second gerade level, and a lowest m = 1 level, of at least −1/8 − 4/R − π²/(2R²).
+
+Every tail bound is monotone in R, so its value at R = 29 covers the whole tail.
+
+**Still open: H_pos below the window, R < 3/5.** There the 1/R² in the identity hurts. The Hardy-route bound W ≤ 32T/(κg²) needs a Σ_g gap of about 1.4 E_h, close to the true value. The cell gap certificate fails below R ≈ 0.3, because its radial constant grows like (R/p)², with p = R√(−β/2). The united-atom comparison H(R) ≥ (1 − 8R)T − 2/r gives a gap only for R ≲ 0.08.
