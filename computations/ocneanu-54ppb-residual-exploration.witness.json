@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T12:48:57.207633+00:00",
-  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "computedAt": "2026-12-22T12:43:31.882074+00:00",
+  "commitSha": "5f8632dfbf6222118d4f56c636f12421b555fd1d",
   "assertions": [
     {
       "name": "q_brackets_reduce_to_classical_at_q_one",
@@ -26,7 +26,7 @@
       "expected": 1.0,
       "passed": true,
       "tolerance": "0.5",
-      "source": "FORM A = 207.11433 ppb, FORM B = 207.11661 ppb; neither is within 1 ppb, contradicting the in-file 0.003 / 0.0008 ppb claims"
+      "source": "FORM A = 207.11435 ppb, FORM B = 207.11663 ppb; neither is within 1 ppb, contradicting the in-file 0.003 / 0.0008 ppb claims"
     },
     {
       "name": "pslq_structure_hits_on_f_minus_1",
@@ -42,7 +42,7 @@
   "computation": "ocneanu-54ppb-residual-exploration",
   "scriptFile": "ocneanu_54ppb_residual_exploration.py",
   "scriptHash": "67834442fb99",
-  "scriptCommitSha": "fe8105192eb847827c99d2e0abac5047bd762605",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -51,13 +51,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
+    "cvxpy": "1.9.4",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -71,17 +71,17 @@
     "q_70dps": "1.1099785827513808075916690956107688798744991218736"
   },
   "data": {
-    "f_target": "1.008094242364574655780851",
-    "f_minus_1": "0.008094242364574655780850562",
+    "f_target": "1.008094243048721632973589",
+    "f_minus_1": "0.008094243048721632973588778",
     "pslq_hits": 0,
-    "best_special_function_ppb": "-790491.37",
-    "verdict": "BEST candidate: '1 + α_em (1-loop natural)' at -790491.0 ppb — not below 10 ppb threshold.",
+    "best_special_function_ppb": "-790492.05",
+    "verdict": "BEST candidate: '1 + α_em (1-loop natural)' at -790492.0 ppb — not below 10 ppb threshold.",
     "k_required": "11.99960972984508386212587",
-    "form_a_ppb": "207.114326709",
-    "form_b_ppb": "207.116611119"
+    "form_a_ppb": "207.11434864",
+    "form_b_ppb": "207.11663305"
   },
   "caveats": [
-    "Every figure this module's prose quotes has drifted from what it now computes, and the drain is what surfaced it. (a) The title and docstring say a '54 ppb residual'; after the plain (α_em/π)/dim H_3 correction the residual measures 261.13993 ppb. (b) The docstring sets the goal as identifying f(q_0) ≈ 1.001674; the computed f_target is 1.00809424236, so f−1 is 4.8× the stated value. (c) The 2026-06-01 comment block reports FORM A at 0.003 ppb and FORM B at 0.0008 ppb (17,584× and 68,576× over baseline); they measure 207.114 and 207.117 ppb — about five orders worse, and indistinguishable from each other. The computation is self-consistent; the prose predates a substrate or CODATA movement and was never re-derived. Reported, not silently corrected."
+    "Every figure this module's prose quotes has drifted from what it now computes, and the drain is what surfaced it. (a) The title and docstring say a '54 ppb residual'; after the plain (α_em/π)/dim H_3 correction the residual measures 261.13996 ppb. (b) The docstring sets the goal as identifying f(q_0) ≈ 1.001674; the computed f_target is 1.00809424305, so f−1 is 4.8× the stated value. (c) The 2026-06-01 comment block reports FORM A at 0.003 ppb and FORM B at 0.0008 ppb (17,584× and 68,576× over baseline); they measure 207.114 and 207.117 ppb — about five orders worse, and indistinguishable from each other. The computation is self-consistent; the prose predates a substrate or CODATA movement and was never re-derived. Reported, not silently corrected."
   ],
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

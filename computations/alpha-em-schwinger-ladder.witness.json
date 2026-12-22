@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-18T21:06:18.023958+00:00",
-  "commitSha": "71baf2a1e6872f5d6103bc02aab727d907e56c24",
+  "computedAt": "2026-12-22T12:52:09.903193+00:00",
+  "commitSha": "5f5a375148698debdab67831e13ae0c18bd5a505",
   "assertions": [
     {
       "name": "schwinger_brings_alpha_within_3sigma",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 6,
   "computation": "alpha-em-schwinger-ladder",
   "scriptFile": "alpha_em_schwinger_ladder_probe.py",
-  "scriptHash": "39b787550624",
-  "scriptCommitSha": "03bd4899a2ee03cce546bcf342156e8e9ce8d162",
+  "scriptHash": "6f35aad4e562",
+  "scriptCommitSha": "095439d2bd057b9f522173e9e8d7cbd9eef1ae1c",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,

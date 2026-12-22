@@ -45,6 +45,9 @@ and only the algebra is done here.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
+
+Archimedean step: T3 `sum_dVdx_of_pinned`. The remaining 1 statement(s) of this file are one per module in the `FiveTwoEnvelopeSum/` chain; import `QOU.Transcendental.Nuclear.FiveTwoEnvelopeSum.EnvelopeValue` for all of them.
+
 -/
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
@@ -113,16 +116,5 @@ theorem sum_dVdx_of_pinned {x y₁ y₂ y₃ : ℂ} (hx : x ≠ 0)
       = -2 * Complex.log x / x :=
   sum_div_of_pinned hx hA hB
 
-/-- **On the unit circle, against `dx/dφ = i·x`, that is `2φ`.**
-
-`Σⱼ ∂V/∂x · (i·x) = −2·log x · i`, and with `log(e^{iφ}) = iφ` this is
-`−2·iφ·i = 2φ` — real, which is why `S` is real and its derivative is `2φ`. -/
-theorem envelope_value {x : ℂ} (φ : ℝ) (hx : x ≠ 0) (hlog : Complex.log x = φ * I) :
-    (-2 * Complex.log x / x) * (I * x) = (2 * φ : ℝ) := by
-  have h : (-2 * ((φ : ℂ) * I) / x) * (I * x) = -2 * (φ : ℂ) * I ^ 2 := by
-    field_simp
-  rw [hlog, h, Complex.I_sq]
-  push_cast
-  ring
 
 end QOU.QBeta.FiveTwoDeformedSaddle
