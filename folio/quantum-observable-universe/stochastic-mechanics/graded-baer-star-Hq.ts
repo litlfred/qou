@@ -20,6 +20,7 @@ export default proposition({
     "def:frobenius-hopf-aether",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: **What the Lean covers.** `QOU.StochasticMechanics.JacksonDepthBaerStar` proves, for any ring without zero divisors, the two annihilator cases (`rightAnn_eq_zero`, `rightAnn_eq_univ`), that an idempotent is $0$ or $1$ (`projection_eq_zero_or_one`) and that two non-zero projections are not orthogonal (`no_two_orthogonal_projections`). That $K[[z]]$ has no zero divisors, that $G^{(0)} = K$, that the bar involution is a ring involution, and that the two annihilators are $0 \\cdot A$ and $1 \\cdot A$ with $0$ and $1$ self-adjoint projections are argued in the prose only; the Lean carries no $*$-structure." },
     { kind: "status", date: "2026-12-15", body: "Restated on the Jackson depth filtration by owner card tap 17:28:06Z 2026-12-15, option \"Jackson-integral depth, depths 0-2\" (thread \"Define and report the T3 braid conjectures\", issue #14939). In this model Baer-* holds at every depth because the ring has no zero divisors, and the depth-indexed projection system cannot exist, which matches the 2026-11-28 audit. The three consequences of the old statement depended on that system and went to fsh-guts with the old text (retired-blocks/t3-braid-pullback-2026-12-15). The old Lean ref qou:BraidKnotOctonion.GradedBaerStarHq was a stub." },
     {
       kind: "deprecated",

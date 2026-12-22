@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-14T19:06:12.707968+00:00",
-  "commitSha": "469875559f03ffb2a89758568b988f991c81cb68",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:13:14.683450+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "vector_nonet_is_near_ideal",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 23,
   "computation": "nonet-mixing-purity",
   "scriptFile": "nonet_mixing_purity.py",
   "scriptHash": "3e8cc1edeab0",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,10 +45,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nonet_mixing_purity.py"
+    ],
+    "reproduce": "python3 -u computations/nonet_mixing_purity.py"
   },
   "description": "COMPARATOR (not a derivation): convention-free singlet-octet mixing purity of the pseudoscalar and vector meson nonets, from PDG central values. Scores whether the nonet mixing angle is a content-bearing derivation target. It is: the first-order octet ansatz constrains it not at all (NonetMixingUnconstrained.lean, sorry-free), unlike GMO and decuplet equal spacing, which are identities of the ansatz and hence content-free as targets. Two nonets with IDENTICAL SU(3) content sit at nearly opposite extremes: the vector nonet is ideally mixed to ~0.5 percentage points, the pseudoscalar nonet is ~50 pp away. No SU(3)-symmetric statement distinguishes them. Nothing fitted; nothing wired; PDG values are comparators only. The framework cannot currently attempt this -- the singlet is unavailable at dim V = 2 (RowCapObstruction.lean) -- so this scores the TARGET, not prospects.",
   "contentBlock": "rem:vector-meson-nonet",

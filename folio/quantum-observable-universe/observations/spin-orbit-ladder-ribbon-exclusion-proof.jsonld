@@ -16,7 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-spin-orbit-ladder-ribbon-exclusion"
   ],
-  "leanRef": "qou:QOU.MassTheory.SpinOrbitLadder.ribbon_inversion_iff",
+  "leanRef": "qou:QOU.MassTheory.SpinOrbitLadder.spin_orbit_ladder",
   "text": "spin-orbit-ladder-ribbon-exclusion-proof.md",
   "provenance": "authored"
 }

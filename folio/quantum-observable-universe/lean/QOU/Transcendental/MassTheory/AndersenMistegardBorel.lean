@@ -81,6 +81,11 @@ given by the paper's own definition of `Z₀` (`WRTSeifert.tex` l. 43) and its e
 printed middle expression is a further factor `−16` off (`borel_constant_mismatch`, proved).
 Used in `BorelClause` (clause 2). Clause 3, the pole set, does not depend on it.
 
+(b) *Clause 3, a missing hypothesis.* Printed for every Seifert homology sphere, with
+`CS*_ℂ(X) = CS_ℂ(X) ∖ {[0]}`. For `X = Σ(9, 25, 49)` and `m = 210` one has `m² = 4P` and no `p_j`
+divides `m`, so `ζ = iπm²/(2P) = 2πi` is a pole while its Chern–Simons value is `[−1] = [0]`,
+which `CS*_ℂ(X)` omits. Used: the hypothesis `NoIntegralCS`. Used in `AndersenMistegardThm2`.
+
 ## Provenance
 
 Source: Andersen–Mistegård, arXiv:1811.05376v4, from the TeX source held at

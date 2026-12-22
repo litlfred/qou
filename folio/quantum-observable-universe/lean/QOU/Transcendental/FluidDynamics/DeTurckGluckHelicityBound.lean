@@ -27,7 +27,8 @@ of the same volume; `V` a smooth vector field on `Ω`. With
 
 `ℝ³ = EuclideanSpace ℝ (Fin 3)` with Lebesgue measure; `×` is `crossProduct`;
 `∇_y φ(|x − y|) = (y − x)/(4π|y − x|³)`; `BS` is a Bochner set integral (`biotSavart`).
-`DeTurckGluckR3` is the `ℝ³` clause as a named Prop.
+`DeTurckGluckR3` is the `ℝ³` clause as a named Prop. It is proved in `DeTurckGluckR3/NormBound.lean`
+(`deTurckGluckR3`), and the bound for the helicity in `DeTurckGluckR3/HelicityBound.lean`.
 
 **Reading chosen (a stronger statement).** "Compact, smoothly bounded" is replaced by "compact of
 positive volume", and "smooth" by "continuous on `Ω`": Mathlib has no smoothly bounded domains,
@@ -48,6 +49,8 @@ parallelisable) in which parallel transport along the minimal geodesic, `P_{yx}`
 isometry, and the unit gradient `∇_y d(x, y)`; it pins the space by its volume of balls
 (`2π(R − sin R cos R)`, `R ≤ π`, on `S³`; `2π(sinh R cosh R − R)` on `H³`). `DeTurckGluckS3H3` is
 the clause for it. The kernels and `N(R)` are explicit.
+
+`DeTurckGluckS3H3` is proved for every such space in `DeTurckGluckS3H3/NormBound.lean`.
 
 **Vacuity.** The foundation fields are free data; a degenerate parallelisation (e.g. transport
 the identity on a space that is not `S³`) is excluded only as far as the ball-volume pin goes. The
@@ -174,7 +177,10 @@ Riemannian parallel transport). `M` with its geodesic distance and Riemannian vo
 vectors are read in an orthonormal, orientation-compatible parallelisation `TM ≅ M × ℝ³`, so a
 vector field is `M → ℝ³` and the cross product of `T_yM` is that of `ℝ³`; `transport y x` is
 `P_{yx}`, parallel transport along the minimal geodesic from `x` to `y`; `gradDist x y` is
-`∇_y d(x, y)`, a unit vector for `x ≠ y`. The ball volumes pin the geometry. -/
+`∇_y d(x, y)`, a unit vector for `x ≠ y`. The ball volumes pin the geometry up to the radius `π` on
+`S³`, and `dist_le_pi` says that there are no larger distances. Without it the bound fails: two
+copies of `S³` at a constant distance close to `2π`, where the kernel is unbounded, satisfy every
+other field. -/
 structure ConstCurvature3Space (g : Geometry) where
   M : Type
   [metric : MetricSpace M]
@@ -187,6 +193,8 @@ structure ConstCurvature3Space (g : Geometry) where
   gradDist_norm : ∀ x y, x ≠ y → ‖gradDist x y‖ = 1
   ball_volume : ∀ x (R : ℝ), 0 < R → (g = .sphere → R ≤ π) →
     vol (Metric.ball x R) = ENNReal.ofReal (ballVolume g R)
+  /-- The unit 3-sphere has diameter `π`. -/
+  dist_le_pi : g = .sphere → ∀ x y : M, dist x y ≤ π
 
 attribute [instance] ConstCurvature3Space.metric ConstCurvature3Space.meas
   ConstCurvature3Space.borel

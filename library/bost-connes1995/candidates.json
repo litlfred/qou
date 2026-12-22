@@ -30,6 +30,7 @@
    "lean_status": "stated",
    "lean_named_hypothesis": "BostConnes.BostConnesProp8",
    "lean_partial": [
+    "BostConnes.bostConnesProp8",
     "BostConnes.toeplitzKMS_monomial",
     "BostConnes.toeplitzKMS_weight",
     "BostConnes.gibbsMoment_mul"

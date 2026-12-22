@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-01T21:05:21.627809+00:00",
-  "commitSha": "1dceaaa456e0e533e7aa3da91b9a86db0c24c634",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T18:07:33.580247+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "det_control_holds",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 29,
   "computation": "qbeta-l15q-rank3-generalization",
   "scriptFile": "qbeta_l15q_rank3_generalization_probe.py",
   "scriptHash": "fd34bca60e42",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,12 +34,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/qbeta_l15q_rank3_generalization_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/qbeta_l15q_rank3_generalization_probe.py"
   },
   "description": "Bean qou-l15q: tests whether the 4_1 Stokes structure constant (S12 + S21 = 3*S11, exact q-series identity certified in #4447) generalizes to rank 3 via 5_2. It does NOT: the direct transcription (S01+S10)/S00 varies with q, so GGM eq-65 is rank-2-specific and no rank-3 symmetry constant exists. det S+ = 1 does generalize (control). Consequence: the q-independence of A_omega = 3 is a rank-2 property, not a general law — a scope limitation on #4447. Under the one rank-general reading (classical q->0 (sigma1,sigma2) entry: 3 for 4_1, 4 for 5_2) both 'why 3' candidates are refuted (|disc| predicts 23, |Alexander middle coeff| predicts 3, entry is 4) — conditional on that reading, which is natural but not derived. Uses the corpus's own certified 5_2 assembly; adds no new Stokes construction. No fit; nothing wired.",
   "contentBlock": "conj:im-q-physical-role",
