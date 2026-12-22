@@ -1,4 +1,4 @@
-import MathlibExt.LinkDiagramStateSum
+import MathlibExt.LinkDiagramTurnSlide
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 
@@ -21,8 +21,7 @@ by `r1`. **Cancellation** (`braidClosure_cancel`) is `r2par`; **far commutation*
 (`braidClosure_braid`) is `r3`. These are the word-level steps that `LinkDiagramBraidMarkov` uses to
 descend the closure to the braid group.
 
-The turn slide is a primitive move here; whether it follows from the other moves is open (bean
-`qou-slid`).
+The turn slide is not a basic move: `ReidemeisterEquiv.slide` derives it from the others.
 
 -- Ref: [kassel2008] Kassel–Turaev, "Braid Groups", GTM 247, §2.5 (closure and Markov moves)
 -/
@@ -36,16 +35,6 @@ universe u
 variable {E : Type u} [Fintype E] [DecidableEq E]
 
 /-! ### Rearranging codes -/
-
-omit [Fintype E] [DecidableEq E] in
-theorem code_ext {D D' : Code E} (hx : D.xs = D'.xs) (hj : D.js = D'.js) : D = D' := by
-  cases D; cases D'; simp_all
-
-/-- Replace a code by an equal one on either side of a Reidemeister equivalence. -/
-theorem ReidemeisterEquiv.of_eq {D₁ D₂ D₁' D₂' : Code E}
-    (h : ReidemeisterEquiv ⟨E, D₁⟩ ⟨E, D₂⟩) (h₁ : D₁' = D₁) (h₂ : D₂ = D₂') :
-    ReidemeisterEquiv ⟨E, D₁'⟩ ⟨E, D₂'⟩ := by
-  subst h₁ h₂; exact h
 
 omit [Fintype E] [DecidableEq E] in
 theorem occurs_ofJs (js : Multiset (E × E × ℤ)) (e : E) :
@@ -184,7 +173,7 @@ theorem turnPast (top mid bot : P → E) (hmid : Function.Injective mid)
     · exact htop x q hq'.symm
     · exact hmid.ne hxq hq'.symm
     · exact hbot x q hq'.symm
-  have h₂ := ReidemeisterEquiv.of_move (Move.slide (R + Code.ofJs (chainJoins top mid bot 0 1 S))
+  have h₂ := (ReidemeisterEquiv.slide (R + Code.ofJs (chainJoins top mid bot 0 1 S))
     (top u) (bot o) (top o) (bot u) (mid o) (mid u) b 1 (hfresh o (by simp)) (hfresh u (by simp))
     (hmid.ne huo.symm) (by
       intro x hx
@@ -983,22 +972,6 @@ end Cancel
 
 /-! ### Far commutation -/
 
-omit [Fintype E] [DecidableEq E] in
-/-- A relabelling that fixes every edge of a code leaves the code unchanged. -/
-theorem Code.map_eq_self_of_occurs (f : E → E) (D : Code E) (h : ∀ e, D.Occurs e → f e = e) :
-    D.map f = D := by
-  refine code_ext ?_ ?_
-  · conv_rhs => rw [← Multiset.map_id D.xs]
-    refine Multiset.map_congr rfl fun x hx => ?_
-    have hm : ∀ e, x.Mentions e → f e = e := fun e he => h e (Or.inl ⟨x, hx, he⟩)
-    simp only [Crossing.map, id]
-    rw [hm _ (Or.inl rfl), hm _ (Or.inr (Or.inl rfl)), hm _ (Or.inr (Or.inr (Or.inl rfl))),
-      hm _ (Or.inr (Or.inr (Or.inr rfl)))]
-  · conv_rhs => rw [← Multiset.map_id D.js]
-    refine Multiset.map_congr rfl fun j hj => ?_
-    simp only [Prod.map, id]
-    rw [h _ (Or.inr ⟨j, hj, Or.inl rfl⟩), h _ (Or.inr ⟨j, hj, Or.inr rfl⟩)]
-
 section FarComm
 
 variable {m L : ℕ}
@@ -1012,11 +985,6 @@ theorem letterCrossing_rowB (i : Fin m) (b : Bool) :
     letterCrossing (L := L + 1 + 1) (Fin.last (L + 1)) i b =
       ⟨rowB L (uPos i b), rowC L (oPos i b), rowB L (oPos i b), rowC L (uPos i b), b⟩ := by
   cases b <;> simp [letterCrossing, uPos, oPos, Fin.succ_last]
-
-omit [Fintype E] [DecidableEq E] in
-theorem Code.map_add' (f : E → E) (D D' : Code E) :
-    (D + D').map f = D.map f + D'.map f := by
-  refine code_ext ?_ ?_ <;> simp [Code.map, Multiset.map_add]
 
 theorem untouched_split {α : Type*} (i j : Fin m) (c : Bool)
     (h : i.val + 2 ≤ j.val ∨ j.val + 2 ≤ i.val) (f : Fin (m + 1) → α) :
@@ -1158,7 +1126,7 @@ theorem closureOf_farComm (g : Fin L → Fin m × Bool) (i j : Fin m) (b c : Boo
         first | exact hAB _ _ h | exact hBij p _ hp (by tauto) h.symm
     · rcases h with (h | h) | (h | h) <;>
         first | exact hCB _ _ h | exact hBij p _ hp (by tauto) h.symm
-  have s1 := ReidemeisterEquiv.of_move (Move.slide R1 (rowA L ui) (rowC L oi) (rowA L oi)
+  have s1 := (ReidemeisterEquiv.slide R1 (rowA L ui) (rowC L oi) (rowA L oi)
     (rowC L ui) (rowB L ui) (rowB L oi) b 0 (hR1B _ (Or.inl rfl)) (hR1B _ (Or.inr rfl))
     (hBne hpi) (by
       intro x hx
@@ -1179,7 +1147,7 @@ theorem closureOf_farComm (g : Fin L → Fin m × Bool) (i j : Fin m) (b c : Boo
         first | exact hAB _ _ h | exact hBij _ p (by tauto) hp h
     · rcases h with (h | h) | (h | h) <;>
         first | exact hCB _ _ h | exact hBij _ p (by tauto) hp h
-  have s2 := (ReidemeisterEquiv.of_move (Move.slide R2 (rowA L uj) (rowC L oj) (rowA L oj)
+  have s2 := ((ReidemeisterEquiv.slide R2 (rowA L uj) (rowC L oj) (rowA L oj)
     (rowC L uj) (rowB L oj) (rowB L uj) c 0 (hR2B _ (Or.inr rfl)) (hR2B _ (Or.inl rfl))
     (hBne hpj.symm) (by
       intro x hx
@@ -1243,19 +1211,6 @@ theorem braidClosure_farComm (u v : List (Fin m × Bool)) (i j : Fin m) (b c : B
 end FarComm
 
 /-! ### The braid relation -/
-
-omit [Fintype E] [DecidableEq E] in
-theorem Code.map_congr_occurs {F : Type u} (f g : E → F) (D : Code E)
-    (h : ∀ x, D.Occurs x → f x = g x) : D.map f = D.map g := by
-  refine code_ext ?_ ?_
-  · refine Multiset.map_congr rfl fun x hx => ?_
-    have hm : ∀ e, x.Mentions e → f e = g e := fun e he => h e (Or.inl ⟨x, hx, he⟩)
-    simp only [Crossing.map]
-    rw [hm _ (Or.inl rfl), hm _ (Or.inr (Or.inl rfl)), hm _ (Or.inr (Or.inr (Or.inl rfl))),
-      hm _ (Or.inr (Or.inr (Or.inr rfl)))]
-  · refine Multiset.map_congr rfl fun j hj => ?_
-    simp only [Prod.map]
-    rw [h _ (Or.inr ⟨j, hj, Or.inl rfl⟩), h _ (Or.inr ⟨j, hj, Or.inr rfl⟩)]
 
 /-- Contract a join `(a, b, 0)` next to a piece `K` in which `a` or `b` occurs. -/
 theorem contract_step (R K : Code E) (a b : E) (hab : a ≠ b) (hK : K.Occurs a ∨ K.Occurs b) :

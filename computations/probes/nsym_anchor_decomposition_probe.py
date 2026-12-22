@@ -35,6 +35,8 @@ import sympy as sp
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/qou-substrate/python"))
 sys.path.insert(0, str(ROOT / "computations/substrate"))
+sys.path.insert(0, str(ROOT / "computations"))
+from exact_algebraic import certified_real_root  # noqa: E402
 from qou_substrate.constants import q_at, MASS_RATIO_P_E_STR  # noqa: E402
 from experimental_constants import G_F_MEV, M_E_MEV  # noqa: E402
 
@@ -68,7 +70,14 @@ hb = 1 - 1 / q0
 T_tree = q0 * qn(2) / 2 * qn(4) * qn(6) * qn(8)
 T_EW = T_tree + 1 / mp.pi
 H = qn(2) / (8 * mp.pi)
-Nv_fp = mp.findroot(lambda N: N - (T_EW - H / N + H * hb**2 / N**2), T_EW)
+def _fixed_point(T, Hx, hbx):
+    """N = T - H/N + H hb^2/N^2, i.e. the cubic N^3 - T N^2 + H N - H hb^2 = 0: its
+    root in [3T/4, 5T/4], certified unique (sign change, derivative bounded away
+    from 0) by exact_algebraic.certified_real_root."""
+    return certified_real_root([1, -T, Hx, -Hx * hbx ** 2], 3 * T / 4, 5 * T / 4)
+
+
+Nv_fp = _fixed_point(T_EW, H, hb)
 weak = qn(2)**3 / (qn(4) * qn(6) * qn(8))**2
 print("proton q0         =", mp.nstr(q0, 30))
 print("m_p/m_e (CODATA22)=", MASS_RATIO_P_E_STR)
@@ -95,7 +104,7 @@ def anchor_model(x):
     T = x * qn(2, x) / 2 * qn(4, x) * qn(6, x) * qn(8, x) + 1 / mp.pi
     Hx = qn(2, x) / (8 * mp.pi)
     hbx = 1 - 1 / x
-    N = mp.findroot(lambda N: N - (T - Hx / N + Hx * hbx**2 / N**2), T)
+    N = _fixed_point(T, Hx, hbx)
     return 3 * Fp(x) * N * qn(2, x)**3 / (qn(4, x) * qn(6, x) * qn(8, x))**2
 print("q -> 1 (proton-pin model, m_p/m_e = F_p(q)):")
 for e in ["1e-1", "1e-2", "1e-3", "1e-4"]:

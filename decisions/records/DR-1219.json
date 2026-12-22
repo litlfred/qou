@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L229",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L229",
+      "ref": "docs/coordination/owner-rulings.md#L233",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L233",
       "quote": "Derived pairing gap (Recommended)"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 229"
+      "note": "from owner-rulings.md line 233"
     }
   ],
   "summary": "Derive the pairing gap from the model rather than keep arm_4's empirical-shape term: literature and corpus grep first, the gap shape and coefficient from existing structure…",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L229",
+  "targetLabel": "docs/coordination/owner-rulings.md#L233",
   "tags": {
     "roles": [
       "adjudicator",

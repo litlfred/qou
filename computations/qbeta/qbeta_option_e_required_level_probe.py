@@ -140,6 +140,10 @@ H0 = Q0 - 1 / Q0
 from codata_2022_source import (  # noqa: E402
     M_E_MEV, Q_BETA_MEV_AME, Q_BETA_MEV_AME_ERR,
 )
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 MP_Q0 = Q_MP
 MP_ME = mp.mpf(str(M_E_MEV))
@@ -192,16 +196,17 @@ def z_of_level(r):
 
 
 def level_of_z(zv):
-    """Invert z(r) numerically. Returns None when no real level exists."""
-    try:
-        return mp.findroot(lambda r: z_of_level(r) - zv, mp.mpf("1.5"))
-    except Exception:
-        for seed in ("0.5", "1.0", "2.0", "3.0", "5.0", "-1.0"):
-            try:
-                return mp.findroot(lambda r: z_of_level(r) - zv, mp.mpf(seed))
-            except Exception:
-                continue
+    """Invert z(r) in closed form. With t = q^(2r), z = t (q^2 - 1) / (q (t - 1)),
+    so t = z q / (z q - q^2 + 1) and r = log t / (2 log q). Returns None when no
+    real level exists (t not a positive real)."""
+    Q = MP_Q0
+    den = zv * Q - Q ** 2 + 1
+    if den == 0:
         return None
+    t = zv * Q / den
+    if mp.im(t) != 0 or mp.re(t) <= 0:
+        return None
+    return mp.log(mp.re(t)) / (2 * mp.log(Q))
 
 
 def required_zs(nf):
@@ -219,7 +224,7 @@ def required_zs(nf):
         cs = list(cs)
         cs[-1] = cs[-1] - sgn * TARGET
         try:
-            roots = mp.polyroots(cs, maxsteps=200, extraprec=200)
+            roots = poly_roots(cs)
         except Exception:
             continue
         for rt in roots:

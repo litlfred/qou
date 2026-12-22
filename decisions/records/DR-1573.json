@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L91",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L91",
+      "ref": "docs/coordination/owner-rulings.md#L95",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L95",
       "quote": "1 Retire N68 (16→15) … 2 Merge verified PRs"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 91"
+      "note": "from owner-rulings.md line 95"
     }
   ],
   "summary": "N68 is retired: merged into the faithfulness hypothesis that the fusion rule with semisimplicity already carries (τ injective on End(V₀⊗V₀))",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L91",
+  "targetLabel": "docs/coordination/owner-rulings.md#L95",
   "tags": {
     "roles": [
       "adjudicator",

@@ -12,6 +12,7 @@ export default proof({
     ref: "qou:QOU.StandardModel.BTestWeinbergRG.btest_weinberg_package",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: so it holds in any commutative ring; in the Lean proof `ring` checks the expanded form directly. | The Lean proof is the single certificate `linear_combination (-1) * hEM`. | The Lean check is `btest_triplet_lr_sin2_reading`, which takes $c$, $d$ and $30 t_R = \\ell_R$ as hypotheses over the same commutative ring and closes with one `linear_combination` built on item 3." },
     {
       kind: "status",
       date: "2026-12-18",

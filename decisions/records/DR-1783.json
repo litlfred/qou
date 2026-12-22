@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L29",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L29"
+      "ref": "docs/coordination/owner-rulings.md#L33",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L33"
     },
     {
       "kind": "card",
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 29"
+      "note": "from owner-rulings.md line 33"
     }
   ],
   "summary": "1/α moves from the CODATA-2018 Cs-recoil value (137.035999084) to CODATA 2022 (137.035999177(21))",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L29",
+  "targetLabel": "docs/coordination/owner-rulings.md#L33",
   "tags": {
     "roles": [
       "adjudicator",

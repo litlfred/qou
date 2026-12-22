@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1352",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1352",
+      "ref": "docs/coordination/owner-rulings.md#L1358",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1358",
       "quote": "Name them in the N-table"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1352"
+      "note": "from owner-rulings.md line 1358"
     }
   ],
   "summary": "The free Standard Model factors F1–F13 become named premises in the N-table, with the seesaw exponent k = 14 shown openly as a fit; each bean then tracks the retirement of its…",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1352",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1358",
   "tags": {
     "roles": [
       "adjudicator",

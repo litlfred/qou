@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L517",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L517"
+      "ref": "docs/coordination/owner-rulings.md#L521",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L521"
     }
   ],
   "decidedAt": "2026-11-22",
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 517"
+      "note": "from owner-rulings.md line 521"
     }
   ],
   "summary": "Six-strand photon placement for the γγ lepton-pair test: the sliding photon",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L517",
+  "targetLabel": "docs/coordination/owner-rulings.md#L521",
   "tags": {
     "roles": [
       "adjudicator",

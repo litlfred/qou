@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1402",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1402"
+      "ref": "docs/coordination/owner-rulings.md#L1408",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1408"
     }
   ],
   "effects": [
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1402"
+      "note": "from owner-rulings.md line 1408"
     }
   ],
   "summary": "C as colour-flavour swap: item 3 (bar = C∘P∘T) is restated on Markov traces",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1402",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1408",
   "tags": {
     "roles": [
       "adjudicator",

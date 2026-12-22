@@ -105,7 +105,7 @@ def main() -> int:
     # ---- [A1] the magnitude IS the anchor-offset ratio near the S-zero --------
     print("\n [A1] what the magnitude actually IS: the anchor-offset ratio near S=0")
     dSdq = (S_pr - S_mu) / (q_pr - q_mu)
-    q_star = mp.findroot(S, (q_pr + q_mu) / 2)     # the S-channel zero crossing
+    q_star = mp.findroot(S, (q_pr + q_mu) / 2)     # the S-channel zero crossing ; measured-inverse: q* is the zero of the empirical c3 target (CODATA Q_beta)
     off_ratio = (q_pr - q_star) / (q_mu - q_star)
     a1_resid = abs(S_pr / S_mu - off_ratio) / abs(S_pr / S_mu)
     print(f"      dS/dq ≈ {mp.nstr(dSdq,6)}  (hypersensitive: the ~1e-8 q-gap is amplified)")

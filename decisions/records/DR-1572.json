@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L90",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L90",
+      "ref": "docs/coordination/owner-rulings.md#L94",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L94",
       "quote": "do so"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 90"
+      "note": "from owner-rulings.md line 94"
     }
   ],
   "summary": "Switch `conj:fundamental-object-simple` to the derived wording (derived on the observable quotient; in C it follows from faithfulness on End(V₀⊗V₀)), and drop the unused…",
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L90",
+  "targetLabel": "docs/coordination/owner-rulings.md#L94",
   "tags": {
     "roles": [
       "adjudicator",

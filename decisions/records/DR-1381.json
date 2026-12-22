@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1313",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1313",
+      "ref": "docs/coordination/owner-rulings.md#L1319",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1319",
       "quote": "Fix all four in one PR"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1313"
+      "note": "from owner-rulings.md line 1319"
     }
   ],
   "summary": "The four particle blocks are fixed to match the 2026-12-07 rulings in one PR: `def:quark` defines the antiquark as the CP image (dual weight plus mirror, generation kept)…",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1313",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1319",
   "tags": {
     "roles": [
       "adjudicator",
