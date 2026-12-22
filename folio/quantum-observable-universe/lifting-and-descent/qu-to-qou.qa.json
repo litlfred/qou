@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fdb769b07ca0",
+          "ts": "d295243a7bed",
+          "lean": "bb8b72465c0b",
+          "lean_statement": "6a44e34fcddd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:56:47.649Z",
+        "reviewed_sha": "491b6fa1bd74d6c2834c16e356d86e4f6d908644",
+        "evidence": "Independent read-only review 2026-12-22: qu_to_qou covers items 1, 2, 3 and 5, item 4 cited, non-vacuous (tetrahedron); the continuous and triangulated scope is disclosed in the author note."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:56:47.649Z"
+}
