@@ -9,7 +9,7 @@ tags:
     - lean
     - brings-surface
 created_at: 2026-12-11T21:23:02Z
-updated_at: 2026-12-14T23:39:27Z
+updated_at: 2026-12-22T23:04:00Z
 parent: qou-rtxm
 ---
 
@@ -36,3 +36,14 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/MISWAbelianisationCar
 2026-12-22 (thread "Complete the lifting and climax-volume results"): `conj:mi-sw-abelianisation` is restated on branch `claude/project-thread-r08moh` (owner card, "Compare the group elements"): the integral equals exp(a_D^(n) H). No norm is left in it, so the Killing-norm item of this bean is closed.
 
 2026-12-22 (thread "Complete the lifting and climax-volume results"): merged to main in PR #17497 (merge commit c761bac6b5). Released. Open: the surface-ordered limit and the jet prolongation step.
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+The non-abelian Stokes theorem for a smooth surface is proved in Lean (issue #17720; waits for an owner card; patch `open-conjectures-lane/five-general-results.patch` in the project files).
+
+- `SurfaceStokes.stokes_surface`: a C^1 1-form on an open set of a real normed space, values in a real Banach algebra, a C^2 surface: the boundary holonomy is the parallel transport of the row integrals of the carried curvature F = d alpha + 1/2 [alpha, alpha].
+- `SurfaceStokes.stokes`: the same on the unit square, derivatives only within the closed square.
+- `SurfaceStokes.tendsto_orderedProd_boundary`: the holonomy is the limit of ordered products over strips.
+- `SurfaceStokes.boundary_eq_one`: zero curvature gives trivial holonomy.
+
+This is the surface-ordered limit named above as open. Open: the jet prolongation step.
