@@ -1,4 +1,4 @@
-Applying the :refterm[categorical Fourier transform]{#categorical-fourier} to the $q$-heat equation is expected to diagonalise the $q$-Laplacian on each Peter--Weyl isotypic component of $\mathbf{Rep}(\mathrm{SU}_q(2))$, with the eigenvalue given by the [content-Casimir formula](#prop:q-heat-kernel-peter-weyl).
+Applying the :refterm[categorical Fourier transform]{#categorical-fourier} to the $q$-heat equation is expected to diagonalise the $q$-Laplacian on each Peter--Weyl isotypic component of $\mathrm{Rep}(\mathrm{SU}_q(2))$, with the eigenvalue given by the [content-Casimir formula](#prop:q-heat-kernel-peter-weyl).
 
 **Conjecture (spectral decomposition).** A solution $u \colon \mathbb{R}_{\ge 0} \times \mathcal{S} \to \mathbb{C}$ to $\partial_t u = -\Delta_q u$ with initial datum $u_0$ decomposes as
 $$
