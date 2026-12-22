@@ -6298,6 +6298,7 @@ import QOU.Transcendental.Observations.LayeredRLComplete
 import QOU.Transcendental.Observations.LayeredRLSliceMax
 import QOU.Transcendental.Observations.MappingTorusHomeomorph
 import QOU.Transcendental.Observations.QCltEsseenSharpMarkov
+import QOU.Transcendental.Observations.QCltFMN
 import QOU.Transcendental.Observations.QCltMarkovJonesFaithfulReal
 import QOU.Transcendental.Observations.QVolumeCarrier
 import QOU.Transcendental.Observations.QVolumeCarrier.SumFamilyForcesC
