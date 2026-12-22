@@ -8,7 +8,7 @@ tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T20:56:38Z
-updated_at: 2026-12-22T13:01:46Z
+updated_at: 2026-12-22T13:10:08Z
 parent: qou-59vq
 ---
 
@@ -21,3 +21,6 @@ Block prop:universal-braid-branching (mass-endomorphism). On 2026-12-11 the base
 ## 2026-12-22, backlog lane 2 (evening)
 
 Backlog lane 2 (evening): the remaining rule is proved on branch lane2-markov-weights: QOU.SchurWeyl.SeminormalRestriction.trace_restrict (restriction of the seminormal representation to the first strands, by skew tableaux) and QOU.SchurWeyl.ThreeStrandCharacters.universal_braid_character, over any commutative ring where q and 1 - q^m are units. Same work as qou-urho. To be closed when that branch merges.
+
+
+- 2026-12-22: the restriction rule is proved on branch claude/qou-hjsc-seminormal-restriction (BraidKnotOctonion/SeminormalRestriction.lean, trace_seminormalRepEndOf_heckeInclIter, ring form). Owner card posted before the PR.
