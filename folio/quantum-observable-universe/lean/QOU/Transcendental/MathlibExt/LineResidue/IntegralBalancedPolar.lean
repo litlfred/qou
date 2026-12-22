@@ -27,8 +27,8 @@ namespace Complex.LineResidue
 
 /-- The integral of the balanced polar part along a line sees the residue exactly when the line runs below `a`. -/
 theorem integral_balancedPolar {b a : ℂ} (A : ℂ[X]) {y : ℝ} (hb : b.im < y) (ha : a.im ≠ y) :
-    Integrable (fun x : ℝ => balancedPolar b a A (x + y * I)) ∧
-    ∫ x : ℝ, balancedPolar b a A (x + y * I) = if y < a.im then 2 * Real.pi * I * A.coeff 1 else 0 := by
+    Integrable (fun x : ℝ => balancedPolar A ((x : ℂ) + y * I - a)⁻¹ ((x : ℂ) + y * I - b)⁻¹) ∧
+    ∫ x : ℝ, balancedPolar A ((x : ℂ) + y * I - a)⁻¹ ((x : ℂ) + y * I - b)⁻¹ = if y < a.im then 2 * Real.pi * I * A.coeff 1 else 0 := by
   have h1 := (integrable_inv_sub_inv ha hb.ne).const_mul (A.coeff 1)
   have h2 : ∀ r ∈ Finset.range A.natDegree, Integrable fun x : ℝ => A.coeff (r + 2) * ((x : ℂ) + y * I - a)⁻¹ ^ (r + 2) :=
     fun r _ => (integral_inv_pow_line ha r).1.const_mul _

@@ -24,7 +24,7 @@ open scoped Real
 namespace Complex.LineResidue
 
 /-- The balanced polar part is `O(1/(Re s)²)`. -/
-theorem balancedPolar_bound (b a : ℂ) (A : ℂ[X]) : ∃ C X : ℝ, ∀ s : ℂ, X ≤ |s.re| → ‖balancedPolar b a A s‖ ≤ C / s.re ^ 2 := by
+theorem balancedPolar_bound (b a : ℂ) (A : ℂ[X]) : ∃ C X : ℝ, ∀ s : ℂ, X ≤ |s.re| → ‖balancedPolar A (s - a)⁻¹ (s - b)⁻¹‖ ≤ C / s.re ^ 2 := by
   obtain ⟨C, X, h⟩ := norm_inv_sub_inv_le (a := a) (b := b)
   refine ⟨‖A.coeff 1‖ * C + ∑ r ∈ Finset.range A.natDegree, ‖A.coeff (r + 2)‖ * 4, max X (2 * |a.re| + 2), fun s hs => ?_⟩
   have h1 := h s ((le_max_left _ _).trans hs)

@@ -43,13 +43,13 @@ theorem integral_strip {f : ℂ → ℂ} {U : Set ℂ} {S : Finset ℂ} {A : ℂ
   have hVo : IsOpen V := hU.inter (isOpen_lt continuous_const continuous_im)
   have hVs : ∀ s : ℂ, y₀ ≤ s.im → s.im ≤ y₁ → s ∈ V := fun s h0 h1 => ⟨hsub s h0 h1, by simp only [mem_setOf_eq]; linarith⟩
   have hVb : ∀ s ∈ V, s ≠ b := fun s hs h => by have := hs.2; rw [h] at this; simp only [mem_setOf_eq, hbi] at this; exact lt_irrefl _ this
-  obtain ⟨R, hR, hFR⟩ := exists_differentiableOn hVo S (fun s => f s - ∑ a ∈ S, balancedPolar b a (A a) s)
+  obtain ⟨R, hR, hFR⟩ := exists_differentiableOn hVo S (fun s => f s - ∑ a ∈ S, balancedPolar (A a) (s - a)⁻¹ (s - b)⁻¹)
     (fun s hs hsS => (hf s hs.1 hsS).sub (DifferentiableAt.fun_sum fun a ha =>
       balancedPolar_differentiableAt _ (fun h => hsS (h ▸ ha)) (hVb s hs)))
     (fun p hp => by
       obtain ⟨g, hg, hge⟩ := hA p hp
       have hpV := hVs p (hS p hp).1.le (hS p hp).2.le
-      refine ⟨fun s => g s + ((A p).coeff 0 + (A p).coeff 1 * (s - b)⁻¹) - ∑ a ∈ S.erase p, balancedPolar b a (A a) s, ?_, ?_⟩
+      refine ⟨fun s => g s + ((A p).coeff 0 + (A p).coeff 1 * (s - b)⁻¹) - ∑ a ∈ S.erase p, balancedPolar (A a) (s - a)⁻¹ (s - b)⁻¹, ?_, ?_⟩
       · refine (hg.add (analyticAt_const.add (analyticAt_const.mul
           ((analyticAt_id.sub analyticAt_const).inv (sub_ne_zero.2 (hVb p hpV)))))).sub ?_
         refine Finset.analyticAt_fun_sum _ fun a ha => ?_
@@ -58,7 +58,7 @@ theorem integral_strip {f : ℂ → ℂ} {U : Set ℂ} {S : Finset ℂ} {A : ℂ
         filter_upwards [isOpen_compl_singleton.mem_nhds hap, hVo.mem_nhds hpV] with s h1 h2
         exact balancedPolar_differentiableAt _ h1 (hVb s h2)
       · filter_upwards [hge] with s hs
-        rw [hs, ← Finset.add_sum_erase S _ hp, ← eval_sub_balancedPolar b p (A p) s]; ring)
+        rw [hs, ← Finset.add_sum_erase S _ hp, ← eval_sub_balancedPolar (A p) (s - p)⁻¹ (s - b)⁻¹]; ring)
   -- the bound
   choose Cb Xb hCb using fun a => balancedPolar_bound b a (A a)
   set X' := max X (∑ a ∈ S, |Xb a| + ∑ a ∈ S, |a.re| + 1) with hX'
@@ -86,7 +86,7 @@ theorem integral_strip {f : ℂ → ℂ} {U : Set ℂ} {S : Finset ℂ} {A : ℂ
       ∫ x : ℝ, f (x + y * I) = (∫ x : ℝ, R (x + y * I)) + ∑ a ∈ S, if y < a.im then 2 * Real.pi * I * (A a).coeff 1 else 0 := by
     intro y h0 h1 hy' hi
     have hby : b.im < y := by rw [hbi]; linarith
-    have e : ∀ x : ℝ, f (x + y * I) = R (x + y * I) + ∑ a ∈ S, balancedPolar b a (A a) (x + y * I) := fun x => by
+    have e : ∀ x : ℝ, f (x + y * I) = R (x + y * I) + ∑ a ∈ S, balancedPolar (A a) ((x : ℂ) + y * I - a)⁻¹ ((x : ℂ) + y * I - b)⁻¹ := fun x => by
       rw [← hFR _ (fun h => hy' _ h (by simp))]; ring
     simp_rw [e]
     rw [integral_add hi (integrable_finset_sum _ fun a ha => (integral_balancedPolar _ hby (hy' a ha)).1),

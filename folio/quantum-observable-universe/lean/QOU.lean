@@ -516,6 +516,7 @@ import MathlibExt.PosSemidefDiagZero
 import MathlibExt.QBesselContiguityRecurrence
 import MathlibExt.QCharacter
 import MathlibExt.QuadraticIrrationalBadlyApproximable
+import MathlibExt.QuantumDilogFunctionalEquation
 import MathlibExt.QuantumPlaneOpposite
 import MathlibExt.DeckInvolution
 import MathlibExt.DomainWallZeroMode

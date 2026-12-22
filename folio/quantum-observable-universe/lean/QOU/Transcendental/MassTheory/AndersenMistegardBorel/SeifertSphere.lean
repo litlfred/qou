@@ -13,7 +13,7 @@ import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import MathlibExt.EmodEqOfDivSub
+import MathlibExt.EmodEqOfCastSub
 import QOU.Transcendental.MassTheory.AndersenMistegardBorel
 import QOU.Transcendental.MassTheory.AndersenMistegardBorel.SurgeryDefs
 import QOU.Transcendental.MathlibExt.LineResidue.Defs
@@ -49,8 +49,11 @@ noncomputable def seifertSphere (hn : 3 ≤ n) (p : Fin n → ℕ) (h2 : ∀ j, 
     obtain ⟨m, hm, rfl⟩ := Finset.mem_image.1 hθ
     have h0 : csRep (∏ j, p j) 0 = 0 := by simp [csRep]
     have h4 : (0 : ℤ) < 4 * (∏ j, p j : ℕ) := by have := Nat.pos_of_ne_zero hP; positivity
-    have := emod_eq_of_neg_div_sub (K := ℂ) h4 (a := m ^ 2) (b := 0 ^ 2) (k := k) (by
-      rw [csRep] at hk; push_cast at hk ⊢; rw [hk]; simp)
+    have hP' : ((∏ j, p j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hP
+    have := emod_eq_of_cast_sub (R := ℂ) h4 (a := m ^ 2) (b := 0 ^ 2) (k := k) (by
+      rw [csRep, div_eq_iff (mul_ne_zero (by norm_num : (4 : ℂ) ≠ 0) hP')] at hk
+      rw [show (0 : ℤ) ^ 2 % (4 * (∏ j, p j : ℕ)) = 0 by simp, Int.cast_zero, zero_sub, hk]
+      simp only [Int.cast_mul, Int.cast_ofNat, Int.cast_natCast])
     exact (Finset.mem_filter.1 hm).2.2 (by rw [this]; simp)
   csStar_distinct := by
     rintro θ hθ θ' hθ' ⟨k, hk⟩
@@ -59,6 +62,10 @@ noncomputable def seifertSphere (hn : 3 ≤ n) (p : Fin n → ℕ) (h2 : ∀ j, 
     obtain ⟨m', -, rfl⟩ := Finset.mem_image.1 hθ'
     have h4 : (0 : ℤ) < 4 * (∏ j, p j : ℕ) := by have := Nat.pos_of_ne_zero hP; positivity
     rw [csRep, csRep] at hk ⊢
-    rw [emod_eq_of_neg_div_sub (K := ℂ) h4 (k := k) (by push_cast at hk ⊢; exact hk)]
+    have hP' : ((∏ j, p j : ℕ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hP
+    rw [emod_eq_of_cast_sub (R := ℂ) h4 (a := m ^ 2) (b := m' ^ 2) (k := k) (by
+      rw [← sub_div, div_eq_iff (mul_ne_zero (by norm_num : (4 : ℂ) ≠ 0) hP')] at hk
+      simp only [Int.cast_mul, Int.cast_ofNat, Int.cast_natCast]
+      linear_combination hk)]
 
 end QOU.Mass.AndersenMistegard

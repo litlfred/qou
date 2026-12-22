@@ -25,6 +25,7 @@ the UGB paper (`folio/unital-groebner-bases/unital-groebner-bases-chapter/genera
 | 26 | same | (e) (a), the group | `γ ∈ Γ₀(N)`, no convention for `d < 0` | `γ ∈ Γ₀(N)` with `d > 0` | same file, `McSpiritRolenCor16a` |
 | – | Li–Wang, arXiv:math/0604057v2, Thm 3.3 (ii) (extracted text) | branch of `arg l` | fixed branch `0 ≤ arg < 2π` (§3.2) | `arg l` continued along the loop, as in the source's (3.8) | `QOU/Transcendental/MassTheory/LiWangRegulatorPeriods/XiHolonomyPowTrivial.lean`, `xiPeriod` |
 | 39 | Khesin, Moscow Math. J. 3 (2003), Thm 2.2 (extracted text) | (a) Def. 2.1 primitive independence | assumed in general | hypothesis `WellPosed` | `MathlibExt/KhesinHelicityInvariance.lean`, `WellPosed` |
+| – | Kirillov, arXiv:hep-th/9408113v2, Prop. 2 (extracted text) | eq. (2.64) (i) | `Li₂(a + b − ab; q)` | `Li₂(a + b − ba; q)`, as in the source's (2.59); as printed it holds only when `ba = 0` (`printed_iff`, proved) | `MathlibExt/QuantumDilogFunctionalEquation.lean`, `kirillov_prop_2` |
 
 The numerical checks behind item 45, and behind item 43's equations (11) and (18), are in
 `computations/audits/gw_modular_qholonomic_checks.py` (mpmath, 60 digits, no floating point).

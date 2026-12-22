@@ -22,7 +22,7 @@ open scoped Real
 namespace Complex.LineResidue
 
 /-- The balanced polar part is differentiable away from `a` and `b`. -/
-theorem balancedPolar_differentiableAt {b a s : ℂ} (A : ℂ[X]) (ha : s ≠ a) (hb : s ≠ b) : DifferentiableAt ℂ (balancedPolar b a A) s := by
+theorem balancedPolar_differentiableAt {b a s : ℂ} (A : ℂ[X]) (ha : s ≠ a) (hb : s ≠ b) : DifferentiableAt ℂ (fun s => balancedPolar A (s - a)⁻¹ (s - b)⁻¹) s := by
   have h1 : DifferentiableAt ℂ (fun s => (s - a)⁻¹) s := (by fun_prop : DifferentiableAt ℂ (fun s => s - a) s).inv (sub_ne_zero.2 ha)
   have h2 : DifferentiableAt ℂ (fun s => (s - b)⁻¹) s := (by fun_prop : DifferentiableAt ℂ (fun s => s - b) s).inv (sub_ne_zero.2 hb)
   unfold balancedPolar

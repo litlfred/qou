@@ -1312,7 +1312,7 @@
    "claim_id": "arxiv-hep-th-9408113v2#proposition:2",
    "lean_status": "proved-here",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/BraidKnot/Li2qUniqueness.lean:li2q_at_zero"
+    "folio/quantum-observable-universe/lean/MathlibExt/QuantumDilogFunctionalEquation.lean:kirillov_prop_2"
    ],
    "needs_lean_proof": false
   },
