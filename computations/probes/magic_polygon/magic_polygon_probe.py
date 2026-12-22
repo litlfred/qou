@@ -389,7 +389,7 @@ def main():
         "P3": not p["plain"]["ribbon_line_C_eq_2D_meets_region"],
         "P4": p["centroid"]["mu_2D_over_C_range_over_vertices"],
         "P5": {k: p[k]["max_C_over_closure"] for k in p}})
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})  # q0 stamp (qou-3f7a)
 
 
 if __name__ == "__main__":

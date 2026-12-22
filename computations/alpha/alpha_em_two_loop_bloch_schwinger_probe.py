@@ -24,6 +24,7 @@ from pathlib import Path as _Path_alpha_home  # noqa: E402
 _sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
 import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
 from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+from qou_substrate import library as _library  # noqa: E402  (CODATA 2018 control value)
 
 import sys
 from pathlib import Path
@@ -278,7 +279,7 @@ def main() -> int:
     ae = _codata.codata("inverse fine-structure constant")
     c22 = mpf(ae.value_str)
     sig22 = mpf(ae.uncertainty_str)
-    c18 = _ALPHA_EM_INV
+    c18 = mp.mpf(_library.exact("inverse-fine-structure-constant", entry="codata-2018"))  # ALPHA_EM_INV is CODATA 2022 since 2026-12-22
     sig18 = mpf("0.000000021")
 
     sym_res = verify_symbolic_four_topology_emfermionloop()

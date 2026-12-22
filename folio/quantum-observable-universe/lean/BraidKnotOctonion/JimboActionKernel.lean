@@ -381,7 +381,6 @@ theorem rCheck_ne_zero {q qi : K} {u v : Fin 2 × Fin 2} (h : rCheck q qi u v �
 theorem dWeight_eq_of_embedPair_ne_zero (q qi : K) {n : ℕ} {i j : Fin n} (hij : i ≠ j)
     {a b : Fin n → Fin 2} (h : embedPair i j (rCheck q qi) a b ≠ 0) :
     dWeight q a = dWeight q b := by
-  classical
   rw [embedPair_apply] at h
   by_cases hab : ∀ k, k ≠ i → k ≠ j → a k = b k
   · rw [if_pos hab] at h
@@ -772,7 +771,6 @@ theorem twoRow_block_eq_zero_of_jimbo_eq_zero (q : L) (hq : q ≠ 0)
     (m : ℕ) (x : Hecke L q q⁻¹ m) (hx : jimbo q hq m x = 0)
     (d : YoungDiagram) (hd : d.cells.card = m + 1) (hrow : d.rowLen 2 = 0) :
     seminormalRep q hq hq2 m hd x = 0 := by
-  classical
   have hq21 : q ^ 2 + 1 ≠ 0 := by positivity
   by_contra hne
   have hrad := (jimbo_eq_zero_iff_wtrace q hq hq2 hgen m x).mp hx
@@ -846,7 +844,6 @@ noncomputable def twoRowProd (q : L) (hq : q ≠ 0) (hq2 : GenericParameter.NotR
 
 theorem twoRowProd_surjective (q : L) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (m : ℕ) : Function.Surjective (twoRowProd q hq hq2 m) := by
-  classical
   intro f
   obtain ⟨b, hb⟩ := heckeProduct_surjective q hq hq2 m
     (fun lam => if h : (partitionShape lam).rowLen 2 = 0 then f ⟨lam, h⟩ else 0)

@@ -1,0 +1,23 @@
+{
+ "table": {
+  "slope": "-2.991015",
+  "minus_measured": "9.49e-5",
+  "A3_held": true
+ },
+ "so42": {
+  "slope": "-2.991015",
+  "minus_measured": "9.49e-5",
+  "A3_held": true
+ },
+ "measured": "-2.99111",
+ "so42_used_for_n": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ]
+}
