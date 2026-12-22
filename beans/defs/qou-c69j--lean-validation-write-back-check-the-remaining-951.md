@@ -1,0 +1,17 @@
+---
+# qou-c69j
+$schema: bean/1.0.0
+title: 'Lean validation write-back: check the remaining 951 not_checked blocks'
+status: todo
+type: task
+created_at: 2026-12-22T11:07:41Z
+updated_at: 2026-12-22T11:07:41Z
+parent: qou-5vkl
+---
+
+Filed 2026-12-22 from work item `qou-fjpw` sub-item (a), using the text its audit left ready to file (`docs/audits/2026-12-07-structural-cleanup-fjpw.md`, "Ready-to-file bean").
+
+After a fresh `lake build QOU QOUBlocks` (or a reseeded lake-cache branch built from current `main`), run `python3 scripts/lean-validation-sync.py --write` and commit the `.ts` changes. Also wire the tool into the post-merge QA run so the field cannot drift again, and triage the 46 refs the declaration index cannot resolve (appendix of that audit) with `scripts/lean-ref-check.py --list block`.
+
+## Done when
+`not_checked` counts only blocks whose Lean has `sorryAx`, and each unresolvable ref is repointed or listed for the owner.
