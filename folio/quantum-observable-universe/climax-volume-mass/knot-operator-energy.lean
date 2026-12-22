@@ -5,7 +5,7 @@ import QOU.Core.Basic
 # QOU.BraidKnot.KnotOperatorEnergy — knot operator energy
 
 E(λ, q) := |y_λ(q)| where y_λ(q) = w_λ(q)/d_λ(q) - 1/[k]_q! is the
-LP-dual shadow price (prop:mass-coefficient-shadow-price).
+shifted block weight; it is not a shadow price (`prop:partition-shadow-prices`).
 
 LaTeX: `\label{def:knot-operator-energy}`
 -/
@@ -33,7 +33,6 @@ universe u
     projection AGENTS.md §3b-cond item 5 forbids. Here uniqueness is a
     consequence of functionality, not an assumption. -/
 -- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986
--- Ref: [leitner2026] prop:mass-coefficient-shadow-price
 structure KnotOperatorEnergy {R : Type u} [CommRing R]
     (dualValue : List ℕ → R → R) (partition : List ℕ) (q : R) where
   /-- Shadow price `y_λ(q) ∈ R` (algebraic, base-ring-independent). -/
