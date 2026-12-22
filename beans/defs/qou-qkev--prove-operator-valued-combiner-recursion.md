@@ -2,14 +2,14 @@
 # qou-qkev
 $schema: bean/1.0.0
 title: 'Prove or refute the LR-weighted peel recursion cv(A+1) = w(A) cv(A) for the atomic-braid character (conj:operator-valued-combiner-convergence)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:36:42Z
-updated_at: 2026-12-15T12:45:00Z
+updated_at: 2026-12-22T11:30:00Z
 parent: b9cj
 ---
 
@@ -26,3 +26,7 @@ RESEARCH, statement ill-posed: w(A) and lambda(A) are undefined; w(A) as a ratio
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: mass, binding and molecule conjectures (card G2).
+
+
+## 2026-12-22 — claimed (thread "Define and report the T3 braid conjectures", https://claude.ai/code/session_01Qmmkt5Dgq3NpRHtuBw3sdw)
+Running the preregistered test in computations/probes/peel_weight_combiner/PREREGISTRATION.md (PR #14997 branch claude/project-thread-yo4myo-mass), exact over Q(q), A = 2 and 3; A = 4 only if H_12 is tractable.
