@@ -556,3 +556,5 @@ session `3a18ea13`, archiving). No claim taken on this bean.
 Not closable: connected-sum multiplicativity of the Markov trace is still a hypothesis of the ArchimedeanTraceBridge. Stays open.
 
 - 2026-12-22 claimed by thread "Work the backlog, lane 3 of 3 (evening)": combine `disjointBlock_heckeColimit` with shift invariance into the connected-sum law tr(b1 # b2) = tr b1 tr b2 for braid words on the Hecke tower, then the free-energy form. No PR before an owner card.
+
+- 2026-12-22 (lane 3): the 2026-12-15 line above is out of date the same day. `QOU.Knot.HomflyConnectedSum.homflyTot_csum` / `tr_towerRep_csum` on main prove tr(b1 # b2) = tr b1 tr b2 and the writhe-normalised form for every braided tower, the Hecke colimit included. What was missing is only the join to `ArchimedeanTraceBridge`: written as `freeEnergy_homflyTot_csum` (needs nonzero amplitudes, not positive ones), with the stale "TowerSpan is unproved" docstrings corrected. Local, waits for an owner card. Closable once merged. Faithfulness is qou-ejde; the geometric reading is cited (prop:closed-braid-connected-sum).
