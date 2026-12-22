@@ -8,4 +8,4 @@ $$
 
 *(S) $C_{abc} = 0$ unless $N(\rho_a,\rho_b,\rho_c) \ne 0$ and an even number of $a, b, c$ are reflection-odd.*
 
-*Consequently, on every energy-bounded cut of the spectrum, with any weights $w_a$, the sunset is the sum of the partial sunsets over the $14^3 = 2744$ typed triples, every partial sunset over a forbidden triple is $0$, and so only the $572$ allowed typed triples contribute. At the $S_5$ level, $143$ of the $343$ ordered triples of types have $N \ne 0$, and $0 \le N \le 2$. In particular $N([2,1^3],[2,1^3],[2,1^3]) = 0$, so three modes of the holomorphic type never couple.*
+*Consequently, on every energy-bounded cut of the spectrum, with any weights $w_a$, the sunset of the cut (the sum above, restricted to it) is the sum of the partial sunsets over the $14^3 = 2744$ typed triples, every partial sunset over a forbidden triple is $0$, and so only the $572$ allowed typed triples can contribute. At the $S_5$ level, $143$ of the $343$ ordered triples of types have $N \ne 0$, and $0 \le N \le 2$. In particular $N([2,1^3],[2,1^3],[2,1^3]) = 0$, so three modes of the holomorphic type never couple.*
