@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T18:39:01Z
+updated_at: 2026-12-22T20:16:54Z
 parent: qou-pcit
 ---
 
@@ -51,3 +51,6 @@ The "Done when" of this bean needs M3a to M3d. Until then provedIn borel1974 sta
 - MathlibExt/AlgebraicKOneEuclidean.lean: R^x embeds in K_1(R) for every commutative ring; `kOneEquivUnits` is an isomorphism for a Euclidean domain (fields, Z).
 - No sorry; axioms propext, Classical.choice, Quot.sound. The PR waits for an owner card.
 - Not covered: K_1(O_F) = O_F^x for a general number field (Bass-Milnor-Serre) is a much deeper theorem. M3b (homology of GL(R)) is next.
+
+## 2026-12-22T20:16:54Z — PRs open
+Issue #17599. M1 and M2: PR #17600. M3a: PR #17601. Owner tapped "Open it, merge when green" for both at 20:14Z on 2026-12-22 (cards cmsg_01H9cBvdoT3vcjHkS7QAyTqg7gavHQtuHyANnBF77mhVH7 and cmsg_01H9cBvdoT3vcjHkS7QAyTqgRPQ2956fqnCH7nnms4jH4j). Both handed to the merge steward. This bean stays open for M3b on.
