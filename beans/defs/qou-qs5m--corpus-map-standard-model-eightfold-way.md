@@ -2,7 +2,7 @@
 # qou-qs5m
 $schema: bean/1.0.0
 title: 'Corpus map: existing connections to the Standard Model and the eightfold way'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -26,3 +26,5 @@ Applied in PR #7823: `hadron-half-life-verification.md` item 3 re-scoped from RE
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 ## 2026-12-22 — claimed (drain round 4; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+Completed (re-measured on main 2ac0bf91411): the survey this bean asks for is on main as `docs/audits/2026-11-15-standard-model-eightfold-way-corpus-map.md` (commit ad5c020c3bc, PR #7823), and the owner's ruling D2 on its top drift items was applied in the same PR (2026-11-15 sections above). The drift items it lists are tracked by their own beans (qs3l, qs4c).
