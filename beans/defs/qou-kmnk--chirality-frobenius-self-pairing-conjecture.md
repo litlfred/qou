@@ -30,3 +30,5 @@ Theme: structural carriers and constructions (card G2).
 
 ## 2026-12-22 claimed
 Thread "Work the backlog, lane 1 of 3 (evening)": exact values of the self-pairing on 3_1 and 4_1 under each reading of the definition.
+### Result, 2026-12-22 (branch claude/chirality-self-pairing)
+Lean `QOU/BraidsAndKnots/ChiralitySelfPairingValues.lean` (any commutative ring, any Markov parameter z, standard axioms): inverse gives 1 for every braid; mirror gives 1 on s1^3 and another value on s1^3 s2 (same knot), so it is not a knot function (this answers qou-s8r4: 1 - h^2 does not follow from the mirror); reversal gives 1 + 3zh + ... on 3_1 and 1 + (1+zh-z^2)h^2(1+h^2)^2 >= 1 on 4_1. Draft proposition `chirality-self-pairing-values.md`. Replacing the two conjectures waits on an owner card.
