@@ -2,7 +2,7 @@
 # qou-l8te
 $schema: bean/1.0.0
 title: 'Yang–Mills variational equation: Lean is a placeholder; abelian limit d⋆F = J (Ampère–Maxwell) not derived'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T17:29:32Z
@@ -22,3 +22,4 @@ Part (b) proved for the abelian case on a finite cochain complex in PR #10398: Q
 New point for the owner: with ⋆_q : Ω^k → Ω^{n−k} (def:q-hodge-star), ∇⋆_qF has degree n−1 while q[F,⋆_qF] has degree n, and J_ψ is defined as an endomorphism of A, not a form. Item (2) of prop:variational-equations is therefore not type-consistent as written. Not edited; needs an owner ruling on the intended grading.
 
 ## 2026-12-22 claimed by the Bohr thread (https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), self-serve
+Verified on main and closed. The block (variational-equations.md, last changed in 808c3fc01a2) now states item 2 as the abelian finite case only: S(A) = ||d1 A||^2 - 2<A,J>, first variation zero iff d1^T d1 A = J (discrete Ampere law). Its Lean sibling imports QOU.Electromagnetism.DiscreteAmpere and proves the expansion S(A + t a). The ill-typed non-abelian form (the grading point of 2026-11-29) is no longer in the block, so no owner ruling is pending. Point (a) was withdrawn on 2026-11-29. Both Done-when parts are met.
