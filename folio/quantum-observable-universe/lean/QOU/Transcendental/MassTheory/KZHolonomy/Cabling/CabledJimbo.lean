@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.CableMonodromy
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.KzBraidRepOfCongr
 import QOU.Transcendental.MassTheory.KohnoAssemblyGL
 import QOU.BraidsAndKnots.ClusterNonResonant
 import HeckeTemperleyLieb.BraidRepTwist
@@ -31,7 +32,7 @@ Jimbo's representation, on every braid (`twist_intertwine`).
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987), Thm 1.2.8, §2.2.
 -- Ref: [drinfeld1990] V. G. Drinfeld, Quasi-Hopf algebras, Leningrad Math. J. 1 (1990).
 
-Archimedean step: kzBlock_conj_cabledJimbo
+Archimedean step: T3 `kzBlock_conj_cabledJimbo`
 -/
 
 set_option autoImplicit false
@@ -43,39 +44,12 @@ open QOU.Mass.KohnoAssemblyGL QOU.IwahoriHecke.TensorEmbedGL QOU.Mass.KohnoAssem
 
 variable {d m k : ℕ}
 
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
+attribute [local instance] matNNormedRing matNNormedAlgebra
 
 /-- The permutations of the strands in blocks, acting on `(ℂ^d)^{⊗(m+1)(k+1)}`. -/
-noncomputable def blockPermRep (d m k : ℕ) :
-    Equiv.Perm (Fin (m + 1) × Fin (k + 1)) →* MatN d (len m k) where
-  toFun π := permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)) (finProdFinEquiv.permCongr π)
-  map_one' := (congrArg (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)))
-    (Equiv.ext fun x => finProdFinEquiv.apply_symm_apply x)).trans (map_one _)
-  map_mul' π τ := (congrArg (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)))
-    (Equiv.ext fun x => by
-      simp only [Equiv.permCongr_apply, Equiv.Perm.mul_apply, Equiv.symm_apply_apply])).trans
-    (map_mul _ (finProdFinEquiv.permCongr π) (finProdFinEquiv.permCongr τ))
-
-theorem strandRep_blockPermRep :
-    strandRep (blockPermRep d m k) = permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)) :=
-  MonoidHom.ext fun π => congrArg (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)))
-    (Equiv.ext fun x => by
-      simp only [Equiv.permCongr_apply, Equiv.symm_symm, Equiv.apply_symm_apply])
-
-theorem strands_blockPermRep (c : ℂ) :
-    strands (fun x y => blockPermRep d m k (Equiv.swap x y) - algebraMap ℂ (MatN d (len m k)) c) =
-      resid (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1))) c := by
-  funext x y
-  refine congrArg (· - algebraMap ℂ (MatN d (len m k)) c) ?_
-  refine congrArg (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1))) (Equiv.ext fun z => ?_)
-  rw [Equiv.permCongr_apply, ← finProdFinEquiv.injective.swap_apply]
-  simp only [Equiv.apply_symm_apply]
-
-theorem kzBraidRepOf_congr {n : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
-    {P P' : Equiv.Perm (Fin (n + 1)) →* A} {Ω Ω' : Fin (n + 1) → Fin (n + 1) → A} (hP : P = P')
-    (hΩ : Ω = Ω') (h1 : FourT Ω) (h1' : FourT Ω') (h2 : Equivariant P Ω) (h2' : Equivariant P' Ω')
-    (κ : ℂ) : kzBraidRepOf h1 κ h2 = kzBraidRepOf h1' κ h2' := by
-  subst hP hΩ; rfl
+noncomputable abbrev blockPermRep (d m k : ℕ) :
+    Equiv.Perm (Fin (m + 1) × Fin (k + 1)) →* MatN d (len m k) :=
+  pairRep (m := m) (k := k) (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1)))
 
 /-- **Drinfeld–Kohno for `(ℂ^d)^{⊗(k+1)}` at every point.** -/
 theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParameter.NotRootOfUnity (qC κ)) :
@@ -102,9 +76,17 @@ theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParame
     rw [qC, ← Complex.exp_nat_mul, show (r.den : ℂ) * (2 * (r : ℂ) * (Real.pi * Complex.I)) =
       (r.num : ℂ) * (2 * Real.pi * Complex.I) by rw [← hr]; ring]
     exact Complex.exp_int_mul_two_pi_mul_I _
+  have hunit : ∀ (a : ℕ) (n : ℤ), 0 < a → IsUnit ((a : ℂ) - n * κ) := fun a n ha => by
+    refine isUnit_iff_ne_zero.2 fun h0 => ?_
+    have ha' : (a : ℂ) ≠ 0 := Nat.cast_ne_zero.2 ha.ne'
+    have hn : (n : ℂ) ≠ 0 := fun e => ha' (by simpa [e] using h0)
+    refine hirr ((a : ℚ) / n) ?_
+    push_cast
+    rw [div_eq_iff hn]
+    linear_combination h0
   obtain ⟨C, hC1, hC2⟩ := exists_conj_cable (permResid_pairFourT (blockPermRep d m k) c)
     (permResid_equivariant (blockPermRep d m k) c) κ
-    (QOU.KZ.ClusterNonResonant.nonResonant_clusterSum (blockPermRep d m k) Prod.fst c κ hirr)
+    (QOU.KZ.ClusterNonResonant.nonResonant_clusterSum (blockPermRep d m k) Prod.fst c κ hunit)
   obtain ⟨V, hV⟩ := kz_conj_jimboN_complex_σ (d := d) (m := len m k) c κ hκ
   set s : ℂˣ := Units.mk0 (Complex.exp (2 * κ * (Real.pi * Complex.I) * c)) (Complex.exp_ne_zero _)
     with hs
@@ -112,7 +94,7 @@ theorem kzBlock_conj_cabledJimbo (c κ : ℂ) (hκ : QOU.SchurWeyl.GenericParame
     (strands_fourT (permResid_pairFourT (blockPermRep d m k) c)) κ
     (strands_equivariant (permResid_equivariant (blockPermRep d m k) c)) with hθ
   have hkz : θ = kzBraidRep (permRepN (R := ℂ) (d := d) (k := (m + 1) * (k + 1))) κ c :=
-    kzBraidRepOf_congr (n := len m k) strandRep_blockPermRep (strands_blockPermRep c) _
+    kzBraidRepOf_congr (n := len m k) (strandRep_pairRep _) (strands_pairRep _ _) _
       (kzResidue_fourT _ c) _ (permResid_equivariant _ c) κ
   have hgen : ∀ j, (V : MatN d (len m k)) * ((s : ℂ) • ((θ (σ j) : (MatN d (len m k))ˣ) :
       MatN d (len m k))) = ((jimboBraid (d := d) (mul_inv_cancel₀ (qC_ne_zero κ)) (len m k) (σ j) :

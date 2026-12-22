@@ -138,6 +138,35 @@ theorem strands_equivariant (hρ : Equivariant ρ Ω) :
     rw [hρ.comm]
     simp only [Equiv.permCongr_apply, Equiv.symm_symm, Equiv.apply_symm_apply]
 
+/-- An action of the permutations of the numbered strands, read on `Fin (m+1) × Fin (k+1)`. -/
+def pairRep (P : Equiv.Perm (Fin ((m + 1) * (k + 1))) →* A) :
+    Equiv.Perm (Fin (m + 1) × Fin (k + 1)) →* A where
+  toFun π := P (finProdFinEquiv.permCongr π)
+  map_one' := (congrArg P (Equiv.ext fun x => finProdFinEquiv.apply_symm_apply x)).trans (map_one P)
+  map_mul' π τ := by rw [← map_mul]; congr 1; ext x : 1; simp
+
+theorem strandRep_pairRep (P : Equiv.Perm (Fin ((m + 1) * (k + 1))) →* A) :
+    strandRep (pairRep P) = P :=
+  MonoidHom.ext fun π => congrArg P (Equiv.ext fun x => by
+    simp only [Equiv.permCongr_apply, Equiv.symm_symm, Equiv.apply_symm_apply])
+
+theorem strands_pairRep (P : Equiv.Perm (Fin ((m + 1) * (k + 1))) →* A) (z : A) :
+    strands (fun x y => pairRep P (Equiv.swap x y) - z) = fun x y => P (Equiv.swap x y) - z := by
+  funext x y
+  refine congrArg (· - z) (congrArg P (Equiv.ext fun w => ?_))
+  rw [Equiv.permCongr_apply, ← finProdFinEquiv.injective.swap_apply]
+  simp only [Equiv.apply_symm_apply]
+
+/-- The collision residue of the blocks, on the numbered strands. -/
+theorem clusterSum_strands (Ω : Fin (m + 1) × Fin (k + 1) → Fin (m + 1) × Fin (k + 1) → A) :
+    clusterSum bk (strands Ω) = clusterSum Prod.fst Ω := by
+  unfold clusterSum
+  rw [← finProdFinEquiv.sum_comp]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  rw [← finProdFinEquiv.sum_comp]
+  refine Finset.sum_congr rfl fun q _ => ?_
+  simp only [bk_mk, strands, Equiv.symm_apply_apply, ne_eq, EmbeddingLike.apply_eq_iff_eq]
+
 /-- The residues of block `a`. -/
 def innerRes (Ω : Fin (m + 1) × Fin (k + 1) → Fin (m + 1) × Fin (k + 1) → A) (a : Fin (m + 1)) :
     Fin (k + 1) → Fin (k + 1) → A := fun s t => Ω (a, s) (a, t)

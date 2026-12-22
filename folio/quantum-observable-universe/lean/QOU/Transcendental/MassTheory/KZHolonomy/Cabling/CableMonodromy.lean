@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.BlockLimit
+import QOU.Transcendental.MassTheory.KZHolonomy.Cabling.ExistsConjBlock
 
 /-!
 # Cabling the KZ representation
@@ -22,7 +22,7 @@ summand of `V^{⊗(k+1)}`, across the same `C`.
 -- Ref: [kohno1987] Kohno, Ann. Inst. Fourier 37 (1987), §2.2.
 -- Ref: [kassel1995] Kassel, *Quantum groups*, XIX.
 
-Archimedean step: exists_conj_cable
+Archimedean step: T3 `exists_conj_cable`
 -/
 
 set_option autoImplicit false
@@ -31,12 +31,12 @@ namespace KZHolonomy.Cabling
 
 open General QOU.KZ.FuchsianFormal QOU.MathlibExt.Braid QOU.HeckeTemperleyLieb.CableBraid
 
-variable {m k : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
+variable {m k : ℕ} {A : Type*} [NormedRing A] [NormedAlgebra ℂ A]
   {ρ : Equiv.Perm (Fin (m + 1) × Fin (k + 1)) →* A}
   {Ω : Fin (m + 1) × Fin (k + 1) → Fin (m + 1) × Fin (k + 1) → A}
 
 /-- **Cabling the KZ representation.** -/
-theorem exists_conj_cable (hΩ : PairFourT Ω) (hρ : Equivariant ρ Ω) (κ : ℂ)
+theorem exists_conj_cable [CompleteSpace A] (hΩ : PairFourT Ω) (hρ : Equivariant ρ Ω) (κ : ℂ)
     (hD : NonResonant (κ • clusterSum Prod.fst Ω)) :
     ∃ C : Aˣ,
       (∀ j : Fin m,

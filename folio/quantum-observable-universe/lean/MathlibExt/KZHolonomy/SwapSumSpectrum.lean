@@ -2,14 +2,15 @@ import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
 /-!
 # Sums of transpositions inside clusters have integer eigenvalues
 
 Let `ι` be a finite set of strands and `b : ι → β` a clustering. In the group algebra of the
 permutations of `ι` the sum `S = Σ_{x ≠ y, b x = b y} (x y)` is killed by a polynomial
-`∏_i (X − m_i)` with integer roots `m_i`; hence so is its image in every algebra
-(`exists_int_roots`).
+`∏_i (X − m_i)` with integer roots `m_i`; hence so is its image in every algebra over every
+commutative ring (`exists_int_roots`).
 
 **Proof.** For a set `T` of strands and `x ∉ T` let `J(T,x) = Σ_{y ∈ T} (x y)`, a Jucys–Murphy element.
 With `s = (x z)`, `J(T ∪ z, x) = s J(T,z) s + s`, and `J(T ∪ z, x)` commutes with `J(T,z)`. If `v` is a joint
@@ -19,7 +20,9 @@ of `J` are integers by induction on `T` (`IntSpec.jm_step`). The sum of commutin
 integer eigenvalues has integer eigenvalues (`IntSpec.add`), and `S` is a sum of commuting
 Jucys–Murphy elements, each taken twice.
 
-Base: an algebraically closed field of characteristic `0`, needed for joint eigenvectors.
+The eigenvectors live over `ℚ̄`, the algebraic closure of `ℚ`. The relation itself has integer
+coefficients and the group ring `ℤ[S_ι]` embeds in `ℚ̄[S_ι]`, so it holds in `ℤ[S_ι]`, and from there
+it maps to every algebra over every commutative ring.
 
 -- Ref: [okounkov-vershik1996] Okounkov–Vershik, *A new approach to representation theory of
 --   symmetric groups*, §4 (the same step, with `s_i` and the pair of eigenvalues).
@@ -31,7 +34,10 @@ open Finset Module Polynomial
 
 namespace KZHolonomy.SwapSum
 
-variable {K : Type*} [Field K] {V : Type*} [AddCommGroup V] [Module K V]
+/-- The scalars of the eigenvector argument: the algebraic closure of `ℚ`. -/
+local notation "K" => AlgebraicClosure ℚ
+
+variable {V : Type*} [AddCommGroup V] [Module K V]
 
 /-- Every eigenvalue is an integer. -/
 def IntSpec (T : End K V) : Prop := ∀ (μ : K) (v : V), v ≠ 0 → T v = μ • v → ∃ n : ℤ, μ = n
@@ -46,7 +52,7 @@ theorem IntSpec.one : IntSpec (1 : End K V) := fun μ v hv h => ⟨1, by
   rw [Int.cast_one]
   exact (sub_eq_zero.1 this).symm⟩
 
-variable [IsAlgClosed K] [FiniteDimensional K V]
+variable [FiniteDimensional K V]
 
 /-- Commuting operators have a joint eigenvector in every eigenspace of the first. -/
 theorem exists_joint {S T : End K V} (h : Commute S T) {μ : K} {v : V} (hv : v ≠ 0)
@@ -109,15 +115,15 @@ theorem IntSpec.jm_step {s X Y : End K V} (hs : s * s = 1) (hY : Y = s * X * s +
       rw [sub_smul, one_smul, h6, sub_self]
     have h6 := (smul_eq_zero.1 h5).resolve_right hw
     have h7 : (a - μ) * (a - μ) = 1 := by
-      field_simp at h6
-      linear_combination -h6
+      have h9 := mul_inv_cancel₀ hab'
+      linear_combination (-(a - μ) * (a - μ)) * h6 + ((a - μ) * (a - μ)⁻¹ + 1) * h9
     rcases mul_self_eq_one_iff.1 h7 with h | h
     · exact ⟨n - 1, by push_cast; linear_combination hn - h⟩
     · exact ⟨n + 1, by push_cast; linear_combination hn - h⟩
   · refine hX μ _ hz ?_
     rw [map_add, map_smul, h2, h3, smul_add, smul_smul, smul_smul, sub_add_eq_add_sub, add_sub_assoc]
     congr 1
-    have h8 : (a - μ)⁻¹ * a = 1 + μ * (a - μ)⁻¹ := by field_simp; ring
+    have h8 : (a - μ)⁻¹ * a = 1 + μ * (a - μ)⁻¹ := by linear_combination inv_mul_cancel₀ hab'
     rw [h8, add_smul, one_smul, add_sub_cancel_left]
 
 /-! ## Transpositions -/
@@ -127,7 +133,7 @@ variable {ι : Type*} [DecidableEq ι] (ρ : Equiv.Perm ι →* End K V)
 /-- `J(T,x) = Σ_{y ∈ T} (x y)`. -/
 def jm (T : Finset ι) (x : ι) : End K V := ∑ y ∈ T, ρ (Equiv.swap x y)
 
-omit [IsAlgClosed K] [FiniteDimensional K V] in
+omit [FiniteDimensional K V] in
 theorem perm_mul_jm {π : Equiv.Perm ι} {T : Finset ι} (hT : ∀ y, π y ∈ T ↔ y ∈ T) (x : ι) :
     ρ π * jm ρ T x = jm ρ T (π x) * ρ π := by
   unfold jm
@@ -136,7 +142,7 @@ theorem perm_mul_jm {π : Equiv.Perm ι} {T : Finset ι} (hT : ∀ y, π y ∈ T
     (fun y hy => ⟨π⁻¹ y, (hT _).1 (by simpa using hy), by simp⟩) fun y _ => ?_
   rw [← map_mul, ← map_mul, Equiv.mul_swap_eq_swap_mul]
 
-omit [IsAlgClosed K] [FiniteDimensional K V] in
+omit [FiniteDimensional K V] in
 theorem jm_insert {T : Finset ι} {x z : ι} (hz : z ∉ T) (hx : x ∉ insert z T) :
     jm ρ (insert z T) x =
       ρ (Equiv.swap x z) * jm ρ T z * ρ (Equiv.swap x z) + ρ (Equiv.swap x z) := by
@@ -154,7 +160,7 @@ theorem jm_insert {T : Finset ι} {x z : ι} (hz : z ∉ T) (hx : x ∉ insert z
     · subst h2; simp [hz, hxT]
     rw [Equiv.swap_apply_of_ne_of_ne h1 h2]
 
-omit [IsAlgClosed K] [FiniteDimensional K V] in
+omit [FiniteDimensional K V] in
 theorem jm_commute_jm {T T' : Finset ι} {x z : ι} (hx : x ∉ T) (hz : z ∈ T) (hT : T' ⊆ T) :
     Commute (jm ρ T x) (jm ρ T' z) := by
   refine Commute.sum_right _ _ _ fun y hy => Commute.symm ?_
@@ -179,7 +185,7 @@ theorem intSpec_jm (T : Finset ι) : ∀ x, x ∉ T → IntSpec (jm ρ T x) := b
 def pairSum (T : Finset ι) : End K V :=
   ∑ x ∈ T, ∑ y ∈ T, if x ≠ y then ρ (Equiv.swap x y) else 0
 
-omit [IsAlgClosed K] [FiniteDimensional K V] in
+omit [FiniteDimensional K V] in
 theorem pairSum_insert {T : Finset ι} {x : ι} (hx : x ∉ T) :
     pairSum ρ (insert x T) = pairSum ρ T + (jm ρ T x + jm ρ T x) := by
   have hne : ∀ y ∈ T, x ≠ y := fun y hy e => hx (by rwa [e])
@@ -190,7 +196,7 @@ theorem pairSum_insert {T : Finset ι} {x : ι} (hx : x ∉ T) :
       rw [if_pos (hne y hy).symm, Equiv.swap_comm]), Finset.sum_add_distrib]
   abel
 
-omit [IsAlgClosed K] [FiniteDimensional K V] in
+omit [FiniteDimensional K V] in
 theorem pairSum_commute_jm {T : Finset ι} {x : ι} (hx : x ∉ T) :
     Commute (pairSum ρ T) (jm ρ T x) := by
   refine Commute.sum_left _ _ _ fun u hu => Commute.sum_left _ _ _ fun v hv => ?_
@@ -208,7 +214,7 @@ theorem intSpec_pairSum (T : Finset ι) : IntSpec (pairSum ρ T) := by
     have hc := pairSum_commute_jm ρ hx
     exact ih.add (hJ.add hJ (Commute.refl _)) (hc.add_right hc)
 
-omit [IsAlgClosed K] [FiniteDimensional K V] in
+omit [FiniteDimensional K V] in
 theorem pairSum_commute {T T' : Finset ι} (h : Disjoint T T') :
     Commute (pairSum ρ T) (pairSum ρ T') := by
   refine Commute.sum_left _ _ _ fun x hx => Commute.sum_left _ _ _ fun y hy =>
@@ -272,13 +278,12 @@ theorem IntSpec.exists_roots {T : End K V} (hT : IntSpec T) :
   exact minpoly.aeval K T
 
 omit ρ [FiniteDimensional K V] [AddCommGroup V] [Module K V] in
-/-- **In every algebra** the image of the sum of the transpositions inside the clusters is killed by
-a product of `X − m_i` with integers `m_i`. -/
-theorem exists_int_roots {A : Type*} [Ring A] [Algebra K A] (ρ : Equiv.Perm ι →* A) (b : ι → β) :
+/-- The relation in the integral group ring. -/
+theorem exists_int_roots_int (b : ι → β) :
     ∃ (n : ℕ) (m : Fin n → ℤ),
-      aeval (∑ x, ∑ y, if b x = b y ∧ x ≠ y then ρ (Equiv.swap x y) else 0)
-        (∏ i, (X - C ((m i : ℤ) : K))) = 0 := by
-  -- the statement in the group algebra, acting on itself on the left
+      aeval (∑ x, ∑ y, if b x = b y ∧ x ≠ y then
+        MonoidAlgebra.of ℤ (Equiv.Perm ι) (Equiv.swap x y) else 0) (∏ i, (X - C (m i))) = 0 := by
+  -- the group algebra over `ℚ̄`, acting on itself on the left
   let G := MonoidAlgebra K (Equiv.Perm ι)
   haveI : FiniteDimensional K G := inferInstanceAs (FiniteDimensional K (Equiv.Perm ι →₀ K))
   let L : G →ₐ[K] End K G := Algebra.lmul K G
@@ -294,9 +299,48 @@ theorem exists_int_roots {A : Type*} [Ring A] [Algebra K A] (ρ : Equiv.Perm ι 
   have hS : aeval S (∏ i, (X - C ((m i : ℤ) : K))) = 0 := by
     have := LinearMap.congr_fun h (1 : G)
     simpa [L] using this
+  -- back to the integers
+  let F : MonoidAlgebra ℤ (Equiv.Perm ι) →+* G := MonoidAlgebra.mapRangeRingHom _ (Int.castRingHom K)
+  have hF : Function.Injective F := fun x y h => Finsupp.ext fun a => by
+    have h1 : F x a = F y a := by rw [h]
+    exact RingHom.injective_int (Int.castRingHom K)
+      ((MonoidAlgebra.mapRangeRingHom_apply _ x a).symm.trans
+        (h1.trans (MonoidAlgebra.mapRangeRingHom_apply _ y a)))
+  have e2 : F (∑ x, ∑ y, if b x = b y ∧ x ≠ y then
+      MonoidAlgebra.of ℤ (Equiv.Perm ι) (Equiv.swap x y) else 0) = S := by
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun y _ => ?_
+    split_ifs
+    · exact (MonoidAlgebra.mapRangeRingHom_single _ _ _).trans
+        (congrArg (MonoidAlgebra.single _) (map_one (Int.castRingHom K)))
+    · exact map_zero F
+  have e3 : (∏ i, (X - C (m i))).map (Int.castRingHom K) = ∏ i, (X - C ((m i : ℤ) : K)) := by
+    rw [Polynomial.map_prod]
+    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [Polynomial.map_sub, map_X, map_C]; rfl
+  refine hF ?_
+  rw [map_aeval_eq_aeval_map (φ := Int.castRingHom K) (ψ := F) (RingHom.ext_int _ _), e2, e3, hS,
+    map_zero]
+
+omit ρ [FiniteDimensional K V] [AddCommGroup V] [Module K V] in
+/-- **In every algebra over every commutative ring** the image of the sum of the transpositions
+inside the clusters is killed by a product of `X − m_i` with integers `m_i`. -/
+theorem exists_int_roots {R A : Type*} [CommRing R] [Ring A] [Algebra R A] (ρ : Equiv.Perm ι →* A)
+    (b : ι → β) :
+    ∃ (n : ℕ) (m : Fin n → ℤ),
+      aeval (∑ x, ∑ y, if b x = b y ∧ x ≠ y then ρ (Equiv.swap x y) else 0)
+        (∏ i, (X - C ((m i : ℤ) : R))) = 0 := by
+  obtain ⟨n, m, h⟩ := exists_int_roots_int b
+  refine ⟨n, m, ?_⟩
   have e2 : (∑ x, ∑ y, if b x = b y ∧ x ≠ y then ρ (Equiv.swap x y) else 0) =
-      MonoidAlgebra.lift K _ A ρ S := by
-    simp only [S, map_sum, apply_ite (MonoidAlgebra.lift K _ A ρ), map_zero, MonoidAlgebra.lift_of]
-  rw [e2, aeval_algHom_apply, hS, map_zero]
+      MonoidAlgebra.lift ℤ _ A ρ (∑ x, ∑ y, if b x = b y ∧ x ≠ y then
+        MonoidAlgebra.of ℤ (Equiv.Perm ι) (Equiv.swap x y) else 0) := by
+    simp only [map_sum, apply_ite (MonoidAlgebra.lift ℤ _ A ρ), map_zero, MonoidAlgebra.lift_of]
+  have e3 : (∏ i, (X - C ((m i : ℤ) : R))) = (∏ i, (X - C (m i))).map (Int.castRingHom R) := by
+    simp only [Polynomial.map_prod, Polynomial.map_sub, map_X, map_C]
+    rfl
+  rw [e2, e3, ← algebraMap_int_eq, aeval_map_algebraMap, aeval_algHom_apply, h, map_zero]
 
 end KZHolonomy.SwapSum
