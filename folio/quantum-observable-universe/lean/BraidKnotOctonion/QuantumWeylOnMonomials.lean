@@ -14,7 +14,7 @@ This file computes the pieces used in `QuantumWeylEqRMatrix`.
 * `V R`: functions of a quantum `2 × 2` matrix, with the basis `X a b c d = x₁₁^a x₂₁^b x₁₂^c x₂₂^d`.
   `act` lets the four oscillators act on it.
 * `det_X`, `rowF_X`: the quantum determinant and the row operator `F` on the basis.
-* `weylOp_column`: on one column, `x₁₁^a x₂₁^b ↦ (−q)^a q^{ab} x₁₁^b x₂₁^a`.
+* `weylOp_Y`, `weylOp_column`: on one column, `x₁₁^a x₂₁^b ↦ (−q)^a q^{ab} x₁₁^b x₂₁^a`.
 
 -- Ref: [lusztig1993] 5.2.1; [toledanolaredo2002] §6.
 -/
@@ -50,6 +50,13 @@ lemma commute_weylOp {A : Type*} [Ring A] [Algebra R A] (ρ : Alg.RepIn q qi A) 
   · exact Commute.zero_right T
 
 /-! ### The space of functions -/
+
+/-- Functions of one column `(x, y)`: polynomials in `x` tensor polynomials in `y`. -/
+abbrev Col (R : Type*) [CommRing R] : Type _ := (ℕ →₀ R) ⊗[R] (ℕ →₀ R)
+
+/-- The monomial `x^a y^b`. -/
+noncomputable def Y (R : Type*) [CommRing R] (a b : ℕ) : Col R :=
+  Finsupp.single a 1 ⊗ₜ Finsupp.single b 1
 
 /-- Functions of a quantum `2 × 2` matrix: polynomials in `x₁₁, x₂₁` tensor those in `x₁₂, x₂₂`. -/
 abbrev V (R : Type*) [CommRing R] : Type _ := ((ℕ →₀ R) ⊗[R] (ℕ →₀ R)) ⊗[R] ((ℕ →₀ R) ⊗[R] (ℕ →₀ R))
@@ -134,23 +141,43 @@ lemma rowsF_X (a b c d : ℕ) : (rows hq).F (X R a b c d) =
   congr 2
   ring
 
-lemma colsE_X (a b : ℕ) : (cols hq).E (X R a b 0 0) =
-    qintOf q qi b • X R (a + 1) (b - 1) 0 0 := by
-  have h : (cols hq).E = act R (Alg.Osc.colRep _ _ _ _ hq).E := rfl
-  rw [h, Alg.Osc.colE_eq, map_add, LinearMap.add_apply, act_X, act_X]
-  simp only [Module.End.one_apply, mono_x, mono_k, mono_d, mono_ki, pow_zero, one_smul,
-    qintOf_zero, zero_smul, TensorProduct.tmul_zero, add_zero,
-    TensorProduct.tmul_smul, ← TensorProduct.smul_tmul']
-  rfl
+/-- `U_q(sl₂)` acting on one column: `E = x ∂_y`, `F = ∂_x y`. -/
+noncomputable def column : Alg.RepIn q qi (Module.End R (Col R)) :=
+  ((Alg.Osc.monomials hq).rep (Alg.Osc.monomials hq) hq).map
+    (Module.endTensorEndAlgHom (R := R) (S := R) (A := R))
 
-lemma colsF_X (a b : ℕ) : (cols hq).F (X R a b 0 0) =
-    qintOf q qi a • X R (a - 1) (b + 1) 0 0 := by
-  have h : (cols hq).F = act R (Alg.Osc.colRep _ _ _ _ hq).F := rfl
-  rw [h, Alg.Osc.colF_eq, map_add, LinearMap.add_apply, act_X, act_X]
-  simp only [Module.End.one_apply, mono_x, mono_k, mono_d, mono_ki,
-    qintOf_zero, zero_smul, TensorProduct.tmul_zero, TensorProduct.zero_tmul, add_zero,
-    TensorProduct.tmul_smul, ← TensorProduct.smul_tmul']
-  rfl
+lemma columnE_Y (a b : ℕ) : (column hq).E (Y R a b) = qintOf q qi b • Y R (a + 1) (b - 1) := by
+  change (Alg.Osc.monomials hq).x _ ⊗ₜ (Alg.Osc.monomials hq).d _ = _
+  rw [mono_x, mono_d, TensorProduct.tmul_smul]; rfl
+
+lemma columnF_Y (a b : ℕ) : (column hq).F (Y R a b) = qintOf q qi a • Y R (a - 1) (b + 1) := by
+  change (Alg.Osc.monomials hq).d _ ⊗ₜ (Alg.Osc.monomials hq).x _ = _
+  rw [mono_x, mono_d, ← TensorProduct.smul_tmul']; rfl
+
+lemma columnKp_Y (a b : ℕ) : (column hq).Kp (Y R a b) = (q ^ a * qi ^ b) • Y R a b := by
+  change (Alg.Osc.monomials hq).k _ ⊗ₜ (Alg.Osc.monomials hq).ki _ = _
+  rw [mono_k, mono_ki, TensorProduct.tmul_smul, ← TensorProduct.smul_tmul', smul_smul, mul_comm]; rfl
+
+lemma columnKm_Y (a b : ℕ) : (column hq).Km (Y R a b) = (qi ^ a * q ^ b) • Y R a b := by
+  change (Alg.Osc.monomials hq).ki _ ⊗ₜ (Alg.Osc.monomials hq).k _ = _
+  rw [mono_k, mono_ki, TensorProduct.tmul_smul, ← TensorProduct.smul_tmul', smul_smul, mul_comm]; rfl
+
+/-- The action on two columns is the tensor product of the actions on one column. -/
+lemma cols_tmul (u v : Col R) :
+    (cols hq).E (u ⊗ₜ v) = (column hq).E u ⊗ₜ (column hq).Kp v + u ⊗ₜ (column hq).E v ∧
+    (cols hq).F (u ⊗ₜ v) = (column hq).F u ⊗ₜ v + (column hq).Km u ⊗ₜ (column hq).F v := by
+  have hE : (cols hq).E = act R (Alg.Osc.colRep _ _ _ _ hq).E := rfl
+  have hF : (cols hq).F = act R (Alg.Osc.colRep _ _ _ _ hq).F := rfl
+  have h1 : ∀ u : Col R, (Module.endTensorEndAlgHom (R := R) (S := R) (A := R)
+      ((1 : Module.End R (ℕ →₀ R)) ⊗ₜ[R] (1 : Module.End R (ℕ →₀ R)))) u = u := fun u =>
+    LinearMap.congr_fun (map_one (Module.endTensorEndAlgHom (R := R) (S := R) (A := R))) u
+  constructor
+  · rw [hE, Alg.Osc.colE_eq, map_add]
+    exact congrArg (fun w : Col R =>
+      ((column hq).E u ⊗ₜ[R] (column hq).Kp v + w ⊗ₜ[R] (column hq).E v : V R)) (h1 u)
+  · rw [hF, Alg.Osc.colF_eq, map_add]
+    exact congrArg (fun w : Col R =>
+      ((column hq).F u ⊗ₜ[R] w + (column hq).Km u ⊗ₜ[R] (column hq).F v : V R)) (h1 v)
 
 lemma detOp_comm : Commute (detOp hq) (cols hq).E ∧ Commute (detOp hq) (cols hq).F :=
   ⟨(Alg.Osc.det_colE _ _ _ _ hq).map (act R), (Alg.Osc.det_colF _ _ _ _ hq).map (act R)⟩
@@ -177,21 +204,21 @@ lemma divPow_chain (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) {W : Type*} [AddCo
     Ring.inverse_mul_cancel _ (isUnit_qfactOf hu i), one_mul]
 
 lemma divPow_E (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) (a b i : ℕ) :
-    divPow q qi (cols hq).E i (X R a b 0 0) = qbin q qi b i • X R (a + i) (b - i) 0 0 :=
-  divPow_chain hu _ b (fun i => X R (a + i) (b - i) 0 0) (fun _ => colsE_X hq _ _) i
+    divPow q qi (column hq).E i (Y R a b) = qbin q qi b i • Y R (a + i) (b - i) :=
+  divPow_chain hu _ b (fun i => Y R (a + i) (b - i)) (fun _ => columnE_Y hq _ _) i
 
 lemma divPow_F (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) (a b i : ℕ) :
-    divPow q qi (cols hq).F i (X R a b 0 0) = qbin q qi a i • X R (a - i) (b + i) 0 0 :=
-  divPow_chain hu _ a (fun i => X R (a - i) (b + i) 0 0) (fun _ => colsF_X hq _ _) i
+    divPow q qi (column hq).F i (Y R a b) = qbin q qi a i • Y R (a - i) (b + i) :=
+  divPow_chain hu _ a (fun i => Y R (a - i) (b + i)) (fun _ => columnF_Y hq _ _) i
 
 include hq in
 /-- **The quantum Weyl element on one column.** -/
-theorem weylOp_column (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) (a b N : ℕ) (hN : b < N) :
-    weylOp (cols hq) N ((a : ℤ) - b) (X R a b 0 0) = ((-q) ^ a * q ^ (a * b)) • X R b a 0 0 := by
+theorem weylOp_Y (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) (a b N : ℕ) (hN : b < N) :
+    weylOp (column hq) N ((a : ℤ) - b) (Y R a b) = ((-q) ^ a * q ^ (a * b)) • Y R b a := by
   have hz : ∀ i k, b < i ∨ b < k → (if 0 ≤ (i : ℤ) + k + (a - b) then
       ((-q) ^ ((i : ℤ) + k + (a - b)).toNat * qi ^ (i * k)) •
-      (divPow q qi (cols hq).E i * divPow q qi (cols hq).F ((i : ℤ) + k + (a - b)).toNat *
-        divPow q qi (cols hq).E k) else 0) (X R a b 0 0) = 0 := by
+      (divPow q qi (column hq).E i * divPow q qi (column hq).F ((i : ℤ) + k + (a - b)).toNat *
+        divPow q qi (column hq).E k) else 0) (Y R a b) = 0 := by
     intro i k h
     split_ifs with h0
     · obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le h0
@@ -204,10 +231,10 @@ theorem weylOp_column (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) (a b N : ℕ) (
     · rfl
   have hs : ∀ i ≤ b, ∀ k ≤ b, (if 0 ≤ (i : ℤ) + k + (a - b) then
       ((-q) ^ ((i : ℤ) + k + (a - b)).toNat * qi ^ (i * k)) •
-      (divPow q qi (cols hq).E i * divPow q qi (cols hq).F ((i : ℤ) + k + (a - b)).toNat *
-        divPow q qi (cols hq).E k) else 0) (X R a b 0 0) =
+      (divPow q qi (column hq).E i * divPow q qi (column hq).F ((i : ℤ) + k + (a - b)).toNat *
+        divPow q qi (column hq).E k) else 0) (Y R a b) =
       ((-q) ^ (a + i) * (-qi) ^ b * qbin q qi (a + i) i *
-        ((-(q * qi ^ i)) ^ k * qbin q qi (a + k) (b - i) * qbin q qi b k)) • X R b a 0 0 := by
+        ((-(q * qi ^ i)) ^ k * qbin q qi (a + k) (b - i) * qbin q qi b k)) • Y R b a := by
     intro i hi k hk
     split_ifs with h0
     · obtain ⟨j, hj⟩ := Int.eq_ofNat_of_zero_le h0
@@ -237,9 +264,9 @@ theorem weylOp_column (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) (a b N : ℕ) (
     exact sum_eq_zero fun k _ => hz i k (Or.inl (by simpa using hi))
   have h1 : ∀ i ∈ range (b + 1), (∑ k ∈ range N, if 0 ≤ (i : ℤ) + k + (a - b) then
       ((-q) ^ ((i : ℤ) + k + (a - b)).toNat * qi ^ (i * k)) •
-      (divPow q qi (cols hq).E i * divPow q qi (cols hq).F ((i : ℤ) + k + (a - b)).toNat *
-        divPow q qi (cols hq).E k) else 0) (X R a b 0 0) =
-      (if i = 0 then (-q) ^ a * q ^ (a * b) else 0) • X R b a 0 0 := by
+      (divPow q qi (column hq).E i * divPow q qi (column hq).F ((i : ℤ) + k + (a - b)).toNat *
+        divPow q qi (column hq).E k) else 0) (Y R a b) =
+      (if i = 0 then (-q) ^ a * q ^ (a * b) else 0) • Y R b a := by
     intro i hi
     have hi : i ≤ b := Nat.lt_succ_iff.1 (mem_range.1 hi)
     rw [LinearMap.sum_apply, ← sum_subset (range_subset_range.2 (Nat.succ_le_of_lt hN))]
@@ -261,6 +288,43 @@ theorem weylOp_column (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) (a b N : ℕ) (
     · rw [mul_zero]
   rw [sum_congr rfl h1, ← sum_smul, sum_ite_eq' (range (b + 1)) 0 fun _ => (-q) ^ a * q ^ (a * b),
     if_pos (mem_range.2 (Nat.succ_pos b))]
+
+/-- A linear map that intertwines `E` and `F` intertwines the quantum Weyl elements. -/
+lemma map_weylOp {M M' : Type*} [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
+    (ρ : Alg.RepIn q qi (Module.End R M)) (ρ' : Alg.RepIn q qi (Module.End R M')) (f : M →ₗ[R] M')
+    (hE : ∀ x, f (ρ.E x) = ρ'.E (f x)) (hF : ∀ x, f (ρ.F x) = ρ'.F (f x)) (N : ℕ) (n : ℤ) (x : M) :
+    f (weylOp ρ N n x) = weylOp ρ' N n (f x) := by
+  have hp : ∀ {e : Module.End R M} {e' : Module.End R M'}, (∀ x, f (e x) = e' (f x)) →
+      ∀ i x, f (divPow q qi e i x) = divPow q qi e' i (f x) := by
+    intro e e' h i x
+    have : ∀ x, f ((e ^ i) x) = (e' ^ i) (f x) := by
+      induction i with
+      | zero => intro x; rfl
+      | succ i ih => intro x; rw [pow_succ, Module.End.mul_apply, ih, h, pow_succ]; rfl
+    rw [divPow, divPow, LinearMap.smul_apply, LinearMap.smul_apply, map_smul, this]
+  rw [weylOp, weylOp, LinearMap.sum_apply, LinearMap.sum_apply, map_sum]
+  refine sum_congr rfl fun i _ => ?_
+  rw [LinearMap.sum_apply, LinearMap.sum_apply, map_sum]
+  refine sum_congr rfl fun k _ => ?_
+  split_ifs
+  · simp only [LinearMap.smul_apply, Module.End.mul_apply, map_smul, hp hE, hp hF]
+  · simp
+
+/-- The quantum Weyl element on the first column of a quantum matrix. -/
+theorem weylOp_column (hu : ∀ n, IsUnit (qintOf q qi (n + 1))) (a b N : ℕ) (hN : b < N) :
+    weylOp (cols hq) N ((a : ℤ) - b) (X R a b 0 0) = ((-q) ^ a * q ^ (a * b)) • X R b a 0 0 := by
+  let f : Col R →ₗ[R] V R := (TensorProduct.mk R (Col R) (Col R)).flip (Y R 0 0)
+  have h := map_weylOp (column hq) (cols hq) f
+    (fun x => by
+      change _ = (cols hq).E (x ⊗ₜ Y R 0 0)
+      rw [(cols_tmul hq _ _).1, columnE_Y, columnKp_Y, qintOf_zero, zero_smul,
+        TensorProduct.tmul_zero, add_zero, pow_zero, pow_zero, mul_one, one_smul]; rfl)
+    (fun x => by
+      change _ = (cols hq).F (x ⊗ₜ Y R 0 0)
+      rw [(cols_tmul hq _ _).2, columnF_Y, qintOf_zero, zero_smul, TensorProduct.tmul_zero,
+        add_zero]; rfl) N ((a : ℤ) - b) (Y R a b)
+  rw [weylOp_Y hq hu a b N hN, map_smul] at h
+  exact h.symm
 
 end Monomials
 
