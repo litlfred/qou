@@ -73,3 +73,11 @@ Preregistered check: (H1) and (H2) hold for all n ≤ 6, p ≤ 4 (exact Z[q]). L
 (c) F(m,c) := Σ_i q^{i²+ci}[m;i](q^{c+i+1};q)_{m−i} = 1, since F(m+1,c) = F(m,c+1) (cross terms cancel).
 (d) Fraction-free Bailey step: M_{p+1}(n) = Σ_j w(n,j) M_p(j), w(n,j) = q^{j²+j}[2n+1;2j+1](q^{n−j+1};q)_{n−j}; the coefficient identity reduces to (c) after multiplying by (q)_{n−r}(q)_{n+r+1}.
 (e) induction on p: M_{p+1}(n) = chainPos p n · (q^{n+1};q)_{n+1}, base from H1.
+
+## 2026-12-22 P6.2b proved in Lean
+
+`QCalculus/MasbaumTwistCoefficient.lean` (branch `claude/masbaum-twist-coefficient-2026-12-22`, head 71692ea7a9f):
+`M_succ_eq_chain'` : M_{p+1}(n) = C_p(n)·(q^{n+1};q)_{n+1} over any commutative ring, no hypotheses,
+with `chain_eq_chainPos` tying C_p to HabiroDoubleTwist.chainPos. Ingredients: q-Chu–Vandermonde (F_eq_one),
+Bailey step (M_succ), homogeneous Cauchy q-binomial theorem (H_eq), base case M_zero via ℤ[X].
+Axioms: propext, Classical.choice, Quot.sound. Strangler clean; KG PASS. No PR yet: owner card first.
