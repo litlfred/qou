@@ -153,3 +153,4 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed o
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-11: "lean(qou-f1qs): sum_lambda dim_lambda * y_lambda = 1 at every n, proved"). The work may be partly or fully done. Read the bean before you close it.
 
 - 2026-12-22 (lane A drain, re-measured on main): item 1 is done: `QOU/Nuclear/TwoRowNormalisation.lean` proves `levelSum_eq_one` (general n) with `ballot_pascal`, `levelSum_succ`. Item 3 (ℓ(λ) ≥ 3 vanishing at z_D for general n, or its §3b-cond downgrade) remains; still todo.
+- 2026-12-22 (lane 1): item 3 should follow from `markov_trace_eq_sum_schur` (all n, any commutative ring; bean qou-p48p, lane 2 branch, waiting for its PR): the weight is s_λ(q, q⁻¹)/[2]ⁿ, and a Schur polynomial in two variables is zero when λ has three or more rows. Take this up after p48p merges.

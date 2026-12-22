@@ -2,7 +2,7 @@
 # qou-k63a
 $schema: bean/1.0.0
 title: 'Status table calls the amphichiral knot 6_3 chiral, and puts Chern-Simons at depth 3'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-22T10:20:00Z
