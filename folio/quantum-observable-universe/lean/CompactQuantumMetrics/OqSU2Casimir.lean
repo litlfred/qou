@@ -12,7 +12,8 @@ import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 * `casimir_spinCoeff`: `Δ_q D^n_ij = λ_n D^n_ij`, where
   `λ_n = (q^{n+1} + q^{−n−1} − q − q⁻¹) / (q − q⁻¹)²`;
-* `casimirEigenvalue_eq`: if `s² = q` then `λ_n = [n/2]_q [n/2 + 1]_q`;
+* `casimirEigenvalue_eq`: at `q = s²`, `λ_n = [n/2]_q [n/2 + 1]_q` with
+  `[k/2]_q = (s^k − s^{−k}) / (s² − s^{−2})`;
 * `casimir_eigen_iff`: the `λ_n`-eigenspace is spanned by the `D^n_ij`, and `finrank_eigenspace` gives its
   rank `(n+1)²`;
 * `casimir_leftInvOp`, `casimir_leftConv`: `Δ_q` commutes with left and right translations;
@@ -148,20 +149,22 @@ theorem casimir_spinBasis (x : SpinIdx) :
   exact casimir_spinCoeff q hq _ (Nat.lt_succ_iff.1 x.2.2.2)
 
 omit hq in
-/-- **The eigenvalue is `[j]_q [j+1]_q` at spin `j = n/2`**: if `s² = q` and
-`[k/2]_q = (s^k − s^{−k}) / (s² − s^{−2})`, then `λ_n = [n/2]_q [n/2 + 1]_q`. -/
-theorem casimirEigenvalue_eq (s : Kˣ) (hs : s ^ 2 = q) (n : ℕ) :
-    casimirEigenvalue q n =
-      (Ring.inverse ((q : K) - qi) * ((s : K) ^ n - ((s⁻¹ : Kˣ) : K) ^ n)) *
-        (Ring.inverse ((q : K) - qi) * ((s : K) ^ (n + 2) - ((s⁻¹ : Kˣ) : K) ^ (n + 2))) := by
+/-- **The eigenvalue is `[j]_q [j+1]_q` at spin `j = n/2`**: at the parameter `q = s²`, with
+`[k/2]_q = (s^k − s^{−k}) / (s² − s^{−2})`, `λ_n = [n/2]_q [n/2 + 1]_q`. -/
+theorem casimirEigenvalue_eq (s : Kˣ) (n : ℕ) :
+    casimirEigenvalue (s ^ 2) n =
+      (Ring.inverse ((s : K) ^ 2 - ((s⁻¹ : Kˣ) : K) ^ 2) * ((s : K) ^ n - ((s⁻¹ : Kˣ) : K) ^ n)) *
+        (Ring.inverse ((s : K) ^ 2 - ((s⁻¹ : Kˣ) : K) ^ 2) *
+          ((s : K) ^ (n + 2) - ((s⁻¹ : Kˣ) : K) ^ (n + 2))) := by
   have hss : (s : K) * ((s⁻¹ : Kˣ) : K) = 1 := by simp
   have hsn : (s : K) ^ n * ((s⁻¹ : Kˣ) : K) ^ n = 1 := by rw [← mul_pow, hss, one_pow]
-  have h1 : (q : K) = (s : K) ^ 2 := by rw [← hs, Units.val_pow_eq_pow_val]
-  have h2 : qi = ((s⁻¹ : Kˣ) : K) ^ 2 := by rw [← hs, ← inv_pow, Units.val_pow_eq_pow_val]
-  rw [casimirEigenvalue, sq, Ring.mul_inverse_rev]
+  have h1 : ((s ^ 2 : Kˣ) : K) = (s : K) ^ 2 := Units.val_pow_eq_pow_val _ _
+  have h2 : (((s ^ 2)⁻¹ : Kˣ) : K) = ((s⁻¹ : Kˣ) : K) ^ 2 := by
+    rw [← inv_pow, Units.val_pow_eq_pow_val]
+  rw [casimirEigenvalue, h1, h2, sq (_ - _), Ring.mul_inverse_rev]
   have h3 : ((s : K) ^ n - ((s⁻¹ : Kˣ) : K) ^ n) * ((s : K) ^ (n + 2) - ((s⁻¹ : Kˣ) : K) ^ (n + 2)) =
-      (q : K) ^ (n + 1) + qi ^ (n + 1) - ((q : K) + qi) := by
-    rw [h1, h2]
+      ((s : K) ^ 2) ^ (n + 1) + (((s⁻¹ : Kˣ) : K) ^ 2) ^ (n + 1) -
+        ((s : K) ^ 2 + ((s⁻¹ : Kˣ) : K) ^ 2) := by
     linear_combination (-(s : K) ^ 2 - ((s⁻¹ : Kˣ) : K) ^ 2) * hsn
   rw [← h3]
   ring
@@ -299,26 +302,33 @@ theorem casimir_symmetric (x y : A) :
     · rw [smul_zero, smul_zero]
   exact LinearMap.congr_fun (LinearMap.congr_fun this x) y
 
-/-- **The spectrum of the Casimir on `O_q(SU(2))`.** Let `s² = q`, `[x] = (s^{2x} − s^{−2x}) / (q − q⁻¹)`
-and `j = n/2`. Every matrix coefficient of spin `j` satisfies `Δ_q D = [j][j+1] D`, the
+omit hq in
+/-- **The spectrum of the Casimir on `O_q(SU(2))`.** Take `q = s²` as the parameter,
+`[x] = (s^{2x} − s^{−2x}) / (s² − s^{−2})` and `j = n/2`. Every matrix coefficient of spin `j` satisfies `Δ_q D = [j][j+1] D`, the
 `[j][j+1]`-eigenspace is the span of these coefficients, and it is free of rank `(2j+1)²`.
 `Δ_q` commutes with left and right translations and is symmetric for `h(x* y)`. -/
-theorem casimir_spectrum [Nontrivial K] (s : Kˣ) (hs : s ^ 2 = q) (n : ℕ) :
-    let br : ℕ → K := fun k => Ring.inverse ((q : K) - qi) * ((s : K) ^ k - ((s⁻¹ : Kˣ) : K) ^ k)
-    let W := Submodule.span K (Set.range fun p : Fin (n + 1) × Fin (n + 1) => spinCoeff q n p.1 p.2)
+theorem casimir_spectrum [Nontrivial K] (s : Kˣ)
+    (hs : ∀ k : ℕ, 0 < k → IsUnit (((s ^ 2 : Kˣ) : K) ^ k - 1)) (n : ℕ) :
+    let br : ℕ → K := fun k => Ring.inverse ((s : K) ^ 2 - ((s⁻¹ : Kˣ) : K) ^ 2) *
+      ((s : K) ^ k - ((s⁻¹ : Kˣ) : K) ^ k)
+    let W := Submodule.span K (Set.range fun p : Fin (n + 1) × Fin (n + 1) =>
+      spinCoeff (s ^ 2) n p.1 p.2)
     (∀ i j : Fin (n + 1),
-      casimir q (spinCoeff q n i j) = (br n * br (n + 2)) • spinCoeff q n i j) ∧
-    (∀ x, casimir q x = (br n * br (n + 2)) • x ↔ x ∈ W) ∧
+      casimir (s ^ 2) (spinCoeff (s ^ 2) n i j) = (br n * br (n + 2)) • spinCoeff (s ^ 2) n i j) ∧
+    (∀ x, casimir (s ^ 2) x = (br n * br (n + 2)) • x ↔ x ∈ W) ∧
     Module.finrank K W = (n + 1) ^ 2 ∧
-    (∀ (φ : A →ₗ[K] K) (x : A), casimir q (leftInvOp q φ x) = leftInvOp q φ (casimir q x) ∧
-      casimir q (leftConv q φ x) = leftConv q φ (casimir q x)) ∧
-    (∀ x y, haarState q (compactStar q (casimir q x) * y) =
-      haarState q (compactStar q x * casimir q y)) := by
+    (∀ (φ : OqSU2 K (s ^ 2) →ₗ[K] K) (x : OqSU2 K (s ^ 2)),
+      casimir (s ^ 2) (leftInvOp (s ^ 2) φ x) = leftInvOp (s ^ 2) φ (casimir (s ^ 2) x) ∧
+      casimir (s ^ 2) (leftConv (s ^ 2) φ x) = leftConv (s ^ 2) φ (casimir (s ^ 2) x)) ∧
+    (∀ x y, haarState (s ^ 2) (compactStar (s ^ 2) (casimir (s ^ 2) x) * y) =
+      haarState (s ^ 2) (compactStar (s ^ 2) x * casimir (s ^ 2) y)) := by
   intro br W
-  have h : br n * br (n + 2) = casimirEigenvalue q n := (casimirEigenvalue_eq q s hs n).symm
+  have h : br n * br (n + 2) = casimirEigenvalue (s ^ 2) n := (casimirEigenvalue_eq s n).symm
   rw [h]
-  exact ⟨fun i j => casimir_spinCoeff q hq _ (Nat.lt_succ_iff.1 j.2), casimir_eigen_iff q hq n,
-    finrank_eigenspace q hq n, fun φ x => ⟨casimir_leftInvOp q hq φ x, casimir_leftConv q hq φ x⟩,
-    casimir_symmetric q hq⟩
+  exact ⟨fun i j => casimir_spinCoeff (s ^ 2) hs _ (Nat.lt_succ_iff.1 j.2),
+    casimir_eigen_iff (s ^ 2) hs n,
+    finrank_eigenspace (s ^ 2) hs n, fun φ x =>
+      ⟨casimir_leftInvOp (s ^ 2) hs φ x, casimir_leftConv (s ^ 2) hs φ x⟩,
+    casimir_symmetric (s ^ 2) hs⟩
 
 end QOU.AlgebraicSubstrate.OqSU2.SpinCorep

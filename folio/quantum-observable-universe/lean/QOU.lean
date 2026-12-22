@@ -220,6 +220,8 @@ import CompactQuantumMetrics.Bicommutant
 import CompactQuantumMetrics.DerivationRankNullity
 import CompactQuantumMetrics.FrobeniusInnerProduct
 import CompactQuantumMetrics.OqSU2ModularNakayama
+import CompactQuantumMetrics.OqSU2Casimir
+import QOU.Transcendental.CompactQuantumMetrics.OqSU2PeterWeylL2
 import CompactQuantumMetrics.PosSemidefTraceZero
 import CompactQuantumMetrics.SDP
 import CompactQuantumMetrics.SDPEmptyConstraints
@@ -415,6 +417,7 @@ import MathlibExt.Electrical.CartanMaxwellContinuumLimit
 import MathlibExt.Electrical.ConstructiveStrataClassification
 import MathlibExt.Electrical.KronGroebnerElimination
 import MathlibExt.Electrical.MatrixTree
+import MathlibExt.Electrical.SpanningTreeCount
 import MathlibExt.Electrical.TopologicalFoldingRebound
 import MathlibExt.EndSemisimple
 import MathlibExt.FiveTwoFiveTermArguments
@@ -779,6 +782,7 @@ import QOU.BringsSurface.BringConeReebTwist
 import QOU.BringsSurface.BringConeSplitChirality
 import QOU.BringsSurface.BringConeTwoIAction
 import QOU.BringsSurface.BringDualLaplacianSpectrum
+import QOU.BringsSurface.BringSpanningTreeCount
 import QOU.BringsSurface.BringE8A4Pair
 import QOU.BringsSurface.BringFirstEigenvalueCuts
 import QOU.BringsSurface.BringFourValentUqLatticeGauge

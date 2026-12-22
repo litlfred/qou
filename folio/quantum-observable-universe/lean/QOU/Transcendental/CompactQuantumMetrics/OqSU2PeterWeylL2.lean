@@ -1,4 +1,4 @@
-import CompactQuantumMetrics.OqSU2PeterWeylStar
+import CompactQuantumMetrics.OqSU2PeterWeylUnitary
 import Mathlib.Analysis.InnerProductSpace.l2Space
 
 /-!
@@ -6,8 +6,14 @@ import Mathlib.Analysis.InnerProductSpace.l2Space
 
 For real `q ≠ 0, 1, −1` the Haar form `⟨x, y⟩ = h(x* y)` is an inner product on `O_q(SU(2))`
 (`OqSU2PeterWeylStar`). A Hilbert space completion of it is a real Hilbert space `H` with a linear
-isometry `ι : O_q(SU(2)) → H` of dense range. The matrix coefficients `D^n_ij`, each divided by its length,
-form a Hilbert basis of every such `H` (`peterWeylHilbertBasis`).
+isometry `ι : O_q(SU(2)) → H` of dense range. The coefficients of the unitary corepresentations `U^n`,
+each divided by its length, form a Hilbert basis of every such `H`.
+
+Unitarity, orthogonality and completeness are algebraic: they are proved in
+`CompactQuantumMetrics.OqSU2PeterWeylUnitary` over a commutative ring that contains the square roots.
+This file takes the square roots in `ℝ` and passes to the completion.
+
+Archimedean step: T3 quantum_peter_weyl
 
 The base field is `ℝ`. The complex `L²` space is the complexification.
 
@@ -68,179 +74,71 @@ noncomputable def haarCore : InnerProductSpace.Core ℝ (HaarPre Q) where
 noncomputable instance : NormedAddCommGroup (HaarPre Q) := (haarCore Q).toNormedAddCommGroup
 noncomputable instance : InnerProductSpace ℝ (HaarPre Q) := InnerProductSpace.ofCore (haarCore Q)
 
-theorem inner_eq (x y : HaarPre Q) :
-    inner ℝ x y = haarForm Q x y := rfl
+/-- `√m_i`, the inverse length of the `i`-th basis vector of `V_n` (and `1` for `i > n`). -/
+noncomputable def len (n i : ℕ) : ℝˣ :=
+  if hi : i ≤ n then Units.mk0 (Real.sqrt (norm Q.q n i)) (Real.sqrt_pos.2 (norm_pos Q.q hi)).ne' else 1
 
-/-- `D^n_ij` divided by its length. -/
-noncomputable def unitCoeff (I : SpinIdx) : HaarPre Q :=
-  (Real.sqrt (sqLength Q.q I))⁻¹ • (spinBasis Q.q Q.generic I : HaarPre Q)
-
-theorem orthonormal_unitCoeff : Orthonormal ℝ (unitCoeff Q) := by
-  rw [orthonormal_iff_ite]
-  intro I J
-  have h := haarState_star_spinBasis Q.q Q.generic I J
-  rw [unitCoeff, unitCoeff, real_inner_smul_left, real_inner_smul_right, inner_eq]
-  refine (congrArg (fun t => _ * (_ * t)) h).trans ?_
-  by_cases hIJ : I = J
-  · subst hIJ
-    have hp := sqLength_pos Q.q Q.generic I
-    have hs := Real.mul_self_sqrt hp.le
-    have hn := (Real.sqrt_pos.2 hp).ne'
-    simp only [if_true]
-    field_simp
-    rw [sq, hs]
-  · simp only [if_neg hIJ, mul_zero]
-
-theorem span_unitCoeff : Submodule.span ℝ (Set.range (unitCoeff Q)) = ⊤ := by
-  rw [eq_top_iff]
-  have h : Submodule.span ℝ (Set.range (spinBasis Q.q Q.generic : SpinIdx → HaarPre Q)) = ⊤ :=
-    (spinBasis Q.q Q.generic).span_eq
-  rw [← h, Submodule.span_le]
-  rintro _ ⟨I, rfl⟩
-  have hn := (Real.sqrt_pos.2 (sqLength_pos Q.q Q.generic I)).ne'
-  have := Submodule.smul_mem _ (Real.sqrt (sqLength Q.q I))
-    (Submodule.subset_span (R := ℝ) (Set.mem_range_self (f := unitCoeff Q) I))
-  rwa [unitCoeff, smul_smul, mul_inv_cancel₀ hn, one_smul] at this
-
-section Completion
-
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
-  (ι : HaarPre Q →ₗᵢ[ℝ] H) (hι : DenseRange ι)
-
-/-- **Peter–Weyl for `L²(O_q(SU(2)))`**: in a Hilbert space completion of `O_q(SU(2))` for the Haar form,
-the matrix coefficients, divided by their lengths, form a Hilbert basis. -/
-noncomputable def peterWeylHilbertBasis : HilbertBasis SpinIdx ℝ H :=
-  HilbertBasis.mk ((orthonormal_unitCoeff Q).comp_linearIsometry ι) (by
-    have h : Submodule.span ℝ (Set.range (ι ∘ unitCoeff Q)) = LinearMap.range ι.toLinearMap := by
-      rw [LinearMap.range_eq_map, ← span_unitCoeff Q, Submodule.map_span, ← Set.range_comp]
-      rfl
-    rw [h]
-    intro x _
-    exact hι x)
-
-theorem peterWeylHilbertBasis_apply (I : SpinIdx) :
-    peterWeylHilbertBasis Q ι hι I = ι (unitCoeff Q I) := by
-  rw [peterWeylHilbertBasis, HilbertBasis.coe_mk]
-  rfl
-
-end Completion
-
-/-! ## The unitary corepresentations -/
-
-/-- `√m_i`, the inverse length of the `i`-th basis vector of `V_n`. -/
-noncomputable def len (n i : ℕ) : ℝ := Real.sqrt (norm Q.q n i)
-
-theorem len_pos {n i : ℕ} (hi : i ≤ n) : 0 < len Q n i := Real.sqrt_pos.2 (norm_pos Q.q hi)
-
-theorem len_sq {n i : ℕ} (hi : i ≤ n) : len Q n i * len Q n i = norm Q.q n i :=
-  Real.mul_self_sqrt (norm_pos Q.q hi).le
-
-/-- The matrix coefficients `U^n_ij = √(m_i / m_j) D^n_ij` in an orthonormal basis of `V_n`. -/
-noncomputable def unitaryCoeff (n i j : ℕ) : OqSU2 ℝ Q.q :=
-  (len Q n i * (len Q n j)⁻¹) • spinCoeff Q.q n i j
-
-/-- `q^{2(n−i)} / (1 + q² + ⋯ + q^{2n}) = q^{n−2i} / [n+1]_q`. -/
-noncomputable def rowWeight (n i : ℕ) : ℝ := (Q.q : ℝ) ^ (2 * (n - i)) * (qSqNum Q.q n)⁻¹
-
-theorem rowWeight_pos (n i : ℕ) : 0 < rowWeight Q n i := by
-  refine mul_pos ?_ (inv_pos.2 (Finset.sum_pos (fun k _ => ?_) ⟨0, Finset.mem_range.2 n.succ_pos⟩))
-  · rw [pow_mul, sq]; exact pow_pos (sq_unit_pos Q.q) _
-  · rw [pow_mul, sq]; exact pow_pos (sq_unit_pos Q.q) _
-
-theorem unitaryCoeff_isCorep (n : ℕ) :
-    IsCorep Q.q (fun i j : Fin (n + 1) => unitaryCoeff Q n i j) where
-  coprod_eq i j := by
-    rw [unitaryCoeff, map_smul, (isCorep Q.q Q.generic n).coprod_eq i j, Finset.smul_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    have hk := (len_pos Q (Nat.lt_succ_iff.1 k.2)).ne'
-    rw [unitaryCoeff, unitaryCoeff, TensorProduct.smul_tmul_smul]
-    congr 1
-    field_simp
-  counit_eq i j := by
-    rw [unitaryCoeff, map_smul, counit_spinCoeff Q.q Q.generic]
-    by_cases h : i = j
-    · subst h
-      rw [if_pos rfl, smul_eq_mul, mul_one,
-        mul_inv_cancel₀ (len_pos Q (Nat.lt_succ_iff.1 i.2)).ne']
-    · rw [if_neg h, smul_zero]
-
-/-- `U^n` is unitary: `(U^n_ij)* = S(U^n_ji)`. -/
-theorem compactStar_unitaryCoeff {n i j : ℕ} (hi : i ≤ n) (hj : j ≤ n) :
-    compactStar Q.q (unitaryCoeff Q n i j) = antipode Q.q (unitaryCoeff Q n j i) := by
-  rw [unitaryCoeff, unitaryCoeff, map_smul, map_smul, compactStar_spinCoeff Q.q Q.generic hj, smul_smul,
-    Ring.inverse_eq_inv', ← len_sq Q hi, ← len_sq Q hj]
-  have h1 := (len_pos Q hi).ne'
-  have h2 := (len_pos Q hj).ne'
-  congr 1
-  field_simp
-
-/-- `h((U^n_lb)* U^m_ak)` is `0` unless `m = n`, `a = l`, `k = b`, and then it is `rowWeight Q n l`. -/
-theorem haarState_star_unitaryCoeff {m n : ℕ} (a k : Fin (m + 1)) (l b : Fin (n + 1)) :
-    haarState Q.q (compactStar Q.q (unitaryCoeff Q n l b) * unitaryCoeff Q m a k) =
-      if m = n ∧ (a : ℕ) = l ∧ (k : ℕ) = b then rowWeight Q n l else 0 := by
-  rw [unitaryCoeff, unitaryCoeff, map_smul, smul_mul_smul_comm, map_smul, smul_eq_mul,
-    haarState_star_spinCoeff Q.q Q.generic]
-  split_ifs with h
-  · obtain ⟨rfl, h1, h2⟩ := h
-    have hl := Nat.lt_succ_iff.1 l.2
-    have hb := Nat.lt_succ_iff.1 b.2
-    rw [h1, h2, Ring.inverse_eq_inv', ← len_sq Q hl, ← len_sq Q hb, rowWeight]
-    have h3 := (len_pos Q hl).ne'
-    have h4 := (len_pos Q hb).ne'
-    field_simp
-  · rw [mul_zero]
-
-theorem unitCoeff_eq (I : SpinIdx) :
-    unitCoeff Q I = ((Real.sqrt (rowWeight Q I.1 I.2.1))⁻¹ • unitaryCoeff Q I.1 I.2.1 I.2.2 :
-      OqSU2 ℝ Q.q) := by
-  obtain ⟨n, i, j⟩ := I
-  have hi := Nat.lt_succ_iff.1 i.2
-  have hj := Nat.lt_succ_iff.1 j.2
-  have h1 := len_pos Q hi
-  have h2 := len_pos Q hj
-  have e : sqLength Q.q ⟨n, i, j⟩ = (len Q n j * (len Q n i)⁻¹) ^ 2 * rowWeight Q n i := by
-    rw [sqLength, rowWeight, Ring.inverse_eq_inv']
-    simp only
-    rw [← len_sq Q hi, ← len_sq Q hj]
-    field_simp
-  show (Real.sqrt (sqLength Q.q ⟨n, i, j⟩))⁻¹ • (spinBasis Q.q Q.generic ⟨n, i, j⟩ : OqSU2 ℝ Q.q) = _
-  rw [spinBasis_apply, unitaryCoeff, smul_smul, e, Real.sqrt_mul (sq_nonneg _),
-    Real.sqrt_sq (mul_pos h2 (inv_pos.2 h1)).le]
-  congr 1
-  have h3 := (Real.sqrt_pos.2 (rowWeight_pos Q n i)).ne'
-  field_simp
+/-- The length of `U^n_ij`: the square root of `q^{n−2i} / [n+1]_q`. -/
+noncomputable def coeffLength (n i : ℕ) : ℝˣ :=
+  Units.mk0 (Real.sqrt (rowWeight Q.q n i)) (Real.sqrt_pos.2 (rowWeight_pos Q.q Q.generic n i)).ne'
 
 /-- **The quantum Peter–Weyl theorem for `SU_q(2)`.** For real `q ≠ 0, ±1` and every `n` the matrix `U^n`
-of size `n + 1` is a unitary corepresentation of `O_q(SU(2))`, and
+of size `n + 1` is a unitary corepresentation of `O_q(SU(2))`, `U^1` is the fundamental matrix
+`(α, β; γ, δ)`, and
 
 * the coefficients `U^n_ij` are orthogonal for `⟨x, y⟩ = h(x* y)`, of squared length
   `q^{n−2i} / [n+1]_q`, which depends on the row `i` alone;
 * together they are a basis of `O_q(SU(2))`;
 * divided by their lengths they are a Hilbert basis of every Hilbert space completion. -/
 theorem quantum_peter_weyl :
-    (∀ n, IsCorep Q.q (fun i j : Fin (n + 1) => unitaryCoeff Q n i j) ∧
-      ∀ i j : Fin (n + 1),
-        compactStar Q.q (unitaryCoeff Q n i j) = antipode Q.q (unitaryCoeff Q n j i)) ∧
+    (∀ n, IsCorep Q.q (fun i j : Fin (n + 1) => unitaryCoeff Q.q (len Q) n i j) ∧
+      ∀ i j : Fin (n + 1), compactStar Q.q (unitaryCoeff Q.q (len Q) n i j) =
+        antipode Q.q (unitaryCoeff Q.q (len Q) n j i)) ∧
+    (unitaryCoeff Q.q (len Q) 1 0 0 = α Q.q ∧ unitaryCoeff Q.q (len Q) 1 0 1 = β Q.q ∧
+      unitaryCoeff Q.q (len Q) 1 1 0 = γ Q.q ∧ unitaryCoeff Q.q (len Q) 1 1 1 = δ Q.q) ∧
     (∀ (m n : ℕ) (a k : Fin (m + 1)) (l b : Fin (n + 1)),
-      haarState Q.q (compactStar Q.q (unitaryCoeff Q n l b) * unitaryCoeff Q m a k) =
-        if m = n ∧ (a : ℕ) = l ∧ (k : ℕ) = b then rowWeight Q n l else 0) ∧
+      haarState Q.q (compactStar Q.q (unitaryCoeff Q.q (len Q) n l b) *
+          unitaryCoeff Q.q (len Q) m a k) =
+        if m = n ∧ (a : ℕ) = l ∧ (k : ℕ) = b then rowWeight Q.q n l else 0) ∧
     (∃ B : Module.Basis SpinIdx ℝ (OqSU2 ℝ Q.q),
-      ∀ I, B I = unitaryCoeff Q I.1 I.2.1 I.2.2) ∧
+      ∀ I, B I = unitaryCoeff Q.q (len Q) I.1 I.2.1 I.2.2) ∧
     (∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
       (ι : HaarPre Q →ₗᵢ[ℝ] H), DenseRange ι → ∃ B : HilbertBasis SpinIdx ℝ H,
-        ∀ I, B I = ι ((Real.sqrt (rowWeight Q I.1 I.2.1))⁻¹ • unitaryCoeff Q I.1 I.2.1 I.2.2 :
-          OqSU2 ℝ Q.q)) := by
-  refine ⟨fun n => ⟨unitaryCoeff_isCorep Q n, fun i j => compactStar_unitaryCoeff Q
-      (Nat.lt_succ_iff.1 i.2) (Nat.lt_succ_iff.1 j.2)⟩,
-    fun m n => haarState_star_unitaryCoeff Q, ?_, ?_⟩
-  · have hu : ∀ I : SpinIdx, len Q I.1 I.2.1 * (len Q I.1 I.2.2)⁻¹ ≠ 0 := fun I =>
-      (mul_pos (len_pos Q (Nat.lt_succ_iff.1 I.2.1.2))
-        (inv_pos.2 (len_pos Q (Nat.lt_succ_iff.1 I.2.2.2)))).ne'
-    refine ⟨(spinBasis Q.q Q.generic).unitsSMul fun I => Units.mk0 _ (hu I), fun I => ?_⟩
-    rw [Module.Basis.unitsSMul_apply, spinBasis_apply]
+        ∀ I, B I = ι ((Real.sqrt (rowWeight Q.q I.1 I.2.1))⁻¹ •
+          unitaryCoeff Q.q (len Q) I.1 I.2.1 I.2.2 : OqSU2 ℝ Q.q)) := by
+  have hl : ∀ n i, i ≤ n → ((len Q n i * len Q n i : ℝˣ) : ℝ) = norm Q.q n i := fun n i hi => by
+    rw [len, dif_pos hi, Units.val_mul, Units.val_mk0, Real.mul_self_sqrt (norm_pos Q.q hi).le]
+  have hr : ∀ n i, i ≤ n → ((coeffLength Q n i * coeffLength Q n i : ℝˣ) : ℝ) = rowWeight Q.q n i :=
+    fun n i _ => by
+      rw [coeffLength, Units.val_mul, Units.val_mk0,
+        Real.mul_self_sqrt (rowWeight_pos Q.q Q.generic n i).le]
+  obtain ⟨h1, e00, e01, e10, e11⟩ := spinCoeff_one Q.q
+  have l0 : len Q 1 0 = 1 := by
+    apply Units.ext
+    rw [len, dif_pos zero_le_one, Units.val_mk0, show norm Q.q 1 0 = 1 from Finset.prod_range_zero _,
+      Real.sqrt_one, Units.val_one]
+  have l1 : len Q 1 1 = 1 := by
+    apply Units.ext
+    rw [len, dif_pos le_rfl, Units.val_mk0, h1, Real.sqrt_one, Units.val_one]
+  refine ⟨fun n => ⟨unitaryCoeff_isCorep Q.q (len Q) Q.generic n, fun i j =>
+      compactStar_unitaryCoeff Q.q (len Q) Q.generic hl (Nat.lt_succ_iff.1 i.2) (Nat.lt_succ_iff.1 j.2)⟩,
+    by simp only [unitaryCoeff, l0, l1, mul_inv_cancel, Units.val_one, one_smul, e00, e01, e10, e11,
+      and_self],
+    fun m n => haarState_star_unitaryCoeff Q.q (len Q) Q.generic hl,
+    ⟨unitaryBasis Q.q (len Q) Q.generic, unitaryBasis_apply Q.q (len Q) Q.generic⟩, ?_⟩
+  intro H _ _ _ ι hι
+  let u : SpinIdx → HaarPre Q := unitBasis Q.q (len Q) Q.generic (coeffLength Q)
+  have ho : Orthonormal ℝ u := orthonormal_iff_ite.2
+    (haarState_star_unitBasis Q.q (len Q) Q.generic hl (coeffLength Q) hr)
+  have hs : Submodule.span ℝ (Set.range u) = ⊤ :=
+    (unitBasis Q.q (len Q) Q.generic (coeffLength Q)).span_eq
+  have hd : Submodule.span ℝ (Set.range (ι ∘ u)) = LinearMap.range ι.toLinearMap := by
+    rw [LinearMap.range_eq_map, ← hs, Submodule.map_span, ← Set.range_comp]
     rfl
-  · intro H _ _ _ ι hι
-    exact ⟨peterWeylHilbertBasis Q ι hι, fun I => by
-      rw [peterWeylHilbertBasis_apply, unitCoeff_eq]⟩
+  refine ⟨HilbertBasis.mk (ho.comp_linearIsometry ι) (by rw [hd]; exact fun x _ => hι x), fun I => ?_⟩
+  rw [HilbertBasis.coe_mk]
+  refine congrArg ι ((unitBasis_apply Q.q (len Q) Q.generic (coeffLength Q) I).trans ?_)
+  rw [Units.val_inv_eq_inv_val]
+  rfl
 
 end QOU.AlgebraicSubstrate.OqSU2.SpinCorep

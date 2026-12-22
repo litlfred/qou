@@ -121,7 +121,12 @@ theorem level_identity {Q : F} (hQ0 : Q ≠ 0) (hgen : ∀ k : ℤ, k ≠ 0 → 
     rw [addCellOrSelf_of s.2, wenzlWeight, wenzlWeight, schurPrincipal_eq hQ0,
       schurPrincipal_eq hQ0, QOU.Mathlib.card_addCell, one_sub_pow_eq_mul_levelBracket,
       show (addCell μ s.1 s.2).cells = insert s.1 μ.cells from rfl, prod_insert hs, pow_succ (1 - Q), pow_succ (levelBracket r Q)]
-    field_simp
+    have hp := pow_ne_zero #μ.cells hQ1
+    have hb := pow_ne_zero #μ.cells hbr
+    rw [div_div, div_div, div_div, ← mul_div_assoc _ (hookProd Q μ), div_mul_div_comm,
+      div_eq_div_iff (mul_ne_zero (mul_ne_zero (mul_ne_zero hp hQ1) hH') (mul_ne_zero hb hbr))
+        (mul_ne_zero (mul_ne_zero (mul_ne_zero hp hH) (mul_ne_zero hb (mul_ne_zero hQ1 hbr))) hH')]
+    ring
   have hw : wenzlWeight r Q μ ≠ 0 := by
     rw [wenzlWeight, schurPrincipal_eq hQ0]
     exact div_ne_zero (div_ne_zero hN (mul_ne_zero (pow_ne_zero _ hQ1) hH)) (pow_ne_zero _ hbr)
@@ -157,8 +162,8 @@ theorem cleared_of_sum {ι : Type*} [Fintype ι] [DecidableEq ι] (a : ι → F)
   rw [← one_mul (∏ t, b t), ← e, sum_mul]
   refine sum_congr rfl fun s _ => ?_
   rw [← mul_prod_erase univ b (mem_univ s)]
-  have := hb s
-  field_simp
+  rw [mul_assoc (a s), ← mul_assoc (a s * (h / b s)), mul_assoc (a s) (h / b s), div_mul_cancel₀ h (hb s),
+    mul_assoc]
 
 end Universal
 
