@@ -12,7 +12,8 @@ export default proposition({
     ref: "qou:QOU.Observations.RydbergContentLadder.rydberg_scale_balance_statement",
     validation: "not_checked",
   },
-  uses: ["prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg", "prop:discrete-quantum-pressure", "rem:discrete-quantum-pressure-madelung-factor"],
+  uses: [
+    "prop:twisted-discrete-quantum-pressure", "prop:rydberg-content-ladder", "prop:shell-capacity-self-square", "prop:rydberg-qdim-ladder-not-rydberg", "prop:discrete-quantum-pressure", "rem:discrete-quantum-pressure-madelung-factor"],
   cites: ["watson1939-triple", "joyce1998"],
   tags: ["hydrogen", "rydberg", "pauli", "runge-lenz", "virial", "scale-balance", "self-square"],
   authorNotes: [

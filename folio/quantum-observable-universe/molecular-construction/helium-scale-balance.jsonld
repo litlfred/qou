@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-helium-scale-balance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:helium-scale-balance",
+  "kind": "proposition",
+  "title": "Helium ground state from the two-electron scale balance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-helium-scale-balance"
+  ],
+  "cites": [
+    "references/hylleraas1929"
+  ],
+  "tags": [
+    "helium",
+    "two-electron",
+    "scale-balance",
+    "green-function",
+    "virial",
+    "ring-level"
+  ],
+  "leanRef": "qou:QOU.Observations.HeliumScaleBalance.helium_scale_balance_statement",
+  "text": "helium-scale-balance.md",
+  "provenance": "authored"
+}
