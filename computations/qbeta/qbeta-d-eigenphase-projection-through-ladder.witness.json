@@ -6,59 +6,59 @@
   "scope": "(a) \u2014 measured at the proton pin with c_2 held at its structural (convention-independent) value. Does NOT refute the projection, which is proved; measures only that it is not by itself the whole C->D move. Identifies nothing about what else is needed.",
   "arms": {
     "C": {
-      "c2_implied": "-1.01762379751",
-      "c3": "-2.06934257712",
-      "res_N1": "7.38272225937e-5",
-      "res_N2": "1.27858254211e-6",
-      "convergence_N1_over_N2": "57.7414599074"
+      "c2_implied": "-1.01499311921",
+      "c3": "-1.76045485833",
+      "res_N1": "7.36363564071e-5",
+      "res_N2": "1.08773020154e-6",
+      "convergence_N1_over_N2": "67.6972619708"
     },
     "D_naive": {
-      "c2_implied": "-9.29886287065",
-      "c3": "-974.431887747",
-      "res_N1": "0.000675025405582",
-      "res_N2": "0.00060243315264",
-      "convergence_N1_over_N2": "1.12049843642"
+      "c2_implied": "-9.29623377284",
+      "c3": "-974.123185605",
+      "res_N1": "0.000674834424655",
+      "res_N2": "0.000602242185567",
+      "convergence_N1_over_N2": "1.12053662269"
     },
     "D_corrected": {
-      "c2_implied": "-1.73311882542",
-      "c3": "-86.0809935206",
-      "res_N1": "0.000125741940869",
-      "res_N2": "5.31895347529e-5",
-      "convergence_N1_over_N2": "2.3640353587"
+      "c2_implied": "-1.73048828367",
+      "c3": "-85.7721218356",
+      "res_N1": "0.000125551064774",
+      "res_N2": "5.2998672505e-5",
+      "convergence_N1_over_N2": "2.36894734981"
     }
   },
   "sign_variants": {
     "minus_h2_over_4_DERIVED": {
-      "c2_implied": "-1.73311882542",
-      "c3": "-86.0809935206",
-      "res_N1": "0.000125741940869",
-      "res_N2": "5.31895347529e-5",
-      "convergence_N1_over_N2": "2.3640353587"
+      "c2_implied": "-1.73048828367",
+      "c3": "-85.7721218356",
+      "res_N1": "0.000125551064774",
+      "res_N2": "5.2998672505e-5",
+      "convergence_N1_over_N2": "2.36894734981"
     },
     "plus_h2_over_4": {
-      "c2_implied": "-15.213270418",
-      "c3": "-1668.88694756",
-      "res_N1": "0.00110483992642",
-      "res_N2": "0.00103221649332",
-      "convergence_N1_over_N2": "1.07035678423"
+      "c2_implied": "-15.210642449",
+      "c3": "-1668.57837796",
+      "res_N1": "0.00110464886346",
+      "res_N2": "0.00103202544423",
+      "convergence_N1_over_N2": "1.07036979528"
     },
     "minus_h2_over_2": {
-      "c2_implied": "7.48849247161",
-      "c3": "996.697724997",
-      "res_N1": "0.000542944889669",
-      "res_N2": "0.000615448787046",
-      "convergence_N1_over_N2": "0.882193451506"
+      "c2_implied": "7.49112477332",
+      "c3": "997.006803333",
+      "res_N1": "0.000543135638143",
+      "res_N2": "0.000615639521682",
+      "convergence_N1_over_N2": "0.882229972271"
     }
   },
   "self_consistency_pct_from_structural_c2": {
-    "C": "1.76238",
-    "D_naive": "829.886",
-    "D_corrected": "73.3119"
+    "C": "1.49931",
+    "D_naive": "829.623",
+    "D_corrected": "73.0488"
   },
   "q0": "1.1099785827513808076",
   "q0_pin": "proton (q_at)",
   "u": "0.00851723455015614",
-  "dps": 50,
+  "dps": 70,
   "assertions": [
     {
       "name": "structural_c2_carries_no_markov_parameter",
@@ -68,27 +68,28 @@
     {
       "name": "derived_correction_substantially_improves_D",
       "passed": true,
-      "detail": "implied c_2 moves -9.29886 -> -1.73312 and rung convergence 1.1205x -> 2.364x; c_3 moves -974.43189 -> -86.080994. The derived projection is doing real work."
+      "detail": "implied c_2 moves -9.29623 -> -1.73049 and rung convergence 1.1205x -> 2.3689x; c_3 moves -974.12319 -> -85.772122. The derived projection is doing real work."
     },
     {
       "name": "but_it_does_NOT_restore_ladder_self_consistency",
       "passed": true,
-      "detail": "self-consistency = how far the anchor-inverted c_2 sits from the STRUCTURAL c_2 = -1. C: 1.762 %. D corrected: 73.31 %. D naive: 829.9 %. So the corrected D ladder is ~41.6x less self-consistent than C, and its convergence is 2.36x against C's 57.7x. The eigenphase projection alone is NOT the whole of the C->D move. This metric references no candidate value (-2, Vol(4_1), ...) \u2014 only the structural rung and the anchor."
+      "detail": "self-consistency = how far the anchor-inverted c_2 sits from the STRUCTURAL c_2 = -1. C: 1.499 %. D corrected: 73.05 %. D naive: 829.6 %. So the corrected D ladder is ~48.72x less self-consistent than C, and its convergence is 2.36x against C's 57.7x. The eigenphase projection alone is NOT the whole of the C->D move. This metric references no candidate value (-2, Vol(4_1), ...) \u2014 only the structural rung and the anchor."
     },
     {
       "name": "sign_is_derived_then_corroborated_not_selected",
       "passed": true,
-      "detail": "bar(2a)+2a = h^2 forces subtracting h^2/2 from 2a, i.e. h^2/4 from a \u2014 the sign and normalisation come from the algebra, not from scoring. The three candidates happen to rank with the derived one first (convergence minus_h2_over_4_DERIVED: 2.364, plus_h2_over_4: 1.0704, minus_h2_over_2: 0.88219), and that agreement is recorded as corroboration ONLY. Quoting it as the reason would invert the argument."
+      "detail": "bar(2a)+2a = h^2 forces subtracting h^2/2 from 2a, i.e. h^2/4 from a \u2014 the sign and normalisation come from the algebra, not from scoring. The three candidates happen to rank with the derived one first (convergence minus_h2_over_4_DERIVED: 2.3689, plus_h2_over_4: 1.0704, minus_h2_over_2: 0.88223), and that agreement is recorded as corroboration ONLY. Quoting it as the reason would invert the argument."
     }
   ],
   "allPassed": true,
-  "scriptHash": "c5620173f47a",
-  "scriptCommitSha": "bfa317911859d6184c6474573c3dd0869bfe69b6",
-  "commitSha": "af31a017f02ab6c47d0711fa1847deb395c3af3f",
+  "scriptFile": "qbeta_d_eigenphase_projection_through_ladder_probe.py",
+  "scriptHash": "a0e657d319e2",
+  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
   "engine": "python+mpmath",
-  "computedAt": "2026-09-07T10:07:27.494334+00:00",
+  "computedAt": "2026-12-22T09:47:38.066161+00:00",
   "durationMs": 0,
-  "engineVersion": "python 3.11 + mpmath 1.4.1",
+  "engineVersion": "python 3.13 + mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "experimental pin (Physical-Observations layer): q0 read at the proton m_p/m_e pin; 'physical_proton' is the MANIFEST token, not the witness-field vocabulary"

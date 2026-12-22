@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T13:00:00.691699+00:00",
-  "commitSha": "fd7b012ef9626ff76faf0c632e6688532ce07c71",
+  "computedAt": "2026-12-22T11:27:03.639515+00:00",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
   "assertions": [
     {
       "name": "H₂",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "molecular-trefoil-scan",
   "scriptFile": "molecular-trefoil-scan.py",
-  "scriptHash": "fbeca7c36290",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "c7210b685536",
+  "scriptCommitSha": "ccf54917d034980f9fd0f8f1ce799ca0d124f20b",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -106,27 +106,27 @@
     "molecules": [
       {
         "name": "H₂",
-        "pred_eV": "4.20689772859353805500859380117617547512054443359375000000000",
+        "pred_eV": "4.206897728593538",
         "obs_eV": 4.478
       },
       {
         "name": "CO",
-        "pred_eV": "10.5321389989510301177233486669138073921203613281250000000000",
+        "pred_eV": "10.53213899895103",
         "obs_eV": 11.09
       },
       {
         "name": "CO₂",
-        "pred_eV": "14.0428515369135400447930805967189371585845947265625000000000",
+        "pred_eV": "14.04285153691354",
         "obs_eV": 16.56
       },
       {
         "name": "CH₄",
-        "pred_eV": "16.8511640043680159806172014214098453521728515625000000000000",
+        "pred_eV": "16.851164004368016",
         "obs_eV": 17.9
       },
       {
         "name": "C₆H₆",
-        "pred_eV": "56.8735487244408304263743048068135976791381835937500000000000",
+        "pred_eV": "56.87354872444083",
         "obs_eV": 57.4
       }
     ]

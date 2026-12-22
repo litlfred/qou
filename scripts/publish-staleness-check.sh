@@ -9,8 +9,13 @@
 #   paper  papers/<default>/<default>.json               commit
 # and compares each with main. An artefact is STALE when main has a commit it
 # does not include that the artefact's publisher would act on, and the oldest
-# such commit is more than N hours old (default 6: both publishers run hourly
-# and a paper build takes about 90 minutes). For the paper only changes under
+# such commit reached main more than N hours ago (default 6: both publishers run
+# hourly and a paper build takes about 90 minutes). The clock starts when main
+# moved past the published commit, read from the repository's push activity, not
+# at the commit's own date: a pull request merged now can carry commits written
+# yesterday (2026-12-22 09:39Z, a false alarm of 11 h minutes after a merge).
+# When the activity does not reach back that far, the commit's date is used. For
+# the paper only changes under
 # the Paper PDF job's watched paths count; when the oldest unpublished commit
 # is not itself a watched-path change the lag is an over-estimate, on the safe
 # side.
@@ -47,6 +52,13 @@ raw() { gh api "repos/$REPO/contents/$1?ref=gh-pages" -H "Accept: application/vn
 main=$(gh api "repos/$REPO/commits/main" --jq .sha 2>/dev/null) || { echo "? cannot read main" >&2; exit 2; }
 now=$(date -u +%s)
 
+# When main moved past commit $1: the time of the push whose `before` is $1.
+# Empty when the last 100 pushes do not show it.
+landed_after() {
+  gh api "repos/$REPO/activity?ref=refs/heads/main&per_page=100" 2>/dev/null \
+    | jq -r --arg p "$1" '[.[] | select(.before == $p) | .timestamp] | max // empty' 2>/dev/null
+}
+
 worst=0
 rows=()
 check() { # name published_sha paths_regex
@@ -70,8 +82,11 @@ check() { # name published_sha paths_regex
       if [ "$relevant" = 0 ]; then
         state="fresh"; note="main is $ahead commit(s) ahead, none on a watched path"
       else
-        lag=$(( (now - $(date -u -d "$first" +%s)) / 3600 ))
-        note="main is $ahead commit(s) ahead; oldest unpublished commit ${first}"
+        local since what="main moved past it"
+        since=$(landed_after "$pub")
+        [ -n "$since" ] || { since=$first; what="oldest unpublished commit written"; }
+        lag=$(( (now - $(date -u -d "$since" +%s)) / 3600 ))
+        note="main is $ahead commit(s) ahead; $what ${since}"
         if [ "$lag" -gt "$MAX_HOURS" ]; then state="STALE"; [ $worst -lt 1 ] && worst=1; else state="behind"; fi
       fi
     fi

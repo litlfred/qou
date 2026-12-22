@@ -1,4 +1,4 @@
-import QOU.Transcendental.MathlibExt.MultipleZetaEuler
+import QOU.Transcendental.MathlibExt.MultipleZetaEuler.MzvTwoOne
 
 /-!
 # QOU.Transcendental.MathlibExt.MultipleZetaSum — Euler's Depth-Two Sum Theorem & `ζ(3, 1) = π⁴/360`

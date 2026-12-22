@@ -12,7 +12,7 @@ Prereg 2026-12-12-ratio-only-preregistration.md (committed before scoring). Prob
 Preregistration check: R1 held (10/12, F2 and Cl2 fail). R3 held (8, borderline). R2 was WRONG: I predicted 7/7 on the idea that errors cancel; the halogen-series ratios against Cl2 do not cancel (Cl2 is the most underpredicted, so ratios to it are inflated).
 
 ## Reading
-- The unit (|Q|, alpha, Compton length, so Reading R-C) cancels exactly in every ratio. Ratio rows therefore need only ForwardHitResponse; R-C can be dropped for them. This is a claim about the formula, which is exact, not about the data.
+- The unit (|Q|, alpha, the Hartree length, so Reading R-C) cancels exactly in every ratio. Ratio rows therefore need only ForwardHitResponse; R-C can be dropped for them. This is a claim about the formula, which is exact, not about the data.
 - Ratios are no more discriminating than absolute lengths; H2 sets the same +6.6% bias. The ratio form does not rescue the halogens (F2, Cl2 stay at about -17%).
 - B_e ratios double the length error and add masses (data inputs), and the halogen B_e ratios fail by 44%.
 - Quantities that need an absolute length: B_e in cm^-1, any wavelength in nm or energy in eV for rotational/vibrational lines, r_e in angstrom. Expressed in E_h or a0 they still need alpha through |Q|/alpha (r_e/a0 = (|Q|/alpha) C(p)), so the unit class is not droppable for absolute rows; it is droppable for ratios, and for omega_e only after a kappa rule exists (none).

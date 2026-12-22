@@ -4,36 +4,10 @@
   Companion: categorical-higgs-mechanism.md
   Path: folio/quantum-observable-universe/mass-theory/
 
-  The categorical formulation of the Higgs mechanism: Goldstone-eating
-  ↔ topological linking of closed-braid representatives.  The open
-  inputs are encoded as content-bearing class hypotheses (AGENTS.md
-  §3b-tax); the class has **no instance**.
-
-  History (bean `qou-08zf`, 2026-09-03).  Until this revision the file
-  carried `MassEigenstateCountThree := True`, `CategoricalMassFormula :=
-  True`, a "faithful inlined copy" of `WeinbergAngleCategorical` whose
-  four fields were all `True` with a global `instance` closing them by
-  `trivial`, and a `mkSkeleton` helper that built a
-  `CategoricalHiggsMechanism` out of those trivial instances — i.e. the
-  conjecture was inhabited for free.  All of that is replaced by
-  predicates that state what the `.md` states.
-
-  The previous revision also inlined `CategoricalLinkingOperation`
-  from `mass-theory/categorical-linking-operation.lean`.  That copy is
-  **dropped** rather than propagated: the linking input the Higgs
-  mechanism actually consumes is the linking number `lk` of the
-  post-breaking 2-component links, which is what
-  `MassEigenstateCountThree` is stated over.
-
-  (Currency, bean `qou-yt29`, 2026-09-04: this note used to add that the
-  source file has "two of whose five fields are `True` there and which
-  that file closes with a global `instance canonical`".  That is no
-  longer its state, and the count was low besides — all **five**
-  predicates were extensionally `True`, three of them disguised as ring
-  or integer identities.  The source now carries a `LinkingData`
-  substrate, proves Properties 1-2 and the pre-trace half of 3 about the
-  operation itself, states the rest as class fields, and has no
-  instance.)
+  Proved here: on the torus-link triplet the three massive vector bosons
+  are the linked ones.  Conjectural: Goldstone-eating is the passage to
+  two linked components, and the mass formula.  The open inputs are
+  encoded as class hypotheses; the class has **no instance**.
 
   Standalone-compile note: a content-block `.lean` sibling cannot
   `import` other content-block siblings, so `EWHoefsmitData` and
@@ -58,11 +32,9 @@ namespace QOU.BraidsAndKnots
 def IsRootOfUnityH {R : Type*} [Monoid R] (q : R) : Prop :=
   ∃ n : ℕ, n > 0 ∧ q ^ n = 1
 
-/-! ## The electroweak boson set and the two linking predicates -/
+/-! ## The electroweak vector bosons and their linking numbers -/
 
-/-- The four electroweak gauge bosons of the `.md`: pre-breaking each is
-    a 1-component knot; post-breaking three of them fuse with a Goldstone
-    boson into a 2-component link and the photon survives as a knot. -/
+/-- The four electroweak vector bosons after the breaking. -/
 inductive EWBoson
   | Wplus
   | Wminus
@@ -70,57 +42,57 @@ inductive EWBoson
   | photon
   deriving DecidableEq, Fintype
 
-/-- **Three broken generators, as a linking statement** (`.md` §2–3).
-    Given the linking number `lk` of each post-breaking boson's
-    closed-braid representative with its eaten Goldstone component,
-    exactly three bosons are linked, `lk ≠ 0` (the broken-generator
-    multiplicity), and the photon carries `lk = 0` (unbroken).  On the
-    torus-link triplet the linked carriers have `lk = 2, 3` (`W = T(2,4)`,
-    `Z = T(2,6)`); a two-component torus link with linking number one is
-    only the Hopf link.  Content-bearing: false for most `lk`. -/
-def MassEigenstateCountThree (lk : EWBoson → ℤ) : Prop :=
-  (Finset.univ.filter fun b => lk b ≠ 0).card = 3 ∧ lk EWBoson.photon = 0
+/-- Linking number of the closure of a two-strand braid with an even number of crossings, given by
+    its crossing signs: the braid is pure, so every crossing joins the two components, and the
+    linking number is half the sum of the signs. -/
+def twoStrandLinking (signs : List ℤ) : ℤ := signs.sum / 2
 
-/-- **The categorical mass formula** (`.md` §4): the mass of each
-    post-breaking boson `X` is the Markov trace of its new 2-component
-    link `β X`, sandwiched by the appropriate Hoefsmit projector `e X`,
-    up to the overall scale `scale` (the crossing energy `E_×·μ₀`,
-    which this block does not derive):
+/-- The closure of `σ₀^{2k}` has linking number `k`. -/
+theorem twoStrandLinking_pow (k : ℕ) : twoStrandLinking (List.replicate (2 * k) 1) = k := by
+  simp [twoStrandLinking]
+
+/-- Crossing signs of the two-strand word of each massive vector boson on the torus-link triplet:
+    `W^± = T(2,±4)`, `Z = T(2,6)`. The photon is a conjugacy class in the group algebra of `B₃`,
+    not a link, so it has no word. -/
+def carrierSigns : EWBoson → Option (List ℤ)
+  | .Wplus => some (List.replicate 4 1)
+  | .Wminus => some (List.replicate 4 (-1))
+  | .Z => some (List.replicate 6 1)
+  | .photon => none
+
+/-- Linking number of the carrier, where there is one. -/
+def linkingNumber (b : EWBoson) : Option ℤ := (carrierSigns b).map twoStrandLinking
+
+/-- The values are `2`, `-2`, `3`, and none for the photon. -/
+theorem linkingNumber_values :
+    linkingNumber .Wplus = some 2 ∧ linkingNumber .Wminus = some (-2) ∧
+      linkingNumber .Z = some 3 ∧ linkingNumber .photon = none := by decide
+
+/-- The bosons carried by a two-component link with nonzero linking number. -/
+def IsLinked (b : EWBoson) : Prop := ∃ k, linkingNumber b = some k ∧ k ≠ 0
+
+/-- **The count** (`.md`): on the triplet the linked vector bosons are exactly the massive ones. -/
+theorem massive_vector_linked (b : EWBoson) : IsLinked b ↔ b ≠ .photon := by
+  obtain ⟨h₁, h₂, h₃, h₄⟩ := linkingNumber_values
+  cases b <;> simp [IsLinked, h₁, h₂, h₃, h₄]
+
+/-- They are three, the number `dim SU(2) + dim U(1) - dim U(1)_em` of broken generators. -/
+theorem card_massive_vector :
+    (Finset.univ.filter fun b : EWBoson => b ≠ .photon).card = (2 ^ 2 - 1) + 1 - 1 := by decide
+
+/-- Linking does not single out the vector bosons: the candidate `T(2,8)` for the Higgs scalar is
+    linked too, with linking number `4`. -/
+theorem higgs_candidate_linked : twoStrandLinking (List.replicate 8 1) = 4 :=
+  twoStrandLinking_pow 4
+
+/-- **The categorical mass formula** (`.md`, the conjecture): the mass of each massive vector
+    boson `X` is the Markov trace of its two-component link `β X`, sandwiched by the Hoefsmit
+    projector `e X`, up to an overall `scale` that the block does not derive:
 
         m_X = scale · tr_M(e_X · β_X · e_X). -/
 def CategoricalMassFormula {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
     (trM : A →ₗ[R] R) (e β : EWBoson → A) (scale : R) (m : EWBoson → R) : Prop :=
-  ∀ X, m X = scale * trM (e X * β X * e X)
-
-/-- **The three linked bosons are exactly the non-photons.**  A genuine
-    (if small) consequence of `MassEigenstateCountThree`: the filter
-    `{b | lk b ≠ 0}` has three elements and omits the photon, and there
-    are four bosons, so it is `univ \ {photon}`. -/
-theorem linked_iff_ne_photon (lk : EWBoson → ℤ) (h : MassEigenstateCountThree lk) :
-    ∀ b, lk b ≠ 0 ↔ b ≠ EWBoson.photon := by
-  obtain ⟨hcard, hγ⟩ := h
-  have hsub : (Finset.univ.filter fun b => lk b ≠ 0) ⊆ Finset.univ.erase EWBoson.photon := by
-    intro b hb
-    rw [Finset.mem_filter] at hb
-    rw [Finset.mem_erase]
-    refine ⟨?_, Finset.mem_univ _⟩
-    rintro rfl
-    rw [hγ] at hb
-    exact hb.2 rfl
-  have hcard' : (Finset.univ.erase EWBoson.photon).card = 3 := by decide
-  have heq : (Finset.univ.filter fun b => lk b ≠ 0) = Finset.univ.erase EWBoson.photon :=
-    Finset.eq_of_subset_of_card_le hsub (by rw [hcard, hcard'])
-  intro b
-  constructor
-  · intro hb
-    rintro rfl
-    rw [hγ] at hb
-    exact hb rfl
-  · intro hb
-    have hmem : b ∈ Finset.univ.erase EWBoson.photon :=
-      Finset.mem_erase.mpr ⟨hb, Finset.mem_univ _⟩
-    rw [← heq, Finset.mem_filter] at hmem
-    exact hmem.2
+  ∀ X, X ≠ .photon → m X = scale * trM (e X * β X * e X)
 
 /-! ## FAITHFUL inlined copy of `EWHoefsmitData` / `WeinbergAngleCategorical`
    (source: nuclear-interactions/weinberg-angle-categorical.lean).
@@ -180,7 +152,7 @@ class WeinbergAngleCategorical
 /-! ## The categorical Higgs-mechanism conjecture -/
 
 /-- **Conjecture carrier (dependent on `WeinbergAngleCategorical`; NO
-    instance).**  `CategoricalHiggsMechanism R q A d cotW lk e β scale m`
+    instance).**  `CategoricalHiggsMechanism R q A d cotW e β scale m`
     packages the inputs the `.md` names, each as a genuine constraint:
 
     * `[WeinbergAngleCategorical R q A d cotW]` — the upstream conjecture,
@@ -189,21 +161,19 @@ class WeinbergAngleCategorical
       by the vacuity audit's conjecture graph, matching the block's
       `uses: ["conj:weinberg-angle-categorical"]`;
     * `q_generic` — the substrate parameter is not a root of unity;
-    * `mass_eigenstate_count` — three bosons fuse with a Goldstone into a
-      2-component link with `lk ≠ 0`; the photon does not;
-    * `mass_formula` — each mass is the Hoefsmit-projected Markov trace of
-      its post-breaking link;
-    * `photon_massless` — the unbroken photon's link is trivial, so its
-      mass vanishes: the Markov trace of the surviving 1-component knot
-      sandwiched by its projector is `0` in the mass channel.
+    * `mass_formula` — each massive vector boson's mass is the Hoefsmit-projected Markov trace
+      of its link;
+    * `photon_massless` — the unbroken photon has mass zero.
+
+    The count of linked vector bosons is not a field: it is proved above
+    (`massive_vector_linked`, `card_massive_vector`).
 
     **Tower status (owner ruling 2026-09-03): ORDER-ZERO-ONLY** — one
     Hoefsmit projection per boson at fixed `n`; the full `H_n(q)` tower
     is not used.
 
-    No instance: constructing the Goldstone-eating linking and the
-    post-breaking Markov traces from the substrate is the open content
-    of `conj:categorical-higgs-mechanism` (Steps A–D of the `.md`). -/
+    No instance: assigning closed braids to the Goldstone bosons, joining them to the gauge
+    bosons, and deriving the traces is the open content of `conj:categorical-higgs-mechanism`. -/
 -- Ref: [leitner2026] conj:categorical-higgs-mechanism
 -- Ref: [kassel1995] §XIV (ribbon-category braiding; linking of closed braids)
 class CategoricalHiggsMechanism
@@ -211,41 +181,12 @@ class CategoricalHiggsMechanism
     (A : Type*) [Ring A] [Algebra R A]
     (d : EWHoefsmitData R A) (cotW : R)
     [WeinbergAngleCategorical R q A d cotW]
-    (lk : EWBoson → ℤ) (e β : EWBoson → A) (scale : R) (m : EWBoson → R) : Prop where
+    (e β : EWBoson → A) (scale : R) (m : EWBoson → R) : Prop where
   /-- Generic-`q` hypothesis: `q` is NOT a root of unity in `R`. -/
   q_generic : ¬ IsRootOfUnityH q
-  /-- Three broken generators: three linked (`lk ≠ 0`) links, photon unlinked. -/
-  mass_eigenstate_count : MassEigenstateCountThree lk
   /-- Mass = Hoefsmit-projected Markov trace of the post-breaking link. -/
   mass_formula : CategoricalMassFormula d.trM e β scale m
   /-- The unbroken photon is massless. -/
   photon_massless : m EWBoson.photon = 0
-
-/-- **Conditional consequence (§3b-cond).**  *If* the categorical Higgs
-    mechanism holds, then the photon's Hoefsmit-projected Markov trace
-    vanishes whenever the scale is non-zero — derived from `mass_formula`
-    and `photon_massless`, not read off a field. -/
-theorem photon_projected_trace_eq_zero
-    {R : Type*} [Field R] {q : R} {A : Type*} [Ring A] [Algebra R A]
-    {d : EWHoefsmitData R A} {cotW : R} [WeinbergAngleCategorical R q A d cotW]
-    {lk : EWBoson → ℤ} {e β : EWBoson → A} {scale : R} {m : EWBoson → R}
-    [inst : CategoricalHiggsMechanism R q A d cotW lk e β scale m]
-    (hscale : scale ≠ 0) :
-    d.trM (e EWBoson.photon * β EWBoson.photon * e EWBoson.photon) = 0 := by
-  have h := inst.mass_formula EWBoson.photon
-  rw [inst.photon_massless] at h
-  rcases mul_eq_zero.mp h.symm with h0 | h0
-  · exact absurd h0 hscale
-  · exact h0
-
-/-- **Conditional consequence (§3b-cond).**  *If* the categorical Higgs
-    mechanism holds, the linked bosons are exactly `W⁺, W⁻, Z`. -/
-theorem linked_iff_ne_photon_of_higgs
-    {R : Type*} [Field R] {q : R} {A : Type*} [Ring A] [Algebra R A]
-    {d : EWHoefsmitData R A} {cotW : R} [WeinbergAngleCategorical R q A d cotW]
-    {lk : EWBoson → ℤ} {e β : EWBoson → A} {scale : R} {m : EWBoson → R}
-    [inst : CategoricalHiggsMechanism R q A d cotW lk e β scale m] :
-    ∀ b, lk b ≠ 0 ↔ b ≠ EWBoson.photon :=
-  linked_iff_ne_photon lk inst.mass_eigenstate_count
 
 end QOU.BraidsAndKnots
