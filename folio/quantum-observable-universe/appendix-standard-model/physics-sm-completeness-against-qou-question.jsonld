@@ -33,7 +33,8 @@
     "open-problem",
     "operator-completeness",
     "dark-sector",
-    "hecke-kernel"
+    "hecke-kernel",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.PhysicsSmCompletenessAgainstQouQuestion",
   "text": "physics-sm-completeness-against-qou-question.md",
