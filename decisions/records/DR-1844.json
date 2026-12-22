@@ -1,0 +1,132 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1844",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Open one PR for the two jet results: the Lean proof of the truncated-action jet step in a braided monoidal category, and the added hypothesis that ⊗ is right exact in each…",
+  "decides": "Open one PR for the two jet results: the Lean proof of the truncated-action jet step in a braided monoidal category, and the added hypothesis that ⊗ is right exact in each…",
+  "statement": "Open one PR for the two jet results: the Lean proof of the truncated-action jet step in a braided monoidal category, and the added hypothesis that ⊗ is right exact in each variable in the jet object and jet prolongation blocks; ask again before it merges.",
+  "topics": [
+    "lean",
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Lean proof only",
+      "chosen": false
+    },
+    {
+      "label": "Added hypothesis only",
+      "chosen": false
+    },
+    {
+      "label": "Change nothing",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1662",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1662",
+      "quote": "Both in one pull request"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgDs1cjQvVhw56g1V4eWyqGG"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#17464",
+      "url": "https://github.com/litlfred/qou/pull/17464"
+    },
+    {
+      "kind": "issue",
+      "ref": "#17400",
+      "url": "https://github.com/litlfred/qou/issues/17400"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-k7vm"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #17464; issue #17400; bean qou-k7vm"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1662"
+    }
+  ],
+  "summary": "Open one PR for the two jet results: the Lean proof of the truncated-action jet step in a braided monoidal category, and the added hypothesis that ⊗ is right exact in each…",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1662",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "17464",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
