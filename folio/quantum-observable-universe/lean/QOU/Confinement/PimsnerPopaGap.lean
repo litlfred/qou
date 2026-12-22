@@ -29,8 +29,8 @@ conditional expectation.
   `ε = κ/(κ+m₀)`, `κ = κ'/λ`, gives a fully confined mixture, so
   `g* - g_chain ≤ κ (c₀ - g_chain)/(κ + m₀)`.
 
-The Pimsner–Popa inequality itself enters only as the named hypothesis
-`PimsnerPopaIneq`; everything else is proved.
+The Pimsner–Popa inequality enters part (B) as the hypothesis `PimsnerPopaIneq`. It is proved
+for `TL₆ ⊂ TL₉` with `λ = δ⁻⁶` in `QOU.Transcendental.Confinement.PimsnerPopaTL`.
 -/
 
 namespace QOU.Confinement.PimsnerPopaGap
@@ -140,6 +140,36 @@ theorem cube_2 (q : ℝ) (hq : q ≠ 0) :
   norm_num [_root_.zpow_neg, zpow_ofNat]
   try simp only [← _root_.inv_pow]
   · linear_combination (2*(2*q^2 + 3*q*q⁻¹ + 2*q⁻¹^2 + 3)) * e
+
+/-- **The Jones traces are compatible**: `Σ_l a_kl [λ_l] = δ³ [μ_k]`, that is
+`s_k = Σ_l a_kl t_l`. -/
+theorem embed_trace (q : ℝ) (hq : q ≠ 0) (k : Small) :
+    ∑ l, (embed k l : ℝ) * qInt (bigIdx l) q = delta q ^ 3 * qInt (smallIdx k) q := by
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  fin_cases k <;>
+    simp [embed, bigIdx, smallIdx, delta, qInt, Fin.sum_univ_succ, Finset.sum_range_succ] <;>
+    norm_num [_root_.zpow_neg, zpow_ofNat] <;>
+    try simp only [← _root_.inv_pow]
+  · linear_combination (-3*q^7 - 3*q^6*q⁻¹ - q^5*q⁻¹^2 - 6*q^5 - 4*q^4*q⁻¹ - q^3*q⁻¹^2 - 7*q^3 -
+      q^2*q⁻¹^5 - q^2*q⁻¹^3 - 5*q^2*q⁻¹ - 3*q*q⁻¹^6 - 4*q*q⁻¹^4 - 5*q*q⁻¹^2 - 8*q - 3*q⁻¹^7 -
+      6*q⁻¹^5 - 7*q⁻¹^3 - 8*q⁻¹) * e
+  · linear_combination (-3*q^5 - 3*q^4*q⁻¹ - q^3*q⁻¹^2 - 6*q^3 - q^2*q⁻¹^3 - 5*q^2*q⁻¹ - 3*q*q⁻¹^4
+      - 5*q*q⁻¹^2 - 8*q - 3*q⁻¹^5 - 6*q⁻¹^3 - 8*q⁻¹) * e
+  · linear_combination (-3*q^3 - 4*q^2*q⁻¹ - 4*q*q⁻¹^2 - 7*q - 3*q⁻¹^3 - 7*q⁻¹) * e
+  · linear_combination (-3*q - 3*q⁻¹) * e
+
+/-- The weights `t_λ/s_μ` of the trace-preserving conditional expectation `TL₉ → TL₆`. -/
+noncomputable def jonesWeight (q : ℝ) (k : Small) (l : Big) : ℝ :=
+  qInt (bigIdx l) q / (delta q ^ 3 * qInt (smallIdx k) q)
+
+/-- The weights of each block of `TL₆` sum to `1`: the conditional expectation is unital. -/
+theorem jonesWeight_unital {q : ℝ} (hq : 0 < q) (k : Small) :
+    ∑ l, (embed k l : ℝ) * jonesWeight q k l = 1 := by
+  have hd : 0 < delta q := qInt_pos (by norm_num) hq
+  have hs : 0 < qInt (smallIdx k) q := qInt_pos (by fin_cases k <;> decide) hq
+  have h := embed_trace q hq.ne' k
+  simp only [jonesWeight, ← mul_div_assoc, ← Finset.sum_div, h]
+  exact div_self (by positivity)
 
 /-- `ppColumn` written out, block by block. -/
 theorem ppColumn_explicit (q : ℝ) :
@@ -255,30 +285,53 @@ section Repair
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Pimsner–Popa inequality** (named hypothesis). `E(Z) - λ Z ⪰ 0` for every `Z ⪰ 0`.
+/-- **Pimsner–Popa inequality.** `E(Z) - λ Z ⪰ 0` for every `Z ⪰ 0` in the large algebra `M`
+(the block-diagonal matrices), on which the conditional expectation `E` is defined.
 
 Cited result: pimsner-popa-1986 Theorem 6.1 (p. 93) together with Proposition 2.1 / the
 definition of `λ(M,N)` (p. 63): for `N ⊂ M` finite dimensional with faithful trace,
 the best constant is `λ(M,N) = (max_l Σ_k min(a_kl, n_k) s_k / t_l)⁻¹`. Instantiated at
-`TL₆ ⊂ TL₉` with the Jones trace, `ppIndex_eq` evaluates it to `δ⁻⁶`. -/
-def PimsnerPopaIneq (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) (lam : ℝ) : Prop :=
-  ∀ Z : Matrix n n ℝ, Z.PosSemidef → (E Z - lam • Z).PosSemidef
+`TL₆ ⊂ TL₉` with the Jones trace, `ppIndex_eq` evaluates it to `δ⁻⁶`.
+
+Proved, with that constant, for every inclusion of finite-dimensional algebras with a trace
+(`MathlibExt.PimsnerPopa.condExp_ge_smul`) and for `TL₆ ⊂ TL₉`
+(`QOU.Confinement.PimsnerPopaTL.pimsnerPopaIneq_TL`). -/
+def PimsnerPopaIneq (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ)
+    (M : Set (Matrix n n ℝ)) (lam : ℝ) : Prop :=
+  ∀ Z ∈ M, Z.PosSemidef → (E Z - lam • Z).PosSemidef
+
+/-- The Pimsner–Popa inequality from its form with quadratic forms written out. -/
+theorem pimsnerPopaIneq_of_forms {E M} {lam : ℝ}
+    (h : ∀ Z ∈ M, (∀ p q, Z q p = Z p q) → (∀ y : n → ℝ, 0 ≤ ∑ p, ∑ q, y p * y q * Z p q) →
+      (∀ p q, E Z q p - lam * Z q p = E Z p q - lam * Z p q) ∧
+      ∀ y : n → ℝ, 0 ≤ ∑ p, ∑ q, y p * y q * (E Z p q - lam * Z p q)) :
+    PimsnerPopaIneq (n := n) E M lam := by
+  intro Z hZ hpos
+  have hform : ∀ y : n → ℝ, star y ⬝ᵥ Z *ᵥ y = ∑ p, ∑ q, y p * y q * Z p q := fun y => by
+    simp only [dotProduct, mulVec, star_trivial, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
+  obtain ⟨h1, h2⟩ := h Z hZ (fun p q => by simpa using hpos.1.apply p q)
+    fun y => (hform y).symm ▸ hpos.2 y
+  refine ⟨by ext p q; simpa using h1 p q, fun y => (h2 y).trans (le_of_eq ?_)⟩
+  simp only [dotProduct, mulVec, star_trivial, Finset.mul_sum, sub_apply, smul_apply, smul_eq_mul]
+  exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
 
 lemma posSemidef_smul_one {c : ℝ} (hc : 0 ≤ c) : (c • (1 : Matrix n n ℝ)).PosSemidef :=
   PosSemidef.one.smul hc
 
 /-- **Negative part is controlled through the subalgebra.** If `E(X) ⪰ 0`,
-`X = Xp - Xm` with `Xp, Xm ⪰ 0`, `κ' - E(Xp) ⪰ 0`, and the Pimsner–Popa inequality
+`X = Xp - Xm` with `Xp, Xm ⪰ 0`, `Xm ∈ M`, `κ' - E(Xp) ⪰ 0`, and the Pimsner–Popa inequality
 holds with constant `λ > 0`, then `X + (κ'/λ) ⪰ 0`. -/
 theorem neg_part_bound (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' : ℝ}
-    (hlam : 0 < lam) (hPP : PimsnerPopaIneq E lam)
+    {M : Set _} (hlam : 0 < lam) (hPP : PimsnerPopaIneq E M lam)
     {X Xp Xm : Matrix n n ℝ} (hX : X = Xp - Xm) (hp : Xp.PosSemidef) (hm : Xm.PosSemidef)
+    (hmM : Xm ∈ M)
     (hEX : (E X).PosSemidef) (hκ : (κ' • (1 : Matrix n n ℝ) - E Xp).PosSemidef) :
     (X + (κ' / lam) • (1 : Matrix n n ℝ)).PosSemidef := by
   have hinv : 0 ≤ lam⁻¹ := inv_nonneg.mpr hlam.le
   have h1 := hκ.smul hinv
   have h2 := hEX.smul hinv
-  have h3 := (hPP Xm hm).smul hinv
+  have h3 := (hPP Xm hmM hm).smul hinv
   have hsum := ((hp.add h1).add h2).add h3
   convert hsum using 1
   have hEp : E Xp = E X + E Xm := by rw [hX, map_sub]; abel
@@ -337,14 +390,16 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- **Pimsner–Popa repair bound, assembled.** Let `X` be the chain-optimal mixture's
 full matrix (block-diagonal over the live `H₉` blocks), `E` the conditional expectation
 onto one adjacent pair, with `E(X) ⪰ 0` (the chain constraint). Suppose the
-Pimsner–Popa inequality holds with constant `λ`, `X = Xp - Xm` with `Xp, Xm ⪰ 0`,
+Pimsner–Popa inequality holds with constant `λ` on `M`, `X = Xp - Xm` with `Xp, Xm ⪰ 0`,
+`Xm ∈ M`,
 `E(Xp) ⪯ κ'`, and the strictly confined state has `S₀ ⪰ m₀ > 0` and cost `c₀`.
 If every PSD mixture `(1-ε)X + εS₀` with `ε ∈ [0,1]` has cost at least `g*`
 (`hmin`: this is what `g*` being the minimum of the full test means), then
 `g* - g_chain ≤ (κ'/λ)(c₀ - g_chain)/(κ'/λ + m₀)`. -/
 theorem gap_bound_of_PP (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' m₀ gstar gchain c₀ : ℝ}
-    (hlam : 0 < lam) (hPP : PimsnerPopaIneq E lam)
+    {M : Set _} (hlam : 0 < lam) (hPP : PimsnerPopaIneq E M lam)
     {X Xp Xm S₀ : Matrix n n ℝ} (hX : X = Xp - Xm) (hp : Xp.PosSemidef) (hm : Xm.PosSemidef)
+    (hmM : Xm ∈ M)
     (hEX : (E X).PosSemidef) (hκ' : 0 ≤ κ')
     (hκ : (κ' • (1 : Matrix n n ℝ) - E Xp).PosSemidef)
     (hm₀ : 0 < m₀) (hS : (S₀ - m₀ • (1 : Matrix n n ℝ)).PosSemidef)
@@ -352,7 +407,7 @@ theorem gap_bound_of_PP (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ'
       gstar ≤ (1 - ε) * gchain + ε * c₀) :
     gstar - gchain ≤ (κ' / lam) * (c₀ - gchain) / (κ' / lam + m₀) := by
   have hk : 0 ≤ κ' / lam := div_nonneg hκ' hlam.le
-  have hXb := neg_part_bound E hlam hPP hX hp hm hEX hκ
+  have hXb := neg_part_bound E hlam hPP hX hp hm hmM hEX hκ
   have hrep := repair_posSemidef hk hm₀ hXb hS
   have hpos : 0 < κ' / lam + m₀ := by linarith
   have he0 : 0 ≤ κ' / lam / (κ' / lam + m₀) := div_nonneg hk hpos.le

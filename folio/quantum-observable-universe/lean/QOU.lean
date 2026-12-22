@@ -5798,6 +5798,7 @@ import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.WeierstrassFactor
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.IntegralPowMulExpExpSumR
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.ReExpSumLe
 import QOU.Transcendental.MathlibExt.WeierstrassFactorEstimate.NormOneSubWeierstrassFactorLe
+import QOU.Transcendental.MathlibExt.PimsnerPopa
 import QOU.Transcendental.Molecular.RydbergBindingCurve
 import QOU.Transcendental.Nuclear.AfreeThetaConstraintReal
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
@@ -6662,6 +6663,7 @@ import QOU.RealAlgebraic.SignFamilies
 import QOU.RealAlgebraic.Definable
 import QOU.Transcendental.RealAlgebraic.RealLine
 import QOU.Transcendental.Confinement.PhaseBoundariesFinite
+import QOU.Transcendental.Confinement.PimsnerPopaTL
 import QOU.OperatorAlgebra.DaggerConvolution
 import QOU.OperatorAlgebra.SpecialFrobenius
 import QOU.OperatorAlgebra.QSystem
