@@ -2,11 +2,11 @@
 # qou-r8nu
 $schema: bean/1.0.0
 title: 'Q1-Rec: 5-Step Arc + Archimedean-Wall Chapter Split (decompose 1074-block mass-theory into 12A/12B + Part III post-wall moves + split 79 dense sections)'
-status: todo
+status: in-progress
 type: task
 priority: high
 created_at: 2026-12-09T16:44:56Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-22T22:43:09Z
 parent: qou-aajn
 ---
 
@@ -15,3 +15,7 @@ Owner-approved Q1 Option 1 (2026-12-09): Align Parts I-II strictly to pure T0..T
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: content/exposition (owner-scoped). Verdict: open; content-wide reorg or QA drain under its own owner card. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## 2026-12-22 — split plan measured (thread "Drain the stability backlog chores")
+
+The plan is at /mnt/project-files/milestone-drain-2026-12-22/r8nu-split-plan.md and nothing has moved yet. It follows the chapter's own four tier markers. 12A keeps the `mass-theory` directory (189 listed blocks). 12B is a new directory (237). The post-wall tier goes to a new Part III chapter (424). The complements follow what they cite. 20 forward `uses[]` edges are listed, not fixed. 161 blocks are in no manifest and nothing cites them; they stay put. 59 path links in 39 files need rewriting, and 5 path-keyed ratchet baselines (about 370 entries) are rewritten in the same PR. 28 open PRs touch mass-theory and 5 of them edit its manifest. The least-collision window is after #17515, #17668 and #17697 merge. Waiting on the owner card.
