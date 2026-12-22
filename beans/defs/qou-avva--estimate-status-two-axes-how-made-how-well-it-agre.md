@@ -5,7 +5,7 @@ title: 'Estimate status: two axes (how made × how well it agrees) in qou''s acc
 status: in-progress
 type: task
 created_at: 2026-11-29T16:44:48Z
-updated_at: 2026-12-22T15:23:38Z
+updated_at: 2026-12-22T15:23:56Z
 parent: qou-myts
 ---
 
@@ -23,3 +23,7 @@ _2026-12-22T11:57:58Z_ — Claimed by claude/project-thread-y44opg (drain round 
 Checked against qou `main` at `2a1c31ee84`.
 
 _2026-12-22T15:23:38Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — PR open (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+Owner tapped "Do the full change now" (15:14:37Z). PR litlfred/qou#17340 (issue #17339), head 865c7d1868: agreement status linked per row in the ACCURACY tables, both axes per scored row id in accuracy-headlines.witness.json (`estimateStatus.rows`), owner-rulings row. Muon row reads Conditional + discrepant (9.70σ); its Conditional relabel already landed 2026-12-12. Handed to the merge steward. Complete when #17340 merges.
+Checked against qou `main` at `f4772169935c`.
