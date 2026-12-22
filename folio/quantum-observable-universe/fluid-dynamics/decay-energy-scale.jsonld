@@ -14,7 +14,8 @@
   "kind": "conjecture",
   "title": "C3: the nucleon mass-split scale",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass"
+    "papers/quantum-observable-universe/blocks/def-sector-labelled-mass",
+    "papers/quantum-observable-universe/blocks/prop-no-free-scale"
   ],
   "cites": [
     "references/gasser-rusetsky-scimemi2003",

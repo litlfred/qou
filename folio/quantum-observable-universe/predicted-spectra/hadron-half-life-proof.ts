@@ -12,5 +12,5 @@ export default remark({
   renamedFrom: ["prf:hadron-half-life"],
   interprets: "def:hadron-half-life",
   title: "Decay rate from $q$ and $\\mu_0$",
-  uses: ["def:hadron-half-life", "def:beta-decay-skein", "def:Q-value-transition", "prop:trace-ratio-observable", "thm:markov-trace-factorization", "prop:skein-generation", "lem:pair-skein-mass-formula"],
+  uses: ["def:hadron-half-life", "def:beta-decay-skein", "def:Q-value-transition", "prop:trace-ratio-observable", "thm:markov-trace-factorization", "prop:skein-generation", "lem:pair-skein-mass-formula", "prop:no-free-scale"],
 });

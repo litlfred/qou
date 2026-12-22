@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/prop-trace-ratio-observable",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-factorization",
     "papers/quantum-observable-universe/blocks/prop-skein-generation",
-    "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula"
+    "papers/quantum-observable-universe/blocks/lem-pair-skein-mass-formula",
+    "papers/quantum-observable-universe/blocks/prop-no-free-scale"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-hadron-half-life",
   "text": "hadron-half-life-proof.md",

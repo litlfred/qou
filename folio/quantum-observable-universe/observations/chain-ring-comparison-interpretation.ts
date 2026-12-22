@@ -18,5 +18,6 @@ export default remark({
     "rem:chain-ring-energy",
     "tbl:chain-ring-comparison-table1-data",
     "tbl:chain-ring-comparison-table2-data",
+    "prop:no-free-scale",
   ],
 });
