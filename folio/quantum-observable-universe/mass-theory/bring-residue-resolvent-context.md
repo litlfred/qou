@@ -7,7 +7,7 @@ the residue/resolvent step: deriving the closed form
 $F_n(q) = 1 / (1 - h_q \cdot q^n)$ from the contour-integral
 evaluation on Bring's surface.
 
-The conjecture reduces the resolvent step to a single hypothesis
+With named choice N70 for the identification, the resolvent step reduces to a single hypothesis
 together with a theorem, then specialises to the three concrete pole
 orders used downstream.
 
