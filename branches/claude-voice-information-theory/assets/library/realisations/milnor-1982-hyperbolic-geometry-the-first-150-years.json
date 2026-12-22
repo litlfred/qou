@@ -1,0 +1,117 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "milnor-1982-hyperbolic-geometry-the-first-150-years",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "milnor-1982-hyperbolic-geometry-the-first-150-years#lemma:1",
+    "kind": "lemma",
+    "status": "ingest-linked",
+    "number": "1",
+    "pages": "6-13",
+    "block": "lem-sec-000-01",
+    "lean": [
+     {
+      "name": "continuous_Lob",
+      "status": "unconfirmed"
+     }
+    ]
+   },
+   {
+    "claim": "milnor-1982-hyperbolic-geometry-the-first-150-years#lemma:2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2",
+    "pages": "6-13",
+    "block": "lem-sec-000-02"
+   },
+   {
+    "claim": "milnor-1982-hyperbolic-geometry-the-first-150-years#conj-sec-001-01",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "13-16",
+    "block": "conj-sec-001-01"
+   }
+  ],
+  "tally": {
+   "ingest-linked": 1,
+   "paper-cited": 1,
+   "none": 1
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 67,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory",
+     "files": 32,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ThurstonVolumeAdditivity",
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/ThurstonVolumeAdditivity"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 8,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/appendix-surreals"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/lean/QOU/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/lean/QOU/Transcendental/Confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealPoincareEdgeStep",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealPoincareEdgeStep"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealPoincareFaceStep",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/IdealPoincareFaceStep"
+    },
+    {
+     "path": "folio/speculative-open-problems/vol41-transcendence-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c4e14f9be84c0dc91af42b30a0590b3cb06e17b8/folio/speculative-open-problems/vol41-transcendence-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Hyperbolic geometry: The first 150 years",
+  "reference": "milnor1982",
+  "authors": [
+   "John W. Milnor"
+  ],
+  "issued": "1982",
+  "container": "Bulletin of the American Mathematical Society",
+  "url": "https://doi.org/10.1090/S0273-0979-1982-14958-8"
+ }
+}
