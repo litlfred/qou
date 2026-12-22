@@ -61,5 +61,10 @@
       "detail": "|Delta(net) * E_0| evaluated at q = e^(i/7), e^(2i) and the proton q_0 is real in every case (it is a modulus), so a full projection imposes no condition and selects no N. Combined with the assertion above: PARTIAL kills the whole locus, FULL selects nothing \u2014 route 5's N-selection mechanism yields no prediction under either reading. Scope-(a) on the MECHANISM; it says nothing about route 5's underlying fibre-Habiro idea."
     }
   ],
-  "allPassed": true
+  "allPassed": true,
+  "engine": "python",
+  "computedAt": "2026-12-22T19:01:09.196832+00:00",
+  "scriptFile": "qbeta_fibre_partial_projection_kills_whole_locus_probe.py",
+  "scriptHash": "91147c97614f",
+  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
 }
