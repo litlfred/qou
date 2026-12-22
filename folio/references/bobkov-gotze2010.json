@@ -1,0 +1,39 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bobkov-gotze2010",
+  "library": {
+    "docId": "download",
+    "dir": "library/download",
+    "pdf": "library/download/Download.pdf",
+    "stage": "candidates",
+    "pages": 30,
+    "sections": 12
+  },
+  "type": "article-journal",
+  "title": "Concentration of empirical distribution functions with applications to non-i.i.d. models",
+  "author": [
+    {
+      "family": "Bobkov",
+      "given": "S. G."
+    },
+    {
+      "family": "Götze",
+      "given": "F."
+    }
+  ],
+  "container-title": "Bernoulli",
+  "volume": "16",
+  "issue": "4",
+  "page": "1385-1414",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "number": "arXiv:1011.6165",
+  "DOI": "10.3150/10-BEJ254",
+  "URL": "https://doi.org/10.3150/10-BEJ254",
+  "note": "PDF library/download/ — bibliographic data read from the title page of the held published version on 2026-12-22."
+}

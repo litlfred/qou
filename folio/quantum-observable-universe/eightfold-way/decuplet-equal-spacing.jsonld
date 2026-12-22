@@ -21,7 +21,7 @@
   "cites": [
     "references/gellmann1962"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.DecupletEqualSpacing.equal_spacing_cannot_discriminate",
+  "leanRef": "qou:QOU.Eightfold.DecupletEqualSpacing.equal_spacing_cannot_discriminate",
   "text": "decuplet-equal-spacing.md",
   "provenance": "authored"
 }

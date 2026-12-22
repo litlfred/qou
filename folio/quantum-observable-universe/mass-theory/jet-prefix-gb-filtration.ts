@@ -1,25 +1,27 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:jet-prefix-gb-filtration",
+export default definition({
+  label: "def:jet-prefix-block-idempotent",
+  renamedFrom: ["conj:jet-prefix-gb-filtration"],
+  defines: ["jet-prefix-block-idempotent"],
   title:
-    "Jet-level prefix formula via Gröbner–Shirshov filtration (candidate Term 6)",
+    "Jet-level prefix as the block-idempotent component of the confinement filtration (candidate Term 6)",
   lean: {
-    ref: "qou:BraidKnotOctonion.jet_prefix_gb_filtration",
-    validation: "leanok",
+    ref: "qou:QOU.MassTheory.JetPrefixBlockIdempotent.sum_idempotent",
   },
   uses: [
+    "def:confinement-level",
     "conj:confinement-grading-correspondence",
   ],
   tags: [
     "jet-level",
     "prefix-formula",
     "gb-filtration",
-    "groebner-shirshov",
+    "block-idempotent",
     "term-6",
-    "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Restated in block idempotent form by owner card tap 17:27:58Z 2026-12-15, option \"Block idempotent form\" (thread \"Define and report the T3 braid conjectures\", issue #14939). The confinement filtration is ascending by whole blocks, so the graded piece is cut out by a central idempotent and nothing is Groebner-Shirshov; the denominator uses restriction multiplicities, since dim Res V = dim V. The prefix formula is now a definition. The old Lean ref qou:BraidKnotOctonion.jet_prefix_gb_filtration is superseded. Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     {
       kind: "caveat",
       date: "2026-11-24",

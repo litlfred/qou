@@ -3,14 +3,12 @@
   "id": "DR-1843",
   "status": "decided",
   "kind": "change-set",
-  "title": "Open and merge a PR with two Lean results: unitarity does not decide positivity of the Frobenius pairing, and a central limit theorem for the Markov trace",
-  "decides": "Open one pull request replacing the false conjecture, and merge it?",
-  "statement": "Open one PR with the two Lean results and merge it once its checks pass. The approved replacement of the Wenzl-positivity conjecture is not applied: PR #14979 had already replaced that conjecture by prop:haploid-aether-q-system.",
+  "title": "Open a pull request for three newly proved cited results",
+  "decides": "Open a pull request for three newly proved cited results?",
+  "statement": "Open a pull request with the Lean proofs of the tensor-power braid action and the two-variable hook telescope, the corrected Lean reference of the division theorem, and the matching notes and proof text.",
   "topics": [
     "decision-cards",
-    "frobenius-hopf-aether",
-    "lean",
-    "markov-trace"
+    "lean"
   ],
   "participants": [
     {
@@ -20,23 +18,23 @@
       "role": "decider"
     },
     {
-      "id": "agent:conjectures-lane-b1-thread",
-      "name": "Conjectures lane B1 thread agent",
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
       "kind": "agent",
       "role": "recommender"
     }
   ],
   "options": [
     {
-      "label": "Open it, replace the conjecture",
+      "label": "Open it",
       "chosen": true
     },
     {
-      "label": "Open the Lean part only",
+      "label": "Open it, Lean only",
       "chosen": false
     },
     {
-      "label": "Hold everything",
+      "label": "Do not open it yet",
       "chosen": false
     }
   ],
@@ -44,25 +42,14 @@
   "sources": [
     {
       "kind": "card",
-      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg6pMi6E6thxdA5rztqTxh67"
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg1XZ1UPCrA25tea1Xgkv1An"
     }
   ],
   "effects": [
     {
-      "kind": "file",
-      "ref": "folio/quantum-observable-universe/lean/QOU/Core/AetherPositivityNotForced.lean"
-    },
-    {
-      "kind": "file",
-      "ref": "folio/quantum-observable-universe/lean/QOU/Core/AetherIndefinitePairing.lean"
-    },
-    {
-      "kind": "file",
-      "ref": "folio/quantum-observable-universe/lean/QOU/Core/CumulantGaussianLimit.lean"
-    },
-    {
-      "kind": "file",
-      "ref": "folio/quantum-observable-universe/lean/QOU/Observations/QCltMarkovCumulantsAllOrders.lean"
+      "kind": "issue",
+      "ref": "#17098",
+      "url": "https://github.com/litlfred/qou/issues/17098"
     }
   ],
   "decidedAt": "2026-12-22",
@@ -75,9 +62,9 @@
       "task": "Process_DecisionLog#Task_Decide"
     }
   ],
-  "summary": "Open and merge a PR with two Lean results: unitarity does not decide positivity of the Frobenius pairing, and a central limit theorem for the Markov trace",
+  "summary": "Open a pull request for three newly proved cited results",
   "createdAt": "2026-12-22",
-  "priority": "high",
+  "priority": "medium",
   "origin": "human",
   "tags": {
     "roles": [
@@ -96,8 +83,8 @@
       },
       {
         "provider": "agent",
-        "id": "conjectures-lane-b1-thread",
-        "displayName": "Conjectures lane B1 thread agent"
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
       }
     ],
     "references": [],
