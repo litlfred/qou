@@ -1,13 +1,28 @@
 import QCalculus.HabiroTailStar
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Data.Nat.Choose.Cast
+import QCalculus.GaussBinomSymm
+import QCalculus.HabiroDoubleTwist
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Coeff
 
 /-!
 # QCalculus.MasbaumTwistCoefficient — Masbaum's twist-knot coefficient as a chain sum
 
-Bean `qou-28qh`, step P6.2b. Work in progress: the q-Chu–Vandermonde lemma behind the Bailey step.
+Bean `qou-28qh`, step P6.2b. Masbaum's twist-knot coefficient (Masbaum 2003, eq. (35)),
+cleared of denominators, is
+`M_p(n) = Σ_{k≤n} (-1)^k q^{k(k-1)/2 + p(k²+k)} (1 - q^{2k+1}) [2n+1; n-k]`.
+Over any commutative ring we prove, with no fractions:
+
+* `M_succ` — the Bailey step `M_{p+1}(n) = Σ_{j≤n} w(n,j) M_p(j)`, from the inner identity `innerId`
+  (a `q`-Chu–Vandermonde sum `F_eq_one` and a factorial identity `gaussId`);
+* `H_eq` — Cauchy's `q`-binomial theorem in homogeneous form,
+  `Σ_j (-1)^j q^{C(j,2)} [N;j] x^j y^{N-j} = ∏_{i<N} (y - x q^i)`;
+* `M_zero` — the base case `M_0(n) = δ_{n0} (1 - q)`, from `H_eq` at `x = 1`, `y = q^{n-1}`
+  in `ℤ[X]` and transport along `ℤ[X] → R`;
+* `M_succ_eq_chain'` — **`M_{p+1}(n) = C_p(n) · (q^{n+1}; q)_{n+1}`**, where `C_p` is the positive
+  chain sum, equal to `chainPos` of `HabiroDoubleTwist` at the Habiro `q` (`chain_eq_chainPos`).
 -/
 
 namespace QCalculus.MasbaumTwist
@@ -303,5 +318,135 @@ theorem M_succ_eq_chain (h0 : ∀ n, M q 0 n = if n = 0 then 1 - q else 0) :
       have hg := gaussId2 q j l
       rw [w, show j + l - j = l by omega]
       linear_combination q ^ (j ^ 2 + j) * chain q p j * hg
+
+/-! ### The base case: the homogeneous Cauchy `q`-binomial theorem -/
+
+/-- `H_N(x,y) = Σ_j (-1)^j q^{C(j,2)} [N;j] x^j y^{N-j}`. -/
+def H (N : ℕ) (x y : R) : R :=
+  ∑ j ∈ range (N + 1), (-1) ^ j * q ^ (j.choose 2) * gaussBinom q N j * x ^ j * y ^ (N - j)
+
+theorem choose_two_succ (j : ℕ) : (j + 1).choose 2 = j.choose 2 + j := by
+  rw [Nat.choose_succ_succ, Nat.choose_one_right, add_comm]
+
+/-- **Cauchy's `q`-binomial theorem, homogeneous form:**
+`H_N(x,y) = ∏_{i<N} (y - x q^i)`. -/
+theorem H_eq : ∀ (N : ℕ) (x y : R), H q N x y = ∏ i ∈ range N, (y - x * q ^ i)
+  | 0, x, y => by simp [H]
+  | N + 1, x, y => by
+      have ih := H_eq N (x * q) y
+      simp only [mul_assoc, ← pow_succ'] at ih
+      rw [prod_range_succ', ← ih]
+      simp only [H, pow_zero, mul_one]
+      rw [sum_range_succ' _ (N + 1)]
+      simp only [gaussBinom_succ_succ, mul_add, add_mul, sum_add_distrib]
+      rw [sum_range_succ (fun j => (-1) ^ (j + 1) * q ^ (j + 1).choose 2 *
+        (q ^ (j + 1) * gaussBinom q N (j + 1)) * x ^ (j + 1) * y ^ (N + 1 - (j + 1))) N,
+        gaussBinom_eq_zero_of_lt q (Nat.lt_succ_self N)]
+      rw [sum_range_succ' (fun j => (-1) ^ j * q ^ j.choose 2 * gaussBinom q N j *
+        (x * q) ^ j * y ^ (N - j)) N]
+      have hA : ∀ j ∈ range (N + 1), (-1) ^ (j + 1) * q ^ (j + 1).choose 2 * gaussBinom q N j *
+          x ^ (j + 1) * y ^ (N + 1 - (j + 1)) =
+          -((-1) ^ j * q ^ j.choose 2 * gaussBinom q N j * (x * q) ^ j * y ^ (N - j) * x) := by
+        intro j _
+        rw [choose_two_succ, Nat.add_sub_add_right]; ring
+      have hB : ∀ j ∈ range N, (-1) ^ (j + 1) * q ^ (j + 1).choose 2 *
+          (q ^ (j + 1) * gaussBinom q N (j + 1)) * x ^ (j + 1) * y ^ (N + 1 - (j + 1)) =
+          (-1) ^ (j + 1) * q ^ (j + 1).choose 2 * gaussBinom q N (j + 1) * (x * q) ^ (j + 1) *
+            y ^ (N - (j + 1)) * y := by
+        intro j hj
+        have : N + 1 - (j + 1) = N - (j + 1) + 1 := by have := mem_range.mp hj; omega
+        rw [this]; ring
+      rw [sum_congr rfl hA, sum_congr rfl hB, sum_neg_distrib]
+      rw [← sum_mul, ← sum_mul, sum_range_succ' (fun j => (-1) ^ j * q ^ j.choose 2 *
+        gaussBinom q N j * (x * q) ^ j * y ^ (N - j))]
+      simp only [mul_zero, zero_mul, add_zero, pow_zero, one_mul, mul_one, gaussBinom_zero,
+        Nat.sub_zero, Nat.sub_self, show Nat.choose 0 2 = 0 from rfl]
+      rw [pow_succ y N]
+      ring
+
+/-- Natural-number exponent bookkeeping, done over `ℚ`. -/
+theorem expo1 (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ n) :
+    n.choose 2 + (n - 1) * (n + 1) + k.choose 2 =
+      (n - k).choose 2 + (n - 1) * (2 * n + 1 - (n - k)) := by
+  have h : ((n.choose 2 + (n - 1) * (n + 1) + k.choose 2 : ℕ) : ℚ) =
+      (((n - k).choose 2 + (n - 1) * (2 * n + 1 - (n - k)) : ℕ) : ℚ) := by
+    have h2 : n - k ≤ 2 * n + 1 := by omega
+    push_cast [Nat.cast_choose_two, Nat.cast_sub hn, Nat.cast_sub hk, Nat.cast_sub h2]
+    ring
+  exact_mod_cast h
+
+theorem expo2 (n k : ℕ) (hn : 1 ≤ n) (hk : k ≤ n) :
+    n.choose 2 + (n - 1) * (n + 1) + (k.choose 2 + (2 * k + 1)) =
+      (n + 1 + k).choose 2 + (n - 1) * (2 * n + 1 - (n + 1 + k)) := by
+  have h : ((n.choose 2 + (n - 1) * (n + 1) + (k.choose 2 + (2 * k + 1)) : ℕ) : ℚ) =
+      (((n + 1 + k).choose 2 + (n - 1) * (2 * n + 1 - (n + 1 + k)) : ℕ) : ℚ) := by
+    have h2 : n + 1 + k ≤ 2 * n + 1 := by omega
+    push_cast [Nat.cast_choose_two, Nat.cast_sub hn, Nat.cast_sub hk, Nat.cast_sub h2]
+    ring
+  exact_mod_cast h
+
+/-- `q^C · (-1)^n · M_0(n) = H_{2n+1}(1, q^{n-1})` for `n ≥ 1`. -/
+theorem M0_eq_H (n : ℕ) (hn : 1 ≤ n) :
+    q ^ (n.choose 2 + (n - 1) * (n + 1)) * ((-1) ^ n * M q 0 n) =
+      H q (2 * n + 1) 1 (q ^ (n - 1)) := by
+  rw [H, show 2 * n + 1 + 1 = (n + 1) + (n + 1) by ring, sum_range_add,
+    ← sum_range_reflect _ (n + 1), ← sum_add_distrib, M, mul_sum, mul_sum]
+  refine sum_congr rfl fun k hk => ?_
+  have hkn : k ≤ n := Nat.lt_succ_iff.mp (mem_range.mp hk)
+  rw [show n + 1 - 1 - k = n - k by omega]
+  have hs : gaussBinom q (2 * n + 1) (n + 1 + k) = gaussBinom q (2 * n + 1) (n - k) := by
+    have := QOU.MathlibExt.GaussBinomSymm.gaussBinom_symm q (n - k) (n + 1 + k)
+    rwa [show n - k + (n + 1 + k) = 2 * n + 1 by omega, eq_comm] at this
+  rw [hs, alpha, zero_mul, add_zero, ← Nat.choose_two_right]
+  have hsign : ((-1 : R) ^ n) * (-1) ^ k = (-1) ^ (n - k) := by
+    conv_lhs => rw [show n = (n - k) + k by omega]
+    rw [pow_add, mul_assoc, ← pow_add, ← two_mul, pow_mul]; simp
+  have hsign2 : ((-1 : R) ^ n) * (-1) ^ k = -(-1) ^ (n + 1 + k) := by
+    rw [← pow_add, show n + 1 + k = (n + k) + 1 by ring, pow_succ]; ring
+  have e1 := expo1 n k hn hkn
+  have e2 := expo2 n k hn hkn
+  rw [one_pow, one_pow, mul_one, mul_one, ← pow_mul, ← pow_mul]
+  have l1 : q ^ (n.choose 2 + (n - 1) * (n + 1)) * q ^ k.choose 2 =
+      q ^ ((n - k).choose 2) * q ^ ((n - 1) * (2 * n + 1 - (n - k))) := by
+    rw [← pow_add, ← pow_add, e1]
+  have l2 : q ^ (n.choose 2 + (n - 1) * (n + 1)) * (q ^ k.choose 2 * q ^ (2 * k + 1)) =
+      q ^ ((n + 1 + k).choose 2) * q ^ ((n - 1) * (2 * n + 1 - (n + 1 + k))) := by
+    rw [← pow_add, ← pow_add, ← pow_add, e2]
+  rw [← hsign, mul_comm (n - 1) (2 * n + 1 - (n - k)), mul_comm (n - 1) (2 * n + 1 - (n + 1 + k)),
+    pow_mul, pow_mul] at *
+  linear_combination ((-1 : R) ^ n * (-1) ^ k * gaussBinom q (2 * n + 1) (n - k)) * l1 -
+    ((-1 : R) ^ n * (-1) ^ k * gaussBinom q (2 * n + 1) (n - k)) * l2
+
+theorem M0_X (n : ℕ) (hn : 1 ≤ n) : M (Polynomial.X : Polynomial ℤ) 0 n = 0 := by
+  have h := M0_eq_H (Polynomial.X : Polynomial ℤ) n hn
+  rw [H_eq, prod_eq_zero (i := n - 1) (mem_range.mpr (by omega)) (by simp)] at h
+  rcases mul_eq_zero.mp h with h | h
+  · exact absurd h (pow_ne_zero _ Polynomial.X_ne_zero)
+  · exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero))
+
+theorem map_M {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : A) (p n : ℕ) :
+    f (M x p n) = M (f x) p n := by
+  simp only [M, alpha, map_sum, map_mul, map_pow, map_neg, map_one, map_sub, map_gaussBinom']
+
+/-- **The base case** `M_0(n) = δ_{n0} (1 - q)`. -/
+theorem M_zero (n : ℕ) : M q 0 n = if n = 0 then 1 - q else 0 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [M, alpha]
+  · rw [if_neg hn.ne', ← show Polynomial.eval₂RingHom (Int.castRingHom R) q Polynomial.X = q by
+      simp, ← map_M, M0_X n hn, map_zero]
+
+/-- **Masbaum's twist-knot coefficient is the positive chain sum** (qou-28qh, P6.2b):
+`M_{p+1}(n) = C_p(n) · (q^{n+1}; q)_{n+1}`, over any commutative ring. -/
+theorem M_succ_eq_chain' (p n : ℕ) : M q (p + 1) n = chain q p n * P q n (n + 1) :=
+  M_succ_eq_chain q (M_zero q) p n
+
+/-- `chain` at the Habiro `q` is `chainPos` of `HabiroDoubleTwist`. -/
+theorem chain_eq_chainPos {S : Type*} [CommRing S] :
+    ∀ p n, chain (QCalculus.HabiroSeries.q : QCalculus.HabiroSeries.Habiro S) p n =
+      QCalculus.HabiroSeries.chainPos p n
+  | 0, _ => rfl
+  | p + 1, n => by
+      simp only [chain, QCalculus.HabiroSeries.chainPos]
+      exact sum_congr rfl fun j _ => by rw [chain_eq_chainPos p j]
 
 end QCalculus.MasbaumTwist

@@ -525,6 +525,7 @@ import QCalculus.HabiroTailCorollaries
 import QCalculus.HabiroTailStar
 import QCalculus.HabiroTrefoil
 import QCalculus.HabiroTrefoilUniversal
+import QCalculus.MasbaumTwistCoefficient
 import QCalculus.MathlibExt.QuantumDilogarithm
 import QCalculus.QBorelKernel
 import QCalculus.QDifferenceConfluentObstruction
