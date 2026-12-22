@@ -39,7 +39,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
-from mpmath import cos, exp, fabs, findroot, im, mp, mpf, nstr, pi, polyroots, re, sin, sqrt
+from mpmath import cos, exp, fabs, im, mp, mpf, nstr, pi, re, sin, sqrt
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.
@@ -47,6 +47,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from exact_algebraic import certified_poly_roots, real_root_in  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 
@@ -217,8 +218,7 @@ def main() -> int:
         # parts bit-identical, so the tie-break fell to `im` consistently in
         # both lists. Removing the rounding exposed the fragility, not an error.
         got = [t, y2, y3]
-        want = list(polyroots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x],
-                              maxsteps=800, extraprec=2000))
+        want = list(certified_poly_roots([x, -(x ** 2 + 1), x ** 2 + x + 1, -x]))
         fwd = max(min(fabs(a - b_) for b_ in want) for a in got)
         bwd = max(min(fabs(b_ - a) for a in got) for b_ in want)
         if max(fwd, bwd) > mpf(10) ** -20:
@@ -270,7 +270,7 @@ def main() -> int:
     })
 
     # ---- G8: where the two branches sit on the arc ---------------------------
-    u0 = findroot(lambda u: u ** 4 - 6 * u ** 3 + 7 * u ** 2 + 6 * u - 31, mpf("-1.5"))
+    u0 = real_root_in([1, -6, 7, 6, -31], -2, -1).approx()
     phi0 = mp.acos(u0 / 2)
     n_real = n_cplx = 0
     for i in range(1, N):

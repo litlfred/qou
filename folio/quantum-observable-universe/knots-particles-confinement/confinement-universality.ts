@@ -36,7 +36,8 @@ export default remark({
         "flavours as an input and is true by construction: the confinement word contains no photon coefficient. " +
         "The previous framing, a derived decoupling and the categorical expression of asymptotic freedom, is " +
         "withdrawn. The substantive reading (universality over the photon states that produce the nucleon " +
-        "flavours) is tracked as a bean, conditional on the flavour map.",
+        "flavours) needs a flavour map that no block defines, and is automatic once one exists; it was " +
+        "retired to the Recycle Bin on 2026-12-22 (fsh-guts/retired-readings/knots-particles-confinement/).",
     },
     {
       kind: "note",

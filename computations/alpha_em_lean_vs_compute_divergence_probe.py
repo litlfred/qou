@@ -154,8 +154,17 @@ def same_function_check(q):
         print(f"  q={x:<20s} Lean={mp.nstr(L(xx), 10):>16s}"
               f"  compute={mp.nstr(C(xx), 10):>16s}"
               f"  ratio={mp.nstr(L(xx) / C(xx), 8)}")
-    qx = mp.findroot(lambda x: L(x) - C(x), (q * mp.mpf("0.99"), q * mp.mpf("1.05")),
-                     solver="bisect", tol=mp.mpf("1e-40"))
+    # The crossing is an algebraic number (bean qou-y3xi; was a bisection on
+    # (0.99 q0, 1.05 q0)). For x > 0, x != 1, L(x) - C(x) has the sign of
+    #   x^16 (x^2 - 1)^2 (L - C) = 45 x^14 (x^6 - 1)(x^2 - 1) - (x^18 - 1)(x^20 - 1),
+    # an explicit Z-polynomial; its unique real root in the rational interval
+    # [109/100, 117/100] is selected exactly (exact_algebraic.real_root_in).
+    import sympy as sp
+    from exact_algebraic import real_root_in
+    _x = sp.Symbol("x")
+    _P = sp.Poly(sp.expand(45 * _x ** 14 * (_x ** 6 - 1) * (_x ** 2 - 1)
+                           - (_x ** 18 - 1) * (_x ** 20 - 1)), _x)
+    qx = real_root_in([int(c) for c in _P.all_coeffs()], "109/100", "117/100").approx()
     print()
     print(f"  they CROSS at q* = {mp.nstr(qx, 18)}")
     print(f"  q0               = {mp.nstr(q, 18)}")
@@ -182,9 +191,9 @@ def kappa_windows(q):
     a_comp = lambda K: cbare * (1 + c1 / (1 - c1 * K))
 
     def window(f):
-        lo = mp.findroot(lambda k: ppb(f(k), CODATA_ALPHA_EM_INV) + 100,
+        lo = mp.findroot(lambda k: ppb(f(k), CODATA_ALPHA_EM_INV) + 100,  # measured-inverse: kappa where 1/alpha sits 100 ppb below CODATA
                          (mp.mpf(-5), mp.mpf(40)), solver="bisect", tol=mp.mpf("1e-20"))
-        hi = mp.findroot(lambda k: ppb(f(k), CODATA_ALPHA_EM_INV) - 100,
+        hi = mp.findroot(lambda k: ppb(f(k), CODATA_ALPHA_EM_INV) - 100,  # measured-inverse: kappa where 1/alpha sits 100 ppb above CODATA
                          (mp.mpf(-5), mp.mpf(40)), solver="bisect", tol=mp.mpf("1e-20"))
         return (lo, hi) if lo < hi else (hi, lo)
 

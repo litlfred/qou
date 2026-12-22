@@ -154,10 +154,14 @@ def color_tube_discriminant_roots():
     t4 = [-4 * x for x in _polymul(a, _polypow(c, 3))]
     t5 = [-27 * x for x in _polymul(_polypow(a, 2), _polypow(d, 2))]
     delta = reduce(_polyadd, [t1, t2, t3, t4, t5])
-    # mpmath polyroots wants highest-degree first
-    coeffs = list(reversed(delta))
-    roots = mp.polyroots(coeffs, maxsteps=200, extraprec=200)
-    return roots
+    # Δ has integer coefficients (CUBIC_A..D are integer), so its roots are
+    # algebraic numbers: exact CRootOf cuts with rational isolating rectangles
+    # (exact_algebraic, bean qou-y3xi; was mp.polyroots). Highest degree first.
+    from exact_algebraic import all_roots_mp
+    coeffs = [int(c) for c in reversed(delta)]
+    assert all(mp.mpf(c) == d for c, d in zip(coeffs, reversed(delta)))
+    # deterministic order: by real part, then imaginary part
+    return sorted(all_roots_mp(coeffs), key=lambda z: (mp.re(z), mp.im(z)))
 
 
 # ── (2) Canonical DERIVED hyperbolic shapes (Thurston/Neumann-Zagier) ─

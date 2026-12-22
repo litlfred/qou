@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L859",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L859",
+      "ref": "docs/coordination/owner-rulings.md#L863",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L863",
       "quote": "Add family tangent (Rec.) … Investigate first (Rec.) … authorNote only (Rec.) … Three premises remain cited, --> start lean proof … need lit?"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 859"
+      "note": "from owner-rulings.md line 863"
     }
   ],
   "summary": "Photon family tangent; β-stability flip investigated first; spin-labels by authorNote; Lean the three cited BDV premises",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L859",
+  "targetLabel": "docs/coordination/owner-rulings.md#L863",
   "tags": {
     "roles": [
       "adjudicator",

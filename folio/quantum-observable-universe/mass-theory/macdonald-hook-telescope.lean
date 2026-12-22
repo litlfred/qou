@@ -216,9 +216,8 @@ theorem macdonald_hook_telescope_witness_scope :
 At `X = Q^r` with `r` a positive integer level, the telescope is a theorem of this repository:
 `∑_{|ν| = n} f^ν · s_{ν,r}(Q) = [r]_Q^n`, where `[r]_Q = (1 − Q^r)/(1 − Q) = (1 − X)/(1 − Q)`.
 It is `QOU.SchurWeyl.sum_dim_schurPrincipal`, proved from the Wenzl-weight normalisation
-`∑ f^ν W_ν = 1`. The block's two-variable form (generic `X`) is not formalised: it would follow
-by polynomial interpolation in `X` from infinitely many lattice points, and stays cited to
-Wenzl and Macdonald. -/
+`∑ f^ν W_ν = 1`. The block's two-variable form (generic `X`) follows by polynomial interpolation
+in `X` from infinitely many lattice points: `QOU.SchurWeyl.HookContentTelescope.sum_dim_hookContent`. -/
 
 /-- **Macdonald hook-content telescope on the Wenzl lattice.** For `Q ≠ 0, 1` not a root of
     unity and an integer level `r` with `[r]_Q ≠ 0`,

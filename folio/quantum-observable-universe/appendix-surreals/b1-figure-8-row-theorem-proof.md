@@ -13,7 +13,7 @@ $$
   \qquad \det G = \delta^2 (\delta^2 - 1) .
 $$
 
-For $q > 0$ we have $\delta^2 = q^2 + q^{-2} + 2 > 1$, so $G$ is invertible. The unit of the ideal is $e_{(2,2)} = \sum_{i,j} (G^{-1})_{ij}\, c_{ij}$, because multiplying by $c_{kl}$ on either side cancels $G$ against $G^{-1}$. Explicitly,
+For $q > 0$ the value $\delta^2 = q^2 + q^{-2} + 2$ is greater than $1$, so $G$ is invertible. The unit of the ideal is $e_{(2,2)} = \sum_{i,j} (G^{-1})_{ij}\, c_{ij}$, because multiplying by $c_{kl}$ on either side cancels $G$ against $G^{-1}$. Explicitly,
 
 $$
   e_{(2,2)} = \frac{\delta\,(c_{11} + c_{22}) - (c_{12} + c_{21})}{\delta(\delta^2 - 1)} .
