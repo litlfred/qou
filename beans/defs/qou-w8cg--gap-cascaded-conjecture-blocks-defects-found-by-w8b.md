@@ -2,7 +2,7 @@
 # qou-w8cg
 $schema: bean/1.0.0
 title: 'GAP: cascaded conjecture blocks (#8568) — defects found by W8b audit'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-20T18:30:00Z
@@ -54,3 +54,6 @@ binding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run o
 ## 2026-11-21 owner card + #8722
 
 #8697 merged with a scope note: the A≥3 numbers are on atom_braid_word_3A (Borromean intra order, 2026-09-05) whose bond letters the 2026-11-15 γγ ruling supersedes; the old ³He 4.9 % was the grouped word. Comparison arm on the #7741 candidate (nucleon V³, bond V³, two site arms) in #8722: μ₀ |rel_err| 90.8/95.5/95.7/97.0 % (D/T/³He/⁴He) vs production 19.6/82.1/78.5/93.3 %; arms agree to 1e-4; adopts nothing. Real redo waits on #7876.
+
+## 2026-12-22 claimed
+Thread "Work the backlog, lane 1 of 3 (evening)": the open item "general-n invertibility" of the character matrix in prop:alpha-k-derivation-procedure.
