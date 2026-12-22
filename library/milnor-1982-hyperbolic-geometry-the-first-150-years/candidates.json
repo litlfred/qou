@@ -38,10 +38,10 @@
    "none": 1
   },
   "by_lean_status": {
-   "proved-here": 1,
+   "stated": 1,
    "doc-cited-in-lean-unlinked-claim": 1
   },
-  "needs_lean_proof": 1
+  "needs_lean_proof": 2
  },
  "candidates": [
   {
@@ -65,11 +65,14 @@
    "block_id": "lem-sec-000-01",
    "block_iri": "library/milnor-1982-hyperbolic-geometry-the-first-150-years/blocks/lem-sec-000-01",
    "claim_id": "milnor-1982-hyperbolic-geometry-the-first-150-years#lemma:1",
-   "lean_status": "proved-here",
+   "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/QOU/Archimedean/LobachevskyMaximum.lean:continuous_Lob"
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/BlochWignerLobachevsky/LobNeg.lean:Lob_neg",
+    "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/LobachevskyMaximum/LobDuplication.lean:Lob_duplication"
    ],
-   "needs_lean_proof": false
+   "needs_lean_proof": true,
+   "lean_note": "Proved: the function is odd, and the multiplication identity for n = 2. General n has no Lean proof. Earlier link withdrawn, not this result: `continuous_Lob`.",
+   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "lemma",

@@ -290,6 +290,23 @@
         "reviewed_at": "2026-12-07T20:15:43.230Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "hecke_markov_transition proves parts (i)-(iv) over a commutative ring; transition_probabilities now states p_+ = q^2 c_2, p_- = c_2 with c_2 (q^2+1) = 1 summing to 1 and non-negative over any ordered commutative ring."
+      },
+      {
+        "field_hash": {
+          "md": "641b9420b430",
+          "ts": "a3a0ec3be2b8",
+          "lean": "2c4f7dd55dff"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition proves the idempotent identities, p+ + p- = 1, the braid defect p+^2 p- (s1 - s2), tr(x g_n) = z tr(x), z^l for distinct generators and h z^2 + z for s0 s1 s0. Non-negativity and row-stochasticity are the companion theorems transition_probabilities and transition_rowStochastic, not in lean.ref.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1331,6 +1348,25 @@
         "reviewed_sha": "46a559af0035410e71ef14d8b2ee0cb454bfb92a",
         "evidence": "Reads aloud cleanly.",
         "notes": "Separate (non-trap) findings, verified: (1) I recomputed clause (i): e_+ + e_- = 1 and q e_+ - q^{-1} e_- = sigma both hold identically, and e_+/e_- act as 1/0 on the q- and (-q^{-1})-eigenspaces — the algebra is correct. (2) The closing \"Archimedean specialisation. What follows sits on the archimedean side of the substrate wall\" is placed at the END of the block, so \"what follows\" has no referent inside it. Proposed fix: move the note above clause (i), or reword to name the proof block it governs. (3) p_+ = q^2/(q^2+1) equals q/(q+q^{-1}), i.e. the eigenvalue MAGNITUDES normalised by [2]_q — NOT their squares; the sibling rem:hecke-markov-interpretation says \"The amplitudes living on SYT edges square to the Boltzmann weights of the classical chain\", which would give q^4/(q^4+1) = 0.60285 at q_0, against the 0.55198 this block asserts. One of the two statements needs rescoping. (4) The block's own witness computations/probes/hecke-markov-transition-probe.witness.json is pinned at q_0 = 1.10997859555418057528... — the OLD muon value — with q0Anchor null; its p_plus_at_q0 = 0.5519818607310094 against 0.5519818550262051 at the proton compute default. Arithmetically consistent, so a pin-currency defect, not corruption."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "641b9420b430",
+          "ts": "a3a0ec3be2b8",
+          "lean": "2c4f7dd55dff"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.Backing.HeckeMarkovTransition.hecke_markov_transition proves the idempotent identities, p+ + p- = 1, the braid defect p+^2 p- (s1 - s2), tr(x g_n) = z tr(x), z^l for distinct generators and h z^2 + z for s0 s1 s0. Non-negativity and row-stochasticity are the companion theorems transition_probabilities and transition_rowStochastic, not in lean.ref.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

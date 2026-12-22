@@ -73,6 +73,23 @@
         "reviewed_at": "2026-12-08T00:01:05.003Z",
         "reviewed_sha": "4d9f099f131eb66fe0fa11651b349607efedba7c",
         "evidence": "InterfaceKnotMarkovZ.lean:138 proves tr(B_K) = z^p+ (z-h)^p- tr(B_K^vac), the division-free boxed ratio, for any MarkovTrace on a BraidedTower; blocks on strands 3k..3k+2, connectors single generators g_{3k+2}, sigma^-1 = sigma - h from hq. Block separation is disjointBlock_of_braided (HeckeSandwichReduces.lean:301), proved from the Hecke relations; a BraidedTower instance exists. Narrative route (Markov axiom + skein, block multiplicativity, induction) matches. Bar-invariance sections are remarks outside the proposition."
+      },
+      {
+        "field_hash": {
+          "md": "31936c1530c3",
+          "ts": "b1042ad8d56e",
+          "lean": "dcce72704b93"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.Backing.InterfaceKnotMarkovZ.interface_knot_markov_z proves tr(word) = z^{p+} (z - h)^{p-} tr(vacuum word) for 3-strand blocks joined by g or g^-1 on every BraidedTower (instances exist in BraidKnotOctonion/BraidedTowerInstances.lean); this is the boxed ratio without division. I rechecked the block-multiplicativity lemma and the bar identities.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -711,6 +728,25 @@
         "severity": "minor",
         "evidence": "\"The empirical single-block extraction correction operates independently at a different structural level.\" A five-word noun pile-up as subject, an agentless verb, and a predicate that names no level. Nothing in the block says what the correction is, what it corrects, or which level.",
         "notes": "NOT fixed (the sentence names an object defined nowhere in the block, so rewriting it would require the author). Proposed fix: name the correction and its target, or delete the sentence. Separate (non-trap) findings: (1) CONVENTION C, LOAD-BEARING. The final display of the sibling proof gives z explicitly as 1/(q^{1/2} + q^{-1/2}), which AGENTS.md names verbatim as an EXCISED convention-C spelling; canonical convention D is z = q^3/(q^2+1). At the proton pin these are 0.4993203342 and 0.6126880371. The proof block verifies the boxed identity numerically against z_C for four atoms, so the whole verification collapses under D (see the findings on prf:interface-knot-markov-z). (2) uses[] carries the comment \"broken-ref removed (Phase 7): def:ew-interface-knot\", so the interface knot bowtie_K -- the block subject -- has no definition reference at all. (3) The declared computation witness computations/delta-lambda-fr-identity-phase5c.witness.json is about a DIFFERENT quantity: its parameters are q0, h, 3_q_squared, cosh_h and alpha_predicted, with no z, no interface census and no trace ratio. It does not verify this proposition."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "31936c1530c3",
+          "ts": "b1042ad8d56e",
+          "lean": "dcce72704b93"
+        },
+        "result": "pass",
+        "evidence": "QOU.MassTheory.Backing.InterfaceKnotMarkovZ.interface_knot_markov_z proves tr(word) = z^{p+} (z - h)^{p-} tr(vacuum word) for 3-strand blocks joined by g or g^-1 on every BraidedTower (instances exist in BraidKnotOctonion/BraidedTowerInstances.lean); this is the boxed ratio without division. I rechecked the block-multiplicativity lemma and the bar identities.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }
