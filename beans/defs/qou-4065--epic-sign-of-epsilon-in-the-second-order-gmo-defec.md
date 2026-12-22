@@ -1,5 +1,6 @@
 ---
 # qou-4065
+$schema: bean/1.0.0
 title: 'EPIC: Sign of epsilon in the second-order GMO defect'
 status: in-progress
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-fh47
+$schema: bean/1.0.0
 title: 'Re-status docs/picard-lefschetz-plan.md: its KEY RESULT is a 1-of-9 selection against a CODATA-derived target'
 status: in-progress
 type: task

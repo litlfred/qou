@@ -1,5 +1,6 @@
 ---
 # qou-stm1
+$schema: bean/1.0.0
 title: 'Milestone: base ring — every algebraic-side Lean file stated over a commutative ring'
 status: todo
 type: epic

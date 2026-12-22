@@ -1,5 +1,6 @@
 ---
 # qou-htfv
+$schema: bean/1.0.0
 title: 'SM closure: every term derived or named'
 status: todo
 type: epic

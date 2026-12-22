@@ -1,5 +1,6 @@
 ---
 # qou-j79y
+$schema: bean/1.0.0
 title: 'EPIC [Q-Drain-2]: Proof Vacuity, Triviality Oracle & Blind Round-Trip Audit Remediations'
 status: in-progress
 type: epic

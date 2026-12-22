@@ -1,5 +1,6 @@
 ---
 # qou-n24q
+$schema: bean/1.0.0
 title: 'EPIC: Hypercharge bit: discharge the ribbon hypercharge hypothesis'
 status: in-progress
 type: epic

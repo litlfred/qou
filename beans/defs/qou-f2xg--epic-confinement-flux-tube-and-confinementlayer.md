@@ -1,5 +1,6 @@
 ---
 # qou-f2xg
+$schema: bean/1.0.0
 title: 'EPIC: Confinement: flux tube and ConfinementLayer'
 status: in-progress
 type: epic

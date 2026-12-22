@@ -1,5 +1,6 @@
 ---
 # qou-stm2
+$schema: bean/1.0.0
 title: 'Milestone: Coev routing — every transcendental quantity routed through a named conjecture or AdelicStep'
 status: todo
 type: epic

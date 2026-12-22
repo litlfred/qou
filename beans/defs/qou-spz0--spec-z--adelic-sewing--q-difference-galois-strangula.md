@@ -1,5 +1,6 @@
 ---
 # qou-spz0
+$schema: bean/1.0.0
 title: Spec(Z) Adelic Sewing, q-Difference Galois Strangulation, Finite-Ring CA & Emergent q-Spacetime
 status: in-progress
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-swrm
+$schema: bean/1.0.0
 title: 'Milestone: Swarm management (one handover work item per live swarm)'
 status: in-progress
 type: epic

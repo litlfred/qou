@@ -1,5 +1,6 @@
 ---
 # qou-stm3
+$schema: bean/1.0.0
 title: 'Milestone: drained stranglers stay at zero (boundary, MathlibExt namespace, divided powers, AME2020)'
 status: todo
 type: epic

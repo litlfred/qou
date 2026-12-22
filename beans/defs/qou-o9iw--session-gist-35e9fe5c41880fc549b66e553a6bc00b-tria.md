@@ -1,5 +1,6 @@
 ---
 # qou-o9iw
+$schema: bean/1.0.0
 title: 'Session: Gist 35e9fe5c41880fc549b66e553a6bc00b triage & relational quantum pressure gradient'
 status: in-progress
 type: epic

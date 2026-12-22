@@ -1,5 +1,6 @@
 ---
 # qou-dmte
+$schema: bean/1.0.0
 title: 'Dirac twist on modules: land PRs 14764 and 14768, then give CategoricalConnection a real Leibniz constraint'
 status: in-progress
 type: task

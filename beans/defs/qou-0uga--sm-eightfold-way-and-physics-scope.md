@@ -1,5 +1,6 @@
 ---
 # qou-0uga
+$schema: bean/1.0.0
 title: 'Physics: Standard Model and named choices'
 status: in-progress
 type: milestone

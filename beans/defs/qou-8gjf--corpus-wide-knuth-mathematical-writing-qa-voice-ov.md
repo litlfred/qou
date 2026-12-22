@@ -1,5 +1,6 @@
 ---
 # qou-8gjf
+$schema: bean/1.0.0
 title: Corpus-Wide Knuth & Trent Mathematical Writing QA, Voice Overlay (K1-K20), and Authoring Audit Sweep (post folio-assistant-sci#294)
 status: todo
 type: epic

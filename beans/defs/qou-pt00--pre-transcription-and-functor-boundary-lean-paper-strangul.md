@@ -1,5 +1,6 @@
 ---
 # qou-pt00
+$schema: bean/1.0.0
 title: Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Bruguières–Bressler + T5 Archimedean Boundary Organization)
 status: todo
 type: epic

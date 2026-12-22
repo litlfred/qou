@@ -1,5 +1,6 @@
 ---
 # qou-ftqw
+$schema: bean/1.0.0
 title: 'Consolidate the milestone hierarchy to seven milestones (owner: aim for 7)'
 status: completed
 type: task

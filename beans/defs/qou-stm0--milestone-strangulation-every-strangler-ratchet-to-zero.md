@@ -1,5 +1,6 @@
 ---
 # qou-stm0
+$schema: bean/1.0.0
 title: 'Strangulation: exact, constructive, ring-first — every strangler ratchet drains to zero'
 status: todo
 type: milestone

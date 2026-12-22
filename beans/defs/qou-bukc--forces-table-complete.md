@@ -1,5 +1,6 @@
 ---
 # qou-bukc
+$schema: bean/1.0.0
 title: Forces table complete
 status: todo
 type: epic
