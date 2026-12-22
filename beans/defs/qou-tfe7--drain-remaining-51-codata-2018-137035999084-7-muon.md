@@ -2,13 +2,13 @@
 # qou-tfe7
 $schema: bean/1.0.0
 title: Drain Remaining 51 CODATA-2018 137.035999084, 7 Muon 137.035944, and 17 pyhecke Float64 Constants Across Compute Scripts
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-19T07:31:23Z
-updated_at: 2026-12-22T11:57:30Z
+updated_at: 2026-12-22T13:44:07Z
 parent: qou-3l2l
 ---
 
@@ -42,3 +42,5 @@ _2026-12-22T11:54:57Z_ — Claimed by claude/project-thread-y44opg (drain round 
 - pyhecke: no code-level float constant left in `tools/pyhecke/` or `computations/*pyhecke*.py`; every decimal with 5+ digits there is in a docstring.
 **Open owner question:** move `ALPHA_EM_INV` from the CODATA-2018 Cs-recoil value to CODATA 2022 (137.035999177), or keep it. If nobody decides, nothing changes. Released to `todo`.
 Checked against qou `main` at `2a1c31ee84`.
+
+_2026-12-22T13:44:07Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
