@@ -1,15 +1,15 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-02T18:29:04.628473+00:00",
-  "commitSha": "b221c98897d1a4e9a6111fbc14ab83a97a179784",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:09:00.262886+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "rust_gp_symbolically_identical_to_pure_python_hoefsmit",
       "computed": true,
       "expected": true,
       "passed": true,
-      "source": "Whether chi_lambda_via_rust_gp (Rust chi_q_via_gp, one FFI call/word) reassembled to a symbolic Laurent poly equals the pure-Python Hoefsmit matrix product chi_lambda_via_matrix_product EXACTLY (sp.cancel(py-rust)==0) on the 23-crossing production deuteron braid and an A=3 n=9 word, for every partition with dim V_\u03bb \u2264 9. This is the port equivalence gate: the optimisation moves the character compute to Rust with zero change to the answer."
+      "source": "Whether chi_lambda_via_rust_gp (Rust chi_q_via_gp, one FFI call/word) reassembled to a symbolic Laurent poly equals the pure-Python Hoefsmit matrix product chi_lambda_via_matrix_product EXACTLY (sp.cancel(py-rust)==0) on the 23-crossing production deuteron braid and an A=3 n=9 word, for every partition with dim V_λ ≤ 9. This is the port equivalence gate: the optimisation moves the character compute to Rust with zero change to the answer."
     },
     {
       "name": "rust_gp_agrees_at_q0_to_40_digits",
@@ -20,25 +20,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28339,
+  "durationMs": 40475,
   "computation": "derived-chi-catalogue-rust-gp-crosscheck",
   "scriptFile": "derived_chi_catalogue_rust_gp_crosscheck.py",
   "scriptHash": "7e2fec786881",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
   },
-  "description": "Equivalence gate for the Rust-GP port of the derived-chi catalogue: pure-Python Hoefsmit matrix product (chi_lambda_via_matrix_product) vs the Rust Geck\u2013Pfeiffer engine (chi_lambda_via_rust_gp -> pyhecke_native.chi_q_via_gp) on the LONG production braid words (deuteron atom_braid_word_3A(1,1), 23 crossings; an A=3 n=9 word). Both paths are exact-integer, so the two characters agree symbolically (delta = 0) and at q0 to 40+ digits (exactly). Covers the words the main script's Tests 5-7 delegate to Rust and no longer check pure-Python.",
+  "invocation": {
+    "argv": [
+      "computations/derived_chi_catalogue_rust_gp_crosscheck.py"
+    ],
+    "reproduce": "python3 -u computations/derived_chi_catalogue_rust_gp_crosscheck.py"
+  },
+  "description": "Equivalence gate for the Rust-GP port of the derived-chi catalogue: pure-Python Hoefsmit matrix product (chi_lambda_via_matrix_product) vs the Rust Geck–Pfeiffer engine (chi_lambda_via_rust_gp -> pyhecke_native.chi_q_via_gp) on the LONG production braid words (deuteron atom_braid_word_3A(1,1), 23 crossings; an A=3 n=9 word). Both paths are exact-integer, so the two characters agree symbolically (delta = 0) and at q0 to 40+ digits (exactly). Covers the words the main script's Tests 5-7 delegate to Rust and no longer check pure-Python.",
   "data": {
     "crosscheck_dps": 40,
     "max_dim_pure_python": 9,

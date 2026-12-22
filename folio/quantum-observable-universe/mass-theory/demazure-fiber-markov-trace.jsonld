@@ -20,7 +20,7 @@
     "papers/quantum-observable-universe/blocks/prf-demazure-fiber-markov-trace"
   ],
   "cites": [
-    "references/fulton-harris1991",
+    "references/kashiwara1990-duke",
     "references/lecouvey2007",
     "references/macdonald1995"
   ],
@@ -33,7 +33,7 @@
     "wenzl-bridge",
     "crystal-basis-shortcut"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.demazure_trace_at_w0_eq_y_of_ssyt_sum",
+  "leanRef": "qou:Demazure.fiber_trace",
   "text": "demazure-fiber-markov-trace.md",
   "leanSource": "demazure-fiber-markov-trace.lean",
   "provenance": "authored"

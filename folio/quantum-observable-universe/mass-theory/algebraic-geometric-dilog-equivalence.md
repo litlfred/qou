@@ -19,7 +19,7 @@ Under the Archimedean realization $\tau_{\mathrm{arch}}$
 
 2. *(**Asymptotic Bloch–Wigner.**) The asymptotic of the partial
    product under Faddeev's scaling
-   ([Archimedean limit](#conj:dilogarithm-archimedean-limit))
+   ([Archimedean limit](#thm:dilogarithm-archimedean-limit))
    recovers the Bloch–Wigner dilogarithm $D(z)$ at the matched shape
    parameter, so*
 
@@ -76,8 +76,7 @@ schemes.
 **Conjectural standing**
 
 This result is downstream of
-([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)) and
-([Archimedean limit](#conj:dilogarithm-archimedean-limit)), so it is
+([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)), so it is
 necessarily a **conjecture** — propagation of conjectural backing
 forbids promotion to `proposition`/`theorem`.
 

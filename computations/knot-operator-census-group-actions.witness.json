@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-16T10:51:34.635195+00:00",
-  "commitSha": "7859043ba743d0c34bc31cd233ba03d1dbc11960",
+  "computedAt": "2026-12-22T18:15:30.524175+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "writhe_T(2,2)_eq_2m",
@@ -49,25 +49,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 21,
   "computation": "knot-operator-census-group-actions",
   "scriptFile": "knot_operator_census_group_actions.py",
   "scriptHash": "da8a4b037778",
-  "scriptCommitSha": "1fdce2fb1db954f73cd9f904beeb77b7709771e2",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/knot_operator_census_group_actions.py"
+    ],
+    "reproduce": "python3 -u computations/knot_operator_census_group_actions.py"
   },
   "description": "EXPLORATORY census of QOU knot/link operators: writhe (U(1)_framing), Markov-stabilization scaling (B_n->B_{n+1} bridge), Hopf n-independence. All RAW @ 60 dps; no tuning to any observable.",
   "auditOnly": "docs/audits/2026-06-01-knot-operator-census-group-actions.md",

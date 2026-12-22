@@ -565,6 +565,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "473044b694d4",
+          "ts": "41cb6a06023f",
+          "lean": "6c10488295da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:57:28.851Z",
+        "reviewed_sha": "e2d62d92b35a786260ab67af66b72c75b2bd0bc8",
+        "notes": "Parts 1-3 match the three conjuncts of QOU.Archimedean.dilogarithm_limit: ranges, uniformity in x (part 1), distance conditions, limits, and regLog as R_n. The proof block follows archimedeanLimit_uniform, offResonanceArchimedeanLimit and regLog_limit."
       }
     ],
     "milnor-amalgamated-flow": [

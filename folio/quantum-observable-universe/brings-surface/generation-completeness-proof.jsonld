@@ -16,7 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-generation-completeness",
     "papers/quantum-observable-universe/blocks/prop-torus-knot-generators",
-    "papers/quantum-observable-universe/blocks/thm-embeddability-closure"
+    "papers/quantum-observable-universe/blocks/thm-embeddability-closure",
+    "papers/quantum-observable-universe/blocks/prop-alexander-theorem",
+    "papers/quantum-observable-universe/blocks/prop-markov-theorem"
   ],
   "cites": [
     "references/lickorish1997"

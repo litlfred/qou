@@ -29,7 +29,7 @@ Also $\sigma_k J_k J_{k+1} = J_{k+1}\sigma_k^{-1}\,\sigma_k J_k \sigma_k
 = J_{k+1} J_k \sigma_k = J_k J_{k+1}\sigma_k$, using Step 1.
 Hence $P_\ell \in Z(H_n(q))$ for all $1 \le \ell \le n$.
 
-**Step 3: The spectrum on the blocks.** For generic $q$ the block $V_\lambda$ has the [seminormal basis](#prop:hoefsmit-seminormal-form) $\{v_T\}$, indexed by the standard tableaux $T$ of shape $\lambda$. Let $\square_k(T)$ be the cell of $T$ containing $k$. We show by induction on $k$ that
+**Step 3: The spectrum on the blocks.** For generic $q$ the block $V_\lambda$ has the [seminormal basis](#prop:hoefsmit-seminormal-form) $\{v_T\}$, indexed by the standard tableaux $T$ of shape $\lambda$. Let $\square_k(T)$ be the cell of $T$ containing $k$. The claim, proved by induction on $k$, is that
 
 $$
   J_k v_T = q^{2 c(\square_k(T))}\, v_T .
