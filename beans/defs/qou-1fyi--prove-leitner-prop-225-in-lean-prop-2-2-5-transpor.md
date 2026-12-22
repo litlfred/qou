@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-12T02:50:02Z
-updated_at: 2026-12-22T13:08:27Z
+updated_at: 2026-12-22T13:11:18Z
 parent: qou-rtxm
 ---
 
@@ -15,3 +15,8 @@ Demoted to conj:cohomologous in PR 13708 because the Lean proof is sorry (Pendin
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed by backlog lane 2 (evening): transport of a deformation along 1 - lambda phi, over any commutative ring, through sequences with the shift operator.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Proved in Lean: Leitner2005/Thesis/Transport.lean, prop_2_2_5 (every order n up to infinity, 2 invertible, alternating bracket) from Transport.exists_deformation_iff (any commutative ring: cohomologous infinitesimals lift to the same orders). Axioms propext, Classical.choice, Quot.sound; the sorry in Pending.lean is gone. The block is a proposition again, as the 2026-12-12 ruling asks once the Lean proof exists, with a written proof block. On branch lane2-markov-weights, stays in progress until merged.
