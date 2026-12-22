@@ -7,6 +7,9 @@ import Mathlib.RingTheory.SimpleRing.Matrix
 import Mathlib.RingTheory.HopfAlgebra.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Algebra.Star.Subalgebra
+import MathlibExt.TangentHopfAlgebra
+
+set_option autoImplicit false
 
 /-!
 # QOU.DescentLemma — Descent along the brane tower
@@ -459,6 +462,64 @@ theorem descentCompression_hopf_intertwines {ι : Type*} (r : A →ₐ[R] B) (�
     (hopf_r_equivariant r ℓ hrl hΔr hSr) (hopf_l_equivariant ℓ hΔl hSl) s u v φ
 
 end HopfAction
+
+/-! ### The brane tower itself (proof Step 1)
+
+The hypotheses above are met by the tower `A₀ = A`, `Aₙ₊₁ = T(Aₙ) = Sym(Ω¹)` of any
+commutative Hopf algebra: `TangentAlgebra.tower` constructs every level as a commutative Hopf
+algebra and `ℓₙ`, `rₙ` as Hopf maps with `rₙ ∘ ℓₙ = id`. So the two theorems below have no
+hypothesis on the levels or on the maps. -/
+
+section Tower
+open TangentAlgebra TensorProduct
+universe w v
+variable {R : Type w} [CommRing R] (A : CommHopf.{w, v} R) (n : ℕ)
+
+/-- `rₙ ∘ ℓₙ = id` for the tangent tower, as linear maps. -/
+theorem tower_retraction :
+    (towerRetr A n : (tower A (n + 1)).carrier →ₗ[R] (tower A n).carrier) ∘ₗ
+      (towerIncl A n : (tower A n).carrier →ₗ[R] (tower A (n + 1)).carrier) = LinearMap.id :=
+  LinearMap.ext (towerRetr_towerIncl A n)
+
+/-- **Descent along the brane tower is a surjective algebra homomorphism** on the
+block-diagonal endomorphisms, at every level, for every commutative Hopf algebra `A`. -/
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Steps 1 and 3
+theorem tower_descentHom_surjective :
+    Function.Surjective (descentHom (tower_retraction A n)) :=
+  descentHom_surjective (tower_retraction A n)
+
+/-- **On a commutative Hopf algebra the adjoint action is trivial**: `ad_h = ε(h)`. -/
+theorem adEnd_of_comm {B : Type*} [CommRing B] [HopfAlgebra R B] (h : B) :
+    adEnd h = Coalgebra.counit (R := R) h • (1 : Module.End R B) := by
+  ext a
+  have key : ∀ t : B ⊗[R] B, adCore a t =
+      LinearMap.mul' R B ((HopfAlgebra.antipode R).lTensor B t) * a := by
+    intro t
+    induction t using TensorProduct.induction_on with
+    | zero => simp [adCore]
+    | tmul x y => simp [adCore, mul_right_comm]
+    | add s t hs ht => simp only [adCore, map_add, add_mul] at *; rw [hs, ht]
+  change adCore a (Coalgebra.comul (R := R) h) = _
+  rw [key, HopfAlgebra.mul_antipode_lTensor_comul_apply]
+  simp [Algebra.smul_def]
+
+/-- **Descent along the brane tower intertwines the Hopf adjoint actions**, at every level.
+By `adEnd_of_comm` these actions are scalars here, so on the tower this is automatic; the
+statement with content is `descentCompression_hopf_intertwines`. -/
+-- Ref: [leitner2026] §3 Lifting and Descent, descent-lemma-proof Step 4
+theorem tower_descent_intertwines {ι : Type*} (s : Finset ι)
+    (u v : ι → (tower A n).carrier) (φ : Module.End R (tower A (n + 1)).carrier) :
+    let ℓ := (towerIncl A n : (tower A n).carrier →ₐ[R] (tower A (n + 1)).carrier)
+    let r := (towerRetr A n : (tower A (n + 1)).carrier →ₐ[R] (tower A n).carrier)
+    descentCompression ℓ.toLinearMap r.toLinearMap
+        (∑ i ∈ s, adEnd (ℓ (u i)) * φ * adEnd (ℓ (v i))) =
+      ∑ i ∈ s, adEnd (u i) * descentCompression ℓ.toLinearMap r.toLinearMap φ * adEnd (v i) :=
+  descentCompression_hopf_intertwines _ _ (tower_retraction A n)
+    (CoalgHomClass.map_comp_comul (towerRetr A n)) (LinearMap.ext (towerRetr_antipode A n))
+    (CoalgHomClass.map_comp_comul (towerIncl A n)) (LinearMap.ext (towerIncl_antipode A n))
+    s u v φ
+
+end Tower
 
 /-! ### The archimedean realisation: a surjective `*`-homomorphism
 
