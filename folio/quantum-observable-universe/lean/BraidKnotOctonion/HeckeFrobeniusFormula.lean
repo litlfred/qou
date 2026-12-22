@@ -75,6 +75,25 @@ theorem stepWeight : StepWeight (stepU q) := by
     - stepU q (s + t) * (stepU q t * (1 - b)) * h1 - stepU q (s + t) * h2
     + stepU q (s + t) * stepU q t * h1 + stepU q s * stepU q (s + t) * h2
 
+/-! ## Characters -/
+
+/-- The character `χ^μ` of the seminormal representation on the module spanned by the standard
+tableaux of shape `μ`. -/
+noncomputable def character (n : ℕ) {μ : YoungDiagram} (hN : μ.cells.card = n + 1)
+    (y : Hecke K q qi n) : K :=
+  LinearMap.trace K (StandardYoungTableau μ → K) (seminormalRepEndOf q qi hqi hq n hN y)
+
+theorem character_eq (n : ℕ) {μ : YoungDiagram} (hN : μ.cells.card = n + 1) (y : Hecke K q qi n) :
+    character qi hqi hq n hN y = (seminormalRepOf q qi hqi hq n hN y).trace := by
+  rw [character, LinearMap.trace_eq_matrix_trace K (Pi.basisFun K (StandardYoungTableau μ)),
+    LinearMap.toMatrix_eq_toMatrix']
+  exact congrArg _ (LinearMap.toMatrixAlgEquiv'.apply_symm_apply _)
+
+theorem character_eq_sum (n : ℕ) {μ : YoungDiagram} (hN : μ.cells.card = n + 1)
+    (y : Hecke K q qi n) :
+    character qi hqi hq n hN y = ∑ T, seminormalRepOf q qi hqi hq n hN y T T :=
+  character_eq qi hqi hq n hN y
+
 /-! ## Sums over the box of the largest entry -/
 
 variable {R : Type*} [CommRing R] [Algebra K R]
@@ -109,7 +128,8 @@ theorem diag_succ (n : ℕ) (b : Bool) (y : Hecke K q qi n) {μ : YoungDiagram}
         genMat q (n + 1) (by omega) (by omega) := by
       rw [seminormalRepOf_σ]; rfl
     simp only [nextGen, if_true]
-    rw [map_mul, hg, Matrix.mul_apply]
+    rw [map_mul, hg]
+    refine Eq.trans (b := ∑ S, _ * _) rfl ?_
     refine (sum_eq_single T (fun S _ hST => ?_) (fun h => absurd (mem_univ T) h)).trans ?_
     · by_cases hc : cellOf S (n + 2) = cellOf T (n + 2)
       · rw [genMat_eq_zero_of_cellOf_succ_eq q (by omega) (by omega) hST hc, mul_zero]
@@ -130,7 +150,8 @@ theorem diag_succ_left (n : ℕ) (b : Bool) (y : Hecke K q qi n) {μ : YoungDiag
         genMat q (n + 1) (by omega) (by omega) := by
       rw [seminormalRepOf_σ]; rfl
     simp only [nextGen, if_true]
-    rw [map_mul, hg, Matrix.mul_apply]
+    rw [map_mul, hg]
+    refine Eq.trans (b := ∑ S, _ * _) rfl ?_
     refine (sum_eq_single T (fun S _ hST => ?_) (fun h => absurd (mem_univ T) h)).trans ?_
     · by_cases hc : cellOf S (n + 2) = cellOf T (n + 2)
       · rw [genMat_eq_zero_of_cellOf_succ_eq q (by omega) (by omega) hST.symm hc.symm, zero_mul]
@@ -204,8 +225,8 @@ theorem boxSum_one (f : YoungDiagram → ℕ × ℕ → R) (r : ℕ × ℕ) :
       rwa [L.2] at this
     have hadd : addCellOrSelf (eraseCorner L.1 c.1 c.2) c.1 = L.1 := by
       rw [addCellOrSelf_of (isAddableCell_eraseCorner c.1 c.2), addCell_eraseCorner]
-    rw [show (branchEquiv (μ := L.1) hμ ⟨c, S⟩) = insertMax c.1 c.2 S from rfl, htop, hadd, map_one,
-      Matrix.one_apply_eq, map_one, one_mul]
+    rw [show (branchEquiv (μ := L.1) hμ ⟨c, S⟩) = insertMax c.1 c.2 S from rfl, htop, hadd, map_one]
+    simp
   have hb : (⊥ : YoungDiagram).cells.card = 0 := by rw [YoungDiagram.cells_bot]; rfl
   have hcard : Fintype.card (StandardYoungTableau (⊥ : YoungDiagram)) = 1 :=
     numStandardYoungTableaux_bot
@@ -429,32 +450,37 @@ theorem isRegular_X_sub_X {i j : Fin N} (h : i ≠ j) :
     rw [← hinv a, ← hinv b, MvPolynomial.isRegular_X.left h1]
   exact ⟨hl, hl.right_of_commute (Commute.all _)⟩
 
+/-- The Vandermonde alternant is regular if the differences of its variables are. -/
+theorem isRegular_alt_stair_of {S : Type*} [CommRing S] : ∀ {N : ℕ} (x : Fin N → S),
+    (∀ i j, i ≠ j → IsRegular (x i - x j)) → IsRegular (alt x (stair N))
+  | 0, x, _ => by rw [alt_zero]; exact isRegular_one
+  | N + 1, x, h => by
+    rw [alt_stair_succ]
+    exact (IsRegular.prod fun i _ => h _ _ (Fin.succ_ne_zero i)).mul
+      (isRegular_alt_stair_of (Fin.tail x) fun i j hij => h _ _ fun e => hij (Fin.succ_injective _ e))
+
 theorem isRegular_alt_stair :
-    IsRegular (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) (stair N)) := by
-  have h : alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) (stair N) =
-      ∏ i : Fin N, ∏ j ∈ Ioi i, (MvPolynomial.X j - MvPolynomial.X i) := Matrix.det_vandermonde _
-  rw [h]
-  exact IsRegular.prod fun i _ => IsRegular.prod fun j hj =>
-    isRegular_X_sub_X (ne_of_gt (mem_Ioi.1 hj))
+    IsRegular (alt (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) (stair N)) :=
+  isRegular_alt_stair_of _ fun _ _ => isRegular_X_sub_X
 
 /-! ## The theorem -/
 
 /-- **The Frobenius formula**, for the product of the generators `σ_i` with `b i`. -/
 theorem frobenius_formula (left b : ℕ → Bool) (n : ℕ) (x : Fin N → K) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
-        (seminormalRepOf q qi hqi hq n L.2 (word q qi left b n)).trace * bsum L.1 N x =
+        character qi hqi hq n L.2 (word q qi left b n) * bsum L.1 N x =
       runProd q qi x b n 0 := by
   have h : ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
-      MvPolynomial.C (seminormalRepOf q qi hqi hq n L.2 (word q qi left b n)).trace *
+      MvPolynomial.C (character qi hqi hq n L.2 (word q qi left b n)) *
         bsum L.1 N (MvPolynomial.X : Fin N → MvPolynomial (Fin N) K) =
       runProd (MvPolynomial.C q) (MvPolynomial.C qi) MvPolynomial.X b n 0 := by
     refine isRegular_alt_stair.left ?_
     simp only
     rw [← MvPolynomial.algebraMap_eq, ← boxSum_word qi hqi hq, boxSum, mul_sum]
     refine sum_congr rfl fun L _ => ?_
-    rw [Matrix.trace, map_sum, sum_mul, mul_sum]
+    rw [character_eq_sum, map_sum, sum_mul, mul_sum]
     refine sum_congr rfl fun T _ => ?_
-    rw [walkF, pow_zero, one_mul, walkAt_zero, altOf_eq, ← bsum_eq_ite, Matrix.diag_apply]
+    rw [walkF, pow_zero, one_mul, walkAt_zero, altOf_eq, ← bsum_eq_ite]
     ring
   have h2 := congrArg (MvPolynomial.eval x) h
   simpa only [map_sum, map_mul, MvPolynomial.eval_C, map_bsum, map_runProd, MvPolynomial.eval_X]
@@ -510,7 +536,7 @@ blocks with `m_1, …, m_ℓ` consecutive generators, that is with `μ_i = m_i +
 `∑_{λ ⊢ n+1} χ^λ(γ_μ) s_λ(x) = ∏_i q̃_{μ_i}(x)`. -/
 theorem frobenius_formula_blocks (left : ℕ → Bool) (l : List ℕ) (n : ℕ) (hl : size l = n + 1) (x : Fin N → K) :
     ∑ L : {ρ : YoungDiagram // ρ.cells.card = n + 1},
-        (seminormalRepOf q qi hqi hq n L.2 (word q qi left (bits l) n)).trace * bsum L.1 N x =
+        character qi hqi hq n L.2 (word q qi left (bits l) n) * bsum L.1 N x =
       (l.map fun m => ramPoly q qi (m + 1) x).prod := by
   rw [frobenius_formula]
   cases l with
