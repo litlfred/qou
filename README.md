@@ -1,6 +1,7 @@
 # Quantum Observable Universe
 
-[![Build site](https://github.com/litlfred/qou/actions/workflows/build.yml/badge.svg)](https://github.com/litlfred/qou/actions/workflows/build.yml)
+[![Site](https://github.com/litlfred/qou/actions/workflows/site-publish.yml/badge.svg?branch=main)](https://github.com/litlfred/qou/actions/workflows/site-publish.yml)
+[![Paper PDF](https://github.com/litlfred/qou/actions/workflows/paper-pdf.yml/badge.svg?branch=main)](https://github.com/litlfred/qou/actions/workflows/paper-pdf.yml)
 
 A formal mathematics paper exploring the Quantum Observable Universe (QOU)
 with machine-checked **Lean 4** formalization, **content-object architecture**
@@ -37,7 +38,7 @@ Content is organized as **atomic knowledge units** — each definition,
 theorem, remark, or proof is a self-contained file triple:
 
 ```
-content/<paper>/<chapter>/
+folio/<paper>/<chapter>/
   <block>.ts    ← Typed manifest (kind, label, dependencies, metadata)
   <block>.md    ← Narrative content (Markdown + TeX snippets)
   <block>.lean  ← Lean 4 formalization (when required by block kind)
@@ -45,7 +46,7 @@ content/<paper>/<chapter>/
 
 The pipeline validates content objects against Zod schemas, checks
 cross-references, renders LaTeX, and runs AST validation before
-producing `chapters/*.tex` output. LaTeX is a **rendering target**,
+producing the LaTeX chapters. LaTeX is a **rendering target**,
 not the source of truth.
 
 ## Contents
@@ -54,8 +55,8 @@ One section per paper in the folio.  The **Source** column links to the
 content objects; the **PDF** column links to the published standalone build,
 and shows `—` for a chapter that has not been published.
 
-<!-- Generated — regenerate with `readme_sync` (MCP) or, from the platform
-     checkout, `bun run readme:sync`.  Edits between any `folio:*:begin` /
+<!-- Generated — `.github/workflows/readme-sync.yml` regenerates every
+     marked section after each paper build. By hand: `bun run cat readme:sync`.  Edits between any `folio:*:begin` /
      `folio:*:end` pair in this file are lost; everything else is authored
      prose and is never touched. -->
 
@@ -753,54 +754,23 @@ repository**, and the link column resolves for anyone with repository access
 blob/tree URLs rather than `litlfred.github.io` ones.  GitHub renders PDFs,
 SVGs and JSON inline.
 
-> **The rendered GitHub Pages site is DEPRECATED (owner, 2026-09-27), and the
-> `litlfred.github.io/qou/` column has been dropped from this table.** It was
-> not a working surface: measured on 2026-09-27, the `gh-pages` head is
-> **2026-07-08** (*"deploy: update PDF with \pm error formatting"*), so the
-> rendered column advertised an 81-day-old snapshot as though it were current.
->
-> **It is dormant rather than unrefreshable, and an earlier draft of this note
-> got that wrong.** The paper build still has a live producer: the platform's
-> `publish.yml`, reached from `.github/workflows/build.yml` and pinned to
-> `.folio-assistant-pin`. It is `workflow_dispatch`-only and nobody has
-> dispatched it since 2026-06-30. What genuinely has no producer left is the
-> `lean/` subtree — `doc-gen4.yml` (461 runs, last conclusion `failure`,
-> 2026-06-30) is deprecated to `fsh-guts/deprecated/workflows/`.
->
-> **The branch itself is NOT removed and the links below still work.** It stays
-> as a file store: ~3,000 files under `lean/` (the doc-gen4 render), ~7,300 under `drafts/`, plus the
-> paper PDFs and manifests.  Deleting it would break every chapter-PDF link in
-> the table further up this README, which is why the deprecation stops at the
-> rendering.
+The same branch is served as the site,
+[litlfred.github.io/qou](https://litlfred.github.io/qou/), which
+`site-publish.yml` and `paper-pdf.yml` rebuild from `main` every hour when it
+changed.
 
 | Artefact | On `gh-pages` (any collaborator) |
 |----------|----------------------------------|
 | Folio landing page | [index.html](https://github.com/litlfred/qou/blob/gh-pages/index.html) |
-| Paper viewer | [papers/quantum-observable-universe/](https://github.com/litlfred/qou/tree/gh-pages/papers/quantum-observable-universe) |
-| Paper (PDF) | [quantum-observable-universe.pdf](https://github.com/litlfred/qou/blob/gh-pages/quantum-observable-universe.pdf) |
-| Lean interactive docs | [lean/](https://github.com/litlfred/qou/tree/gh-pages/lean) |
-| Schema docs (TypeDoc) | [schema-docs/](https://github.com/litlfred/qou/tree/gh-pages/schema-docs) |
-| Python API docs | [python-api/](https://github.com/litlfred/qou/tree/gh-pages/python-api) |
-| Rust API docs | [rust-api/](https://github.com/litlfred/qou/tree/gh-pages/rust-api) |
-| Axiom / Gap Report | [axiom-report.txt](https://github.com/litlfred/qou/blob/gh-pages/axiom-report.txt) |
-| Dependency Graph | [dependency-graph.svg](https://github.com/litlfred/qou/blob/gh-pages/dependency-graph.svg) |
-| Proof Objects Manifest | [proof-objects.json](https://github.com/litlfred/qou/blob/gh-pages/proof-objects.json) |
-| Glossary | [glossary.json](https://github.com/litlfred/qou/blob/gh-pages/glossary.json) |
-| Feature branch drafts | [drafts/](https://github.com/litlfred/qou/tree/gh-pages/drafts) |
-
-> The **Blueprint** row and the `docs/` row that used to sit here have been
-> removed: neither `blueprint/` nor `docs/` exists on `gh-pages`, so both
-> links were dead in either column.  The Lean docs are published at
-> `lean/` (index `lean/index.html`), which is what the row above points at. They
-> were rebuilt 2026-10-11 with doc-gen4, pruned to the QOU, UGB and Leitner2005
-> modules and wrapped in the harness navbar; until then they sat at `lean/docs/`
-> and covered only 27 of those modules.
->
-> `docs/` is still absent, and now deliberately so — `docs-site.yml` builds the
-> Jekyll docs site and uploads it as a **workflow artifact**; its gh-pages
-> write step was removed with this deprecation.  It had never fired: the step
-> was gated `if: inputs.publish` with `default: false`, and across all 5 runs
-> of that workflow no `docs/` directory was ever created on the branch.
+| Papers: PDF, per-chapter PDFs, flattened LaTeX | [papers/](https://github.com/litlfred/qou/tree/gh-pages/papers) |
+| PDF build status | [papers/status.json](https://github.com/litlfred/qou/blob/gh-pages/papers/status.json) |
+| Glossary (PDF) | [glossary.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/glossary.pdf) |
+| Lean library | [en/lean/](https://github.com/litlfred/qou/tree/gh-pages/en/lean) |
+| Python API docs | [en/python-api/](https://github.com/litlfred/qou/tree/gh-pages/en/python-api) |
+| Rust API docs | [en/rust-api/](https://github.com/litlfred/qou/tree/gh-pages/en/rust-api) |
+| Accuracy pages | [en/accuracy/](https://github.com/litlfred/qou/tree/gh-pages/en/accuracy) |
+| Simulators | [simulators/](https://github.com/litlfred/qou/tree/gh-pages/simulators) |
+| Previews of open pull requests | [branches/](https://github.com/litlfred/qou/tree/gh-pages/branches) |
 
 ## Libraries
 
@@ -812,7 +782,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 |---|---|---|
 | [`qou-substrate`](tools/qou-substrate/) | `tools/qou-substrate/` | Substrate parameter `q_0`, mpmath 50-dps precision discipline, `WitnessBuilder`. The 1.1k-LOC foundation — 7 in-repo direct importers (≈67 % transitive, via `pyhecke`). |
 | [`pyhecke`](tools/pyhecke/) | `tools/pyhecke/` | Hecke algebra, Gram matrix, Markov trace, tower binding. Primary domain library — 19 in-repo direct importers. |
-| [`pyhecke-native`](tools/pyhecke-native/) | `tools/pyhecke-native/` | PyO3 bindings into `hecke-engine` for Rust-accelerated Markov trace. 15 in-repo direct importers. |
+| [`pyhecke-native`](crates/pyhecke-native/) | `crates/pyhecke-native/` | PyO3 bindings into `hecke-engine` for Rust-accelerated Markov trace. 15 in-repo direct importers. |
 | [`qou-mass`](qou-mass/) | `qou-mass/` | High-level facade: `predict("4He")`, `compute_tr_M(Z, N)`, `canonical_braid(Z, N)`. Ships vendored per-Z shards; alpha (`v0.1.0a1`). Canonical wiring example: [`computations/qou_mass_canonical_wiring_example.py`](computations/qou_mass_canonical_wiring_example.py). |
 | [`witness-schema`](schemas/witness-schema/) | `schemas/witness-schema/` | Pydantic v2 models for the `*.witness.json` interchange format (Python). Also JSON Schema + Zod (TypeScript). |
 
@@ -821,36 +791,35 @@ The compute pipeline is layered into reusable packages so external researchers c
 | Package | Source | Role |
 |---|---|---|
 | `@litlfred/witness-schema` | `schemas/witness-schema/js/` | Zod schemas + JSON Schema for `*.witness.json` (Node, Deno, Bun, browser). |
-| `@litlfred/hecke-engine-node` | `tools/hecke-engine-node/` | napi-rs native bindings into `hecke-engine` (Node.js, server-side). |
-| `@litlfred/hecke-engine-wasm` | `tools/hecke-engine-wasm/` | wasm-bindgen build of `hecke-engine` for in-browser symbolic compute. |
+| `@litlfred/hecke-engine-node` | `crates/hecke-engine-node/` | napi-rs native bindings into `hecke-engine` (Node.js, server-side). |
+| `@litlfred/hecke-engine-wasm` | `crates/hecke-engine-wasm/` | wasm-bindgen build of `hecke-engine` for in-browser symbolic compute. |
 
 ### Rust (crates)
 
 | Crate | Source | Role |
 |---|---|---|
-| `hecke-engine` | `tools/hecke-engine/` | Gröbner-Shirshov reducer, Gram matrix, Hoefsmit seminormal, Markov-trace, Wenzl LR, Clarabel SDP backend (opt-in). Currently path-only (not on crates.io due to Clarabel fork + MPFR system deps). |
-| `pyhecke-native` | `tools/pyhecke-native/` | PyO3 binding crate (built into the `pyhecke-native` PyPI wheel). |
-| `hecke-engine-wasm` | `tools/hecke-engine-wasm/` | WASM-bindgen crate, MPFR-free surface. |
+| `hecke-engine` | `crates/hecke-engine/` | Gröbner-Shirshov reducer, Gram matrix, Hoefsmit seminormal, Markov-trace, Wenzl LR, Clarabel SDP backend (opt-in). Currently path-only (not on crates.io due to Clarabel fork + MPFR system deps). |
+| `pyhecke-native` | `crates/pyhecke-native/` | PyO3 binding crate (built into the `pyhecke-native` PyPI wheel). |
+| `hecke-engine-wasm` | `crates/hecke-engine-wasm/` | WASM-bindgen crate, MPFR-free surface. |
 
 ## Project Structure
 
 | Path | Description |
 |------|-------------|
-| `content/` | **Authoritative content objects** (`.ts` + `.md` + `.lean` triples) |
+| `folio/<paper>/` | **Authoritative content objects** (`.ts` + `.md` + `.lean` triples) |
 | `folio/schema/` | Type system, Zod schemas, builder functions |
-| `content/pipeline/` | Validation, rendering, build pipelines |
+| `folio/pipeline/` | Folio-specific audits; validation, rendering and build pipelines come from the platform |
 | `folio/quantum-observable-universe/` | Main paper — chapters, appendices, Lean |
 | `folio/quantum-observable-universe/lean/` | Lean 4 formalization (`lakefile.toml`, `QOU/`) |
 | `folio-assistant/` | Platform: MCP server, auth, viewer, chat UI |
-| `folio-assistant/viewer/` | Paper viewer SPA + Pyodide cache |
 | `fsh-guts/deprecated/` | PARKED pre-Skills/Tools client-side rendering: the 11 interactive HTML/WebGL simulators and `ruby-3d-viewer.html`. Moved 2026-09-26 on owner ruling (static just-the-docs render instead); kept, not deleted — "we can pull out later if we need". |
 | `computations/` | Python compute scripts + `*.witness.json` (in-repo Layer 3) |
 | `qou-mass/` | `qou-mass` PyPI package — external-researcher facade (Layer 3 alt.) |
 | `tools/qou-substrate/` | `qou-substrate` PyPI package — q₀, precision, WitnessBuilder (Layer 2a) |
 | `tools/pyhecke/` | `pyhecke` PyPI package — Hecke/Gram/trace (Layer 2b) |
-| `tools/pyhecke-native/` | `pyhecke-native` PyPI wheel — PyO3 → hecke-engine |
-| `tools/hecke-engine/` | `hecke-engine` Rust crate — canonical compute core (Layer 1) |
-| `tools/hecke-engine-{wasm,node,r,jvm,c}/` | Multi-language bindings of `hecke-engine` |
+| `crates/pyhecke-native/` | `pyhecke-native` PyPI wheel — PyO3 → hecke-engine |
+| `crates/hecke-engine/` | `hecke-engine` Rust crate — canonical compute core (Layer 1) |
+| `crates/hecke-engine-{wasm,node,jvm,c}/`, `tools/hecke-engine-r/` | Multi-language bindings of `hecke-engine` |
 | `schemas/witness-schema/` | `witness-schema` PyPI + npm — cross-language `*.witness.json` schemas |
 | `blueprint/src/` | LeanBlueprint source (dependency graph) |
 | `deploy/` | Only the two owner-protected OAuth whitelists; the Hetzner deployment was retired 2026-11-29 to `fsh-guts/deprecated/hetzner-deploy/` |
@@ -858,7 +827,6 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `.claude/skills/` | AI skill definitions (local + synced packages) |
 | `scripts/` | Build, setup, and utility scripts |
 | `main.tex` | LaTeX preamble (rendering target, not source of truth) |
-| `chapters/*.tex` | Generated LaTeX chapters (from content pipeline) |
 | `references.bib` | Auto-generated BibTeX (source: `folio/schema/references.ts`) |
 | `home_page/` | Jekyll landing page for GitHub Pages |
 
@@ -900,18 +868,12 @@ The compute pipeline is layered into reusable packages so external researchers c
 
 ## Building
 
-### Content validation and LaTeX generation
+### Content validation and paper build
 
 ```bash
-bun install                          # Install dependencies (root + content/)
+bun install                          # Install dependencies (root + mounted platform layers)
 bun run scripts/run-validate.ts folio/quantum-observable-universe   # Validate content objects
-bun run build:content                # Generate chapters/*.tex from content objects
-```
-
-### Paper compilation
-
-```bash
-latexmk -pdf main.tex               # Compile PDF from generated LaTeX
+bash scripts/build-paper-pdf.sh       # Render LaTeX from the content objects and build the PDF
 ```
 
 ### Lean formalization
