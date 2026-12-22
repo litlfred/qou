@@ -4201,6 +4201,9 @@
   "QOU/StandardModel/CompositeT29ThresholdInstability.lean": {
    "stage": 4
   },
+  "QOU/StandardModel/ConjugateSectorMassAllN.lean": {
+   "stage": 3
+  },
   "QOU/StandardModel/ElectronTwoOneInvolution.lean": {
    "stage": 4
   },
