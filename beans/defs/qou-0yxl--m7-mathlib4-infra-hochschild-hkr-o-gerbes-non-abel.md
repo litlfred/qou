@@ -2,7 +2,7 @@
 # qou-0yxl
 $schema: bean/1.0.0
 title: 'M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel & Conic SDP Duality'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - homological-algebra
     - convex-duality
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T16:46:39Z
 parent: qou-dxbw
 ---
 
@@ -104,3 +104,7 @@ Slice chosen: finite LP strong duality, so that `HasFiniteLPDuality` (ToricConic
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 claimed: finite LP strong duality slice
+Proved in Lean, not yet in the repo: QOU.BraidKnot.OperatorSelectionLP.nonempty_hasFiniteLPDuality_iff (HasFiniteLPDuality is inhabited exactly when the primal is feasible and bounded below), with attainment of the minimum from closedness of finitely generated cones. Compiles on v4.24 with no sorry; axioms propext, Classical.choice, Quot.sound. File kept at /mnt/project-files/lp-strong-duality/OperatorSelectionStrongDuality.lean until the owner answers the card for the math PR. The rest of M7 (gerbes, Carleman, q-Borel, conic SDP) is not covered by this claim.
+Session: https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
