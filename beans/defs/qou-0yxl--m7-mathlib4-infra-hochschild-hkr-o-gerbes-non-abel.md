@@ -11,7 +11,7 @@ tags:
     - homological-algebra
     - convex-duality
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T16:46:39Z
+updated_at: 2026-12-22T18:03:25Z
 parent: qou-dxbw
 ---
 
@@ -108,3 +108,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 ## 2026-12-22 claimed: finite LP strong duality slice
 Proved in Lean, not yet in the repo: QOU.BraidKnot.OperatorSelectionLP.nonempty_hasFiniteLPDuality_iff (HasFiniteLPDuality is inhabited exactly when the primal is feasible and bounded below), with attainment of the minimum from closedness of finitely generated cones. Compiles on v4.24 with no sorry; axioms propext, Classical.choice, Quot.sound. File kept at /mnt/project-files/lp-strong-duality/OperatorSelectionStrongDuality.lean until the owner answers the card for the math PR. The rest of M7 (gerbes, Carleman, q-Borel, conic SDP) is not covered by this claim.
 Session: https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
+
+2026-12-22: LP strong duality slice goes in with issue #17476 (nonempty_hasFiniteLPDuality_iff).

@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-22T17:08:35Z
+updated_at: 2026-12-22T18:03:25Z
 parent: qou-rtxm
 ---
 
@@ -72,3 +72,5 @@ Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/s
 ## 2026-12-22: re-measured on main 63191e01e9
 The KnotFactor files in lean/ except the Transcendental/Core one, knot_mass_unified, six_term_mass_formula_complete and hoefsmit_scattering_pipeline carry no real type in code. KeystoneC2QDimTranspose compiles unchanged over any field, but the base-ring audit rejects that port (field-class 0 to 5), so it needs the ring form of the QPartitionCombinatorics bracket, the same blocker as qou-xbyp. Still over the reals: QBetaWenzlDecomposition (inherits q^(1/2)) and the library hoefsmit_seminormal_form (a class with square roots).
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+2026-12-22: see issue #17476 for the generic-ring slice.

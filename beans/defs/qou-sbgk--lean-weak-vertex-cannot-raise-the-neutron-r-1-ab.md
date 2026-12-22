@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T18:03:25Z
 parent: qou-10v9
 ---
 
@@ -28,3 +28,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+2026-12-22: counting bound goes in with issue #17476. Still open: per-word values and W* invariance.

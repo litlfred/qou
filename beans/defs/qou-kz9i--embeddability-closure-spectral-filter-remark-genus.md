@@ -8,7 +8,7 @@ priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:53Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T18:03:25Z
 parent: qou-uisz
 ---
 
@@ -29,3 +29,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+## 2026-12-22 resolved, waiting on the merge
+Owner cards 17:52Z then 18:02Z ("Prove it in the remark"): by def:localized-knot every knot admits the structure, with the unit as its point, so the hypothesis is gone and the genus bound stands as its own condition. Issue #17476. Follow-up seen: genus-filtration-ideal-derivation.md uses "localized knot structure on Σ_g" in a relative sense that the definition does not give.

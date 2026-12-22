@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T19:52:04Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T18:03:25Z
 parent: b9cj
 ---
 
@@ -25,3 +25,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+2026-12-22: finite part becomes prop:blockwise-functional-calculus (issue #17476). Still open: the archimedean part of the conjecture.

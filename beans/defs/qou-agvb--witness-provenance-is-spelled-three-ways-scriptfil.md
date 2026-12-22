@@ -2,14 +2,14 @@
 # qou-agvb
 $schema: bean/1.0.0
 title: Witness provenance is spelled THREE ways (scriptFile / computation / producer) — 139 live witnesses carry none; every orphan count so far keyed on one field
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-30T13:03:01Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T18:03:25Z
 parent: qou-5vkl
 ---
 
@@ -139,3 +139,5 @@ Lists: /mnt/project-files/ad4t-triage-2026-12-19/agvb/.
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22: claimed (thread "Clear stalled milestone items, part 1").

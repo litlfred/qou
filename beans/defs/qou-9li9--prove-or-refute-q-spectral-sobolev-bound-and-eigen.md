@@ -9,7 +9,7 @@ tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:43Z
-updated_at: 2026-12-22T16:06:12Z
+updated_at: 2026-12-22T18:03:25Z
 parent: b9cj
 ---
 
@@ -31,3 +31,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claimed
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
+
+2026-12-22: part (b) bounds become prop:q-integer-square-bounds (issue #17476). Still open: unitary equivalence of the completed 1-forms with the q-Fourier model.
