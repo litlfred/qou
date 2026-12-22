@@ -607,6 +607,9 @@ import MathlibExt.SeparatedIndex
 import MathlibExt.SeparatedRepresentation
 import MathlibExt.SeparatedWronskian
 import MathlibExt.SheafCohomologyVanishing
+import MathlibExt.QHolonomic.Summation
+import MathlibExt.QHolonomic.Elimination
+import MathlibExt.QHolonomic.Multisum
 import MathlibExt.SL2BinaryForms
 import MathlibExt.SL2ClebschGordan
 import MathlibExt.Sl2Classification
@@ -2114,6 +2117,8 @@ import QOU.MassTheory.ColorTubeSpectralBridge
 import QOU.MassTheory.ColourCubicDiscriminantReal
 import QOU.MassTheory.ColourWeightHullThreshold
 import QOU.MassTheory.ColouredJonesQHolonomic
+import QOU.MassTheory.ColouredJonesStateSumHolonomic
+import QOU.MassTheory.ColouredJonesIntegralHolonomic
 import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.ComptonHarmonicOscillatorSlaterRatios
 import QOU.MassTheory.ConeJacksonVolume

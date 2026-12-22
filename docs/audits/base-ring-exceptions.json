@@ -1767,6 +1767,26 @@
    "field-class": 1,
    "pr": "lane 2, SU(2) representations (bean su2p)",
    "reason": "Hand-reviewed 2026-12-22 (bean su2p). Clebsch-Gordan for the group rests on the exponentials and on generation by unipotents of SL2BinaryForms; the ring-level statement for sl_2, with the units it needs, is Sl2Mod.su2_clebsch_gordan. Simplicity of V(n) is a statement about subspaces over a field."
+  },
+  "MathlibExt/QHolonomic/Elimination.lean": {
+   "field-class": 2,
+   "pr": "bean cjqh",
+   "reason": "Hand-reviewed 2026-12-22 (bean cjqh). The elimination counts dimensions: more functions than the dimension of a span gives a linear relation, over the field of fractions of K[[eps]]. The relation is then taken at eps = 0 after division by a power of eps. Over a general ring there is no dimension; the integral statement is obtained afterwards by descent (IsQHolonomic.descend). The summation half, MathlibExt/QHolonomic/Summation.lean, is over any commutative domain."
+  },
+  "MathlibExt/QHolonomic/Multisum.lean": {
+   "field-class": 1,
+   "pr": "bean cjqh",
+   "reason": "Hand-reviewed 2026-12-22 (bean cjqh). Combines Elimination (a dimension count over a field) with Summation (over any commutative domain); the atoms 1/(q;q)_m divide by q-factorials."
+  },
+  "QOU/MassTheory/ColouredJonesStateSumHolonomic.lean": {
+   "field-class": 1,
+   "pr": "bean cjqh",
+   "reason": "Hand-reviewed 2026-12-22 (bean cjqh). Applies the multisum theorem, which counts dimensions over a field, to the state sum. The version over Z[q,q^-1] is in ColouredJonesIntegralHolonomic.lean."
+  },
+  "QOU/MassTheory/ColouredJonesIntegralHolonomic.lean": {
+   "field-class": 2,
+   "pr": "bean cjqh",
+   "reason": "Hand-reviewed 2026-12-22 (bean cjqh). The result is over Z[q,q^-1]. The field is the ambient Q(s), in which the state sum is defined and in which integrality is a statement about a subring."
   }
  },
  "note": "Field-bound files the §7c base-ring check accepts. One entry per file: the field-class / field-tactic counts it may keep, a one-line mathematical reason (why no commutative ring with unit hypotheses admits the statement), and the PR that added it. Shrink-only: --shrink lowers counts and drops entries at zero. Never add an entry for a file that could be restated.",
