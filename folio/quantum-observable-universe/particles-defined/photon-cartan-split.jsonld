@@ -25,7 +25,7 @@
     "standard-representation",
     "cartan-decomposition"
   ],
-  "leanRef": "qou:QOU.MassTheory.PhotonCartanSplit.photon_cartan_split",
+  "leanRef": "qou:QOU.MassTheory.PhotonCartanSplitPeirce.photon_cartan_split_flag_free",
   "text": "photon-cartan-split.md",
   "provenance": "authored"
 }
