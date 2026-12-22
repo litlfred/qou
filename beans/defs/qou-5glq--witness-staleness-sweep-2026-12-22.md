@@ -8,7 +8,7 @@ priority: high
 tags:
     - stabilization
 created_at: 2026-12-22T15:42:41Z
-updated_at: 2026-12-22T17:21:13Z
+updated_at: 2026-12-22T17:45:06Z
 parent: qou-trd0
 ---
 
@@ -32,3 +32,6 @@ Part 1 waits on #17378.
 
 ## 2026-12-22 — self-stale re-run finished (thread "Clear the stabilization platform chores", bean qou-w3dm)
 518 producers on main 8e2a805994, 60 s each. 275 witnesses refreshed in PR #17409. 128 moved (w3dm-moved.tsv, classed by size of move) and 37 fail, 43 time out, 40 do not write the witness (w3dm-failed-timeout-notwritten.tsv), both in /mnt/project-files/milestone-drain-2026-12-22/witness-sweep/. About 15 of the 37 failures are deliberate refusals by the producer.
+
+## 2026-12-22 — four 17378 witnesses refreshed (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+PR litlfred/qou#17446 refreshes l1-ceiling-d-frame-remeasure, electron-mass-origin-probe, qbeta-binding-law-options and qbeta-network-dispersal-threshold. Moves: l1 ceilings (qou-92u9 regen); electron-mass P1 now FAILS (-2294 vs pinned 29.37 ppb; vev sigma=+1 ruling 2026-12-19); tau_n bare +9.3 ppm (same ruling). None caused by #17378.
