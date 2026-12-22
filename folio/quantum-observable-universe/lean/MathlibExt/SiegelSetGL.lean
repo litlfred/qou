@@ -24,8 +24,6 @@ namespace LatticeReduction
 open Finset KTheory
 open LinearMap (BilinForm)
 
-section Dot
-
 variable (K : Type*) [Field K]
 
 /-- The standard form `∑ x_i y_i` on `ℕ →₀ K`. -/
@@ -51,9 +49,6 @@ theorem posDef_dotForm [LinearOrder K] [IsStrictOrderedRing K] : PosDef (dotForm
     exact Finset.sum_pos (fun i hi => mul_self_pos.mpr (Finsupp.mem_support_iff.mp hi))
       (Finsupp.support_nonempty_iff.mpr hx)
 
-end Dot
-
-variable {K : Type*} [Field K]
 
 /-- The frame `x e_0, …, x e_{N-1}` of an element of `GL_N(K)`. -/
 noncomputable def frame {N : ℕ} (x : levelGL K N) (i : Fin N) : ℕ →₀ K :=

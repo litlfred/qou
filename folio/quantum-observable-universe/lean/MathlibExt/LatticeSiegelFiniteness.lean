@@ -65,7 +65,8 @@ theorem PosDef.sq_le (x y : V) : B x y ^ 2 ≤ B x x * B y y := by
   · have h := hB.sq_smul_add hx 0 y
     have h0 := hB.pos x hx
     rw [zero_smul, zero_add, zero_add] at h
-    have e : (B x y / B x x) ^ 2 * B x x * B x x = B x y ^ 2 := by field_simp
+    have e : (B x y / B x x) ^ 2 * B x x * B x x = B x y ^ 2 := by
+      rw [div_pow, mul_assoc, ← sq, div_mul_cancel₀ _ (pow_ne_zero 2 h0.ne')]
     rw [h, mul_add, mul_comm (B x x) (_ * _), e]
     exact le_add_of_nonneg_left (mul_nonneg h0.le (hB.nonneg _))
 
@@ -354,6 +355,28 @@ theorem finite_isSiegel_comp (t u : K) {m : ℤ} (hm : m ≠ 0) :
       (h2.mono hB (le_max_left _ _) (le_max_left _ _)) (Int.cast_ne_zero.mpr hm) hz
       (g := fun i l => (g (Pi.single i 1) l : K))
       (fun i => Finset.sum_congr rfl fun l _ => (Int.cast_smul_eq_zsmul K _ _).symm) i j
+    exact_mod_cast this.trans hN.le
+  exact ⟨fun i j => (abs_le.mp (key i j)).1, fun i j => (abs_le.mp (key i j)).2⟩
+
+/-- **Finiteness property, in coordinates.** Only finitely many integer families `c` move a frame
+`b` of the Siegel set with constants `t`, `u` to a frame `∑_j c_{ij} b_j` of the same Siegel
+set, with `b` in the lattice of the new frame. -/
+theorem finite_coeff_isSiegel (t u : K) :
+    {c : Fin n → Fin n → ℤ | ∃ b : Fin n → V, LinearIndependent K b ∧ IsSiegel B t u b ∧
+      IsSiegel B t u (fun i => ∑ j, c i j • b j) ∧
+      ∃ z : Fin n → Fin n → ℤ, ∀ p, b p = ∑ l, z p l • ∑ j, c l j • b j}.Finite := by
+  obtain ⟨N, hN⟩ := exists_nat_gt
+    ((1 + n * max u 0) ^ (n + 1) * (1 + n * max u 0 ^ 2) * max t 1 ^ (2 * n))
+  refine (Set.finite_Icc (fun _ _ => -(N : ℤ) : Fin n → Fin n → ℤ) fun _ _ => N).subset ?_
+  rintro c ⟨b, hb, h1, h2, z, hz⟩
+  have key (i j : Fin n) : |c i j| ≤ N := by
+    have := abs_coord_le hB (le_max_right t 1) (le_max_right u 0) hb
+      (h1.mono hB (le_max_left _ _) (le_max_left _ _))
+      (h2.mono hB (le_max_left _ _) (le_max_left _ _)) one_ne_zero
+      (z := z) (fun p => by rw [one_smul]; exact hz p)
+      (g := fun i l => (c i l : K))
+      (fun i => Finset.sum_congr rfl fun l _ => (Int.cast_smul_eq_zsmul K _ _).symm) i j
+    rw [abs_one, one_mul] at this
     exact_mod_cast this.trans hN.le
   exact ⟨fun i j => (abs_le.mp (key i j)).1, fun i j => (abs_le.mp (key i j)).2⟩
 
