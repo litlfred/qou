@@ -5613,6 +5613,8 @@ import QOU.Transcendental.MathlibExt.RothSiegelBound.SiegelHeightLePow
 import QOU.Transcendental.MathlibExt.RpowAlgebra
 import QOU.Transcendental.MathlibExt.SerreCubePairBridge
 import QOU.Transcendental.MathlibExt.SinCubeBounds
+import QOU.Transcendental.MathlibExt.SinCubeBounds.CosLtOneSubSqDivTwoAddPowFourDiv24
+import QOU.Transcendental.MathlibExt.SinCubeBounds.MulCubeCosLtSinCube
 import QOU.Transcendental.MathlibExt.StirlingRobbins
 import QOU.Transcendental.MathlibExt.StirlingRobbins.LogStirlingSeqDiffLeRobbins
 import QOU.Transcendental.MathlibExt.StirlingRobbins.LogStirlingSeqSubLeRobbins

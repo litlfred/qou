@@ -351,7 +351,7 @@
   "QOU/Transcendental/MathlibExt/RpowAlgebra.lean": 2,
   "QOU/Transcendental/MathlibExt/SelectionBound.lean": 0,
   "QOU/Transcendental/MathlibExt/SerreCubePairBridge.lean": 25,
-  "QOU/Transcendental/MathlibExt/SinCubeBounds.lean": 2,
+  "QOU/Transcendental/MathlibExt/SinCubeBounds.lean": 0,
   "QOU/Transcendental/MathlibExt/StirlingUpperBound.lean": 1,
   "QOU/Transcendental/MathlibExt/StokesJump.lean": 2,
   "QOU/Transcendental/MathlibExt/StrictConcaveOnSegments.lean": 3,
