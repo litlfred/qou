@@ -4336,7 +4336,7 @@ import QOU.Transcendental.FluidDynamics.DSSObstructions.LerayEnstrophyBlowup
 import QOU.Transcendental.FluidDynamics.DSSObstructions.DssL3NormNotTendstoAtTop
 import QOU.Transcendental.FluidDynamics.DSSObstructions.SupUnboundedWithoutFiniteTimeBlowup
 import QOU.Transcendental.FluidDynamics.DeTurckGluckHelicityBound
-import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3
+import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics
 import QOU.Transcendental.FluidDynamics.GaugeFieldFluidDynamics.SolutionViscosityPos

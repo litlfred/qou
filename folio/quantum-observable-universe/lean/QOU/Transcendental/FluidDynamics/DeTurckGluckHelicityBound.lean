@@ -49,7 +49,7 @@ isometry, and the unit gradient `∇_y d(x, y)`; it pins the space by its volume
 (`2π(R − sin R cos R)`, `R ≤ π`, on `S³`; `2π(sinh R cosh R − R)` on `H³`). `DeTurckGluckS3H3` is
 the clause for it. The kernels and `N(R)` are explicit.
 
-`DeTurckGluckS3H3` is proved for every such space in `DeTurckGluckS3H3.lean`.
+`DeTurckGluckS3H3` is proved for every such space in `DeTurckGluckS3H3/NormBound.lean`.
 
 **Vacuity.** The foundation fields are free data; a degenerate parallelisation (e.g. transport
 the identity on a space that is not `S³`) is excluded only as far as the ball-volume pin goes. The
