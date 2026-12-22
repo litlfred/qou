@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T09:32:41Z
+updated_at: 2026-12-22T10:03:51Z
 parent: qou-swrm
 ---
 
@@ -358,3 +357,6 @@ Merged #16129 and #16141. qou-pz4m completed.
 Cards R1-R4 still unanswered (owner-gated). Ungated follow-up done: qou-fh47 re-status of docs/picard-lefschetz-plan.md, PR #17089 (issue #17086), handed to the steward.
 
 - 2026-12-22 lane A (thread "Build knot-theory Lean layer"): PR #17095 (qou-csgy) to steward; closed with evidence svnb, bwrt, yax5, vvcw, 7t1n, n226; progress notes on f1qs, dyij, hkmt.
+
+## 2026-12-22 resurgence lane — C1 x=q^-2
+qou-qbe9x completed: PR #17129 (issue #17128), head e3832c70e8, handed to the merge steward. Apparent for 0<q<1 (proof); not apparent at q in {11/10,3/2,2,3} (exact certificate). Next: qou-l4t2 scoping audit, then qou-tr5s and qou-28qh.
