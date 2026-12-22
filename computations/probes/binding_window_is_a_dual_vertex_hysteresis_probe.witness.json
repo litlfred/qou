@@ -1,8 +1,8 @@
 {
   "engine": "scipy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-21T11:38:46.965033+00:00",
-  "commitSha": "290d0e9f32eb517efd4fccbf993796fd87c02a9a",
+  "computedAt": "2026-12-22T09:34:11.020521+00:00",
+  "commitSha": "2c8fc516b2cd4a111af3cb997a8e97dc5d9336b3",
   "assertions": [
     {
       "name": "A1_three_fold_tie_is_an_identity_in_q",
@@ -58,7 +58,7 @@
   "computation": "binding_window_is_a_dual_vertex_hysteresis_probe",
   "scriptFile": "binding_window_is_a_dual_vertex_hysteresis_probe.py",
   "scriptHash": "940194ee5e7b",
-  "scriptCommitSha": "ec9b041c0b7560eb54a92535c115a78dbc2e5b8d",
+  "scriptCommitSha": "490c594bfce05a99aad720f5194f419e03b27fa3",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -74,7 +74,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "10f20326e63317fc"
   },
   "invocation": {
     "argv": [
@@ -103,8 +103,8 @@
           "0.0",
           "0.0",
           "0.54312042411829703740322978481761492361964802890609",
-          "1.4083238398182652505072561264124561545696955018797e-16",
-          "1.4083238398182652505072561264124561545696955017338e-16",
+          "1.4083238398182652505072561264124561545696955021802e-16",
+          "1.4083238398182652505072561264124561545696955021802e-16",
           "0.0"
         ],
         "active_set": [
@@ -114,10 +114,10 @@
         ],
         "primal_obj": "0.69405645463693254535455514809433137927991574538251",
         "dual_obj": "0.69405645463693254535455514809433137927991574538251",
-        "duality_gap": "7.7788e-62",
-        "primal_infeasibility": "0.0",
-        "dual_infeasibility": "0.0",
-        "complementary_slackness": "1.0955e-77"
+        "duality_gap": "8.3163e-112",
+        "primal_infeasibility": "1.6633e-111",
+        "dual_infeasibility": "1.6633e-111",
+        "complementary_slackness": "9.0335e-112"
       },
       "neutron": {
         "lp_form": "gram-cover",
@@ -138,7 +138,7 @@
           "0.0",
           "0.54312042411829711389217390261811439616143390474879",
           "0.0",
-          "1.5682318549365688283864490779143027368301297565455e-16",
+          "1.5682318549365688283864490779143027368301297558378e-16",
           "0.0"
         ],
         "active_set": [
@@ -147,10 +147,10 @@
         ],
         "primal_obj": "0.61938260492569147358953552299790618861818585769316",
         "dual_obj": "0.61938260492569147358953552299790618861818585769316",
-        "duality_gap": "7.7788e-62",
-        "primal_infeasibility": "1.5558e-61",
-        "dual_infeasibility": "3.8894e-62",
-        "complementary_slackness": "8.4496e-62"
+        "duality_gap": "8.3163e-112",
+        "primal_infeasibility": "0.0",
+        "dual_infeasibility": "0.0",
+        "complementary_slackness": "9.0335e-112"
       },
       "atom_pn": {
         "lp_form": "gram-cover",
@@ -170,8 +170,8 @@
           "0.0",
           "0.0",
           "0.54312042411829703740322978481761492361964802890609",
-          "1.4083238398182652505072561264124561545696955030465e-16",
-          "1.408323839818265250507256126412456154569695501588e-16",
+          "1.4083238398182652505072561264124561545696955021802e-16",
+          "1.4083238398182652505072561264124561545696955021802e-16",
           "0.0"
         ],
         "active_set": [
@@ -182,9 +182,9 @@
         "primal_obj": "1.3134390595626237970397871108282708540165603863912",
         "dual_obj": "1.3134390595626237970397871108282708540165603863912",
         "duality_gap": "0.0",
-        "primal_infeasibility": "1.5558e-61",
-        "dual_infeasibility": "7.7788e-62",
-        "complementary_slackness": "2.191e-77"
+        "primal_infeasibility": "0.0",
+        "dual_infeasibility": "1.6633e-111",
+        "complementary_slackness": "1.8067e-111"
       }
     },
     "ratio_vector_at_q0": {
