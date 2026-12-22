@@ -2,7 +2,7 @@
 # qou-w8z3
 $schema: bean/1.0.0
 title: 'Formalise in Lean the bounding-cycle residue theorem used by prop:sw-period-residue-sum (cited forster1981 Thm 10.21)'
-status: in-progress
+status: completed
 type: task
 parent: qou-rtxm
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T19:10:00Z
-updated_at: 2026-12-22T20:34:20Z
+updated_at: 2026-12-22T21:54:39Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -55,3 +55,5 @@ Scope: the residue theorem for a meromorphic function with finitely many poles a
 2026-12-22: proved. `Complex.ResidueTheorem.residue_theorem` (any closed piecewise C^1 curve, finitely many poles, winding numbers), `sum_residues_eq_zero` (forms on the projective line) and `isResidue_deriv`, collected for the block in `QOU.Transcendental.Brings.SWPeriodResidueSum.sw_period_residue_sum`; standard axioms only. The proof block is the narrative form. Branch claude/project-thread-g0novz, head 71b8446de6. Waits for the owner's card.
 
 2026-12-22 20:35Z: in PR #17613 (owner approved opening and merging on a card), with the merge steward at head fcadd703c7. All gates pass. Close on merge.
+
+Merged in PR 17613 (2026-12-22 21:48Z).

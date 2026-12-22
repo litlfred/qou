@@ -2,7 +2,7 @@
 # qou-76q6
 $schema: bean/1.0.0
 title: 'Formalise in Lean that every knot diagram unknots by crossing changes (cited lickorish1997 in thm:generation-completeness)'
-status: in-progress
+status: completed
 type: task
 parent: qou-rtxm
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:50:00Z
-updated_at: 2026-12-22T20:34:20Z
+updated_at: 2026-12-22T21:54:39Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. thm:generation-completeness now states reachability of every knot from the unknot T_{1,0} by crossing changes (genus <= 4 as a special case), provedIn lickorish1997 Ch. 1 (finite unknotting number), with the reversal argument in prf:generation-completeness. The Lean declaration generation_completeness takes a crossing-descent property as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -53,3 +53,5 @@ Route, shorter than the descending-diagram one: a knot is a Markov class of brai
 2026-12-22: proved. `isKnot_iff_reachable` in lean/QOU/BraidsAndKnots/UnknottingByCrossingChanges.lean, standard axioms only: a link (braids modulo Markov moves) is a knot exactly when finitely many crossing changes lead to it from the unknot. thm:generation-completeness links to it and its proof is the narrative form. Branch claude/project-thread-g0novz, head 2f56ae3f01. The strangler ratchet was clean at 57ce757402 (before this commit). Waits for the owner's card.
 
 2026-12-22 20:35Z: in PR #17613 (owner approved opening and merging on a card), with the merge steward at head fcadd703c7. All gates pass. Close on merge.
+
+Merged in PR 17613 (2026-12-22 21:48Z).
