@@ -54,7 +54,6 @@ for _p in (_ROOT, _ROOT / "substrate",
         sys.path.insert(0, str(_p))
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.dps = 50
 MAGIC = {2, 8, 20, 28, 50, 82, 126}
 
 #: delta^2 Phi at K=10, q_0, N=Z line. Reproduced from
@@ -71,6 +70,11 @@ D2PHI = {
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     vals = {z: mp.mpf(s) for z, s in D2PHI.items()}
 
     sign_mismatch = [z for z, v in vals.items() if (v > 0) != (z % 2 == 0)]

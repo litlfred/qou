@@ -202,7 +202,11 @@ def f_quniform_ball(p, tail=mp.mpf(10) ** -30):
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     CLASSICAL.update(_classical_closed_forms())
     # ρ ∝ sin²(πr)/r² on r < 1, in closed form (was: four mp.quad calls at 30 dps, whose
     # value was then serialised at 60 dps; bean qou-sdx5). With P(r) = sin²(πr):
@@ -216,7 +220,7 @@ def main() -> int:
         raise SystemExit("q_parameter unavailable")
     q0 = mp.mpf(Q_50_DIGIT_STR)
     p1 = 1 / q0
-    with mp.workdps(400):
+    with mp.workdps(max(400, mp.mp.dps)):
         step1 = Q_50_DIGIT_STR
         step2 = mp.nstr(mp.mpf(Q_50_DIGIT_STR) ** 2, 300)  # q0² exactly from the 50-digit q0
     half = mp.mpf(1) / 2

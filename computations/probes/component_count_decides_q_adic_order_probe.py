@@ -78,7 +78,6 @@ try:
 except Exception:  # pragma: no cover
     M_E_MEV_STR = None
 
-mp.mp.dps = 50
 T0 = time.monotonic()
 MU3_TARGET_MEV_QUOTED = "0.4708"  # quoted from BorromeanThreeBodyCluster.lean; not derived here
 
@@ -107,6 +106,11 @@ def rep_word(word, n, q, sigma):
 
 
 def main() -> int:
+    with mp.workdps(max(50, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=" * 76)
     print(" component count decides the q-adic order of a cross term (qou-5vhf step 2)")
     print("=" * 76)

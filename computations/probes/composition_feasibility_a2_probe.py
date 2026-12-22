@@ -48,16 +48,16 @@ C = REPO / "computations"
 sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 60
 Yw = json.loads((C / "y-lambda-at-q0.witness.json").read_text(encoding="utf-8"))
 assert Yw["q0Anchor"] == "proton"
-Q = mp.mpf(Yw["q0Value"])
-H = Q - 1 / Q
-Z_D = Q ** 3 / (Q ** 2 + 1)
-DELTA = (Q - 1) ** 2 * (1 - Q ** -4) / 3                 # pyhecke.constants.flavor_split_leading
-D_PN = -(H * (1 - DELTA / 2) / 2)                        # pn_interface_offset, bring_color_weighted
-E_PN = -D_PN / H                                          # inverse-crossing weight of the pn letter
-HALF = mp.mpf(1) / 2
+with mp.workdps(max(60, mp.mp.dps)):
+    Q = mp.mpf(Yw["q0Value"])
+    H = Q - 1 / Q
+    Z_D = Q ** 3 / (Q ** 2 + 1)
+    DELTA = (Q - 1) ** 2 * (1 - Q ** -4) / 3                 # pyhecke.constants.flavor_split_leading
+    D_PN = -(H * (1 - DELTA / 2) / 2)                        # pn_interface_offset, bring_color_weighted
+    E_PN = -D_PN / H                                          # inverse-crossing weight of the pn letter
+    HALF = mp.mpf(1) / 2
 
 
 # ── Hoefsmit seminormal form, mirroring computations/_exact_trace_engine.py ──────────────────────────
@@ -153,8 +153,9 @@ def partitions_of(n, max_part=None):
 
 
 # ── the production words, letter for letter (computations/_exact_trace_engine.py::nucleon_word, word) ──
-B_P = (mp.mpf(0), HALF, HALF)      # uud: pairs (0,1)=uu → 0, (0,2)=ud → ½, (1,2)=ud → ½
-B_N = (HALF, HALF, mp.mpf(1))      # udd: (0,1)=ud → ½, (0,2)=ud → ½, (1,2)=dd → 1
+with mp.workdps(max(60, mp.mp.dps)):
+    B_P = (mp.mpf(0), HALF, HALF)      # uud: pairs (0,1)=uu → 0, (0,2)=ud → ½, (1,2)=ud → ½
+    B_N = (HALF, HALF, mp.mpf(1))      # udd: (0,1)=ud → ½, (0,2)=ud → ½, (1,2)=dd → 1
 
 
 def nucleon_word(b, g0, g1):
@@ -183,6 +184,11 @@ def load_atom(tag):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     checks: list[tuple[str, bool, str]] = []
 
     def check(name, ok, src):

@@ -67,7 +67,6 @@ for _p in (_COMP, _COMP / "substrate"):
         sys.path.insert(0, str(_p))
 
 DPS = 60
-mp.mp.dps = DPS
 
 # ---------------------------------------------------------------- constants
 
@@ -181,6 +180,11 @@ def B_of(counts, alpha, L):
 
 
 def main():
+    with mp.workdps(max(DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     alpha, q0, me, L = derived_constants()
 
     from codata_constants import ame_binding_mev

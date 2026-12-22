@@ -28,8 +28,9 @@ for p in ("computations/substrate", "computations", "tools/qou-substrate/python"
     sys.path.insert(0, str(ROOT / p))
 from q_parameter import Q_MP  # noqa: E402
 from meson_em_sinh_closed_form import _alpha_em_inv_derived  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(max(50, mp.mp.dps))
 q = Q_MP
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 ME = +_CODATA_M_E  # MeV; the corpus energy unit (same as ring_binding_probe)
