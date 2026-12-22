@@ -40,8 +40,8 @@ fundamental.
 
 The first limit has a testable consequence, which is what keeps it from being
 a disclaimer. Morita's quaternionic formulation of the
-Weinberg–Salam theory \cite{morita1982} builds fermions and Higgs mesons over
-$\mathbb{H}$ and finds that what it reproduces is not the Standard Model gauge
+Weinberg–Salam theory \cite{morita1982} builds its matter and scalar fields as sections of
+bundles over $\mathbb{H}$ and finds that what it reproduces is not the Standard Model gauge
 group but the **left–right symmetric** one,
 $\mathrm{SU}(2)_L \times \mathrm{SU}(2)_R \times \mathrm{U}(1)$ — precisely
 because both the left and the right unit-quaternion actions are available and

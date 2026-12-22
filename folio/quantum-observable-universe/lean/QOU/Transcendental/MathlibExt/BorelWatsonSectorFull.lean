@@ -31,6 +31,7 @@ Archimedean step: T1 watson_uniqueness_sector
 
 import QOU.Transcendental.MathlibExt.BorelWatsonSectorTransport
 import QOU.Transcendental.MathlibExt.BorelWatsonShiftFull
+import QOU.Transcendental.MathlibExt.BorelWatsonShiftFull.WatsonUniquenessRhpOpen
 
 namespace Borel
 

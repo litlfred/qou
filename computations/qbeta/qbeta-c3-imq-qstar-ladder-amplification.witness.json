@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T04:56:26.391337+00:00",
-  "commitSha": "7915735ae11a03f5cfc338b7b3126e93916d19f5",
+  "computedAt": "2026-12-22T11:01:14.385999+00:00",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
   "assertions": [
     {
       "name": "hypersensitivity_is_ladder_1_over_u3_amplification",
@@ -33,8 +33,8 @@
   "durationMs": 3,
   "computation": "qbeta-c3-imq-qstar-ladder-amplification",
   "scriptFile": "qbeta_c3_imq_qstar_ladder_amplification_probe.py",
-  "scriptHash": "aeef4e7a1ace",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "480378577888",
+  "scriptCommitSha": "49534c9aeb899ee9d2d53ea758bf698b60485a62",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -49,7 +49,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -85,5 +85,11 @@
       "proton_over_muon_precision": "366.7",
       "verdict": "q* is an independent decay-sector (bar-odd Q_beta) determination of q0, NOT the mass-sector statistical mean (which sits ~0% muon-ward = proton); the mu-p tension becomes a mu-p-Q_beta three-way picture"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "muon": "1.109978595642739046681795129380001752700065561029012",
+    "proton": "1.109978582751380807591669095610768879874499121873579"
+  },
+  "q0AnchorReason": "locates q* between the proton and muon pins; S is evaluated at both"
 }

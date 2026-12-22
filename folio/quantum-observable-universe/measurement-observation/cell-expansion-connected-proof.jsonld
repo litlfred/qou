@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cell-expansion-connected",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cell-expansion-connected",
+  "kind": "proof",
+  "title": "Proof that separable observables have connected cell terms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-connected",
+    "papers/quantum-observable-universe/blocks/thm-cell-expansion-exhaustive",
+    "papers/quantum-observable-universe/blocks/def-cell-term"
+  ],
+  "tags": [
+    "mobius-inversion",
+    "product-of-power-sets"
+  ],
+  "text": "cell-expansion-connected-proof.md",
+  "provenance": "authored"
+}

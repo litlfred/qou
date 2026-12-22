@@ -19,12 +19,11 @@
         },
         "fixes_applied": 2,
         "fix_commit": "(this commit)",
-        "note": "2 bare-URL Refs upgraded with title+publisher form. | PDF verified: Kitaev, \"Anyons in an exactly solved model and beyond,\" Ann. Phys. 321 (2006), arXiv:cond-mat/0506438. Verified.",
+        "note": "2 bare-URL Refs upgraded with title+publisher form. | PDF verified: Kitaev, \"Anyons in an exactly solved model and beyond,\" Ann. Phys. 321 (2006), arXiv:cond-mat/0506438. Verified. | UPDATE 2026-12-22: uploads/kitaev2006.pdf is not in the repository, so the source is now the arXiv record. Title and first author checked against the arXiv API (arXiv:cond-mat/0506438v3); the paper's contents were not re-read.",
         "source": {
-          "kind": "upload",
-          "file": "uploads/kitaev2006.pdf"
+          "kind": "external",
+          "url": "https://arxiv.org/abs/cond-mat/0506438"
         },
-        "local_pdf": "uploads/kitaev2006.pdf",
         "relevance": {
           "verdict": "undetermined",
           "rationale": "DOCUMENT ABSENT \u2014 cannot verify the join. Path does not exist, never committed; no substitute under the recorded arXiv id in uploads/. 17 corpus hits; the prior pass upgraded 2 bare-URL Refs. Claim-level verification is unreproducible in-repo.",

@@ -19,6 +19,7 @@ zeta^{j-a} f, so zeta^{a n} = zeta^{j-a}, n = ord, giving n = j a^{-1} - 1 mod 5
 are {0,1,2,3} (sum 6 = deg K) so the orders equal the residues.
 """
 import sympy as sp, json, sys
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 z = sp.Symbol('z'); Phi5 = sp.Poly(z**4 + z**3 + z**2 + z + 1, z)
 u = sp.symbols('u1:5')
 x = [sum(u[b-1]*z**(b*k) for b in range(1, 5)) for k in range(5)]
@@ -78,5 +79,5 @@ res['orders_ord_Pa_omega_j'] = {f'a={a}': orders[a] for a in range(1, 5)}
 res['local_series_at_e1_to_order_9'] = series[1]
 res['pass'] = all([res['p1'], res['p2'], res['p3'], res['omega_j_eq_5u_j'], res['orders_match_closed_form'],
                    res['divisor_supported_on_fixed_points'], res['mult_automorphisms_preserve_model']])
-json.dump(res, open(sys.argv[1] if len(sys.argv) > 1 else 'bring-c5-orders-exact.witness.json', 'w'), indent=1, default=str)
+json.dump(q0_stamped(res, "independent", 'exact algebra on the Bring curve (sympy/flint); reads no q0'), open(sys.argv[1] if len(sys.argv) > 1 else 'bring-c5-orders-exact.witness.json', 'w'), indent=1, default=str)
 print(json.dumps({k: v for k, v in res.items() if k != 'local_series_at_e1_to_order_9'}, indent=1, default=str))

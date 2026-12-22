@@ -1,0 +1,57 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/levine-headgordon2020-natcommun",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Clarifying the quantum mechanical origin of the covalent chemical bond",
+  "contains": [
+    "library/levine-headgordon2020-natcommun/sections/sec-front-matter",
+    "library/levine-headgordon2020-natcommun/sections/sec-000",
+    "library/levine-headgordon2020-natcommun/sections/sec-001",
+    "library/levine-headgordon2020-natcommun/sections/sec-002",
+    "library/levine-headgordon2020-natcommun/sections/sec-003",
+    "library/levine-headgordon2020-natcommun/sections/sec-004",
+    "library/levine-headgordon2020-natcommun/sections/sec-005",
+    "library/levine-headgordon2020-natcommun/sections/sec-006",
+    "library/levine-headgordon2020-natcommun/sections/sec-007",
+    "library/levine-headgordon2020-natcommun/sections/sec-008",
+    "library/levine-headgordon2020-natcommun/sections/sec-009",
+    "library/levine-headgordon2020-natcommun/sections/sec-010",
+    "library/levine-headgordon2020-natcommun/sections/sec-011",
+    "library/levine-headgordon2020-natcommun/sections/sec-012",
+    "library/levine-headgordon2020-natcommun/sections/sec-013",
+    "library/levine-headgordon2020-natcommun/sections/sec-014",
+    "library/levine-headgordon2020-natcommun/sections/sec-015",
+    "library/levine-headgordon2020-natcommun/sections/sec-016"
+  ],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "CC-BY-4.0",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "CC-BY-4.0",
+    "basis": "The article's Open Access notice (p. 8): licensed under a Creative Commons Attribution 4.0 International License. Open: full public ingest under document-intake's licence rule; attribution kept in the reference levine2020.",
+    "attribution": "Daniel S. Levine and Martin Head-Gordon, Clarifying the quantum mechanical origin of the covalent chemical bond, Nature Communications 11, 4893 (2020), https://doi.org/10.1038/s41467-020-18670-8, CC BY 4.0. No changes made to the PDF; sections/ are machine-extracted text.",
+    "note": "Owner upload 2026-12-11 20:16Z. PDF committed publicly because the licence is open.",
+    "written_by": "thread 'Ingest the eight H2 binding papers' (2026-12-11)"
+  },
+  "meta": {
+    "doc_id": "levine-headgordon2020-natcommun",
+    "title_source": "pdf-info",
+    "title_from": "structure.json metadata.docinfo.Title",
+    "source_file": "levine-headgordon2020-natcommun.pdf",
+    "source_sha256": "d578d5624c7c2cbd3454708414af42889937128b2cb16f6816794f995e9459be",
+    "pages": 8,
+    "arxiv": null,
+    "doi": "10.1038/s41467-020-18670-8",
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}

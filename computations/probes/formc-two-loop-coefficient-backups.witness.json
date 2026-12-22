@@ -1,0 +1,103 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T10:14:39.293123+00:00",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
+  "assertions": [],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "formc-two-loop-coefficient-backups",
+  "scriptFile": "formc_two_loop_coefficient_backups_probe.py",
+  "scriptHash": "d5653b9a1269",
+  "scriptCommitSha": "59409eefaefd3a3412e26a8b250fb4fe0ef5df0b",
+  "precisionMetadata": {
+    "compute_dps": 80,
+    "output_dps": 60,
+    "guard_digits": 20,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/formc_two_loop_coefficient_backups_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/formc_two_loop_coefficient_backups_probe.py"
+  },
+  "description": "Preregistered backups for the Form C two-loop slot (qou-aemx): planar Chern-Simons (B1) and Zagier single-valued L3 (B2) beside Form C, at the proton pin, 80 dps. Reported only; none selected; CODATA only in the comparison column. Germ table illustrates the Lean theorem no_second_order_germ.",
+  "data": {
+    "slots": {
+      "C_formc": {
+        "delta": "0.275736886236308582822653582537284329719256560345375864786633",
+        "alpha_inv": "137.035999173695760684870828881654900936967455230097130529064",
+        "comparison_ppb": "-0.0241121992394225684666063874533",
+        "comparison_sigma": "-0.157344729291865291349766622049"
+      },
+      "B1_planar_cs": {
+        "delta": "-0.0667730206213679802478330539239406637777957206005459980148334",
+        "alpha_inv": "137.035999115631082264799411344885259381337783731369495827789",
+        "comparison_ppb": "-0.447830629205210284093251440697",
+        "comparison_sigma": "-2.92232941596193279310070193422"
+      },
+      "B2_zagier_L3": {
+        "delta": "0.0222664481847912236730262524029669602953015369998296936348192",
+        "alpha_inv": "137.035999130725676676967010060408120094123811425670360530631",
+        "comparison_ppb": "-0.337680051964036258399206927876",
+        "comparison_sigma": "-2.20353920585871380664723237647"
+      }
+    },
+    "germ_table": [
+      {
+        "x": "0.10000000000000000000",
+        "ratio": "1.90959115876544295301092073756",
+        "half_log_inv_x": "1.15129254649702284200899572734"
+      },
+      {
+        "x": "0.010000000000000000000",
+        "ratio": "3.05341807910527253577142442413",
+        "half_log_inv_x": "2.30258509299404568401799145468"
+      },
+      {
+        "x": "0.0010000000000000000000",
+        "ratio": "4.20396096935217964871217226879",
+        "half_log_inv_x": "3.45387763949106852602698718203"
+      },
+      {
+        "x": "0.00010000000000000000000",
+        "ratio": "5.35517851928670247914825142789",
+        "half_log_inv_x": "4.60517018598809136803598290937"
+      },
+      {
+        "x": "0.000010000000000000000000",
+        "ratio": "6.50646356581810032115608986356",
+        "half_log_inv_x": "5.75646273248511421004497863671"
+      },
+      {
+        "x": "1.0000000000000000000e-6",
+        "ratio": "7.65775536231546691316508547518",
+        "half_log_inv_x": "6.90775527898213705205397436405"
+      },
+      {
+        "x": "1.0000000000000000000e-7",
+        "ratio": "8.80904783381249319267408120251",
+        "half_log_inv_x": "8.05904782547915989406297009140"
+      },
+      {
+        "x": "1.0000000000000000000e-8",
+        "ratio": "9.96034037280951606905807692985",
+        "half_log_inv_x": "9.21034037197618273607196581874"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

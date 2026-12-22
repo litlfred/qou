@@ -21,12 +21,12 @@ from mpmath import mp, mpf, log, sqrt
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
-from q_parameter import Q_50_DIGIT_STR  # noqa: E402
+from q_parameter import Q_MP  # noqa: E402
 sys.path.insert(0, str(ROOT / "computations" / "qbeta"))
 import qbeta_e0  # noqa: E402
 
 mp.dps = 50
-q = mpf(Q_50_DIGIT_STR)
+q = Q_MP
 
 
 def qint(n):
@@ -37,7 +37,8 @@ U = qbeta_e0.electron_log_unit_scaled(1, q)   # derived per-nat unit, units of m
 E0 = qbeta_e0.order_zero_scaled(1, q)          # comparison only
 ratio = qint(4) / qint(2)              # y_(3) / y_(2,1) = q^2 + q^-2
 assert abs(qint(2)**3 - qint(4) - 2 * qint(2)) < mpf(10)**-40
-M = mpf("1836.152673426")              # model m_p / m_e under the proton pin
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+M = mpf(_codata_value("proton-electron mass ratio"))              # model m_p / m_e under the proton pin
 gap_d = U * log(ratio)                 # |E_(2,1) - E_(3)| in the derived unit
 eps_d = gap_d / M
 D_d = sqrt(q / 2) / sqrt(eps_d)
@@ -75,7 +76,8 @@ print("  eps                    ", mp.nstr(eps_t, 15))
 print("  D                      ", mp.nstr(D_t, 15))
 print()
 print("-- comparison boundary --")
-me_MeV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me_MeV = +_CODATA_M_E
 lbar_p_fm = mpf("0.21030891")
 print("derived: |gap| MeV       ", mp.nstr(gap_d * me_MeV, 8), " (Delta - N measured ~293)")
 print("derived: r_rms fm        ", mp.nstr(D_d * lbar_p_fm, 8), " (r_p measured 0.8409)")

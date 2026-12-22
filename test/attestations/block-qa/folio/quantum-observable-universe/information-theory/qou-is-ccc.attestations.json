@@ -83,6 +83,40 @@
         "reviewed_sha": "1279d7a2d7c80a1f3f47e3dd998ee01aaed7bccb",
         "evidence": "Only change: the forward link to the aeon-inheritance conjecture becomes 'the aeon-inheritance conjecture, stated separately'; CCC-2 is still outside the statement. Statement unchanged.",
         "notes": "Re-review after PR #14453 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e327011d27f4",
+          "ts": "73bc14b412a9",
+          "lean": "4e31f3d6836b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-14882",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:22:46.000Z",
+        "reviewed_sha": "7fcd20d67cdb2c33ee7856c1aef320504713e34b",
+        "evidence": "QOU.qou_is_ccc_statement (HorizonConformalInvarianceStatement.lean:67-75): CCC-1 is unit rescaling of the degree-0 subgroup N (unit-stable by hN, from the stated module hypothesis) leaving N and so the boundary quotient unchanged; CCC-3 is mk x = 0 for x in N and mk x = mk y iff -x + y in N. No sorry or axiom; CCC-2 stays outside the statement. Caveat: the vanishing-locus clause is proved by the sibling horizon_conformal_invariance_statement (part 4), and follows from the unchanged ideal.",
+        "notes": "Fresh independent review for PR #14882 by a reviewer that did not write the change (the change only links the tuple (C, Theta, G, S) to ex:c-quantum-universe). Whole statement reviewed against the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "83c44ffd8f54",
+          "ts": "73bc14b412a9",
+          "lean": "4e31f3d6836b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-tuple-minimal",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T14:48:30.000Z",
+        "reviewed_sha": "500ff7e99de75b6d93d7ae2f2e8ff9bb0992b519",
+        "evidence": "qou_is_ccc_statement (HorizonConformalInvarianceStatement.lean:62-75): the removed tuple supplied none of the statement's symbols; CCC-1 is the first conjunct (lambda N = N) and CCC-3 the two quotient conjuncts; hN is the stated submodule hypothesis. Pre-existing, unchanged by this edit: M_0, A_k and S_b are not defined in the block, and the vanishing-locus clause is in the sibling horizon_conformal_invariance_statement.",
+        "notes": "Fresh independent review after the archimedean tuple (C, Theta, G, S) was removed and each block names only the pieces it uses (owner 2026-12-22)."
       }
     ],
     "proof-statement-integrity": [

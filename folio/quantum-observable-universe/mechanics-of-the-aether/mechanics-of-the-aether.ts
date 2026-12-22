@@ -29,6 +29,8 @@ export default chapter({
         "quantum-pressure-interpretation",
         "quantum-volume-remark",
         "discrete-quantum-pressure",
+        "twisted-discrete-quantum-pressure",
+        "twisted-discrete-quantum-pressure-proof",
         "group-like-quantum-stress",
         "group-like-quantum-stress-proof",
         "tower-quantum-pressure",
@@ -42,6 +44,7 @@ export default chapter({
         "tower-quantum-pressure-pointer",
         "reeb-pressure-braided-monodromy",
         "fusion-graph-reeb-laplacian",
+        "kesten-fusion-gap",
       ],
     }),
     section({

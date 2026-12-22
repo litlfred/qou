@@ -1,0 +1,21 @@
+S0 Burau reps satisfy braid + Hecke relations: True
+S2 2-dim block YB gcd of entries: x*y*(q**2*y + q*x - y)
+S4 ratios q-side (1, -1/q**2), p-side 1: gcd = (p**2 - p + 1)*(p**2 + p + 1); unit ideal after saturation = True
+S4 ratios q-side (1, -1/q**2), p-side -1/p**2: gcd = 1; unit ideal after saturation = True
+S4 ratios q-side (1, -1/q**2), p-side -p**2: gcd = p**2; unit ideal after saturation = True
+S4 ratios q-side (1, -q**2), p-side 1: gcd = q**2*(p**2 - p + 1)*(p**2 + p + 1); unit ideal after saturation = True
+S4 ratios q-side (1, -q**2), p-side -1/p**2: gcd = 1; unit ideal after saturation = True
+S4 ratios q-side (1, -q**2), p-side -p**2: gcd = p**2; unit ideal after saturation = True
+S4 ratios q-side (-1/q**2, 1), p-side 1: gcd = (p**2 - p + 1)*(p**2 + p + 1); unit ideal after saturation = True
+S4 ratios q-side (-1/q**2, 1), p-side -1/p**2: gcd = 1; unit ideal after saturation = True
+S4 ratios q-side (-1/q**2, 1), p-side -p**2: gcd = p**2; unit ideal after saturation = True
+S4 ratios q-side (-1/q**2, -q**2), p-side 1: gcd = (q - 1)*(q + 1); unit ideal after saturation = True
+S4 ratios q-side (-1/q**2, -q**2), p-side -1/p**2: gcd = (q - 1)*(q + 1); unit ideal after saturation = True
+S4 ratios q-side (-1/q**2, -q**2), p-side -p**2: gcd = p**2*(q - 1)*(q + 1); unit ideal after saturation = True
+S4 ratios q-side (-q**2, 1), p-side 1: gcd = q**2*(p**2 - p + 1)*(p**2 + p + 1); unit ideal after saturation = True
+S4 ratios q-side (-q**2, 1), p-side -1/p**2: gcd = 1; unit ideal after saturation = True
+S4 ratios q-side (-q**2, 1), p-side -p**2: gcd = p**2; unit ideal after saturation = True
+S4 ratios q-side (-q**2, -1/q**2), p-side 1: gcd = (q - 1)*(q + 1); unit ideal after saturation = True
+S4 ratios q-side (-q**2, -1/q**2), p-side -1/p**2: gcd = (q - 1)*(q + 1); unit ideal after saturation = True
+S4 ratios q-side (-q**2, -1/q**2), p-side -p**2: gcd = p**2*(q - 1)*(q + 1); unit ideal after saturation = True
+P1: 18/18 unit ideals

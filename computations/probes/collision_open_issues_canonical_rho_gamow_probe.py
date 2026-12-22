@@ -60,6 +60,7 @@ from qou_substrate.precision import COMPUTE_DPS, OUTPUT_DPS  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 from hoefsmit_mpmath import BlockCacheMP, seminormal_matrices_mp  # noqa: E402
 from y_lambda_su_n import partitions_of, y_lambda_su_n  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 WORK_DPS = max(int(COMPUTE_DPS), 70)
 SER_DPS = max(int(OUTPUT_DPS), 60)
@@ -423,8 +424,9 @@ def run_coulomb_mirror_splitting(q: mpf) -> dict:
         t0_em,
     )
     alpha = mpf(1) / alpha_inv
-    M_p_over_me = mpf("1836.152673426")  # CAL-2 proton pin
-    me_MeV = mpf("0.51099895069")  # CAL-1 electron rest-energy unit
+    M_p_over_me = mpf(_codata_value("proton-electron mass ratio"))  # CAL-2 proton pin
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me_MeV = +_CODATA_M_E  # CAL-1 electron rest-energy unit
 
     tau_e = q**3 * (q**4 + mpf(1)) / (q**2 + mpf(1)) ** 2
     c_der = mpf(1) / (-log(tau_e))  # derived per-nat unit (#9718)

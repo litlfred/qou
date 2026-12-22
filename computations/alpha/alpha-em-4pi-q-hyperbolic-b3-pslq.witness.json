@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:11.862697+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 241,
+  "computedAt": "2026-12-22T12:42:05.183099+00:00",
+  "commitSha": "68eec2f9201f5ad623f9fbceceaf4fdf582fdf21",
+  "durationMs": 250,
   "computation": "alpha-em-4pi-q-hyperbolic-b3-pslq",
   "scriptFile": "alpha_em_4pi_q_hyperbolic_b3_pslq.py",
   "scriptHash": "dd80f6b43841",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptCommitSha": "144e4cec9a12b22a61a9a1e01bd9e916cf656f38",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -34,7 +34,7 @@
   "description": "B_3-via-PSLQ canonical derive-or-refute for the α/(4π) next-order term in the FSC α_EM⁻¹ closure. Promotes the B_2 Bring-zero-mode PSLQ template (bring_zero_mode_bloch_hunt.py) one depth up: searches for an integer relation between α/(4π) and the depth-3 grouplike basis {Cl_3, S_3} at the same Bring-symmetric angles (kπ/n, n ∈ {3,4,5,6,9,10,15,30}) plus ζ(3) as reference. NEGATIVE outcome is structurally meaningful (parallel to the B_2 hunt's own partial refutation): rules out B_3-at-symmetric-angles, points to higher-denominator angles or off-unit-circle classes. Honest derive-or-refute, no fit.",
   "contentBlock": "prop:em-coupling-bring-zero-mode",
   "data": {
-    "target_value": "0.000580704866442929781562257812526",
+    "target_value": "0.000580704866048832223960352038921",
     "target_formula": "α/(4π) = 1/(4π · 137.035999084)",
     "candidate_basis": [
       {

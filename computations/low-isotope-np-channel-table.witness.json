@@ -1,0 +1,153 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T13:36:30.223996+00:00",
+  "commitSha": "f45cfba76f67da562d174ed665eeeb3976c6891f",
+  "assertions": [
+    {
+      "name": "net_equals_channel_sum",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    },
+    {
+      "name": "partition_total_equals_net",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    },
+    {
+      "name": "markov_weights_normalised",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    },
+    {
+      "name": "markov_trace_of_generator_is_zD",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    },
+    {
+      "name": "chi_21_of_Delta_vanishes",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-50"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "low-isotope-np-channel-table",
+  "scriptFile": "low_isotope_np_channel_table.py",
+  "scriptHash": "f3facf0b0b79",
+  "scriptCommitSha": "2491acfb5ca9aacce67623cf08844d4e06704748",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/low_isotope_np_channel_table.py"
+    ],
+    "reproduce": "python3 -u computations/low_isotope_np_channel_table.py"
+  },
+  "description": "n-p normal-form difference Delta split two ways (basis channels and H_3 characters), the Markov trace at z = q0^3/(q0^2+1), and the energies at the order-zero scale E0 = m_e/(q0(q0-1)); Form A (z = 1) column alongside. Witnesses tbl:recomputed-low-isotope-mass-table-table3-data (bean qou-rmn7).",
+  "contentBlock": "tbl:recomputed-low-isotope-mass-table-table3-data",
+  "parameters": {
+    "q0": "1.109978582751380807591669095610768879874",
+    "m_e_MeV": "0.51099895069",
+    "h": "0.20906029879563931543084621313",
+    "z_D": "0.612688037146465251595829863946",
+    "E0_order_zero_MeV": "4.18598136329447589694506215876"
+  },
+  "data": {
+    "rows": [
+      {
+        "channel": "gamma",
+        "ell": 0,
+        "Delta_i": "0.0218531042662609947010096678387",
+        "markov_trace_zD": "0.0218531042662609947010096678387",
+        "trM_times_E0_MeV": "0.0914766871886995259921093977335",
+        "formA_Delta_times_E0_MeV": "0.0914766871886995259921093977335"
+      },
+      {
+        "channel": "sigma_0",
+        "ell": 1,
+        "Delta_i": "-0.104530149397819657715423106565",
+        "markov_trace_zD": "-0.0640443720571768927965758274996",
+        "trM_times_E0_MeV": "-0.268088547855239967546535805379",
+        "formA_Delta_times_E0_MeV": "-0.437561257281660369533524574537"
+      },
+      {
+        "channel": "sigma_1",
+        "ell": 1,
+        "Delta_i": "-0.104530149397819657715423106565",
+        "markov_trace_zD": "-0.0640443720571768927965758274996",
+        "trM_times_E0_MeV": "-0.268088547855239967546535805379",
+        "formA_Delta_times_E0_MeV": "-0.437561257281660369533524574537"
+      },
+      {
+        "channel": "L_+, L_-, e^-",
+        "ell": ">=2",
+        "Delta_i": "0",
+        "markov_trace_zD": "0",
+        "trM_times_E0_MeV": "0",
+        "formA_Delta_times_E0_MeV": "0"
+      }
+    ],
+    "net": {
+      "markov_trace_zD": "-0.106235639848092790892141987161",
+      "trM_times_E0_MeV": "-0.444700408521780409100962213025",
+      "abs_trM_times_E0_MeV": "0.444700408521780409100962213025",
+      "formA_Delta": "-0.187207194529378320729836545291",
+      "formA_abs_times_E0_MeV": "0.783645827374621213074939751341"
+    },
+    "partition_rows": [
+      {
+        "lambda": "(3)",
+        "y_lambda_zD": "0.50540422650393080318755870324",
+        "chi_lambda_Delta": "-0.210199349900502936568794845697",
+        "y_chi": "-0.106235639848092790892141987161",
+        "y_chi_times_E0_MeV": "-0.444700408521780409100962213025"
+      },
+      {
+        "lambda": "(2,1)",
+        "y_lambda_zD": "0.24729788674803459840622064838",
+        "chi_lambda_Delta": "0.0",
+        "y_chi": "0.0",
+        "y_chi_times_E0_MeV": "0.0"
+      },
+      {
+        "lambda": "(1,1,1)",
+        "y_lambda_zD": "0.0",
+        "chi_lambda_Delta": "0.210199349900502936568794845697",
+        "y_chi": "0.0",
+        "y_chi_times_E0_MeV": "0.0"
+      }
+    ],
+    "partition_total": {
+      "y_chi": "-0.106235639848092790892141987161",
+      "times_E0_MeV": "-0.444700408521780409100962213025"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

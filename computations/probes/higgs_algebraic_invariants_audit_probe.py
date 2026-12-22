@@ -153,7 +153,7 @@ def evaluate_qou_l2a_proton_chain(qv: mp.mpf) -> dict[str, mp.mpf]:
     # Bring-Schwinger v_weak(q_0)
     t_ew = qv * (q2 / two) * qbal(4, qv) * qbal(6, qv) * qbal(8, qv) + one / mp.pi
     alpha_v = mp.findroot(
-        lambda a: h_norm * (hb**2) * (a**3) - h_norm * (a**2) + t_ew * a - one,
+        lambda a: h_norm * (((1 / (1 - hb)) - (1 - hb)) ** 2) * (a**3) - h_norm * (a**2) + t_ew * a - one,
         one / t_ew,
     )
     v_ew = mp_gev / alpha_v

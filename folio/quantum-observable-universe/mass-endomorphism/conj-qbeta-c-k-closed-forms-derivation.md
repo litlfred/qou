@@ -65,10 +65,10 @@ c_7 extracted = +57.149   (empirical sweep)
 
 | anchor | $c_3$ at $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ |
 |---|---|
-| proton ($m_{\mathfrak{p}}/m_e$ anchor) | $-1.7604548583324411373$ |
-| muon, CODATA 2022 | $-1.7109727797319518$ |
+| experimental anchor ($m_{\mathfrak{p}}/m_e$) | $-1.7604548583324411373$ |
+| ideal anchor, CODATA 2022 | $-1.7109727797319518$ |
 
-With the eigenphase evaluated instead at $z = q^3/(q^2+1)$ on the proton anchor, the same ratio gives $-974.43$, reflecting the loop-parameter sensitivity quantified in the previous section.
+With the eigenphase evaluated instead at $z = q^3/(q^2+1)$ on the experimental anchor, the same ratio gives $-974.43$, reflecting the loop-parameter sensitivity quantified in the previous section.
 
 **The other five entries are recorded, not verified.** No current computation publishes $-1.1435$, $-1.2229$, $+3.4976$ or $+57.149$ today —
 the canonical extraction stops after one rung by design, because

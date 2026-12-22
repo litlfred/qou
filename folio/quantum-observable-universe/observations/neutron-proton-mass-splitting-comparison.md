@@ -1,10 +1,7 @@
-The volumes are the traced-volume closed forms of [the model neutron--proton splitting](#def:neutron-proton-mass-splitting) evaluated at $q_0$, where the canonical Markov parameter is $z = q^3/(q^2+1) = 0.6126880371$, pairing each strand with every later strand. This gives
-$\Phi(\mathfrak{u}\mathfrak{u}\mathfrak{d}) \approx -0.614886$,
-$\Phi(\mathfrak{u}\mathfrak{d}\mathfrak{d}) \approx -0.896395$ and
-$\lvert\Delta\Phi\rvert \approx 0.281509$, so with the binding scale $\alpha = m_e \times 8G = 3.7445$ (an input: it carries the measured electron mass) the model value is $\Delta m \approx 1.0541$ MeV.
+The change of the per-state traced volume in [the model neutron--proton splitting](#def:neutron-proton-mass-splitting) is $\Delta\Phi_w = 2\log q$ for every braid word $w$, so at $q_0$ it is $2\log q_0 \approx 0.208681$. On the half twist $\sigma_1\sigma_2\sigma_1$, on $\sigma_1\sigma_2$ and on the Borromean word $(\sigma_1\sigma_2^{-1})^3$ the plain traces on the two weight spaces agree and are non-zero, so the formula applies to each. With the binding scale $\alpha = m_e \times 8G \approx 3.74446$ MeV (an input: it carries the measured electron mass) the model value is $\Delta m \approx 0.7814$ MeV.
 
 The measured splitting is an input to this comparison: the CODATA \cite{codata2022} value is
-$m_{\mathfrak{n}} - m_{\mathfrak{p}} \approx 1.2933$ MeV. The all-pairs model value at $z = q^3/(q^2+1)$ sits about $18.5\%$ below it (pairing adjacent strands only at $z = q^3/(q^2+1)$ gives a $-2.87\%$ residual instead; the all-pairs pairing is the construction used in the definition).
+$m_{\mathfrak{n}} - m_{\mathfrak{p}} \approx 1.2933$ MeV. The model value sits about $39.6\%$ below it.
 
 **A second model value.** The corpus has a second, independent route to the
 splitting. The $T^3$ weight split of the $z = q^3/(q^2+1)$ trace on the $\gamma\gamma$

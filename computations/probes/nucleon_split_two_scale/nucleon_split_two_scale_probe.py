@@ -45,6 +45,7 @@ sys.path.insert(0, str(ROOT / "computations"))
 from qou_substrate.constants import q_at  # noqa: E402
 from tetrahedral_3d_simplicial_binding import solve_form_b_alpha  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 WORK_DPS = 85
 mp.dps = WORK_DPS
@@ -72,7 +73,7 @@ def run_probe() -> dict:
     assert fp_resid < mpf(10) ** (-80)
     assert abs(alpha_inv - mpf("137.03599912695091242")) < mpf("1e-16")
 
-    M = mpf("1836.152673426")  # model m_p / m_e under the proton pin
+    M = mpf(_codata_value("proton-electron mass ratio"))  # model m_p / m_e under the proton pin
     E0 = mpf(1) / (q * (q - mpf(1)))  # m_e units
     hbar = mpf(1) - mpf(1) / q
     tau_e = q**3 * (q**4 + mpf(1)) / (q**2 + mpf(1)) ** 2
@@ -118,7 +119,8 @@ def run_probe() -> dict:
 
     print()
     print("-- comparison boundary (data enter only here) --")
-    me = mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
     lbar_p = mpf("0.21030891")
     print(
         "m_n - m_p measured 1.29333 MeV; literature QED part -0.58 (GLR 2020),"

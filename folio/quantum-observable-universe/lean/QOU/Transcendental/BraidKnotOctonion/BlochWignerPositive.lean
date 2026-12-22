@@ -45,6 +45,7 @@
 -/
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerNonneg
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
+import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 
 namespace QOU.Archimedean.BlochWignerPositive
 

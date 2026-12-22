@@ -1,8 +1,11 @@
 import sys, json
 sys.path.insert(0, "/home/user/qou/tools/qou-substrate/python")
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
 import mpmath as mp
-q0 = mp.mpf("1.1099785827513808"); t = mp.cbrt(q0); bottle = mp.mpf("878.4")
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
+q0 = q_at(); t = mp.cbrt(q0); bottle = mp.mpf("878.4")
 qn = lambda k, b: (b**k - b**-k)/(b - 1/b)
 def gA(arm, b): 
     r = qn(3, b)/qn(2, b)**2
@@ -16,4 +19,4 @@ for arm in tau0:
         v = tau(arm, b); out[f"{arm}_b={name}"] = {"tau_s": mp.nstr(v,7), "rel_vs_bottle": mp.nstr((v-bottle)/bottle,4), "passes": bool(abs(v-bottle) <= bottle/100)}
     e = mp.mpf("1e-6")
     out[f"A1_dlntau_dlnb_{arm}"] = mp.nstr((mp.log(tau(arm, q0*(1+e))) - mp.log(tau(arm, q0*(1-e))))/(mp.log(1+e)-mp.log(1-e)), 6)
-print(json.dumps(out, indent=1)); json.dump(out, open("taun_arms.witness.json","w"), indent=1)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(out, "proton"), open("taun_arms.witness.json","w"), indent=1, default=_mpf_strict_json_default)

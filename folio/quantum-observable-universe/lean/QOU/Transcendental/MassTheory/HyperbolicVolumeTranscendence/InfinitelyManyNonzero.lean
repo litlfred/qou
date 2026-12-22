@@ -1,4 +1,4 @@
-import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.VolumeTowerDecompCanonicalLevelsNeZero
+import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.EventuallySmall
 import QOU.BraidsAndKnots.KnotTheory
 import QOU.BraidsAndKnots.KnotRegistry
 import QOU.LiftingDescent.YekutieliTriple

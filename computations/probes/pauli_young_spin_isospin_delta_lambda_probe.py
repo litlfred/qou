@@ -82,7 +82,8 @@ from witness_base import WitnessBuilder  # noqa: E402
 
 # ---- electron mass (CODATA, MeV) -- the single dimensional input of the
 #      whole framework (CAL-1).  NOT a Delta_lambda parameter.
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 
 # ----------------------------------------------------------------------------
 # Symmetric-group combinatorics (pure, exact)

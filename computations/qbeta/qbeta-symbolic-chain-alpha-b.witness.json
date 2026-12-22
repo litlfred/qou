@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T04:51:00.151328+00:00",
-  "commitSha": "757472fffe86065f47c9926042b1a640dd827c74",
+  "computedAt": "2026-12-19T12:51:48.100060+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "N2_factor_equals_one_minus_u_squared",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 156,
+  "durationMs": 264,
   "computation": "qbeta-symbolic-chain-alpha-b",
   "scriptFile": "qbeta_symbolic_chain_alpha_b.py",
-  "scriptHash": "e0c3d90edf4c",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "1176e83b102c",
+  "scriptCommitSha": "13125cf518208cd3ef80da3709656d8e687d75aa",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -41,7 +41,7 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {

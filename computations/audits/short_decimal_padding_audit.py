@@ -69,6 +69,10 @@ _QOU_SUB_PY = str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate
 if _QOU_SUB_PY not in sys.path:
     sys.path.insert(0, _QOU_SUB_PY)
 from qou_substrate.witness import atomic_write_json  # noqa: E402
+# computations/ on sys.path; the bridge adds every cluster subdir, so the
+# registry `codata_constants` (computations/substrate/) resolves in --selftest.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
 
 # Numeric strings only.  An exponent form is excluded on purpose: `mp.nstr`
 # switches to it below its own threshold and the reconstruction would then
@@ -164,7 +168,8 @@ def _selftest() -> int:
     # unpadded 70-dps strings and broke --selftest 3/5).
     with mp.workdps(50):
         _ame_d_50 = mpf("2.2245662")
-        _m_e_50 = mpf("0.51099895069")
+        from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+        _m_e_50 = +_CODATA_M_E
     mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     ame_d = mp.nstr(_ame_d_50, 60, strip_zeros=False)
     m_e = mp.nstr(_m_e_50, 70, strip_zeros=False)

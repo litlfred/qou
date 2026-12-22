@@ -227,7 +227,7 @@ GATES=(
   # (main bef0c2941d). BLOCKING as a draining ratchet at the count measured on
   # main, so it is green on arrival and a NEW one fails. Lower --max here in
   # the commit that drains one; it never rises.
-  "tautological assertion ratchet|scripts/tautological-assertion-census.py|--max 25|yes|yes"
+  "tautological assertion ratchet|scripts/tautological-assertion-census.py|--max 11|yes|yes"
   # Vacuous-green witnesses: `allPassed: true` with no assertion at all (bean
   # qou-srvu). The audit and its baseline landed 2026-08-30 but were in no
   # array, so nothing ran them; on main bef0c2941d it reads 395 live, 65 NEW
@@ -235,6 +235,12 @@ GATES=(
   # on arrival, and widening the baseline to make it green would need a reason
   # per file. Flip to blocking once the 65 are drained or dispositioned.
   "vacuous-green witness ratchet (advisory)|computations/audits/vacuous_green_witness_audit.py||yes|no"
+  # Atom-length braid words with non-decreasing generators are the grouped
+  # (pre-2026-09-05) ordering. The detector landed on main as fe830d7abe and
+  # was in no array, so nothing ran it; the class drained 28 -> 3 by hand
+  # (bean qou-36i2). Advisory: a probe may keep the historical word as a
+  # control, so a hit is a candidate, not a verdict.
+  "grouped braid-word ordering (advisory)|computations/audits/witness_braid_word_ordering_audit.py||yes|no"
   # ADVISORY, red on arrival at 20 — same terms as the entry above, and
   # deliberately NOT blocking here because the blocking enforcement is
   # diff-scoped in `.github/workflows/word-provenance-gate.yml`. This entry
@@ -260,6 +266,12 @@ GATES=(
   # chi_numpy, invisible to compute_audit_scan, and misdiagnosed as slow
   # hardware for six hours. Bean qou-5qwb.
   "numpy/mpmath dtype leak|computations/numpy_mpmath_dtype_leak_audit.py||yes|yes"
+  # Blocking, GREEN on arrival (0 calls). Every mirror_displacement_mev call must name
+  # cell=: the default flipped from c = 1 to c = q0^2 (owner 2026-12-04) and four probes
+  # kept dividing by their own c, so their committed witnesses were wrong by q0^2 (bean
+  # qou-cdrf, PR 13991). Same shape as the other gates: green now, so it only fires on
+  # a NEW regression.
+  "mirror cell= explicit|scripts/mirror-cell-explicit-guard.py||yes|no"
   # BLOCKING as of 2026-12-02 (beans qou-d8gq -> qou-f64g).
   # Drained live actionable F64_ENGINE_ENTRY sites 10 -> 0 (0 propagating, 0
   # terminal), held LAUNDERED at 0, drained pure-mpmath/sympy F64_CAST modules

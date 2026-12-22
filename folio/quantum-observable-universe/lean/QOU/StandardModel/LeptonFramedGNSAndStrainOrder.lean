@@ -37,15 +37,15 @@ for ordered inequalities — `0 sorry`, `0` custom `axiom`s, `0` `[Field]` binde
    - For the cleared-denominator generic-degree trace
      `T_Gen(q, w) := q³ χ^{(3)}(w) + (q + q⁻¹) χ^{(2,1)}(w) + q⁻³ χ^{(1,1,1)}(w)`,
      `T_Gen(q, μ) = 0` identically over every `[CommRing R]`, while
-     `T_Gen(q, e) = T_Gen(q, τ) = q⁶ - q⁻⁶`.
+     `T_Gen(q, e) = T_Gen(q, C0) = q⁶ - q⁻⁶`.
 
-3. **§3 — Strict Real-`q` Ordering on the 2026-11-28 Ruled 2-Component Lepton Link Words:**
+3. **§3 — Strict Real-`q` Ordering on `e`, `μ` and the Whitehead Word `C0`:**
    - The zero-writhe framed Convention-D GNS norm `(q² + 1)² ‖W̃‖_D²` satisfies
-     **strict `‖ẽ‖_D² < ‖μ̃‖_D² < ‖τ̃‖_D²`** for every `q ∈ (1, 6/5]` (`1 < q` and `5 * q ≤ 6`,
+     **strict `‖ẽ‖_D² < ‖μ̃‖_D² < ‖C̃0‖_D²`** for every `q ∈ (1, 6/5]` (`1 < q` and `5 * q ≤ 6`,
      covering `q₀^{(p)} ≈ 1.1100`), proved division-free via an all-positive homogeneous Bernstein
      decomposition on `[1, 3/2]`.
    - The full-twist / top-JM pairing `(q² + 1)² τ_D(Δ₃² W)` satisfies
-     **strict `τ_D(Δ₃² τ) < τ_D(Δ₃² μ) < τ_D(Δ₃² e)`** for every `q ≥ 11/10` (`11 ≤ 10 * q`,
+     **strict `τ_D(Δ₃² C0) < τ_D(Δ₃² μ) < τ_D(Δ₃² e)`** for every `q ≥ 11/10` (`11 ≤ 10 * q`,
      covering `q₀^{(p)} ≈ 1.1100`), proved via an all-positive Taylor expansion at `11/10`.
 
 4. **§4 — `O_q(SU(2))` Ordered 3-Quark Spinor GNS Dichotomy & Peter–Weyl Right-Norm Sign:**
@@ -79,11 +79,11 @@ abbrev Braid3Letter := Fin 4
 /-- A 3-braid word as a list of signed generators. -/
 abbrev Braid3Word := List Braid3Letter
 
-/-- The 2026-11-28 ruled least-crossing 2-component lepton link words:
-`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹`. -/
+/-- The electron and muon words and the Whitehead word:
+`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`. -/
 def eBraid : Braid3Word := [0, 1, 0]
 def muBraid : Braid3Word := [0, 0, 0, 0, 3]
-def tauBraid : Braid3Word := [0, 0, 3, 0, 3]
+def c0Braid : Braid3Word := [0, 0, 3, 0, 3]
 
 /-- `[2]_q`-free `(2,1)` generator matrices over `[CommRing R]` (`q : Rˣ`). -/
 def gen21 (q : Rˣ) : Braid3Letter → Matrix (Fin 2) (Fin 2) R
@@ -414,11 +414,11 @@ def tauGenDegScaled {R : Type*} [CommRing R] (q : Rˣ) (w : Braid3Word) : R :=
 
 /-- **Exact Generic-Degree Vanishing on `μ = σ₀⁴σ₁⁻¹` (`[CommRing R]`):**
 `[3]_q! · τ_{GenDeg}(μ) = 0` identically over every commutative ring `R` and unit `q : Rˣ`, while
-`e` and `τ` both evaluate to `q⁶ - q⁻⁶`. -/
+`e` and `C0` both evaluate to `q⁶ - q⁻⁶`. -/
 theorem tauGenDegScaled_lepton_identities {R : Type*} [CommRing R] (q : Rˣ) :
     tauGenDegScaled q muBraid = 0 ∧
       tauGenDegScaled q eBraid = (q : R) ^ 6 - (((q⁻¹ : Rˣ) : R)) ^ 6 ∧
-      tauGenDegScaled q tauBraid = (q : R) ^ 6 - (((q⁻¹ : Rˣ) : R)) ^ 6 := by
+      tauGenDegScaled q c0Braid = (q : R) ^ 6 - (((q⁻¹ : Rˣ) : R)) ^ 6 := by
   have hq : (q : R) * (((q⁻¹ : Rˣ) : R)) = 1 := Units.mul_inv q
   have hqp : ∀ k : ℕ, (q : R) ^ k * (((q⁻¹ : Rˣ) : R)) ^ k = 1 := by
     intro k; rw [← mul_pow, hq, one_pow]
@@ -448,11 +448,11 @@ theorem tauGenDegScaled_lepton_identities {R : Type*} [CommRing R] (q : Rˣ) :
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one]
     ring
-  have htr_tau : (q : R) ^ 5 * (rho21 q tauBraid).trace =
+  have htr_c0 : (q : R) ^ 5 * (rho21 q c0Braid).trace =
       (q : R) ^ 10 - 2 * (q : R) ^ 8 + 2 * (q : R) ^ 6 - 2 * (q : R) ^ 4 + 2 * (q : R) ^ 2 - 1 := by
-    have hlen : tauBraid.length = 5 := rfl
+    have hlen : c0Braid.length = 5 := rfl
     rw [← hlen, pow_len_trace_rho21]
-    simp only [tauBraid, qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply,
+    simp only [c0Braid, qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply,
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one]
     ring
@@ -491,28 +491,28 @@ theorem tauGenDegScaled_lepton_identities {R : Type*} [CommRing R] (q : Rˣ) :
     rw [mul_add, mul_add, hc1, hc2, htr_e, hc3, hrhs, hqp 6]
     ring
   · unfold tauGenDegScaled
-    have hc1 : (q : R) ^ 8 * ((q : R) ^ 3 * chi3Triv q tauBraid) = (q : R) ^ 12 := by
-      simp only [tauBraid, chi3Triv, true_or, h30, ite_true, ite_false, mul_one]
+    have hc1 : (q : R) ^ 8 * ((q : R) ^ 3 * chi3Triv q c0Braid) = (q : R) ^ 12 := by
+      simp only [c0Braid, chi3Triv, true_or, h30, ite_true, ite_false, mul_one]
       calc (q : R) ^ 8 * ((q : R) ^ 3 * ((q : R) * ((q : R) * ((((q⁻¹ : Rˣ) : R)) * ((q : R) * (((q⁻¹ : Rˣ) : R)))))))
           = (q : R) ^ 12 * ((q : R) ^ 2 * (((q⁻¹ : Rˣ) : R)) ^ 2) := by ring
         _ = (q : R) ^ 12 := by rw [hqp 2, mul_one]
-    have hc2 : (q : R) ^ 8 * (((q : R) + (((q⁻¹ : Rˣ) : R))) * (rho21 q tauBraid).trace) =
+    have hc2 : (q : R) ^ 8 * (((q : R) + (((q⁻¹ : Rˣ) : R))) * (rho21 q c0Braid).trace) =
         ((q : R) ^ 4 + (q : R) ^ 2 * ((q : R) * (((q⁻¹ : Rˣ) : R)))) *
-          ((q : R) ^ 5 * (rho21 q tauBraid).trace) := by ring
-    have hc3 : (q : R) ^ 8 * ((((q⁻¹ : Rˣ) : R)) ^ 3 * chi3Sign q tauBraid) = -(q : R) ^ 4 := by
-      simp only [tauBraid, chi3Sign, true_or, h30, ite_true, ite_false, mul_one]
+          ((q : R) ^ 5 * (rho21 q c0Braid).trace) := by ring
+    have hc3 : (q : R) ^ 8 * ((((q⁻¹ : Rˣ) : R)) ^ 3 * chi3Sign q c0Braid) = -(q : R) ^ 4 := by
+      simp only [c0Braid, chi3Sign, true_or, h30, ite_true, ite_false, mul_one]
       calc (q : R) ^ 8 * ((((q⁻¹ : Rˣ) : R)) ^ 3 *
             (-(((q⁻¹ : Rˣ) : R)) * (-(((q⁻¹ : Rˣ) : R)) * (-(q : R) * (-(((q⁻¹ : Rˣ) : R)) * -(q : R))))))
           = -(q : R) ^ 4 * ((q : R) ^ 6 * (((q⁻¹ : Rˣ) : R)) ^ 6) := by ring
         _ = -(q : R) ^ 4 := by rw [hqp 6, mul_one]
     have hrhs : (q : R) ^ 8 * ((q : R) ^ 6 - (((q⁻¹ : Rˣ) : R)) ^ 6) =
         (q : R) ^ 14 - (q : R) ^ 2 * ((q : R) ^ 6 * (((q⁻¹ : Rˣ) : R)) ^ 6) := by ring
-    rw [mul_add, mul_add, hc1, hc2, hq, htr_tau, hc3, hrhs, hqp 6]
+    rw [mul_add, mul_add, hc1, hc2, hq, htr_c0, hc3, hrhs, hqp 6]
     ring
 
 end OrderedStrainAndGenericDegree
 
-/-! ## §3. Strict Real-`q` Ordering of Framed GNS Norms & Top-JM Traces on `(e, μ, τ)` -/
+/-! ## §3. Strict Real-`q` Ordering of Framed GNS Norms & Top-JM Traces on `(e, μ, C0)` -/
 
 section RealQLeptonOrdering
 
@@ -526,13 +526,13 @@ def fullTwistTraceScaled {R : Type*} [CommRing R] (q : Rˣ) (wrNat : ℕ) (w : B
   ((q : R) ^ 4 + 1) * (q : R) ^ (6 + wrNat) +
     (q : R) ^ 2 * (rho21 q w).trace
 
-/-- **Strict `‖ẽ‖_D² < ‖μ̃‖_D² < ‖τ̃‖_D²` over any strict ordered commutative ring on `q ∈ (1, 6/5]`:**
+/-- **Strict `‖ẽ‖_D² < ‖μ̃‖_D² < ‖C̃0‖_D²` over any strict ordered commutative ring on `q ∈ (1, 6/5]`:**
 proved division-free via the exact homogeneous Bernstein decomposition on `2 q² ∈ (2, 3)`. -/
-theorem framedGNSScaled_strict_e_lt_mu_lt_tau
+theorem framedGNSScaled_strict_e_lt_mu_lt_c0
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q : Rˣ) (hq1 : 1 < (q : R)) (hq65 : 5 * (q : R) ≤ 6) :
     framedGNSScaled q 3 eBraid < framedGNSScaled q 3 muBraid ∧
-      framedGNSScaled q 3 muBraid < framedGNSScaled q 1 tauBraid := by
+      framedGNSScaled q 3 muBraid < framedGNSScaled q 1 c0Braid := by
   have hq : (q : R) * (((q⁻¹ : Rˣ) : R)) = 1 := Units.mul_inv q
   have hqpos : 0 < (q : R) := by linarith
   have hqp6 : (q : R) ^ 6 * (((q⁻¹ : Rˣ) : R)) ^ 6 = 1 := by
@@ -548,14 +548,14 @@ theorem framedGNSScaled_strict_e_lt_mu_lt_tau
       qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
-  have htr_tau : (q : R) ^ 10 * (strain21 q tauBraid).trace =
+  have htr_c0 : (q : R) ^ 10 * (strain21 q c0Braid).trace =
       (q : R) ^ 20 - 3 * (q : R) ^ 18 + 5 * (q : R) ^ 16 - 7 * (q : R) ^ 14 +
         10 * (q : R) ^ 12 - 10 * (q : R) ^ 10 + 10 * (q : R) ^ 8 -
         7 * (q : R) ^ 6 + 5 * (q : R) ^ 4 - 3 * (q : R) ^ 2 + 1 := by
-    rw [show (q : R) ^ 10 * (strain21 q tauBraid).trace =
-          (q : R) ^ (2 * tauBraid.length) * (strain21 q tauBraid).trace from rfl,
+    rw [show (q : R) ^ 10 * (strain21 q c0Braid).trace =
+          (q : R) ^ (2 * c0Braid.length) * (strain21 q c0Braid).trace from rfl,
         pow_two_len_trace_strain21]
-    simp only [tauBraid, List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append,
+    simp only [c0Braid, List.reverse_cons, List.reverse_nil, List.nil_append, List.cons_append,
       qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply, Matrix.mul_apply,
       Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
@@ -601,7 +601,7 @@ theorem framedGNSScaled_strict_e_lt_mu_lt_tau
       have hsq : 25 * (q : R) ^ 2 ≤ 36 := by nlinarith
       linarith
     have hdiff : (2 : R) ^ 11 * (q : R) ^ 14 *
-        (framedGNSScaled q 1 tauBraid - framedGNSScaled q 3 muBraid) =
+        (framedGNSScaled q 1 c0Braid - framedGNSScaled q 3 muBraid) =
         ((q : R) ^ 2 - 1) *
           (7439 * A ^ 11 + 60370 * A ^ 10 * B + 311212 * A ^ 9 * B ^ 2 +
             1090120 * A ^ 8 * B ^ 3 + 2526624 * A ^ 7 * B ^ 4 +
@@ -611,11 +611,11 @@ theorem framedGNSScaled_strict_e_lt_mu_lt_tau
       unfold framedGNSScaled
       calc (2 : R) ^ 11 * (q : R) ^ 14 *
             ((((q : R) ^ 4 + 1) + (((q⁻¹ : Rˣ) : R)) ^ (2 * 1) * (q : R) ^ 2 *
-                (strain21 q tauBraid).trace) -
+                (strain21 q c0Braid).trace) -
               (((q : R) ^ 4 + 1) + (((q⁻¹ : Rˣ) : R)) ^ (2 * 3) * (q : R) ^ 2 *
                 (strain21 q muBraid).trace))
           = (2 : R) ^ 11 * (((q : R) ^ 2 * (((q⁻¹ : Rˣ) : R)) ^ 2) * (q : R) ^ 4 *
-                ((q : R) ^ 10 * (strain21 q tauBraid).trace) -
+                ((q : R) ^ 10 * (strain21 q c0Braid).trace) -
               ((q : R) ^ 6 * (((q⁻¹ : Rˣ) : R)) ^ 6) *
                 ((q : R) ^ 10 * (strain21 q muBraid).trace)) := by ring
         _ = (2 : R) ^ 11 * (1 * (q : R) ^ 4 *
@@ -623,7 +623,7 @@ theorem framedGNSScaled_strict_e_lt_mu_lt_tau
                   10 * (q : R) ^ 12 - 10 * (q : R) ^ 10 + 10 * (q : R) ^ 8 -
                   7 * (q : R) ^ 6 + 5 * (q : R) ^ 4 - 3 * (q : R) ^ 2 + 1) -
               1 * (((q : R) ^ 4 + 1) * ((q : R) ^ 4 - (q : R) ^ 2 + 1) *
-                ((q : R) ^ 12 - (q : R) ^ 6 + 1))) := by rw [hqp2, hqp6, htr_tau, htr_mu]
+                ((q : R) ^ 12 - (q : R) ^ 6 + 1))) := by rw [hqp2, hqp6, htr_c0, htr_mu]
         _ = ((q : R) ^ 2 - 1) *
               (7439 * A ^ 11 + 60370 * A ^ 10 * B + 311212 * A ^ 9 * B ^ 2 +
                 1090120 * A ^ 8 * B ^ 3 + 2526624 * A ^ 7 * B ^ 4 +
@@ -633,21 +633,21 @@ theorem framedGNSScaled_strict_e_lt_mu_lt_tau
               simp only [A, B]; ring
     have hq2_sub : 0 < (q : R) ^ 2 - 1 := by nlinarith
     have hprod_pos : 0 < (2 : R) ^ 11 * (q : R) ^ 14 *
-        (framedGNSScaled q 1 tauBraid - framedGNSScaled q 3 muBraid) := by
+        (framedGNSScaled q 1 c0Braid - framedGNSScaled q 3 muBraid) := by
       rw [hdiff]; positivity
     have hpref : 0 < (2 : R) ^ 11 * (q : R) ^ 14 := by positivity
     by_contra hle; push_neg at hle
     have : (2 : R) ^ 11 * (q : R) ^ 14 *
-        (framedGNSScaled q 1 tauBraid - framedGNSScaled q 3 muBraid) ≤ 0 :=
+        (framedGNSScaled q 1 c0Braid - framedGNSScaled q 3 muBraid) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos hpref.le (by linarith)
     linarith
 
-/-- **Strict `τ_D(Δ₃² τ) < τ_D(Δ₃² μ) < τ_D(Δ₃² e)` over any strict ordered commutative ring for
+/-- **Strict `τ_D(Δ₃² C0) < τ_D(Δ₃² μ) < τ_D(Δ₃² e)` over any strict ordered commutative ring for
 `11 ≤ 10 * q` (`q ≥ 11/10`, covering `q₀^{(p)} ≈ 1.1100`).** -/
-theorem fullTwistTraceScaled_strict_tau_lt_mu_lt_e
+theorem fullTwistTraceScaled_strict_c0_lt_mu_lt_e
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (q : Rˣ) (hq11 : 11 ≤ 10 * (q : R)) :
-    fullTwistTraceScaled q 1 tauBraid < fullTwistTraceScaled q 3 muBraid ∧
+    fullTwistTraceScaled q 1 c0Braid < fullTwistTraceScaled q 3 muBraid ∧
       fullTwistTraceScaled q 3 muBraid < fullTwistTraceScaled q 3 eBraid := by
   have hqpos : 0 < (q : R) := by linarith
   have hq1 : 1 < (q : R) := by linarith
@@ -667,12 +667,12 @@ theorem fullTwistTraceScaled_strict_tau_lt_mu_lt_e
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one]
     ring
-  have hchi_tau : (q : R) ^ 5 * (rho21 q tauBraid).trace =
+  have hchi_c0 : (q : R) ^ 5 * (rho21 q c0Braid).trace =
       ((q : R) - 1) * ((q : R) + 1) *
         ((q : R) ^ 8 - (q : R) ^ 6 + (q : R) ^ 4 - (q : R) ^ 2 + 1) := by
-    have hlen : tauBraid.length = 5 := rfl
+    have hlen : c0Braid.length = 5 := rfl
     rw [← hlen, pow_len_trace_rho21]
-    simp only [tauBraid, qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply,
+    simp only [c0Braid, qRho21, Matrix.mul_one, qGen21, Matrix.trace, Matrix.diag_apply,
       Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val_zero,
       Matrix.cons_val_one]
     ring
@@ -680,7 +680,7 @@ theorem fullTwistTraceScaled_strict_tau_lt_mu_lt_e
   · set U : R := 10 * (q : R) - 11
     have hU : 0 ≤ U := by change 0 ≤ 10 * (q : R) - 11; linarith
     have hdiff : (10 : R) ^ 14 * (q : R) ^ 3 *
-        (fullTwistTraceScaled q 3 muBraid - fullTwistTraceScaled q 1 tauBraid) =
+        (fullTwistTraceScaled q 3 muBraid - fullTwistTraceScaled q 1 c0Braid) =
         ((q : R) ^ 2 - 1) *
           (U ^ 14 + 154 * U ^ 13 + 11011 * U ^ 12 + 484484 * U ^ 11 +
             14665641 * U ^ 10 + 323524102 * U ^ 9 + 5372447683 * U ^ 8 +
@@ -690,16 +690,16 @@ theorem fullTwistTraceScaled_strict_tau_lt_mu_lt_e
       unfold fullTwistTraceScaled
       calc (10 : R) ^ 14 * (q : R) ^ 3 *
             ((((q : R) ^ 4 + 1) * (q : R) ^ (6 + 3) + (q : R) ^ 2 * (rho21 q muBraid).trace) -
-              (((q : R) ^ 4 + 1) * (q : R) ^ (6 + 1) + (q : R) ^ 2 * (rho21 q tauBraid).trace))
+              (((q : R) ^ 4 + 1) * (q : R) ^ (6 + 1) + (q : R) ^ 2 * (rho21 q c0Braid).trace))
           = (10 : R) ^ 14 * (((q : R) ^ 4 + 1) * ((q : R) ^ 12 - (q : R) ^ 10) +
               (q : R) ^ 5 * (rho21 q muBraid).trace -
-              (q : R) ^ 5 * (rho21 q tauBraid).trace) := by ring
+              (q : R) ^ 5 * (rho21 q c0Braid).trace) := by ring
         _ = (10 : R) ^ 14 * (((q : R) ^ 4 + 1) * ((q : R) ^ 12 - (q : R) ^ 10) +
               (-((q : R) - 1) * ((q : R) + 1) * ((q : R) ^ 2 - (q : R) + 1) *
                 ((q : R) ^ 2 + (q : R) + 1) * ((q : R) ^ 4 - (q : R) ^ 2 + 1)) -
               ((q : R) - 1) * ((q : R) + 1) *
                 ((q : R) ^ 8 - (q : R) ^ 6 + (q : R) ^ 4 - (q : R) ^ 2 + 1)) := by
-              rw [hchi_mu, hchi_tau]
+              rw [hchi_mu, hchi_c0]
         _ = ((q : R) ^ 2 - 1) *
               (U ^ 14 + 154 * U ^ 13 + 11011 * U ^ 12 + 484484 * U ^ 11 +
                 14665641 * U ^ 10 + 323524102 * U ^ 9 + 5372447683 * U ^ 8 +
@@ -709,12 +709,12 @@ theorem fullTwistTraceScaled_strict_tau_lt_mu_lt_e
               simp only [U]; ring
     have hq2_sub : 0 < (q : R) ^ 2 - 1 := by nlinarith
     have hprod_pos : 0 < (10 : R) ^ 14 * (q : R) ^ 3 *
-        (fullTwistTraceScaled q 3 muBraid - fullTwistTraceScaled q 1 tauBraid) := by
+        (fullTwistTraceScaled q 3 muBraid - fullTwistTraceScaled q 1 c0Braid) := by
       rw [hdiff]; positivity
     have hpref : 0 < (10 : R) ^ 14 * (q : R) ^ 3 := by positivity
     by_contra hle; push_neg at hle
     have : (10 : R) ^ 14 * (q : R) ^ 3 *
-        (fullTwistTraceScaled q 3 muBraid - fullTwistTraceScaled q 1 tauBraid) ≤ 0 :=
+        (fullTwistTraceScaled q 3 muBraid - fullTwistTraceScaled q 1 c0Braid) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos hpref.le (by linarith)
     linarith
   · have hdiff : (q : R) ^ 3 *

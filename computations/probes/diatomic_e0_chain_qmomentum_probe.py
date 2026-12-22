@@ -12,7 +12,10 @@ q = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 u = mp.sqrt(q); hb = 1 - 1/q
 qn = lambda n: (q**n - q**(-n))/(q - 1/q)
 cq = 1/(q-1)
-alpha = mp.mpf(1)/mp.mpf("137.035999177"); Eh_eV = mp.mpf("27.211386245988"); me_eV = mp.mpf("510998.95")
+# 1/alpha and m_e from the CODATA 2022 table, not pasted (bean qou-q5pf): the
+# typed m_e was 510998.95 eV, cut at 8 digits from 510998.95069.
+alpha = 1 / mp.mpf(_codata_value("inverse fine-structure constant")); Eh_eV = mp.mpf(_codata_value("Hartree energy in eV"))
+me_eV = mp.mpf(_codata_value("electron mass energy equivalent in MeV")) * 10**6
 E0 = me_eV*cq**2
 out = {"a1": {"E0_MeV": _F(E0/10**6), "Eh_over_E0": _F(Eh_eV/E0), "alpha2_over_cq2": _F(alpha**2/cq**2)}}
 h = mp.mpf("0.01")

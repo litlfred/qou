@@ -53,6 +53,19 @@ export default chapter({
       ],
     }),
     section({
+      title: "The confinement ILP",
+      label: "sec:confinement-ilp",
+      blocks: [
+        "confinement-ilp-intro",
+        "confinement-ilp",
+        "confinement-ilp-cone",
+        "confinement-ilp-cone-proof",
+        "q-ilp-crystal-limit",
+        "q-ilp-crystal-limit-proof",
+        "confinement-ilp-transcription-remark",
+      ],
+    }),
+    section({
       title: "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
       label: "sec:suq2-circuits-groebner",
       blocks: [
@@ -70,6 +83,7 @@ export default chapter({
         "network-collisions-rebound-rerouting-intro",
         "electrical-collision-rewrite-bridge",
         "electrical-collision-rewrite-bridge-proof",
+        "collision-network-class-figure",
         "ohm-local-yang-baxter",
         "ohm-local-yang-baxter-proof",
         "electrical-braid-relation",
@@ -78,8 +92,6 @@ export default chapter({
         "spectral-loop-current-scale-bridge-proof",
         "high-energy-impact-folding-rebound",
         "high-energy-impact-folding-rebound-proof",
-        "tetrahedral-simplicial-network-saturation",
-        "tetrahedral-simplicial-network-saturation-proof",
         "q-cell-fcc-deficit-closed-form",
         "q-cell-fcc-deficit-closed-form-proof",
         "tetrahedron-plaquette-hinge-spectral-bridge",
@@ -87,13 +99,11 @@ export default chapter({
       ],
     }),
     section({
-      title: "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata",
+      title: "Continuum Maxwell limit and constructive base-ring strata",
       label: "sec:maxwell-emergence-cartan-hodge",
       renamedFrom: ["sec:constructive-strata-electrical-networks"],
       blocks: [
         "maxwell-emergence-cartan-hodge-intro",
-        "qem-cartan-line-projection",
-        "qem-cartan-line-projection-proof",
         "reeb-hodge-continuum-maxwell-limit",
         "reeb-hodge-continuum-maxwell-limit-proof",
         "electrical-network-constructive-strata",

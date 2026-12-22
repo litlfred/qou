@@ -27,8 +27,10 @@ Nv_pred = mp.mpf(fp["N_v_fixed_point_pred"])
 Nv_exp = mp.mpf(fp["N_v_exp_v_over_mp"])
 
 # CODATA 2022 comparison values
-MP_ME = mp.mpf("1836.152673426")
-ME_MEV = mp.mpf("0.51099895069")
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+MP_ME = mp.mpf(_codata_value("proton-electron mass ratio"))
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME_MEV = +_CODATA_M_E
 MPL_GEV = mp.mpf("1.220890e19")  # Planck mass energy, CODATA 2022
 
 out = {}

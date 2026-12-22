@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-vacuum-ring-sqrt-q-criterion",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:vacuum-ring-sqrt-q-criterion",
+  "kind": "proposition",
+  "title": "When the aether ring contains a square root of $q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-vacuum-ring-sqrt-q-criterion"
+  ],
+  "cites": [
+    "references/kauffman1987"
+  ],
+  "tags": [
+    "vacuum-ring",
+    "aether-ring",
+    "ribbon",
+    "square-root",
+    "kauffman-bracket"
+  ],
+  "leanRef": "qou:QOU.Observations.VacuumRingSqrtQCriterion.exists_mul_self_eq_qRoot_iff",
+  "text": "vacuum-ring-sqrt-q-criterion.md",
+  "leanSource": "vacuum-ring-sqrt-q-criterion.lean",
+  "provenance": "authored"
+}

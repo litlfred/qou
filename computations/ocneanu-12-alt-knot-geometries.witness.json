@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:44.414113+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-22T12:43:26.379727+00:00",
+  "commitSha": "3ef12b7255bb370d52954a5f736bf21aa0f3f591",
   "assertions": [
     {
       "name": "alt_geometry_scan_completed",
@@ -14,20 +14,20 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 4,
   "computation": "ocneanu-12-alt-knot-geometries",
   "scriptFile": "ocneanu_12_alt_knot_geometries.py",
-  "scriptHash": "b9fbdb688090",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "13c556ab561f",
+  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -47,10 +47,10 @@
     "q_60dps": "1.1099785827513808075916690956107688798744991218736"
   },
   "data": {
-    "baseline_dim_H_3_ppb": "261.139933553",
+    "baseline_dim_H_3_ppb": "261.139955448",
     "best_name": "|S_3| = 6 (baseline)",
     "best_denominator": "6.0",
-    "best_ppb": "261.139933553",
+    "best_ppb": "261.139955448",
     "verdict": "BASELINE STANDS: dim H_3 = 6 remains the tightest denominator (54 ppb). No alternative knot-operator geometry on Bring's surface improves the fit."
   },
   "q0Anchor": "proton",

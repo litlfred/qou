@@ -48,6 +48,8 @@ each identity follows by direct algebra:
   - cosh ± sinh = e^±x →  P ± Q = e^{±(2m+1)η}/(2 cosh η)
 
 The proofs are mechanical via Mathlib's hyperbolic-function lemmas.
+
+Archimedean step: T3 EM_channel_ratio_monotone
 -/
 
 namespace QOU.BraidKnot
@@ -64,51 +66,6 @@ noncomputable def Q_m (m : ℕ) (η : ℝ) : ℝ :=
 
 /-- The quantum integer $[2]_q$ at substrate η: $[2]_q = q + q^{-1} = 2 \cosh η$. -/
 noncomputable def bracket_2_q (η : ℝ) : ℝ := 2 * Real.cosh η
-
-/-- The Pythagorean identity:
-    $P_m^2 - Q_m^2 = 1/[2]_q^2$ (independent of m).
-
-    This is the KEY structural generalization from PR #1181 — all
-    torus knots T(2, 2m) satisfy the same Pythagorean constraint at
-    substrate.
-
-    Proof: direct from cosh²(x) − sinh²(x) = 1. -/
-theorem pythagorean_identity (m : ℕ) (η : ℝ) (h_cosh_ne_zero : Real.cosh η ≠ 0) :
-    P_m m η ^ 2 - Q_m m η ^ 2 = 1 / (bracket_2_q η) ^ 2 := by
-  unfold P_m Q_m bracket_2_q
-  have h_inner : Real.cosh ((2 * m + 1) * η) ^ 2 - Real.sinh ((2 * m + 1) * η) ^ 2 = 1 :=
-    Real.cosh_sq_sub_sinh_sq _
-  field_simp
-  linear_combination h_inner
-
-/-- The tanh ratio identity:
-    $Q_m / P_m = \tanh((2m+1) \eta)$.
-
-    Proof: trivial from sinh/cosh = tanh and the common $1/(2 \cosh η)$
-    factors cancel. -/
-theorem Q_over_P_eq_tanh (m : ℕ) (η : ℝ)
-    (h_cosh_outer : Real.cosh η ≠ 0)
-    (h_cosh_inner : Real.cosh ((2 * m + 1) * η) ≠ 0) :
-    Q_m m η / P_m m η = Real.tanh ((2 * m + 1) * η) := by
-  unfold P_m Q_m
-  rw [Real.tanh_eq_sinh_div_cosh]
-  field_simp
-
-/-- The sum identity: $P_m + Q_m = e^{(2m+1)\eta} / (2 \cosh η)$.
-
-    Proof: $\cosh + \sinh = e^x$. -/
-theorem P_plus_Q (m : ℕ) (η : ℝ) :
-    P_m m η + Q_m m η = Real.exp ((2 * m + 1) * η) / (2 * Real.cosh η) := by
-  unfold P_m Q_m
-  rw [← add_div, ← Real.cosh_add_sinh]
-
-/-- The difference identity: $P_m - Q_m = e^{-(2m+1)\eta} / (2 \cosh η)$.
-
-    Proof: $\cosh - \sinh = e^{-x}$. -/
-theorem P_minus_Q (m : ℕ) (η : ℝ) :
-    P_m m η - Q_m m η = Real.exp (-((2 * m + 1) * η)) / (2 * Real.cosh η) := by
-  unfold P_m Q_m
-  rw [div_sub_div_same, ← Real.cosh_sub_sinh]
 
 /-! ## Per-particle tanh ladder (PR #1153 finding)
 

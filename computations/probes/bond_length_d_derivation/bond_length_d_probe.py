@@ -83,7 +83,7 @@ def main() -> int:
     print("P5 scan (d, median |err| A>=11):", [(n(x, 4), n(100 * y, 4)) for x, y in scan], " min at", n(dmin, 4))
     print(json.dumps(chk, indent=1))
     out = {"id": "bond-length-d-derivation", "prereg": "PREREGISTRATION.md", "lambda_pi_fm": n(lam, 10), "q0_sq": n(q2, 15),
-           "d_star_R2": n(dstar, 15), "d_star_per_k": dk, "R1_family": fam, "q0_powers": qp,
+           "d_star_R2": n(dstar, 30), "d_star_per_k": dk, "R1_family": fam, "q0_powers": qp,
            "energy_map": ints, "P5_scan": [(n(x, 4), n(y, 8)) for x, y in scan], "checks": chk}
     (_HERE / "bond-length-d.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, ensure_ascii=False) + "\n")
     return 0

@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.QBinomialHornSplit
 import QOU.Core.BinomialProductDiv
 import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
+import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit.SumLogTwoSinSplit
 import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
 
 /-!

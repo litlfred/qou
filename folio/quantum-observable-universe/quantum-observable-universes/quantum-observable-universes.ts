@@ -52,6 +52,7 @@ export default chapter({
             "emergence-volume-rigidity-intro",
         "fibre-rank-naturality",
         "fibre-polynomial-growth",
+        "fibre-preserves-fpdim",
             "volume-from-rigidity",
             "volume-from-rigidity-proof",
             "su2-emergence",
@@ -71,6 +72,8 @@ export default chapter({
             "q-integers-over-vacuum-ring",
             "aether-horizontal-vertical-operator",
             "aether-horizontal-vertical-operator-proof",
+            "vacuum-ring-sqrt-q-criterion",
+            "vacuum-ring-sqrt-q-criterion-proof",
             "vacuum-ring-sqrt-q",
           ],
         }),
@@ -104,9 +107,9 @@ export default chapter({
       ],
     }),
 
-    // ── Vectors, hadrons, PawLei basis ────────────────────────────────
+    // ── Vectors, Schur–Weyl duality, PawLei basis ────────────────────────────────
     section({
-      title: "Vectors, hadrons, and the PawLei basis",
+      title: "Vectors, Schur--Weyl duality, and the PawLei basis",
       label: "sec:vectors-hadrons",
       blocks: [
         "vectors-hadrons-intro",
@@ -147,9 +150,11 @@ export default chapter({
         "fiber-adjoint-involution",
         "fai-projector-coadjoint-orbit",
         "fai-projector-coadjoint-orbit-proof",
-        "fai-projector-coadjoint-orbit-conjecture",
+        "fai-projector-coadjoint-orbit-full",
+        "fai-projector-coadjoint-orbit-full-proof",
         "fiber-adjoint-involution-proof",
-        "fiber-adjoint-involution-conjecture",
+        "fiber-adjoint-orbit-observability",
+        "fiber-adjoint-orbit-observability-proof",
       ],
     }),
 
@@ -471,6 +476,7 @@ export default chapter({
         "categorical-instanton",
         "categorical-instanton-exists",
         "categorical-irreducible",
+        "categorical-irreducible-proof",
         "categorical-self-duality",
         "categorical-self-duality-proof",
         "hopf-non-cocommutativity",
@@ -484,8 +490,11 @@ export default chapter({
       blocks: [
         "dq-squared-intro",
         "categorical-dq-squared-horizontal",
+        "categorical-dq-squared-horizontal-proof",
         "categorical-dq-squared-curvature",
+        "categorical-dq-squared-curvature-proof",
         "categorical-q-connection-gauge-inheritance",
+        "categorical-q-connection-gauge-inheritance-proof",
       ],
     }),
 
@@ -597,6 +606,7 @@ export default chapter({
         "categorical-coordinate-ring",
         "categorical-coordinate-ring-proof",
         "categorical-chart-transition-semidirect",
+        "categorical-chart-transition-semidirect-proof",
       ],
     }),
 
@@ -718,6 +728,15 @@ export default chapter({
         "twist-casimir-origin-remark",
         "categorical-lagrangian-remark",
         "categorical-action-remark",
+        "degree-max-plus-homomorphism",
+        "degree-max-plus-homomorphism-proof",
+        "dequantised-action",
+        "least-action-principle",
+        "max-plus-composition",
+        "max-plus-composition-proof",
+        "positive-word-degree",
+        "positive-word-degree-proof",
+        "least-action-families",
         "dirac-power-expansion-action-terms",
         "canonical-action-obstruction",
         "wavefront-propagation",

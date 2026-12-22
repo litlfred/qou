@@ -30,6 +30,8 @@ export default chapter({
         "colour-singlet-flavour-generator-proof",
         "colour-singlet-invariants",
         "colour-singlet-invariants-proof",
+        "jimbo-braiding-commutes-with-coproducts",
+        "jimbo-braiding-commutes-with-coproducts-proof",
         "colour-singlet-flavour-generator-scope",
         "colour-singlet-exterior-flavour-symmetric",
         "colour-singlet-exterior-flavour-symmetric-proof",
@@ -40,6 +42,8 @@ export default chapter({
         "quantum-weyl-colour-swap",
         "quantum-weyl-colour-swap-proof",
         "quantum-weyl-colour-swap-is-lusztig",
+        "colour-tube-casimir-monodromy",
+        "colour-tube-monodromy-quantum-weyl",
         "quantum-weyl-colour-swap-is-lusztig-proof",
         "colour-tube-monodromy-braided",
       ],
@@ -117,6 +121,10 @@ export default chapter({
           blocks: [
             "hecke-closure-xxz-intro",
             "hecke-normal-form",
+            "gs-diamond-lemma",
+            "gs-confluence",
+            "gs-normal-form-basis",
+            "gs-composition-diamond-converse",
             "polygonal-link-type",
             "alexander-theorem",
             "markov-theorem",
@@ -220,7 +228,6 @@ export default chapter({
         "murphy-basis",
         "murphy-basis-proof",
         "hoefsmit-ew-cell-content",
-        "hoefsmit-ew-cell-content-table1-data",
         "hoefsmit-ew-cell-content-table2-data",
         "feynman-eigenbasis-decomposition",
         "feynman-eigenbasis-decomposition-proof",
@@ -248,9 +255,9 @@ export default chapter({
       ],
     }),
 
-    // ── Lepton–meson parallel ──────────────────────────────────────────
+    // ── Frobenius bridge ──────────────────────────────────────────
     section({
-      title: "Leptons, mesons, and the Hoefsmit Frobenius bridge",
+      title: "Two-strand channels, the Hoefsmit block $V_{(2,1)}$, and the Frobenius bridge",
       label: "sec:lepton-meson-parallel",
       blocks: [
         "lepton-meson-parallel-intro",
@@ -265,7 +272,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Amphichiral cusp parity, meridian boosts, and meson fusion",
+      title: "Amphichiral cusp parity, meridian boosts, and $q$-Clebsch–Gordan fusion",
       label: "sec:amphichiral-cusp-meridian-fusion",
       blocks: [
         "amphichiral-cusp-meridian-fusion-intro",
@@ -406,6 +413,7 @@ export default chapter({
         "braids-complements-quantum-groups-intro",
         "uqsl2-roots-of-unity-sources",
         "enveloping-algebra",
+        "qserre-naive-pbw-not-normal",
         "quantum-su2-classical-limit",
         "q-casimir-remark",
         "divided-power-and-q-exponential-tangent-dictionary",
@@ -415,7 +423,6 @@ export default chapter({
         "winding-parity-sign-transport",
         "figure-eight-reeb-rotation-reeb-reading",
         "figure-eight-reeb-theta-value",
-        "figure-eight-muon-anchor-reading",
         "shaped-tetrahedra-qsc-and-nonabelian-stokes-complements",
         "vertex-operator-affine-coordinate",
         "maximal-torus-kms-csco-and-sl3-modular",

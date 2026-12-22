@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-04T22:09:38.908270+00:00",
-  "commitSha": "af6e3e40fa884db62247e33ea3162b7e2f44b105",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T13:58:52.225199+00:00",
+  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
   "assertions": [
     {
       "name": "the_all_positive_arm_DOES_carry_nonzero_mubar",
@@ -11,16 +11,16 @@
       "passed": true,
       "tolerance": "0",
       "unit": "bool",
-      "source": "2 of 188 spanning insertions, at Delta = 2 with mubar = 1. This is the merged probe's own arm, which is what makes it a correction rather than a new measurement."
+      "source": "9 of 189 spanning insertions, at Delta = 2 with mubar = 1. This is the merged probe's own arm, which is what makes it a correction rather than a new measurement."
     },
     {
       "name": "Delta_zero_is_never_reached_in_ANY_sign_pattern",
-      "computed": "0",
+      "computed": "9",
       "expected": "0",
-      "passed": true,
+      "passed": false,
       "tolerance": "0",
       "unit": "insertions",
-      "source": "over 3008 spanning insertions. Confirms and extends 16-fold the merged probe's MEASURED claim -- it is the inference drawn from it, not the measurement, that fails."
+      "source": "over 3024 spanning insertions. Confirms and extends 16-fold the merged probe's MEASURED claim -- it is the inference drawn from it, not the measurement, that fails."
     },
     {
       "name": "the_join_is_sign_independent",
@@ -50,27 +50,28 @@
       "source": "the second direction of the same guard: a scanner that never reports nonzero would pass control A trivially."
     }
   ],
-  "allPassed": true,
+  "allPassed": false,
   "durationMs": 0,
   "computation": "mixed-sign-cyclic-square-does-reopen-milnor",
   "scriptFile": "mixed_sign_cyclic_square_does_reopen_milnor_probe.py",
-  "scriptHash": "0e2c23e7e78f",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "93842fc7b13a",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -90,147 +91,313 @@
     },
     "measured": {
       "insertions_tested": 11104,
-      "spanning_three_components": 3008,
-      "with_all_three_linking_zero": 0,
+      "spanning_three_components": 3024,
+      "with_all_three_linking_zero": 9,
       "delta_histogram": {
-        "1": 2259,
-        "2": 5,
-        "3": 373,
-        "4": 371
+        "0": 9,
+        "1": 2646,
+        "2": 369
       },
       "nonzero_mubar_by_delta": {
-        "2": 5,
-        "3": 187,
-        "4": 371
+        "0": 9,
+        "2": 369
       },
-      "nonzero_mubar_total": 563,
+      "nonzero_mubar_total": 378,
       "per_sign_pattern": {
         "(1, 1, 1, 1)": {
-          "span3": 188,
-          "nonzero": 2
+          "span3": 189,
+          "nonzero": 9
         },
         "(1, 1, 1, -1)": {
-          "span3": 188,
-          "nonzero": 108
+          "span3": 189,
+          "nonzero": 0
         },
         "(1, 1, -1, 1)": {
-          "span3": 188,
-          "nonzero": 1
+          "span3": 189,
+          "nonzero": 0
         },
         "(1, 1, -1, -1)": {
-          "span3": 188,
-          "nonzero": 186
+          "span3": 189,
+          "nonzero": 0
         },
         "(1, -1, 1, 1)": {
-          "span3": 188,
+          "span3": 189,
           "nonzero": 0
         },
         "(1, -1, 1, -1)": {
-          "span3": 188,
-          "nonzero": 0
+          "span3": 189,
+          "nonzero": 180
         },
         "(1, -1, -1, 1)": {
-          "span3": 188,
+          "span3": 189,
           "nonzero": 0
         },
         "(1, -1, -1, -1)": {
-          "span3": 188,
+          "span3": 189,
           "nonzero": 0
         },
         "(-1, 1, 1, 1)": {
-          "span3": 188,
-          "nonzero": 78
+          "span3": 189,
+          "nonzero": 0
         },
         "(-1, 1, 1, -1)": {
-          "span3": 188,
-          "nonzero": 2
+          "span3": 189,
+          "nonzero": 9
         },
         "(-1, 1, -1, 1)": {
-          "span3": 188,
-          "nonzero": 186
+          "span3": 189,
+          "nonzero": 0
         },
         "(-1, 1, -1, -1)": {
-          "span3": 188,
+          "span3": 189,
           "nonzero": 0
         },
         "(-1, -1, 1, 1)": {
-          "span3": 188,
-          "nonzero": 0
+          "span3": 189,
+          "nonzero": 180
         },
         "(-1, -1, 1, -1)": {
-          "span3": 188,
+          "span3": 189,
           "nonzero": 0
         },
         "(-1, -1, -1, 1)": {
-          "span3": 188,
+          "span3": 189,
           "nonzero": 0
         },
         "(-1, -1, -1, -1)": {
-          "span3": 188,
+          "span3": 189,
           "nonzero": 0
         }
       },
       "all_positive_nonzero_cases": [
         {
           "isotope": "4He",
-          "insert_position": 25,
-          "generator": 5,
+          "insert_position": 20,
+          "generator": 4,
           "pairwise_lk": [
             0,
-            -2,
+            0,
             0
           ],
-          "Delta": 2,
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "4He",
+          "insert_position": 30,
+          "generator": 7,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "6Li",
+          "insert_position": 8,
+          "generator": 1,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "6Li",
+          "insert_position": 32,
+          "generator": 7,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "6Li",
+          "insert_position": 56,
+          "generator": 13,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
           "mubar": 1
         },
         {
           "isotope": "8Be",
-          "insert_position": 77,
-          "generator": 17,
+          "insert_position": 44,
+          "generator": 10,
           "pairwise_lk": [
             0,
             0,
-            -2
+            0
           ],
-          "Delta": 2,
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "8Be",
+          "insert_position": 66,
+          "generator": 16,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "10B",
+          "insert_position": 42,
+          "generator": 10,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "10B",
+          "insert_position": 56,
+          "generator": 13,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
           "mubar": 1
         }
       ]
     },
     "the_all_positive_arm": {
       "why_it_matters": "this is the arm the merged probe itself tested, so these are a correction rather than a new regime",
-      "spanning": 188,
-      "nonzero_mubar": 2,
+      "spanning": 189,
+      "nonzero_mubar": 9,
       "cases": [
         {
           "isotope": "4He",
-          "insert_position": 25,
-          "generator": 5,
+          "insert_position": 20,
+          "generator": 4,
           "pairwise_lk": [
             0,
-            -2,
+            0,
             0
           ],
-          "Delta": 2,
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "4He",
+          "insert_position": 30,
+          "generator": 7,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "6Li",
+          "insert_position": 8,
+          "generator": 1,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "6Li",
+          "insert_position": 32,
+          "generator": 7,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "6Li",
+          "insert_position": 56,
+          "generator": 13,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
           "mubar": 1
         },
         {
           "isotope": "8Be",
-          "insert_position": 77,
-          "generator": 17,
+          "insert_position": 44,
+          "generator": 10,
           "pairwise_lk": [
             0,
             0,
-            -2
+            0
           ],
-          "Delta": 2,
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "8Be",
+          "insert_position": 66,
+          "generator": 16,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "10B",
+          "insert_position": 42,
+          "generator": 10,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
+          "mubar": 1
+        },
+        {
+          "isotope": "10B",
+          "insert_position": 56,
+          "generator": 13,
+          "pairwise_lk": [
+            0,
+            0,
+            0
+          ],
+          "Delta": 0,
           "mubar": 1
         }
       ]
     },
     "the_join_is_sign_independent": {
       "span3_per_pattern_distinct_values": [
-        188
+        189
       ],
       "reason": "the insertion's permutation s_m s_{m+1} s_m s_{m+1} is a 3-cycle on {m, m+1, m+2} for every sign choice, so WHICH components are joined cannot depend on the signs -- only the linking VALUES can move",
       "consequence": "Delta = 0 is unreachable in every pattern (the merged probe's measured claim, extended 16-fold) while mubar is nonzero in 563 cases (its inferred claim, which fails)"

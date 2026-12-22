@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:28:42.957626+00:00",
-  "commitSha": "40ea11e76e34296773847bc25bc442a00441d161",
+  "computedAt": "2026-12-19T06:55:19.013892+00:00",
+  "commitSha": "522eed2946be976120ffb558c95ae4e02eac5f86",
   "assertions": [
     {
       "name": "deuteron_delta_tr_changes_under_D",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 11,
   "computation": "binding-production-route-c-vs-d-deut",
   "scriptFile": "binding_production_route_C_vs_D_probe.py",
-  "scriptHash": "74bb07769783",
-  "scriptCommitSha": "40ea11e76e34296773847bc25bc442a00441d161",
+  "scriptHash": "37081d30767a",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -33,7 +33,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "832ce4e14a00d523"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -61,7 +61,7 @@
       "n_zeroed_under_D": 7,
       "two_row_only": false,
       "C_values_are_two_row_partial": false,
-      "E_0_MeV": "0.7823334093100000000000000000000000000000000000000326173041633116137717",
+      "E_0_MeV": "0.78233340931",
       "tr_M_atom_C": "0.06443107536669534230198536",
       "tr_M_free_C": "0.1631736182925059541493193",
       "tr_M_atom_D": "0.1519683392042316075926657",

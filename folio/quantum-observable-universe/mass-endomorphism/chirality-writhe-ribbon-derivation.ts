@@ -7,7 +7,7 @@ export default proposition({
   lean: {
     ref: "qou:QOU.BraidKnot.RibbonTwistRemainder.chirality_writhe_ribbon_remainder",
   },
-  uses: ["prop:hoefsmit-seminormal-form"],
+  uses: ["prop:hoefsmit-seminormal-form", "conj:chirality-from-frobenius-self-pairing"],
   cites: ["mathas1999", "kassel1995", "jones1987", "ram1997"],
   provedIn: {
     cite: "ram1997",
@@ -30,6 +30,11 @@ export default proposition({
     "term-5",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "The cited input of the status note below (Ram 1997 Thm 3.23: the seminormal modules are the irreducible $H_n(q)$-modules, pairwise non-isomorphic) is now proved in Lean as `QOU.SchurWeyl.seminormal_irreducibles` (`BraidKnotOctonion/SeminormalIrreducibles.lean`, bean qou-jyax closed).",
+    },
     {
       kind: "status",
       date: "2026-12-14",

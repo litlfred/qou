@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm.LiTwoFiveTermPrime
 import QOU.Transcendental.MathlibExt.Polylog.FiveTerm
-import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm
+import QOU.Transcendental.MathlibExt.FiveTwoAbelFiveTerm.ExtendedSum
 
 /-!
 # `FiveTerm`, step 3 of 3: `rogersL_fiveTerm_add`

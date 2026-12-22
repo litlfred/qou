@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.KZEdge
+import QOU.Transcendental.BraidsAndKnots.KZEdge.Edge
 
 /-!
 # The pentagon for the four-point KZ system

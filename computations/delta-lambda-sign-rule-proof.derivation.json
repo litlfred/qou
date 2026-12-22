@@ -1,0 +1,57 @@
+{
+  "target": "(−1)^{n(λ)} = Π_j (−1)^{C(λ'_j, 2)} = sgn(w_0^{S_{λ'}})",
+  "target_value": "n(λ) = Σ_i (i−1)λ_i = Σ_j C(λ'_j, 2)",
+  "target_tolerance": 0.0,
+  "description": "Chain for the sign half of Δ_λ: the statistic n(λ) = Σ_i (i−1)λ_i equals Σ_j C(λ'_j, 2) (Macdonald I.1.5), and C(m, 2) is the length of the longest element of S_m, so (−1)^{n(λ)} is the sign of the longest element w_0 of the Young subgroup S_{λ'} = Π_j S_{λ'_j}. The producer checks the identity exhaustively for all partitions of n = 2..20 in exact integers.",
+  "steps": [
+    {
+      "name": "The statistic n(λ)",
+      "operation": "n(λ) := Σ_i (i−1)λ_i, for λ a partition with conjugate λ'.",
+      "inputs": [
+        "Schur"
+      ],
+      "output_name": "n_lambda",
+      "output_value": "n(λ) := Σ_i (i−1)λ_i",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "macdonald1995"
+    },
+    {
+      "name": "Column form of n(λ)",
+      "operation": "Counting the cells of the Young diagram by column: each column of height λ'_j contributes 0 + 1 + … + (λ'_j − 1) = C(λ'_j, 2), so n(λ) = Σ_j C(λ'_j, 2).",
+      "inputs": [
+        "n_lambda"
+      ],
+      "output_name": "column_form",
+      "output_value": "n(λ) = Σ_j C(λ'_j, 2)",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "macdonald1995",
+      "notes": "Macdonald, Symmetric Functions and Hall Polynomials, ch. I, (1.5)."
+    },
+    {
+      "name": "Longest element of the Young subgroup",
+      "operation": "ℓ(w_0^{S_m}) = C(m, 2) and sgn = (−1)^ℓ, so sgn(w_0^{S_{λ'}}) = Π_j (−1)^{C(λ'_j, 2)} = (−1)^{n(λ)}.",
+      "inputs": [
+        "column_form"
+      ],
+      "output_name": "sign_rule",
+      "output_value": "(−1)^{n(λ)} = sgn(w_0^{S_{λ'}})",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "macdonald1995"
+    },
+    {
+      "name": "Exhaustive check, S_2 to S_20",
+      "operation": "For every partition of n = 2..20 compares (−1)^{Σ(i−1)λ_i} with Π_j (−1)^{C(λ'_j,2)} in exact integers.",
+      "inputs": [
+        "sign_rule"
+      ],
+      "output_name": "check",
+      "output_value": "all partitions match for S_2 … S_20",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/delta_lambda_sign_rule_proof.py"
+    }
+  ]
+}
