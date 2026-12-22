@@ -1,8 +1,8 @@
 {
   "engine": "python (witness-fed R10)",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-17T20:31:39.262435+00:00",
-  "commitSha": "0ec50f1e17ddcbf67ac724fdd8386ad07616306c",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:56:52.634960+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "three_factor_multiplicative_closure_refuted",
@@ -14,21 +14,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 9,
   "computation": "r11a-three-factor-separability",
   "scriptFile": "r11a_three_factor_separability_probe.py",
   "scriptHash": "2af36617b0a7",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/r11a_three_factor_separability_probe.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/r11a_three_factor_separability_probe.py"
   },
   "description": "R11-a (z2bn/#3808): derive-or-refute the proposed 3-FACTOR multiplicative closure miss(k,A_light)=E(k)·amp(A_light)·parity(k) of the deuteron/triton/neutron-ladder miss (consumes the committed R10 deuteron-ladder-falsification witness; no recompute). (T1) Multiplicative separability REFUTED: normalizing each ladder by its k=3 peak gives a k=2 envelope 0.003/0.483/0.800 across A_light=1/2/3 (>250× spread) — the miss is not E(k)·amp(A). (T2) Pure Brunnian μ̄₁₂₃ triple hard-gate REFUTED: miss is nonzero at k=2 (¹⁰B 2.81, ¹¹B 6.44 MeV), so a triple-linking-only envelope is excluded; μ̄₁₂₃ grounds the k=3 PEAK (first irreducible 3-cluster term) not a hard gate. NET: the multiplicative closure is refuted; honest structure is ADDITIVE 2-channel (k=3-peaked 3-cluster ⊕ A_light-graded pairwise), consistent with R9 P1/P2 interior-max prunes; R11-a target = the additive split. Scope-(a), no fit, no wiring, magnitudes not interpreted.",
   "data": {

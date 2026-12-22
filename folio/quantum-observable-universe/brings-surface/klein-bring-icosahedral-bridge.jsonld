@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Klein icosahedral–quintic bridge: the $(2,3,5)$ force symmetries assemble the Bring ED into the icosahedral $\\mathbb{P}^1$ with quotient $S^2(2,3,5)$",
   "uses": [
+    "papers/quantum-observable-universe/blocks/thm-klein-icosahedral-quotient",
     "papers/quantum-observable-universe/blocks/def-brings-surface",
     "papers/quantum-observable-universe/blocks/rem-brings-curve",
     "papers/quantum-observable-universe/blocks/rem-braid-group-action",

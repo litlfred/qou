@@ -6,7 +6,7 @@ export default proposition({
     "Branch data of the $5_2$ cubic, and the reflection sum over its three roots",
   tags: ["five-two", "dilogarithm", "reflection", "branch-data", "saddle"],
   lean: {
-    ref: "qou:FiveTwo.sum_reflection_of_branch",
+    ref: "qou:FiveTwo.branch_data_reflection_sum",
     validation: "leanok",
   },
   uses: ["lem:rogers-dilogarithm-reflection"],

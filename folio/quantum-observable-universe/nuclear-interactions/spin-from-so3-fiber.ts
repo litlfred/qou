@@ -29,6 +29,7 @@ export default proposition({
     "negative-result",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: (Lean `familyA_linking_weight_closed_form`)" },
     { kind: "status", date: "2026-12-15", body: "Restated as a negative result at the owner's choice of option A, \"Frame definition, record negative\", on the card \"How should the spin-from-SO(3) conjecture define the sheet action?\" (tap 17:28:44Z 2026-12-15, thread \"Define and report the T3 braid conjectures\", issue #14939). Lean: `equivariant_zero_of_central_sign`, `neg_one_conj` (sorry-free; axioms propext, Quot.sound). The old wording is in fsh-guts at retired-blocks/t3-braid-pullback-2026-12-15. The h^4 level-map question is split off and is not a conjecture until a candidate map is defined." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: ILL-POSED. \"SO(3) acting on the 3 colour sheets\": a connected group acting continuously on a 3-point set acts trivially, so the \"continuous lift\" is empty unless the sheets span a vector space, which the text never sets up. A₅ ⊂ SO(3) is finite, so \"extending to the full SO(3)\" is not determined by the A₅ data. The Family A identity (3q²+4+3q⁻²)/4 = 5/2 + (3/4)h² checks out.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
