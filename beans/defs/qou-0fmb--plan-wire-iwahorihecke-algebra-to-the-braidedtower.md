@@ -1,14 +1,13 @@
 ---
 # qou-0fmb
-$schema: bean/1.0.0
 title: 'PLAN: wire IwahoriHecke algebra to the BraidedTower theorem (#7153) -- discharge qou-301d instance (growing filtration + h!=0)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T11:54:27Z
-updated_at: 2026-12-05T09:27:47Z
+updated_at: 2026-12-22T16:41:09Z
 parent: qou-59vq
 ---
 
@@ -450,3 +449,6 @@ Mathlib rather than mathematically unknown".
 
 Record and the full open list: bean `qou-u5qs`, 2026-12-05 entry (handover from
 session `3a18ea13`, archiving). No claim taken on this bean.
+
+
+- 2026-12-22 drum thread (self-serve): claimed and closed with evidence. On main (0db4d45d673), S1–S4 are done in BraidKnotOctonion/CoxeterTower.lean: coxIncl, colimEquiv HeckeLim ≃ CoxLim, coxeterMarkovTrace, braidedTower_coxeter with h = q − q⁻¹, towerSpan_coxeter, and disjointBlock_coxeter (:327), which discharges the growing, h ≠ 0 BraidedTower instance. Of the two residuals the 2026-11 note kept open, (2) is closed by BraidKnotOctonion/HeckeColimitFaithful.lean: heckeInclLE_injective and ofLim_injective at generic q, so the level maps are injective and the filtration grows strictly. (1), faithfulness of the trace, is not a gap of this plan. At convention D the Markov trace's radical is the TL ideal (qou-vndn; MarkovTraceQuotient), so the trace is not faithful on H_n by design, and the faithful version is the quotient TraceQuot (quot_pairing_nondegenerate).
