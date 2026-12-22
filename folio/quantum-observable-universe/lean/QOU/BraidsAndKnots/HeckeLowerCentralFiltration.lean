@@ -32,8 +32,20 @@ pairwise linking numbers has degree-2 symbol `m (σ₁σ₂ - σ₂σ₁)`, with
 (zero pairwise linking numbers is `g ∈ γ₂ P₃`, since `H₁(P₃) = ℤ³` is read by the three linking
 numbers).
 
-Not done here: the trace law `τ(β) - 1 = m² (z² - 1) h⁴ + O(h⁵)`, which needs the degree-3 and
-degree-4 terms.
+## The `h⁴` trace law
+
+* `lcs_two_trace`: for a functional `τ` that is additive, `h`-homogeneous and cyclic, every
+  element of `γ₃ G` has `τ (ρ r) = τ 1 + h⁵ (…)`: the `h³` and `h⁴` terms of a commutator
+  `⁅1 + h² x, 1 + h y⁆` are `τ (xy - yx)` and `τ ((xy - yx) y)`, both zero by cyclicity.
+* `bracket_expansion`: `⁅σ₁², σ₂²⁆ = 1 + h² (σ₁σ₂ - σ₂σ₁) + h³ (σ₂ - σ₁) + h⁴ (σ₁σ₂ - 1) - h⁵ σ₁`.
+* `trace_zpow`: `τ (uᵐ) = τ 1 + m τ d + C(m,2) τ (d²) + h⁶ (…)` for `u = 1 + d`, `d ∈ h² A`,
+  every `m : ℤ`.
+* `trace_h4_law`: with the Markov values `τ 1 = 1`, `τ σᵢ = z`, `τ (σ₁σ₂) = τ (σ₂σ₁) = z²`,
+  `τ (ρ (⁅a₁₂, a₂₃⁆ᵐ r)) = 1 + m² (z² - 1) h⁴ + h⁵ (…)` for every `r ∈ γ₃`. The `m²` is
+  `m + 2 C(m,2)`: `τ ⁅σ₁², σ₂²⁆ - 1 = (z² - 1) h⁴ - z h⁵` and `τ ((σ₁σ₂ - σ₂σ₁)²) ≡ 2 (z² - 1)`.
+
+With the cited `γ₂/γ₃` fact above, this is the probe law (T8) for every pure three-strand word
+with zero linking numbers, every word length.
 
 -- Ref: [magnus-karrass-solitar1966] Combinatorial Group Theory, §5.7
 -- Ref: [hall1950] A basis for free Lie rings and higher commutators in free groups
@@ -200,5 +212,383 @@ theorem zero_linking_symbol {G : Type*} [Group G] (h : A) (hc : ∀ a : A, h * a
   simp only [mul_zero, add_zero] at this
   refine ⟨R₁ + R₂ + h ^ 2 * ((m : A) * (s₁ * s₂ - s₂ * s₁)) * R₂ + h ^ 3 * R₁ * R₂, ?_⟩
   rw [hg, map_mul, map_zpow, Units.val_mul, hR₁, hR₂, show 2 + 1 = 3 from rfl, ← this]
+
+/-! ## Traces of `γ₃`: the deficit starts at `h⁵` -/
+
+section Trace
+
+variable {R : Type*} [CommRing R]
+
+/-- A trace-like functional: additive, `h`-homogeneous and cyclic. -/
+structure TraceData (A R : Type*) [Ring A] [CommRing R] (hA : A) (h : R) where
+  /-- The functional. -/
+  τ : A → R
+  map_add : ∀ x y, τ (x + y) = τ x + τ y
+  map_h : ∀ x, τ (hA * x) = h * τ x
+  cyclic : ∀ x y, τ (x * y) = τ (y * x)
+
+namespace TraceData
+
+variable {hA : A} {h : R} (T : TraceData A R hA h)
+
+theorem map_zero : T.τ 0 = 0 := by
+  have := T.map_add 0 0; simp at this; exact this
+
+theorem map_neg (x : A) : T.τ (-x) = -T.τ x := by
+  have := T.map_add x (-x); rw [add_neg_cancel, T.map_zero] at this; linear_combination -this
+
+theorem map_sub (x y : A) : T.τ (x - y) = T.τ x - T.τ y := by
+  rw [sub_eq_add_neg, T.map_add, T.map_neg]; ring
+
+theorem map_hpow (k : ℕ) (x : A) : T.τ (hA ^ k * x) = h ^ k * T.τ x := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [pow_succ', mul_assoc, T.map_h, ih]; ring
+
+end TraceData
+
+/-- Units `u ∈ 1 + h³A` whose trace is `τ 1` modulo `h⁵`. -/
+def traceSub (hA : A) (hc : ∀ a : A, hA * a = a * hA) (h : R) (T : TraceData A R hA h) :
+    Subgroup Aˣ where
+  carrier := {u | u ∈ filt hA hc 3 ∧ ∃ s : R, T.τ u = T.τ 1 + h ^ 5 * s}
+  one_mem' := ⟨(filt hA hc 3).one_mem, 0, by simp⟩
+  mul_mem' := by
+    rintro u v ⟨hu, s, hs⟩ ⟨hv, t, ht⟩
+    refine ⟨(filt hA hc 3).mul_mem hu hv, ?_⟩
+    obtain ⟨a, ha⟩ := hu
+    obtain ⟨b, hb⟩ := hv
+    rw [ha, T.map_add, T.map_hpow] at hs
+    rw [hb, T.map_add, T.map_hpow] at ht
+    refine ⟨s + t + h * T.τ (a * b), ?_⟩
+    have e : ((u * v : Aˣ) : A) = 1 + hA ^ 3 * a + hA ^ 3 * b + hA ^ 6 * (a * b) := by
+      rw [Units.val_mul, ha, hb]
+      have := hpow_comm hA hc 3 a
+      linear_combination (norm := noncomm_ring) -(hA ^ 3 * this * b)
+    rw [e, T.map_add, T.map_add, T.map_add, T.map_hpow, T.map_hpow, T.map_hpow]
+    linear_combination hs + ht
+  inv_mem' := by
+    rintro u ⟨hu, s, hs⟩
+    refine ⟨(filt hA hc 3).inv_mem hu, ?_⟩
+    obtain ⟨a, ha⟩ := hu
+    obtain ⟨a', ha'⟩ := (filt hA hc 3).inv_mem ⟨a, ha⟩
+    rw [ha, T.map_add, T.map_hpow] at hs
+    refine ⟨-s - h * T.τ (a * a'), ?_⟩
+    have e1 : (u : A) * ↑u⁻¹ = 1 := u.mul_inv
+    have e : ((u⁻¹ : Aˣ) : A) = 1 - hA ^ 3 * a - hA ^ 6 * (a * a') := by
+      rw [ha] at e1
+      have := hpow_comm hA hc 3 a
+      calc ((u⁻¹ : Aˣ) : A) = (1 + hA ^ 3 * a) * ↑u⁻¹ - hA ^ 3 * a * ↑u⁻¹ := by noncomm_ring
+        _ = 1 - hA ^ 3 * a * (1 + hA ^ 3 * a') := by rw [e1, ← ha']
+        _ = _ := by linear_combination (norm := noncomm_ring) hA ^ 3 * this * a'
+    rw [e, T.map_sub, T.map_sub, T.map_hpow, T.map_hpow]
+    linear_combination -hs
+
+/-- **Key step**: the commutator of `u ∈ 1 + h²A` and `v ∈ 1 + hA` has trace `τ 1` modulo
+`h⁵` (the `h³` and `h⁴` terms vanish by cyclicity). -/
+theorem commutator_mem_traceSub (hA : A) (hc : ∀ a : A, hA * a = a * hA) (h : R)
+    (T : TraceData A R hA h) (u v : Aˣ) (hu : u ∈ filt hA hc 2) (hv : v ∈ filt hA hc 1) :
+    ⁅u, v⁆ ∈ traceSub hA hc h T := by
+  refine ⟨filt_commutator hA hc 2 1 (Subgroup.commutator_mem_commutator hu hv), ?_⟩
+  obtain ⟨x, hx⟩ := hu
+  obtain ⟨y, hy⟩ := hv
+  obtain ⟨x', hx'⟩ := (filt hA hc 2).inv_mem ⟨x, hx⟩
+  obtain ⟨y', hy'⟩ := (filt hA hc 1).inv_mem ⟨y, hy⟩
+  rw [pow_one] at hy hy'
+  have ru : (1 + hA ^ 2 * x) * (↑u⁻¹ : A) = 1 := by rw [← hx]; exact u.mul_inv
+  have rv : (1 + hA ^ 1 * y) * (↑v⁻¹ : A) = 1 := by rw [pow_one, ← hy]; exact v.mul_inv
+  have key := commutator_sub_one_mem_filtration hA x y (↑u⁻¹ : A) (↑v⁻¹ : A) 2 1
+    (hc x) (hc y) ru rv
+  set D := x * y - y * x
+  set E := -(D * y * y') + D * x' * (1 - hA * y - hA * y * (hA * y')) with hE
+  -- `v⁻¹ = 1 - h y - h y h y'`
+  have P : (1 + hA * y) * (1 + hA * y') = 1 := by rw [← hy, ← hy']; exact v.mul_inv
+  have hDuv : D * ↑u⁻¹ * ↑v⁻¹ = D - hA * (D * y) + hA ^ 2 * E := by
+    rw [hx', hy', hE]
+    have c1 := hc D
+    have c2 := hpow_comm hA hc 2 D
+    have c3 := hc y
+    linear_combination (norm := noncomm_ring)
+      D * (1 + hA ^ 2 * x') * P + c1 * y + hA * c1 * y * y' + c1 * hA * y * y' +
+        D * hA * c3 * y' - c2 * x' + c2 * x' * hA * y + c2 * x' * hA * y * hA * y'
+  have hcom : ((⁅u, v⁆ : Aˣ) : A) = 1 + hA ^ 3 * (D - hA * (D * y) + hA ^ 2 * E) := by
+    rw [← hDuv, show (3 : ℕ) = 2 + 1 from rfl, ← key, commutatorElement_def, Units.val_mul,
+      Units.val_mul, Units.val_mul, hx, hy, pow_one]
+    noncomm_ring
+  have tD : T.τ D = 0 := by rw [T.map_sub, T.cyclic]; ring
+  have tDy : T.τ (D * y) = 0 := by
+    rw [sub_mul, T.map_sub, mul_assoc y x y, T.cyclic y (x * y), mul_assoc]; ring
+  refine ⟨T.τ E, ?_⟩
+  rw [hcom, T.map_add, T.map_hpow, T.map_add, T.map_sub, T.map_h, T.map_hpow, tD, tDy]
+  ring
+
+/-- **Every element of `γ₃` has trace `τ 1` modulo `h⁵`**, for every word length and any
+number of strands. -/
+theorem lcs_two_trace {G : Type*} [Group G] (hA : A) (hc : ∀ a : A, hA * a = a * hA) (h : R)
+    (T : TraceData A R hA h) (ρ : G →* Aˣ) (hρ : ∀ g, ρ g ∈ filt hA hc 1) (r : G)
+    (hr : r ∈ lcs G 2) : ∃ s : R, T.τ (ρ r) = T.τ 1 + h ^ 5 * s := by
+  have hle : (lcs G 2).map ρ ≤ traceSub hA hc h T := by
+    show Subgroup.map ρ ⁅lcs G 1, ⊤⁆ ≤ _
+    rw [Subgroup.map_commutator, Subgroup.commutator_le]
+    intro u hu v hv
+    refine commutator_mem_traceSub hA hc h T u v (lcs_map_le hA hc ρ hρ 1 hu) ?_
+    obtain ⟨g, -, rfl⟩ := hv
+    exact hρ g
+  exact (hle ⟨r, hr, rfl⟩).2
+
+end Trace
+
+/-! ## The three-strand commutator `⁅σ₁², σ₂²⁆` and the `h⁴` trace law -/
+
+section ThreeStrand
+
+variable (h a b : A)
+
+/-- **Normal form of `⁅σ₁², σ₂²⁆`** (`σ₁ = a`, `σ₂ = b`, `σ⁻¹ = σ - h`). -/
+theorem bracket_expansion (hca : a * h = h * a) (hcb : b * h = h * b)
+    (qa : a * a = 1 + h * a) (qb : b * b = 1 + h * b) (br : b * a * b = a * b * a) :
+    a * a * (b * b) * ((a - h) * (a - h)) * ((b - h) * (b - h)) =
+      1 + h ^ 2 * (a * b - b * a) + h ^ 3 * (b - a) + h ^ 4 * (a * b - 1) - h ^ 5 * a := by
+  linear_combination (norm := noncomm_ring)
+      qa * (b * b * a * a * b * b) - (a * a * b * b * a * a) * hcb - 2 * (a * a * b * b * a) *
+      hca * (b) + (a * a * b * b * a) * hca * (h) - (a * a * b * b) * hca * (b * b) + (a * a * b
+      * b) * hca * (b * h) + (a * a * b * b) * hca * (h * b) - (a * a * b * b) * hca * (h * h) -
+      2 * (a * a * b) * hcb * (a * b * b) + 2 * (a * a * b) * hcb * (a * b * h) + 2 * (a * a * b
+      * b * h) * hca * (b) - 2 * (a * a * b * b * h) * hca * (h) + (a * a * b) * hcb * (h * b *
+      b) - (a * a * b) * hcb * (h * b * h) - (a * a * b) * hcb * (h * h * b) + (a * a * b) * hcb
+      * (h * h * h) + (h * a * b * b) * qa * (b * b) - 2 * (a * a * b * b) * hca * (a * b) + (a
+      * a * b * b) * hca * (a * h) - 2 * (a * a) * hcb * (b * a * b * b) + 2 * (a * a) * hcb *
+      (b * a * b * h) + 2 * (a * a * b) * hcb * (h * a * b) - 2 * (a * a * b * b * h * h) * hca
+      + (a * a) * hcb * (b * h * b * b) - (a * a) * hcb * (b * h * b * h) - (a * a) * hcb * (b *
+      h * h * b) + (a * a) * hcb * (b * h * h * h) + (h * a * b) * hcb * (a * b * b) - 2 * (a *
+      a * b) * hcb * (a * a * b) + (a * a * b * b * h * a) * hca - 2 * (a) * hca * (b * b * a *
+      b * b) + 2 * (a) * hca * (b * b * a * b * h) + 2 * (a * a) * hcb * (b * h * a * b) - 2 *
+      (a * a * b) * hcb * (h * h * a) + (a) * hca * (b * b * h * b * b) - (a) * hca * (b * b * h
+      * b * h) - (a) * hca * (b * b * h * h * b) + (a) * hca * (b * b * h * h * h) + (h * a) *
+      hcb * (b * a * b * b) - 2 * (a * a) * hcb * (b * a * a * b) + (a * a * b * b * h) * hca *
+      (a) - 2 * hca * (a * b * b * a * b * b) + 2 * hca * (a * b * b * a * b * h) + 2 * (a) *
+      hca * (b * b * h * a * b) - 2 * (a * a) * hcb * (b * h * h * a) + hca * (a * b * b * h * b
+      * b) - hca * (a * b * b * h * b * h) - hca * (a * b * b * h * h * b) + hca * (a * b * b *
+      h * h * h) + (h) * hca * (b * b * a * b * b) - 2 * (a) * hca * (b * b * a * a * b) + (a *
+      a * b) * hcb * (h * a * a) - 2 * (h) * qa * (b * b * a * b * b) + 2 * (h * a * a * b * b *
+      a) * hcb + 2 * hca * (a * b * b * h * a * b) - 2 * (a) * hca * (b * b * h * h * a) + (h *
+      a * a * b) * hcb * (b * b) - (h * a * a * b) * hcb * (b * h) - (h * a * a * b) * hcb * (h
+      * b) + (h * a * a * b) * hcb * (h * h) - (h * h * a) * qb * (a * b * b) - 2 * hca * (a * b
+      * b * a * a * b) + (a * a) * hcb * (b * h * a * a) + 2 * (h * a * a * b * b) * hca * (b) +
+      4 * (h * a * a * b) * hcb * (a * b) - 2 * hca * (a * b * b * h * h * a) + (h * a * a) *
+      hcb * (b * b * b) - (h * a * a) * hcb * (b * b * h) - (h * a * a) * hcb * (b * h * b) + (h
+      * a * a) * hcb * (b * h * h) - (h * h) * hca * (b * a * b * b) - 2 * (h) * qa * (b * b * a
+      * a * b) + (a) * hca * (b * b * h * a * a) + 4 * (h * a * a) * hcb * (b * a * b) - 2 * (h
+      * a * a * b) * hcb * (h * a) + (h * a) * hca * (b * b * b * b) - (h * a) * hca * (b * b *
+      b * h) - (h * a) * hca * (b * b * h * b) + (h * a) * hca * (b * b * h * h) - (h * h * h *
+      a * b * a) * qb - 2 * (h * h * a * b * b) * qa * (b) + hca * (a * b * b * h * a * a) + 4 *
+      (h * a) * hca * (b * b * a * b) - 2 * (h * a * a) * hcb * (b * h * a) + (h) * hca * (a * b
+      * b * b * b) - (h) * hca * (a * b * b * b * h) - (h) * hca * (a * b * b * h * b) + (h) *
+      hca * (a * b * b * h * h) - (h * h * h * a * b) * hca * (b) - 2 * (h * h * a * b) * hcb *
+      (a * b) + (h * a * a * b) * hcb * (a * a) + 4 * (h) * hca * (a * b * b * a * b) - 2 * (h *
+      a) * hca * (b * b * h * a) + (h * h) * qa * (b * b * b * b) - (h * h * a * a * b * b) *
+      hcb - 2 * (h * h * a * a * b) * hcb * (b) + (h * h * a * a * b) * hcb * (h) - (h * h * h *
+      a) * hcb * (a * b) - 2 * (h * h * a) * hcb * (b * a * b) + (h * a * a) * hcb * (b * a * a)
+      + 4 * (h * h) * qa * (b * b * a * b) - 2 * (h) * hca * (a * b * b * h * a) + (h * h * h *
+      a) * qb * (b * b) - 2 * (h * h * a * a) * hcb * (b * b) + (h * h * a * a) * hcb * (b * h)
+      + (h * h * h) * hca * (b * a * b) - 2 * (h * h) * hca * (b * b * a * b) + (h * a) * hca *
+      (b * b * a * a) + 2 * (h * h * h * a) * qb * (a * b) - 2 * (h * h * a * a * b) * hcb * (a)
+      + (h * h * h) * hca * (b * b * b) - 2 * (h * h * a) * hca * (b * b * b) + (h * h * a) *
+      hca * (b * b * h) + (h * h * h * h * a) * br + (h) * hca * (a * b * b * a * a) - 2 * (h *
+      h * a * a) * hcb * (b * a) - (h * h * h * h * a) * qb * (b) - 2 * (h * h) * hca * (a * b *
+      b * b) + (h * h) * hca * (a * b * b * h) + (h * h * h * h) * qa * (b * a) + (h * h) * qa *
+      (b * b * a * a) - 2 * (h * h * a) * hca * (b * b * a) - (h * h * h * h) * hca * (b * b) -
+      2 * (h * h * h) * qa * (b * b * b) + (h * h * h * a * a * b) * hcb + (h * h * h * a * b *
+      b) * qa - 2 * (h * h) * hca * (a * b * b * a) + (h * h * h * a * a) * hcb * (b) + (h * h *
+      h * a * b) * hcb * (a) - 2 * (h * h * h) * qa * (b * b * a) + (h * h * h * a) * hca * (b *
+      b) + (h * h * h * a) * hcb * (b * a) - (h * h * h * h * a) * qb * (a) + (h * h * h) * hca
+      * (a * b * b) + (h * h * h) * hca * (b * b * a) - (h * h * h * h) * hca * (b * a) + (h * h
+      * h * h) * qa * (b * b) + (b * b) * qa * (b * b) + (h * a) * qb * (b * b) - (h) * qb * (a
+      * b * b) - (h * h) * qa * (b * b) - 2 * (h * b * b) * qa * (b) - (h * h * a) * qb * (b) +
+      (h * h) * qb * (b * b) + 2 * (h * h) * qb * (a * b) + 2 * (h * h * h) * qa * (b) + (h * h
+      * b * b) * qa - (h * h * h) * qb * (b) - (h * h * h) * qb * (a) - (h * h * h * h) * qa +
+      (b) * hcb * (a * b * b) + (h) * hca * (b * b * b) - (h * h * b * a) * qb - 2 * (h * b) *
+      hcb * (a * b) - (h * h) * hca * (b * b) + (h * h * h) * br + (h * h * b) * hcb * (a) + hcb
+      * (b * a * b * b) - (h * h * b) * hca * (b) - 2 * (h) * hcb * (b * a * b) + (h * h) * hcb
+      * (b * a) - (h * h) * hcb * (a * b) + qb * (b * b) - (h) * qb * (b) + qb
+
+/-- `(σ₁σ₂ - σ₂σ₁)² = σ₁σ₂ + σ₂σ₁ - 2 - h (σ₁ + σ₂)`. -/
+theorem commutator_sq (hcb : b * h = h * b)
+    (qa : a * a = 1 + h * a) (qb : b * b = 1 + h * b) (br : b * a * b = a * b * a) :
+    (a * b - b * a) * (a * b - b * a) = a * b + b * a - 1 - 1 - h * a - h * b := by
+  linear_combination (norm := noncomm_ring)
+      (a) * br - (a) * qb * (a) - (b) * qa * (b) + br * (a) + qa * (b * a) - hcb * (a * b) + (a
+      * b) * qa - (h) * br + (a) * hcb * (a) - qa - qb
+
+end ThreeStrand
+
+/-! ## Traces of powers -/
+
+/-- `tri m = m (m - 1) / 2`, the binomial coefficient `C(m, 2)` for every integer `m`. -/
+def tri (m : ℤ) : ℤ := m * (m - 1) / 2
+
+theorem two_mul_tri (m : ℤ) : 2 * tri m = m * (m - 1) :=
+  Int.mul_ediv_cancel' (even_iff_two_dvd.mp (Int.even_mul_pred_self m))
+
+theorem tri_succ (m : ℤ) : tri (m + 1) = tri m + m := by
+  have h1 := two_mul_tri (m + 1); have h2 := two_mul_tri m
+  have : (2 : ℤ) * tri (m + 1) = 2 * (tri m + m) := by rw [h1, mul_add, h2]; ring
+  exact mul_left_cancel₀ two_ne_zero this
+
+theorem tri_pred (m : ℤ) : tri (m - 1) = tri m - m + 1 := by
+  have := tri_succ (m - 1); simp only [sub_add_cancel] at this; linarith
+
+section TracePow
+
+variable {R : Type*} [CommRing R]
+
+/-- **Trace of a power, to order `h⁶`.** If `u = 1 + d` with `d = h² D` (`h` central), then
+for every `m : ℤ`, `τ (uᵐ) = τ 1 + m τ d + C(m,2) τ (d²) + h⁶ (…)`. -/
+theorem trace_zpow (hA : A) (hc : ∀ a : A, hA * a = a * hA) (h : R) (T : TraceData A R hA h)
+    (u : Aˣ) (D : A) (hu : (u : A) = 1 + hA ^ 2 * D) (m : ℤ) :
+    ∃ r : R, T.τ ((u ^ m : Aˣ) : A) =
+      T.τ 1 + m * T.τ (hA ^ 2 * D) + tri m * T.τ (hA ^ 2 * D * (hA ^ 2 * D)) + h ^ 6 * r := by
+  set d : A := hA ^ 2 * D with hd
+  have d3 : ∀ x : A, x * (d * d * d) = hA ^ 6 * (x * (D * D * D)) := by
+    intro x
+    have c2 := hpow_comm hA hc 2 D
+    have c6 := hpow_comm hA hc 6 x
+    have e : d * d * d = hA ^ 6 * (D * D * D) := by
+      rw [hd]
+      linear_combination (norm := noncomm_ring)
+        -(hA ^ 2 * c2 * D * hA ^ 2 * D) - hA ^ 4 * D * c2 * D - hA ^ 4 * c2 * D * D
+    rw [e, ← mul_assoc, ← c6, mul_assoc]
+  -- `g k m = τ (uᵐ dᵏ)`; `g` at `k = 3` is `h⁶ (…)`
+  have step : ∀ m : ℤ, ∀ y : A, ((u ^ (m + 1) : Aˣ) : A) * y =
+      ((u ^ m : Aˣ) : A) * y + ((u ^ m : Aˣ) : A) * (d * y) := by
+    intro m y; rw [zpow_add_one, Units.val_mul, hu]; noncomm_ring
+  have P : ∀ m : ℤ, ∃ r₀ r₁ r₂ : R,
+      T.τ (((u ^ m : Aˣ) : A) * (d * d)) = T.τ (d * d) + h ^ 6 * r₂ ∧
+      T.τ (((u ^ m : Aˣ) : A) * d) = T.τ d + m * T.τ (d * d) + h ^ 6 * r₁ ∧
+      T.τ ((u ^ m : Aˣ) : A) = T.τ 1 + m * T.τ d + tri m * T.τ (d * d) + h ^ 6 * r₀ := by
+    intro m
+    induction m using Int.induction_on with
+    | zero => exact ⟨0, 0, 0, by simp, by simp, by simp [tri]⟩
+    | succ n ih =>
+      obtain ⟨r₀, r₁, r₂, e₂, e₁, e₀⟩ := ih
+      have s₂ := step n (d * d); have s₁ := step n d; have s₀ := step n 1
+      simp only [mul_one] at s₀
+      rw [show d * (d * d) = d * d * d by noncomm_ring] at s₂
+      refine ⟨r₀ + r₁, r₁ + r₂, r₂ + T.τ ((u ^ (n : ℤ) : Aˣ) * (D * D * D)), ?_, ?_, ?_⟩
+      · rw [s₂, T.map_add, d3, T.map_hpow, e₂]; ring
+      · rw [s₁, T.map_add, e₁, e₂]; push_cast; ring
+      · rw [s₀, T.map_add, e₀, e₁, tri_succ]; push_cast; ring
+    | pred n ih =>
+      obtain ⟨r₀, r₁, r₂, e₂, e₁, e₀⟩ := ih
+      have s₂ := step (-(n : ℤ) - 1) (d * d); have s₁ := step (-(n : ℤ) - 1) d
+      have s₀ := step (-(n : ℤ) - 1) 1
+      simp only [sub_add_cancel, mul_one] at s₀ s₁ s₂
+      rw [show d * (d * d) = d * d * d by noncomm_ring] at s₂
+      have t₃ := d3 ((u ^ (-(n : ℤ) - 1) : Aˣ) : A)
+      have f₂ : T.τ (((u ^ (-(n : ℤ) - 1) : Aˣ) : A) * (d * d)) = T.τ (d * d) + h ^ 6 * (r₂ -
+          T.τ (((u ^ (-(n : ℤ) - 1) : Aˣ) : A) * (D * D * D))) := by
+        have := congrArg T.τ s₂; rw [T.map_add, t₃, T.map_hpow, e₂] at this; linear_combination -this
+      have f₁ : T.τ (((u ^ (-(n : ℤ) - 1) : Aˣ) : A) * d) = T.τ d + ((-(n : ℤ) - 1 : ℤ) : R) *
+          T.τ (d * d) + h ^ 6 * (r₁ - (r₂ - T.τ (((u ^ (-(n : ℤ) - 1) : Aˣ) : A) * (D * D * D)))) := by
+        have := congrArg T.τ s₁; rw [T.map_add, f₂, e₁] at this; push_cast at this ⊢
+        linear_combination -this
+      refine ⟨r₀ - (r₁ - (r₂ - T.τ (((u ^ (-(n : ℤ) - 1) : Aˣ) : A) * (D * D * D)))),
+        r₁ - (r₂ - T.τ (((u ^ (-(n : ℤ) - 1) : Aˣ) : A) * (D * D * D))),
+        r₂ - T.τ (((u ^ (-(n : ℤ) - 1) : Aˣ) : A) * (D * D * D)), f₂, f₁, ?_⟩
+      have := congrArg T.τ s₀; rw [T.map_add, f₁, e₀] at this
+      rw [tri_pred] at *
+      push_cast at this ⊢
+      linear_combination -this
+  obtain ⟨r₀, -, -, -, -, e₀⟩ := P m
+  exact ⟨r₀, e₀⟩
+
+end TracePow
+
+/-! ## The `h⁴` trace law for zero-linking pure braids -/
+
+section TraceLaw
+
+variable {R : Type*} [CommRing R]
+
+/-- **The `h⁴` trace law.** Let `ρ a₁₂ = σ₁²`, `ρ a₂₃ = σ₂²` in a ring where `σᵢ² = 1 + h σᵢ`,
+`σ₂σ₁σ₂ = σ₁σ₂σ₁` and `h` is central, and let `τ` be additive, `h`-homogeneous and cyclic with
+the Markov values `τ 1 = 1`, `τ σᵢ = z`, `τ (σ₁σ₂) = τ (σ₂σ₁) = z²`. If `g = ⁅a₁₂, a₂₃⁆ᵐ · r` with
+`r ∈ γ₃ G`, then `τ (ρ g) = 1 + m² (z² - 1) h⁴ + h⁵ (…)`. -/
+theorem trace_h4_law {G : Type*} [Group G] (hA : A) (hc : ∀ x : A, hA * x = x * hA) (h z : R)
+    (T : TraceData A R hA h) (σ₁ σ₂ : A)
+    (q₁ : σ₁ * σ₁ = 1 + hA * σ₁) (q₂ : σ₂ * σ₂ = 1 + hA * σ₂)
+    (br : σ₂ * σ₁ * σ₂ = σ₁ * σ₂ * σ₁)
+    (τ1 : T.τ 1 = 1) (τa : T.τ σ₁ = z) (τb : T.τ σ₂ = z)
+    (τab : T.τ (σ₁ * σ₂) = z ^ 2) (τba : T.τ (σ₂ * σ₁) = z ^ 2)
+    (ρ : G →* Aˣ) (hρ : ∀ g, ρ g ∈ filt hA hc 1) (a₁₂ a₂₃ : G)
+    (h₁₂ : (ρ a₁₂ : A) = σ₁ * σ₁) (h₂₃ : (ρ a₂₃ : A) = σ₂ * σ₂)
+    (g r : G) (m : ℤ) (hr : r ∈ lcs G 2) (hg : g = ⁅a₁₂, a₂₃⁆ ^ m * r) :
+    ∃ s : R, T.τ (ρ g) = 1 + m ^ 2 * (z ^ 2 - 1) * h ^ 4 + h ^ 5 * s := by
+  -- inverses of the squares
+  have i₁ : (((ρ a₁₂)⁻¹ : Aˣ) : A) = (σ₁ - hA) * (σ₁ - hA) := by
+    apply Units.inv_eq_of_mul_eq_one_right
+    rw [h₁₂]
+    have r : σ₁ * (σ₁ - hA) = 1 := by rw [mul_sub, q₁, hc]; abel
+    calc σ₁ * σ₁ * ((σ₁ - hA) * (σ₁ - hA)) = σ₁ * (σ₁ * (σ₁ - hA)) * (σ₁ - hA) := by
+          simp only [mul_assoc]
+      _ = 1 := by rw [r, mul_one, r]
+  have i₂ : (((ρ a₂₃)⁻¹ : Aˣ) : A) = (σ₂ - hA) * (σ₂ - hA) := by
+    apply Units.inv_eq_of_mul_eq_one_right
+    rw [h₂₃]
+    have r : σ₂ * (σ₂ - hA) = 1 := by rw [mul_sub, q₂, hc]; abel
+    calc σ₂ * σ₂ * ((σ₂ - hA) * (σ₂ - hA)) = σ₂ * (σ₂ * (σ₂ - hA)) * (σ₂ - hA) := by
+          simp only [mul_assoc]
+      _ = 1 := by rw [r, mul_one, r]
+  set X := σ₁ * σ₂ - σ₂ * σ₁ with hX
+  set E := (σ₂ - σ₁) + hA * (σ₁ * σ₂ - 1) - hA ^ 2 * σ₁ with hE
+  set D := X + hA * E with hD
+  set u : Aˣ := ρ ⁅a₁₂, a₂₃⁆ with hu_def
+  have hu : (u : A) = 1 + hA ^ 2 * D := by
+    rw [hu_def, map_commutatorElement, commutatorElement_def, Units.val_mul, Units.val_mul,
+      Units.val_mul, i₁, i₂, h₁₂, h₂₃]
+    rw [bracket_expansion hA σ₁ σ₂ (hc σ₁).symm (hc σ₂).symm q₁ q₂ br, hD, hE, hX]
+    noncomm_ring
+  -- trace of the power
+  obtain ⟨r₀, hr₀⟩ := trace_zpow hA hc h T u D hu m
+  have tD : T.τ D = h ^ 2 * (z ^ 2 - 1) - h ^ 3 * z := by
+    rw [hD, hE, hX]
+    simp only [T.map_add, T.map_sub, T.map_h, T.map_hpow, τ1, τa, τb, τab, τba]
+    ring
+  have tDD : ∃ k : R, T.τ (D * D) = 2 * (z ^ 2 - 1) + h * k := by
+    have hsq := commutator_sq hA σ₁ σ₂ (hc σ₂).symm q₁ q₂ br
+    have e : D * D = X * X + hA * (X * E + E * X + hA * (E * E)) := by
+      rw [hD]; have cX := hc X; have cE := hc E
+      linear_combination (norm := noncomm_ring) -(cX * E) - hA * cE * E
+    refine ⟨-2 * z + T.τ (X * E + E * X + hA * (E * E)), ?_⟩
+    rw [e, T.map_add, T.map_h,
+      show X * X = σ₁ * σ₂ + σ₂ * σ₁ - 1 - 1 - hA * σ₁ - hA * σ₂ from hsq]
+    simp only [T.map_add, T.map_sub, T.map_h, τ1, τa, τb, τab, τba]
+    ring
+  obtain ⟨k, hk⟩ := tDD
+  have t2 : T.τ (hA ^ 2 * D * (hA ^ 2 * D)) = h ^ 4 * T.τ (D * D) := by
+    have c2 := hpow_comm hA hc 2 D
+    rw [show hA ^ 2 * D * (hA ^ 2 * D) = hA ^ 4 * (D * D) by
+      linear_combination (norm := noncomm_ring) -(hA ^ 2 * c2 * D)]
+    exact T.map_hpow 4 _
+  -- `γ₃` part
+  obtain ⟨s₃, hs₃⟩ := lcs_two_trace hA hc h T ρ hρ r hr
+  obtain ⟨w, hw⟩ := lcs_map_le hA hc ρ hρ 2 ⟨r, hr, rfl⟩
+  have hum : u ^ m ∈ filt hA hc 2 := (filt hA hc 2).zpow_mem ⟨D, hu⟩ m
+  obtain ⟨y, hy⟩ := hum
+  refine ⟨-m * z + tri m * k + h * r₀ + s₃ + T.τ (y * w), ?_⟩
+  have split : (ρ g : A) = ((u ^ m : Aˣ) : A) + hA ^ 3 * w + hA ^ 5 * (y * w) := by
+    rw [hg, map_mul, map_zpow, Units.val_mul, ← hu_def, hw, hy]
+    have c3 := hpow_comm hA hc 3 y
+    linear_combination (norm := noncomm_ring) -(hA ^ 2 * c3 * w)
+  have h3w : h ^ 3 * T.τ w = h ^ 5 * s₃ := by
+    rw [hw, T.map_add, T.map_hpow, τ1] at hs₃; linear_combination hs₃
+  rw [split, T.map_add, T.map_add, T.map_hpow, T.map_hpow, hr₀, T.map_hpow, tD, t2, hk, τ1,
+    h3w]
+  have := two_mul_tri m
+  have hm : (m : R) + 2 * (tri m : R) = (m : R) ^ 2 := by
+    have : ((m + 2 * tri m : ℤ) : R) = ((m ^ 2 : ℤ) : R) := by rw [two_mul_tri]; ring_nf
+    push_cast at this; exact this
+  linear_combination (h ^ 4 * (z ^ 2 - 1)) * hm
+
+end TraceLaw
 
 end QOU.BraidsAndKnots.HeckeLowerCentralFiltration
