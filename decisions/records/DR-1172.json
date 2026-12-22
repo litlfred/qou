@@ -1,6 +1,6 @@
 {
   "$schema": "decision-record/1.0.0",
-  "id": "DR-1163",
+  "id": "DR-1172",
   "status": "decided",
   "kind": "change-set",
   "title": "Open a pull request for three newly proved cited results",

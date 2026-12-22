@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
+          "ref": "f1c2d555122f05f25dfb77128dd3572eeeda382b",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -194,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-21",
-              "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
-              "evidence": "litlfred 2026-12-21 00:59Z in the QOU project thread \"Slim previews\" (qou-uipv) tapped \"Yes, re-pin qou\" on the card \"Re-pin qou to cat-harness-tools e3480bc to get the file list?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6udmyyPpgPWFcs6SEnJt1P): re-pin to cat-harness-tools PR 2709 (preview share breakdown logging)."
+              "on": "2026-12-22",
+              "ref": "f1c2d555122f05f25dfb77128dd3572eeeda382b",
+              "evidence": "litlfred 2026-12-22 09:23Z in the QOU project thread \"Slim previews\" (qou-uipv) tapped \"Big files come from live\" on the card \"Choose how content previews fit within gh-pages' size limit.\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqstM2uMQohEnhyu5z5gAe): cat-harness-tools PR 2711, previews take site-wide aggregates from live; qou re-pins to it."
             }
           }
         }
