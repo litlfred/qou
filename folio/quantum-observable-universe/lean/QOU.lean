@@ -37,6 +37,7 @@ import BraidKnotOctonion.FourOneQZeilbergerBarParity
 import BraidKnotOctonion.G2FrameDimensions
 import BraidKnotOctonion.GBRewriteDifferential
 import BraidKnotOctonion.GBSpectralSequenceLimitPage
+import BraidKnotOctonion.GBSpectralSequenceSplit
 import BraidKnotOctonion.GeneratedCertified
 import BraidKnotOctonion.GeneratedCertifiedHigh
 import BraidKnotOctonion.GeneratedCusp
@@ -49,6 +50,7 @@ import BraidKnotOctonion.HeckeCrossing
 import BraidKnotOctonion.HeckeDeltaQ
 import BraidKnotOctonion.HeckeLimitTraceUnique
 import BraidKnotOctonion.HeckeSchurInRam
+import BraidKnotOctonion.HeckeSpecialization
 import BraidKnotOctonion.HeckeCharacterTable
 import HeckeTemperleyLieb.HeckeCocenterCycleTypes
 import BraidKnotOctonion.FullTwistScalar

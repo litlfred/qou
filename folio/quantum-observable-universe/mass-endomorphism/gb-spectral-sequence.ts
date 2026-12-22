@@ -5,15 +5,9 @@ export default proposition({
   title:
     "Length-filtration spectral sequence of the Hochschild complex of $H_n(R, q)$",
   lean: {
-    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_converges",
-    validation: "not_checked",
+    ref: "qou:QOU.BraidKnot.gb_spectral_sequence_full",
+    validation: "leanok",
   },
-  provedIn: {
-    cite: "weibel1994",
-    locator:
-      "§9.2 (a separable algebra has HH^k = 0 for k >= 1), used for the last sentence of part (3) and not formalised. Also the source of Thm 5.4.1 (spectral sequence of a filtered complex), the Classical Convergence Thm 5.5.1 and §9.1 (d o d = 0, HH^0 = centre), all of which are proved in Lean here.",
-  },
-  tracking: ["qou-qek8"],
   uses: ["def:hecke-normal-form"],
   cites: ["geckpfeiffer2000", "weibel1994", "humphreys1990", "lux-szoke2003", "lux-pahlings2010"],
   tags: [
@@ -26,6 +20,11 @@ export default proposition({
     "convergence",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "`lean.ref` is `QOU.BraidKnot.gb_spectral_sequence_full` (`lean/BraidKnotOctonion/GBSpectralSequenceSplit.lean`): `gb_spectral_sequence_converges` together with the last sentence of part (3). For any commutative ring $R$ and unit $q$, if $H_n(R, q)$ is a product of endomorphism algebras of free modules of finite rank, every Hochschild cocycle of positive degree is a coboundary, the late pages are zero there, and $HH^0$ is the centre, free of rank the number of partitions of $n$. The rank of the centre needs only that $q$ is a unit (`HeckeSpecialization.centreEquiv`). `provedIn` and `tracking` removed. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only.",
+    },
     {
       kind: "status",
       date: "2026-12-21",
