@@ -116,3 +116,5 @@ Claimed by thread "Plan the paper's illustrations" (prose lane), branch claude/r
 - 2026-12-22 pass 18 CLAIMED by illustrations thread (offset 334).
 
 - 2026-12-22 pass 18 done (illustrations thread): 20 blocks (offset 330, population now 864), cumulative 365. Lean G10 A2 T1 W7. Verified: hbar_q has two meanings (P01 q-q^-1 vs 1-q^-1; P07 identity true only for the latter); P10 Pell level set has no lattice points; P04 determinant argument fails for split links; P01 has 29 subshells, not 30. PR #17085. Next: pass 19 from offset 356.
+
+- 2026-12-22 pass 19 done (illustrations thread): 20 blocks (offset 350), cumulative 385/864. Lean G9 A4 T2 W5. Verified: P19 "exactly determined" plus an O-term; P11 "invisible to every trace" only at canonical z; P01 all-pairs z^2 fails for i = j. PR #17115. Next: pass 20 from offset 378.
