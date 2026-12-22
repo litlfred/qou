@@ -2,7 +2,7 @@
 # qou-w8z3
 $schema: bean/1.0.0
 title: 'Formalise in Lean the bounding-cycle residue theorem used by prop:sw-period-residue-sum (cited forster1981 Thm 10.21)'
-status: scrapped
+status: in-progress
 type: task
 parent: qou-rtxm
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T19:10:00Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-22T19:25:04Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -46,3 +46,8 @@ The result block already cites its proof from the literature. Under the three-st
 ## Note 2026-12-18 (qou PR #15482)
 
 Bean stays scrapped per the 2026-12-15 owner card. Optional Lean already written: the 2+4 position of the SW branch points (SWBranchPosition.lean, cubic_root_unique, branch_points_on_unit_circle) in PR #15482; the residue theorem itself is not formalised.
+
+## Reopened 2026-12-22 (thread "Prove cited information and knot results in Lean", lane R5-N7)
+
+Scrapped on 2026-12-15 as optional; taken up again under the owner's request of 2026-12-22 for "lean proofs of citations, etc.". Claimed by this thread.
+Scope: the residue theorem for a meromorphic function with finitely many poles and any piecewise C^1 closed curve in the plane that avoids them, with winding numbers, and that the residues on the projective line sum to zero.
