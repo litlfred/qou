@@ -57,7 +57,7 @@ from mpmath import mp
 # reconstructs q0 from a 16-digit literal and binds module-level q0/qi0/HA
 # used throughout, so at the default 15 dps the whole module would run
 # off a 53-bit q0 whenever q_parameter is unavailable.
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 try:
     from q_parameter import Q as q0, Q_INV as qi0, HA

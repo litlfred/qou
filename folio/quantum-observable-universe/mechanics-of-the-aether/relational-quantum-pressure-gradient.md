@@ -34,7 +34,7 @@ $$
   \sum_{A \in V} a_A\,Q_A(a) = 0.
 $$
 
-*(f)* (*Reduced Burau chiral transfer matrix and quantum-pressure traces.*) For $t, t^{-1} \in K$ with $t \cdot t^{-1} = 1$, define on $K^2$ the reduced Burau matrices
+*(f)* (*Reduced Burau chiral transfer matrix and quantum-pressure traces.*) Here $\hbar_q = 1 - q^{-1}$ (the aether convention). For $t, t^{-1} \in K$ with $t \cdot t^{-1} = 1$, define on $K^2$ the reduced Burau matrices
 $$
   B_1(t) = \begin{pmatrix} -t & 1 \\ 0 & 1 \end{pmatrix}, \qquad
   B_2(t) = \begin{pmatrix} 1 & 0 \\ t & -t \end{pmatrix}, \qquad

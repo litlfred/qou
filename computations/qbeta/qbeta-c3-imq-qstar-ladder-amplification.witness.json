@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T16:19:19.274204+00:00",
-  "commitSha": "aa7ad268386443e1cb78664e034a98b10c8fa65d",
+  "computedAt": "2026-12-22T11:01:14.385999+00:00",
+  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d",
   "assertions": [
     {
       "name": "hypersensitivity_is_ladder_1_over_u3_amplification",
@@ -33,8 +33,8 @@
   "durationMs": 3,
   "computation": "qbeta-c3-imq-qstar-ladder-amplification",
   "scriptFile": "qbeta_c3_imq_qstar_ladder_amplification_probe.py",
-  "scriptHash": "d1626300d860",
-  "scriptCommitSha": "cee6cca9a98b0eeb9643d0d150c2bf8e2a914b5e",
+  "scriptHash": "480378577888",
+  "scriptCommitSha": "49534c9aeb899ee9d2d53ea758bf698b60485a62",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -43,13 +43,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {

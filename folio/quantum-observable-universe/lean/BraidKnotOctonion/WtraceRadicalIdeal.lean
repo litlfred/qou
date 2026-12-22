@@ -94,7 +94,6 @@ extends the target by zero off the two-row blocks. -/
 theorem twoRowProduct_surjective (q : ℝ) (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
     Function.Surjective (twoRowProduct q hq0 hq2 n) := by
-  classical
   intro f
   obtain ⟨b, hb⟩ := heckeProduct_surjective q hq0 hq2 n
     (fun lam => if h : (partitionShape lam).rowLen 2 = 0 then f ⟨lam, h⟩ else 0)

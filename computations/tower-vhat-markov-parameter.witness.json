@@ -523,8 +523,8 @@
           "alpha": "1.2024503809027993559",
           "beta": "0.54569350643246485853",
           "V_hat_affine": "0.67138582439169962866",
-          "V_hat_producer": "0.6713858243916995",
-          "affine_vs_producer_abs": "1.2866434447480745771e-16",
+          "V_hat_producer": "0.6713858243916997",
+          "affine_vs_producer_abs": "7.133565552519254229e-17",
           "V_hat_over_q": "0.60486376478318083853",
           "z_star_pole": "0.46927930273118704228",
           "margin_in_Z": "0.36474915333336738456",
@@ -536,8 +536,8 @@
           "alpha": "-0.31815906470097575696",
           "beta": "1.0883675333971881278",
           "V_hat_affine": "1.0551103188317245612",
-          "V_hat_producer": "1.0551103188317241",
-          "affine_vs_producer_abs": "4.6124010831324847536e-16",
+          "V_hat_producer": "1.0551103188317246",
+          "affine_vs_producer_abs": "3.8759891686751524637e-17",
           "V_hat_over_q": "0.95056817782587256816",
           "z_star_pole": "-0.067925298229374639062",
           "margin_in_Z": "-0.17245544762719429678",
@@ -549,8 +549,8 @@
           "alpha": "1.0",
           "beta": "-0.10445824776972628902",
           "V_hat_affine": "0.000071901628093368697589",
-          "V_hat_producer": "0.00007190162809336755",
-          "affine_vs_producer_abs": "1.1475890402748318278e-18",
+          "V_hat_producer": "0.00007190162809336474",
+          "affine_vs_producer_abs": "3.9575890402748318278e-18",
           "V_hat_over_q": "0.000064777491395501660041",
           "z_star_pole": "1.2144368305211070966",
           "margin_in_Z": "1.1099066811232874389",
@@ -562,8 +562,8 @@
           "alpha": "1.1454089571499937418",
           "beta": "0.43192628556672030775",
           "V_hat_affine": "0.5516560549792099682",
-          "V_hat_producer": "0.55165605497921",
-          "affine_vs_producer_abs": "3.1795264825355054246e-17",
+          "V_hat_producer": "0.5516560549792101",
+          "affine_vs_producer_abs": "1.3179526482535505425e-16",
           "V_hat_over_q": "0.4969970263856640264",
           "z_star_pole": "0.59197397833503069749",
           "margin_in_Z": "0.48744382893721103977",
@@ -575,8 +575,8 @@
           "alpha": "-0.42725783060631219849",
           "beta": "1.1330288582618542662",
           "V_hat_affine": "1.0883675333971881278",
-          "V_hat_producer": "1.0883675333971876",
-          "affine_vs_producer_abs": "5.2777920695865825657e-16",
+          "V_hat_producer": "1.088367533397188",
+          "affine_vs_producer_abs": "1.2777920695865825657e-16",
           "V_hat_over_q": "0.9805302105013378955",
           "z_star_pole": "0.053949334241020975821",
           "margin_in_Z": "-0.050580815156798681894",
@@ -589,36 +589,36 @@
   "two_v_hat_constructions": {
     "include_inter_True": {
       "canonical_tower.per_gen_V_hat_canonical": [
-        "0.6629533727041369",
-        "1.0646262153778452"
+        "0.6629533727041367",
+        "1.064626215377845"
       ],
       "mass_at_3A_proper.per_generator_V_hat_3A": [
-        "1.2824204700738209",
+        "1.2824204700738204",
         "0.8934352805451921"
       ],
-      "max_over_q_canonical_tower": "0.9591412230125039415",
-      "max_over_q_mass_at_3A": "1.1553560492086220621"
+      "max_over_q_canonical_tower": "0.95914122301250376132",
+      "max_over_q_mass_at_3A": "1.1553560492086216117"
     },
     "include_inter_False": {
       "canonical_tower.per_gen_V_hat_canonical": [
-        "0.6629533727041369",
-        "1.0646262153778452"
+        "0.6629533727041367",
+        "1.064626215377845"
       ],
       "mass_at_3A_proper.per_generator_V_hat_3A": [
-        "1.2824204700738209",
+        "1.2824204700738204",
         "0.8934352805451921"
       ],
-      "max_over_q_canonical_tower": "0.9591412230125039415",
-      "max_over_q_mass_at_3A": "1.1553560492086220621"
+      "max_over_q_canonical_tower": "0.95914122301250376132",
+      "max_over_q_mass_at_3A": "1.1553560492086216117"
     }
   },
   "pn_identity_coefficient_relation": {
     "flavor_split_delta_solved_from_word": "0.0013757108070270960086",
     "flavor_split_leading_closed_form": "0.0013757108070270960086",
-    "flavor_split_abs_difference": "3.8184134514887023553e-49",
+    "flavor_split_abs_difference": "3.6754460897468156419e-49",
     "inter_nucleon_vHat_predicted_h_delta_over_4": "0.000071901628093368697589",
     "inter_nucleon_vHat_measured": "0.000071901628093368697589",
-    "inter_nucleon_vHat_abs_difference": "2.6784558603512114339e-72",
+    "inter_nucleon_vHat_abs_difference": "2.325823825909595071e-72",
     "distinct_d_values": {
       "0.0": 22,
       "-0.20906029879563931543": 14,
@@ -627,14 +627,14 @@
     },
     "beta_proton_gen1": "1.0883675333971881278",
     "V_hat_neutron_gen1": "1.0883675333971881278",
-    "abs_difference": "4.1835393125919606835e-51",
+    "abs_difference": "4.0268017241369466339e-51",
     "identity_lhs_beta_of_x_times_avg": "1.0883675333971881278",
     "identity_rhs_trace_of_x_times_full": "1.0883675333971881278",
-    "identity_abs_difference": "0.0",
+    "identity_abs_difference": "1.8111358157653424735e-71",
     "h": "0.20906029879563931543",
     "half_h": "0.10453014939781965772",
     "factors_checked": 45,
-    "worst_factor_deviation_from_template": "4.0022322140479242871e-50"
+    "worst_factor_deviation_from_template": "3.8522873518641882702e-50"
   },
   "lean_hypotheses_on_production_weights": [
     {
@@ -643,7 +643,7 @@
       "h_eq_q_minus_qinv": "0.20906029879563931543",
       "half_h": "0.10453014939781965772",
       "Z_eff": "0.10453014939781965772",
-      "abs_Z_minus_half_h": "0.0",
+      "abs_Z_minus_half_h": "2.2639197697066780919e-72",
       "worst_weight_transpose_asymmetry": "0.0",
       "worst_trace_pair_deviation_from_h": "0.0",
       "eigenvalue_exchange_holds": true,
@@ -697,7 +697,7 @@
       "Z_eff": "0.10453014939781965772",
       "abs_Z_minus_half_h": "2.2639197697066780919e-72",
       "worst_weight_transpose_asymmetry": "4.5278395394133561838e-72",
-      "worst_trace_pair_deviation_from_h": "0.0",
+      "worst_trace_pair_deviation_from_h": "4.5278395394133561838e-72",
       "eigenvalue_exchange_holds": true,
       "per_partition": [
         {
@@ -877,9 +877,9 @@
       "h_eq_q_minus_qinv": "0.20906029879563931543",
       "half_h": "0.10453014939781965772",
       "Z_eff": "0.10453014939781965772",
-      "abs_Z_minus_half_h": "2.2639197697066780919e-72",
-      "worst_weight_transpose_asymmetry": "3.3958796545600171378e-72",
-      "worst_trace_pair_deviation_from_h": "4.5278395394133561838e-72",
+      "abs_Z_minus_half_h": "0.0",
+      "worst_weight_transpose_asymmetry": "1.1319598848533390459e-72",
+      "worst_trace_pair_deviation_from_h": "1.1319598848533390459e-71",
       "eigenvalue_exchange_holds": true,
       "per_partition": [
         {
@@ -1415,7 +1415,7 @@
     {
       "name": "affine form reproduces per_generator_V_hat_3A",
       "passed": true,
-      "detail": "worst |alpha*Z + beta*W - V_producer| = 5.2777920695865825657e-16"
+      "detail": "worst |alpha*Z + beta*W - V_producer| = 1.3179526482535505425e-16"
     },
     {
       "name": "m_plus recovered unambiguously from float64 trace",
@@ -1435,7 +1435,7 @@
     {
       "name": "the two corpus V_hat constructions differ well above rounding",
       "passed": true,
-      "detail": "canonical_tower ['0.6629533727041369', '1.0646262153778452'] vs mass_at_3A_proper ['1.2824204700738209', '0.8934352805451921']"
+      "detail": "canonical_tower ['0.6629533727041367', '1.064626215377845'] vs mass_at_3A_proper ['1.2824204700738204', '0.8934352805451921']"
     },
     {
       "name": "weights are transpose-symmetric (markov_param_eq_half_h hypothesis hw)",
@@ -1460,31 +1460,31 @@
     {
       "name": "proton's identity coefficient EQUALS the neutron's V_hat (gen 1)",
       "passed": true,
-      "detail": "|beta_p - V_n| = 4.1835393125919606835e-51"
+      "detail": "|beta_p - V_n| = 4.0268017241369466339e-51"
     },
     {
       "name": "and it is identity_coeff_avg_eq_trace_full, not a coincidence",
       "passed": true,
-      "detail": "beta(x*(sigma - h/2)) vs trace(x*(sigma - h)) differ by 0.0"
+      "detail": "beta(x*(sigma - h/2)) vs trace(x*(sigma - h)) differ by 1.8111358157653424735e-71"
     },
     {
       "name": "every braid-word factor is (1, d) with d in the 4-value template",
       "passed": true,
-      "detail": "45 factors checked across p, n, d; worst deviation 4.0022322140479242871e-50"
+      "detail": "45 factors checked across p, n, d; worst deviation 3.8522873518641882702e-50"
     },
     {
       "name": "the fourth template value IS the colour weighting (delta solved from the word == flavor_split_leading(q))",
       "passed": true,
-      "detail": "solved 0.0013757108070270960086 vs closed form 0.0013757108070270960086, differ 3.8184134514887023553e-49 \u2014 this is the non-circular one; h*delta/4 == V_hat is an identity and proves nothing on its own. With the identification made, inter_nucleon_vHat says the p-n interface reaches the tower ONLY through the colour weighting and contributes exactly 0 under the colour-blind convention"
+      "detail": "solved 0.0013757108070270960086 vs closed form 0.0013757108070270960086, differ 3.6754460897468156419e-49 \u2014 this is the non-circular one; h*delta/4 == V_hat is an identity and proves nothing on its own. With the identification made, inter_nucleon_vHat says the p-n interface reaches the tower ONLY through the colour weighting and contributes exactly 0 under the colour-blind convention"
     }
   ],
   "all_checks_passed": true,
   "scriptFile": "tower_vhat_markov_parameter_probe.py",
-  "scriptHash": "934ec863cb94",
-  "scriptCommitSha": "b500d8e9a850d6bcd3fa6bcf557875e6d82c969e",
-  "commitSha": "b500d8e9a850d6bcd3fa6bcf557875e6d82c969e",
+  "scriptHash": "530fb6b86823",
+  "scriptCommitSha": "8864b80b86cc2b22048abfeabf519fafef66686b",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
   "engine": "python",
-  "computedAt": "2026-11-20T08:05:19.474478+00:00",
+  "computedAt": "2026-12-22T09:47:34.012288+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
