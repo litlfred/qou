@@ -1,6 +1,5 @@
 ---
 # qou-a56g
-$schema: bean/1.0.0
 title: 'Formalise bring-orbifold-signatures fully: subgroup class distributions, Burnside/orbit-stabiliser to cone points, item (ii) quotient complexes'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - lean
     - brings-surface
 created_at: 2026-12-11T21:06:17Z
-updated_at: 2026-12-22T22:28:59Z
+updated_at: 2026-12-22T22:42:24Z
 parent: qou-rtxm
 ---
 
@@ -38,3 +37,8 @@ Every subgroup of S5 is conjugate to exactly one of 19 (SubgroupsS5.existsUnique
 ## 2026-12-22, backlog lane 2 (evening)
 
 PR 17536 merged into main 2026-12-22T22:18Z (b2f27ad6ce). `cone_points` and `quotient_signature` (every subgroup of S5) are on main. Kept open for the table of the reflecting quotients (sigRefl) only.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Claimed again by backlog lane 2 for the last open part, item (c): the sigRefl table of the reflecting quotients.
