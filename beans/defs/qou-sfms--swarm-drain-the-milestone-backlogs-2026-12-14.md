@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T18:25:38Z
+updated_at: 2026-12-22T18:55:31Z
 parent: qou-swrm
 ---
 
@@ -592,3 +592,6 @@ Lane B1: qou-tmmt completed. Three owner-approved PRs in turn: #17444 open; dilo
 Lane B1: qou-fl77 proved in Lean, waiting for an owner card; PR #17444 with the steward, two approved PRs queued behind it.
 
 ## 2026-12-22 — R5-N1: quantum dual pair for 2 x 2 (commuting actions, equal quasi-R-matrices) proved (local)
+
+## 2026-12-22 — thread "Clear the stabilization platform chores", lane R5-N4
+PRs #17375 and #17409 merged; #17535 (batch 3: s12u, 7aum, zymu, h0v1, w3dm, c3 scope) is with the steward at f34646c47bd, all merge checks pass. Next: close drafts #13401, #13422-#13426 after it merges, then the remaining chores.
