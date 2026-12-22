@@ -6289,6 +6289,7 @@ import QOU.Transcendental.Radial.ThetaIter
 import QOU.Transcendental.Realisation.AgreeRealisation
 import QOU.Transcendental.Realisation.AlgebraicRootRealisation
 import QOU.Transcendental.Realisation.BernoulliFunRealisation
+import QOU.Transcendental.Realisation.BoseFromQSymmetric
 import QOU.Transcendental.Realisation.BorromeanFidelityRootRealisation
 import QOU.Transcendental.Realisation.ConjectureCutRealisation
 import QOU.Transcendental.Realisation.CutArithmeticRealisation
