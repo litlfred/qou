@@ -32,7 +32,8 @@ $S = u \cdot g \cdot v - \lambda'\, u' \cdot g' \cdot v'$ for products with a
 common leading monomial and
 $\LC(u \cdot g \cdot v) = \lambda' \LC(u' \cdot g' \cdot v')$, and the
 division algorithm divides $f$ by $u \cdot g \cdot v$ when
-$\LT(u \cdot g \cdot v)$ and $\LT(f)$ agree up to a unit. The source forms
+$\LT(f) = \lambda \LT(u \cdot g \cdot v)$ for some $\lambda \in R^{\ast}$, which
+for a unital $\mathcal{G}$ means that the leading monomials agree. The source forms
 both from $\LT(u \cdot \LT(g) \cdot v)$. The two agree whenever
 $u \cdot \LM(g) \cdot v \ne 0$ for all $g \in \mathcal{G}$ and $u, v \in \mathcal{B}$,
 for example when no product of basis elements vanishes, but not in general,
