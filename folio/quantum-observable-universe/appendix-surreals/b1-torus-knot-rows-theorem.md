@@ -8,18 +8,18 @@ $$
 
 none are hyperbolic (torus-knot complements are Seifert-fibred). Thus, the depth-2 row's volume claim is by definition zero for each: $\mathrm{Vol}(T(p, q)) = 0$ in $\mathcal{P}_2 / \mathcal{P}_1$. This depth-2 row of the depth correspondence holds trivially.
 
-The remaining content is the Chern–Simons invariant, which has depth 2 like the volume: for a hyperbolic knot the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}, and here it is elementary. Each torus knot possesses a non-zero value:
+The remaining content is the Chern–Simons invariant, which has depth 2 like the volume: for a hyperbolic knot the complexified volume $\mathrm{CS}(K) + i\,\mathrm{Vol}(K)$ is a single value of the Rogers dilogarithm on the extended Bloch group \cite{neumann2004}, and here it is elementary. A torus knot has no hyperbolic structure to single out one representation, so the invariant takes one value on each of the $(p-1)(q-1)/2$ components of irreducible $\mathrm{SL}(2, \mathbb{C})$-characters. Such a component meets the abelian characters at two points, indexed by integers $0 < k < pq$ divisible by neither $p$ nor $q$, and its value is \cite{dubois-kashaev2007}
 
 $$
-  \mathrm{CS}(T(p, q)) = -\frac{(p^2 - 1)(q^2 - 1)}{24 p q} \cdot \pi^2 \pmod{\pi^2 \mathbb{Z}}
+  \mathrm{CS}_k(T(p, q)) = -\frac{k^2}{p q} \cdot \pi^2 \pmod{\pi^2 \mathbb{Z}},
 $$
 
-(Freed–Gompf 1991, Kirk–Klassen 1990). These are rational multiples of $\pi^2$, hence decomposable depth-2 periods: $\pi^2 = -(i\pi)^2$ is a product of two depth-1 periods.
+which is the same for both choices of $k$. These are rational multiples of $\pi^2$, hence decomposable depth-2 periods: $\pi^2 = -(i\pi)^2$ is a product of two depth-1 periods. The value at $k = 1$ is $-\pi^2/(pq)$, so every torus knot has a non-zero value. If $p$ or $q$ is squarefree, as for the six knots above, all its values are non-zero; on $T(4, 9)$ the value at $k = 6$ vanishes.
 
 For each torus-knot row $K = T(p, q)$ in the depth correspondence:
 1. **Volume**: $\mathrm{Vol}(K) = 0 \in \mathcal{P}_2 / \mathcal{P}_1$ by definition in the period filtration.
-2. **Chern–Simons**: $\mathrm{CS}(T(p, q)) \in \pi^2 \cdot \mathbb{Q} \subset \mathcal{P}_2$, decomposable.
-3. **Volume Conjecture for torus knots**: Discharged by Kashaev–Tirkkonen \cite{kashaev-tirkkonen2014}. The asymptotic of $J_{T(p,q)}^{(N)}$ at roots of unity equals exactly the CS-rational expression.
+2. **Chern–Simons**: $\mathrm{CS}_k(T(p, q)) \in \pi^2 \cdot \mathbb{Q} \subset \mathcal{P}_2$ for every $k$, decomposable.
+3. **Volume Conjecture for torus knots**: Discharged by Kashaev–Tirkkonen \cite{kashaev-tirkkonen2014}. The Kashaev invariant $J_{T(p,q)}^{(N)}(e^{2\pi i/N})$ grows only like $N^{3/2}$, so its exponential growth rate is $0 = \mathrm{Vol}(K)$. The oscillating terms of its expansion carry the phases $e^{-i\pi N k^2/(2pq)}$, which are the Chern–Simons values above \cite{dubois-kashaev2007}.
 
 Combining these: the depth correspondence holds at every torus-knot row and is degenerate there. No dilogarithm value and no trilogarithm value arises here.
 
