@@ -2,7 +2,7 @@
 # qou-btq3
 $schema: bean/1.0.0
 title: 'QuantumUniverse has no constructions: strengthening it is typecheck-free and checker-invisible'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -102,3 +102,11 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 Not closed. QuantumUniverse is now `structure QuantumUniverse (R) [CommRing R]` (the [Field k] mismatch is fixed), in two copies (quantum-observable-universes/quantum-observable-universe.lean:82 and quantum-universes/quantum-universe.lean:175). A grep finds no construction of it on main, so the no-instances point stands.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+## 2026-12-22 claimed (thread "Complete the universe chapter, blocks A–M"), re-measured on main 74518d9fd2
+The title no longer holds. Two constructions are on main, both with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`, printed today):
+- `QOU.TrivialWitness.nonempty_quantumUniverse`: `Nonempty (QuantumUniverse R)` for every commutative ring R.
+- `QOU.QFaithfulWitness.nonempty_qFaithfulQOU`: `Nonempty (QuantumObservableUniverse R)` for q a unit of infinite order (q^k ≠ 1 for k ≥ 2), q − q⁻¹ and 6 units.
+So a new field now fails to compile unless the witnesses supply it.
+
+Left to do here: the copies of the structures in `quantum-universes/quantum-universe.lean` and `quantum-observable-universes/quantum-observable-universe.lean` are weaker than the library ones the theorems are about. Missing: 11 algebra, coalgebra and antipode laws of `FrobeniusHopfData` (both files), and `coform`, `coform_snake_left`, `coform_snake_right`, `vacuumNoetherian` of `QuantumObservableUniverse` (second file). Also four docstrings that still say the existence theorem is an axiom or a sorry.
