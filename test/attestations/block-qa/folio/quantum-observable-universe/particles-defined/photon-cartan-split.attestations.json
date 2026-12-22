@@ -111,6 +111,23 @@
         "reviewed_at": "2026-12-22T11:57:26.133Z",
         "reviewed_sha": "ca077d220cf9297c8062d3d8b5393a54a5936877",
         "notes": "Read the whole statement, proof and Lean. lean.ref photon_cartan_split_flag_free = PhotonCartanSplit.photon_cartan_split (the matrices: items 1, 2, 4, 5 and the block part of item 3) ∧ the flag-free item 3 in any R-algebra with σ₀² = hσ₀+1 under q·u = 1, (q+u)·b = 1 ([𝔨,𝔭] ⊆ 𝔭, [𝔭,𝔭] ⊆ 𝔨, the Peirce splitting for e = b(σ₀+u), 𝔨 ∩ 𝔭 = 0) ∧ J = b(2σ₀ − h) = diag(1,−1) on the block, with 𝔨 and 𝔭 there the diagonal and off-diagonal matrices. The hypotheses match the statement (q and [2]_q units). The narrative proof's step (3) follows the Lean argument. Non-vacuous: no sorry, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "c7a10ea822fa",
+          "ts": "4e338e4ec439",
+          "lean": "59501eee4d0e",
+          "lean_statement": "3dfb5ec439aa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt8aUZmDYSYiHEg3MwY",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T12:04:19.846Z",
+        "reviewed_sha": "55df631023aca2d8fde9ab7e687141db23c9229e",
+        "notes": "Re-review after the Lean was moved: lean.ref PhotonCartanSplit.photon_cartan_split_flag_free = photon_cartan_split (the matrices: items 1, 2, 4, 5 and the block part of item 3) ∧ the flag-free item 3 in any R-algebra with σ₀² = hσ₀+1 under q·u = 1, (q+u)·b = 1 ([𝔨,𝔭] ⊆ 𝔭, [𝔭,𝔭] ⊆ 𝔨, the Peirce splitting for e = b(σ₀+u), 𝔨 ∩ 𝔭 = 0, from PhotonCartanSplitPeirce) ∧ J = b(2σ₀ − h) = diag(1,−1) on the block, with 𝔨 and 𝔭 there the diagonal and off-diagonal matrices. The hypotheses match the statement. The narrative proof's step (3) follows the Lean argument. Non-vacuous: no sorry, axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
