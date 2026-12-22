@@ -1,0 +1,92 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "moffatt1969-jfm-knottedness",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "moffatt1969-jfm-knottedness#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "1-5"
+   },
+   {
+    "claim": "moffatt1969-jfm-knottedness#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "5-6"
+   },
+   {
+    "claim": "moffatt1969-jfm-knottedness#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "5-6"
+   },
+   {
+    "claim": "moffatt1969-jfm-knottedness#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "5-6"
+   },
+   {
+    "claim": "moffatt1969-jfm-knottedness#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "5-6"
+   },
+   {
+    "claim": "moffatt1969-jfm-knottedness#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "6-7"
+   },
+   {
+    "claim": "moffatt1969-jfm-knottedness#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "7-13"
+   },
+   {
+    "claim": "moffatt1969-jfm-knottedness#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "7-13"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/knots-particles-confinement"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/mechanics-of-the-aether"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The degree of knottedness of tangled vortex lines",
+  "reference": "moffatt1969",
+  "authors": [
+   "H. Keith Moffatt"
+  ],
+  "issued": "1969",
+  "container": "Journal of Fluid Mechanics",
+  "url": "https://doi.org/10.1017/S0022112069000991"
+ }
+}

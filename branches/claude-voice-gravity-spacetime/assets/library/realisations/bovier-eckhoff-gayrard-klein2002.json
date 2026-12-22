@@ -1,0 +1,45 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "bovier-eckhoff-gayrard-klein2002",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "bovier-eckhoff-gayrard-klein2002#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "5-7",
+    "block": "thm-cited-01"
+   }
+  ],
+  "tally": {
+   "none": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/ToricConicOpt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/lean/ToricConicOpt"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Metastability and low lying spectra in reversible Markov chains",
+  "reference": "bovier-eckhoff-gayrard-klein2002",
+  "authors": [
+   "Anton Bovier",
+   "Michael Eckhoff",
+   "Véronique Gayrard",
+   "Markus Klein"
+  ],
+  "issued": "2002",
+  "container": "Communications in Mathematical Physics",
+  "url": "https://arxiv.org/abs/math/0007160"
+ }
+}

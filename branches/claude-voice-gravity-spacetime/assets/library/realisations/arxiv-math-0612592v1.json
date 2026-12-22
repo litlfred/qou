@@ -1,0 +1,50 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0612592v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0612592v1#prop-sec-000-01",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "pages": "2-3",
+    "block": "prop-sec-000-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 1
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Analytic q-difference equations",
+  "reference": "vanderput2006",
+  "authors": [
+   "Marius van der Put"
+  ],
+  "issued": "2006",
+  "url": "https://arxiv.org/abs/math/0612592"
+ }
+}

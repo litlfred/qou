@@ -1,0 +1,296 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "modified-quantum-dimensions-and-re-normalized-link-invariant",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:1",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1",
+    "pages": "4-6"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "4-6"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#theorem:3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3",
+    "pages": "4-6"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#definition:4",
+    "kind": "definition",
+    "status": "none",
+    "number": "4",
+    "pages": "6-10"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#example:5",
+    "kind": "example",
+    "status": "none",
+    "number": "5",
+    "pages": "6-10"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#example:6",
+    "kind": "example",
+    "status": "none",
+    "number": "6",
+    "pages": "6-10"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#definition:7",
+    "kind": "definition",
+    "status": "none",
+    "number": "7",
+    "pages": "6-10"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#example:8",
+    "kind": "example",
+    "status": "none",
+    "number": "8",
+    "pages": "6-10"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#definition:9",
+    "kind": "definition",
+    "status": "none",
+    "number": "9",
+    "pages": "6-10"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#theorem:10",
+    "kind": "theorem",
+    "status": "none",
+    "number": "10",
+    "pages": "6-10"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "11",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:12",
+    "kind": "lemma",
+    "status": "none",
+    "number": "12",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "13",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#corollary:14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "14",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "15",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:16",
+    "kind": "lemma",
+    "status": "none",
+    "number": "16",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#corollary:17",
+    "kind": "corollary",
+    "status": "none",
+    "number": "17",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#proposition:18",
+    "kind": "proposition",
+    "status": "none",
+    "number": "18",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#proposition:19",
+    "kind": "proposition",
+    "status": "none",
+    "number": "19",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#proposition:20",
+    "kind": "proposition",
+    "status": "none",
+    "number": "20",
+    "pages": "10-13"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:22",
+    "kind": "lemma",
+    "status": "none",
+    "number": "22",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#proposition:23",
+    "kind": "proposition",
+    "status": "none",
+    "number": "23",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:24",
+    "kind": "lemma",
+    "status": "none",
+    "number": "24",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:25",
+    "kind": "lemma",
+    "status": "none",
+    "number": "25",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#corollary:26",
+    "kind": "corollary",
+    "status": "none",
+    "number": "26",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#proposition:27",
+    "kind": "proposition",
+    "status": "none",
+    "number": "27",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:30",
+    "kind": "lemma",
+    "status": "none",
+    "number": "30",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#corollary:31",
+    "kind": "corollary",
+    "status": "none",
+    "number": "31",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:32",
+    "kind": "lemma",
+    "status": "none",
+    "number": "32",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:33",
+    "kind": "lemma",
+    "status": "none",
+    "number": "33",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#lemma:34",
+    "kind": "lemma",
+    "status": "none",
+    "number": "34",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#proposition:35",
+    "kind": "proposition",
+    "status": "none",
+    "number": "35",
+    "pages": "13-18"
+   },
+   {
+    "claim": "modified-quantum-dimensions-and-re-normalized-link-invariant#theorem:36",
+    "kind": "theorem",
+    "status": "none",
+    "number": "36",
+    "pages": "13-18"
+   }
+  ],
+  "tally": {
+   "none": 34
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 5,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/lean/QOU/BraidsAndKnots"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/notation",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/notation"
+    },
+    {
+     "path": "folio/quantum-observable-universe/nuclear-interactions",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/nuclear-interactions"
+    },
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/observations"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Modified quantum dimensions and re-normalized link invariants",
+  "reference": "geer-patureau-mirand-turaev-2009",
+  "authors": [
+   "Nathan Geer",
+   "Bertrand Patureau-Mirand",
+   "Vladimir Turaev"
+  ],
+  "issued": "2009",
+  "container": "Compositio Mathematica",
+  "url": "https://doi.org/10.1112/S0010437X08003795"
+ }
+}

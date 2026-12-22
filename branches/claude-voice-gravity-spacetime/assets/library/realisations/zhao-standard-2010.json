@@ -1,0 +1,250 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "zhao-standard-2010",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "zhao-standard-2010#definition:1.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "1.1",
+    "pages": "4-5",
+    "block": "def-sec-002-01"
+   },
+   {
+    "claim": "zhao-standard-2010#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "5-6",
+    "block": "thm-sec-003-01"
+   },
+   {
+    "claim": "zhao-standard-2010#theorem:1.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.3",
+    "pages": "5-6",
+    "block": "thm-sec-003-02"
+   },
+   {
+    "claim": "zhao-standard-2010#lemma:2.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.2",
+    "pages": "6-10",
+    "block": "lem-sec-005-01"
+   },
+   {
+    "claim": "zhao-standard-2010#proposition:2.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.3",
+    "pages": "6-10",
+    "block": "prop-sec-005-02"
+   },
+   {
+    "claim": "zhao-standard-2010#proposition:2.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.5",
+    "pages": "6-10",
+    "block": "prop-sec-005-03"
+   },
+   {
+    "claim": "zhao-standard-2010#proposition:2.6",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.6",
+    "pages": "6-10",
+    "block": "prop-sec-005-04"
+   },
+   {
+    "claim": "zhao-standard-2010#definition:2.7",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.7",
+    "pages": "6-10",
+    "block": "def-sec-005-05"
+   },
+   {
+    "claim": "zhao-standard-2010#theorem:2.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.9",
+    "pages": "6-10",
+    "block": "thm-sec-005-06"
+   },
+   {
+    "claim": "zhao-standard-2010#definition:2.10",
+    "kind": "definition",
+    "status": "none",
+    "number": "2.10",
+    "pages": "6-10",
+    "block": "def-sec-005-07"
+   },
+   {
+    "claim": "zhao-standard-2010#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "10-14",
+    "block": "prop-sec-007-01"
+   },
+   {
+    "claim": "zhao-standard-2010#proposition:4.5",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.5",
+    "pages": "10-14",
+    "block": "prop-sec-007-03"
+   },
+   {
+    "claim": "zhao-standard-2010#theorem:4.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.6",
+    "pages": "10-14",
+    "block": "thm-sec-007-04"
+   },
+   {
+    "claim": "zhao-standard-2010#conjecture:4.7",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.7",
+    "pages": "10-14",
+    "block": "conj-sec-007-05"
+   },
+   {
+    "claim": "zhao-standard-2010#definition:5.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "5.1",
+    "pages": "14-16",
+    "block": "def-sec-008-01"
+   },
+   {
+    "claim": "zhao-standard-2010#conjecture:6.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "6.1",
+    "pages": "16-17",
+    "block": "conj-sec-009-01"
+   },
+   {
+    "claim": "zhao-standard-2010#conjecture:7.1",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "7.1",
+    "pages": "18-19",
+    "block": "conj-sec-012-01"
+   },
+   {
+    "claim": "zhao-standard-2010#definition:8.1",
+    "kind": "definition",
+    "status": "none",
+    "number": "8.1",
+    "pages": "21-29",
+    "block": "def-sec-015-01"
+   },
+   {
+    "claim": "zhao-standard-2010#theorem:8.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.3",
+    "pages": "21-29",
+    "block": "thm-sec-015-03"
+   },
+   {
+    "claim": "zhao-standard-2010#prop-sec-015-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "21-29",
+    "block": "prop-sec-015-04"
+   },
+   {
+    "claim": "zhao-standard-2010#conjecture:8.5",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "8.5",
+    "pages": "21-29",
+    "block": "conj-sec-015-06"
+   },
+   {
+    "claim": "zhao-standard-2010#theorem:8.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "8.6",
+    "pages": "21-29",
+    "block": "thm-sec-015-07"
+   },
+   {
+    "claim": "zhao-standard-2010#conjecture:8.7",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "8.7",
+    "pages": "21-29",
+    "block": "conj-sec-015-08"
+   },
+   {
+    "claim": "zhao-standard-2010#conjecture:8.8",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "8.8",
+    "pages": "21-29",
+    "block": "conj-sec-015-09"
+   },
+   {
+    "claim": "zhao-standard-2010#theorem:9.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "9.1",
+    "pages": "29-34",
+    "block": "thm-sec-016-01"
+   },
+   {
+    "claim": "zhao-standard-2010#conjecture:9.2",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "9.2",
+    "pages": "29-34",
+    "block": "conj-sec-016-02"
+   },
+   {
+    "claim": "zhao-standard-2010#conjecture:9.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "9.3",
+    "pages": "29-34",
+    "block": "conj-sec-016-03"
+   }
+  ],
+  "tally": {
+   "none": 27
+  },
+  "notListed": {
+   "remark": 5
+  },
+  "citedBy": {
+   "files": 2,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/7b86331071aded378428b3e298847d008ceb4c2d/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Standard Relations of Multiple Polylogarithm Values at Roots of Unity",
+  "reference": "zhao2010-standard-relations",
+  "authors": [
+   "Jianqiang Zhao"
+  ],
+  "issued": "2010",
+  "container": "Documenta Mathematica"
+ }
+}
