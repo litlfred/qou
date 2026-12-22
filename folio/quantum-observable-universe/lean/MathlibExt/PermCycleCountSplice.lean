@@ -18,7 +18,7 @@ cycle of the permutation of a closed braid is one component of the link.
 Base: any finite type with decidable equality. No ring.
 -/
 
-namespace QOU.MathlibExt.PermCycleCount
+namespace Equiv.Perm
 
 open Equiv Equiv.Perm
 
@@ -247,15 +247,15 @@ theorem cycleCount_one : cycleCount (1 : Perm α) = Fintype.card α := by
 
 omit [DecidableEq α] in
 theorem cycleCount_le (f : Perm α) : cycleCount f ≤ Fintype.card α := by
-  classical
   unfold cycleCount
-  rw [Nat.card_eq_fintype_card]
-  exact Fintype.card_quotient_le _
+  rw [← Nat.card_eq_fintype_card]
+  exact Finite.card_le_of_surjective _ Quotient.mk_surjective
 
 omit [DecidableEq α] in
 theorem cycleCount_pos [Nonempty α] (f : Perm α) : 0 < cycleCount f := by
   unfold cycleCount
-  have : Nonempty (Quotient (SameCycle.setoid f)) := ⟨⟦Classical.arbitrary α⟧⟩
+  obtain ⟨a⟩ := ‹Nonempty α›
+  have : Nonempty (Quotient (SameCycle.setoid f)) := ⟨⟦a⟧⟩
   exact Nat.card_pos
 
-end QOU.MathlibExt.PermCycleCount
+end Equiv.Perm

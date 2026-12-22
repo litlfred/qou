@@ -36,7 +36,7 @@ Cited result: s0273-0979-1985-15304-2#theorem:15 (braid-level form)
 
 namespace QOU.SchurWeyl.MarkovTraceAtOne
 
-open Equiv QOU.SchurWeyl Hecke HeckeInclusion HeckeCoset QOU.MathlibExt.PermCycleCount
+open Equiv Equiv.Perm QOU.SchurWeyl Hecke HeckeInclusion HeckeCoset
 
 variable {K : Type*} [CommRing K]
 
