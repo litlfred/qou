@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T16:45:00Z
+updated_at: 2026-12-22T16:36:29Z
 parent: qou-pcit
 ---
 
@@ -41,3 +41,10 @@ Next: complete reducibility and the character statement for sl2, then type A. Th
 - Tensor product rule: `UqSl2Mod.clebsch_gordan` (MathlibExt/UqSl2ClebschGordan.lean), over a commutative ring in which q^n − q^-n is a unit for n ≥ 1; same summands as `Sl2Mod.clebsch_gordan`. Weight spaces agree with sl2: `wt_V_iff`, `wt_cgDom_iff`.
 Not proved: any g of rank ≥ 2. Size of the gap: Lean has no U_q(g) for a general Cartan matrix, no Verma modules or integrable quotients, no Lusztig integral form, and no Weyl character formula to compare with. Type A by Schur–Weyl would need U_q(gl_n) acting on tensor powers and the double centraliser theorem.
 The misleading `leanok` on prop:quantum-weight-multiplicities is on an owner card (2026-12-22); not changed yet.
+
+## 2026-12-22 — any finite type, reduced to Weyl's theorem (thread "Prove cited quantum-group results in Lean")
+Two new files, compiled with standard axioms only. Not pushed yet, so that the branch matches the owner's open card; bundle: /mnt/project-files/quantum-group-lane/weight-multiplicities.bundle (applies on claude/project-thread-ulzdgk e128f23f2).
+- `MathlibExt/QuantumWeightModule.lean`, `QWt.exists_lattice`: weight modules of U_q(g) over a ring with q a unit (q = 1 allowed; Serre relations included). A highest-weight module over the fraction field of a principal ideal domain A has a free lattice, and every base change A → B is a highest-weight module with the same weight multiplicities.
+- `MathlibExt/QuantumWeightMultiplicity.lean`, `QWt.weight_multiplicity_classical`: if highest-weight g-modules of weight λ over k (q ↦ 1) are simple, the multiplicities of the U_q(g)-module are those of the g-module.
+Open for the block: Weyl's theorem in that form (the hypothesis; no version for general g in the repo or Mathlib), existence and classification of L_q(λ), complete reducibility and the tensor product rule beyond sl2.
+Size of the first gap in type A: root vectors x_ij from the Serre relations, the gl_n Casimir (`casimir_commute`, CasimirConnectionFlatness.lean), and its values on dominant weights.
