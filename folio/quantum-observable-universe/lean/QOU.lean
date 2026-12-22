@@ -5043,6 +5043,7 @@ import QOU.Transcendental.MassTheory.UICPerBlockLogSymmetryCurvature.SymmetryCur
 import QOU.Transcendental.MassTheory.UniversalityVolumeBlind
 import QOU.Transcendental.MassTheory.VolumeIrrationalityStatements
 import QOU.Transcendental.MassTheory.VolumeTranscendental
+import QOU.Transcendental.MassTheory.VolumeTranscendental.VolTranscendentalImpIrrational
 import QOU.Transcendental.MassTheory.WStdSuperExponentialReal
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation
 import QOU.Transcendental.MassTheory.ZagierCaseCDifferentialEquation.BallBound

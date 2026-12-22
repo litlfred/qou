@@ -1,6 +1,6 @@
 {
   "$schema": "lean-vacuity-review/v1",
-  "updated_at": "2026-12-15T03:30:00Z",
+  "updated_at": "2026-12-21T22:25:00Z",
   "entries": {
     "folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean::antipode_on_generator::proof-borrowed-name": {
       "category": "proof-borrowed-name",
@@ -4329,6 +4329,39 @@
       "reviewer": "agent",
       "reviewed_at": "2026-12-15T03:30:00Z",
       "disposition": "no-change"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/UpstreamSubstrateBridge.lean::wedderburn_iso_n2_to_n6::proof-no-trivial-true": {
+      "category": "proof-no-trivial-true",
+      "pattern": "exists-true-tautology",
+      "line": 167,
+      "verdict": "genuine",
+      "file_sha": "dd03d3fbac0b",
+      "disposition": "state-the-real-proposition",
+      "evidence": "`∃ _ : WedderburnIsomorphism R n q, True` says only that the class is inhabited, and it is inhabited for every `n`: take one block with `blockDimSquared = n!`. Neither the Hecke algebra nor `R`, `q` enters its fields. The content the docstring names is the sum of squares of the actual block dimensions; state that for `n = 2..6`.",
+      "tier": "major",
+      "source": "bean qou-si72"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/UpstreamSubstrateBridge.lean::wedderburn_n4_to_n8_discharged::proof-no-trivial-true": {
+      "category": "proof-no-trivial-true",
+      "pattern": "exists-true-tautology",
+      "line": 340,
+      "verdict": "genuine",
+      "file_sha": "dd03d3fbac0b",
+      "disposition": "state-the-real-proposition",
+      "evidence": "`∃ _ : WedderburnIsomorphism R n q, True` says only that the class is inhabited, and it is inhabited for every `n`: take one block with `blockDimSquared = n!`. Neither the Hecke algebra nor `R`, `q` enters its fields. Same claim as `wedderburn_iso_n2_to_n6`, written as a conjunction, which the scan missed until 2026-12-21.",
+      "tier": "major",
+      "source": "bean qou-si72"
+    },
+    "folio/quantum-observable-universe/lean/QOU/Core/WenzlBridgeConcrete.lean::cohort_rsk_witnesses_complete::proof-no-trivial-true": {
+      "category": "proof-no-trivial-true",
+      "pattern": "exists-true-tautology",
+      "line": 1507,
+      "verdict": "genuine",
+      "file_sha": "a9164219bbe5",
+      "disposition": "state-the-real-proposition",
+      "evidence": "`∀ n ∈ [2..8], ∃ _ : CohortRSKWitness n, True`. `CohortRSKWitness n` is any list of naturals whose squares sum to `n!`, so a list of `n!` ones inhabits it for every `n`. The content is in `n2_rsk_witness` to `n8_rsk_witness`, which use the cohort tables; the theorem discards it.",
+      "tier": "major",
+      "source": "bean qou-si72"
     }
   }
 }
