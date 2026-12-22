@@ -32,6 +32,11 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
+      date: "2026-12-22",
+      body: "The cited input of the status note below (Ram 1997 Thm 3.23: the seminormal modules are the irreducible $H_n(q)$-modules, pairwise non-isomorphic) is now proved in Lean as `QOU.SchurWeyl.seminormal_irreducibles` (`BraidKnotOctonion/SeminormalIrreducibles.lean`, bean qou-jyax closed).",
+    },
+    {
+      kind: "status",
       date: "2026-12-14",
       body: "Step 1, the full twist acting on $V_\\lambda$ by $q^{2\\kappa_\\lambda}$, is proved for every shape in `QOU.BraidKnot.SeminormalGeneral.fullTwist_eq_smul` (Hoefsmit scalars: `fullTwist_hoefsmitData`), ring-first: the Jucys–Murphy elements act diagonally (`murphy_sgen`, from `gen_wt_gen`), the full twist is their product (`QOU.SchurWeyl.BraidMonoidTwist.halfTwist_sq_eq_murphy`), and the contents of a tableau sum to $\\kappa_\\lambda$ (`sum_cont_eq`). Steps 2–3 are `RibbonTwistRemainder.lean` (the `lean.ref`): $(q+1)^2(q^{-1}+1)^2(q^{2m} - 1 - m h) = h^2 r_m$ with $r_m$ an explicit Laurent polynomial ($r_m(1) = 8m^2$), summed over the channels. The one cited input is that the seminormal modules are the irreducible $H_n(q)$-modules (`provedIn` ram1997 Thm 3.23, tracked by qou-jyax); the regularity of $y_\\lambda$ and $\\chi^\\lambda(\\beta)$ at $q = 1$ is a hypothesis of the statement.",
     },
