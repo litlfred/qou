@@ -6,22 +6,6 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
-      "@id": "./claude-project-thread-1nclwx/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-project-thread-1nclwx/_build-record.json"
-      },
-      "slug": "claude-project-thread-1nclwx",
-      "branch": "claude/project-thread-1nclwx",
-      "commit": "fff922e50f7d6108d09c52d292e70f49ad2bc608",
-      "builtAt": "2026-12-22T12:55:37Z",
-      "pr": 17149,
-      "title": "Prove seven conjectures of the quantum observable universes chapter (two corrected)"
-    },
-    {
       "@id": "./claude-project-thread-7qhxct/",
       "@type": [
         "prov:Entity",
