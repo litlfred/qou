@@ -3,12 +3,11 @@ import Mathlib.Data.Real.Basic
 /-!
 # QOU.Archimedean.em_coupling_projection
 
-**Placeholder canonical** for content block at
-[`quantum-observable-universe/archimedean-universe/em-coupling-projection.ts`](quantum-observable-universe/archimedean-universe/em-coupling-projection.ts).
-
-The full Lean statement is pending; this stub exists so the
-`lean.ref` URI `qou:QOU.Archimedean.em_coupling_projection` resolves to a real declaration in the `qou`
-Lake package.
+**Superseded.** The class below takes its three claims as fields, so the
+theorem returns its own assumptions and proves nothing. The proof is
+`QOU.Archimedean.EmCouplingProjectionStatement.em_coupling_projection_statement`
+in `mass-theory/em-coupling-projection.lean`, which the block
+`prop:em-coupling-projection` cites. Use that one.
 -/
 
 namespace QOU.Archimedean
