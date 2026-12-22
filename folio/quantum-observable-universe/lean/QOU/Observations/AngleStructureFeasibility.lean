@@ -1,6 +1,8 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -11,10 +13,8 @@ existence of an ideal-polyhedral / Delaunay *angle structure* as nonemptiness of
 a linear-programming polytope
 ([rivin2003], "Combinatorial optimization in geometry",
 Adv. Appl. Math. **31** (2003) 242–271). This file states the polytope's
-defining conditions abstractly and proves the **easy (necessity) direction**
-sorry-free; the **hard (sufficiency) direction** — that these conditions force
-a feasible structure to *exist* — is the Hall / max-flow–min-cut analytic core
-and is stated with an explicit, honest `sorry`.
+defining conditions abstractly, proves the necessity direction, and shows that
+counting edges alone does not give the converse.
 
 ## The abstract model
 
@@ -51,13 +51,13 @@ extracted below, not an axiom: the necessity lemma
   necessity form of the cutset/separation condition. Falsifiable: a subset of a
   vertex star has angle sum `≤ 2 * pi`.
 
-## What is *not* proved (sufficiency — the open direction)
+## Counting edges is not sufficient
 
-* `exists_angleStructure_of_expansion` : the converse existence statement. Under
-  a Hall-type combinatorial-expansion hypothesis on `star`, a feasible angle
-  structure exists. This is the max-flow–min-cut / Hall direction of Rivin's
-  theorem and is left as an explicit `sorry` with a `-- Ref: [rivin2003]`
-  citation. It is **not** axiomatized and **not** faked.
+* `not_exists_angleStructure_of_expansion` : the expansion count "every nonempty
+  vertex set `W` meets more than `2 * |W|` edges" does not give an angle
+  structure. The counterexample `nestedStars` has one vertex star inside
+  another. Rivin's existence theorem uses the angle-weighted cutset
+  inequalities instead; it is not formalised here.
 
 The base ring is a generic ordered commutative ring `{R : Type*}` with
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (per the §7c
@@ -153,31 +153,38 @@ theorem angleStructure_cutset_gt_two_pi_imp_not_star (h : AngleStructure star A 
   rw [h.vertex v] at hle
   linarith
 
-/-- **Sufficiency (HARD — OPEN in this file).** Rivin's existence theorem: a
-Hall-type combinatorial-expansion condition on the incidence data forces a
-feasible angle structure to *exist*. The hypothesis `hExp` asks that every
-nonempty vertex set `W` meet strictly more than `2 · |W|` edges — the discrete
-slack that a max-flow–min-cut / Hall argument turns into a strictly-interior
-point of the angle-structure polytope.
+/-! ## Edge counts alone are not sufficient -/
 
-This converse to the necessity lemmas above is the analytic core of Rivin's
-combinatorial optimization and is **not proved here**: it is stated with an
-explicit `sorry` and a bibliographic citation, per the repository's Lean
-discipline (an honest "stated, not yet proved" marker — no axiom, no fake
-closure). This requires massive infrastructure (Hall / max-flow–min-cut analytic core)
-that cannot be added as a simple class field, and is thus left as an explicit sorry. -/
+section Counterexample
 
-class AngleStructureFeasibilityContext (V E R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [DecidableEq E] (star : V → Finset E) (pi : R) (hpi : 0 < pi) where
-  exists_angleStructure : (∀ W : Finset V, W.Nonempty → 2 * W.card < (W.biUnion star).card) → ∃ A : E → R, AngleStructure star A pi
+/-- Two vertices on five edges, the star of the first inside the star of the second. -/
+def nestedStars : Fin 2 → Finset (Fin 5) := ![{0, 1, 2}, {0, 1, 2, 3, 4}]
 
-/-- Not derived here: this returns the class field
-    `AngleStructureFeasibilityContext.exists_angleStructure` as it is, so
-    the content is carried by that hypothesis. A derivation is pending
-    (§3b placeholder). -/
-theorem exists_angleStructure_of_expansion [DecidableEq E] (star : V → Finset E)
-    (pi : R) (hpi : 0 < pi) [ctx : AngleStructureFeasibilityContext V E R star pi hpi]
-    (hExp : ∀ W : Finset V, W.Nonempty → 2 * W.card < (W.biUnion star).card) :
-    ∃ A : E → R, AngleStructure star A pi :=
-  ctx.exists_angleStructure hExp
+/-- `nestedStars` satisfies the expansion count: every nonempty vertex set `W` meets more
+than `2 * |W|` edges. -/
+theorem nestedStars_expansion :
+    ∀ W : Finset (Fin 2), W.Nonempty → 2 * W.card < (W.biUnion nestedStars).card := by
+  decide
+
+/-- **`nestedStars` has no angle structure.** Both vertex sums equal `2 * pi`, so their
+difference `A 3 + A 4` is `0`, although both angles are positive. -/
+theorem nestedStars_no_angleStructure (pi : R) :
+    ¬ ∃ A : Fin 5 → R, AngleStructure nestedStars A pi := by
+  rintro ⟨A, h⟩
+  have h0 := h.vertex 0
+  have h1 := h.vertex 1
+  have h3 := h.angle_pos 3
+  have h4 := h.angle_pos 4
+  simp [nestedStars] at h0 h1
+  linarith
+
+/-- **The expansion count does not imply an angle structure.** -/
+theorem not_exists_angleStructure_of_expansion (pi : R) :
+    ¬ ∀ star : Fin 2 → Finset (Fin 5),
+      (∀ W : Finset (Fin 2), W.Nonempty → 2 * W.card < (W.biUnion star).card) →
+      ∃ A : Fin 5 → R, AngleStructure star A pi :=
+  fun h => nestedStars_no_angleStructure pi (h nestedStars nestedStars_expansion)
+
+end Counterexample
 
 end QOU.Optimization
