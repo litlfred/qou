@@ -2,7 +2,7 @@
 # qou-76q6
 $schema: bean/1.0.0
 title: 'Formalise in Lean that every knot diagram unknots by crossing changes (cited lickorish1997 in thm:generation-completeness)'
-status: scrapped
+status: in-progress
 type: task
 parent: qou-rtxm
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T18:50:00Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-22T19:15:47Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. thm:generation-completeness now states reachability of every knot from the unknot T_{1,0} by crossing changes (genus <= 4 as a special case), provedIn lickorish1997 Ch. 1 (finite unknotting number), with the reversal argument in prf:generation-completeness. The Lean declaration generation_completeness takes a crossing-descent property as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -44,3 +44,8 @@ Status unchanged. Math or content, not a chore. Lean-formalisation group: card "
 
 ## 2026-12-15 — scrapped (owner card, round 3 slice 01, tapped "B. Scrap 5 cited, keep 8 gaps")
 The result block already cites its proof from the literature. Under the three-status rule (proved, conjecture with beans, or citation), the citation is a complete status, so a Lean formalisation is optional. Nothing is deleted, and the block and its citation stay as they are. Reopen this bean if a Lean version is wanted later.
+
+## Reopened 2026-12-22 (thread "Prove cited information and knot results in Lean", lane R5-N7)
+
+Scrapped on 2026-12-15 as optional. The owner asked on 2026-12-22 for "lean proofs of citations, etc.", so the Lean proof is taken up again. Claimed by this thread.
+Route, shorter than the descending-diagram one: a knot is a Markov class of braids whose permutation is one cycle. Modulo crossing changes a braid is its permutation, because the kernel of B_n -> S_n is the normal closure of the squares of the generators. Any two n-cycles are conjugate, and the closure of s_1 ... s_(n-1) is the unknot by destabilisation.
