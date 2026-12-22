@@ -132,5 +132,5 @@ Working the open row `energy_path_independent` for every n. `heckeCompleted_norm
 ## 2026-12-22T19:52:45Z — general-n path independence proved, waits on an owner card
 Branch `claude/energy-path-independence` (dbc064bbe6): `energyPathChange_completePath` and `exists_completePath` in `nuclear-interactions/groebner-shirshov-energy.lean`, for every n >= 1 and real q > 0, q != 1, with no confluence hypothesis; the headline `groebner_shirshov_energy_statement` carries it. Independent text-and-Lean review passed; KG-UPDATE PASS, paper-preflight pass, 14 strangler ratchets clean vs 62c6fa149c. Still open in this bean afterwards: the Baer-* Hecke row.
 
-## 2026-12-22 20:40Z — PR #17589 (issue #17588) with the merge steward
+## 2026-12-22 20:26Z — PR #17589 (issue #17588) with the merge steward
 Path independence proved for every n, real q > 0, q ≠ 1. Owner tapped "Open it, merge when checks pass".
