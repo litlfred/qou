@@ -4037,6 +4037,8 @@ import QOU.Transcendental.Bridges.Liouville.CuspExcursion
 import QOU.Transcendental.Bridges.Liouville.DigitTowerValue
 import QOU.Transcendental.Bridges.Liouville.Liouville
 import QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy
+import QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy.SingularIffIsAlgebraic
+import QOU.Transcendental.Bridges.Liouville.NavierStokesDichotomy.SingularIffRational
 import QOU.Transcendental.Bridges.Liouville.OpenProblemDichotomies
 import QOU.Transcendental.Bridges.Periods.Arctan
 import QOU.Transcendental.Bridges.Periods.BaezDuarte
