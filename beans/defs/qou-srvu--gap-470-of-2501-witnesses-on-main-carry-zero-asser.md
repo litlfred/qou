@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-22T17:29:45Z
+updated_at: 2026-12-22T17:47:01Z
 parent: qou-5vkl
 ---
 
@@ -228,3 +228,5 @@ Category: witness. Verdict: open; card W (producer re-runs move digits). Re-meas
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
 
 2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Re-measured on main checkout 893b683db6: 55 live witnesses (outside fsh-guts) have an empty assertions list with allPassed=true; it was 470, then 362. Next: add real assertions to the quick producers and re-run them.
+
+2026-12-22 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): 14 producers now record the checks they already ran as assertions, 55 -> 41, on local commits for the next compute PR. Five more have the assertions written but their re-run moves recorded numbers, so they are held for the owner: alpha-multiple-excess, bridge-n-test, bridge-n-test-LE, nucleon-down-quark-strand, nucleon-down-strand-self-energy (patch /mnt/project-files/r5-f6a-work/srvu-movers-assertions.patch). In bridge-n-test-LE the A=20 solved share misses its target by 3.8e-11, above the 1e-12 tolerance.

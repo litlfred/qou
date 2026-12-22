@@ -2,13 +2,13 @@
 # qou-6irj
 $schema: bean/1.0.0
 title: 'wrap_legacy never stamps q0Anchor: 1,924 of 3,477 witnesses (55.3%) are invisible to every q0-anchor audit; 384 of them carry a q0 value'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T03:21:09Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:47:01Z
 parent: qou-5vkl
 ---
 
@@ -161,3 +161,5 @@ Six producers declare q0Anchor at save(extra): proton (mass-from-q-symbolic, bin
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). On 893b683db6, 1315 live witnesses have no q0Anchor key and 75 of those carry a q0 value (it was 1924 and 384). 24 more now declare it on local commits for the next compute PR (re-run, no value moved beyond rounding). Re-runs that DO move values, left alone: m-qclt-approx (one assertion turns red), normalization-reconciliation-phase5l2, probe-mup-dressing-attribution, qbeta-bring-embedding-magnitude, qbeta-c3-swing-gate. knot-operator-census-group-actions computes at a typed 1.10998, so stamping it proton would mislabel it. charge_symmetry_bond_probe and qbeta_sp2_diagonal_crossing_probe crash on re-run.
