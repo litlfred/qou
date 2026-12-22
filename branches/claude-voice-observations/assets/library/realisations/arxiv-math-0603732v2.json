@@ -1,0 +1,92 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0603732v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0603732v2#theorem:0.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "0.4",
+    "pages": "3-4",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "arxiv-math-0603732v2#lem-sec-020-02",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "10-11",
+    "block": "lem-sec-020-02"
+   },
+   {
+    "claim": "arxiv-math-0603732v2#lem-sec-020-03",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "10-11",
+    "block": "lem-sec-020-03"
+   },
+   {
+    "claim": "arxiv-math-0603732v2#lem-sec-028-01",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "15-16",
+    "block": "lem-sec-028-01"
+   },
+   {
+    "claim": "arxiv-math-0603732v2#prop-sec-028-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "15-16",
+    "block": "prop-sec-028-02"
+   },
+   {
+    "claim": "arxiv-math-0603732v2#cor-sec-029-01",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "16-18",
+    "block": "cor-sec-029-01"
+   },
+   {
+    "claim": "arxiv-math-0603732v2#prop-sec-029-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "16-18",
+    "block": "prop-sec-029-02"
+   }
+  ],
+  "tally": {
+   "none": 7
+  },
+  "notListed": {
+   "remark": 2
+  },
+  "citedBy": {
+   "files": 3,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mechanics-of-the-aether",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/3a55bb643e1cfbad1121066cd0fc8ec7ee28efc1/folio/quantum-observable-universe/mechanics-of-the-aether"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/3a55bb643e1cfbad1121066cd0fc8ec7ee28efc1/folio/quantum-observable-universe/lean/QOU/Core"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Dualising complexes and twisted Hochschild (co)homology for Noetherian Hopf algebras",
+  "reference": "brown-zhang-2008",
+  "authors": [
+   "Kenneth A. Brown",
+   "James J. Zhang"
+  ],
+  "issued": "2008",
+  "container": "Journal of Algebra",
+  "url": "https://arxiv.org/abs/math/0603732"
+ }
+}

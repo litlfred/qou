@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ft38",
+  "dcterms:title": "RECHECK: colour-weighting trace magnitude fails on β_Bor (reference witness on the other word)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-19T14:06:50Z",
+  "dcterms:modified": "2026-12-22T16:05:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability, platform & swarm"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ft38--recheck-colour-weighting-trace-magnitude-fails-on.md"
+  },
+  "dcterms:description": "Re-scored on β_Bor in PR #15964. computations/probes/colour-weighting-trace-magnitude.witness.json True→False: it compares against atomic-tr-m-mpfr, which carries the grouped word. Re-score that reference on β_Bor, then re-run. Cited in docs/audits/2026-12-10-uncited-negative-results-ledger.md. See docs/audits/2026-12-19-intra-word-rescore-on-bbor.md.\n\n2026-12-19 15:05Z claimed by thread 'Run zero-fit benchmarks' (coordinator relay).\n\n## 2026-12-19 result (PR 15991)\nThe reference witness was already on beta_Bor (2026-12-16); the probe hardcoded the grouped-word deuteron value. Copy converted to a live read of atomic-tr-m-mpfr-50dps-proton; re-run 5/5 pass. Gap 1.41494661063e-4 unchanged. Side finding: canonical_tr_m_via_rust BIN_CANDIDATES points at tools/hecke-engine/target, binary now builds to target/release.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first."
+}
