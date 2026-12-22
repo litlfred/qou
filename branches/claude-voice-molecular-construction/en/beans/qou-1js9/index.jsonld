@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1js9",
+  "dcterms:title": "Formalise alexander1923 in Lean (prop:alexander-theorem, provedIn)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-11T14:40:00Z",
+  "dcterms:modified": "2026-12-22T12:34:02Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "EPIC: formalise in Lean every result proved by citation (provedIn)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1js9--formalise-alexander1923-in-lean-alexander-theorem.md"
+  },
+  "dcterms:description": "`prop:alexander-theorem` (`folio/quantum-observable-universe/braids-and-knots/alexander-theorem.ts`) is provedIn **alexander1923**: the lemma of the paper; modern account in birman1974, Ch. 2.\n\nOwner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\" (rule landed in #13421).\n\n## Lean today\n\n- lean.ref: `qou:QOU.LinkCarrier.AlexanderTheorem`\n- Block caveat: Lean pending: the statement is formalised; the proof needs a geometric link carrier (PL links up to isotopy) with a closure map from braids and the braiding of link diagrams, beyond the braid-closure and Markov-move types (F14). Tracked in bean 1js9.\n\nThe block's caveat already says \"Tracked in bean 1js9\", but no such bean existed. This bean takes that id so the reference resolves.\n\n## Done when\n\nLean proves the statement alexander1923 gives at the locator above, in the form the block uses, with no empirical values and no new axioms; lean.ref points at it; the block's caveat is updated. If part of the statement is out of reach, say which part and why in the block caveat.\n\n\n## 2026-12-22, backlog lane 2 (evening)\n\nqou-twvk was a duplicate and is scrapped; the work continues here. Its acceptance test, kept here: a Lean proof that every PL link is isotopic to a closed braid, on a geometric link carrier; lean.ref of prop:alexander-theorem points at the theorem.\n\n- 2026-12-22 claimed by thread \"Build knot-theory Lean layer\" (round 5, knot-layer cited).\n- 2026-12-22 sizing (thread \"Build knot-theory Lean layer\", main 25651c4f38): the repo has a braid carrier (`QOU/BraidsAndKnots/LinkCarrier.lean`: Braid, MarkovEquiv, BraidClosure, statements `AlexanderTheorem`/`MarkovTheorem` as Props over an abstract `LinkModel`) and a combinatorial diagram layer (`MathlibExt/LinkDiagramCode.lean`, Reidemeister moves; `HeckeTemperleyLieb/LinkDiagramMarkov.lean`). Mathlib has no PL topology, no isotopy of links, no Seifert surfaces. Smallest honest layer for Alexander: diagrams mod Reidemeister as the link model (Reidemeister's theorem itself is then a further citation), plus Vogel's algorithm (Seifert circles made coherent by Reidemeister II moves) to produce a braid. Size: several thousand lines, multi-week; not started. No proof assistant formalisation of Alexander's theorem is known to me. Kept in-progress for the owner card in that thread."
+}

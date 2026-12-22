@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/build-pdf.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-molecular-construction",
+    "sha": "94d5552e40dfa0ab7c2781a9ac5fdf2a64a20af3",
+    "pr": "claude/voice-molecular-construction",
+    "run": "51098041147"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/build-pdf",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "build-pdf",
+      "title": "/build-pdf (qou overlay)",
+      "description": "qou overlay of the folio-assistant-sci `build-pdf` skill: build qou's PDF locally (monolithic plus split per-chapter PDFs) and verify it is clean. Holds only qou's paths, builder image and measured numbers; the steps and the verify gate are in the sci skill.",
+      "instructionsPath": "skills/local/build-pdf.md",
+      "instructionLines": 54,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/change-set.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

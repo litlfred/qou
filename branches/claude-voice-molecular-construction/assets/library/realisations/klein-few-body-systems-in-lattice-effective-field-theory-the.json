@@ -1,0 +1,171 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "klein-few-body-systems-in-lattice-effective-field-theory-the",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-002-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-9",
+    "block": "prop-sec-002-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-002-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-9",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-002-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-9",
+    "block": "prop-sec-002-03"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-003-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-11",
+    "block": "prop-sec-003-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-003-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-11",
+    "block": "prop-sec-003-02"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-005-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "11-15",
+    "block": "prop-sec-005-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-005-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "11-15",
+    "block": "prop-sec-005-02"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-005-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "11-15",
+    "block": "prop-sec-005-03"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-005-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "11-15",
+    "block": "prop-sec-005-04"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-013-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "27-27",
+    "block": "prop-sec-013-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-016-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "30-32",
+    "block": "prop-sec-016-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-019-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "32-36",
+    "block": "prop-sec-019-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-023-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "42-45",
+    "block": "prop-sec-023-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-026-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "46-49",
+    "block": "prop-sec-026-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-031-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "55-57",
+    "block": "prop-sec-031-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-031-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "55-57",
+    "block": "prop-sec-031-02"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-042-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "71-73",
+    "block": "prop-sec-042-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-044-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "74-75",
+    "block": "prop-sec-044-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-051-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "85-89",
+    "block": "prop-sec-051-01"
+   },
+   {
+    "claim": "klein-few-body-systems-in-lattice-effective-field-theory-the#prop-sec-front-matter-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-7",
+    "block": "prop-sec-front-matter-01"
+   }
+  ],
+  "tally": {
+   "none": 20
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/94d5552e40dfa0ab7c2781a9ac5fdf2a64a20af3/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Few-body systems in lattice effective field theory",
+  "reference": "klein-fewbody",
+  "authors": [
+   "Nico Klein"
+  ]
+ }
+}

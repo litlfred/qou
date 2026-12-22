@@ -1,0 +1,582 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "deligne-mostow-1986",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "deligne-mostow-1986#thm-sec-000-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "2-7",
+    "block": "thm-sec-000-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-002-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-15",
+    "block": "prop-sec-002-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-002-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-15",
+    "block": "prop-sec-002-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-002-03",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "9-15",
+    "block": "lem-sec-002-03"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-002-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-15",
+    "block": "prop-sec-002-04"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-002-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-15",
+    "block": "prop-sec-002-05"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-002-06",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "9-15",
+    "block": "cor-sec-002-06"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-002-07",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-15",
+    "block": "prop-sec-002-07"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-002-08",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-15",
+    "block": "prop-sec-002-08"
+   },
+   {
+    "claim": "deligne-mostow-1986#ex-sec-002-10",
+    "kind": "example",
+    "status": "none",
+    "pages": "9-15",
+    "block": "ex-sec-002-10"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-003-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "15-16",
+    "block": "prop-sec-003-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-004-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "16-32",
+    "block": "prop-sec-004-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-004-02",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "16-32",
+    "block": "cor-sec-004-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-004-04",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "16-32",
+    "block": "lem-sec-004-04"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-004-06",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "16-32",
+    "block": "prop-sec-004-06"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-004-07",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "16-32",
+    "block": "thm-sec-004-07"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-004-08",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "16-32",
+    "block": "lem-sec-004-08"
+   },
+   {
+    "claim": "deligne-mostow-1986#ex-sec-004-09",
+    "kind": "example",
+    "status": "none",
+    "pages": "16-32",
+    "block": "ex-sec-004-09"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-004-10",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "16-32",
+    "block": "lem-sec-004-10"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-004-11",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "16-32",
+    "block": "lem-sec-004-11"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-004-12",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "16-32",
+    "block": "prop-sec-004-12"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-005-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "32-36",
+    "block": "prop-sec-005-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-005-02",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "32-36",
+    "block": "lem-sec-005-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-005-03",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "32-36",
+    "block": "cor-sec-005-03"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-005-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "32-36",
+    "block": "prop-sec-005-04"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-005-05",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "32-36",
+    "block": "cor-sec-005-05"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-007-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "36-42",
+    "block": "prop-sec-007-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-007-02",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "36-42",
+    "block": "cor-sec-007-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#ex-sec-007-04",
+    "kind": "example",
+    "status": "none",
+    "pages": "36-42",
+    "block": "ex-sec-007-04"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-007-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "36-42",
+    "block": "prop-sec-007-05"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-008-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "42-42",
+    "block": "prop-sec-008-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-009-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "42-47",
+    "block": "prop-sec-009-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-010-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "47-52",
+    "block": "prop-sec-010-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-010-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "47-52",
+    "block": "prop-sec-010-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-010-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "47-52",
+    "block": "prop-sec-010-03"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-010-04",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "47-52",
+    "block": "lem-sec-010-04"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-010-07",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "47-52",
+    "block": "lem-sec-010-07"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-010-08",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "47-52",
+    "block": "lem-sec-010-08"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-011-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "52-62",
+    "block": "prop-sec-011-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-011-02",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-62",
+    "block": "lem-sec-011-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-011-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "52-62",
+    "block": "prop-sec-011-03"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-011-04",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-62",
+    "block": "lem-sec-011-04"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-011-05",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "52-62",
+    "block": "cor-sec-011-05"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-011-06",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "52-62",
+    "block": "cor-sec-011-06"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-011-07",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "52-62",
+    "block": "prop-sec-011-07"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-011-08",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-62",
+    "block": "lem-sec-011-08"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-011-09",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-62",
+    "block": "lem-sec-011-09"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-011-10",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "52-62",
+    "block": "cor-sec-011-10"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-011-11",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "52-62",
+    "block": "prop-sec-011-11"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-011-12",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "52-62",
+    "block": "prop-sec-011-12"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-011-13",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "52-62",
+    "block": "cor-sec-011-13"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-011-14",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "52-62",
+    "block": "prop-sec-011-14"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-011-15",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-62",
+    "block": "lem-sec-011-15"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-011-16",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-62",
+    "block": "lem-sec-011-16"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-011-17",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "52-62",
+    "block": "thm-sec-011-17"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-011-18",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "52-62",
+    "block": "thm-sec-011-18"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-011-19",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "52-62",
+    "block": "cor-sec-011-19"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-011-20",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "52-62",
+    "block": "cor-sec-011-20"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-011-21",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "52-62",
+    "block": "cor-sec-011-21"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-011-22",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "52-62",
+    "block": "cor-sec-011-22"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-012-02",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "62-64",
+    "block": "thm-sec-012-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-012-03",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "62-64",
+    "block": "lem-sec-012-03"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-013-01",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "64-70",
+    "block": "cor-sec-013-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-013-02",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "64-70",
+    "block": "lem-sec-013-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-013-03",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "64-70",
+    "block": "lem-sec-013-03"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-014-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "70-72",
+    "block": "prop-sec-014-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-015-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "72-76",
+    "block": "thm-sec-015-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-015-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "72-76",
+    "block": "prop-sec-015-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-015-03",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "72-76",
+    "block": "prop-sec-015-03"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-015-04",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "72-76",
+    "block": "prop-sec-015-04"
+   },
+   {
+    "claim": "deligne-mostow-1986#prop-sec-015-05",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "72-76",
+    "block": "prop-sec-015-05"
+   },
+   {
+    "claim": "deligne-mostow-1986#lem-sec-015-06",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "72-76",
+    "block": "lem-sec-015-06"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-015-07",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "72-76",
+    "block": "thm-sec-015-07"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-016-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "76-78",
+    "block": "thm-sec-016-01"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-016-02",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "76-78",
+    "block": "cor-sec-016-02"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-016-04",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "76-78",
+    "block": "thm-sec-016-04"
+   },
+   {
+    "claim": "deligne-mostow-1986#cor-sec-016-05",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "76-78",
+    "block": "cor-sec-016-05"
+   },
+   {
+    "claim": "deligne-mostow-1986#thm-sec-018-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "79-86",
+    "block": "thm-sec-018-01"
+   }
+  ],
+  "tally": {
+   "none": 78
+  },
+  "notListed": {
+   "remark": 9
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/speculative-open-problems/riemann-hypothesis-framing",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/94d5552e40dfa0ab7c2781a9ac5fdf2a64a20af3/folio/speculative-open-problems/riemann-hypothesis-framing"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Monodromy of hypergeometric functions and non-lattice integral monodromy",
+  "reference": "deligne-mostow1986",
+  "authors": [
+   "Pierre Deligne",
+   "G. D. Mostow"
+  ],
+  "issued": "1986",
+  "container": "Publications mathématiques de l'IHÉS"
+ }
+}

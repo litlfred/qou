@@ -1,0 +1,27 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/session-intent.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-molecular-construction",
+    "sha": "94d5552e40dfa0ab7c2781a9ac5fdf2a64a20af3",
+    "pr": "claude/voice-molecular-construction",
+    "run": "51098041147"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/session-intent",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "session-intent",
+      "title": "/session-intent — durable session intent + results",
+      "description": "Session-start intent declaration + session-end results recording, against the goal-scoped master ledger and queue file. Enforces the durable-handoff discipline so any agent can pick up another's thread.",
+      "instructionsPath": "skills/local/session-intent.md",
+      "instructionLines": 210,
+      "inputSchema": "https://litlfred.github.io/folio-assistant/cat-harness/skills/shared/target.schema.json",
+      "outputSchema": "https://litlfred.github.io/bootstrap/v0/schemas/skills/shared/message.schema.json",
+      "hasInstructions": true,
+      "hasIOContract": true,
+      "ambiguous": true
+    }
+  ]
+}

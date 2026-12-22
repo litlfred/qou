@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:shell-filling-rule-aufbau-hund</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-shell-filling-rule-aufbau-hund",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:shell-filling-rule-aufbau-hund",
+  "kind": "remark",
+  "title": "Aufbau and Hund rules from the $\\Phi_1$ minimisation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-filling-exchange",
+    "papers/quantum-observable-universe/blocks/conj-shell-filling-cost-separation",
+    "papers/quantum-observable-universe/blocks/conj-shell-filling-pairing-gap"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
+  "tags": [
+    "aufbau",
+    "hund",
+    "shell-filling",
+    "electron-configuration",
+    "slater-integrals"
+  ],
+  "text": "shell-filling-rule-aufbau-hund.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-shell-filling-rule-aufbau-hund/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:shell-filling-rule-aufbau-hund</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-shell-filling-rule-aufbau-hund</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:shell-filling-rule-aufbau-hund">en/quantum-observable-universe/#rem:shell-filling-rule-aufbau-hund</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.11.21</span> <strong>Aufbau and Hund rules from the <code class="language-math math-inline">\Phi_1</code> minimisation.</strong> The <code class="language-math math-inline">\Phi_1</code>-minimisation of <a href="../../../../../en/quantum-observable-universe/#prop:shell-filling-rule">Shell filling minimises <code class="language-math math-inline">\Phi_1</code>: the LP dual of the electron assignment</a> fills sites up to the level of the dual optimum. Reading that fill order as the aufbau principle and Hund's rule is a statement about the values of the site costs <code class="language-math math-inline">\Phi_1^{(s)}</code>, which the proposition leaves free. :ref[prop:shell-filling-exchange] isolates exactly what is needed: aufbau follows once every inner-shell site is cheaper than every valence site (:ref[conj:shell-filling-cost-separation]), and Hund's rule follows once a paired valence slot is dearer than every unpaired one (:ref[conj:shell-filling-pairing-gap]). The reasons expected for each inequality are below; neither is derived from the braid yet, and the order in which shells fill (the Madelung order) is an open derivation target.</p>
+<ol>
+<li>
+<p>Inner-shell sites are cheaper because each additional <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> in a partly filled inner shell reduces <code class="language-math math-inline">\Phi_1</code> more than any valence electron.</p>
+</li>
+<li>
+<p>Paired slots are dearer because parallel electron trefoils have lower <code class="language-math math-inline">\Phi_1</code> than antiparallel pairs, and the <code class="language-math math-inline">ee</code> crossing (<code class="language-math math-inline">\sigma</code>, repulsive) is paid only when two electrons share an orbital.</p>
+</li>
+</ol>
+<p><strong>Hund's second rule from the Coulomb kernel.</strong> Among the terms of largest spin, Hund's second rule picks the one of largest orbital angular momentum <code class="language-math math-inline">L</code>. Unlike the two inequalities above, this choice is derived, under three conditions: first order in the electron repulsion, a single configuration, and the <code class="language-math math-inline">1/r_{12}</code> kernel, which is the Green function of the Laplacian in three dimensions. For every <code class="language-math math-inline">p</code> shell, and for the <code class="language-math math-inline">d</code> shells with one, four, five, six or nine electrons, there is only one term of largest spin, so nothing needs choosing. For <code class="language-math math-inline">d^2</code>, <code class="language-math math-inline">d^3</code>, <code class="language-math math-inline">d^7</code> and <code class="language-math math-inline">d^8</code> the choice is between an <code class="language-math math-inline">F</code> term and a <code class="language-math math-inline">P</code> term. The classical Slater–Condon energies give</p>
+<pre><code class="language-math math-display">E(P) - E(F) = \tfrac{15}{49}\,F^2 - \tfrac{25}{147}\,F^4,</code></pre>
+<p>where <code class="language-math math-inline">F^k</code> is the radial Slater integral of the shell. So the <code class="language-math math-inline">F</code> term is lower exactly when <code class="language-math math-inline">F^4 &#x3C; \tfrac{9}{5}F^2</code> <span class="cite" data-keys="condon-shortley1935">[<a href="../../../../../en/folio-assistant-core/bibliography/references/condon-shortley1935/">Condon and Shortley 1935</a>]</span>. The integral <code class="language-math math-inline">F^k</code> weights the non-negative density <code class="language-math math-inline">P(r_1)^2P(r_2)^2</code> by the kernel <code class="language-math math-inline">r_&#x3C;^k/r_>^{k+1} = (1/r_>)(r_&#x3C;/r_>)^k</code>. Since <code class="language-math math-inline">r_&#x3C; \le r_></code>, this kernel decreases in <code class="language-math math-inline">k</code> at every point, so <code class="language-math math-inline">F^4 \le F^2</code> for every radial function. The threshold <code class="language-math math-inline">\tfrac{9}{5}</code> is never reached. Even at <code class="language-math math-inline">F^4 = F^2</code> the gap is still <code class="language-math math-inline">\tfrac{20}{147}F^2 > 0</code>. In the classical treatment this holds "in the physical range of <code class="language-math math-inline">F^4/F^2</code>". Here that range is every radial function, because the kernel alone bounds the ratio. The <code class="language-math math-inline">\tfrac{9}{5}</code> criterion, the kernel step and the conclusion hold over any ordered commutative ring. Up to <code class="language-math math-inline">Z = 36</code>, the only atoms where this choice arises are Ti, V, Co and Ni. The sign of the spin–orbit constant, which decides <code class="language-math math-inline">J</code> within the chosen term, is not derived; it needs the Pauli reduction of the spin–orbit term.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/shell-filling-rule-aufbau-hund.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/shell-filling-rule-aufbau-hund.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:shell-filling-rule-aufbau-hund</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Aufbau and Hund rules from the $\Phi_1$ minimisation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-shell-filling-exchange</li><li>papers/quantum-observable-universe/blocks/conj-shell-filling-cost-separation</li><li>papers/quantum-observable-universe/blocks/conj-shell-filling-pairing-gap</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-shell-filling-rule</dd>
+<dt>tags</dt><dd><ul><li>aufbau</li><li>hund</li><li>shell-filling</li><li>electron-configuration</li><li>slater-integrals</li></ul></dd>
+<dt>text</dt><dd>shell-filling-rule-aufbau-hund.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
