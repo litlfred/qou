@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-21T22:40:00Z
 ---
 
 Block `thm:division` (folio/leitner2005-formal-groups/groebner-shirshov-bases/division-theorem.ts) is provedIn `leitnerpawloski2004` (§2, Thm. 2). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-s7qb"]`.
@@ -20,3 +20,7 @@ The block's lean.ref today is `ugb:UGB.UnitalGroebner.MainTheorem.theorem2_free`
 ## Done when
 
 A ring-first Lean theorem (generic commutative ring where the statement allows, §7c; no sorryAx; lean-direct exit 0 with `-DautoImplicit=false`) states the cited result as the block states it, and the block's lean.ref points at it. Or: the owner rules the citation sufficient for this block and the bean is closed with that ruling quoted.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"), measured on main 9676a20141: open. `theorem2_free` covers the free algebra k<G> with a unital system whose S-polynomials reduce to zero. Missing: an arbitrary algebra A with an admissible system, as Theorem 3.1.2 states it.
