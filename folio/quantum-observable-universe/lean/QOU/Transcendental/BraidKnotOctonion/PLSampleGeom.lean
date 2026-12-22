@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import QOU.Core.PLSampleTimes
 import QOU.Core.PLSampleGeneric
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
+import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip.IsSimpleExistsParamSep
 import BraidKnotOctonion.PLInscribed
 
 set_option autoImplicit false

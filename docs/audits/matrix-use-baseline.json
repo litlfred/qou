@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 27859,
+  "type": 27856,
   "literal": 1866
  },
  "files": {
@@ -693,7 +693,7 @@
    "type": 777
   },
   "lean/HeckeTemperleyLieb/HeckeMarkov3.lean": {
-   "type": 10
+   "type": 8
   },
   "lean/HeckeTemperleyLieb/HeckeQuadraticClassicalShadow.lean": {
    "type": 9,
@@ -715,7 +715,7 @@
    "type": 20
   },
   "lean/HeckeTemperleyLieb/HoefsmitRep.lean": {
-   "type": 17,
+   "type": 16,
    "literal": 3
   },
   "lean/HeckeTemperleyLieb/HoefsmitRepGeneral.lean": {

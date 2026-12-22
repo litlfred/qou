@@ -17,6 +17,7 @@ import QOU.MassTheory.BringSchwingerNormalizationDerivation
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal
 import QOU.Transcendental.MassTheory.BringSchwingerNormalizationDerivationReal.UnifiedGaugeFixedPointCubicAndPiFreeRatio
 import QOU.Transcendental.MassTheory.SchwingerMeasureShape
+import QOU.Transcendental.MassTheory.SchwingerMeasureShape.UnitTotalGivesEighth
 
 /-!
 # Archimedean `m_K / m_π` Schwinger Proper-Time Decomposition, Dashen Sign Obstruction, and `§3b-cond` Bridge (`ℝ`)

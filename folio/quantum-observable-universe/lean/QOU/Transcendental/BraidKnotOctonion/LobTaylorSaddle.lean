@@ -33,6 +33,7 @@
 -/
 import QOU.Transcendental.BraidKnotOctonion.LobachevskyDerivative
 import QOU.Transcendental.MathlibExt.TaylorRemainder
+import QOU.Transcendental.MathlibExt.TaylorRemainder.AbsTaylorTwoLe
 import QOU.Transcendental.MathlibExt.TrapezoidRule
 
 namespace QOU.Knot.FigureEightVolume

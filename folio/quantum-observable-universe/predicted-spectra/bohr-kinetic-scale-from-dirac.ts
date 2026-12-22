@@ -1,0 +1,28 @@
+import { corollary } from "../../schema/builders";
+
+/**
+ * The kinetic scale 2mτ = ħ² of the Bohr scale balance from the leading term of the
+ * Pauli elimination. Owner card 2026-12-21 ("Revive 14740, then derive τ"); bean qou-5cni.
+ */
+export default corollary({
+  label: "cor:bohr-kinetic-scale-from-dirac",
+  title: "The kinetic scale of the Bohr model from the Dirac operator",
+  lean: {
+    ref: "qou:QOU.Observations.BohrKineticScale.bohr_radius_of_dirac",
+    validation: "not_checked",
+  },
+  uses: [
+    "prop:dirac-coulomb-large-component",
+    "cor:bohr-model-physical-scale",
+    "conj:bohr-model-closure",
+    "def:three-calibration-discipline",
+    "cor:vacuum-ring",
+    "def:categorical-dirac-operator",
+    "rem:dirac-operator-origin",
+  ],
+  tags: ["hydrogen", "bohr-model", "bohr-radius", "dirac", "kinetic-scale", "classical-recovery"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-21", body: "Lean `QOU.Observations.BohrKineticScale` (sorry-free; axioms propext, Classical.choice, Quot.sound): `leading_kinetic_rescale`, `kinetic_scale_of_dirac`, `bohrScaleHypotheses_of_dirac`, `bohr_radius_of_dirac`. Removes the kinetic field of `BohrScaleHypotheses` as an input; the Coulomb field and the identification of the Dirac mass with the electron unit stay premises. Owner card 2026-12-21; bean qou-5cni." },
+    { kind: "status", date: "2026-12-21", body: "Pulled back to the vacuum ring (owner 2026-12-21: \"look at the twisted dirac from Franme coaction. Pull.statements back to vacuum ring\"). Lean `QOU.Observations.BohrVacuumRing` (sorry-free): `vacuumAlgebra` (End Y is an End(𝟙)-algebra via scalarSMul), `pauli_elimination_vacuum`, `pauli_elimination_categorical_dirac` (T = the categorical Dirac morphism), `kinetic_scale_vacuum`." },
+  ],
+});

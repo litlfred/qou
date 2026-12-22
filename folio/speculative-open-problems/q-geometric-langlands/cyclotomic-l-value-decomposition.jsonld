@@ -34,7 +34,7 @@
     "theorem-level",
     "analytic-number-theory-bridge"
   ],
-  "leanRef": "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum",
+  "leanRef": "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.charPolylog_eq_zeta_add_gauss",
   "text": "cyclotomic-l-value-decomposition.md",
   "provenance": "authored"
 }

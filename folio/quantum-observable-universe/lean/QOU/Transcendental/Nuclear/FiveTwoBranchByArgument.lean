@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly
+import QOU.Transcendental.Nuclear.FiveTwoEnvelopeAssembly.EnvelopeIntegrate
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 /-!

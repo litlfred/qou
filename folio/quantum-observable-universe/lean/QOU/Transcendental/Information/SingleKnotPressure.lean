@@ -14,6 +14,9 @@ depend on position has `Z(V) = V · w`, `w > 0` the single-fibre weight, so
 This holds for any knot, a photon included. A photon makes the world non-vacuum through its excess
 action `tr_M(γ) - 1`, which enters `w` and so `F`, but not the pressure: `w` does not depend on `V`.
 The photon's effect on `P` requires a `V`-dependent boundary term, which this file does not supply.
+
+Archimedean step: T3 `singleKnot_freeEnergy_hasDerivAt`. The remaining 2 statement(s) of this file are one per module in the `SingleKnotPressure/` chain; import `QOU.Transcendental.Information.SingleKnotPressure.SingleKnotPressureIndepWeight` for all of them.
+
 -/
 
 namespace QOU.Transcendental.Information
@@ -28,19 +31,5 @@ theorem singleKnot_freeEnergy_hasDerivAt {T w V : ℝ} (hw : 0 < w) (hV : 0 < V)
   convert this using 1
   field_simp
 
-/-- **Single-knot pressure.** `P = -dF/dV = T/V`, so `P V = T`; with `T = ℏ_q`, `P_q V_q = ℏ_q`. -/
-theorem singleKnot_pressure {T w V : ℝ} (hw : 0 < w) (hV : 0 < V) :
-    -(deriv (fun V => -T * Real.log (V * w)) V) = T / V ∧
-      -(deriv (fun V => -T * Real.log (V * w)) V) * V = T := by
-  rw [(singleKnot_freeEnergy_hasDerivAt hw hV).deriv]
-  refine ⟨by ring, ?_⟩
-  field_simp
-
-/-- The pressure does not depend on the single-fibre weight `w`, so a photon's excess action
-(which only changes `w`) does not change it. -/
-theorem singleKnot_pressure_indep_weight {T w₁ w₂ V : ℝ} (hw₁ : 0 < w₁) (hw₂ : 0 < w₂)
-    (hV : 0 < V) :
-    deriv (fun V => -T * Real.log (V * w₁)) V = deriv (fun V => -T * Real.log (V * w₂)) V := by
-  rw [(singleKnot_freeEnergy_hasDerivAt hw₁ hV).deriv, (singleKnot_freeEnergy_hasDerivAt hw₂ hV).deriv]
 
 end QOU.Transcendental.Information

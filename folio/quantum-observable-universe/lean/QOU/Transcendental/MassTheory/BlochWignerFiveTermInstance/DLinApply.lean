@@ -6,6 +6,7 @@ import Mathlib.Analysis.NormedSpace.Connected
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import QOU.Transcendental.MassTheory.BlochSuslinComplex
+import QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity
 
 /-!
 # `BlochWignerFiveTermInstance`, step 1 of 24: `DLin_apply`

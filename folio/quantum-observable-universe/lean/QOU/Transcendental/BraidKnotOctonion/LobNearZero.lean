@@ -38,6 +38,7 @@
 -/
 import QOU.Transcendental.BraidKnotOctonion.LogSincNearZero
 import QOU.Transcendental.BraidKnotOctonion.KashaevReflectionTrapezoid
+import QOU.Transcendental.BraidKnotOctonion.KashaevReflectionTrapezoid.KashaevErrAddReflect
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic

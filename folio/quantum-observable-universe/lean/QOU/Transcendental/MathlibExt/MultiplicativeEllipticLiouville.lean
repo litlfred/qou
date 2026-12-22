@@ -5,6 +5,7 @@ import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Calculus.DSlope
 import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding
+import QOU.Transcendental.MathlibExt.EllipticAnnulusWinding.AnnulusDivisorSumEqZero
 
 /-!
 # Multiplicative Elliptic Liouville and Theta-Multiplier Rigidity on `ℂ*`

@@ -2,6 +2,7 @@ import QOU.Transcendental.BraidKnotOctonion.PLSampleGeom
 import QOU.Core.PLSampleTimes
 import QOU.Core.PLSampleGeneric
 import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip
+import QOU.Transcendental.BraidKnotOctonion.PLParamBiLip.IsSimpleExistsParamSep
 import BraidKnotOctonion.PLInscribed
 
 /-!

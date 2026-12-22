@@ -5,6 +5,7 @@ import QOU.Transcendental.BraidKnotOctonion.CechGenus4Cover
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison
 import QOU.Transcendental.BraidKnotOctonion.CechSphereComparison.SphereEquivMap
 import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface
+import QOU.Transcendental.BraidKnotOctonion.CechKummerSurface.BringKummerTrivialIff
 
 /-!
 # `CechGenus4Good`, step 2 of 3: `single_sub_sq_le`

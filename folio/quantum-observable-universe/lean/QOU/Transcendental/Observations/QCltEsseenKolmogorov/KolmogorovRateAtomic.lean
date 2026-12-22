@@ -3,6 +3,7 @@ import QOU.Transcendental.Observations.QCltEsseenCharFun
 import QOU.Transcendental.Observations.QCltEsseenCharFun.NormCharFunSubLe
 import QOU.Transcendental.Observations.QCltEsseenSmoothing
 import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure
+import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure.LevelOneLawIffJones
 
 /-!
 # `QCltEsseenKolmogorov`, step 7 of 8: `kolmogorov_rate_atomic`

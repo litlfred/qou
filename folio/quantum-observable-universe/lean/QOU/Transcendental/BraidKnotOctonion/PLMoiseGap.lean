@@ -42,6 +42,9 @@ a square. "Topologically isotopic polygonal links are C¹ ambient isotopic" is f
 
 These cover `finrank ℝ E = 3`. The statement is posed for every `E`; other dimensions are not
 claimed here.
+
+Archimedean step: T3 `AmbientIsotopic.deltaEquiv_of_moiseBing`. The remaining 1 statement(s) of this file are one per module in the `PLMoiseGap/` chain; import `QOU.Transcendental.BraidKnotOctonion.PLMoiseGap.AmbientIsotopicLinkTypeEqOfMoiseBing` for all of them.
+
 -/
 
 namespace QOU.MathlibExt.PL
@@ -78,11 +81,5 @@ theorem PolygonalLink.linkType_eq_iff {L L' : PolygonalLink ℝ E} :
     L.linkType = L'.linkType ↔ DeltaEquiv L L' :=
   Quotient.eq (r := deltaSetoid)
 
-/-- **Topologically ambient isotopic links have the same link type**, conditional on `MoiseBing E`
-and on PL ⇒ Δ. -/
-theorem AmbientIsotopic.linkType_eq_of_moiseBing (hMB : MoiseBing E)
-    (hPL : ∀ L L' : PolygonalLink ℝ E, PLAmbientIsotopic L L' → DeltaEquiv L L')
-    {L L' : PolygonalLink ℝ E} (h : AmbientIsotopic L L') : L.linkType = L'.linkType :=
-  PolygonalLink.linkType_eq_iff.2 (h.deltaEquiv_of_moiseBing hMB hPL)
 
 end QOU.MathlibExt.PL

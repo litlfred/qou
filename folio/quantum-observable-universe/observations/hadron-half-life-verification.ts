@@ -25,4 +25,10 @@ export default example({
     validation: "not_checked",
   },
   uses: ["rem:hadron-half-life-regimes"],
+  computation: {
+    engine: "python",
+    script: "computations/t35-weak-vertex.py",
+    witness: "computations/t35-weak-vertex.witness.json",
+    status: "experimental",
+  },
 });

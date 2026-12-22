@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.PLPrismPush.ContinuousPrismIsoSymm
 import QOU.Transcendental.BraidKnotOctonion.PLPolyPush
+import QOU.Transcendental.BraidKnotOctonion.PLPolyPush.IsPLPushPolySet
 import QOU.Transcendental.BraidKnotOctonion.PLDeltaMove.DeltaEquivAmbientIsotopic
 
 /-!

@@ -147,6 +147,7 @@ export default chapter({
         "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
         "heavy-quark-yukawa-boundary-locks",
+        "heavy-quark-q-clebsch-quantum-trace",
         "chiral-light-quark-mass-laws",
         "neutron-lifetime-weak-bridge",
         "nine-strand-saddle-factorises",
