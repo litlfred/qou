@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-22T15:15:10Z
+updated_at: 2026-12-22T15:34:32Z
 parent: qou-wxhi
 ---
 
@@ -8980,3 +8980,7 @@ Scope: S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, a
 Asked whether the O(1) premise on c_k can be tested under D now. Answer from the measurements above, no new compute: not for a D ladder, because none exists. For the existing extractor fed z_D the premise fails (|c_3| 86 to 974). Deriving the D ladder is the open work: target F(q0) = Q_beta/Q_A with 1 - F = 1.6748e-3, derived and not matched, in the multiplicative coordinate. No preregistration written, since there is no candidate construction to preregister (literature pass: corpus audits and the beans above hold the prior routes, all scope (a) negatives: z-family, two-row cap, bar-odd projection). Needs a derivation route from the owner or another thread.
 
 _2026-12-22T15:15:10Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — literature pass done, probe plan on a card (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+Owner tapped "Literature pass, then preregister". Doc PR litlfred/qou#17349 (issue #17348): docs/audits/2026-12-22-cds1-literature-pass-and-probe-plan.md. Corpus: 15 closed routes tabled. Outside literature: two literature-fixed objects never evaluated on Q_beta's isospin-3/2 block weight (needed ≈ 0.889, 8/9 at q=1): P1 the symmetrising trace τ₀ (Schur elements, Geck–Pfeiffer ch. 7–8), P2 the U_q(sl2) Clebsch–Gordan round trip n → 3/2 → p (Kirillov–Reshetikhin). Pass bar fixed: |rel| ≤ u² = 7.3e-5. Card to the owner: run both / P1 only / neither. No compute yet. The old target 1−F = 1.6748e-3 is C-frame (vs Q_A); the live target is the block weight.
+Checked against qou `main` at `b8421f26e5`.
