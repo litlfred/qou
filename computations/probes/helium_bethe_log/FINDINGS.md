@@ -1,5 +1,13 @@
 # Helium Bethe logarithm: findings
 
+**Summary (v1 and v2).** v1 stopped at check 1. v2 (PREREGISTRATION-v2.md, new basis rule) passes
+check 1 and runs helium blind. At the main basis (202 functions) checks 2 and 3 pass and ln k₀ =
+4.4714. At the comparison basis (113 functions) check 2 fails: the denominator is 9.3 % high.
+Under the preregistered stop rule, predictions 4 and 5 are therefore **not evaluated**. The v2
+section is at the end. The v1 section follows unchanged.
+
+## v1
+
 2026-12-22, run after PREREGISTRATION.md (commits 149ab4d19d, 1cb0c7caa8). Code: `bethe.py`
 (exact matrices, 80-digit proposal), `certify_pseudostates.py` (exact LDLᵀ inertia), `compare.py`
 (literature comparison only). Witness `helium-bethe-log.witness.json`; comparison
@@ -77,3 +85,74 @@ computed.
   exponent sets (K up to about 10) with i ≤ 8 per set, chosen by the one-electron check alone,
   before any helium number is seen.
 - The diagnostic rows are not certified and are outside the preregistered rule.
+
+## v2: new basis rule (PREREGISTRATION-v2.md, commit 3ba7c286c2)
+
+Code: `bethe_v2.py` (exact matrices with unequal exponents; 80-digit proposal repeated at 120
+digits), `certify_v2.py` (exact congruence and Sylvester inertia), `select_v2_diagnostics.py`
+(scans used to select the basis, no helium). Witness `helium-bethe-log-v2.witness.json`;
+comparison `comparison.json` (key `v2`).
+
+**Basis.** Ladder α_m = 4^{m−1}ζ_ω, m = 1 … 10, ζ_ω = 39/16. The ladder is applied to the active
+electron; the spectator keeps β = ζ_ω. Per set m, i ≤ I_m, j + k ≤ J_m and k ≤ κ_m:
+
+- main: (6,3,2), (5,2,1), (4,2,1), then (3,1,1) seven times; 202 functions;
+- comparison: (5,2,1), (4,1,1), (3,1,1), then (3,1,0) seven times; 113 functions.
+
+The prereg gives the reason for departing from α = β: in the independent-electron analogue, α = β
+leaves the denominator 9–13 % short.
+
+**Check 1 at the v2 one-electron analogue (before the commit, certified).** The target is
+4.370423 with tolerance 10⁻³.
+
+- Main: 4.370373053, gap −5.0 × 10⁻⁵. Pass.
+- Comparison: 4.370800536, gap +3.8 × 10⁻⁴. Pass.
+
+**Code check: independent electrons, no 1/r₁₂, main rule.** This is the helium code path with
+unequal exponents. With j = k = 0 it reproduces the one-electron value to every printed digit. At
+the main rule it gives ln k₀ = 4.370438 with denominator 64.0001; the exact value is 64.
+
+**Helium 1¹S, blind run (after the commit).** All pseudostate energies are certified in rational
+intervals of relative width 10⁻²⁰. The 120-digit repeat agrees to better than 10⁻⁶⁸. ln k₀ is in
+Rydberg units. Numerator and denominator are the z-component sums.
+
+| basis | n | numerator (z) | denominator (z) | ln k₀ | Σ\|P\|²ΔE vs 2πZ⟨Σδ⟩ = 45.5010 | check 2 (1 %) | f-sum | check 3 (1 %) |
+|---|---|---|---|---|---|---|---|---|
+| comparison | 113 | 106.1118741 | 16.5728633 | 6.4027484 | 49.7186 (+9.27 %) | **fail** | 1.99333 | pass |
+| main | 202 | 68.0771525 | 15.2248938 | 4.4714369 | 45.6747 (+0.38 %) | pass | 1.99925 | pass |
+
+⟨δ(r₁)⟩ = 1.8104270 is taken from the ω = 8 ground state of PR #14834.
+
+**Outcome.** Check 2 fails at the comparison basis, so the preregistered stop rule applies.
+`compare.py` does not evaluate predictions 4 and 5, and the basis was not changed after the helium
+numbers were seen.
+
+For the record only, and not a test: the main value lies 0.101 above the literature value in
+`compare.py`, outside the 0.02 of prediction 4. The comparison → main change is −1.93, outside the
+0.05 of prediction 5. Both predictions would have failed.
+
+**Reading (not preregistered).**
+
+- **The low-energy part is weak.** The lowest ¹P° pseudostate is −2.1130 (main) and −2.1017
+  (comparison). A 1s2p state needs an outer p electron with an exponent near 0.5. Set 1 has
+  α = β = ζ_ω, which is far from that.
+- **The high-energy part is unstable at low spectator content.** The comparison basis has
+  J_m = 1 and κ_m = 0 in the high sets. It overshoots the sum rule by 9 % and puts spurious weight
+  at high ΔE (ln k₀ = 6.40). This is the same pattern as v1's i ≤ 4 overshoot in the
+  one-electron case, now in the spectator and correlation content, which the one-electron check
+  cannot see.
+- **The main basis is not converged.** It meets the sum rule to 0.4 % but is still 0.1 high in
+  ln k₀.
+- **The ground state is not the cause.** Its nuclear cusp is good: the spherically averaged
+  ∂ψ/∂r₁ / ψ at r₁ = 0 is −2.000 ± 0.003 for r₂ = 0.2 … 2, an uncommitted diagnostic.
+
+## Limitations (v2)
+
+- Prediction 5 needs two bases that each pass checks 2 and 3. The comparison basis chosen before
+  the run is too small in spectator and correlation content.
+- Going on needs a v3 preregistration (owner's call). It should fix the high-set spectator and
+  r₁₂ content from a two-electron criterion that involves no helium value. One option is the
+  independent-electron analogue with a correlated, non-product test ground state. Another is a
+  sum-rule check on a basis family chosen in advance. The low sets also need a small-exponent
+  outer set for the 1snp states.
+- Timing: the helium run took 11 min for both bases on this machine. Larger rules are affordable.

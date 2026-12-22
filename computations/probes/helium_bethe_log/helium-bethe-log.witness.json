@@ -854,5 +854,10 @@
  "helium": {
   "status": "not run",
   "reason": "check 1 failed at the preregistered basis (see compare.py, FINDINGS.md); PREREGISTRATION.md says stop"
+ },
+ "v2": {
+  "see": "helium-bethe-log-v2.witness.json",
+  "preregistration": "PREREGISTRATION-v2.md",
+  "summary": "v2 check 1 passes (main 4.370373053, comparison 4.370800536, certified); helium main ln k0 = 4.47143692434 (checks 2, 3 pass), comparison 6.40274841812 (check 2 fails, +9.3%); predictions 4-5 not evaluated (stop rule)"
  }
 }

@@ -2,6 +2,7 @@
 """Comparison only (never an input to a proof or to bethe.py): the witness against literature.
 
 Literature values are labelled inputs of this comparison and appear nowhere else in the probe.
+v1 section: PREREGISTRATION.md; v2 section (key "v2"): PREREGISTRATION-v2.md.
 Check 1 (gate) uses the hydrogenic value; prediction 4 is evaluated only if the helium run
 exists, which happens only after checks 1-3 pass.
 """
@@ -48,6 +49,50 @@ if os.path.exists(hel):
                           "pass": bool(abs(lnk[-1] - lnk[-2]) < TOL_PRED5)}
 else:
     out["prediction4"] = out["prediction5"] = "not evaluated: helium run not made (check 1 failed)"
+
+# --- v2 (PREREGISTRATION-v2.md): checks 1-3 and predictions 4-5 ---------------------------
+v2p = os.path.join(HERE, "helium-bethe-log-v2.witness.json")
+if os.path.exists(v2p):
+    w2 = json.load(open(v2p))
+    v2 = {"check1": []}
+    for r in w2.get("check1_v2_one_electron", []):
+        gap = mp.mpf(r["ln_k0_Ry"]) - ref1
+        v2["check1"].append({"rule": r["rule"], "n_basis": r["n_basis"],
+                             "ln_k0_Ry": r["ln_k0_Ry"][:14], "gap": mp.nstr(gap, 6),
+                             "certified": r["exact_certificates"]["all_certified"],
+                             "pass": bool(abs(gap) < TOL_CHECK1)})
+    if "helium" in w2:
+        # QOU-internal input of check 2 (not literature): <delta(r1)> of PR #14834, omega = 8
+        bp = json.load(open(os.path.join(HERE, "..", "helium_breit_pauli",
+                                         "helium-breit-pauli.witness.json")))
+        d1 = mp.mpf([x for x in bp["results"] if x["omega"] == 8][0]["delta_r1"])
+        target2 = 2 * mp.pi * Z * 2 * d1
+        rows = {r["rule"]: r for r in w2["helium"]}
+        v2["check2_target_2piZ_sum_delta"] = mp.nstr(target2, 12)
+        v2["helium"] = {}
+        for name, r in rows.items():
+            den = mp.mpf(r["denominator_vector"])
+            fs = mp.mpf(r["oscillator_strength_sum"])
+            v2["helium"][name] = {
+                "n_basis": r["n_basis"], "ln_k0_Ry": r["ln_k0_Ry"][:16],
+                "numerator_z": r["numerator_z"][:20], "denominator_z": r["denominator_z"][:20],
+                "all_certified": r["exact_certificates"]["all_certified"],
+                "precision_check": r["precision_check"]["pass"],
+                "check2_rel_dev": mp.nstr(den / target2 - 1, 6),
+                "check2_pass": bool(abs(den / target2 - 1) < mp.mpf("0.01")),
+                "check3_f_sum": mp.nstr(fs, 12),
+                "check3_pass": bool(abs(fs / 2 - 1) < mp.mpf("0.01"))}
+        ok = all(h["check2_pass"] and h["check3_pass"] for h in v2["helium"].values())
+        v2["checks_2_3_pass"] = ok
+        if ok and "main" in rows and "comparison" in rows:
+            lm, lc = mp.mpf(rows["main"]["ln_k0_Ry"]), mp.mpf(rows["comparison"]["ln_k0_Ry"])
+            v2["prediction4"] = {"ln_k0_main": mp.nstr(lm, 10), "gap": mp.nstr(lm - LNK0_HE, 6),
+                                 "pass": bool(abs(lm - LNK0_HE) < TOL_PRED4)}
+            v2["prediction5"] = {"change_comparison_to_main": mp.nstr(lm - lc, 6),
+                                 "pass": bool(abs(lm - lc) < TOL_PRED5)}
+        else:
+            v2["prediction4"] = v2["prediction5"] = "not evaluated: check 2 or 3 failed"
+    out["v2"] = v2
 
 print(json.dumps(out, indent=1))
 json.dump(out, open(os.path.join(HERE, "comparison.json"), "w"), indent=1)
