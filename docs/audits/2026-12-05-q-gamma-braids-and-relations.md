@@ -34,7 +34,7 @@ For braided variables `YX = qXY`, `(X+Y)^n = [n]_q! Σ_k X^{(k)} Y^{(n−k)}` (L
 | q-binomial | shuffles, parabolic `S_k × S_m` | Derived (identity); shuffle reading Cited |
 | Principal parts | inverse trivial-rep Schur element of `H_k(q⁻¹)` | Hand-checked |
 | Beta function and `e_q(X+Y)` | structure constants of braided divided powers, coboundary of `Γ_q` | Hand-checked ingredients |
-| Reflection (classical) | hexagon of an associator | Derived equivalence; KZ instance Cited |
+| Reflection (classical) | hexagon of an associator | Derived equivalence; KZ instance Cited; the even values from the hexagon proved in Lean 2026-12-22 (`DepthOneHexagon`) |
 | Reflection (q) | `θ` and the `D_∞` cocycle; affine Hecke reading | Hand-checked symmetries; reading is Speculation |
 | Multiplication (classical) | level change of cyclotomic associators | Derived equivalence |
 | Multiplication (q) | splitting `(a;q)_∞ = Π_{r<m}(a q^r;q^m)_∞`, `q ↦ q^m` | Hand-checked |

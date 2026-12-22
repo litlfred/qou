@@ -76,7 +76,7 @@ end HopfHaarData
 /-- **Frobenius–Hopf data** on finite-rank Peter–Weyl truncations `A_{≤ J}`
 (`#def:frobenius-hopf-aether`). Ref: [kock2004] -/
 structure FrobeniusHopfData (C : Type u) [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] where
+    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] where
   obj : C
   mul : (obj ⊗ obj) ⟶ obj
   unit : (𝟙_ C) ⟶ obj
@@ -93,11 +93,39 @@ structure FrobeniusHopfData (C : Type u) [CategoryTheory.Category.{v} C]
       (obj ◁ (mul ≫ frobeniusForm)) ≫ (ρ_ obj).hom = 𝟙 obj
   frobenius_relation :
     mul ≫ comul = (comul ▷ obj) ≫ (α_ obj obj obj).hom ≫ (obj ◁ mul)
+  /-- Left unit law. -/
+  one_mul : unit ▷ obj ≫ mul = (λ_ obj).hom
+  /-- Right unit law. -/
+  mul_one : obj ◁ unit ≫ mul = (ρ_ obj).hom
+  /-- Associativity. -/
+  mul_assoc : (mul ▷ obj) ≫ mul = (α_ obj obj obj).hom ≫ (obj ◁ mul) ≫ mul
+  /-- Left counit law. -/
+  counit_comul : comul ≫ counit ▷ obj = (λ_ obj).inv
+  /-- Right counit law. -/
+  comul_counit : comul ≫ obj ◁ counit = (ρ_ obj).inv
+  /-- Coassociativity. -/
+  comul_assoc :
+    comul ≫ obj ◁ comul = comul ≫ (comul ▷ obj) ≫ (α_ obj obj obj).hom
+  /-- `S` reverses multiplication, through the braiding. -/
+  antipode_anti_mul :
+    mul ≫ antipode =
+      (antipode ⊗ₘ antipode) ≫ (CategoryTheory.BraidedCategory.braiding obj obj).hom ≫ mul
+  /-- `S` reverses comultiplication, through the braiding. -/
+  antipode_anti_comul :
+    antipode ≫ comul =
+      comul ≫ (CategoryTheory.BraidedCategory.braiding obj obj).hom ≫ (antipode ⊗ₘ antipode)
+  /-- `S` fixes the unit. -/
+  antipode_unit : unit ≫ antipode = unit
+  /-- `S` preserves the counit. -/
+  antipode_counit : antipode ≫ counit = counit
+  /-- `S` preserves the Frobenius form (unimodular case). -/
+  antipode_frobeniusForm : antipode ≫ frobeniusForm = frobeniusForm
 
 namespace FrobeniusHopfData
 
 variable {C : Type u} [CategoryTheory.Category.{v} C]
-  [CategoryTheory.MonoidalCategory C] (F : FrobeniusHopfData C)
+  [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
+  (F : FrobeniusHopfData C)
 
 def ev : (F.obj ⊗ F.obj) ⟶ (𝟙_ C) := F.mul ≫ F.frobeniusForm
 
@@ -189,7 +217,7 @@ structure QuantumUniverse (R : Type w) [CommRing R] where
   [linInst : @CategoryTheory.Linear R _ C catInst preInst]
   [braidedInst : @CategoryTheory.BraidedCategory C catInst monInst]
   [balancedInst : @QOU.BraidKnot.Balanced.BalancedCategory C catInst monInst braidedInst]
-  frobHopf : @FrobeniusHopfData C catInst monInst
+  frobHopf : @FrobeniusHopfData C catInst monInst braidedInst
   fibreFunctor : @CategoryTheory.Functor C catInst (ModuleCat.{w} R) inferInstance
   [fibreMonoidal : @CategoryTheory.Functor.Monoidal C catInst monInst (ModuleCat.{w} R)
     inferInstance inferInstance fibreFunctor]

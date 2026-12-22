@@ -201,3 +201,18 @@ carriers) deliberately mirrors PI-1's.
 - New files: [`FrechetShohat.lean`](../../content/quantum-observable-universe/lean/QOU/MathlibExt/FrechetShohat.lean), [`BalancedKernelConfluence.lean`](../../content/quantum-observable-universe/lean/QOU/Archimedean/BalancedKernelConfluence.lean)
 - Target conjecture: [`schwinger-measure-computational-time.md`](../../content/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.md)
 - PI-program (same Mathlib-gap genre): [`2026-07-20-pi1-hadamard-scaffold.md`](2026-07-20-pi1-hadamard-scaffold.md), epic `qou-lbth`
+
+## Update 2026-12-22: the gap is closed for this use (bean qou-mfs1)
+
+The classes `ProkhorovSelectionReal`, `MomentPassageStieltjes`, `FrechetShohatStieltjes` and
+`CarlemanDeterminacyStieltjes` are gone. What they carried is proved:
+
+| Result | Lean |
+|---|---|
+| Helly's selection theorem | `Monotone.exists_subseq_tendsto_stieltjesFunction` |
+| A tight sequence on ℝ has a weakly convergent subsequence | `MeasureTheory.ProbabilityMeasure.exists_subseq_tendsto_of_isTightMeasureSet` |
+| Moments pass to weak limits | `MeasureTheory.ProbabilityMeasure.integral_pow_eq_of_tendsto` |
+| Moments with `∫ \|s\|^k ≤ k!` determine the measure | `MeasureTheory.Measure.ext_of_integral_pow_eq` |
+| Fréchet–Shohat on `[0,∞)` | `BalancedKernelTightness.tendsto_of_hasStieltjesMoments` |
+
+Carleman's criterion for a general sequence is not proved and no result uses it.

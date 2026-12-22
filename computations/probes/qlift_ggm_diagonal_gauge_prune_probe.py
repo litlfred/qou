@@ -290,7 +290,10 @@ def main():
     _b.add_assertion("pruned", computed=bool(pruned), expected=True,
                      source=("the conjunction of P1-P3 against TOL_KILL = "
                              "1e-40, the pre-stated kill criterion"))
-    out = _b.save()
+    out = _b.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "evaluated on a fixed grid of sample q; 1.10998 is a sample point, no pinned q0 is read",
+    })
     print(f"witness written: {out}")
 
 
