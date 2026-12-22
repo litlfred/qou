@@ -165,9 +165,11 @@ variable (σ : Fin A → Fin A) (pos : Fin A → Prop) [DecidablePred pos]
 def SingletGood (S : Finset (Fin A)) : Prop :=
   (∀ x ∈ S, σ x ≠ x) ∧ ∀ x, σ x ≠ x → (x ∈ S ↔ σ x ∉ S)
 
-open Classical in
+instance (S : Finset (Fin A)) : Decidable (SingletGood σ S) := by
+  unfold SingletGood; infer_instance
+
 /-- The product of pair singlets, in proton-set amplitudes. -/
-noncomputable def singletProd (S : Finset (Fin A)) : R :=
+def singletProd (S : Finset (Fin A)) : R :=
   if SingletGood σ S then (-1) ^ (S.filter (fun x => ¬ pos x)).card else 0
 
 variable {σ pos}
@@ -194,7 +196,6 @@ lemma singletProd_swap (hσ : ∀ x, σ (σ x) = x)
     (horient : ∀ x, σ x ≠ x → (pos x ↔ ¬ pos (σ x)))
     {S : Finset (Fin A)} (hS : SingletGood σ S) {i : Fin A} (hi : i ∈ S) :
     singletProd (R := R) σ pos (insert (σ i) (S.erase i)) = - singletProd σ pos S := by
-  classical
   have hne : σ i ≠ i := hS.1 i hi
   have hσi : σ i ∉ S := (hS.2 i hne).mp hi
   have hS' := singletGood_swap hσ hS hi
@@ -234,36 +235,39 @@ lemma singletProd_insert_partner (hσ : ∀ x, σ (σ x) = x)
 theorem singletProd_lowerOp (hσ : ∀ x, σ (σ x) = x)
     (horient : ∀ x, σ x ≠ x → (pos x ↔ ¬ pos (σ x))) :
     lowerOp (singletProd (R := R) σ pos) = 0 := by
-  classical
   funext s
   simp only [lowerOp, Pi.zero_apply]
   set f : Fin A → R := fun i => singletProd σ pos (insert i s) with hf
-  have good_of : ∀ i, f i ≠ 0 → SingletGood σ (insert i s) := fun i h => by
-    by_contra hg; exact h (by simp [hf, singletProd, hg])
-  have step : ∀ i ∈ sᶜ, f i ≠ 0 → σ i ∈ sᶜ ∧ σ i ≠ i ∧ f (σ i) = - f i := fun i hi h => by
-    obtain ⟨h1, h2, h3⟩ :=
-      singletProd_insert_partner (R := R) hσ horient (mem_compl.mp hi) (good_of i h)
-    exact ⟨mem_compl.mpr h1, h2, h3⟩
-  refine sum_involution (fun i _ => if f i ≠ 0 then σ i else i) ?_ ?_ ?_ ?_
+  set G : Fin A → Prop := fun i => SingletGood σ (insert i s) with hG
+  have f_of : ∀ i, ¬ G i → f i = 0 := fun i h => by simp [hf, singletProd, hG.symm ▸ h]
+  have step : ∀ i ∈ sᶜ, G i → σ i ∈ sᶜ ∧ σ i ≠ i ∧ f (σ i) = - f i ∧ G (σ i) := fun i hi h => by
+    obtain ⟨h1, h2, h3⟩ := singletProd_insert_partner (R := R) hσ horient (mem_compl.mp hi) h
+    refine ⟨mem_compl.mpr h1, h2, h3, ?_⟩
+    have e : insert (σ i) s = insert (σ i) ((insert i s).erase i) := by
+      rw [erase_insert (mem_compl.mp hi)]
+    show SingletGood σ (insert (σ i) s)
+    rw [e]; exact singletGood_swap hσ h (mem_insert_self i s)
+  refine sum_involution (fun i _ => if G i then σ i else i) ?_ ?_ ?_ ?_
   · intro i hi
-    show f i + f (if f i ≠ 0 then σ i else i) = 0
-    by_cases h : f i ≠ 0
-    · rw [if_pos h, (step i hi h).2.2]; ring
-    · push_neg at h; rw [if_neg (not_not.mpr h), h]; ring
-  · intro i hi h
-    show (if f i ≠ 0 then σ i else i) ≠ i
-    rw [if_pos h]; exact (step i hi h).2.1
+    show f i + f (if G i then σ i else i) = 0
+    by_cases h : G i
+    · rw [if_pos h, (step i hi h).2.2.1]; ring
+    · rw [if_neg h, f_of i h]; ring
+  · intro i hi hf0
+    show (if G i then σ i else i) ≠ i
+    by_cases h : G i
+    · rw [if_pos h]; exact (step i hi h).2.1
+    · exact absurd (f_of i h) hf0
   · intro i hi
-    show (if f i ≠ 0 then σ i else i) ∈ sᶜ
-    by_cases h : f i ≠ 0
+    show (if G i then σ i else i) ∈ sᶜ
+    by_cases h : G i
     · rw [if_pos h]; exact (step i hi h).1
     · rw [if_neg h]; exact hi
   · intro i hi
-    show (if f (if f i ≠ 0 then σ i else i) ≠ 0 then σ (if f i ≠ 0 then σ i else i)
-      else (if f i ≠ 0 then σ i else i)) = i
-    by_cases h : f i ≠ 0
-    · have h' : f (σ i) ≠ 0 := by rw [(step i hi h).2.2]; exact neg_ne_zero.mpr h
-      rw [if_pos h, if_pos h', hσ]
+    show (if G (if G i then σ i else i) then σ (if G i then σ i else i)
+      else (if G i then σ i else i)) = i
+    by_cases h : G i
+    · rw [if_pos h, if_pos (step i hi h).2.2.2, hσ]
     · rw [if_neg h, if_neg h]
 
 /-- The standard pairing `k ↔ z + k` for `k < z`; every other nucleon is a spectator. -/
@@ -300,7 +304,6 @@ lemma stdPair_orient {z : ℕ} (x : Fin A) (hx : stdPair z x ≠ x) :
 theorem exists_highestWeight (z : ℕ) (h2 : 2 * z ≤ A) :
     ∃ v : Finset (Fin A) → R, lowerOp v = 0 ∧
       ∃ s : Finset (Fin A), s.card = z ∧ v s = 1 := by
-  classical
   set S0 : Finset (Fin A) := (range z).attachFin (fun m hm => by
     simp only [mem_range] at hm; omega) with hS0
   have mem0 : ∀ x : Fin A, x ∈ S0 ↔ x.1 < z := fun x => by
