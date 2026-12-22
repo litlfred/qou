@@ -383,22 +383,22 @@ def run(omega, zeta, coeffs=None):
             for kname, v in vals.items():
                 M[kname][i][j] = M[kname][j][i] = v
 
-    def quad(name):
+    def qform(name):  # quadratic form c^T M c of the exact matrix, not numeric integration
         tot = mp.mpf(0)
         for i in range(n):
             for j in range(n):
                 tot += c[i] * c[j] * M[name][i][j].mpf()
         return tot
 
-    norm = quad("S")
+    norm = qform("S")
     out = {
-        "T": quad("T") / norm,
-        "P4_1": quad("P4") / norm,
-        "p1p2": quad("PP") / norm,
-        "orbit_orbit_kernel": quad("OO") / norm,
+        "T": qform("T") / norm,
+        "P4_1": qform("P4") / norm,
+        "p1p2": qform("PP") / norm,
+        "orbit_orbit_kernel": qform("OO") / norm,
         # delta normalisation: 4 pi int / (8 pi^2 * norm)
-        "delta_r1": quad("D1") * 4 * mp.pi / (8 * mp.pi ** 2 * norm),
-        "delta_r12": quad("D12") * 4 * mp.pi / (8 * mp.pi ** 2 * norm),
+        "delta_r1": qform("D1") * 4 * mp.pi / (8 * mp.pi ** 2 * norm),
+        "delta_r12": qform("D12") * 4 * mp.pi / (8 * mp.pi ** 2 * norm),
     }
     if E is not None:
         out["E"] = E
