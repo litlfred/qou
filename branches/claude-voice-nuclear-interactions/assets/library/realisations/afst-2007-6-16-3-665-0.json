@@ -1,0 +1,429 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "afst-2007-6-16-3-665-0",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "afst-2007-6-16-3-665-0#proposition:1.3",
+   "kind": "proposition",
+   "number": "1.3",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "VanDerPutReversat.Prop1_3_part2",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean",
+      "line": 108
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules/VanDerPutReversat.Prop1_3_part2",
+     "description": {
+      "layer": "L2",
+      "text": "**Prop. 1.3 (2)** (named hypothesis): for `0 < |q| < 1`, `gcd(t, n) = 1`, `pⁿ = q` and\n`c ≠ 0`, the module `E = Res(E(c z^{t/n}))` is irreducible, of dimension `n` (proved separately\nas `finrank_resE`) and slope `t/n`, and every `K̂`-linear endomorphism of `E` commuting with `Φ`\nis multiplication by a scalar in `ℂ`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "VanDerPutReversat.Prop1_3_part3",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/VanDerPutReversatPureModules.lean",
+      "line": 122
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules/VanDerPutReversat.Prop1_3_part3",
+     "description": {
+      "layer": "L2",
+      "text": "**Prop. 1.3 (3)** (named hypothesis): fix `0 < |q| < 1` and `n`-th roots `p n` of `q`\n(the source's `e^{2πiτ/n}`). Every irreducible difference module `M` over `K̂` is isomorphic to\n`Res(E(c z^{t/n}))` for some `t`, `n ≥ 1`, `c` with `gcd(t, n) = 1` and `|q| < |cⁿ| ≤ 1`, and\n`(t, n, cⁿ)` is unique."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "The irreducible modules over \u0003K",
+   "pages": "7-11",
+   "section": "Classiﬁcation of pure modules over \u0003K and K",
+   "sectionFile": "sections/sec-005-14-classiﬁcation-of-pure-modules-over-k-and-k.md",
+   "block": "prop-sec-005-01",
+   "excerpt": {
+    "text": "— (1) E depends only on t, n, cn. (2) E is irreducible of dimension n and has slope t/n. The algebra of the \u0003K-linear endomorphisms of E, commuting with Φ, is C. (3) For any irreducible diﬀerence module I there are unique t, n and cn with n ⩾1, g.c.d.(t, n) = 1 and |q| < |cn| ⩽1, such that I ∼= Res(E(czt/n)).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "overview": {
+  "results": [
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:1.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "1.1",
+    "pages": "5-6",
+    "block": "lem-sec-003-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#proposition:1.3",
+    "kind": "proposition",
+    "status": "stated",
+    "number": "1.3",
+    "pages": "7-11",
+    "block": "prop-sec-005-01",
+    "lean": [
+     {
+      "name": "VanDerPutReversat.Prop1_3_part2",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules/VanDerPutReversat.Prop1_3_part2"
+     },
+     {
+      "name": "VanDerPutReversat.Prop1_3_part3",
+      "status": "stated",
+      "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.VanDerPutReversatPureModules/VanDerPutReversat.Prop1_3_part3"
+     }
+    ]
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#corollary:1.5",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.5",
+    "pages": "7-11",
+    "block": "cor-sec-005-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#corollary:1.6",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.6",
+    "pages": "7-11",
+    "block": "cor-sec-005-03"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#corollary:1.7",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "1.7",
+    "pages": "7-11",
+    "block": "cor-sec-005-04"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#definition:1.8",
+    "kind": "definition",
+    "status": "paper-cited",
+    "number": "1.8",
+    "pages": "7-11",
+    "block": "def-sec-005-05"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#proposition:1.9",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "1.9",
+    "pages": "11-13",
+    "block": "prop-sec-006-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:2.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "2.1",
+    "pages": "13-21",
+    "block": "lem-sec-007-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:2.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.3",
+    "pages": "13-21",
+    "block": "thm-sec-007-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:2.5",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "2.5",
+    "pages": "13-21",
+    "block": "thm-sec-007-03"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#example:3.1",
+    "kind": "example",
+    "status": "none",
+    "number": "3.1",
+    "pages": "21-25",
+    "block": "ex-sec-008-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:3.2",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "3.2",
+    "pages": "21-25",
+    "block": "thm-sec-008-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:4.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "4.1",
+    "pages": "25-30",
+    "block": "lem-sec-009-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:4.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "4.3",
+    "pages": "25-30",
+    "block": "thm-sec-009-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#proposition:5.1",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.1",
+    "pages": "30-33",
+    "block": "prop-sec-011-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#corollary:5.2",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.2",
+    "pages": "30-33",
+    "block": "cor-sec-011-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:5.3",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.3",
+    "pages": "30-33",
+    "block": "lem-sec-011-03"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#corollary:5.4",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.4",
+    "pages": "30-33",
+    "block": "cor-sec-011-04"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#proposition:5.5",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "5.5",
+    "pages": "33-35",
+    "block": "prop-sec-012-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:5.7",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.7",
+    "pages": "35-38",
+    "block": "lem-sec-013-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:5.8",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.8",
+    "pages": "35-38",
+    "block": "lem-sec-013-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:5.9",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "5.9",
+    "pages": "35-38",
+    "block": "lem-sec-013-03"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#corollary:5.10",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.10",
+    "pages": "35-38",
+    "block": "cor-sec-013-04"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#corollary:5.11",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "5.11",
+    "pages": "35-38",
+    "block": "cor-sec-013-05"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:5.12",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "5.12",
+    "pages": "35-38",
+    "block": "thm-sec-013-06"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:6.1",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6.1",
+    "pages": "39-47",
+    "block": "thm-sec-015-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:6.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6.3",
+    "pages": "39-47",
+    "block": "thm-sec-015-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#example:6.4",
+    "kind": "example",
+    "status": "none",
+    "number": "6.4",
+    "pages": "39-47",
+    "block": "ex-sec-015-04"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#example:6.5",
+    "kind": "example",
+    "status": "none",
+    "number": "6.5",
+    "pages": "39-47",
+    "block": "ex-sec-015-05"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:6.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6.3",
+    "pages": "39-47",
+    "block": "thm-sec-015-06"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:6.6",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "6.6",
+    "pages": "39-47",
+    "block": "lem-sec-015-07"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:6.7",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6.7",
+    "pages": "39-47",
+    "block": "thm-sec-015-08"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#theorem:6.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "6.3",
+    "pages": "39-47",
+    "block": "thm-sec-015-09"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:7.1",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "7.1",
+    "pages": "47-49",
+    "block": "lem-sec-016-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#lemma:7.2",
+    "kind": "lemma",
+    "status": "paper-cited",
+    "number": "7.2",
+    "pages": "47-49",
+    "block": "lem-sec-016-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#example:1",
+    "kind": "example",
+    "status": "none",
+    "number": "1",
+    "pages": "49-53",
+    "block": "ex-sec-017-01"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#example:2",
+    "kind": "example",
+    "status": "none",
+    "number": "2",
+    "pages": "49-53",
+    "block": "ex-sec-017-02"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#example:4",
+    "kind": "example",
+    "status": "none",
+    "number": "4",
+    "pages": "49-53",
+    "block": "ex-sec-017-03"
+   },
+   {
+    "claim": "afst-2007-6-16-3-665-0#example:5",
+    "kind": "example",
+    "status": "none",
+    "number": "5",
+    "pages": "49-53",
+    "block": "ex-sec-017-04"
+   }
+  ],
+  "tally": {
+   "stated": 1,
+   "paper-cited": 31,
+   "none": 7
+  },
+  "notListed": {
+   "remark": 1
+  },
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/mass-theory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/speculative-open-problems/q-geometric-langlands",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/speculative-open-problems/q-geometric-langlands"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Galois theory of q-difference equations",
+  "reference": "vanderput-reversat2007",
+  "authors": [
+   "Marius van der Put",
+   "Marc Reversat"
+  ],
+  "issued": "2007",
+  "container": "Annales de la Faculté des Sciences de Toulouse"
+ }
+}

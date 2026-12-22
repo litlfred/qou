@@ -1,0 +1,50 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-nucl-th-0409040v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-nucl-th-0409040v2#prop-sec-front-matter-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-6",
+    "block": "prop-sec-front-matter-01"
+   },
+   {
+    "claim": "arxiv-nucl-th-0409040v2#prop-sec-front-matter-02",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-6",
+    "block": "prop-sec-front-matter-02"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On the correlation between the binding energies of the triton and the alpha-particle",
+  "reference": "platter2005tjon",
+  "authors": [
+   "L. Platter",
+   "H.-W. Hammer",
+   "Ulf-G. Meißner"
+  ],
+  "issued": "2005",
+  "container": "Physics Letters B",
+  "url": "https://arxiv.org/abs/nucl-th/0409040"
+ }
+}

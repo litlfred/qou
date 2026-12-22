@@ -1,0 +1,249 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0903.0853v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0903.0853v3#example:6.1.1",
+    "kind": "example",
+    "status": "none",
+    "number": "6.1.1",
+    "pages": "105-107",
+    "block": "ex-sec-059-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#theorem:7.2.3",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "7.2.3",
+    "pages": "129-132",
+    "block": "thm-sec-083-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#example:A",
+    "kind": "example",
+    "status": "none",
+    "number": "A",
+    "pages": "142-145",
+    "block": "ex-sec-095-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "142-145",
+    "block": "prop-sec-095-03"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "145-147",
+    "block": "prop-sec-096-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#theorem:A",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "145-147",
+    "block": "thm-sec-096-03"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "147-148",
+    "block": "prop-sec-097-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#corollary:A",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "147-148",
+    "block": "cor-sec-097-02"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#theorem:A",
+    "kind": "theorem",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "151-155",
+    "block": "thm-sec-102-02"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#corollary:A",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "155-155",
+    "block": "cor-sec-103-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#corollary:A",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "155-155",
+    "block": "cor-sec-103-02"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#corollary:A",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "155-156",
+    "block": "cor-sec-104-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "156-158",
+    "block": "prop-sec-105-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "156-158",
+    "block": "prop-sec-105-02"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "159-160",
+    "block": "prop-sec-107-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#corollary:A",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "159-160",
+    "block": "cor-sec-107-02"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#proposition:A",
+    "kind": "proposition",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "161-163",
+    "block": "prop-sec-109-01"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#corollary:A",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "161-163",
+    "block": "cor-sec-109-03"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#corollary:A",
+    "kind": "corollary",
+    "status": "paper-cited",
+    "number": "A",
+    "pages": "161-163",
+    "block": "cor-sec-109-05"
+   },
+   {
+    "claim": "arxiv-0903.0853v3#example:A",
+    "kind": "example",
+    "status": "none",
+    "number": "A",
+    "pages": "163-163",
+    "block": "ex-sec-110-01"
+   }
+  ],
+  "tally": {
+   "paper-cited": 17,
+   "none": 3
+  },
+  "notListed": {
+   "remark": 10
+  },
+  "citedBy": {
+   "files": 28,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
+     "files": 9,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/QOU/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
+     "files": 4,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear"
+    },
+    {
+     "path": "folio/quantum-observable-universe/eightfold-way",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/eightfold-way"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/MathlibExt",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Core",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/QOU/Core"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt"
+    },
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/9163cccf1597b34192c337faa59732c258b0b6e0/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Local analytic classification of q-difference equations",
+  "reference": "ramis-sauloy-zhang2013",
+  "authors": [
+   "Jean-Pierre Ramis",
+   "Jacques Sauloy",
+   "Changgui Zhang"
+  ],
+  "issued": "2013",
+  "container": "Astérisque",
+  "url": "https://arxiv.org/abs/0903.0853"
+ }
+}
