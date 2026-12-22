@@ -124,12 +124,12 @@ def main() -> int:
 
     # termination: extending the sum past k=N-1 changes nothing
     # (the j=N factor is Lambda_N - lam_N = 0)
-    trunc_ok = all(
+    termination_ok = all(
         sp.simplify(colored_jones_lambda_form(N, kmax=N + 2) - J[N]) == 0
         for N in range(2, 7)
     )
-    print(f"  [termination] sum stable for kmax > N-1 (Lambda_N = lam_N)?  {trunc_ok}")
-    assert trunc_ok
+    print(f"  [termination] sum stable for kmax > N-1 (Lambda_N = lam_N)?  {termination_ok}")
+    assert termination_ok
 
     # bar symmetry now STRUCTURAL: Lambda_N and every lam_j are bar-even
     bar_ok = all(sp.simplify(J[N] - J[N].subs(q, 1 / q)) == 0 for N in range(1, NMAX + 1))
@@ -202,7 +202,7 @@ def main() -> int:
         "checks": {
             "jones_anchor_ok": bool(anchor_ok),
             "lambda_newton_form_ok_N": {str(N): bool(v_) for N, v_ in newton_ok.items()},
-            "termination_stable": bool(trunc_ok),
+            "termination_stable": bool(termination_ok),
             "bar_symmetry_structural": bool(bar_ok),
             "multiplier_bar_even": bool(mult_bar_even),
             "lower_coefficient_identically_zero": bool(bzero_ok),

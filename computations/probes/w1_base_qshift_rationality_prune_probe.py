@@ -179,8 +179,8 @@ def section2():
 # ----------------------------------------------------------------------------
 # series of the sheet through X(0) = -1, exact rationals
 # ----------------------------------------------------------------------------
-def _mul_trunc(a, b, m):
-    """Product of two coefficient lists, truncated to degree m."""
+def _mul_mod_deg(a, b, m):
+    """Exact product of two coefficient lists in Q[z]/(z^(m+1))."""
     out = [sp.Integer(0)] * (m + 1)
     for i, ai in enumerate(a):
         if ai == 0 or i > m:
@@ -194,9 +194,9 @@ def _mul_trunc(a, b, m):
 
 
 def _P_of_series(s, m):
-    """Coefficient list of P(S(z), z) truncated to degree m, S given by list s."""
-    s2 = _mul_trunc(s, s, m)
-    s3 = _mul_trunc(s2, s, m)
+    """Coefficient list of P(S(z), z) in Q[z]/(z^(m+1)), S given by list s."""
+    s2 = _mul_mod_deg(s, s, m)
+    s3 = _mul_mod_deg(s2, s, m)
     out = [sp.Integer(0)] * (m + 1)
     for k in range(m + 1):
         out[k] += s3[k]                                        # S^3

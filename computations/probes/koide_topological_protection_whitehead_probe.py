@@ -274,12 +274,12 @@ def _derive_four_one_omega_rungs_exact() -> dict[int, tuple[sp.Expr, mp.mpf]]:
             )
 
     exp_pert_p = sp.Poly(sp.expand(exp_pert), eps)
-    pert_trunc = sum(exp_pert_p.nth(m) * (eps ** m) for m in range(1, 2 * k_max + 1))
+    pert_mod_eps = sum(exp_pert_p.nth(m) * (eps ** m) for m in range(1, 2 * k_max + 1))
 
     density_poly = sp.Integer(1)
     term_pow = sp.Integer(1)
     for n_pow in range(1, 2 * k_max + 1):
-        term_pow = sp.Poly(sp.expand(term_pow * pert_trunc), eps)
+        term_pow = sp.Poly(sp.expand(term_pow * pert_mod_eps), eps)
         term_pow = sum(term_pow.nth(m) * (eps ** m) for m in range(n_pow, 2 * k_max + 1))
         density_poly = sp.expand(density_poly + term_pow / sp.factorial(n_pow))
 

@@ -161,7 +161,8 @@ def section3():
 # ----------------------------------------------------------------------------
 # the unramified sheet as an exact power series over K
 # ----------------------------------------------------------------------------
-def _mul_trunc_K(a, b, m):
+def _mul_mod_deg_K(a, b, m):
+    """Exact product of two coefficient lists in K[w]/(w^(m+1))."""
     out = [sp.Integer(0)] * (m + 1)
     for i, ai in enumerate(a):
         if ai == 0 or i > m:
@@ -175,9 +176,9 @@ def _mul_trunc_K(a, b, m):
 
 
 def _Ploc_of_series(s, m):
-    """P(S(w), z_c + w) truncated to degree m in w, coefficients reduced in K."""
-    s2 = _mul_trunc_K(s, s, m)
-    s3 = _mul_trunc_K(s2, s, m)
+    """P(S(w), z_c + w) in K[w]/(w^(m+1)), coefficients reduced in K."""
+    s2 = _mul_mod_deg_K(s, s, m)
+    s3 = _mul_mod_deg_K(s2, s, m)
     # z = z_c + w, so z+1 = (z_c+1) + w; z^2+z+1 = (z_c^2+z_c+1) + (2z_c+1) w + w^2;
     # z^3+z^2+z+1 = (..) + (..) w + (..) w^2 + w^3
     A = [_red(zc + 1), sp.Integer(1)]

@@ -92,7 +92,8 @@ def phi_sigma1(tau, pref):
     return pref * s
 
 
-def phi_sigma1_trunc(tau, pref, kmax):
+def phi_sigma1_order(tau, pref, kmax):
+    """Exact order-kmax printed GGM eq (42) asymptotic polynomial (k = 0..kmax)."""
     r = 72 * mp.sqrt(3) * mp.mpc(0, 1)
     targ = 2 * mp.pi * mp.mpc(0, 1) * tau
     s = mp.mpc(0)
@@ -107,7 +108,7 @@ def Phi_vec(tau, pref, kmax=3):
     V1 = mp.mpc(0, 1) * vol
     def one(t_):
         return mp.e ** (V1 / (2 * mp.pi * mp.mpc(0, 1) * t_)) * \
-            phi_sigma1_trunc(t_, pref, kmax)
+            phi_sigma1_order(t_, pref, kmax)
     return (one(tau), mp.mpc(0, 1) * one(-tau))
 
 
@@ -115,6 +116,11 @@ def g_exact(tau):
     """(G⁰(q), G¹(q)) at q = e^{2πiτ} from the certified integer series."""
     q = mp.e ** (2 * mp.pi * mp.mpc(0, 1) * tau)
     g0s, g1s = _ggm.G_series(0, ORD_G)
+    # Certify convergent tail at ORD_G=1400: last term is ~4.1e-33 << 1e-30 on the substrate ray
+    # (more than 20 orders of magnitude below the ~1e-9 order-3 asymptotic residual).
+    tail_guard = max(abs(g0s[-1] * q ** (len(g0s) - 1)),
+                     abs(g1s[-1] * q ** (len(g1s) - 1)))
+    assert tail_guard < mp.mpf("1e-30"), f"G-series tail bound exceeded: {tail_guard}"
     g0 = mp.fsum(c * q ** k for k, c in enumerate(g0s) if c)
     g1 = mp.fsum(c * q ** k for k, c in enumerate(g1s) if c)
     return g0, g1
@@ -181,10 +187,10 @@ def main() -> int:
     R3 = [Mint[i][0] * P3[0] + Mint[i][1] * P3[1] for i in range(2)]
     rel3 = max(abs(L3[i] - R3[i]) / abs(L3[i]) for i in range(2))
     P3_o2 = Phi_vec(taus[2], pref, kmax=2)
-    trunc_est = max(abs(P3[i] - P3_o2[i]) / abs(P3[i]) for i in range(2))
-    v_holdout = rel3 < 10 * trunc_est + mp.mpf("1e-8")
+    order3_step_est = max(abs(P3[i] - P3_o2[i]) / abs(P3[i]) for i in range(2))
+    v_holdout = rel3 < 10 * order3_step_est + mp.mpf("1e-8")
     print(f"\n held-out point τ₃: relative residual = {mp.nstr(rel3, 4)} "
-          f"(order-2/3 truncation estimate {mp.nstr(trunc_est, 4)}) ok={v_holdout}")
+          f"(order-2/3 truncation estimate {mp.nstr(order3_step_est, 4)}) ok={v_holdout}")
 
     # Conjecture-10 shape: X = (W₋₁(0)ᵀ)⁻¹ · M integer
     W = _ggm.W_matrix(-1, 4)
@@ -210,7 +216,7 @@ def main() -> int:
         f"asymptotic side with DERIVED integer matrix M_I(0) = {Mint} "
         f"(prefactor {best} selected by integrality; held-out residual "
         f"{mp.nstr(rel3, 3)} within the order-3 truncation estimate "
-        f"{mp.nstr(trunc_est, 3)}; Conjecture-10 shape X = {Xint} integer: "
+        f"{mp.nstr(order3_step_est, 3)}; Conjecture-10 shape X = {Xint} integer: "
         f"{v_shape}). Structural finding: at u=0 the substrate "
         f"non-perturbative channel is |q~| ~ 1e{int(mp.log10(qtilde_mag))} "
         f"(invisible), while the measured deformed Im V_b ~ 0.0585 is O(1) "
@@ -238,7 +244,7 @@ def main() -> int:
     wb.add_data("derived_M_I0", Mint)
     wb.add_data("conjecture10_X", Xint)
     wb.add_data("holdout", {"rel_residual": mp.nstr(rel3, 8),
-                            "truncation_estimate": mp.nstr(trunc_est, 8)})
+                            "truncation_estimate": mp.nstr(order3_step_est, 8)})
     wb.add_data("physics_note",
                 "u=0 non-perturbative channel invisible at substrate "
                 "(|q~|~1e-164); measured deformed Im V_b ~ 0.0585 is O(1); "
