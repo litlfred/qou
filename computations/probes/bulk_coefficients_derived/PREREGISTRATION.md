@@ -238,3 +238,25 @@ Q = B(Z−2, N−2) + B(⁴He) − B(Z, N).
   part.
 * From W to WX the Coulomb part changes the median r_α by under a third of the P → W change. So Q_α's loss is mainly
   the derived volume and surface, not the Coulomb.
+
+## Addendum 10: the Coulomb α step (diagnostic D4), bean qou-xb2h; recommended option on the owner's open Q_α card, pushed before it runs
+
+D3 (RESULTS §14) put the WX Q_α overshoot on the Coulomb change from parent to daughter (+2.8 to +4.3 MeV over the
+ball) and on ⁴He's model binding (+1.0 MeV). Along isobars, the site sum's Z-step is supported by mirror displacement
+energies, which are pure Coulomb: median signed −0.62 % for A ≥ 7 (`coulomb_fcc_site_radii` §3). This diagnostic asks
+where on the α line the overshoot sits. Nothing is fitted and nothing is wired.
+
+**D4.** It uses the same decays as D3 (A ≥ 100, daughter in AME, Q_AME > 0) and arms W (ball Coulomb) and WXLT
+(site sum plus exchange). Write each arm's Coulomb part as E_C = Z(Z−1)·f(Z, A), an effective per-pair factor that
+absorbs the exchange term. The α step then splits exactly as
+ΔE_C = E_C(Z, A) − E_C(Z−2, A−4) = (4Z − 6)·f(Z, A) + (Z−2)(Z−3)·[f(Z, A) − f(Z−2, A−4)],
+a **Z step** (more charge at the parent's size) plus an **A step** (the size change). Report the band medians of
+both parts, of their site-minus-ball differences, and of the ratio f_site/f_ball at the parent.
+Also report the median r_α of WXLT with ⁴He set to AME (the ⁴He part removed), as a counterfactual. It is not an arm.
+
+**Predictions.**
+* P1: for A ≥ 151, site sum minus ball in the α step is +3 to +5 MeV, and the Z-step part carries at least 70 % of it.
+* P2: f_site/f_ball at the parent is 1.10–1.20 for A ≥ 151 (E_C(²⁰⁸Pb) 781 against 674 MeV).
+* P3: with ⁴He at AME, WXLT's median r_α stays above +1.5 MeV in every band, so ⁴He alone does not explain Q_α.
+* If P1 and P2 hold, Q_α asks for an f about 10–15 % smaller than the site sum, while the mirror energies ask for the
+  site sum's f. That conflict is an A-range question: the mirrors cover A ≤ 75, the α emitters A ≥ 100.
