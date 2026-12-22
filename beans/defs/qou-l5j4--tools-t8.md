@@ -44,3 +44,5 @@ Next, once #2708 merges and qou re-pins cat-harness-tools: copy the 1,236 tracke
 ## 2026-12-22: step 2 done in qou PR #17231 (issue #17229)
 
 After qou PR 16317 re-pinned cat-harness-tools to b5ff37a (with PR 2708), the 1,236 tracked sidecars went byte for byte to fsh-guts b4dadd96c3a (`fsh-guts/retired-qa/script-qa-sidecars/`, blob lists identical) and were removed from main; `silent_self_check_audit.py --write-sidecars` writes to the results tree. Close this bean when #17231 merges. Noticed: that audit's witness is stale since 2026-08-16 (68 findings then, 89 now).
+
+Closed 2026-12-22: #17231 merged.

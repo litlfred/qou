@@ -57,3 +57,4 @@ Next: lean-env.sh, setup-lean-toolchain.sh and lean-build-bg.sh, which need plat
 
 4. 2026-12-22: qou side of lean-env in PR #17237 (issue #17236), draft. Wrapper over the platform copy; SessionStart mounts the platform first; the two Lean workflows run .github/mount-from-lock.sh. Fork copied to fsh-guts 4288da87482a. Waits on owner card cmsg_01H9cBvdoT3vcjHkS7QAyTqg8RHBaQwfdWDic6AJc7KrdZ (platform copy only vs keep qou copy).
    Coordinator chose platform copy only (tooling, revertible); #17237 handed to the steward 2026-12-22. Revert: git revert 9722a91.
+   #17237 merged 2026-12-22. Next: setup-lean-toolchain.sh.
