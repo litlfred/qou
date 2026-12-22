@@ -37,7 +37,7 @@ from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME regist
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
