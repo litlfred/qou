@@ -14,6 +14,7 @@ Only the X-state term symbol is kept, per molecule. Integers only.
 from __future__ import annotations
 import json
 from pathlib import Path
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 HERE = Path(__file__).resolve().parent
 # molecule -> (valence electrons per atom, CAS, NIST X-state term symbol)
@@ -57,7 +58,8 @@ out = dict(bean="qou-zf1d", preregistration="computations/benchmarks/PREREGISTRA
            S1_O2_triplet=o2["predicted_2S1"] == 3 and o2["match"],
            C1_count=f"{sum(r['match'] for r in rows)}/{len(rows)}",
            misses=[r["molecule"] for r in rows if not r["match"]], rows=rows)
-(HERE / "diatomic-multiplicity-zf1d.witness.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+(HERE / "diatomic-multiplicity-zf1d.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
+    reason="reads no value of q0: MO filling order and Hund counting on integers"), indent=2, ensure_ascii=False) + "\n")
 print({k: v for k, v in out.items() if k != "rows"})
 for r in rows:
     print(r["molecule"], r["predicted_config"], r["predicted_2S1"], r["nist_term"], r["match"])

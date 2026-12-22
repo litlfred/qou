@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-module-connection-twist",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:module-connection-twist",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-module-connection-twist",
+    "papers/quantum-observable-universe/blocks/def-categorical-module-connection",
+    "papers/quantum-observable-universe/blocks/def-categorical-connection"
+  ],
+  "leanRef": "qou:MathlibExt.ModuleConnection.module_connection_twist",
+  "leanVerified": true,
+  "text": "module-connection-twist-proof.md",
+  "provenance": "authored"
+}
