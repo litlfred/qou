@@ -132,10 +132,10 @@ def main():
     E = [r for r in L if r["electronColourPart"]]
     acts = [(cache[tuple(r["word"])], r) for r in E]
     amin = min(a for a, _ in acts)
-    argmin = [r for a, r in acts if a == amin]
+    minimisers = [r for a, r in acts if a == amin]
     res["A3_minAction"] = amin
-    res["A3_argmin"] = [(r["word"], r["labels"], r["lkV"]) for r in argmin]
-    res["claims"]["A3"] = (len(argmin) == 12 and all(len(r["word"]) == 3 and r["lkV"] == 0 for r in argmin))
+    res["A3_minimisers"] = [(r["word"], r["labels"], r["lkV"]) for r in minimisers]
+    res["claims"]["A3"] = (len(minimisers) == 12 and all(len(r["word"]) == 3 and r["lkV"] == 0 for r in minimisers))
     res["allPassed"] = all(res["claims"].values())
     Path(__file__).with_name("braid-word-doublet-least-action.witness.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: res[k] for k in ("claims", "allPassed", "QL_degrees", "A2_offsets", "A3_minAction")}))
