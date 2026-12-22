@@ -1342,7 +1342,7 @@ def solve_gram_cover_lp(c, G, b, *, dps: int = 50, dual_tol: str = "1e-30",
     net row, so it has no ``y0_star``; the result says so with
     ``lp_form: "gram-cover"``, which ``verify_dual_present`` reads.
 
-    Solved by a dense two-phase simplex in mpmath at ``dps`` digits with
+    Solved by a dense two-phase simplex in mpmath at ``2 dps + 10`` digits with
     Bland's rule, so degenerate programs (the rank-deficient Gram matrices
     these probes are ABOUT) cannot cycle. No float64 solver is involved:
     ``backend`` is ``"mpmath-simplex"``. Inputs may be strings, mpf or
@@ -1363,7 +1363,11 @@ def solve_gram_cover_lp(c, G, b, *, dps: int = 50, dual_tol: str = "1e-30",
     flat = [v for row in G for v in row] + list(c) + list(b)
     input_precision = "float64" if any(_is_float(v) for v in flat) else "exact-or-mpf"
 
-    with mp.workdps(dps + 10):
+    # Twice the target digits: nearly equal rows or columns (symmetric data known
+    # to finitely many digits) make pivots as small as the data's own rounding, and
+    # each one loses that many digits. The tolerance below must stay above the loss,
+    # or a zero reduced cost reads as negative and the program as unbounded.
+    with mp.workdps(2 * dps + 10):
         def M(v):
             return mp.mpf(repr(float(v))) if _is_float(v) else mp.mpf(v)
 

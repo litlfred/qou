@@ -40,7 +40,8 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
-import math
+
+from fractions import Fraction as Fr
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -59,38 +60,76 @@ for _p_qp in (_Path_qp(__file__).resolve().parent,
         _sys_qp.path.insert(0, str(_p_qp))
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 
+# Exact arithmetic throughout (qou-hgm6): every value is a rational number. q0 is the exact
+# rational of its 50-digit decimal string; mu3, c3 are 4-digit ledger values; log2(3) enters only
+# through exact integer comparisons (3**N against powers of 2).
+
+
+def _dec(x: Fr, d: int) -> str:
+    """Decimal string of a rational, rounded half away from zero to d places (exact)."""
+    sign = "-" if x < 0 else ""
+    x = abs(x)
+    n = (x.numerator * 10 ** d * 2 + x.denominator) // (2 * x.denominator)
+    s = str(n).rjust(d + 1, "0")
+    return sign + (s[:-d] + "." + s[-d:] if d else s)
+
+
+def _s(x: Fr) -> str:
+    """50-decimal string of a rational (witness serialisation)."""
+    return _dec(x, 50)
+
+
+def _f(x: Fr, d: int = 6) -> str:
+    """Fixed-point display of a rational with d decimals (print only)."""
+    return _dec(x, d)
+
+
+_LOG2_3_N = 10 ** 6
+_LOG2_3_LO = Fr((3 ** _LOG2_3_N).bit_length() - 1, _LOG2_3_N)   # floor(N log2 3)/N <= log2 3
+
+
+def log2_3_exceeds(x: Fr) -> bool:
+    """Exact test log2(3) > x for a rational x > 0:  3**den > 2**num."""
+    return 3 ** x.denominator > 2 ** x.numerator
+
+
+def within_of_log2_3(x: Fr, eps: Fr) -> bool:
+    """Exact test |x - log2 3| < eps (x - eps > 0)."""
+    return log2_3_exceeds(x - eps) and not log2_3_exceeds(x + eps)
+
+
 # --- Framework constants (muon-q0 canonical computations/ layer) ---
-Q0 = float(Q_50_DIGIT_STR)       # proton pin, read by name (computations/ layer)
-H = Q0 - 1.0                     # h = q - 1
-HBAR_Q = (Q0 - 1.0) / Q0         # ℏ_q = (q-1)/q
+Q0 = Fr(Q_50_DIGIT_STR)      # proton pin, read by name (computations/ layer)
+H = Q0 - 1                       # h = q - 1
+HBAR_Q = (Q0 - 1) / Q0           # ℏ_q = (q-1)/q
 
 # --- The A=3 magnitude targets (from the option-e ledger; NOT recomputed here) ---
-MU3 = 0.4708                     # AME residual 3-body moment (additive-residual simplex, #4320)
-C3_SINGLE = 0.297                # single-trace derived Borromean H₉ cluster deficit (#4364)
+MU3 = Fr("0.4708")                     # AME residual 3-body moment (additive-residual simplex, #4320)
+C3_SINGLE = Fr("0.297")                # single-trace derived Borromean H₉ cluster deficit (#4364)
 R_STAR = MU3 / C3_SINGLE         # the missing magnitude factor
-RHO_NEEDED = 1.0 - R_STAR        # t/A that a fit would require:  (A−t)/A = r*  ⟺  t/A = 1 − r*
+RHO_NEEDED = 1 - R_STAR        # t/A that a fit would require:  (A−t)/A = r*  ⟺  t/A = 1 − r*
 
 
-def even_face_correction(rho: float) -> float:
+def even_face_correction(rho: Fr) -> Fr:
     """(A − t)/A = 1 − t/A = 1 − rho.  The multiplicative lift the Berezinian
     cross-term supplies to the bar-even (mass/C1) face."""
-    return 1.0 - rho
+    return 1 - rho
 
 
 def main() -> None:
     print(f"q0            = {Q0}")
-    print(f"h = q-1       = {H:.6f}")
-    print(f"ℏ_q = (q-1)/q = {HBAR_Q:.6f}")
+    print(f"h = q-1       = {_f(H)}")
+    print(f"ℏ_q = (q-1)/q = {_f(HBAR_Q)}")
     print(f"μ3 (AME resid, +)  = {MU3}")
     print(f"c3 (single-trace)  = {C3_SINGLE}")
-    print(f"r* = μ3/c3         = {R_STAR:.6f}")
-    print(f"log2(3)            = {math.log2(3):.6f}   (r* ≈ log2 3: flagged coincidence, Vassiliev row)")
-    print(f"ρ_needed = 1 − r*  = {RHO_NEEDED:.6f}   (the t/A a FIT would require — must be NEGATIVE, |ρ|~0.585)")
+    print(f"r* = μ3/c3         = {_f(R_STAR)}")
+    print(f"log2(3)           >= {_f(_LOG2_3_LO)} (exact lower bound, error < 1e-6)   (r* ≈ log2 3: flagged coincidence, Vassiliev row)")
+    print(f"ρ_needed = 1 − r*  = {_f(RHO_NEEDED)}   (the t/A a FIT would require — must be NEGATIVE, |ρ|~0.585)")
     print()
 
     # (2) no mixing => correction ≡ 1 (single-trace bracket)
-    corr_nomix = even_face_correction(0.0)
-    print(f"[no mixing, t=0] correction = {corr_nomix:.4f}  (≡1 → NO lift; every single-trace ingredient sits here)")
+    corr_nomix = even_face_correction(Fr(0))
+    print(f"[no mixing, t=0] correction = {_f(corr_nomix, 4)}  (≡1 → NO lift; every single-trace ingredient sits here)")
     print()
 
     # (3) natural parameter-free readings of ρ = t/A (0 free parameters each)
@@ -104,36 +143,36 @@ def main() -> None:
         "-h":              -H,
         "h^2":              H * H,
         "-h^2":            -H * H,
-        "(1+q)/2 - 1":      (1.0 + Q0) / 2.0 - 1.0,
+        "(1+q)/2 - 1":      (1 + Q0) / 2 - 1,
         "odd/even ratio":   odd_over_even,
         "-odd/even ratio": -odd_over_even,
-        "+1":               1.0,
-        "-1":              -1.0,
-        "+2":               2.0,
-        "-2":              -2.0,
+        "+1":               Fr(1),
+        "-1":              Fr(-1),
+        "+2":               Fr(2),
+        "-2":              Fr(-2),
     }
-    print("[natural parameter-free readings ρ = t/A]  correction 1−ρ  vs  r* = %.4f" % R_STAR)
+    print(f"[natural parameter-free readings ρ = t/A]  correction 1−ρ  vs  r* = {_f(R_STAR, 4)}")
     scatter = []
     for name, rho in candidates.items():
         corr = even_face_correction(rho)
-        hit = abs(corr - R_STAR) < 0.02
-        scatter.append({"reading": name, "rho": rho, "correction": corr,
-                        "abs_err_vs_rstar": abs(corr - R_STAR), "lands_rstar": hit})
+        hit = abs(corr - R_STAR) < Fr(2, 100)
+        scatter.append({"reading": name, "rho": _s(rho), "correction": _s(corr),
+                        "abs_err_vs_rstar": _s(abs(corr - R_STAR)), "lands_rstar": bool(hit)})
         flag = "  <-- lands r*!" if hit else ""
-        print(f"   ρ = {name:18s} = {rho:+.4f}   ->  correction = {corr:+.4f}{flag}")
+        print(f"   ρ = {name:18s} = {_dec(rho, 5):>9}   ->  correction = {_dec(corr, 5):>9}{flag}")
     n_hit = sum(1 for s in scatter if s["lands_rstar"])
     print(f"   => {n_hit}/{len(candidates)} natural readings land r* within 2%  "
-          f"(none = no parameter-free substrate constant sits at ρ = {RHO_NEEDED:.3f})")
+          f"(none = no parameter-free substrate constant sits at ρ = {_f(RHO_NEEDED, 3)})")
     print()
 
     # (4) the fit witness: surjectivity — pick B to hit r* exactly (Lean crossTerm_magnitude_surjective)
     # Model A = 1, C = 1, D = 1 (any nonzero); B* = A(1−r*)DC⁻¹ = 1 − r* = ρ_needed.
-    A, C, D = 1.0, 1.0, 1.0
-    B_fit = A * (1.0 - R_STAR) * D / C     # the Lean witness B = A(1−r)DC⁻¹
-    t_fit = B_fit * (1.0 / D) * C
+    A, C, D = Fr(1), Fr(1), Fr(1)
+    B_fit = A * (1 - R_STAR) * D / C     # the Lean witness B = A(1−r)DC⁻¹
+    t_fit = B_fit * (1 / D) * C
     corr_fit = (A - t_fit) / A
-    print(f"[surjectivity fit witness] B* = A(1−r*)DC⁻¹ = {B_fit:+.6f}")
-    print(f"   t* = B*·D⁻¹·C = {t_fit:+.6f}   ->  correction = (A−t*)/A = {corr_fit:.6f}  (= r*, exact)")
+    print(f"[surjectivity fit witness] B* = A(1−r*)DC⁻¹ = {_f(B_fit)}")
+    print(f"   t* = B*·D⁻¹·C = {_f(t_fit)}   ->  correction = (A−t*)/A = {_f(corr_fit)}  (= r*, exact)")
     print(f"   => magnitude reachable ONLY by pinning B to the target = a FIT (hidden DOF, Rule 14).")
     print()
 
@@ -151,22 +190,22 @@ def main() -> None:
         "computation": "a3-magnitude-berezinian-crossterm",
         "scriptFile": "a3_magnitude_berezinian_crossterm_probe.py",
         "computedAt": datetime.now(timezone.utc).isoformat(),
-        "engine": "python-float (demonstration; no high-precision needed — structural, 0 free params)",
+        "engine": "exact rational arithmetic (fractions.Fraction; q0 is the exact rational of its 50-digit string; inputs mu3, c3 are 4-digit ledger values)",
         "free_parameters": 0,
-        "inputs": {"q0": Q0, "h": H, "hbar_q": HBAR_Q,
-                   "mu3_MeV": MU3, "c3_single_trace_MeV": C3_SINGLE,
+        "inputs": {"q0": _s(Q0), "h": _s(H), "hbar_q": _s(HBAR_Q),
+                   "mu3_MeV": _s(MU3), "c3_single_trace_MeV": _s(C3_SINGLE),
                    "mu3_source": "additive-residual-simplex #4320",
                    "c3_source": "borromean-H9-magnitude-lift #4364"},
         "results": {
-            "r_star": R_STAR,
-            "log2_3": math.log2(3),
-            "r_star_is_log2_3_coincidence": abs(R_STAR - math.log2(3)) < 0.01,
-            "rho_needed_for_fit": RHO_NEEDED,
-            "correction_no_mixing": corr_nomix,
+            "r_star": _s(R_STAR),
+            "log2_3_lower_bound": _s(_LOG2_3_LO),
+            "r_star_is_log2_3_coincidence": within_of_log2_3(R_STAR, Fr(1, 100)),
+            "rho_needed_for_fit": _s(RHO_NEEDED),
+            "correction_no_mixing": _s(corr_nomix),
             "natural_readings_scatter": scatter,
             "n_natural_readings_landing_rstar": n_hit,
-            "fit_witness_B_star": B_fit,
-            "fit_witness_correction": corr_fit,
+            "fit_witness_B_star": _s(B_fit),
+            "fit_witness_correction": _s(corr_fit),
         },
         "verdict": verdict,
         "scope": "(a) scope-limited: magnitude underdetermined (free off-block), not a structural exclusion",
