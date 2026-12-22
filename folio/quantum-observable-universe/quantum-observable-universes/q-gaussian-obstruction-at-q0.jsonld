@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Bożejko–Speicher $q$-Gaussian obstruction for $q > 1$",
   "cites": [
-    "references/bozejko-speicher1991",
-    "references/simon1998"
+    "references/bozejko-speicher1991"
   ],
   "tags": [
     "q-gaussian",
@@ -26,7 +25,7 @@
     "substrate-q0",
     "obstruction"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.q_gaussian_obstruction_and_touchard_hankel_positivity",
+  "leanRef": "qou:BraidKnotOctonion.QGaussian.q_gaussian_obstruction",
   "text": "q-gaussian-obstruction-at-q0.md",
   "leanSource": "q-gaussian-obstruction-at-q0.lean",
   "provenance": "authored"
