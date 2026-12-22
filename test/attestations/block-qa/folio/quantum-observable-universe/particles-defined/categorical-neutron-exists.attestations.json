@@ -190,6 +190,23 @@
           "id": "agent:independent-review-a0b76a6c",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "e85a5f5e4e00",
+          "ts": "92cfd62d10b3",
+          "lean": "a9d7c7f06d10"
+        },
+        "result": "pass",
+        "evidence": "QOU.CategoricalNeutron.exists_in_hecke gives one coordinate vector evaluating to (s1 s2^-1)^3 in every algebra with the Hecke and braid relations, plus the two-sided inverse. The LP-stability paragraph is not in lean.ref but is proved in the same file by CategoricalNeutron.lpStable_at_zD, and the text restricts it correctly ('Among the values q > 1'). Exact recomputation gives -1301/400 and -6091/800 at q = 2, stable at 31/20, unstable at 311/200.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "milnor-amalgamated-flow": [
@@ -1013,6 +1030,23 @@
         "reviewer": {
           "kind": "agent",
           "id": "agent:independent-review-a0b76a6c",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e85a5f5e4e00",
+          "ts": "92cfd62d10b3",
+          "lean": "a9d7c7f06d10"
+        },
+        "result": "pass",
+        "evidence": "QOU.CategoricalNeutron.exists_in_hecke gives one coordinate vector evaluating to (s1 s2^-1)^3 in every algebra with the Hecke and braid relations, plus the two-sided inverse. The LP-stability paragraph is not in lean.ref but is proved in the same file by CategoricalNeutron.lpStable_at_zD, and the text restricts it correctly ('Among the values q > 1'). Exact recomputation gives -1301/400 and -6091/800 at q = 2, stable at 31/20, unstable at 311/200.",
+        "notes": "Independent read by a reviewer agent that did not write the text, after the stock closing paragraph was removed; Lean read, not recompiled.",
+        "reviewed_at": "2026-12-22T22:16:29.000Z",
+        "reviewed_sha": "366441450d2b168a0f123f53dfbee049474a9a41",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-ade06825",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
       }
