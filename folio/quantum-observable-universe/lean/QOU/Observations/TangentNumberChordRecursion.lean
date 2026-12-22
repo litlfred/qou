@@ -132,9 +132,10 @@ theorem tanSeq_functional (n : ℕ) :
     tanSeq n + ∑ m ∈ range (n + 1), (n.choose m : ℤ) * (-2) ^ (n - m) * tanSeq m
       = 0 ^ n - (-2) ^ n := by
   -- the functional `L (X^n) = arr n 0`
-  let L : ℤ[X] →ₗ[ℤ] ℤ := Polynomial.lsum (fun n => LinearMap.toSpanSingleton ℤ ℤ (arr n 0))
+  let L : ℤ[X] →+ ℤ := AddMonoidHom.mk' (fun p => p.sum fun n a => a * arr n 0) fun p q =>
+    Polynomial.sum_add_index p q _ (fun _ => zero_mul _) (fun _ _ _ => add_mul _ _ _)
   have hLX : ∀ n, L (X ^ n) = arr n 0 := fun n => by
-    simp [L, Polynomial.lsum_apply, ← Polynomial.monomial_one_right_eq_X_pow]
+    simp [L, ← Polynomial.monomial_one_right_eq_X_pow, Polynomial.sum_monomial_index]
   have hLarr : ∀ j i, L (X ^ i * (X + 1) ^ j) = arr i j := by
     intro j
     induction j with
@@ -151,9 +152,9 @@ theorem tanSeq_functional (n : ℕ) :
     | monomial n a =>
       rw [← C_mul_X_pow_eq_monomial]
       simp only [mul_comp, C_comp, pow_comp, X_comp, eval_mul, eval_C, eval_pow, eval_X]
-      rw [← smul_eq_C_mul, ← smul_eq_C_mul, map_smul, map_smul, hLX, neg_pow,
+      rw [← smul_eq_C_mul, ← smul_eq_C_mul, map_zsmul, map_zsmul, hLX, neg_pow,
         show ((-1 : ℤ[X]) ^ n * X ^ n) = ((-1 : ℤ) ^ n) • X ^ n by
-          rw [smul_eq_C_mul]; simp, map_smul, hLX]
+          rw [smul_eq_C_mul]; simp, map_zsmul, hLX]
       simp only [smul_eq_mul]
       rcases Nat.even_or_odd' n with ⟨m, rfl | rfl⟩
       · rcases Nat.eq_zero_or_pos m with rfl | h
@@ -169,9 +170,9 @@ theorem tanSeq_functional (n : ℕ) :
       simp only [mul_comp, C_comp, pow_comp, X_comp, neg_comp]
       have h0 := hLarr n 0
       rw [pow_zero, one_mul] at h0
-      rw [← smul_eq_C_mul, ← smul_eq_C_mul, map_smul, map_smul, neg_pow (X + 1 : ℤ[X]) n,
+      rw [← smul_eq_C_mul, ← smul_eq_C_mul, map_zsmul, map_zsmul, neg_pow (X + 1 : ℤ[X]) n,
         show ((-1 : ℤ[X]) ^ n * (X + 1) ^ n) = ((-1 : ℤ) ^ n) • (X + 1) ^ n by
-          rw [smul_eq_C_mul]; simp, map_smul, h0]
+          rw [smul_eq_C_mul]; simp, map_zsmul, h0]
       simp only [smul_eq_mul]
       rcases Nat.even_or_odd' n with ⟨m, rfl | rfl⟩
       · rw [pow_mul]; ring
@@ -192,7 +193,7 @@ theorem tanSeq_functional (n : ℕ) :
     refine sum_congr rfl (fun m _ => ?_)
     rw [show (X ^ m * (-2) ^ (n - m) * (n.choose m : ℤ[X]))
         = ((n.choose m : ℤ) * (-2) ^ (n - m)) • X ^ m by
-          rw [smul_eq_C_mul]; simp; ring, map_smul, hLX, smul_eq_mul]
+          rw [smul_eq_C_mul]; simp; ring, map_zsmul, hLX, smul_eq_mul]
   have binom : ∑ m ∈ range (n + 1), (n.choose m : ℤ) * (-2) ^ (n - m) * 0 ^ m = (-2) ^ n := by
     rw [sum_range_succ', sum_eq_zero (fun m _ => by simp)]; simp
   rw [hLX, expand] at key

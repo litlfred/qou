@@ -1,4 +1,4 @@
-import QOU.Observations.QCltMarkovTopWindowCumulant
+import QOU.Observations.QCltMarkovCumulantsAllOrders
 import QOU.Observations.TangentNumberChordRecursion
 
 /-!
@@ -14,7 +14,8 @@ left open in the top window of the q-CLT cumulants, `W_{2k}(k) = (-1)^{k-1} (1 -
   zigzag numbers of the Seidel–Entringer triangle, `zigzag`).
 * `crossChain_eq_topCoeff`: `N_k = k T_{2k-1} / 2^{k-1}` for every `k ≥ 1`, which was checked by exact
   computation for `k ≤ 11` before.
-* `topWindow_tangent`: hence `W_{2k}(k) = (-1)^{k-1} (1 - ε²) k T_{2k-1} / 2^{k-1}` when `δ ε = 1`.
+* Downstream, `topWindow_tangent` (`QCltMarkovTopWindowCumulant`): hence
+  `W_{2k}(k) = (-1)^{k-1} (1 - ε²) k T_{2k-1} / 2^{k-1}` when `δ ε = 1`.
 
 ## Why it holds
 
@@ -396,11 +397,5 @@ theorem crossChain_eq_topCoeff (m : ℕ) : crossChain (m + 1) = (topCoeff (m + 1
   rw [h', Int.mul_ediv_cancel_left _ (by positivity)]
 
 end Words
-
-/-- **The top window of the q-CLT cumulants in closed form**, at `δ ε = 1`. -/
-theorem topWindow_tangent {K : Type*} [Field K] {δ ε : K}
-    (T : QOU.MathlibExt.TemperleyLiebMarkov.MarkovTower δ ε) (hε : δ * ε = 1) (m : ℕ) :
-    topWindow T (m + 1) = (-1) ^ m * (1 - ε ^ 2) * (topCoeff (m + 1) : K) := by
-  rw [topWindow_eq_crossChain T hε m, crossChain_eq_topCoeff, Int.cast_natCast]
 
 end QOU.Observations.CrossingChainTangentNumbers

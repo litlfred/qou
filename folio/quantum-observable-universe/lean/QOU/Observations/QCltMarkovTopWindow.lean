@@ -30,7 +30,8 @@ At `ε = 1/δ`, with `β = 1 − δ⁻²` and `χ_i(w) = 1` when the chords of `
 expansion on the path) and `W_{2k}(k) = (−1)^{k−1} β N_k` (`topWindow_eq_crossChain`,
 `QCltMarkovTopWindowCumulant`). Then `2^{k−1} N_k = k T_{2k−1}` for every `k ≥ 1`
 (`crossChain_tangent`, `CrossingChainTangentNumbers`), so `W_{2k}(k)` is
-`(−1)^{k−1} β k T_{2k−1}/2^{k−1}` (`topWindow_tangent`, same module).
+`(−1)^{k−1} β k T_{2k−1}/2^{k−1}` (`topWindow_tangent`,
+`QCltMarkovTopWindowCumulant`).
 The probe `computations/qclt/tl_top_window_crossing_probe.py` checks the count for `k ≤ 11`,
 exactly.
 

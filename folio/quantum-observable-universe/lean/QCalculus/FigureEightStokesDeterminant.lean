@@ -3,6 +3,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import Mathlib.Tactic.LinearCombination
+import QCalculus.FigureEightRotated3DIndexConvention
 import QCalculus.FigureEightStokesQSeries
 
 /-!
@@ -17,13 +18,14 @@ and computes their constant terms. This file treats all orders in `q`.
   `q^n - 2 + q^{-n} = q^{-n} (1 - q^n)²` cancels one factor `(1 - q^n)²` of `(q;q)_n²`. For `G¹`
   the extra terms come from the weight `2m + E₁ + 2 Σ_{j ≤ n} (1 + q^j)/(1 - q^j)`, and they
   cancel because `q^{-n} (1 - q^n)² (1 + q^n)/(1 - q^n) = q^{-n} - q^n`.
-* `casoratian_eq_two`, `det_W`: the `2 × 2` determinant of two consecutive rows does not depend on
+* `casoratian_eq_two`, `det_wEntries`: the `2 × 2` determinant of two consecutive rows does not depend on
   `m`, by the recursion. As `m` grows, `G⁰_m → 1` and `G¹_m - 2m → E₁` in the `q`-adic topology,
   so the determinant is `2`. This is Theorem 9 of Garoufalidis, Gu and Mariño. Its case `m ≥ 0`
   is `QCalculus.GGMFigureEight.det_WR`, for a separate definition of the series; the Stokes
   matrices need the row `m = -1`, which is proved here for the series of the base file.
 * `stokesPlus`, `stokesMinus`, `two_smul_stokesPlus`, `two_smul_stokesMinus`: the halves exist over
-  any `R`. The weight of `G¹` is `1` plus twice a series, so `G¹ = G⁰ + 2H` and every entry of
+  any `R`. The products are those of `twoStokesPlus` and `twoStokesMinus`, written with the
+  ring-level record `Mat2` for the entries of `W` (`wEntries_eq`). The weight of `G¹` is `1` plus twice a series, so `G¹ = G⁰ + 2H` and every entry of
   `W J Wᵀ` is visibly even.
 * `det_stokesPlus`, `det_stokesMinus`: `det S^± = 1` when `2` is not a zero divisor in `R`.
 
@@ -36,6 +38,7 @@ analytic, is cited in the base file, and is not used here.
 namespace QCalculus.FigureEightStokesQSeries
 
 open PowerSeries Finset
+open QCalculus.FigureEightRotated3DIndexConvention
 
 variable (R : Type*) [CommRing R]
 
@@ -199,10 +202,14 @@ theorem casoratian_eq_two (k : ℕ) : casoratian R k = 2 := by
   rw [casoratian_eq_zero_index R (i + 1), ← casoratian_eq_zero_index R k, map_sub, sub_eq_zero] at h
   exact h
 
+/-- The entries of `W_{-1}(q)`, as the ring-level `2 × 2` record of
+`QCalculus.FigureEightRotated3DIndexConvention`. -/
+noncomputable def wEntries : Mat2 (PowerSeries R) := ⟨G R 0 0, G R 1 0, G R 0 1, G R 1 1⟩
+
+lemma wEntries_eq : wEntries R = ⟨W R 0 0, W R 0 1, W R 1 0, W R 1 1⟩ := rfl
+
 /-- **`det W_{-1}(q) = 2` to all orders in `q`**, over any commutative ring. -/
-theorem det_W : (W R).det = 2 := by
-  rw [W, Matrix.det_fin_two_of]
-  exact casoratian_eq_two R 0
+theorem det_wEntries : (wEntries R).det = 2 := casoratian_eq_two R 0
 
 /-! ### The halves `S^±` -/
 
@@ -236,52 +243,38 @@ theorem G_one_eq (k : ℕ) : G R 1 k = G R 0 k + 2 * H R k := by
   simp only [term, one_ne_zero, if_false, if_true, weight1_eq, map_ofNat]
   ring
 
-/-- Half of the symmetric matrix `W J Wᵀ`, `J = [[0, 1], [1, 0]]`. -/
-noncomputable def halfGram : Matrix (Fin 2) (Fin 2) (PowerSeries R) :=
-  !![G R 0 0 * G R 1 0, G R 0 0 * G R 0 1 + G R 0 0 * H R 1 + H R 0 * G R 0 1;
-     G R 0 0 * G R 0 1 + G R 0 0 * H R 1 + H R 0 * G R 0 1, G R 0 1 * G R 1 1]
+/-- Half of the symmetric product `W J Wᵀ`, `J` the exchange of the two columns. -/
+noncomputable def halfGram : Mat2 (PowerSeries R) :=
+  ⟨G R 0 0 * G R 1 0, G R 0 0 * G R 0 1 + G R 0 0 * H R 1 + H R 0 * G R 0 1,
+   G R 0 0 * G R 0 1 + G R 0 0 * H R 1 + H R 0 * G R 0 1, G R 0 1 * G R 1 1⟩
 
-lemma gram_aux {A : Type*} [CommRing A] (a b x y : A) :
-    !![a, a + 2 * x; b, b + 2 * y] * !![0, 1; 1, 0] * (!![a, a + 2 * x; b, b + 2 * y]).transpose
-      = (2 : A) • !![a * (a + 2 * x), a * b + a * y + x * b;
-                     a * b + a * y + x * b, b * (b + 2 * y)] := by
-  rw [Matrix.eta_fin_two (!![a, a + 2 * x; b, b + 2 * y]).transpose]
-  simp only [Matrix.mul_fin_two, Matrix.smul_of, Matrix.smul_cons, Matrix.smul_empty, smul_eq_mul,
-    Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  congr 1
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp <;> ring
+/-- `S⁺(q)`, with entries formal power series over any commutative ring. -/
+noncomputable def stokesPlus : Mat2 (PowerSeries R) :=
+  Mat2.mul (Mat2.mul ⟨0, 1, 1, 1⟩ (halfGram R)) ⟨0, -1, 1, 2⟩
 
-lemma W_J_W_transpose :
-    W R * cst R !![0, 1; 1, 0] * (W R).transpose = (2 : PowerSeries R) • halfGram R := by
-  have hJ : cst R !![0, 1; 1, 0] = !![0, 1; 1, 0] := by
-    ext i j : 1
-    fin_cases i <;> fin_cases j <;> simp [cst]
-  rw [hJ, W, halfGram, G_one_eq, G_one_eq]
-  exact gram_aux _ _ _ _
+/-- `S⁻(q)`, with entries formal power series over any commutative ring. -/
+noncomputable def stokesMinus : Mat2 (PowerSeries R) :=
+  Mat2.mul (Mat2.mul ⟨-1, -1, 0, 1⟩ (halfGram R)) ⟨1, 0, -2, 1⟩
 
-/-- `S⁺(q)` as a matrix of formal power series over any commutative ring. -/
-noncomputable def stokesPlus : Matrix (Fin 2) (Fin 2) (PowerSeries R) :=
-  cst R !![0, 1; 1, 1] * halfGram R * cst R !![0, -1; 1, 2]
+/-- **Integrality of `S⁺`.** The cleared product `2 S⁺` of the sector matrices is twice a record
+with entries in `R⟦q⟧`. -/
+theorem two_smul_stokesPlus :
+    (stokesPlus R).smul 2 = ggmClearedStokesPlus (wEntries R) := by
+  simp only [stokesPlus, halfGram, wEntries, ggmClearedStokesPlus, Mat2.mul, Mat2.trp, Mat2.smul,
+    G_one_eq]
+  congr 1 <;> ring
 
-/-- `S⁻(q)` as a matrix of formal power series over any commutative ring. -/
-noncomputable def stokesMinus : Matrix (Fin 2) (Fin 2) (PowerSeries R) :=
-  cst R !![-1, -1; 0, 1] * halfGram R * cst R !![1, 0; -2, 1]
-
-/-- **Integrality of `S⁺`.** The doubled matrix of the base file is twice a matrix over `R⟦q⟧`. -/
-theorem two_smul_stokesPlus : (2 : PowerSeries R) • stokesPlus R = twoStokesPlus R := by
-  have h := W_J_W_transpose R
-  unfold stokesPlus twoStokesPlus
-  rw [← Matrix.smul_mul, ← Matrix.mul_smul, ← h]
-  simp only [Matrix.mul_assoc]
+/-- The cleared product `2 S⁻`, the factors of `twoStokesMinus` in the base file, for the ring-level
+record. -/
+def clearedStokesMinus {A : Type*} [CommRing A] (w : Mat2 A) : Mat2 A :=
+  Mat2.mul (Mat2.mul (Mat2.mul (Mat2.mul ⟨-1, -1, 0, 1⟩ w) ⟨0, 1, 1, 0⟩) w.trp) ⟨1, 0, -2, 1⟩
 
 /-- **Integrality of `S⁻`.** -/
-theorem two_smul_stokesMinus : (2 : PowerSeries R) • stokesMinus R = twoStokesMinus R := by
-  have h := W_J_W_transpose R
-  unfold stokesMinus twoStokesMinus
-  rw [← Matrix.smul_mul, ← Matrix.mul_smul, ← h]
-  simp only [Matrix.mul_assoc]
+theorem two_smul_stokesMinus :
+    (stokesMinus R).smul 2 = clearedStokesMinus (wEntries R) := by
+  simp only [stokesMinus, halfGram, wEntries, clearedStokesMinus, Mat2.mul, Mat2.trp, Mat2.smul,
+    G_one_eq]
+  congr 1 <;> ring
 
 variable {R}
 
@@ -298,20 +291,17 @@ theorem halfCasoratian_eq_one (h2 : IsLeftRegular (2 : R)) :
   rw [coeff_C_mul, coeff_C_mul] at hi
   exact h2 hi
 
-/-- `det (W J Wᵀ / 2) = -1`: it is minus the square of the halved determinant. -/
-theorem det_halfGram (h2 : IsLeftRegular (2 : R)) : (halfGram R).det = -1 := by
-  have h := halfCasoratian_eq_one h2
-  rw [halfGram, Matrix.det_fin_two_of, G_one_eq, G_one_eq]
-  linear_combination -(G R 0 0 * H R 1 - H R 0 * G R 0 1 + 1) * h
-
-/-- **`det S⁺ = 1` to all orders in `q`**, e.g. over `ℤ`. -/
+/-- **`det S⁺ = 1` to all orders in `q`**, e.g. over `ℤ`. The determinant of the half of `W J Wᵀ`
+is minus the square of the halved determinant. -/
 theorem det_stokesPlus (h2 : IsLeftRegular (2 : R)) : (stokesPlus R).det = 1 := by
-  rw [stokesPlus, Matrix.det_mul, Matrix.det_mul, det_halfGram h2]
-  simp [cst, Matrix.det_fin_two]
+  have h := halfCasoratian_eq_one h2
+  simp only [stokesPlus, halfGram, Mat2.mul, Mat2.det, G_one_eq]
+  linear_combination (G R 0 0 * H R 1 - H R 0 * G R 0 1 + 1) * h
 
 /-- **`det S⁻ = 1` to all orders in `q`**, e.g. over `ℤ`. -/
 theorem det_stokesMinus (h2 : IsLeftRegular (2 : R)) : (stokesMinus R).det = 1 := by
-  rw [stokesMinus, Matrix.det_mul, Matrix.det_mul, det_halfGram h2]
-  simp [cst, Matrix.det_fin_two]
+  have h := halfCasoratian_eq_one h2
+  simp only [stokesMinus, halfGram, Mat2.mul, Mat2.det, G_one_eq]
+  linear_combination (G R 0 0 * H R 1 - H R 0 * G R 0 1 + 1) * h
 
 end QCalculus.FigureEightStokesQSeries
