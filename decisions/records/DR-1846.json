@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1846",
+  "status": "decided",
+  "kind": "change-set",
+  "title": "Add eight newer Hecke-algebra results and their text to that pull request",
+  "decides": "Add eight newer results to the pull request you just approved?",
+  "statement": "The pull request for issue #17447 also carries the changed text of eight blocks (the Markov trace on all strands, the map δ_q, the trace at q = 1, the audible blocks, the full twist, the recipe and the recursion for the Markov weights, the Frobenius Casimir of H_3), with two further results in Lean only. Three placeholder Lean files are replaced and their old versions are copied to the recycle bin. Merging is a separate decision.",
+  "topics": [
+    "decision-cards",
+    "lean"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:backlog-lane-2-evening",
+      "name": "Backlog lane 2 (evening) thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add them with the text",
+      "chosen": true
+    },
+    {
+      "label": "Add the Lean only",
+      "chosen": false
+    },
+    {
+      "label": "Keep them separate",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg46kSE9uJCNcwLjJ5ksXVUq"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "issue",
+      "ref": "#17447",
+      "url": "https://github.com/litlfred/qou/issues/17447"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Add eight newer Hecke-algebra results and their text to that pull request",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "backlog-lane-2-evening",
+        "displayName": "Backlog lane 2 (evening) thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

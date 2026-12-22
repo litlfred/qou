@@ -245,7 +245,6 @@ via a sibling codemod
 
 ```lean
 volume     := 2.029883212819307  -- :leanval[Vol_4_1]{precision=15}
-mostow_gap := 0.5                -- :leanval[mostow_gap_4_1]{precision=1}
 show (0 : ℝ) < 2.029883212819307  -- :leanval[Vol_4_1]{precision=15}
 ```
 
