@@ -478,3 +478,25 @@ weak (a_vol∞ 15.379 against about 15.70), and the surface cost about 4.8 % too
 Neither number is used. This is the same volume-and-surface pairing that gap 3's T10 found at c_fcc. So the next
 derivation targets are the A → ∞ volume limit and the Wulff surface. Coulomb is no longer the lead: with the double
 count removed, the Coulomb is consistent with the data.
+
+## 19. Where ⁴He's offset sits (a reading of the stored witnesses; no new code, no preregistered prediction)
+
+The producer's ⁴He is B = b_K4^TFCG + (3/4)·w_tet − E_C(2, 4): the tetrahedron polynomial, plus half the Kramers pair
+scale, minus the Coulomb. The nuclear part is the same in every arm: 30.085 + (0.572 − 0.894) = **29.763 MeV**. Only
+E_C changes:
+
+| Arm | E_C(⁴He), MeV | B(⁴He) − AME, MeV |
+|---|---|---|
+| P (single Yukawa) | +0.660 | +0.807 |
+| WXLT (Z(Z−1) + Slater) | −0.322 | +1.789 |
+| WXLT-Z2 (Z² + Slater) | +0.250 | +1.218 |
+| Two protons in one orbital, Hartree–Fock exact | +0.572 | +0.895 |
+
+* **For two protons, the exact answer is the pair count.** With two spin-paired protons in one orbital, the Hartree term
+  is 2J and the Fock exchange is exactly −J. That leaves E_C = J, the site sum's one pair: 0.572 MeV. The Slater
+  local-density exchange gives −0.894 for this case, 56 % too much. Local-density exchange is known to be poor for
+  very few particles. So WXLT-Z2 is right in structure but undercounts ⁴He's Coulomb by 0.32 MeV. In heavy nuclei the
+  Slater form is close to exact exchange.
+* **The nuclear part is about 0.9 MeV too large.** With E_C = J, ⁴He still sits +0.895 MeV (3.1 %) above AME. That
+  excess is in b_K4^TFCG + (3/4)w_tet, the K4 singlet that production uses too: production's +0.81 is the same excess
+  less its larger Yukawa E_C. It is the next ⁴He lead, and it is a light-sector derivation, not a bulk one.
