@@ -7,7 +7,13 @@ export default remark({
   uses: ["thm:equatorial-polar-kinetic-and-simplicial-hodge"],
   cites: ["eckmann1944", "horak-jost2013"],
   tags: ["simplicial-hodge", "fluid-dynamics"],
+  lean: { ref: "qou:QOU.FluidDynamics.SimplicialHodgeLaplacian.trace_laplacian_succ" },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "Formalised (bean qou-hd2t). The Lean module `QOU.FluidDynamics.SimplicialHodgeLaplacian` defines the signed coboundary of a finite simplicial complex over any commutative ring, proves $\\delta\\delta = 0$ and the adjointness of the codifferential, and computes the diagonal entries (`laplacian_zero_diagonal`, `laplacian_succ_diagonal`) and the traces (`trace_laplacian_zero`, `trace_laplacian_succ`, with $3F + 4N_\\alpha$ and the hollow $3F$ as cases). This supersedes the 2026-12-18 note.",
+    },
     {
       kind: "status",
       date: "2026-12-18",
