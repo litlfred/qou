@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T20:22:55Z
-updated_at: 2026-12-22T15:41:35Z
+updated_at: 2026-12-22T17:46:07Z
 parent: qou-9nnz
 ---
 
@@ -111,3 +111,6 @@ _2026-12-22T15:07:52Z_ — Claimed by claude/project-thread-y44opg (drain round 
 PR litlfred/qou#17378 (issue #17377), head 9a5f460939: 9 probes read qou_substrate Q_NEUTRON_MEV_STR instead of "0.78233340931" (no output moves). Also found: q5pf batch 6 (7821049c34a, 2026-12-19) left 25 producers dying on `No module named codata_constants`; fixed by adding computations/substrate to sys.path. Four witnesses are stale on main for other reasons (l1-ceiling-d-frame-remeasure, electron-mass-origin, qbeta-binding-law-options, qbeta-network-dispersal-threshold) — not re-committed; need their own refresh.
 Vol(4_1) copies reviewed: 20 files carry the literal; 16 are cross-checks against a computed 2·Cl₂(π/3) or comments, 1 is the SnapPy float expected value (atom_branch, kept), 1 is a PSLQ candidate (sleak), 2 are exploratory sympy inputs (generation_length_scale, generation_partition_functions) at 16 digits beside an unnamed 12-digit census volume 2.989120282930. Left as is: no output reaches a witness at a precision the truncation affects. Open PRs on this bean: #17323, #17332, #17378.
 Checked against qou `main` at `b8421f26e5`.
+
+## 2026-12-22 — #17378 merged; follow-up witnesses (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+The four witnesses left stale by the batch-6 crash are refreshed in PR litlfred/qou#17446. The value moves are not from q5pf: l1 ceilings from the qou-92u9 chi regen; electron-mass P1 and tau_n from the vev sigma=+1 ruling.
