@@ -260,3 +260,20 @@ Also report the median r_α of WXLT with ⁴He set to AME (the ⁴He part remove
 * P3: with ⁴He at AME, WXLT's median r_α stays above +1.5 MeV in every band, so ⁴He alone does not explain Q_α.
 * If P1 and P2 hold, Q_α asks for an f about 10–15 % smaller than the site sum, while the mirror energies ask for the
   site sum's f. That conflict is an A-range question: the mirrors cover A ≤ 75, the α emitters A ≥ 100.
+
+## Addendum 11: self-consistent Coulomb (arm WXLT-Z2), owner card 2026-12-22 09:25Z "Draft PR + Z-squared Coulomb arm", pushed before it runs
+
+D4 (RESULTS §16) found the proton self-energy removed twice: once by the pair count Z(Z−1) of the site sum, and again
+by the Slater exchange, which is a local-density Fock term and cancels the self-energy of a Z² Hartree term. The
+consistent derived form keeps the exchange and restores the Hartree count:
+E_C = Z²·f(A) + E_x^Slater(Z, A) for Z ≥ 2, with f(A) = S(A)/(A(A−1)) the site sum's per-pair factor (= E_C^site(2, A)/2).
+A single proton keeps E_C = 0, its exact value. Every other term is as in WXLT. Nothing is fitted.
+
+**Predictions** (WXLT: binding 1.24 %, Q_α 54.0 %, Q_β 14.9 %, signed dB −8.0 / −19.8 / −30.2 MeV):
+* E_C(⁴He) goes from −0.32 to +0.25 MeV, so ⁴He's model binding falls by 0.57 MeV, to +1.22 above AME.
+* The D3 median r_α falls by 0.6–0.9 MeV in every band: ⁴He accounts for 0.57, and the parent-to-daughter
+  2f + (Z−2)Δf for about 0.2.
+* The Q_α median falls by at least 4 points below WXLT's 54.0 %. **This is the pass bar.**
+* Q_β moves by under 1.5 points, since the isobar step changes by only f ≈ 0.1 MeV.
+* Binding worsens. The signed dB moves down by about Z·f, roughly −3 / −6 / −9 MeV by band, so the binding median
+  rises above WXLT's 1.24 %. That cost is recorded, not used to choose.
