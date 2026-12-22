@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:47Z
-updated_at: 2026-12-22T16:45:00Z
+updated_at: 2026-12-22T16:30:05Z
 parent: qou-pcit
 ---
 
@@ -34,3 +34,8 @@ Still open against the block's wording ("any tensor product of finite-dimensiona
 ## 2026-12-22 — proved, waiting for the PR (branch claude/project-thread-ulzdgk, ab3fb1d80, issue #17388)
 `QOU.Mass.QuantumSl2.Alg.finiteDim_braiding` and `finiteDim_yang_baxter` (BraidKnotOctonion/QuantumSl2FiniteDimBraiding.lean): R-matrix, hexagons and the braid group action on tensor powers of every finite-dimensional type-1 U_q(sl2)-module, q not a root of unity. Ring-level core: QuantumSl2WeightRMatrix.lean, QuantumSl2WeightBraidAction.lean. Standard axioms only.
 Still open: the universal R as an element of the completed tensor square (only its action on modules is built).
+
+## 2026-12-22 — universal R constructed (branch claude/project-thread-ulzdgk, e128f23f2, issue #17388)
+`universalR_quasitriangular` (BraidKnotOctonion/QuantumSl2UniversalR.lean, 480 lines): one element of the completed tensor square `Hat2` = compatible families over pairs of weight algebras; unit, R Δ(x) = Δ^op(x) R for every x of the completion, both hexagons, Yang-Baxter. Block theorem: `rMatrix_braiding_structure`. Standard axioms only.
+Not proved: that U_q(sl2) embeds in `Hat1`; the h-adic completion is not used.
+The PR waits on the owner's card.
