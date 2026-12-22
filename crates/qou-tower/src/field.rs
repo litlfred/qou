@@ -26,7 +26,7 @@ pub trait ExactField {
     /// `a⁻¹`, or `None` for `a = 0`.
     fn inv(&self, a: &Self::Elem) -> Option<Self::Elem>;
     /// The image of a rational, or `None` if its denominator vanishes here.
-    fn from_rational(&self, r: &BigRational) -> Option<Self::Elem>;
+    fn embed(&self, r: &BigRational) -> Option<Self::Elem>;
 
     /// `a = 0`.
     fn is_zero(&self, a: &Self::Elem) -> bool {
@@ -66,7 +66,7 @@ impl ExactField for Rationals {
     fn inv(&self, a: &BigRational) -> Option<BigRational> {
         (!a.is_zero()).then(|| a.recip())
     }
-    fn from_rational(&self, r: &BigRational) -> Option<BigRational> {
+    fn embed(&self, r: &BigRational) -> Option<BigRational> {
         Some(r.clone())
     }
 }
@@ -95,7 +95,7 @@ impl ExactField for PrimeField {
     fn inv(&self, a: &u32) -> Option<u32> {
         inv_mod(*a, self.0)
     }
-    fn from_rational(&self, r: &BigRational) -> Option<u32> {
+    fn embed(&self, r: &BigRational) -> Option<u32> {
         rational_mod_p(r, self.0)
     }
 }

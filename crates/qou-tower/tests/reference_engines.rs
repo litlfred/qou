@@ -17,7 +17,7 @@ fn lift(kernel: impl Fn(PrimeField, u32) -> Option<u32>) -> BigRational {
     let l = lift_vector(
         |p| {
             let f = PrimeField(p);
-            Some(vec![kernel(f, f.from_rational(&q)?)?])
+            Some(vec![kernel(f, f.embed(&q)?)?])
         },
         &primes_31(64),
     );

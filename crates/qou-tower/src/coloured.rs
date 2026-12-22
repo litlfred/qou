@@ -40,6 +40,9 @@ pub struct Letter<E> {
     pub minus: E,
 }
 
+/// One sparse row per basis vector.
+type Rows<E> = Vec<Vec<(usize, E)>>;
+
 /// The path basis of `V_k^{⊗n}`, with the action of σ_g and σ_g⁻¹ on it.
 #[derive(Clone, Debug)]
 pub struct ColouredPaths<F: ExactField> {
@@ -47,7 +50,7 @@ pub struct ColouredPaths<F: ExactField> {
     strands: usize,
     paths: Vec<Vec<usize>>,
     /// `rows[2g][j]` is row `j` of ρ(σ_g), and `rows[2g + 1][j]` that of ρ(σ_g⁻¹).
-    rows: Vec<Vec<Vec<(usize, F::Elem)>>>,
+    rows: Vec<Rows<F::Elem>>,
     /// `[m]` for `m ≥ 0`.
     qint: Vec<F::Elem>,
 }
@@ -63,7 +66,7 @@ struct Racah<'a, F: ExactField> {
 }
 
 fn admissible(a: usize, b: usize, c: usize) -> bool {
-    (a + b + c) % 2 == 0 && a.abs_diff(b) <= c && c <= a + b
+    (a + b + c).is_multiple_of(2) && a.abs_diff(b) <= c && c <= a + b
 }
 
 impl<F: ExactField> Racah<'_, F> {
@@ -156,7 +159,7 @@ impl<F: ExactField> ColouredPaths<F> {
         let eigen = (0..=k)
             .map(|c| {
                 let pair = [f.pow(q, c * (c + 1)), f.pow(&qi, c * (c + 1))];
-                if (k - c) % 2 == 0 { pair } else { pair.map(|v| f.neg(&v)) }
+                if (k - c).is_multiple_of(2) { pair } else { pair.map(|v| f.neg(&v)) }
             })
             .collect::<Vec<_>>();
 
