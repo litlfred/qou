@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ktne",
+  "dcterms:title": "Session: Bohr model, Zeeman and g = 2 (PR #14740)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-15T13:37:08Z",
+  "dcterms:modified": "2026-12-15T16:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ktne--session-bohr-model-zeeman-and-g-2-pr-14740.md"
+  },
+  "dcterms:description": "Owner card 2026-12-15 'A, B, then C (g = 2 from Dirac)'. Draft PR #14740, issue #14739. Lean: BohrModel, ZeemanLande, OddDiracCurvature, TwistedCellDirac. Gaps of the Bohr model are the tasks below plus qou-ezhl (reciprocal law, K = τ(4C+1)). Next: Dirac-Coulomb fine structure.\n\n## Filed 2026-12-15\n\nFiled under milestone qou-0uga (Physics scope (SM / eightfold way)) in the round-3 unfiled sweep (thread \"Drain figure and chore backlogs\")."
+}

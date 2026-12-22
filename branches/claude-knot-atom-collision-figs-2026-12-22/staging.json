@@ -1,0 +1,23 @@
+{
+  "branch": "claude/knot-atom-collision-figs-2026-12-22",
+  "sha": "c5075a4",
+  "built": "2026-12-22T11:20:21Z (built locally by an agent)",
+  "pr": "17124",
+  "prUrl": "https://github.com/litlfred/qou/pull/17124",
+  "branchUrl": "https://github.com/litlfred/qou/tree/claude/knot-atom-collision-figs-2026-12-22",
+  "issue": null,
+  "issueUrl": null,
+  "runUrl": "https://github.com/litlfred/qou/commit/c5075a4bd77c45c15bd4e477c5dd117f3acbd08a",
+  "checksUrl": null,
+  "mainSite": "https://litlfred.github.io/qou",
+  "beforeRef": "main",
+  "mainPagesKnown": true,
+  "newPages": [
+    "en/beans/qou-dmte/index.html",
+    "en/beans/qou-fh47/index.html",
+    "en/beans/qou-ftqw/index.html",
+    "en/beans/qou-hpwf/index.html",
+    "en/beans/qou-k63a/index.html",
+    "en/beans/qou-xb2h/index.html"
+  ]
+}

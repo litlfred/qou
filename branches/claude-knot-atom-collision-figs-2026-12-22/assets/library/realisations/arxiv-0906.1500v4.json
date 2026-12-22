@@ -1,0 +1,84 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-0906.1500v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-0906.1500v4#lemma:7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "7",
+    "pages": "16-19",
+    "block": "lem-sec-018-01"
+   },
+   {
+    "claim": "arxiv-0906.1500v4#lemma:9",
+    "kind": "lemma",
+    "status": "none",
+    "number": "9",
+    "pages": "16-19",
+    "block": "lem-sec-018-03"
+   },
+   {
+    "claim": "arxiv-0906.1500v4#lemma:10",
+    "kind": "lemma",
+    "status": "none",
+    "number": "10",
+    "pages": "16-19",
+    "block": "lem-sec-018-04"
+   },
+   {
+    "claim": "arxiv-0906.1500v4#lemma:11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "11",
+    "pages": "16-19",
+    "block": "lem-sec-018-05"
+   },
+   {
+    "claim": "arxiv-0906.1500v4#lemma:15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "15",
+    "pages": "23-25",
+    "block": "lem-sec-026-01"
+   },
+   {
+    "claim": "arxiv-0906.1500v4#proposition:16",
+    "kind": "proposition",
+    "status": "none",
+    "number": "16",
+    "pages": "26-29",
+    "block": "prop-sec-030-01"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {
+   "remark": 3
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/mass-theory",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c5075a4bd77c45c15bd4e477c5dd117f3acbd08a/folio/quantum-observable-universe/mass-theory"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Twisted Alexander invariant and non-abelian Reidemeister torsion for hyperbolic three-manifolds",
+  "reference": "dubois-yamaguchi2012",
+  "authors": [
+   "Jérôme Dubois",
+   "Yoshikazu Yamaguchi"
+  ],
+  "issued": "2012",
+  "url": "https://arxiv.org/abs/0906.1500"
+ }
+}

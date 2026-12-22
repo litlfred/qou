@@ -1,0 +1,170 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0611399v4",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0611399v4#conjecture:",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "2"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:2.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.3",
+    "pages": "3-6"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:2.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.5",
+    "pages": "3-6"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:2.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.7",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#proposition:2.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "2.8",
+    "pages": "6-7"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:3.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.4",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:3.6",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.6",
+    "pages": "8-13"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#lemma:3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.7",
+    "pages": "8-13"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#proposition:3.8",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.8",
+    "pages": "8-13"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:3.9",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.9",
+    "pages": "8-13"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "8-13"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#lemma:3.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.11",
+    "pages": "8-13"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#proposition:4.1",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.1",
+    "pages": "13-14"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#conjecture:4.3",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "4.3",
+    "pages": "14-16"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#conjecture:",
+    "kind": "conjecture",
+    "status": "none",
+    "pages": "14-16"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:4.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.7",
+    "pages": "14-16"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:4.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.7",
+    "pages": "14-16"
+   },
+   {
+    "claim": "arxiv-math-0611399v4#theorem:4.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "4.8",
+    "pages": "14-16"
+   }
+  ],
+  "tally": {
+   "none": 20
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/quantum-networks-and-entanglement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/c5075a4bd77c45c15bd4e477c5dd117f3acbd08a/folio/quantum-observable-universe/quantum-networks-and-entanglement"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "$6j$-symbols, hyperbolic structures and the volume conjecture",
+  "reference": "costantino2007",
+  "authors": [
+   "Francesco Costantino"
+  ],
+  "issued": "2007",
+  "url": "https://arxiv.org/abs/math/0611399"
+ }
+}
