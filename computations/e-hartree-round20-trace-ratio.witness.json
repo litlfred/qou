@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:49:50.525597+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:08:43.168530+00:00",
+  "commitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
   "assertions": [
     {
       "name": "chi_(2,2)(dressed, m=5) = h(q^2+q^-2)^2 (round-19 K-shell value)",
@@ -34,11 +34,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 366,
+  "durationMs": 1395,
   "computation": "e-hartree-round20-trace-ratio",
   "scriptFile": "e_hartree_round20_trace_ratio.py",
-  "scriptHash": "36893fd0b1c1",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "5f2df9526db8",
+  "scriptCommitSha": "1c09c4ee81f3c5087d1fb090c47c3367f4473b77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,15 +46,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
