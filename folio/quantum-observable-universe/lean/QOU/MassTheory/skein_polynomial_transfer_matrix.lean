@@ -6,12 +6,13 @@ import Mathlib.Data.Nat.Choose.Basic
 /-!
 # QOU.Archimedean.skein_polynomial_transfer_matrix
 
-**Placeholder canonical** for content block at
-[`quantum-observable-universe/archimedean-universe/skein-polynomial-transfer-matrix.ts`](quantum-observable-universe/archimedean-universe/skein-polynomial-transfer-matrix.ts).
-
-The full Lean statement is pending; this stub exists so the
-`lean.ref` URI `qou:QOU.Archimedean.skein_polynomial_transfer_matrix` resolves to a real declaration in the `qou`
-Lake package.
+**Superseded.** The class below takes the factorisation, the degree bound and
+the multiplication count as fields, so the theorem returns its own assumptions
+and proves nothing. The degree bound it assumes, `A² − 1`, is also not the
+proved one. The proof is `QOU.Archimedean.SkeinTransfer.skein_transfer_matrix_product`
+in `mass-theory/skein-polynomial-transfer-matrix.lean` (span at most
+`(A − 1)(A + 3)`), which the block
+`prop:skein-polynomial-transfer-matrix` cites. Use that one.
 -/
 
 namespace QOU.Archimedean

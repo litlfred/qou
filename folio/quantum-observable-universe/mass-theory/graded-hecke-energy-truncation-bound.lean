@@ -28,6 +28,9 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Nat.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Order.Interval.Finset.Defs
+import Mathlib.Data.Int.Interval
+import Mathlib.Tactic.Linarith
 
 namespace QOU.BraidsAndKnots
 
@@ -124,13 +127,15 @@ theorem graded_hecke_energy_finite_support
     `β_K` is replaced by an enumeration over at most
     `ℓ(K, q_0) + 1` effective grades.
 
-    Schematic statement: the work bound depends on the confinement
-    level instance, not on `p(n)`.  Quantitative speedup table is
-    in the `.md` companion. -/
+    Statement: for every mass spectrum of `K` there is a finite set of
+    grades that contains the whole support and has at most `ℓ(K, q_0) + 1`
+    elements.  The number of partitions `p(n)` does not enter.  The
+    speedup table is in the `.md` companion. -/
 theorem graded_hecke_energy_work_bound
-    (K : Type*) [c : ConfinementLevel K] [GradedMarkovTraceDescent K] :
-    -- The number of effective grades is `c.level + 1`.
-    ∃ N : ℕ, N ≤ c.level + 1 := by
-  exact ⟨0, Nat.zero_le _⟩
+    (K : Type*) [c : ConfinementLevel K] [GradedMarkovTraceDescent K]
+    (P : MassSpectrum K) :
+    ∃ s : Finset ℤ, s.card ≤ c.level + 1 ∧ ∀ k : ℤ, P.coeffs k ≠ 0 → k ∈ s := by
+  refine ⟨Finset.Icc 0 (c.level : ℤ), by simp, fun k hk => ?_⟩
+  exact Finset.mem_Icc.mpr (graded_hecke_energy_finite_support K P k hk)
 
 end QOU.BraidsAndKnots
