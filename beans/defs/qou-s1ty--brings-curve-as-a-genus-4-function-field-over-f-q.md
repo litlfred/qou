@@ -4,8 +4,9 @@ $schema: bean/1.0.0
 title: Bring's curve as a genus-4 function field over F_q in Lean
 status: in-progress
 type: task
+priority: normal
 created_at: 2026-12-22T23:26:27Z
-updated_at: 2026-12-22T23:26:27Z
+updated_at: 2026-12-22T23:49:48Z
 parent: qou-pcit
 blocking:
     - qou-8e6n
@@ -19,3 +20,8 @@ Proved, no sorry, standard axioms: for every field k with 10 nonzero there is a 
 - [x] genus 4 in Lean for every characteristic except 2 and 5
 - [ ] ported into qou after the owner's card
 - [ ] OneFieldLowerBound discharged, so IsWeilZeta is unconditional
+
+
+
+## 2026-12-22 23:5xZ
+K12-K14: genus over subconstants; K(s) has genus 0; characteristic 5 gives k(s), characteristic 2 gives k(omega)(s); IsBring.genus_eq_four_iff: genus 4 iff 10 nonzero. IsWeilZeta for Bring's curve now needs only PlacesDecidable (W9).

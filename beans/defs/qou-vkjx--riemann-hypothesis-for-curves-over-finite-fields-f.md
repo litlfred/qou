@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-22T23:02:37Z
-updated_at: 2026-12-22T23:05:48Z
+updated_at: 2026-12-22T23:49:47Z
 parent: qou-pcit
 blocking:
     - qou-8e6n
@@ -25,3 +25,8 @@ W1–W4 compile in the project folder. Only a lower bound is needed, one-sided, 
 ## 2026-12-22 — W1–W8 compile in the project folder (session_01Qmmkt6Zw27qmx77N15X63w)
 
 Sorry-free on the standard axioms; see W-README.md there. curveRH_of_oneField: the Riemann hypothesis for every finite separable F over F_q(x), and isWeilZeta_of_oneField: IsWeilZeta in genus 4, both from one hypothesis, OneFieldLowerBound (W7), which is work package 4 (qou-lwb4). Remaining: prove that input and pass it in; owner's card; port. Not covered: that Bring's curve over F_q is a function field of genus 4.
+
+
+
+## 2026-12-22 23:5xZ
+OneFieldLowerBound is now proved from the lower-bound thread's lowerBound (G1-G11): W9 oneFieldLowerBound, curveRH (every function field over a finite field), isWeilZeta, IsBring.isWeilZeta. One hypothesis remains, PlacesDecidable (equality of places decidable), kept as a hypothesis by the local-classical rule. Axioms propext, Classical.choice, Quot.sound; no sorry. In the project folder only; port needs an owner card.
