@@ -1,6 +1,14 @@
 {
   "$schema": "folio-reference/v1",
   "id": "klein1884ikosaeder",
+  "library": {
+    "docId": "klein1884-ikosaeder",
+    "dir": "library/klein1884-ikosaeder",
+    "pdf": "library/klein1884-ikosaeder/klein1884-ikosaeder.pdf",
+    "stage": "sections",
+    "pages": 270,
+    "sections": 133
+  },
   "type": "book",
   "title": "Vorlesungen ueber das Ikosaeder und die Aufloesung der Gleichungen vom fuenften Grade",
   "author": [
@@ -17,5 +25,5 @@
     ]
   },
   "container-title": "Teubner, Leipzig",
-  "note": "Public domain scan (no text layer). Icosahedral invariants; D4/Klein reading of V4 axes. Staged only. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou)."
+  "note": "Public domain scan (no text layer). Icosahedral invariants; D4/Klein reading of V4 axes. Staged only. ACCESS: PDF held by owner, light-ingested 2026-12-06 (bib entry only; no PDF in public qou). PDF library/klein1884-ikosaeder/."
 }
