@@ -2,13 +2,13 @@
 # qou-b7vr
 $schema: bean/1.0.0
 title: 'convergence_safe_vhat_tower: vhat_bar is not the bar image — chain keeps the unbarred h'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T07:36:35Z
-updated_at: 2026-12-22T11:32:44Z
+updated_at: 2026-12-22T13:43:36Z
 parent: qou-v2om
 ---
 
@@ -93,3 +93,7 @@ _2026-12-22T11:11:58Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 fix (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Fixed in PR #17223** (issue #17222), on the owner's card "Fix the three defects, keep rest". Close when it merges.
 Checked against qou `main` at `6395eb2455`.
+
+## 2026-12-22 — fixed and merged (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+PR #17223 merged (issue #17222). **Completed.**
+Checked against qou `main` at `fdee86f009`.
