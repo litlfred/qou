@@ -65,8 +65,6 @@ for _p in (
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 
-mp.mp.dps = 80
-
 import qbeta_e0  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
@@ -382,8 +380,12 @@ def evaluate_pin(
 
 
 def main() -> int:
+    with mp.workdps(max(WORKING_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     t0 = time.time()
-    mp.mp.dps = WORKING_DPS
 
     q_proton = q_at(WORKING_DPS)
     q_muon = q_muon_at(WORKING_DPS)

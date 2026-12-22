@@ -21,10 +21,10 @@ import two_term_engine as E  # noqa: E402
 from sympy import Rational, factor, simplify, symbols, sympify  # noqa: E402
 import mpmath as mp  # noqa: E402
 
-mp.mp.dps = 70
 from q_parameter import Q_MP  # noqa: E402
 
-Q0 = mp.mpf(Q_MP)  # proton pin, read from the registry (was a truncated 17-digit literal)
+with mp.workdps(max(70, mp.mp.dps)):
+    Q0 = mp.mpf(Q_MP)  # proton pin, read from the registry (was a truncated 17-digit literal)
 qs = symbols("q")
 
 
@@ -37,6 +37,11 @@ def at_q0(expr):
 
 
 def main():
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     E.use()
     rho = E.rho_blocks(3, [[(E.ONE, [0, 1] * 5)]])
     t1 = S(E.t_one(3, rho))

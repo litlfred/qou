@@ -42,12 +42,11 @@ sys.path.insert(0, os.path.join(ROOT, "substrate"))
 
 from mpmath import mp, mpf  # noqa: E402
 
-mp.dps = 60
-
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-Q0 = Q_MP
-QI = 1 / Q0
+with mp.workdps(max(60, mp.dps)):
+    Q0 = Q_MP
+    QI = 1 / Q0
 
 
 def qint(n, q):
@@ -55,6 +54,11 @@ def qint(n, q):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     ok = True
     print("EM COUPLING BAR-PARITY — exact decomposition at the proton pin")
 

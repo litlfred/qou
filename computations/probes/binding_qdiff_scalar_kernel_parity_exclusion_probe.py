@@ -95,8 +95,6 @@ from fractions import Fraction
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 220
-
 q = sp.Symbol("q")
 x = sp.Symbol("x")
 
@@ -332,6 +330,11 @@ def t5_unconstrained_kernel_is_a_bijection(N: int = 14) -> None:
 
 
 def main() -> int:
+    with mp.workdps(max(220, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print(__doc__.split("Run:")[0], flush=True)
     t1_operator_transcription()
     t2_degree_parity_core()

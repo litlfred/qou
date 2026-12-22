@@ -254,7 +254,7 @@ def main() -> int:
     args = ap.parse_args()
 
     set_compute_dps()
-    mp.mp.dps = max(mp.mp.dps, args.dps + 20)
+    set_compute_dps(max(mp.mp.dps, args.dps + 20))
     q = mp.mpf(Q_50_DIGIT_STR)
     log(f"proton pin q_0 = {Q_50_DIGIT_STR}  (dps={mp.mp.dps})")
     log(f"z_C = {mp.nstr(z_C(q), 20)}   z_D = {mp.nstr(z_D(q), 20)}")

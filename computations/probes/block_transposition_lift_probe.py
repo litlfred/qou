@@ -210,8 +210,8 @@ from partition_utils import conjugate_partition  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
-mp.mp.dps = 60
-INT_TOL = mp.mpf(10) ** -10          # measured 60-dps deviation is ~1.2e-14
+with mp.workdps(max(60, mp.mp.dps)):
+    INT_TOL = mp.mpf(10) ** -10          # measured 60-dps deviation is ~1.2e-14
 WORD = [2, 1, 0, 3, 2, 1, 4, 3, 2]   # Delta_{3,3} in B_6, 0-indexed generators
 
 
@@ -256,6 +256,11 @@ def roots(A, n):
 
 
 def main() -> int:
+    with mp.workdps(max(60, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = Q_MP
     lq = mp.log(q)
 

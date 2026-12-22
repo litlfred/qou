@@ -116,32 +116,32 @@ def localise():
     """
     from mpmath import mp, mpf
 
-    mp.dps = 50
-    q_recorded = mpf("1.10998")
-    # the q that would make h_A^2 == beta3, from the discrimination audit
-    q_implied = mpf("1.11790970672")
-    h_A2 = lambda q: (q - 1 / q) ** 2
+    with mp.workdps(max(50, mp.dps)):
+        q_recorded = mpf("1.10998")
+        # the q that would make h_A^2 == beta3, from the discrimination audit
+        q_implied = mpf("1.11790970672")
+        h_A2 = lambda q: (q - 1 / q) ** 2
 
-    def profile(q):
-        worst_el, worst_dev = None, mpf(0)
-        for el, _Z, _N, p3 in NONH:
-            v = mpf(p3) / mp.log(q)
-            k = int(mp.nint(v))
-            dev = abs(v - k) / abs(k)
-            if dev > worst_dev:
-                worst_el, worst_dev = el, dev
-        return worst_el, worst_dev
+        def profile(q):
+            worst_el, worst_dev = None, mpf(0)
+            for el, _Z, _N, p3 in NONH:
+                v = mpf(p3) / mp.log(q)
+                k = int(mp.nint(v))
+                dev = abs(v - k) / abs(k)
+                if dev > worst_dev:
+                    worst_el, worst_dev = el, dev
+            return worst_el, worst_dev
 
-    # The published-value comparison is made HERE too: an `mpf` tolerance at
-    # module scope is a module-scope construction like any other, and the
-    # import-time dps ratchet counts it.
-    return {
-        "recorded": (q_recorded, *profile(q_recorded), h_A2(q_recorded)),
-        "implied": (q_implied, *profile(q_implied), h_A2(q_implied)),
-        "recorded_is_published": bool(
-            abs(h_A2(q_recorded) - mpf("0.043707282")) < mpf("1e-6")),
-        "nstr": mp.nstr,
-    }
+        # The published-value comparison is made HERE too: an `mpf` tolerance at
+        # module scope is a module-scope construction like any other, and the
+        # import-time dps ratchet counts it.
+        return {
+            "recorded": (q_recorded, *profile(q_recorded), h_A2(q_recorded)),
+            "implied": (q_implied, *profile(q_implied), h_A2(q_implied)),
+            "recorded_is_published": bool(
+                abs(h_A2(q_recorded) - mpf("0.043707282")) < mpf("1e-6")),
+            "nstr": mp.nstr,
+        }
 
 
 print()
