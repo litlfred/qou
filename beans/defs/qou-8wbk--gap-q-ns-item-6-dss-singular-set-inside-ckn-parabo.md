@@ -5,7 +5,7 @@ title: 'GAP: q-NS item 6, DSS singular set inside CKN parabolic dimension <= 1'
 status: in-progress
 type: task
 created_at: 2026-11-27T17:26:53Z
-updated_at: 2026-12-22T21:11:56Z
+updated_at: 2026-12-22T21:33:00Z
 parent: qou-a3n3
 ---
 
@@ -16,3 +16,7 @@ Claim: a backward DSS solution has a space-time singular set of parabolic Hausdo
 Next honest step: formalize the implication 'scale-critical DSS => singular set = {(0,T)}' as a §3b-cond conditional. The classical result enters as a class hypothesis with a -- Ref: citation, after checking that the corpus library holds it. Build on the DSSTailMatching setup (PR #9491). Sources rule 2026-11-27: QOU-formalized work plus corpus literature only.
 
 _2026-12-22T21:11:56Z_ — Claimed by pr5-next — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+PROVED in Lean, issue #17669, owner card posted 2026-12-22. IsBackwardDSS.singularSet_eq_singleton_iff: a nonzero backward DSS field (factor L > 1, finite-dimensional space) has singular set {(x0,T)} iff (|y|^2+(T-t))|u|^2 is bounded, i.e. |V| <= C/(1+|y|). So in Part B's decay class item 6 holds, no literature hypothesis needed; without the decay the singular set is larger than a point (dss_not_scaleCritical shows symmetry alone does not give the decay). Patch: /mnt/project-files/open-conjectures-lane/dss-singular-set-and-gaussian-saddle.patch. Complete when merged.
