@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-hecke-character-table",
+  "branch": "claude/hecke-character-table",
+  "pr": 17483,
+  "prClosedAt": "2026-12-22T21:47:55Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T22:08:17Z",
+    "commit": "434bbef8d16dbab097b2b2776c75e67656f2c882",
+    "base": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+    "builder": "agent"
+  }
+}
