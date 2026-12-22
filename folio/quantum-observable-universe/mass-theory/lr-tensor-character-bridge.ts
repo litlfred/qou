@@ -3,7 +3,7 @@ import { corollary } from "../../schema/builders";
 export default corollary({
   label: "cor:lr-tensor-character-bridge",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.lr_tensor_character_bridge",
+    ref: "qou:QOU.SchurWeyl.HeckeParabolic.hecke_char_parabolic",
     validation: "not_checked",
   },
   title:
@@ -11,17 +11,15 @@ export default corollary({
   tags: ["hecke-algebra", "littlewood-richardson", "symmetric-functions",
          "markov-trace", "compute-bridge", "atomic-physics-specialisation"],
   uses: [
+    "prop:lr-coefficient-hecke",
+    "prop:hoefsmit-seminormal-form",
     "prop:hecke-branching-trace-decomposition",
     "conj:wenzl-bridge-applicability-qou",
     "def:canonical-braid-interface-composition",
   ],
   cites: ["wenzl1988", "macdonald1995", "geckpfeiffer2000", "ram1991"],
-  provedIn: {
-    cite: "geckpfeiffer2000",
-    locator:
-      "Ch. 7 and Ch. 9 (parabolic restriction of Iwahori–Hecke characters along H_{n_1} ⊗ ⋯ ⊗ H_{n_k} ↪ H_n and q-invariance of Littlewood–Richardson multiplicities; iterated LR character rule in macdonald1995, Ch. I, §9)",
-  },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Proved here, where it was cited to Geck–Pfeiffer before. `lean.ref` now points at `QOU.SchurWeyl.HeckeParabolic.hecke_char_parabolic` (`BraidKnotOctonion/HeckeParabolicCharacter.lean`): over any field, for $q \\neq 0$ not a root of unity, any number of factors on blocks of strands with no strand in common, with $c^\\nu_{\\lambda_1, \\ldots, \\lambda_k}$ the dimension of the image in $V_\\nu$ of one diagonal matrix unit from each factor. `hecke_char_parabolic_consecutive` is the case of blocks filling all $n$ strands, and `hecke_char_parabolic_unique` shows that the identity determines the coefficients. Axioms: propext, Classical.choice, Quot.sound. The statement now says that $q$ is not a root of unity and that $c$ is the multiplicity. That $c$ counts Littlewood–Richardson tableaux stays with prop:lr-coefficient-hecke. This supersedes the notes below, including the assumed sum over copies in the sibling `.lean`. Bean qou-dk0e." },
     { kind: "note", date: "2026-12-11", body: "conj:wenzl-bridge-applicability-qou was a proposition until 2026-12-11 (result-completeness drain). The uses[] edge to it is not load-bearing: neither the statement nor the proof of this block depends on that conjecture." },
     {
       kind: "status",
