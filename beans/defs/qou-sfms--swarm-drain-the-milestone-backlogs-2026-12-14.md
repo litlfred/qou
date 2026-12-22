@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T11:48:57Z
+updated_at: 2026-12-22T11:51:07Z
 parent: qou-swrm
 ---
 
@@ -404,3 +404,6 @@ Lane B1: PR #17226 opened (owner tap 11:28Z, DR-1171), going to the merge stewar
 
 
 - 2026-12-22 drum thread: qou-yapk closed (already landed in PR #17110); qou-jhfp note added (21 matrix-form importers left as is).
+
+
+- 2026-12-22 drum thread: qou-085a looked at and released (research-level; already a named premise). qou-u8sr not started: block conj:fibre-rank-naturality says the condition cannot come from the braided structure alone and needs the framework's fibre functor (open issue #12554), so it is research, not a Lean gap.

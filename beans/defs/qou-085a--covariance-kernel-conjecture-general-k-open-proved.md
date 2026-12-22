@@ -1,13 +1,13 @@
 ---
 # qou-085a
 title: 'covariance_kernel_conjecture: general k open; proved k<=8 in Lean'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T10:50:58Z
-updated_at: 2026-12-22T11:50:17Z
+updated_at: 2026-12-22T11:51:07Z
 parent: qou-m6dn
 ---
 
@@ -67,3 +67,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 - 2026-12-22 claimed by drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR).
+
+
+- 2026-12-22 drum thread: looked again and released the claim. With Jucys–Murphy, kernelValue(k) = |C₃|·Σ_λ (f^λ)²·χ^λ(3-cycle). The weight (f^λ)² multiplies a normalized character by f^λ³. Frobenius/Mednykh counting formulas only cover nonpositive powers of f^λ, so they don't give the sign, and a literature search found no result on the sign of Σ_λ (f^λ)²χ^λ(σ). It stays research-level, and the class CovarianceKernelConjecture is already the named premise. No Lean change.
