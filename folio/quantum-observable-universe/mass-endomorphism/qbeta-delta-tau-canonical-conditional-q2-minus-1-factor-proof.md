@@ -1,4 +1,4 @@
-This proof is conditional on the conjectured [per-block character closed forms](qbeta-per-block-chi-closed-forms.md), by which each per-block character satisfies $\chi_\lambda(q) = (q^2 - 1) P_\lambda(q)$ for $q > 0$. Substituting these into the weighted sum and factoring out $(q^2 - 1)$ yields the claim.
+This proof is conditional on the conjectured [per-block character closed forms](qbeta-per-block-chi-closed-forms.md), through the identification of the three rational functions $\chi_\lambda$ with characters. The factor itself is visible in each of them: $q^2 - 1$ is a factor of each numerator, and what is left is the cofactor $P_\lambda(q)$ of the statement, so $\chi_\lambda(q) = (q^2 - 1) P_\lambda(q)$ for $q > 0$. The weights multiply the characters and do not touch this common factor. Substituting these into the weighted sum and factoring out $(q^2 - 1)$ yields the claim.
 
 **Limitations**
 

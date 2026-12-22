@@ -1,12 +1,20 @@
-The [discrete vortex spectrum](#conj:discrete-vortex-spectrum) identifies the $q$-Laplacian eigenvalues on a vortex filament of length $L$. On the circle they are
+On a circle of length $L$, write $L$-periodic functions in the variable $z = e^{2\pi i s/L}$, and let $\Delta_q = -(zD_q)^2$ be the $q$-Laplacian. Each Fourier mode $z^k$ is an eigenvector,
+
+$$
+  \Delta_q\, z^k = -[k]_q^2\, z^k,
+  \qquad
+  [k]_q = \frac{q^k - q^{-k}}{q - q^{-1}}.
+$$
+
+With units restored by the factor $\hbar_q/L_q^2$, the eigenvalues of $-\Delta_q$ are
 
 $$
   \lambda_k^{(q)} = [k]_q^2 \cdot \frac{\hbar_q}{L_q^2},
-  \qquad
-  [k]_q = \frac{q^k - q^{-k}}{q - q^{-1}},
 $$
 
-the exact eigenvalues $\mu_k^{(q)} = [k]_q^2$ of $\Delta_q$ on $L$-periodic functions, in the variable $z = e^{2\pi i s/L}$; the units enter only through the factor $\hbar_q / L_q^2$. The linearised [q-Navier--Stokes equation](#def:q-navier-stokes) for normal displacements then yields the $q$-deformed Kelvin dispersion and its viscous decay rate,
+the values in the [discrete vortex spectrum](#conj:discrete-vortex-spectrum) of a filament of length $L$.
+
+Let $q > 1$ and $k \geq 1$. The $q$-deformed Kelvin-wave model adds two hypotheses about mode $k$, taken from the classical thin-core model by putting $[k]_q$ where $k$ stands; they are not derived here from the [q-Navier--Stokes equation](#def:q-navier-stokes). The frequency and the viscous decay rate are supposed to be
 
 $$
   \omega_k^{(q)}
@@ -21,6 +29,6 @@ $$
   \frac{\hbar_q}{4}\frac{[k]_q^2}{L_q^2},
 $$
 
-where $\Gamma_q = [j]_q[j+1]_q$ is the quantised circulation at intensity level $j$ and $a_q$ the $q$-deformed core radius. Because $[k]_q \sim q^k$ at large $k$, mode $k$ decays on the timescale $\tau_k = 4L_q^2 / (\hbar_q[k]_q^2)$ — high modes decay **doubly exponentially** in $k$, the rigorous exponential UV cutoff built into the [q-Navier--Stokes definition](#def:q-navier-stokes).
+where $\Gamma_q = [j]_q[j+1]_q$ is the quantised circulation at intensity level $j$, $a_q$ the $q$-deformed core radius and $\nu_q = \hbar_q/2$ the viscosity.
 
-**Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall: it invokes real- or complex-analytic constructs — real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical / $q$-deformation identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+Under these hypotheses mode $k$ decays on the timescale $\tau_k = 1/\gamma_k^{(q)} = 4L_q^2 / (\hbar_q[k]_q^2)$. Since $[k]_q \geq q^{k-1}$, this timescale falls at least like $q^{-2k}$, and the factor $e^{-t/\tau_k}$ at a fixed time $t > 0$ is **doubly exponentially** small in $k$.

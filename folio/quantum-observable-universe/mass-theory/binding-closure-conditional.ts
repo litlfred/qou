@@ -10,7 +10,6 @@ export default theorem({
   uses: [
     // conj:bond-order-eq-jet-degree removed (qou-tm3c): input (C) is assumed explicitly (class field body_is_series); the theorem does not use the conjecture's truth.
     "prop:sw-period-residue-sum",
-    "prop:binding-genfun-qdifference",
   ],
   proofs: ["prf:binding-closure-conditional"],
   authorNotes: [

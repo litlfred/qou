@@ -7,7 +7,7 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # Backing for `prop:markov-trace-ratio-exact`
 
-Write `s = q^{1/2}`. The Jones value of a closure of `β ∈ B_n` is
+Write `s = q^{1/2}`. The value attached to a braid `β ∈ B_n` is
 `J = C(n, s) · f^{−w(β)} · tr_M(β)` with `C(n, s) = (−s − s⁻¹)^{n−1}` and the
 framing base `f = −s⁻³ = −q^{−3/2}`.
 

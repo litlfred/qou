@@ -1,14 +1,14 @@
 **Setup.**
-Let $\varrho$ describe a stable vortex filament of length $L$ in the :refterm[brane]{#brane} fluid, parametrised by arc length $s \in [0, L]$ under periodic boundary conditions $\varrho(0) = \varrho(L)$. Let $\eta(s, t)$ denote a small normal displacement of the filament from equilibrium (a Kelvin wave). The linearised [q-Navier--Stokes equation](#def:q-navier-stokes) governing normal perturbations of $\varrho$ reads
+Let $\varrho$ describe a stable vortex filament of length $L$ in the :refterm[brane]{#brane} fluid, parametrised by arc length $s \in [0, L]$ under periodic boundary conditions $\varrho(0) = \varrho(L)$. Let $\eta(s, t)$ denote a small normal displacement of the filament from equilibrium (a Kelvin wave). As a model for normal perturbations of $\varrho$, take the damped wave equation suggested by the linearised [q-Navier--Stokes equation](#def:q-navier-stokes); it is a hypothesis, not a consequence of that equation:
 
 $$
   \partial_t^2 \eta
   = 
   \frac{\Gamma_q}{4\pi a_q^2}\Delta_q\eta
-  -  \nu_q\Delta_q\partial_t \eta,
+  +  \nu_q\Delta_q\partial_t \eta,
 $$
 
-where $\Gamma_q = [j]_q[j+1]_q$ fixes the quantised circulation at intensity level $j$, $a_q$ specifies the $q$-deformed vortex core radius, and the trailing term applies viscous damping.
+where $\Gamma_q = [j]_q[j+1]_q$ fixes the quantised circulation at intensity level $j$, $a_q$ specifies the $q$-deformed vortex core radius, and the trailing term applies viscous damping (the eigenvalues of $\Delta_q$ are negative, so the plus sign damps).
 
 **The $q$-Laplacian eigenvalue problem.**
 The $q$-Laplacian evaluated on a circle of length $L$ acts exclusively on $L$-periodic functions $f(s)$. Its eigenvalue problem reads
@@ -79,7 +79,7 @@ $$
   \frac{[k]_q}{L_q},
 $$
 
-producing the $q$-deformed Kelvin dispersion. In the damped regime ($\nu_q > 0$), the complex frequency isolates the decay rate
+producing the $q$-deformed Kelvin dispersion. For $\nu_q > 0$ the equation reads $\omega^2 + 2i\gamma\omega - (\omega_k^{(q)})^2 = 0$ with $\gamma = \gamma_k^{(q)}$ below, so $\omega = -i\gamma \pm \sqrt{(\omega_k^{(q)})^2 - \gamma^2}$. As long as $\gamma_k^{(q)} < \omega_k^{(q)}$ the mode oscillates and its amplitude decays at the rate
 
 $$
   \gamma_k^{(q)}
@@ -89,4 +89,6 @@ $$
   \frac{\hbar_q}{4}\frac{[k]_q^2}{L_q^2}.
 $$
 
-Mode $k$ decays on the timescale $\tau_k = 1/\gamma_k^{(q)} = 4L_q^2 / (\hbar_q[k]_q^2)$. Because $[k]_q \sim q^k$ at large $k$, high modes decay **doubly exponentially** in $k$. This generates the rigorous exponential UV cutoff built into the [q-Navier--Stokes definition](#def:q-navier-stokes).
+Such a mode decays on the timescale $\tau_k = 1/\gamma_k^{(q)} = 4L_q^2 / (\hbar_q[k]_q^2)$.
+
+For $q > 1$ the condition $\gamma_k^{(q)} < \omega_k^{(q)}$ fails for all large $k$, because $\gamma_k^{(q)}$ grows like $[k]_q^2$ and $\omega_k^{(q)}$ like $[k]_q$. The two roots are then purely imaginary, and the slower one has rate $\gamma - \sqrt{\gamma^2 - \omega_k^2}$, which tends to $\Gamma_q/(4\pi a_q^2\nu_q)$ and does not grow with $k$. So this wave equation supports the hypothesis on $\gamma_k^{(q)}$ only for the oscillating modes. The doubly exponential decay of high modes stated in [the proposition](#prop:kelvin-dispersion-derivation) rests on taking $\gamma_k^{(q)}$ as the decay rate for every $k$.
