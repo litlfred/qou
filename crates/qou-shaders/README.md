@@ -1,4 +1,4 @@
-# qou-shaders (skeleton)
+# qou-shaders
 
 WGSL written once, read by WebGPU in the browser and by `wgpu` natively (design
 note §3.3, §3.6, §10, PR #11101; issue #11112). Bean: `qou-89ez`, epic `qou-2swo`.
@@ -20,6 +20,7 @@ Rules carried into the shaders:
 - Status is drawn by **pattern**, not colour alone: solid = Proved, dashed =
   Conditional, dotted = DrawnOnly. Status codes match `qou_scene::status_code`.
 
-This crate has no GPU dependency. Later (bean `qou-89ez`): validate every shader
-with `naga` in tests, and a native `wgpu` runner on a software GPU that checks
-each compute shader against its CPU reference.
+This crate has no GPU dependency. Its tests validate every shader with `naga`.
+[`qou-shaders-native`](../qou-shaders-native/README.md) runs the compute shaders
+through `wgpu`, on a software GPU if there is no other, and checks each against
+its CPU reference.

@@ -14,6 +14,8 @@
   "kind": "conjecture",
   "title": "Phase boundaries of the confinement locus",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-phase-boundaries-semialgebraic",
+    "papers/quantum-observable-universe/blocks/prop-confinement-sdp",
     "papers/quantum-observable-universe/blocks/prop-confinement-phase-stratification",
     "papers/quantum-observable-universe/blocks/prop-level-sufficiency",
     "papers/quantum-observable-universe/blocks/prop-shell-closure-stability",
