@@ -12,6 +12,7 @@ cycle type. Over a field of characteristic `0`, with `q ≠ 0` not a root of uni
   characters.
 * `jones_markov_weights_unique`: the system `Σ_λ χ_λ(w_μ) y_λ = z^{n - len μ}` has exactly one
   solution, for every `z`; `markov_eq_sum_iff`: it consists of the weights of the Markov trace.
+* `sum_numSYT_mul_weight`: the weights of a normalised trace satisfy `Σ_λ f^λ y_λ = 1`.
 
 Proof. If `Σ_λ c_λ χ_λ(w_μ) = 0` for all `μ`, the trace `Σ c_λ χ_λ` vanishes on one word for each
 cycle type, so it vanishes (`trace_eq_zero_of_cycleWord`, any commutative ring with `q` a unit). The
@@ -27,6 +28,7 @@ namespace QOU.SchurWeyl
 
 open QOU.IwahoriHecke.JonesNormalForm QOU.IwahoriHecke.HeckeTraceReversal
 open QOU.IwahoriHecke.HeckeCocenter
+open QOU.Mathlib (StandardYoungTableau partitionShape)
 
 section Ring
 
@@ -219,5 +221,16 @@ theorem markov_eq_sum_iff (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRoo
   · intro h
     exact trace_ext_cycleWord (mul_inv_cancel₀ hq0) m hcyc (sum_heckeChar_cyclic q hq0 hq2 m y)
       fun mu => by rw [← hv, h, markov_cycleWord q q⁻¹ m z t h1 hcyc hmk mu]
+
+/-- **Normalisation of the weights**: if `t 1 = 1` and `t = Σ_λ y_λ χ_λ`, then
+`Σ_λ f^λ y_λ = 1`, with `f^λ` the number of standard tableaux of shape `λ`. -/
+theorem sum_numSYT_mul_weight (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
+    (m : ℕ) (t : Hecke K q q⁻¹ m →ₗ[K] K) (h1 : t 1 = 1) (y : Nat.Partition (m + 1) → K)
+    (h : t = ∑ lam, y lam • heckeChar q hq0 hq2 m lam) :
+    ∑ lam, (Fintype.card (StandardYoungTableau (partitionShape lam)) : K) * y lam = 1 := by
+  rw [← h1, h, LinearMap.sum_apply]
+  refine Finset.sum_congr rfl fun lam _ => ?_
+  rw [LinearMap.smul_apply, heckeChar_apply, map_one, Pi.one_apply, Matrix.trace_one, smul_eq_mul,
+    mul_comm]
 
 end QOU.SchurWeyl

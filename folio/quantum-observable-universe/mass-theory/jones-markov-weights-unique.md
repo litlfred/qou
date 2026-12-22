@@ -1,6 +1,6 @@
 For $\mu \vdash n$ let $w_\mu$ be the cycle-type word ($\sigma_1 \cdots \sigma_{\mu_1 - 1}$, then the same word on the next $\mu_2$ strands, and so on), and let $A_{\mu\lambda} = \chi_\lambda(w_\mu)$ be the character table of $H_n(q)$, with $(\sigma - q)(\sigma + q^{-1}) = 0$, on these words. Over a field of characteristic $0$, with $q \neq 0$ not a root of unity, $A$ is invertible for every $n$. Consequently the [Jones–Markov](#thm:jones-markov-trace) linear system
 $$\sum_{\lambda \vdash n} \chi_\lambda(w_\mu)\, y_\lambda \;=\; z^{\,n - \mathrm{len}(\mu)}, \qquad \mu \vdash n,$$
-has exactly one solution $(y_\lambda)$, for every $z$, and $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$ holds for this $(y_\lambda)$ and no other.
+has exactly one solution $(y_\lambda)$, for every $z$, and $\mathrm{tr}_M = \sum_\lambda y_\lambda \chi_\lambda$ holds for this $(y_\lambda)$ and no other. Evaluating at $1$ gives $\sum_\lambda f^\lambda y_\lambda = 1$, with $f^\lambda = \chi_\lambda(1)$ the number of standard tableaux of shape $\lambda$.
 
 *Remark (small $n$).* Write $Q = q^2$, $[k]_Q = 1 + Q + \cdots + Q^{k-1}$, and let $B$ be $A$ with row $\mu$ multiplied by $q^{\,n - \mathrm{len}\,\mu}$. For $n = 4, 5$ there is a table $N$ of integer polynomials in $Q$ with
 $$N\,B \;=\; B\,N \;=\; \pm\,[2]_Q [3]_Q \cdots [n]_Q \cdot \mathrm{id},$$
