@@ -2,7 +2,7 @@
 # qou-fl9i
 $schema: bean/1.0.0
 title: Raise 838 sub-canonical mp.dps sites to set_compute_dps() — producers serialize 10 digits past what they compute
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -355,3 +355,5 @@ Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites
 
 ## 2026-12-15 — batch 3 (PR #14991, issue #14990)
 19 scripts outside probes/ raised 50 → 70 dps, 7 witnesses regenerated, same 40-digit rule. Across batches 2–3, 34 scripts were refused because a rerun moved real values (stale witnesses, not precision): listed with the first differing field in /mnt/project-files/milestone-drain-2026-12-15/precision-stale-witnesses.txt. Notable: computations/derivation_chain_validator.py now reports passed: False (rc=2), and cross_check_trM_wenzl_lr_1ppb value_a moved 0.575 → 0.152. Those need a staleness review before any dps change.
+
+## 2026-12-22 — claimed (thread "Probe lattice stiffness and anisotropy"), batch 4 on remaining untried 50-dps sites.
