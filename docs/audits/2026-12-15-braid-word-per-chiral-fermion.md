@@ -189,3 +189,5 @@ Probe `computations/probes/braid_word_doublet_words_probe.py`, witness `braid-wo
 - **D4 holds.** `Y` and `T₃` are the same on every word of a sector.
 
 **What this means.** The spectator word is the shortest word for a left-handed doublet that carries the electron's colour part. Up to conjugation it is the only shortest one, and its weak strand is free. It is not forced: from length 5 on, words with a linked weak strand carry the same sector with the same `Y` and `T₃`, and so do `σ₁^{2m}` for `Q_L`. Choosing the spectator is the named choice "the weak strand of a left-handed doublet is unlinked" (equivalently, minimal length). That choice is the owner's.
+
+**Standing after the owner's card (2026-12-22 09:54Z, "PR, record both, adopt nothing").** No doublet word is adopted. Both kinds are recorded: the spectator word (`Δ₃ ⊔ 1` for `L_L`, `1 ⊔ 1` for `Q_L`, free weak strand, shortest) and the linked words (`σ₁^{2m}` for `Q_L`; from length 5 for `L_L`), which carry the same `Y` and `T₃`.
