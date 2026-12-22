@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T23:13:00Z
+updated_at: 2026-12-22T23:15:00Z
 parent: qou-sdx0
 ---
 
@@ -36,3 +36,4 @@ _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a34081
 - **2026-12-22 Batch 12 (`#17751`, head `cb4e103198af`, Ready):** Drained 24 pure-`precision` `computations/qbeta/` scripts (`qbeta_e0_scale_candidates_probe.py`..`qbeta_holonomy_spectrum_sign_obstruction_probe.py`) `24 -> 0` (21 witnesses restamped, incl. 2 bogus `60 -> 40` downgrades removed tightening residuals by 20 orders of magnitude; all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 227 scripts, 264 `precision` sites drained across 11 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`).
 - **2026-12-22 Batch 13 (`#17756`, head `4a2285bd7496`, Ready):** Drained 25 pure-`precision` `computations/probes/` scripts (`a3_vol_is_pseudovolume_not_convention_probe.py`..`block_transposition_lift_probe.py`) `28 -> 0` (19 witnesses restamped, 17 bit-for-bit identical; all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 252 scripts, 292 `precision` sites drained across 12 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`).
 - **2026-12-22 Batch 14 (`#17765`, head `70eeaff7bf61`, Ready):** Drained 25 pure-`precision` `computations/qbeta/` scripts (`qbeta_imq_reality_locus_probe.py`..`qbeta_one_sided_weak_vertex_probe.py`) `25 -> 0` (20 witnesses restamped, 15 identical + 3 tightened + 2 CODATA refreshed; all QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 277 scripts, 317 `precision` sites drained across 13 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`).
+- **2026-12-22 Batch 11 (`#17766`, head `60fbabeefe99`, Ready) + `#17643` clean rebase (`ce6fc352ac0a`, `MERGEABLE`):** Drained 24 pure-`precision` top-level `computations/*.py` root scripts (`29 -> 0`, 18 witnesses restamped, all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 301 scripts, 346 `precision` sites drained across 14 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`).
