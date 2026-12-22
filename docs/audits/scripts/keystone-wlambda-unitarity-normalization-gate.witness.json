@@ -3,12 +3,12 @@
   "description": "Observable-side reduction of the W_\u03bb geometric wall: W_\u03bb=d_q\u00b2/[n]_q! is sub-normalized (\u03a3_\u03bb W_\u03bb=Z(q)<1 at q\u22601, Z(1)=1 RSK/Burnside, n=5 Z=0.98222). A unitary modular S-matrix has \u03a3W=1 \u21d2 compact/unitary realization excluded by normalization; the geometric object must be non-unitary with defect Z(q). Complements the fibre-\u03b6 colored-LR modulus spec. No q\u2080 derivation; nothing wired.",
   "auditOnly": "docs/audits/2026-07-17-keystone-wlambda-unitarity-normalization-gate.md",
   "tier": "symbolic-exact (sympy; q-symbolic identity + RSK/Burnside q=1 anchor)",
-  "computedAt": "2026-08-21T14:58:09.979377+00:00",
-  "commitSha": "8ba73cc915af09920d0345ede34ec1de63f65bbe",
+  "computedAt": "2026-12-22T21:36:12.994172+00:00",
+  "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
   "engine": "sympy",
   "engineVersion": "1.14.0",
   "scriptFile": "keystone_wlambda_unitarity_normalization_gate_probe.py",
-  "scriptHash": "c56221185ff6",
+  "scriptHash": "4e7d26aa35ad",
   "assertions": [
     {
       "name": "Z_equals_one_at_q1_rsk_burnside",
