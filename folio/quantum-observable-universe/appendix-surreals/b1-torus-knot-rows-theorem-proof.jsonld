@@ -12,7 +12,7 @@
   ],
   "label": "prf:b1-torus-knot-rows-theorem",
   "kind": "proof",
-  "title": "Proof of the depth correspondence at the torus-knot rows",
+  "title": "Proof of the period depths at the torus-knot rows",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-b1-torus-knot-rows-theorem",
     "papers/quantum-observable-universe/blocks/rem-b1-figure-8-row-depth-reading"
