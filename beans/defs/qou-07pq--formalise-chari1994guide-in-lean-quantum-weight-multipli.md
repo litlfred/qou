@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T18:11:48Z
+updated_at: 2026-12-22T21:29:56Z
 parent: qou-pcit
 ---
 
@@ -66,3 +66,15 @@ Still open for the block as stated: algebraic q that is not a root of unity; typ
 
 ## 2026-12-22 — block flag corrected
 Owner card tap 18:02:16Z, option "Mark as cited, not proved": `prop:quantum-weight-multiplicities` goes from leanok to stub, because its Lean theorem assumes the equality of multiplicities. Local commit, goes up with the second pull request. The sl(n+1), q transcendental case is proved (`MathlibExt/QuantumGenericTypeA.lean`). Open: q algebraic and not a root of unity; other types.
+
+## 2026-12-22 — sl_(r+1), every q that is not a root of unity: classification, weight multiplicities, tensor rule proved (local branch k-columns-local)
+Over any field of characteristic 0, algebraic q included (e.g. q = 2). Axioms: propext, Classical.choice, Quot.sound.
+- `QWt.classification_notRoot`, `QWt.finrank_notRoot` (`BraidKnotOctonion/QuantumWeightNotRootOfUnity.lean`)
+- `QWt.tensor_reducible_notRoot`, `QWt.tensor_rule_notRoot` (`BraidKnotOctonion/QuantumTensorRuleNotRoot.lean`)
+Route: tensor space is a semisimple weight module by Schur-Weyl duality (`tens_reducible`); its weight spaces and its spaces of highest-weight vectors (numbers of standard tableaux) have the same dimension at q and at the variable t of L(t); reduction at t = q gives f_q <= f_t; the sums agree, so f_q = f_t. No R-matrix, no central elements, no Shapovalov determinant.
+Layer size: 6 files, 1933 lines (QuantumTensorWeightModule, QuantumTensorReducible, QuantumWeightNotRootOfUnity, QuantumTensorRuleNotRoot, MathlibExt/QuantumWeightCounting, MathlibExt/QuantumWeightIntertwiner). Bundle: /mnt/project-files/quantum-group-lane/k-columns.bundle.
+
+### Still open
+1. Complete reducibility of EVERY finite-dimensional weight module at an algebraic q (type A). For generic q it is `isCompl_transcendental`. A plan, not checked in Lean: it is enough that an extension of the trivial module by a simple L(mu) splits; L(mu), mu in the root lattice, is a summand of L(nu) (x) L(nu)* for deep nu (count: V^(x)m (x) L(nu) has as many highest-weight vectors of weight nu as V^(x)m has vectors of weight 0, and each summand has at most that many); and a self-extension of L(nu) splits by weights. Estimate 800-1200 lines.
+2. The other simple types: needs the classical input (highest-weight modules simple at q = 1) and a replacement for Schur-Weyl duality.
+The block stays cited (`provedIn` chari1994guide); its status note is updated on the branch.

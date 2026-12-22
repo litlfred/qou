@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T21:11:09Z
+updated_at: 2026-12-22T21:29:56Z
 parent: qou-swrm
 ---
 
@@ -634,3 +634,5 @@ PR #17444 merged. PR #17630 (dilogarithm theorem) with the merge steward. Approv
 
 
 2026-12-22 21:12Z heartbeat: 1,703 open; stabilization tree 142; cited-result Lean beans 36. The other swarm has 21 ready PRs: 10 new (17643, 17641, 17639, 17638, 17635, 17634, 17632, 17631, 17627, 17621, 17609) and the rest still waiting. Checks move to every 3 h until thread messaging resets at 09:18Z.
+
+## 2026-12-22 — R5-N1: quantum sl_(r+1) at every q not a root of unity: classification, weight multiplicities and tensor rule proved (qou-07pq, local, third batch). PR #17618 re-merged with main, head 488333659bde, with the steward.
