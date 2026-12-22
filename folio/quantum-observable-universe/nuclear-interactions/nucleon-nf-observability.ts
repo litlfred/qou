@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "prop:nuclear-groebner-reduction",
   label: "rem:nucleon-nf-observability",
-  uses: ["def:color-tube-fibers"],
+  uses: ["def:color-tube-fibers", "def:categorical-neutron", "def:categorical-proton"],
   title:
     "Observability structure of the nucleon normal form",
   tags: [
