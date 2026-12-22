@@ -16,3 +16,5 @@ Settled on main: The flag dependence is recorded in the block's authorNote (4612
 Still open: A flag-independent formulation of the photon Cartan split.
 
 ## 2026-12-22 — claimed (drain round 4, photon polarization cluster; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+- 2026-12-22: flag-free formulation proved in Lean, `QOU/MassTheory/PhotonCartanSplitPeirce.lean` (PR #17172, sorry-free). 𝔨 = centraliser of σ₀, 𝔭 = {X | σ₀X + Xσ₀ = hX}, the Peirce decomposition for e = [2]⁻¹(σ₀ + q⁻¹); the GT involution diag(1,−1) is J = [2]⁻¹(2σ₀ − h) ∈ H₂. Remaining: putting the statement into prop:photon-cartan-split, which needs an owner card.
