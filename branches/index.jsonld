@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-finished-proofs-batch/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-finished-proofs-batch/_build-record.json"
+      },
+      "slug": "claude-finished-proofs-batch",
+      "branch": "claude/finished-proofs-batch",
+      "commit": "1c6372734df5b8a1f51e19567f081b34ab0efbec",
+      "builtAt": "2026-12-22T22:35:22Z",
+      "pr": 17611,
+      "title": "Prove Ehrhart's theorem, four Hecke trace results and existence statements in Lean"
+    },
+    {
+      "@id": "./claude-biane-characters-concentrate/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-biane-characters-concentrate/_build-record.json"
+      },
+      "slug": "claude-biane-characters-concentrate",
+      "branch": "claude/biane-characters-concentrate",
+      "commit": "fedf385759684f6b2ca8ac089725734d838cdd1c",
+      "builtAt": "2026-12-22T22:28:24Z",
+      "pr": 17653,
+      "title": "Prove Biane's Theorems 1 and 2, Johansson's Lemma 3.9 and Watson's FCC integral"
+    },
+    {
       "@id": "./claude-project-thread-6o5ijh/",
       "@type": [
         "prov:Entity",
@@ -35,7 +67,7 @@
       "commit": "382ab239f1fb50752080d8c8f8302850a10bd635",
       "builtAt": "2026-12-22T21:54:02Z",
       "pr": 17675,
-      "title": "Declare schemas/ in qou.json"
+      "title": "Declare schemas/ in qou.json; give the evidence process its own id"
     },
     {
       "@id": "./claude-rt3-pass23-26-fixes-2026-12-22/",
