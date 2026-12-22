@@ -2,7 +2,7 @@
 # qou-mxnu
 $schema: bean/1.0.0
 title: 'A (SUPPORT): Wedderburn-block identification — pin the (4,1)/std block of H_n(q) + its explicit Markov weight matrix'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
