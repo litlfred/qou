@@ -1,14 +1,13 @@
 ---
 # qou-1ngt
-$schema: bean/1.0.0
 title: 'HH_1 fact (advances roast): (1) HH_1(H_n(q))=0 at generic q (semisimple/separable, Wenzl) -- the HH_1 non-trace-functional route is EMPTY at the observable substrate q0; nonzero only at roots of unity (fibre level). (2) HH_1(D^b(Bring curve))=H^1(O)=C^4, dim = g = (2-chi)/2, so chi=-6 => dim 4; as S_5-rep it is the STANDARD 4-dim irrep (=H^0(K) dual), = tangent to Jac(Bring) (4-dim ppav). CAVEATS: finite 4-dim under-resolves exp-many braids (magnitude/info tension); derivation != decision procedure. Candidate: formalize dim HH_1(Bring)=(2-chi)/2 as a STRUCTURAL fact, not a wall-crossing. Cite HKR + Bring genus-4 S5.'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T15:19:33Z
-updated_at: 2026-12-22T16:17:18Z
+updated_at: 2026-12-22T17:33:32Z
 parent: qou-59vq
 ---
 
@@ -31,3 +30,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8356, closed o
 Rank two proved, ring-first (commit 7340239402b, branch claude/project-thread-fw5x6e, QOU/PreTranscription/T2HeckeTwoSeparable.lean): in H_2(q) = R[T]/(T^2 - hT - 1), f'(T)^2 = [2]_q^2, so f' is a unit iff [2]_q is; with HH_1 = Omega = H_2/(f') for a commutative monogenic algebra (Loday 1.1.10, cited), HH_1(H_2) = 0 iff [2]_q is a unit. General n stays cited (Wenzl semisimplicity + Morita invariance): Mathlib has no Hochschild complex, so a Lean proof for all n needs that infrastructure first. Part (2) (HH_1 of Bring) not touched.
 
 Correction 2026-12-22 (Bohr thread): the note above says a Hochschild complex is missing. Main already has one in MathlibExt/HochschildChainComplexAndHKR.lean (HochschildChain, hochschildDiff, HH R A n) and HochschildSeparableVanishing.lean (cohomology). The general case of (1) is being built on those by the Hochschild-separable thread (session_01Qmmkt5ZMWZazqDu6gwQaua), and waits on an owner card before any PR.
+
+## 2026-12-22T17:33:31Z — part (1) proved, PR #17426 (session_01Qmmkt5ZMWZazqDu6gwQaua)
+General case, ring-first: MathlibExt/HochschildSeparableHomology.lean (HH_{k+1}(A,A)=0 for any separable algebra) and BraidKnotOctonion/HeckeHochschildHomologyVanishing.lean (hecke_hh_succ_subsingleton: HH_{k+1}(H_{n+1}(q))=0 under heckeWedderburnOf hypotheses; k=0 is HH_1=0). lean-direct exit 0, standard axioms, no sorry. Note: main already had Hochschild homology (HochschildChainComplexAndHKR), contrary to the earlier release note. Part (2) (Bring curve) untouched; bean stays open for it.

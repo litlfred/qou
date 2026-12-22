@@ -19,3 +19,6 @@ prop:gb-spectral-sequence (folio/quantum-observable-universe/mass-endomorphism/g
 A ring-first Lean theorem proves that the Hochschild cohomology of an algebra with a separability idempotent vanishes in degrees k >= 1, in the complex the block uses, the block's lean.ref covers it, and validation is leanok.
 
 ## 2026-12-22 — claimed by "Reconcile the compute and accuracy backlog"; owner card posted (recommended: prove it now).
+
+## 2026-12-22T17:33:31Z — superseded: already on main
+MathlibExt/HochschildSeparableVanishing.lean (separable_hochschild) proved this before the bean was filed; my coordinate version duplicated it and was dropped. PR #17426 points prop:gb-spectral-sequence at it and adds hecke_hhCohom_succ_subsingleton for H_{n+1}(q). Completed when #17426 merges.

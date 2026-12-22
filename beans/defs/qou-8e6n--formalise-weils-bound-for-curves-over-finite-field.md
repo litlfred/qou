@@ -17,3 +17,6 @@ thm:hasse-weil-bound (folio/quantum-observable-universe/braids-and-knots/hasse-w
 ## Done when
 
 A Lean theorem proves the Hasse–Weil bound for the curves the block states, unconditionally, and lean.ref points at it, or the owner rules the citation sufficient and the block says so.
+
+## 2026-12-22T17:33:31Z — owner ruling: formalise (long-running)
+Owner card 2026-12-22 17:28Z, option "That, plus Borel and Weil". Queued after PR #17426 in thread Reconcile the compute and accuracy backlog.
