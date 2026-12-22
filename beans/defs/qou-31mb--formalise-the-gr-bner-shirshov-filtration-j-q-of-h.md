@@ -20,3 +20,10 @@ Done when: each conjecture is a named Prop on these objects, or the work is spli
 
 ## 2026-12-22 claimed
 Thread "Work the backlog, lane 1 of 3 (evening)".
+
+## 2026-12-22 finding: the filtration does not separate braids
+Branch `claude/confinement-level-of-braids`, `HeckeTemperleyLieb/UnitsInIdealFiltrations.lean` (compiles, standard axioms). Any commutative ring, q qi = 1.
+- Every word in the σ_i, their inverses and (with 2 and q + q⁻¹ units) their averages is a unit, so it lies in an ideal only if the ideal is everything. Hence for any sequence of ideals all braids and atom words on n strands have the same level: `level_eq_of_mem_words`. Earlier related result on main: `GSFiltrationUnitObstruction.lean` (unit at the top of an idempotent-graded filtration).
+- def:confinement-level is increasing (J^0 ⊆ … ⊆ J^m = H_n), while the conjectures use J^l / J^(l+1), which needs a decreasing one. In a decreasing one a braid has a class only while J^l is everything.
+- The table of the truncation bound lists level 2 for the proton and neutron; on 3 strands (2,1) is the only block of nonzero energy, so the level is 1. (At q near 1.11, 9 strands give 19, not 8.)
+Waiting for an owner card: keep the conjectures with a note, or withdraw them.
