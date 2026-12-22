@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T17:43:56.946235+00:00",
-  "commitSha": "1ac8f40324822557babb3fe5e9b068dde06da249",
+  "computedAt": "2026-12-22T23:28:33.164834+00:00",
+  "commitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
   "assertions": [
     {
       "name": "FALSIFICATION: ½(log Φ_q + log Φ_{q⁻¹}) is identically 0 (NOT Li_2^q)",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 215,
+  "durationMs": 260,
   "computation": "li2q-phiq-bar-symmetry",
   "scriptFile": "li2q_phiq_bar_symmetry_witness.py",
-  "scriptHash": "7326f1d4bb80",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "c14b36e16223",
+  "scriptCommitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -36,8 +36,8 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.3.0",

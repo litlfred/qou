@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-04T19:39:35.895204+00:00",
-  "commitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T23:28:45.760822+00:00",
+  "commitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
   "assertions": [
     {
       "name": "checks_failed",
@@ -35,11 +35,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 850,
+  "durationMs": 2953,
   "computation": "markov-z-fibre-rank-bar-covariance",
   "scriptFile": "markov_z_fibre_rank_bar_covariance_probe.py",
-  "scriptHash": "546e1e593802",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "scriptHash": "db8a62348ae4",
+  "scriptCommitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -47,14 +47,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
