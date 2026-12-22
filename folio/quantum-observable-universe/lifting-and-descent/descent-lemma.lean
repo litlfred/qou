@@ -57,7 +57,7 @@ namespace QOU
 /-- **Surjectivity of a descent homomorphism** ([`lem:descent`]), as a
 proposition over a caller-supplied algebra map.
 
-`𝔡ₙ : End_C(Aₙ) →ₐ[R] End_C(A_{n-1})` is surjective.
+`descentMap` is surjective. For `lem:descent` the source is `blockEnd ℓ r`, not all of `End(Aₙ)`.
 
 **Named, not asserted.** The lemma is `tower_descentHom_surjective`. -/
 -- Ref: [leitner2026] §3 Lifting and Descent
@@ -65,14 +65,8 @@ def descent_surjective {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B
     [Algebra R A] [Algebra R B] (descentMap : A →ₐ[R] B) : Prop :=
   Function.Surjective descentMap
 
-/-- **Descent through the tower, derived.**
-
-If each one-step descent is surjective then so is their composite, so
-surjectivity propagates from level `n` down to any lower level of the brane
-tower `{Aₙ}_{n ≥ 0}`.
-
-This is why the lemma is stated for a tower rather than a single pair, and it
-is the one consequence obtainable without constructing `End_C(Aₙ)`. -/
+/-- Surjective algebra maps compose. Not directly applicable to successive `descentHom`s, whose
+sources are proper subalgebras in general. -/
 -- Ref: [leitner2026] §3 Lifting and Descent
 theorem descentSurjective_comp {R A B C : Type*} [CommSemiring R]
     [Semiring A] [Semiring B] [Semiring C]
@@ -82,7 +76,7 @@ theorem descentSurjective_comp {R A B C : Type*} [CommSemiring R]
     descent_surjective (g.comp f) :=
   hg.comp hf
 
-/-- **The claim is refutable at a concrete algebra map**, which is why it is
+/-- **The predicate is refutable at a concrete algebra map**, which is why it is
 named rather than carried as a `sorry`.
 
 The diagonal `ℤ →ₐ[ℤ] ℤ × ℤ` is an algebra homomorphism whose image misses
