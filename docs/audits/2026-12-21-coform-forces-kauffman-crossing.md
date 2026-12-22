@@ -1,6 +1,6 @@
 # The coform forces the Kauffman crossing, given a Hecke relation (2026-12-21)
 
-Bean `qou-evbr`. Owner card 2026-12-21, option *"Lean and proof wording"* ([rulings](../coordination/owner-rulings.md), `DR-1161`).
+Bean `qou-evbr`. Owner card 2026-12-21, option *"Lean and proof wording"* ([rulings](../coordination/owner-rulings.md), `DR-1162`).
 
 ## Question
 

@@ -18,7 +18,7 @@ where $\mathfrak{m}^{(0)}$ is the canonical Markov-trace term at
 (\varrho_\mathrm{free}) - \mathfrak{m}^{(n)}(\varrho_\mathrm{atom})$
 is the per-level binding contribution at brane level $n$.  The
 $\hbar_q^{2n}$ weight comes from the :refterm[recursive brane tower]{#recursive-brane-tower}
-$A_{n+1} = A_n \otimes \Omega^1(A_n)$: each jet-up step pairs a
+$A_{n+1} = \mathrm{Sym}_{A_n}(\Omega^1_{A_n/R})$: each jet-up step pairs a
 Kähler form with its :refterm[Frobenius dual]{#frobenius-dual-h3}, contributing $\hbar_q^2$ to
 the weight.
 
