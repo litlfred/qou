@@ -363,3 +363,9 @@ Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites
 
 ## 2026-12-22 — 21 stale uncited witnesses regenerated (PR #17121, issue #17120)
 Owner tap "A. Regenerate, old copies to the bin". Old copies: fsh-guts retired-witnesses/2026-12-22-stale-refresh (7c419b13a9). Still open: ew-interface-knot-probe (block-cited), 2 failing scripts, the remaining sub-60 dps sites outside the witness-writing set.
+
+## 2026-12-22 — remaining stale items
+- derivation_chain_validator.py: failed on two moved-script citations; fixed (PR #17176). Committed audit witness already passed and is left as is.
+- light_end_orbit_entropy_probe.py: with scipy installed, the rerun fails its preregistered checks K4_junction_deformation_under_5pct at A2 and A3, which the committed witness records as passed. An upstream change moved the junction deformation past 5 % for the two lightest cases. Recorded, not edited (a preregistered verdict).
+- ew_interface_knot_probe.py (cited by conj:hoefsmit-ew-cell-content): rerun values identical; only metadata keys differ (auditOnly dropped, q0Anchor/q0Value added). No paper number would change; no refresh needed.
+- c_knot_cancellation_conditioning_probe.py: gone from main.
