@@ -45,6 +45,9 @@ The earlier steps of this file are a chain of modules under `MobiusRegulator/`, 
 archimedean step each (issue #12834).
 
 Archimedean step: T2 regulator_shift
+
+Archimedean step: T3 `regEnergy_sub`. The remaining 3 statement(s) of this file are one per module in the `MobiusRegulator/` chain; import `QOU.Transcendental.MassTheory.MobiusRegulator.RegulatorShift` for all of them.
+
 -/
 
 open Filter Topology intervalIntegral
@@ -75,55 +78,5 @@ theorem regEnergy_sub (A : Γ → ℝ → ℝ) (L : Γ → ℝ) (R₁ R₂ : ℝ
   rw [hE₁.limUnder_eq, hE₂.limUnder_eq]
   exact regulator_difference (A γ) (L γ) R₁ R₂ c E₁ E₂ hR hE₁ hE₂
 
-/-- **Independence of the curve.**  If `R₁ − R₂ → c` at every length, the
-energy difference is the same number for any two curves on which all four
-limits exist. -/
-theorem regEnergy_sub_indep (A : Γ → ℝ → ℝ) (L : Γ → ℝ) (R₁ R₂ : ℝ → ℝ → ℝ)
-    (c : ℝ) (hR : ∀ ℓ, Tendsto (fun ε => R₁ ε ℓ - R₂ ε ℓ) (𝓝[>] 0) (𝓝 c))
-    (γ γ' : Γ)
-    (h₁ : ∃ E, Tendsto (fun ε => A γ ε - R₁ ε (L γ)) (𝓝[>] 0) (𝓝 E))
-    (h₂ : ∃ E, Tendsto (fun ε => A γ ε - R₂ ε (L γ)) (𝓝[>] 0) (𝓝 E))
-    (h₁' : ∃ E, Tendsto (fun ε => A γ' ε - R₁ ε (L γ')) (𝓝[>] 0) (𝓝 E))
-    (h₂' : ∃ E, Tendsto (fun ε => A γ' ε - R₂ ε (L γ')) (𝓝[>] 0) (𝓝 E)) :
-    regEnergy A L R₁ γ - regEnergy A L R₂ γ
-      = regEnergy A L R₁ γ' - regEnergy A L R₂ γ' := by
-  rw [regEnergy_sub A L R₁ R₂ c γ (hR _) h₁ h₂,
-    regEnergy_sub A L R₁ R₂ c γ' (hR _) h₁' h₂']
-
-/-- **The classical "4" is the finite part of the BFHW regulator.**  For every
-curve of positive length on which both regularized limits exist,
-`E_BFHW(γ) = E_ms(γ) + 4`. -/
-theorem bfhw_minus_minimalSubtraction (A : Γ → ℝ → ℝ) (L : Γ → ℝ) (γ : Γ)
-    (hL : 0 < L γ)
-    (h₁ : ∃ E, Tendsto (fun ε => A γ ε - bfhwRegulator ε (L γ)) (𝓝[>] 0) (𝓝 E))
-    (h₂ : ∃ E, Tendsto (fun ε => A γ ε - msRegulator ε (L γ)) (𝓝[>] 0) (𝓝 E)) :
-    regEnergy A L bfhwRegulator γ = regEnergy A L msRegulator γ + 4 := by
-  have := regEnergy_sub A L bfhwRegulator msRegulator (-4) γ
-    (bfhw_sub_ms_tendsto (L γ) hL) h₁ h₂
-  linarith
-
-/-- **The finite part is free.**  Given any regulator `R` of the admissible
-shape (a function of `(ε, length)` only) and any target shift `k`, the
-regulator `R' = R − k` has the same shape, differs from `R` by a constant (so
-has the same divergent part), and moves the energy of *every* curve on which
-the `R`-limit exists by exactly `k`.  Hence no value of an additive
-classical-limit constant follows from the energy density `A` alone: it is
-fixed only by choosing the regulator's finite part. -/
-theorem regulator_shift (A : Γ → ℝ → ℝ) (L : Γ → ℝ) (R : ℝ → ℝ → ℝ) (k : ℝ) :
-    (∀ ℓ, Tendsto (fun ε => R ε ℓ - (R ε ℓ - k)) (𝓝[>] 0) (𝓝 k)) ∧
-    ∀ γ : Γ, (∃ E, Tendsto (fun ε => A γ ε - R ε (L γ)) (𝓝[>] 0) (𝓝 E)) →
-      regEnergy A L (fun ε ℓ => R ε ℓ - k) γ = regEnergy A L R γ + k := by
-  refine ⟨fun ℓ => ?_, fun γ ⟨E, hE⟩ => ?_⟩
-  · refine tendsto_const_nhds.congr ?_
-    intro ε
-    ring
-  · have hE' : Tendsto (fun ε => A γ ε - (fun ε ℓ => R ε ℓ - k) ε (L γ)) (𝓝[>] 0)
-        (𝓝 (E + k)) := by
-      refine (hE.add_const k).congr ?_
-      intro ε
-      simp only
-      ring
-    unfold regEnergy
-    rw [hE.limUnder_eq, hE'.limUnder_eq]
 
 end QOU.MobiusRegulator

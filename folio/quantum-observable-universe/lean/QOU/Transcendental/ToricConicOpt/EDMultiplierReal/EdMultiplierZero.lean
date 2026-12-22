@@ -12,7 +12,7 @@ Archimedean step: T1 edMultiplier_zero
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 /-! ### The multiplier and the dual cells along the ray of `μ★` -/

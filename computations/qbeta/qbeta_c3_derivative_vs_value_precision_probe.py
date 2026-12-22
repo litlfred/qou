@@ -66,7 +66,6 @@ that its tolerance should be +/- 0.0052, not zero.
 Exact mpmath at 50 dps; no float64; emits no witness.
 """
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
-import json
 import pathlib
 import sys
 
@@ -83,7 +82,12 @@ from qou_substrate.constants import (M_E_MEV, Q_NEUTRON_MEV,  # noqa: E402
 ME = mp.mpf(str(M_E_MEV))
 R = mp.mpf(str(Q_NEUTRON_MEV))
 SR = mp.mpf(str(Q_NEUTRON_MEV_ERR))
-MUON_WITNESS = HERE.parent / "q-pinning-50-digit.witness.json"
+# The muon (ideal / CAL-2) pin, through the q_parameter API rather than a
+# direct read of the anchor-defining witness (bean qou-aj91). q_muon_at(70)
+# is the same 70-digit string as q-pinning-50-digit.witness.json:
+# derived_50_digit.q, so no number moves.
+from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
+Q_MUON_LIVE_STR = mp.nstr(_q_muon_at(70), 70, strip_zeros=False)
 
 
 def QN2(q):
@@ -110,8 +114,7 @@ def main() -> int:
     checks = []
 
     q_p = q_at(50)
-    q_m = mp.mpf(str(json.loads(MUON_WITNESS.read_text())
-                     ["derived_50_digit"]["q"]))
+    q_m = mp.mpf(Q_MUON_LIVE_STR)
     dq = q_p - q_m
     swing = c3_of(q_p) - c3_of(q_m)
     deriv = swing / dq

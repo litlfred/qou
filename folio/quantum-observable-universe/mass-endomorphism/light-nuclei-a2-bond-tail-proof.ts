@@ -2,7 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:light-nuclei-a2-bond-tail",
-  title: "Proof of the light-nuclei A = 2 bond-tail traces",
+  title: "Proof of the $A = 2$ bond-tail traces",
   uses: [
     "prop:light-nuclei-a2-bond-tail",
     "prop:markov-trace-recursive-reducer",

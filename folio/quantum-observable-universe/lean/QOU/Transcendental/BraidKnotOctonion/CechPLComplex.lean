@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.CechNerveValues
 import QOU.Core.PL.UniformBarycenter
+import QOU.Transcendental.BraidKnotOctonion.CechNerveValues.NvalPull
 import Mathlib.Analysis.Convex.PathConnected
 
 /-!
@@ -35,6 +36,8 @@ is a citation, and `hχ` (Poincaré–Hopf) stays a hypothesis downstream.
 Bean `qou-skn4`.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
+
+Archimedean step: T3 `mem_star`. The remaining 2 statement(s) of this file are one per module in the `CechPLComplex/` chain; import `QOU.Transcendental.BraidKnotOctonion.CechPLComplex.ConnFamilyStar` for all of them.
 -/
 open Topology TopologicalSpace
 
@@ -211,11 +214,6 @@ def star (v : V) : Opens (PSpace F) :=
 
 theorem mem_star {v : V} {x : PSpace F} : x ∈ star F v ↔ 0 < x.1 v := Iff.rfl
 
-theorem stars_cover (x : PSpace F) : ∃ v, x ∈ star F v := by
-  by_contra h; push_neg at h
-  have : ∑ i, x.1 i ≤ 0 := Finset.sum_nonpos fun i _ => not_lt.mp (h i)
-  rw [x.2.2.1] at this; linarith
-
 theorem star_inter2 (i j : V) :
     ((star F i ⊓ star F j : Opens (PSpace F)) : Set (PSpace F)) = piece F {i, j} ∅ := by
   ext x; simp [star, piece]
@@ -229,12 +227,5 @@ theorem star_inter4 (i j k l : V) :
     ((star F i ⊓ star F j ⊓ star F k ⊓ star F l : Opens (PSpace F)) : Set (PSpace F)) =
       piece F {i, j, k, l} ∅ := by
   ext x; simp [star, piece, and_assoc]
-
-/-- **The open-star cover is a `ConnFamily`.** -/
-theorem connFamily_star : ConnFamily (star F) where
-  pre3 i j k := by
-    rw [star_inter3]; exact piece_isPreconnected F (by simp) (admissible_empty _)
-  pre2 i j := by
-    rw [star_inter2]; exact piece_isPreconnected F (by simp) (admissible_empty _)
 
 end CentralExtension.Cech.PL

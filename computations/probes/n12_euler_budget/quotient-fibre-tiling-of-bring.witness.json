@@ -205,5 +205,7 @@
   "P4": true,
   "P5": true
  },
- "PASS": true
+ "PASS": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0"
 }

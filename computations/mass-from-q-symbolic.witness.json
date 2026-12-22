@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-13T06:02:11.863988+00:00",
-  "commitSha": "57710299a745a1ae3429a2f1be3c176171182991",
+  "computedAt": "2026-12-19T06:55:17.631246+00:00",
+  "commitSha": "522eed2946be976120ffb558c95ae4e02eac5f86",
   "assertions": [
     {
       "name": "μ–p substrate tension in band (PREDICTION at the proton pin, not an identity)",
@@ -66,11 +66,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 15,
   "computation": "mass-from-q-symbolic",
   "scriptFile": "mass-from-q-symbolic.py",
-  "scriptHash": "55a31f590927",
-  "scriptCommitSha": "57710299a745a1ae3429a2f1be3c176171182991",
+  "scriptHash": "364fe431fa72",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -82,9 +82,11 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -203,5 +205,7 @@
     "The Skein polynomial P(q) encodes the combinatorial crossing structure via the transfer matrix T(c,d), not the absolute mass. P_n/P_p ≠ m_n/m_p. P(q) enters the Q-value spectral decomposition.",
     "Crossing convention: σ⁻¹ = σ − (q−q⁻¹). This matches hecke_division.py and the Lean formalization HeckeH3.lean. All transfer matrices are unimodular (det = −1).",
     "Parametric uncertainty from δq ≈ 1.3e-8 is negligible. Structural model uncertainties (ordering, crossing types) dominate at the 2–10% level for Q-values."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

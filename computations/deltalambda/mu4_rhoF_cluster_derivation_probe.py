@@ -105,7 +105,8 @@ sys.path.insert(0, str(COMP))
 
 # ── derived substrate + interface factors (0 params) ──────────────────────────
 Q0 = Q_MP
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)                       # interface energy scale
 

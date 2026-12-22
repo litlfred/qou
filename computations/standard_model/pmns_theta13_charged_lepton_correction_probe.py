@@ -19,6 +19,8 @@ for _rel in ("tools/qou-substrate/python", "computations/substrate", "computatio
 import mpmath as mp  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 
 DPS = 50
 set_compute_dps(DPS)
@@ -43,9 +45,9 @@ def run():
                                               "hbar_q": mp.nstr(hbar, 20), "s_C_source": str(WIT.relative_to(_ROOT))},
            "arms": {k: {kk: mp.nstr(vv, 15) for kk, vv in v.items()} for k, v in arms.items()}}
     with open(_HERE / "pmns-theta13-charged-lepton-correction.witness.json", "w") as f:
-        json.dump(out, f, indent=1, sort_keys=True)
+        json.dump(q0_stamped(out, "proton"), f, indent=1, sort_keys=True, default=_mpf_strict_json_default)
         f.write("\n")
-    print(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/measurement-observation/cell-expansion-connected",
+    "path": "folio/quantum-observable-universe/measurement-observation/cell-expansion-connected"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f8e1d53f3b56",
+          "ts": "fb3fa034f921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5:narrative-lean-review",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T04:09:54.000Z",
+        "reviewed_sha": "c89b223da8c5646a99b6c7be6305bd6ae60bd0d8",
+        "evidence": "The iff is QOU.Core.CellExpansion.separable_iff_cellTerm under hH : Hereditary apart, with Separable = O empty = 0 and additivity over disjoint apart parts, and Connected = nonempty and not split, as in the .md. The connected-cluster formula is sum_connected_cellTerm; uniqueness over connected clusters follows from cellTerm_unique (a connected-only expansion is a full expansion with zeros off connected clusters); relabelling invariance of cell terms is cellTerm_map_equiv. lean-direct exit 0, sorry-free; axioms only propext, Classical.choice, Quot.sound. Advisory: the 'depend only on the shape' sentence is the orbit reading of cellTerm_map_equiv, and the Borromean paragraph is interpretation, not part of the Lean statement.",
+        "notes": "Review for PR #13520, read against QOU/Core/CellExpansion.lean."
+      }
+    ]
+  }
+}

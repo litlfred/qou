@@ -15,6 +15,7 @@ from pathlib import Path
 
 import mpmath as mp
 from qou_substrate.witness import atomic_write_json
+import sys as _sq, pathlib as _pq; _sq.path.insert(0, str(next(p for p in _pq.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0  # noqa: E401,E402,E702 (bean qou-q5pf)
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location(
@@ -61,7 +62,7 @@ def main() -> int:
     hs = mp.mpf("1e-6")  # small-h point for the h^2 coefficient
     qs = (hs + mp.sqrt(hs ** 2 + 4)) / 2
     c1, c0, cs = channels(q1), channels(Q0), channels(qs)
-    E0 = mp.mpf("4.22748")  # tower E0 (MeV), comparison only
+    E0 = qbeta_e0.tower_summed()  # tower E0 (MeV), comparison only; derived, was "4.22748" (qou-q5pf)
     rows, checks = [], []
     tol = mp.mpf(10) ** -20
     for name in c0:

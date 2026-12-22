@@ -2,8 +2,11 @@ import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'qou-substrate', 'python'))
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
 set_compute_dps()
-q = mpf('1.1099785827513808'); y11 = q**2/(q**2+1)**2; y2 = 1-y11
+q = q_at(); y11 = q**2/(q**2+1)**2; y2 = 1-y11
 f = lambda x: mp.nstr(x, 12)
 e = mpf('2.953'); ame = mpf('2.2246')   # PR 13741: ruled bond e, E0 tower; AME deuteron binding
 rel = lambda b: abs(b-ame)/ame
@@ -14,4 +17,4 @@ for k, b in L2.items():
 F = {'F1': 1+y11**2, 'F2': 1/(1-y11**2), 'F3': 2/(1+y2)}
 for k, v in F.items():
     out[k] = {'value': f(v), 'inside_1.026_1.093': bool(mpf('1.026') <= v <= mpf('1.093'))}
-json.dump(out, open('map.witness.json', 'w'), indent=1); print(out)
+json.dump(q0_stamped(out, "proton"), open('map.witness.json', 'w'), indent=1, default=_mpf_strict_json_default); print(out)

@@ -14,14 +14,11 @@
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/WhiteheadChainVolume.lean": {
    "compact": "compactness gives a maximiser; the critical equation then pins it exactly at y = pi/4"
   },
-  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume.lean": {
-   "compact": "compactness gives a maximiser; the critical equation then pins it exactly at a = 3pi/4"
-  },
-  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle.lean": {
-   "compact": "compactness gives a minimiser; the critical equation then pins it exactly at 5pi/3"
-  },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/SaddleOffsetZeroCut.lean": {
    "ivt": "the zero is located by the exact rational cut (893108/10^7, 893109/10^7); IVT only inhabits it (qou-sdx1)"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FiveTwoArgSector/ArgPosRealRoot.lean": {
+   "doc:numeric": "docstring of arg_pos_real_root moved verbatim from Transcendental/Nuclear/FiveTwoArgSector.lean by a strangler split (chain step 4); it recalls a measured margin of a sign inequality that the lemma then proves, and states no saddle location. The saddle is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1."
   },
   "folio/quantum-observable-universe/lean/QOU/Core/FiveTwoArgSector.lean": {
    "doc:numeric": "docstring text moved verbatim from Transcendental/Nuclear/FiveTwoArgSector.lean by the S1 strangler split; it recalls a measured margin of a sign inequality that the file then proves, and states no saddle location. The saddle is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1."
@@ -29,11 +26,20 @@
   "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule.lean": {
    "doc:numeric": "doc paragraphs about probes and numerical checks sit in the same comment block as the word saddle after the S1 split moved declarations to Core/FiveTwoSaddleSumRule.lean; the location is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1 and the sum rule is proved."
   },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/FiveTwoSaddleSumRule/ReVRealRootEqRogers.lean": {
+   "doc:numeric": "doc paragraphs about probes and numerical checks moved verbatim with re_V_real_root_eq_rogers by the one-archimedean-step chain split (from MathlibExt/FiveTwoSaddleSumRule.lean); they sit in the same comment block as the word saddle after the S1 split moved declarations to Core/FiveTwoSaddleSumRule.lean; the location is the root of the explicit Z-polynomial y^3 - 2y^2 + 3y - 1 and the sum rule is proved."
+  },
   "folio/quantum-observable-universe/lean/QOU/Core/FourOneEpsJet.lean": {
    "doc:numeric": "'truncat' here is the optimal truncation of the divergent series in h, not a saddle location; the saddle is exact: x0 = 5/6, cot = -sqrt3, critical equation 4 sin^2(pi x0) = 1 proved in Core/FourOneEpsJet (saddle_cscSq_eq_four)"
   },
   "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/KashaevEpsJetCut.lean": {
    "doc:numeric": "'truncat' here is the optimal truncation of the divergent series in h, not a saddle location; the saddle is exact: x0 = 5/6, cot = -sqrt3, critical equation 4 sin^2(pi x0) = 1 proved in Core/FourOneEpsJet (saddle_cscSq_eq_four)"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle/NegCl2PiDivThreeLe.lean": {
+   "compact": "neg_Cl_2_pi_div_three_le: compactness gives a minimiser; the same declaration's critical equation 2 sin(theta0/2) = 1 then pins it exactly at 5pi/3 (moved verbatim from FigureEightVolumeSaddle.lean by the strangler split)"
+  },
+  "folio/quantum-observable-universe/lean/QOU/Transcendental/BraidKnotOctonion/BorromeanVolume/BorromeanFunctionalLe.lean": {
+   "compact": "borromeanFunctional_le: compactness gives a maximiser; the same declaration's critical equation (2 sin a)^2 = 2 sin(2a - pi) then pins it exactly at a = 3pi/4 (moved verbatim from BorromeanVolume.lean by the strangler split)"
   }
  }
 }

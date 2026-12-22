@@ -82,7 +82,8 @@ target = 2 * mp.log(Q0)  # release / Lambda required by C9-F (2 ln q)
 #     => p (2 ups of 3) + L (1 up of 6). K-weights cancel (uniform_release); core traces equal.
 F1_release = mp.log(tval[1] / tval[2])
 F1_ratio = F1_release / target
-ME = mp.mpf("0.51099895069")  # CODATA m_e in MeV; used only for the comparison column
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME = +_CODATA_M_E  # CODATA m_e in MeV; used only for the comparison column
 CODATA_QB = mp.mpf("0.78233")
 def qb(rel_over_lam):
     return rel_over_lam * LAM_OVER_ME * ME

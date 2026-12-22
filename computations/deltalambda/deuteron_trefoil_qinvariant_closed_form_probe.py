@@ -81,7 +81,8 @@ def qint_q(n):
     return (q0**n - q0**(-n)) / (q0 - 1 / q0)
 
 # CODATA / AME  (diagnostic only)
-m_e = mp.mpf("0.51099895069")        # MeV
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+m_e = +_CODATA_M_E        # MeV
 B_D = mp.mpf("2.22452")              # MeV, AME2020 deuteron binding
 S_D = mp.mpf("0.7438")               # committed |S(D)| Wenzl-signed Markov sum
 first_order = m_e * S_D              # = 0.38008 MeV (DT-count derived, #4601)

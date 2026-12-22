@@ -63,7 +63,6 @@ mp.mp.dps = 80
 
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)          # 2*Cl_2(pi/3), E3 saddle value
 VOL_OVER_PI = VOL41 / mp.pi
-C1_BAND = (mp.mpf("0.6338"), mp.mpf("0.6833"))
 
 _CONFORMAL_PADE_W = json.loads(
     open(
@@ -74,6 +73,8 @@ _CONFORMAL_PADE_W = json.loads(
         encoding="utf-8",
     ).read()
 )
+# C1 band = the producer's A_range, read rather than typed (bean qou-q5pf).
+C1_BAND = tuple(mp.mpf(str(a)) for a in _CONFORMAL_PADE_W["result"]["A_range"])
 _KAPPA_NUM = _CONFORMAL_PADE_W["result"]["kappa_numeric"]
 KAPPA = {  # see KAPPA PROVENANCE in the docstring
     3: mp.mpf(str(_KAPPA_NUM["3"])),

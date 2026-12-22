@@ -37,7 +37,8 @@ except ImportError:  # pragma: no cover
 
 set_compute_dps()
 
-M_E = mp.mpf("0.51099895069")  # the literal the scorecard and the twist probe use
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E  # the literal the scorecard and the twist probe use
 
 # Comparison only (MeV). AME2020 binding energies, Q_n, ENSDF 14N T=1 analog (2312.80 keV).
 CMP = {

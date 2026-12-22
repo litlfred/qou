@@ -135,7 +135,7 @@ def main() -> int:
         source=("χ^{(3)}=χ^{(1³)}=1 and χ^{(2,1)}=2−3h⁴−h⁶ must agree between "
                 "the R-matrix derivation (content) and the skein-validated "
                 "seminormal-character engine"))
-    out = w.save()
+    out = w.save({"q0Anchor": "independent", "q0AnchorReason": "identity checked at several test q (1.07, 1.23, 1.5, 1.10997859556); no pinned q0 is used (qou-6irj)"})
     print(f"  Witness: {out.name}")
     return 0 if all_ok else 1
 

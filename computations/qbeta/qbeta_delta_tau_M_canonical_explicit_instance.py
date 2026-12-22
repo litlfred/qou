@@ -228,7 +228,7 @@ def main() -> None:
         expected=1.0,
     )
 
-    out = wn.save()
+    out = wn.save({"q0Anchor": "comparison", "q0AnchorReason": "evaluates at both q_at (proton) and q_muon_at (muon) on purpose (qou-6irj)"})
     print(f"\nWitness written: {out.name}")
 
 

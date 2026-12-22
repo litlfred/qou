@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut.SaddleGridMem
 import QOU.Transcendental.BraidKnotOctonion.KashaevLevelCut
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze
+import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeSqueeze.TendstoLogKashaevVol
 
 /-!
 # `KashaevLevelCut`, step 3 of 6: `clausen_le_near_saddle`

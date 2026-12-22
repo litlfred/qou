@@ -1,0 +1,119 @@
+{
+ "schema": "tensor-stiffness-readout-probe/v1",
+ "preregistration": "computations/probes/averaged_strong_readout_budget/PREREGISTRATION.md (Addendum 13)",
+ "source_term": "computations/probes/bulk_coefficients_derived/tensor.json chiral_ope_derived; Lean QOU ChiralOpeFccTensorSymmetryStiffness (sorry-free)",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "readings": {
+  "U": {
+   "a_T_MeV": "2.93372174389247852134356477277",
+   "isobar": {
+    "P": {
+     "B9": {
+      "mean_asym_coeff_MeV": "-14.5904",
+      "mean_kappa": "-1.16285"
+     },
+     "B13": {
+      "mean_asym_coeff_MeV": "-11.6567",
+      "mean_kappa": "-1.16285"
+     },
+     "P1_shift_MeV": "2.93370",
+     "P1_pass": true,
+     "verdict": "DOES NOT CLOSE"
+    },
+    "G": {
+     "B9": {
+      "mean_asym_coeff_MeV": "-8.14257",
+      "mean_kappa": "-0.785224"
+     },
+     "B13": {
+      "mean_asym_coeff_MeV": "-5.20885",
+      "mean_kappa": "-0.785224"
+     },
+     "P1_shift_MeV": "2.93372",
+     "P1_pass": true,
+     "verdict": "PARTLY CLOSES"
+    }
+   },
+   "bands": {
+    "A_17_to_56": {
+     "count": 4,
+     "B9_mean_abs_pct": "10.8170",
+     "B13_mean_abs_pct": "11.6789",
+     "B9_signed_pct": "-10.8170",
+     "B13_signed_pct": "-11.6789"
+    },
+    "A_57_to_150": {
+     "count": 10,
+     "B9_mean_abs_pct": "8.91035",
+     "B13_mean_abs_pct": "9.71893",
+     "B9_signed_pct": "-8.91035",
+     "B13_signed_pct": "-9.71893"
+    },
+    "A_151_plus": {
+     "count": 14,
+     "B9_mean_abs_pct": "6.27551",
+     "B13_mean_abs_pct": "7.77731",
+     "B9_signed_pct": "-6.27551",
+     "B13_signed_pct": "-7.77731"
+    }
+   },
+   "role": "primary"
+  },
+  "D": {
+   "a_T_MeV": "5.86744348778500000000000000000",
+   "isobar": {
+    "P": {
+     "B9": {
+      "mean_asym_coeff_MeV": "-14.5904",
+      "mean_kappa": "-1.16285"
+     },
+     "B13": {
+      "mean_asym_coeff_MeV": "-8.72296",
+      "mean_kappa": "-1.16285"
+     },
+     "P1_shift_MeV": "5.86744",
+     "P1_pass": true,
+     "verdict": "DOES NOT CLOSE"
+    },
+    "G": {
+     "B9": {
+      "mean_asym_coeff_MeV": "-8.14257",
+      "mean_kappa": "-0.785224"
+     },
+     "B13": {
+      "mean_asym_coeff_MeV": "-2.27513",
+      "mean_kappa": "-0.785224"
+     },
+     "P1_shift_MeV": "5.86744",
+     "P1_pass": true,
+     "verdict": "PARTLY CLOSES"
+    }
+   },
+   "bands": {
+    "A_17_to_56": {
+     "count": 4,
+     "B9_mean_abs_pct": "10.8170",
+     "B13_mean_abs_pct": "12.5408",
+     "B9_signed_pct": "-10.8170",
+     "B13_signed_pct": "-12.5408"
+    },
+    "A_57_to_150": {
+     "count": 10,
+     "B9_mean_abs_pct": "8.91035",
+     "B13_mean_abs_pct": "10.5275",
+     "B9_signed_pct": "-8.91035",
+     "B13_signed_pct": "-10.5275"
+    },
+    "A_151_plus": {
+     "count": 14,
+     "B9_mean_abs_pct": "6.27551",
+     "B13_mean_abs_pct": "9.27911",
+     "B9_signed_pct": "-6.27551",
+     "B13_signed_pct": "-9.27911"
+    }
+   },
+   "role": "diagnostic (not scored)"
+  }
+ }
+}

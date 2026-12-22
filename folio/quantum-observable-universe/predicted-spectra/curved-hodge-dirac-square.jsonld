@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-curved-hodge-dirac-square",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:curved-hodge-dirac-square",
+  "kind": "proposition",
+  "title": "The square of a curved Hodge Dirac operator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian",
+    "papers/quantum-observable-universe/blocks/def-odd-dirac-operator",
+    "papers/quantum-observable-universe/blocks/prop-cellular-dirac-bridge"
+  ],
+  "cites": [
+    "references/eckmann1944",
+    "references/lichnerowicz1963"
+  ],
+  "tags": [
+    "dirac",
+    "curvature",
+    "weitzenbock",
+    "lichnerowicz",
+    "hodge",
+    "twist"
+  ],
+  "leanRef": "qou:MathlibExt.OddDirac.oddDirac_hodge_sq_curved",
+  "text": "curved-hodge-dirac-square.md",
+  "provenance": "authored"
+}

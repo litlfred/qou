@@ -11,7 +11,7 @@ import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
 import _path_bridge  # noqa: E402, F401
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402
 
 q = sp.symbols('q', positive=True)
 qint = lambda d: sp.simplify((q**d - q**-d) / (q - 1/q))
@@ -112,4 +112,4 @@ for nm,(n,X) in cands.items():
     aq0=sp.N(a.subs(q,q0),12) if a is not None else None
     res[nm]={"F1":str(F1),"F2":str(F2),"a":str(sp.factor(a)) if a is not None else None,"a_q1":str(a1),"a_q0":str(aq0)}
     print(nm,"F1=",F1,"F2=",F2,"a(1)=",a1,"a(q0)=",aq0)
-atomic_write_json("lepton-charge-channel-two-vertex.witness.json",{"preregistration":"PREREGISTRATION_D_two_vertex.md","results":res,"q0Anchor":"physical_proton","q0AnchorReason":"a(q0) evaluated at the proton-pinned q0 for display only; exact forms are in Q(q)"},indent=1,ensure_ascii=True)
+atomic_write_json("lepton-charge-channel-two-vertex.witness.json",q0_stamped({"preregistration":"PREREGISTRATION_D_two_vertex.md","results":res,"q0AnchorReason":"a(q0) evaluated at the proton-pinned q0 for display only; exact forms are in Q(q)"},"proton"),indent=1,ensure_ascii=True)

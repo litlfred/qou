@@ -30,7 +30,7 @@
     "named-choice",
     "conditional"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.FibreRankGrowth.polyBounded_iff_eq_two",
+  "leanRef": "qou:QOU.BraidsAndKnots.FibreRankGrowth.FibrePolynomialGrowth",
   "text": "fibre-polynomial-growth.md",
   "provenance": "authored"
 }

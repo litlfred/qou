@@ -1,9 +1,9 @@
+import QOU.Transcendental.MathlibExt.DilogarithmArchimedeanLimit.LiTwoSummandSummable
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Tactic
-
 
 /-!
 # Dilogarithm Archimedean-limit primitives (`QOU.QPochhammer`)
@@ -23,7 +23,7 @@ the Faddeev–Kashaev / Archimedean-limit construction:
 These were previously defined only in the content-block sibling
 `mass-theory/dilogarithm-archimedean-limit.lean`, which — being a content
 sibling, not a Lake module — is not importable.  Downstream blocks that
-need the concrete primitives (`predicted-spectra/cl2-pentagon-and-faddeev-partial`,
+need the concrete primitives (`mass-theory/cl2-pentagon-and-faddeev-partial`,
 and the `dilogarithm-archimedean-limit` block itself) now import this
 module, giving the definitions a single source of truth.  The conjecture
 class `ArchimedeanLimit` and its boundary instance were promoted here too
@@ -36,24 +36,15 @@ rather than depend on a non-importable content sibling.
 -- Ref: [faddeev1994] Faddeev, "Current-like variables in massive and massless integrable models," Lectures 1994
 -- Ref: [kashaev1997] Kashaev, "The hyperbolic volume of knots from the quantum dilogarithm," Lett. Math. Phys. 39 (1997)
 
-Archimedean step: T2 `partialProduct_to_LiTwo` (T2: a divided-power tower summed at a point, with a rate; the rest of the file is meant to be restated on cuts). Polylog family, bean `qou-tnz8`.
+This file is split into a chain under `DilogarithmArchimedeanLimit/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 LiTwo_zero
 -/
 
 namespace QPochhammer
-
-/-- Local restatement of the q-Pochhammer denominator, kept self-
-    contained so this Lean file does not depend on its sibling
-    `q-pochhammer-partial-product.lean`. The two definitions agree
-    by inspection. -/
--- Ref: [leitner2026] def:q-pochhammer-partial-product
-def denomPolyLocal (q x : ℝ) : ℕ → ℝ
-  | 0 => 1
-  | n + 1 => (1 - x * q ^ n) * denomPolyLocal q x n
-
-/-- Local restatement of the partial product. -/
--- Ref: [leitner2026] def:q-pochhammer-partial-product
-noncomputable def partialProductLocal (q x : ℝ) (n : ℕ) : ℝ :=
-  (denomPolyLocal q x n)⁻¹
 
 /-- The classical real dilogarithm series `Σ_{k≥1} x^k / k²`,
     given as a `tsum`. On the closed unit disc the series converges
@@ -145,33 +136,6 @@ instance archimedeanLimit_zero : ArchimedeanLimit 0 where
     rw [faddeev_limit_at_zero]
     simpa using hε
 
-/-! ## Part B primitives — the substrate `q → 1⁺` continuation
-
-Sorry-free primitives for the Part-B derivation
-(`docs/audits/2026-07-17-dilog-archimedean-limit-partB-pole-cancellation.md`,
-`computations/dilog_archimedean_partB_probe.py`): the substrate continuation
-crosses the cusp `x = 1`, where the factors `1 − x qᵏ` with `k > k*` turn
-negative. The two facts formalizable within this module's imports (`Log.Basic`,
-`InfiniteSum.Basic`) are the **algebraic pole-subtraction** and the reduction of
-the **cusp value** `LiTwo 1` to the Basel series.  -/
-
-/-- **Pole-subtraction (algebraic core of Part B).** For a negative factor
-    `1 − w < 0` (i.e. `w > 1`), the principal `log|1 − w| = log(w − 1)` splits as
-    the **algebraic pole** `log w` plus the convergent remainder `log(1 − w⁻¹)`:
-
-    `log(w − 1) = log w + log(1 − w⁻¹)`.
-
-    This is exactly the subtraction that regularizes each `k > k*` factor in the
-    Part-B continuation (the `+iπ` branch phase lives on the complex side and is
-    the Faddeev modular anomaly; here we isolate the real magnitude). -/
-theorem log_neg_factor_split (w : ℝ) (hw : 1 < w) :
-    Real.log (w - 1) = Real.log w + Real.log (1 - w⁻¹) := by
-  have hw0 : 0 < w := lt_trans one_pos hw
-  rw [← Real.log_mul (by positivity)
-        (by nlinarith [inv_pos.mpr hw0, inv_lt_one_iff₀.mpr (Or.inr hw)])]
-  congr 1
-  field_simp
-
 /-- **The cusp value `LiTwo 1` is the Basel series** `∑' 1/(k+1)²` (definitional:
     `1^(k+1) = 1`). This isolates the entire remaining analytic input of Part B to
     a single named Mathlib result: `LiTwo 1 = π²/6` follows from
@@ -247,26 +211,6 @@ theorem LiTwo_neg_one : LiTwo (-1) = -Real.pi ^ 2 / 12 := by
   unfold LiTwo
   rw [hfneg.tsum_eq]; ring
 
-/-! ## Part A primitives — the sub-unity reduction (`x ∈ (0,1)`, `q ∈ (0,1)`)
-
-The elementary (sub-unity) direction of `conj:dilogarithm-archimedean-limit`.
-These are the **sorry-free algebraic steps** that turn `log Φ_n(x; q)` into the
-per-factor `-log(1 - x qᵏ)` series; each factor then expands via the classical
-`-log(1 - y) = Σ_{m≥1} yᵐ/m` power series (Mathlib `hasSum_pow_div_log`).  The
-remaining input of Part A — the *uniform / Tauberian* exchange of the `q → 1⁻`,
-`n → ∞` limit with the `m`-sum that produces `Li₂(x) = Σ x^m/m²` — is the
-analytic core, still carried by the `ArchimedeanLimit` class (not discharged
-here).  These primitives are the scaffolding that a proof of that exchange
-builds on. -/
-
-/-- **Per-factor log expansion.** Each Faddeev factor contributes the classical
-    series `-log(1 - y) = Σ_{m≥1} yᵐ/m` for `|y| < 1` (Mathlib
-    `hasSum_pow_div_log_of_abs_lt_one`).  Applied with `y = x qᵏ` this is the
-    per-crossing term of the archimedean limit. -/
-theorem neg_log_one_sub_hasSum {y : ℝ} (hy : |y| < 1) :
-    HasSum (fun m : ℕ => y ^ (m + 1) / (m + 1)) (-Real.log (1 - y)) :=
-  Real.hasSum_pow_div_log_of_abs_lt_one hy
-
 /-- The recursive `denomPolyLocal` is the finite product of Faddeev factors
     `∏_{k<n} (1 - x qᵏ)`. -/
 theorem denomPolyLocal_eq_prod (q x : ℝ) (n : ℕ) :
@@ -274,87 +218,6 @@ theorem denomPolyLocal_eq_prod (q x : ℝ) (n : ℕ) :
   induction n with
   | zero => simp [denomPolyLocal]
   | succ m ih => rw [denomPolyLocal, Finset.prod_range_succ, ih]; ring
-
-/-- **First Part-A reduction:** the log of the partial product is the finite sum
-    of the per-factor logs, `log Φ_n(x; q) = Σ_{k<n} -log(1 - x qᵏ)`, whenever
-    every factor is positive (guaranteed for `x ∈ [0,1)`, `q ∈ [0,1]`). -/
-theorem partialProduct_log_eq (q x : ℝ) (n : ℕ)
-    (hpos : ∀ k ∈ Finset.range n, (0 : ℝ) < 1 - x * q ^ k) :
-    Real.log (partialProductLocal q x n)
-      = ∑ k ∈ Finset.range n, -Real.log (1 - x * q ^ k) := by
-  unfold partialProductLocal
-  rw [Real.log_inv, denomPolyLocal_eq_prod,
-      Real.log_prod _ _ (fun k hk => (hpos k hk).ne')]
-  simp
-
-/-- **Second Part-A reduction:** each per-factor log becomes the `Li`-type power
-    series, so `log Φ_n(x; q) = Σ_{k<n} Σ'_{m} (x qᵏ)^{m+1}/(m+1)`.  Requires each
-    Faddeev factor to be both positive and inside the radius of convergence
-    (`|x qᵏ| < 1`), automatic for `x ∈ [0,1)`, `q ∈ [0,1]`.  This is the exact,
-    finite-`n` reduction of the log partial product to the double `(k, m)` series
-    whose `q → 1⁻` limit is `Li₂`; the outstanding Part-A input is the uniform
-    (Tauberian) exchange of that limit with the `m`-sum, still carried by
-    `ArchimedeanLimit`. -/
-theorem partialProduct_log_eq_tsum (q x : ℝ) (n : ℕ)
-    (hpos : ∀ k ∈ Finset.range n, (0 : ℝ) < 1 - x * q ^ k)
-    (hlt : ∀ k ∈ Finset.range n, |x * q ^ k| < 1) :
-    Real.log (partialProductLocal q x n)
-      = ∑ k ∈ Finset.range n, ∑' m : ℕ, (x * q ^ k) ^ (m + 1) / (m + 1) := by
-  rw [partialProduct_log_eq q x n hpos]
-  exact Finset.sum_congr rfl
-    (fun k hk => ((neg_log_one_sub_hasSum (hlt k hk)).tsum_eq).symm)
-
-/-- **Third Part-A reduction (the `m`-series):** interchanging the finite `k`-sum
-    with the `m`-tsum (`Summable.tsum_finsetSum`) and summing the geometric
-    `k`-series (`geom_sum_eq`) puts `log Φ_n(x; q)` in closed `m`-series form
-
-    `log Φ_n(x; q) = Σ'_m  x^{m+1}/(m+1) · (q^{(m+1)n} − 1)/(q^{m+1} − 1)`.
-
-    This is the exact, finite-`n` object whose `q → 1⁻` limit is `Li₂(x)`: each
-    `(q^{(m+1)n} − 1)/(q^{m+1} − 1) → n → ∞`-regularised factor tends to `1/(m+1)`
-    as `q → 1⁻`, turning the summand into `x^{m+1}/(m+1)²`.  The termwise limit +
-    dominated-convergence exchange with the `m`-sum is the remaining analytic core
-    (the `ArchimedeanLimit` class), NOT discharged here. -/
-theorem partialProduct_log_eq_mseries (q x : ℝ) (n : ℕ)
-    (hpos : ∀ k ∈ Finset.range n, (0 : ℝ) < 1 - x * q ^ k)
-    (hlt : ∀ k ∈ Finset.range n, |x * q ^ k| < 1)
-    (hq1 : ∀ m : ℕ, q ^ (m + 1) ≠ 1) :
-    Real.log (partialProductLocal q x n)
-      = ∑' m : ℕ, x ^ (m + 1) / ((m : ℝ) + 1)
-          * ((q ^ ((m + 1) * n) - 1) / (q ^ (m + 1) - 1)) := by
-  rw [partialProduct_log_eq_tsum q x n hpos hlt,
-      ← Summable.tsum_finsetSum
-        (fun k hk => (neg_log_one_sub_hasSum (hlt k hk)).summable)]
-  refine tsum_congr (fun m => ?_)
-  have hrw : ∀ k ∈ Finset.range n,
-      (x * q ^ k) ^ (m + 1) / ((m : ℝ) + 1)
-        = x ^ (m + 1) / ((m : ℝ) + 1) * (q ^ (m + 1)) ^ k := by
-    intro k _; rw [mul_pow, pow_right_comm]; ring
-  rw [Finset.sum_congr rfl hrw, ← Finset.mul_sum, geom_sum_eq (hq1 m) n, ← pow_mul]
-
-/-! ## Dilogarithm functional equations
-
-The **duplication (Landen) identity** `Li₂(x) + Li₂(-x) = ½ Li₂(x²)` is a pure
-power-series identity — provable, like `LiTwo_neg_one` (its `x = 1` special case),
-by the even/odd `Function.Injective.hasSum_iff` reindex.  The **Euler reflection**
-`Li₂(x) + Li₂(1-x) = π²/6 - ln x·ln(1-x)` is a *different kind* of identity: it
-mixes the series with logarithms, so its proof needs the derivative
-`d/dx Li₂(x) = -ln(1-x)/x` (a `HasDerivAt` of the `LiTwo` tsum) + FTC — machinery
-Mathlib lacks a `Real.dilog` for.  It is stated below as a **queued formalization**
-(honest `sorry`, not discharged). -/
-
-/-- Absolute summability of the `LiTwo` summand on the open unit disc: dominated,
-    term by term, by the geometric series `Σ |y|^{k+1}` (each `(k+1)⁻² ≤ 1`). -/
-theorem liTwo_summand_summable {y : ℝ} (hy : |y| < 1) :
-    Summable (fun k : ℕ => y ^ (k + 1) / ((k : ℝ) + 1) ^ 2) := by
-  have hgeom : Summable (fun k : ℕ => |y| ^ (k + 1)) := by
-    simpa [pow_succ] using (summable_geometric_of_lt_one (abs_nonneg y) hy).mul_right |y|
-  apply Summable.of_norm_bounded hgeom
-  intro k
-  rw [Real.norm_eq_abs, abs_div, abs_pow,
-      abs_of_pos (by positivity : (0 : ℝ) < ((k : ℝ) + 1) ^ 2)]
-  exact div_le_self (pow_nonneg (abs_nonneg y) _)
-    (by nlinarith [Nat.cast_nonneg (α := ℝ) k])
 
 /-- **Duplication (Landen) identity** `Li₂(x) + Li₂(-x) = ½ Li₂(x²)` for `|x| < 1`.
     Generalises `LiTwo_neg_one` (the `x = 1` boundary case).  The combined summand
