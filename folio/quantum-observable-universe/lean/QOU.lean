@@ -517,6 +517,7 @@ import QCalculus.BindingQGaussianHabiro
 import QCalculus.CyclicFaddeevZeta4RingBridge
 import QCalculus.FaddeevSolutionSet
 import QCalculus.FigureEightRotated3DIndexConvention
+import QCalculus.FigureEightStokesDeterminant
 import QCalculus.GGMFigureEightWronskian
 import QCalculus.GaroufalidisWheelerPochhammerModule
 import QCalculus.GaroufalidisWheelerSlash

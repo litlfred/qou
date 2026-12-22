@@ -74,10 +74,11 @@ from the Dimofte–Gaiotto–Gukov tetrahedral index in the companion probe
   perturbative series of `4₁`. That identification is GGM Conjecture 10 plus
   their resurgence analysis; it is analytic and is cited, not formalized. If it
   is ever stated in Lean it belongs behind `QOU/Transcendental/`.
-* Integrality of `S⁺ = (twoStokesPlus)/2` beyond `q⁰`; GGM Theorem 9
-  (`det W_m = 2` for all `q`); and the equality with the 3D index beyond the
-  probe's `q⁶`. The higher coefficients are checked only by the exact-integer
-  probe, not here.
+* The equality with the 3D index beyond the probe's `q⁶`. The higher
+  coefficients are checked only by the exact-integer probe, not here.
+
+Integrality of `S^±`, `det W_{-1} = 2` and `det S^± = 1` to all orders in `q` are
+proved in `QCalculus.FigureEightStokesDeterminant`.
 
 No empirical value enters this file.
 
