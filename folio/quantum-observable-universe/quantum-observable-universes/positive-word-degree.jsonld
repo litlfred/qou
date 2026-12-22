@@ -15,8 +15,7 @@
   "title": "On positive three-strand words the degree of the Markov trace is the crossing count",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-degree-max-plus-homomorphism",
-    "papers/quantum-observable-universe/blocks/def-dequantised-action",
-    "papers/quantum-observable-universe/blocks/conj-least-action-principle"
+    "papers/quantum-observable-universe/blocks/def-dequantised-action"
   ],
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-positive-word-degree"
