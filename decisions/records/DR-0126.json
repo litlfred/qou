@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L370",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L370"
+      "ref": "docs/coordination/owner-rulings.md#L567",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L567"
     }
   ],
   "effects": [
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 370"
+      "note": "from owner-rulings.md line 567"
     }
   ],
   "summary": "Merge the compute refresh #9395",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L370",
+  "targetLabel": "docs/coordination/owner-rulings.md#L567",
   "tags": {
     "roles": [
       "adjudicator",

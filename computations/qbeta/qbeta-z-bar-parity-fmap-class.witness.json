@@ -3,12 +3,12 @@
   "description": "z->c_k f-map keystone: exact bar-parity of the z-side atoms. z = sqrt(q)/(1+q) bar-even (twist 1); hbar bar-odd (twist -q); u ~ hbar^2 bar-even (twist q^2); kappa_(2,1) bar-odd (twist 1); closure checks. Companion to QOU/QBeta/ZBarParity.lean.",
   "audit_only": true,
   "tier": "structural-exact (symbolic bar-parity identities; no fit, no anchors)",
-  "computedAt": "2026-07-06T23:06:04.300963+00:00",
-  "commitSha": "f714fc8bb69724a2f8a67338345dc264bee89c3b",
+  "computedAt": "2026-12-22T16:56:21.692892+00:00",
+  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
   "engine": "sympy",
-  "engineVersion": "1.14.0",
+  "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_z_bar_parity_fmap_class_probe.py",
-  "scriptHash": "78b5d3a56e5d",
+  "scriptHash": "f17a18fb56a2",
   "assertions": [
     {
       "name": "z_bar_even_twist_1",
@@ -56,5 +56,9 @@
     "kernel_constraints": "QOU/BraidKnot/QBetaCKRecursionKernelConstraints.lean",
     "heat_fmap_audit": "docs/audits/2026-06-13-qbeta-heat-fmap-symbolic-and-literature.md",
     "refuted_class_map": "docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md"
-  }
+  },
+  "scriptCommitSha": "unknown",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

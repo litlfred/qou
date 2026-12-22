@@ -60,6 +60,10 @@ from qbeta_ck_sseries_exact_rational import (  # noqa: E402
     ser_log1, ser_cos0, rat_series, load_net_symbolic,
 )
 from _precision import set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 set_compute_dps()
 HERE = Path(__file__).resolve().parent
@@ -162,7 +166,7 @@ def main() -> int:
     for L, M in ((3, 4), (4, 4), (3, 3)):
         try:
             p, qd = mp.pade(coeffs, L, M)
-            roots = mp.polyroots([mp.mpf(str(c)) for c in qd[::-1]], maxsteps=200)
+            roots = poly_roots([mp.mpf(str(c)) for c in qd[::-1]])
             near = min(roots, key=lambda r: abs(r))
             pade_poles[f"[{L}/{M}]"] = near
             print(f"  Padé [{L}/{M}] nearest pole: t = {mp.nstr(near, 8)}  |t| = {mp.nstr(abs(near), 8)}")

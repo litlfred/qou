@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L971",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L971",
+      "ref": "docs/coordination/owner-rulings.md#L1178",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1178",
       "quote": "Restore one shared cache (Recommended) … Example block (Recommended) … Yes, with Lean (Recommended) … Yes, n = 4 + cite general n (Recommended) … Lemma: zero pressure on group-likes (Recommended) … Pointer to tower pressure (Recommended) … Yes, stronger form (Recommended) … Proposition + Lean core (Recommended)"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 971"
+      "note": "from owner-rulings.md line 1178"
     }
   ],
   "summary": "Category foundations, second batch: one shared Lean cache; End(𝟏) ≅ ℤ[d] only as an example block (with the four-strand Gram matrix, snake sign ν, general n cited); the rank-two…",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L971",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1178",
   "tags": {
     "roles": [
       "adjudicator",

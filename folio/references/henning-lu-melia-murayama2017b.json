@@ -1,6 +1,15 @@
 {
   "$schema": "folio-reference/v1",
   "id": "henning-lu-melia-murayama2017b",
+  "library": {
+    "docId": "arxiv-1706.08520",
+    "dir": "library/arxiv-1706.08520",
+    "pdf": "library/arxiv-1706.08520/1706.08520v1.pdf",
+    "stage": "sections",
+    "pages": 112,
+    "sections": 55,
+    "arxiv": "1706.08520"
+  },
   "type": "article-journal",
   "title": "Operator bases, S-matrices, and their partition functions",
   "author": [
@@ -33,5 +42,5 @@
       ]
     ]
   },
-  "note": "Owner upload 2026-12-13; held in library/arxiv-1706.08520/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083)."
+  "note": "Owner upload 2026-12-13; held in library/arxiv-1706.08520/. Cited for conformal characters, equations of motion and integration by parts in the SM operator count (PR #14083). PDF library/arxiv-1706.08520/."
 }

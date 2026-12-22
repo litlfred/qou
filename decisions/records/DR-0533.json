@@ -43,8 +43,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L141",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L141",
+      "ref": "docs/coordination/owner-rulings.md#L335",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L335",
       "quote": "A: regularity at infinity … B: bound B's pole order … C: name Reeb as an input"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 141"
+      "note": "from owner-rulings.md line 335"
     }
   ],
   "summary": "Item 2 of the Deligne/global-KZ work, the Reeb-invariance input to P2, is closed by regularity at infinity (option A)",
   "createdAt": "2026-12-03",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L141",
+  "targetLabel": "docs/coordination/owner-rulings.md#L335",
   "tags": {
     "roles": [
       "adjudicator",

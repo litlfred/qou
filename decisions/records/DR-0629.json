@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L766",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L766",
+      "ref": "docs/coordination/owner-rulings.md#L964",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L964",
       "quote": "standing process for swarm agent - update KG. should be skill w/ contract"
     }
   ],
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 766"
+      "note": "from owner-rulings.md line 964"
     }
   ],
   "summary": "Updating the KG is a standing process for every swarm agent, packaged as a skill with a contract",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L766",
+  "targetLabel": "docs/coordination/owner-rulings.md#L964",
   "tags": {
     "roles": [
       "adjudicator",

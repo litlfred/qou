@@ -43,6 +43,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import _path_bridge  # noqa: E402, F401
 
 from witness_base import WitnessBuilder  # noqa: E402
+from exact_algebraic import all_roots_mp  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from colour_cubic_branch_monodromy_probe import P, X, z, roots_at  # noqa: E402
@@ -73,7 +74,8 @@ def branch_points():
                     return out, "witness"
     D = sp.discriminant(P, X)
     coeffs = [sp.Rational(c) for c in sp.Poly(D, z).all_coeffs()]
-    return list(mp.polyroots([mp.mpf(str(c)) for c in coeffs], maxsteps=400, extraprec=200)), "recomputed"
+    # the discriminant has rational coefficients: its roots as exact algebraic numbers (sdx8)
+    return all_roots_mp(coeffs, multiplicity=True), "recomputed"
 
 
 def circle_integrals(zk, r, N):

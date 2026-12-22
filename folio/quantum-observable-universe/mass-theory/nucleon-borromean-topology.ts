@@ -2,6 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Owner card 2026-12-22 17:26Z ('Torsion PR, then Thurston'; bean qou-xx66). The volume input is now derived in Lean for every volume that is invariant under homeomorphism and multiplicative under finite covers: `QOU.Transcendental.Topology.HopfVolumeZero.hopf_volume_zero`, from S³ ∖ L_Hopf ≅ S¹ × S¹ × (0,1) (`HopfComplement.hopfComplementHomeo`) and the two-sheeted self-cover (u, v, t) ↦ (u², v, t) (`CirclePowCovering`). The multiplicativity is a stated hypothesis (`CoverMultiplicativeVolume`), Gromov's theorem for the simplicial volume [gromov1982], which Mathlib cannot yet state; thurston1978 remains the citation for Vol = v₃·‖M‖. lean.ref moved from QOU.MassTheory.nucleon_borromean_topology (which assumed Vol = 0) to `nucleon_borromean_topology_of_volume`." },
     { kind: "status", date: "2026-12-08", body: "The input $\\mathrm{Vol}(\\mathcal{L}_{\\mathrm{Hopf}}) = 0$ is Thurston's (the Hopf-link complement is Seifert-fibred), cited by `provedIn`; the remaining step is the arithmetic the Lean checks." },
     { kind: "note", date: "2026-12-07", body: "Lean `QOU.MassTheory.nucleon_borromean_topology` proves the conclusion: from $\\mathrm{Vol}(\\mathcal{L}_{\\mathrm{Hopf}}) = 0$ (taken as the cited torus-link input) and the decomposition $\\mathfrak{m} = c \\cdot \\mathrm{Vol} + \\mathfrak{m}_{\\mathrm{Skein}}$, the volume term of the Hopf binding vanishes and its mass is the Skein term. Its docstring and that of the sibling existence statement `QOU.HadronicMass.nucleon_borromean_topology` describe the binding as a separate two-component Hopf link, since every two-component sublink of $6_2^3$ is an unlink." },
     {
@@ -15,8 +16,8 @@ export default lemma({
   label: "lem:nucleon-borromean-topology",
   tracking: ["qou-xx66"],
   provedIn: { cite: "thurston1978", locator: "Ch. 6: the Gromov norm, hence the hyperbolic volume, of a Seifert-fibred link complement such as the Hopf link's is 0" },
-  cites: ["thurston1978"],
-  lean: { ref: "qou:QOU.MassTheory.nucleon_borromean_topology",
+  cites: ["thurston1978", "gromov1982"],
+  lean: { ref: "qou:QOU.Transcendental.Topology.HopfVolumeZero.nucleon_borromean_topology_of_volume",
     validation: "not_checked",
   },
   title: "Nucleon Borromean topology and Hopf-link binding",

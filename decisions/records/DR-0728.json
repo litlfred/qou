@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L856",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L856",
+      "ref": "docs/coordination/owner-rulings.md#L1055",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1055",
       "quote": "A: keep finrank as the boundary … Restate finrank statements with basis counts (option B), or keep finrank as the Zorn boundary?"
     },
     {
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 856"
+      "note": "from owner-rulings.md line 1055"
     }
   ],
   "summary": "`Module.finrank` stays the Zorn boundary: statements that name `finrank` are not restated with basis counts (qou-wb99 option A)",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L856",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1055",
   "tags": {
     "roles": [
       "adjudicator",

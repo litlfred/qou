@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1544",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
+  "decides": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
+  "statement": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the Temperley–Lieb relations of the representations of SU_q(2) (`prop:transcription-fibre-rank-two`, Bridge A P1; remaining inputs named). They say that particles are braids, elements of the braid groups B_n read in the Hecke algebras H_n(q), and that interactions use explicit vertex operators on the Hecke tower (`def:vertex-operator`). The abstract is split into paragraphs and the intro opening into shorter sentences for legibility. The \"q^k graph on which tetrahedral folding = GS = energy\" chain is not on main, so it is not stated.",
+  "topics": [
+    "merge",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1436",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1436",
+      "quote": "we also need to weave in naturalaity of SUq2 emerging, and exlpicy vertex operators for particle interactions viewed as a q^k graph on which tetrahedal folding = GS caculcatiosn = enerfy cacll (or so).... please do a deep review forr legilbity"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14882"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1436"
+    }
+  ],
+  "summary": "The abstract and intro say that SU_q(2) is not put in by hand: under the named fibre-rank assumption the fundamental state space has rank two and its rigidity forces the…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1436",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

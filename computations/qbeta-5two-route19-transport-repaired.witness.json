@@ -17,14 +17,14 @@
       "window": "phi_0 +- 0.05",
       "max_step": "2.5e-5",
       "a_2pi_jump_would_be": "6.2831853",
-      "max_dev_from_log_x": "7.5896599e-71",
+      "max_dev_from_log_x": "1.5466913e-70",
       "pass": true
     },
     {
       "gate": "G3",
       "claim": "Sum_j log(1 - y_j/x) likewise equals -log x, continuously through the branch point",
       "max_step": "2.5e-5",
-      "max_dev_from_minus_log_x": "7.6362566e-71",
+      "max_dev_from_minus_log_x": "1.3892659e-70",
       "pass": true
     },
     {
@@ -48,5 +48,14 @@
     "already_in_lean": "both products -- prod_one_sub_x_mul and prod_x_sub in QOU/QBeta/FiveTwoCyclotomicBloch.lean, sorry-free since #4658.",
     "still_missing": "the envelope theorem needs dy_j/dx, which does not exist AT the branch point. The fix is removability: S is analytic on the arc minus one point (the IFT applies there, discriminant non-zero) and continuous at it (Route 17), so the identity extends by Riemann's removable singularity theorem. Ordinary analysis, NOT written.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route19_transport_repaired_probe.py",
+  "scriptHash": "e1f1d6ec5bd6",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
+  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "engine": "python",
+  "computedAt": "2026-12-22T17:53:48.723656+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

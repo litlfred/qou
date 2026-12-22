@@ -1,0 +1,6 @@
+{
+  "name": "dataviz-default",
+  "categories": ["plus", "minus", "neutral", "strand1", "strand2", "strand3", "strand4", "strand5"],
+  "light": ["#f47230", "#257de0", "#00b894", "#1f4e9e", "#f0a03a", "#2a9d55", "#8e44ad", "#c0392b"],
+  "dark": ["#e76624", "#338ced", "#00a888", "#7fa8ee", "#f0a03a", "#4cc27a", "#c08fe0", "#ef7a6c"]
+}

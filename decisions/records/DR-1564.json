@@ -1,0 +1,126 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1564",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q >…",
+  "decides": "Publish the LP stability result for the proton and neutron?",
+  "statement": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q > 1$ (it fails at $q = 2$, holds at $q = 11/10$, and changes sign at $q^* \\approx 1.5548$); \"every step of the LP reduction\" becomes \"LP-stable\".",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "site",
+    "mass",
+    "conjectures",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Publish result, Lean and prose",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1459",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1459",
+      "quote": "Publish result, Lean and prose"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14703",
+      "url": "https://github.com/litlfred/qou/pull/14703"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14704",
+      "url": "https://github.com/litlfred/qou/pull/14704"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-m0bv"
+    },
+    {
+      "kind": "file",
+      "ref": "#14703, PR #14704; bean `qou-m0bv`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1459"
+    }
+  ],
+  "summary": "The LP stability result for the categorical proton and neutron is published, in Lean and in the prose: at $z = q^3/(q^2+1)$ the Borromean element is not LP-stable for every $q >…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1459",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14703",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14704",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L194",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L194",
+      "ref": "docs/coordination/owner-rulings.md#L388",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L388",
       "quote": "Weaken decay clause, keep Part A"
     }
   ],
@@ -75,14 +75,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 194"
+      "note": "from owner-rulings.md line 388"
     }
   ],
   "summary": "Property 3 of `thm:q-ns-wellposedness` (per-mode decay) is weakened to a modal balance with a nonlinear transfer term; Part A of `conj:regularity-breakdown` stays open",
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L194",
+  "targetLabel": "docs/coordination/owner-rulings.md#L388",
   "tags": {
     "roles": [
       "adjudicator",

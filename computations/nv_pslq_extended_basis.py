@@ -134,6 +134,7 @@ def main():
         t0 = time.time()
         try:
             tol = mp.mpf(10) ** (-tol_dps)
+            # Numerical identification only (qou-sdx8): a relation found here is 'numerically identified', never proved.
             rel = mp.pslq(values, tol=tol, maxcoeff=10**30)
             dt = time.time() - t0
             if rel is None:

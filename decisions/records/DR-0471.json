@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L644",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L644",
+      "ref": "docs/coordination/owner-rulings.md#L841",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L841",
       "quote": "better to not have same text twice -drift. second narrative should jsut refernece the first"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 644"
+      "note": "from owner-rulings.md line 841"
     }
   ],
   "summary": "No duplicated narrative: the second occurrence references the first",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L644",
+  "targetLabel": "docs/coordination/owner-rulings.md#L841",
   "tags": {
     "roles": [
       "adjudicator",

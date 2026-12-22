@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L348",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L348",
+      "ref": "docs/coordination/owner-rulings.md#L545",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L545",
       "quote": "Make sure as you do the bean drains, especially the older ones, that they are reviewed for applicability. With the current working assumptions and the revived results. Please do a critical analysis"
     }
   ],
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 348"
+      "note": "from owner-rulings.md line 545"
     }
   ],
   "summary": "Review every bean for applicability before draining it",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L348",
+  "targetLabel": "docs/coordination/owner-rulings.md#L545",
   "tags": {
     "roles": [
       "adjudicator",
