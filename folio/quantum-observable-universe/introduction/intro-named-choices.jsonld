@@ -20,7 +20,8 @@
     "references/kazhdanwenzl1993",
     "references/feng-rowell-ming2022-braided-su-n-k",
     "references/kerler1993-braided-tensorcategories",
-    "references/wenzl1988"
+    "references/wenzl1988",
+    "references/jimbo1986"
   ],
   "defines": [
     "named-choice-n1",
