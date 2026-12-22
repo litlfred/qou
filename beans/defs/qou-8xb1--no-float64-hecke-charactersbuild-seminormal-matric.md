@@ -2,7 +2,7 @@
 # qou-8xb1
 $schema: bean/1.0.0
 title: 'NO-FLOAT64: hecke_characters.build_seminormal_matrices still f64-bound (qou-d8gq fixed only the pyhecke twin)'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
@@ -253,3 +253,5 @@ Re-close it when the work its body names is actually done.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-08 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+- 2026-12-22: claimed by thread "Probe lattice stiffness and anisotropy" (precision drain).
