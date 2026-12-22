@@ -2,13 +2,13 @@
 # qou-7aum
 $schema: bean/1.0.0
 title: 'Unrun audit: witness provenance COMPLETENESS (computations/audits/) is red at 55 and is in no gate array'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:46:27Z
-updated_at: 2026-12-22T16:50:34Z
+updated_at: 2026-12-22T17:25:53Z
 parent: qou-trd0
 ---
 
@@ -131,3 +131,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 not worked further (session_01Qmmkt8g4fxNdSNvS5gDFek)
 The notes above class what is left of the baseline as stale values that move on re-run (owning thread's call), producers over the time cap, or producers that do not write their witness. Not re-measured.
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+Baseline on main is 68. Re-running each producer that writes its witness; those whose payload is unchanged are drained.

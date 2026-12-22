@@ -2,12 +2,12 @@
 # qou-s12u
 $schema: bean/1.0.0
 title: S2 Retire the folio-assistant symlink and monorepo paths
-status: todo
+status: in-progress
 type: feature
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:15Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:24:15Z
 parent: qou-n4r9
 ---
 
@@ -37,3 +37,6 @@ qou#13039 repoints the 34 imports (19 .ts files) and qou.config.json adapterModu
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 — claimed (thread "Clear the stabilization platform chores", lane R5-N4)
+Working: skills, docs and scripts that still name `folio-assistant/<layer>/...` are repointed to the root mounts. Creating the shim stays until the running swarm, whose handoffs use the old path, is done.
