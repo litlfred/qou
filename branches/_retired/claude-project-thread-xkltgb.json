@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-project-thread-xkltgb",
+  "branch": "claude/project-thread-xkltgb",
+  "pr": 17133,
+  "prClosedAt": "2026-12-22T11:21:09Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-22T11:40:18Z",
+    "commit": "a12b3092c74b42a7c63bd6a802ab240a91139401",
+    "base": "6395eb2455d1c381e2086d27faa9d5049cb0029e",
+    "builder": "agent"
+  }
+}

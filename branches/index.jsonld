@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-collision-figure-placement-2026-12-22/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-collision-figure-placement-2026-12-22/_build-record.json"
+      },
+      "slug": "claude-collision-figure-placement-2026-12-22",
+      "branch": "claude/collision-figure-placement-2026-12-22",
+      "commit": "8de17eefbd33d0907f9c0b85fc9750552ba29dd9",
+      "builtAt": "2026-12-22T11:33:45Z",
+      "pr": 17163,
+      "title": "Place the signed collision-network figure after the collision rewrite bridge"
+    },
+    {
+      "@id": "./claude-knot-atom-collision-figs-2026-12-22/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-knot-atom-collision-figs-2026-12-22/_build-record.json"
+      },
+      "slug": "claude-knot-atom-collision-figs-2026-12-22",
+      "branch": "claude/knot-atom-collision-figs-2026-12-22",
+      "commit": "c5075a4bd77c45c15bd4e477c5dd117f3acbd08a",
+      "builtAt": "2026-12-22T11:21:11Z",
+      "pr": 17124,
+      "title": "Knot-atom diagrams from the particle catalogue; collision-figure ruling"
+    },
+    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
