@@ -1,0 +1,123 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1566",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and…",
+  "decides": "Accept the four lattice named choices (N64–N67) that were added on 13 December without a card?",
+  "statement": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and N67 retired; register stays at 16 counted), and both retirements are re-checked against the 2026-12-11 rule that a retirement must derive the choice, not restate it.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "named-choices",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Accept + re-check retirements",
+      "chosen": true
+    },
+    {
+      "label": "Accept as they stand (Recommended)",
+      "chosen": false
+    },
+    {
+      "label": "Merge N66 into N64",
+      "chosen": false
+    },
+    {
+      "label": "Take both out of the count",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L89",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L89",
+      "quote": "Accept + re-check retirements"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14091",
+      "url": "https://github.com/litlfred/qou/pull/14091"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-17-n65-n67-retirement-recheck.md`; main review `docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md` §3 A1; PR #14091"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 89"
+    }
+  ],
+  "summary": "The four lattice named choices N64 to N67, added on 2026-12-13 by PR #14091 with no recorded owner card, are accepted after the fact as they stand (N64 and N66 counted, N65 and…",
+  "createdAt": "2026-12-17",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L89",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14091",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

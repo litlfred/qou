@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1515",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
+  "decides": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
+  "statement": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it.",
+  "topics": [
+    "paper",
+    "site",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1392",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1392",
+      "quote": "https://litlfred.github.io/qou/en/fothleitner2003-quaternionic-flags/index.html should have full paper contents … I am author, so give permission to put public"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Show the full Foth–Leitner paper on its page\""
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1392"
+    }
+  ],
+  "summary": "The Foth–Leitner folio shows the full text of the paper, mirrored from the arXiv TeX source; the author (co-author Frederick Leitner) gives permission to publish it",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1392",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

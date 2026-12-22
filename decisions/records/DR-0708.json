@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L832",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L832"
+      "ref": "docs/coordination/owner-rulings.md#L1022",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1022"
     }
   ],
   "effects": [
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 832"
+      "note": "from owner-rulings.md line 1022"
     }
   ],
   "summary": "The sign of the hypercharge Y (bean qou-h0zz) is a convention, not a gap: it is recorded as the named convention that the positive-crossing charged lepton has charge −1 (Q_e = −1)",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L832",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1022",
   "tags": {
     "roles": [
       "adjudicator",

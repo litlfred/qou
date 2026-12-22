@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L564",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L564",
+      "ref": "docs/coordination/owner-rulings.md#L752",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L752",
       "quote": "you spun up lots of sibslings. any ones not active > 2 hrs, can you see if blockers/?s/open PRs? if not , anything they should work on in their ark(ask). if not archive. … consoldate open q?s ... can scale down # active siblings in queue. see swarm skills on resaerch agetns"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 564"
+      "note": "from owner-rulings.md line 752"
     }
   ],
   "summary": "Scale down the swarm; consolidate the open questions",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L564",
+  "targetLabel": "docs/coordination/owner-rulings.md#L752",
   "tags": {
     "roles": [
       "adjudicator",

@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L409",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L409",
+      "ref": "docs/coordination/owner-rulings.md#L597",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L597",
       "quote": "2.1 Mass valued in the ring (my pick). .... yes needs to be. taht's the whole point on dedekind cuts/custructivst rings/observatles are (maybe) not \\R valued but more like dedekind cuts"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 409"
+      "note": "from owner-rulings.md line 597"
     }
   ],
   "summary": "Mass is valued in the ring (ℚ(q) / ℚ[[h]]); observables are Dedekind/Lawvere cuts, not ℝ-valued",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L409",
+  "targetLabel": "docs/coordination/owner-rulings.md#L597",
   "tags": {
     "roles": [
       "adjudicator",

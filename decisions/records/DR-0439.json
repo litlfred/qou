@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L610",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L610",
+      "ref": "docs/coordination/owner-rulings.md#L798",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L798",
       "quote": "Make sure there are siblings dedicated to each of the key issues and try to resolve all over the open gaps that are not already taken of. … Merge all that's ready"
     }
   ],
@@ -76,14 +76,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 610"
+      "note": "from owner-rulings.md line 798"
     }
   ],
   "summary": "Dedicated siblings per key issue; resolve every open gap not already taken; merge all that's ready",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L610",
+  "targetLabel": "docs/coordination/owner-rulings.md#L798",
   "tags": {
     "roles": [
       "adjudicator",

@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L638",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L638",
+      "ref": "docs/coordination/owner-rulings.md#L826",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L826",
       "quote": "explore to see if we can clasify fully the missing traces... formalize mass tower defn in this language."
     }
   ],
@@ -48,14 +48,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 638"
+      "note": "from owner-rulings.md line 826"
     }
   ],
   "summary": "Classify the missing traces fully; restate the mass-tower definition in the K₀ / state language",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L638",
+  "targetLabel": "docs/coordination/owner-rulings.md#L826",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1444",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the…",
+  "decides": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the…",
+  "statement": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the letter's mapping torus m203, read by a unital readout; given the restated muon premise this is exactly `π = 2F_Bor·μ − 12m_e` (two-pin elimination at the class level). Math PR stacked on #14627; the conjecture, F_Bor and the fitted 12 are unchanged. Research next: weight-0 companion invariants of the Borromean and m203 complements, and the q⁻³ normaliser, each preregistered.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "transcendental",
+    "q0",
+    "accuracy",
+    "conjectures",
+    "knots",
+    "rh",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L126",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L126",
+      "quote": "go … Restate small, then attack"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14627",
+      "url": "https://github.com/litlfred/qou/pull/14627"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-w9n2"
+    },
+    {
+      "kind": "file",
+      "ref": "plan `docs/audits/2026-12-15-proton-law-plan-of-attack.md`; `QOU/MassTheory/ProtonBlochRelation.lean`; bean qou-w9n2"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 126"
+    }
+  ],
+  "summary": "The proton identity is restated before the archimedean step, small, then the −12 is attacked: `ħ_q²·π = m_e·(F_Bor·ι(4[ζ]) − 12ħ_q²)` with `4[ζ] = 2·2[ζ]` the class of the…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L126",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14627",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

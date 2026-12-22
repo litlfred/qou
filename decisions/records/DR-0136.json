@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L205",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L205"
+      "ref": "docs/coordination/owner-rulings.md#L390",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L390"
     }
   ],
   "effects": [
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 205"
+      "note": "from owner-rulings.md line 390"
     }
   ],
   "summary": "Card choices on the photon-jet follow-ups",
   "createdAt": "2026-11-25",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L205",
+  "targetLabel": "docs/coordination/owner-rulings.md#L390",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1673",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
+  "decides": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
+  "statement": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1543",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1543",
+      "quote": "Retire old stages, keep c1bP ones"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuLgBHcccQNfNN5nD3EdZYhR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13543",
+      "url": "https://github.com/litlfred/qou/pull/13543"
+    }
+  ],
+  "decidedAt": "2026-12-19",
+  "raisedAt": "2026-12-19",
+  "history": [
+    {
+      "at": "2026-12-19",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1543"
+    }
+  ],
+  "summary": "PR #13543 (dn2m deformed oscillator): superseded stage probes retired, c1bP's probes admitted, q^{1/2} reworded",
+  "createdAt": "2026-12-19",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1543",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13543",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

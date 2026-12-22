@@ -1,0 +1,100 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1197",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49…",
+  "decides": "Declare the undeclared nuclear choices honestly (register 19 to 21)?",
+  "statement": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49 (production's contact locality of the strong part, with cell locality recorded as the alternative); restate N43(a) as the multiplier $m$ of the spinor lift of $\\iota_\\xi$, $w = m$ in $C = -(q-1)w$, with production using the orbital lift $m = 1$ and the Levi-Civita $\\tfrac12$ and $q$-Levi-Civita $1/(1+q^2)$ named as readings. N47's FCC spacing now rests on N48. Register 19 → 21, admitted on this card.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "All three as recommended",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1217",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1217",
+      "quote": "All three as recommended … Add N48, FCC placement, which cannot be derived (FCC and HCP tie). Add N49, contact locality. Restate N43(a) as the Dirac-lift multiplier, with production using m = 1. Register 19 to 21."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-d2cu"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-07-qou-d2cu-undeclared-choices.md` items 1–4, option A; bean `qou-d2cu`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1217"
+    }
+  ],
+  "summary": "Declare the undeclared nuclear choices: add N48 (nucleon sites on the FCC lattice $D_3$, filled radially about a tetrahedral hole; not derivable, since FCC and HCP tie) and N49…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1217",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

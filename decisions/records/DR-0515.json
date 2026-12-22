@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L688",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L688",
+      "ref": "docs/coordination/owner-rulings.md#L876",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L876",
       "quote": "the gluon (3,1) principle as a named choice,---> or do can we get to a point wher ewe say ... we need all confined words up to a given level that give full repn of su2/braid .... (3,1) is one of those repn and gloun is an ?eignevctor … ... or something? … ... and the other particles similar. like we know the catlog is size X, here are the paricles... … Derive (3,1) (Rec.),Gluons = JM eigvecs (Rec.),Catalogue program (Rec.),n=4 SM shape conj"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 688"
+      "note": "from owner-rulings.md line 876"
     }
   ],
   "summary": "Particle catalogue by level; the gluon block (3,1) is derived rather than chosen; gluons are Jucys–Murphy eigenvectors; the n = 4 Standard-Model shape is stated as a conjecture",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L688",
+  "targetLabel": "docs/coordination/owner-rulings.md#L876",
   "tags": {
     "roles": [
       "adjudicator",

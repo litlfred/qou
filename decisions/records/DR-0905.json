@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L45",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L45",
+      "ref": "docs/coordination/owner-rulings.md#L230",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L230",
       "quote": "Yes, cite it as a conjecture"
     }
   ],
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 45"
+      "note": "from owner-rulings.md line 230"
     }
   ],
   "summary": "The volume-conjecture sentence in `prop:crossing-energy-decomposition` is cited as an open conjecture",
   "createdAt": "2026-12-08",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L45",
+  "targetLabel": "docs/coordination/owner-rulings.md#L230",
   "tags": {
     "roles": [
       "adjudicator",

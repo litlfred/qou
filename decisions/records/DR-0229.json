@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L434",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L434",
+      "ref": "docs/coordination/owner-rulings.md#L622",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L622",
       "quote": "Move produced to proton pin … Mixturize the migration happens. It can be an easy switch to go between the two"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 434"
+      "note": "from owner-rulings.md line 622"
     }
   ],
   "summary": "Move the producers to the proton pin; keep the muon pin one switch away",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L434",
+  "targetLabel": "docs/coordination/owner-rulings.md#L622",
   "tags": {
     "roles": [
       "adjudicator",

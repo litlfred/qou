@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L293",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L293",
+      "ref": "docs/coordination/owner-rulings.md#L481",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L481",
       "quote": "Do units, small files first … make that a QA check on lean..."
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 293"
+      "note": "from owner-rulings.md line 481"
     }
   ],
   "summary": "§7c base ring: restate algebraic-side Lean over units (`q : Rˣ`) instead of a field, smallest files first, and hold it with a shrink-only Lean QA check",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L293",
+  "targetLabel": "docs/coordination/owner-rulings.md#L481",
   "tags": {
     "roles": [
       "adjudicator",

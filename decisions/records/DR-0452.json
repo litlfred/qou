@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L624",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L624",
+      "ref": "docs/coordination/owner-rulings.md#L812",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L812",
       "quote": "relax ruligns w/ no derivation, or say that they can be... … try recommended swutces'"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 624"
+      "note": "from owner-rulings.md line 812"
     }
   ],
   "summary": "Rulings without derivation are relaxable; switch the scored vacuum form to S",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L624",
+  "targetLabel": "docs/coordination/owner-rulings.md#L812",
   "tags": {
     "roles": [
       "adjudicator",

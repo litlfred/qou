@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L60",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L60",
+      "ref": "docs/coordination/owner-rulings.md#L245",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L245",
       "quote": "Draft PR, then derive the unit"
     },
     {
@@ -71,14 +71,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 60"
+      "note": "from owner-rulings.md line 245"
     }
   ],
   "summary": "R2 n–p cell: open the structure diagnosis as a draft PR, then derive the handedness of the mass unit (structural gap 2); no factor on ε moves until then",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L60",
+  "targetLabel": "docs/coordination/owner-rulings.md#L245",
   "tags": {
     "roles": [
       "adjudicator",

@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L319",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L319",
+      "ref": "docs/coordination/owner-rulings.md#L507",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L507",
       "quote": "the convoluted knot traces the mass and then the difference of the trace on the free is the binding"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 319"
+      "note": "from owner-rulings.md line 507"
     }
   ],
   "summary": "Binding as a trace difference: reconcile connected sum (⊗_#) with γγ bonding before computing",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L319",
+  "targetLabel": "docs/coordination/owner-rulings.md#L507",
   "tags": {
     "roles": [
       "adjudicator",

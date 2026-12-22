@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L107",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L107",
+      "ref": "docs/coordination/owner-rulings.md#L292",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L292",
       "quote": "PR plus restate the port-cap class"
     }
   ],
@@ -69,14 +69,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 107"
+      "note": "from owner-rulings.md line 292"
     }
   ],
   "summary": "Open the port-cap PR and restate the port-cap class over natural degrees, with an instance from the three placement premises",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L107",
+  "targetLabel": "docs/coordination/owner-rulings.md#L292",
   "tags": {
     "roles": [
       "adjudicator",

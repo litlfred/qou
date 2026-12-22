@@ -41,8 +41,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L640",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L640",
+      "ref": "docs/coordination/owner-rulings.md#L828",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L828",
       "quote": "Keep Conditional, record (Recommended)"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 640"
+      "note": "from owner-rulings.md line 828"
     }
   ],
   "summary": "τ row after the q-Koide result: keep Conditional, record",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L640",
+  "targetLabel": "docs/coordination/owner-rulings.md#L828",
   "tags": {
     "roles": [
       "adjudicator",

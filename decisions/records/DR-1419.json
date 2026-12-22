@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1419",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "`conj:linear-spectral-measure` is restated as one named premise: the generator mode carries the electron unit, `I₀²·w₂ = m_e` with `w₂ = ħ_q q⁻²` the Dirac weight of the word…",
+  "decides": "How should conj:linear-spectral-measure be restated now that its unit is one premise?",
+  "statement": "`conj:linear-spectral-measure` is restated as one named premise: the generator mode carries the electron unit, `I₀²·w₂ = m_e` with `w₂ = ħ_q q⁻²` the Dirac weight of the word `X²Y`. Under the Dirac law this is equivalent to the old production pair weight `m_e·q·ℳ₁(q⁻¹)·b₁` (proved both ways), to `I₀² = q⁴E₀`, and, with `I₀² = m_e`, to `Δ²(q − 1) = q³Γ₀` on the bridge ladder. No number moves. Supersedes the 2026-12-07 \"record the no-go, keep the row\" on the wording only.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "knots",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "R1: name the unit, open PR",
+      "chosen": true
+    },
+    {
+      "label": "R2: normalise at mode 1",
+      "chosen": false
+    },
+    {
+      "label": "Keep wording, PR the Lean only",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L63",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L63",
+      "quote": "R1: name the unit, open PR … can we see this in braided monoidoal w/ Laplace there?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-e2gh"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-15-spectral-measure-unit.md`; `QOU/Nuclear/SpectralMeasureUnit.lean` (`GeneratorModeUnit`); bean qou-e2gh"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 63"
+    }
+  ],
+  "summary": "`conj:linear-spectral-measure` is restated as one named premise: the generator mode carries the electron unit, `I₀²·w₂ = m_e` with `w₂ = ħ_q q⁻²` the Dirac weight of the word…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L63",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

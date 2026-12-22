@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L151",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L151",
+      "ref": "docs/coordination/owner-rulings.md#L336",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L336",
       "quote": "⟨𝔖_q⟩ ... How do we treat it? … Fix 𝔖_q zero first"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 151"
+      "note": "from owner-rulings.md line 336"
     }
   ],
   "summary": "Fix the 𝔖_q zero point first (unknot action 0 in `hydrogen-partition-function` vs tr_M(1) = 1), then decide Conf(U)",
   "createdAt": "2026-11-30",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L151",
+  "targetLabel": "docs/coordination/owner-rulings.md#L336",
   "tags": {
     "roles": [
       "adjudicator",

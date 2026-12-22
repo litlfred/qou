@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L792",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L792",
+      "ref": "docs/coordination/owner-rulings.md#L982",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L982",
       "quote": "Separate routes: μ1 from πb1 … explore alll."
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 792"
+      "note": "from owner-rulings.md line 982"
     }
   ],
   "summary": "μ₁ rests on the Bring harmonic count π b₁; the heat-kernel route is explanation only",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L792",
+  "targetLabel": "docs/coordination/owner-rulings.md#L982",
   "tags": {
     "roles": [
       "adjudicator",

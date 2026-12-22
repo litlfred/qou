@@ -42,8 +42,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L720",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L720",
+      "ref": "docs/coordination/owner-rulings.md#L908",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L908",
       "quote": "Fix all six … No, keep top deprecated … Mark it superseded"
     }
   ],
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 720"
+      "note": "from owner-rulings.md line 908"
     }
   ],
   "summary": "Particle-definition drift fixed to the rulings; top stays deprecated; the kaon/pion Seifert ratio is superseded",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L720",
+  "targetLabel": "docs/coordination/owner-rulings.md#L908",
   "tags": {
     "roles": [
       "adjudicator",

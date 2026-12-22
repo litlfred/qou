@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L350",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L350",
+      "ref": "docs/coordination/owner-rulings.md#L538",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L538",
       "quote": "Make sure processes are are and skills are up to date that uploaded into agent discussion chat. The agent should see or determine by context or by asking the user if they should be added to the library and or uploads … Make sure you ingest all those papers properly … The business process change should probably happen in folio assistant core"
     }
   ],
@@ -46,14 +46,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 350"
+      "note": "from owner-rulings.md line 538"
     }
   ],
   "summary": "Files attached in the agent chat are triaged into the library",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L350",
+  "targetLabel": "docs/coordination/owner-rulings.md#L538",
   "tags": {
     "roles": [
       "adjudicator",

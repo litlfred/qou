@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L285",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L285"
+      "ref": "docs/coordination/owner-rulings.md#L473",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L473"
     }
   ],
   "decidedAt": "2026-12-03",
@@ -51,14 +51,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 285"
+      "note": "from owner-rulings.md line 473"
     }
   ],
   "summary": "Look at the literature first, always, before deriving or exploring a gap",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L285",
+  "targetLabel": "docs/coordination/owner-rulings.md#L473",
   "tags": {
     "roles": [
       "adjudicator",

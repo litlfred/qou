@@ -1,0 +1,90 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1614",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
+  "decides": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
+  "statement": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to fsh-guts.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1485",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1485",
+      "quote": "Sweep all, re-derive results"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "docs/audits/2026-12-18-tau-word-sweep.md"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1485"
+    }
+  ],
+  "summary": "Every remaining block that used the Whitehead word σ₀²σ₁⁻¹σ₀σ₁⁻¹ as the τ moves to σ₀⁶σ₁⁻¹ (T(2,6)); results built on the Whitehead word are recomputed, and the old text goes to…",
+  "createdAt": "2026-12-18",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1485",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

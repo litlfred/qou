@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L697",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L697",
+      "ref": "docs/coordination/owner-rulings.md#L885",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L885",
       "quote": "promote 9 strand w/ conjectures if needed. work conjectures … wire in 9 strand"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 697"
+      "note": "from owner-rulings.md line 885"
     }
   ],
   "summary": "Promote the 9-strand n → p e⁻ ν̄ₑ amplitude for Q_β(n), with labelled conjectures where a step is not proved, and work those conjectures",
   "createdAt": "2026-12-02",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L697",
+  "targetLabel": "docs/coordination/owner-rulings.md#L885",
   "tags": {
     "roles": [
       "adjudicator",

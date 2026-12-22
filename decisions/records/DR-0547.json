@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L704",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L704",
+      "ref": "docs/coordination/owner-rulings.md#L892",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L892",
       "quote": "Also use full word at A=3,4 … Zero point only, word as note"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 704"
+      "note": "from owner-rulings.md line 892"
     }
   ],
   "summary": "Binding table: measure B against the bond-free word on 3A strands (level-consistent zero point); do not score the full 9/12-strand word at A = 3, 4",
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L704",
+  "targetLabel": "docs/coordination/owner-rulings.md#L892",
   "tags": {
     "roles": [
       "adjudicator",

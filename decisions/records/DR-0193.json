@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L417",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L417",
+      "ref": "docs/coordination/owner-rulings.md#L605",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L605",
       "quote": "Yes, curl reading (G1) … A. Corrected mass, G1 gives 0"
     }
   ],
@@ -72,14 +72,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 417"
+      "note": "from owner-rulings.md line 605"
     }
   ],
   "summary": "The nucleon mass split uses the framing-corrected trace of `def:mass-identity`; a down-letter curl (fork G1) contributes 0",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L417",
+  "targetLabel": "docs/coordination/owner-rulings.md#L605",
   "tags": {
     "roles": [
       "adjudicator",

@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L541",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L541",
+      "ref": "docs/coordination/owner-rulings.md#L729",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L729",
       "quote": "research and try to derive and figure out"
     }
   ],
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 541"
+      "note": "from owner-rulings.md line 729"
     }
   ],
   "summary": "Derive, don't choose: the orientation (r vs 1/r) and the colour measure of the derived colour tower",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L541",
+  "targetLabel": "docs/coordination/owner-rulings.md#L729",
   "tags": {
     "roles": [
       "adjudicator",

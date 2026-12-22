@@ -32,8 +32,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L378",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L378",
+      "ref": "docs/coordination/owner-rulings.md#L566",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L566",
       "quote": "let me know if issues, 4, 1, 2, 3 … c: defer"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 378"
+      "note": "from owner-rulings.md line 566"
     }
   ],
   "summary": "Step (1) of `BraidBoostInertialEquivalence`: test all three corpus Hecke Dirac data and the choice-free facts; defer step (2)",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L378",
+  "targetLabel": "docs/coordination/owner-rulings.md#L566",
   "tags": {
     "roles": [
       "adjudicator",

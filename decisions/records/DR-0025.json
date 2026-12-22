@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L235",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L235",
+      "ref": "docs/coordination/owner-rulings.md#L420",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L420",
       "quote": "Q_beta I don't think is a linear map … Resolve the anti-neutrino by checking the gamma gamma production to get there"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 235"
+      "note": "from owner-rulings.md line 420"
     }
   ],
   "summary": "Q_β is not a linear map of the trace functional",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L235",
+  "targetLabel": "docs/coordination/owner-rulings.md#L420",
   "tags": {
     "roles": [
       "adjudicator",

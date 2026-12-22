@@ -1,0 +1,89 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1776",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The aether parameter q is the root of x² − δx + 1 (δ = q + q⁻¹ in the vacuum ring k; canonical Lean ring `AetherExt K δ`), confirming the 2026-12-14 and 2026-12-17 rows",
+  "decides": "The aether parameter q is the root of x² − δx + 1 (δ = q + q⁻¹ in the vacuum ring k; canonical Lean ring `AetherExt K δ`), confirming the 2026-12-14 and 2026-12-17 rows",
+  "statement": "The aether parameter q is the root of x² − δx + 1 (δ = q + q⁻¹ in the vacuum ring k; canonical Lean ring `AetherExt K δ`), confirming the 2026-12-14 and 2026-12-17 rows. The half steps need the tower k ⊂ k[q] ⊂ k[√q], with k[√q] = k[q][s]/(s² − q), stated over any commutative ring; each α and half-step statement is placed at the lowest level where it holds. This supersedes the reading in the 2026-12-21 row (\"α_EM is recorded as a chiral element…\") that the half step s is the root: q⁻¹ is one step of k[q], and the half steps s, −s⁻¹ (the braiding eigenvalues) live in k[√q], where ε = s + s⁻¹ satisfies ε² = δ + 2 (so ε ≠ δ). √q already lies in k[q] when δ + 2 or δ − 2 is a unit square (bar parities s̄ = s⁻¹, s̄ = −s⁻¹). The 2026-12-21 words \"one step takes you outside of observables, the second step takes you back\" hold for q and its bar image.",
+  "topics": [
+    "lean",
+    "alpha-em",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L35",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L35",
+      "quote": "q … And tower? Do careful work. … We need √q for the \\\"half steps\\\" … And what not commring R?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`mass-theory/em-coupling-projection.md`; `lean/QOU/Observations/CoulombVacuumRing.lean`; `lean/QOU/Observations/AetherQuadraticExtension.lean` (kept)"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 35"
+    }
+  ],
+  "summary": "The aether parameter q is the root of x² − δx + 1 (δ = q + q⁻¹ in the vacuum ring k; canonical Lean ring `AetherExt K δ`), confirming the 2026-12-14 and 2026-12-17 rows",
+  "createdAt": "2026-12-22",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L35",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

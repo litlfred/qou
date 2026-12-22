@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L250",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L250",
+      "ref": "docs/coordination/owner-rulings.md#L435",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L435",
       "quote": "Needs to derive the q_i … Q=1 p and n have same mass i think. Commutes. … Working assumption (it should fall out of upstream work... Explore)."
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 250"
+      "note": "from owner-rulings.md line 435"
     }
   ],
   "summary": "The quark charges qᵢ must be derived, not adopted from the Standard Model",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L250",
+  "targetLabel": "docs/coordination/owner-rulings.md#L435",
   "tags": {
     "roles": [
       "adjudicator",

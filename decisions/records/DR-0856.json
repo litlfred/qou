@@ -48,8 +48,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L925",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L925",
+      "ref": "docs/coordination/owner-rulings.md#L1117",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1117",
       "quote": "Retire, derive from general jet"
     },
     {
@@ -78,7 +78,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 925"
+      "note": "from owner-rulings.md line 1117"
     }
   ],
   "duplicateOf": "DR-0856",
@@ -86,7 +86,7 @@
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L925",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1117",
   "tags": {
     "roles": [
       "adjudicator",

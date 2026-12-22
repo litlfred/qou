@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L525",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L525"
+      "ref": "docs/coordination/owner-rulings.md#L713",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L713"
     }
   ],
   "effects": [
@@ -52,14 +52,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 525"
+      "note": "from owner-rulings.md line 713"
     }
   ],
   "summary": "Ingest the literature the owner uploaded for the mass-formula work",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L525",
+  "targetLabel": "docs/coordination/owner-rulings.md#L713",
   "tags": {
     "roles": [
       "adjudicator",

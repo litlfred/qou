@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L286",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L286",
+      "ref": "docs/coordination/owner-rulings.md#L474",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L474",
       "quote": "yes.... standing - if child has new result(positive or negative, new proposal, etc.) it should open PR … (this is per author prefernece)"
     }
   ],
@@ -49,7 +49,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 286"
+      "note": "from owner-rulings.md line 474"
     }
   ],
   "duplicateOf": "DR-0532",
@@ -57,7 +57,7 @@
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L286",
+  "targetLabel": "docs/coordination/owner-rulings.md#L474",
   "tags": {
     "roles": [
       "adjudicator",

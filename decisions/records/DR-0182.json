@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L406",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L406",
+      "ref": "docs/coordination/owner-rulings.md#L594",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L594",
       "quote": "Add Stage A proposition"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 406"
+      "note": "from owner-rulings.md line 594"
     }
   ],
   "summary": "§2.24 gains the Stage A proposition `prop:pre-archimedean-figure-eight-bloch-class`; the proposed `TetraplecticDilogBridge` is not added",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L406",
+  "targetLabel": "docs/coordination/owner-rulings.md#L594",
   "tags": {
     "roles": [
       "adjudicator",

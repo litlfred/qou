@@ -1,0 +1,140 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1400",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
+  "decides": "Finish the last 77 reading-order hits with cross-chapter moves and wording?",
+  "statement": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting `sm-operator-ledger-tables` into terms and tables, and by checker fixes for subsection intros.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes: moves, wording, ledger split",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1332",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1332",
+      "quote": "Yes: moves, wording, ledger split"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14441",
+      "url": "https://github.com/litlfred/qou/pull/14441"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14479",
+      "url": "https://github.com/litlfred/qou/pull/14479"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14480",
+      "url": "https://github.com/litlfred/qou/pull/14480"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14481",
+      "url": "https://github.com/litlfred/qou/pull/14481"
+    },
+    {
+      "kind": "file",
+      "ref": "#14441, #14479, #14480, #14481"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1332"
+    }
+  ],
+  "summary": "The last reading-order hits are finished by cross-chapter block moves, by dropping one direction of two-way pointers (plain words in the earlier block), by splitting…",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1332",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14441",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14479",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14480",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14481",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

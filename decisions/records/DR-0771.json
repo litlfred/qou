@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L79",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L79",
+      "ref": "docs/coordination/owner-rulings.md#L264",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L264",
       "quote": "Keep clauses 1-2, retire clause 3"
     },
     {
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 79"
+      "note": "from owner-rulings.md line 264"
     }
   ],
   "summary": "`conj:algebraic-geometric-dilog-equivalence` keeps clauses 1 (pole-to-tetrahedron bijection) and 2 (asymptotic Bloch–Wigner); clause 3 (the scalar-density mass formula) and the…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L79",
+  "targetLabel": "docs/coordination/owner-rulings.md#L264",
   "tags": {
     "roles": [
       "adjudicator",

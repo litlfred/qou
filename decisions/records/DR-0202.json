@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L426",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L426",
+      "ref": "docs/coordination/owner-rulings.md#L614",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L614",
       "quote": "Derive the convention D. Formula. Go ahead and migrate the convention D"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 426"
+      "note": "from owner-rulings.md line 614"
     }
   ],
   "summary": "Derive the convention-D pair Skein formula and migrate to D",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L426",
+  "targetLabel": "docs/coordination/owner-rulings.md#L614",
   "tags": {
     "roles": [
       "adjudicator",

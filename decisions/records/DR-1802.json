@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1802",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
+  "decides": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
+  "statement": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n).",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1625",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1625",
+      "quote": "Hold, investigate first"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg5udroJoR1s6vmBLTMGspxJ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-hpwf"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-bg3w"
+    },
+    {
+      "kind": "file",
+      "ref": "`nuclear-interactions/qbeta-counit-closed-form.*`; bean qou-hpwf"
+    }
+  ],
+  "decidedAt": "2026-12-22",
+  "raisedAt": "2026-12-22",
+  "history": [
+    {
+      "at": "2026-12-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1625"
+    }
+  ],
+  "summary": "Hold the restatement of `qbeta-counit-closed-form` on the 11-crossing Δ until it is understood why the short model Δ_S matches Q_β(n)",
+  "createdAt": "2026-12-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1625",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

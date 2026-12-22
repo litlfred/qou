@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L945",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L945"
+      "ref": "docs/coordination/owner-rulings.md#L1137",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1137"
     }
   ],
   "effects": [
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 945"
+      "note": "from owner-rulings.md line 1137"
     }
   ],
   "summary": "Merge PR #13047 (sign fix: at odd N the Chebyshev image of each skein generator is −(trace)·I, the Kauffman sign)",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L945",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1137",
   "tags": {
     "roles": [
       "adjudicator",

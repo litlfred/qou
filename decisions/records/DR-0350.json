@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L523",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L523",
+      "ref": "docs/coordination/owner-rulings.md#L711",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L711",
       "quote": "use that discussion to close what we can of mass tower derivation. send to siblings as needed"
     }
   ],
@@ -54,14 +54,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 523"
+      "note": "from owner-rulings.md line 711"
     }
   ],
   "summary": "Use the SU(2)/lattice/network discussion to close what can be closed in the mass-tower derivation; send to siblings as needed",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L523",
+  "targetLabel": "docs/coordination/owner-rulings.md#L711",
   "tags": {
     "roles": [
       "adjudicator",

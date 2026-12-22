@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L969",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L969",
+      "ref": "docs/coordination/owner-rulings.md#L1165",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1165",
       "quote": "A1 pentagon fix + Kirillov Lean (Recommended) … A2 volume-conjecture proved cases … A3–A5 citations and corrections … B1 Li₁,₁ reduction block … C1 remark: loops add no new transcendence … C2 folding dictionary as beans … Ingest the cited sources"
     }
   ],
@@ -58,14 +58,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 969"
+      "note": "from owner-rulings.md line 1165"
     }
   ],
   "summary": "Salvage of the volume-conjecture / depth-reduction / pentagon note: fix both corpus pentagon displays to the true form with the −q⁻¹ factor and cite the Kirillov Lean proof; exact…",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L969",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1165",
   "tags": {
     "roles": [
       "adjudicator",

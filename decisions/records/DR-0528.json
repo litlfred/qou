@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L136",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L136",
+      "ref": "docs/coordination/owner-rulings.md#L321",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L321",
       "quote": "Prove it for map surfaces"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 136"
+      "note": "from owner-rulings.md line 321"
     }
   ],
   "summary": "The branched-cover existence step (monodromy half of Riemann's existence theorem, hypothesis `hMono` of the S5 genus bound) is to be proved in Lean for surfaces built from…",
   "createdAt": "2026-12-03",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L136",
+  "targetLabel": "docs/coordination/owner-rulings.md#L321",
   "tags": {
     "roles": [
       "adjudicator",

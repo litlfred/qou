@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L699",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L699",
+      "ref": "docs/coordination/owner-rulings.md#L887",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L887",
       "quote": "if child has new result(positive or negative, new proposal, etc.) it should open PR … (this is per author prefernece) … quantum pressure, or quantum pressure gradient? NEED something that is stated w/o volume - in categorical terms."
     }
   ],
@@ -48,7 +48,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 699"
+      "note": "from owner-rulings.md line 887"
     }
   ],
   "supersededBy": "DR-0815",
@@ -56,7 +56,7 @@
   "createdAt": "2026-12-03",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L699",
+  "targetLabel": "docs/coordination/owner-rulings.md#L887",
   "tags": {
     "roles": [
       "adjudicator",

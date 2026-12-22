@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L244",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L244",
+      "ref": "docs/coordination/owner-rulings.md#L429",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L429",
       "quote": "Both"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 244"
+      "note": "from owner-rulings.md line 429"
     }
   ],
   "summary": "Stage 2 of the knot-theory build compares Δ-moves with ambient isotopy in both senses: topological first, PL later",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L244",
+  "targetLabel": "docs/coordination/owner-rulings.md#L429",
   "tags": {
     "roles": [
       "adjudicator",

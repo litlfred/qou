@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L306",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L306",
+      "ref": "docs/coordination/owner-rulings.md#L494",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L494",
       "quote": "Please formalize first and try to derive..... If there are corrections that are very very small relative to the area, that doesn't mean that they are to be ignored. If they are derivable they should be included because it will impact later when the major source of error is resolved"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 306"
+      "note": "from owner-rulings.md line 494"
     }
   ],
   "summary": "Small derivable corrections are kept, not dropped",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L306",
+  "targetLabel": "docs/coordination/owner-rulings.md#L494",
   "tags": {
     "roles": [
       "adjudicator",

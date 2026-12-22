@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L238",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L238"
+      "ref": "docs/coordination/owner-rulings.md#L423",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L423"
     }
   ],
   "effects": [
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 238"
+      "note": "from owner-rulings.md line 423"
     }
   ],
   "summary": "The γγ word is selected by whole-word linking neutrality",
   "createdAt": "2026-11-21",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L238",
+  "targetLabel": "docs/coordination/owner-rulings.md#L423",
   "tags": {
     "roles": [
       "adjudicator",

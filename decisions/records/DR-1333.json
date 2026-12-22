@@ -1,0 +1,98 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1333",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each…",
+  "decides": "Which route for the missing 0.9–1.1 MeV per nucleon volume term?",
+  "statement": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each preregistered and scored the same way.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "site",
+    "nuclear",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do both derivations",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L145",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L145",
+      "quote": "rederive terms … Do both derivations"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`computations/probes/bulk_terms_site_geometry/` (branch `claude/bulk-terms-rederive-2026-12-14`)"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 145"
+    }
+  ],
+  "summary": "Bulk terms on the site-sum geometry: try both derivations for the missing volume term, the inter-quartet junction weight and the octahedral q-6j (Turaev–Viro) weight, each…",
+  "createdAt": "2026-12-14",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L145",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

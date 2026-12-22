@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L768",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L768",
+      "ref": "docs/coordination/owner-rulings.md#L957",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L957",
       "quote": "Yes, as a named hypothesis class"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 768"
+      "note": "from owner-rulings.md line 957"
     }
   ],
   "summary": "The bond range is a named Lean hypothesis: each crossing strand's bond amplitude decays multiplicatively with separation, range λ̄_π (over ℝ, e^(−r/λ̄_π))",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L768",
+  "targetLabel": "docs/coordination/owner-rulings.md#L957",
   "tags": {
     "roles": [
       "adjudicator",

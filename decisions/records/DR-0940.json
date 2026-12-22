@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L977",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L977",
+      "ref": "docs/coordination/owner-rulings.md#L1180",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1180",
       "quote": "wht floating point? no float64 … why search, not exact?"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 977"
+      "note": "from owner-rulings.md line 1180"
     }
   ],
   "summary": "No float64 and no search in the molecular bond-angle producer: the master angle table is recomputed from closed-form stationarity equations in mpmath (≥ 80 dps), with a…",
   "createdAt": "2026-12-10",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L977",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1180",
   "tags": {
     "roles": [
       "adjudicator",

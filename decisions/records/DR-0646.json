@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L783",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L783",
+      "ref": "docs/coordination/owner-rulings.md#L973",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L973",
       "quote": "Add RC input, state V_ub = 0"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 783"
+      "note": "from owner-rulings.md line 973"
     }
   ],
   "summary": "Neutron rate law gains the radiative factor (1+δ_R′)(1+Δ_R^V) as a labelled input like f; the Cabibbo block says it is the 2×2 block with V_ub = 0",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L783",
+  "targetLabel": "docs/coordination/owner-rulings.md#L973",
   "tags": {
     "roles": [
       "adjudicator",

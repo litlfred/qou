@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L403",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L403",
+      "ref": "docs/coordination/owner-rulings.md#L591",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L591",
       "quote": "Both: rewrite def + ingest"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 403"
+      "note": "from owner-rulings.md line 591"
     }
   ],
   "summary": "`def:observation` becomes the intent pair `(w_p, δq_p)` with `w_p ∈ h·W₁[[h]]`, and Majid–Simão Quantum Jet Bundles (arXiv:2202.03067) is ingested into `library/`",
   "createdAt": "2026-11-27",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L403",
+  "targetLabel": "docs/coordination/owner-rulings.md#L591",
   "tags": {
     "roles": [
       "adjudicator",

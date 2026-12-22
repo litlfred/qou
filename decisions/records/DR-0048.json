@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L313",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L313"
+      "ref": "docs/coordination/owner-rulings.md#L501",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L501"
     }
   ],
   "effects": [
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 313"
+      "note": "from owner-rulings.md line 501"
     }
   ],
   "summary": "Demote the two unproved mass propositions",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L313",
+  "targetLabel": "docs/coordination/owner-rulings.md#L501",
   "tags": {
     "roles": [
       "adjudicator",

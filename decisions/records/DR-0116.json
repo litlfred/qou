@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L360",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L360",
+      "ref": "docs/coordination/owner-rulings.md#L548",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L548",
       "quote": "1 qou is platform later"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 360"
+      "note": "from owner-rulings.md line 548"
     }
   ],
   "summary": "qou becomes a standard platform layer",
   "createdAt": "2026-11-24",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L360",
+  "targetLabel": "docs/coordination/owner-rulings.md#L548",
   "tags": {
     "roles": [
       "adjudicator",

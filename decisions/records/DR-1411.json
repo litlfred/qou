@@ -1,0 +1,84 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1411",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Silver-ratio null",
+  "decides": "Silver-ratio null",
+  "statement": "Silver-ratio null",
+  "topics": [],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1447",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1447"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "Card \"How should the silver-ratio null be shown, now that characters refute it?\", tap 11:00Z: \"B: retire the proposition\". `prop:silver-ratio-beta-decay-null` (with proof, interpretation and its audit note) is retired to fsh-guts: in characters `tr_M(n) = tr_M(p)` for `q > 0` only at `q = 1` (`Nucle"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1447"
+    }
+  ],
+  "summary": "Silver-ratio null",
+  "createdAt": "2026-12-14",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1447",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

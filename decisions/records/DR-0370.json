@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L543",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L543",
+      "ref": "docs/coordination/owner-rulings.md#L731",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L731",
       "quote": "Record the gap as open and keep production on S (Recommended)"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 543"
+      "note": "from owner-rulings.md line 731"
     }
   ],
   "summary": "F3c: record the def → polylog gap as open; production stays on S",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L543",
+  "targetLabel": "docs/coordination/owner-rulings.md#L731",
   "tags": {
     "roles": [
       "adjudicator",

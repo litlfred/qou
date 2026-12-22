@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L568",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L568",
+      "ref": "docs/coordination/owner-rulings.md#L756",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L756",
       "quote": "Record and stop (Recommended)"
     }
   ],
@@ -66,14 +66,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 568"
+      "note": "from owner-rulings.md line 756"
     }
   ],
   "summary": "ν_q B* (iv) carrier (3), surface braids / affine Hecke: record and stop; the punctured-plane case (S4) goes to the d-dimensional network carrier (2)",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L568",
+  "targetLabel": "docs/coordination/owner-rulings.md#L756",
   "tags": {
     "roles": [
       "adjudicator",

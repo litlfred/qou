@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L537",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L537",
+      "ref": "docs/coordination/owner-rulings.md#L725",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L725",
       "quote": "be honest in paper. if needs to be a conj. make it so"
     }
   ],
@@ -55,14 +55,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 537"
+      "note": "from owner-rulings.md line 725"
     }
   ],
   "summary": "Be honest in the paper: if a statement is not proved it is a conjecture, not a proposition",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L537",
+  "targetLabel": "docs/coordination/owner-rulings.md#L725",
   "tags": {
     "roles": [
       "adjudicator",

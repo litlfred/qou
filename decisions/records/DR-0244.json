@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L157",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L157",
+      "ref": "docs/coordination/owner-rulings.md#L342",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L342",
       "quote": "Explore all the options. See what we can derive formalize first"
     },
     {
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 157"
+      "note": "from owner-rulings.md line 342"
     }
   ],
   "summary": "Bond between two nucleons: explore all four options (A rule \"non-trivial at q = 1\" / B10, B V³, C σ − h/2, D TL cup–cap e) formalise-first, deriving in Lean what can be derived…",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L157",
+  "targetLabel": "docs/coordination/owner-rulings.md#L342",
   "tags": {
     "roles": [
       "adjudicator",

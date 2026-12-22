@@ -1,0 +1,109 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1751",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
+  "decides": "How should α's q⁻¹ be read, given the jet result?",
+  "statement": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and backscatter, is q⁻²; q⁻¹ equals a round trip only in the half-power convention. No number moves. The charge-symmetric placement in the Coulomb Green term is: both charges couple through the q-jet and the field pairs ⟨dφ, d_qφ⟩.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "alpha-em",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "One forward jet step",
+      "chosen": true
+    },
+    {
+      "label": "Audit q⁻² (round trip)",
+      "chosen": false
+    },
+    {
+      "label": "Record as convention, stop",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L50",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L50",
+      "quote": "q factor form QO and Qou axioms on jet … One forward jet step"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-okca"
+    },
+    {
+      "kind": "file",
+      "ref": "project files `bohr-kappa-2026-12-21/` (PREREG-jet, RESULTS-jet, PREREG-forward, RESULTS-forward); bean qou-okca"
+    }
+  ],
+  "decidedAt": "2026-12-21",
+  "raisedAt": "2026-12-21",
+  "history": [
+    {
+      "at": "2026-12-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 50"
+    }
+  ],
+  "summary": "α_EM's factor q⁻¹ is read as one forward horizontal jet step (weight q⁻¹ of T_q), not the singlet round trip: under the axioms (δ = q + q⁻¹) the round trip, forward and…",
+  "createdAt": "2026-12-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L50",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

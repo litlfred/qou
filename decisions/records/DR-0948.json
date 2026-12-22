@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L984",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L984",
+      "ref": "docs/coordination/owner-rulings.md#L1189",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1189",
       "quote": "Delete all 3 (Recommended)"
     }
   ],
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 984"
+      "note": "from owner-rulings.md line 1189"
     }
   ],
   "summary": "Delete the three orphaned temporary pack files in the shared clone (1.66 GB, left by fetches that died at ENOSPC)",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L984",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1189",
   "tags": {
     "roles": [
       "adjudicator",

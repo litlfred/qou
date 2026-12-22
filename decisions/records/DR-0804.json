@@ -44,8 +44,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L114",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L114",
+      "ref": "docs/coordination/owner-rulings.md#L299",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L299",
       "quote": "Look for a derived period"
     }
   ],
@@ -77,14 +77,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 114"
+      "note": "from owner-rulings.md line 299"
     }
   ],
   "summary": "Binding period for the q-Borel–Laplace sum: look for a derived period, not a named q-lift",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L114",
+  "targetLabel": "docs/coordination/owner-rulings.md#L299",
   "tags": {
     "roles": [
       "adjudicator",

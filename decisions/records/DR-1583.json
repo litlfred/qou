@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1583",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
+  "decides": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
+  "statement": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation) in place of c = ℏ_q² (ℏ_q = 1 − q⁻¹); the attack's compiled Lean, references, ingest entries and doc fixes land in one PR.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L77",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L77"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMGLsLejG3ScD2TnZv1EWLvZ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`ident:electroweak-vev-fixed-point` (`observations/electroweak-vev-fixed-point.md`), `ewLoopContraction` in `QOU/StandardModel/ElectroweakBringSchwingerBridge.lean`, `docs/audits/2026-12-18-ew-vev-attack.md`"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 77"
+    }
+  ],
+  "summary": "The electroweak vev fixed point uses the loop parameter c = h² (h = q − q⁻¹, the corpus skein contraction `hecke_skein_bar_contraction`, the same contraction as the EM relation)…",
+  "createdAt": "2026-12-18",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L77",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

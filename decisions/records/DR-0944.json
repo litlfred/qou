@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L978",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L978",
+      "ref": "docs/coordination/owner-rulings.md#L1181",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1181",
       "quote": "bean to find exact solutions"
     }
   ],
@@ -89,14 +89,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 978"
+      "note": "from owner-rulings.md line 1181"
     }
   ],
   "summary": "Every numerical search behind a paper-cited value is to be replaced by an exact solution: a closed form, or an algebraic number given as a specific root of an explicit polynomial…",
   "createdAt": "2026-12-11",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L978",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1181",
   "tags": {
     "roles": [
       "adjudicator",

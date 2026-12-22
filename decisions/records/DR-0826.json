@@ -49,8 +49,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L889",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L889",
+      "ref": "docs/coordination/owner-rulings.md#L1081",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L1081",
       "quote": "Label it + attack E0 links … A: static reading test (+B) … Yes, draft PR"
     },
     {
@@ -88,14 +88,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 889"
+      "note": "from owner-rulings.md line 1081"
     }
   ],
   "summary": "The one-sided vertex column (1+o)^-2 keeps its place as a labelled comparison and gets the label \"handed, not reversal-consistent as a factor on Q\"; the next neutron effort goes…",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L889",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1081",
   "tags": {
     "roles": [
       "adjudicator",

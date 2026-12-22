@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L598",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L598",
+      "ref": "docs/coordination/owner-rulings.md#L786",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L786",
       "quote": "Merge as is. Update the abstract work in progress so the work in progress words are in bold. Also say all definitions are provisional and things are in the state of flux b … Merge all that is green and ready domain and acknowledge inconsistencies or open questions where appropriate in the text. And make sure they are also work items. … For any promising research areas, dispatch or cue up agents"
     }
   ],
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 598"
+      "note": "from owner-rulings.md line 786"
     }
   ],
   "summary": "Merge as is; abstract WIP in bold, all definitions provisional; merge all green; flag open questions in text and as work items; dispatch promising research",
   "createdAt": "2026-11-30",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L598",
+  "targetLabel": "docs/coordination/owner-rulings.md#L786",
   "tags": {
     "roles": [
       "adjudicator",

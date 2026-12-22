@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L616",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L616",
+      "ref": "docs/coordination/owner-rulings.md#L804",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L804",
       "quote": "Go on all … Include Stokes etc"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 616"
+      "note": "from owner-rulings.md line 804"
     }
   ],
   "summary": "Go on all options; include Stokes",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L616",
+  "targetLabel": "docs/coordination/owner-rulings.md#L804",
   "tags": {
     "roles": [
       "adjudicator",

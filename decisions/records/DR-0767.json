@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L75",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L75",
+      "ref": "docs/coordination/owner-rulings.md#L260",
+      "url": "https://github.com/litlfred/qou/blob/0db4d45d6/docs/coordination/owner-rulings.md#L260",
       "quote": "A and C canonical, bin the rest"
     }
   ],
@@ -82,14 +82,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 75"
+      "note": "from owner-rulings.md line 260"
     }
   ],
   "summary": "Two canonical Hecke presentations in Lean: A, `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q M` (Iwahori T-form, any Coxeter matrix, `T_w` basis), and C, `QOU.SchurWeyl.Hecke R q…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L75",
+  "targetLabel": "docs/coordination/owner-rulings.md#L260",
   "tags": {
     "roles": [
       "adjudicator",
