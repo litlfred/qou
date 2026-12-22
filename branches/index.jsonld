@@ -6,6 +6,38 @@
   "@id": "./index.jsonld",
   "@graph": [
     {
+      "@id": "./claude-voice-particles-defined/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-particles-defined/_build-record.json"
+      },
+      "slug": "claude-voice-particles-defined",
+      "branch": "claude/voice-particles-defined",
+      "commit": "7d196b347d07826468f213337893a7f94ad2e336",
+      "builtAt": "2026-12-22T17:21:26Z",
+      "pr": 17369,
+      "title": "docs(particles-defined): prose without Lean names or \"we\""
+    },
+    {
+      "@id": "./claude-voice-mechanics-of-the-aether/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-voice-mechanics-of-the-aether/_build-record.json"
+      },
+      "slug": "claude-voice-mechanics-of-the-aether",
+      "branch": "claude/voice-mechanics-of-the-aether",
+      "commit": "512fefe7c05fa88d5b0edf9f6cf0382b5228d9e0",
+      "builtAt": "2026-12-22T17:10:23Z",
+      "pr": 17365,
+      "title": "docs(mechanics-of-the-aether): prose without Lean names or \"we\""
+    },
+    {
       "@id": "./claude-voice-appendix-standard-model/",
       "@type": [
         "prov:Entity",
