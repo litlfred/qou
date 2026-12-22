@@ -2,11 +2,11 @@
 # qou-507c
 $schema: bean/1.0.0
 title: 'NS follow-up: re-derive or re-scope the NS singularity chain after item 3 retraction'
-status: todo
+status: completed
 type: task
 priority: high
 created_at: 2026-10-12T20:08:02Z
-updated_at: 2026-12-22T20:53:27Z
+updated_at: 2026-12-22T21:30:15Z
 parent: qou-vo9t
 ---
 
@@ -79,3 +79,6 @@ Only the open dynamical/Clay question remains, and it is tracked in qou-ocof (to
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
 
 2026-12-22: owner card posted in thread 'Clear stalled milestone items, part 2' on closing this bean together with qou-hytc.
+
+## 2026-12-22 completed on the owner's ruling
+Owner card tap 21:24:57Z, "Close both". Every block is re-scoped on main (verified 2026-12-19); the open dynamical question stays in qou-ocof.

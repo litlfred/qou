@@ -2,11 +2,11 @@
 # qou-q06e
 $schema: bean/1.0.0
 title: 'FLR 5: round-trip verdict node zod schema + checker (statement + result; sha256 staleness)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-25T16:33:20Z
-updated_at: 2026-12-22T20:56:35Z
+updated_at: 2026-12-22T21:30:15Z
 parent: qou-d61a
 ---
 
@@ -23,3 +23,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 already built
 The verdict node, its hashes and its staleness check are in litlfred/folio-assistant-sci PR 328 (open, waiting for merge). Nothing else to build here; close when that PR merges.
+
+## 2026-12-22 merged
+folio-assistant-sci PR 328 merged as a7e7622. qou picks it up with its next re-pin of that layer.

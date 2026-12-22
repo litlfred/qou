@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T20:51:30Z
+updated_at: 2026-12-22T21:30:15Z
 parent: qou-tnz0
 ---
 
@@ -35,3 +35,6 @@ The algebra of CechPLComplex, CechEdgeSubdiv, CechSubdivMesh and CechGenus4Space
 2026-12-22: second batch on branch claude/polygon-link-algebra-2026-12-22 (commit 1ee37ac179), no PR until the owner's card is answered. Corner, triangle and projection algebra of polygonal links over ordered commutative rings; strand-polygon and re-indexing lemmas out of the transcendental folder; 26 chain modules removed. 125 dependents compile, 14 ratchets clean, KG check passes. Next: PLDeltaMove, PLParamSample, PLC1Bridge, PLAlexander, SmoothVectorFields; PLListPolygon, PLCollinear and PLMoveVertex still over the reals.
 
 2026-12-22: PR 17629 (polygon-link algebra) open, owner approved merging, handed to the merge steward. Next batch on claude/pl-smooth-algebra-2026-12-22, head 08f3ff3e9d: PolygonSample, ClosingEdge, AlexanderTrack, and bracketPart_eq_zero in QOU.Core.LieDerivativeComplex; waiting for the owner's card. SmoothVectorFields: the remaining statements are about smooth functions by definition and stay.
+
+## 2026-12-22 third batch open
+PR 17663 (issue 17662), stacked on PR 17629; owner tap 21:24Z, merge when checks pass.
