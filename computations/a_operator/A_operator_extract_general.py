@@ -318,8 +318,13 @@ def extract_A_for_split(n1: int, n2: int, *,
                     M[k, offsets[p_idx]:offsets[p_idx+1]] = p["c"] * X_flat
                 rhs[k] = chi_table[(i, j, lam)]
                 k += 1
-        # Solve.
-        sol, _, rank, _ = np.linalg.lstsq(M, rhs, rcond=None)
+        # Solve exact overdetermined consistent system via reduced QR + triangular solve (sdx8).
+        rank = int(np.linalg.matrix_rank(M))
+        if rank == n_unknowns:
+            Qm, Rm = np.linalg.qr(M, mode="reduced")
+            sol = np.linalg.solve(Rm, Qm.conj().T @ rhs)
+        else:
+            sol = np.linalg.pinv(M) @ rhs
         residual = np.abs(M @ sol - rhs)
         max_rel = float(np.max(residual)) / max(float(np.max(np.abs(rhs))), 1e-30)
         results[str(list(lam))] = {
