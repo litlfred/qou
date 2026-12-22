@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-22T10:08:38Z
+updated_at: 2026-12-22T10:26:27Z
 parent: qou-cdx1
 ---
 
@@ -381,3 +381,7 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 ## 2026-12-22 — claimed (thread "Drain the stability backlog chores", lane D of milestone drain qou-sfms)
 
 Re-measuring on current main.
+
+## 2026-12-22 — anchor gate red again; first 14 stamped (lane D, qou-sfms)
+
+On qou main `11ee557d6c`: `q0_anchor_ratchet.py --strict` exit 1, NEW 63 (baseline 1421, drained 250). `q0_value_drift_audit.py --strict` exit 0. PR #17156 (issue #17155) stamps 14 at the producer, re-run, only stamp and provenance fields change; NEW 63 → 49. Left: isotopologue_rot_zf3b (re-run moves values, upstream changed) and 48 others (h2plus certified runs, atomic-structure and beta probes). Stays in-progress for those.

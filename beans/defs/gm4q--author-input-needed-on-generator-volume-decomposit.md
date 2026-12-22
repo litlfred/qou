@@ -2,13 +2,13 @@
 # gm4q
 $schema: bean/1.0.0
 title: 'Author input needed on generator-volume-decomposition: Binding energy scales exponentially to physically absurd values instead of saturating (e.g. 8.25x10^13 for Bi-210)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-28T23:02:55Z
-updated_at: 2026-12-22T10:08:38Z
+updated_at: 2026-12-22T10:08:51Z
 parent: qou-v2om
 ---
 
@@ -62,3 +62,12 @@ Was in-progress with no bean update since 2026-09-04 and no main commit naming i
 ## 2026-12-22 — claimed (thread "Drain the stability backlog chores", lane D of milestone drain qou-sfms)
 
 Re-measuring on current main.
+
+## 2026-12-22 — closed: the decision landed and no surface states the old law (lane D, qou-sfms)
+
+Re-measured on qou main `11ee557d6c`.
+
+- The decision this work item waited on is made. `docs/audits/2026-09-04-binding-law-options-decision-frame.md:11`: *"DECIDED 2026-09-04. Owner ruling: Option B"*. It was then sharpened by the owner ruling of 2026-11-25 in `docs/coordination/owner-rulings.md:542`: *"The log form is the canonical binding functional … `B = E₀·log(tr_free/tr_atom)` … is the binding law; `E₀·(1 − r)` is only its truncation and … raw-difference forms are retired as binding laws."*
+- No surface still states `B = Q_β·Δtr`. A search of every `.md` and `.ts` under `folio/quantum-observable-universe` for `Q_β … Δ … tr`, `Δtr … Q_β` and `B = Q_β` finds one hit: `mass-theory/canonical-trace-factorises-over-chain.md:135`, where the paper names the difference form as *"the difference-based … route"* and contrasts it with the ratio (log) form. That sentence does not adopt it.
+
+Done-when ("stays open until that decision lands on every surface stating `B = Q_beta . Delta_tr`") is met. Status → completed.

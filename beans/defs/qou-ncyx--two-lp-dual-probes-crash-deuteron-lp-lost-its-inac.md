@@ -9,7 +9,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-15T15:15:16Z
-updated_at: 2026-12-22T10:08:38Z
+updated_at: 2026-12-22T10:25:19Z
 ---
 
 Two probes read the deuteron LP dual from computations/deuteron-real-sdp.witness.json and crash on main:
@@ -32,3 +32,19 @@ Filed under milestone qou-5vkl (Stability (a crashing probe)) in the round-3 unf
 ## 2026-12-22 — claimed (thread "Drain the stability backlog chores", lane D of milestone drain qou-sfms)
 
 Re-measuring on current main.
+
+## 2026-12-22 — re-measured: the crash is gone; what is left is a content question (lane D, qou-sfms)
+
+On qou main `11ee557d6c` both probes run to exit 0:
+
+- `computations/probes/lpdual_active_set_vs_edge_set_negative.py` → *"VERDICT: NEGATIVE — NO connection."*
+- `computations/qbeta/qbk2_reeb_vs_lp_dual_active_channel.py` → *"VERDICT: CONFIRMED (multi-channel) … the LP-dual has 10 active blocks"*.
+
+The crash went away with `63f7ab425b` (2026-12-15, *"Deuteron phase B: exact equality-row LP; fix the string-chi crash"*, #14765), which re-ran the deuteron LP with an exact solver. The active set is now 10 of 11 blocks; the only inactive block is `[5,1]`.
+
+What is left is not a crash:
+
+- Both committed witnesses predate that change and move on re-run (82 and 155 changed lines).
+- The qbk2 probe's re-run verdict contradicts its own data. It says *"[5,1] IS one of the active channels (y_star=0.000>0)"* and *"inactive blocks (including the LARGEST, [3, 2, 1] dim 16)"*, while the new witness lists `inactive_blocks = [[5, 1]]`. Under the current LP, the probe's claim that the qbk2 correction sits on an active `[5,1]` channel no longer holds.
+
+Re-reading what each probe tests under convention D is a content question. It goes to the owner on a card (thread "Drain the stability backlog chores"); the probes and witnesses are not changed here.
