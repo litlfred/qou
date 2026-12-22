@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1552",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
+  "decides": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
+  "statement": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Retire to the recycle bin",
+      "chosen": true
+    },
+    {
+      "label": "Turn it into a negative proposition",
+      "chosen": false
+    },
+    {
+      "label": "Keep as is",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1429",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1429",
+      "quote": "Retire to the recycle bin"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`/mnt/project-files/braid-pullback-2026-12-15/sibling-A/rho.json`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1429"
+    }
+  ],
+  "summary": "`conj:rho-prefactor-structural` (refuted by its own deuteron data) is retired to the recycle bin",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1429",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

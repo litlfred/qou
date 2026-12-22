@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-bach2013-double-slit-sim.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-followup",
+    "sha": "d83b843f139664326a3eb0bdefff08295b57009f",
+    "pr": "claude/voice-followup",
+    "run": "51158981111"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-bach2013-double-slit-sim",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-bach2013-double-slit-sim",
+      "path": "simulators/bach2013-double-slit-sim/index.html",
+      "assetRole": "simulator"
+    }
+  ]
+}
