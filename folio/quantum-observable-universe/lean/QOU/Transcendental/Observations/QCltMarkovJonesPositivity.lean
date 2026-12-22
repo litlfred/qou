@@ -31,7 +31,8 @@ symmetric spin-chain representation of `QCltMarkovJonesSymmetric`:
   is built on the matrix side. Whenever `hann` holds, `QCltMarkovJonesLawS.lawS_eq_jones`
   proves `lawS T n Λ` **is** that law (for any `Λ'` annihilating `sMat`), and
   `lawS_kolmogorov_jones'` gives the bound for `lawS` itself; `hann` alone stays open.
-* `FMNCorollary30` stays a cited hypothesis.
+* `FMNCorollary30` is an explicit hypothesis here; it is proved, and removed from these
+  bounds, in `QCltFMN`.
 * `δ = 2cos(π/k) < 2` (the discrete Jones values) is not covered.
 
 No `sorry`, no axiom, no empirical input.

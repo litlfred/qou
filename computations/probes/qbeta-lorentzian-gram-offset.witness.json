@@ -1,8 +1,8 @@
 {
   "engine": "pyhecke+mpmath",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T15:46:45.291946+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T17:43:58.124664+00:00",
+  "commitSha": "1ac8f40324822557babb3fe5e9b068dde06da249",
   "assertions": [
     {
       "name": "gram_is_lorentzian_at_q0",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 8,
   "computation": "qbeta-lorentzian-gram-offset",
   "scriptFile": "qbeta_lorentzian_gram_offset_probe.py",
-  "scriptHash": "c680b1a32028",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "cea76b219813",
+  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -222,5 +220,7 @@
       "a reading built from the +/-0.855067 hyperbolic plane alone"
     ],
     "verdict": "THE FROBENIUS GRAM OF H_3 AT q0 IS LORENTZIAN — signature (4, 1), exactly one negative direction, with a +/-0.855067 hyperbolic pair. THE SIGNATURE IS STABLE ON THE WHOLE RANGE, NOT A SINGLE-POINT ACCIDENT: inertia (4,1,1) holds at every tested q from 1.02 to 2.5, an interval containing q0 = 1.1102, and the negative eigenvalue never approaches zero — it runs -0.855 at q0 down to exactly -3/4 at q = 1. CORRECTION to the previous version of this witness, which claimed the signature becomes (4,2) below a threshold q_c ~ 1.03: that threshold does not exist. It was an artifact of rebuilding the Gram with h at the new q while leaving the Markov weight z at q0, an inconsistent matrix. Rebuilt consistently the Lorentzian signature is stable for all q > 1; what vanishes at q = 1 is a POSITIVE eigenvalue, lambda_2 ~ h/2, the classical degeneracy where H_3(q) becomes the group algebra — not a loss of the timelike direction. The structural reading is strengthened, not weakened, by the fix. That matters because the T4/T5 channel S = A*kappa*(ln^2 q0 - theta^2) has exactly that signature, the T4 probe's own vocabulary is boost/spin-dominated, and CuspShapeBarParity independently puts q on a boost hyperbola — three places describing a Lorentzian structure the Gram supplies. NONE OF THE FOUR DECLARED READINGS SUPPLIES theta: all fail the A-free curve's necessary straddling condition. The signature match is therefore a STRUCTURAL observation and NOT a determination of theta_K — precisely the distinction this arc keeps having to enforce. A SECOND, INDEPENDENT STRUCTURAL FACT: the unique timelike (negative-norm) direction is EXACTLY the bar-odd combination (L- - L+)/sqrt(2) of L+ = s0s1 and L- = s1s0 — every other component vanishes to 1e-9. CuspShapeBarParity independently states that the meridian is the bar-odd (boost) cycle, so two unrelated corpus objects agree on which direction is the boost. That is corroboration, not a fit — nothing was tuned to produce it. THE SCALE FILTER, which is the arc-level lesson: the A-free curve forces both theta to be O(ln q0) ~ 0.1, so theta is a LOGARITHMIC quantity. Every reading tried across this whole SDP sweep except the last produced O(1)-O(5) numbers and was excluded BY SCALE ALONE, without needing the straddling test. Candidates should be filtered by scale BEFORE being measured. The one reading with the right scale, inverse_rapidity = artanh(timelike/spacelike) (the defined companion for a SPACELIKE offset, which both turn out to be), gives 0.18715 and 0.01561 against targets 0.05895 and 0.20324 — the right order of magnitude but with the anchors in the OPPOSITE order. Swapping them would be a FIT and is not permitted; decisively, the swap would not rescue it either (the smaller value misses its target by ~3.8x), so this is a genuine miss and NOT a signal suppressed by the anchor assignment. SCOPE (a): four readings of the Lorentzian decomposition, all declared before evaluation and all reported. Untried and not excluded: the offset's components in the WEDDERBURN block basis rather than the eigenframe, and a reading built from the +/-0.855067 hyperbolic plane alone. Nothing fitted; nothing wired."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

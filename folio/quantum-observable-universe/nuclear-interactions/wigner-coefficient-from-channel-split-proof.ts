@@ -8,6 +8,6 @@ export default proof({
     "prop:wigner-coefficient-from-channel-split",
   ],
   lean: {
-    ref: "qou:QOU.Nuclear.WignerCoefficientFromChannelSplit.contact_energy",
+    ref: "qou:QOU.Nuclear.NucleonPairSums.contact_energy_of_state",
   },
 });
