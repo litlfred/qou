@@ -32,8 +32,9 @@ open Finset
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
+variable (K) in
 /-- The data of a reactance function. -/
-structure Reactance (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K] where
+structure Reactance where
   /-- the inductive term, the pole at infinity -/
   A : K
   /-- the capacitive term, the pole at `0` -/
@@ -256,12 +257,12 @@ theorem num_mul_num_neg {u v : K} (hu : 0 ≤ u) (huv : u < v) (hpu : D.IsPole u
 
 /-- **Diagonal form gives a reactance function.** -/
 theorem exists_reactance (hsqrt : ∀ x : K, 0 ≤ x → ∃ y, 0 ≤ y ∧ y ^ 2 = x) {κ : Type*} [Fintype κ]
+    [DecidableEq κ]
     (g t : κ → K) (hg : ∀ j, 0 ≤ g j) (ht0 : ∀ j, 0 ≤ t j) (ht1 : ∀ j, t j ≤ 1)
     (hne : ∃ j, g j ≠ 0) :
     ∃ D : Reactance K, ∀ ω, ω ≠ 0 →
       (D.IsPole ω ↔ ∃ j, g j ≠ 0 ∧ (1 - t j) - t j * ω ^ 2 = 0) ∧
       D.X ω = ∑ j, g j * ω / ((1 - t j) - t j * ω ^ 2) := by
-  classical
   have hex : ∀ j, ∃ y, 0 ≤ y ∧ y ^ 2 = (1 - t j) / t j := fun j =>
     hsqrt _ (div_nonneg (sub_nonneg.2 (ht1 j)) (ht0 j))
   choose p hp0 hp using hex

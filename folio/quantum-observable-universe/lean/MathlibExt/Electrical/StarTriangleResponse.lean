@@ -1,5 +1,4 @@
 import MathlibExt.Electrical.RingKirchhoff
-import MathlibExt.Electrical.CitedStarTriangle
 
 /-!
 # The star–triangle move does not change the response of the whole network
@@ -15,8 +14,8 @@ pairs `J = Λ f` (`IsResponse`).
   as joining `y–z`, `x–z`, `x–y` with conductances `bc·d, ac·d, ab·d`, where `d` inverts `a + b + c`.
   No order, no positivity and no connectedness are used.
 * `isResponse_star_iff_triangle`: hence the two networks have the same response matrices.
-* `isResponse_kennelly_YDelta`, `isResponse_kennelly_DeltaY`: Kennelly's two parametrisations over a
-  field.
+* `isResponse_triangle_iff_star`: the same from the triangle, with conductances `P/A, P/B, P/C`, where
+  `P = AB + AC + BC`. It needs that `A, B, C, P` are units.
 
 ## References
 
@@ -148,7 +147,8 @@ theorem responds_star_iff_triangle (G : RNetwork V R) {u x y z : V} (hux : u ≠
         linear_combination (a * φ x + b * φ y + c * φ z) * hd
       · rw [hk p hpu]; exact h2 p hp
 
-/-- **The star–triangle move keeps the response matrix of the whole network.** -/
+/-- **The star–triangle move keeps the response matrix of the whole network.**
+Cited result: arxiv-1103.3475v3#proposition:2.2 -/
 theorem isResponse_star_iff_triangle (G : RNetwork V R) {u x y z : V} (hux : u ≠ x) (huy : u ≠ y)
     (huz : u ≠ z) (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (hu : ∀ p, G.c u p = 0)
     {S : Finset V} (huS : u ∉ S) (a b c d : R) (hd : (a + b + c) * d = 1) (Λ : V → V → R) :
@@ -157,44 +157,35 @@ theorem isResponse_star_iff_triangle (G : RNetwork V R) {u x y z : V} (hux : u �
   forall₂_congr fun f J => iff_congr
     (G.responds_star_iff_triangle hux huy huz hxy hxz hyz hu huS a b c d hd f J) Iff.rfl
 
-end RNetwork
-
-namespace Cited
-
-open RNetwork
-
-variable {K : Type*} [Field K]
-
-/-- **Lam–Pylyavskyy Prop. 2.2 (Kennelly), star to triangle.** With
-`A = bc/(a+b+c)`, `B = ac/(a+b+c)`, `C = ab/(a+b+c)`, switching the star for the triangle does not
-change the response matrix of the whole network.
+/-- **Star–triangle move, from the triangle.** Let `A, B, C` and `P = AB + AC + BC` be units with
+inverses `A', B', C', P'`. Switching the triangle for the star with conductances `P/A, P/B, P/C`
+does not change the response matrix of the whole network. Together with
+`isResponse_star_iff_triangle` this is the cited statement.
 Cited result: arxiv-1103.3475v3#proposition:2.2 -/
-theorem isResponse_kennelly_YDelta (G : RNetwork V K) {u x y z : V} (hux : u ≠ x) (huy : u ≠ y)
+theorem isResponse_triangle_iff_star (G : RNetwork V R) {u x y z : V} (hux : u ≠ x) (huy : u ≠ y)
     (huz : u ≠ z) (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (hu : ∀ p, G.c u p = 0)
-    {S : Finset V} (huS : u ∉ S) (a b c : K) (hs : a + b + c ≠ 0) (Λ : V → V → K) :
-    (G.addStar u x y z a b c).IsResponse S Λ ↔
-      (G.addTriangle x y z (kennellyYDelta a b c).1 (kennellyYDelta a b c).2.1
-        (kennellyYDelta a b c).2.2).IsResponse S Λ := by
-  simpa only [kennellyYDelta, div_eq_mul_inv] using
-    G.isResponse_star_iff_triangle hux huy huz hxy hxz hyz hu huS a b c _ (mul_inv_cancel₀ hs) Λ
-
-/-- **Lam–Pylyavskyy Prop. 2.2 (Kennelly), triangle to star.** With `P = AB + AC + BC`,
-`a = P/A`, `b = P/B`, `c = P/C`, switching the triangle for the star does not change the response
-matrix of the whole network. Cited result: arxiv-1103.3475v3#proposition:2.2 -/
-theorem isResponse_kennelly_DeltaY (G : RNetwork V K) {u x y z : V} (hux : u ≠ x) (huy : u ≠ y)
-    (huz : u ≠ z) (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (hu : ∀ p, G.c u p = 0)
-    {S : Finset V} (huS : u ∉ S) (A B C : K) (hA : A ≠ 0) (hB : B ≠ 0) (hC : C ≠ 0)
-    (hP : A * B + A * C + B * C ≠ 0) (Λ : V → V → K) :
+    {S : Finset V} (huS : u ∉ S) {A B C A' B' C' P P' : R} (hP : P = A * B + A * C + B * C)
+    (hA : A * A' = 1) (hB : B * B' = 1) (hC : C * C' = 1) (hP' : P * P' = 1) (Λ : V → V → R) :
     (G.addTriangle x y z A B C).IsResponse S Λ ↔
-      (G.addStar u x y z (kennellyDeltaY A B C).1 (kennellyDeltaY A B C).2.1
-        (kennellyDeltaY A B C).2.2).IsResponse S Λ := by
-  have hs : (kennellyDeltaY A B C).1 + (kennellyDeltaY A B C).2.1 + (kennellyDeltaY A B C).2.2
-      ≠ 0 := fun h0 => hA <| by
-    have h := congrArg Prod.fst (kennelly_YDelta_DeltaY A B C hA hB hC hP)
-    simpa only [kennellyYDelta, h0, div_zero] using h.symm
-  rw [isResponse_kennelly_YDelta G hux huy huz hxy hxz hyz hu huS _ _ _ hs,
-    kennelly_YDelta_DeltaY A B C hA hB hC hP]
+      (G.addStar u x y z (P * A') (P * B') (P * C')).IsResponse S Λ := by
+  have hd : (P * A' + P * B' + P * C') * (A * B * C * P' ^ 2) = 1 := by
+    have h : (P * A' + P * B' + P * C') * (A * B * C * P' ^ 2)
+        = P * P' ^ 2 * (A * A' * (B * C) + B * B' * (A * C) + C * C' * (A * B)) := by ring
+    rw [h, hA, hB, hC, show 1 * (B * C) + 1 * (A * C) + 1 * (A * B) = P by rw [hP]; ring,
+      show P * P' ^ 2 * P = (P * P') ^ 2 by ring, hP', one_pow]
+  have h1 : P * B' * (P * C') * (A * B * C * P' ^ 2) = A := by
+    rw [show P * B' * (P * C') * (A * B * C * P' ^ 2) = A * (B * B') * (C * C') * (P * P') ^ 2 by
+      ring, hB, hC, hP']; ring
+  have h2 : P * A' * (P * C') * (A * B * C * P' ^ 2) = B := by
+    rw [show P * A' * (P * C') * (A * B * C * P' ^ 2) = B * (A * A') * (C * C') * (P * P') ^ 2 by
+      ring, hA, hC, hP']; ring
+  have h3 : P * A' * (P * B') * (A * B * C * P' ^ 2) = C := by
+    rw [show P * A' * (P * B') * (A * B * C * P' ^ 2) = C * (A * A') * (B * B') * (P * P') ^ 2 by
+      ring, hA, hB, hP']; ring
+  have h := G.isResponse_star_iff_triangle hux huy huz hxy hxz hyz hu huS _ _ _ _ hd Λ
+  rw [h1, h2, h3] at h
+  exact h.symm
 
-end Cited
+end RNetwork
 
 end MathlibExt.Electrical

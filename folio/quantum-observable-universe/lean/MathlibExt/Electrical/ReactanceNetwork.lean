@@ -35,14 +35,12 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 namespace Network
 
 /-- Two networks on the same vertices, side by side: the conductances add. -/
-def superpose {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (N N' : Network V K) :
-    Network V K where
+def superpose (N N' : Network V ℝ) : Network V ℝ where
   c x y := N.c x y + N'.c x y
   symm x y := by rw [N.symm, N'.symm]
   nonneg x y := add_nonneg (N.nonneg x y) (N'.nonneg x y)
 
-theorem superpose_lap {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (N N' : Network V K) (φ : V → K) : (N.superpose N').lap φ = N.lap φ + N'.lap φ := by
+theorem superpose_lap (N N' : Network V ℝ) (φ : V → ℝ) : (N.superpose N').lap φ = N.lap φ + N'.lap φ := by
   funext x; simp [lap, superpose, add_mul, sum_add_distrib]
 
 end Network

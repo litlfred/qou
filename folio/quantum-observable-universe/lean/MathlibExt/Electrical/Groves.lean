@@ -1,4 +1,5 @@
 import MathlibExt.Electrical.AllMinors
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.WalkCounting
 
 /-!
 # Groves and their node partitions
@@ -20,7 +21,6 @@ node. It partitions the nodes: `i ~ j` when `ν i` and `ν j` lie in the same tr
 -/
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace MathlibExt.Electrical.AllMinors
 
@@ -125,6 +125,7 @@ theorem forest_injective (hf : Leads A f) (hg : Leads A g) (h : forest A f = for
         exact absurd (this.trans lt) (lt_irrefl _)
   exact funext fun x => key _ x rfl
 
+omit [Fintype V] [DecidableEq V] in
 theorem exists_step {F : SimpleGraph V} {x z : V} (h : F.Reachable x z) (hne : x ≠ z) :
     ∃ y, F.Adj x y ∧ F.Reachable y z ∧ F.dist y z < F.dist x z := by
   obtain ⟨p, hp⟩ := h.exists_walk_length_eq_dist
@@ -189,10 +190,39 @@ theorem exists_forest_eq {F : SimpleGraph V} (hF : F.IsAcyclic) {ρ : V → V}
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-noncomputable instance : Fintype (Setoid ι) := by
-  classical
-  exact Fintype.ofInjective (fun σ : Setoid ι => σ.r) fun σ τ h => Setoid.ext fun a b => by
-    rw [show σ.r = τ.r from h]
+/-- Determinants commute with ring homomorphisms. -/
+theorem D_map {S : Type*} [CommRing S] (φ : R →+* S) (m : ι → ι → R) :
+    φ (D m) = D fun i j => φ (m i j) := by
+  rw [D, D, Pi.basisFun_det_apply, Pi.basisFun_det_apply, RingHom.map_det]; rfl
+
+/-- Every partition of `ι` is decidable. -/
+class DecidablePartitions (ι : Type*) where
+  /-- Whether `i` and `j` are in the same block. -/
+  rel : ∀ σ : Setoid ι, DecidableRel σ
+
+instance [h : DecidablePartitions ι] (σ : Setoid ι) (i j : ι) : Decidable (σ i j) := h.rel σ i j
+
+instance [h : DecidablePartitions ι] : DecidableEq (Setoid ι) := fun σ τ =>
+  haveI := h.rel σ
+  haveI := h.rel τ
+  decidable_of_iff (∀ i j, σ i j ↔ τ i j) ⟨fun h => Setoid.ext h, fun h _ _ => h ▸ Iff.rfl⟩
+
+instance : DecidablePred fun r : ι → ι → Bool => Equivalence fun i j => r i j = true := fun r =>
+  decidable_of_iff ((∀ i, r i i = true) ∧ (∀ i j, r i j = true → r j i = true) ∧
+      ∀ i j k, r i j = true → r j k = true → r i k = true)
+    ⟨fun h => ⟨h.1, fun {i j} => h.2.1 i j, fun {i j k} => h.2.2 i j k⟩,
+      fun h => ⟨h.refl, fun _ _ => h.symm, fun _ _ _ => h.trans⟩⟩
+
+instance [h : DecidablePartitions ι] (σ : Setoid ι) : Fintype (Quotient σ) :=
+  haveI : DecidableRel ((· ≈ ·) : ι → ι → Prop) := h.rel σ
+  Quotient.fintype σ
+
+/-- The partitions of a finite set, when each of them is decidable. -/
+instance [DecidablePartitions ι] : Fintype (Setoid ι) :=
+  Fintype.ofSurjective
+    (fun r : {r : ι → ι → Bool // Equivalence fun i j => r i j = true} => (⟨_, r.2⟩ : Setoid ι))
+    fun σ => ⟨⟨fun i j => decide (σ i j), by simpa using σ.iseqv⟩, Setoid.ext fun i j =>
+      show decide (σ i j) = true ↔ σ i j from decide_eq_true_iff⟩
 
 /-- The node partition of a graph. -/
 def nodePart (ν : ι ↪ V) (F : SimpleGraph V) : Setoid ι := F.reachableSetoid.comap ν
@@ -201,25 +231,34 @@ def nodePart (ν : ι ↪ V) (F : SimpleGraph V) : Setoid ι := F.reachableSetoi
 def IsGrove (ν : ι ↪ V) (F : SimpleGraph V) : Prop :=
   F.IsAcyclic ∧ ∀ x, ∃ i, F.Reachable x (ν i)
 
-open Classical in
+instance (ν : ι ↪ V) (F : SimpleGraph V) [DecidableRel F.Adj] [Decidable F.IsAcyclic] :
+    Decidable (IsGrove ν F) := by unfold IsGrove; infer_instance
+
 /-- The weight of a graph: the product of the conductances of its edges. -/
-noncomputable def weight (N : RNetwork V R) (F : SimpleGraph V) : R :=
+def weight (N : RNetwork V R) (F : SimpleGraph V) [DecidableRel F.Adj] : R :=
   ∏ ed ∈ F.edgeFinset, Sym2.lift ⟨N.c, N.symm⟩ ed
 
-open Classical in
+variable [∀ F : SimpleGraph V, DecidableRel F.Adj] [∀ F : SimpleGraph V, Decidable F.IsAcyclic]
+  [DecidablePartitions ι]
+
 /-- The weighted number of groves with node partition `σ`. -/
-noncomputable def grove (N : RNetwork V R) (ν : ι ↪ V) (σ : Setoid ι) : R :=
+def grove (N : RNetwork V R) (ν : ι ↪ V) (σ : Setoid ι) : R :=
   ∑ F : SimpleGraph V with IsGrove ν F ∧ nodePart ν F = σ, weight N F
 
 /-- `α` meets every block of `σ` exactly once. -/
 def Transversal (σ : Setoid ι) (α : Finset ι) : Prop := ∀ i, ∃! a, a ∈ α ∧ σ i a
 
+instance [h : DecidablePartitions ι] (σ : Setoid ι) (α : Finset ι) :
+    Decidable (Transversal σ α) := by
+  haveI := h.rel σ
+  unfold Transversal ExistsUnique; infer_instance
+
 /-- The partition of the nodes by their roots. -/
 def rootPart (ν : ι ↪ V) (f : V → V) : Setoid ι := Setoid.ker fun i => root f (ν i)
 
+omit [∀ F : SimpleGraph V, Decidable F.IsAcyclic] in
 theorem weight_forest (N : RNetwork V R) (hf : Leads A f) :
     weight N (forest A f) = ∏ x ∈ univ.filter (· ∉ A), N.c x (f x) := by
-  classical
   have : (forest A f).edgeFinset = (univ.filter (· ∉ A)).image fun x => s(x, f x) := by
     ext ed
     rw [SimpleGraph.mem_edgeFinset, edgeSet_forest hf]
@@ -229,7 +268,7 @@ theorem weight_forest (N : RNetwork V R) (hf : Leads A f) :
   · intro x hx y hy h
     exact edge_injOn hf (by simpa using hx) (by simpa using hy) h
 
-open Classical in
+omit [DecidableEq ι] in
 /-- The groves with partition `σ`, counted by the maps that lead to a transversal of `σ`. -/
 theorem sum_leads_eq_grove (N : RNetwork V R) (ν : ι ↪ V) (σ : Setoid ι) (α : Finset ι)
     (hα : Transversal σ α) :
@@ -261,25 +300,21 @@ theorem sum_leads_eq_grove (N : RNetwork V R) (ν : ι ↪ V) (σ : Setoid ι) (
 
 /-- The rows on `ι`: at `a ∈ α` the indicator of the point of `α` in the block of `β a`, elsewhere
 the unit vector. -/
-def sgnRow (σ : Setoid ι) [DecidableRel σ] (α : Finset ι) (β : ι → ι) (i : ι) : ι → ℤ :=
+def sgnRow (σ : Setoid ι) (α : Finset ι) (β : ι → ι) (i : ι) : ι → ℤ :=
   if i ∈ α then fun j => if j ∈ α ∧ σ (β i) j then 1 else 0 else e ℤ i
 
-open Classical in
 /-- The sign with which the partition `σ` enters the minor of `α` and `β`: the sign of the
 permutation `a ↦ (the point of α in the block of β a)` of `α`, and `0` if this is not a permutation
 or if `α` does not meet every block of `σ` exactly once. -/
 noncomputable def sgn (σ : Setoid ι) (α : Finset ι) (β : ι → ι) : ℤ :=
   if Transversal σ α then D (sgnRow σ α β) else 0
 
-/-- Determinants commute with ring homomorphisms. -/
-theorem D_map {S : Type*} [CommRing S] (φ : R →+* S) (m : ι → ι → R) :
-    φ (D m) = D fun i j => φ (m i j) := by
-  rw [D, D, Pi.basisFun_det_apply, Pi.basisFun_det_apply, RingHom.map_det]; rfl
-
 /-- The rows of the minor: the Laplacian outside `α`, the unit vector at `ν (β a)` at `a ∈ α`. -/
 noncomputable def minorRow (N : RNetwork V R) (ν : ι ↪ V) (α : Finset ι) (β : ι → ι) : V → V → R :=
   fun x => if x ∈ α.map ν then e R (Function.extend ν (ν ∘ β) id x) else rowLap N.c x
 
+omit [Fintype ι] [DecidableEq ι] [∀ F : SimpleGraph V, DecidableRel F.Adj]
+  [∀ F : SimpleGraph V, Decidable F.IsAcyclic] [DecidablePartitions ι] in
 theorem transversal_rootPart {ν : ι ↪ V} {α : Finset ι} (hf : Leads (α.map ν) f) :
     Transversal (rootPart ν f) α := by
   intro i
@@ -295,7 +330,6 @@ theorem transversal_rootPart {ν : ι ↪ V} {α : Finset ι} (hf : Leads (α.ma
 /-- **Minors of the Laplacian as signed sums of groves.** -/
 theorem minor_eq_sum_grove (N : RNetwork V R) (ν : ι ↪ V) (α : Finset ι) (β : ι → ι) :
     D (minorRow N ν α β) = ∑ σ : Setoid ι, (sgn σ α β : R) * grove N ν σ := by
-  classical
   have hsum : D (minorRow N ν α β) = _ :=
     det_rows N.c (α.map ν) (Function.extend ν (ν ∘ β) id)
   have hroot := fun f (hf : Leads (α.map ν) f) => transversal_rootPart hf

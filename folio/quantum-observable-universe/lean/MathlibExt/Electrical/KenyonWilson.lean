@@ -33,7 +33,6 @@ minor is a determinant in `L`, or in `r`.
 -/
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace MathlibExt.Electrical.AllMinors
 
@@ -58,9 +57,11 @@ theorem sum_smul_rowLap (N : RNetwork V R) (φ : V → R) :
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   rw [h2]; simp [e]
 
+omit [DecidableEq V] in
 theorem lap_const (N : RNetwork V R) (a : R) : N.lap (fun _ => a) = 0 := by
   funext x; simp [RNetwork.lap]
 
+omit [DecidableEq V] in
 theorem lap_sub_const (N : RNetwork V R) (φ : V → R) (a : R) :
     N.lap (fun x => φ x - a) = N.lap φ := by
   funext x; simp [RNetwork.lap]
@@ -69,6 +70,7 @@ section Nodes
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (N : RNetwork V R) (ν : ι ↪ V)
 
+omit [DecidableEq ι] in
 theorem transversal_univ {σ : Setoid ι} : Transversal σ univ ↔ σ = ⊥ := by
   constructor
   · intro h
@@ -78,6 +80,7 @@ theorem transversal_univ {σ : Setoid ι} : Transversal σ univ ↔ σ = ⊥ := 
   · rintro rfl i
     exact ⟨i, ⟨mem_univ _, rfl⟩, fun j hj => (show i = j from hj.2).symm⟩
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem transversal_singleton {σ : Setoid ι} {a : ι} : Transversal σ {a} ↔ σ = ⊤ := by
   constructor
   · intro h
@@ -87,6 +90,9 @@ theorem transversal_singleton {σ : Setoid ι} {a : ι} : Transversal σ {a} ↔
     exact Setoid.ext fun i j => ⟨fun _ => trivial, fun _ => σ.trans (h' i) (σ.symm (h' j))⟩
   · rintro rfl i
     exact ⟨a, ⟨mem_singleton_self a, trivial⟩, fun j hj => mem_singleton.1 hj.1⟩
+
+variable [∀ F : SimpleGraph V, DecidableRel F.Adj] [∀ F : SimpleGraph V, Decidable F.IsAcyclic]
+  [DecidablePartitions ι]
 
 theorem minor_univ : D (minorRow N ν univ id) = grove N ν ⊥ := by
   rw [minor_eq_sum_grove, sum_eq_single ⊥]
@@ -215,6 +221,8 @@ def resRow (α : Finset ι) (a₀ : ι) (β : ι → ι) (r : ι → ι → R) (
     fun j => r (β i) a₀ + r (β a₀) j - r (β i) j - r (β a₀) a₀
   else e R i
 
+omit [Fintype ι] [DecidableEq ι] [∀ F : SimpleGraph V, DecidableRel F.Adj]
+  [∀ F : SimpleGraph V, Decidable F.IsAcyclic] [DecidablePartitions ι] in
 /-- Potentials of unit currents between nodes, through the half resistances. -/
 theorem potential_eq_resistance (h2 : ∀ x : R, 2 * x = 0 → x = 0) (u : ι → ι → V → R)
     (hu : ∀ i j, N.lap (u i j) = e R (ν i) - e R (ν j)) (r : ι → ι → R)
@@ -314,10 +322,15 @@ def NodesPlanar (N : RNetwork V R) (ν : Fin n ↪ V) : Prop :=
   ∀ a b c d, a < b → b < c → c < d → ∀ (p : (support N).Walk (ν a) (ν c))
     (q : (support N).Walk (ν b) (ν d)), ∃ x, x ∈ p.support ∧ x ∈ q.support
 
+variable [DecidablePartitions (Fin n)]
+
+section
+
+variable [∀ F : SimpleGraph V, DecidableRel F.Adj] [∀ F : SimpleGraph V, Decidable F.IsAcyclic]
+
 /-- Groves with crossing partitions have weight `0`. -/
 theorem grove_eq_zero (N : RNetwork V R) (ν : Fin n ↪ V) (hp : NodesPlanar N ν)
     {σ : Setoid (Fin n)} (hσ : ¬ Noncrossing σ) : grove N ν σ = 0 := by
-  classical
   refine sum_eq_zero fun F hF => ?_
   by_contra hw
   obtain ⟨-, hFσ⟩ := (mem_filter.1 hF).2
@@ -336,15 +349,18 @@ theorem grove_eq_zero (N : RNetwork V R) (ν : Fin n ↪ V) (hp : NodesPlanar N 
     List.map_id] at hx hx'
   exact (hr a b).2 ((p.takeUntil x hx).reachable.trans (q.takeUntil x hx').reachable.symm)
 
+end
+
 /-- An integer combination of minors is the grove sum of `σ`. -/
 theorem grove_eq_sum_minor {σ : Setoid (Fin n)} (hσ : Noncrossing σ) :
     ∃ k : Finset (Fin n) × (Fin n → Fin n) → ℤ, (∀ p, k p ≠ 0 → #p.1 = parts σ) ∧
-      ∀ {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R] (N : RNetwork V R)
+      ∀ {V : Type*} [Fintype V] [DecidableEq V] [∀ F : SimpleGraph V, DecidableRel F.Adj]
+        [∀ F : SimpleGraph V, Decidable F.IsAcyclic] {R : Type*} [CommRing R] (N : RNetwork V R)
         (ν : Fin n ↪ V), NodesPlanar N ν →
         grove N ν σ = ∑ p, (k p : R) * D (minorRow N ν p.1 p.2) := by
   obtain ⟨k, hk, hk'⟩ := exists_separating hσ
   refine ⟨k, hk, ?_⟩
-  intro V _ _ R _ N ν hN
+  intro V _ _ _ _ R _ N ν hN
   simp_rw [minor_eq_sum_grove, mul_sum]
   rw [sum_comm, sum_eq_single σ]
   · have h := hk' σ hσ
@@ -394,7 +410,8 @@ noncomputable abbrev var (i j : Fin n) : MvPolynomial (Fin n × Fin n) ℤ := X 
 /-- **Kenyon–Wilson, Theorem 1.1, response half, over a commutative ring.** -/
 theorem grove_response {σ : Setoid (Fin n)} (hσ : Noncrossing σ) :
     ∃ P : MvPolynomial (Fin n × Fin n) ℤ, P.IsHomogeneous (n - parts σ) ∧
-      ∀ {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R] (N : RNetwork V R)
+      ∀ {V : Type*} [Fintype V] [DecidableEq V] [∀ F : SimpleGraph V, DecidableRel F.Adj]
+        [∀ F : SimpleGraph V, Decidable F.IsAcyclic] {R : Type*} [CommRing R] (N : RNetwork V R)
         (ν : Fin n ↪ V), NodesPlanar N ν →
         ∀ h : Fin n → V → R, (∀ i j, h i (ν j) = if i = j then 1 else 0) →
           (∀ i x, (∀ j, ν j ≠ x) → N.lap (h i) x = 0) →
@@ -424,7 +441,7 @@ theorem grove_response {σ : Setoid (Fin n)} (hσ : Noncrossing σ) :
         split_ifs
         · exact IsHomogeneous.sum _ _ _ fun j _ => isHomogeneous_X _ _
         · exact (isHomogeneous_X _ _).neg
-  · intro V _ _ R _ N ν hN h h1 h0 L hL
+  · intro V _ _ _ _ R _ N ν hN h h1 h0 L hL
     rw [hk' N ν hN, map_sum, mul_sum]
     refine sum_congr rfl fun p _ => ?_
     have hresp : respRow p.1 p.2 (fun i j => - N.lap (h i) (ν j)) = respRow p.1 p.2 L := by
@@ -454,13 +471,13 @@ theorem grove_response {σ : Setoid (Fin n)} (hσ : Noncrossing σ) :
 divisor.** -/
 theorem grove_resistance (hn : 0 < n) {σ : Setoid (Fin n)} (hσ : Noncrossing σ) :
     ∃ Q : MvPolynomial (Fin n × Fin n) ℤ, Q.IsHomogeneous (parts σ - 1) ∧
-      ∀ {V : Type*} [Fintype V] [DecidableEq V] {R : Type*} [CommRing R] (N : RNetwork V R)
+      ∀ {V : Type*} [Fintype V] [DecidableEq V] [∀ F : SimpleGraph V, DecidableRel F.Adj]
+        [∀ F : SimpleGraph V, Decidable F.IsAcyclic] {R : Type*} [CommRing R] (N : RNetwork V R)
         (ν : Fin n ↪ V), NodesPlanar N ν → (∀ x : R, 2 * x = 0 → x = 0) →
         ∀ (u : Fin n → Fin n → V → R) (r : Fin n → Fin n → R),
           (∀ i j, N.lap (u i j) = e R (ν i) - e R (ν j)) →
           (∀ i j, 2 * r i j = u i j (ν i) - u i j (ν j)) →
           grove N ν σ = grove N ν ⊤ * aeval (fun p => r p.1 p.2) Q := by
-  classical
   obtain ⟨k, hk, hk'⟩ := grove_eq_sum_minor hσ
   have hparts : 0 < parts σ := by
     haveI : Nonempty (Quotient σ) := ⟨Quotient.mk σ ⟨0, hn⟩⟩
@@ -488,7 +505,7 @@ theorem grove_resistance (hn : 0 < n) {σ : Setoid (Fin n)} (hσ : Noncrossing �
         split_ifs
         · exact isHomogeneous_one _ _
         · exact isHomogeneous_zero _ _ _
-  · intro V _ _ R _ N ν hN h2 u r hu hr
+  · intro V _ _ _ _ R _ N ν hN h2 u r hu hr
     rw [hk' N ν hN, map_sum, mul_sum]
     refine sum_congr rfl fun p _ => ?_
     by_cases h0 : k p = 0
@@ -516,7 +533,8 @@ section Ordered
 variable {V : Type*} [Fintype V] [DecidableEq V] {K : Type*} [Field K] [LinearOrder K]
   [IsStrictOrderedRing K]
 
-theorem weight_nonneg (N : Network V K) (F : SimpleGraph V) :
+omit [DecidableEq V] in
+theorem weight_nonneg (N : Network V K) (F : SimpleGraph V) [DecidableRel F.Adj] :
     0 ≤ weight (Network.ofNetwork N) F :=
   prod_nonneg fun ed _ => by
     induction ed using Sym2.ind with
@@ -526,7 +544,6 @@ theorem weight_nonneg (N : Network V K) (F : SimpleGraph V) :
 conductance. -/
 theorem exists_leads_pos (N : Network V K) (hN : N.Connected) {A : Finset V} (hA : A.Nonempty) :
     ∃ f, Leads A f ∧ ∀ x, x ∉ A → 0 < N.c x (f x) := by
-  classical
   obtain ⟨r, hr⟩ := hA
   let G : SimpleGraph V := SimpleGraph.fromRel N.Adj
   have hG : ∀ x, G.Reachable x r := by
@@ -559,12 +576,12 @@ theorem exists_leads_pos (N : Network V K) (hN : N.Connected) {A : Finset V} (hA
         exact ⟨k + 1, by rwa [Function.iterate_succ_apply]⟩
   exact fun x => this _ x rfl
 
-variable {n : ℕ}
+variable {n : ℕ} [DecidablePartitions (Fin n)]
 
 /-- The two normalising sums of a connected network are positive. -/
-theorem grove_pos (N : Network V K) (hN : N.Connected) (ν : Fin n ↪ V) (hn : 0 < n)
+theorem grove_pos [∀ F : SimpleGraph V, DecidableRel F.Adj]
+    [∀ F : SimpleGraph V, Decidable F.IsAcyclic] (N : Network V K) (hN : N.Connected) (ν : Fin n ↪ V) (hn : 0 < n)
     {σ : Setoid (Fin n)} (hσ : σ = ⊥ ∨ σ = ⊤) : 0 < grove (Network.ofNetwork N) ν σ := by
-  classical
   obtain ⟨α, hα, hT, huniq⟩ : ∃ α : Finset (Fin n), α.Nonempty ∧ Transversal σ α ∧
       ∀ τ, Transversal τ α → τ = σ := by
     rcases hσ with rfl | rfl
@@ -584,7 +601,8 @@ the grove sum of `1|2|⋯|n` is a homogeneous polynomial with integer coefficien
 only on `σ`. Cited result: kenyon-wilson2011#theorem:1.1 -/
 theorem kenyon_wilson_response (hn : 0 < n) {σ : Setoid (Fin n)} (hσ : Noncrossing σ) :
     ∃ P : MvPolynomial (Fin n × Fin n) ℤ, P.IsHomogeneous (n - parts σ) ∧
-      ∀ {V : Type*} [Fintype V] [DecidableEq V] {K : Type*} [Field K] [LinearOrder K]
+      ∀ {V : Type*} [Fintype V] [DecidableEq V] [∀ F : SimpleGraph V, DecidableRel F.Adj]
+        [∀ F : SimpleGraph V, Decidable F.IsAcyclic] {K : Type*} [Field K] [LinearOrder K]
         [IsStrictOrderedRing K] (N : Network V K) (hN : N.Connected) (ν : Fin n ↪ V)
         (hS : (univ.map ν).Nonempty), NodesPlanar (Network.ofNetwork N) ν →
         grove (Network.ofNetwork N) ν σ / grove (Network.ofNetwork N) ν ⊥
@@ -593,7 +611,7 @@ theorem kenyon_wilson_response (hn : 0 < n) {σ : Setoid (Fin n)} (hσ : Noncros
                 ⟨ν p.1, mem_map_of_mem ν (mem_univ _)⟩ ⟨ν p.2, mem_map_of_mem ν (mem_univ _)⟩) P := by
   obtain ⟨P, hP, hP'⟩ := grove_response hσ
   refine ⟨P, hP, ?_⟩
-  intro V _ _ K _ _ _ N hN ν hS hpl
+  intro V _ _ _ _ K _ _ _ N hN ν hS hpl
   have hL := N.liouville_of_connected hN
   have hmem : ∀ i, ν i ∈ univ.map ν := fun i => mem_map_of_mem ν (mem_univ i)
   rw [div_eq_iff (grove_pos N hN ν hn (.inl rfl)).ne', mul_comm]
@@ -619,14 +637,15 @@ resistances between the nodes. The polynomial depends only on `σ`.
 Cited result: kenyon-wilson2011#theorem:1.1 -/
 theorem kenyon_wilson_resistance (hn : 0 < n) {σ : Setoid (Fin n)} (hσ : Noncrossing σ) :
     ∃ Q : MvPolynomial (Fin n × Fin n) ℤ, Q.IsHomogeneous (parts σ - 1) ∧
-      ∀ {V : Type*} [Fintype V] [DecidableEq V] {K : Type*} [Field K] [LinearOrder K]
+      ∀ {V : Type*} [Fintype V] [DecidableEq V] [∀ F : SimpleGraph V, DecidableRel F.Adj]
+        [∀ F : SimpleGraph V, Decidable F.IsAcyclic] {K : Type*} [Field K] [LinearOrder K]
         [IsStrictOrderedRing K] (N : Network V K), N.Connected → ∀ ν : Fin n ↪ V,
         NodesPlanar (Network.ofNetwork N) ν →
         grove (Network.ofNetwork N) ν σ / grove (Network.ofNetwork N) ν ⊤
           = MvPolynomial.aeval (fun p : Fin n × Fin n => N.effRes (ν p.1) (ν p.2) / 2) Q := by
   obtain ⟨Q, hQ, hQ'⟩ := grove_resistance hn hσ
   refine ⟨Q, hQ, ?_⟩
-  intro V _ _ K _ _ _ N hN ν hpl
+  intro V _ _ _ _ K _ _ _ N hN ν hpl
   have hL := N.liouville_of_connected hN
   haveI : Nonempty V := ⟨ν ⟨0, hn⟩⟩
   choose u hu using fun i j : Fin n => N.exists_unit_potential hL (ν i) (ν j)

@@ -16,7 +16,6 @@ and `β = blockMax σ`, the map to the greatest element of the block.
 -/
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace MathlibExt.Electrical.AllMinors
 
@@ -28,12 +27,16 @@ variable {n : ℕ}
 def Noncrossing (σ : Setoid (Fin n)) : Prop :=
   ∀ a b c d, a < b → b < c → c < d → σ a c → σ b d → σ a b
 
+instance [h : DecidablePartitions (Fin n)] (σ : Setoid (Fin n)) : Decidable (Noncrossing σ) := by
+  haveI := h.rel σ
+  unfold Noncrossing; infer_instance
+
 /-- The number of blocks. -/
 noncomputable def parts (σ : Setoid (Fin n)) : ℕ := Nat.card (Quotient σ)
 
 section
 
-open Classical
+variable [DecidablePartitions (Fin n)]
 
 /-- The block of `i`. -/
 noncomputable def block (σ : Setoid (Fin n)) (i : Fin n) : Finset (Fin n) := univ.filter (σ i ·)
@@ -174,6 +177,7 @@ theorem ext_of_min_max (hσ : Noncrossing σ) (hτ : Noncrossing τ)
 noncomputable def width (τ : Setoid (Fin n)) : ℤ :=
   ∑ q : Quotient τ, ((blockMax τ q.out : ℤ) - (blockMin τ q.out : ℤ))
 
+omit [DecidablePartitions (Fin n)] in
 theorem transversal_bijective {α : Finset (Fin n)} (h : Transversal τ α) :
     Function.Bijective fun a : α => (Quotient.mk τ a : Quotient τ) := by
   constructor
@@ -187,10 +191,12 @@ theorem transversal_bijective {α : Finset (Fin n)} (h : Transversal τ α) :
     obtain ⟨a, ⟨ha, hia⟩, -⟩ := h i
     exact ⟨⟨a, ha⟩, Quotient.sound (τ.symm hia)⟩
 
+omit [DecidablePartitions (Fin n)] in
 theorem card_transversal {α : Finset (Fin n)} (h : Transversal τ α) : #α = parts τ := by
   rw [parts, ← Nat.card_congr (Equiv.ofBijective _ (transversal_bijective h)),
     Nat.card_eq_fintype_card, Fintype.card_coe]
 
+omit [DecidablePartitions (Fin n)] in
 theorem out_rel (τ : Setoid (Fin n)) (i : Fin n) : τ (Quotient.mk τ i).out i :=
   Quotient.exact (Quotient.out_eq _)
 
