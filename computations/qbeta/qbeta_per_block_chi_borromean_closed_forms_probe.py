@@ -160,82 +160,82 @@ def main() -> int:
     from chi_general_word import chi_all_lambda_any
     from mass_at_3A_proper import atom_braid_word_3A
 
-    mp.mp.dps = 50
-    q0_mp = Q_MP
-    q0_sym = sp.Rational(Q_50_DIGIT_STR.replace(".", ""), 10 ** (len(Q_50_DIGIT_STR) - 2))
-    num_p = chi_all_lambda_any(atom_braid_word_3A(1, 0, q=q0_mp), 3, dps=50, q=q0_mp)
-    num_n = chi_all_lambda_any(atom_braid_word_3A(0, 1, q=q0_mp), 3, dps=50, q=q0_mp)
+    with mp.workdps(max(50, mp.mp.dps)):
+        q0_mp = Q_MP
+        q0_sym = sp.Rational(Q_50_DIGIT_STR.replace(".", ""), 10 ** (len(Q_50_DIGIT_STR) - 2))
+        num_p = chi_all_lambda_any(atom_braid_word_3A(1, 0, q=q0_mp), 3, dps=50, q=q0_mp)
+        num_n = chi_all_lambda_any(atom_braid_word_3A(0, 1, q=q0_mp), 3, dps=50, q=q0_mp)
 
-    worst = mp.mpf(0)
-    print("\n  independent-path cross-check at q0 (chi_all_lambda_any, no Hoefsmit):")
-    for shape, expr in derived.items():
-        indep = num_n.get(shape, mp.mpf(0)) - num_p.get(shape, mp.mpf(0))
-        symb = mp.mpf(sp.sstr(sp.N(expr.subs(q, q0_sym), 40)))
-        rel = abs(indep - symb) / abs(symb) if symb != 0 else abs(indep - symb)
-        worst = max(worst, rel)
-        print(f"    λ={str(shape):<10} symbolic {mp.nstr(symb, 16):<22} "
-              f"independent {mp.nstr(indep, 16):<22} rel {mp.nstr(rel, 4)}")
-    cross_ok = worst < mp.mpf("1e-38")
+        worst = mp.mpf(0)
+        print("\n  independent-path cross-check at q0 (chi_all_lambda_any, no Hoefsmit):")
+        for shape, expr in derived.items():
+            indep = num_n.get(shape, mp.mpf(0)) - num_p.get(shape, mp.mpf(0))
+            symb = mp.mpf(sp.sstr(sp.N(expr.subs(q, q0_sym), 40)))
+            rel = abs(indep - symb) / abs(symb) if symb != 0 else abs(indep - symb)
+            worst = max(worst, rel)
+            print(f"    λ={str(shape):<10} symbolic {mp.nstr(symb, 16):<22} "
+                  f"independent {mp.nstr(indep, 16):<22} rel {mp.nstr(rel, 4)}")
+        cross_ok = worst < mp.mpf("1e-38")
 
-    checks = {
-        "independent_path_agrees_at_q0": cross_ok,
-        "one_dim_blocks_unchanged":
-            derived[(3,)] == sp.factor(PUBLISHED[(3,)])
-            or sp.simplify(derived[(3,)] - PUBLISHED[(3,)]) == 0,
-        "sign_block_unchanged":
-            sp.simplify(derived[(1, 1, 1)] - PUBLISHED[(1, 1, 1)]) == 0,
-        "two_dim_block_moved":
-            sp.simplify(derived[(2, 1)] - PUBLISHED[(2, 1)]) != 0,
-        "q2_minus_1_factor_survives":
-            sp.simplify(sp.cancel(derived[(2, 1)] / (q**2 - 1)).is_rational_function(q)),
-        "classical_point_agrees": at_one == 1,
-        "leading_coefficient_agrees": lim_can == lim_pub == sp.Rational(-1, 2),
-        "P_is_palindromic": palindromic,
-        "both_bar_odd_in_h": (h_can is not None and h_pub is not None
-                              and sp.simplify(h_can.subs(sp.Symbol("t"), -sp.Symbol("t"))
-                                              + h_can) == 0),
-    }
-    print()
-    for k, v in checks.items():
-        print(f"  [{'PASS' if v else 'FAIL'}] {k}")
-        all_ok = all_ok and bool(v)
+        checks = {
+            "independent_path_agrees_at_q0": cross_ok,
+            "one_dim_blocks_unchanged":
+                derived[(3,)] == sp.factor(PUBLISHED[(3,)])
+                or sp.simplify(derived[(3,)] - PUBLISHED[(3,)]) == 0,
+            "sign_block_unchanged":
+                sp.simplify(derived[(1, 1, 1)] - PUBLISHED[(1, 1, 1)]) == 0,
+            "two_dim_block_moved":
+                sp.simplify(derived[(2, 1)] - PUBLISHED[(2, 1)]) != 0,
+            "q2_minus_1_factor_survives":
+                sp.simplify(sp.cancel(derived[(2, 1)] / (q**2 - 1)).is_rational_function(q)),
+            "classical_point_agrees": at_one == 1,
+            "leading_coefficient_agrees": lim_can == lim_pub == sp.Rational(-1, 2),
+            "P_is_palindromic": palindromic,
+            "both_bar_odd_in_h": (h_can is not None and h_pub is not None
+                                  and sp.simplify(h_can.subs(sp.Symbol("t"), -sp.Symbol("t"))
+                                                  + h_can) == 0),
+        }
+        print()
+        for k, v in checks.items():
+            print(f"  [{'PASS' if v else 'FAIL'}] {k}")
+            all_ok = all_ok and bool(v)
 
-    sys.path.insert(0, str(_COMPUTATIONS / "substrate"))
-    from witness_base import WitnessBuilder  # noqa: E402
-    wb = WitnessBuilder(Path(__file__).stem, engine="python+sympy")
-    wb.set_content_block("prop:qbeta-per-block-chi-closed-forms")
-    wb.set_description(
-        "Derives the three per-block characters chi_lambda(Delta_T_beta) "
-        "symbolically from the CANONICAL (borromean) nucleon words. The two "
-        "one-dimensional blocks reproduce the published closed forms exactly; "
-        "the 2-dimensional (2,1) block does not, and is the only block the "
-        "intra-ordering can reach. States the corrected form and shows the "
-        "classical-point results are unaffected."
-    )
-    wb.add_data("blocks", rows)
-    wb.add_data("canonical_over_published_ratio_21", sp.sstr(ratio))
-    wb.add_data("ratio_at_q_equals_1", sp.sstr(at_one))
-    wb.add_data("P_palindromic", bool(palindromic))
-    wb.add_data("limit_chi21_over_q2m1", {"canonical": sp.sstr(lim_can),
-                                          "published": sp.sstr(lim_pub)})
-    wb.add_data("as_h_polynomial", {"canonical_21": sp.sstr(h_can),
-                                    "published_21": sp.sstr(h_pub)})
-    for name, ok in checks.items():
-        wb.add_assertion(name=name, computed=str(int(bool(ok))), expected="1")
-    wb.add_caveat(
-        "Derivation only. QBetaPerBlockChiClosedForms.lean is NOT edited here: "
-        "chi_block_21 carries proof obligations (vanishing at q=1, the "
-        "(q^2-1)*P21 factorisation, two downstream weighted sums) and seven "
-        "files reference it. That migration is bean qou-eddc; this is its target."
-    )
-    wb.add_caveat(
-        "The published forms remain correct for the GROUPED word, which is what "
-        "qbeta_delta_vs_deltaTbeta_settled_probe verifies (pinned to "
-        "intra_order='grouped'). This is a change of canonical braid, not a "
-        "correction of an arithmetic error."
-    )
-    print(f"\nWitness: {wb.save()}")
-    return 0 if all_ok else 1
+        sys.path.insert(0, str(_COMPUTATIONS / "substrate"))
+        from witness_base import WitnessBuilder  # noqa: E402
+        wb = WitnessBuilder(Path(__file__).stem, engine="python+sympy")
+        wb.set_content_block("prop:qbeta-per-block-chi-closed-forms")
+        wb.set_description(
+            "Derives the three per-block characters chi_lambda(Delta_T_beta) "
+            "symbolically from the CANONICAL (borromean) nucleon words. The two "
+            "one-dimensional blocks reproduce the published closed forms exactly; "
+            "the 2-dimensional (2,1) block does not, and is the only block the "
+            "intra-ordering can reach. States the corrected form and shows the "
+            "classical-point results are unaffected."
+        )
+        wb.add_data("blocks", rows)
+        wb.add_data("canonical_over_published_ratio_21", sp.sstr(ratio))
+        wb.add_data("ratio_at_q_equals_1", sp.sstr(at_one))
+        wb.add_data("P_palindromic", bool(palindromic))
+        wb.add_data("limit_chi21_over_q2m1", {"canonical": sp.sstr(lim_can),
+                                              "published": sp.sstr(lim_pub)})
+        wb.add_data("as_h_polynomial", {"canonical_21": sp.sstr(h_can),
+                                        "published_21": sp.sstr(h_pub)})
+        for name, ok in checks.items():
+            wb.add_assertion(name=name, computed=str(int(bool(ok))), expected="1")
+        wb.add_caveat(
+            "Derivation only. QBetaPerBlockChiClosedForms.lean is NOT edited here: "
+            "chi_block_21 carries proof obligations (vanishing at q=1, the "
+            "(q^2-1)*P21 factorisation, two downstream weighted sums) and seven "
+            "files reference it. That migration is bean qou-eddc; this is its target."
+        )
+        wb.add_caveat(
+            "The published forms remain correct for the GROUPED word, which is what "
+            "qbeta_delta_vs_deltaTbeta_settled_probe verifies (pinned to "
+            "intra_order='grouped'). This is a change of canonical braid, not a "
+            "correction of an arithmetic error."
+        )
+        print(f"\nWitness: {wb.save()}")
+        return 0 if all_ok else 1
 
 
 if __name__ == "__main__":

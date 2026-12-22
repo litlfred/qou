@@ -59,7 +59,6 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
-mp.mp.dps = 70
 
 
 # ----------------------------------------------------------------------------- B: coordinates
@@ -118,6 +117,11 @@ def kashaev_2loop(Vol):
 
 
 def main() -> int:
+    with mp.workdps(max(70, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     print("=== The genuine 4₁ 2-loop is the quantum dilogarithm, not a classical potential ===\n")
 
     Vol = 2 * mp.clsin(2, mp.pi / 3)

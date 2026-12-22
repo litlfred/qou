@@ -114,88 +114,88 @@ def main() -> int:
 
     # entry (7)'s "EXACT -1/4"
     import mpmath as mp
-    mp.mp.dps = 50
-    q0 = mp.mpf(str(q_at()))
-    hm = q0 - 1 / q0
-    lg = 2 * mp.log(q0)
-    REQ = mp.mpf("0.99839767")
-    rows = {}
-    for nm, zv in (("alpha_C", mp.sqrt(q0) / (q0 + 1)),
-                   ("alpha_D", q0**3 / (q0**2 + 1))):
-        av = (zv - 1) * hm / 2
-        rows[nm] = {"value": mp.nstr(av, 16),
-                    "ratio_to_2lnq": mp.nstr(av / lg, 16),
-                    "dev_from_minus_quarter_pct":
-                        mp.nstr(100 * abs(av / lg + mp.mpf(1) / 4)
-                                / mp.mpf("0.25"), 6)}
-    areq = -mp.acos(REQ)
-    rows["alpha_required"] = {
-        "value": mp.nstr(areq, 16),
-        "ratio_to_2lnq": mp.nstr(areq / lg, 16),
-        "dev_from_minus_quarter_pct":
-            mp.nstr(100 * abs(areq / lg + mp.mpf(1) / 4) / mp.mpf("0.25"), 6)}
+    with mp.workdps(max(50, mp.mp.dps)):
+        q0 = mp.mpf(str(q_at()))
+        hm = q0 - 1 / q0
+        lg = 2 * mp.log(q0)
+        REQ = mp.mpf("0.99839767")
+        rows = {}
+        for nm, zv in (("alpha_C", mp.sqrt(q0) / (q0 + 1)),
+                       ("alpha_D", q0**3 / (q0**2 + 1))):
+            av = (zv - 1) * hm / 2
+            rows[nm] = {"value": mp.nstr(av, 16),
+                        "ratio_to_2lnq": mp.nstr(av / lg, 16),
+                        "dev_from_minus_quarter_pct":
+                            mp.nstr(100 * abs(av / lg + mp.mpf(1) / 4)
+                                    / mp.mpf("0.25"), 6)}
+        areq = -mp.acos(REQ)
+        rows["alpha_required"] = {
+            "value": mp.nstr(areq, 16),
+            "ratio_to_2lnq": mp.nstr(areq / lg, 16),
+            "dev_from_minus_quarter_pct":
+                mp.nstr(100 * abs(areq / lg + mp.mpf(1) / 4) / mp.mpf("0.25"), 6)}
 
-    aC = (mp.sqrt(q0) / (q0 + 1) - 1) * hm / 2
-    checks.append((
-        "entry7_exact_minus_quarter_is_NOT_exact",
-        abs(aC / lg + mp.mpf(1) / 4) > mp.mpf("1e-6"),
-        "alpha_C/(2 ln q0) = %s, not -1/4; entry (7) records this as EXACT"
-        % mp.nstr(aC / lg, 12),
-    ))
-    checks.append((
-        "entry7_deviation_is_about_a_third_of_a_percent",
-        mp.mpf("0.3") < 100 * abs(aC / lg + mp.mpf(1) / 4) / mp.mpf("0.25")
-        < mp.mpf("0.35"),
-        "the -1/4 is a 0.32%% approximation for alpha_C",
-    ))
-    checks.append((
-        "minus_quarter_is_far_worse_for_D_and_for_the_required_phase",
-        (mp.mpf(rows["alpha_D"]["dev_from_minus_quarter_pct"]) > 20)
-        and (mp.mpf(rows["alpha_required"]["dev_from_minus_quarter_pct"]) > 8),
-        "22.4%% off for D, 8.5%% off for the phase the ladder needs",
-    ))
+        aC = (mp.sqrt(q0) / (q0 + 1) - 1) * hm / 2
+        checks.append((
+            "entry7_exact_minus_quarter_is_NOT_exact",
+            abs(aC / lg + mp.mpf(1) / 4) > mp.mpf("1e-6"),
+            "alpha_C/(2 ln q0) = %s, not -1/4; entry (7) records this as EXACT"
+            % mp.nstr(aC / lg, 12),
+        ))
+        checks.append((
+            "entry7_deviation_is_about_a_third_of_a_percent",
+            mp.mpf("0.3") < 100 * abs(aC / lg + mp.mpf(1) / 4) / mp.mpf("0.25")
+            < mp.mpf("0.35"),
+            "the -1/4 is a 0.32%% approximation for alpha_C",
+        ))
+        checks.append((
+            "minus_quarter_is_far_worse_for_D_and_for_the_required_phase",
+            (mp.mpf(rows["alpha_D"]["dev_from_minus_quarter_pct"]) > 20)
+            and (mp.mpf(rows["alpha_required"]["dev_from_minus_quarter_pct"]) > 8),
+            "22.4%% off for D, 8.5%% off for the phase the ladder needs",
+        ))
 
-    npass = sum(1 for _, ok, _ in checks if ok)
-    for n, ok, why in checks:
-        print(f"  [{'PASS' if ok else 'FAIL'}] {n}: {why}")
-    print(f"\n{npass}/{len(checks)} assertions pass\n")
-    print(f"  {'quantity':<16}{'value':>18}{'ratio to 2 ln q0':>20}{'dev from -1/4':>16}")
-    for k, v in rows.items():
-        print(f"  {k:<16}{v['value']:>18}{v['ratio_to_2lnq']:>20}"
-              f"{v['dev_from_minus_quarter_pct'] + ' %':>16}")
+        npass = sum(1 for _, ok, _ in checks if ok)
+        for n, ok, why in checks:
+            print(f"  [{'PASS' if ok else 'FAIL'}] {n}: {why}")
+        print(f"\n{npass}/{len(checks)} assertions pass\n")
+        print(f"  {'quantity':<16}{'value':>18}{'ratio to 2 ln q0':>20}{'dev from -1/4':>16}")
+        for k, v in rows.items():
+            print(f"  {k:<16}{v['value']:>18}{v['ratio_to_2lnq']:>20}"
+                  f"{v['dev_from_minus_quarter_pct'] + ' %':>16}")
 
-    w = WitnessBuilder("qbeta-phase-fails-log-functional-equation",
-                       engine="python+sympy+mpmath", output_dir=HERE,
-                       _script_path=__file__)
-    w.set_description(
-        "Route 5, scope-(b): the ladder phase is NOT a constant-residue "
-        "Kohno-Drinfeld holonomy angle. Elementary invariant, no transcendence "
-        "needed — ln(q^2) = 2 ln q, so every c*ln satisfies f(q^2) = 2f(q), and "
-        "alpha fails that identity in BOTH conventions as an explicit nonzero "
-        "algebraic function. Separately: bean entry (7)'s 'EXACT: target / "
-        "Re(log-gap) = -1/4' is a 0.32%% approximation for alpha_C (22.4%% for "
-        "alpha_D, 8.52%% for the required phase) and provably cannot be exact, "
-        "since exactness would make alpha = -(1/2) ln q. So BOTH discriminating "
-        "parts of the branch-3 acceptance test are defective: part 1 is vacuous "
-        "(a bar-symmetry test in disguise) and part 2 rests on a non-identity.")
-    w.set_content_block("prop:q-beta-cos-resummation")
-    w.add_parameter("q0_anchor", "proton (physical_proton pin)")
-    w.add_data("assertions_passed", npass)
-    w.add_data("assertions_total", len(checks))
-    w.add_data("checks", [{"name": n, "pass": ok, "why": why}
-                          for n, ok, why in checks])
-    w.add_data("doubling_defect", doubling)
-    w.add_data("ratio_to_re_log_gap", rows)
-    w.add_data("scope", (
-        "NARROW scope-(b): removes CONSTANT-RESIDUE connections only. A "
-        "connection with q-dependent residues, a non-flat construction, or a "
-        "genuinely q-dependent-parameter transcendental object is untouched "
-        "and need not satisfy the doubling identity. What is gone is the "
-        "specific Kohno-Drinfeld reading the acceptance test encoded."))
-    for n, ok, _ in checks:
-        w.add_assertion(n, "pass" if ok else "fail", "pass")
-    w.save()
-    return 0 if npass == len(checks) else 1
+        w = WitnessBuilder("qbeta-phase-fails-log-functional-equation",
+                           engine="python+sympy+mpmath", output_dir=HERE,
+                           _script_path=__file__)
+        w.set_description(
+            "Route 5, scope-(b): the ladder phase is NOT a constant-residue "
+            "Kohno-Drinfeld holonomy angle. Elementary invariant, no transcendence "
+            "needed — ln(q^2) = 2 ln q, so every c*ln satisfies f(q^2) = 2f(q), and "
+            "alpha fails that identity in BOTH conventions as an explicit nonzero "
+            "algebraic function. Separately: bean entry (7)'s 'EXACT: target / "
+            "Re(log-gap) = -1/4' is a 0.32%% approximation for alpha_C (22.4%% for "
+            "alpha_D, 8.52%% for the required phase) and provably cannot be exact, "
+            "since exactness would make alpha = -(1/2) ln q. So BOTH discriminating "
+            "parts of the branch-3 acceptance test are defective: part 1 is vacuous "
+            "(a bar-symmetry test in disguise) and part 2 rests on a non-identity.")
+        w.set_content_block("prop:q-beta-cos-resummation")
+        w.add_parameter("q0_anchor", "proton (physical_proton pin)")
+        w.add_data("assertions_passed", npass)
+        w.add_data("assertions_total", len(checks))
+        w.add_data("checks", [{"name": n, "pass": ok, "why": why}
+                              for n, ok, why in checks])
+        w.add_data("doubling_defect", doubling)
+        w.add_data("ratio_to_re_log_gap", rows)
+        w.add_data("scope", (
+            "NARROW scope-(b): removes CONSTANT-RESIDUE connections only. A "
+            "connection with q-dependent residues, a non-flat construction, or a "
+            "genuinely q-dependent-parameter transcendental object is untouched "
+            "and need not satisfy the doubling identity. What is gone is the "
+            "specific Kohno-Drinfeld reading the acceptance test encoded."))
+        for n, ok, _ in checks:
+            w.add_assertion(n, "pass" if ok else "fail", "pass")
+        w.save()
+        return 0 if npass == len(checks) else 1
 
 
 if __name__ == "__main__":
