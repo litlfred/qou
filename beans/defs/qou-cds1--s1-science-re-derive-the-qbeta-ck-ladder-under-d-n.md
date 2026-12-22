@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-22T15:34:32Z
+updated_at: 2026-12-22T17:50:52Z
 parent: qou-wxhi
 ---
 
@@ -8984,3 +8984,9 @@ _2026-12-22T15:15:10Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — literature pass done, probe plan on a card (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 Owner tapped "Literature pass, then preregister". Doc PR litlfred/qou#17349 (issue #17348): docs/audits/2026-12-22-cds1-literature-pass-and-probe-plan.md. Corpus: 15 closed routes tabled. Outside literature: two literature-fixed objects never evaluated on Q_beta's isospin-3/2 block weight (needed ≈ 0.889, 8/9 at q=1): P1 the symmetrising trace τ₀ (Schur elements, Geck–Pfeiffer ch. 7–8), P2 the U_q(sl2) Clebsch–Gordan round trip n → 3/2 → p (Kirillov–Reshetikhin). Pass bar fixed: |rel| ≤ u² = 7.3e-5. Card to the owner: run both / P1 only / neither. No compute yet. The old target 1−F = 1.6748e-3 is C-frame (vs Q_A); the live target is the block weight.
 Checked against qou `main` at `b8421f26e5`.
+
+## 2026-12-22 — P1 and P2 run as preregistered; both miss (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+Owner card "Preregister and run both". Preregistration e975a8f0588, results in PR litlfred/qou#17349 (docs/audits/2026-12-22-cds1-p1-p2-result.md).
+- P1 symmetrising trace tau_0 (Schur elements of H_3): y = -h/[2] = -0.104 at q0; Q_beta -111.8 % (production E0). Scope-(a) negative.
+- P2 U_q(sl2) CG path n -> 3/2 -> p: W_{3/2} = q^4(q^2+1)/(q^4+q^2+1)^2 = 0.2409; Q_beta -72.6 %. The 1/2 path gives the same W. Scope-(a) negative.
+Needed y: 0.8804 (production E0), 0.8891 (order zero). Question stays open; no Lean (no hit).
