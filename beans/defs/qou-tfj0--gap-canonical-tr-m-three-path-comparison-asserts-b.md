@@ -2,13 +2,13 @@
 # qou-tfj0
 $schema: bean/1.0.0
 title: 'GAP: canonical_tr_m_three_path_comparison asserts bridge = markov_peel while its own numbers disagree by 32-55%, and He-4 bridge is 0.0'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:23:36Z
-updated_at: 2026-12-22T10:57:11Z
+updated_at: 2026-12-22T11:06:40Z
 parent: qou-9nnz
 ---
 
@@ -112,3 +112,7 @@ the numbers above are the state of `main`, not an artefact of this container.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 _2026-12-22T10:57:11Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Still red, and wider than recorded; released.** Re-run today, `computations/canonical_tr_m_three_path_comparison.py` prints "Bridge vs markov_peel agreement (should be ≈ 1.0): tritium ratio = 3.5702706366796364 ✗, helium-3 ratio = 3.524813374252725 ✗, helium-4 ratio = None ✗", while lines 240–247 still state "Headline: bridge ≡ markov_peel". The bean's question (bridge regressed vs. CONCLUSION 1 stale) is still undecided and has opposite fixes, so it goes on this lane's card rather than being patched (witness not committed).
+Checked against qou `main` at `9f00384e0b`.
