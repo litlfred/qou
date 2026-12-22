@@ -8,7 +8,7 @@ export default theorem({
   },
   title: "Uniqueness and Schur–Weyl blocks of the Markov trace over C (Jones, 1987)",
   provedIn: { cite: "jones1987", locator: "Thm 5.1 (Ocneanu trace: existence and uniqueness); (5.4) (weights on irreducibles); §11 (Temperley–Lieb quotient and the V polynomial)" },
-  tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof"],
+  tags: ["hecke-algebra", "markov-trace", "jones-polynomial", "external-proof", "key-result"],
   cites: [
     "jones1987",
     "kimlee2018",
