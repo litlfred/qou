@@ -146,3 +146,5 @@ Was in-progress with no bean update since 2026-08-26 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- 2026-12-22 (lane A drain), main 9676a20141: half the tower is on main. `HeckeTemperleyLieb/OcneanuExpectationHecke.lean:86` `condExp m : Hecke (m+1) →ₗ Hecke m` over any CommRing with no hypothesis on q, qi, z, the two Ocneanu rules `condExp_incl`, `condExp_sandwich`, and the colimit `expLim`. But the trace is not *defined* as tr₁ ∘ condExp ∘ ⋯ with cyclicity proved from the tower: existence of a `MarkovTraceFamily` at every z is still only over a field at generic q (`SeminormalRep.ocneanuMarkovTraceEveryZ`). Closing this bean (cyclicity of the iterated condExp over any ring) is exactly what qou-e6db step 4 needs (the Ocneanu trace over the Laurent ring). Still todo.
