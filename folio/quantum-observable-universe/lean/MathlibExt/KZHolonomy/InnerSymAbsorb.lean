@@ -1,4 +1,6 @@
 import MathlibExt.KZHolonomy.InnerPerm
+import MathlibExt.IdemCorner
+import Mathlib.Algebra.Group.Invertible.Basic
 
 /-!
 # The block symmetriser absorbs in-block permutations; the in-block residue is a scalar there
@@ -21,8 +23,15 @@ scalar on the symmetric corner. This file proves it for the permutation residues
   The `bl` diagonal terms (`s_xx = 1`) contribute `bl (1 − c)`; the off-diagonal ones, each
   unordered pair twice, contribute `bl (bl − 1)(1 − c)`.
 
-Any ring that is an algebra over a commutative ring `k`; no division, no analysis, no measured
-values.
+* `innerSymNorm`, `isIdempotentElem_innerSymNorm`: where `(bl!)^m` is invertible, the
+  normalised symmetriser `e = (bl!)^{-m} · innerSym ρ` is an idempotent.
+* `innerSymCornerHom`: a group representation that commutes with `innerSym ρ` restricts to the
+  corner `e R e` (`IdemCorner.cornerHom`, `MathlibExt.IdemCorner`). With
+  `kzBraidRepBlock_comm_innerSym` this is the spin-`j` braid representation on the symmetric
+  corner.
+
+Any ring (an algebra over a commutative ring `k` for the residue scalar); no division beyond the
+assumed inverse of `(bl!)^m`, no analysis, no measured values.
 -/
 
 set_option autoImplicit false
@@ -81,5 +90,49 @@ theorem innerSym_mul_blockSum_self (ρ : Equiv.Perm (Fin m × Fin bl) →* R) (c
   push_cast
   rw [← mul_assoc, ← sq]
   simp only [mul_sub, sub_mul, mul_one, mul_assoc]
+
+end KZHolonomy.General
+
+/-! ## The normalised symmetriser and the restriction to the symmetric corner -/
+
+namespace KZHolonomy.General
+
+variable {R : Type*} [Ring R] {m bl : ℕ}
+
+/-- The normalised block symmetriser `e = (bl!)^{-m} · innerSym ρ`, where `(bl!)^m` is
+invertible in `R` (for example over any `ℚ`-algebra). -/
+def innerSymNorm (ρ : Equiv.Perm (Fin m × Fin bl) →* R)
+    [Invertible ((bl.factorial ^ m : ℕ) : R)] : R :=
+  ⅟((bl.factorial ^ m : ℕ) : R) * innerSym ρ
+
+/-- **The normalised block symmetriser is an idempotent.** -/
+theorem isIdempotentElem_innerSymNorm (ρ : Equiv.Perm (Fin m × Fin bl) →* R)
+    [Invertible ((bl.factorial ^ m : ℕ) : R)] : IsIdempotentElem (innerSymNorm ρ) := by
+  unfold IsIdempotentElem innerSymNorm
+  have hc : Commute (⅟((bl.factorial ^ m : ℕ) : R)) (innerSym ρ) :=
+    (Nat.cast_commute _ _).invOf_left
+  rw [mul_assoc, ← mul_assoc (innerSym ρ), ← hc.eq, mul_assoc _ (innerSym ρ) (innerSym ρ),
+    innerSym_mul_self, ← mul_assoc (⅟((bl.factorial ^ m : ℕ) : R)) ((bl.factorial ^ m : ℕ) : R),
+    invOf_mul_self, one_mul]
+
+/-- Anything that commutes with `innerSym ρ` commutes with its normalisation. -/
+theorem Commute.innerSymNorm {ρ : Equiv.Perm (Fin m × Fin bl) →* R}
+    [Invertible ((bl.factorial ^ m : ℕ) : R)] {x : R} (hx : Commute (innerSym ρ) x) :
+    Commute (innerSymNorm ρ) x :=
+  ((Nat.cast_commute _ x).invOf_left).mul_left hx
+
+instance fact_isIdempotentElem_innerSymNorm (ρ : Equiv.Perm (Fin m × Fin bl) →* R)
+    [Invertible ((bl.factorial ^ m : ℕ) : R)] : Fact (IsIdempotentElem (innerSymNorm ρ)) :=
+  ⟨isIdempotentElem_innerSymNorm ρ⟩
+
+/-- **Restriction to the symmetric corner.** A representation `f` of a group that commutes with
+the block symmetriser restricts to the corner `e R e` of its normalisation `e`:
+`g ↦ f(g) e`. For `f = kzBraidRepBlock ρ c κ` the hypothesis is
+`kzBraidRepBlock_comm_innerSym`, and this is the spin-`j` braid representation on the
+symmetric corner. -/
+noncomputable def innerSymCornerHom {G : Type*} [Group G] (ρ : Equiv.Perm (Fin m × Fin bl) →* R)
+    [Invertible ((bl.factorial ^ m : ℕ) : R)] (f : G →* Rˣ)
+    (hf : ∀ g, Commute (innerSym ρ) (f g : R)) : G →* (IdemCorner (innerSymNorm ρ))ˣ :=
+  IdemCorner.cornerHom f fun g => Commute.innerSymNorm (hf g)
 
 end KZHolonomy.General
