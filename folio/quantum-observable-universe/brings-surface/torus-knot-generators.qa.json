@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "75ce6045ca88",
+          "ts": "516dba3c1e60",
+          "lean": "9f5d405c57c8",
+          "lean_statement": "d03f5ae8df41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:37.019Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "Statement now says the generators are the torus knots with Seifert genus at most g = 4 (T_{m,n} is a generator only if (m-1)(n-1)/2 <= 4), seven with the unknot. Lean torus_knot_generators: torusKnotPairs g finite, torusKnotPairs 4 = bringsTorusKnotFinset, fullTorusGeneratorFinset 4 has card 7. Same content; the removed 'cannot embed' wording was never formalised. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T11:39:37.019Z"
+}

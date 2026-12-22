@@ -596,7 +596,12 @@ def chi_lambda_braid(shape, word, q_value=None, precision=None,
     for sign, gen in word_marshalled:
         idx = gen - 1
         if idx < 0 or idx >= len(sigmas):
-            continue
+            # Raise, as the Rust kernel does. Skipping the letter returns the
+            # character of a different, shorter braid.
+            raise ValueError(
+                f"chi_lambda_braid: invalid generator index {gen} for "
+                f"n = {len(sigmas) + 1} (valid range: 1..={len(sigmas)})"
+            )
         if sign > 0:
             M = sigmas[idx]
         else:

@@ -1,0 +1,61 @@
+{
+ "prereg": "PREREGISTRATION.md",
+ "primes": [
+  1048573,
+  1048571
+ ],
+ "points_per_prime": 60,
+ "rows": [
+  {
+   "A": 2,
+   "dim": 4,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  },
+  {
+   "A": 3,
+   "dim": 8,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  },
+  {
+   "A": 4,
+   "dim": 16,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  },
+  {
+   "A": 5,
+   "dim": 32,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  },
+  {
+   "A": 6,
+   "dim": 64,
+   "words": 40,
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "C": true,
+   "N_fails_as_predicted": true
+  }
+ ],
+ "all_expectations_met": true
+}
