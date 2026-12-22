@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T16:35:37Z
+updated_at: 2026-12-22T18:12:05Z
 parent: qou-pcit
 ---
 
@@ -41,3 +41,5 @@ Claimed by thread "Prove cited information and knot results in Lean" (https://cl
 Out of reach, and said in the block caveat: realising the flow as a Reeb flow on a closed contact 3-manifold (Theorems 4.1, 6.2, 7.1) and the converse of Theorem 3.2.
 
 Checked: every module compiles, axioms propext, Classical.choice, Quot.sound only; KG check PASS; paper preflight pass. Opening the PR waits on the owner's card in thread "Prove cited information and knot results in Lean".
+
+- 2026-12-22 18:1xZ: PR litlfred/qou#17454 (issue 17453, head bdeb8197ae) carries this result with its Lean proof. Owner card tap 17:51:12Z, "Open it, merge when checks pass". KG check, 14 ratchets and paper preflight pass; handed to the merge steward. Close on merge.

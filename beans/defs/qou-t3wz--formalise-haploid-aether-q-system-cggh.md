@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T19:00:00Z
-updated_at: 2026-12-22T16:35:37Z
+updated_at: 2026-12-22T18:12:05Z
 parent: qou-pcit
 ---
 
@@ -40,3 +40,5 @@ Claimed by thread "Prove cited information and knot results in Lean" (https://cl
 Giorgetti-Yuan-Zhao (arXiv:2312.12019v2), Theorem 4.13: an algebra in a multitensor C*-category is isomorphic to a special C*-Frobenius algebra if and only if it is separable. Their Section 2 asks for an abelian rigid monoidal C*-category with finite-dimensional End(1) and unitary constraints. Rep SU_q(2) at real q > 0 has these properties, so it is covered, and separability can replace haploidy. The sentence "not settled here" in the block (PR 14979) can be updated.
 
 Next: point the block's lean.ref at the theorem once both PR 14979 and this branch are on main.
+
+- 2026-12-22 18:1xZ: PR litlfred/qou#17454 (issue 17453, head bdeb8197ae) carries this result with its Lean proof. Owner card tap 17:51:12Z, "Open it, merge when checks pass". KG check, 14 ratchets and paper preflight pass; handed to the merge steward. Close on merge.

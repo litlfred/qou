@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T17:13:05Z
+updated_at: 2026-12-22T18:12:05Z
 parent: qou-pcit
 ---
 
@@ -62,3 +62,5 @@ The compiler hypothesis of `toffoli_hadamard_computational_universality` is repa
 Correction to the earlier note on m = 1: `THGate` allows equal controls, which is a CNOT, so "no Toffoli on two wires" holds only for Toffoli gates with distinct controls. With them the new circuit on two wires has Hadamard gates only, a finite group.
 
 Pushed on `claude/project-thread-g0novz` at f4257de585. No PR yet: waits for the owner's card.
+
+- 2026-12-22 18:1xZ: PR litlfred/qou#17454 (issue 17453, head bdeb8197ae) carries this result with its Lean proof. Owner card tap 17:51:12Z, "Open it, merge when checks pass". KG check, 14 ratchets and paper preflight pass; handed to the merge steward. Close on merge.

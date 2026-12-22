@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T18:11:48Z
+updated_at: 2026-12-22T18:12:05Z
 parent: qou-swrm
 ---
 
@@ -585,3 +585,4 @@ Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22
 Lane B1: qou-tmmt completed. Three owner-approved PRs in turn: #17444 open; dilogarithm theorem and the unitarity counterexample prepared.
 
 ## 2026-12-22 — R5-N1: monodromy comparison (Toledano Laredo Cor. 3.6) proved, weight-multiplicity block marked as cited (local)
+- 2026-12-22 18:1xZ, lane R5-N7: PR 17454 (four cited results) opened on the owner's card and handed to the steward. Search for results marked leanok whose Lean assumes something unsatisfiable: a script read the signatures of 352 of 402 leanok blocks (the other 50, four of them results, did not resolve in the script) and I read the class, structure and universal hypotheses it listed. No further contradictory hypothesis found. One mismatch found: prop:skein-generation, now proved (qou-r2uk).

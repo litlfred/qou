@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:55:00Z
-updated_at: 2026-12-22T16:35:37Z
+updated_at: 2026-12-22T18:12:05Z
 parent: qou-pcit
 ---
 
@@ -41,3 +41,5 @@ Claimed by thread "Prove cited information and knot results in Lean" (https://cl
 Not formalised, and said on the block: that a sum of matrix blocks with the matrix trace is such an algebra, and that the strictly feasible set is open.
 
 Overlaps PR 15844 (item 1 partial, now has merge conflicts). Opening the PR waits on the owner's card.
+
+- 2026-12-22 18:1xZ: PR litlfred/qou#17454 (issue 17453, head bdeb8197ae) carries this result with its Lean proof. Owner card tap 17:51:12Z, "Open it, merge when checks pass". KG check, 14 ratchets and paper preflight pass; handed to the merge steward. Close on merge.
