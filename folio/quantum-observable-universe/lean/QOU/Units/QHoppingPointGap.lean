@@ -6,7 +6,7 @@ import Mathlib.Analysis.Complex.Basic
 
 `NaiveLatticeContinuum` shows the naive symbol `z - z⁻¹` vanishes at both corners
 `z = ±1`, so species come in pairs (the counting half of Nielsen-Ninomiya). This file
-tests whether the choice of root `q` of `t² + d t + 1` (`T2ChiralLoopRoot`) can stand
+tests whether the choice of root `q` of `t² - d t + 1` (`T2ChiralLoopRoot`, loop value `d = q + q⁻¹`) can stand
 in for the chirality premise P-chiral.
 
 * `qSymbol q qi z zi = q z - q⁻¹ z⁻¹`, the hopping weighted by the two roots. At `q = 1`

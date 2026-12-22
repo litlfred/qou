@@ -90,7 +90,7 @@ Atom 1 of `rem:markov-closure-map-axiomatic`. -/
 
 -- Ref: [leitner2026] rem:braid-link-types
 -- Ref: [alexander1923] (the Alexander-Markov closure theorem)
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 /-- **The atomic theorem**: the Markov closure of σ² in B_2 is the
     Hopf link. Closed by `rfl` from the definition of `closure2`.
     Discharges Atom 1 of `rem:markov-closure-map-axiomatic`. -/
@@ -138,7 +138,7 @@ def jonesAtOne : Link → ℝ
   | Link.borromean => -8     -- 3-component Brunnian link at q=1
   | Link.doubleHopf => 4     -- (Hopf ⊔ Hopf), disjoint-union
 
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 /-- **The classical Hopf-Jones value**: `jonesAtOne hopfLink = -2`.
     Closed by `rfl`. -/
 theorem jonesAtOne_hopf_eq_neg_two :
@@ -156,20 +156,20 @@ alternating Kashiwara × Jones pattern of `c_3 = -2` does not capture
 empirically — see [`rem:multi-link-jones-q1-extension`](#rem:multi-link-jones-q1-extension)
 for the full open R&D discussion). -/
 
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 /-- Trefoil knot `T(2,3)` Jones value at `q = 1`: `+1`
     (1-component, unnormalised). -/
 theorem jonesAtOne_trefoil_eq_one :
     jonesAtOne Link.trefoil = 1 := rfl
 
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 -- Ref: [habiro2002] Habiro, "Bottom tangles and universal invariants," doi:10.2140/agt.2006.6.1113
 /-- Borromean rings Jones value at `q = 1`: `−8`
     (3-component Brunnian link). -/
 theorem jonesAtOne_borromean_eq_neg_eight :
     jonesAtOne Link.borromean = -8 := rfl
 
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 /-- Double-Hopf (Hopf ⊔ Hopf) Jones value at `q = 1`: `(−2)² = 4`
     (disjoint-union multiplicativity). -/
 theorem jonesAtOne_doubleHopf_eq_four :

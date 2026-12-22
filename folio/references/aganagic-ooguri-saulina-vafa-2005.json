@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "aganagic-ooguri-saulina-vafa-2005",
+  "type": "article-journal",
+  "title": "Black holes, q-deformed 2d Yang--Mills, and non-perturbative topological strings",
+  "author": [
+    {
+      "family": "Aganagic",
+      "given": "Mina"
+    },
+    {
+      "family": "Ooguri",
+      "given": "Hirosi"
+    },
+    {
+      "family": "Saulina",
+      "given": "Natalia"
+    },
+    {
+      "family": "Vafa",
+      "given": "Cumrun"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "715",
+  "page": "304-348",
+  "DOI": "10.1016/j.nuclphysb.2005.02.035",
+  "URL": "https://arxiv.org/abs/hep-th/0411280",
+  "note": "arXiv:hep-th/0411280; authors, title, DOI VERIFIED from arXiv listing. UNVERIFIED: volume, pages. Ingest: ingest/aganagic-ooguri-saulina-vafa-2005.md."
+}

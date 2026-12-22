@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T21:17:42.422849+00:00",
-  "commitSha": "39b752b56ed1aa1309444e13055c237a6d52c975",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T04:55:55.423792+00:00",
+  "commitSha": "342af87df4e1d746a0e0f086b4596f0fed016a3f",
   "assertions": [
     {
       "name": "reading_a_closes_gap_below_1e_minus_4",
@@ -18,22 +18,23 @@
   "computation": "reading-a-residual-at-50dps",
   "scriptFile": "reading_a_residual_at_50dps.py",
   "scriptHash": "ddc0824eef73",
-  "scriptCommitSha": "2c68d7f34a6aafce97a57e9a345c86f4e1a88ca9",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -72,5 +73,7 @@
       "actual_50dps": "99.98% closure by Reading-A; h⁴+ residual ≈ 1.4e-5",
       "interpretation": "PR #1272's 'via_jones' (2.5269 at q_0) is NOT the m_p-anchored target_lw (2.4599 at q_0). The 8% they attribute to 'h⁴+ tower' is actually (Family A − via_jones) = 0.0059, which is structurally distinct from the (Reading-A − target_lw) gap = 1.4e-5."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

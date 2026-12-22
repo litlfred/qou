@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-symbolic-character-table-pairs",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:symbolic-character-table-pairs",
+  "kind": "proof",
+  "title": "Proof of the $[3,1,1]$ pair and triple characters",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-symbolic-character-table-pairs",
+    "papers/quantum-observable-universe/blocks/prop-symbolic-character-table"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/hoefsmit1974"
+  ],
+  "text": "symbolic-character-table-pairs-proof.md",
+  "provenance": "authored"
+}

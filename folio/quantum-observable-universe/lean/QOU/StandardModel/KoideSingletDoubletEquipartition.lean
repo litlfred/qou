@@ -63,18 +63,18 @@ linking, Burau / `SL(2, R)`, and skein-difference invariants of the 2026-11-28 r
    - Isolates the **sole** remaining physical assumption (`normSq3 (threeSingletVec λ) = normSq3 (threeDoubletVec λ)`),
      with Pattern-3.3 `def trivialModel` and non-zero `def brannenAlgebraicModel` (`def`, never `instance`).
 
-5. **§5 — 2026-11-28 Least-Crossing 2-Component Lepton Link Ladder (`e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹`, `τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹`):**
+5. **§5 — The 2-Component Links `e = σ₀σ₁σ₀`, `μ = σ₀⁴σ₁⁻¹` and the Whitehead Word `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`:**
    - Constructive 2-component strand-tracking `interWritheFrom` & `selfWritheFrom`:
      proves `writhe = inter + self`, `2 * lk = (2, 4, 0)` (`lk = (1, 2, 0)`, $U(1) = (3, 6, 0)$),
      and crossing numbers `(2, 4, 5)`.
    - Reduced Burau representation over `[CommRing R]` (`t : Rˣ`): proves `burauWord (-1) w = imgZ w`
      and the **universal 3-braid determinant-trace identity**
      `det(1 - burauWord (-1) w) = 2 - tr(imgZ w)` for **all** `w : Word`, plus Morton–Birman
-     $(1 - t^3)\Delta_L(t)$ factorizations on $(e, \mu, \tau)$ and $-(1 + t + t^2)\Delta_{4_1}(t)$ on $4_1$,
+     $(1 - t^3)\Delta_L(t)$ factorizations on $(e, \mu, \mathrm{C0})$ and $-(1 + t + t^2)\Delta_{4_1}(t)$ on $4_1$,
      and cleared-denominator two-colour Casimir invariants $6\kappa_2 = \mathrm{lk}^2 = (1, 4, 0)$,
      $9\kappa_3 = (0, -6, 12)$.
    - Cleared-denominator $N = 2$ ring-mass skein differences $q^{12}(m_e - m_\mu) = q^{12} - 1$ and
-     $q^{12}(m_\tau - m_e) = q^4(q^{12} - 1)$, proving pure singlet collapse at $q = 1$.
+     $q^{12}(m_{\mathrm{C0}} - m_e) = q^4(q^{12} - 1)$, proving pure singlet collapse at $q = 1$.
 
 -- Ref: [koide1983prd] Y. Koide, Phys. Rev. D 28 (1983) 252–254, doi:10.1103/PhysRevD.28.252
 -- Ref: [foot1994] R. Foot, arXiv:hep-ph/9402242, doi:10.48550/arXiv.hep-ph/9402242
@@ -207,6 +207,50 @@ theorem singlet_doublet_equipartition_iff_koide_ring
     have hz : 3 * normSq3 v - 2 * (v 0 + v 1 + v 2) ^ 2 = 0 := by
       linear_combination hk
     rw [hid, hz, mul_zero, add_zero]
+
+/-! ### The statistics and power-mean forms (bean `qou-xs4g`)
+
+With `x = v` the vector of square roots of the three masses and `S = v₀ + v₁ + v₂`, the mean
+is `S/3` and the mean mass is `‖v‖²/3`. Everything is scaled by 9 so that no fraction appears:
+`nineVar v = 9 · (population variance of v)`, `S² = 9 · mean²`, `S² = 9 · M_{1/2}(m)` and
+`‖v‖² = 3 · M_1(m)`. -/
+
+/-- Nine times the population variance of the three entries: `3‖v‖² − S²`. -/
+def nineVar3 (v : Fin 3 → R) : R :=
+  3 * normSq3 v - (v 0 + v 1 + v 2) ^ 2
+
+/-- `nineVar3` is a variance: three times it is the sum of the squared deviations of `3 vᵢ`
+from `S`. -/
+theorem three_mul_nineVar3 (v : Fin 3 → R) :
+    3 * nineVar3 v = ∑ i, (3 * v i - (v 0 + v 1 + v 2)) ^ 2 := by
+  simp [nineVar3, normSq3, Fin.sum_univ_three]
+  ring
+
+/-- **Statistics form of Koide's relation.** The relation `3‖v‖² = 2S²` holds exactly when the
+population variance equals the squared mean, i.e. when the coefficient of variation is 1:
+`9 Var = 9 mean²`. -/
+theorem koide_iff_variance_eq_mean_sq (v : Fin 3 → R) :
+    3 * normSq3 v = 2 * (v 0 + v 1 + v 2) ^ 2 ↔ nineVar3 v = (v 0 + v 1 + v 2) ^ 2 := by
+  unfold nineVar3
+  constructor <;> intro h <;> linear_combination h
+
+/-- **`Q = (1 + CV²)/3`, cleared.** With `Q = ‖v‖²/S²` and `CV² = Var/mean² = nineVar3/S²`, this
+is `3‖v‖² = S² + nineVar3 v`. -/
+theorem three_normSq3_eq_sq_add_nineVar3 (v : Fin 3 → R) :
+    3 * normSq3 v = (v 0 + v 1 + v 2) ^ 2 + nineVar3 v := by
+  unfold nineVar3; ring
+
+/-- **Power-mean form of Koide's relation.** For masses `m` with square roots `v` (`vᵢ² = mᵢ`),
+`9 M_{1/2}(m) = S²` and `3 M_1(m) = m₀ + m₁ + m₂`. The relation `M_{1/2}(m) = M_1(m)/2`, cleared of
+its denominators (`18 M_{1/2} = 9 M_1`), is `2 S² = 3 (m₀ + m₁ + m₂)`, which is Koide's relation on
+the roots. -/
+theorem koide_iff_power_mean (m v : Fin 3 → R) (hv : ∀ i, v i ^ 2 = m i) :
+    3 * normSq3 v = 2 * (v 0 + v 1 + v 2) ^ 2 ↔
+      2 * (v 0 + v 1 + v 2) ^ 2 = 3 * (m 0 + m 1 + m 2) := by
+  have hn : normSq3 v = m 0 + m 1 + m 2 := by
+    simp only [normSq3, ← hv]
+  rw [hn]
+  exact ⟨fun h => h.symm, fun h => h.symm⟩
 
 /-- Division-free embedding of `3 v` into Bring's 3-generation subspace inside $V_{\mathrm{std}} \subset R^5$,
 decomposed into scaled singlet `threeSingletBring5 v` along $(1, 1, 1, -3, 0)$ and zero-sum doublet
@@ -684,8 +728,8 @@ theorem wordWrithe_eq_inter_add_self (w : Word) (lbl : Fin 3 → Bool) :
     cases a <;> cases b <;> cases s <;> simp <;> ring
 
 /-- Canonical 2-component strand labels (`true` = isolated 1-cycle strand, `false` = 2-cycle strands)
-for the 2026-11-28 least-crossing lepton words:
-- `wE = σ₀σ₁σ₀` and `wTau = σ₀²σ₁⁻¹σ₀σ₁⁻¹` fix strand `1` (`lbl1Cycle1`),
+for the words `wE`, `wMu` and the Whitehead word `wC0`:
+- `wE = σ₀σ₁σ₀` and `wC0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹` fix strand `1` (`lbl1Cycle1`),
 - `wMu = σ₀⁴σ₁⁻¹` fixes strand `0` (`lbl1Cycle0`). -/
 def lbl1Cycle1 : Fin 3 → Bool := ![false, true, false]
 def lbl1Cycle0 : Fin 3 → Bool := ![true, false, false]
@@ -694,27 +738,27 @@ def lbl1Cycle0 : Fin 3 → Bool := ![true, false, false]
 (`owner-rulings.md` row 17). -/
 def leastCrossingLinkCount : Fin 3 → ℕ := ![2, 4, 5]
 
-/-- **Exact Combinatorial, Closure-Component, Writhe & Linking Invariants of the 2026-11-28
-Least-Crossing 2-Component Lepton Link Ladder (`owner-rulings.md` row 17):**
+/-- **Exact Combinatorial, Closure-Component, Writhe & Linking Invariants of `wE`, `wMu`
+and the Whitehead word `wC0`:**
 - `wE = σ₀σ₁σ₀` (Hopf): word length `3`, `2` closure components, writhe `+3`, `2·lk = +2` (`lk = 1`, `self = +1`), crossing number `2`;
 - `wMu = σ₀⁴σ₁⁻¹` ($T(2,4)$): word length `5`, `2` closure components, writhe `+3`, `2·lk = +4` (`lk = 2`, `self = -1`), crossing number `4`;
-- `wTau = σ₀²σ₁⁻¹σ₀σ₁⁻¹` (Whitehead): word length `5`, `2` closure components, writhe `+1`, `2·lk = 0` (`lk = 0`, `self = +1`), crossing number `5`;
+- `wC0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹` (Whitehead): word length `5`, `2` closure components, writhe `+1`, `2·lk = 0` (`lk = 0`, `self = +1`), crossing number `5`;
 - Minimal link crossing numbers strictly ascend (`2 < 4 < 5`), whereas $U(1) = 3\,\mathrm{lk} = (3, 6, 0)$ is non-monotone. -/
 theorem least_crossing_ladder_combinatorial_invariants :
-    wE.length = 3 ∧ wMu.length = 5 ∧ wTau.length = 5 ∧
+    wE.length = 3 ∧ wMu.length = 5 ∧ wC0.length = 5 ∧
       numCycles (permOf (wE.map Prod.fst)) = 2 ∧
       numCycles (permOf (wMu.map Prod.fst)) = 2 ∧
-      numCycles (permOf (wTau.map Prod.fst)) = 2 ∧
+      numCycles (permOf (wC0.map Prod.fst)) = 2 ∧
       List.foldr (fun x acc => swapLabels x.1 acc) lbl1Cycle1 wE = lbl1Cycle1 ∧
       List.foldr (fun x acc => swapLabels x.1 acc) lbl1Cycle0 wMu = lbl1Cycle0 ∧
-      List.foldr (fun x acc => swapLabels x.1 acc) lbl1Cycle1 wTau = lbl1Cycle1 ∧
-      wordWrithe wE = 3 ∧ wordWrithe wMu = 3 ∧ wordWrithe wTau = 1 ∧
+      List.foldr (fun x acc => swapLabels x.1 acc) lbl1Cycle1 wC0 = lbl1Cycle1 ∧
+      wordWrithe wE = 3 ∧ wordWrithe wMu = 3 ∧ wordWrithe wC0 = 1 ∧
       interWritheFrom wE lbl1Cycle1 = 2 ∧
       interWritheFrom wMu lbl1Cycle0 = 4 ∧
-      interWritheFrom wTau lbl1Cycle1 = 0 ∧
+      interWritheFrom wC0 lbl1Cycle1 = 0 ∧
       selfWritheFrom wE lbl1Cycle1 = 1 ∧
       selfWritheFrom wMu lbl1Cycle0 = -1 ∧
-      selfWritheFrom wTau lbl1Cycle1 = 1 ∧
+      selfWritheFrom wC0 lbl1Cycle1 = 1 ∧
       leastCrossingLinkCount 0 < leastCrossingLinkCount 1 ∧
       leastCrossingLinkCount 1 < leastCrossingLinkCount 2 := by
   refine ⟨rfl, rfl, rfl,
@@ -732,7 +776,7 @@ theorem least_crossing_ladder_combinatorial_invariants :
 
 /-- Cleared-denominator two-colour Casimir coefficients ($6\kappa_2 = \mathrm{lk}^2$ and
 $9\kappa_3 = \mathrm{lk}^3 - \mathrm{lk} - 12 a_3$, extending `#9983` / `2026-11-28-muon-mass-relation.md` §6):
-for $(e, \mu, \tau)$ with $\mathrm{lk} = (1, 2, 0)$ and Conway $z^3$-coefficients $a_3 = (0, 1, -1)$,
+for $(e, \mu, \mathrm{C0})$ with $\mathrm{lk} = (1, 2, 0)$ and Conway $z^3$-coefficients $a_3 = (0, 1, -1)$,
 $6\kappa_2 = (1, 4, 0)$ and $9\kappa_3 = (0, -6, 12)$. -/
 theorem two_colour_casimir_kappa2_kappa3_integers :
     let lk : Fin 3 → ℤ := ![1, 2, 0]
@@ -820,15 +864,15 @@ theorem det_one_sub_burau_neg_one_eq_two_sub_trace (w : Word) :
   rw [hcayley, hdetM, htrM]
   ring
 
-/-- **Morton–Birman Reduced Burau Traces & Alexander Factorizations on `(e, μ, τ, 4₁)` over `[CommRing R]`:**
+/-- **Morton–Birman Reduced Burau Traces & Alexander Factorizations on `(e, μ, C0, 4₁)` over `[CommRing R]`:**
 for any unit `t : Rˣ` in `[CommRing R]`:
 - `e = σ₀σ₁σ₀` (2-component Hopf, $\Delta_L = 1$): $\mathrm{tr}\,B_e(t) = 0$ and $\det(I_2 - B_e(t)) = 1 - t^3$;
 - `μ = σ₀⁴σ₁⁻¹` (2-component $T(2,4)$, $\Delta_L = 1 + t^2$):
   $t \cdot \mathrm{tr}\,B_\mu(t) = t^5 - t^4 + t^3 - t^2 + t - 1$ and
   $t \cdot \det(I_2 - B_\mu(t)) = (1 - t^3)(1 + t^2)$;
-- `τ = σ₀²σ₁⁻¹σ₀σ₁⁻¹` (2-component Whitehead, $\Delta_L = (t - 1)^2$):
-  $t^2 \cdot \mathrm{tr}\,B_\tau(t) = -t^5 + 2 t^4 - 2 t^3 + 2 t^2 - 2 t + 1$ and
-  $t^2 \cdot \det(I_2 - B_\tau(t)) = (t^3 - 1)(t - 1)^2$;
+- `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹` (2-component Whitehead, $\Delta_L = (t - 1)^2$):
+  $t^2 \cdot \mathrm{tr}\,B_{\mathrm{C0}}(t) = -t^5 + 2 t^4 - 2 t^3 + 2 t^2 - 2 t + 1$ and
+  $t^2 \cdot \det(I_2 - B_{\mathrm{C0}}(t)) = (t^3 - 1)(t - 1)^2$;
 - `4₁ = (σ₀σ₁⁻¹)²` (1-component figure-eight knot, $\Delta_K = t^2 - 3t + 1$, lacking the second-component $(1 - t)$ factor):
   $t^2 \cdot \det(I_2 - B_{4_1}(t)) = -(1 + t + t^2)(t^2 - 3t + 1)$;
 - Specializing to `t = -1 : Rˣ` recovers $\det(I_2 - B_w(-1)) = (2, -4, -8, -5)$ (`|det| = (2, 4, 8, 5)`). -/
@@ -838,14 +882,14 @@ theorem morton_birman_burau_ladder_invariants (t : Rˣ) :
       (t : R) * (burauWord t wMu).trace =
         (t : R) ^ 5 - (t : R) ^ 4 + (t : R) ^ 3 - (t : R) ^ 2 + (t : R) - 1 ∧
       (t : R) * (1 - burauWord t wMu).det = (1 - (t : R) ^ 3) * (1 + (t : R) ^ 2) ∧
-      (t : R) ^ 2 * (burauWord t wTau).trace =
+      (t : R) ^ 2 * (burauWord t wC0).trace =
         -(t : R) ^ 5 + 2 * (t : R) ^ 4 - 2 * (t : R) ^ 3 + 2 * (t : R) ^ 2 - 2 * (t : R) + 1 ∧
-      (t : R) ^ 2 * (1 - burauWord t wTau).det = ((t : R) ^ 3 - 1) * ((t : R) - 1) ^ 2 ∧
+      (t : R) ^ 2 * (1 - burauWord t wC0).det = ((t : R) ^ 3 - 1) * ((t : R) - 1) ^ 2 ∧
       (t : R) ^ 2 * (1 - burauWord t wFig8).det =
         -(1 + (t : R) + (t : R) ^ 2) * ((t : R) ^ 2 - 3 * (t : R) + 1) ∧
       (1 - burauWord (-1 : Rˣ) wE).det = 2 ∧
       (1 - burauWord (-1 : Rˣ) wMu).det = -4 ∧
-      (1 - burauWord (-1 : Rˣ) wTau).det = -8 ∧
+      (1 - burauWord (-1 : Rˣ) wC0).det = -8 ∧
       (1 - burauWord (-1 : Rˣ) wFig8).det = -5 := by
   have ht : (t : R) * (↑t⁻¹ : R) = 1 := Units.mul_inv t
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -855,9 +899,9 @@ theorem morton_birman_burau_ladder_invariants (t : Rˣ) :
     linear_combination -1 * ht
   · simp [wMu, burauWord, burauGen, Matrix.det_fin_two]
     linear_combination (1 + (t : R) ^ 3 - (t : R) ^ 4) * ht
-  · simp [wTau, burauWord, burauGen, Matrix.trace_fin_two]
+  · simp [wC0, burauWord, burauGen, Matrix.trace_fin_two]
     linear_combination ((t : R) ^ 2 + (t : R) * (↑t⁻¹ : R) - 2 * (t : R) + 1) * ht
-  · simp [wTau, burauWord, burauGen, Matrix.det_fin_two]
+  · simp [wC0, burauWord, burauGen, Matrix.det_fin_two]
     linear_combination
       (-(t : R) ^ 4 * (↑t⁻¹ : R) + (t : R) ^ 4 + (t : R) ^ 3 * (↑t⁻¹ : R) -
         2 * (t : R) ^ 3 - (t : R) ^ 2 - (t : R) * (↑t⁻¹ : R) + 2 * (t : R) - 1) * ht
@@ -870,35 +914,35 @@ theorem morton_birman_burau_ladder_invariants (t : Rˣ) :
   · rw [det_one_sub_burau_neg_one_eq_two_sub_trace, traces.2.2.1]; simp; ring
   · rw [det_one_sub_burau_neg_one_eq_two_sub_trace, traces.2.2.2]; simp; ring
 
-/-- Cleared-denominator $N = 2$ ring masses $q^{12} m_e(q)$, $q^{12} m_\mu(q)$, $q^{12} m_\tau(q)$
-of the 2026-11-28 least-crossing ladder (`LeptonLinkLadderReadings`) over any `[CommRing R]`. -/
+/-- Cleared-denominator $N = 2$ ring masses $q^{12} m_e(q)$, $q^{12} m_\mu(q)$, $q^{12} m_{\mathrm{C0}}(q)$
+of `e`, `μ` and the Whitehead word `C0` (`LeptonLinkLadderReadings`) over any `[CommRing R]`. -/
 def q12MassE (q : R) : R := q ^ 6 * (q ^ 2 + 1) * (q ^ 4 + 1)
 def q12MassMu (q : R) : R := (q ^ 2 + 1) * (q ^ 8 + q ^ 4 - q ^ 2 + 1)
-def q12MassTau (q : R) : R := q ^ 4 * (q ^ 2 + 1) * (q ^ 10 - q ^ 8 + 2 * q ^ 6 - q ^ 4 + 2 * q ^ 2 - 1)
+def q12MassC0 (q : R) : R := q ^ 4 * (q ^ 2 + 1) * (q ^ 10 - q ^ 8 + 2 * q ^ 6 - q ^ 4 + 2 * q ^ 2 - 1)
 
 /-- **Exact $q^{12}$-Skein Differences & Classical $q = 1$ Pure-Singlet Collapse on the Least-Crossing Ladder:**
 1. $q^{12} m_e(q) = q^{12} m_\mu(q) + (q^{12} - 1)$ (so $m_e(q) - m_\mu(q) = 1 - q^{-12}$);
-2. $q^{12} m_\tau(q) = q^{12} m_e(q) + q^4 (q^{12} - 1)$ (so $m_\tau(q) - m_e(q) = q^4 (m_e(q) - m_\mu(q))$);
-3. At $q = 1$, $(q^{12} m_e, q^{12} m_\mu, q^{12} m_\tau) = (4, 4, 4)$ has **identically zero**
+2. $q^{12} m_{\mathrm{C0}}(q) = q^{12} m_e(q) + q^4 (q^{12} - 1)$ (so $m_{\mathrm{C0}}(q) - m_e(q) = q^4 (m_e(q) - m_\mu(q))$);
+3. At $q = 1$, $(q^{12} m_e, q^{12} m_\mu, q^{12} m_{\mathrm{C0}}) = (4, 4, 4)$ has **identically zero**
    $S_3$-doublet component (`threeDoubletVec ![4, 4, 4] = 0`), proving over `[CommRing R]` why
    bare $q \to 1$ ring traces yield $Q = 1/3$ rather than Koide's equipartitioned $Q = 2/3$. -/
 theorem q12_ring_mass_skein_differences_and_singlet_collapse (q : R) :
     q12MassE q = q12MassMu q + (q ^ 12 - 1) ∧
-      q12MassTau q = q12MassE q + q ^ 4 * (q ^ 12 - 1) ∧
-      q12MassTau q - q12MassE q = q ^ 4 * (q12MassE q - q12MassMu q) ∧
+      q12MassC0 q = q12MassE q + q ^ 4 * (q ^ 12 - 1) ∧
+      q12MassC0 q - q12MassE q = q ^ 4 * (q12MassE q - q12MassMu q) ∧
       q12MassE (1 : R) = 4 ∧
       q12MassMu (1 : R) = 4 ∧
-      q12MassTau (1 : R) = 4 ∧
-      threeDoubletVec ![q12MassE (1 : R), q12MassMu (1 : R), q12MassTau (1 : R)] = 0 := by
+      q12MassC0 (1 : R) = 4 ∧
+      threeDoubletVec ![q12MassE (1 : R), q12MassMu (1 : R), q12MassC0 (1 : R)] = 0 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold q12MassE q12MassMu; ring
-  · unfold q12MassTau q12MassE; ring
-  · unfold q12MassTau q12MassE q12MassMu; ring
+  · unfold q12MassC0 q12MassE; ring
+  · unfold q12MassC0 q12MassE q12MassMu; ring
   · unfold q12MassE; ring
   · unfold q12MassMu; ring
-  · unfold q12MassTau; ring
+  · unfold q12MassC0; ring
   · ext i; fin_cases i <;>
-      simp [threeDoubletVec, threeProjDoublet3, q12MassE, q12MassMu, q12MassTau,
+      simp [threeDoubletVec, threeProjDoublet3, q12MassE, q12MassMu, q12MassC0,
         Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
 
 end ReducedBurauCommRing

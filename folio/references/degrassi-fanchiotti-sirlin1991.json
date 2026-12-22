@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "degrassi-fanchiotti-sirlin1991",
+  "type": "article-journal",
+  "title": "Relations between the on-shell and MS-bar frameworks and the M_W–M_Z interdependence",
+  "author": [
+    {
+      "family": "Degrassi",
+      "given": "Giuseppe"
+    },
+    {
+      "family": "Fanchiotti",
+      "given": "Sergio"
+    },
+    {
+      "family": "Sirlin",
+      "given": "Alberto"
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        1991
+      ]
+    ]
+  },
+  "volume": "351",
+  "page": "49-69",
+  "DOI": "10.1016/0550-3213(91)90081-8",
+  "URL": "https://doi.org/10.1016/0550-3213(91)90081-8",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

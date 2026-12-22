@@ -23,9 +23,13 @@ residual scale. Anything worse is a NEGATIVE and prunes the zero-point
 family for the unit (scope (a): the family is excluded AS THE UNIT under
 these two anchors; the zero-point reading of the -1/2 itself is untouched).
 """
-import json
 import os
 import sys
+import pathlib as _qou_pl, sys as _qou_sys
+_QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in _qou_sys.path:
+    _qou_sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import mpmath as mp
 
@@ -40,7 +44,8 @@ set_compute_dps()
 from q_parameter import Q_50_DIGIT_STR, E_CROSS_MP  # noqa: E402
 
 q = mp.mpf(Q_50_DIGIT_STR)
-M_E = mp.mpf("0.51099895069")      # CODATA m_e, MeV
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E      # CODATA m_e, MeV
 E0 = mp.mpf(E_CROSS_MP)            # canonical crossing energy anchor, 50 dps
 E_UNIT_TARGET = mp.mpf("0.995940")  # SS2f ledger, MeV
 
@@ -117,9 +122,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(_HERE, "zeropoint-unit-candidate-gate-probe.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2, ensure_ascii=False)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 
 for name, r in results.items():
     print(f"  {name}: {r['value_MeV']} MeV  (miss {r['rel_miss_vs_E_unit']})  "

@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical"
   ],
   "leanRef": "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.two_stage_weinberg_threshold_rg_package",
+  "leanVerified": true,
   "text": "two-stage-weinberg-chiral-threshold-rg-proof.md",
   "provenance": "authored"
 }

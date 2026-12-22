@@ -132,17 +132,17 @@ import mpmath as mp  # noqa: E402
 from _precision import (  # noqa: E402
     set_compute_dps, fmt, str_at_true_precision,
 )
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
-from hecke_core import (  # noqa: E402
-    _PROTON_G0, _PROTON_G1, _NEUTRON_G0, _NEUTRON_G1,
-)
+
+set_compute_dps(85)
+
+from q_parameter import Q_MP  # noqa: E402
+from pyhecke.atom import nucleon_word_letters  # noqa: E402
 from tr_m_wenzl_bridge_mpfr import tr_M_via_wenzl_bridge_mpfr  # noqa: E402
 from schur_principal_mpmath import y_lambda_at_q0_mpmath  # noqa: E402
 from closed_form_tau_M import closed_form_tau_M  # noqa: E402
 from experimental_constants import Q_NEUTRON_MEV as _Q_BETA_N  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
-set_compute_dps()
 HERE = pathlib.Path(__file__).resolve().parent
 
 # The isotope target sets. B_AME comes from the VENDORED AME2020 table via
@@ -168,12 +168,16 @@ ISOTOPES_HELDOUT = [
 ]
 
 
-def _nucleon_word(g0, g1):
-    return [(c, d, 0) for c, d in g0] + [(c, d, 1) for c, d in g1]
-
-
-_W_P = _nucleon_word(_PROTON_G0, _PROTON_G1)
-_W_N = _nucleon_word(_NEUTRON_G0, _NEUTRON_G1)
+# Deliberate `intra_order="grouped"` (beans `qou-4383`, `qou-t29k`):
+# This module is PAUSED by owner ruling 2026-08-26 and evaluates the fitted-ideal
+# diagnostic on `binding_canonical.py`'s superseded difference-route law
+# `B(K) = Q_beta(n) * (tr_M(W_free) - tr_M(W_atom))`. Its mandatory `GATE` checks
+# agreement at `q0` against `low-isotopes-binding-sweep.witness.json`
+# (`B_pred_canonical_MeV`, likewise declared grouped in `binding_canonical.py`:
+# `rel_diff = 2.24e-17` under `"grouped"` vs `-0.736` under `"borromean"`),
+# preserving the recorded 2026-08-26 diagnostic numbers via the named API.
+_W_P = nucleon_word_letters(["u", "u", "d"], intra_order="grouped")
+_W_N = nucleon_word_letters(["u", "d", "d"], intra_order="grouped")
 
 
 def tau_H3_at(word, q: mp.mpf) -> mp.mpf:
@@ -189,6 +193,17 @@ def tau_H3_at(word, q: mp.mpf) -> mp.mpf:
     total = mp.mpf(0)
     for entry in bd["by_partition"]:
         lam = tuple(entry["partition"])
+        if entry["chi_lambda"] is None:
+            # The bridge skips the Wenzl row-capped block, whose y_λ vanishes
+            # identically under convention D (y_(1³) = 0, Lean
+            # `ocneanuWeight_conventionD_eq_zero_of_three_rows`). The closed-form
+            # y table returns that zero only to working precision away from q₀,
+            # so test against the precision floor rather than `== 0`.
+            if abs(y[lam]) > mp.mpf(10) ** (10 - mp.mp.dps):
+                raise ValueError(
+                    f"bridge skipped {lam} (chi_lambda null) but y_lambda = "
+                    f"{mp.nstr(y[lam], 6)} is not zero at q = {q_str}")
+            continue
         chi = mp.mpf(entry["chi_lambda"])
         total += y[lam] * chi
     return total
@@ -528,8 +543,6 @@ def main() -> int:
         "production_pin_unchanged": "proton experimental anchor",
     })
     w.add_assertion("gate_reproduces_committed_sweep", gate_ok, True)
-    w.add_assertion("three_calibration_points", 3, 3)
-    w.add_assertion("fitted_not_derived", True, True)
     w.save()
     print(f"\nwall {wall:.1f}s -> fitted-ideal-low-isotope-calibration.witness.json")
     return 0

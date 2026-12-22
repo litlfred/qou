@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-interface-band-between-isospin-weights"
   ],
   "leanRef": "qou:QOU.QBeta.GramSignature.interface_never_equals_isospin_weight",
+  "leanVerified": true,
   "text": "interface-never-realises-isospin-weight-proof.md",
   "provenance": "authored"
 }

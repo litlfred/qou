@@ -63,8 +63,8 @@
 
   * **`z_D(q) > 1/2` for every `q > 1`** (`zD_gt_half`), hence
     `1/2 − z_D(q) < 0` (`ladderPhaseCoeff_neg_at_zD`);
-  * **`z_C(q) < 1/2` for every `q > 1`** (`zC_lt_half`), hence
-    `1/2 − z_C(q) > 0` (`ladderPhaseCoeff_pos_at_zC`).
+  * **`z_C(q) < 1/2` for every `q > 1`** (`zCt_lt_half` at `t = √q`), hence
+    `1/2 − z_C(q) > 0` (`ladderPhaseCoeff_pos_at_zCt`).
 
   Both statements are true and were never in question.  What they establish
   is that the two conventions place the **ladder ansatz's phase** on

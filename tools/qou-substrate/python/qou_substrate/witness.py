@@ -68,6 +68,7 @@ from ._witness_io import (  # re-exported, incl. private names that callers read
     _TAKEOVER_OVERRIDE_ENV as _TAKEOVER_OVERRIDE_ENV,
     _check_producer_takeover as _check_producer_takeover,
     _mpf_strict_json_default as _mpf_strict_json_default,
+    _setdefault_provenance as _setdefault_provenance,
     _strip_ephemeral_fields as _strip_ephemeral_fields,
     _top_level_data_keys as _top_level_data_keys,
     _witness_builder_json_default as _witness_builder_json_default,
@@ -137,6 +138,9 @@ class WitnessBuilder:
     ):
         self.name = name
         self.engine = engine
+        # Declared serialisation precision (``set_output_dps``); None means
+        # the package OUTPUT_DPS. Bean qou-8zve.
+        self._output_dps: Optional[int] = None
         self.engine_version = engine_version or self._detect_version(engine)
         # `start_time` lets callers pre-stamp the duration baseline at
         # the *start* of an expensive computation, then construct the
@@ -185,6 +189,7 @@ class WitnessBuilder:
         self.description: Optional[str] = None
         self.content_block: Optional[str] = None
         self.audit_only: Optional[str] = None
+        self.fit_target: Optional[str] = None
         self.assertions: list[Assertion] = []
         self.parameters: dict[str, Any] = {}
         self.data: dict[str, Any] = {}
@@ -260,6 +265,25 @@ class WitnessBuilder:
         self.audit_only = report_path
         return self
 
+    def set_fit_target(self, inverted: str) -> "WitnessBuilder":
+        """Mark this witness as built from a FITTED target: its values were
+        obtained by inverting a measured value (e.g. solving for a coefficient
+        from CODATA masses), so they are targets, not predictions.
+
+        Distinct from :meth:`set_audit_only`, which only removes the witness
+        from the wiring orphan tally. ``scripts/check-fit-target-consumers.py``
+        refuses any production script that reads a ``fitTarget`` witness, or a
+        witness whose producer reads one (bean qou-cuur item c).
+
+        Parameters
+        ----------
+        inverted : str
+            What was inverted, in a sentence, e.g.
+            ``"Delta_lambda solved from CODATA nucleus masses"``.
+        """
+        self.fit_target = inverted
+        return self
+
     def add_assertion(
         self,
         name: str,
@@ -285,6 +309,17 @@ class WitnessBuilder:
     def add_data(self, key: str, value: Any) -> "WitnessBuilder":
         """Attach arbitrary computation data."""
         self.data[key] = value
+        return self
+
+    def set_output_dps(self, dps: int) -> "WitnessBuilder":
+        """Declare the digits values are serialised at, when not ``OUTPUT_DPS``.
+
+        ``precisionMetadata.output_dps`` records this; ``compute_dps`` is read
+        from the live ``mp.mp.dps`` at build time. Bean qou-8zve: the block
+        used to copy the package defaults (70/60) even when a producer ran
+        ``set_compute_dps(95)`` and serialised at 85.
+        """
+        self._output_dps = int(dps)
         return self
 
     def add_caveat(self, text: str) -> "WitnessBuilder":
@@ -336,6 +371,7 @@ class WitnessBuilder:
         "description",
         "contentBlock",
         "auditOnly",
+        "fitTarget",
         "engine",
         "engineVersion",
         "computedAt",
@@ -448,6 +484,8 @@ class WitnessBuilder:
                 builder.set_content_block(value)
             elif key == "auditOnly" and isinstance(value, str):
                 builder.set_audit_only(value)
+            elif key == "fitTarget" and isinstance(value, str):
+                builder.set_fit_target(value)
             elif key == "computation":
                 # ADOPT a value that is not simply the name; skip only the
                 # redundant case.
@@ -857,15 +895,28 @@ class WitnessBuilder:
         # Records the compute library's error floor so downstream
         # consumers know the truncation bound of every serialized value.
         try:
-            from qou_substrate.precision import (
-                COMPUTE_DPS, OUTPUT_DPS, PRECISION_GUARD,
-            )
-            witness["precisionMetadata"] = {
-                "compute_dps": COMPUTE_DPS,
-                "output_dps": OUTPUT_DPS,
-                "guard_digits": PRECISION_GUARD,
-                "truncation_bound": f"1e-{OUTPUT_DPS}",
+            from qou_substrate.precision import OUTPUT_DPS
+            import mpmath as _mpm
+            # The live working precision, not the package default: a producer
+            # that ran set_compute_dps(95) computed at 95 (bean qou-8zve).
+            _compute = int(_mpm.mp.dps)
+            _declared = self._output_dps if self._output_dps is not None else OUTPUT_DPS
+            # No serialised digit is better than the working precision: a
+            # producer that never raised mp.dps (15) or set it below the
+            # output precision cannot vouch for 60 digits. Cap the bound and
+            # keep the declared value beside it, so the gap is visible
+            # instead of a negative guard (bean qou-8zve follow-up).
+            _output = min(_declared, _compute)
+            pm = {
+                "compute_dps": _compute,
+                "output_dps": _output,
+                "guard_digits": _compute - _output,
+                "truncation_bound": f"1e-{_output}",
             }
+            if _output < _declared:
+                pm["output_dps_declared"] = _declared
+                pm["output_capped_by_compute"] = True
+            witness["precisionMetadata"] = pm
         except ImportError:
             pass
 
@@ -906,6 +957,8 @@ class WitnessBuilder:
             witness["contentBlock"] = self.content_block
         if self.audit_only:
             witness["auditOnly"] = self.audit_only
+        if self.fit_target:
+            witness["fitTarget"] = self.fit_target
         if self.parameters:
             witness["parameters"] = self.parameters
         # Surface accumulated upstream hashes in ``data`` so the drift
@@ -1275,6 +1328,7 @@ def q0_stamped(payload, anchor="proton", reason=None):
         out["q0AnchorReason"] = reason
     else:
         raise ValueError(f"unsupported anchor {anchor!r}")
+    _setdefault_provenance(out, sys._getframe(1).f_code.co_filename)
     return out
 
 

@@ -1,0 +1,626 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-2307.13670v1",
+ "source": {
+  "file": "arxiv-2307.13670v1.pdf",
+  "sha256": "5571040f461efac1eddca957c20aa18885ae01429a03864444cbf39f6aa2e3c6",
+  "bytes": 569187,
+  "pages": 24,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-19T14:40:55Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "2307.13670",
+   "version": "1",
+   "primary_class": "math.GT",
+   "stamp_date": "25 Jul 2023"
+  },
+  "doi": null,
+  "title": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2\u03c0i/(N+1/M)} and e^{2\u03c0i/N}",
+  "authors_raw": "QINGTAO CHEN AND SHENGMAO ZHU",
+  "title_lines": [
+   "ON THE ASYMPTOTIC EXPANSIONS OF VARIOUS QUANTUM",
+   "INVARIANTS II: THE COLORED JONES POLYNOMIAL OF TWIST",
+   "KNOTS AT THE ROOT OF UNITY e",
+   "2\u03c0\u221a\u22121",
+   "N+ 1",
+   "AND e",
+   "2\u03c0\u221a\u22121"
+  ],
+  "abstract": "This is the second article in a series devoted to the study of the asymptotic expansions of various quantum invariants related to the twist knots. In this article, following the method and results in [3], we present an asymptotic expansion formula for the colored Jones polynomial of twist knot Kp with p \u22656 at the root of unity e 2\u03c0\u221a\u22121 N+ 1 M with M \u22652. Furthermore, by taking the limit M \u2192+\u221e, we obtain an asymptotic expansion formula for the colored Jones polynomial of twist knots Kp with p \u22656 at the root of unity e 2\u03c0\u221a\u22121 N .",
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.25",
+   "Creator": "LaTeX with hyperref",
+   "CreationDate": "D:20230726005900Z"
+  },
+  "title_raw": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2\u03c0i/(N+1/M)} and e^{2\u03c0i/N}",
+  "title_source": "text",
+  "title_verified": false,
+  "title_evidence": {
+   "heading": "ON THE ASYMPTOTIC EXPANSIONS OF VARIOUS QUANTUM INVARIANTS II: THE COLORED JONES POLYNOMIAL OF TWIST KNOTS AT THE ROOT OF UNITY e AND e Contents Introduction Preliminaries Colored Jones polynomials of the twist knot K p Dilogarithm and Lobachevsky functions Quantum dilogrithm functions Saddle point",
+   "outline": "1. Introduction",
+   "text": "On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2\u03c0i/(N+1/M)} and e^{2\u03c0i/N}",
+   "corroborated_by": [],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Introduction",
+   "page": 2,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 1,
+   "title": "Preliminaries",
+   "page": 4,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Colored Jones polynomials of the twist knot Kp",
+   "page": 4,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "4"
+  },
+  {
+   "level": 2,
+   "title": "Dilogarithm and Lobachevsky functions",
+   "page": 5,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Quantum dilogrithm functions",
+   "page": 5,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "5"
+  },
+  {
+   "level": 2,
+   "title": "Saddle point method",
+   "page": 6,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Conventions and Notations",
+   "page": 7,
+   "source": "outline",
+   "number": "2.5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "7"
+  },
+  {
+   "level": 1,
+   "title": "Calculations of the potential function",
+   "page": 8,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Poisson summation formula",
+   "page": 11,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "11"
+  },
+  {
+   "level": 1,
+   "title": "Asymptotic expansion at the root of unity e2-1N+1M",
+   "page": 13,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "13"
+  },
+  {
+   "level": 1,
+   "title": "Asymptotic expansion at the root of unity e2-1N",
+   "page": 17,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "17"
+  },
+  {
+   "level": 1,
+   "title": "Related Questions",
+   "page": 23,
+   "source": "outline",
+   "number": "7",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "23"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 23,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "23"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Twist knot Kp example, K\u22121 = 41, K1 = 31, K2 = 52",
+   "page": 4,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "4"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "7",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "8",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "9",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "10",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "11",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "12",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "13",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "14",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "15",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "16",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "17",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "18",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "19",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "20",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "21",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "22",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "23",
+   "source": "printed",
+   "confidence": 0.85,
+   "evidence": [
+    "printed",
+    "contents"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "24",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 2,
+   "n_chars": 1282,
+   "n_words": 231,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-1-introduction",
+   "number": "1",
+   "title": "Introduction",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 4,
+   "n_chars": 4198,
+   "n_words": 898,
+   "label_start": "2",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-001-21-colored-jones-polynomials-of-the-twist-knot-k",
+   "number": "2.1",
+   "title": "Colored Jones polynomials of the twist knot Kp",
+   "level": 2,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 1429,
+   "n_words": 245,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "sec-002-2-preliminaries",
+   "number": "2",
+   "title": "Preliminaries",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 5,
+   "n_chars": 593,
+   "n_words": 122,
+   "label_start": "4",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-003-22-dilogarithm-and-lobachevsky-functions",
+   "number": "2.2",
+   "title": "Dilogarithm and Lobachevsky functions",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 849,
+   "n_words": 187,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "sec-004-23-quantum-dilogrithm-functions",
+   "number": "2.3",
+   "title": "Quantum dilogrithm functions",
+   "level": 2,
+   "page_start": 5,
+   "page_end": 6,
+   "n_chars": 1682,
+   "n_words": 460,
+   "label_start": "5",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-005-24-saddle-point-method",
+   "number": "2.4",
+   "title": "Saddle point method",
+   "level": 2,
+   "page_start": 6,
+   "page_end": 7,
+   "n_chars": 1631,
+   "n_words": 321,
+   "label_start": "6",
+   "label_end": "7"
+  },
+  {
+   "id": "sec-006-25-conventions-and-notations",
+   "number": "2.5",
+   "title": "Conventions and Notations",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 8,
+   "n_chars": 785,
+   "n_words": 184,
+   "label_start": "7",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-007-3-calculations-of-the-potential-function",
+   "number": "3",
+   "title": "Calculations of the potential function",
+   "level": 1,
+   "page_start": 8,
+   "page_end": 11,
+   "n_chars": 4267,
+   "n_words": 1297,
+   "label_start": "8",
+   "label_end": "11"
+  },
+  {
+   "id": "sec-008-4-poisson-summation-formula",
+   "number": "4",
+   "title": "Poisson summation formula",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 13,
+   "n_chars": 4548,
+   "n_words": 1121,
+   "label_start": "11",
+   "label_end": "13"
+  },
+  {
+   "id": "sec-009-5-asymptotic-expansion-at-the-root-of-unity-e2-1",
+   "number": "5",
+   "title": "Asymptotic expansion at the root of unity e2-1N+1M",
+   "level": 1,
+   "page_start": 13,
+   "page_end": 17,
+   "n_chars": 4533,
+   "n_words": 1237,
+   "label_start": "13",
+   "label_end": "17"
+  },
+  {
+   "id": "sec-010-6-asymptotic-expansion-at-the-root-of-unity-e2-1",
+   "number": "6",
+   "title": "Asymptotic expansion at the root of unity e2-1N",
+   "level": 1,
+   "page_start": 17,
+   "page_end": 23,
+   "n_chars": 8079,
+   "n_words": 1902,
+   "label_start": "17",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-011-7-related-questions",
+   "number": "7",
+   "title": "Related Questions",
+   "level": 1,
+   "page_start": 23,
+   "page_end": 23,
+   "n_chars": 1019,
+   "n_words": 193,
+   "label_start": "23",
+   "label_end": "23"
+  },
+  {
+   "id": "sec-012-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 23,
+   "page_end": 24,
+   "n_chars": 2743,
+   "n_words": 434,
+   "label_start": "23",
+   "label_end": "24"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 13,
+  "toc_inferred_entries": 0,
+  "figure_entries": 1,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 0,
+    "items": []
+   },
+   "found_not_listed": {
+    "count": 0,
+    "items": []
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 14,
+  "chars_total": 37638,
+  "furniture_lines_stripped": 0
+ }
+}

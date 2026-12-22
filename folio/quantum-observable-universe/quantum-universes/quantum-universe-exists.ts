@@ -7,7 +7,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "def:quantum-universe",
+    "def:quantum-universe", "def:quantum-universe-model",
     "ex:rigid-monoidal-vect",
   ],
   proofs: ["prf:quantum-universe-exists"],

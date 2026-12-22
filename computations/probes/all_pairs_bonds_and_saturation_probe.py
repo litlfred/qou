@@ -115,6 +115,7 @@ floor throughout is the stored f64 `y_lambda` table's precision.
 from __future__ import annotations
 
 import math
+import json
 import sys
 import warnings
 from pathlib import Path
@@ -132,6 +133,7 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
@@ -148,7 +150,7 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 30
+set_compute_dps(85)
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
 HF = float(_H)
@@ -323,7 +325,8 @@ def main() -> int:
     b2 = float(AME_B_DEUTERON_MEV_VALIDATION)
     b3h = float(AME_B_TRITIUM_MEV_VALIDATION)
     b3he = float(AME_B_HE3_MEV_VALIDATION)
-    L2 = 0.676821586741                       # 2H, its single p-n bond
+    _bonds_wit = json.loads((HERE / "binding_lp_with_inter_nucleon_bonds_probe.witness.json").read_text(encoding="utf-8"))
+    L2 = float(_bonds_wit["data"]["L_totals"]["deuteron"])  # 2H, its single p-n bond
     e_a, e_m = b2 / b3he, b3h / b3he
     out = {}
     print(f"     {'model':<18s} {'2H/3He':>18s} {'3H/3He':>18s}")

@@ -1,4 +1,4 @@
-# Bar-parity decomposition: sinh/cosh interpretation and the $c_k$ ladder
+**Bar-parity decomposition: sinh/cosh interpretation and the $c_k$ ladder**
 
 This is the algebraic core of the **sinh/cosh split** under the bar
 involution $\sigma$: any element — in particular $\log\Phi_b$ for the
@@ -23,7 +23,7 @@ The mathematical statement of the [bar-parity (sinh/cosh) decomposition](#prop:p
 **unconditional**; only this physical identification of the two parts invokes
 the conjecture.
 
-## Consequence for the $c_k$ ladder
+**Consequence for the $c_k$ ladder**
 
 Because the two parts live on the two archimedean saddles, a coefficient's
 **bar-parity predicts its anchor-behaviour**: bar-even coefficients are

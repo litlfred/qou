@@ -32,7 +32,8 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
-from _precision import fmt, set_compute_dps  # noqa: E402 — dps must rise before module constants
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402 — dps must rise before module constants
+set_compute_dps(85)
 import ast
 import json
 import sys
@@ -66,7 +67,7 @@ CHI_FILES = {
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
 B_AME = {
     "p":   mp.mpf(0), "n":   mp.mpf(0),
@@ -75,6 +76,7 @@ B_AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
+_AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 ZN = {_lab: _nuclide(_lab).zn for _lab in ("p", "n", "D", "T", "3He", "4He")}
 
@@ -191,6 +193,7 @@ def per_species_phi(sp, w_form="f2_over_qfact"):
 
 
 def main() -> int:
+    set_compute_dps(85)
     builder = WitnessBuilder("log-delta-per-depth-binding")
     builder.set_description(
         "Option (a) test: per-depth-stratified binding subtraction in "
@@ -251,9 +254,9 @@ def main() -> int:
         B_emp = B_AME[atom]
         ratio = mp.fabs(B_pred / B_emp) if B_emp != 0 else mp.mpf("nan")
         results[atom] = {
-            "B_pred": str(B_pred),
+            "B_pred": fmt(B_pred),
             "B_pred_sign": "+" if B_pred > 0 else "-",
-            "B_AME": str(B_emp),
+            "B_AME": fmt_datum(B_emp, _AME_SIG[atom]),
             # mpf -> output-precision string: float() here wrote a binary64
             # value into the witness (NO-FLOAT64 discipline).
             "abs_ratio": fmt(ratio),
@@ -309,11 +312,10 @@ def main() -> int:
 
     builder.add_assertion(
         "data_loaded",
-        computed=B_AME["D"],
-        # mpf, not a float literal: a binary64 `expected` is a raw-float64
-        # field in the witness and cannot represent the value it asserts.
-        expected=AME_B_DEUTERON_MEV_VALIDATION,
-        tolerance=mp.mpf("1e-10"),
+        computed=fmt_datum(B_AME["D"], 8),
+        # Record the input datum at its true 8 significant figures (qou-rj7d).
+        expected=fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+        tolerance="1e-10",
         unit="B(D) MeV",
         source="AME 2020",
     )

@@ -20,8 +20,16 @@ export default proposition({
     "wedderburn",
     "non-negative-integer",
   ],
-  lean: { ref: "qou:QOU.BraidKnot.LRCoefficientHecke" },
+  lean: {
+    ref: "qou:QOU.MassTheory.HeckeBranchingLR.hecke_littlewood_richardson_branching",
+    validation: "leanok",
+  },
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-16",
+      body: "Lean (bean qou-kolg): `QOU.MassTheory.HeckeBranchingLR.hecke_littlewood_richardson_branching` and `tits_parabolic_multiplicity_eq_lrCount` (`QOU/MassTheory/HeckeBranchingLittlewoodRichardson.lean`, Stage T2 over generic `[CommRing R]`, axioms propext, Classical.choice, Quot.sound only) construct computable Yamanouchi skew-tableau enumeration `lrCount` (proving non-negativity, containment/size vanishing, $c^\\mu_{\\mu,\\varnothing} = 1$, $H_3/H_4$ tables, and $c^{(3,2,1)}_{(2,1),(2,1)} = 2$), embed $H_{n_1}(q)$ and $H_{n_2}(q)$ as elementwise commuting parabolic subalgebras of $H_{n_1+n_2}(q)$ on `QOU.SchurWeyl.Hecke`, prove $q$-invariance of semisimple parabolic restriction multiplicities via Tits Laurent-character specialization, and verify $H_2(q) \\otimes H_1(q) \\hookrightarrow H_3(q)$ unconditionally.",
+    },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"The operator-valued Wenzl 1988 sub-lemma 2.1 ([Crystal R-matrix Sub-lemma 2.1: pole order of the seminormal diagonal entry](#prop:crystal-r-matrix-sub-lemma)) sums per $(\\mu, \\nu)$ block\"" },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring." },
     {

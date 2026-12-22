@@ -55,6 +55,21 @@
         "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
         "evidence": "Only change: the trailing sentence pointing forward to the transcribed Jones-Markov theorem (uniqueness, weights, Schur-Weyl vanishing) is removed; those were never part of this theorem. Statement unchanged.",
         "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "daeec55f37ef",
+          "ts": "2f192406de96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): restated 'Let R be a commutative ring, let q in R be a unit, and suppose 1 + q^2 is a unit' as 'Over any aether algebra R in which 1 + q^2 = q delta is a unit'; exact mathematical equivalence with HeckeTemperleyLieb.MarkovTraceRingLevel.markov_trace_ring_level preserved."
       }
     ]
   }

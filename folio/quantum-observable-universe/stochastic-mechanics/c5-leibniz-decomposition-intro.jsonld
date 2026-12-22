@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-c5-leibniz-decomposition-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:c5-leibniz-decomposition-intro",
+  "kind": "prose",
+  "title": "Leibniz bar decomposition of $c_5$",
+  "text": "c5-leibniz-decomposition-intro.md",
+  "provenance": "authored"
+}

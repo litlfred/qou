@@ -1,0 +1,18 @@
+{
+  "bib_key": "vakil-foag2023",
+  "author": "Ravi Vakil",
+  "exposition_exemplars": [
+    {
+      "locator": "§1.1 Motivation (pp. 23-25)",
+      "role": "section overview: motivation, bottleneck, approach",
+      "text": "Our motivation is as follows. We will be creating some new mathematical objects (such as schemes, and certain kinds of sheaves), and we expect them to act like objects we have seen before. [...] I will begin by telling you things you already know, and describing what is essential about the examples, in a way that we can abstract a more general definition.",
+      "quoted_by": "skills/local/section-overview.md"
+    },
+    {
+      "locator": "§1.1 Motivation (p. 25)",
+      "role": "concrete bottleneck that the new tool removes",
+      "text": "But if I cut up the manifolds in one way, and you cut them up in another, how do we know our resulting manifolds are the “same”? [...] instead, we should just show that they are “categorical products” and hence canonically the “same” (i.e., isomorphic). We will formalize this argument in §1.3.",
+      "quoted_by": "skills/local/section-overview.md"
+    }
+  ]
+}

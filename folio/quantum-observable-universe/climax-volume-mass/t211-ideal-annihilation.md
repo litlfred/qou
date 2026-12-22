@@ -1,10 +1,10 @@
-The torus knot $T_{2,11}$ claims Seifert genus $g = 5 > 4$ and represents the **first excluded generator** — the knot that would furnish a fourth lepton generation if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ ([genus-filtration ideal](#prop:genus-filtration-ideal)). The Hecke coefficient $a_{11}(u) = u^5 + 9u^4 + \cdots$ asserts degree $5 > 4$, forcing $a_{11} \in (u^5)$.
+The torus knot $T_{2,11}$ claims Seifert genus $g = 5 > 4$ and represents the **first excluded generator** — the knot that would extend the torus-knot generator set if embeddable. The algebraic mechanism originates in the Chebyshev overflow within the genus-filtration ideal $\mathfrak{I}_4 = (u^5)$ ([genus-filtration ideal](#prop:genus-filtration-ideal)). The Hecke coefficient $a_{11}(u) = u^5 + 9u^4 + \cdots$ asserts degree $5 > 4$, forcing $a_{11} \in (u^5)$.
 
 This remark maps the **consequences** of that algebraic annihilation across the jet bundle, shell structure, and symmetry group.
 
 ***
 
-## 1. Algebraic survival, physical death
+**1. Algebraic survival, physical death**
 
 The structural relations J-1, J-2 and J-4 below are relations of [the jet catalogue](#rem:vertex-algebra-jet-relations-catalogue), which are part of the [conjectured jet presentation](#conj:vertex-algebra-jet-presentation) and are not among the relations proved in [the proposition](#prop:vertex-algebra-jet-relations). Conditional on those relations holding at every level, the torus knot $T_{2,11}$ satisfies each of them; it behaves as a perfectly sound element of the Iwahori--Hecke algebra:
 
@@ -28,7 +28,7 @@ The bifurcation is severe: the Iwahori--Hecke algebra remains blind to the genus
 
 ***
 
-## 2. Behaviour on the jet bundle
+**2. Behaviour on the jet bundle**
 
 At each brane level $n$, the jet embedding and :refterm[descent]{#descent} strictly preserve the level-$n$ spectral ideal $\mathcal{I}_4^{(n)} = \{w \in H^{(n)}(q) : g(\hat{w}) > 4\}$:
 
@@ -50,7 +50,7 @@ It retains no transient component, yields no input to the obstruction $\kappa_n$
 
 ***
 
-## 3. No :refterm[descent]{#descent} to shells
+**3. No :refterm[descent]{#descent} to shells**
 
 The torus knot $T_{2,11}$ evaluates to:
 
@@ -66,7 +66,7 @@ $$
 
 ***
 
-## 4. No $S_{11}$ symmetry — crystallographic obstruction
+**4. No $S_{11}$ symmetry — crystallographic obstruction**
 
 The symmetry group of $T_{2,11}$ is **not** $S_{11}$ but the dihedral group:
 
@@ -101,7 +101,7 @@ For $T_{2,7}$ and $T_{2,9}$: the cyclic symmetry exceeds $S_5$ yet the Seifert g
 
 ***
 
-## 5. Skein interaction: modified crossing relation
+**5. Skein interaction: modified crossing relation**
 
 When $T_{2,11}$ surfaces as an $L_0$ intermediate in a Skein resolution of physical knots, the spectral filter projects it away. The physical Skein relation on $\Sigma_4$ reads:
 

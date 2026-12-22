@@ -19,6 +19,7 @@
   "cites": [
     "references/geckpfeiffer2000",
     "references/weibel1994",
+    "references/humphreys1990",
     "references/lux-szoke2003",
     "references/lux-pahlings2010"
   ],
@@ -31,7 +32,7 @@
     "e-infinity",
     "convergence"
   ],
-  "leanRef": "qou:QOU.BraidKnot.gb_spectral_sequence_filtration",
+  "leanRef": "qou:QOU.BraidKnot.gb_spectral_sequence_converges",
   "text": "gb-spectral-sequence.md",
   "provenance": "authored"
 }

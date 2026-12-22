@@ -1,0 +1,35 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "down-quark",
+ "label": "def:down-quark",
+ "symbol": "d",
+ "kind": "quark",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.downQuark",
+  "qou:QOU.StandardModel.Particles.StrandWeight.charge_downQuark"
+ ],
+ "word": null,
+ "charge": [
+  -1,
+  3
+ ],
+ "antiparticle": null,
+ "generation": 0,
+ "isospinWeight": -1,
+ "comparison": [],
+ "dictionary": {
+  "tex": "d",
+  "name": "down quark",
+  "family": "quark",
+  "rowKind": "strand-weight",
+  "idStatus": "Defined",
+  "note": "a strand of B3 with weight and generation; the antiquark is the CP image, dual weight plus mirror (ruling 2026-12-07); def:quark still says reversed crossings (stale)",
+  "block": "def:down-quark",
+  "weight2T3": -1,
+  "lean": [
+   "QOU.StandardModel.Particles.downQuark"
+  ],
+  "generation": 1,
+  "order": 21
+ }
+}

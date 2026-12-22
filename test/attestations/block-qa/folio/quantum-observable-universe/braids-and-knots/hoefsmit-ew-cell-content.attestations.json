@@ -72,6 +72,26 @@
         "reviewed_at": "2026-12-07T23:45:50.880Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "hoefsmit-ew-cell-content.lean:299 hoefsmit_ew_cell_content conjoins exactly items 1-4: carrier_strand_pairs_disjoint (disjoint pairs, union = Finset.Icc 1 6), PatternsPairwiseOrthogonal (idempotent, pairwise orthogonal for p≠p', sum of eight = 1), EWPhysicalProjectorsDecompose (six = 1 - E(sss) - E(aaa)), and components = 2, writhe = 2k for k∈{2,3,4}. Hypotheses: CommRing R, commutative R-algebra A, HeckeScalars (q*qi=1, d*(q+qi)=1) and IsHeckeGen s*s = (q-qi)s+1 for each of s1,s3,s5 (WeakSpectralCompleteness.lean:93-112); perCarrier true/false = d(s+qi), d(q-s) match e^s, e^a. No sorry/axiom. Multiplicities and T(2,2k) identification are explicitly excluded from the statement. Narrative proof explains the commuting-idempotent mechanism and matches."
+      },
+      {
+        "field_hash": {
+          "md": "54e49a4cbbd1",
+          "ts": "f52c9e90d750"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:kpc-review-D at 2026-12-07T23:45:50.880Z (md hash 6ee21db81e47) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:kpc-review-D",
+          "reviewed_at": "2026-12-07T23:45:50.880Z",
+          "md": "6ee21db81e47"
+        }
       }
     ],
     "milnor-amalgamated-flow": [

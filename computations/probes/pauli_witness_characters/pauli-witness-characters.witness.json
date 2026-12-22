@@ -1,0 +1,148 @@
+{
+  "preregistration": "docs/audits/2026-12-19-pauli-witness-characters-prereg.md",
+  "all_pass": true,
+  "checks": [
+    {
+      "Z": 0,
+      "N": 2,
+      "P1_P2": true
+    },
+    {
+      "Z": 1,
+      "N": 1,
+      "P1_P2": true
+    },
+    {
+      "Z": 2,
+      "N": 0,
+      "P1_P2": true
+    },
+    {
+      "Z": 0,
+      "N": 3,
+      "P1_P2": true
+    },
+    {
+      "Z": 1,
+      "N": 2,
+      "P1_P2": true
+    },
+    {
+      "Z": 2,
+      "N": 1,
+      "P1_P2": true
+    },
+    {
+      "Z": 3,
+      "N": 0,
+      "P1_P2": true
+    },
+    {
+      "Z": 0,
+      "N": 4,
+      "P1_P2": true
+    },
+    {
+      "Z": 1,
+      "N": 3,
+      "P1_P2": true
+    },
+    {
+      "Z": 2,
+      "N": 2,
+      "P1_P2": true
+    },
+    {
+      "Z": 3,
+      "N": 1,
+      "P1_P2": true
+    },
+    {
+      "Z": 4,
+      "N": 0,
+      "P1_P2": true
+    },
+    {
+      "Z": 0,
+      "N": 5,
+      "P1_P2": true
+    },
+    {
+      "Z": 1,
+      "N": 4,
+      "P1_P2": true
+    },
+    {
+      "Z": 2,
+      "N": 3,
+      "P1_P2": true
+    },
+    {
+      "Z": 3,
+      "N": 2,
+      "P1_P2": true
+    },
+    {
+      "Z": 4,
+      "N": 1,
+      "P1_P2": true
+    },
+    {
+      "Z": 5,
+      "N": 0,
+      "P1_P2": true
+    },
+    {
+      "Z": 0,
+      "N": 6,
+      "P1_P2": true
+    },
+    {
+      "Z": 1,
+      "N": 5,
+      "P1_P2": true
+    },
+    {
+      "Z": 2,
+      "N": 4,
+      "P1_P2": true
+    },
+    {
+      "Z": 3,
+      "N": 3,
+      "P1_P2": true
+    },
+    {
+      "Z": 4,
+      "N": 2,
+      "P1_P2": true
+    },
+    {
+      "Z": 5,
+      "N": 1,
+      "P1_P2": true
+    },
+    {
+      "Z": 6,
+      "N": 0,
+      "P1_P2": true
+    }
+  ],
+  "table": [
+    {
+      "nucleus": "4He",
+      "character_ratio": "1",
+      "recorded_projected": "0.8116336086"
+    },
+    {
+      "nucleus": "8Be",
+      "character_ratio": "1",
+      "recorded_projected": "0.368"
+    },
+    {
+      "nucleus": "12C",
+      "character_ratio": "1",
+      "recorded_projected": "0.129"
+    }
+  ]
+}

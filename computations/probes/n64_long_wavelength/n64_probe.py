@@ -10,6 +10,7 @@ T6: mpmath at the proton pin string; only numeric line.
 Run: python3 -I n64_probe.py   (sympy, mpmath; no floats in T2-T5)
 """
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 from pathlib import Path
 from itertools import permutations
@@ -177,11 +178,11 @@ if __name__ == "__main__":
     ok5, rows5 = t5()
     ok234, rows234 = t2_t3_t4()
     res = {"T5_all": ok5, "T5": rows5, "T2_T3_T4_all": ok234, "T2_T3_T4": rows234, "T6": t6()}
-    json.dump(res, open(sys.argv[1] if len(sys.argv) > 1 else "n64_results.json", "w"), indent=1)
+    json.dump(res, open(sys.argv[1] if len(sys.argv) > 1 else "n64_results.json", "w"), indent=1, default=_mpf_strict_json_default)
     print("T5 all:", ok5)
     for r in rows5:
         print("  ", r)
     print("T2/T3/T4 all:", ok234)
     for r in rows234:
         print("  ", r)
-    print("T6:", json.dumps(res["T6"], indent=1))
+    print("T6:", json.dumps(res["T6"], indent=1, default=_mpf_strict_json_default))

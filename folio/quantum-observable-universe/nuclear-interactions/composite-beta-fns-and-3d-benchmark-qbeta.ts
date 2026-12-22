@@ -4,6 +4,9 @@ export default conjecture({
   label: "conj:composite-beta-fns-and-3d-benchmark-qbeta",
   title:
     "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling",
+  lean: {
+    ref: "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass",
+  },
   uses: [
     "thm:composite-beta-shape-and-benchmark-upgrade",
     "prop:fcc-gamow-teller-selection",

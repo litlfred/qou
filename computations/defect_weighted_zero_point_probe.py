@@ -21,14 +21,22 @@ Tier: shape-probe; verdict scope-(a) either way; nothing wired.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402
-from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
 import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+_REPO = Path(__file__).resolve().parent.parent
+if str(_REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
+
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
 import mpmath as mp
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 from phase5_n8_dim_q_table import hook_lengths  # noqa: E402
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
@@ -39,9 +47,8 @@ from chi_free_via_lr import chi_free_lr  # noqa: E402
 # the LR route enumerates O(3^A) tuples.
 from chi_free_via_frobenius import chi_free_frobenius  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
 
-COMPUTE_DPS = 70
+COMPUTE_DPS = 85
 DPS = 50
 WITNESS_IN = Path(__file__).with_name("binding-bar-even-odd-probe.witness.json")
 ISOTOPES = {_lab: _nuclide(_lab).zn for _lab in ("2H", "3H", "3He", "4He")}  # iso -> (Z, N)
@@ -63,7 +70,7 @@ def dim_q_numeric(lam: tuple[int, ...], q0: mp.mpf) -> mp.mpf:
 
 def main() -> int:
     start = time.monotonic()
-    mp.mp.dps = COMPUTE_DPS
+    set_compute_dps(COMPUTE_DPS)
     src = json.loads(WITNESS_IN.read_text())
     q0 = mp.mpf(src["constants"]["q_0"])
     e0 = mp.mpf(src["constants"]["E0_MeV"])
@@ -75,7 +82,7 @@ def main() -> int:
         _, _, chi_atom, _ = tr_m_atom_zn(z, nn, dps=COMPUTE_DPS)
         chi_free = chi_free_frobenius(z, nn, dps=COMPUTE_DPS)
         n = 3 * (z + nn)
-        y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, Q0).items()}
+        y = {tuple(k): mp.mpf(str(v)) for k, v in y_lambda_at(n, q0).items()}
         w = {lam: y[lam] * (chi_free.get(lam, mp.mpf(0)) - chi_atom.get(lam, mp.mpf(0)))
              for lam in y}
         zabs = mp.fsum(abs(v) for v in w.values())
@@ -90,13 +97,13 @@ def main() -> int:
             "Z": z, "N": nn, "strands": n,
             "E_defect_info_MeV": mp.nstr(e_def, DPS),
             "residual_raw_MeV": mp.nstr(r_raw, DPS),
-            "ratio": mp.nstr(ratio, mp.mp.dps) if ratio is not None else None,
+            "ratio": mp.nstr(ratio, DPS) if ratio is not None else None,
         }
         print(f"  {iso:4s}|  {float(e_def):10.3f}     |  {float(r_raw):10.3f}          |  "
               f"{float(ratio):8.3f}" if ratio is not None else f"  {iso}: r_raw = 0")
 
     tracks = bool(ratios_list
-                  and all(mp.mpf("0.5") <= r <= mp.mpf(2) for r in ratios_list))
+                  and all(mp.mpf(1) / mp.mpf(2) <= r <= mp.mpf(2) for r in ratios_list))
     print(f"\n  defect-weighted info candidate tracks r_raw (all in [0.5,2]): {tracks}")
 
     witness = {
@@ -114,10 +121,18 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     from witness_base import WitnessBuilder  # noqa: E402
-    out = WitnessBuilder.wrap_legacy(
+    _payload = WitnessBuilder.wrap_legacy(
         "defect-weighted-zero-point-probe", witness,
         script_path=__file__, engine="mpmath", start_time=start,
-    ).save()
+    ).build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    out = atomic_write_json(
+        Path(__file__).with_name("defect-weighted-zero-point-probe.witness.json"),
+        _payload,
+    )
     print(f"\n  Witness: {out}")
     return 0
 

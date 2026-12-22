@@ -42,5 +42,9 @@
   "max_abs_diff_vs_column_engine_M1_to_M7": "0.0"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "scriptFile": "junction_transfer_table_probe.py",
+ "scriptHash": "559884d0a1e3",
+ "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
 }

@@ -172,5 +172,13 @@
    ]
   }
  ],
- "statement": "For nucleus words with fixed writhes and length parities, the two-row block traces T_{lambda,k} = tr_lambda(x^k) satisfy exactly floor(A/2) linear relations per k (Weyl character jets at the order-4 element of SU(2)) and are polynomials in e_1..e_A of the nucleon p21 traces; the spectral coordinates lie on an A-dimensional affine space (Spec of Q(q)[e_1..e_A]), embedded as the graph of Phi. Checked A = 2, 3, 4; Groebner elimination agrees at A = 2."
+ "statement": "For nucleus words with fixed writhes and length parities, the two-row block traces T_{lambda,k} = tr_lambda(x^k) satisfy exactly floor(A/2) linear relations per k (Weyl character jets at the order-4 element of SU(2)) and are polynomials in e_1..e_A of the nucleon p21 traces; the spectral coordinates lie on an A-dimensional affine space (Spec of Q(q)[e_1..e_A]), embedded as the graph of Phi. Checked A = 2, 3, 4; Groebner elimination agrees at A = 2.",
+ "scriptFile": "spectral_variety.py",
+ "scriptHash": "d7da8ad6dd11",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "95c4efb43bf8d65767f1170ddab2867af06b59d2",
+ "engine": "python",
+ "computedAt": "2026-12-19T11:53:00.144684+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

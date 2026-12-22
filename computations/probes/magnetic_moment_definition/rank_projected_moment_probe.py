@@ -14,6 +14,7 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]))  # computations/
 import _path_bridge  # noqa: E402, F401
 from q_parameter import Q_MP  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (qou-rlqb)
 
 mp.dps = 50
 
@@ -132,7 +133,7 @@ def run(qv, sval, qiso):
 
 q0 = +Q_MP  # proton pin (package constant, rounded to mp.dps)
 d = ((q0**3 - q0**-3)/(q0 - 1/q0)) / (q0 + 1/q0)**2
-MU_R = mpf("2.79284734463") / mpf("-1.91304276")
+MU_R = mpf(_codata_value("proton mag. mom. to nuclear magneton ratio")) / mpf(_codata_value("neutron mag. mom. to nuclear magneton ratio"))
 GA = mpf("1.2754")
 
 print("sanity q = 1:")

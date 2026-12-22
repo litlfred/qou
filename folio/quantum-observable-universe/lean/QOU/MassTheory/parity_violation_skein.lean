@@ -10,7 +10,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # QOU.Archimedean.parity_violation_skein
 
-Content block: `predicted-spectra/parity-violation-skein`.
+Content block: `particles-defined/parity-violation-skein`.
 
 `parity_violation_skein_of_hecke` derives the proposition from the Hecke
 relation over any ordered commutative ring (ring-first). The older
@@ -136,23 +136,23 @@ variable {R : Type*} [CommRing R]
 
 /-- Coefficients of `[L₊]` and `[L₋]` in the Skein relation
     `q[L₊] − q⁻¹[L₋] = (q^{1/2} − q^{-1/2})[L₀]`, for a unit `q`. -/
--- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+-- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 def skeinCoeffs (q : Rˣ) : R × R := ((q : R), -((q⁻¹ : Rˣ) : R))
 
 /-- The mirror `𝒫 : L₊ ↔ L₋` swaps the two crossing coefficients and leaves
     the smoothing `L₀` alone. -/
--- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+-- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 def skeinMirror (v : R × R) : R × R := (v.2, v.1)
 
 /-- Parity invariance: the mirrored relation is a consequence of the
     original, i.e. its crossing coefficients are proportional to the original ones. -/
--- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+-- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 def SkeinParityInvariant (q : Rˣ) : Prop :=
   ∃ c : R, skeinMirror (skeinCoeffs q) = c • skeinCoeffs q
 
 /-- Over any commutative ring: parity invariant iff `q⁴ = 1` (the common
     factor is `c = −q⁻²` from `L₊` and `c = −q²` from `L₋`). -/
--- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+-- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 theorem skeinParityInvariant_iff_pow_four (q : Rˣ) :
     SkeinParityInvariant q ↔ (q : R) ^ 4 = 1 := by
   have hqi : ((q⁻¹ : Rˣ) : R) * q = 1 := q.inv_mul
@@ -175,7 +175,7 @@ theorem skeinParityInvariant_iff_pow_four (q : Rˣ) :
     · linear_combination -(q : R) * hqi
 
 /-- On the positive ray of an ordered ring: parity invariant iff `q = 1`. -/
--- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+-- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 theorem skeinParityInvariant_iff_eq_one [LinearOrder R] [IsStrictOrderedRing R]
     (q : Rˣ) (hq : 0 < (q : R)) : SkeinParityInvariant q ↔ (q : R) = 1 := by
   rw [skeinParityInvariant_iff_pow_four q, pow_eq_one_iff_of_nonneg hq.le (by norm_num)]
@@ -189,7 +189,7 @@ variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 /-- The Hecke relation `σ² = (q − q⁻¹)σ + 1` is `(σ − q)(σ + q⁻¹) = 0`:
     the eigenvalues of `σ` are `q` and `−q⁻¹`. -/
--- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+-- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 theorem hecke_relation_iff_factored (q : Rˣ) (s : A) :
     s * s = ((q : R) - ((q⁻¹ : Rˣ) : R)) • s + 1 ↔
       (s - algebraMap R A q) * (s + algebraMap R A ((q⁻¹ : Rˣ) : R)) = 0 := by
@@ -202,7 +202,7 @@ theorem hecke_relation_iff_factored (q : Rˣ) (s : A) :
 
 /-- The mirror `σ ↦ σ⁻¹` carries the Hecke relation at `q` to the Hecke
     relation at `q⁻¹` (eigenvalues `q⁻¹` and `−q`). -/
--- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+-- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 theorem hecke_inverse_relation (q : Rˣ) (u : Aˣ)
     (hu : (u : A) * u = ((q : R) - ((q⁻¹ : Rˣ) : R)) • (u : A) + 1) :
     ((u⁻¹ : Aˣ) : A) * ((u⁻¹ : Aˣ) : A)
@@ -226,7 +226,7 @@ end HeckeMirror
     its mirror `σ⁻¹` satisfies the Hecke relation at `q⁻¹`; and the Skein
     relation is parity invariant iff `q = 1`. Replaces `parity_violation_skein`,
     whose three conjuncts were fields of `ParityViolationSkeinContext`. -/
--- Ref: [leitner2026] predicted-spectra/parity-violation-skein-proof.md
+-- Ref: [leitner2026] particles-defined/parity-violation-skein-proof.md
 theorem parity_violation_skein_of_hecke {R A : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] [Ring A] [Algebra R A] (q : Rˣ) (hq : 0 < (q : R)) (σ : Aˣ)
     (hσ : (σ : A) * σ = ((q : R) - ((q⁻¹ : Rˣ) : R)) • (σ : A) + 1) :

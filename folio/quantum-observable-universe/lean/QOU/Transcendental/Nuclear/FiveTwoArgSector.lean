@@ -80,6 +80,8 @@ Archimedean step: T2 branchInt_eq_zero_of_roots
 Per-theorem strangler (shard S1-nuclear): the real-algebraic core (§3: `sq_gap`,
 `one_lt_normSq`, `sa_lt_cb`) is in `QOU.Core.FiveTwoArgSector` over an ordered commutative
 ring; this file keeps the arguments, the branch window and the complex wrappers.
+
+Archimedean step: T3 `branchInt_eq_zero_of_window`. The remaining 5 statement(s) of this file are one per module in the `FiveTwoArgSector/` chain; import `QOU.Transcendental.Nuclear.FiveTwoArgSector.BranchIntEqZeroOfRoots` for all of them.
 -/
 
 namespace QOU.QBeta.FiveTwoDeformedSaddle
@@ -102,65 +104,7 @@ theorem branchInt_eq_zero_of_window {S φ : ℝ} {k : ℤ}
   have hkz : |k| < 1 := by exact_mod_cast hk
   exact Int.abs_lt_one_iff.mp hkz
 
-/-- **The window, from the sector data.**
-
-`a₁` is the argument at the positive real root, confined to `(−π/2, 0)` because
-that root has modulus `< 1`. `a₃` is nonnegative. `a₂` is free — except when
-`φ > π/2`, which is exactly where the slack below `φ − 2π` runs out. -/
-theorem sum_window {a₁ a₂ a₃ φ : ℝ} (hφ0 : 0 ≤ φ) (hφπ : φ < π)
-    (h1lo : -(π / 2) < a₁) (h1hi : a₁ < 0)
-    (h2lo : -π < a₂) (h2hi : a₂ ≤ π)
-    (h3lo : 0 ≤ a₃) (h3hi : a₃ ≤ π)
-    (hbig : π / 2 < φ → 0 ≤ a₂) :
-    φ - 2 * π < a₁ + a₂ + a₃ ∧ a₁ + a₂ + a₃ < φ + 2 * π := by
-  refine ⟨?_, by linarith⟩
-  rcases le_or_gt φ (π / 2) with h | h
-  · linarith
-  · have := hbig h; linarith
-
-/-- **The pinning, from the sector data.** Compare
-`branchDiff_eq_zero_of_continuousOn`, which needs continuity plus a base point,
-and `branchInt_eq_zero_of_arg_structure`, which needs Route 27's three
-inequalities: this needs neither. -/
-theorem branchInt_eq_zero_of_sector {a₁ a₂ a₃ φ : ℝ} {k : ℤ}
-    (hφ0 : 0 ≤ φ) (hφπ : φ < π)
-    (h1lo : -(π / 2) < a₁) (h1hi : a₁ < 0)
-    (h2lo : -π < a₂) (h2hi : a₂ ≤ π)
-    (h3lo : 0 ≤ a₃) (h3hi : a₃ ≤ π)
-    (hbig : π / 2 < φ → 0 ≤ a₂)
-    (h : a₁ + a₂ + a₃ = φ + 2 * π * k) : k = 0 :=
-  let ⟨hlo, hhi⟩ := sum_window hφ0 hφπ h1lo h1hi h2lo h2hi h3lo h3hi hbig
-  branchInt_eq_zero_of_window hlo hhi h
-
 /-! ### 2. The two argument inputs -/
-
-/-- **The positive real root lands in the open right half plane.**
-
-If `y₁ = t` is real with `0 < t < 1` and `x` sits on the unit circle with
-`Im x > 0`, then `1 − t·x` has positive real part — because `‖t·x‖ = t < 1` — and
-negative imaginary part, so its argument lies in `(−π/2, 0)`.
-
-This is the only use of `y₁ < 1`, and it is what replaces Route 27's measured
-minimum `−1.4077` against `−π/2`. -/
-theorem arg_pos_real_root {x : ℂ} {t : ℝ}
-    (hxim : 0 < x.im) (hxnorm : x.re ^ 2 + x.im ^ 2 = 1) (ht0 : 0 < t) (ht1 : t < 1) :
-    -(π / 2) < (1 - (t : ℂ) * x).arg ∧ (1 - (t : ℂ) * x).arg < 0 := by
-  have hxre : x.re ≤ 1 := by nlinarith
-  have him : (1 - (t : ℂ) * x).im < 0 := by
-    simp only [Complex.sub_im, Complex.one_im, Complex.mul_im, Complex.ofReal_re,
-      Complex.ofReal_im, zero_mul, add_zero, zero_sub, neg_lt_zero]
-    positivity
-  have hre : 0 < (1 - (t : ℂ) * x).re := by
-    simp only [Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.ofReal_re,
-      Complex.ofReal_im, zero_mul, sub_zero, sub_pos]
-    nlinarith
-  refine ⟨?_, Complex.arg_neg_iff.mpr him⟩
-  exact (abs_lt.mp (Complex.abs_arg_lt_pi_div_two_iff.mpr (Or.inl hre))).1
-
-/-- **A root pushed into the closed lower half plane gives a nonnegative
-argument.** -/
-theorem arg_nonneg_of_im_nonpos {z : ℂ} (h : z.im ≤ 0) : 0 ≤ (1 - z).arg :=
-  Complex.arg_nonneg_iff.mpr (by simpa using h)
 
 /-! ### 3. The real-algebraic core
 
@@ -181,25 +125,6 @@ theorem im_mul_conj_root_neg {x y : ℂ} (hyim : 0 < y.im) (hxim : 0 < x.im)
     simp [Complex.mul_im]; ring
   rw [hcomp, sub_neg]
   exact sa_lt_cb hyim hxim rfl h1 h2 hxnorm
-
-/-- **The pinning, with the sector hypotheses discharged from the root data.**
-
-`t` is the positive real root, `y₂` and `y₃` the other two. Only two facts about
-them are used: `y₃` is pushed into the closed lower half plane by `x`, and — when
-`φ > π/2` — so is `y₂`. -/
-theorem branchInt_eq_zero_of_roots {x : ℂ} {t : ℝ} {y₂ y₃ : ℂ} {φ : ℝ} {k : ℤ}
-    (hxim : 0 < x.im) (hxnorm : x.re ^ 2 + x.im ^ 2 = 1)
-    (ht0 : 0 < t) (ht1 : t < 1)
-    (h3 : (x * y₃).im ≤ 0)
-    (hbig : π / 2 < φ → (x * y₂).im ≤ 0)
-    (hφ0 : 0 ≤ φ) (hφπ : φ < π)
-    (h : (1 - (t : ℂ) * x).arg + (1 - x * y₂).arg + (1 - x * y₃).arg = φ + 2 * π * k) :
-    k = 0 := by
-  obtain ⟨h1lo, h1hi⟩ := arg_pos_real_root hxim hxnorm ht0 ht1
-  exact branchInt_eq_zero_of_sector hφ0 hφπ h1lo h1hi
-    (Complex.neg_pi_lt_arg _) (Complex.arg_le_pi _)
-    (arg_nonneg_of_im_nonpos h3) (Complex.arg_le_pi _)
-    (fun hb => arg_nonneg_of_im_nonpos (hbig hb)) h
 
 /-! ### 5. Non-vacuity -/
 

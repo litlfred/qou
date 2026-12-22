@@ -9,6 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   proofs: ["prf:exact-two-loop-qcd-upward-compression"],
+  tracking: ["qou-nm1o"],
   uses: [
     "def:aether-parameter",
     "def:gauge-action-groupoid",
@@ -16,6 +17,12 @@ export default proposition({
   cites: [
     "caswell1974",
     "chetyrkin-kniehl-steinhauser1997",
+    "gross-wilczek1973",
+    "politzer1973",
+    "jones1974",
+    "gardi-grunberg-karliner1998",
+    "vanritbergen-vermaseren-larin1997",
+    "czakon2005",
   ],
   tags: [
     "appendix",
@@ -24,12 +31,27 @@ export default proposition({
     "renormalization-group",
     "asymptotic-freedom",
   ],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/strong_coupling_upward_rg_probe.py",
+    witness:
+      "computations/standard_model/strong-coupling-upward-rg-audit.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",
       date: "2026-12-09",
       body:
         "Wave-6 Sector 2 (bean qou-w6s2; Sector III Ops #3, #11-#13): algebraic beta cascade, 2/23 heavy-quark threshold suppression, upward relative/quadratic uncertainty compression, and [3]_q + (1 - q^{-2}) = q^2 + 2 Type-B reflection identity formalized at Stage T2 over [CommRing R] in QOU/StandardModel/StrongCouplingBetaCascade.lean (strong_coupling_beta_cascade_master, cks_two_loop_upward_matching_diff; 0 sorry, 0 Matrix, 0 [Field], 0 Real). Single Archimedean derivative step HasDerivAt (fun x => x - r * Real.log (1 + x / r)) (u / (u + r)) u formalized in Stage-T5 QOU/Transcendental/StandardModel/QCDTwoLoopExactIntegralReal.lean (qcdTwoLoopExactPotential_hasDerivAt, per-theorem debt = 0). Backed by 85-dps zero-float64 closed-form Lambert-W_{-1} witness computations/standard_model/strong-coupling-upward-rg-audit.witness.json (computations/standard_model/strong_coupling_upward_rg_probe.py, selected = none).",
+    },
+    {
+      kind: "caveat",
+      date: "2026-12-18",
+      body:
+        "Lean coverage, after an independent proof-narrative-lean-equiv review returned warn. The master theorem strong_coupling_beta_cascade_master now carries every algebraic clause of items 1, 2 and 4: positivity for 0 <= N_f <= 8, the decrements 2 and 19, the CKS step (from the matching relation, a cited input, chetyrkin-kniehl-steinhauser1997), [3]_q + (1 - q^{-2}) = q^2 + 2, and the quotient form in cleared shape (dressed_scale_cleared_quotient: Lam [3]_q^2 = (q^2 + 2) m_p). In item 3 only the derivative Phi'(u) = u/(u + r) is in Lean. The integrated identity and the Lambert-W_{-1} inversion are cited (gardi-grunberg-karliner1998) and checked numerically by the 85-dps witness. They are not stated in Lean. Likewise the CKS decoupling relation of item 2 (vanishing one-loop jump, two-loop coefficient 11/72) is a cited input taken as the Lean hypothesis hmatch. Lean formalisation of the item-3 steps and of the CKS relation is tracked by bean qou-nm1o.",
     },
   ],
 });

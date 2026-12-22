@@ -25,6 +25,7 @@
     "frobenius-test",
     "two-bridge-link"
   ],
+  "leanRef": "qou:QOU.BraidsAndKnots.BraidPrimeRingFirst.stern_brocot_not_conj",
   "text": "braid-prime-tests-interpretation-remark.md",
   "provenance": "authored"
 }

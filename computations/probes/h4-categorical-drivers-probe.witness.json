@@ -41,7 +41,7 @@
     "reproduce": "python3 -u computations/probes/h4_categorical_drivers_probe.py"
   },
   "description": "Probe of which of the 13 canonical drivers (per `docs/audits/2026-05-23-lambda-scale-canonical-unification.md`) reproduces the empirical α ≈ 1.011 h⁴ residual identified by `lambda_scale_refinement_h4_correction_bring.py`. The h² concrete test established that Bring color-tube and canonical+Yekutieli are categorically distinct (h² coefficients 6 vs 3/4 − G), so the +α·h⁴ correction is additive to the Bring base. This probe tests 7 candidate drivers (iterated compact-q-dilog, Φ_q power series, Rogers Li_2^q, 6j Biedenharn-Elliott, MacMahon partition algebra, Lobachevsky-Catalan G², KLR crystal-graph positivity) without empirical fitting.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 80,
     "q_0_50dps": "1.1099785827513808075916690956107688798744991218736",

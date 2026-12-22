@@ -1,6 +1,6 @@
 This remark records the computation, interpretation, $q$-dependence, witness, and homological cross-link for [Some functional of the Wedderburn-weighted Hoefsmit character data at $q_0$ carries nuclear shell structure](#conj:magic-numbers-from-q).
 
-## Computation
+**Computation**
 
 The Hoefsmit seminormal matrix for partition $\lambda$ at generator $g$ has block-diagonal structure:
 
@@ -11,13 +11,13 @@ This structure yields $O(d)$ matrix--vector cost per crossing instead of $O(d^3)
 
 Compute the nuclear character at each $Z$ by multiplying crossing matrices through the full atomic braid $\mathcal{N}(Z, Z)$. This includes intra-nucleon $\mathcal{B}_3 \times \text{quarks}$, inter-nucleon pp/nn/pn crossings, and electron pe crossings using both generators.
 
-## Interpretation
+**Interpretation**
 
 The forward second difference $\delta^2 \Phi$ measures the extra binding from adding one nucleon at $Z$ compared to the trend. At magic $Z$, the per-partition characters have enhanced coherence. The Wedderburn-weighted traces align to produce a positive $\delta^2$ peak. Between magic numbers, the characters decohere.
 
 The declining amplitude ($+33.2$ at $Z = 8$, $+20.4$ at $Z = 20$, $+4.4$ at $Z = 28$) reflects the hierarchical resolution. Magic $8$ is fully resolved at $k = 3$ (3 partitions). Magic $28$ requires $k \geq 7$ (15 partitions) for resolution. Higher magic numbers ($50, 82, 126$) would require $k \geq 12$ where partition dimensions exceed current computational limits.
 
-## Dependence on $q$
+**Dependence on $q$**
 
 All quantities are functions of the aether parameter $q$:
 
@@ -27,10 +27,14 @@ All quantities are functions of the aether parameter $q$:
 
 At $q = 1$ (the classical limit), all $[\rho]_q \to \rho$, $w_\lambda \to \dim(\lambda)^2/k!$, and the magic number signal vanishes. There is no quantum deformation and no shell closure. The magic numbers are a quantum effect that exists only for $q \neq 1$.
 
-## Witness
+**Witness**
 
 The second difference $\delta^2 \Phi(Z)$ is computed for $Z = 1\ldots 30$ at $K = 10$ by a block-diagonal optimised computation.
 
-## Cross-link: homological route past the $K = 12$ barrier
+**Cross-link: homological route past the $K = 12$ barrier**
 
 The Hoefsmit-seminormal pipeline above terminates at $K = 10$. The [homological shell-condensation conjecture](#conj:homological-shell-condensation) provides a $K$-independent algebraic-geometry route. The magic ladder $\{2, 8, 20, 28, 50, 82, 126\}$ is read off the collapse of a Białynicki–Birula spectral sequence at $E_2$, with no matrix evaluation required.
+
+**Spin-orbit route: what one ribbon can and cannot do**
+
+The magic ladder itself is a counting fact: three oscillator closures, then four closures that each move the top level $j = N + \tfrac12$ of shell $N$ onto shell $N-1$ ([the spin-orbit ladder and the single-ribbon exclusion](#prop:spin-orbit-ladder-ribbon-exclusion)). Any functional that carries shell structure must therefore produce, from $q$, a spin-orbit strength $C$ and an orbit-orbit strength $D$ that do this. Ordering alone asks little. The set of $(C, D)$ that keeps the seven groups in order is an open polygon with seven rational corners, and it reaches arbitrarily close to $C = D = 0$. The demand that matters is that the seven largest gaps fall at the magic numbers. Along the single-ribbon line $C = 2D$, an exact scan of $-\tfrac12 \le D < 0$ finds no strength that meets it; the best is five of seven. So $28, 50, 82, 126$ need a spin-orbit strength that does not come from the orbit-orbit term alone.

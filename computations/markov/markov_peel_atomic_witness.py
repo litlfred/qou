@@ -342,6 +342,15 @@ def main() -> int:
         "incremental_reduced_element + tr_M_element(simplify=False)",
     )
     w.add_data("results", rows)
+    # The A=1 rows are the only ones with an exact gate against the bridge;
+    # record them as assertions so the witness is not vacuous (qou-vfy1).
+    for row in rows:
+        if row.get("A") == 1 and row.get("bridge_witness_value") is not None:
+            w.add_assertion(
+                f"{row['atom']}: tr_M(q0) equals the Hoefsmit+Wenzl bridge (A=1)",
+                row["tr_M_at_q0"], row["bridge_witness_value"],
+                tolerance=mpmath.nstr(mpmath.mpf(10) ** -(mpmath.mp.dps - 5), 3),
+            )
     w.add_data("bridge_witness_compared",
                 "atomic-tr-m-mpfr-50dps.witness.json")
     out_path = w.save()

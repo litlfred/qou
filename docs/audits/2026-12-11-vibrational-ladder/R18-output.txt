@@ -1,0 +1,12 @@
+s=0 order ['p1', 'p2', 'e1', 'e2'] word [0, 1, 1, 1, 2, 0, 2, 0, 1, 2] len 10 -> W1 L=5, W2 hdeg=5, W3 total=21
+s=1 order ['p1', 'e1', 'p2', 'e2'] word [0, 1, 2, 0, 1, 1, 2, 0, 1, 2] len 10 -> W1 L=4, W2 hdeg=4, W3 total=14
+s=2 order ['p1', 'e1', 'e2', 'p2'] word [0, 1, 2, 2, 0, 1, 2, 1, 0, 1] len 10 -> W1 L=4, W2 hdeg=4, W3 total=11
+  atoms in order s=0: word [0, 1, 1, 2] -> (1, 1, 1)
+  atoms in order s=1: word [0, 2] -> (0, 0, 0)
+  atoms in order s=2: word [0, 2] -> (0, 0, 0)
+W1 (primary): W(0,1,2) = 5,4,4, atoms 0; T0 well at s=1: FAIL
+   Delta = -1/8 = -0.1250 vs 1.994 miss -106.3 % not read (T0 failed); info vs 2.078: -106.0 %
+W2: W(0,1,2) = 5,4,4, atoms 0; T0 well at s=1: FAIL
+   Delta = -1/8 = -0.1250 vs 1.994 miss -106.3 % not read (T0 failed); info vs 2.078: -106.0 %
+W3: W(0,1,2) = 21,14,11, atoms 0; T0 well at s=1: FAIL
+   Delta = -1/7 = -0.1429 vs 1.994 miss -107.2 % not read (T0 failed); info vs 2.078: -106.9 %

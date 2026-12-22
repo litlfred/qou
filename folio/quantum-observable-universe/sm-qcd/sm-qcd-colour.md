@@ -1,0 +1,3 @@
+**Colour and gluons.** Each quark comes in three colours. The symmetry that rotates the three colours into each other is $\mathrm{SU}(3)$, and making it local, as in QED, forces carriers to exist: the gluons. There are eight, one for each independent way to change or compare colours ($3 \times 3 = 9$, less the one colourless combination). Unlike the photon, a gluon carries colour, so gluons attract each other and three gluons can meet at a vertex.
+
+*Further reading:* \cite[Ch.~5]{klute2020-mit-8701} ([Chapter 5: QCD](https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-5--qcd/)); \cite[Ch.~3]{tong-sm-lectures} ([chapter PDF](https://davidtong.org/pdfs/teaching/standard-model/standardmodel3.pdf)).

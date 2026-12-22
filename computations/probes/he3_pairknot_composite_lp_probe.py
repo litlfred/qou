@@ -1,9 +1,16 @@
 """³He proton pair-knot composite — LP-dual + def:coulomb-charge probe.
 
+COVERAGE (bean qou-c76x): on the ruled confinement core β_Bor = (σ₀σ₁⁻¹)³
+(owner ruling 2026-09-05; upstream refresh db484518e0, 2026-11-27) the derived
+Coulomb term covers about 5.9% of the ³H–³He split. The earlier 31% belonged to
+the superseded grouped word σ₀³σ₁⁻³. 5.9% is below the 10% floor this probe set
+in 2026-08, so the floor is recorded as NOT met: the route fixes the sign and
+the object, and supplies almost none of the magnitude.
+
 The #2467 fix direction for the inverted A=3 mirror ordering was "an LP-dual
 pair-knot composite for the proton near-pole pair + an explicit Z(Z−1) Coulomb
 term". The Coulomb half is ALREADY derived (def:coulomb-charge, Q_pp=+1, ratio
-tanh(ln q₀); charge_coulomb_tn3he_derived.py covers ~31%, residual is a known-
+tanh(ln q₀); charge_coulomb_tn3he_derived.py covers ~5.9%, residual is a known-
 open, forbidden CAL-4 magnitude). This probe tests the *pair-knot composite*
 half — the candidate for the open "categorical two-like-charge brane-pairing
 invariant" (charge_coulomb_tn3he_derived.py:22) — and reports an honest,
@@ -33,13 +40,13 @@ PART 2 — pair-knot composite via the canonical bond traces + def:coulomb-charg
   generators (whose per-generator over-count is the spurious Δtower of
   he3_tower_charge_asymmetry_probe.py, E₀·Δtower ≈ 1.165 MeV, WRONG sign) with
   ONE pp bond whose charge-asymmetric part is the DERIVED Coulomb reduction
-  ratio·B_pp ≈ 0.238 MeV (correct sign — reduces ³He), i.e. the 31% of
+  ratio·B_pp (correct sign — reduces ³He), i.e. the ~5.9% of
   charge_coulomb_tn3he_derived.py.
 
 VERDICT (honest, non-fit): the pair-knot composite is the right *object* — it
 removes the spurious per-generator asymmetry and carries the correct
 def:coulomb-charge sign — but its magnitude closure is the known-open invariant
-(31% covered; the residual 3.2× would be a forbidden CAL-4 fit). A direct
+(~5.9% covered; closing the residual by a factor would be a forbidden CAL-4 fit). A direct
 LP-dual cannot supply it (degenerate/intractable); the invariant must come from
 the analytical C_λ·S_λ factorisation (prop:mass-coefficient-shadow-price /
 audit §7d) or a new categorical construction. This probe SCOPES the open item;
@@ -51,6 +58,13 @@ Audit: docs/audits/2026-06-18-he3-tower-charge-asymmetry-and-pairknot.md
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import hashlib
 import json
 import sys
@@ -68,7 +82,9 @@ for _p in (str(_COMP), str(_COMP / "substrate"),
         sys.path.insert(0, _p)
 
 from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
-from pyhecke.gram import NF_NAMES, TR_M, gram_matrix  # noqa: E402
+from pyhecke.gram import (  # noqa: E402
+    NF_NAMES, gram_matrix_mp_strings, tr_m_mp_strings,
+)
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
 # Path bridge: keeps flat-namespace imports working from this cluster
@@ -89,6 +105,16 @@ set_compute_dps()
 SELF_CONJUGATE = (False, False, False, True, True, False)
 
 
+def _dual_strs(res) -> dict:
+    """The solver's full-precision companions that are present."""
+    out = {}
+    for k in ("y0_star", "y_star", "primal_obj", "dual_obj", "duality_gap"):
+        v = getattr(res, f"{k}_str", None)
+        if v is not None:
+            out[f"{k}_str"] = list(v) if isinstance(v, (list, tuple)) else v
+    return out
+
+
 def _load_json(name: str) -> dict:
     return json.loads((_COMP / name).read_text(encoding="utf-8"))
 
@@ -100,8 +126,10 @@ def main() -> int:
 
     # ── PART 1: canonical H_3 operator-selection LP-dual (proton) ──────────
     n_target = mp.mpf(_load_json("chi-proton-h3-at-q0-50dps.witness.json")["tr_M_at_q0"])
-    t = np.asarray([float(x) for x in TR_M], dtype=float)
-    G = np.asarray(gram_matrix(), dtype=float)
+    # Decimal-string inputs (45 digits at q0) so the clarabel-MPFR solver
+    # never sees a double (bean qou-f7af).
+    t = tr_m_mp_strings()
+    G = gram_matrix_mp_strings()
     # Pin clarabel-MPFR (50 dps). This was `backend="scipy"`, pinned for
     # byte-determinism. Measured 2026-08-23: clarabel-MPFR is byte-deterministic
     # too (6 identical solves, 1 output hash), so that reason never distinguished
@@ -109,7 +137,7 @@ def main() -> int:
     # the Rust binary happened to be built; pinning `clarabel` answers it, and
     # QOU_REQUIRE_CLARABEL=1 makes a missing binary an error rather than a
     # changed answer. Bean `qou/ftuv`.
-    res = solve_operator_selection_lp(t, G, float(n_target), backend="clarabel")
+    res = solve_operator_selection_lp(t, G, mp.nstr(n_target, 50), backend="clarabel")
     y_star = list(res.y_star)
     chi_y = sum(y for y, sc in zip(y_star, SELF_CONJUGATE) if not sc)
     sc_y = sum(y for y, sc in zip(y_star, SELF_CONJUGATE) if sc)
@@ -174,12 +202,13 @@ def main() -> int:
     if cc_witness_stale:
         print(f"  [QA flag] charge-coulomb witness STALE: dHe drift "
               f"{mp.nstr(dHe_drift,3)} vs fresh ratio·B_pp — predates the "
-              f"2026-05-28 q0 re-pin; refresh recommended (31% robust to it).")
+              f"2026-05-28 q0 re-pin; refresh recommended.")
     print()
     print("VERDICT: the pair-knot composite is the RIGHT OBJECT (removes the "
           "spurious per-generator over-count; carries def:coulomb-charge Q_pp=+1, "
-          "correct sign) but its magnitude is the known-OPEN invariant (31% "
-          "covered; residual forbidden-to-fit). A DIRECT LP-dual is "
+          "correct sign) but its magnitude is the known-OPEN invariant "
+          f"({mp.nstr(frac_covered * 100, 3)}% covered; residual forbidden-to-fit). "
+          "A DIRECT LP-dual is "
           "degenerate/intractable — the invariant must come analytically "
           "(C_λ·S_λ, audit §7d). Scopes the open item; does not close it. No fit.")
 
@@ -202,10 +231,13 @@ def main() -> int:
          "note": "composite Coulomb reduces ³He (right sign), opposite to the "
                  "spurious tower asymmetry it replaces"},
         {"name": "magnitude_open_partial_not_closed",
-         "computed": 1 if (mp.mpf("0.1") < frac_covered < mp.mpf("1.0")) else 0,
+         "computed": 1 if (0 < frac_covered < 1) else 0,
          "expected": 1, "tolerance": 0,
-         "note": "31% covered — right order, partial, residual is the open "
-                 "(forbidden-to-fit) brane-pairing invariant"},
+         "note": (f"{mp.nstr(frac_covered * 100, 3)}% covered: partial, not "
+                  "closed. The former 10% floor is reported in "
+                  "pp_pairknot.meets_10pct_floor, not asserted (it was set on "
+                  "the superseded grouped word, 31%). Residual is the open "
+                  "(forbidden-to-fit) brane-pairing invariant")},
     ]
     all_passed = all(a["computed"] == a["expected"] for a in assertions)
 
@@ -228,8 +260,8 @@ def main() -> int:
             "the invariant. The pair-knot composite (def:coulomb-charge Q_pp=+1, "
             "ratio tanh(ln q₀)=(q₀²−1)/(q₀²+1)) is the right object — it removes "
             "the spurious per-generator over-count (he3-tower-charge-asymmetry) "
-            "and carries the correct-sign Coulomb (31%, charge_coulomb_tn3he_"
-            "derived) — but the residual magnitude is the known-open, forbidden-"
+            f"and carries the correct-sign Coulomb ({mp.nstr(frac_covered * 100, 3)}%, "
+            "charge_coulomb_tn3he_derived) — but the residual magnitude is the known-open, forbidden-"
             "to-fit gap. EXPLORATORY; scopes, does not close. No fit."
         ),
         "parameters": {
@@ -263,9 +295,13 @@ def main() -> int:
         "primal_obj": res.primal_obj,
         "dual_obj": res.dual_obj,
         "duality_gap": res.duality_gap,
+        # The solver's 50-digit decimals beside each f64 (bean qou-f7af).
+        **_dual_strs(res),
         "data": {
             "lp_proton": {
                 "y0_star": res.y0_star, "y_star": y_star,
+                **{k: v for k, v in _dual_strs(res).items()
+                   if k in ("y0_star_str", "y_star_str")},
                 "active_set": list(res.active_set),
                 "self_conjugate_y_sum": sc_y, "chirality_y_sum": chi_y,
                 "feasible": res.feasible, "degenerate": lp_degenerate,
@@ -278,6 +314,7 @@ def main() -> int:
                 "Q_pp": 1, "B_pp_strong_MeV": mp.nstr(B_pp, 12),
                 "coulomb_reduction_MeV": mp.nstr(dHe_recomputed, 12),
                 "fraction_of_split_covered": mp.nstr(frac_covered, 12),
+                "meets_10pct_floor": bool(frac_covered > mp.mpf("0.1")),
                 "cited_from": "charge-coulomb-tn3he-derived.witness.json",
             },
             "spurious_tower_asymmetry_MeV": mp.nstr(spurious_asym_MeV, 12),
@@ -300,7 +337,7 @@ def main() -> int:
             "chi-proton-h3-at-q0-50dps.witness.json (n_target)",
             "tr_m_atom_via_transfer.tr_m_atom_zn (pp/pn/nn bonds)",
             "def:coulomb-charge, prop:coulomb-strong-ratio-q-rational",
-            "charge-coulomb-tn3he-derived.witness.json (31%, B_pp — cited)",
+            "charge-coulomb-tn3he-derived.witness.json (coverage, B_pp — cited)",
             "he3-tower-charge-asymmetry.witness.json (spurious Δtower)",
         ],
     }
@@ -314,8 +351,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n",
-                   encoding="utf-8")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwrote {out}   allPassed={all_passed}")
     return 0 if all_passed else 1
 

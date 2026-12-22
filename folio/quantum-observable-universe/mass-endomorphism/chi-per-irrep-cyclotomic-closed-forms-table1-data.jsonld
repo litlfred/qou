@@ -12,7 +12,7 @@
   ],
   "label": "tbl:chi-per-irrep-cyclotomic-closed-forms-table1-data",
   "kind": "table",
-  "title": "Cyclotomic factorisations of the irreducible $H_3(q)$ proton–neutron character differences",
+  "title": "Cyclotomic factorisations of the irreducible $H_3(q)$ $\\mathcal{B}_p$–$\\mathcal{B}_n$ character differences",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-chi-per-irrep-cyclotomic-closed-forms"
   ],

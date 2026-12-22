@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-mass-endomorphism-complements-volume-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:mass-endomorphism-complements-volume-intro",
+  "kind": "prose",
+  "title": "ComplÃ©ments sur le volume complexe: Complements on Complex Volume",
+  "text": "mass-endomorphism-complements-volume-intro.md",
+  "provenance": "authored"
+}

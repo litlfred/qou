@@ -17,7 +17,7 @@ export default simulator({
   tags: ["exceptional-divisor", "blow-up", "braid", "hopf-link", "electron", "schematic-base", "simulation"],
   defaultView: {
     name: "default",
-    title: "The electron word $\\sigma_0^2$: its closure is the Hopf link",
+    title: "The word $\\sigma_0^2$: its closure is the Hopf link",
     params: { n: "2" },
   },
 });

@@ -1,4 +1,4 @@
-**Proof.** The levels of the filtration are spanned by Wedderburn blocks, and the idempotents of all the blocks add up to $1$. So every element splits into pieces, one in each block, and all the blocks have entered by the top level $m$. Once $T_w$ is known to lie in some level, a least such level exists, is at most $m$, and is unique, because these are properties of the natural numbers.
+The levels of the filtration are spanned by Wedderburn blocks, and the idempotents of all the blocks add up to $1$. So every element splits into pieces, one in each block, and all the blocks have entered by the top level $m$. Once $T_w$ is known to lie in some level, a least such level exists, is at most $m$, and is unique, because these are properties of the natural numbers.
 
 *The top level is the whole algebra.* By the [definition of the confinement level](#def:confinement-level), $J^\ell(q)$ is the span of the blocks $H_n(q)e_\lambda$ with $E(\lambda, q) \leq E_\ell(q)$, and every block energy is at most the largest listed value $E_m(q)$, so every $e_\lambda$ lies in $J^m(q)$. For $q$ in the generic locus the $e_\lambda$ sum to $1$, hence
 $$

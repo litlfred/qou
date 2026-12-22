@@ -1,5 +1,6 @@
-import QOU.Transcendental.InformationTheory.QCollatz
+import QOU.Transcendental.InformationTheory.QCollatz.ContactThresholdLtTwo
 import QOU.Transcendental.Observations.collatz_three_forms
+import QOU.Transcendental.Observations.collatz_three_forms.ClassicalLimitIsCritical
 
 /-!
 Bridge: the §7c-generic `contactThreshold` of `collatz_three_forms` is the

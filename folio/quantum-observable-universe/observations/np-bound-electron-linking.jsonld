@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-np-bound-electron-linking",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:np-bound-electron-linking",
+  "kind": "remark",
+  "title": "The neutron–proton difference from an electron bound to the nucleon",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
+    "papers/quantum-observable-universe/blocks/rem-np-split-galois-pairing",
+    "papers/quantum-observable-universe/blocks/def-beta-decay-skein",
+    "papers/quantum-observable-universe/blocks/def-electron-knot"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-decay-energy-scale",
+  "tags": [
+    "beta-decay",
+    "vacuum-ring",
+    "linking-number",
+    "interpretation"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NPBoundElectronVacuumRing.loop_jet",
+  "text": "np-bound-electron-linking.md",
+  "provenance": "authored"
+}

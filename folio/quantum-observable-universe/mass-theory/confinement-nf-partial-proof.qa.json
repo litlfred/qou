@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c42fa5d27276",
+          "ts": "5570fd29aee3",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:thread-nuclear-pullbacks",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:42:56.611Z",
+        "reviewed_sha": "d52d8b7e657595c2c7657002fb1c71a0ac81ea0a",
+        "notes": "Only the closing remark (marked not part of the proof) changed, from the refuted 18Z+21N+1 to the proved 12Z+20N+14 (prop:per-nucleon-shift-additive-linearity). The proposition statement, its three parts and the Lean are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "f1c36f301602",
+          "ts": "5570fd29aee3",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:thread-nuclear-pullbacks",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:52:01.258Z",
+        "reviewed_sha": "be93d9ff91de53c820bd1c3ce49b00fbd672dbd5",
+        "notes": "Re-recorded after merging main (heading-style sweep); only the non-proof remark differs from main, rewritten to 12Z+20N+14."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T20:52:01.258Z"
+}

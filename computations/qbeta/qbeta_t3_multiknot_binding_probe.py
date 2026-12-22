@@ -32,6 +32,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
 from qbeta_t4_anchors import theta_t4, q0 as _q0_canonical  # noqa: E402
 
 # =============================================================
@@ -48,17 +51,18 @@ from codata_constants import (  # noqa: E402
     M_N_MEV_VALIDATION as _M_N_MEV,
 )
 
-m_e = float(_M_E_MEV)     # was 0.51099895000 (truncated)
-m_mu = float(_M_MU_MEV)   # was 105.6583745   (CODATA-2018)
-m_p = float(_M_P_MEV)     # was 938.27208816  (CODATA-2018)
-m_n = float(_M_N_MEV)     # was 939.56542052  (CODATA-2018)
+# Display-only float conversions from canonical CODATA-2022 registry mpf values
+# (replacing the prior CODATA-2018 inline literals):
+m_e = float(_M_E_MEV)
+m_mu = float(_M_MU_MEV)
+m_p = float(_M_P_MEV)
+m_n = float(_M_N_MEV)
 
 # Substrate — READ from the canonical constant, never typed (bean qou-vbw1).
 # The former literal `1.10997859` was an 8-digit truncation; the substrate
 # quantities below are carried in mpmath and narrowed to float only at the
 # print boundary. (The CODATA masses and the ratio prints further down remain
 # float64 display arithmetic — out of scope for this bean, worth its own pass.)
-mp.mp.dps = 50
 q0 = _q0_canonical()
 ln_q0 = mp.log(q0)
 

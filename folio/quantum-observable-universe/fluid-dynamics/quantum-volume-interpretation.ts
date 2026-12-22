@@ -13,6 +13,5 @@ export default remark({
   ],
   uses: [
     "def:quantum-volume",
-    "ex:hydrogen-knot-structure",
   ],
 });

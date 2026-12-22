@@ -4,7 +4,7 @@ At higher jet levels, the per-level invariant converges strictly to a topology-i
 
 The full bulk knot factor $a(Z, N)$ equals the evaluated Jones polynomial of the nuclear quotient braid $J_{\bar\beta}(q)$. The quotient tracks exclusively the $A(A-1)/2$ inter-nucleon crossings, suppressing internal nucleon structure.
 
-## Measured: $J_{\bar\beta}$ is not determined by the pair multiset for $A \ge 3$
+**Measured: $J_{\bar\beta}$ is not determined by the pair multiset for $A \ge 3$**
 
 The conjecture identifies $a(Z,N)$ with the Jones polynomial of the nuclear
 quotient braid, and specifies that braid by its content — "the $A(A-1)/2$

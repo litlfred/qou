@@ -147,11 +147,9 @@ noncomputable def flatScalarGrading : BirthdayGrading ℝ* ℝ* where
     · simp [hα]
     · have hβ : β ≠ 0 := fun h0 => hα (le_antisymm (h0 ▸ hαβ) (Ordinal.zero_le α))
       simp [hα, hβ]
-  exhaustive := by
-    apply top_unique
-    have hmem : (⊤ : Submodule ℝ* ℝ*) ≤ ⨆ α : Ordinal, (if α = 0 then (⊥ : Submodule ℝ* ℝ*) else ⊤) := by
-      simpa using le_iSup (fun α : Ordinal => if α = 0 then (⊥ : Submodule ℝ* ℝ*) else ⊤) (1 : Ordinal)
-    exact hmem
+  exhaustive :=
+    top_unique (by
+      simpa using le_iSup (fun α : Ordinal => if α = 0 then (⊥ : Submodule ℝ* ℝ*) else ⊤) (1 : Ordinal))
 
 /-- Under `flatBirthday`, the scalar birthday grading saturates at day `1`, so
 `archimedeanPart` (`filter ω`) and `firstOrderPart` (`filter (ω + 1)`) both degenerate to `⊤`. -/

@@ -44,7 +44,11 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
-from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from closed_form_tau_M import markov_z  # noqa: E402 — canonical convention-D z
 from q_parameter import Q_MP  # noqa: E402 — experimental (proton) pin
 
@@ -55,21 +59,22 @@ from q_parameter import Q_MP  # noqa: E402 — experimental (proton) pin
 # one definition; the import is hard on purpose, because a fallback would
 # silently compute the blind convention while reporting success.
 from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
-from codata_constants import (
+from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
 )
 
-set_compute_dps()
 HERE = Path(__file__).resolve().parent
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 # Proton pin per the standing 2026-08-07 directive: any probe that is
 # WRITTEN OR MODIFIED defaults to the experimental layer.  This was a
 # hardcoded MUON literal (…9555573347…), i.e. the ideal/CAL-2 layer.
 Q0 = Q_MP
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 qi = 1 / Q0
@@ -132,8 +137,8 @@ def main() -> int:
             E = E_of(f)
             Estr = (mp.nstr(E, 7) if E is not None else f"(|f|={mp.nstr(abs(f),5)}, f<0)")
             print(f"  {bond:>4} | {name:>7} {mp.nstr(f,8):>12} {Estr:>18} {str(bound):>7}")
-            rows.append({"bond": bond, "channel": name, "f": str(f),
-                         "E_MeV": (str(E) if E is not None else None),
+            rows.append({"bond": bond, "channel": name, "f": fmt(f),
+                         "E_MeV": (fmt(E) if E is not None else None),
                          "bound": bool(bound)})
         print("  " + "-" * 60)
 
@@ -166,8 +171,10 @@ def main() -> int:
     M_P = mp.mpf("938.27208943")
     M_N = mp.mpf("939.56542194")
     NUC = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
-    AME_B = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
-             "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}
+    AME_B = {"D": mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)),
+             "T": mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+             "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+             "4He": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9))}
 
     def bond_E(channel, bond):
         """Per-bond binding magnitude in a channel; |f| for f<0; 0 if f>=1."""
@@ -196,13 +203,13 @@ def main() -> int:
               f"{mp.nstr(m_sym,9):>11} {mp.nstr(m_meas,9):>11}")
         dash.append({
             "nucleus": nuc, "Z": Z, "N": N,
-            "AME_B_MeV": str(AME_B[nuc]),
-            "B_std_MeV": str(bvals["std"]),
-            "B_sym_ch_MeV": str(bvals["sym"]),
-            "B_alt_ch_MeV": str(bvals["alt"]),
-            "B_Vfull_MeV": str(bvals["Vfull"]),
-            "m_sym_ch_MeV": str(m_sym),
-            "m_measured_MeV": str(m_meas),
+            "AME_B_MeV": fmt_datum(AME_B[nuc], AME_SIG[nuc]),
+            "B_std_MeV": fmt(bvals["std"]),
+            "B_sym_ch_MeV": fmt(bvals["sym"]),
+            "B_alt_ch_MeV": fmt(bvals["alt"]),
+            "B_Vfull_MeV": fmt(bvals["Vfull"]),
+            "m_sym_ch_MeV": fmt(m_sym),
+            "m_measured_MeV": fmt(m_meas),
         })
 
     print("\n" + "=" * 92)
@@ -220,9 +227,9 @@ def main() -> int:
         "kind": "exploratory-probe",
         "content_block": "step-9 binding / inter-nucleon channel",
         "engine": "mpmath-exact",
-        "constants": {"q0": str(Q0), "E0_MeV": str(E0),
-                      "w_sym": str(w_sym), "w_std": str(w_std), "w_alt": str(w_alt)},
-        "channels_by_bond": {b: {k: str(v) for k, v in ch.items()}
+        "constants": {"q0": fmt(Q0), "E0_MeV": fmt(E0),
+                      "w_sym": fmt(w_sym), "w_std": fmt(w_std), "w_alt": fmt(w_alt)},
+        "channels_by_bond": {b: {k: fmt(v) for k, v in ch.items()}
                              for b, ch in chvals.items()},
         "rows": rows,
         "dashboard_by_nucleus": dash,
@@ -230,8 +237,8 @@ def main() -> int:
             "current_kernel_channel": "std",
             "any_channel_makes_pp_nn_unbound_pn_bound": bool(any_physical),
             "deuteron_best_channel": d_best[1],
-            "deuteron_best_miss_pct": str(d_best[0]),
-            "f_pn_needed_for_exact_AME": str(1 / mp.e ** (AME_D / E0)),
+            "deuteron_best_miss_pct": fmt(d_best[0]),
+            "f_pn_needed_for_exact_AME": fmt(1 / mp.e ** (AME_D / E0)),
             "physical_red_flag": ("current std channel binds the UNBOUND pp/nn "
                                   "channels (diproton/dineutron have no bound state) "
                                   "— a genuine defect; the Hecke channel structure is "
@@ -254,7 +261,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(w, script_path=__file__, engine="mpmath")
     w["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(w, indent=2))
+    atomic_write_json(out, w, indent=2)
     print(f"\n  Witness: {out}")
     return 0
 

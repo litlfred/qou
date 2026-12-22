@@ -59,6 +59,22 @@
         "reviewed_at": "2026-12-14T21:13:00.585Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:38 'an input with no Lean' became 'an input'; the q_0 values are still marked as an evaluation, not part of the theorem. tetrahedron-plaquette-hinge-spectral-bridge.lean:27 unchanged; the agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "984eec91bf8b",
+          "ts": "c136c1298fe7",
+          "lean": "360e140035cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:46:51.969262Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Diff since the #14398 agreement re-review pass (afa7b7c2b03): one word in item 2, 'whiskered right cheek holonomy' -> 'spoke-conjugated right cheek holonomy'; the defining formula K_R^(v1) = U13 (U30 U02 U23) U31 is unchanged and matches KR_v1 in QOU/Nuclear/TetrahedronPlaquetteAndSpectralBindingBridge.lean:168. Proof, .ts and Lean unchanged, so the earlier item-by-item agreement (counts, F/beta1 ratios, Yekutieli factorisation H1 = KL^-1 KR_v1 H2, Frobenius bound) stands. Compiled sibling .lean with lean-direct (rebuilt dependency from worktree), rc=0; #print axioms tetrahedron_plaquette_hinge_spectral_bridge = propext, Classical.choice, Quot.sound."
       }
     ]
   }

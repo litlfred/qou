@@ -25,6 +25,24 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "Statement: equivariant polarised Hodge data on ℝ²⊗W are in bijection with ℝ^× × ℍ via (λ, τ) ↦ (λ ε⊗g, sgn(λ) j_τ⊗1). Lean HodgeTheory.EquivariantPolarisedPlane.equiv : ℝˣ × ℍ ≃ PolarisedHodgeDatum := Equiv.ofBijective param ⟨param_injective, param_surjective⟩, with param the same formula. Sorry-free.",
         "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "f20bb27069af",
+          "ts": "28145f2913ed",
+          "lean": "252a94c66398",
+          "lean_statement": "68ebf28fbbac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:02.903Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed. Also checked: the Lean changed after the earlier pass (770dd55b38, be902db86f: field_simp replaced by linear_combination with explicit inverses in jmat_sq, jmat_symp, eps_jmat, pos_quad, param_surjective, real_iff). Proof bodies only; lean_statement hash 68ebf28fbbac is the same as at the earlier pass, so the statement the narrative is compared with is unchanged.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over, with the Lean change below re-checked."
       }
     ]
   }
