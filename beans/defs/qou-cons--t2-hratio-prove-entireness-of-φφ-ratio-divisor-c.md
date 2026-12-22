@@ -203,3 +203,8 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T14:07:41Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+Main already has two uniqueness theorems for the restated goal, recompiled today with standard axioms: `faddeevPhi_proportional_of_same_divisor` (`FaddeevUniquenessCapstone.lean`, divisor route, density and quotient hypotheses left open) and `phiBProd_uniqueUpToScalar_of_normalForm` (`PhiBProdLociDensity.lean`, growth route). The divisor route needs no Hadamard factorization and no order bound (H2). New on branch `claude/project-thread-b1d7sm` (commit da1248c30b): `phiBProd_uniqueUpToScalar_of_same_divisor`, which proves the leftover hypotheses for `phiBProd`, so the only assumptions are the shift equations, meromorphic normal form and equal order at every point (H1). Waiting for the owner's card on opening the PR; complete this bean when it merges.
