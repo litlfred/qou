@@ -49,3 +49,6 @@ Preregistered test, scope (a). On the order-free cup-cap readout (PR 15997), Q(â
 
 ## 2026-12-22 claimed (thread "Prove the 3D binding network conjectures", session https://claude.ai/code/session_01Qmmkt6Arwjk4z3miAFLHFc)
 Starting: derive the (N-Z)^2/A term from the bond-cut identity under a counted layout.
+
+## 2026-12-22 exchange identity (thread "Prove the 3D binding network conjectures")
+The colour-diagonal bond count is only part of the T = 0 pair-exchange sum Q0 = sum_{i<j}(1-P_ij)/2. On the T = |T_z| multiplet Q0 = ZN/2 + min(Z,N)/2; the bond count sees ZN/2. This is a fifth escape class (off-diagonal), not in the A-D enumeration. Checked exactly for A <= 8; Lean draft compiles (generic CommRing, axioms clean, deuteron non-vacuity). Files: /mnt/project-files/drain-d3-2026-12-22/qou-qve5/. Strength g not derived. Owner card pending on a math PR.
