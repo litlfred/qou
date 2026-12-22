@@ -21,3 +21,6 @@ Read Ram 1991 p. 475 from `qou-private/library/ram1991-frobenius-formula/ram1991
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDgDA). Plan: the torus-weighted trace on tensor space now exists in general n (PR #17382), so compute it on the cycle word and compare.
+
+
+- 2026-12-22 claimed by thread "Work the backlog, lane 3 of 3 (evening)". Aim: a proof, not only a statement. No PR before an owner card.
