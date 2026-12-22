@@ -25,6 +25,7 @@
     "references/temperley-lieb1971"
   ],
   "leanRef": "qou:QOU.SchurWeyl.JonesMarkovTrace.jones_markov_trace",
+  "leanVerified": true,
   "text": "jones-markov-trace-proof.md",
   "provenance": "authored"
 }

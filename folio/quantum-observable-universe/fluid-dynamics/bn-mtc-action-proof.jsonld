@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/def-braid-group"
   ],
   "leanRef": "qou:QOU.HeckeTemperleyLieb.BraidedTensorPowerAction.braidAut_factors_iff",
+  "leanVerified": true,
   "text": "bn-mtc-action-proof.md",
   "provenance": "authored"
 }
