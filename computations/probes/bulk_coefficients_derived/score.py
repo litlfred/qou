@@ -36,11 +36,12 @@ set_compute_dps(85)
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT"), arm
+assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT", "WXLTZ2"), arm
 D = json.loads((HERE / "derive.json").read_text(encoding="utf-8"), parse_float=str)
 base = "O1" if arm.startswith("O1") else "production"
 V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm.startswith("W") else None)
-SITE = arm in ("WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT")
+SITE = arm in ("WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT", "WXLTZ2")
+Z2 = arm == "WXLTZ2"  # addendum 11: Hartree Z^2 f with Slater exchange (no double self-energy removal)
 BT = HERE.parent / "bulk_terms_site_geometry"
 
 import mpmath as mp  # noqa: E402
@@ -73,7 +74,7 @@ if SITE:
     _yuk = ("    def ec_single_yukawa(z_i: int, a_i: int, r0_fm: mp.mpf) -> mp.mpf:\n"
             "        if z_i < 2 or a_i < 1:\n            return zero\n")
     edits.append((_yuk, _yuk + "        return _SITE(z_i, a_i)\n"))
-if arm in ("WXF", "WXL", "WXFL", "WXLT", "WXFLT"):
+if arm in ("WXF", "WXL", "WXFL", "WXLT", "WXFLT", "WXLTZ2"):
     # Kinetic half: kappa_k (F1) or kappa_ss. Virial half: a_kin (reading) or the L1 Wigner-exchange c_pot (addendum 7).
     # Addendum 9 ("T"): plus zero-fit delocalized chiral OPE pion-tensor stiffness a_T^U(q_0) * D^2 / A (no linear |D| cusp).
     _KK = ("mp.mpf('" + json.loads((BT / "fermi-split.json").read_text(encoding="utf-8"), parse_float=str)["Y_half"]["kappa_k"] + "')") if "F" in arm else "kappa_ss"
@@ -121,6 +122,8 @@ if SITE:
             raise ValueError(f"A = {a} beyond the site table")
         r_s = _D * mp.cbrt(3 * mp.mpf(a) / (4 * mp.pi * mp.sqrt(2)))
         ex = mp.mpf(0) if z < 2 else -_EXC * _E2 * mp.mpf(z) ** (mp.mpf(4) / 3) / r_s
+        if Z2 and z >= 2:
+            return mp.mpf(z * z) / (a * (a - 1)) * mp.mpf(_SS.S(a, _D, _SP)) + ex
         return mp.mpf(_SS.E_C(z, a, _D, _SP)) + ex
 B = D[base]
 avol = asurf = None

@@ -422,3 +422,29 @@ All values are band medians in MeV.
 * Above A = 208 there is still about +1.6 MeV after ⁴He. That is where the site sum's f is 11 % above the ball's.
 * The remaining ⁴He offset, about +0.8 MeV, is also present in production with the ball Coulomb. It belongs to the
   light sector.
+
+## 17. Arm WXLT-Z2: the self-consistent Coulomb (addendum 11)
+
+The arm is WXLT with one change: E_C = Z²·f(A) + E_x^Slater for Z ≥ 2. The witness is `score-WXLTZ2.json`.
+
+| | WXLT | WXLT-Z2 | Prediction | Verdict |
+|---|---|---|---|---|
+| B(⁴He) − AME (MeV) | +1.789 | +1.218 | +1.22 | held |
+| r_α median, 100–150 / 151–208 / >208 (MeV) | 2.35 / 2.33 / 3.42 | 1.96 / 1.94 / 3.02 | each falls by 0.6–0.9 | **failed**: each fell by 0.39–0.40 |
+| Q_α median | 54.0 % | **45.5 %** | falls by ≥ 4 points (pass bar) | **held**: −8.5 points |
+| Q_β median | 14.9 % | 13.0 % | moves by < 1.5 points | **failed**: −1.9 points, an improvement |
+| Binding median | 1.24 % | 1.90 % | worsens | held |
+| Signed dB, 57–150 / 151–208 / >208 (MeV) | −8.0 / −19.8 / −30.2 | −14.3 / −29.1 / −40.5 | ≈ −3 / −6 / −9 shift | shifts −6.3 / −9.3 / −10.4: larger |
+
+Why the r_α prediction missed: I gave the parent-to-daughter term the wrong sign. The α step in Z²·f is (4Z − 4)·f, where the
+pair count gives (4Z − 6)·f. So the parent loses 2f more Coulomb energy than the pair count says, and Q_α rises by about
++0.19 MeV. That cancels part of the ⁴He gain: 0.57 − 0.19 ≈ 0.38, which is what the run shows. The dB shift is Z·f summed
+over each band's actual (Z, A), and I had underestimated it at low A (f ≈ 0.14 at A ≈ 100).
+
+What it means:
+* Restoring the Hartree count is the consistent pairing with the Slater exchange, and nothing is fitted. It is the
+  largest single Q_α gain since WXLT.
+* It moves the bulk underbinding further from zero. That is now the main loss in WXLT-Z2, and it is a signal on the volume
+  and surface side. It is not a reason to keep the double count.
+* What is left of Q_α: ⁴He is still +1.22 MeV over AME. That light-sector offset is present in production too. The >208 band
+  is about 1.1 MeV above the others.
