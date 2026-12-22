@@ -154,13 +154,13 @@ column one.
 
 /-- The **row-domino scalar** `q` satisfies the Hecke quadratic `sc² = c·sc + 1`. -/
 theorem hsc_row (q : ℝ) (hq : q ≠ 0) : q * q = (q - q⁻¹) * q + 1 := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
 
 /-- The **column-domino scalar** `-q⁻¹` satisfies the same quadratic. -/
 theorem hsc_col (q : ℝ) (hq : q ≠ 0) : (-q⁻¹) * (-q⁻¹) = (q - q⁻¹) * (-q⁻¹) + 1 := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
 
 /-- **The parameter relation, row-domino.**  With `a₁ = a(d)` at `x` and `a₂ = a(d-1)` at
 `q²x`, the relation `a₂ · sc · (sc - a₁) = a₁` of `genA_genB_braid` holds identically for
@@ -168,8 +168,14 @@ theorem hsc_col (q : ℝ) (hq : q ≠ 0) : (-q⁻¹) * (-q⁻¹) = (q - q⁻¹) 
 theorem hrel_row (q x : ℝ) (hq : q ≠ 0) (hx : 1 - x ≠ 0) (hx' : 1 - q ^ 2 * x ≠ 0) :
     ((q - q⁻¹) / (1 - q ^ 2 * x)) * (q * (q - (q - q⁻¹) / (1 - x)))
       = (q - q⁻¹) / (1 - x) := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q - q⁻¹)*(q^3*q⁻¹*(1 - x)⁻¹*(1 - q ^ 2 * x)⁻¹ - q^3*q⁻¹*(1
+      - q ^ 2 * x)⁻¹
+      + q^2*(1 - x)⁻¹*(1 - q ^ 2 * x)⁻¹ - q^2*(1 - q ^ 2 * x)⁻¹ - q*q⁻¹*(1 - x)⁻¹*(1
+      - q ^ 2 * x)⁻¹ + q*q⁻¹*(1 - x)⁻¹ + (1 - x)⁻¹)) * (mul_inv_cancel₀ hq)
+      + (q^2*q⁻¹^2*(q - q⁻¹)*(q^2*x*(1 - x)⁻¹*(1 - q ^ 2 * x)⁻¹ - q^2*(1 - q ^ 2 * x)⁻¹ - (1
+      - x)⁻¹*(1 - q ^ 2 * x)⁻¹ + (1 - x)⁻¹)) * (mul_inv_cancel₀ hx)
+      + (-q^2*q⁻¹^2*(1 - x)⁻¹^2*(q - q⁻¹)*(x - 1)) * (mul_inv_cancel₀ hx')
 
 /-- **The parameter relation, column-domino.**  With `a₂ = a(d+1)` at `x/q²` and
 `sc = -q⁻¹`, the same relation holds — which is why `genA_genB_braid` is stated through

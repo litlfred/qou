@@ -271,7 +271,7 @@ def main() -> int:
 
     witness = {
         "schema": "witness/v1",
-        "producer": "computations/deltalambda/borromean_h9_magnitude_lift_probe.py",
+        "scriptFile": "computations/deltalambda/borromean_h9_magnitude_lift_probe.py",
         "computation": "borromean-h9-magnitude-lift",
         "description": (
             "DERIVE-OR-WALL for the A=3 Borromean 3-body MAGNITUDE. #4360 proved the "

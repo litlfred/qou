@@ -1,6 +1,6 @@
 {
  "schema": "qou-probe-witness",
- "producer": "coulomb_graph_pauli_probe.py",
+ "scriptFile": "coulomb_graph_pauli_probe.py",
  "issue": 10973,
  "q0": "1.1099785827513808075916690956107688798744991218736",
  "dps": 30,
@@ -139,5 +139,9 @@
   "P12c": "d not derived"
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "scriptFile": "coulomb_graph_pauli_probe.py",
+ "scriptHash": "2d7684ca2adb",
+ "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
 }

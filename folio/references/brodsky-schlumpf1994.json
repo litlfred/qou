@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brodsky-schlumpf1994",
+  "type": "article-journal",
+  "title": "Wavefunction-independent relations between the nucleon axial-coupling $g_A$ and the nucleon magnetic moments",
+  "author": [
+    {
+      "family": "Brodsky",
+      "given": "Stanley J."
+    },
+    {
+      "family": "Schlumpf",
+      "given": "Felix"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "329",
+  "issue": "1",
+  "page": "111-116",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(94)90525-8",
+  "URL": "https://arxiv.org/abs/hep-ph/9402214",
+  "note": "VERIFIED 2026-12-18 by web search (SM-conditional S2 dossier docs/audits/2026-12-18-sm-conditional-vud-ga.md): all fields from the Scilit record and arXiv hep-ph/9402214 (SLAC-PUB-6431). Light-cone quark model: the SU(6) axial coupling 5/3 times a relativistic reduction factor of about 0.75 gives about 1.25. Light ingest: abstract and result read."
+}

@@ -120,8 +120,8 @@
         "qou-mass/src/qou_mass/_internal/codata_2022_source.py",
         "scripts/drain-literals-to-named-inputs.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/flavor-split-substrate-codata-comparison.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-table2-data.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean.attestations.json",
         "tools/qou-substrate/python/qou_substrate/_constants_masses.py"
@@ -387,7 +387,7 @@
         "folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.md",
         "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts",
         "folio/quantum-observable-universe/observations/knot-volumes-verification-table2-data.md",
-        "folio/quantum-observable-universe/observations/local-substrate-q.lean",
+        "folio/quantum-observable-universe/information-theory/local-substrate-q.lean",
         "folio/quantum-observable-universe/observations/substrate-consistency-window-table1-data.md",
         "qou-mass/src/qou_mass/_internal/codata_2022_source.py",
         "skills/local/compute-audit.md",
@@ -395,7 +395,7 @@
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/calibration-inputs.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/three-halves-structural-factor.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/local-substrate-q.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/local-substrate-q.attestations.json",
         "tools/qou-substrate/python/qou_substrate/_constants_f64.py",
         "tools/qou-substrate/python/qou_substrate/codata.py",
         "tools/qou-substrate/python/qou_substrate/constants.py",
@@ -487,8 +487,8 @@
         "qou-mass/src/qou_mass/_internal/codata_2022_source.py",
         "scripts/drain-literals-to-named-inputs.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/flavor-split-substrate-codata-comparison.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.attestations.json",
         "tools/qou-substrate/python/qou_substrate/_constants_masses.py"
       ]
     },
@@ -520,13 +520,13 @@
         "folio/quantum-observable-universe/appendix-standard-model/weinberg-rg-and-strange-meson-channel-comparison.md",
         "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
         "folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.md",
-        "folio/quantum-observable-universe/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry-comparison.md",
-        "folio/quantum-observable-universe/nuclear-interactions/few-body-tensor-hall-post-comparison.md",
-        "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
-        "folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
-        "folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md",
-        "folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.md",
-        "folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-comparison.md",
+        "folio/quantum-observable-universe/observations/alpha-cluster-dumbbell-and-halo-geometry-comparison.md",
+        "folio/quantum-observable-universe/observations/few-body-tensor-hall-post-comparison.md",
+        "folio/quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
+        "folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
+        "folio/quantum-observable-universe/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md",
+        "folio/quantum-observable-universe/observations/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.md",
+        "folio/quantum-observable-universe/observations/unified-2548-nuclide-topological-atlas-weld-comparison.md",
         "folio/quantum-observable-universe/observations/fine-structure-observation.md",
         "folio/quantum-observable-universe/observations/fine-structure-observation.ts",
         "papers/pbs-spacetime-survey/scripts/render_storyboard_visuals.py",
@@ -808,7 +808,7 @@
         "qou-mass/src/qou_mass/_internal/codata_constants.py",
         "scripts/drain-literals-to-named-inputs.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/rho-k-h3a-refinement.attestations.json"
       ]
     },
@@ -835,7 +835,7 @@
         "docs/audits/2026-12-04-named-inputs-flagged-values.md",
         "scripts/drain-literals-to-named-inputs.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
       ]
     },
     {
@@ -854,7 +854,7 @@
         "computations/probes/error_attribution/error_attribution_probe.py",
         "docs/audits/2026-09-06-hardcoded-constant-arc-full-analysis.md",
         "docs/audits/2026-12-04-error-attribution.md",
-        "folio/quantum-observable-universe/nuclear-interactions/composite-beta-shape-and-benchmark-upgrade-comparison.md",
+        "folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.md",
         "folio/quantum-observable-universe/observations/fine-structure-data.md",
         "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
       ]
@@ -931,7 +931,7 @@
         "folio/pipeline/trace-convention-audit.ts",
         "folio/pipeline/witness-substitution-audit.ts",
         "folio/quantum-observable-universe/braids-and-knots/meson-em-sinh-closed-form.ts",
-        "folio/quantum-observable-universe/braids-and-knots/meson-em-sinh-ratio-reading.md",
+        "folio/quantum-observable-universe/knots-particles-confinement/meson-em-sinh-ratio-reading.md",
         "folio/quantum-observable-universe/observations/fine-structure-data.md",
         "folio/quantum-observable-universe/observations/fine-structure-observation-table2-data.md",
         "folio/quantum-observable-universe/observations/hadron-half-life-verification-table6-data.md",
@@ -1145,7 +1145,7 @@
         "computations/named_inputs.json",
         "docs/audits/2026-12-04-named-inputs-flagged-values.md",
         "scripts/drain-literals-to-named-inputs.py",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
       ]
     },
     {
@@ -1244,9 +1244,9 @@
         "docs/audits/2026-06-24-fbor-q3-exact-habiro-ratio-fit.md",
         "docs/coordination/2026-05-20-lambda-p-followons-ledger.md",
         "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FccPauliKineticSymReal.lean",
-        "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.attestations.json",
+        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
       ]
     },
@@ -1287,7 +1287,7 @@
         "computations/delta_lambda_empirical_tabulation.py",
         "computations/named_inputs.json",
         "docs/audits/2026-12-04-named-inputs-flagged-values.md",
-        "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.md"
+        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md"
       ]
     },
     {
@@ -1447,9 +1447,9 @@
         "computations/audits/hardcoded-literal-audit.witness.json",
         "computations/compute_audit_scan.py",
         "docs/coordination/2026-05-20-lambda-p-followons-ledger.md",
-        "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.attestations.json",
+        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
       ]
     },
@@ -1467,7 +1467,7 @@
         "computations/hydrogen_step_by_step.py",
         "computations/probes/confinement_layer_tower_chem/PREREGISTRATION.md",
         "computations/substrate/codata_constants.py",
-        "folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
+        "folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
         "qou-mass/src/qou_mass/_internal/codata_constants.py"
       ]
     },
@@ -1547,7 +1547,7 @@
         "folio/quantum-observable-universe/appendix-standard-model/sm-params-intro.md",
         "folio/quantum-observable-universe/appendix-standard-model/sm-params-intro.ts",
         "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
-        "folio/quantum-observable-universe/mass-theory/type-b-muon-equipartition-discharge-comparison.ts"
+        "folio/quantum-observable-universe/observations/type-b-muon-equipartition-discharge-comparison.ts"
       ]
     },
     {
@@ -1660,7 +1660,7 @@
         "docs/audits/2026-11-27-nucleon-split-gibbs-coulomb.md",
         "docs/audits/2026-11-27-nucleon-split-scale-ratio.md",
         "docs/audits/2026-11-27-nucleon-split-two-scale-em.md",
-        "folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift-comparison.md",
+        "folio/quantum-observable-universe/observations/strange-fusion-pair-selection-and-dashen-shift-comparison.md",
         "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md",
         "tools/pyhecke/python/pyhecke/constants.py"
       ]
@@ -1875,7 +1875,7 @@
       "adjudicated_sites": 0,
       "record_sites": 6,
       "files": [
-        "folio/quantum-observable-universe/nuclear-interactions/neutron-proton-cottingham-kms-comparison.md",
+        "folio/quantum-observable-universe/observations/neutron-proton-cottingham-kms-comparison.md",
         "translations/qa/roundtrip/ar.refresh-2026-12-04.json",
         "translations/qa/roundtrip/es.refresh-2026-12-04.json",
         "translations/qa/roundtrip/fr.refresh-2026-12-04.json",
@@ -2205,7 +2205,7 @@
         "computations/probes/light_hadron_error_budget/light_hadron_error_budget_probe.out.json",
         "computations/test_exact_production_cuts.py",
         "docs/audits/2026-11-24-np-splitting-qbeta-legendre-coulomb-cds1-15sj-37y0.md",
-        "folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
+        "folio/quantum-observable-universe/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
       ]
     },
     {
@@ -2283,7 +2283,7 @@
       "files": [
         "computations/standard_model/PREREGISTRATION_coupled_qou_beyond_sm_predictive.md",
         "docs/coordination/2026-09-05-owner-gated-bean-triage.md",
-        "folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
+        "folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
         "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.md"
       ]
     },
@@ -2561,7 +2561,7 @@
       "files": [
         "computations/probes/borromean-diquark-quadrupole-split-probe.witness.json",
         "computations/probes/borromean_diquark_quadrupole_split_probe.py",
-        "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split-comparison.ts"
+        "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-comparison.ts"
       ]
     },
     {
@@ -2704,8 +2704,8 @@
       "adjudicated_sites": 0,
       "record_sites": 3,
       "files": [
-        "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
-        "folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing-comparison.md",
+        "folio/quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
+        "folio/quantum-observable-universe/observations/nilsson-deformed-shell-and-oddodd-pairing-comparison.md",
         "qou-mass/CHANGELOG.md"
       ]
     },
@@ -2719,7 +2719,7 @@
       "adjudicated_sites": 0,
       "record_sites": 3,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation-table-data.attestations.json",
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/q-beta-cos-resummation-table-data.attestations.json",
         "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.attestations.json"
       ]
     },
@@ -3741,7 +3741,7 @@
       "record_sites": 2,
       "files": [
         "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
-        "folio/quantum-observable-universe/nuclear-interactions/few-body-tensor-hall-post-comparison.md"
+        "folio/quantum-observable-universe/observations/few-body-tensor-hall-post-comparison.md"
       ]
     },
     {
@@ -3754,8 +3754,8 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
-        "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.md"
+        "folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
+        "folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.md"
       ]
     },
     {
@@ -3768,7 +3768,7 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-comparison.md",
+        "folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.md",
         "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/molecular-bond-binding-from-trefoil-insertion.attestations.json"
       ]
     },
@@ -3811,7 +3811,7 @@
       "record_sites": 1,
       "files": [
         "scripts/drain-literals-to-named-inputs.py",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
       ]
     },
     {
@@ -7672,7 +7672,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.md"
+        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md"
       ]
     },
     {
@@ -7685,7 +7685,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.md"
+        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md"
       ]
     },
     {
@@ -7698,7 +7698,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table-table2-data.md"
+        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md"
       ]
     },
     {
@@ -7711,7 +7711,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
+        "folio/quantum-observable-universe/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
       ]
     },
     {
@@ -7724,7 +7724,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
+        "folio/quantum-observable-universe/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
       ]
     },
     {
@@ -7737,7 +7737,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
+        "folio/quantum-observable-universe/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
       ]
     },
     {
@@ -7750,7 +7750,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md"
+        "folio/quantum-observable-universe/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md"
       ]
     },
     {

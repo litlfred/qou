@@ -20,6 +20,9 @@
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-bring-spectral-sunset-selection"
   ],
+  "cites": [
+    "references/serre1977"
+  ],
   "tags": [
     "brings-surface",
     "harmonics",
@@ -28,7 +31,7 @@
     "two-loop",
     "selection-rule"
   ],
-  "leanRef": "qou:QOU.Transcendental.Brings.SpectralSunset.spectral_sunset_statement",
+  "leanRef": "qou:QOU.Core.BringSunsetSchur.spectral_sunset_statement_of_schur",
   "text": "bring-spectral-sunset-selection.md",
   "provenance": "authored"
 }

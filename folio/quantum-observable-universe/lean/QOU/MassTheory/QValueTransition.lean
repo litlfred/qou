@@ -4,13 +4,13 @@ import Mathlib.Tactic
 # QOU.Archimedean.QValueTransition — the mass-difference FORM of the `Q`-value
 
 Carrier for the **mass-difference form** stated in content block
-[`quantum-observable-universe/predicted-spectra/q-value-transition.ts`](quantum-observable-universe/predicted-spectra/q-value-transition.ts).
+[`quantum-observable-universe/nuclear-interactions/q-value-transition.ts`](quantum-observable-universe/nuclear-interactions/q-value-transition.ts).
 
 This is NOT the block's primary definition. The primary definition —
 the `𝒬_q`-value as a categorical **action** difference,
 `𝒬_q = 𝔖_q(parent) − 𝔖_q(daughter) − 𝔖_q(e) − 𝔖_q(ν̄)` — is
 `QOU.Archimedean.QqValue.value` in the block's sibling file
-`predicted-spectra/q-value-transition.lean`, and the block's `lean.ref`
+`nuclear-interactions/q-value-transition.lean`, and the block's `lean.ref`
 names that declaration.
 
 What this file carries is the archimedean realisation in which the
@@ -51,7 +51,7 @@ structure QValueTransition where
   /-- `Q = M(Z,N) − M(Z+1,N−1)`. -/
   Q_def : ∀ Z N : ℤ, Q Z N = M Z N - M (Z + 1) (N - 1)
 
--- Ref: [leitner2026] quantum-observable-universe/predicted-spectra/q-value-transition.ts
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/q-value-transition.ts
 
 /-- Expanding the masses, the `Q`-value is the neutron–proton–electron mass
     gap plus the change in binding energy:

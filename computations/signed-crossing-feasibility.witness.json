@@ -128,10 +128,10 @@
     ]
   },
   "scriptFile": "signed_crossing_feasibility_probe.py",
-  "scriptHash": "43459f474dfe",
-  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
-  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
-  "computedAt": "2026-12-16T00:55:07.333237+00:00",
+  "scriptHash": "18595ec60b81",
+  "scriptCommitSha": "8463936fcb354b86b56ad45faa7646b1418bdaae",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
+  "computedAt": "2026-12-19T12:50:23.754566+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

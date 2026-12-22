@@ -23,7 +23,7 @@ below.*
 
 Per [Im(q) is not the EM / P_skew channel — distinct mechanisms](rem-im-q-vs-p-skew.md), Im(q) is **NOT**:
 - The EM / $P_{\mathrm{skew}}$ channel (this is a real-q mechanism)
-- A fourth calibration input (the 3-CAL count is cohomologically forced)
+- A fourth calibration input (the three-calibration count is cohomologically forced)
 - An observable in the current framework (mass formula uses $|\cdot|$)
 - Equal to $\mathrm{Im}(\mathrm{tr}_M(\rho(\beta)))$ — Im(q) is a parameter; Im(tr_M) is the value induced
 
@@ -40,7 +40,7 @@ $(\mathrm{Re}\,q, \mathrm{Im}\,q)$.
 | candidate | conclusion at $q_0$ |
 |---|---|
 | (i) chirality | the identification $\text{chirality} = (q \mapsto \bar q)$ holds exactly on $\lvert q\rvert = 1$; the aether sits $18.83\,\%$ of $q_0$ away from it |
-| (ii) phase dual to CAL-2 | $\mathrm{Im}\,q = 0$ on the whole admissible set |
+| (ii) phase dual to $\mathrm{Cal}_q$ | $\mathrm{Im}\,q = 0$ on the whole admissible set |
 | (iii) non-Hermitian | premise correct; **open**, but re-scoped — the framework *does* carry a categorical decay rate, and that rate is built entirely at real $q$ |
 
 For (i), the framework's chirality operation is the **bar involution**
@@ -56,8 +56,8 @@ $-2\,\mathrm{Im}\,E$: on a real spectrum the second vanishes identically while
 the first does not. That distinction is purely arithmetic.
 
 What it does **not** establish is that the framework realises the first
-mechanism. CAL-2 is named the neutron $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$,
-and the calibration relates it to the CAL-2 proxy by
+mechanism. $\mathrm{Cal}_q$ is named the neutron $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$,
+and the calibration relates it to the $\mathrm{Cal}_q$ proxy by
 $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$; but a width and a lifetime are
 reciprocal by definition, so if $P_{\mathrm{skew}}^{\beta}$ is the width then
 $P_{\mathrm{skew}}^{\beta}$ is the neutron lifetime, $878.4\;\mathrm{s}$, and not
@@ -74,7 +74,7 @@ The framework reproduces the $Q$-value to $0.17\,\%$ — that result is untouche
 and $\Gamma_n$ is a width the reciprocal mechanism demonstrably fails to produce.
 
 The coupling and the phase-space integral are, however, **supplied independently**. The rate formula
-of [hadron half-life](../predicted-spectra/hadron-half-life.md) is
+of [hadron half-life](../nuclear-interactions/hadron-half-life.md) is
 
 $$
   \Gamma_\beta
@@ -136,9 +136,9 @@ chirality-sensitive observable (e.g., parity-violating decay
 asymmetry; CP violation in $K^0$-$\bar K^0$ mixing) require
 $\arg q \neq 0$?
 
-**Candidate (ii) — phase coordinate dual to CAL-2**
+**Candidate (ii) — phase coordinate dual to $\mathrm{Cal}_q$**
 
-CAL-2 ($m_\mu/m_e = 206.7682830$) gives **one real equation** on
+$\mathrm{Cal}_q$ ($m_\mu/m_e = 206.7682830$) gives **one real equation** on
 two real unknowns ($\mathrm{Re}(q), \mathrm{Im}(q)$). The solution
 set is an **Apollonius circle** in the complex q-plane (center
 $\approx 1.010$, radius $\approx 0.100$ per the formal derivation).
@@ -149,13 +149,13 @@ the other admissible q values.
 **Testable on the fibre** (excluded at $q_0$). This candidate
 states its own closure condition — *"if only real solutions exist,
 candidate (ii) is closed"* — and the second constraint it asks for is
-$\mathrm{Im}\,\mathfrak{Q}_\beta = 0$, from the CAL-2 proxy itself. Under
+$\mathrm{Im}\,\mathfrak{Q}_\beta = 0$, from the $\mathrm{Cal}_q$ proxy itself. Under
 both admissible complex extensions, the zero set factors as
 $y \cdot (\text{branch})$ with every branch empty on
 $\mathrm{Re}\,q > 1/2$, and the Apollonius circle above lies entirely in
 that half-plane: its centre is $1.0099145$ and its radius $0.1000641$, so
 its leftmost point is $0.9098504$ — closed forms $1/(1-k^2)$, $k/(1-k^2)$ and
-$1/(1+k)$ with $k^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, reproduced exactly; **no $q_0$ enters**: CAL-2 is the equation that
+$1/(1+k)$ with $k^2 = \mathrm{Vol}(4_1)/(m_\mu/m_e)$, reproduced exactly; **no $q_0$ enters**: $\mathrm{Cal}_q$ is the equation that
 *defines* $q_0$, so neither the anchor question nor the CODATA \cite{codata2022} vintage reaches
 these three numbers. Only the two real intersections survive,
 and the circle's arc coordinate is not a live degree of freedom. The
@@ -190,11 +190,11 @@ present; the third is not.
 - (i) asked for a chirality-sensitive observable. The framework already carries a
   chirality operation — the bar involution $q \mapsto q^{-1}$, the mirror knot —
   and it acts at real $q$.
-- (ii) asked for a second CAL-2-like constraint.
-  $\mathrm{Im}\,\mathfrak{Q}_\beta = 0$ is one, supplied by the CAL-2 proxy
+- (ii) asked for a second $\mathrm{Cal}_q$-like constraint.
+  $\mathrm{Im}\,\mathfrak{Q}_\beta = 0$ is one, supplied by the $\mathrm{Cal}_q$ proxy
   itself.
 - (iii) asked for a categorical formula for decay widths $\Gamma$. That
-  requirement is **met**: [hadron half-life](../predicted-spectra/hadron-half-life.md)
+  requirement is **met**: [hadron half-life](../nuclear-interactions/hadron-half-life.md)
   states one, with a closed-form coupling. What stands in (iii)'s way is the
   opposite of an absence — the rate formula is manifestly real at real $q$, so
   it exhibits a width needing no $\mathrm{Im}\,q$. Separately, the reciprocal
@@ -229,7 +229,7 @@ canonical choice is **$\mathrm{Im}(q_0) = 0$** (real q). This is:
 - **Structurally forced at the archimedean layer**, and no longer a
   convention. The zero-locus factorization derives
   $\mathrm{Im}(q_0) = 0$ from the reality of $\mathfrak{Q}_\beta$ on
-  $\mathrm{Re}\,q > 1/2$, which contains the whole CAL-2 admissible set.
+  $\mathrm{Re}\,q > 1/2$, which contains the whole $\mathrm{Cal}_q$ admissible set.
   The Im-sensitive measurement this clause was waiting for is
   $\mathfrak{Q}_\beta$ itself.
 - **NOT forced on the fibre**: nothing in the framework's cohomological

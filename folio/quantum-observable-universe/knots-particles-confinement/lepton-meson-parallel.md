@@ -1,23 +1,7 @@
-Within the preserved two-strand torus-knot comparison model, leptons and mesons occupy dual positions in the Hecke hierarchy (whereas the primary three-strand charged-lepton ladder closes odd three-braids in $B_3$ to the two-component links $2^2_1 = T(2,2)$, $4^2_1 = T(2,4)$, and $5^2_1$ Whitehead). In the two-strand comparison tower, both sectors are indexed by the torus-knot family $T(2,n)$, participate in a mass-ratio tower governed by hyperbolic volume, and feature the winding transition $3 \to 5$ (two-strand :refterm[electron]{#electron-knot} $\to$ muon; $d$-quark $\to$ $s$-quark).
+The dictionary places leptons and mesons in different parts of the Hecke hierarchy: the charged leptons are three-strand words in $B_3$, the :refterm[meson]{#categorical-meson} is the two-strand Hopf class $\sigma_0^{\pm 2} \in B_2$. This section asks whether the two sectors nevertheless share one generation structure, and which algebraic symmetry relates their chiralities.
 
-The meson word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ (:refterm[meson]{#categorical-meson}), so both sectors now sit in the same two-strand family $\sigma_0^n \in H_2(q)$: the lepton at odd $n$, the meson at $n = \pm 2$.
+The [generation dictionary](#def:lepton-meson-torus-knot-dictionary) answers the first question by definition. It indexes lepton generations by the odd crossing counts $n = 3, 5, 7$, gives each quark the label of its lepton partner, and indexes the meson in each row by the sum of its constituents' labels. Only the first row is a pure same-generation pair, and the definition says which rows mix generations. The electron row uses the three-strand word $\sigma_0\sigma_1\sigma_0$; the muon and tau rows are read in the two-strand tower $T(2, 2k+1)$, because no three-strand derivation is given for their labels. [The comparison remark](#rem:lepton-meson-torus-knot-dictionary-comparison) states which observable of each sector is compared with measured masses; those comparisons are reported in Volume III.
 
-**The two-strand torus-knot comparison dictionary**
+Chirality is where the two sectors meet algebraically. The pion pair $\pi^\pm = \sigma_0^{\pm 2}$ has normal forms $\mathbf{1} + h\sigma_0$ and $(1 + h^2)\mathbf{1} - h\sigma_0$, so $\pi^+$ is a positive word like the leptons and $\pi^-$ is its mirror. [The charge-conjugation proposition](#prop:c-equals-bar-iff-all-1dim) proves that on $H_3(q)$ replacing every $\sigma_i$ by $\sigma_i^{-1}$ has the same effect on every irreducible character as replacing $q$ by $q^{-1}$, so mirror and bar involution agree at the level of characters.
 
-| | Lepton sector (two-strand backup) | Meson sector |
-|---|---|---|
-| **Hecke level** | $H_2(q)$ (2-strand backup; primary ladder in $H_3(q)$) | $H_2(q)$ (2-strand) |
-| **Braid** | $\sigma_0^n$ (torus knot $T(2,n)$) | $\sigma_0^{\pm 2}$ (Hopf link $T(2,2)$) |
-| **Valence** | 1 (two-strand model; 2-component link in $B_3$) | 2 (quark--antiquark composite) |
-| **First generation** | $\mathfrak{e}$: $n = 3$ ($T(2,3)$ backup; primary $\sigma_0\sigma_1\sigma_0 \to 2^2_1$) | $\pi$: quark pair $\bar{u}d$, 2 crossings |
-| **Second generation** | $\mu$: $n = 5$ ($T(2,5)$ backup; primary $\sigma_0^4\sigma_1^{-1} \to 4^2_1$) | $K$: quark pair $\bar{u}s$ (word not fixed by the Hopf class) |
-| **Third generation** | $\tau$: $n = 7$ ($T(2,7)$ backup; primary $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1} \to 5^2_1$) | $\eta, \phi$: heavy-strange (word not fixed by the Hopf class) |
-| **Flavor transition** | $3 \to 5$: $\mathfrak{e} \to \mu$ (two-strand winding step) | $3 \to 5$: $d \to s$ (same torus-knot step) |
-| **Mass ratio** | $m_\mu / m_\mathfrak{e} = \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ ($+211.21\;\mathrm{ppb}$ at proton $q_0$; muon pin on hold) | $m_{K^\pm} / m_{\pi^\pm}$ (selected $(3,4)$ fusion channel) |
-| **Weight type** | highest weight ($\sigma^n$ saturates positive eigenvalue) | $\pi^+ = \sigma_0^2$: eigenvalue $q^2$ on $(2)$; $\pi^- = \sigma_0^{-2}$: eigenvalue $q^{-2}$ on $(2)$ |
-
-**The two chiralities**
-
-In the lepton sector the braid $\sigma_0^n$ is a positive-crossing word; in the Hoefsmit seminormal basis $\sigma_i$ acts on the trivial partition $(n)$ by $q$, the positive Hecke eigenvalue, and the torus knot $T(2,n)$ lives in that eigenspace.
-
-The meson word $\sigma_0^{\pm 2}$ is in the same family. Its normal forms are $\sigma_0^2 = \mathbf{1} + h\sigma_0$ and $\sigma_0^{-2} = (1 + h^2)\mathbf{1} - h\sigma_0$, and on $(2)$ and $(1,1)$ the two chiralities act by $q^{\pm 2}$ and $q^{\mp 2}$. An earlier form of the meson word, $(\sigma_0\sigma_1)^2\sigma_1\sigma_0 \in B_3$, gave a highest-weight / lowest-weight contrast with the leptons. With the Hopf class that contrast is replaced by the chirality pair $\pi^\pm$: $\pi^+$ is a positive word, like the leptons, and $\pi^-$ is its mirror.
+Four remarks give the physical readings that rest on these identities: [the lepton–meson bridge](#rem:frobenius-lepton-meson-bridge-interpretation) through the branching $V_{(2,1)} \downarrow V_{(2)} \oplus V_{(1,1)}$, [the pion decay energy](#rem:hoefsmit-binding-amplitude-pion-reading) from the Hoefsmit binding amplitude, and the kaon-to-pion mass-squared ratio read from [the $q$-Clebsch–Gordan fusion](#rem:meson-qcg-fusion-identity-mass-reading) with [its electromagnetic factor](#rem:meson-em-sinh-ratio-reading). They are interpretations; the comparisons with measurement are in Volume III.

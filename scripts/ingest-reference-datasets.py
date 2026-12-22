@@ -28,6 +28,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -186,7 +187,9 @@ def _conform_tabular_v1(rec: dict) -> dict:
         sheet.setdefault("shape_source", "counted")
     rec["n_sheets"] = len(rec["sheets"])
     rec["header_vocabulary"] = list(dict.fromkeys(h for sh in rec["sheets"] for h in sh["headers"]))
-    rec["narrative"] = narrative(NARRATIVES[rec["@id"].split("/")[1]]) if rec["@id"].split("/")[1] in NARRATIVES else {"text": None, "state": "not-authored"}
+    # A written narrative is a list naming its language; only the empty slot is a bare object
+    # (folio-tabular-records/v1, as check:l1-complete enforces it).
+    rec["narrative"] = [narrative(NARRATIVES[rec["@id"].split("/")[1]])] if rec["@id"].split("/")[1] in NARRATIVES else {"text": None, "state": "not-authored"}
     return rec
 
 
@@ -615,8 +618,82 @@ def pdg_entry() -> dict[str, str] | None:
     }
 
 
+# ---------------------------------------------------------------------------------------
+# NIST ASD 2026-12 (levels fetched by an agent 2026-12-19; line files exported by the owner)
+# ---------------------------------------------------------------------------------------
+NIST_ASD_NARRATIVE = (
+    "NIST Atomic Spectra Database (ver. 5.12) energy-level tables for twenty one-valence spectra, one sheet per "
+    "spectrum, as NIST's CSV output (format=2) prints them: Configuration, Term, J, Prefix, Level (cm-1), Suffix, "
+    "Uncertainty (cm-1), Reference. The raw CSVs and the owner's line-list extracts are kept under source/, "
+    "indexed with their URLs and sha256 in source/source.json. values.json is the parsed copy keyed by spectrum "
+    "(decimal strings, never floats). Comparison data only: no value enters a derivation or a proof."
+)
+
+
+def nist_asd_entry() -> dict[str, str]:
+    """tabular.jsonld, manifest and table block for library/nist-asd-2026-12.
+
+    values.json and licence.json were written when the entry was ingested (commit 9ef1a8cee19)
+    and are read by probes as they are; this rung does not rewrite them.
+    """
+    entry = "nist-asd-2026-12"
+    base = LIB / entry / "source"
+    idx_raw = (base / "source.json").read_bytes()
+    idx = json.loads(idx_raw)
+    sheets = []
+    for lv in idx["levels"]:
+        raw = (base / lv["file"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != lv["sha256"]:
+            raise SystemExit(f"nist-asd-2026-12: sha256 of {lv['file']} does not match source.json")
+        lines = raw.decode("utf-8").splitlines()
+        headers = next(csv.reader([lines[0]]))
+        n = sum(1 for l in lines[1:] if l.strip())
+        if n != lv["rows"]:
+            raise SystemExit(f"nist-asd-2026-12: {lv['file']} has {n} rows, source.json says {lv['rows']}")
+        sheets.append({"name": lv["spectrum"], "headers": headers, "rows": n, "columns": len(headers)})
+    rows = sum(sh["rows"] for sh in sheets)
+    sha = hashlib.sha256(idx_raw).hexdigest()
+    rec_access = access(
+        authority="NIST Physical Measurement Laboratory", homepage="https://physics.nist.gov/asd",
+        edition="ASD ver. 5.12", citation=idx["citation"],
+        primary_url="https://physics.nist.gov/PhysRefData/ASD/levels_form.html", transport="direct",
+        tool="HTTPS GET of the per-spectrum URLs listed in source/source.json",
+        sha=sha, nbytes=len(idx_raw), licence_status="stated",
+        citation_requirement="cite the NIST ASD as in source/source.json (DOI 10.18434/T4W30F) and acknowledge NIST",
+        fmt={"id": "csv", "layoutKind": "header-row",
+             "layout": "NIST ASD energy1.pl format=2 CSV; each cell is written =\"...\" by NIST and read as its text"},
+        selection={"language": "all", "expectedRows": rows,
+                   "rationale": "every level row NIST returned for the twenty spectra in source/source.json"},
+        rows=rows, entry=entry,
+        hash_evidence="sha256 of each CSV equals its entry in source/source.json, and source.sha256 is that index's sha256 (recomputed on every ingest run)")
+    rec_access["retrieval"] = {"retrievedAt": "2026-12-19", "tool": "HTTPS GET of the per-spectrum URLs listed in source/source.json"}
+    NARRATIVES[entry] = NIST_ASD_NARRATIVE
+    return {
+        "tabular.jsonld": dump(
+            {
+                "$schema": "folio-tabular-records/v1",
+                "@id": f"library/{entry}/tabular",
+                "format": "csv",
+                "source": {
+                    "file": f"library/{entry}/source/source.json",
+                    "sha256": sha,
+                    "bytes": len(idx_raw),
+                    "edition": "ASD ver. 5.12",
+                    "publisher": "National Institute of Standards and Technology",
+                    "primaryUrl": "https://physics.nist.gov/PhysRefData/ASD/levels_form.html",
+                    "citation": idx["citation"],
+                    "access": rec_access,
+                },
+                "sheets": sheets,
+            }
+        ),
+        **_manifest_and_block(entry, "NIST ASD energy levels", sheets[0]["headers"]),
+    }
+
+
 def entries() -> dict[str, dict[str, str]]:
-    out = {"codata-2018": codata_entry(2018), "codata-2022": codata_entry(2022), "ame-2020": ame_entry()}
+    out = {"codata-2018": codata_entry(2018), "codata-2022": codata_entry(2022), "ame-2020": ame_entry(),
+           "nist-asd-2026-12": nist_asd_entry()}
     pdg = pdg_entry()
     if pdg is None:
         print(f"note: pdg.sqlite (sha256 {PDG_SQLITE_SHA256[:12]}…) not found; library/pdg-2024 not regenerated or checked. "

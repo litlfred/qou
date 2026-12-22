@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "machacek-vaughn1983",
+  "type": "article-journal",
+  "title": "Two-loop renormalization group equations in a general quantum field theory. 1. Wave function renormalization",
+  "author": [
+    {
+      "family": "Machacek",
+      "given": "Marie E."
+    },
+    {
+      "family": "Vaughn",
+      "given": "Michael T."
+    }
+  ],
+  "container-title": "Nuclear Physics B",
+  "issued": {
+    "date-parts": [
+      [
+        1983
+      ]
+    ]
+  },
+  "volume": "222",
+  "page": "83-103",
+  "DOI": "10.1016/0550-3213(83)90610-7",
+  "URL": "https://doi.org/10.1016/0550-3213(83)90610-7",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

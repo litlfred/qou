@@ -3,7 +3,7 @@ general-purpose obstructions — Lebesgue measure, Hilbert-space
 completion, hyperbolic geometry — that surreal numbers famously
 lack \cite{alling1987}. An honest audit of the **actual** QOU
 content, however, finds that most of these obstructions are
-*not triggered* by the main paper. This remark records which
+*not triggered* by the main paper. We sort out which
 obstructions genuinely bite and which are only apparent.
 
 **0. An audit, not an axiomatisation**
@@ -37,12 +37,12 @@ See [Table 1](#tbl:analytic-obstructions-table1-data).
 
 **Net effect.** The Möbius energy proof is the only block whose
 argument genuinely depends on Lebesgue measure, and it is used
-as a motivational cross-check rather than as a load-bearing step
+as a motivational cross-check rather than as a step of any argument
 in the mass formula. The mass formula itself — Hoefsmit $\to$
 Markov trace $\to$ Jones $\to$ aether value $\to$ categorical mass —
 never integrates.
 
-**2. Hilbert-space completion: stylistic, not load-bearing**
+**2. Hilbert-space completion: stylistic, not essential**
 
 Only one place in this paper writes down a Hilbert-
 space completion: [Proof of Completeness of the knot-type eigenbasis](#prf:knot-eigenbasis-complete) (part 3 of
@@ -67,7 +67,7 @@ be restated in its algebraic form without loss:
 
 This is the statement actually used downstream. The Hilbert
 framing is a stylistic choice (anticipating a physical
-interpretation) rather than a load-bearing argument. **No
+interpretation) rather than an essential argument. **No
 spectral theorem, functional calculus, or unitary
 representation is used anywhere in the paper**; Hoefsmit's
 diagonalisation is an *algebraic* diagonalisation of a matrix
@@ -123,12 +123,12 @@ obstructions after audit:
 - **Smooth-manifold structure on $M$** — the main paper treats
   $M$ via the brane tower (algebraic) and the
   frame bundle $\mathcal{S}$ (algebraically described).
-  Smoothness is a convenience, not load-bearing.
+  Smoothness is a convenience, not essential.
 - **Spectral decomposition of Hecke generators** — Hoefsmit
   gives it algebraically over $\mathbb{Q}(q^{1/2})$.
 - **$\mathrm{PSL}(2, \mathbb{C})$ action on $\mathbb{CP}^1$** —
   used only in knot-complement discussion and Möbius energy
-  setup; not load-bearing for the mass formula.
+  setup; not needed for the mass formula.
 
 **5. Revised summary**
 

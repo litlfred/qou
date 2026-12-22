@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "layzer1959",
+  "type": "article-journal",
+  "title": "On a screening theory of atomic spectra",
+  "author": [
+    {
+      "family": "Layzer",
+      "given": "D."
+    }
+  ],
+  "container-title": "Annals of Physics",
+  "volume": "8",
+  "issue": "3",
+  "page": "271-296",
+  "issued": {
+    "date-parts": [
+      [
+        1959
+      ]
+    ]
+  },
+  "DOI": "10.1016/0003-4916(59)90023-4",
+  "URL": "https://doi.org/10.1016/0003-4916(59)90023-4"
+}

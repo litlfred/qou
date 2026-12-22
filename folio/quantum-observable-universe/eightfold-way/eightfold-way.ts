@@ -27,10 +27,11 @@ export default chapter({
   sections: [
     // ── §1. The A₂ root system from three-strand braiding ────────
     section({
-      title: "The $A_2$ root system from three-strand braiding",
+      title: "Flavour from braiding",
       label: "sec:a2-root-system",
       blocks: [
         "eightfold-intro",
+        "eightfold-way-chapter-thread",
       ],
     }),
 
@@ -59,7 +60,6 @@ export default chapter({
         "meson-mass-splitting",
         "vector-meson-nonet",
         "strange-fusion-pair-selection-and-dashen-shift",
-        "strange-fusion-pair-selection-and-dashen-shift-comparison",
       ],
     }),
 
@@ -74,6 +74,12 @@ export default chapter({
         "color-su3-from-g2-proof",
         "sl-n-color-framing",
         "sl-n-color-frame-scope",
+        "garside-amphichirality-and-strong-cp-vanishing",
+        "garside-amphichirality-and-strong-cp-vanishing-proof",
+        "garside-amphichirality-and-strong-cp-vanishing-scope",
+        "kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+        "kuperberg-a2-spider-coend-and-qcd-scale-bridge-proof",
+        "kuperberg-a2-web-space-dimension-readings",
       ],
     }),
 
@@ -112,7 +118,8 @@ export default chapter({
         "magnetic-axial-g-tension",
         "nonet-annular-singlet-and-borromean-discharge",
         "nonet-annular-singlet-and-borromean-discharge-proof",
-        "nonet-annular-singlet-and-borromean-discharge-comparison",
+        "cottingham-charge-sq-and-jucys-murphy-hyperfine",
+        "cottingham-charge-sq-and-jucys-murphy-hyperfine-proof",
       ],
     }),
 
@@ -125,9 +132,16 @@ export default chapter({
         "flavor-dictionary-open-problems-intro",
         "dictionary-flavor-layer",
         "torus-knot-flavour-labels-prior-art",
+        "bring-genus-adams-cabling-three-generations",
+        "bring-genus-adams-cabling-three-generations-proof",
+        "bring-genus-adams-cabling-three-generations-scope",
+        "chiral-quark-b3-slots-and-jarlskog-cp",
+        "chiral-quark-b3-slots-and-jarlskog-cp-proof",
+        "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
+        "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-proof",
+        "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope",
         "cottingham-inelastic-breit-darwin",
         "cottingham-inelastic-breit-darwin-proof",
-        "cottingham-inelastic-breit-darwin-comparison",
         "eightfold-open-problems",
       ],
     }),

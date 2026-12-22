@@ -74,7 +74,8 @@ except ImportError:  # pragma: no cover
     WitnessBuilder = None
 
 set_compute_dps()
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 THRESH = mp.mpf("0.010")
 def main() -> int:
     q = q_at(60)

@@ -102,7 +102,7 @@ where $a_m^{(n)} = \mathrm{tr}_M^{(n)}(\check{R}^{(n)}_{(a)} z^m)$ represents th
 **(J-4b) Vacuum stability across levels**:
 
 $$
-  |0\rangle^{(n)} =  \ell_{n-1} \circ \cdots \circ \ell_0(|0\rangle)
+  v_{\mathrm{vac}}^{(n)} =  \ell_{n-1} \circ \cdots \circ \ell_0(v_{\mathrm{vac}})
   =  1 \in A_n.
 $$
 

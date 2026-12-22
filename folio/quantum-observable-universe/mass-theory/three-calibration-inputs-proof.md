@@ -8,7 +8,7 @@ external measurements pin the three parameters is conventional but
 constrained by:
 
 1. **Dimensional analysis.** The modulus $q_0$ is pinned canonical by
-   the dimensionless ratio $m_\mu/m_e$ (the most precise proxy for CAL-2,
+   the dimensionless ratio $m_\mu/m_e$ (the most precise proxy for $\mathrm{Cal}_q$,
    $P_{\mathrm{skew}}^{\beta}$); two dimensional proxies ($m_e$, $m_\pi$) pin the
    leptonic mass scale and the meson scale. The candidate hadronic energy scale
    $\mathfrak{E}_0$ (backup to the Convention U-1 class unit $m_e/f$; see [energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md))
@@ -35,7 +35,7 @@ gives every mass as $\mathfrak{m}(\varrho) = |\mathrm{tr}_M(\rho(\beta))|$
 with $\rho(\beta) \in H_n(R, q_0)$; multiplication by $m_e$ converts
 to MeV. For Q-values, the brane-tower correction in the hadronic
 sector is captured by the dimensionless factor
-$\hat{\mathcal{O}}(q_0)$, with $E_0 = \mathfrak{Q}_\beta(n)/|\Delta(\mathrm{net})|$
+$\hat{\mathcal{O}}(q_0)$, with $E_0 = \mathfrak{Q}_\beta(n)/|\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})|$
 providing the symbolic-to-numeric bridge for the hadronic energy
 scale.
 

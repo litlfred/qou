@@ -1,5 +1,7 @@
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.ClausenPiThirdConvergesTo
 import QOU.Transcendental.QCalculus.ComplexDilogarithm
+import QOU.Transcendental.QCalculus.ComplexDilogarithm.CLiTwoExtOneIm
 
 /-!
 # The complex dilogarithm `Li₂ z` on the closed disc as a located cut

@@ -244,7 +244,7 @@ def main() -> None:
     print(f"\nWitness: {out_path}\nCandidate clean closures: {len(candidates)}")
     for c in candidates:
         nr = c["nearest_rational"]
-        print(f"  {c['ansatz']}: a≈{nr['num']}/{nr['den']} (|Δ|={nr['abs_err']:.2e})")
+        print(f"  {c['ansatz']}: a≈{nr['num']}/{nr['den']} (|Δ|={mp.nstr(mp.mpf(nr['abs_err']), 3)})")
 
 
 if __name__ == "__main__":

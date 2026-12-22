@@ -57,7 +57,11 @@ q = mp.mpf(Q_50_DIGIT_STR)
 # typed to 11 digits (witness_value_copy_audit).
 with open(COMP / "per-observable-100x-status.witness.json", encoding="utf-8") as _fh:
     E0 = mp.mpf(json.load(_fh)["data"]["qbeta_ruled_base"]["E0_MeV"])
-LT1 = mp.mpf("-0.0014388708415464")  # ln tr(x) per nucleon, from uniform_bond_limit_saturation witness
+# ln tr(x) per nucleon, read from the producing witness at full precision
+# (was typed to 14 digits; bean qou-q5pf).
+with open(HERE / "uniform-bond-limit-saturation.witness.json",
+          encoding="utf-8") as _fh:
+    LT1 = mp.mpf(json.load(_fh)["data"]["lt1_per_nucleon_ln_tr"])
 AME = {2: AME_B_DEUTERON_MEV_VALIDATION, 3: AME_B_TRITIUM_MEV_VALIDATION}  # comparison only
 # junction-only uniform limit at q0, power average to L = 1024, produced by junction_uniform_limit_q0.py
 # (same directory; A = 2 about 1 min, A = 3 about 10 min) on the bond_rules_length_bound representation

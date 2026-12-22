@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-wz-eps-laplacian-vanishes",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:wz-eps-laplacian-vanishes",
+  "kind": "proof",
+  "title": "Proof that the second-order Wess–Zumino Laplacian vanishes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wz-eps-laplacian-vanishes"
+  ],
+  "text": "wz-eps-laplacian-vanishes-proof.md",
+  "provenance": "authored"
+}

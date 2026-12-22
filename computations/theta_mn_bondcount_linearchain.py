@@ -57,8 +57,9 @@ M_E = mp.mpf(str(M_E_MEV))
 
 # hyperbolic sub-link volumes (binding-link-volumes.witness.json)
 VOL_HOPF = mp.mpf("0.0")                    # 2-body (Hopf L2a1), Seifert-fibred
-VOL_PNN  = mp.mpf("8.286316817806593")     # 3-body pnn = 8_11  (³H)
-VOL_PPN  = mp.mpf("7.327724753417752")     # 3-body ppn = L6a4  (³He)
+from knot_volumes import VOL_8_11_MPF, VOL_BORROMEAN_MPF  # noqa: E402  (bean qou-q5pf)
+VOL_PNN  = +VOL_8_11_MPF     # 3-body pnn = 8_11  (³H)
+VOL_PPN  = +VOL_BORROMEAN_MPF     # 3-body ppn = L6a4  (³He)
 
 # nucleon strings (linear chain, order matters for consecutive sub-chains)
 CHAIN = {"D": "pn", "T": "pnn", "3He": "ppn", "4He": "ppnn"}

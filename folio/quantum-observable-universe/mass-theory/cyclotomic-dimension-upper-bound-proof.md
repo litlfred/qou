@@ -1,0 +1,13 @@
+Call the real part of $\mathrm{Li}_n$ the right-parity part when $n$ is odd and the imaginary part the right-parity part when $n$ is even; the other part is the wrong-parity part.
+
+**Step 1 (pairs).** The power series of $\mathrm{Li}_n$ has real coefficients, so $\mathrm{Li}_n(\bar z) = \overline{\mathrm{Li}_n(z)}$ on the unit circle. Since $\zeta_K^{K-j} = \overline{\zeta_K^{j}}$, the values at $j$ and $K-j$ have equal real parts and opposite imaginary parts. So the $\mathbb{Q}$-span of the $2(K-1)$ numbers is the span of the $2m$ numbers $x_j$ (right parity) and $y_j$ (wrong parity) for $1 \leq j \leq m$.
+
+**Step 2 (wrong parity is Tate).** By the Jonquière inversion formula :ref[prop:jonquiere-cyclotomic-tate-rationality], applied at the primitive root $\zeta_K^{j}$ (argument $j/K$ in place of $1/K$, the same inversion identity \cite{lewin1981}), $\mathrm{Li}_n(\zeta_K^j) - (-1)^{n-1}\mathrm{Li}_n(\zeta_K^{-j}) = -\frac{(2\pi i)^n}{n!} B_n(j/K)$. With Step 1 the left side is $2i\,\mathrm{Im}\,\mathrm{Li}_n(\zeta_K^j)$ for $n$ odd and $2\,\mathrm{Re}\,\mathrm{Li}_n(\zeta_K^j)$ for $n$ even, and the right side is a rational multiple of $\pi^n$ (times $i$ when $n$ is odd). So every $y_j$ lies in $\mathbb{Q}\pi^n \subseteq L_n$.
+
+**Step 3 (orbit sum, $n$ odd).** By :ref[prop:cyclotomic-orbit-sum-all-depths] and Step 1, $2\sum_{j=1}^{m} x_j = \sum_{k=1}^{K-1}\mathrm{Cl}_n(2\pi k/K) = (K^{1-n}-1)\zeta(n)$, so $\sum_{j} x_j \in \mathbb{Q}\zeta(n) \subseteq L_n$.
+
+**Step 4 (count).** Let $\bar x_j$ be the class of $x_j$ in $\mathbb{R}/L_n$. By Step 2 each $\bar y_j = 0$, so $\mathcal{V}_{n,K}$ is spanned by $\bar x_1, \dots, \bar x_m$ and has dimension at most $m = (K-1)/2$. For $n$ odd, Step 3 gives $\sum_j \bar x_j = 0$: the linear map $\mathbb{Q}^m \to \mathbb{R}/L_n$, $c \mapsto \sum_j c_j \bar x_j$, has image $\mathcal{V}_{n,K}$ and kills the nonzero vector $(1,\dots,1)$, so by rank–nullity its image has dimension at most $m - 1 = (K-3)/2$. $\square$
+
+**Lean.** `QOU.BraidKnot.CyclotomicDimensionUpperBound` proves Step 4 for any $\mathbb{Q}$-vector space $W$, subspace $L$ and families `re`, `im` indexed by $m$ pairs: `finrank_newSpan_le` gives $\dim \leq m$ when every `im j` lies in $L$, and `finrank_newSpan_le_pred` gives $\dim \leq m-1$ when moreover $\sum_j$ `re j` lies in $L$. Steps 2 and 3 enter as those two hypotheses; they are the cited propositions.
+
+**Remark (what is open).** Equality would need $\bar x_1, \dots, \bar x_m$ to satisfy no further $\mathbb{Q}$-linear relation. Borel's theorem gives the rank of the regulator lattice in $\mathbb{R}^{m}$, a statement about vectors, not the $\mathbb{Q}$-linear independence of their individual real coordinates; the latter is open at every depth, including $n = 2$.

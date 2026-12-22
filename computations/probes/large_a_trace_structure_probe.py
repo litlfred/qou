@@ -469,7 +469,7 @@ def mode_extend(args):
                            "planar tensor-network contraction of Tr(K^{(x)A} rho(E))/[2]^A in "
                            "a greedy low-cut order, mpmath; validated 63/63 against the two-row "
                            "tower witness for A <= 16.",
-                           "producer": "computations/probes/large_a_trace_structure_probe.py",
+                           "scriptFile": "computations/probes/large_a_trace_structure_probe.py",
                            "q0": Q0_STR, "q0_anchor": "proton",
                            "q0Anchor": "proton", "q0Value": Q0_STR,
                            "z": "q^3/(q^2+1)", "dps": args.dps, "rows": rows}, indent=1, ensure_ascii=True)

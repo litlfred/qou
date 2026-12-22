@@ -31,11 +31,6 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "The aether parameter"
-msgstr ""
-
-#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
-msgctxt "title"
 msgid "Closed diagrams, traces and observers"
 msgstr ""
 

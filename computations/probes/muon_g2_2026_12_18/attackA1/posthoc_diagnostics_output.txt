@@ -1,0 +1,13 @@
+generic trace: t(eV) - t(e) = 0
+generic trace: t(e * 1/2[X,[X,V]]), X=sigma0: -b*(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(2*q**3)
+generic trace: t(e * 1/2[X,[X,V]]), X=sigma1: b*(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(2*q**3)
+generic trace: t(e * 1/2[X,[X,V]]), X=V: 0
+generic trace: sum over X (numerator of c(e)) = 0
+
+corpus trace, per-direction numerators of c(mu) / m(muV):
+  X=sigma0: -(q - 1)*(q + 1)*(q**2 - q + 1)**2*(q**2 + q + 1)**2/(2*q**2*(q**4 + 1)*(q**10 - q**8 + q**6 - q**4 + 2*q**2 - 1))
+  X=sigma1: -(q - 1)*(q + 1)*(q**2 - q + 1)*(q**2 + q + 1)/(q**2*(q**10 - q**8 + q**6 - q**4 + 2*q**2 - 1))
+  X=V: 0
+
+q=1 check: m at q=1 equals 2^{#cycles of the permutation}:
+  all words of length <= 4: True

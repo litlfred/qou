@@ -32,7 +32,7 @@ $$
 $$
 For $B = V^3 = (\sigma_0\sigma_1^{-1})^3 \in H_2$, a direct computation in $H_3$ with $\sigma_1^{-1} = \sigma_1 - h$ gives the factor $\mathrm{tr}_M(V^3) = 1 - h^4 + h^4 z^2 - h^5 z$, the Borromean trace.
 
-The $\gamma\gamma$ bond $(\sigma_2\sigma_3^{-1})^3 = (V^3)^{\uparrow 2}$ between a first nucleon word $x \in H_2$ and a second nucleon word $y^{\uparrow 3}$ is not of this block form: its letter $\sigma_3$ is also a generator of the second nucleon. For a bond $B \in H_2$ that overlaps the second cluster in this way,
+The $\gamma\gamma$ bond $(\sigma_2\sigma_3^{-1})^3 = (V^3)^{\uparrow 2}$ between a first block word $x \in H_2$ and a second block word $y^{\uparrow 3}$ is not of this block form: its letter $\sigma_3$ is also a generator of the second block. For a bond $B \in H_2$ that overlaps the second cluster in this way,
 
 $$
   \mathrm{tr}_M\bigl(x\,B^{\uparrow m}\,y^{\uparrow (m+1)}\bigr) = \mathrm{tr}_M(x)\,\mathrm{tr}_M\bigl(B\,y^{\uparrow 1}\bigr), \qquad x \in H_m,

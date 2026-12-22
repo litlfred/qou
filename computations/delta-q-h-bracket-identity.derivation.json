@@ -1,0 +1,76 @@
+{
+  "target": "δ_q(T_{2,k}) = q^k − q^{−k} = h·[k]_q, h = q − q^{−1}",
+  "target_value": "q^k − q^{−k} = (q − q^{−1})·[k]_q",
+  "target_tolerance": 0.0,
+  "content_block": "prop:alpha-em-categorical-trace-ratio",
+  "description": "Chain for the q-dimension decoration of the two-strand torus knots T_{2,k}. The identity is proved for every k over any commutative ring with q a unit (AlphaBasisKnotDeltaQ.alpha_basis_knot_delta_q, sorry-free); the producer re-checks it symbolically with sympy for the basis-knot exponents k ∈ {3, 5, 7, 9, 10}. The chain claims the identity only; it says nothing about the α_EM trace ratio the content block goes on to build from it.",
+  "steps": [
+    {
+      "name": "Hecke energy scale h",
+      "operation": "The per-crossing Hecke energy scale is h = q − q^{−1}, the difference of the eigenvalues q and −q^{−1} of σ_i in H_n(q).",
+      "inputs": [
+        "Hecke.Energy"
+      ],
+      "output_name": "h",
+      "output_value": "h := q − q^{−1}",
+      "trust_basis": "axiom",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ.qInt",
+      "citation": "kassel1995",
+      "notes": "The lean_ref names the balanced q-integer the next step uses; h is the literal q − q⁻¹ in its statements."
+    },
+    {
+      "name": "Balanced q-integer [k]_q",
+      "operation": "[k]_q := Σ_{j<k} q^{k−1−2j}, a Laurent polynomial in the unit q.",
+      "inputs": [
+        "h"
+      ],
+      "output_name": "q_integer",
+      "output_value": "[k]_q := Σ_{j<k} q^{k−1−2j}",
+      "trust_basis": "lean-proven",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ.qInt",
+      "citation": "kassel1995"
+    },
+    {
+      "name": "Telescoping identity h·[k]_q = q^k − q^{−k}",
+      "operation": "Geometric-sum telescoping: (q − q^{−1})·Σ_{j<k} q^{k−1−2j} = q^k − q^{−k}, for every k ∈ ℕ over any commutative ring.",
+      "inputs": [
+        "h",
+        "q_integer"
+      ],
+      "output_name": "telescoping",
+      "output_value": "h·[k]_q = q^k − q^{−k}",
+      "trust_basis": "lean-proven",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ.h_mul_qInt",
+      "citation": "kassel1995"
+    },
+    {
+      "name": "Top-channel decoration of T_{2,k}",
+      "operation": "For T_{2,k} the writhe is w = (2−1)·k = k, so δ^top_q(T_{2,k}) = q^k − q^{−k} = h·[k]_q.",
+      "inputs": [
+        "telescoping"
+      ],
+      "output_name": "delta_q_T2k",
+      "output_value": "δ_q(T_{2,k}) = h·[k]_q",
+      "trust_basis": "lean-proven",
+      "jet_order": 0,
+      "lean_ref": "qou:QOU.MassTheory.Backing.AlphaBasisKnotDeltaQ.alpha_basis_knot_delta_q",
+      "citation": "kassel1995"
+    },
+    {
+      "name": "Symbolic re-check at the basis-knot exponents",
+      "operation": "sympy.simplify(q^k − q^{−k} − (q − q^{−1})·[k]_q) == 0 for k ∈ {3, 5, 7, 9, 10}; also records [k]_q·q^{k−1} as a polynomial.",
+      "inputs": [
+        "delta_q_T2k"
+      ],
+      "output_name": "symbolic_check",
+      "output_value": "all five exponents pass",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "citation": "kassel1995",
+      "notes": "script: computations/delta_q_h_bracket_identity.py; Exact sympy arithmetic; no float. Redundant with the general Lean proof and kept as the witness's producer."
+    }
+  ]
+}

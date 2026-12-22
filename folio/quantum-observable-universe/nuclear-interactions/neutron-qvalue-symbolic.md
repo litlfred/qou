@@ -22,24 +22,28 @@ $$
 $$
   \Delta
   =
-  \mathrm{net}(n) - \mathrm{net}(p)
+  n - p
   =
   \tfrac{h^2}{2}\gamma - \tfrac{h}{2}\sigma_0 - \tfrac{h}{2}\sigma_1.
 $$
 
-The $L_+$ and $L_-$ contributions cancel exactly because both nucleons share the same Hopf content at single wrap. The entire $Q$-value arises from the vacuum channel and the two crossing channels.
+The $L_+$ and $L_-$ contributions cancel exactly because both nucleons share the same Hopf content at single wrap. In characters, $\chi_{(2,1)}(\Delta) = 0$: the two nucleons have the same two-dimensional character, and the difference lives in the one-dimensional characters, $\chi_{(3)}(\Delta) = -\tfrac hq\,\chi_{(3)}(p)$ and $\chi_{(1,1,1)}(\Delta) = hq\,\chi_{(1,1,1)}(p)$, with $\chi_{(3)}(p) = \tfrac{q^2+1}{2}$ ([trace difference](#prop:deuteron-binding-dressing-proton-net)).
 
 **$Q$-value from two inputs**
 
-The energy scale $E_0 = m_e / \bigl(q_0(q_0 - 1)(1 - \hbar_q^2)\bigr)$, with $\hbar_q = 1 - q_0^{-1}$, converts dimensionless differences to MeV. This tower-summed form is the canonical energy scale, though the first-principles derivation of its geometric series remains open. The order-zero form $m_e/(q_0(q_0-1))$ is $0.98\%$ smaller. The functional applied to $\Delta = \mathrm{net}(n) - \mathrm{net}(p) = \tfrac{h^2}{2}\gamma - \tfrac{h}{2}\sigma_0 - \tfrac{h}{2}\sigma_1$ is the Markov trace at $z = q^3/(q^2+1)$, which sends $\gamma \mapsto 1$ and $\sigma_i \mapsto z$:
+The energy scale $E_0 = m_e / \bigl(q_0(q_0 - 1)(1 - \hbar_q^2)\bigr)$, with $\hbar_q = 1 - q_0^{-1}$, converts dimensionless differences to MeV. This tower-summed form is the canonical energy scale, though the first-principles derivation of its geometric series remains open. The order-zero form $m_e/(q_0(q_0-1))$ is $0.98\%$ smaller. The functional applied to $\Delta = n - p = \tfrac{h^2}{2}\gamma - \tfrac{h}{2}\sigma_0 - \tfrac{h}{2}\sigma_1$ is the Markov trace at $z = q^3/(q^2+1)$, which sends $\gamma \mapsto 1$ and $\sigma_i \mapsto z$:
 
 $$
   \mathfrak{Q}_\beta
   =
   \bigl|\mathrm{tr}_M(\Delta)\bigr| \times E_0
   =
-  \Bigl|\frac{h^2}{2} - h\,z\Bigr|\,\frac{m_e}{q(q-1)(1-\hbar_q^2)}.
+  \Bigl|\frac{h^2}{2} - h\,z\Bigr|\,\frac{m_e}{q(q-1)(1-\hbar_q^2)}
+  =
+  \frac{h\,(q^4+1)}{2q\,(q^2+1)}\,\frac{m_e}{q(q-1)(1-\hbar_q^2)}.
 $$
+
+Only the trivial channel contributes: $\mathrm{tr}_M(\Delta) = y_{(3)}\chi_{(3)}(\Delta)$ with $y_{(3)} = (q^4+1)/(q^2+1)^2$.
 
 At $z = q^3/(q^2+1)$ the sign block $(1^3)$ has trace weight $0$, so $\mathrm{tr}_M$ evaluates $\Delta$ modulo the trace radical. Although $\Delta$ has a non-zero sign-block projection (every $\sigma_i$ acts there by $-q^{-1}$, giving $\tfrac{h^2}{2} + \tfrac{h}{q} = \tfrac12(q^2 - q^{-2})$), that component lies in the radical and every representative with the same two-row projection yields the same value.
 
@@ -72,7 +76,7 @@ $$
 
 with $P(q) = q^{12} - 3q^{10} + 3q^8 - 5q^6 + 3q^4 - 3q^2 + 1$. The $\Delta$ value $0.4491$ MeV above is kept as an unscored comparison. Read as $\mathfrak{Q}_\beta$, the scored value gives $\mathfrak{m}_n - \mathfrak{m}_p = \mathfrak{Q}_\beta + m_e \approx 0.8364$ MeV ($-35.3\%$).
 
-The decay functional is the [sector mass](#def:sector-labelled-mass) of the neutron sector minus that of the proton sector (named choice N33). For it, conjecture C1, that the decay functional is the $T^3$ weight-space trace, is a theorem. Equivalently, the weak vertex enters the convention-D trace over the nucleon charge sector $W_{\mathfrak{p}} \oplus W_{\mathfrak{n}}$ as the isospin commutator $[E, F] = (K - K^{-1})/(q - q^{-1})$. The scored value stays conditional on C2 (both nucleon elements are $V^3$) and C3 (the scale). Then
+The decay functional is the [sector mass](#def:sector-labelled-mass) of the neutron sector minus that of the proton sector (named choice N33). For it, conjecture C1, that the decay functional is the $T^3$ weight-space trace, is a theorem. Equivalently, the weak vertex enters the pivotal quantum trace over the nucleon charge sector $W_{\mathfrak{p}} \oplus W_{\mathfrak{n}}$ as the isospin commutator $[E, F] = (K - K^{-1})/(q - q^{-1})$. The scored value stays conditional on C2 (both nucleon elements are $V^3$) and C3 (the scale). Then
 
 $$
   \varepsilon_{\mathrm{flavour}}(V^3)
@@ -83,7 +87,7 @@ where $\chi(V^3)$ is the trace of $V^3$ on $W_{\mathfrak{p}}$, equal to its trac
 
 **The pivot does not commute with the weak vertex (comparison)**
 
-The pivot of the convention-D trace is $K = \mathrm{diag}(q, q^{-1})$ on each strand, and the $\beta^-$ vertex is the lowering operator $F$. They do not commute:
+The pivot of the pivotal quantum trace is $K = \mathrm{diag}(q, q^{-1})$ on each strand, and the $\beta^-$ vertex is the lowering operator $F$. They do not commute:
 
 $$
   K F K^{-1} = q^{-2} F,
@@ -98,30 +102,3 @@ $$
 $$
 
 Applied to the per-state cell $0.9483442$ MeV this gives $\mathfrak{Q}_\beta = 0.7823772$ MeV ($+0.0056\%$ against $0.7823336$ MeV) and $\mathfrak{m}_n - \mathfrak{m}_p = 1.2933762$ MeV ($+0.0034\%$). Applied to the weight-space log splitting $2E_0 \ln q = 0.9484638$ MeV it gives $0.7824759$ MeV ($+0.018\%$). The two static cells differ by $1.3 \times 10^{-4}$ and neither is yet derived as the decay functional, so these are comparisons, not predictions. The side is fixed by the label ruling: $d$ sits on the $K = q$ line, so $\beta^-$ ($d \to u$) is $F$, not $E$. In the pivotal functional $X \mapsto \mathrm{tr}(KX)$ the factor is a twisted-trace (KMS) property, $\mathrm{tr}(K F X) = q^{-2}\,\mathrm{tr}(K X F)$: the vertex read before and after the state differ by $q^{-2}$, and $\beta^+$ carries $q^{2}$. Because the factor reverses under $q \leftrightarrow q^{-1}$ it belongs to the transition, not to either static sector mass. With the static splitting $\Delta = 2E_0 \ln q$ the factor reads $q^{-2} = e^{-\Delta/E_0}$, a detailed-balance weight at scale $E_0$; this reading is a remark, not a step of the comparison. Which ordering is the forward decay is a premise of the comparison.
-
-**Retired Form A (historical cross-check only)**
-
-Weighting every basis element by $1$, the Markov trace at $z = 1$, gives the coordinate sum
-
-$$
-  \Delta(\mathrm{net}) = \frac{h(h - 2)}{2},
-  \qquad
-  |\Delta(\mathrm{net})| \times E_0
-  =
-  \frac{m_e \cdot |q^2 - 2q - 1| \cdot (q+1)}{2q^3}
-  \approx 0.7836 \text{ MeV} \quad (+0.17\%).
-$$
-
-The algebraic identity is exact, but $z = 1$ does not satisfy the two-row Markov condition $y_{(1^3)}(z) = 0$. The $+0.17\%$ figure is therefore kept for comparison only and is not the prediction.
-
-**Relation to the transfer-matrix eigenfunction form**
-
-The retired Form A (the normal-form coordinate sum, i.e. the trace at $z = 1$) is related to the transfer-matrix log-ratio form (Form B) by the Markov–Jones normalization $z$:
-
-$$
-  \mathfrak{Q}_\beta^{\mathrm{A}}
-  \;=\;
-  \mathfrak{Q}_\beta^{\mathrm{B}} \cdot \Bigl(1 + \tfrac{(z-1)\,h}{2} + O(h^2)\Bigr).
-$$
-
-This relates the two forms to each other. It does not make either one the canonical base, which is the Markov trace at $z = q^3/(q^2+1)$ above.

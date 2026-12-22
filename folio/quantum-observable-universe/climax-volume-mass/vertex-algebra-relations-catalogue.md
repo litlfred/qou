@@ -220,11 +220,11 @@ where $a_m = \mathrm{tr}_M(\check{R}_{(a)} z^m)$ is the $m$-th mode of the verte
 **(QU-4b) Vacuum axiom**:
 
 $$
-  Y(|0\rangle, z) =  \mathrm{id}_V, \qquad
-  L_{-1}|0\rangle =  0.
+  Y(v_{\mathrm{vac}}, z) =  \mathrm{id}_V, \qquad
+  L_{-1}\,v_{\mathrm{vac}} =  0.
 $$
 
-The unknot ($|0\rangle = 1 \in A_0$) produces the identity operator; translation annihilates the vacuum.
+The unknot ($v_{\mathrm{vac}} = 1 \in A_0$) produces the identity operator; translation annihilates the vacuum.
 
 ***
 

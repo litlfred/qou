@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rivero2026-koide-sum-rules",
+  "type": "article",
+  "title": "New sum rules of the Koide type",
+  "author": [
+    {
+      "family": "Rivero",
+      "given": "Alejandro"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2606.10060",
+  "note": "arXiv:2606.10060. Read 2026-12-18 (T6-lit). Competing b-s-c-t numerology; cite as alternative to P4. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+}

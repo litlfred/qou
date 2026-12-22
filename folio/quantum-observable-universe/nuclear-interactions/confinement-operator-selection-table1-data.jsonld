@@ -12,7 +12,7 @@
   ],
   "label": "tbl:confinement-operator-selection-table1-data",
   "kind": "table",
-  "title": "Proton normal-form net coefficients, Markov traces, and demand counts across candidate confinement operators",
+  "title": "Proton character channels, Markov traces, and demand counts across candidate confinement operators",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-confinement-operator-selection"
   ],

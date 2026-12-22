@@ -10,9 +10,8 @@ export default definition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-11-28",
-      body: "Candidate generation criterion, proposed after the charged-lepton ladder was fixed (owner ruling 2026-11-28). It is recorded as a definition so the classification and the conjecture can cite it; adopting it as the generation count is the owner's decision (ident:annulus-index-generation-count). The formal sibling encodes the index on the pair of oriented Seifert genera, which is what the ladder computation needs.",
-      see: "https://github.com/litlfred/qou/pull/10137",
+      date: "2026-12-18",
+      body: "Not a generation criterion for the ruled lepton words: the tau closure $T(2,6)$ (word $\\sigma_0^6\\sigma_1^{-1}$) has index $1$, the same as the muon closure $T(2,4)$, so the index does not separate the muon from the tau (audit docs/audits/2026-12-18-tau-word-sweep.md). It is kept as a definition because the classification cites it. The formal sibling encodes the index on the pair of oriented Seifert genera.",
     },
   ],
 });

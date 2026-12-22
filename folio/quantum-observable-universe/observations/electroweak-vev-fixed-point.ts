@@ -11,6 +11,8 @@ export default identification({
   lean: { ref: "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP" },
   tags: ["electroweak", "higgs-vev"],
   authorNotes: [
+    { kind: "note", date: "2026-12-19", body: "Loop sign σ = +1 by owner ruling 2026-12-19 (card cmsg_011bkBLBMGfXd4kzKFRJBWKuBRQnrduQ8otapn65AXemrG, \"Switch to σ=+1\"; \"Switch for consistency but note issues and potential fallback if conflict resolved\"). Lean constant `ewLoopSign` in [`ElectroweakBringSchwingerBridge.lean`](../lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean). Residual moves from −29.2 ppb (σ = −1) to +2294 ppb (+8.9σ). Fallbacks if the N13 pivotal conflict is resolved: a custodial R-doublet closure or a twisted pivotal, either restoring σ = −1. With σ = +1 the cubic has a second positive root far outside the window, so uniqueness is stated on [0, 2/T]. Audit: docs/audits/2026-12-19-vev-loop-sign-plus.md." },
+    { kind: "note", date: "2026-12-18", body: "c = h², the corpus skein contraction, by owner ruling 2026-12-18 (bar-invariant law; ℏ² excluded; numerically inert, 0.15 ppb). Decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMGLsLejG3ScD2TnZv1EWLvZ; Lean `ewLoopContraction` in [`ElectroweakBringSchwingerBridge.lean`](../lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean); attack summary in docs/audits/2026-12-18-ew-vev-attack.md." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `ElectroweakVevFixedPointClassP` and theorem `ew_vev_is_fixed_point_rootP` in [`ElectroweakBringSchwingerBridge.lean`](../lean/QOU/StandardModel/ElectroweakBringSchwingerBridge.lean)." },
     {
       kind: "status",

@@ -12,15 +12,17 @@ $$
   +0.087\,\mathbf{1} + 0.130\sigma_0 + 0.455\sigma_1 + 0.205 L_+ + 1.288 L_- + 0.589 e^-
 $$
 
+These are coordinates in the basis $T_w$. The invariants are the characters $\chi_\lambda$ of $H_3(q)$ with the convention-D Markov weights $y_\lambda$ ([hydrogen](#ex:hydrogen-derived-nf) gives the weights). At $q_0$:
+
 $$
-  \mathrm{net} \approx +2.754, \qquad
-  |\mathrm{dem}| = 0
-  \quad \text{(all coefficients positive).}
+  \chi_{(3)} \approx 3.381, \qquad
+  \chi_{(2,1)} \approx -1.197, \qquad
+  \chi_{(1,1,1)} \approx 0.341, \qquad
+  \mathrm{tr}_M \approx 1.413 .
 $$
 
-**Physical interpretation**
+The trivial channel $y_{(3)}\chi_{(3)} \approx 1.709$ exceeds the trace, and the two-dimensional channel $y_{(2,1)}\chi_{(2,1)} \approx -0.296$ is negative. Lithium-6 is the first of the atoms computed here whose two-dimensional channel is negative.
 
-1. All coefficients are positive. Li-6 is deficit-free. This is consistent with Li-6 being the lightest stable lithium isotope.
-2. The dominant term is $L_-$. This reflects the strong neutron-proton $L_-$ binding inherited from the He-4 core.
-3. The operator transition at step 6 marks the passage from the magic-shell regime to the open-shell regime. Beyond this point, nucleons interact via bare crossings. The collective shell effect diminishes.
-4. The $e^-$ coefficient is positive. Li-6 therefore carries no deficit in the electron word $\sigma_0\sigma_1\sigma_0$, unlike the confined nucleons, whose $e^-$ coefficients are negative.
+**Interpretation**
+
+The operator transition at step 6 marks the passage from the magic-shell regime to the open-shell regime. Beyond this point, nucleons interact via bare crossings. The signs of the basis coefficients above depend on the basis, so no stability statement is read from them.

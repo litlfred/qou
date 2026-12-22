@@ -1,11 +1,11 @@
 Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum universe](#def:quantum-universe) over a commutative counting ring $R$, with composite strong monoidal transcription functor $\tau \colon \mathbf{C} \to R\text{-}\mathbf{Mod}$ and [Tannaka dual](#def:tannaka-dual) $G = \mathrm{Aut}^{\otimes}(\tau)$. Then the following four structural and naturality properties hold without field or invertibility assumptions on $R$:
 
 1. **(Observable quotient and symmetric-braided no-go)** The functor $\tau$ factors canonically as $\mathbf{C} \xrightarrow{\pi_\tau} \mathbf{C}_\tau \xhookrightarrow{\bar{\tau}} R\text{-}\mathbf{Mod}$ into a full projection onto the observable quotient category $\mathbf{C}_\tau$ followed by a faithful functor $\bar{\tau}$ (\cite{lawvere1963}). Moreover, if a faithful functor $F \colon \mathbf{C} \to \mathcal{E}$ into a symmetric monoidal category $\mathcal{E}$ (such as $(R\text{-}\mathbf{Mod}, \mathrm{flip})$) is braided, then $\beta_{Y,X} \circ \beta_{X,Y} = \mathrm{id}_{X \otimes Y}$ for all $X, Y \in \mathrm{Ob}(\mathbf{C})$; consequently, whenever $\beta_{V_0,V_0}^2 \neq \mathrm{id}$, no faithful transcription into $(R\text{-}\mathbf{Mod}, \mathrm{flip})$ can be braided.
-2. **(Tannakian end and coend comparison)** The derived convolution action $\triangleright_X \colon A \otimes X \to X$ induces an $R$-linear comparison map
+2. **(Tannakian end and coend comparison)** The derived convolution action $\mathrm{act}_X \colon A \otimes X \to X$ induces an $R$-linear comparison map
    $$
      \Phi_{\mathrm{end}} \colon \tau(A) \longrightarrow \mathrm{End}(\tau),
      \qquad
-     \bigl(\Phi_{\mathrm{end}}(a)_X\bigr)(x) \;=\; \tau(\triangleright_X)\bigl(\mu_{A,X}(a \otimes x)\bigr),
+     \bigl(\Phi_{\mathrm{end}}(a)_X\bigr)(x) \;=\; \tau(\mathrm{act}_X)\bigl(\mu_{A,X}(a \otimes x)\bigr),
    $$
    into the $R$-algebra $\mathrm{End}(\tau)$ of natural endomorphisms of $\tau$, where $\mu_{A,X} \colon \tau(A) \otimes_R \tau(X) \xrightarrow{\sim} \tau(A \otimes X)$ is the monoidal coherence isomorphism of $\tau$. Dually, contracting the transcribed frame coaction $\tau(\delta_X) \colon \tau(X) \to \tau(A) \otimes_R \tau(X)$ against linear functionals $\varphi \in \tau(X)^{\vee} = \mathrm{Hom}_R(\tau(X), R)$ via $c_X(\varphi \otimes x) = (\mathrm{id}_{\tau(A)} \otimes \varphi)\bigl(\tau(\delta_X)(x)\bigr)$ makes the coend wedge square commute for every morphism $f \colon X \to Y$ in $\mathbf{C}$:
 

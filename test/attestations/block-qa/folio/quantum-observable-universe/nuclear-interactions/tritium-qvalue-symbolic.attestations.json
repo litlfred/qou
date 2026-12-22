@@ -278,6 +278,26 @@
         "reviewed_sha": "14df49cdec523a2e8c5cefb9805321ad56e52de7",
         "evidence": "Statement: the parenthetical '(tracked in bean qou-ue9e)' is removed; the assumption is still stated as a modelling input that is not derived. Unchanged otherwise.",
         "notes": "Re-review after PR #14456 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "4f0d58007bd7",
+          "ts": "0fd85445e6fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:agreement-rereview-14456 at 2026-12-14T23:10:06.910Z (md hash f83db8b784e8) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:agreement-rereview-14456",
+          "reviewed_at": "2026-12-14T23:10:06.910Z",
+          "md": "f83db8b784e8"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

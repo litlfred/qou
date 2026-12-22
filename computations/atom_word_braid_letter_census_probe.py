@@ -168,7 +168,10 @@ def main() -> None:
         tolerance=0, unit="letters",
         source=("The sigma^-1 letters the 'd == 0' rule dropped. Non-zero is "
                 "the correction; the value is the size of it on 2H."))
-    out = wb.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    out = wb.save(_Q0_STAMP)
 
     print(f"{'iso':>5} {'letters':>8} {'sigma':>6} {'s^-1':>6} {'avg':>5} "
           f"{'2A+1':>6} {'braid':>6} {'closures':>9}")

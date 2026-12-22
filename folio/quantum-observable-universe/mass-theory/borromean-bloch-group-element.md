@@ -127,7 +127,7 @@ also closes the loop:
 - **GB filtration level**: N/A — the Bloch group lives at the
   decategorified level (image of $K_3(\mathbb{C})$ in $\mathbb{R}$);
   no Coxeter length attaches naturally.
-- **Jet order**: $h^4$ (the load-bearing claim is at the next-order
+- **Jet order**: $h^4$ (the main claim is at the next-order
   regulator level beyond the $h^0$ volume).
 - **Bar-symmetry status**: bar-symmetric.  The Beilinson regulator
   $r_2[z] = \mathrm{Im}\,\mathrm{Li}_2(z) + \ldots$ is bar-symmetric

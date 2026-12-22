@@ -26,7 +26,6 @@ export default remark({
     "rem:no-goedel-closed-chains",
     "def:brings-surface",
     "thm:jones-markov-trace",
-    "rem:epistemic-status-of-calibrations",
   ],
   authorNotes: [
     {

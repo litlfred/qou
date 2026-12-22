@@ -115,7 +115,7 @@ if ok:
         "description": "Derived p-shell Coulomb shape factor f(Z), 3 <= Z <= 8 (0s^2 0p^(Z-2) "
                        "charge filling, nu = l + 1/2, step 1/q0, n = 0). Read by "
                        "coulomb_energy.shape_factor(A, 'derived', Z) for 5 <= A <= 16.",
-        "producer": "computations/probes/coulomb_pshell_shape/coulomb_pshell_shape_probe.py",
+        "scriptFile": "computations/probes/coulomb_pshell_shape/coulomb_pshell_shape_probe.py",
         "q0Anchor": "proton",
         "q0Value": Q_50_DIGIT_STR,
         "mp_dps": mp.mp.dps,

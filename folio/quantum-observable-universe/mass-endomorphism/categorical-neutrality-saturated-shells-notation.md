@@ -1,4 +1,4 @@
-A nuclear shell at nucleon count $n \in \mathfrak{M} = \{2, 8, 20,
+A nuclear shell at block count $n \in \mathfrak{M} = \{2, 8, 20,
 28, 50, 82, 126\}$ is **saturated** in the QOU framework: the
 algebraic structure of the shell admits no further crossing-energy
 absorption. The proposition names the categorical content of

@@ -118,7 +118,8 @@ def run_probe() -> dict:
 
     print()
     print("-- comparison boundary (data enter only here) --")
-    me = mpf("0.51099895069")
+    from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+    me = +_CODATA_M_E
     lbar_p = mpf("0.21030891")
     print(
         "m_n - m_p measured 1.29333 MeV; literature QED part -0.58 (GLR 2020),"

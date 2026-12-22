@@ -1,4 +1,4 @@
-**Proof sketch.** After the pre-Archimedean / post-Archimedean simplification
+After the pre-Archimedean / post-Archimedean simplification
 (Yekutieli at finite slices replaces any geometric-leg construction
 with finite-categorical Markov trace), the proof is a single
 pre-Archimedean categorical pipeline, terminated by the Archimedean
@@ -26,9 +26,10 @@ relations. The argument below needs only the Wedderburn decomposition
 of the finite-dimensional semisimple algebra $H_n(q)$, not a spectral
 sequence.
 
-Wedderburn for the semisimple algebra $H_n(q)$ over the splitting
-field $\mathbb{Q}(q^{1/2})$ gives
-$H_n(q) \cong \bigoplus_\lambda M_{d_\lambda}(\mathbb{Q}(q^{1/2}))$
+Wedderburn for the semisimple algebra $H_n(q)$ over the field
+$\mathbb{Q}(q)$, which already splits it (Young's seminormal form is
+defined over $\mathbb{Q}(q)$), gives
+$H_n(q) \cong \bigoplus_\lambda M_{d_\lambda}(\mathbb{Q}(q))$
 where $\lambda$ ranges over partitions of $n$ and $d_\lambda$ is the
 dimension of the $S_n$-irreducible $\lambda$
 ([Markov-trace normalization on $H_n(q)$](#prop:wedderburn-trace-identity)).
@@ -49,7 +50,7 @@ Reeb-density integral on the cover, etc.) is needed. $\nu_{\mathrm{SDP}} \in \ma
 is read off as the multiplicity of $T_w$'s SDP solution in the
 Wedderburn decomposition (renamed from $\rho$ to
 disambiguate from the categorical density $\rho_K$ of
-[Atomic mass as Markov trace of the Gröbner–Shirshov normal form](../mass-endomorphism/atomic-mass-gb-nf.md) and the Hoefsmit
+[Atomic mass as Markov trace of the Gröbner–Shirshov normal form](../knots-particles-confinement/atomic-mass-gb-nf.md) and the Hoefsmit
 irrep $\rho_\lambda$).
 
 **Archimedean realization**

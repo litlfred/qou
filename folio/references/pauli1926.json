@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pauli1926",
+  "type": "article-journal",
+  "title": "Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik",
+  "author": [
+    {
+      "family": "Pauli",
+      "given": "W."
+    }
+  ],
+  "container-title": "Zeitschrift für Physik",
+  "volume": "36",
+  "page": "336-363",
+  "issued": {
+    "date-parts": [
+      [
+        1926
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01450175",
+  "URL": "https://doi.org/10.1007/BF01450175",
+  "note": "Title, authors and venue confirmed by web search 2026-12-15; volume, pages and DOI recalled, not resolved against Crossref. Light ingest (owner 2026-12-04): citation only, no full text. Cited by the Bohr-model and Zeeman blocks (PR #14740)."
+}

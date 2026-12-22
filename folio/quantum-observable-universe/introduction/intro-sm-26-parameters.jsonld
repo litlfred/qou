@@ -14,6 +14,7 @@
   "kind": "table",
   "title": "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-btest-weinberg-unification-scale-free",
     "papers/quantum-observable-universe/blocks/app-standard-model",
     "papers/quantum-observable-universe/blocks/prose-sm-params-intro",
     "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
@@ -36,6 +37,9 @@
     "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
     "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical",
     "papers/quantum-observable-universe/blocks/conj-weak-axial-cabibbo-cayley",
+    "papers/quantum-observable-universe/blocks/conj-heavy-quark-yukawa-boundary-locks",
+    "papers/quantum-observable-universe/blocks/conj-chiral-light-quark-mass-laws",
+    "papers/quantum-observable-universe/blocks/conj-baryon-number-superselection",
     "papers/quantum-observable-universe/blocks/prop-odd-strands-force-chirality",
     "papers/quantum-observable-universe/blocks/prop-tau-leptonic-universality",
     "papers/quantum-observable-universe/blocks/prop-em-coupling-fixed-point",
@@ -60,6 +64,9 @@
     "papers/quantum-observable-universe/blocks/thm-higgs-plancherel-and-spectral-quartic",
     "papers/quantum-observable-universe/blocks/rem-sm-params-higgs-mass",
     "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
+    "papers/quantum-observable-universe/blocks/conj-bar-even-vertex-conjugate-mass",
+    "papers/quantum-observable-universe/blocks/prop-charm-lock-coefficient-from-bar-even-mass",
+    "papers/quantum-observable-universe/blocks/prop-strange-ratio-from-kaon-pion-core",
     "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
     "papers/quantum-observable-universe/blocks/conj-common-scale-skew-cayley-ckm-texture",
     "papers/quantum-observable-universe/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
@@ -80,6 +87,9 @@
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "cites": [
+    "references/giveon-hall-sarid1991",
+    "references/lam2008-horizontal-symmetry",
+    "references/king2012-tbc",
     "references/codata2022",
     "references/pdg2024",
     "references/flag2024",

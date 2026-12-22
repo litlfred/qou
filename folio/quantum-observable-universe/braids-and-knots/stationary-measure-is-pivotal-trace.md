@@ -1,4 +1,4 @@
-Let $V$ be the two-dimensional carrier object of [the asymmetric-exclusion convention-$D$ derivation](#rem:exclusion-forces-convention-d) in the ribbon category $\mathbf{C}$ of $U_q(\mathfrak{sl}_2)$-modules, with :refterm[categorical bra–ket]{#categorical-bra-ket} basis states $|0\rangle, |1\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V)$ representing a hole and a particle. The pivotal element $K$ acts by $q^{-1}$ on a hole and by $q$ on a particle, and the quantum dimension of $V$ is $[2] = q + q^{-1}$.
+Let $V$ be the two-dimensional carrier object of [the asymmetric-exclusion Markov-trace derivation](#rem:exclusion-forces-convention-d) in the ribbon category $\mathbf{C}$ of $U_q(\mathfrak{sl}_2)$-modules, with basis vectors $e_0, e_1 \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V)$ representing a hole and a particle. The pivotal element $K$ acts by $q^{-1}$ on a hole and by $q$ on a particle, and the quantum dimension of $V$ is $[2] = q + q^{-1}$.
 
 **The measure is the trace.** Write $\mu_\rho$ for the product measure of density $\rho = q^{2}/(1 + q^{2})$ on configurations $c \in \{0,1\}^{n}$. For every operator $M$ on $V^{\otimes n}$,
 $$
@@ -19,7 +19,7 @@ The dictionary between the two descriptions is:
 
 **Why sampling estimates the trace.** Let $w$ be a word in the generators $\sigma_i$ alone. Each $\sigma_i/q$ is column-stochastic with entries $1$, $q^{-2}$ and $1 - q^{-2}$, all non-negative for $q > 1$. The diagonal entry $(\sigma_w/q^{|w|})_{cc}$ is then the probability that the exclusion process, started at $c$ and updated by the letters of $w$ in order, returns to $c$. By the identity above, $q^{-|w|}$ times the normalised trace of $w$ is the probability of return when $c$ is drawn from $\mu_\rho$. Drawing $c$, running the updates and recording whether the walk returns is therefore an unbiased estimate of the trace. The identity is the reason the estimate is correct: the sampling law is the pivotal structure, not a choice.
 
-**Where sampling fails.** The inverse $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$ has the diagonal entry $-(q - q^{-1}) < 0$ on the configuration $10$. A change of basis by a diagonal matrix leaves diagonal entries unchanged, so no rescaling of the basis makes $\sigma_i^{-1}$ non-negative. The same holds for the neutron–neutron crossing of the transfer matrix. A sample average over such a word has terms of both signs, and its variance is not controlled by the trace.
+**Where sampling fails.** The inverse $\sigma_i^{-1} = \sigma_i - (q - q^{-1})$ has the diagonal entry $-(q - q^{-1}) < 0$ on the configuration $10$. A change of basis by a diagonal matrix leaves diagonal entries unchanged, so no rescaling of the basis makes $\sigma_i^{-1}$ non-negative. The same holds for the $\mathfrak{n}$–$\mathfrak{n}$ crossing of the transfer matrix. A sample average over such a word has terms of both signs, and its variance is not controlled by the trace.
 
 **Scope**
 

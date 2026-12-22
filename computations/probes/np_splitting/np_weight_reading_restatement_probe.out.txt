@@ -1,0 +1,8 @@
+q0 = 1.1099785827513808076
+half twist s1 s2 s1: plain trace q**3; equal on W_n, W_p: True; quantum ratio n/p = q^2: True; plain trace at q0 = 1.36755183695139
+gamma-gamma V^3 = (s1 s2^-1)^3: plain trace -(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/q**6; equal on W_n, W_p: True; quantum ratio n/p = q^2: True; plain trace at q0 = 2.99418581297996
+s1 s2: plain trace (q - 1)*(q + 1); equal on W_n, W_p: True; quantum ratio n/p = q^2: True; plain trace at q0 = 0.232052454166764
+|dPhi_w| = 2 ln q0 = 0.208681440639039
+alpha = m_e*8G = 3.74445965994 MeV; Delta m = 0.781399236251 MeV
+comparison (input): m_n - m_p = 1.29333236 MeV; relative residual = -39.5825 %
+9/9 checks pass

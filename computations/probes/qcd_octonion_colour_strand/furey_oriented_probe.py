@@ -535,7 +535,7 @@ if __name__ == "__main__":
     run_S5()
     run_S4()
     out = {
-        "producer": "computations/probes/qcd_octonion_colour_strand/furey_oriented_probe.py",
+        "scriptFile": "computations/probes/qcd_octonion_colour_strand/furey_oriented_probe.py",
         "prereg": "computations/probes/qcd_octonion_colour_strand/PREREG.md",
         "arithmetic": "exact Laurent polynomials over Q (fractions.Fraction); no floats",
         "q0Anchor": "independent",

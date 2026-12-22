@@ -118,6 +118,10 @@ CASES: list[tuple[str, str, bool]] = [
     ("absence disclaimer ('no m_e·Vol')", ABSENCE_DISCLAIMER, False),
     ("names the gap", NAMES_GAP, False),
     ("m_p-pin is a q₀ anchor", MP_PIN_ANCHOR, False),
+    # "92.966 MeV" contains the digits 966 but is a decimal tail (f_pi), not
+    # the deprecated 966 MeV status figure (bean qou-zjfs §2, 2026-12-19).
+    ("decimal tail 92.966 is not 966", '"""f_pi = hbar_q m_p(q_0) = 92.966... MeV."""', False),
+    ("bare 966 MeV still flags", '"""m_p = 966 MeV from Vol times rho."""', True),
 ]
 
 

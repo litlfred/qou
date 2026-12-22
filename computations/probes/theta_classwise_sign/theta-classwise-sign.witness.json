@@ -1,0 +1,50 @@
+{
+  "probe": "theta_classwise_sign_probe",
+  "bean": "qou-r91v",
+  "epic": "qou-x631",
+  "preregistration_commit": "fdecb27f6a",
+  "arithmetic": "exact Python integers",
+  "k_range": [
+    3,
+    16
+  ],
+  "definition": "theta_k(mu) = sum_{lambda |- k} (f^lambda)^2 chi^lambda(mu); cov(k) = k(k-1)(k-2)/3 * theta_k(3-cycle)",
+  "outcome": "(a) class-uniform route eliminated",
+  "first_counterexample": {
+    "k": 5,
+    "mu": [
+      5
+    ],
+    "theta": "6"
+  },
+  "n_positive_even_classes": 196,
+  "sign_pattern_by_reduced_class": {
+    "2": "00000000000000",
+    "3": "--------------",
+    "2,2": "-------------",
+    "4": "0000000000000",
+    "3,2": "000000000000",
+    "5": "+++-+++---++",
+    "2,2,2": "00000000000",
+    "3,3": "-----------",
+    "4,2": "+++++++++++",
+    "6": "00000000000",
+    "3,2,2": "---+++++++",
+    "4,3": "0000000000",
+    "5,2": "0000000000",
+    "7": "-----+++--",
+    "2,2,2,2": "---------",
+    "3,3,2": "000000000",
+    "4,2,2": "000000000",
+    "4,4": "---------",
+    "5,3": "-++++++++",
+    "6,2": "++-------",
+    "8": "000000000"
+  },
+  "checks": {
+    "C1_class_uniform_sign_fails": true,
+    "C2_reproduces_lean_kernelValue_k3_to_14": true,
+    "C3_odd_classes_vanish": true,
+    "C4_mn_dims_equal_hook_dims": true
+  }
+}

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:baryon-product-from-alt",
+  proofs: ["prf:baryon-product-from-alt-sketch"],
   title:
     "The baryon integrand is the $\\mathrm{Alt}^3$ Vandermonde of the color-sheet velocities",
   cites: ["fulton1997", "macdonald1995"],
@@ -31,7 +32,7 @@ export default conjecture({
     // downstream saw it, so no rename pass and no validator ever touched it.
     //
     // The archimedean provenance is real and worth keeping, so it moves to
-    // the field that carries it here (cf. brings-surface/archimedean-leptons.ts,
+    // the field that carries it here (cf. particles-defined/archimedean-leptons.ts,
     // which tags it the same way). `lean.ref` still points at
     // QOU.Archimedean.baryonProductFromAlt. qou #5115 / beans `qou-j3m4`.
     "archimedean-universe",

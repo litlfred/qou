@@ -16,12 +16,12 @@ $$
 
 This establishes two theorems:
 
-1. **Fibre folds commute with subtraction.** A fold $f$ commutes with the categorical subtraction. It allows folding to be applied inside the difference $\Delta(\mathrm{net})$.
+1. **Fibre folds commute with subtraction.** A fold $f$ commutes with the categorical subtraction. It allows folding to be applied inside the difference $x_{\mathfrak n} - x_{\mathfrak p}$.
 2. **Archimedean functors do not commute with subtraction.** A nonlinear functor does not commute with the difference.
 
 The choice of which order to use is an expository convention dictated by physics:
 
-- **Difference observables** are computed via **delta-then-archimedean**. Form $\Delta(\mathrm{net})$ in the fibre, then apply $\tau$.
+- **Difference observables** are computed via **delta-then-archimedean**. Form $x_{\mathfrak n} - x_{\mathfrak p}$ in the fibre (for the nucleons, the element difference whose Markov trace is $\mathrm{tr}_M(\mathfrak n - \mathfrak p) = \sum_\lambda y_\lambda \chi_\lambda(\mathfrak n - \mathfrak p)$), then apply $\tau$.
 - **Absolute observables** are computed via **archimedean-then-(no delta)**. Each is a full $\tau$-image of its own braid tower.
 
 **Necessity of the ordering for binding**

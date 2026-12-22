@@ -13,6 +13,5 @@ export default remark({
   ],
   uses: [
     "cor:braid-rest-energy",
-    "rem:pair-creation-energy",
   ],
 });

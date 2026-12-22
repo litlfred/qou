@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-09-14T18:13:48.615493+00:00",
-  "commitSha": "5c2af221b76dcec548fe73f7d849c792cf69b763",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T02:42:08.315820+00:00",
+  "commitSha": "b526559c9b69c46e3510bf7cb8dc4b959b4d723b",
   "assertions": [
     {
       "name": "same_slot_same_normalisation",
@@ -54,26 +54,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57446,
+  "durationMs": 30214,
   "computation": "q-plancherel-vs-y-lambda",
   "scriptFile": "q_plancherel_vs_y_lambda_probe.py",
-  "scriptHash": "45f5f9aec839",
-  "scriptCommitSha": "5c2af221b76dcec548fe73f7d849c792cf69b763",
+  "scriptHash": "c38ac447c57d",
+  "scriptCommitSha": "a6ad006da33c1a84d56ecbc48d21674efc8b3ba7",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

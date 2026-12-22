@@ -1,4 +1,4 @@
-This remark records how the truncated [graded expansion](#rem:rho-k-graded-expansion) compares with measured atomic masses. Truncated at the single-generator level, the expansion reaches the empirical $0.18\%$ accuracy reported in [atomic braid mass](#rem:wedderburn-functional-atomic-reading).
+The truncated [graded expansion](#rem:rho-k-graded-expansion) can be compared with measured atomic masses. Truncated at the single-generator level, the expansion reaches the empirical $0.18\%$ accuracy reported in [atomic braid mass](#rem:wedderburn-functional-atomic-reading).
 
 **Significance**
 

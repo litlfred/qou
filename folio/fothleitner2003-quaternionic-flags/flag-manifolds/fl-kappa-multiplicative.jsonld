@@ -16,11 +16,15 @@
   "uses": [
     "papers/fothleitner2003-quaternionic-flags/blocks/fl-flag-lambda"
   ],
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-kappa-multiplicative"
+  ],
   "cites": [
     "references/fothleitner2003",
     "references/luweinstein1990",
     "references/korogodskisoibelman1998"
   ],
+  "leanRef": "fothleitner2003:FothLeitner2003.lemma_5_3",
   "text": "fl-kappa-multiplicative.md",
   "provenance": "authored"
 }

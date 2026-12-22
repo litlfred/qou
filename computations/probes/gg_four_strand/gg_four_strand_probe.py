@@ -43,15 +43,15 @@ def chars(ts, n=4):
 
 def main() -> int:
     ref = json.loads((HERE.parent / "gg_two_orientations" / "gg-two-orientations.witness.json").read_text())["results"]
-    t0 = True
+    t0_dev = mp.mpf(0)
     for k, r in ref.items():
         if len(k) > 4:
             continue
         c = chars([f"{x}0" for x in k])
         for key, v in r["chars"].items():
             lvl, mu = key.split(":")
-            if abs(c[(int(lvl), tuple(json.loads(mu.replace("(", "[").replace(")", "]").replace(",]", "]"))))] - mp.mpf(v)) > mp.mpf(10) ** -12:
-                t0 = False
+            t0_dev = max(t0_dev, abs(c[(int(lvl), tuple(json.loads(mu.replace("(", "[").replace(")", "]").replace(",]", "]"))))] - mp.mpf(v)))
+    t0 = t0_dev <= mp.mpf(10) ** -12
     log(f"[{'PASS' if t0 else 'FAIL'}] T0_restriction_matches_3_strand")
     if not t0:
         return 1
@@ -71,7 +71,8 @@ def main() -> int:
     log(f"R2 pass a function of m alone: {all(by_m.get(m, 0) in (0, 4 ** m) for m in range(1, 5))}")
     log(f"R3 passing words using all three sites: {len(all_sites)}; first {all_sites[:12]}")
     wb = WitnessBuilder("gg-four-strand", engine="mpmath", output_dir=HERE)
-    wb.add_assertion("T0_restriction_matches_3_strand", computed="1", expected="1", source="gg-two-orientations.witness.json")
+    wb.add_assertion("T0_restriction_matches_3_strand", computed=mp.nstr(t0_dev, 6), expected="0",
+                     tolerance="1e-12", source="gg-two-orientations.witness.json (max |character difference|)")
     wb.save({"q0Anchor": "proton", "q0AnchorReason": "via h2_gg_atom (cf.Q, proton pin)",
              "description": "PROBE (bean qou-a1hh, hypothesis): gg words in {V_s, Vbar_s}, s=0..1, on 4 strands, "
                             "length 1..6; reading 3 alone at levels 1-4. Pre-registered. Nothing adopted or wired.",

@@ -132,5 +132,9 @@
   },
   "posthoc_q^19_err_pct": "-1.03326",
   "posthoc_q^20_err_pct": "9.85096"
- }
+ },
+ "engine": "python",
+ "scriptFile": "qbeta_c9_lambda_anchor_probe.py",
+ "scriptHash": "ca15ab09f154",
+ "commitSha": "5d48ea82186f3f0556c68310e1476f5da7ad2364"
 }

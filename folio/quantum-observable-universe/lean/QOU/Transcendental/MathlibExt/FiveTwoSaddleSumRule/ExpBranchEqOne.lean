@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import QOU.Core.FiveTwoSaddleSumRule
 
 /-!
-# `FiveTwoSaddleSumRule`, step 1 of 6: `exp_branch_eq_one`
+# `FiveTwoSaddleSumRule`, step 1 of 4: `exp_branch_eq_one`
 
 Split from `QOU.Transcendental.MathlibExt.FiveTwoSaddleSumRule` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `FiveTwoSaddleSumRule.lean`.

@@ -113,8 +113,10 @@ Raw float64 fields: 773 → 524.  The remaining 524 are two layers that cannot b
 made exact at this problem size, and they are left as honest float64 rather than
 rendered at 60 digits (which is the laundering the gate forbids):
 
-  * **The matrix layer** — `chi` comes from `numpy` on the seminormal
-    blocks. (`min_eig_sym` / `eigenvalues_sym` no longer do: they are
+  * **The matrix layer** — no longer float64 at the pin. (`chi` is exact:
+    the word is multiplied out over Q in Young's rational seminormal form at
+    the decimal pin, `certified_spectra.exact_word_trace`, and emitted as an
+    mpf of that rational; bean qou-vhbw.) (`min_eig_sym` / `eigenvalues_sym` no longer do: they are
     certified enclosures in ball arithmetic at the exact pin, with the proved
     radius in `min_eig_sym_radius` and the PSD verdict decided from the ball;
     bean qou-vhbw, `certified_spectra.py`.) (`det` no longer does: it is
@@ -393,7 +395,19 @@ def per_block_evaluation(braid_word, n_0, q=Q0):
         M = block_rep_braid_word(lam, braid_word, q=q)
         if M.size == 0:
             continue
-        chi = float(np.trace(M))
+        # chi EXACTLY at the pin (bean qou-vhbw): the trace is a gauge
+        # invariant, so it is taken in Young's rational seminormal form over Q
+        # at the exact decimal pin (certified_spectra.exact_word_trace) and
+        # kept as mpf; the numpy trace is only a cross-check. Off the pin
+        # (q != Q0) the old float path is kept.
+        if q == Q0:
+            chi_q = _cs.exact_word_trace(lam, braid_word, _cs.pin_fraction())
+            chi = mpf(chi_q.numerator) / chi_q.denominator
+            chi_np = float(np.trace(M))
+            if abs(float(chi) - chi_np) > 1e-8 * max(1.0, abs(chi_np)):
+                raise AssertionError(f"exact chi {chi} != numpy {chi_np} for {lam}")
+        else:
+            chi = float(np.trace(M))
         # det exactly (qou-vhbw): ±q^k from the content formula, no LU.
         det_sign, det_k = exact_block_det(lam, braid_word)
         det = _det_at(det_sign, det_k, q)
@@ -602,8 +616,8 @@ def dominant_lambda_and_rho_rules(K_eval: dict, n_0: int, observed_rho: int):
 def operator_selection_lp_for_K(per_lambda: list) -> dict:
     K = len(per_lambda)
     # EXPLICIT float64 downcast at the LP boundary (2026-09-13), and it loses
-    # nothing real: `y_times_chi_abs = |y·χ|` already has a float64 factor in
-    # `χ`, which comes out of the numpy matrix layer.
+    # nothing that decides the LP: `χ` is now exact at the pin (qou-vhbw),
+    # but the solver is float64, so `t` is cast here on purpose.
     #
     # It is explicit because it must not be accidental. `y` became `mpf` in
     # this same change, so `np.array([...])` silently produced an OBJECT array

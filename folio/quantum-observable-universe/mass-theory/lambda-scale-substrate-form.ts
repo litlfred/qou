@@ -67,7 +67,7 @@ export default proposition({
     "h-squared-expansion",
     "conjecture",
     "5.6ppm",
-    "acknowledged-cal-4",
+    "fourth-calibration-input",
     "non-smooth-in-q",
   ],
   authorNotes: [

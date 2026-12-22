@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope",
+    "path": "folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2325f333bb05",
+          "ts": "0d2206585ebe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:57.601922Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Scope remark item 2 now says the theorem establishes (0,-r,-r,0) only for r=2 and r=4 and records r=1 (garoufalidis-le-2005 coloured-Jones companion) as expected but not shown; tracking bean qou-kbr1 present on cat/cat-harness/beans. Numerical q0 evaluations are in a remark, not a proof or Lean."
+      }
+    ]
+  }
+}

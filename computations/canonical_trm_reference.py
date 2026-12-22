@@ -63,8 +63,7 @@ import mpmath as mp                                        # noqa: E402
 # guarantee; re-ordering an unrelated import would silently truncate every
 # value this module returns. So state the requirement here, where the
 # obligation actually lives.
-if mp.mp.dps < 60:
-    mp.mp.dps = 60
+_PARSE_DPS = 60  # parse the 50-digit strings under mp.workdps(_PARSE_DPS); no global dps is assigned
 
 #: Proton-built first only as a hint; the recorded q₀ decides.
 _WITNESSES = ("atomic-tr-m-mpfr-50dps-proton.witness.json",
@@ -129,7 +128,8 @@ def _require_canonical_ordering(name: str, w: dict, d: dict) -> None:
 
 def _rows_for_pin() -> dict[str, dict]:
     from q_parameter import Q_50_DIGIT_STR                  # noqa: PLC0415
-    want = mp.mpf(Q_50_DIGIT_STR)
+    with mp.workdps(_PARSE_DPS):
+        want = mp.mpf(Q_50_DIGIT_STR)
     seen = []
     # In computations/, the witnesses sit beside this file (_HERE); in the
     # vendored layout (qou_mass/_internal/), they sit one directory up in
@@ -144,7 +144,9 @@ def _rows_for_pin() -> dict[str, dict]:
         q_rec = ((w.get("parameters") or {}).get("q_0") or w.get("q_0")
                  or d.get("q_0_50dps") or w.get("q_0_50dps"))
         seen.append((name, str(q_rec)[:26]))
-        if q_rec is not None and abs(mp.mpf(str(q_rec)) - want) < mp.mpf("1e-40"):
+        with mp.workdps(_PARSE_DPS):
+            _match = q_rec is not None and abs(mp.mpf(str(q_rec)) - want) < mp.mpf("1e-40")
+        if _match:
             _require_canonical_ordering(name, w, d)
             return {r["atom"]: r
                     for r in (w.get("results") or d.get("results") or [])}
@@ -168,7 +170,8 @@ def tr_m_nucleon(atom: str) -> mp.mpf:
         if atom not in rows:
             raise KeyError(f"{atom!r} not in the |tr_M| witness; have "
                            f"{sorted(rows)}")
-        _CACHE[atom] = abs(mp.mpf(rows[atom]["tr_M_at_q0_50dps"]))
+        with mp.workdps(_PARSE_DPS):
+            _CACHE[atom] = abs(mp.mpf(rows[atom]["tr_M_at_q0_50dps"]))
     return _CACHE[atom]
 
 
@@ -224,8 +227,8 @@ def _self_test() -> int:
 
 
 if __name__ == "__main__":
-    mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
-    if "--self-test" in sys.argv:
-        raise SystemExit(_self_test())
-    for a in ("proton", "neutron"):
-        print(f"  {a:8} {tr_m_nucleon(a)}")
+    with mp.workdps(70):  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+        if "--self-test" in sys.argv:
+            raise SystemExit(_self_test())
+        for a in ("proton", "neutron"):
+            print(f"  {a:8} {tr_m_nucleon(a)}")

@@ -1,0 +1,5 @@
+Take the rank-two self-duality of the [loop-sign proposition](#prop:self-dual-loop-sign): $V$ has basis $e_0, e_1$ over a commutative ring $S$, and the cup is $\cup = a\, e_0 \otimes e_1 + b\, e_1 \otimes e_0$ with $a, b$ units. The cup is the single relation of the [vacuum algebra](#def:fundamental-object), so writing $x$ and $y$ for the images of $e_0$ and $e_1$,
+$$
+  \mathrm{Vac}(V) = S\langle x, y\rangle / (a\, xy + b\, yx), \qquad xy = -a^{-1} b\; yx .
+$$
+For the Kauffman cup $a = A$, $b = -A^{-1}$ the coefficient is $-A^{-1}\cdot(-A^{-1}) = A^{-2}$, so the vacuum algebra is the quantum plane $xy = A^{-2}\, yx$. Rescaling the cup by a unit does not change the relation, and the snake sign $\nu$ does not enter: the vacuum algebra sees only the line spanned by the cup, while the loop value $d = -\nu(A^2 + A^{-2})$ also sees the cap. For $A = -1$ the Kauffman cup is the determinant cup $e_1 \otimes e_0 - e_0 \otimes e_1$, the two generators commute, and $\mathrm{Vac}(V) = S[x, y]$ ([the SU(2) example](#ex:fundamental-object-su2)).

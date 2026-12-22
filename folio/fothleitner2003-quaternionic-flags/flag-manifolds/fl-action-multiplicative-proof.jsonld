@@ -14,7 +14,10 @@
   "kind": "proof",
   "title": "Proof of Proposition 5.4",
   "uses": [
-    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-action-multiplicative"
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-action-multiplicative",
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-bruhat-quatrisson-flag",
+    "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-kappa-multiplicative",
+    "papers/fothleitner2003-quaternionic-flags/blocks/def-fl-mult-act"
   ],
   "cites": [
     "references/fothleitner2003"

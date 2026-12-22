@@ -1,6 +1,6 @@
 **Optimisation: memoisation on basis elements**
 
-Each $S_n$ has $n!$ basis elements. The recursive $\mathrm{tr}_M$ is memoised on $(w, n)$. For repeated atom evaluations within a single Python process (e.g., in the multi-atom witness pipeline), basis-element traces are computed once and re-used. This yields an asymptotic speed-up proportional to the duplication factor across atoms. Empirically, the cache hit rate exceeds 50% on the proton+neutron+deuteron sweep.
+Each $S_n$ has $n!$ basis elements. The recursive $\mathrm{tr}_M$ is memoised on $(w, n)$. For repeated atom evaluations within a single Python process (e.g., in the multi-atom witness pipeline), basis-element traces are computed once and re-used. This yields an asymptotic speed-up proportional to the duplication factor across atoms. Empirically, the cache hit rate exceeds 50% on the sweep over $\sigma_1^7\sigma_2^4$, $\sigma_1^6\sigma_2^4\sigma_1^{-1}$ and their disjoint union.
 
 **Categorical interpretation**
 

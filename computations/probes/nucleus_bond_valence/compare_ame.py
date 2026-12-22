@@ -79,7 +79,7 @@ def main():
     for k, v in stats.items():
         print(k, v)
 
-    out = {"producer": "computations/probes/nucleus_bond_valence/compare_ame.py",
+    out = {"scriptFile": "computations/probes/nucleus_bond_valence/compare_ame.py",
            "comparison_only": True, "q0Anchor": "proton", "reads_AME": True,
            "preregistration": "computations/probes/nucleus_bond_valence/PREREGISTRATION.md",
            "ame_source": "computations/data/ame2020.json (experimental entries, A >= 2)",

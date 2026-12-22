@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "prop:meson-scale-independence",
     "prop:pion-half-figure-eight",
-    "fundamental-knots-operator-basis",
+    "particle-knot-catalogue",
   ],
   authorNotes: [
     {

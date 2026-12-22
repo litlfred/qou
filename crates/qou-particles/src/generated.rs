@@ -224,14 +224,14 @@ pub const STRANGE_QUARK: Particle = Particle {
 /// γ (`photon`), defined in `def:photon`.
 ///
 /// defined-in: def:photon
-/// lean-ref: qou:QOU.Photon.photon defines
+/// lean-ref: qou:QOU.StandardModel.PhotonClass.photonClass defines
 /// lean-ref: qou:QOU.Photon.photon
 pub const PHOTON: Particle = Particle {
     id: "photon",
     label: "def:photon",
     symbol: "γ",
     kind: Kind::GaugeBoson,
-    lean_ref: "qou:QOU.Photon.photon",
+    lean_ref: "qou:QOU.StandardModel.PhotonClass.photonClass",
     lean_data: &["qou:QOU.Photon.photon"],
     word: None,
     element: Some("1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹"),
@@ -337,6 +337,29 @@ pub const HIGGS_BOSON: Particle = Particle {
     content: &[],
     nuclide: None,
     comparison: &["qou.library.pdg-2024.h-mass"],
+};
+
+/// Φ (`higgs-field`), defined in `def:higgs-field`.
+///
+/// defined-in: def:higgs-field
+/// lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord defines
+/// lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord
+pub const HIGGS_FIELD: Particle = Particle {
+    id: "higgs-field",
+    label: "def:higgs-field",
+    symbol: "Φ",
+    kind: Kind::ScalarBoson,
+    lean_ref: "qou:QOU.StandardModel.Particles.higgsFieldWord",
+    lean_data: &["qou:QOU.StandardModel.Particles.higgsFieldWord"],
+    word: Some(BraidWord { strands: 3, letters: &[1, -2, 1, -2] }),
+    element: None,
+    charge: None,
+    isospin_weight: None,
+    generation: None,
+    antiparticle: None,
+    content: &[],
+    nuclide: None,
+    comparison: &[],
 };
 
 /// π⁺ (`pion-plus`), defined in `def:pion`.
@@ -769,7 +792,7 @@ pub const ELEMENT_SYMBOLS: [&str; 119] = [
 pub const LIGHT_NUCLEI: [&str; 4] = ["2H", "3H", "3He", "4He"];
 
 /// Every particle of the catalogue, in catalogue order.
-pub static PARTICLES: [Particle; 32] = [
+pub static PARTICLES: [Particle; 33] = [
     ELECTRON,
     POSITRON,
     MUON,
@@ -784,6 +807,7 @@ pub static PARTICLES: [Particle; 32] = [
     W_BOSON,
     Z_BOSON,
     HIGGS_BOSON,
+    HIGGS_FIELD,
     PION_PLUS,
     PION_MINUS,
     KAON_PLUS,

@@ -271,7 +271,10 @@ export)
   done
   ;;
 accuracy)
-  python3 -c "import mpmath" >/dev/null 2>&1 || python3 -m pip install --quiet mpmath
+  # The scorecard refuses qou_substrate's float64 fallback (exit 2) unless the whole
+  # exact stack imports: mpmath, python-flint and scipy (generate-accuracy-scorecard.py).
+  python3 -c "import mpmath, flint, scipy" >/dev/null 2>&1 \
+    || python3 -m pip install --quiet mpmath python-flint scipy
   # Owner ruling 2026-11-27: no red gates except JSON-LD KG publication. The page is
   # rendered from the current witnesses; the strict --check (ACCURACY.md drift,
   # stale witnesses) is reported to QA and never stops the publish.
@@ -353,7 +356,11 @@ realisations)
   # the mounted audit can (--snapshots): from a PDF the library holds, else the
   # entry's open arXiv copy, fetched once into build/library-pdf/.
   SNAP=(); grep -q -- '--snapshots' "$AUDIT" && SNAP=(--snapshots --fetch-open "$ROOT/build/library-pdf")
-  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" >/dev/null
+  # Every entry's results with their Lean status, not only the realised ones,
+  # once the mounted audit can (--overview; owner 2026-12-04, bean qou-uipl):
+  # the library page's "This paper's Lean" overview. Citing files link to GitHub at this commit.
+  OV=(); grep -q -- '--overview' "$AUDIT" && OV=(--overview --source-base "https://github.com/$(python3 -I -c 'import json;print(json.load(open("qou.json"))["repository"])')/tree/${SITE_COMMIT:-$(git rev-parse HEAD)}")
+  python3 -I "$AUDIT" --root . --realisations "$OUT" --block-page 'en/{document}/#{label}' --lean-page 'en/lean/{package}/#/m/{module}/{name}' "${SNAP[@]}" "${OV[@]}" >/dev/null
   echo "== site-step realisations: $(find "$OUT" -name '*.json' | wc -l) realisation file(s) -> assets/library/realisations/"
   ;;
 papers)

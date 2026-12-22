@@ -1,0 +1,66 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-hep-th-0001210v1",
+  "document_class": "math",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "2f5b3043bbe1804ceecfd2c0ebe488014fba45933dc22412a40f75c2b3621cca",
+    "file": "arxiv-hep-th-0001210v1.pdf"
+  },
+  "provenance": {
+    "title": "Bogoliubov Renormalization Group and Symmetry of Solution in Mathematical Physics",
+    "authors": "Dmitrij V. Shirkov, Vladimir F. Kovalev",
+    "arxiv": {
+      "id": "hep-th/0001210",
+      "version": "1",
+      "primary_class": "hep-th",
+      "stamp_date": "2000-01-30"
+    },
+    "doi": "10.1016/S0370-1573(01)00039-4"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index plus short statements in this folio's own words for the results the alpha-s work cites; no full text, no proofs. Read the source via https://arxiv.org/abs/hep-th/0001210.",
+  "summary": {
+    "candidates": 2,
+    "by_kind": {
+      "example": 1,
+      "result": 1
+    },
+    "formalization_candidates": 1
+  },
+  "candidates": [
+    {
+      "kind": "example",
+      "source_kind": "example",
+      "number": null,
+      "name": null,
+      "statement": null,
+      "section_file": null,
+      "section_title": "Front matter",
+      "pages": "1-3",
+      "evidence_location": "none",
+      "external_refs": [],
+      "formalization_candidate": false,
+      "formalization_note": null,
+      "route_to": null
+    },
+    {
+      "kind": "result",
+      "source_kind": null,
+      "number": null,
+      "name": null,
+      "statement": "The renormalization-group symmetry is a symmetry of a solution together with its boundary (or initial) data, not of the equations alone; it acts as a Lie group of transformations on how the boundary value is given.",
+      "section_file": null,
+      "section_title": "Bogoliubov symmetry outside QFT",
+      "pages": "12-14",
+      "evidence_location": "in-paper",
+      "evidence_kind": "explanatory",
+      "external_refs": [],
+      "formalization_candidate": true,
+      "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+      "route_to": "formalizer",
+      "added_by_hand": "alpha-s ingest 2026-12-18: result the extractor missed (physics paper, no theorem environment)",
+      "fair_use": "statement in this folio's own words identifying a result the alpha-s work cites; read the source for the full statement"
+    }
+  ]
+}

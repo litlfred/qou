@@ -34,5 +34,9 @@
  },
  "all_hold": true,
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "scriptFile": "n43_writhe_density_probe.py",
+ "scriptHash": "290e9ef828ad",
+ "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
 }

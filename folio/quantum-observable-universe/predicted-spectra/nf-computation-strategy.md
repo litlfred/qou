@@ -6,7 +6,7 @@ The Gröbner--Shirshov normal form computation separates into three complexity r
 The optimal normal form $\{\mathbf{1}, \sigma_0, \ldots, \sigma_{A-2}\}$ possesses coefficients equal to the Markov-traced volumes $\hat{V}_i(q)$. Each $\hat{V}_i$ is a product of $A - i - 1$ transfer matrices $T(c_j, d_j)$. This requires $\binom{A}{2}$ multiplications. This yields the $Q$-value, the Skein polynomial, and the optimal normal form coefficients without Iwahori--Hecke algebra expansion.
 
 **Regime 2: Symbolic Gröbner--Shirshov with stripping ($O(A^3)$).**
-The full normal form dictates the Pauli factor $F_{\mathrm{Pauli}}$, the color content, and the per-length weight distribution. Apply inductive quotient stripping with ideals I$_{8}$ and I$_{9}$ after each strand. This bounds the intermediate term count to $O(A^2)$ per strand, yielding $O(A^3)$ overall. All coefficients remain exact Laurent polynomials in $\mathbb{Z}[t, t^{-1}]$.
+The projected normal form gives the color content and the per-length weight distribution of the projected element. The Pauli factor $F_{\mathrm{Pauli}} = \chi_{(1^A)}/\chi_{(A)}$ does not need it: both one-dimensional characters factor over the crossings of the nucleus element, and $F_{\mathrm{Pauli}} = (-1)^{\binom{A}{2}} q^{2(\binom{N}{2} - \binom{Z}{2})}$. Apply inductive quotient stripping with ideals I$_{8}$ and I$_{9}$ after each strand. This bounds the intermediate term count to $O(A^2)$ per strand, yielding $O(A^3)$ overall. All coefficients remain exact Laurent polynomials in $\mathbb{Z}[t, t^{-1}]$.
 
 **Regime 3: Full expansion ($O(A!)$).**
 Without stripping, the raw normal form generates up to $A!$ terms. This limits tractability to $A \leq 9$. The full expansion exposes the raw histogram and palindromic structure. It contributes to no physical observable.
@@ -15,7 +15,7 @@ Without stripping, the raw normal form generates up to $A!$ terms. This limits t
 
 Apply the chain collapse ideal I$_{9}$ at each strand boundary. The Pauli data of stripped terms are accumulated as symbolic polynomials. The surviving optimal basis contains roughly $A$ terms. The subsequent strand computation initiates from these $A$ terms, bypassing the $A!$ explosion.
 
-The accumulation is exact. Each stripped term contributes its coefficient $c_w(t)$ to the running totals $\mathrm{tr}_{\mathrm{alt}}(t)$ and $\mathrm{net}(t)$. This is weighted by $(-t^{-2})^{\ell(w)}$ for the alternating trace. The final witness sums the accumulated stripped and surviving contributions.
+The accumulation is exact. Each stripped term contributes its coefficient $c_w(t)$ to the running totals $\mathrm{tr}_{\mathrm{alt}}(t)$ and $\mathrm{net}(t)$. This is weighted by $(-t^{-2})^{\ell(w)}$ for the alternating trace. The final totals sum the accumulated stripped and surviving contributions. A stripped term is not multiplied by the later crossing factors, so these totals are data of the projected computation and differ from the character values of the nucleus element.
 
 Only stripped terms are accumulated. If all terms were accumulated before stripping, surviving terms would double-count when contributing to subsequent strands.
 

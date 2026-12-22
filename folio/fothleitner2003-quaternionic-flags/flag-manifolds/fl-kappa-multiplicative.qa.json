@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8dfdce8f516c",
+          "ts": "a89b33b54578",
+          "lean": "41c794bd9992",
+          "lean_statement": "78f87892569f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:27:47.585Z",
+        "reviewed_sha": "e456f31dbab17b6bf8a3d5efbc21c83042bac5eb",
+        "evidence": "Narrative proof (prf:fl-kappa-multiplicative) expands L_g(Λ^ℓ(h)−Λ^r(h))+R_h(Λ^ℓ(g)−Λ^r(g)) using L_{gh}=L_gL_h, R_{gh}=R_hR_g and L_gR_h=R_hL_g; FothLeitner2003.lemma_5_3 states exactly this for additive maps L,R with these three laws and closes by simp+abel. Same hypotheses, same conclusion."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T19:27:47.585Z"
+}

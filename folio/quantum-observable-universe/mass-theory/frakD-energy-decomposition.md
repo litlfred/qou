@@ -22,7 +22,7 @@ $B({}^2\mathrm{H}) = 5g \cdot E_{\text{unit}}$ through this split makes the
 unit is a bar-odd energy, then it is its own emitted part with
 zero retained part — a purely decay-channel energy
 . This keeps $E_{\text{unit}}$ inside the three
-calibrations (the bar-skew channel $P_{\mathrm{skew}}^{\beta}$ is the CAL-2 datum), rather than a
+calibrations (the bar-skew channel $P_{\mathrm{skew}}^{\beta}$ is the $\mathrm{Cal}_q$ datum), rather than a
 fourth calibration.
 
 One caveat stands: whether the deuteron binding actually carries this bar-odd

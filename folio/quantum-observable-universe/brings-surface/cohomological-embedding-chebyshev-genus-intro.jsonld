@@ -13,7 +13,6 @@
   "label": "prose:cohomological-embedding-chebyshev-genus-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/prop-bring-orbifold-signatures"
   ],
   "text": "cohomological-embedding-chebyshev-genus-intro.md",

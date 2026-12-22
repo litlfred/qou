@@ -1,6 +1,6 @@
 import MathlibExt.PhiQPiece
 import QOU.Transcendental.BraidKnotOctonion.FigureEightVolumeLiterature
-import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume
+import QOU.Transcendental.BraidKnotOctonion.BorromeanVolume.TendstoLogBorromeanKashaevVol
 
 /-!
 # QOU.Kashaev — Kashaev volume conjecture as a typeclass
@@ -34,6 +34,9 @@ etc.) where the conjecture is actually proved.
   kashaev-volume-conjecture
 
 Archimedean step: T2 kashaevLimit_fourOne (the 4₁ anchor: the Kashaev limit field equals the proved 4₁ volume limit).
+
+Archimedean step: T3 `pieceVolume_nonneg`. The remaining 4 statement(s) of this file are one per module in the `Kashaev/` chain; import `QOU.Transcendental.BraidKnotOctonion.Kashaev.KvcBorromeanOfAnchors` for all of them.
+
 -/
 
 namespace QOU.Kashaev
@@ -143,38 +146,5 @@ theorem pieceVolume_nonneg (q : ℝ) [inst : VolumeConjecture q]
     0 ≤ pieceVolume q β S :=
   inst.pieceVol_nonneg β S
 
-
-/-! ### The anchors have teeth (bean `qou-dx7g`)
-
-On the two braids where the corpus defines both sides, the limit field and the
-anchors alone — **without** `kvc_holds` — force the Kashaev limit to be the volume,
-because the corpus proves the volume conjecture for `4₁`
-(`tendsto_log_kashaev_vol`) and for `𝓑₃` (`tendsto_log_borromeanKashaev_vol`).
-So `kvc_holds` is not an extra input there; it is consistent with, and implied
-by, the proved theorems.  Everywhere else `kashaevInvariant` and `hypVolume`
-remain data supplied by the instance (residual: no general coloured-Jones map
-from `Braid`, no general hyperbolic-volume map). -/
-
-theorem kashaevLimit_fourOne (q : ℝ) [inst : VolumeConjecture q] :
-    inst.kashaevLimit fourOneBraid = QOU.Knot.FigureEightVolume.VOL_4_1 := by
-  have h := inst.kashaevLimit_spec fourOneBraid
-  rw [inst.kashaevInvariant_fourOne] at h
-  exact tendsto_nhds_unique h QOU.Knot.FigureEightVolume.tendsto_log_kashaev_vol
-
-theorem kashaevLimit_borromean (q : ℝ) [inst : VolumeConjecture q] :
-    inst.kashaevLimit borromeanBraid = ClausenFunctionMathlibFiller.Vol_Borromean := by
-  have h := inst.kashaevLimit_spec borromeanBraid
-  rw [inst.kashaevInvariant_borromean] at h
-  exact tendsto_nhds_unique h QOU.Knot.FigureEightVolume.tendsto_log_borromeanKashaev_vol
-
-/-- The volume conjecture on `4₁` follows from the anchors, not from `kvc_holds`. -/
-theorem kvc_fourOne_of_anchors (q : ℝ) [inst : VolumeConjecture q] :
-    inst.hypVolume fourOneBraid = inst.kashaevLimit fourOneBraid := by
-  rw [inst.hypVolume_fourOne, kashaevLimit_fourOne]
-
-/-- The volume conjecture on `𝓑₃` follows from the anchors, not from `kvc_holds`. -/
-theorem kvc_borromean_of_anchors (q : ℝ) [inst : VolumeConjecture q] :
-    inst.hypVolume borromeanBraid = inst.kashaevLimit borromeanBraid := by
-  rw [inst.hypVolume_borromean, kashaevLimit_borromean]
 
 end QOU.Kashaev

@@ -116,7 +116,7 @@ def main() -> int:
     print("VERDICT: the computed Q_beta closed form is NEITHER bar-odd NOR")
     print("  bar-even under q -> 1/q, contradicting the 'bar-odd (sinh) partner")
     print("  under the bar-involution q -> q^-1' stated in")
-    print("    content/.../observations/three-calibration-discipline.md:18")
+    print("    content/.../knots-particles-confinement/three-calibration-discipline.md:18")
     print("    content/.../observations/epistemic-status-of-calibrations.md:3")
     print("    content/.../observations/three-calibration-discipline-proof.md:36")
     print("    AGENTS.md (canonical-derivation cheat sheet)")

@@ -25,6 +25,54 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "Sibling theorem QOU.MassTheory.proton_muon_stokes_ahat_and_factor_two bundles every clause of items 1-4: h_q=(q+1)hbar_q, q hbar_q^2 = q+q^-1-2, the muon residual identity, the all-orders Ahat^2 identity in Q[[X]] with coefficients 1,-1/12,1/240,-1/6048, the divided-power degree-8 identity, handshaking and constant-load form, the H3 Plancherel partition, bar duality and the four q=1 values 1/6; sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "ae504a6dd018",
+          "ts": "cfcc4c61bccb",
+          "lean": "e967856dba32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:42:59.974773Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Diff since the 2026-12-07 pass (d50009fafca): .md 'substrate parameter' -> 'aether parameter', heading -> bold, CAL-1/2/3 -> (Cal_e, Cal_q, Cal_pi); proof first line reworded; .lean gained the full-statement bundle proton_muon_stokes_ahat_and_factor_two (sibling .lean:65). Items 1-4 match its four conjunct groups clause by clause: h_q=(q+1)hbar_q and q hbar_q^2 = q+q^-1-2 for a unit; muon residual over a field under hp, hreq, r_mu != 0, F_Bor != 0; (q hbar^2) Ahat^2 = X^2 in Q[[X]] with coefficients 1, -1/12, 1/240, -1/6048; divided-power degree 2-8 identities (420 gamma_2 = 210 gamma_1^2 via gamma_1^2 = 2 gamma_2); handshaking and constant-load forms with hloop, hsym, hreg; H_3 Plancherel partition, bar duality and the four 1/6 weights at q=1 (2,3 != 0). Compiled with lean-direct, rc=0; #print axioms = propext, Classical.choice, Quot.sound. Not agreement-blocking but noted: the polyhedral counts (8 quarter-octahedra, 2 ideal tetrahedra, 12 crossings) are Lean-checked only as 2*4=8, 2*6=12; the 'Comparison with experiment' section of the statement .md carries CODATA/AME values and an offset 12 labelled fitted (outside the Lean and the proof)."
+      },
+      {
+        "field_hash": {
+          "md": "4e68ad5d0be3",
+          "ts": "9d1ef1f05d44",
+          "lean": "e967856dba32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:38:12.740996Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Lean OK (proton-muon-stokes-ahat-and-factor-two.lean lean-direct exit 0, proton_muon_stokes_ahat_and_factor_two axioms propext/Classical.choice/Quot.sound; Lean unchanged since rs4 pass). Measured values gone from prop and proof (grep codata/ame/approx/ppb/ppm: none; cites codata2022/ame2020 and the probe computation moved to the .ts of rem:...-comparison). The comparison section moved verbatim to rem:proton-muon-stokes-ahat-and-factor-two-comparison. FLAG (owner): the offset 6 (=12/2) the remark calls fitted still enters Item 1 through m_p = 2(m_mu F_Bor - 6), which is the core definition QOU.Core.MassInRing.massProton (MassInRing.lean:71); the identity is valid algebra for that definition, but to make the proposition fit-free state Item 1 for a generic offset (Lean already has massProtonWithSub, ProtonMuonCarrierAndFactorTwoBridge.lean:149): (m_mu - r_mu)/r_mu = (k_sub - k_req)/(2 r_mu F_Bor)."
+      },
+      {
+        "field_hash": {
+          "md": "4c62e1fe6aec",
+          "ts": "49089e97078b",
+          "lean": "9a2581c06e94"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-re-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:58:54.611588Z",
+        "reviewed_sha": "5711c735185848ddd9127192a818fe59f7816a62",
+        "evidence": "Item 1 (md:9-40) generic k_sub in F, no value assumed; Lean block .lean:71-114 takes kSub with hp : massProtonWithSub q v kSub = mpRatio, conclusions 2(massMuon-mmuExp)fBor = kSub-kReq and rel form = md eqs; ring core folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonMuonCarrierAndFactorTwoBridge.lean:134-138 (linear_combination hp - hreq). Compiled at 5711c735185 (overlay /tmp/re), #print axioms [propext, Classical.choice, Quot.sound] for block theorem, bridge, and 4 new lemmas. Non-vacuous: hypotheses satisfied at kSub=5, q=2 (fBor 2 != 0 by norm_num) in a check file. No measured value in statement/Lean; 12 appears only as the pointer to rem:proton-muon-subtraction-offset-twelve-instance (md:38-40). MassInRing.lean: git diff origin/main empty. Items 2-4 unchanged."
       }
     ]
   }

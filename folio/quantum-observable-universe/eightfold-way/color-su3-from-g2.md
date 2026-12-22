@@ -105,7 +105,7 @@ about which member the pinch produces.  What is required is an invariant
 that the *degeneration itself determines*: read off the pinched
 cycle and the nodal curve, rather than computed from a shortlist of
 candidate targets.  The decisive version is the period matrix.  None has
-been computed.  This is a scope-(a) negative: the degeneration itself is
+been computed.  This is a route-specific negative: the degeneration itself is
 not refuted, only the argument offered for it.
 
 **The marked points obstruct the degeneration.**
@@ -135,9 +135,9 @@ $S_4$-invariant non-separating cycle (which is what arithmetic genus $4$ and
 geometric genus $3$ mean), $S_4$ acting faithfully on the normalization
 (which is what "$S_4$ survives" means), and a non-hyperelliptic
 normalization (which the Klein quartic is) --- the required configuration
-does not exist.  This is a scope-(b) *structural exclusion*, licensed by
-a proved invariant rather than by a numerical near-miss, and unlike the two
-earlier failures it bears on the conjecture rather than on an argument
+does not exist.  This is a *structural exclusion*: it rests on
+a proved invariant rather than on a numerical near-miss, and unlike the two
+failures above it bears on the conjecture itself rather than on an argument
 for it.
 
 What remains are the escapes, named precisely.  A
@@ -189,8 +189,8 @@ The 3 and $\bar{3}$ are complex conjugate (not self-dual), matching
 the Günaydin--Gürsey decomposition
 $\mathrm{Im}(\mathbb{O}) \cong \mathbb{R} \oplus \mathbb{C}^3$
 under $\mathrm{SU}(3)_{\mathrm{c}} \subset G_2$ \cite{gunaydin-gursey1973}.
-Non-self-duality is what the $\mathrm{Sym}^2$ gate consumes, so this is
-load-bearing rather than an attribution: a self-dual $3$ would
+Non-self-duality is what the $\mathrm{Sym}^2$ gate consumes, so the argument
+needs it, not just cites it: a self-dual $3$ would
 carry a singlet in $\mathrm{Sym}^2$ and fail the gate. For the octonionic
 triple itself the complex type is proved, not cited: no nonzero
 $\mathfrak{su}(3)$-invariant bilinear pairing $\mathbf{3} \otimes \mathbf{3}

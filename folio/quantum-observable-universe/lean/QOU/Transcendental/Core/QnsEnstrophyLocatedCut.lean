@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
 import QOU.Transcendental.FluidDynamics.q_ns_enstrophy_order_parameter
+import QOU.Transcendental.FluidDynamics.q_ns_enstrophy_order_parameter.PartATrivialOverWeakenedClass
 
 /-!
 # `qnsEnstrophy` as a located cut

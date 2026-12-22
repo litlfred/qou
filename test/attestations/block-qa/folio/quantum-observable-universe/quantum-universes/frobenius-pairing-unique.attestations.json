@@ -830,6 +830,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "b162e313308f",
+          "ts": "e71b98d168b6",
+          "lean": "2ef9d05a3874"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "human",
+          "id": "litlfred"
+        },
+        "reviewed_at": "2026-12-18T16:25:48Z",
+        "reviewed_sha": "1b5fe45da629e6e5d0596f2a8b4c6f3e7247d803",
+        "notes": "Owner approval by decision-card tap (2026-12-18 16:25Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMEFmq9TahyXMnkDyLtjvNYg, \"Approve, record it\"), transcribed by agent. Review of the PR 15468 change: the hypothesis line now names (C, A) or the model (C, A, tau) as the statement needs; the mathematical content is unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

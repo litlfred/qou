@@ -260,9 +260,13 @@ def main() -> int:
     t0 = time.monotonic()
     fails = 0
 
-    def chk(label, ok):
+    verdicts: dict[str, bool] = {}
+
+    def chk(label, ok, tag=None):
         nonlocal fails
         fails += not ok
+        if tag is not None:
+            verdicts[tag] = verdicts.get(tag, True) and bool(ok)
         print(f"  {'ok  ' if ok else 'FAIL'}  {label}")
 
     print("q-Plancherel vs corpus y_lambda — the qou-ntck gating check\n")
@@ -280,7 +284,7 @@ def main() -> int:
         tot = sp.cancel(sum(q_plancherel_w(s, Q) * f_lambda(s)
                             for s in partitions_of(n)))
         chk(f"n={n}: Sum w_lambda f^lambda = {sp.simplify(tot)}",
-            sp.simplify(tot - 1) == 0)
+            sp.simplify(tot - 1) == 0, tag="same_slot")
 
     # ── 2 · same slot as the corpus: Sum y_lambda f^lambda = 1 too ─────────
     print("\n2 · the corpus weights use the same normalisation (same slot)")
@@ -288,14 +292,15 @@ def main() -> int:
         y = y_lambda_su_n_symbolic(n, q, 2)
         tot = sp.cancel(sum(y[s] * f_lambda(s) for s in partitions_of(n)))
         chk(f"n={n}: Sum y_lambda f^lambda = {sp.simplify(tot)}",
-            sp.simplify(tot - 1) == 0)
+            sp.simplify(tot - 1) == 0, tag="same_slot")
 
     # ── 3 · DISCRIMINATOR A — the row cap ─────────────────────────────────
     print("\n3 · discriminator A: the row cap (exact, at every Q > 0)")
     y3 = y_lambda_su_n_symbolic(3, q, 2)
     y_111 = sp.simplify(y3[(1, 1, 1)])
     w_111 = sp.simplify(q_plancherel_w((1, 1, 1), Q))
-    chk(f"corpus y_(1^3) = {y_111}  (EXACTLY zero: N=2 row cap)", y_111 == 0)
+    chk(f"corpus y_(1^3) = {y_111}  (EXACTLY zero: N=2 row cap)", y_111 == 0,
+        tag="different")
     # Decidable positivity, NOT sp.ask (which may return None and pass
     # vacuously): w = Q^b / prod{h}_Q, and every {h}_Q = 1 + Q + ... has
     # all-nonnegative integer coefficients with a nonzero constant term. A
@@ -307,7 +312,7 @@ def main() -> int:
     both_nonzero = num_111 != 0 and den_111 != 0
     chk(f"q-Plancherel w_(1^3) = {w_111}  (positive for every Q > 0: all "
         f"coefficients >= 0, numerator and denominator nonzero)",
-        coeffs_nonneg and both_nonzero)
+        coeffs_nonneg and both_nonzero, tag="different")
     print("    => no Q > 0 makes M_{n,Q} equal the corpus D weights:")
     print("       one is an exact zero, the other a ratio of positive terms.")
 
@@ -379,7 +384,7 @@ def main() -> int:
                 print(f"    {str(s_):>12}  W_corpus = {Wc}")
                 print(f"    {'':>12}  M_paper  = {Mp}   identical? {same}")
     chk("W_corpus != M_paper at every lambda tested (n = 2,3,4)",
-        not any(v["identical"] for v in three_way.values()))
+        not any(v["identical"] for v in three_way.values()), tag="w_ne_m")
 
     print("\n    both collapse to the CLASSICAL Plancherel (dim)^2/n! at q -> 1,")
     print("    which is why both carry the name; they differ away from q = 1.")
@@ -400,7 +405,7 @@ def main() -> int:
         print(f"    n={n}: Sum_lambda W_corpus = {mp.nstr(val, 12)}"
               f"   (identically 1? {one})")
         chk(f"n={n}: Sum W_corpus is NOT identically 1 (so W is unnormalized)",
-            not one)
+            not one, tag="unnormalized")
     print("    Sum M_paper = 1 exactly at every n and every Q (checked in section 1).")
     print("    => the (C5) reference object d_q^2/D^2 has D^2 = Sum_mu d_q(mu)^2,")
     print("       NOT [n]_q!.  The corpus divides by [n]_q!, which equals Sum d_q^2")
@@ -439,7 +444,7 @@ def main() -> int:
         return (0 < v < ceiling) and abs(v - m_needed_mu4) / m_needed_mu4 < mp.mpf("1e-4")
     chk("NONE of the four weight systems supplies an admissible m matching m* "
         "to the ~4 figures (C2) requires",
-        not any(supplies_m(v) for v in z_num.values()))
+        not any(supplies_m(v) for v in z_num.values()), tag="no_m")
 
     # ── 10 · normalisation-INDEPENDENT exclusion of the whole d_q^2 family ──
     print("\n10 · the d_q^2 family is excluded for EVERY normalisation")
@@ -447,12 +452,12 @@ def main() -> int:
         sp.simplify(W_corpus(s_, q) - W_corpus(conjugate(s_), q)) == 0
         for n in (2, 3, 4, 5) for s_ in partitions_of(n))
     chk("W_lambda = W_lambda' exactly (lambda and lambda' share hooks and [n]_q!)",
-        conj_sym)
+        conj_sym, tag="dq2_excluded")
     # at n=2 the symmetry forces z = c*(q^2-1)/(q^2+1) for EVERY constant c
     z_shape = sp.simplify(sp.cancel(w2c[(2,)] * q + w2c[(1, 1)] * (-1 / q))
                           / sp.cancel((q ** 2 - 1) / (q ** 2 + 1)))
     chk(f"n=2: z / [(q^2-1)/(q^2+1)] = {z_shape} is a CONSTANT in q",
-        sp.simplify(sp.diff(z_shape, q)) == 0)
+        sp.simplify(sp.diff(z_shape, q)) == 0, tag="dq2_excluded")
     z_unit = mp.mpf(str(sp.N(((q ** 2 - 1) / (q ** 2 + 1)).subs(q, q0s), 40)))
     c_needed = m_needed_mu4 / z_unit
     sumW_needed = mp.mpf(1) / c_needed
@@ -462,7 +467,8 @@ def main() -> int:
     print(f"    i.e. a normaliser with Sum_lambda W = {mp.nstr(sumW_needed, 8)}"
           f"  (raw is {mp.nstr(mp.mpf(norms['n2']), 8)}, self-normalised is 1)")
     chk("no probability-like normaliser reaches m* (needed Sum W is ~4.3x off)",
-        c_needed > mp.mpf("4") and sumW_needed < mp.mpf("0.3"))
+        c_needed > mp.mpf("4") and sumW_needed < mp.mpf("0.3"),
+        tag="dq2_excluded")
 
     w_extra = (three_way, norms, z_num, {
         "W_is_conjugation_symmetric": bool(conj_sym),
@@ -594,14 +600,20 @@ def main() -> int:
         "cannot supply the interface scalar m -- lead CLOSED, scope-(a); "
         "wider consequence: the regular-trace/Plancherel family is excluded, "
         "search restricts to Markov traces."))
-    w.add_assertion("same_slot_same_normalisation", True, True)
-    w.add_assertion("is_a_different_weight_system", True, True)
-    w.add_assertion("identifiable_with_corpus_y_for_some_Q", False, False)
+    # Each verdict is the conjunction of the section checks that establish
+    # it (tag= on chk above), so a regression shows in the witness instead of
+    # an assertion that reads True == True.
+    w.add_assertion("same_slot_same_normalisation", verdicts["same_slot"], True)
+    w.add_assertion("is_a_different_weight_system", verdicts["different"], True)
+    w.add_assertion("identifiable_with_corpus_y_for_some_Q",
+                    not verdicts["different"], False)
     w.add_assertion("implied_markov_parameter_is_zero", z_is_zero, True)
-    w.add_assertion("can_supply_interface_scalar_m", False, False)
-    w.add_assertion("corpus_W_lambda_equals_paper_M", False, False)
-    w.add_assertion("corpus_W_lambda_is_normalized", False, False)
-    w.add_assertion("d_q_squared_family_excluded_for_every_normaliser", True, True)
+    w.add_assertion("can_supply_interface_scalar_m", not verdicts["no_m"], False)
+    w.add_assertion("corpus_W_lambda_equals_paper_M", not verdicts["w_ne_m"], False)
+    w.add_assertion("corpus_W_lambda_is_normalized",
+                    not verdicts["unnormalized"], False)
+    w.add_assertion("d_q_squared_family_excluded_for_every_normaliser",
+                    verdicts["dq2_excluded"], True)
     # Stamp the pin. Every numeric column in section 6 and section 9 is
     # evaluated at the PROTON pin (the standing default, owner directive
     # 2026-08-07); the verdicts themselves are anchor-independent, proved

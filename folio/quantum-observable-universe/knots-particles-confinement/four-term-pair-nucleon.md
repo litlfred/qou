@@ -31,13 +31,17 @@ $$
   \cdot C(\mathfrak{u},\mathfrak{d};\sigma_1)
 $$
 
-**Proton NF**
+**Proton and neutron in characters**
 
-Gröbner--Shirshov reduction yields $\mathrm{net}(\mathfrak{p}) \approx +0.999$.
+Each nucleon normal form is read through the class functions of $H_3(q)$, $\mathrm{tr}_M = \sum_{\lambda \vdash 3} y_\lambda \chi_\lambda$, with the Markov weights at $z_D = q^3/(q^2+1)$, where $y_{(1^3)} = 0$. A quark pair of equal up flavour enters as $\sigma_i$, a down pair as $\sigma_i - h$, and a mixed pair as $\sigma_i - h/2$, with $h = q - q^{-1}$. The two one-dimensional characters are ring maps, $\chi_{(3)}(\sigma_i) = q$ and $\chi_{(1^3)}(\sigma_i) = -q^{-1}$, and both send $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ to $1$. Hence
 
-**Neutron NF**
+$$
+  \chi_{(3)}(\mathfrak{p}) = \tfrac{q}{4}\,(q + q^{-1})^2,
+  \qquad
+  \chi_{(3)}(\mathfrak{n}) = \tfrac{q^{-1}}{4}\,(q + q^{-1})^2,
+$$
 
-For quarks $(\mathfrak{u}_1, \mathfrak{d}_2, \mathfrak{d}_3)$, reduction yields $\mathrm{net}(\mathfrak{n}) \approx +0.811$. The neutron exhibits a larger demand in $\gamma$ and an additional demand in $L_+$. This extra deficit drives beta decay.
+and $\chi_{(1^3)}(\mathfrak{n}) = -\chi_{(3)}(\mathfrak{p})$, $\chi_{(1^3)}(\mathfrak{p}) = -\chi_{(3)}(\mathfrak{n})$. The symmetric characters of the two nucleons differ by exactly $q^{-2}$. At the proton $q_0$ the values are those of [the proton table](#tbl:four-term-pair-nucleon-table2-data) and [the neutron table](#tbl:four-term-pair-nucleon-table3-data); the Markov traces are $\mathrm{tr}_M(\mathfrak{p}) \approx 0.544$ and $\mathrm{tr}_M(\mathfrak{n}) \approx 0.415$. The two-dimensional character $\chi_{(2,1)}$ carries the rest of the difference and has no comparable product form.
 
 **Confinement universality**
 

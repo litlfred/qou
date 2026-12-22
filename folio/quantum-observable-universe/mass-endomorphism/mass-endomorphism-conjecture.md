@@ -40,7 +40,7 @@ $$
 
 **Tower convergence**
 
-The electron mass $\mathrm{Li}_2(q^{-2})/\hbar_q^2$ decomposes as a sum over brane levels $n = 1, 2, \ldots$, with level $n$ contributing $q^{-2n}/n^2$ to $\mathrm{Li}_2$:
+The tower mass $\mathrm{Li}_2(q^{-2})/\hbar_q^2$ of the word $\sigma_0\sigma_1\sigma_0$ decomposes as a sum over brane levels $n = 1, 2, \ldots$, with level $n$ contributing $q^{-2n}/n^2$ to $\mathrm{Li}_2$:
 
 | Levels | Fraction of $\mathrm{Li}_2(q^{-2})$ |
 |:---:|:---:|
@@ -49,7 +49,7 @@ The electron mass $\mathrm{Li}_2(q^{-2})/\hbar_q^2$ decomposes as a sum over bra
 | $N = 10$ | $99.75\%$ |
 | $N = 20$ | $99.99\%$ |
 
-The tower converges in $\sim 20$ terms. This rate is consistent with $t_P = 1/\hbar_q \approx 10$ Reeb operations per Planck time. The first brane level alone provides $74\%$ of the electron mass; the remaining $26\%$ comes from higher jet prolongations.
+The tower converges in $\sim 20$ terms. This rate is consistent with $t_P = 1/\hbar_q \approx 10$ Reeb operations per Planck time. The first brane level alone provides $74\%$ of this mass; the remaining $26\%$ comes from higher jet prolongations.
 
 **Established results**
 
@@ -96,7 +96,7 @@ The conjecture regarding a "closed-form expression in $H_n(R, q)$" asks a questi
 
 **Two distinct convergence problems.** *The Habiro completion resolves the $N \to \infty$ tower-limit problem in the $((q;q)_n)$-adic topology on $q$. This is well-defined. At $q_0 \approx 1.11$ (real, $|q| > 1$, outside the natural boundary $S^1$), the Habiro evaluation agrees with the analytic infinite product.*
 
-*A separate convergence problem affects the brane tower numerically. For the per-generator volumes $|\hat{V}_i|$ of low isotopes, all values sit at $|\hat{V}_i| \in [0.85, 1.0]$—at the boundary of the $z$-radius of convergence of $\Phi_q(z) = \prod (1 - q^{-k} z)^{-1}$. Numerically $\Phi_q(0.989) \approx 6.7 \times 10^5$ and $\Phi_q(1) \approx 9 \times 10^5$. The Habiro framework addresses completion in $q$, not in $z$. It does not regularize the $|\hat{V}|\approx 1$ behaviour.*
+*A separate convergence problem affects the brane tower numerically. For the per-generator volumes $|\hat{V}_i|$ of the lightest atom words, all values sit at $|\hat{V}_i| \in [0.85, 1.0]$—at the boundary of the $z$-radius of convergence of $\Phi_q(z) = \prod (1 - q^{-k} z)^{-1}$. Numerically $\Phi_q(0.989) \approx 6.7 \times 10^5$ and $\Phi_q(1) \approx 9 \times 10^5$. The Habiro framework addresses completion in $q$, not in $z$. It does not regularize the $|\hat{V}|\approx 1$ behaviour.*
 
 *Two partial mitigations are documented, though neither universally closes the gap:*
 
@@ -104,13 +104,13 @@ The conjecture regarding a "closed-form expression in $H_n(R, q)$" asks a questi
 
 2. *Markov-trace audit on ${}^3\mathrm{He}$. Verify $|\mathrm{tr}_M(\beta_{{}^3\mathrm{He}})|$ at $q_0$ against the canonical reducer to confirm the structural gap is real and not a Markov-trace mis-count.*
 
-The brane tower contribution remains not computable in closed form for $|\hat{V}|\approx 1$ under the original conjecture. The descended Markov trace plus Frobenius co-Casimir alone empirically reproduces the binding within $\sim 30\%$ for low isotopes.
+The brane tower contribution remains not computable in closed form for $|\hat{V}|\approx 1$ under the original conjecture. The descended Markov trace plus Frobenius co-Casimir alone empirically reproduces the binding within $\sim 30\%$ for the lightest atom words.
 
 **Descended vs transient mass (computed)**
 
 The Hecke mass element splits as $\Phi_{\mathrm{mass}} = \Phi^{\mathrm{desc}} + \Phi^{\mathrm{trans}}$. At $q_0$, the transient (tower) component dominates overwhelmingly:
 
-| Particle | $\mathrm{tr}_M(\Phi^{\mathrm{desc}})$ | $\mathrm{tr}_M(\Phi^{\mathrm{trans}})$ | Ratio trans/desc |
+| Element | $\mathrm{tr}_M(\Phi^{\mathrm{desc}})$ | $\mathrm{tr}_M(\Phi^{\mathrm{trans}})$ | Ratio trans/desc |
 |:---:|:---:|:---:|:---:|
 | $e^-$ (braid word not recorded) | $0.551$ | $111.86$ | $203\times$ |
 | $4_1$ (figure-eight) | $0.182$ | $207.40$ | $1137\times$ |
@@ -119,20 +119,20 @@ The single-level (descended) Markov trace contributes less than $0.5\%$ of the t
 
 **Computational verification (single-level)**
 
-One tested three single-level approaches for the proton ($uud$) and neutron ($udd$) Borromean braids:
+One tested three single-level approaches for the two typed Borromean braids $\mathcal{B}_p$ ($uud$) and $\mathcal{B}_n$ ($udd$):
 
-| Method | Proton | Neutron | Ratio $n/p$ | CODATA \cite{codata2022} |
+| Method | $\mathcal{B}_p$ | $\mathcal{B}_n$ | Ratio $\mathcal{B}_n/\mathcal{B}_p$ | CODATA \cite{codata2022} |
 |:---|:---:|:---:|:---:|:---:|
 | $\lvert\mathrm{tr}_M(\beta)\rvert$ | $1.165$ | $0.911$ | $0.782$ | $1.001$ |
 | $\Phi_q/\hbar_q^2$ | $-89.8$ | $-125.2$ | $1.395$ | $1.001$ |
 | GS energy | $0.852$ | $1.184$ | $1.390$ | $1.001$ |
 
-None of these single-level computations reproduce the neutron-to-proton mass ratio. The quantum dilogarithm $\Phi_q = \sum \log \lvert\hat{V}_i\rvert$ is the candidate for binding-energy differences between nuclei (Q-values at Level 0); it does not give single-nucleon absolute masses, and the binding magnitude remains open.
+None of these single-level computations reproduces the measured ratio in the last column. The quantum dilogarithm $\Phi_q = \sum \log \lvert\hat{V}_i\rvert$ is the candidate for binding-energy differences between atom words (Q-values at Level 0); it does not give absolute masses of single three-strand braids, and the binding magnitude remains open.
 
-The framework does not predict the proton mass in MeV. The pair Skein formula $m_p = \mathcal{S}_{uu} + 2\mathcal{S}_{ud}$ reaches the CODATA value only with the dressed quark mass $\mu_\mathfrak{u} \approx 311$ MeV as an input fitted to CODATA $m_p$, so the MeV value is a fit. The structural content (pair formula, splitting isolation) is categorically derived. The predictive content lies in dimensionless ratios, with $m_e$ (CAL-1) setting the MeV scale.
+The framework does not predict the absolute mass of $\mathcal{B}_p$ in MeV. The pair Skein formula $m_p = \mathcal{S}_{uu} + 2\mathcal{S}_{ud}$ reaches the CODATA value only with the dressed strand mass $\mu_\mathfrak{u} \approx 311$ MeV as an input fitted to CODATA $m_p$, so the MeV value is a fit. The structural content (pair formula, splitting isolation) is categorically derived. The predictive content lies in dimensionless ratios, with $m_e$ ($\mathrm{Cal}_e$) setting the MeV scale.
 
 **Candidate structures**
 
-**(a) Figure-eight $4_1$ as Higgs coupling.** The figure-eight knot $4_1 = (\sigma_0\sigma_1^{-1})^2$ is the gluon unit squared. Its NF is $h^2\,\mathbf{1} + h^3\sigma_0 - h\sigma_1 - h^2 L_+ + L_-$ with zero electron content. As a mass operator, the pairing $\mathrm{tr}_M(e^- \cdot 4_1) = hz^2 + z = \mathrm{tr}_M(e^-)$ does not produce the correct mass ratios. The figure-eight encodes the mass mechanism (amphichiral, hyperbolic, $\mathrm{Vol} = 2.0299$) but leaves the Markov trace of $e^- = \sigma_0\sigma_1\sigma_0$ unchanged in $H_3(R, q)$.
+**(a) Figure-eight $4_1$ as a coupling element.** The figure-eight knot $4_1 = (\sigma_0\sigma_1^{-1})^2$ is the square of the chiral vertex $\sigma_0\sigma_1^{-1}$. Its NF is $h^2\,\mathbf{1} + h^3\sigma_0 - h\sigma_1 - h^2 L_+ + L_-$ with zero $e^-$ coefficient. As a mass operator, the pairing $\mathrm{tr}_M(e^- \cdot 4_1) = hz^2 + z = \mathrm{tr}_M(e^-)$ does not produce the correct mass ratios. The figure-eight encodes the mass mechanism (amphichiral, hyperbolic, $\mathrm{Vol} = 2.0299$) but leaves the Markov trace of $e^- = \sigma_0\sigma_1\sigma_0$ unchanged in $H_3(R, q)$.
 
 **(b) Tower-accumulated operator.** The mass endomorphism may equal the product $\Phi_{\mathrm{mass}} = \prod_{n=0}^{N} (1 + \Phi_q(z_n))$ of Hecke elements at each brane level, composed via the comultiplication. This forms an element of $H_n(R, q)$ growing with $N$—a categorically defined object, but not a fixed element independent of the knot.

@@ -128,7 +128,6 @@ theorem seminormalRep_murphyProd_scalar {K : Type*} [Field K] (q : K) (hq0 : q �
     seminormalRep q hq0 hq2 n hN (murphyProd K q q⁻¹ n n)
       = q ^ (2 * ∑ c ∈ μ.cells, cellContent c)
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
   rw [seminormalRep_murphyProd q hq0 hq2 n hN n le_rfl]
   ext T U
   by_cases h : T = U
@@ -360,7 +359,6 @@ theorem seminormalRep_barSymTwist {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
     seminormalRep q hq0 hq2 n hN (barSymTwist K q q⁻¹ n)
       = (q ^ (2 * ∑ c ∈ μ.cells, cellContent c) + q ^ (-(2 * ∑ c ∈ μ.cells, cellContent c)))
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  classical
   rw [barSymTwist, map_add, seminormalRep_murphyProd_scalar q hq0 hq2 n hN,
     seminormalRep_murphyProdInv q hq0 hq2 n hN n le_rfl, add_smul]
   congr 1

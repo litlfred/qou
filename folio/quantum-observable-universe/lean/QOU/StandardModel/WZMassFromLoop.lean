@@ -4,7 +4,7 @@ import QOU.StandardModel.WZSlotFromMixing
 # The W/Z mass map depends only on the vacuum loop value
 
 The block's mass map is built from `2P_m(h) = Σ_{j ≤ m} C(m+j, 2j) h^{2j}` with
-`h = q - q⁻¹`. In braided monoidal terms `q` is a root of `t² + d t + 1` over the
+`h = q - q⁻¹`. In braided monoidal terms `q` is a root of `t² - d t + 1` over the
 vacuum ring, where `d` is the loop value, and the mirror swaps `q` and `q⁻¹`
 (`QOU.PreTranscription.T2ChiralLoopRoot`). This file records three facts.
 
@@ -38,16 +38,16 @@ theorem twoP_neg (m : ℕ) (h : R) : twoP m (-h) = twoP m h := by
   rw [pow_mul, pow_mul, neg_sq]
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
-/-- With `q q⁻¹ = 1` and `d = -(q + q⁻¹)`, `h = q - q⁻¹` satisfies `h² = d² - 4`. -/
+/-- With `q q⁻¹ = 1` and `d = q + q⁻¹`, `h = q - q⁻¹` satisfies `h² = d² - 4`. -/
 theorem h_sq_of_loop {q qi : R} (hq : q * qi = 1) :
-    (q - qi) ^ 2 = (-(q + qi)) ^ 2 - 4 := by
+    (q - qi) ^ 2 = (q + qi) ^ 2 - 4 := by
   linear_combination -4 * hq
 
 omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- The mass polynomial is a polynomial in the loop value `d` alone. -/
 theorem twoP_of_loop (m : ℕ) {q qi : R} (hq : q * qi = 1) :
     twoP m (q - qi) =
-      ∑ j ∈ range (m + 1), ((m + j).choose (2 * j) : R) * ((-(q + qi)) ^ 2 - 4) ^ j := by
+      ∑ j ∈ range (m + 1), ((m + j).choose (2 * j) : R) * ((q + qi) ^ 2 - 4) ^ j := by
   unfold twoP
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [pow_mul, h_sq_of_loop hq]
@@ -59,7 +59,7 @@ theorem twoP_mirror (m : ℕ) (q qi : R) : twoP m (q - qi) = twoP m (qi - q) := 
 
 /-- Away from the branch points (`d² ≠ 4`) the mass step holds at both roots. -/
 theorem charged_slot_forced_either_root (m : ℕ) {q qi : R} (hq : q * qi = 1)
-    (hd : (-(q + qi)) ^ 2 - 4 ≠ 0) :
+    (hd : (q + qi) ^ 2 - 4 ≠ 0) :
     twoP m (q - qi) < twoP (m + 1) (q - qi) ∧
       twoP m (qi - q) < twoP (m + 1) (qi - q) := by
   have hh : q - qi ≠ 0 := by
