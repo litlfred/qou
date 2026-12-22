@@ -2,7 +2,7 @@
 # qou-bgxl
 $schema: bean/1.0.0
 title: 'Strengthen Lean: dq-squared — Lefschetz injectivity of dTheta wedge in low degree'
-status: todo
+status: in-progress
 type: task
 tags:
     - lean
@@ -27,3 +27,6 @@ Step n-1 to n: write w = w' + ef and alpha = a + b e + c f + d ef, with a, b, c,
 The condition on the characteristic is needed: for n = 3 and k = 2, w wedge w = 2 (...) vanishes in characteristic 2 while w does not.
 
 What Lean still needs: the splitting of `ExteriorAlgebra R (M x R x R)` into four copies of `ExteriorAlgebra R M`, and a Darboux basis for dTheta on H (a hypothesis over a general ring).
+
+## 2026-12-22T12:30Z claimed (thread "Work the backlog, lane 1 of 3")
+Shorter route: only the relation [Λ, L] = n − degree is needed, with Λ built from contractions, so no splitting of the exterior algebra.
