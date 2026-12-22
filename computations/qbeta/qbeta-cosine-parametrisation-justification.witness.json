@@ -101,13 +101,13 @@
     "corrects": "Step 16 of this bean (commit a949c94115): 'the two decay functionals are one functional in two coordinates' is OVERSTATED. The identity prod = affine(z)/cos(theta(z)) needs both sides at the SAME z; the corpus's ladder fixes z = z_conv and the trace route frees z. At z_C the affine correction is 0.4409, 55.8 % from the data, while the ladder's product is 0.999926. Two allocations of one residual, with different free parameters. What survives: the E_0*(-eps) = Q_A bridge, agreement at z = 1, the protium findings, and F_REQUIRED_TRM = (Q_beta/Q_A)/affine(z_D).",
     "scope": "Scope-(a). Does not show the cosine is wrong, propose a replacement, derive alpha, or wire anything. Branch 3 of the eigenphase trichotomy (KZ / Kohno-Drinfeld holonomy) is untouched and would justify the cosine independently of anything measured here."
   },
-  "gitCommit": "585d753f1d883ae7b3a9b70fc3c447985ded526c",
+  "gitCommit": "9676a20141aec569a9599a3d234b4431b0846ed2",
   "durationMs": 0,
   "scriptFile": "qbeta_cosine_parametrisation_justification_probe.py",
-  "scriptHash": "11cefcb1d233",
-  "scriptCommitSha": "1bc2558e4627e77333cf92b0e9db6e0abf7e26a9",
-  "commitSha": "585d753f1d883ae7b3a9b70fc3c447985ded526c",
-  "computedAt": "2026-11-20T17:25:30.415818+00:00",
+  "scriptHash": "d23f87c9b5fd",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2",
+  "computedAt": "2026-12-22T09:47:36.192272+00:00",
   "engineVersion": "mpmath 1.3.0",
   "q0Anchor": "proton",
   "q0Value": "1.10997858275138080759166909561"
