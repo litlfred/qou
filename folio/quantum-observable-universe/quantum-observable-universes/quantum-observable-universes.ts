@@ -72,6 +72,8 @@ export default chapter({
             "q-integers-over-vacuum-ring",
             "aether-horizontal-vertical-operator",
             "aether-horizontal-vertical-operator-proof",
+            "vacuum-ring-sqrt-q-criterion",
+            "vacuum-ring-sqrt-q-criterion-proof",
             "vacuum-ring-sqrt-q",
           ],
         }),

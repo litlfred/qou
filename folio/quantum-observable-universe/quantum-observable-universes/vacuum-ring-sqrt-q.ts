@@ -3,11 +3,17 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:vacuum-ring-sqrt-q",
   title: "Ribbon half-twist square root of $q$ over the aether ring",
-  lean: { ref: "qou:QOU.Observations.VacuumRingSqrtQ" },
+  lean: { ref: "qou:QOU.Observations.VacuumRingSqrtQCriterion.VacuumRingLoopSquare" },
   tracking: ["qou-6fmd"],
-  uses: ["cor:vacuum-ring", "def:aether-parameter"],
+  uses: ["cor:vacuum-ring", "def:aether-parameter", "prop:vacuum-ring-sqrt-q-criterion"],
   tags: ["vacuum-ring", "aether-ring", "conjecture", "inertia", "ribbon"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body:
+        "Narrowed (owner card 2026-12-22 10:57Z, \"PR and narrow the conjecture\"; owner 10:59Z, \"We are supposed to work over quadratic extension of vacuum ring with q\"): the conjecture is now a condition on the vacuum ring, delta + 2 or delta - 2 a unit square, Lean class `VacuumRingLoopSquare`, no instance. prop:vacuum-ring-sqrt-q-criterion proves it equivalent, over a domain, to a unit square root of q in the aether ring `AetherExt K δ` (`vacuumRingSqrtQ_iff`), and refutes it at the Kauffman value A = 2 over Q. Issue #17190.",
+    },
     {
       kind: "note",
       date: "2026-12-16",
