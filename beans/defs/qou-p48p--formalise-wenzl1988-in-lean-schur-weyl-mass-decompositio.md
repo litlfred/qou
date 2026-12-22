@@ -32,3 +32,7 @@ Lean proves the statement wenzl1988 gives at the locator above, in the form the 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed. Assembling the weights s_λ(q,q⁻¹)/[2]^n for every n over a commutative ring from the uniqueness of the Markov trace and the Wenzl-weighted seminormal trace.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Proved on local branch lane2-markov-weights: `QOU.SchurWeyl.MarkovWeights.markov_trace_eq_sum_schur`, all n, any commutative ring with q and 1-q^m units, standard axioms. Close when its PR merges. Patch in /mnt/project-files/markov-weights-2026-12-22/.

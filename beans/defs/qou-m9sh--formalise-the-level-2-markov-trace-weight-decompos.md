@@ -25,3 +25,7 @@ Lean proves, for the Markov trace on H_n(q) at z = q²/[2], the block weights w_
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): same block as qou-p48p, worked together with it.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): Proved together with qou-p48p (same block, same branch). Close when its PR merges.
