@@ -131,8 +131,15 @@ def c0_closed(R):
 
 
 def radius_of_volume(V):
-    """Invert ball_volume. Monotone, so the root is unique."""
-    return findroot(lambda r: ball_volume(r) - V, mpf("1.5"))
+    """Invert ball_volume. Monotone, so the root is unique.
+
+    Transcendental root, bracketed (bean qou-y3xi): the root is first enclosed
+    in a rational interval on which ball_volume - V changes sign, proved in Arb
+    ball arithmetic with a positive derivative (rational_bracket), and the
+    secant refinement is required to land inside it."""
+    from rational_bracket import h3_ball_radius_bracket
+    br = h3_ball_radius_bracket(V)
+    return br.require(findroot(lambda r: ball_volume(r) - V, mpf("1.5")))
 
 
 def fit(ln_x, ln_y):

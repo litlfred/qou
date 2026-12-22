@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-18T14:44:54.017840+00:00",
-  "commitSha": "fc5e2fd94f67435fca7dde11791d9d5c3c43936f",
+  "computedAt": "2026-12-22T18:12:55.353412+00:00",
+  "commitSha": "51bf7b6095cc5255af2c55722b1b7f364427923d",
   "assertions": [
     {
       "name": "bring_regular_map_chi_neg6_genus_4_betti_8",
@@ -103,11 +103,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 12,
   "computation": "accuracy-conditional-discharge-probe",
   "scriptFile": "accuracy_conditional_discharge_probe.py",
-  "scriptHash": "49ae2629e62a",
-  "scriptCommitSha": "a5d0a8bcab562b6c63b97cde5941a3bfc46c7085",
+  "scriptHash": "3c7a0659e2da",
+  "scriptCommitSha": "fc175bcc0f1856628a4a324e1738dfeef05b5a5f",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -116,12 +116,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

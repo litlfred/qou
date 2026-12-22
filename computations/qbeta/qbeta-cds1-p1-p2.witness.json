@@ -1,0 +1,76 @@
+{
+  "bean": "qou-cds1",
+  "preregistration": "docs/audits/2026-12-22-cds1-preregistration-p1-p2.md",
+  "q0": "1.10997858275138080759166909561",
+  "Q_beta_CODATA_MeV": "0.78233355931",
+  "pass_bar": "7.3e-5",
+  "y_needed": {
+    "production": "0.880397266427555",
+    "order_zero": "0.889125981973934"
+  },
+  "P1": {
+    "y_lambda_exact": {
+      "3": "1/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))",
+      "21": "q**2/((q**2 - q + 1)*(q**2 + q + 1))",
+      "111": "q**6/((q**2 + 1)*(q**2 - q + 1)*(q**2 + q + 1))"
+    },
+    "y_exact": "-(q - 1)*(q + 1)/(q**2 + 1)",
+    "y_at_q0": "-0.10396371005241014568",
+    "production": {
+      "Q_beta_MeV": "-0.0923836345544441",
+      "rel": "-1.11808727",
+      "within_1pct": false
+    },
+    "order_zero": {
+      "Q_beta_MeV": "-0.0914766871886995",
+      "rel": "-1.116927986",
+      "within_1pct": false
+    },
+    "primary_pass": false
+  },
+  "P2": {
+    "step1_sq": {
+      "3/2": "q**4/((q**2 - q + 1)*(q**2 + q + 1))",
+      "1/2": "(q**2 + 1)/((q**2 - q + 1)*(q**2 + q + 1))"
+    },
+    "step2_sq": {
+      "3/2": "(q**2 + 1)/((q**2 - q + 1)*(q**2 + q + 1))",
+      "1/2": "q**4/((q**2 - q + 1)*(q**2 + q + 1))"
+    },
+    "W_exact": {
+      "3/2": "q**4*(q**2 + 1)/((q**2 - q + 1)**2*(q**2 + q + 1)**2)",
+      "1/2": "q**4*(q**2 + 1)/((q**2 - q + 1)**2*(q**2 + q + 1)**2)"
+    },
+    "y_at_q0": "0.24093446893581799571",
+    "production": {
+      "Q_beta_MeV": "0.214097803151838",
+      "rel": "-0.7263343741",
+      "within_1pct": false
+    },
+    "order_zero": {
+      "Q_beta_MeV": "0.211995965098846",
+      "rel": "-0.7290210006",
+      "within_1pct": false
+    },
+    "primary_pass": false,
+    "W_half_at_q0_reported_not_scored": "0.24093446893581799571"
+  },
+  "checks": {
+    "P1 Hecke relation (regular rep)": true,
+    "P1 braid relation (regular rep)": true,
+    "P1 tau_0(T_w) = 0 for all w != 1": true,
+    "P1 tau_0(1) = sum d_l y_l = 1": true,
+    "P1 tau_0(J) = y3 - y111": true,
+    "P1 q=1: y_l = d_l/6": true,
+    "P2 coproduct relations on V_1/2 x V_1": true,
+    "P2 step-1 completeness sum_J |C|^2 = 1": true,
+    "P2 step-2 completeness sum_J |C|^2 = 1": true,
+    "P2 q=1 equals classical SU(2) CG squares": true
+  },
+  "allChecksPass": true,
+  "engine": "python",
+  "computedAt": "2026-12-22T19:01:19.372957+00:00",
+  "scriptFile": "qbeta_cds1_p1_p2_probe.py",
+  "scriptHash": "a5a20c43fa1c",
+  "commitSha": "aa47b69840174cd7a6289dc4fc0b66b167a86037"
+}

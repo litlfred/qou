@@ -12,7 +12,7 @@ For $n = 3, 4, 5$ these are the largest exponents in the decided multisets of :r
 $$
 \sum_{c \in \lambda} h(c) = \sum_{(i,j) \in \lambda} (i + j - 1),
 $$
-and we call $i + j - 1$ the level of the cell.
+and $i + j - 1$ is called the level of the cell.
 
 *A lower bound for any $n$ cells.* The whole quadrant has exactly $d$ cells of level $d$, so at most $T_k$ cells of level at most $k$. Write the level of a cell as the number of $k \ge 0$ below it, and sum over the cells: the total level of a set $s$ of $n$ cells is at least $\sum_{0 \le k < n} \#\{c \in s : \text{level}(c) > k\}$, and each term is at least $n - T_k$ (or $0$). So any $n$ cells, in a Young diagram or not, have total level at least $\sum_{k \ge 0} \max(n - T_k, 0)$; the terms with $k \ge n$ vanish because $T_k \ge k$.
 
