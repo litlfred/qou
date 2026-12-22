@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-08T12:22:01.853715+00:00",
-  "commitSha": "a53de0c448df7ebede81d343a03d43b71e258959",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T18:10:10.962746+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "consistency_relation_holds_on_independent_manifolds",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 11,
   "computation": "one-loop-dglz-prefactor-identification",
   "scriptFile": "one_loop_dglz_prefactor_identification_probe.py",
-  "scriptHash": "7d6794a24040",
-  "scriptCommitSha": "a53de0c448df7ebede81d343a03d43b71e258959",
+  "scriptHash": "51e2afddd2b6",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,10 +34,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/probes/one_loop_dglz_prefactor_identification_probe.py"
+    ],
+    "reproduce": "python3 -u computations/probes/one_loop_dglz_prefactor_identification_probe.py"
   },
   "description": "Identifies the SHAPE of the corpus's 1-loop prefactor with Dimofte-Gukov-Lenells-Zagier eq (2.3) (arXiv:0903.2472, library/arxiv-0903.2472v1/0903.2472v1.pdf), S_1 = (1/2) log(T/2). The dependence c_sigma ~ (torsion)^(-1/2) is theirs and holds for a general M with a flat G_C bundle, unrestricted by cusp number. The CONSTANT is NOT: DGLZ carry a /2 in (2.3), a +log 2 in (4.5) between S_1 and the colored-Jones coefficient s_1, and a log pi shift against Gukov-Murakami, and fix their integration constants against colored-Jones asymptotics — so they calibrate too, and the corpus's k = 2^(-1/2) is not made redundant. Since the corpus measures c_sigma from the colored-Jones asymptotic it corresponds to s_1, under which the identification is T = 4/|tau_DG| rather than 1/|tau_DG|. The exponent is invariant under all of this; the prefactor is not. Corrects an earlier version of this probe that claimed the constant was never a fit. Nothing fitted; nothing wired.",
   "auditOnly": "docs/audits/2026-08-08-prefactor-form-what-is-actually-assumed.md",
@@ -143,11 +154,11 @@
       },
       {
         "path": "one-loop-ohtsuki-5-2-crosscheck.witness.json",
-        "sha256": "41b1a4b06f560eea762070d59771a9f0f91328db785f3d721443a044b089ce6d",
-        "size_bytes": 1891,
-        "commitSha": null,
-        "scriptCommitSha": null,
-        "computedAt": null
+        "sha256": "8500f57009f6920a7ac40904a5fc9ff53722303af21ff9fcd4960ba18f0da314",
+        "size_bytes": 2422,
+        "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+        "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+        "computedAt": "2026-12-04T19:30:37.452865+00:00"
       }
     ]
   }

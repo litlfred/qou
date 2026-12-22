@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-21T16:52:36.922431+00:00",
-  "commitSha": "875cc433d5b7d3e8550b7884e8ee6617fc317dd8",
+  "computedAt": "2026-12-22T18:19:21.103857+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "prefixes_not_matching_the_two-lineage_phase_structure",
@@ -12,22 +12,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 112,
+  "durationMs": 174,
   "computation": "hecke-prefix-phases",
   "scriptFile": "hecke_prefix_phases.py",
   "scriptHash": "b01027570166",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/hecke_prefix_phases.py"
+    ],
+    "reproduce": "python3 -u computations/hecke_prefix_phases.py"
   },
   "description": "The Bokut-Shiao corner prefix, read by term lineage rather than by step order. Exactly two lineages act; they run the SAME script, offset -- A's is [B21, F02, B10] followed by all of B's except its trailing two steps [B10<b>, B21] (so len(A) = len(B) + 1). The shared script is 4af's loop (a Bokut-Shiao step then d far-commutations, d = 1..a-3, then one bare step) followed by the adjacent pair Y then Q. So the prefix introduces no new KIND of step: every piece already has a lemma (loopTwo, monicStep, quadStep, blockPassFromTwo, ofTerms_cancel_pair).",
   "parameters": {

@@ -1,13 +1,15 @@
 {
-  "commitSha": "9e62944951a74873db36bf96989f5c0cc69d2271",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "compute": "t3n_binomial_pattern_probe",
-  "computedAt": "2026-07-18T17:49:47.379698+00:00",
+  "computedAt": "2026-12-22T18:00:23.347224+00:00",
   "description": "Searches for a T(3, n) analog of the proven T(2, 2m) binomial pattern c_{2j}(T(2, 2m)) = C(m+j, 2j)/2 by computing the (2,1)-irrep character \u03c7^{(2,1)}((\u03c3_0\u03c3_1)^n) symbolically in H_3(q), substituting q = e^\u03b7 to express in \u03b7, then re-substituting q = (h + \u221a(h\u00b2+4))/2 to expand as a polynomial in h = q \u2212 q\u207b\u00b9.",
   "durationMs": 0,
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "method": "Build Hoefsmit (2,1) standard-rep matrices \u03c3_0, \u03c3_1 (from HeckeH3.lean \u00a71). Verify Hecke + braid relations symbolically. Compute tr((\u03c3_0\u03c3_1)^n) for n = 1..10. Substitute q = (h + \u221a(h\u00b2+4))/2 and series-expand in h. Inspect coefficient parity + closed-form.",
   "next_step": "Generalizing the Fibonacci/Chebyshev pattern to T(p, q) for p \u2265 3 requires a different structural route \u2014 most likely the Jones polynomial via the HOMFLY/Skein relation directly, not via the H_3(q) Wedderburn decomposition. Cross-reference Jones 1987 (Annals 126) for the closed-form J_{T(3,n)}(q).",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "results": {
     "even_only_count": 10,
     "pattern_table": [
@@ -94,7 +96,7 @@
     ],
     "total_n": 10
   },
-  "scriptCommitSha": "c790dd29fe3c151500e51500414ca4efd38d2fa9",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "scriptFile": "t3n_binomial_pattern_probe.py",
   "scriptHash": "5ef11012d7a9",
   "status": "exploratory",

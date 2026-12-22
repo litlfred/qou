@@ -58,7 +58,7 @@ with **PROCESS / TASK** (process or skill by name, task, done-criteria),
 **YOUR ROLE** (what it decides, where it escalates: owner or sender) and
 **MY ROLE** (sender's role, session id, reply route), in four to six lines,
 before the §1 contract and the body. The canonical rule and template are in
-the platform skill `folio-assistant/cat-harness/sdlc/skills/sdlc-core/agent-handoff.md` §0 (litlfred/cat-harness#1405). This copy points to it and does not restate it.
+the platform skill `cat-harness:sdlc/skills/sdlc-core/agent-handoff.md` §0 (litlfred/cat-harness#1405). This copy points to it and does not restate it.
 
 ## 0c. Foreground discussion responsiveness — never block foreground chat (owner directive 2026-11-28, STRICT)
 
