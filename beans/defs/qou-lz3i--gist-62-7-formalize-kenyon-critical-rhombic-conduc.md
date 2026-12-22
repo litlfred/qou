@@ -32,3 +32,5 @@ Claimed 2026-12-22 by thread "Prove Bragg spacing for crystals" (milestone drain
 ## 2026-12-22 (111) specialisation (thread "Prove Bragg spacing for crystals", drain round 4)
 
 Part (1) is on main (145991b4ca, `QOU/Core/KenyonDiracLaplacian.lean`). The FCC (111) step is in PR #17174 (issue #17173): `QOU/Core/KenyonFcc111.lean` proves the (111) layer is the image of a(1,-1,0) + b(0,1,-1), proves corner balance on the triangular torus for every period, and states `kenyon_fcc111`, Lemma 6.1 with no hypothesis on the graph. Strangler clean. Left on this bean after merge: derive `CornerBalanced` for a general planar map from a rotation system.
+
+## 2026-12-22: PR #17174 merged (FCC (111) corner balance). The follow-on, corner balance for every rotation system, is PR #17189 with the steward; close this bean when it merges.
