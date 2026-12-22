@@ -1,6 +1,6 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Pi
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -10,68 +10,171 @@ import QOU.Nuclear.NPChargeSymmetryThetaMonoid
 # A2 finish (1): explicit 8×8 charge symmetry Θ = Δ·F·ρ on V^{⊗3}
 
 Jimbo braiding `Ř` on `V ⊗ V` (basis `uu,ud,du,dd`, `h = q − qi`), `σ0 = Ř ⊗ 1`, `σ1 = 1 ⊗ Ř`
-on `V^{⊗3}` (basis index `4a+2b+c`, `0 = u`, `1 = d`), `K^{⊗3} = q^{#d − #u}`.
+on `V^{⊗3}` (basis index `4a+2b+c`, `0 = u`, `1 = d`), `K^{⊗3} = q^{#d − #u}`. Every operator is
+an element of `Module.End R (Fin 8 → R)`, given by its eight coordinate functionals.
 `G = F·ρ` (spin flip on every strand composed with tensor reversal), `Θ = σ0 σ1 σ0 G`.
 Ring-first over any `CommRing` with `q * qi = 1`. No measured value.
 -/
 
 namespace QOU.Nuclear.NPChargeSymmetryTheta
-open Matrix
 
 variable {R : Type*} [CommRing R]
 
-def S0 (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  !![q, 0, 0, 0, 0, 0, 0, 0; 0, q, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 1, 0, 0, 0; 0, 0, 0, 0, 0, 1, 0, 0; 0, 0, 1, 0, q - qi, 0, 0, 0; 0, 0, 0, 1, 0, q - qi, 0, 0; 0, 0, 0, 0, 0, 0, q, 0; 0, 0, 0, 0, 0, 0, 0, q]
+local notation "π" => LinearMap.proj (R := R) (φ := fun _ : Fin 8 => R)
 
-def S1 (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  !![q, 0, 0, 0, 0, 0, 0, 0; 0, 0, 1, 0, 0, 0, 0, 0; 0, 1, q - qi, 0, 0, 0, 0, 0; 0, 0, 0, q, 0, 0, 0, 0; 0, 0, 0, 0, q, 0, 0, 0; 0, 0, 0, 0, 0, 0, 1, 0; 0, 0, 0, 0, 0, 1, q - qi, 0; 0, 0, 0, 0, 0, 0, 0, q]
+/-- The diagonal endomorphism with eigenvalue `d i` on basis vector `i`. -/
+def diag (d : Fin 8 → R) : Module.End R (Fin 8 → R) := LinearMap.pi fun i => d i • π i
 
-def S0i (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  !![qi, 0, 0, 0, 0, 0, 0, 0; 0, qi, 0, 0, 0, 0, 0, 0; 0, 0, qi - q, 0, 1, 0, 0, 0; 0, 0, 0, qi - q, 0, 1, 0, 0; 0, 0, 1, 0, 0, 0, 0, 0; 0, 0, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, qi, 0; 0, 0, 0, 0, 0, 0, 0, qi]
+def S0 (q qi : R) : Module.End R (Fin 8 → R) :=
+  LinearMap.pi ![(q) • π 0,
+    (q) • π 1,
+    π 4,
+    π 5,
+    π 2 + (q - qi) • π 4,
+    π 3 + (q - qi) • π 5,
+    (q) • π 6,
+    (q) • π 7]
 
-def S1i (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  !![qi, 0, 0, 0, 0, 0, 0, 0; 0, qi - q, 1, 0, 0, 0, 0, 0; 0, 1, 0, 0, 0, 0, 0, 0; 0, 0, 0, qi, 0, 0, 0, 0; 0, 0, 0, 0, qi, 0, 0, 0; 0, 0, 0, 0, 0, qi - q, 1, 0; 0, 0, 0, 0, 0, 1, 0, 0; 0, 0, 0, 0, 0, 0, 0, qi]
+def S1 (q qi : R) : Module.End R (Fin 8 → R) :=
+  LinearMap.pi ![(q) • π 0,
+    π 2,
+    π 1 + (q - qi) • π 2,
+    (q) • π 3,
+    (q) • π 4,
+    π 6,
+    π 5 + (q - qi) • π 6,
+    (q) • π 7]
 
-def K3 (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  Matrix.diagonal ![qi ^ 3, qi, qi, q, qi, q, q, q ^ 3]
+def S0i (q qi : R) : Module.End R (Fin 8 → R) :=
+  LinearMap.pi ![(qi) • π 0,
+    (qi) • π 1,
+    (qi - q) • π 2 + π 4,
+    (qi - q) • π 3 + π 5,
+    π 2,
+    π 3,
+    (qi) • π 6,
+    (qi) • π 7]
 
-def K3i (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  Matrix.diagonal ![q ^ 3, q, q, qi, q, qi, qi, qi ^ 3]
+def S1i (q qi : R) : Module.End R (Fin 8 → R) :=
+  LinearMap.pi ![(qi) • π 0,
+    (qi - q) • π 1 + π 2,
+    π 1,
+    (qi) • π 3,
+    (qi) • π 4,
+    (qi - q) • π 5 + π 6,
+    π 5,
+    (qi) • π 7]
 
-def G : Matrix (Fin 8) (Fin 8) R :=
-  !![0, 0, 0, 0, 0, 0, 0, 1; 0, 0, 0, 1, 0, 0, 0, 0; 0, 0, 0, 0, 0, 1, 0, 0; 0, 1, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 0, 0, 1, 0; 0, 0, 1, 0, 0, 0, 0, 0; 0, 0, 0, 0, 1, 0, 0, 0; 1, 0, 0, 0, 0, 0, 0, 0]
+def K3 (q qi : R) : Module.End R (Fin 8 → R) :=
+  diag ![qi ^ 3, qi, qi, q, qi, q, q, q ^ 3]
 
-def A01 (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  !![q^2, 0, 0, 0, 0, 0, 0, 0; 0, 0, q, 0, 0, 0, 0, 0; 0, 0, 0, 0, q, 0, 0, 0; 0, 0, 0, 0, 0, 0, 1, 0; 0, 1, q - qi, 0, q^2 - q*qi, 0, 0, 0; 0, 0, 0, q, 0, 0, q - qi, 0; 0, 0, 0, 0, 0, q, q^2 - q*qi, 0; 0, 0, 0, 0, 0, 0, 0, q^2]
+def K3i (q qi : R) : Module.End R (Fin 8 → R) :=
+  diag ![q ^ 3, q, q, qi, q, qi, qi, qi ^ 3]
 
-def B10 (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  !![q^2, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, 1, 0, 0, 0; 0, q, 0, 0, q - qi, 0, 0, 0; 0, 0, 0, 0, 0, q, 0, 0; 0, 0, q, 0, q^2 - q*qi, 0, 0, 0; 0, 0, 0, 0, 0, 0, q, 0; 0, 0, 0, 1, 0, q - qi, q^2 - q*qi, 0; 0, 0, 0, 0, 0, 0, 0, q^2]
+def G : Module.End R (Fin 8 → R) :=
+  LinearMap.pi ![π 7,
+    π 3,
+    π 5,
+    π 1,
+    π 6,
+    π 2,
+    π 4,
+    π 0]
 
-def Dl (q qi : R) : Matrix (Fin 8) (Fin 8) R :=
-  !![q^3, 0, 0, 0, 0, 0, 0, 0; 0, 0, 0, 0, q, 0, 0, 0; 0, 0, q, 0, q^2 - q*qi, 0, 0, 0; 0, 0, 0, 0, 0, 0, q, 0; 0, q, q^2 - q*qi, 0, q^3 - 2*q^2*qi + q*qi^2 + q - qi, 0, 0, 0; 0, 0, 0, 0, 0, q, q^2 - q*qi, 0; 0, 0, 0, q, 0, q^2 - q*qi, q^3 - q^2*qi, 0; 0, 0, 0, 0, 0, 0, 0, q^3]
+def A01 (q qi : R) : Module.End R (Fin 8 → R) :=
+  LinearMap.pi ![(q^2) • π 0,
+    (q) • π 2,
+    (q) • π 4,
+    π 6,
+    π 1 + (q - qi) • π 2 + (q^2 - q*qi) • π 4,
+    (q) • π 3 + (q - qi) • π 6,
+    (q) • π 5 + (q^2 - q*qi) • π 6,
+    (q^2) • π 7]
+
+def B10 (q qi : R) : Module.End R (Fin 8 → R) :=
+  LinearMap.pi ![(q^2) • π 0,
+    π 4,
+    (q) • π 1 + (q - qi) • π 4,
+    (q) • π 5,
+    (q) • π 2 + (q^2 - q*qi) • π 4,
+    (q) • π 6,
+    π 3 + (q - qi) • π 5 + (q^2 - q*qi) • π 6,
+    (q^2) • π 7]
+
+def Dl (q qi : R) : Module.End R (Fin 8 → R) :=
+  LinearMap.pi ![(q^3) • π 0,
+    (q) • π 4,
+    (q) • π 2 + (q^2 - q*qi) • π 4,
+    (q) • π 6,
+    (q) • π 1 + (q^2 - q*qi) • π 2 + (q^3 - 2*q^2*qi + q*qi^2 + q - qi) • π 4,
+    (q) • π 5 + (q^2 - q*qi) • π 6,
+    (q) • π 3 + (q^2 - q*qi) • π 5 + (q^3 - q^2*qi) • π 6,
+    (q^3) • π 7]
 
 /-- Weight `2·#d − 3` of basis vector `i` (the `K^{⊗3}` exponent). -/
 def wt : Fin 8 → ℤ := ![-3, -1, -1, 1, -1, 1, 1, 3]
 
 /-- Weight-space projector `P_μ` onto `W_μ`. -/
-def P (μ : ℤ) : Matrix (Fin 8) (Fin 8) R := Matrix.diagonal fun i => if wt i = μ then 1 else 0
+def P (μ : ℤ) : Module.End R (Fin 8 → R) := diag fun i => if wt i = μ then 1 else 0
 
 /-! ### Explicit entrywise identities (one matrix product per lemma). -/
 
-/-- Entry evaluation: one 8-term product sum, then literal lookup. -/
+/-- Coordinate evaluation: apply both sides to a vector and compare its eight coordinates. -/
 macro "mat_eval" : tactic => `(tactic|
-  (ext i j; simp only [Matrix.mul_apply, Fin.sum_univ_eight, Matrix.one_apply]
-   fin_cases i <;> fin_cases j <;>
-    simp only [S0, S1, S0i, S1i, G, A01, B10, Dl, Matrix.of_apply, Matrix.cons_val, Fin.isValue,
-      Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, mul_zero, zero_mul, add_zero, zero_add, mul_one,
-      one_mul, if_true, if_false, Fin.reduceEq, ite_true, ite_false, eq_self_iff_true]))
+  (refine LinearMap.ext fun v => funext fun i => ?_; fin_cases i <;>
+    dsimp [S0, S1, S0i, S1i, G, A01, B10, Dl, K3, K3i, P, diag, wt]))
 
-/-- Diagonal-side evaluation (no sums). -/
-macro "diag_eval" : tactic => `(tactic|
-  (ext i j; simp only [K3, K3i, P, Matrix.mul_diagonal, Matrix.diagonal_mul]
-   fin_cases i <;> fin_cases j <;>
-    simp only [S0, S1, G, wt, Matrix.of_apply, Matrix.cons_val, Fin.isValue,
-      Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, mul_zero, zero_mul, mul_one, one_mul]))
+set_option hygiene false in
+/-- Coordinate evaluation for identities that use `q * qi = 1` (the hypothesis must be `hq`):
+each coordinate closes by `ring1` or by a multiple of `hq` linear in the coordinates of `v`. -/
+macro "mat_eval_hq" : tactic => `(tactic|
+  (refine LinearMap.ext fun v => funext fun i => ?_; fin_cases i <;>
+    dsimp [S0, S1, S0i, S1i, G, A01, B10, Dl, K3, K3i, P, diag, wt] <;>
+    first
+    | ring1
+    | linear_combination v 0 * hq
+    | linear_combination (-v 0) * hq
+    | linear_combination ((q - qi) * v 0) * hq
+    | linear_combination ((qi - q) * v 0) * hq
+    | linear_combination ((q ^ 2 * qi ^ 2 + q * qi + 1) * v 0) * hq
+    | linear_combination v 1 * hq
+    | linear_combination (-v 1) * hq
+    | linear_combination ((q - qi) * v 1) * hq
+    | linear_combination ((qi - q) * v 1) * hq
+    | linear_combination ((q ^ 2 * qi ^ 2 + q * qi + 1) * v 1) * hq
+    | linear_combination v 2 * hq
+    | linear_combination (-v 2) * hq
+    | linear_combination ((q - qi) * v 2) * hq
+    | linear_combination ((qi - q) * v 2) * hq
+    | linear_combination ((q ^ 2 * qi ^ 2 + q * qi + 1) * v 2) * hq
+    | linear_combination v 3 * hq
+    | linear_combination (-v 3) * hq
+    | linear_combination ((q - qi) * v 3) * hq
+    | linear_combination ((qi - q) * v 3) * hq
+    | linear_combination ((q ^ 2 * qi ^ 2 + q * qi + 1) * v 3) * hq
+    | linear_combination v 4 * hq
+    | linear_combination (-v 4) * hq
+    | linear_combination ((q - qi) * v 4) * hq
+    | linear_combination ((qi - q) * v 4) * hq
+    | linear_combination ((q ^ 2 * qi ^ 2 + q * qi + 1) * v 4) * hq
+    | linear_combination v 5 * hq
+    | linear_combination (-v 5) * hq
+    | linear_combination ((q - qi) * v 5) * hq
+    | linear_combination ((qi - q) * v 5) * hq
+    | linear_combination ((q ^ 2 * qi ^ 2 + q * qi + 1) * v 5) * hq
+    | linear_combination v 6 * hq
+    | linear_combination (-v 6) * hq
+    | linear_combination ((q - qi) * v 6) * hq
+    | linear_combination ((qi - q) * v 6) * hq
+    | linear_combination ((q ^ 2 * qi ^ 2 + q * qi + 1) * v 6) * hq
+    | linear_combination v 7 * hq
+    | linear_combination (-v 7) * hq
+    | linear_combination ((q - qi) * v 7) * hq
+    | linear_combination ((qi - q) * v 7) * hq
+    | linear_combination ((q ^ 2 * qi ^ 2 + q * qi + 1) * v 7) * hq))
+
+/-- The same evaluation, for the identities with a diagonal factor. -/
+macro "diag_eval" : tactic => `(tactic| mat_eval)
 
 section Explicit
 variable (q qi : R)
@@ -90,8 +193,7 @@ theorem A01_S0 : A01 q qi * S0 q qi = Dl q qi := by
 
 set_option maxHeartbeats 4000000 in
 theorem B10_S1 (hq : q * qi = 1) : B10 q qi * S1 q qi = Dl q qi := by
-  mat_eval <;>
-    first | rfl | ring1 | linear_combination (q - qi) * hq | linear_combination (qi - q) * hq
+  mat_eval_hq
 
 /-- Braid relation on `V^{⊗3}` (uses `q * qi = 1`). -/
 theorem braid (hq : q * qi = 1) :
@@ -100,19 +202,19 @@ theorem braid (hq : q * qi = 1) :
 
 set_option maxHeartbeats 4000000 in
 theorem S0_S0i (hq : q * qi = 1) : S0 q qi * S0i q qi = 1 := by
-  mat_eval <;> first | rfl | ring1 | linear_combination hq
+  mat_eval_hq
 
 set_option maxHeartbeats 4000000 in
 theorem S0i_S0 (hq : q * qi = 1) : S0i q qi * S0 q qi = 1 := by
-  mat_eval <;> first | rfl | ring1 | linear_combination hq
+  mat_eval_hq
 
 set_option maxHeartbeats 4000000 in
 theorem S1_S1i (hq : q * qi = 1) : S1 q qi * S1i q qi = 1 := by
-  mat_eval <;> first | rfl | ring1 | linear_combination hq
+  mat_eval_hq
 
 set_option maxHeartbeats 4000000 in
 theorem S1i_S1 (hq : q * qi = 1) : S1i q qi * S1 q qi = 1 := by
-  mat_eval <;> first | rfl | ring1 | linear_combination hq
+  mat_eval_hq
 
 set_option maxHeartbeats 4000000 in
 /-- `F·ρ` conjugates `σ0` to `σ1` (2-strand `(F⊗F)Ř(F⊗F) = PŘP`, lifted). -/
@@ -124,7 +226,7 @@ theorem G_S1 : G * S1 q qi = S0 q qi * G := by
   mat_eval
 
 set_option maxHeartbeats 4000000 in
-theorem G_G : (G : Matrix (Fin 8) (Fin 8) R) * G = 1 := by
+theorem G_G : (G : Module.End R (Fin 8 → R)) * G = 1 := by
   mat_eval
 
 set_option maxHeartbeats 4000000 in
@@ -149,10 +251,7 @@ theorem G_K : G * K3 q qi = K3i q qi * G := by
   diag_eval
 
 theorem K_Ki (hq : q * qi = 1) : K3 q qi * K3i q qi = 1 := by
-  rw [K3, K3i, Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-  congr 1; funext i; fin_cases i <;>
-    simp only [Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
-    first | ring1 | linear_combination hq | linear_combination (q ^ 2 * qi ^ 2 + q * qi + 1) * hq
+  mat_eval_hq
 
 set_option maxHeartbeats 4000000 in
 theorem S0_P (μ : ℤ) : S0 q qi * P μ = P μ * S0 q qi := by
@@ -163,7 +262,7 @@ theorem S1_P (μ : ℤ) : S1 q qi * P μ = P μ * S1 q qi := by
   diag_eval <;> first | rfl | ring1
 
 set_option maxHeartbeats 4000000 in
-theorem G_P (μ : ℤ) : G * P μ = (P (-μ) : Matrix (Fin 8) (Fin 8) R) * G := by
+theorem G_P (μ : ℤ) : G * P μ = (P (-μ) : Module.End R (Fin 8 → R)) * G := by
   diag_eval <;> first | rfl | ring1 | (split_ifs <;> first | rfl | ring1 | (exfalso; omega))
 
 end Explicit
@@ -175,9 +274,9 @@ variable (q qi : R)
 open QOU.Nuclear.NPChargeSymmetryThetaMonoid
 
 /-- `Θ = σ0 σ1 σ0 · (F ρ)`. -/
-def Θ : Matrix (Fin 8) (Fin 8) R := S0 q qi * S1 q qi * S0 q qi * G
+def Θ : Module.End R (Fin 8 → R) := S0 q qi * S1 q qi * S0 q qi * G
 /-- Its inverse `(F ρ) · σ0⁻¹ σ1⁻¹ σ0⁻¹`. -/
-def Θi : Matrix (Fin 8) (Fin 8) R := G * S0i q qi * S1i q qi * S0i q qi
+def Θi : Module.End R (Fin 8 → R) := G * S0i q qi * S1i q qi * S0i q qi
 
 theorem Θ_Θi (hq : q * qi = 1) : Θ q qi * Θi q qi = 1 :=
   theta_mul_inv _ _ _ _ _ (S0_S0i q qi hq) (S1_S1i q qi hq) G_G
@@ -212,3 +311,4 @@ theorem Θ_K_conj (hq : q * qi = 1) :
 
 end Theta
 end QOU.Nuclear.NPChargeSymmetryTheta
+

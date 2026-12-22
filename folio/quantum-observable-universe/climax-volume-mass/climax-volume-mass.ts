@@ -118,7 +118,6 @@ export default chapter({
         "non-self-intersection-interpretation",
         "commutative-crossing-energy",
         "commutative-crossing-energy-table1-data",
-        "commutative-crossing-energy-table2-data",
         "lagrange-resolvents",
         "q-momentum-remark",
         "q-angular-momentum-interpretation",

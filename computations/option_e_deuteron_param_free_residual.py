@@ -36,7 +36,8 @@ set_compute_dps(85)
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
 
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 B_D_AME_MEV = AME_B_DEUTERON_MEV_VALIDATION  # deuteron binding (AME), as used in v6/v7
 # ARCHIVAL: the v9-era substrate literal, 243,000 ppb (0.024 %) from
 # both live pins. NOT migrated on purpose — these files ARE the record

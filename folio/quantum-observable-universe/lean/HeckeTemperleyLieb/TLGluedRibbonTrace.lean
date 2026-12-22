@@ -13,7 +13,8 @@ In the ribbon category `TLMonObj T hε` (`TLGluedRibbon.ribbonCategory`, `δ = A
   cap `e₀` gives the curl `-ι A⁻³` times the cap (`e₀ σ e₀ = -A⁻³ δ e₀`);
 * `coevS_braid_evS`: the same in `TLMonObj`, as a scalar on the unit;
 * `dimR_strand`: `dimR [0] = δ • 𝟙`. The ribbon trace is computed with the self-duality of the
-  strand (`MathlibExt.RibbonTrace.trR_eq_pairing`); the twist `ι A³` cancels the curl.
+  strand (`MathlibExt.RibbonTrace.trR_eq_pairing`); the twist `ι A³` cancels the curl;
+* `dimR_vpow`, `dimR_incl`: `dimR [n] = δ^{n+1} • 𝟙`, by multiplicativity of the trace.
 
 This is the first step of the categorical S-matrix on the root-of-unity simples (bean `hkmt`).
 Ring-first: no division, only `Ring.inverse` of the units `A` and `δ`.
@@ -108,6 +109,32 @@ theorem dimR_strand :
   have hAu : Ring.inverse A * A = 1 := Ring.inverse_mul_cancel A hA
   linear_combination (-(A ^ 3 * Ring.inverse A ^ 3 * δ)) * hι
     + δ * ((Ring.inverse A * A) ^ 2 + Ring.inverse A * A + 1) * hAu
+
+/-- **The quantum dimension of `V^{⊗(n+1)}` is `δ^{n+1}`**, by multiplicativity of the ribbon
+trace (`MathlibExt.RibbonTrace.dimR_tensor`) and `dimR_strand`. -/
+theorem dimR_vpow (n : ℕ) :
+    letI := braidedCategory (T := T) (hε := hε) hA hδ hι
+    letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
+    MathlibExt.RibbonTrace.dimR (Vpow T hε n) = δ ^ (n + 1) • 𝟙 (𝟙_ (TLMonObj T hε)) := by
+  letI := braidedCategory (T := T) (hε := hε) hA hδ hι
+  letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
+  induction n with
+  | zero => rw [zero_add, pow_one]; exact dimR_strand hA hδ hι
+  | succ n ih =>
+    show MathlibExt.RibbonTrace.dimR (Vpow T hε n ⊗ strand T hε) = _
+    rw [MathlibExt.RibbonTrace.dimR_tensor, dimR_strand hA hδ hι, ih, Linear.smul_comp,
+      Linear.comp_smul, Category.id_comp, smul_smul, ← pow_succ']
+
+/-- **The quantum dimension of `[n]` (`n + 1` strands) is `δ^{n+1}`.** -/
+theorem dimR_incl (n : ℕ) :
+    letI := braidedCategory (T := T) (hε := hε) hA hδ hι
+    letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
+    MathlibExt.RibbonTrace.dimR ((inclG T hε).obj (GObj.mk n)) =
+      δ ^ (n + 1) • 𝟙 (𝟙_ (TLMonObj T hε)) := by
+  letI := braidedCategory (T := T) (hε := hε) hA hδ hι
+  letI := ribbonCategory (T := T) (hε := hε) hA hδ hι
+  rw [MathlibExt.RibbonTrace.dimR_iso (vpowIso T hε n), dimR_vpow hA hδ hι]
+
 end RibbonTraceStrand
 
 end QOU.HeckeTemperleyLieb.TLGluedBraided

@@ -173,18 +173,19 @@ def main() -> int:
     rel = check_relations(rep0)
     print("relations err at q0:", mp.nstr(rel, 5))
     ref = json.loads((HERE / "gg-four-strand.witness.json").read_text())["results"]
-    t2 = rel < mp.mpf(10) ** -30
+    t2_mismatch = 0
     for m in range(1, 7):
         for ts in itertools.product(TYPES, repeat=m):
             c = rep0.chars(ts)
             r = ref[".".join(ts)]
             ok = all(v >= -mp.mpf(10) ** -30 for v in c.values())
             if ok != r["passes_alone"] or abs(min(c.values()) - mp.mpf(r["min_char"])) > mp.mpf(10) ** -6:
-                t2 = False
+                t2_mismatch += 1
                 print("T2 mismatch", ts, mp.nstr(min(c.values()), 10), r)
                 break
-        if not t2:
+        if t2_mismatch:
             break
+    t2 = rel < mp.mpf(10) ** -30 and t2_mismatch == 0
     print(f"[{'PASS' if t2 else 'FAIL'}] T2 independent rep reproduces the witness")
     if not t2:
         return 1
@@ -231,8 +232,10 @@ def main() -> int:
         print(m, rows[m], flush=True)
         print('progress: m done', m, flush=True)
     wb = WitnessBuilder("gg-four-strand-pure-threshold", engine="mpmath", output_dir=HERE)
-    wb.add_assertion("T2_independent_rep_reproduces_witness", computed="1", expected="1",
-                     source="gg-four-strand.witness.json")
+    wb.add_assertion("T2_independent_rep_hecke_relations_at_q0", computed=mp.nstr(rel, 6), expected="0",
+                     tolerance="1e-30", source="check_relations (max matrix 1-norm of the relation residuals)")
+    wb.add_assertion("T2_independent_rep_reproduces_witness", computed=str(t2_mismatch), expected="0",
+                     source="gg-four-strand.witness.json (count of words whose pass flag or min character disagrees)")
     wb.save({"q0Anchor": "proton", "q0AnchorReason": "via h2_one_rule (cf.Q, proton pin)",
              "description": "PROBE (bean qou-a1hh, amendment 3): q-threshold of reading 3 on pure gg words on "
                             "4 strands; independent seminormal rep at variable q. Scope (a); nothing wired.",

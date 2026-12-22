@@ -2,33 +2,28 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.Transcendental.BraidKnotOctonion.PLScaling.Definitions
 import QOU.Transcendental.BraidKnotOctonion.PLAlexander
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitzPiecewise
 import Mathlib.Data.Fintype.Pigeonhole
 
-set_option autoImplicit false
-
 /-!
-# The scaling isotopy: a PL homeomorphism is PL isotopic to its cone at infinity
-(issue #8902, Moise build part A)
+
+This file is split into a chain under `PLScaling/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 linear_eq_of_rcone
 -/
 
+set_option autoImplicit false
 namespace QOU.MathlibExt.PL
-
 open Set Filter Topology
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
 section pres
-
 variable {ι : Type} [Fintype ι] {κ : ι → Type} [∀ j, Fintype (κ j)]
   (φ : (j : ι) → κ j → E →ₗ[ℝ] ℝ) (r : (j : ι) → κ j → ℝ)
-
-/-- The piece `{φ j i ≤ r j i}`. -/
-def piece (j : ι) : Set E := {x | ∀ i, φ j i x ≤ r j i}
-
-/-- Its recession cone `{φ j i ≤ 0}`. -/
-def rcone (j : ι) : Set E := {x | ∀ i, φ j i x ≤ 0}
 
 variable {φ r}
 
@@ -116,12 +111,7 @@ theorem coneMap_eq {f : E → E} (hfA : ∀ j, EqOn f (A j) (piece φ r j)) {C :
     coneMap A hcov x = (A j).linear x :=
   linear_eq_of_rcone A hfA hC (rcone_cover hcov x).choose_spec.1 hj
     (rcone_cover hcov x).choose_spec.2 hx
-
 end pres
-
-/-- The scaling family: `G x` at `s = 0`, else `s • f (s⁻¹ • x)`. -/
-noncomputable def scalFun (f G : E → E) (s : ℝ) (x : E) : E :=
-  if s = 0 then G x else s • f (s⁻¹ • x)
 
 lemma scalFun_zero (f G : E → E) (x : E) : scalFun f G 0 x = G x := by simp [scalFun]
 
@@ -232,107 +222,5 @@ lemma IsPL.exists_pres {f : E → E} (hf : IsPL ℝ f) :
     rwa [hKeq j] at this
 
 lemma clamp01_zero : (clamp01 0 : ℝ) = 0 := clamp01_of_nonpos le_rfl
-
-/-- **At bounded distance from the identity, the cone map is the identity.** -/
-theorem coneMap_eq_self_of_bounded {ι : Type} [Fintype ι] {κ : ι → Type}
-    {φ : (j : ι) → κ j → E →ₗ[ℝ] ℝ} {r : (j : ι) → κ j → ℝ} (A : ι → E →ᵃ[ℝ] E) {f : E → E}
-    (hcov : ∀ x, ∃ j, x ∈ piece φ r j) (hfA : ∀ j, EqOn f (A j) (piece φ r j)) {B : ℝ}
-    (hb : ∀ x, ‖f x - x‖ ≤ B) (x : E) : coneMap A hcov x = x := by
-  obtain ⟨⟨y, hy⟩, hx⟩ := (rcone_cover hcov x).choose_spec
-  set j := (rcone_cover hcov x).choose
-  show (A j).linear x = x
-  set d := (A j).linear x - x
-  have hbound : ∀ n : ℕ, (n : ℝ) * ‖d‖ ≤ B + ‖A j y - y‖ := by
-    intro n
-    have hy' := add_smul_mem_piece hy hx (Nat.cast_nonneg n)
-    have h := hb (y + (n : ℝ) • x)
-    rw [hfA j hy', affine_apply_eq ℝ (A j), map_add, map_smul] at h
-    have e : (A j).linear y + (n : ℝ) • (A j).linear x + A j 0 - (y + (n : ℝ) • x) =
-        (A j y - y) + (n : ℝ) • d := by
-      simp only [d, affine_apply_eq ℝ (A j) y, smul_sub]
-      abel
-    rw [e] at h
-    have h3 : ‖(n : ℝ) • d‖ ≤ ‖(A j y - y) + (n : ℝ) • d‖ + ‖A j y - y‖ := by
-      have := norm_sub_le ((A j y - y) + (n : ℝ) • d) (A j y - y)
-      rwa [add_sub_cancel_left] at this
-    rw [norm_smul, Real.norm_natCast] at h3
-    linarith
-  have hd : ‖d‖ = 0 := by
-    by_contra hne
-    have hpos : 0 < ‖d‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hne)
-    obtain ⟨n, hn⟩ := exists_nat_gt ((B + ‖A j y - y‖) / ‖d‖)
-    rw [div_lt_iff₀ hpos] at hn
-    linarith [hbound n]
-  exact sub_eq_zero.mp (norm_eq_zero.mp hd)
-
-/-- **The Alexander track of a PL map at bounded distance from the identity is PL.** -/
-theorem isPL_alexTrack_of_bounded [FiniteDimensional ℝ E] {f : E → E} (hf : IsPL ℝ f) {B : ℝ}
-    (hb : ∀ x, ‖f x - x‖ ≤ B) :
-    IsPL ℝ fun p : ℝ × E => alexFun f (clamp01 p.1 : ℝ) p.2 := by
-  obtain ⟨ι, _, κ, _, φ, r, A, hcov, hfA⟩ := hf.exists_pres
-  obtain ⟨C, -, hC⟩ := hf.exists_lipschitz
-  have hT := isPL_scalTrack A hcov hfA hC
-  convert hT using 1
-  funext p
-  by_cases hs : (clamp01 p.1 : ℝ) = 0
-  · rw [hs, alexFun_zero, scalFun_zero, coneMap_eq_self_of_bounded A hcov hfA hb]
-  · rw [alexFun_of_ne _ hs, scalFun_of_ne _ _ hs]
-
-/-- **A homeomorphism, PL and at bounded distance from the identity, is PL isotopic to the
-identity** (finite dimension). -/
-theorem plIsotopicToId_of_bounded [FiniteDimensional ℝ E] (h : E ≃ₜ E) (hPL : IsPL ℝ h) {B : ℝ}
-    (hb : ∀ x, ‖h x - x‖ ≤ B) : PLIsotopicToId h := by
-  have hPLs : IsPL ℝ h.symm :=
-    IsPL.of_leftInverse hPL (fun x => h.symm_apply_apply x) (fun y => h.apply_symm_apply y)
-  have hbs : ∀ y, ‖h.symm y - y‖ ≤ B := fun y => by
-    have := hb (h.symm y)
-    rwa [h.apply_symm_apply, norm_sub_rev] at this
-  exact PLIsotopicToId.of_alexTrack h (isPL_alexTrack_of_bounded hPL hb)
-    (isPL_alexTrack_of_bounded hPLs hbs)
-
-/-- **A homeomorphism PL isotopic to the identity is at bounded distance from it** (finite
-dimension). -/
-theorem PLIsotopicToId.exists_bound [FiniteDimensional ℝ E] {h : E ≃ₜ E} (hh : PLIsotopicToId h) :
-    ∃ B, ∀ x, ‖h x - x‖ ≤ B := by
-  obtain ⟨I⟩ := hh
-  obtain ⟨C, -, hC⟩ := I.isPL.exists_lipschitz
-  refine ⟨C, fun x => ?_⟩
-  have h1 : clamp01 1 = 1 := Subtype.ext (clamp01_of_one_le le_rfl)
-  have h0 : clamp01 0 = 0 := Subtype.ext clamp01_zero
-  have := hC ((0 : ℝ), x) ((1 : ℝ), x)
-  simp only [h1, h0, I.start, I.finish] at this
-  have hn : ‖((1 : ℝ), x) - ((0 : ℝ), x)‖ = 1 := by simp
-  rwa [hn, mul_one] at this
-
-/-- **PL isotopy to the identity is bounded displacement** (finite dimension). -/
-theorem plIsotopicToId_iff_bounded [FiniteDimensional ℝ E] (h : E ≃ₜ E) (hPL : IsPL ℝ h) :
-    PLIsotopicToId h ↔ ∃ B, ∀ x, ‖h x - x‖ ≤ B :=
-  ⟨PLIsotopicToId.exists_bound, fun ⟨_, hb⟩ => plIsotopicToId_of_bounded h hPL hb⟩
-
-/-- **`x ↦ 2 • x` is not PL isotopic to the identity** (finite dimension). -/
-theorem not_plIsotopicToId_two_smul [FiniteDimensional ℝ E] [Nontrivial E] :
-    ¬ PLIsotopicToId (Homeomorph.smulOfNeZero (2 : ℝ) two_ne_zero : E ≃ₜ E) := by
-  intro hh
-  obtain ⟨B, hB⟩ := hh.exists_bound
-  obtain ⟨v, hv⟩ := exists_ne (0 : E)
-  have hvpos : 0 < ‖v‖ := norm_pos_iff.mpr hv
-  set c : ℝ := (|B| + 1) / ‖v‖
-  have hc : 0 < c := by positivity
-  have := hB (c • v)
-  simp only [Homeomorph.smulOfNeZero_apply, smul_smul] at this
-  rw [show (2 : ℝ) * c = c + c by ring, add_smul, add_sub_cancel_right, norm_smul,
-    Real.norm_of_nonneg hc.le, div_mul_cancel₀ _ hvpos.ne'] at this
-  linarith [le_abs_self B]
-
-/-- **A PL homeomorphism at bounded distance from the identity carrying `L` onto `L'` gives a PL
-ambient isotopy.** -/
-theorem PLAmbientIsotopic.of_bounded [FiniteDimensional ℝ E] {L L' : PolygonalLink ℝ E}
-    (h : E ≃ₜ E) (hPL : IsPL ℝ h) {B : ℝ} (hb : ∀ x, ‖h x - x‖ ≤ B) (e : Fin L.k ≃ Fin L'.k)
-    (hfin : ∀ i, ∃ φ : ℝ → ℝ, OrientedReparam φ ∧
-      ∀ t, h ((L.comp i).param t) = (L'.comp (e i)).param (φ t)) :
-    PLAmbientIsotopic L L' :=
-  PLAmbientIsotopic.of_plIsotopy (plIsotopicToId_of_bounded h hPL hb).some e hfin
-
 end main
-
 end QOU.MathlibExt.PL

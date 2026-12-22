@@ -1,0 +1,62 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bruno-etal2017",
+  "library": {
+    "docId": "arxiv-1706.03821v2",
+    "dir": "library/arxiv-1706.03821v2",
+    "stage": "candidates"
+  },
+  "type": "article-journal",
+  "title": "The strong coupling from a nonperturbative determination of the Λ parameter in three-flavor QCD",
+  "author": [
+    {
+      "family": "Bruno",
+      "given": "M."
+    },
+    {
+      "family": "Dalla Brida",
+      "given": "M."
+    },
+    {
+      "family": "Fritzsch",
+      "given": "P."
+    },
+    {
+      "family": "Korzec",
+      "given": "T."
+    },
+    {
+      "family": "Ramos",
+      "given": "A."
+    },
+    {
+      "family": "Schaefer",
+      "given": "S."
+    },
+    {
+      "family": "Simma",
+      "given": "H."
+    },
+    {
+      "family": "Sint",
+      "given": "S."
+    },
+    {
+      "family": "Sommer",
+      "given": "R."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "119",
+  "page": "102001",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRevLett.119.102001",
+  "URL": "https://doi.org/10.1103/PhysRevLett.119.102001",
+  "note": "arXiv:1706.03821. Metadata from the arXiv API record (journal ref: Phys. Rev. Lett. 119, 102001 (2017)). Referenced (fair-use) entry at library/arxiv-1706.03821v2/ (arXiv v2); licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (not open), so no full text in public qou; PDF held in litlfred/qou-private. Ingested 2026-12-18 for the alpha_s conditional."
+}

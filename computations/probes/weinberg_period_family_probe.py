@@ -20,6 +20,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[2] / "tools" / "qou-substra
 import mpmath as mp
 import sympy as sp
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 # Exact: q0 is the certified 60-digit pin taken as the exact rational of its binary mantissa;
 # [n]_q is then rational, ln and pi stay symbolic. sp.N(x, 60) only orders and prints.
@@ -59,5 +60,5 @@ out = {
     "ordering_G_lt_F_lt_Q": bool(4 < t["F_fibre_dressed_genus"] and t["F_fibre_dressed_genus"] < t["Q_quantum_genus"]),  # exact rationals
     "selected": "none",
 }
-print(json.dumps(out, indent=2))
-Path(__file__).with_suffix(".out.json").write_text(json.dumps(out, indent=2) + "\n")
+print(json.dumps(out, indent=2, default=_mpf_strict_json_default))
+Path(__file__).with_suffix(".out.json").write_text(json.dumps(out, indent=2, default=_mpf_strict_json_default) + "\n")

@@ -685,5 +685,10 @@
    "B_G_MeV": "2025.33932635"
   }
  ],
- "wall_seconds": 164
+ "wall_seconds": 236,
+ "engine": "python",
+ "computedAt": "2026-12-19T17:08:14.178994+00:00",
+ "scriptFile": "isobar_coulomb_probe.py",
+ "scriptHash": "c727f7e6fa19",
+ "commitSha": "1f02f53e2095ac74fedc6cad8fdf4b2cd6642334"
 }

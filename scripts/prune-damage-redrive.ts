@@ -53,12 +53,25 @@ function parseAuditEdges(): Array<[string, string]> {
 const claimed = parseAuditEdges();
 const g = buildContentGraph(resolve(REPO, "folio"), REPO);
 
+/**
+ * Editorial out-edges, with a same-folio cross-paper ref (`paper-dir:label`)
+ * read as its bare label. The graph keeps the qualified string, so without
+ * this a block moved to another paper that still declares its target as
+ * `quantum-observable-universe:rem:conway-normal-form` reads as "still lost".
+ * Measured 2026-12-19 (bean prn1): the nine `speculative-open-problems`
+ * sources carried 45 such false losses.
+ */
+const QUALIFIED = /^[a-z0-9][a-z0-9-]*:(?=[a-z]+:)/;
+function out(from: string): string[] {
+  return g.out(from, "editorial").map((t) => t.replace(QUALIFIED, ""));
+}
+
 /** Is `to` reachable from `from` through EDITORIAL edges alone? */
 function reaches(from: string, to: string): boolean {
   const seen = new Set<string>([from]);
   const stack = [from];
   while (stack.length) {
-    for (const n of g.out(stack.pop()!, "editorial")) {
+    for (const n of out(stack.pop()!)) {
       if (n === to) return true;
       if (!seen.has(n)) { seen.add(n); stack.push(n); }
     }
@@ -73,7 +86,7 @@ const reDeclared = new Map<string, string[]>();
 for (const [from, to] of claimed) {
   if (!g.nodes.has(from)) { tally.sourceGone++; continue; }
   if (!g.nodes.has(to)) { tally.targetGone++; continue; }
-  if (g.out(from, "editorial").includes(to)) {
+  if (out(from).includes(to)) {
     tally.reDeclared++;
     reDeclared.set(from, [...(reDeclared.get(from) ?? []), to]);
     continue;
@@ -83,7 +96,7 @@ for (const [from, to] of claimed) {
   stillLost.set(from, [...(stillLost.get(from) ?? []), to]);
 }
 
-const declaresNothing = [...stillLost.keys()].filter((b) => g.out(b, "editorial").length === 0);
+const declaresNothing = [...stillLost.keys()].filter((b) => out(b).length === 0);
 
 console.log(`prune-damage re-drive — audit 2026-08-10 vs corpus today\n`);
 console.log(`  audit edges parsed             ${claimed.length}   (audit: 785)`);
@@ -98,7 +111,7 @@ console.log(`  of which declare nothing       ${declaresNothing.length}   (audit
 const ranked = [...stillLost.entries()].sort((a, b) => b[1].length - a[1].length);
 console.log(`\n── still lost, by block (top 25 of ${ranked.length}) ──`);
 for (const [b, ts] of ranked.slice(0, 25)) {
-  const flag = g.out(b, "editorial").length === 0 ? "  [declares nothing]" : "";
+  const flag = out(b).length === 0 ? "  [declares nothing]" : "";
   console.log(`  ${String(ts.length).padStart(3)}  ${b}${flag}`);
 }
 if (ranked.length > 25) {

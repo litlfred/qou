@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T20:51:01.448675+00:00",
-  "commitSha": "50cb5d0ec9e31ca0c9cc691d8a36cf0d099aea7c",
+  "computedAt": "2026-12-20T21:34:02.165229+00:00",
+  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
   "assertions": [
     {
       "name": "logfree_binding_on_scale_all_atoms",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 3361,
+  "durationMs": 2735,
   "computation": "binding-log-free-energy",
   "scriptFile": "binding_log_free_energy.py",
-  "scriptHash": "d0c551d3394e",
-  "scriptCommitSha": "08df7223c555e2c555c011fef19d9a1da6a22462",
+  "scriptHash": "afd7084a4542",
+  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -1,5 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.Clausen
+import QOU.Transcendental.BraidKnotOctonion.Clausen.HasDerivAtCl2
 import QOU.Transcendental.MassTheory.LeptonBundleRegulator
+import QOU.Core.MuCubicRootRealPart
 
 /-!
 # The Bloch–Wigner function is positive on the upper half plane
@@ -159,27 +161,15 @@ theorem regulator_r2lClass_pos {y : ℂ} (hy : 2 * y ^ 2 - 3 * y + 2 = 0) (him :
   have := blochD_pos him
   linarith
 
-/-- At a non-real root of the `μ` cubic, `Re s < 1`. -/
+/-- At a non-real root of the `μ` cubic, `Re s < 1`. The polynomial argument is
+`QOU.Core.MuCubicRootRealPart.re_lt_one_of_parts`, fed the real and imaginary parts. -/
 theorem tau_root_re_lt_one {s : ℂ} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0) (him : 0 < s.im) :
     s.re < 1 := by
   have hre := congrArg Complex.re hs
   have hi := congrArg Complex.im hs
   simp [pow_succ, Complex.mul_re, Complex.mul_im] at hre hi
-  set x := s.re
-  set y := s.im
-  have hy2 : y ^ 2 = 3 * x ^ 2 - 12 * x + 8 := by
-    have : y * (3 * x ^ 2 - y ^ 2 - 12 * x + 8) = 0 := by linear_combination hi
-    have := (mul_eq_zero.1 this).resolve_left him.ne'
-    linarith
-  have hg : 2 * x ^ 3 - 12 * x ^ 2 + 22 * x - 11 = 0 := by
-    have : x ^ 3 - 3 * x * y ^ 2 - 6 * (x ^ 2 - y ^ 2) + 8 * x - 4 = 0 := by
-      linear_combination hre
-    rw [hy2] at this
-    linarith
-  by_contra hx
-  push_neg at hx
-  have hpos : 0 < 3 * x ^ 2 - 12 * x + 8 := by rw [← hy2]; positivity
-  nlinarith [sq_nonneg (x - 2), sq_nonneg (x - 3)]
+  exact QOU.Core.MuCubicRootRealPart.re_lt_one_of_parts him
+    (by linear_combination hre) (by linear_combination hi)
 
 /-- **The `μ` regulator is positive** at the upper-half-plane root. -/
 theorem regulator_muClass_pos {s : ℂ} (hs : s ^ 3 - 6 * s ^ 2 + 8 * s - 4 = 0)

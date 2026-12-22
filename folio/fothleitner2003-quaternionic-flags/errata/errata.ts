@@ -12,7 +12,7 @@ export default chapter({
     section({
       title: "Formalised errata",
       label: "sec:errata-formalised",
-      blocks: ["erratum-e3-1-lean", "erratum-e4-1-lean", "erratum-e4-2-lean"],
+      blocks: ["erratum-e3-1-lean", "erratum-e4-1-lean", "erratum-e4-2-lean", "erratum-e5-3-lean"],
     }),
   ],
 });

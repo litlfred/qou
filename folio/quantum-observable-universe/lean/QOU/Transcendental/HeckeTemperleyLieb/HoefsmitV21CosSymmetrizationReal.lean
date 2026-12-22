@@ -15,7 +15,7 @@ Archimedean step: T2 eigenphase_forced_real (the eigenphase `arccos`; the root `
 
 namespace QOU.Transcendental.HeckeTemperleyLieb.HoefsmitV21CosSymmetrizationReal
 
-open QOU.BraidKnot Matrix
+open QOU.BraidKnot
 
 /-- Nonnegativity of `hoefsmit_b_sq q` for nonzero `q : ℝ`. -/
 lemma hoefsmit_b_sq_nonneg (q : ℝ) (hq : q ≠ 0) :

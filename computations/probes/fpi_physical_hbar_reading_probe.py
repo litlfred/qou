@@ -6,6 +6,7 @@ ln q, pi and the quadratic's surd stay symbolic (sympy); sp.N(x, 60) only orders
 import json, os
 import sympy as sp
 from mpmath import mp
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 Q0 = sp.Rational("1.1099785827513808")  # proton pin (qou_substrate unavailable here)
 M_P, M_PI = sp.Rational("938.27208943"), sp.Rational("139.57039")
@@ -43,7 +44,7 @@ def main():
                      "verdict": "near-match (reading)" if near else "scope-(a) negative"})
     out = {"rows": rows, "look_elsewhere": "best of 5 rows", "selected": None, "wired": False}
     with open(os.path.join(os.path.dirname(__file__), "fpi_physical_hbar_reading_probe.out.json"), "w") as fh:
-        json.dump(out, fh, indent=1)
+        json.dump(out, fh, indent=1, default=_mpf_strict_json_default)
     for r in rows:
         print(r)
 

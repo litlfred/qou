@@ -15,6 +15,9 @@ So `f` carries the connection relation `G₀ = G₁ Φ` to the one for `f A, f B
 `kz_associator` concludes. Sorry-free.
 
 -- Ref: [leitner2026] beans/defs/qou-zoyv (stage S2)
+
+Archimedean step: T3 `map_series`. The remaining 2 statement(s) of this file are one per module in the `KZFunctorial/` chain; import `QOU.Transcendental.BraidsAndKnots.KZFunctorial.MapΦ` for all of them.
+
 -/
 
 namespace QOU.KZ.KZFunctorial
@@ -52,28 +55,5 @@ theorem map_series (f : R →ₐ[ℂ] S) (hf : Continuous f) {H : ℕ → R} (hb
   rw [(summable_norm_of_bounded hb ht).of_norm.map_tsum f hf]
   exact tsum_congr fun k => map_real_smul f hf _ _
 
-omit [CompleteSpace S] in
-theorem map_tpow (f : R →ₐ[ℂ] S) (hf : Continuous f) (A : R) (t : ℝ) :
-    f (tpow A t) = tpow (f A) t := by
-  unfold tpow
-  rw [NormedSpace.map_exp ℝ f hf, map_real_smul f hf]
-
-/-- **Functoriality of `Φ_KZ`.** -/
-theorem map_Φ (f : R →ₐ[ℂ] S) (hf : Continuous f) (A B : R) (hA : NonResonant A)
-    (hB : NonResonant B) (hfA : NonResonant (f A)) (hfB : NonResonant (f B)) :
-    f (Φ A B hA hB) = Φ (f A) (f B) hfA hfB := by
-  obtain ⟨hu, hΦ⟩ := phiKZ_spec A B (H0 A B hA) (H0 B A hB) (H0_zero _ _ hA) (H0_gauge _ _ hA)
-    (H0_zero _ _ hB) (H0_gauge _ _ hB)
-  have e₀ := map_H0 f A B hA hfA
-  have e₁ := map_H0 f B A hB hfB
-  refine ((kz_associator (f A) (f B) (H0 (f A) (f B) hfA) (H0 (f B) (f A) hfB)
-    (H0_zero _ _ hfA) (H0_gauge _ _ hfA) (H0_zero _ _ hfB) (H0_gauge _ _ hfB)).unique
-    ⟨hu.map f, fun t ht => ?_⟩ (phiKZ_spec _ _ _ _ _ _ _ _))
-  have h := congrArg f (hΦ t ht)
-  have ht0 : |t| < 1 := by rw [abs_of_pos ht.1]; exact ht.2
-  have ht1 : |1 - t| < 1 := by rw [abs_of_pos (by linarith [ht.2])]; linarith [ht.1]
-  simp only [G₀, G₁, map_mul, map_series f hf (boundedOn_H0 A B hA) ht0,
-    map_series f hf (boundedOn_H0 B A hB) ht1, map_tpow f hf, e₀, e₁] at h
-  simpa only [G₀, G₁, Φ] using h
 
 end QOU.KZ.KZFunctorial

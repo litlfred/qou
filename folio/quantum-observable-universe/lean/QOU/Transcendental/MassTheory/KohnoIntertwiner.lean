@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KohnoWeighted
+import QOU.Transcendental.MassTheory.KohnoWeighted.BraidTraceEqKz
 import QOU.Core.KohnoIntertwiner
 
 /-!

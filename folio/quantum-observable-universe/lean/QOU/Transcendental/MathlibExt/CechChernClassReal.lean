@@ -5,7 +5,11 @@ import QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsRealCocycleIff
 The earlier steps of this file are a chain of modules under `CechChernClassReal/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T1 exists_nthRoot_iff
+This file keeps the definitions, the algebraic and analytic-proof lemmas and the archimedean steps
+they use (`circle_exp_pow`, `continuous_rootHom`, `rootHom_pow`, `kappa_val`, `kappa_eq_one_iff`,
+`kappa_surjective`). The Kummer steps that follow (`continuous_kappa` through `exists_nthRoot_iff`)
+are one per module, continuing the `CechChernClassReal/` chain after this file; import
+`QOU.Transcendental.MathlibExt.CechChernClassReal.ExistsNthRootIff` for all of them.
 -/
 
 set_option autoImplicit false
@@ -83,8 +87,6 @@ noncomputable def kappa : Multiplicative ℤ →* rootsOfUnityCircle n where
 theorem kappa_val (k : Multiplicative ℤ) :
     ((kappa n k : rootsOfUnityCircle n) : Circle) = rootHom n (intToReal k) := rfl
 
-theorem continuous_kappa : Continuous (kappa n) := continuous_of_discreteTopology
-
 /-- `κ(k) = 1` iff `n ∣ k`: `κ` is reduction mod `n`. -/
 theorem kappa_eq_one_iff (k : Multiplicative ℤ) :
     kappa n k = 1 ↔ (n : ℤ) ∣ Multiplicative.toAdd k := by
@@ -112,55 +114,10 @@ variable {X} {I : Type} {U : I → Opens X}
 noncomputable def localRoot : PresheafOfGroups.OneCochain (contPresheaf X Circle) U :=
   mapOneCochain (postcomp X (rootHom n) (continuous_rootHom n)) ξ
 
-include hξ in
-theorem localRoot_lift (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) :
-    (kummerExtension n X).π.app (op T) ((localRoot n ξ).ev i j a b) = γ.ev i j a b := by
-  rw [← hξ i j a b]
-  apply ContinuousMap.ext
-  intro x
-  exact rootHom_pow n _
-
-/-- **Kummer relation (cochain level).** The `μₙ`-obstruction of `γ` for the local
-`n`-th roots `exp(iξ/n)` is the reduction mod `n` of the Chern cochain:
-`obstrₙ(γ) = κ ∘ c₁(γ)`, with `κ(k) = exp(2πik/n)`. -/
-theorem kummer_obstruction (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j)
-    (c : T ⟶ U k) :
-    ((kummerExtension n X).obstruction γ (localRoot n ξ) (localRoot_lift n γ ξ hξ)).ev
-        i j k a b c =
-      (postcomp X (kappa n) (continuous_kappa n)).app _ ((chernClass γ ξ hξ).ev i j k a b c) :=
-  (expExtension X).obstruction_map γ ξ hξ (kummerExtension n X)
-    (postcomp X (kappa n) (continuous_kappa n)) (postcomp X (rootHom n) (continuous_rootHom n))
-    (fun _ _ => rfl) γ (localRoot_lift n γ ξ hξ) i j k a b c
-
-omit [NeZero n] in
-theorem kummer_π_apply (V : (Opens X)ᵒᵖ) (η : (contPresheaf X Circle).obj V) :
-    (kummerExtension n X).π.app V η = η ^ n := rfl
-
 omit [NeZero n] in
 theorem roots_pow_eq_one (V : (Opens X)ᵒᵖ) (w : (contPresheaf X (rootsOfUnityCircle n)).obj V) :
     w ^ n = 1 :=
   ContinuousMap.ext fun x => Subtype.ext ((mem_rootsOfUnityCircle n _).1 (sec w x).2)
-
-/-- **`n`-th roots from divisibility.** If `c₁(γ)` is `n`-divisible modulo
-integer coboundaries, `c₁ = δβ + n·θ`, then `γ` has an `n`-th root: a
-`U(1)`-valued 1-**cocycle** `η` with `ηⁿ = γ`. -/
-theorem exists_nthRoot_of_dvd
-    (h : ∃ (β : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℤ)) U)
-      (θ : TwoCochain U (contPresheaf X (Multiplicative ℤ))),
-      ∀ (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k),
-        (chernClass γ ξ hξ).ev i j k a b c =
-          β.ev i j a b * β.ev j k b c * (β.ev i k a c)⁻¹ * θ.ev i j k a b c ^ n) :
-    ∃ η : PresheafOfGroups.OneCocycle (contPresheaf X Circle) U,
-      ∀ (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j),
-        η.ev i j a b ^ n = γ.ev i j a b := by
-  obtain ⟨β, θ, hβθ⟩ := h
-  have := ((kummerExtension n X).exists_lift_iff γ (localRoot n ξ)
-    (localRoot_lift n γ ξ hξ)).2
-    ⟨mapOneCochain (postcomp X (kappa n) (continuous_kappa n)) β, fun i j k T a b c => by
-      rw [kummer_obstruction n γ ξ hξ, hβθ, map_mul, map_pow, roots_pow_eq_one, mul_one]
-      simp only [mapOneCochain, map_mul, map_inv]⟩
-  obtain ⟨η, hη⟩ := this
-  exact ⟨η, fun i j T a b => (kummer_π_apply n _ _).symm.trans (hη i j a b)⟩
 
 /-- Every `n`-th root of unity in `U(1)` is `exp(2πik/n)` for some integer `k`. -/
 theorem kappa_surjective : Function.Surjective (kappa n) := by
@@ -203,9 +160,6 @@ instance : DiscreteTopology (rootsOfUnityCircle n) := Finite.instDiscreteTopolog
 noncomputable def kappaSection : rootsOfUnityCircle n → Multiplicative ℤ :=
   Function.surjInv (kappa_surjective n)
 
-theorem kappa_kappaSection (z : rootsOfUnityCircle n) : kappa n (kappaSection n z) = z :=
-  Function.surjInv_eq _ z
-
 /-- Lift a `μₙ`-valued 1-cochain to an integer 1-cochain through `κ`. -/
 noncomputable def liftRootsCochain
     (α : PresheafOfGroups.OneCochain (contPresheaf X (rootsOfUnityCircle n)) U) :
@@ -218,62 +172,6 @@ noncomputable def liftRootsCochain
 /-- Integer division by `n`, as a continuous self-map of the discrete group `ℤ`. -/
 def divN : C(Multiplicative ℤ, Multiplicative ℤ) :=
   ⟨fun k => Multiplicative.ofAdd (Multiplicative.toAdd k / n), continuous_of_discreteTopology⟩
-
-/-- **Kummer criterion.** `γ` has an `n`-th root — a `U(1)`-valued 1-cocycle `η`
-with `ηⁿ = γ` — **iff** `c₁(γ)` is `n`-divisible modulo integer coboundaries,
-`c₁ = δβ + n·θ` with `β` an integer 1-cochain and `θ` an integer 2-cochain. -/
-theorem exists_nthRoot_iff :
-    (∃ η : PresheafOfGroups.OneCocycle (contPresheaf X Circle) U,
-      ∀ (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j),
-        η.ev i j a b ^ n = γ.ev i j a b) ↔
-    ∃ (β : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℤ)) U)
-      (θ : TwoCochain U (contPresheaf X (Multiplicative ℤ))),
-      ∀ (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k),
-        (chernClass γ ξ hξ).ev i j k a b c =
-          β.ev i j a b * β.ev j k b c * (β.ev i k a c)⁻¹ * θ.ev i j k a b c ^ n := by
-  refine ⟨fun ⟨η, hη⟩ => ?_, exists_nthRoot_of_dvd n γ ξ hξ⟩
-  obtain ⟨α, hα⟩ := ((kummerExtension n X).exists_lift_iff γ (localRoot n ξ)
-    (localRoot_lift n γ ξ hξ)).1 ⟨η, fun i j T a b => (kummer_π_apply n _ _).trans (hη i j a b)⟩
-  set β := liftRootsCochain n α
-  -- `d := c₁ · (δβ)⁻¹` is pointwise divisible by `n`.
-  let d : ∀ (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k),
-      (contPresheaf X (Multiplicative ℤ)).obj (op T) := fun i j k T a b c =>
-    (chernClass γ ξ hξ).ev i j k a b c * (β.ev i j a b * β.ev j k b c * (β.ev i k a c)⁻¹)⁻¹
-  have hκβ : ∀ (i j : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j),
-      (postcomp X (kappa n) (continuous_kappa n)).app _ (β.ev i j a b) = α.ev i j a b := by
-    intro i j T a b
-    exact ContinuousMap.ext fun x => kappa_kappaSection n _
-  have hd : ∀ (i j k : I) ⦃T : Opens X⦄ (a : T ⟶ U i) (b : T ⟶ U j) (c : T ⟶ U k)
-      (x : T), (n : ℤ) ∣ Multiplicative.toAdd (sec (d i j k a b c) x) := by
-    intro i j k T a b c x
-    have h1 : (postcomp X (kappa n) (continuous_kappa n)).app _ (d i j k a b c) = 1 := by
-      simp only [d, map_mul, map_inv, hκβ]
-      rw [← kummer_obstruction n γ ξ hξ, hα]
-      group
-    rw [← kappa_eq_one_iff]
-    exact congrArg (fun F : C(T, rootsOfUnityCircle n) => F x) h1
-  let θ : TwoCochain U (contPresheaf X (Multiplicative ℤ)) :=
-    { ev := fun i j k T a b c => (divN n).comp (sec (d i j k a b c))
-      ev_precomp := by
-        intro i j k T T' φ a b c
-        have : (contPresheaf X (Multiplicative ℤ)).map φ.op (d i j k a b c) =
-            d i j k (φ ≫ a) (φ ≫ b) (φ ≫ c) := by
-          simp only [d, map_mul, map_inv, TwoCochain.ev_precomp,
-            PresheafOfGroups.OneCochain.ev_precomp]
-        rw [← this]; rfl }
-  refine ⟨β, θ, fun i j k T a b c => ?_⟩
-  have hθ : θ.ev i j k a b c ^ n = d i j k a b c := by
-    apply ContinuousMap.ext
-    intro x
-    apply Multiplicative.toAdd.injective
-    change Multiplicative.toAdd ((Multiplicative.ofAdd
-      (Multiplicative.toAdd (sec (d i j k a b c) x) / n)) ^ n) = _
-    rw [toAdd_pow, toAdd_ofAdd, nsmul_eq_mul, mul_comm]
-    exact Int.ediv_mul_cancel (hd i j k a b c x)
-  rw [hθ]
-  simp only [d]
-  rw [contPresheaf_comm _ ((chernClass γ ξ hξ).ev i j k a b c)]
-  group
 
 end Cech
 

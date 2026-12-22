@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle
+import QOU.Transcendental.BraidKnotOctonion.KummerUnitCircle.TetAnglesExpSum
 
 /-!
 # The Bloch–Suslin uniqueness class, restated over `ℂ` (issue #7942)
@@ -41,6 +42,9 @@ for `BlochWigner_lob`.
 -- Ref: [bloch2000] Bloch, Higher Regulators, Algebraic K-Theory, and Zeta Functions of Elliptic Curves, AMS CRM 11 (2000).
 -- Ref: [zagier1991] Zagier, "Polylogarithms, Dedekind zeta functions and the algebraic K-theory of fields" (1991).
 -- Ref: [leitner2026] prop:archimedean-functor-uniqueness
+
+Archimedean step: T3 `archimedean_functor_uniqueness_complex`. The remaining 2 statement(s) of this file are one per module in the `BlochSuslinComplex/` chain; import `QOU.Transcendental.MassTheory.BlochSuslinComplex.Figure8FromRigidity` for all of them.
+
 -/
 
 namespace QOU.Archimedean
@@ -86,41 +90,5 @@ theorem archimedean_functor_uniqueness_complex (D τ_arch : ℂ → ℝ)
     ∃ c : ℝ, ∀ z : ℂ, z ≠ 0 → z ≠ 1 → τ_arch z = c * D z :=
   hD.uniqueness τ_arch h_cont h_sym h_five
 
-/-- **Figure-8 calibration at the genuine shape `e^{iπ/3}`.**  If `τ_arch` is a
-    multiple `c` of the Bloch–Wigner function, then at the regular ideal
-    tetrahedron `τ_arch(e^{iπ/3}) = c · Cl₂(π/3)`, so two tetrahedra give
-    `c · Vol(4₁) = c · 2 Cl₂(π/3)`.  The value of `D` here is a theorem, not an
-    input. -/
-theorem figure8_calibration_complex (τ_arch : ℂ → ℝ) (c : ℝ)
-    (h : ∀ z : ℂ, z ≠ 0 → z ≠ 1 → τ_arch z = c * BlochWigner_lob z) :
-    2 * τ_arch (Complex.exp (((Real.pi / 3 : ℝ) : ℂ) * Complex.I))
-      = c * (2 * Cl_2 (Real.pi / 3)) := by
-  have hπ := Real.pi_pos
-  have h0 : (0 : ℝ) < Real.pi / 3 := by positivity
-  have h1 : Real.pi / 3 < Real.pi := by linarith
-  have hne0 : Complex.exp (((Real.pi / 3 : ℝ) : ℂ) * Complex.I) ≠ 0 :=
-    Complex.exp_ne_zero _
-  have hne1 : Complex.exp (((Real.pi / 3 : ℝ) : ℂ) * Complex.I) ≠ 1 := by
-    intro hz
-    have him := congrArg Complex.im hz
-    rw [Complex.exp_ofReal_mul_I_im] at him
-    simp only [Complex.one_im] at him
-    have : 0 < Real.sin (Real.pi / 3) := Real.sin_pos_of_pos_of_lt_pi h0 h1
-    linarith
-  rw [h _ hne0 hne1, QOU.Knot.Kummer.blochWigner_lob_exp h0 h1]
-  ring
-
-/-- **The full chain, conditional on the two classical inputs.**  Any
-    continuous `τ_arch` with the Bloch–Wigner symmetries and the five-term
-    relation gives the figure-8 value up to one real scalar. -/
-theorem figure8_from_rigidity (τ_arch : ℂ → ℝ)
-    [BlochSuslinRigidity BlochWigner_lob]
-    (h_cont : ContinuousOn τ_arch {0, 1}ᶜ) (h_sym : BlochSymmetric τ_arch)
-    (h_five : SuslinFiveTerm τ_arch) :
-    ∃ c : ℝ, 2 * τ_arch (Complex.exp (((Real.pi / 3 : ℝ) : ℂ) * Complex.I))
-      = c * (2 * Cl_2 (Real.pi / 3)) := by
-  obtain ⟨c, hc⟩ :=
-    archimedean_functor_uniqueness_complex BlochWigner_lob τ_arch h_cont h_sym h_five
-  exact ⟨c, figure8_calibration_complex τ_arch c hc⟩
 
 end QOU.Archimedean
