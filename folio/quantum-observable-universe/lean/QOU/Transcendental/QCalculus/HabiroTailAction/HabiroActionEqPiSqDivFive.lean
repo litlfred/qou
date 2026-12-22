@@ -38,7 +38,7 @@ noncomputable def habiroAction : ℝ :=
     Derived: substitute the integral representation and the *derived* golden
     value `li2_inv_phi_sq`; the `ln²φ` cancels, leaving `π²/5`.  This is the
     archimedean `ρ_∞` action — **distinct** from the geometric (root-of-unity /
-    state-integral) action `Vol(4₁)/π ≈ 0.646` (the `ħ ↔ 2πi/N` wall, exact). -/
+    state-integral) action `Vol(4₁) ≈ 2.030` in the same variable `ln q`. -/
 theorem habiroAction_eq_pi_sq_div_five [d : LogSinhIntegral] :
     habiroAction = π ^ 2 / 5 := by
   unfold habiroAction

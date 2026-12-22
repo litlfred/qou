@@ -1,6 +1,7 @@
 import QOU.Transcendental.QCalculus.HabiroTailAction.ContinuousOnLogSinhPrimitive
 import QOU.Transcendental.QCalculus.HabiroTailAction.ClassicalDilogInstance
 import QOU.Transcendental.QCalculus.HabiroTailAction.HabiroActionEqPiSqDivFive
+import QOU.Transcendental.QCalculus.HabiroTailAction.TwoSinhLogPhi
 import QOU.Transcendental.QCalculus.ComplexDilogarithmOnCut.ReCLiTwoExtOne
 
 /-!
@@ -16,11 +17,6 @@ Archimedean step: T3 integral_log_two_sinh
 namespace QOU.QBeta.HabiroTailAction
 
 open Real QOU.MathlibExt
-
-/-- `2 sinh(ln φ) = φ - φ⁻¹ = 1`. -/
-theorem two_sinh_log_phi : 2 * Real.sinh (Real.log phi) = 1 := by
-  rw [Real.sinh_eq, Real.exp_neg, Real.exp_log phi_pos]
-  linarith [one_add_inv]
 
 /-- `∫₀^{ln φ} ln(2 sinh s) ds = ln²φ/2 + (Li₂(φ⁻²) - π²/6)/2`. -/
 theorem integral_log_two_sinh :

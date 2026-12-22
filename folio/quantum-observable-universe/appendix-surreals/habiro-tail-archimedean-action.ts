@@ -22,6 +22,7 @@ export default proposition({
     "zagier-dilogarithm",
     "crew2023",
     "garoufalidis-wheeler-modular",
+    "andersen-hansen2006",
     "lovejoy-osburn",
   ],
   uses: ["def:ecalle-borel-resummation"],

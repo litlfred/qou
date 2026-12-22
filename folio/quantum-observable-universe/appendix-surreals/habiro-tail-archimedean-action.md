@@ -2,9 +2,10 @@ Let $S(q) = \sum_{n\ge 0} \prod_{j=1}^{n}(1-q^{j})(1-q^{-j})$ be the $4_1$
 Kashaev–Habiro cyclotomic tail, evaluated at real $q = e^{t}$ (the archimedean
 $\rho_\infty$ face). Then:
 
-1. $S$ is **bar-even**: $S(q) = S(q^{-1})$, since each factor
-   $(1-q^{j})(1-q^{-j})$ is invariant under $q \leftrightarrow q^{-1}$.
-2. $S$ is alternating: $(1-q^{j})(1-q^{-j}) = -4\sinh^{2}(jt/2)$. Its action
+1. $S$ is **bar-even**: $S(q) = S(q^{-1})$ summand by summand, since each factor
+   $(1-q^{j})(1-q^{-j})$ is invariant under $q \leftrightarrow q^{-1}$. (At real
+   $q \ne 1$ the series diverges, so this is an identity of formal sums.)
+2. For $t \ne 0$ the summands of $S$ alternate in sign: $(1-q^{j})(1-q^{-j}) = -4\sinh^{2}(jt/2)$. Its action
    $$
      A_0 \;:=\; -4\int_{0}^{\ln\varphi}\ln\!\bigl(2\sinh s\bigr)\,ds \;=\; \frac{\pi^{2}}{5},
    $$
@@ -14,7 +15,8 @@ The integral is the optimal-truncation (minimal-term) action of $S$: the terms o
 $S$ shrink while $2\sinh(nt/2) < 1$, so the minimal term sits at
 $nt/2 \approx \mathrm{arcsinh}(1/2) = \ln\varphi$ and has size $e^{-A_0/t}$ to leading
 order as $t \to 0$. The proof explains this reading; the claim of item 2 is the
-value of the integral.
+value of the integral. The remarks below place this value in the literature and are
+not part of the claim.
 
 The evaluation reduces to the golden-ratio Landen dilogarithm value
 $\mathrm{Li}_2(\varphi^{-2}) = \pi^{2}/15 - \ln^{2}\varphi$, one of the classical
@@ -29,10 +31,15 @@ identity ($\pi^2/100$ as the real part of $\mathrm{Li}_2$ at a root of a quartic
 **Two faces of the same quantum object.** The $4_1$ quantum dilogarithm admits two
 distinct archimedean evaluations, which do not coincide:
 
-| Face | Evaluation | Trace field | Resurgent action |
+| Face | Evaluation | Trace field | Action |
 |------|-----------|-------------|------------------|
-| Geometric / state-integral | Faddeev $\Phi_b$ at the :refterm[aether]{#aether} $b$ (root-of-unity / Kashaev) | $\mathbb{Q}(\sqrt{-3})$ | $\mathrm{Vol}(4_1)/\pi \approx 0.646$ |
+| Geometric / state-integral | Faddeev $\Phi_b$ at the :refterm[aether]{#aether} $b$ (root-of-unity / Kashaev) | $\mathbb{Q}(\sqrt{-3})$ | $\mathrm{Vol}(4_1) \approx 2.030$ |
 | Archimedean $\rho_\infty$ | real-$q$ Habiro tail $S(q)$ | $\mathbb{Q}(\sqrt5)$ | $\pi^{2}/5 \approx 1.974$ |
+
+Both actions are measured against the same variable $t = \ln q$. At the root of unity
+$t = 2\pi i/N$, $|t|$ times the logarithm of the Kashaev invariant of $4_1$ tends to
+$\mathrm{Vol}(4_1)$ as $N \to \infty$ \cite{andersen-hansen2006}; at real $t$, $-|t|$ times
+the logarithm of the minimal term tends to $A_0$ as $t \to 0$.
 
 The classical dilogarithm $\mathrm{Li}_2$ is the semiclassical ($b\to 0$) leading
 term of $\Phi_b$ in both cases, but at different arguments — the geometric shape
@@ -93,9 +100,10 @@ asymmetric $q > 1$ versus $q < 1$ optimal-truncation actions. Unlike bar-evennes
 the golden-ratio action $\pi^2/5$ is specific to the $m = p = 1$ base case where
 $C_{K(1,-1),n}(q) = 1$: on the $q > 1$ ray of $K(2,-1) = 6_1^*$ (equivalently
 $q < 1$ of $6_1$) the $q^{n_1^2 + n_1}$ weight shifts the dilogarithm saddle to
-$\mathbb{Q}(\sqrt{2})$ at $e^{u^*} = 1 + 1/\sqrt{2}$, giving the exact octagonal
-action $\pi^2/8$, whereas the $q > 1$ ray of $6_1$ ($A_0^+ \approx 1.6433$) and
-the amphichiral knot $8_3 = K(2,-2)$ ($A_0 \approx 0.9913$, distinct from
-$\mathrm{Vol}(8_3)/\pi \approx 1.6648$) are governed by a quartic inner saddle
-whose optimal-truncation actions are $\mathbb{Q}$-linearly independent of $\pi^2$
-up to norm $10^4$.
+$\mathbb{Q}(\sqrt{2})$ at $e^{u^*} = 1 + 1/\sqrt{2}$, where the action agrees with
+$\pi^2/8$ to $70$ digits. On the $q > 1$ ray of $6_1$ the inner saddle $z$ solves
+$z^2 + (1 - e^{-u})z = 1$ and the action is $A_0^+ \approx 1.5732$; for the
+amphichiral knot $8_3 = K(2,-2)$ it is $A_0 \approx 0.9677$, distinct from
+$\mathrm{Vol}(8_3) \approx 5.2387$. These values are numerical. A search finds no
+integer relation between either of the last two and $\pi^2$ with coefficients up to
+$10^4$.
