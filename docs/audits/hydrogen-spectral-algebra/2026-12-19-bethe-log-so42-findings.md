@@ -163,7 +163,7 @@ Here F_L is a rational function of k, and the gap is at most 8ρ^L(L+1)!/((k−1
 
 **Result** (K = 200, L = 24, 6 s). The remainder bound is 7.9e-51, and
 ln k₀(1S) ∈ [2.984128555765497610759777090013797969975180566 ± 1.7e-46].
-This agrees with the corrected so(4,2) value to 7.3e-33 and with the 90-digit series value above. It assumes the identity ln k₀(1S) = 2 + 4 ln 2 + Σ t_k (previous section). The bound certifies the sum, not that identity.
+This agrees with the corrected so(4,2) value to 7.3e-33 and with the 90-digit series value above. The regularisation that gives 2 + 4 ln 2 + Σ t_k is proved in Lean (`one_s_series_identity`). What the bound does not cover is the link from the so(4,2) double integral to the series Σ_k f_k, which is still open; the 7.3e-33 agreement with the so(4,2) value is a check of that link, not a proof.
 
 The three numerical cross-checks (PSLQ, quadrature, Levin for nS) are retired to fsh-guts. Their numbers stay in this document.
 
@@ -240,11 +240,11 @@ summable, so on [ε, 1] the sum and the integral may be exchanged. In Lean: `f1S
 `bound_summable` and `termwise_on_eps` (via Mathlib's
 `intervalIntegral.hasSum_integral_of_dominated_convergence`), sorry-free.
 
-What is still open in Lean is the ε → 0 limit. Near y = 0 the series is not absolutely integrable
+The ε → 0 limit is now proved in Lean (`one_s_series_identity`, OneSSeriesIdentity.lean, sorry-free); the plan it followed is kept here. Near y = 0 the series is not absolutely integrable
 (Σ_k f_k/y ~ 1/y), and the constant 2 + 4 ln 2 comes from the scaling f_k(y)/y ≈ k·g(ky),
 g(t) = 16e^{−4t}(1−2t), through the Riemann sum Σ_k (2 − G(kε))/k → −2 ln(4ε) − 2. A proof needs
 (i) an error bound |f_k(y)/y − k g(ky)| ≤ C·k·(ky)²·e^{−cky}/k-type, uniform for ky bounded, and
-(ii) the Riemann-sum lemma for G. Neither is derived to Lean standard yet. For N ≥ 2 the
+(ii) the Riemann-sum lemma for G. Both are now in Lean (`error_tendsto_zero`, `riemann_sum_limit_T`). For N ≥ 2 the
 principal-value terms k < N need separate handling as well.
 
 ### r_N for every N in Lean (proved)
@@ -272,17 +272,16 @@ in Lean.
 **Change of variables now in Lean too.** `g1S_cov` proves ∫₀¹ f_k(y) dy/y = k·∫₀¹ w^{2k−3}(1+w)³(w²−a)/(w+a) dw
 (Mathlib `integral_comp_mul_deriv'` with y = (1−w)/(1+w)), and `I1S_closed` combines it with
 `Ik_integral`. So for 1S, every series term I_k is proved, from its definition as an integral, to be
-an explicit rational plus a rational multiple of ln(2k/(k−1)). Sorry-free. What remains open in Lean
-for the 1S identity is only the ε → 0 limit (the constant 2 + 4 ln 2) and the link from the so(4,2)
-double integral to Σ_k f_k.
+an explicit rational plus a rational multiple of ln(2k/(k−1)). Sorry-free. The ε → 0 limit is now proved as well (`one_s_series_identity`); what remains open
+for the 1S identity is only the link from the so(4,2) double integral to Σ_k f_k.
 
 **The constant's Riemann sum is exact, and in Lean.** With G(t) = 2 − 2e^{−4t} + 8te^{−4t},
 Σ_{k≥1} (2 − G(kε))/k = −2 ln(1 − e^{−4ε}) − 8ε e^{−4ε}/(1 − e^{−4ε}) exactly (a log series plus
 a geometric series; `riemann_sum_closed`), and this plus 2 ln(4ε) tends to −2 as ε → 0⁺
 (`riemann_sum_limit`). Both sorry-free. This is the source of 2 + 4 ln 2.
 
-Remaining for the 1S identity in Lean: the error lemma
+The error lemma, now proved in Lean (`error_tendsto_zero`):
 Σ_k ∫₀^ε |f_k(y)/y − 16e^{−4ky}(1 − 2ky)| dy → 0. Derivation: with q = ((1−y)/(1+y))²,
 f_k/y = 16·(k/(k−y))·q^k·(1+y)^{−3}(1−y)^{−3}·(y² − 2ky + 1)·(1−y²)… and −4y − cy³ ≤ ln q ≤ −4y on
 [0, ½], so each difference is ≤ C·e^{−4ky}(y + ky³)(1 + ky); summing over k gives a bounded
-integrand, so the error is O(ε). The bound on ln q and the bookkeeping are not yet in Lean.
+integrand, so the error is O(ε).

@@ -22,8 +22,9 @@ E = rho_max^L 8 (L+1)! / (2K (L+1) (2K-1)^(L+1)) is an exact rational.
 
 Arithmetic: exact rationals (sympy) for every identity; arb ball arithmetic (python-flint), which is
 certified, for the logarithms, zeta and digamma values. No floating point, no quadrature, no series
-acceleration. The identity ln k0(1S) = 2 + 4 ln 2 + sum t_k itself is checked here only against the
-so(4,2) value (a separate route); its regularisation is derived in the findings doc, not proved here."""
+acceleration. The regularisation giving 2 + 4 ln 2 + sum t_k is proved in Lean (one_s_series_identity); the
+link from the so(4,2) double integral to the series is still open and is checked here only
+numerically, against the so(4,2) value (a separate route)."""
 import json, math, os, sys
 from fractions import Fraction as Fr
 import sympy as sp
