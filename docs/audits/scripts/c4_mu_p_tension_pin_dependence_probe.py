@@ -54,7 +54,7 @@ from pathlib import Path
 
 from mpmath import clsin, mp, mpf, nstr, pi
 
-mp.dps = 60
+_WORK_DPS = 60
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "computations"))
@@ -62,17 +62,17 @@ from exact_algebraic import certified_real_root  # noqa: E402
 
 # ── Inlined constants (provenance) ─────────────────────────────────────
 # CODATA 2022 / repo experimental_constants + codata_constants, verbatim:
-M_E = mpf("0.51099895069")                    # m_e (MeV), experimental_constants.M_E_MEV
-M_P = mpf("938.272088160000000000000000000000000000000000000000000000000021")  # codata_constants.M_P_MEV_VALIDATION
-M_MU = mpf("105.658375500000000000000000000000000000000000000000000000000004")  # codata_constants.M_MU_MEV_VALIDATION
-# Vol(4₁) = 2·Λ(π/3) = 2·Cl₂(π/3) (figure-eight complement volume), computed
-# from mpmath's Clausen function; matches q_parameter.vol_4_1_at(60) to 55 dps.
-with mp.workdps(60):
+with mp.workdps(max(_WORK_DPS, mp.dps)):
+    M_E = mpf("0.51099895069")                    # m_e (MeV), experimental_constants.M_E_MEV
+    M_P = mpf("938.272088160000000000000000000000000000000000000000000000000021")  # codata_constants.M_P_MEV_VALIDATION
+    M_MU = mpf("105.658375500000000000000000000000000000000000000000000000000004")  # codata_constants.M_MU_MEV_VALIDATION
+    # Vol(4₁) = 2·Λ(π/3) = 2·Cl₂(π/3) (figure-eight complement volume), computed
+    # from mpmath's Clausen function; matches q_parameter.vol_4_1_at(60) to 55 dps.
     VOL_4_1 = +(2 * clsin(2, pi / 3))
 
-# production companion coefficients (held fixed; each is ~1e2/1e4× smaller
-# than the u⁴ term so they do not affect the argument)
-C5, C6 = mpf(4), mpf(-29)
+    # production companion coefficients (held fixed; each is ~1e2/1e4× smaller
+    # than the u⁴ term so they do not affect the argument)
+    C5, C6 = mpf(4), mpf(-29)
 
 
 def qint(q, n):
@@ -97,6 +97,11 @@ def exact_c4(q):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.dps)):
+        return _main()
+
+
+def _main():
     # the two legitimate q₀ pins (sdx8: closed form for q_muon; certified polynomial cut for q_proton)
     # M_E * VOL_4_1 / ((q - 1)/q)^2 = M_MU  <=>  1 - 1/q = sqrt(M_E * VOL_4_1 / M_MU)
     q_muon = mpf(1) / (mpf(1) - mp.sqrt(M_E * VOL_4_1 / M_MU))

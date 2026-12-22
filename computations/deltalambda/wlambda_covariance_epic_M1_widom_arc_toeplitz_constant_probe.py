@@ -35,7 +35,7 @@ flagged in the audit). scope-(a); NO float64 (mpmath.mpf). Gap qou-k5r5 OPEN.
 from __future__ import annotations
 import mpmath as mp
 
-mp.mp.dps = 60
+_WORK_DPS = 60
 
 # the target constant  c = (1/12) ln 2 + 3 zeta'(-1)
 C_TARGET = mp.log(2) / 12 + 3 * mp.zeta(-1, derivative=1)
@@ -66,6 +66,11 @@ def ln_det_arc_toeplitz(n, theta0):
 
 
 def main():
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main():
     theta0 = mp.pi / 2      # clean choice: sin(theta0/2)=cos(theta0/2)=1/sqrt(2)
     print(f"# Widom arc-Toeplitz constant check; theta0=pi/2; dps={mp.mp.dps}; NO float64")
     print(f"# target c = (1/12)ln2 + 3 zeta'(-1) = {mp.nstr(C_TARGET, 12)}")

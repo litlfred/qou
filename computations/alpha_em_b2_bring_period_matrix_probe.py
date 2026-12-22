@@ -68,7 +68,6 @@ _sc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_sc)
 
 set_compute_dps(80)
-mp.mp.dps = 80
 
 # [braden-disney-hogg-2022] published j-invariant conditions (bean qou-1twx)
 J_TAU_BDH = -mp.mpf(29) ** 3 * mp.mpf(5) / mp.mpf(2) ** 5   # −29³·5/2⁵
@@ -101,7 +100,11 @@ def solve_j_on_halfline(target, y_lo, y_hi, re_line=None):
 
 
 def main() -> int:
-    mp.mp.dps = 80
+    with mp.workdps(max(80, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     upstream_records: list = []
     scalar_c_doc = record_upstream(
         _HERE / "alpha-em-b2-scalar-c.witness.json", upstream_records)
