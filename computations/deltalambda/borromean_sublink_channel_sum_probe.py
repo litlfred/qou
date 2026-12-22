@@ -189,7 +189,10 @@ def main():
     q0 = Q_MP
 
     # ── target context (0 fit; reported, never inverted into any derivation) ──
-    MU3 = 0.4708      # AdditiveResidualSimplex #4320 (MeV)
+    _simplex_w = json.loads(
+        (HERE / "deltalambda-kappa-interface-residual-simplex.witness.json").read_text(encoding="utf-8")
+    )
+    MU3 = float(_simplex_w["results"]["exact_simplex_decomposition"]["mu3_triangle_3body"])  # AdditiveResidualSimplex #4320 (MeV)
     C3_LIFTED = 0.297  # #4364 H₉ cabled-Borromean complete finite-type sum (MeV)
     R_STAR = MU3 / C3_LIFTED
 

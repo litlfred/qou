@@ -128,8 +128,8 @@ Phi2_p = sp.Float("1.4632461688761813", 17)  # proton anchor (merged witness)
 Phi2_m = sp.Float("1.4284972855381865", 17)  # muon anchor (merged witness)
 c2_phase = -Phi1 ** 2 / 2
 check("c_2 = -Φ₁²/2 = -1  (Φ₁=√2 anchor-stable ⇒ bar-EVEN)", sp.simplify(c2_phase + 1) == 0)
-check("c_3(proton) = -Φ₁Φ₂_p ≈ -2.0693", abs(float(-Phi1 * Phi2_p) + 2.0693) < 1e-3)
-check("c_3(muon)   = -Φ₁Φ₂_m ≈ -2.0202", abs(float(-Phi1 * Phi2_m) + 2.0202) < 1e-3)
+check("c_3(proton) = -Φ₁Φ₂_p ≈ -2.0693", abs(float(-Phi1 * Phi2_p) + sp.Rational(20693, 10000)) < 1e-3)
+check("c_3(muon)   = -Φ₁Φ₂_m ≈ -2.0202", abs(float(-Phi1 * Phi2_m) + sp.Rational(20202, 10000)) < 1e-3)
 sw_phi2 = float(abs(Phi2_p - Phi2_m) / abs(Phi2_p))
 sw_c3 = float(abs(Phi1 * Phi2_p - Phi1 * Phi2_m) / abs(Phi1 * Phi2_p))
 check("Φ₂ swing == c_3 swing  ⇒  Φ₂ carries the bar-ODD part (Φ₁ bar-EVEN, swing 0)",

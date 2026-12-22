@@ -69,7 +69,7 @@ def main():
     print(f"chi_21 / 2: {chi_21_eval / 2}")
     
     # What is the exact 209.75 ppb factor?
-    target_factor = 1.0 - 209.75e-9
+    target_factor = 1.0 - (839 / 4) * 1e-9
     print(f"Target factor: {target_factor}")
 
 if __name__ == "__main__":

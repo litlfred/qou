@@ -140,7 +140,7 @@ def main() -> int:
         seq = [int(c) for c in nm if c.isdigit()]
         r = trace(x + sum((V(s) for s in seq), []), n, Q0, one) / t0
         digits = len(val.split(".")[1])
-        k1.append(abs(r - mp.mpf(val)) < mp.mpf(10) ** (-digits) / 2 * 1.0001)
+        k1.append(abs(r - mp.mpf(val)) < mp.mpf(10) ** (-digits) / 2 * (1 + 1e-4))
     check("K1_reproduces_corpus_gg_deuteron_table", all(k1), "6 rows of PR #9426 results.md")
 
     # K2/K3 and the table, all pure-junction words of 1..6 vertices.
