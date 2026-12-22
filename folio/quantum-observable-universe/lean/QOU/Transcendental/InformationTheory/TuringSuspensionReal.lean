@@ -1,6 +1,6 @@
 import Mathlib.Topology.Instances.Real.Lemmas
 import Mathlib.Topology.Metrizable.Urysohn
-import QOU.InformationTheory.TuringSuspension
+import QOU.Transcendental.InformationTheory.TuringSuspension
 
 /-!
 # A Turing-complete real flow on a compact metrizable space

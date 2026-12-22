@@ -1,5 +1,5 @@
-import QOU.InformationTheory.ReversibleHistoryMap
-import QOU.InformationTheory.SuspensionFlow
+import QOU.Transcendental.InformationTheory.ReversibleHistoryMap
+import QOU.Transcendental.InformationTheory.SuspensionFlow
 import QOU.InformationTheory.UniversalTuringMachine
 
 /-!

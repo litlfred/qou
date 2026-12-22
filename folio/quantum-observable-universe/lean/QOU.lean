@@ -1741,14 +1741,14 @@ import QOU.InformationTheory.QGeometricLanglands
 import QOU.InformationTheory.QouPNeqNp
 import QOU.InformationTheory.QuantumComputationalUniversality
 import QOU.InformationTheory.ReebTuringClassical
-import QOU.InformationTheory.ReversibleHistoryMap
+import QOU.Transcendental.InformationTheory.ReversibleHistoryMap
 import QOU.InformationTheory.SkeinGradeConnective
 import QOU.InformationTheory.SkeinShadowConjInvariance
 import QOU.InformationTheory.SkeinSurrealGrade
 import QOU.InformationTheory.SurrealBudgetGrade
-import QOU.InformationTheory.SuspensionFlow
+import QOU.Transcendental.InformationTheory.SuspensionFlow
 import QOU.InformationTheory.ToffoliAllOrderingsConeAndRadical
-import QOU.InformationTheory.TuringSuspension
+import QOU.Transcendental.InformationTheory.TuringSuspension
 import QOU.InformationTheory.UniversalTuringMachine
 import QOU.InformationTheory.WeylCentre
 import QOU.InformationTheory.WordEvalCost
