@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 103318,
+ "pages": 103734,
  "unresolved": [
   {
    "page": "en/python-api/qou_substrate/particles.html",
@@ -13,6 +13,118 @@
   {
    "page": "en/python-api/qou_substrate/particles.html",
    "href": "../lean/qou/m/BraidKnotOctonion.BraidGroupNStrand/#QOU.BraidKnot.borromeanBraidWord3"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-0/index.html",
+   "href": "../../ar/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-0/index.html",
+   "href": "../../en/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-0/index.html",
+   "href": "../../en/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-0/index.html",
+   "href": "../../es/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-0/index.html",
+   "href": "../../fr/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-0/index.html",
+   "href": "../../ru/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-0/index.html",
+   "href": "../../zh/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-i/index.html",
+   "href": "../../ar/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-i/index.html",
+   "href": "../../en/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-i/index.html",
+   "href": "../../en/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-i/index.html",
+   "href": "../../es/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-i/index.html",
+   "href": "../../fr/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-i/index.html",
+   "href": "../../ru/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-i/index.html",
+   "href": "../../zh/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-ii/index.html",
+   "href": "../../ar/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-ii/index.html",
+   "href": "../../en/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-ii/index.html",
+   "href": "../../en/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-ii/index.html",
+   "href": "../../es/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-ii/index.html",
+   "href": "../../fr/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-ii/index.html",
+   "href": "../../ru/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-ii/index.html",
+   "href": "../../zh/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-iii/index.html",
+   "href": "../../ar/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-iii/index.html",
+   "href": "../../en/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-iii/index.html",
+   "href": "../../en/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-iii/index.html",
+   "href": "../../es/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-iii/index.html",
+   "href": "../../fr/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-iii/index.html",
+   "href": "../../ru/quantum-observable-universe/index.html"
+  },
+  {
+   "page": "en/quantum-observable-universe/vol-iii/index.html",
+   "href": "../../zh/quantum-observable-universe/index.html"
   },
   {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
@@ -117,6 +229,10 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/def-vertex-factor/index.html",
    "href": "../../../../../en/lean/QOU/Nuclear/GibbsVertexState.lean"
+  },
+  {
+   "page": "v0/papers/quantum-observable-universe/blocks/prop-ckm-fibre-is-h1-multiplicity-plane/index.html",
+   "href": "../../../../../en/quantum-observable-universe/transcription-fibre-rank-two.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prop-cpt-d6-d7-d8-closure/index.html",
@@ -1309,6 +1425,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-1303.0720v2/"
   },
   {
+   "page": "en/cat-harness/library/qou/arxiv-1303.1856v6/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-1303.1856v6/"
+  },
+  {
    "page": "en/cat-harness/library/qou/arxiv-1303.5278v1/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-1303.5278v1/"
   },
@@ -2017,6 +2137,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2006.02042v1/"
   },
   {
+   "page": "en/cat-harness/library/qou/arxiv-2007.08280v4/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2007.08280v4/"
+  },
+  {
    "page": "en/cat-harness/library/qou/arxiv-2007.10190v2/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2007.10190v2/"
   },
@@ -2321,6 +2445,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2305.16769v3/"
   },
   {
+   "page": "en/cat-harness/library/qou/arxiv-2305.18229v1/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2305.18229v1/"
+  },
+  {
    "page": "en/cat-harness/library/qou/arxiv-2306.13098v2/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2306.13098v2/"
   },
@@ -2573,6 +2701,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2604.05244v1/"
   },
   {
+   "page": "en/cat-harness/library/qou/arxiv-2604.06806v1/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2604.06806v1/"
+  },
+  {
    "page": "en/cat-harness/library/qou/arxiv-2604.16077v1/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2604.16077v1/"
   },
@@ -2611,6 +2743,10 @@
   {
    "page": "en/cat-harness/library/qou/arxiv-2607.29018v1/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2607.29018v1/"
+  },
+  {
+   "page": "en/cat-harness/library/qou/arxiv-2608.06005v2/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-2608.06005v2/"
   },
   {
    "page": "en/cat-harness/library/qou/arxiv-2608.15898v1/index.html",
@@ -3435,6 +3571,10 @@
   {
    "page": "en/cat-harness/library/qou/arxiv-physics-0203048v1/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-physics-0203048v1/"
+  },
+  {
+   "page": "en/cat-harness/library/qou/arxiv-physics-0406015v1/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/cat-harness/library/qou/arxiv-physics-0406015v1/"
   },
   {
    "page": "en/cat-harness/library/qou/arxiv-physics-0508177v1/index.html",
@@ -11581,6 +11721,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-1303.0720v2/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/library/arxiv-1303.1856v6/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-1303.1856v6/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/library/arxiv-1303.5278v1/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-1303.5278v1/"
   },
@@ -12289,6 +12433,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2006.02042v1/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/library/arxiv-2007.08280v4/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2007.08280v4/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/library/arxiv-2007.10190v2/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2007.10190v2/"
   },
@@ -12593,6 +12741,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2305.16769v3/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/library/arxiv-2305.18229v1/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2305.18229v1/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/library/arxiv-2306.13098v2/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2306.13098v2/"
   },
@@ -12845,6 +12997,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2604.05244v1/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/library/arxiv-2604.06806v1/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2604.06806v1/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/library/arxiv-2604.16077v1/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2604.16077v1/"
   },
@@ -12883,6 +13039,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/library/arxiv-2607.29018v1/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2607.29018v1/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/library/arxiv-2608.06005v2/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-2608.06005v2/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/library/arxiv-2608.15898v1/index.html",
@@ -13707,6 +13867,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/library/arxiv-physics-0203048v1/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-physics-0203048v1/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/library/arxiv-physics-0406015v1/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/library/arxiv-physics-0406015v1/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/library/arxiv-physics-0508177v1/index.html",
@@ -14973,6 +15137,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/aitken1956/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/alber2026-so42-lamb-shifts-decay-rates/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/alber2026-so42-lamb-shifts-decay-rates/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/alberts2002/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/alberts2002/"
   },
@@ -15311,6 +15479,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/ash-stevens1986/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/ash-stevens1986/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/ashcroft-mermin1976/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/ashcroft-mermin1976/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/ashtekar-baez-corichi-krasnov-1998/index.html",
@@ -15865,6 +16037,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/bethe1936/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/bethe1947/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/bethe1947/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/bettin-conrey2013/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/bettin-conrey2013/"
   },
@@ -16397,6 +16573,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/bradshaw-tsai2018survey/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/bragg-bragg1913/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/bragg-bragg1913/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/bralic1980/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/bralic1980/"
   },
@@ -16715,6 +16895,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/calegari-morrison-snyder2011/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/calegari-morrison-snyder2011/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/calmet-fritzsch2002/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/calmet-fritzsch2002/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/can-qcdsf-2025/index.html",
@@ -17171,6 +17355,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/comes2011/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/comes2011/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/commelin-habegger-huber-exponential-periods/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/commelin-habegger-huber-exponential-periods/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/condon-shortley1935/index.html",
@@ -17769,6 +17957,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/dirac1939/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/dirac1958/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/dirac1958/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/divizio-ramis-sauloy-zhang/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/divizio-ramis-sauloy-zhang/"
   },
@@ -18095,6 +18287,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/eichhorn-held2018/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/eichhorn-held2018/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/eides-grotch-shelyuto2001-light-hydrogenlike/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/eides-grotch-shelyuto2001-light-hydrogenlike/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/eides2001/index.html",
@@ -18597,12 +18793,20 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/frenkel2020/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/fresan-jossen-exponential-motives/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/fresan-jossen-exponential-motives/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/freyd-etal1985/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/freyd-etal1985/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/friedl-vidussi2010/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/friedl-vidussi2010/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/friedrich-knipping-laue1912/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/friedrich-knipping-laue1912/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/frigerio2006/index.html",
@@ -20173,6 +20377,14 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/jensen-nenciu2006b/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/jentschura-etal2005-rydberg-shifts/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/jentschura-etal2005-rydberg-shifts/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/jentschura-mohr2005-bethe-log-rydberg/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/jentschura-mohr2005-bethe-log-rydberg/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/jentschura-nandori2014/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/jentschura-nandori2014/"
   },
@@ -21037,6 +21249,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/lagarias2010/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/lagarias2013-euler-constant/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/lagarias2013-euler-constant/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/lakshmibai-seshadri1991/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/lakshmibai-seshadri1991/"
   },
@@ -21655,6 +21871,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/maclane1971/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/maclane1971/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/maclay2023-hydrogen-so42-radiative-shifts/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/maclay2023-hydrogen-so42-radiative-shifts/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/madelung1927/index.html",
@@ -23861,6 +24081,10 @@
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/sniady2006asymptotics/"
   },
   {
+   "page": "en/folio-assistant-core/bibliography/references/snodgrass2026-periods-e-operators/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/snodgrass2026-periods-e-operators/"
+  },
+  {
    "page": "en/folio-assistant-core/bibliography/references/snyder-tingley-2009-half-twist/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/snyder-tingley-2009-half-twist/"
   },
@@ -24355,6 +24579,10 @@
   {
    "page": "en/folio-assistant-core/bibliography/references/ulbrich1990/index.html",
    "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/ulbrich1990/"
+  },
+  {
+   "page": "en/folio-assistant-core/bibliography/references/uzan2011/index.html",
+   "href": "https://litlfred.github.io/qou/branches/claude-project-thread-7qhxct/en/folio-assistant-core/bibliography/references/uzan2011/"
   },
   {
    "page": "en/folio-assistant-core/bibliography/references/vafa-witten1984/index.html",
@@ -29917,6 +30145,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1303.0720v2/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-1303.1856v6/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1303.1856v6"
+  },
+  {
+   "page": "v0/references/arxiv-1303.1856v6/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-1303.1856v6/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-1303.5278v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-1303.5278v1"
   },
@@ -31309,6 +31545,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2006.02042v1/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-2007.08280v4/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2007.08280v4"
+  },
+  {
+   "page": "v0/references/arxiv-2007.08280v4/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2007.08280v4/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-2007.10190v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2007.10190v2"
   },
@@ -31893,6 +32137,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2305.16769v3/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-2305.18229v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2305.18229v1"
+  },
+  {
+   "page": "v0/references/arxiv-2305.18229v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2305.18229v1/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-2306.13098v2/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2306.13098v2"
   },
@@ -32389,6 +32641,14 @@
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2604.05244v1/manifest.jsonld"
   },
   {
+   "page": "v0/references/arxiv-2604.06806v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2604.06806v1"
+  },
+  {
+   "page": "v0/references/arxiv-2604.06806v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2604.06806v1/manifest.jsonld"
+  },
+  {
    "page": "v0/references/arxiv-2604.16077v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2604.16077v1"
   },
@@ -32467,6 +32727,14 @@
   {
    "page": "v0/references/arxiv-2607.29018v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-2607.29018v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-2608.06005v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2608.06005v2"
+  },
+  {
+   "page": "v0/references/arxiv-2608.06005v2/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-2608.06005v2/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-2608.15898v1/index.html",
@@ -34107,6 +34375,14 @@
   {
    "page": "v0/references/arxiv-physics-0203048v1/index.html",
    "href": "https://litlfred.github.io/qou/v0/library/arxiv-physics-0203048v1/manifest.jsonld"
+  },
+  {
+   "page": "v0/references/arxiv-physics-0406015v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-physics-0406015v1"
+  },
+  {
+   "page": "v0/references/arxiv-physics-0406015v1/index.html",
+   "href": "https://litlfred.github.io/qou/v0/library/arxiv-physics-0406015v1/manifest.jsonld"
   },
   {
    "page": "v0/references/arxiv-physics-0508177v1/index.html",
@@ -36034,6 +36310,6 @@
   }
  ],
  "content": [],
- "diagrams": 177,
+ "diagrams": 179,
  "inDiagrams": []
 }

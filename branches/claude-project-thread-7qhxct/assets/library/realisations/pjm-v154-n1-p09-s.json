@@ -66,52 +66,57 @@
   },
   "notListed": {},
   "citedBy": {
-   "files": 21,
+   "files": 24,
    "places": [
     {
      "path": "folio/quantum-observable-universe/brings-surface",
      "files": 5,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/brings-surface"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/brings-surface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/BringsSurface",
      "files": 4,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/QOU/BringsSurface"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/QOU/BringsSurface"
     },
     {
      "path": "folio/quantum-observable-universe/lean/BraidKnotOctonion",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/BraidKnotOctonion"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/BraidKnotOctonion"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/MassTheory",
      "files": 3,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/QOU/MassTheory"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/QOU/MassTheory"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-standard-model",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/appendix-standard-model"
+    },
+    {
+     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
+     "files": 2,
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/predicted-spectra",
      "files": 2,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/predicted-spectra"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/predicted-spectra"
     },
     {
      "path": "folio/quantum-observable-universe/eightfold-way",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/eightfold-way"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/eightfold-way"
     },
     {
      "path": "folio/quantum-observable-universe/lean/MathlibExt",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/MathlibExt"
-    },
-    {
-     "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
-     "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/MathlibExt"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/nuclear-interactions"
     }
    ]
   }

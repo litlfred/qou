@@ -112,37 +112,37 @@
     {
      "path": "folio/quantum-observable-universe/observations",
      "files": 11,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/observations"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/observations"
     },
     {
      "path": "folio/quantum-observable-universe/introduction",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/introduction"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/introduction"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/EightfoldWay",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/QOU/EightfoldWay"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Nuclear",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/QOU/Nuclear"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/QOU/Nuclear"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/Observations",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/QOU/Observations"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/QOU/Observations"
     },
     {
      "path": "folio/quantum-observable-universe/lean/QOU/StandardModel",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/lean/QOU/StandardModel"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/lean/QOU/StandardModel"
     },
     {
      "path": "folio/quantum-observable-universe/nuclear-interactions",
      "files": 1,
-     "href": "https://github.com/litlfred/qou/tree/de7eacda0c51225da54cab6257cfd46701f7f79c/folio/quantum-observable-universe/nuclear-interactions"
+     "href": "https://github.com/litlfred/qou/tree/dbb1e3a6554f31644bf90e9277efe109c8afef58/folio/quantum-observable-universe/nuclear-interactions"
     }
    ]
   }

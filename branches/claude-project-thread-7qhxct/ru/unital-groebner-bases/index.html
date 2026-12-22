@@ -282,6 +282,11 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 .fa-doc h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
 .fa-doc h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
 .fa-doc h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+.fa-doc .fa-part-lead { margin: -1.5rem 0 2.5rem; font-size: 1.05em; }
+.fa-doc .fa-part-page { white-space: nowrap; font-size: .9em; }
+.fa-doc .fa-part-up { font-size: .9em; }
+.fa-doc .fa-part-kind, .fa-doc .fa-part-in { font-size: .85em; opacity: .7; }
+.fa-doc .fa-part-results > li, .fa-doc .fa-part-chapters > li { margin: .35em 0; }
 .fa-doc .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
 .fa-doc h4, .fa-doc h5, .fa-doc h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
 .fa-doc .fa-front { text-align: center; margin: 0 0 2rem; }
@@ -373,11 +378,11 @@ addEventListener("DOMContentLoaded", () => {
 </h1>
     
 <nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/unital-groebner-bases/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/unital-groebner-bases/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/unital-groebner-bases/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/unital-groebner-bases/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/unital-groebner-bases/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/unital-groebner-bases/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 32 of 35 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 31 of 34 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 <p class="fa-downloads">Download the current version: <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf" download type="application/pdf">PDF</a> <a class="fa-pdf-view" href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf" target="_blank" rel="noopener" type="application/pdf" title="View the PDF in your browser" aria-label="View the PDF in your browser (opens in a new tab)"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false" style="vertical-align:-.2em"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.25" fill="none" stroke="currentColor" stroke-width="2"/></svg></a> · <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/unital-groebner-bases/export/">all formats</a> · <a href="https://github.com/litlfred/qou/tree/main/folio/unital-groebner-bases">Source</a></p>
 <div class="fa-front">
 <p class="fa-authors">Frederick Leitner, Robert Pawloski</p>
-<p class="fa-date">2026-12-22 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/de7eacda0c51225da54cab6257cfd46701f7f79c"><code>de7eacda0c5</code></a>)</span></p>
+<p class="fa-date">2026-12-22 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/dbb1e3a6554f31644bf90e9277efe109c8afef58"><code>dbb1e3a6554</code></a>)</span></p>
 </div>
 </div>
 <div class="fa-front-side">
@@ -716,7 +721,7 @@ two sided ideal of <code class="language-math math-inline">A</code> which is gen
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 <p><a id="prf:generator-choice"></a>
-<span class="fa-block-kind">Доказательство</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/prf-generator-choice/" title="This block on its own page">Proof of Lemma 6.</a></strong> Let us set <code class="language-math math-inline">h := h_i</code>, <code class="language-math math-inline">f := f_i</code> to stop the proliferation of subscripts. Then
+<span class="fa-block-kind">Доказательство (Lean verified)</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/prf-generator-choice/" title="This block on its own page">Proof of Lemma 6.</a></strong> Let us set <code class="language-math math-inline">h := h_i</code>, <code class="language-math math-inline">f := f_i</code> to stop the proliferation of subscripts. Then
 since <code class="language-math math-inline">\mathcal{G} = \{ g_{\gamma} \mid \gamma \in \Gamma \}</code> is a Gröbner
 basis, we may write:</p>
 <pre><code class="language-math math-display">h = \sum_{k \in K} \lambda_k u_k \cdot g_{\gamma_k} \cdot v_k \tag{1}</code></pre>
@@ -836,17 +841,46 @@ the computation uses <code class="language-math math-inline">c_1 a_1 + \cdots + 
 an <code class="language-math math-inline">R</code>-module, <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> an admissible system on <code class="language-math math-inline">A</code>. Let <code class="language-math math-inline">I \le A</code> be
 an ideal generated by a <a href="#def:unital">unital</a> set:</p>
 <pre><code class="language-math math-display">\mathcal{G} := \{ g_{\gamma} \mid \gamma \in \Gamma \}</code></pre>
-<p>for some index set <code class="language-math math-inline">\Gamma</code>. If <code class="language-math math-inline">\mathcal{G}</code> is a
-<a href="#def:groebner-basis">Gröbner basis</a> for <code class="language-math math-inline">I</code>, then every
-<a href="#def:s-polynomial"><code class="language-math math-inline">S</code>-polynomial</a> for <code class="language-math math-inline">\mathcal{G}</code> has zero remainder
-under the <a href="#def:division-algorithm">division algorithm</a>, whatever choices the
-algorithm makes.</p>
-<p>The source states Theorem 8 as an equivalence; the converse direction is
-<a href="#conj:buchberger-converse">Conjecture</a>.</p>
+<p>for some index set <code class="language-math math-inline">\Gamma</code>. Then <code class="language-math math-inline">\mathcal{G}</code> is a
+<a href="#def:groebner-basis">Gröbner basis</a> for <code class="language-math math-inline">I</code> if and only if every
+<a href="#def:s-polynomial"><code class="language-math math-inline">S</code>-polynomial</a> for <code class="language-math math-inline">\mathcal{G}</code> reduces to zero under the
+<a href="#def:division-algorithm">division algorithm</a>.</p>
+<p>Here an <code class="language-math math-inline">S</code>-polynomial <code class="language-math math-inline">S</code> <em>reduces to zero</em> when it has a representation</p>
+<pre><code class="language-math math-display">S = \sum_l \lambda_l\, u_l \cdot g_{\gamma_l} \cdot v_l, \qquad
+\lambda_l \in R^{\ast},\ u_l, v_l \in \mathcal{B},\ \gamma_l \in \Gamma,</code></pre>
+<p>with <code class="language-math math-inline">\LM(u_l \cdot g_{\gamma_l} \cdot v_l) \le \LM(S)</code> for every non-zero
+term; this is what a run of the division algorithm that divides by the
+generators and ends with remainder <code class="language-math math-inline">0</code> produces. When <code class="language-math math-inline">\mathcal{G}</code> is a
+Gröbner basis, every run of the division algorithm on an <code class="language-math math-inline">S</code>-polynomial ends
+with remainder <code class="language-math math-inline">0</code>, whatever choices it makes, provided its divisibility test
+compares <code class="language-math math-inline">\LT(u \cdot g \cdot v)</code> as below.</p>
+<p><em>Editorial note (correction to Definitions 3.6 and 5.3 as printed).</em> Here the
+<code class="language-math math-inline">S</code>-polynomials and the divisibility test are formed from the leading terms of
+the products themselves: an <code class="language-math math-inline">S</code>-polynomial is
+<code class="language-math math-inline">S = u \cdot g \cdot v - \lambda'\, u' \cdot g' \cdot v'</code> for products with a
+common leading monomial and
+<code class="language-math math-inline">\LC(u \cdot g \cdot v) = \lambda' \LC(u' \cdot g' \cdot v')</code>, and the
+division algorithm divides <code class="language-math math-inline">f</code> by <code class="language-math math-inline">u \cdot g \cdot v</code> when
+<code class="language-math math-inline">\LT(f) = \lambda \LT(u \cdot g \cdot v)</code> for some <code class="language-math math-inline">\lambda \in R^{\ast}</code>, which
+for a unital <code class="language-math math-inline">\mathcal{G}</code> means that the leading monomials agree. The source forms
+both from <code class="language-math math-inline">\LT(u \cdot \LT(g) \cdot v)</code>. The two agree whenever
+<code class="language-math math-inline">u \cdot \LM(g) \cdot v \ne 0</code> for all <code class="language-math math-inline">g \in \mathcal{G}</code> and <code class="language-math math-inline">u, v \in \mathcal{B}</code>,
+for example when no product of basis elements vanishes, but not in general,
+and with the printed definitions the theorem fails. In
+<code class="language-math math-inline">A = k[x,y]/(x^2)</code> with the degree-lexicographic order, <code class="language-math math-inline">x > y</code>, the set
+<code class="language-math math-inline">\mathcal{G} = \{x + y\}</code> is unital and every <code class="language-math math-inline">S</code>-polynomial of
+Definition 5.3 has a representation as above, yet <code class="language-math math-inline">y^2 = (y - x)(x + y)</code> has
+none, so <code class="language-math math-inline">\mathcal{G}</code> is not a Gröbner basis: <code class="language-math math-inline">x \cdot \LT(x + y) = 0</code> while
+<code class="language-math math-inline">x \cdot (x + y) = xy</code>. With the products' own leading terms the
+<code class="language-math math-inline">S</code>-polynomial <code class="language-math math-inline">y \cdot g - x \cdot g = y^2</code> does not reduce to zero, as the
+theorem says. In <code class="language-math math-inline">A = k[x,y,z]/(x^2, xy)</code> with <code class="language-math math-inline">z > x > y</code>, the unital
+Gröbner basis <code class="language-math math-inline">\{x + y,\ z^3 + y^2,\ z^3\}</code> has the <code class="language-math math-inline">S</code>-polynomial <code class="language-math math-inline">y^2</code>, which
+no <code class="language-math math-inline">\LT(g)</code> divides in the sense of Definition 3.6, although
+<code class="language-math math-inline">y \cdot (x + y) = y^2</code>.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 <p><a id="prf:buchberger"></a>
-<span class="fa-block-kind">Доказательство (Lean verified)</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/prf-buchberger/" title="This block on its own page">Proof of Theorem 8.</a></strong> Let <code class="language-math math-inline">S</code> be an <code class="language-math math-inline">S</code>-polynomial for <code class="language-math math-inline">\mathcal{G}</code>, say
+<span class="fa-block-kind">Доказательство (Lean verified)</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/prf-buchberger/" title="This block on its own page">Proof of Theorem 8.</a></strong> <strong>Gröbner basis implies zero remainder.</strong> Let <code class="language-math math-inline">S</code> be an <code class="language-math math-inline">S</code>-polynomial for <code class="language-math math-inline">\mathcal{G}</code>, say
 <code class="language-math math-inline">S = \lambda\, u \cdot g \cdot v - \lambda'\, u' \cdot g' \cdot v'</code> with
 <code class="language-math math-inline">g, g' \in \mathcal{G}</code> and <code class="language-math math-inline">u, u', v, v' \in \mathcal{B}</code>. Both terms are
 multiples of generators, so <code class="language-math math-inline">S \in I</code>.</p>
@@ -877,26 +911,49 @@ leading monomial of no such product. This contradiction shows <code class="langu
 <p>The argument used only that <code class="language-math math-inline">S \in I</code>, so every element of <code class="language-math math-inline">I</code> has zero
 remainder in every run of the algorithm; the <code class="language-math math-inline">S</code>-polynomials are the case the
 statement names.</p>
-</div>
-<div class="fa-block fa-block-conjecture" markdown="1">
-<p><a id="conj:buchberger-converse"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#conjecture" title="Every гипотеза 2.19 in this document">Гипотеза 2.19</a> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/conj-buchberger-converse/" title="This block on its own page">Theorem 8 (Buchberger), converse direction.</a></strong> Let <code class="language-math math-inline">R</code> be a commutative ring with unity, <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra which is free as
-an <code class="language-math math-inline">R</code>-module, <code class="language-math math-inline">(\mathcal{B},&#x3C;)</code> an admissible system on <code class="language-math math-inline">A</code>, and <code class="language-math math-inline">I \le A</code> an
-ideal generated by a <a href="#def:unital">unital</a> set
-<code class="language-math math-inline">\mathcal{G} = \{ g_\gamma \mid \gamma \in \Gamma \}</code>. If all
-<a href="#def:s-polynomial"><code class="language-math math-inline">S</code>-polynomials</a> for <code class="language-math math-inline">\mathcal{G}</code> have zero remainder
-under the <a href="#def:division-algorithm">division algorithm</a>, then <code class="language-math math-inline">\mathcal{G}</code> is
-a <a href="#def:groebner-basis">Gröbner basis</a> for <code class="language-math math-inline">I</code>.</p>
-<p>Together with <a href="#thm:buchberger">Theorem 8</a> this is the equivalence stated in
-<span class="cite" data-keys="leitnerpawloski2004">[<a href="../../en/folio-assistant-core/bibliography/references/leitnerpawloski2004/">Leitner and Pawloski 2004</a>]</span>, Theorem 8.</p>
+<p><strong>Zero remainder implies Gröbner basis.</strong> Now suppose every <code class="language-math math-inline">S</code>-polynomial
+reduces to zero. For <code class="language-math math-inline">a</code> a monomial (or <code class="language-math math-inline">a = -\infty</code>), write <code class="language-math math-inline">L(a)</code> for the
+<code class="language-math math-inline">R</code>-span of the products <code class="language-math math-inline">u \cdot g \cdot v</code> (<code class="language-math math-inline">g \in \mathcal{G}</code>,
+<code class="language-math math-inline">u, v \in \mathcal{B}</code>) that are zero or have leading monomial at most <code class="language-math math-inline">a</code>.
+Every element of <code class="language-math math-inline">I</code> lies in some <code class="language-math math-inline">L(a)</code>, since it is a finite combination of
+such products. A representation as in the
+<a href="#def:groebner-basis">definition of a Gröbner basis</a> is exactly the statement
+<code class="language-math math-inline">h \in L(\LM(h))</code>. We show, by well-founded induction on <code class="language-math math-inline">a</code>, that every
+<code class="language-math math-inline">h \in L(a)</code> lies in <code class="language-math math-inline">L(\LM(h))</code>.</p>
+<p>Always <code class="language-math math-inline">\LM(h) \le a</code>: a monomial above <code class="language-math math-inline">a</code> has coefficient zero in every term.
+If <code class="language-math math-inline">\LM(h) = a</code> there is nothing to prove. Otherwise <code class="language-math math-inline">\LM(h) &#x3C; a</code>, so <code class="language-math math-inline">a</code> is a
+monomial <code class="language-math math-inline">\alpha</code>, and we write <code class="language-math math-inline">h = \sum_x c_x w_x</code> with products <code class="language-math math-inline">w_x</code> in
+<code class="language-math math-inline">L(\alpha)</code>. Let <code class="language-math math-inline">T</code> be the set of <code class="language-math math-inline">x</code> with <code class="language-math math-inline">w_x \ne 0</code> and <code class="language-math math-inline">\LM(w_x) = \alpha</code>,
+the <em>top</em> products. If <code class="language-math math-inline">T</code> is empty, <code class="language-math math-inline">h</code> already lies in a span <code class="language-math math-inline">L(a')</code> with
+<code class="language-math math-inline">a' &#x3C; \alpha</code>. Otherwise fix <code class="language-math math-inline">x_0 \in T</code>. Its leading coefficient <code class="language-math math-inline">\mu</code> is a
+unit because <code class="language-math math-inline">\mathcal{G}</code> is unital. For <code class="language-math math-inline">x \in T</code> put
+<code class="language-math math-inline">\lambda_x = \LC(w_x)\,\mu^{-1}</code>, so that <code class="language-math math-inline">\LC(w_x) = \lambda_x \LC(w_{x_0})</code>
+and</p>
+<pre><code class="language-math math-display">S_x := w_x - \lambda_x\, w_{x_0}</code></pre>
+<p>is an <code class="language-math math-inline">S</code>-polynomial. Its leading terms cancel, so <code class="language-math math-inline">\LM(S_x) &#x3C; \alpha</code>, and by
+hypothesis <code class="language-math math-inline">S_x \in L(\LM(S_x))</code>. Now</p>
+<pre><code class="language-math math-display">h = \sum_{x \notin T} c_x w_x + \sum_{x \in T} c_x S_x
+  + \Big(\sum_{x \in T} c_x \lambda_x\Big) w_{x_0}.</code></pre>
+<p>The coefficient of <code class="language-math math-inline">\alpha</code> in <code class="language-math math-inline">h</code> is zero because <code class="language-math math-inline">\LM(h) &#x3C; \alpha</code>. Only the
+top products contribute to it, so
+<code class="language-math math-inline">\sum_{x \in T} c_x \LC(w_x) = 0</code>, and multiplying by <code class="language-math math-inline">\mu^{-1}</code> gives
+<code class="language-math math-inline">\sum_{x \in T} c_x \lambda_x = 0</code>. The last term vanishes. Every remaining
+term lies strictly below <code class="language-math math-inline">\alpha</code>, and there are finitely many, so <code class="language-math math-inline">h</code> lies in
+some <code class="language-math math-inline">L(a')</code> with <code class="language-math math-inline">a' &#x3C; \alpha</code>. The induction hypothesis at <code class="language-math math-inline">a'</code> gives
+<code class="language-math math-inline">h \in L(\LM(h))</code>.</p>
+<p>This is the descent of the source's argument (kept in
+<a href="#rem:buchberger-converse-source-argument">the remark</a>): a representation whose
+top monomial lies above <code class="language-math math-inline">\LM(h)</code> is replaced by one with a lower top monomial,
+using the <code class="language-math math-inline">S</code>-polynomials of the top products. The well-ordering ends the
+descent.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:buchberger-converse-source-argument"></a>
-<span class="fa-block-kind">Замечание 2.20</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/rem-buchberger-converse-source-argument/" title="This block on its own page">Remark (the source's argument for the converse of Theorem 8).</a></strong> The source's proof of Theorem 8, which argues the direction of
-<a href="#conj:buchberger-converse">Conjecture</a>: if all <code class="language-math math-inline">S</code>-polynomials reduce to zero,
-every element of <code class="language-math math-inline">I</code> has a Gröbner representation. It is kept as printed, with
-the editorial notes of the restoration; it is not machine-checked, and
-<a href="#thm:buchberger">Theorem 8</a> does not rely on it.</p>
+<span class="fa-block-kind">Замечание 2.19</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/rem-buchberger-converse-source-argument/" title="This block on its own page">Remark (the source's argument for the converse of Theorem 8).</a></strong> The source's proof of <a href="#thm:buchberger">Theorem 8</a>, which argues its converse
+direction: if all <code class="language-math math-inline">S</code>-polynomials reduce to zero, every element of <code class="language-math math-inline">I</code> has a
+Gröbner representation. It is kept as printed, with the editorial notes of the
+restoration. The <a href="#prf:buchberger">proof of Theorem 8</a> proves that direction by
+the same descent on the top monomial, organised without Proposition 7.</p>
 <p>We show that if all <code class="language-math math-inline">S</code>-polynomials reduce to zero and <code class="language-math math-inline">f \in I</code> then <code class="language-math math-inline">f</code> has a
 Gröbner basis representation — i.e. a representation satisfying
 (<a href="#def:groebner-basis">Definition 5.1</a>). As <code class="language-math math-inline">\mathcal{G}</code> generates <code class="language-math math-inline">I</code> we may
@@ -942,11 +999,15 @@ algorithm, i.e. that:</p>
 as "<code class="language-math math-inline">h_i = \sum_{k' \in K'} c'_{k'} \beta'_{k'}</code>"; it is <code class="language-math math-inline">h_i'</code>. (b) In the
 second term of <code class="language-math math-inline">S_{i,j}</code> the source writes <code class="language-math math-inline">\LM(h_i) \cdot g_j \cdot \LM(h'_j)</code>;
 it is <code class="language-math math-inline">\LM(h_j)</code>. (c) The source repeats "the the" before "<code class="language-math math-inline">S</code>-polynomials";
-one is written. (d) As in the source, <code class="language-math math-inline">g_i</code> abbreviates <code class="language-math math-inline">g_{\gamma_i}</code>.</p>
+one is written. (d) As in the source, <code class="language-math math-inline">g_i</code> abbreviates <code class="language-math math-inline">g_{\gamma_i}</code>. (e) The step "the <code class="language-math math-inline">S_{i,j}</code>'s are also <code class="language-math math-inline">S</code>-polynomials about <code class="language-math math-inline">g_i</code> and
+<code class="language-math math-inline">g_j</code>" holds only when <code class="language-math math-inline">\LT(\LM(h_i) \cdot g_i \cdot \LM(h'_i))</code> equals
+<code class="language-math math-inline">\LT(\LM(h_i) \cdot \LT(g_i) \cdot \LM(h'_i))</code>, which can fail when a product of
+basis elements vanishes; this is where the argument needs the correction stated
+in the editorial note of <a href="#thm:buchberger">Theorem 8</a>.</p>
 </div>
 <div class="fa-block fa-block-remark" markdown="1">
 <p><a id="rem:ugb-buchberger-commutative-ground"></a>
-<span class="fa-block-kind">Замечание 2.21</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/rem-ugb-buchberger-commutative-ground/" title="This block on its own page">Remark (Buchberger's criterion over a commutative ground ring).</a></strong> For algebras over a commutative algebra <code class="language-math math-inline">K</code> rather than a field, Bokut and Chen
+<span class="fa-block-kind">Замечание 2.20</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/rem-ugb-buchberger-commutative-ground/" title="This block on its own page">Remark (Buchberger's criterion over a commutative ground ring).</a></strong> For algebras over a commutative algebra <code class="language-math math-inline">K</code> rather than a field, Bokut and Chen
 observe that the Composition-Diamond lemma must work in a "double free"
 algebra <code class="language-math math-inline">M_{k[Y]}(X)</code>, where a leading term <code class="language-math math-inline">u^Y u^X</code> carries a monomial <code class="language-math math-inline">u^Y</code>
 of the ground algebra as its coefficient. A composition whose overlap
@@ -969,7 +1030,7 @@ monomials of <code class="language-math math-inline">k[Y]</code>, is not unital,
 </div>
 <div class="fa-block fa-block-corollary" markdown="1">
 <p><a id="cor:pbw"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#corollary" title="Every следствие 2.22 in this document">Следствие 2.22</a> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/cor-pbw/" title="This block on its own page">Corollary 9 (PBW).</a></strong> Let <code class="language-math math-inline">\mathfrak{g}</code> be a Lie algebra over <code class="language-math math-inline">R</code>, a commutative ring with unity,
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#corollary" title="Every следствие 2.21 in this document">Следствие 2.21</a> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/cor-pbw/" title="This block on its own page">Corollary 9 (PBW).</a></strong> Let <code class="language-math math-inline">\mathfrak{g}</code> be a Lie algebra over <code class="language-math math-inline">R</code>, a commutative ring with unity,
 with Lie bracket <code class="language-math math-inline">[\ ,\ ]_{\mathfrak{g}}</code>, that is free as an <code class="language-math math-inline">R</code>-module on a
 finite basis of at least two elements. Then:</p>
 <pre><code class="language-math math-display">\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J \text{ where } J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)</code></pre>
@@ -1043,10 +1104,9 @@ over any commutative ring.</p>
 bases, so it extends to an isomorphism of <code class="language-math math-inline">R</code>-modules
 <code class="language-math math-inline">\mathfrak{U}\mathfrak{g} \cong S\mathfrak{g}</code>. The Lean formalisation stops at the sorted-word basis of <code class="language-math math-inline">\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J</code>; this last identification is not formalised.</p>
 <p>The source's proof argues that <code class="language-math math-inline">\mathcal{G}</code> is a Gröbner basis through the
-converse direction of Theorem 8, which is open in the generality of this paper
-(<a href="#conj:buchberger-converse">Conjecture</a>); the argument above does not use it,
-because in the free algebra <code class="language-math math-inline">T\mathfrak{g}</code> the Composition–Diamond lemma
-supplies that direction.</p>
+converse direction of <a href="#thm:buchberger">Theorem 8</a>; the argument above does not
+need it, because in the free algebra <code class="language-math math-inline">T\mathfrak{g}</code> the Composition–Diamond
+lemma supplies that direction.</p>
 </div>
 
 </div>
