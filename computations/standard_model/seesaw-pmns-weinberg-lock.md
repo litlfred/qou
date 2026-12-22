@@ -2,15 +2,15 @@
 
 - **Companion Stage-`T2` Lean 4 Module:** `folio/quantum-observable-universe/lean/QOU/StandardModel/BringA4SeesawPMNS.lean` (`0 sorry`, `0 Matrix`, `0 [Field]`, `0 ℝ/ℂ`)
 - **Proton Pin (`WORK_DPS = 95`, `OUT_DPS = 85`, `0` float64):** `q_0 = 1.10997858275138080759...`
-- **Wave-5 Weinberg-Locked $B - L$ Scale (`selected = none`):** `M_R^(k=14)(q_0) = 69359320597.6577 GeV` (`sin^2 theta_W(M_Z) = 0.23114229`)
+- **Wave-5 Weinberg-Locked $B - L$ Scale (`selected = none`):** `M_R^(k=14)(q_0) = 69359320647.3932 GeV` (`sin^2 theta_W(M_Z) = 0.23114229`)
 
 ## 1. Weinberg-Locked Type-I Seesaw Spectrum (`selected = none`)
 
 | Arm | $M_R$ (GeV) | $m_{D,3}$ (GeV) | $\sqrt{\Delta m_{31}^2}$ (eV) | $\Delta m_{31}^2$ ($\mathrm{eV}^2$) | $\Delta m_{21}^2 / \Delta m_{31}^2$ | $\sum m_\nu$ (eV) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `S1` ($k_R=14$, $\sqrt{q_0} m_\tau$, $4h_0^2$) | `69359320597.` | `1.87213533` | `0.05053236` (`0.8029%`) | `0.002553520` (`1.6124%`) | `0.0305637` (`2.5455%`) | `0.0593666` (`< 0.12`) |
-| `S2` ($k_R=14$, bare $m_\tau$, $4h_0^2$) | `69359320597.` | `1.77696936` | `0.04552553` (`-9.184%`) | `0.002072574` (`-17.52%`) | `0.0305637` | `0.0534845` (`< 0.12`) |
-| `S4` ($k_R=12$ control, bare $m_\tau$) | `3734884380.6` | `1.77696936` | `0.84543986` | `0.714768562` | `0.0305637` | `0.9932437` (excluded) |
+| `S1` ($k_R=14$, $\sqrt{q_0} m_\tau$, $4h_0^2$) | `69359320647.` | `1.87213533` | `0.05053236` (`0.8029%`) | `0.002553520` (`1.6124%`) | `0.0305637` (`2.5455%`) | `0.0593666` (`< 0.12`) |
+| `S2` ($k_R=14$, bare $m_\tau$, $4h_0^2$) | `69359320647.` | `1.77696936` | `0.04552553` (`-9.184%`) | `0.002072574` (`-17.52%`) | `0.0305637` | `0.0534845` (`< 0.12`) |
+| `S4` ($k_R=12$ control, bare $m_\tau$) | `3734884383.3` | `1.77696936` | `0.84543986` | `0.714768561` | `0.0305637` | `0.9932437` (excluded) |
 
 ## 2. Radical-Free Bring-$A_4$ + Charged-Lepton PMNS Mixing $U_e^\dagger U_{\mathrm{TBM}}$ (`selected = none`)
 

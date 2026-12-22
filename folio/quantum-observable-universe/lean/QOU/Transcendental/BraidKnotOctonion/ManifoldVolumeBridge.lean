@@ -130,6 +130,7 @@
   -- Ref: [neumann-zagier1985] §2 (the volume of a triangulation, and its invariance)
 -/
 import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation
+import QOU.Transcendental.BraidKnotOctonion.IdealTriangulation.VolumeConst
 
 namespace QOU.MathlibExt
 
@@ -153,7 +154,6 @@ The sum differs in exactly one summand, and that summand is unchanged by
 `IdealTetrahedron.volume_rotate`. -/
 @[simp] theorem volume_rotateAt (T : IdealTriangulation n) (i : Fin n) :
     (T.rotateAt i).volume = T.volume := by
-  classical
   simp only [volume]
   refine Finset.sum_congr rfl ?_
   intro j _

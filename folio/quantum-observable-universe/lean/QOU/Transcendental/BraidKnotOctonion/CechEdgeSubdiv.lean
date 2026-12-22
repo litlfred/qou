@@ -1,4 +1,5 @@
-import QOU.Transcendental.BraidKnotOctonion.CechPLComplex
+import QOU.Core.Cech.EdgeSubdivComplex
+import QOU.Transcendental.BraidKnotOctonion.CechPLComplex.ConnFamilyStar
 
 /-!
 # Stellar subdivision of an edge, as a homeomorphism (route R3, step S3b)
@@ -27,6 +28,8 @@ a citation, and `hχ` (Poincaré–Hopf) stays a hypothesis downstream.
 Bean `qou-skn4`.
 
 -- Ref: [leitner2026] lifting-and-descent, route R3, surface step S3/S4
+
+Archimedean step: T3 `continuous_fwd`. The remaining 3 statement(s) of this file are one per module in the `CechEdgeSubdiv/` chain; import `QOU.Transcendental.BraidKnotOctonion.CechEdgeSubdiv.HomeoSymmApply` for all of them.
 -/
 open Topology TopologicalSpace
 
@@ -35,53 +38,7 @@ set_option linter.unusedSectionVars false
 namespace CentralExtension.Cech.PL
 
 variable {V : Type} [Fintype V] [DecidableEq V]
-
-/-- The complex after subdividing the edge `{a, b}`; the new vertex is `none`. -/
-def sub (F : Finset (Finset V)) (a b : V) : Finset (Finset (Option V)) :=
-  (F.filter (fun f => ¬ (a ∈ f ∧ b ∈ f))).image (fun f => f.image some) ∪
-    (F.filter (fun f => a ∈ f ∧ b ∈ f)).biUnion
-      (fun f => {insert none ((f.erase b).image some), insert none ((f.erase a).image some)})
-
 variable {F : Finset (Finset V)} {a b : V}
-
-theorem mem_sub {g : Finset (Option V)} :
-    g ∈ sub F a b ↔ (∃ f ∈ F, ¬ (a ∈ f ∧ b ∈ f) ∧ g = f.image some) ∨
-      (∃ f ∈ F, a ∈ f ∧ b ∈ f ∧
-        (g = insert none ((f.erase b).image some) ∨ g = insert none ((f.erase a).image some))) := by
-  simp only [sub, Finset.mem_union, Finset.mem_image, Finset.mem_filter, Finset.mem_biUnion,
-    Finset.mem_insert, Finset.mem_singleton]
-  constructor
-  · rintro (⟨f, ⟨hf, h⟩, rfl⟩ | ⟨f, ⟨hf, ha, hb⟩, h⟩)
-    · exact Or.inl ⟨f, hf, h, rfl⟩
-    · exact Or.inr ⟨f, hf, ha, hb, h⟩
-  · rintro (⟨f, hf, h, rfl⟩ | ⟨f, hf, ha, hb, h⟩)
-    · exact Or.inl ⟨f, ⟨hf, h⟩, rfl⟩
-    · exact Or.inr ⟨f, ⟨hf, ha, hb⟩, h⟩
-
-/-- Every new face lies over an old face. -/
-theorem sub_over {g : Finset (Option V)} (hg : g ∈ sub F a b) :
-    ∃ f ∈ F, (∀ w, some w ∈ g → w ∈ f) ∧ (none ∈ g → a ∈ f ∧ b ∈ f) := by
-  rcases mem_sub.1 hg with ⟨f, hf, h, rfl⟩ | ⟨f, hf, ha, hb, rfl | rfl⟩
-  · exact ⟨f, hf, fun w hw => by simpa using hw, fun hn => by simp at hn⟩
-  · exact ⟨f, hf, fun w hw => by
-      simp only [Finset.mem_insert, Finset.mem_image, Finset.mem_erase] at hw
-      rcases hw with h | ⟨u, ⟨-, hu⟩, e⟩
-      · cases h
-      · cases e; exact hu, fun _ => ⟨ha, hb⟩⟩
-  · exact ⟨f, hf, fun w hw => by
-      simp only [Finset.mem_insert, Finset.mem_image, Finset.mem_erase] at hw
-      rcases hw with h | ⟨u, ⟨-, hu⟩, e⟩
-      · cases h
-      · cases e; exact hu, fun _ => ⟨ha, hb⟩⟩
-
-/-- No new face contains both `a` and `b`. -/
-theorem sub_not_both {g : Finset (Option V)} (hg : g ∈ sub F a b) :
-    ¬ (some a ∈ g ∧ some b ∈ g) := by
-  rintro ⟨ha, hb⟩
-  rcases mem_sub.1 hg with ⟨f, hf, h, rfl⟩ | ⟨f, hf, -, -, rfl | rfl⟩
-  · exact h ⟨by simpa using ha, by simpa using hb⟩
-  · simp at hb
-  · simp at ha
 
 /-! ### The two maps -/
 
@@ -226,29 +183,6 @@ theorem bwd_fwd (hab : a ≠ b) {q : Option V → ℝ} (hq : q ∈ Real4 (sub F 
 
 theorem continuous_fwd : Continuous (fwd (V := V) a b) :=
   continuous_pi fun w => (continuous_apply _).add (continuous_const.mul (continuous_apply _))
-
-theorem continuous_bwd : Continuous (bwd (V := V) a b) := by
-  have hm : Continuous fun p : V → ℝ => min (p a) (p b) :=
-    (continuous_apply a).min (continuous_apply b)
-  refine continuous_pi fun x => ?_
-  cases x with
-  | none => exact continuous_const.mul hm
-  | some w => exact (continuous_apply w).sub (continuous_const.mul hm)
-
-/-- **Edge subdivision is a homeomorphism of realisations.** -/
-noncomputable def homeo (F : Finset (Finset V)) (hab : a ≠ b) : PSpace (sub F a b) ≃ₜ PSpace F where
-  toFun q := ⟨fwd a b q.1, fwd_mem hab q.2⟩
-  invFun p := ⟨bwd a b p.1, bwd_mem hab p.2⟩
-  left_inv q := Subtype.ext (bwd_fwd hab q.2)
-  right_inv p := Subtype.ext (fwd_bwd hab p.1)
-  continuous_toFun := (continuous_fwd.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_bwd.comp continuous_subtype_val).subtype_mk _
-
-theorem homeo_apply (hab : a ≠ b) (q : PSpace (sub F a b)) :
-    (homeo F hab q).1 = fwd a b q.1 := rfl
-
-theorem homeo_symm_apply (hab : a ≠ b) (p : PSpace F) :
-    ((homeo F hab).symm p).1 = bwd a b p.1 := rfl
 
 /-! ### The new stars in old coordinates -/
 

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "branco-lavoura-mota1989-nni",
+  "type": "article-journal",
+  "title": "Nearest-neighbor interactions and the physical content of Fritzsch mass matrices",
+  "author": [
+    {
+      "family": "Branco",
+      "given": "G. C."
+    },
+    {
+      "family": "Lavoura",
+      "given": "L."
+    },
+    {
+      "family": "Mota",
+      "given": "F."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "volume": "39",
+  "page": "3443",
+  "DOI": "10.1103/PhysRevD.39.3443",
+  "URL": "https://doi.org/10.1103/PhysRevD.39.3443",
+  "note": "ACCESS: journal record only; no arXiv copy; no full text read or held; nothing placed in library/ (light ingest, owner 2026-12-04). Metadata taken from the 2026-12-18 strong-CP literature search (INSPIRE/publisher/Scilit records fetched by WebFetch there); not re-verified in this ingest (inspirehep.net, doi.org and Crossref are refused by this container's egress). DOI verified there on Scilit. Verdict: any pair of quark mass matrices can be brought by a weak-basis change to nearest-neighbour-interaction (NNI) form with zero (1,3) entries, so NNI alone has no physical content. Prior art for ident:strong-cp-nearest-neighbor-su3-coupling: its z13 = 0 nearest-neighbour form is a weak-basis choice. Not used by QOU; nothing wired."
+}

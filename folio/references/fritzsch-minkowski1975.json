@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fritzsch-minkowski1975",
+  "type": "article-journal",
+  "title": "Unified interactions of leptons and hadrons",
+  "author": [
+    {
+      "family": "Fritzsch",
+      "given": "Harald"
+    },
+    {
+      "family": "Minkowski",
+      "given": "Peter"
+    }
+  ],
+  "container-title": "Annals of Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "volume": "93",
+  "page": "193-266",
+  "DOI": "10.1016/0003-4916(75)90211-0",
+  "URL": "https://doi.org/10.1016/0003-4916(75)90211-0",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

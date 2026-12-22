@@ -29,7 +29,7 @@ and Epic `qou-4iop` (*SM closure*):
      `σ₀ σ₁ σ₀ = σ₁ σ₀ σ₁`, proves that the chiral photon connector `L = σ₀ σ₁⁻¹` traverses both
      non-pure `S₃` cosets (`L`, `4₁ = L²`) before returning to the pure zero-linking subgroup at
      `L³`, and certifies the exact integral cat-map traces (`L ↦ 3`, `4₁ ↦ 7`, `L³ ↦ 18`,
-     `e ↦ 0`, `μ ↦ 6`, `τ ↦ 10`, with `τ ≠ μ · 4₁` and `τ ≠ 4₁ · μ`).
+     `e ↦ 0`, `μ ↦ 6`, `C0 ↦ 10`, with `C0 ≠ μ · 4₁` and `C0 ≠ 4₁ · μ`).
    * **Universal length-`≤ 6` Borromean uniqueness (`no_pure_zero_linking_below_length_six`,
      `n26_borromean_minimal_pure_zero_linking_exhaustion`):** Across all `1,456` freely reduced
      `3`-strand Artin words of length `1 ≤ L ≤ 6`, proves universally for every `w : List ArtinGen3`
@@ -254,7 +254,7 @@ def evalSL2Z (w : List ArtinGen3) : SL2Elem ℤ :=
   w.foldl (fun acc g => SL2Elem.mul acc (genSL2 g)) SL2Elem.idElem
 
 /-- Canonical chiral photon connector `L = σ₀ σ₁⁻¹`, figure-eight `4₁ = L²`, Borromean `L³`, and
-the three `3`-strand lepton words `e`, `μ`, `τ`. -/
+the `3`-strand words `e`, `μ` and the Whitehead word `C0 = σ₀²σ₁⁻¹σ₀σ₁⁻¹`. -/
 def wPhotonL : List ArtinGen3 := [.s0Pos, .s1Neg]
 def wFig8 : List ArtinGen3 := wPhotonL ++ wPhotonL
 def wBorromean01Pos : List ArtinGen3 := wPhotonL ++ wPhotonL ++ wPhotonL
@@ -266,7 +266,7 @@ def borromeanAlternatingCubes4 : List (List ArtinGen3) :=
 
 def wElectronHopf : List ArtinGen3 := [.s0Pos, .s1Pos, .s0Pos]
 def wMuonWord : List ArtinGen3 := [.s0Pos, .s0Pos, .s0Pos, .s0Pos, .s1Neg]
-def wTauWhitehead : List ArtinGen3 := [.s0Pos, .s0Pos, .s1Neg, .s0Pos, .s1Neg]
+def wC0Whitehead : List ArtinGen3 := [.s0Pos, .s0Pos, .s1Neg, .s0Pos, .s1Neg]
 
 /-- **Root `N26` Chiral Photon Connector Coset Order `3` (`qou-nr26`).**
 The chiral photon connector `L = σ₀ σ₁⁻¹` and its square `4₁ = L²` lie outside the pure subgroup
@@ -281,8 +281,8 @@ theorem n26_photon_connector_order_three_mod_pure :
 /-- **Root `N26` Integral Cat-Map & Lepton Trace Identities (`qou-nr26`).**
 Without grid imports, certifies Arnold's hyperbolic cat map `evalSL2Z L = ⟨2, 1, 1, 1⟩` (`tr = 3`),
 figure-eight `evalSL2Z 4₁ = ⟨5, 3, 3, 2⟩` (`tr = 7`), Borromean `evalSL2Z L³ = ⟨13, 8, 8, 5⟩`
-(`tr = 18`), lepton traces `(0, 6, 10)` for `(e, μ, τ)`, and non-factorisation `τ ≠ μ · 4₁`,
-`τ ≠ 4₁ · μ` in `SL(2, ℤ)`. -/
+(`tr = 18`), traces `(0, 6, 10)` for `(e, μ, C0)`, and non-factorisation `C0 ≠ μ · 4₁`,
+`C0 ≠ 4₁ · μ` in `SL(2, ℤ)`. -/
 theorem n26_sl2_lepton_and_borromean_traces :
     evalSL2Z wPhotonL = ⟨2, 1, 1, 1⟩ ∧
       evalSL2Z wFig8 = ⟨5, 3, 3, 2⟩ ∧
@@ -292,9 +292,9 @@ theorem n26_sl2_lepton_and_borromean_traces :
       (evalSL2Z wBorromean01Pos).tr = 18 ∧
       (evalSL2Z wElectronHopf).tr = 0 ∧
       (evalSL2Z wMuonWord).tr = 6 ∧
-      (evalSL2Z wTauWhitehead).tr = 10 ∧
-      evalSL2Z wTauWhitehead ≠ SL2Elem.mul (evalSL2Z wMuonWord) (evalSL2Z wFig8) ∧
-      evalSL2Z wTauWhitehead ≠ SL2Elem.mul (evalSL2Z wFig8) (evalSL2Z wMuonWord) := by
+      (evalSL2Z wC0Whitehead).tr = 10 ∧
+      evalSL2Z wC0Whitehead ≠ SL2Elem.mul (evalSL2Z wMuonWord) (evalSL2Z wFig8) ∧
+      evalSL2Z wC0Whitehead ≠ SL2Elem.mul (evalSL2Z wFig8) (evalSL2Z wMuonWord) := by
   decide
 
 def okAfter3 (prev : Option ArtinGen3) (g : ArtinGen3) : Bool :=

@@ -44,5 +44,7 @@
   "u3": "-2*s**7 - s**2",
   "u4": "2*s**8 + s**3"
  },
- "pass": true
+ "pass": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0"
 }

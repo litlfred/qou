@@ -69,7 +69,8 @@ from q_parameter import Q_50_DIGIT_STR, Q_MP, E_CROSS_MP  # noqa: E402
 
 q = Q_MP
 E0 = mp.mpf(E_CROSS_MP)
-me = mp.mpf("0.51099895069")           # CODATA m_e, MeV (bar-even, CAL-1)
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me = +_CODATA_M_E           # CODATA m_e, MeV (bar-even, CAL-1)
 v = mp.sqrt(q)
 two_v = v + 1 / v
 E_UNIT = mp.mpf("0.995940")            # B_AME / 5g, MeV

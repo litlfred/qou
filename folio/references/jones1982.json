@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jones1982",
+  "type": "article-journal",
+  "title": "The two-loop β function for a G₁ × G₂ gauge theory",
+  "author": [
+    {
+      "family": "Jones",
+      "given": "D. R. T."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1982
+      ]
+    ]
+  },
+  "volume": "25",
+  "page": "581",
+  "DOI": "10.1103/PhysRevD.25.581",
+  "URL": "https://doi.org/10.1103/PhysRevD.25.581",
+  "note": "Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

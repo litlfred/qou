@@ -82,7 +82,7 @@ universe u v w x
     uses: `def:categorical-q-connection`, `def:aether-parameter`,
           `def:q-flat-connection`, `prop:categorical-dq-squared`,
           `prop:kummer-filtration-obstruction` -/
--- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
+-- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172, §3.1 (Galois representations as local systems); over ℂ a local system is a bundle with a flat connection, §6.3
 structure QLocalSystem (M : Type u) where
   /-- The underlying substrate parameter family. -/
   sp : ArchimedeanAetherField M
@@ -182,7 +182,7 @@ structure QHeckeOperator (M : Type u) where
 
     LaTeX: `\label{def:q-hecke-eigensheaf}`
     uses: `def:q-hecke-operator`, `def:q-local-system` -/
--- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
+-- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172, §3.8 (Hecke eigensheaves and the geometric Langlands conjecture) and §6.1 (Hecke eigensheaves, over ℂ)
 structure QHeckeEigensheaf (M : Type u) where
   /-- The q-Hecke operator data. -/
   heckeOp : QHeckeOperator M
@@ -261,7 +261,7 @@ theorem langlands_eigenvalue_swap {M : Type*} (ld : QLanglandsDual M)
 
     LaTeX: `\label{def:q-oper}`
     uses: `def:q-flat-connection`, `def:q-langlands-dual` -/
--- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
+-- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172, §8.3 (Opers)
 structure QOper (M : Type u) where
   /-- The underlying q-flat connection. -/
   connection : QFlatConnection M
@@ -305,7 +305,7 @@ class FibreFunctorRigidity (M : Type u) where
     LaTeX: `\label{prop:q-hecke-eigenvalue}`
     uses: `def:q-hecke-eigensheaf`, `def:q-hecke-operator`,
           `rem:fibre-functor-rigidity` -/
--- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172
+-- Ref: [frenkel2007] Frenkel, "Lectures on the Langlands Program and Conformal Field Theory," arXiv:hep-th/0512172, §3.8 (Hecke eigensheaf condition, eigenvalue local system)
 theorem q_hecke_eigenvalue {M : Type u} [inst : FibreFunctorRigidity.{u, v} M]
     (es : QHeckeEigensheaf.{u, v} M) (es' : QHeckeEigensheaf.{u, v} M)
     (_h_op : es.heckeOp = es'.heckeOp)

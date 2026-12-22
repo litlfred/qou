@@ -1,0 +1,83 @@
+{
+  "description": "Diagnostic: AME-flag and drip-line scope sets for the beta table; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n": 1009,
+    "counts": {
+      "U": 99,
+      "F1": 0,
+      "F2": 81,
+      "F3": 41,
+      "F4": 12,
+      "rest": 910
+    },
+    "named": {
+      "20B": {
+        "in_U": true,
+        "F1": false,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "S_n_MeV": "-1.56",
+        "e_MeV": "-20.61"
+      },
+      "29F": {
+        "in_U": true,
+        "F1": false,
+        "F2": true,
+        "F3": true,
+        "F4": false,
+        "S_n_MeV": "1.325",
+        "e_MeV": "-19.53"
+      },
+      "28F": {
+        "in_U": true,
+        "F1": false,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "S_n_MeV": "-0.199",
+        "e_MeV": "-19.27"
+      },
+      "15Be": {
+        "in_U": true,
+        "F1": false,
+        "F2": true,
+        "F3": true,
+        "F4": true,
+        "S_n_MeV": "-1.8",
+        "e_MeV": "-18.37"
+      },
+      "13Be": {
+        "in_U": true,
+        "F1": false,
+        "F2": false,
+        "F3": true,
+        "F4": true,
+        "S_n_MeV": "-0.51",
+        "e_MeV": "-18.18"
+      }
+    },
+    "C1_holds": true,
+    "U_sq_err_share": "0.277",
+    "U_count_share": "0.09812",
+    "U_enrichment": "2.824",
+    "C2_holds": true,
+    "median_signed_e_all": "-6.085",
+    "median_signed_e_rest": "-5.718",
+    "median_signed_e_U": "-11.49",
+    "spearman_e_asym_all": "-0.6306",
+    "spearman_e_asym_rest": "-0.5745",
+    "spearman_e_asym_U": "-0.5229",
+    "composite_beta_median_rel_all": "1.2208",
+    "composite_beta_median_rel_rest": "1.366",
+    "composite_beta_median_rel_U": "0.80846",
+    "asym_ge_0_3_enrichment_rest": "2.113",
+    "n_asym_ge_0_3_rest": 6,
+    "C3_holds": false,
+    "C4_holds": false
+  }
+}

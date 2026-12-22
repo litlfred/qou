@@ -73,7 +73,8 @@ checks.append(("P4 no Markov z has y3 = y111 = 0 for q > 0",
 # Numerical part at the proton pin.
 from qou_substrate.constants import q_at  # noqa: E402
 q0 = mp.mpf(str(q_at()))
-me = mp.mpf("0.51099895069")      # CODATA 2022, comparison only
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+me = +_CODATA_M_E      # CODATA 2022, comparison only
 Qc = mp.mpf(str(__import__("codata_constants").Q_BETA_MEV))         # CODATA Q_beta, comparison only
 hn = q0 - 1/q0
 b2 = q0 + 1/q0

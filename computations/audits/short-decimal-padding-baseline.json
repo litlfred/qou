@@ -1,9 +1,8 @@
 {
  "_about": "Confirmed short-decimal padded fields per witness; drains, never grows (bean qou-rj7d, owner card 2026-12-15). Regenerate with --rebaseline.",
- "total": 34,
+ "total": 27,
  "witnesses": {
   "computations/audits/hardcoded-literal-audit.witness.json": 1,
-  "computations/deuteron-fpn-wlambda-wiring.witness.json": 1,
   "computations/fitted-ideal-low-isotope-calibration.witness.json": 1,
   "computations/probes/composite-beta-writhe-coulomb-accuracy.witness.json": 1,
   "computations/probes/gg_gluon_segment/gg-gluon-segment.witness.json": 1,
@@ -16,8 +15,6 @@
   "computations/qbeta/qbeta-qstar-closed-form-dilog.witness.json": 2,
   "computations/qbeta/qbeta-route5-ellipticity-target-retired-base.witness.json": 1,
   "computations/substrate/hecke-core-symbolic-migration.witness.json": 1,
-  "computations/sweeps/light-isotope-sweep.witness.json": 1,
-  "computations/unified-low-isotope-predictor.witness.json": 5,
   "computations/witness-value-copy-audit.witness.json": 1
  }
 }

@@ -65,7 +65,8 @@ No `sorry`, no axiom, no empirical input.
 The earlier steps of this file are a chain of modules under `QCltMarkovSpectralMeasure/`, one
 archimedean step each (issue #12834).
 
-Archimedean step: T3 level_one_law_iff_jones
+Archimedean step: T3 `level_one_law_iff`. The remaining 1 statement(s) of this file are one per module in the `QCltMarkovSpectralMeasure/` chain; import `QOU.Transcendental.Observations.QCltMarkovSpectralMeasure.LevelOneLawIffJones` for all of them.
+
 -/
 
 namespace QOU.Observations.QCltMarkovSpectralMeasure
@@ -147,21 +148,6 @@ theorem level_one_law_iff (hδ : δ ≠ 0) :
     · rw [e2]; linarith
     · rw [e1]; exact a
 
-/-- **Level one at the Jones parameter `ε = 1/δ`:** a representing law exists iff `δ² ≥ 1`. -/
-theorem level_one_law_iff_jones (hJ : δ * ε = 1) :
-    (∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧ (∀ k : ℕ, Integrable (fun x => x ^ k) μ) ∧
-        ∀ k : ℕ, ∫ x, x ^ k ∂μ = mom T 1 k) ↔ 1 ≤ δ ^ 2 := by
-  have hδ : δ ≠ 0 := by rintro rfl; simp at hJ
-  rw [level_one_law_iff T hδ]
-  have he : ε / δ = 1 / δ ^ 2 := by
-    rw [eq_inv_of_mul_eq_one_right hJ]
-    field_simp
-  rw [he]
-  have hp : 0 < δ ^ 2 := by positivity
-  constructor
-  · rintro ⟨_, b⟩; rwa [div_le_one hp] at b
-  · intro h; exact ⟨by positivity, by rwa [div_le_one hp]⟩
 
 end LevelOne
-
 end QOU.Observations.QCltMarkovSpectralMeasure

@@ -4,6 +4,7 @@ from mpmath import mp, mpf, log, nstr, sqrt
 from qou_substrate.precision import set_compute_dps
 set_compute_dps()
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 q = q_at(); zD = q**3/(q*q+1); zC = sqrt(q)/(q+1)
 R = mpf('4.6231')/mpf('0.8645')   # bean qou-wjw8 recorded ratio (comparison, not proof)
 cands = {}
@@ -20,5 +21,5 @@ for _ in range(2000):
 out = {"R": nstr(R, 8), "zD": nstr(zD, 8), "zC": nstr(zC, 8), "zD/zC": nstr(zD/zC, 8),
        "hits_1pct": {n: nstr(v, 8) for n, v in hits.items()}, "n_cands": len(cands),
        "null_mean": nstr(sum(null)/mpf(len(null)), 4), "null_max": max(null)}
-json.dump(out, open("docs/audits/diatomic/2026-12-13-h2-binding-convention-d-output.json", "w"), indent=1)
-print(json.dumps(out, indent=1))
+json.dump(out, open("docs/audits/diatomic/2026-12-13-h2-binding-convention-d-output.json", "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

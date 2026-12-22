@@ -1,0 +1,86 @@
+{
+  "_schema": "ingest-candidates/v1",
+  "doc_id": "arxiv-1705.03608v2",
+  "document_class": "science",
+  "validated": true,
+  "aspects": [],
+  "source": {
+    "structure_sha256": "aa55723b43b4cb41e2e83948d50dd3a08ebcbaf104ce3a02614a664efe34fdbb",
+    "file": "arxiv-1705.03608v2.pdf"
+  },
+  "provenance": {
+    "title": "H2+, HeH and H2: approximating potential curves, calculating rovibrational states",
+    "authors": "Horacio Olivares-Pilón, Alexander V. Turbiner",
+    "document_number": "arXiv:1705.03608v2",
+    "url": "https://arxiv.org/abs/1705.03608"
+  },
+  "disposition": "fair-use profile (owner, 2026-12-04): result index with short paraphrased statements and locators; no full text, no proofs. Read the source via the reference's URL.",
+  "relevance": {
+    "verdict": "supporting",
+    "group": "ground",
+    "rationale": "Two-point Pade interpolations of the H2+, HeH and H2 potential curves, matching the united-atom Taylor series at small R to the multipole plus one-instanton (exchange) series at large R. The large-R gap uses the same Herring-Flicker form R^(5/2) e^(-2R). The curves are fitted (10 free parameters for the H2 gap), so they are benchmarks and a source for the two exact limits, not a derivation."
+  },
+  "summary": {
+    "candidates": 3,
+    "by_kind": {
+      "result": 3
+    },
+    "formalization_candidates": 2
+  },
+  "candidates": [
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "H2 singlet-triplet gap: Delta E(0) = E_He(2^3S) - E_He(1^1S) + 0*R + O(R^2); Delta E(R) ~ R^(5/2) e^(-2R) (eps0 + eps1/R + ...) at large R.",
+      "section_file": null,
+      "section_title": "Sec. IV.A, eqs. (55)-(56), p. 25",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": true,
+      "formalization_note": "The two limits are exact; the interpolant (57)-(58) is fitted and must not enter a proof.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "Ground-state dissociation energy at small R: 2/R + E_He(1^1S) + 0*R + O(R^2) (united-atom limit).",
+      "section_file": null,
+      "section_title": "Sec. IV.B, eq. (60), p. 26",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "analytic-derivation",
+      "claim_domain": "science",
+      "formalization_candidate": true,
+      "formalization_note": "Exact united-atom limit; Lean only as a named hypothesis.",
+      "route_to": "formalizer",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    },
+    {
+      "kind": "result",
+      "source_kind": "result",
+      "number": null,
+      "name": null,
+      "statement": "The H2+ 1s sigma_g curve holds 19 vibrational states (v, 0); 2p sigma_u holds one.",
+      "section_file": null,
+      "section_title": "Abstract; Sec. II.C",
+      "pages": null,
+      "evidence_location": "in-paper",
+      "external_refs": [],
+      "evidence_kind": "computational-simulation",
+      "claim_domain": "science",
+      "formalization_candidate": false,
+      "formalization_note": "Numerical count; benchmark only.",
+      "route_to": "compute-check",
+      "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "status": "stated",
+ "id": "http://creativecommons.org/licenses/by/4.0/",
+ "basis": "The arXiv abstract page https://arxiv.org/abs/2307.13670 links the licence http://creativecommons.org/licenses/by/4.0/ for this submission.",
+ "attribution": "Qingtao Chen and Shengmao Zhu, On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2 pi i/(N+1/M)} and e^{2 pi i/N}, arXiv:2307.13670v1 (2023), CC BY 4.0.",
+ "searched": [
+  {
+   "where": "https://arxiv.org/abs/2307.13670",
+   "result": "licence link http://creativecommons.org/licenses/by/4.0/",
+   "on": "2026-12-19"
+  },
+  {
+   "where": "https://oaipmh.arxiv.org (OAI-PMH GetRecord)",
+   "result": "not reachable from this container (proxy refused); licence read from the abstract page instead",
+   "on": "2026-12-19"
+  }
+ ],
+ "written_by": "agent (claude-opus-5-5), bean qou-ou7a"
+}

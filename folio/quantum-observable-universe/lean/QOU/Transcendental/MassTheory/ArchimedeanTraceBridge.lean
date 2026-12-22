@@ -41,6 +41,16 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
 import HeckeTemperleyLieb.MarkovTraceMultiplicative
 
+/-!
+
+This file is split into a chain under `ArchimedeanTraceBridge/` (strangler ratchet
+`transcendental-per-theorem`): each chain module carries one archimedean step. This root
+holds the declarations other ratchets count and the ones on their dependency paths; the steps after it import it, so import the chain end for the whole file.
+Names and namespaces are unchanged.
+
+Archimedean step: T3 freeEnergy_connectedSum
+-/
+
 namespace QOU.Mass.ArchimedeanTraceBridge
 
 open Finset
@@ -59,51 +69,9 @@ theorem freeEnergy_connectedSum (T₁ T₂ : ℝ) (h₁ : 0 < T₁) (h₂ : 0 < 
   unfold freeEnergy
   exact Real.log_mul (ne_of_gt h₁) (ne_of_gt h₂)
 
-/-- Extensivity over many constituents: the free energy of a product of positive self-amplitudes is
-the sum of the constituent free energies. Rest mass adds over the `A` nucleons. -/
-theorem freeEnergy_prod {ι : Type*} (s : Finset ι) (T : ι → ℝ) (hT : ∀ i ∈ s, 0 < T i) :
-    freeEnergy (∏ i ∈ s, T i) = ∑ i ∈ s, freeEnergy (T i) := by
-  unfold freeEnergy
-  exact Real.log_prod s T (fun i hi => ne_of_gt (hT i hi))
-
 /-- The interaction (connected) free energy of an assembly whose amplitude is the product of the
 constituent self-amplitudes times an interaction factor `I`. -/
 noncomputable def bindingFreeEnergy (I : ℝ) : ℝ := - freeEnergy I
-
-/-- **The self/mutual partition, lifted to the multiplicative trace.** If the assembly amplitude is
-`(∏ Tᵢ) · I` (constituent self-traces times the interaction factor), the observable free energy
-splits as `Σ Eᵢ + log I`, so the mass-deficit binding `Σ Eᵢ − E_assembly` equals `−log I =
-bindingFreeEnergy I`. This is `SelfMutualPartition.binding_eq_neg_mutualEnergy` DERIVED at the
-Markov-trace level: the additivity is a consequence of trace multiplicativity, not an assumption. -/
-theorem binding_eq_bindingFreeEnergy {ι : Type*} (s : Finset ι) (T : ι → ℝ) (I : ℝ)
-    (hT : ∀ i ∈ s, 0 < T i) (hI : 0 < I) :
-    (∑ i ∈ s, freeEnergy (T i)) - freeEnergy ((∏ i ∈ s, T i) * I) = bindingFreeEnergy I := by
-  unfold bindingFreeEnergy
-  rw [freeEnergy_connectedSum (∏ i ∈ s, T i) I (Finset.prod_pos hT) hI, freeEnergy_prod s T hT]
-  ring
-
-/-- **Binding vanishes exactly at independence.** For a positive interaction factor, the binding
-free energy is zero iff the assembly amplitude factorises (`I = 1`, no interaction). Binding is
-purely the connected part — the free-energy form of `binding_indep_of_self`. -/
-theorem bindingFreeEnergy_eq_zero_iff (I : ℝ) (hI : 0 < I) :
-    bindingFreeEnergy I = 0 ↔ I = 1 := by
-  unfold bindingFreeEnergy freeEnergy
-  rw [neg_eq_zero, Real.log_eq_zero]
-  constructor
-  · rintro (h | h | h)
-    · exact absurd h (ne_of_gt hI)
-    · exact h
-    · linarith
-  · intro h; right; left; exact h
-
-/-- **A bound state has positive binding iff its interaction factor is below one.** With the
-mass-deficit sign convention, `bindingFreeEnergy I > 0 ↔ I < 1`: the assembly amplitude is
-*suppressed* relative to independent constituents exactly when the state is bound. -/
-theorem bindingFreeEnergy_pos_iff (I : ℝ) (hI : 0 < I) :
-    0 < bindingFreeEnergy I ↔ I < 1 := by
-  unfold bindingFreeEnergy freeEnergy
-  rw [neg_pos]
-  exact Real.log_neg_iff hI
 
 /-! ## Discharging the positivity hypothesis for the framework's amplitude class
 
@@ -136,20 +104,6 @@ theorem qIntR_pos {q : ℝ} (hq : 1 < q) {n : ℕ} (hn : 0 < n) : 0 < qIntR q n 
 theorem qIntRProd_pos {ι : Type*} (s : Finset ι) (q : ℝ) (hq : 1 < q) (n : ι → ℕ)
     (hn : ∀ i ∈ s, 0 < n i) : 0 < ∏ i ∈ s, qIntR q (n i) :=
   Finset.prod_pos (fun i hi => qIntR_pos hq (hn i hi))
-
-/-- **The binding identity with the positivity hypothesis DISCHARGED**, for amplitudes drawn from
-the quantum-integer class (constituent self-amplitudes `Tᵢ = [nᵢ]_q`, interaction factor `[m]_q`).
-No `0 < T` is assumed: at the substrate `q > 1` positivity is a theorem (`qIntR_pos`). The
-mass-deficit binding equals the connected free energy `−log [m]_q`. Only the *multiplicativity* input
-— that the assembly amplitude factorises as `(∏ Tᵢ)·[m]_q` — remains carried by the shape of the
-statement; that is the Jones-connected-sum theorem, the open formalisation item. -/
-theorem binding_eq_qInt {ι : Type*} (s : Finset ι) (q : ℝ) (hq : 1 < q)
-    (nT : ι → ℕ) (hnT : ∀ i ∈ s, 0 < nT i) (nI : ℕ) (hnI : 0 < nI) :
-    (∑ i ∈ s, freeEnergy (qIntR q (nT i)))
-        - freeEnergy ((∏ i ∈ s, qIntR q (nT i)) * qIntR q nI)
-      = bindingFreeEnergy (qIntR q nI) :=
-  binding_eq_bindingFreeEnergy s (fun i => qIntR q (nT i)) (qIntR q nI)
-    (fun i hi => qIntR_pos hq (hnT i hi)) (qIntR_pos hq hnI)
 
 /-! ## Capstone — BOTH hypotheses discharged on juxtaposed matrix amplitudes (bean `qou-301d`)
 

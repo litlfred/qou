@@ -66,7 +66,8 @@ COMP = HERE.parent
 CACHE = COMP / "chi-helium-4-h12-at-q0-50dps.witness.json"
 d = json.loads(CACHE.read_text())
 q0 = mp.mpf(d["q_0_50dps"])
-m_e = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+m_e = +_CODATA_M_E
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(m_e, q0)                       # SAME E0 as #4392 / rho_F
 B4He = AME_B_HE4_MEV_VALIDATION                         # AME full 4He binding, target only

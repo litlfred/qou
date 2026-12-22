@@ -12,7 +12,8 @@ under the knowledge-graph conventions, with a QA record for the existing
 Lean to be checked against and backfilled.
 
 A content block is a KG node. A Lean library module is IN the paper when
-some block's `lean.ref` names the module or a declaration it declares
+some block's `lean.ref` names the module or a declaration it declares,
+or an `alias` whose target it declares
 (`lean.ref` is the edge; the block's `defines[]` carries the terms). A
 module that only a content-block sibling `.lean` implements is in the paper
 by construction and is not counted here.
@@ -107,6 +108,17 @@ def main() -> int:
         for m in LEAN_REF.finditer(text):
             name = m.group(1).split(":", 1)[-1]
             mod = name if name in mod_file else src["decls"].get(name)
+            # A ref to an `alias` covers the alias's module and the module
+            # that states the result (Thesis/Items.lean aliases the general
+            # Leitner2005 files under the thesis numbering).
+            seen = set()
+            target = src.get("aliases", {}).get(name)
+            while target and target not in seen:
+                seen.add(target)
+                if tmod := src["decls"].get(target):
+                    lab = LABEL.search(text)
+                    covering[tmod].add(lab.group(1) if lab else ts.stem)
+                target = src.get("aliases", {}).get(target)
             if mod:
                 lab = LABEL.search(text)
                 covering[mod].add(lab.group(1) if lab else ts.stem)

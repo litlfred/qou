@@ -1,0 +1,285 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "On the modular structure of the genus-one Type II superstring low energy expansion",
+    "version": "v2",
+    "document_number": "arXiv:1502.06698v2",
+    "date": "2015",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1502.06698v2.pdf",
+    "sha256": "50379a55f3f3615d74b4c5d3e71670543792078e746b68d16df39c700d417db3",
+    "bytes": 689117,
+    "mtime": "2026-12-19T03:28:25Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "1.1 Overview of results",
+      "page": 5
+    },
+    {
+      "level": 2,
+      "title": "1.2 Organization",
+      "page": 9
+    },
+    {
+      "level": 1,
+      "title": "2 Structure of the low energy expansion",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "2.1 Perturbative expansion of the four-graviton amplitude",
+      "page": 10
+    },
+    {
+      "level": 2,
+      "title": "2.2 Low energy expansion of the four-graviton amplitude",
+      "page": 12
+    },
+    {
+      "level": 2,
+      "title": "2.3 World-sheet Feynman diagrams",
+      "page": 15
+    },
+    {
+      "level": 2,
+      "title": "2.4 Nomenclature for world-sheet diagrams",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "2.5 Diagrammatic representation of modular coefficient functions",
+      "page": 17
+    },
+    {
+      "level": 2,
+      "title": "2.6 The Laplacian on modular coefficients via deformation theory",
+      "page": 20
+    },
+    {
+      "level": 1,
+      "title": "3 The modular functions Ca,b,c",
+      "page": 22
+    },
+    {
+      "level": 2,
+      "title": "3.1 Algebraic representation of the Laplacian",
+      "page": 22
+    },
+    {
+      "level": 2,
+      "title": "3.2 Evaluating Ca,b,0 and Ca,b,-1",
+      "page": 23
+    },
+    {
+      "level": 2,
+      "title": "3.3 Laplace equation for Ca,b,c at low weights",
+      "page": 24
+    },
+    {
+      "level": 2,
+      "title": "3.4 Poincaré series representations",
+      "page": 26
+    },
+    {
+      "level": 2,
+      "title": "3.5 Laplace equations for Ca,b,c at any weight",
+      "page": 28
+    },
+    {
+      "level": 2,
+      "title": "3.6 Structure of the eigenspaces of the Laplacian",
+      "page": 31
+    },
+    {
+      "level": 2,
+      "title": "3.7 Embedding eigenspaces at successive weights",
+      "page": 32
+    },
+    {
+      "level": 2,
+      "title": "3.8 Corollaries",
+      "page": 32
+    },
+    {
+      "level": 2,
+      "title": "3.9 Explicit algebraic relations for s=1 and for all odd weights",
+      "page": 34
+    },
+    {
+      "level": 1,
+      "title": "4 The generating function for Ca,b,c",
+      "page": 35
+    },
+    {
+      "level": 2,
+      "title": "4.1 Differential equation for the generating function",
+      "page": 35
+    },
+    {
+      "level": 2,
+      "title": "4.2 Adapted coordinates and realization of S3",
+      "page": 37
+    },
+    {
+      "level": 2,
+      "title": "4.3 Diagonalizing D, L2, L02",
+      "page": 38
+    },
+    {
+      "level": 2,
+      "title": "4.4 Proof of Theorem 1",
+      "page": 39
+    },
+    {
+      "level": 2,
+      "title": "4.5 Illustration for low weight w",
+      "page": 40
+    },
+    {
+      "level": 1,
+      "title": "5 Modular functions in weight-4 interactions",
+      "page": 41
+    },
+    {
+      "level": 2,
+      "title": "5.1 Asymptotic expansion near the cusp i",
+      "page": 41
+    },
+    {
+      "level": 2,
+      "title": "5.2 The case C2,1,1=D2,1,1",
+      "page": 42
+    },
+    {
+      "level": 2,
+      "title": "5.3 The case D4 = C1,1,1,1",
+      "page": 43
+    },
+    {
+      "level": 1,
+      "title": "6 Modular functions in weight-5 interactions",
+      "page": 45
+    },
+    {
+      "level": 2,
+      "title": "6.1 The case D2,1,1,1 = C3,1,1",
+      "page": 45
+    },
+    {
+      "level": 2,
+      "title": "6.2 The case D5 = C1,1,1,1,1",
+      "page": 46
+    },
+    {
+      "level": 2,
+      "title": "6.3 The case D3,1,1 = C2,1,1,1",
+      "page": 47
+    },
+    {
+      "level": 2,
+      "title": "6.4 The case D2,2,1",
+      "page": 47
+    },
+    {
+      "level": 1,
+      "title": "7 Low order coefficients in the genus-one expansion",
+      "page": 48
+    },
+    {
+      "level": 2,
+      "title": "7.1 Separation of analytic and non-analytic terms",
+      "page": 48
+    },
+    {
+      "level": 2,
+      "title": "7.2 Interaction coefficients with weights 3",
+      "page": 51
+    },
+    {
+      "level": 2,
+      "title": "7.3 The sum of all weight-4 terms and the D8 R4 interaction",
+      "page": 52
+    },
+    {
+      "level": 2,
+      "title": "7.4 The sum of all weight-5 terms and the D10 R4 interaction",
+      "page": 54
+    },
+    {
+      "level": 1,
+      "title": "8 Discussion and Comments",
+      "page": 55
+    },
+    {
+      "level": 1,
+      "title": "A Asymptotic expansion of D by integration",
+      "page": 58
+    },
+    {
+      "level": 2,
+      "title": "A.1 Asymptotic expansion by integration",
+      "page": 58
+    },
+    {
+      "level": 2,
+      "title": "A.2 Evaluating the pure power part",
+      "page": 59
+    },
+    {
+      "level": 2,
+      "title": "A.3 Evaluating the leading exponential correction",
+      "page": 61
+    },
+    {
+      "level": 1,
+      "title": "B Asymptotic expansion of D2,2,1 by summation",
+      "page": 62
+    },
+    {
+      "level": 2,
+      "title": "B.1 The power and leading exponential approximations",
+      "page": 64
+    },
+    {
+      "level": 2,
+      "title": "B.2 Evaluating the pure power part D2,2,1",
+      "page": 65
+    },
+    {
+      "level": 2,
+      "title": "B.3 Evaluating the leading exponential terms",
+      "page": 68
+    },
+    {
+      "level": 1,
+      "title": "C Preliminary numerical study of modular functions",
+      "page": 70
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1502.06698"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Text withheld: arXiv non-exclusive distribution licence (arxiv.org/licenses/nonexclusive-distrib/1.0/, read 2026-12-19), so fair use only under the owner's light-ingest ruling (2026-12-04, 'Light ingest unless a particular result then snapshot'). The KG holds identity, outline and short paraphrased statements of the results the folio cites, each linked back to the source."
+  }
+}

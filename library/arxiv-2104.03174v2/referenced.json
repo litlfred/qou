@@ -1,0 +1,55 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Accurate Born-Oppenheimer potentials for excited Sigma+ states of the hydrogen molecule",
+    "version": "v2",
+    "document_number": "arXiv:2104.03174v2",
+    "date": "2021-04-18",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-2104.03174v2.pdf",
+    "sha256": "ba9cd67e871d0cec90321012e5f6bfa88618888b9bb0e743b01d7bfd420304d2",
+    "bytes": 904768,
+    "mtime": "2026-12-11T20:14:18Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1 Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2 Method",
+      "page": 2
+    },
+    {
+      "level": 1,
+      "title": "3 Results and discussion",
+      "page": 6
+    },
+    {
+      "level": 1,
+      "title": "4 Conclusions",
+      "page": 10
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/2104.03174"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Fair-use profile (owner, 2026-12-04: 'only fair use for lean w/ links back to source'; coordinator brief 2026-12-11). Licence not established; the arXiv abs page shows none to the agent. Copy held in litlfred/qou-private."
+  }
+}

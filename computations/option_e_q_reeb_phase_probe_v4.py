@@ -45,7 +45,8 @@ from codata_constants import (  # noqa: E402
 )
 
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 AME_MeV = {
     "deuteron":  AME_B_DEUTERON_MEV_VALIDATION,
     "tritium":   AME_B_TRITIUM_MEV_VALIDATION,

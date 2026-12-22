@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "The depth correspondence at the torus-knot rows (Bloch--Suslin + Kashaev--Tirkkonen)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-b1-figure-8-row-theorem"
+    "papers/quantum-observable-universe/blocks/rem-b1-figure-8-row-depth-reading"
   ],
   "cites": [
     "references/bloch2000",
