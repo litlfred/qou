@@ -4,7 +4,10 @@ $$
   \;=\;
   \varepsilon(\Delta)\cdot\mathfrak{E}_0
   \;=\;
-  \frac{m_e\,(q+1)(q^2 - 2q - 1)}{2q^3}.
+  \frac{m_e\,(q+1)\,P_{12}(q)}{4q^8},
 $$
+*where $\Delta$ is the full-twist neutron−proton difference of [the counit closed form](#prop:qbeta-counit-closed-form) and $P_{12}(q) = q^{12} + q^{11} - 6q^{10} - 10q^9 + 6q^8 + 15q^7 - 6q^6 - 15q^5 + 6q^4 + 10q^3 - 6q^2 - q + 1$.*
 
 **Archimedean specialisation.** What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real-valued physical observables, real-analytic bounds, transcendental constants, and numerical evaluation at the :refterm[aether parameter]{#aether-parameter} $q_0$. Any generic categorical identities remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
+
+**Status of the evidence.** At $q_0$ the counit side is $1.4285$ MeV and the tower-summed Markov-trace side is $0.9386$ MeV, so the two sides differ by about $52\%$. No computation currently supports the identity; it is kept as an open question about whether the trace and counit functionals agree on $\Delta$ after summing the tower.
