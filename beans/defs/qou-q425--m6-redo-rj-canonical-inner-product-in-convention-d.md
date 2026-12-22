@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-10-10T08:58:07Z
-updated_at: 2026-12-15T12:33:24Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-d8c7
 ---
 
@@ -196,3 +196,5 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 
 ## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
 Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.
+
+- 2026-12-22 (lane 3): proved for every r in convention-free form (`QOU.SchurWeyl.RossoJonesForm.canonical_bilinear_form`) in PR #17688 (issue #17657, DR-2047). Close or narrow after the merge: the statement no longer uses the convention-C parameter if the merged block says so.

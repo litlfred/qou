@@ -2,14 +2,14 @@
 # qou-dm62
 $schema: bean/1.0.0
 title: 'Formalise Yekutieli Thm 7.2 / Cor 7.5 (smooth case) in Lean (prop:global-gluing, provedIn)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T19:33:21Z
-updated_at: 2026-12-22T15:11:57Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-pcit
 ---
 
@@ -34,3 +34,5 @@ Claimed (round 5, lane R5-N2).
 Done on a local branch for one-parameter formal deformations of smooth functions on a fixed cover: QOU.LiftingDescent.global_gluing_smooth (existence, glued sheaf, uniqueness). Not in Lean: general parameter algebras, change of cover, item 3. Waiting for the owner's card to open the PR (not on main yet).
 
 - 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.
+
+- 2026-12-22T22:19:36Z: merged in PR #17443 (38b616907a). Closed by thread "Work the backlog, lane 3 of 3 (evening)".

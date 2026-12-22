@@ -2,13 +2,13 @@
 # qou-301d
 $schema: bean/1.0.0
 title: 'GAP: formalize Jones/Markov-trace multiplicativity under connected sum (discharge the ArchimedeanTraceBridge multiplicativity hypothesis)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:29:38Z
-updated_at: 2026-12-15T05:30:00Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-v2om
 ---
 
@@ -560,3 +560,5 @@ Not closable: connected-sum multiplicativity of the Markov trace is still a hypo
 - 2026-12-22 (lane 3): the 2026-12-15 line above is out of date the same day. `QOU.Knot.HomflyConnectedSum.homflyTot_csum` / `tr_towerRep_csum` on main prove tr(b1 # b2) = tr b1 tr b2 and the writhe-normalised form for every braided tower, the Hecke colimit included. What was missing is only the join to `ArchimedeanTraceBridge`: written as `freeEnergy_homflyTot_csum` (needs nonzero amplitudes, not positive ones), with the stale "TowerSpan is unproved" docstrings corrected. Local, waits for an owner card. Closable once merged. Faithfulness is qou-ejde; the geometric reading is cited (prop:closed-braid-connected-sum).
 
 - 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.
+
+- 2026-12-22T22:19:36Z: merged in PR #17443 (38b616907a). Closed by thread "Work the backlog, lane 3 of 3 (evening)".

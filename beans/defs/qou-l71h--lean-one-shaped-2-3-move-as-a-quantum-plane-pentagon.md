@@ -2,7 +2,7 @@
 # qou-l71h
 $schema: bean/1.0.0
 title: 'Folding dictionary (b): Lean — one shaped 2↔3 move as an instance of the quantum-plane pentagon'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - pachner
     - tracks-conj-pachner-pentagon-borromean
 created_at: 2026-12-10T19:00:00Z
-updated_at: 2026-12-14T23:39:01Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-rtxm
 ---
 
@@ -31,3 +31,5 @@ Claimed by lane 3 of the citation drain (thread "Prove cited results in Lean"). 
 - 2026-12-22: on the grouped owner card in thread "Work the backlog, lane 3 of 3 (evening)" (with dm62, tx5g, n0wz). Strangler diff and paper preflight pass on the local branch; no PR until the owner taps.
 
 - 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.
+
+- 2026-12-22T22:19:36Z: merged in PR #17443 (38b616907a). Closed by thread "Work the backlog, lane 3 of 3 (evening)".

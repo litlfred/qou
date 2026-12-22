@@ -2,14 +2,14 @@
 # qou-mu73
 $schema: bean/1.0.0
 title: 'Radial trace-log: formalise the log-series exchange for the K-normalised log-determinant on M(lambda)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T21:06:18Z
-updated_at: 2026-12-14T23:39:25Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-rtxm
 ---
 
@@ -23,3 +23,5 @@ Claimed. Proved locally: `QOU.MTowerF10.hasSum_traceLog` (absolute convergence, 
 - 2026-12-22: independent review found that item 4 of the statement had lost the sign (-1)^(n+1) and the domain |x| q^lambda < 1; corrected on the branch, second review passed.
 
 - 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.
+
+- 2026-12-22T22:19:36Z: merged in PR #17443 (38b616907a). Closed by thread "Work the backlog, lane 3 of 3 (evening)".

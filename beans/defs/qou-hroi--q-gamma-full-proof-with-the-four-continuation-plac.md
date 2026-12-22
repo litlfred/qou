@@ -8,7 +8,7 @@ tags:
     - github-issue
     - filed-2026-12-22
 created_at: 2026-12-22T11:22:17Z
-updated_at: 2026-12-22T13:15:00Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-rtxm
 ---
 
@@ -25,3 +25,5 @@ State per docs/audits/2026-12-05-q-gamma-one-statement-and-what-does-not-fold.md
 
 ## 2026-12-22 (lane 3): all remaining places proved in Lean, waiting for the owner card on a PR
 Euler series and Jackson sum (`MathlibExt.QEulerSeries`), q-Wielandt (`MathlibExt.QGamma.q_wielandt`), q→1⁻ for real x > 0 (`MathlibExt.QGammaClassicalLimit.tendsto_qGammaReal`), and the analytic Jacobi triple product. Local branch, patch at /mnt/project-files/backlog-lanes-2026-12-22-lane3/q-gamma-jtp.patch. Not done: the q→1⁻ limit for complex argument.
+
+- 2026-12-22 (lane 3): in PR #17615 (q-Wielandt, the limit q to 1, Jackson sum, Jacobi triple product), approved by the owner, DR-2031. Close with #11976 after the merge.

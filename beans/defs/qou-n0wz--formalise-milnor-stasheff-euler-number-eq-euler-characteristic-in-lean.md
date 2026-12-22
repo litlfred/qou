@@ -2,14 +2,14 @@
 # qou-n0wz
 $schema: bean/1.0.0
 title: 'Formalise Milnor–Stasheff Cor. 11.12 (Euler number of TS = χ(S)) in Lean (lem:unit-tangent-euler-number, provedIn)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T21:30:00Z
-updated_at: 2026-12-22T15:11:57Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-pcit
 ---
 
@@ -28,3 +28,5 @@ Claimed (round 5, lane R5-N2).
 Done on a local branch for triangulated surfaces: OrientedTriangulation.euler_number_tangent (degree V − E + F). Not in Lean: existence of triangulations of smooth surfaces and the comparison with the smooth tangent bundle; the smooth statement stays cited. Waiting for the owner's card to open the PR (not on main yet).
 
 - 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.
+
+- 2026-12-22T22:19:36Z: merged in PR #17443 (38b616907a). Closed by thread "Work the backlog, lane 3 of 3 (evening)".

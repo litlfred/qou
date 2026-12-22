@@ -2,14 +2,14 @@
 # qou-jh7o
 $schema: bean/1.0.0
 title: 'Formalise triviality of principal SU(2)-bundles over S^2 (lem:mi-sw-abelianisation-cartan item 1)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T20:22:55Z
-updated_at: 2026-12-14T23:39:15Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-rtxm
 ---
 
@@ -20,3 +20,5 @@ Owner ruling 2026-12-11 (formalise now). lem:mi-sw-abelianisation-cartan items 2
 - 2026-12-22 (lane 3): item 1 proved, sorry-free, standard axioms: `PrincipalBundle.trivial_of_group_sphere` (`lean/QOU/Transcendental/MathlibExt/PrincipalBundle/`): over P^1(C) = OnePoint C every principal G-bundle has a global section and is trivial, for G homeomorphic to a unit sphere in dimension > 2 (SU(2) = S^3). New block `prop:su2-bundle-sphere-trivial`. A^0 purely imaginary is `mi_sw_cartan_weight_split`. Continuous category only; smoothing a continuous section is not formalised. The SU(2) matrix version also compiled (copy SU2BundleOverSphere.lean in the project files) but the matrix ratchet keeps it out. Waits for the owner card; close after the merge.
 
 - 2026-12-22 (lane 3): in PR #17443 (owner card "Open the PR", DR-1894). Close after the merge.
+
+- 2026-12-22T22:19:36Z: merged in PR #17443 (38b616907a). Closed by thread "Work the backlog, lane 3 of 3 (evening)".

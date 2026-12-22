@@ -2,13 +2,13 @@
 # qou-1tp7
 $schema: bean/1.0.0
 title: 'chi-minus-six-chain: steps 4 and 5 do not follow as written'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - proof-gap
 created_at: 2026-12-22T15:58:04Z
-updated_at: 2026-12-22T15:58:04Z
+updated_at: 2026-12-22T22:27:00Z
 parent: qou-rtxm
 ---
 
@@ -24,3 +24,5 @@ The block states which steps are assumptions, or gives an argument for them. Con
 - 2026-12-22 claimed by thread "Work the backlog, lane 3 of 3 (evening)": drafting the corrected steps for an owner card.
 
 - 2026-12-22 (lane 3): corrected text drafted on a local branch (`chain-local`, patch /mnt/project-files/backlog-lanes-2026-12-22-lane3/chi-chain.patch): Step 4 says the obstructions exclude only g = 1; Step 5 takes the genus from the S5 base symmetry (owner ruling 2026-12-03) plus least genus, with the Lean bound g >= 4. Owner card out.
+
+- 2026-12-22T22:19:36Z: merged in PR #17443 (38b616907a). Closed by thread "Work the backlog, lane 3 of 3 (evening)".
