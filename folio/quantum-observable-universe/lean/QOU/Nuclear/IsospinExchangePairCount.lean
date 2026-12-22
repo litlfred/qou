@@ -3,9 +3,7 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Finset.Fin
 
 /-!
 # The T = 0 pair count: a bond count is the colour-diagonal part of an exchange sum
@@ -23,9 +21,9 @@ so it equals `4 Q₀`, where `Q₀ = Σ_{i<j} (1 − P_ij)/2` counts T = 0 pairs
 * `pairDefect_of_lowerOp_eq_zero`: on a highest-weight vector (`lowerOp v = 0`) the
   off-diagonal part is exactly `−|s|·v s`, so `pairDefect v s = 2 (Z N + Z) v s`:
   `Q₀ = Z N / 2 + Z / 2` on the `T = |T_z|` multiplet (with `Z ≤ N`).
-* `exists_highestWeight`: over any field, for every `Z` with `2 Z ≤ A` (i.e. `Z ≤ N`) there is a
-  nonzero highest-weight state supported on the `Z`-proton sets, so the value above is attained
-  at every `(Z, N)`, not only at the deuteron (rank–nullity: `C(A, Z−1) < C(A, Z)`).
+* `exists_highestWeight`: over any commutative ring, for every `Z` with `2 Z ≤ A` (i.e. `Z ≤ N`)
+  the product of `Z` pair singlets is a highest-weight state with amplitude `1` on a `Z`-proton
+  set, so the value above is attained at every `(Z, N)`, not only at the deuteron.
 * `deuteron_pairDefect`: non-vacuity, the `A = 2` singlet is highest weight and
   carries one whole T = 0 pair (`4 Q₀ = 4`), where the colour-diagonal count gives `1/2`.
 
@@ -151,75 +149,187 @@ theorem pairDefect_diag (s : Finset (Fin A)) :
     simp [this]
   simp [this]
 
-/-! ## Every `(Z, N)` with `Z ≤ N` carries a highest-weight state -/
+/-! ## Every `(Z, N)` with `Z ≤ N` carries a highest-weight state
 
-section Field
+Ring-first, explicitly: pair the nucleons by an involution `σ` (fixed points are the
+spectator neutrons), orient each pair by `pos`, and take the product of pair singlets
+`|p n⟩ − |n p⟩` with the spectators all neutrons. In proton-set amplitudes that is
+`singletProd σ pos S = (−1)^{#(S ∩ ¬pos)}` on the sets holding exactly one nucleon of
+every pair and no spectator, and `0` elsewhere. -/
 
-variable {K : Type*} [Field K]
+section Singlet
 
-/-- Extend a function on the `z`-proton sets by zero. -/
-def extZ (z : ℕ) (w : {s : Finset (Fin A) // s.card = z} → K) : Finset (Fin A) → K :=
-  fun s => if h : s.card = z then w ⟨s, h⟩ else 0
+variable (σ : Fin A → Fin A) (pos : Fin A → Prop) [DecidablePred pos]
 
-/-- The lowering operator from the `z`-proton sets to the `(z-1)`-proton sets. -/
-def lowerZ (z : ℕ) :
-    ({s : Finset (Fin A) // s.card = z} → K) →ₗ[K] ({t : Finset (Fin A) // t.card = z - 1} → K) where
-  toFun w t := lowerOp (extZ z w) t.1
-  map_add' w w' := by
-    funext t; simp only [lowerOp, extZ, Pi.add_apply]
-    rw [← sum_add_distrib]; refine sum_congr rfl fun i _ => ?_
-    split_ifs <;> simp
-  map_smul' c w := by
-    funext t; simp only [lowerOp, extZ, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
-    rw [mul_sum]; refine sum_congr rfl fun i _ => ?_
-    split_ifs <;> simp
+/-- A proton set holding exactly one nucleon of every pair and no spectator. -/
+def SingletGood (S : Finset (Fin A)) : Prop :=
+  (∀ x ∈ S, σ x ≠ x) ∧ ∀ x, σ x ≠ x → (x ∈ S ↔ σ x ∉ S)
 
-lemma choose_pred_lt {z : ℕ} (hz : 1 ≤ z) (h2 : 2 * z ≤ A) : A.choose (z - 1) < A.choose z := by
-  obtain ⟨k, rfl⟩ : ∃ k, z = k + 1 := ⟨z - 1, by omega⟩
-  simp only [Nat.add_sub_cancel]
-  have e := Nat.choose_succ_right_eq A k
-  have hpos : 0 < A.choose k := Nat.choose_pos (by omega)
-  have : A.choose k * (k + 1) < A.choose k * (A - k) :=
-    Nat.mul_lt_mul_of_pos_left (by omega) hpos
-  by_contra hc
-  push_neg at hc
-  have := Nat.mul_le_mul_right (k + 1) hc
-  omega
+open Classical in
+/-- The product of pair singlets, in proton-set amplitudes. -/
+noncomputable def singletProd (S : Finset (Fin A)) : R :=
+  if SingletGood σ S then (-1) ^ (S.filter (fun x => ¬ pos x)).card else 0
 
-/-- **Existence at every `(Z, N)` with `Z ≤ N`.** There is a nonzero state supported on the
-`z`-proton sets that the lowering operator kills; on it `4 Q₀ = 2 (Z N + Z)`
-(`pairDefect_of_lowerOp_eq_zero`). -/
+variable {σ pos}
+
+lemma singletGood_swap (hσ : ∀ x, σ (σ x) = x) {S : Finset (Fin A)} (hS : SingletGood σ S)
+    {i : Fin A} (hi : i ∈ S) : SingletGood σ (insert (σ i) (S.erase i)) := by
+  obtain ⟨h1, h2⟩ := hS
+  have hne : σ i ≠ i := h1 i hi
+  have hσi : σ i ∉ S := (h2 i hne).mp hi
+  refine ⟨fun x hx => ?_, fun x hx => ?_⟩
+  · rcases mem_insert.mp hx with rfl | hx
+    · rw [hσ]; exact fun e => hne e.symm
+    · exact h1 x (mem_of_mem_erase hx)
+  · have key := h2 x hx
+    by_cases hxi : x = i
+    · subst hxi; simp [hne]; exact fun e => hne e.symm
+    by_cases hxs : x = σ i
+    · subst hxs; simp [hσ, hne, hi]; exact fun e => hne e.symm
+    have hsx : σ x ≠ i := fun e => hxs (by rw [← e, hσ])
+    have hsx' : σ x ≠ σ i := fun e => hxi (by rw [← hσ x, e, hσ])
+    simp [mem_insert, mem_erase, hxi, hxs, hsx, hsx', key]
+
+lemma singletProd_swap (hσ : ∀ x, σ (σ x) = x)
+    (horient : ∀ x, σ x ≠ x → (pos x ↔ ¬ pos (σ x)))
+    {S : Finset (Fin A)} (hS : SingletGood σ S) {i : Fin A} (hi : i ∈ S) :
+    singletProd (R := R) σ pos (insert (σ i) (S.erase i)) = - singletProd σ pos S := by
+  classical
+  have hne : σ i ≠ i := hS.1 i hi
+  have hσi : σ i ∉ S := (hS.2 i hne).mp hi
+  have hS' := singletGood_swap hσ hS hi
+  unfold singletProd
+  rw [if_pos hS', if_pos hS]
+  have hnm : σ i ∉ S.erase i := fun h => hσi (mem_of_mem_erase h)
+  rw [filter_insert, filter_erase]
+  by_cases hp : pos i
+  · have hq : ¬ pos (σ i) := (horient i hne).mp hp
+    have hnot : i ∉ S.filter (fun x => ¬ pos x) := by simp [hp]
+    rw [if_pos hq, card_insert_of_notMem (by simp [hσi]), erase_eq_of_notMem hnot, pow_succ]
+    ring
+  · have hq : pos (σ i) := by
+      by_contra hq; exact hp ((horient i hne).mpr hq)
+    have hin : i ∈ S.filter (fun x => ¬ pos x) := by simp [hi, hp]
+    rw [if_neg (not_not.mpr hq)]
+    have hc := card_erase_add_one hin
+    rw [← hc, pow_succ]
+    ring
+
+/-- The pairing step: if adding `i` to `s` gives a good set, then the partner `σ i` is
+also outside `s`, and adding it instead flips the sign. -/
+lemma singletProd_insert_partner (hσ : ∀ x, σ (σ x) = x)
+    (horient : ∀ x, σ x ≠ x → (pos x ↔ ¬ pos (σ x)))
+    {s : Finset (Fin A)} {i : Fin A} (hi : i ∉ s) (hg : SingletGood σ (insert i s)) :
+    σ i ∉ s ∧ σ i ≠ i ∧
+      singletProd (R := R) σ pos (insert (σ i) s) = - singletProd σ pos (insert i s) := by
+  have hii : i ∈ insert i s := mem_insert_self i s
+  have hne : σ i ≠ i := hg.1 i hii
+  have hσs : σ i ∉ s := fun h => (hg.2 i hne).mp hii (mem_insert_of_mem h)
+  refine ⟨hσs, hne, ?_⟩
+  have e : insert (σ i) s = insert (σ i) ((insert i s).erase i) := by
+    rw [erase_insert hi]
+  rw [e, singletProd_swap hσ horient hg hii]
+
+/-- **The singlet product is a highest-weight state**, over any commutative ring. -/
+theorem singletProd_lowerOp (hσ : ∀ x, σ (σ x) = x)
+    (horient : ∀ x, σ x ≠ x → (pos x ↔ ¬ pos (σ x))) :
+    lowerOp (singletProd (R := R) σ pos) = 0 := by
+  classical
+  funext s
+  simp only [lowerOp, Pi.zero_apply]
+  set f : Fin A → R := fun i => singletProd σ pos (insert i s) with hf
+  have good_of : ∀ i, f i ≠ 0 → SingletGood σ (insert i s) := fun i h => by
+    by_contra hg; exact h (by simp [hf, singletProd, hg])
+  have step : ∀ i ∈ sᶜ, f i ≠ 0 → σ i ∈ sᶜ ∧ σ i ≠ i ∧ f (σ i) = - f i := fun i hi h => by
+    obtain ⟨h1, h2, h3⟩ :=
+      singletProd_insert_partner (R := R) hσ horient (mem_compl.mp hi) (good_of i h)
+    exact ⟨mem_compl.mpr h1, h2, h3⟩
+  refine sum_involution (fun i _ => if f i ≠ 0 then σ i else i) ?_ ?_ ?_ ?_
+  · intro i hi
+    show f i + f (if f i ≠ 0 then σ i else i) = 0
+    by_cases h : f i ≠ 0
+    · rw [if_pos h, (step i hi h).2.2]; ring
+    · push_neg at h; rw [if_neg (not_not.mpr h), h]; ring
+  · intro i hi h
+    show (if f i ≠ 0 then σ i else i) ≠ i
+    rw [if_pos h]; exact (step i hi h).2.1
+  · intro i hi
+    show (if f i ≠ 0 then σ i else i) ∈ sᶜ
+    by_cases h : f i ≠ 0
+    · rw [if_pos h]; exact (step i hi h).1
+    · rw [if_neg h]; exact hi
+  · intro i hi
+    show (if f (if f i ≠ 0 then σ i else i) ≠ 0 then σ (if f i ≠ 0 then σ i else i)
+      else (if f i ≠ 0 then σ i else i)) = i
+    by_cases h : f i ≠ 0
+    · have h' : f (σ i) ≠ 0 := by rw [(step i hi h).2.2]; exact neg_ne_zero.mpr h
+      rw [if_pos h, if_pos h', hσ]
+    · rw [if_neg h, if_neg h]
+
+/-- The standard pairing `k ↔ z + k` for `k < z`; every other nucleon is a spectator. -/
+def stdPair (z : ℕ) (x : Fin A) : Fin A :=
+  if h : x.1 < z ∧ x.1 + z < A then ⟨x.1 + z, h.2⟩
+  else if h' : z ≤ x.1 ∧ x.1 < 2 * z then ⟨x.1 - z, by omega⟩ else x
+
+lemma stdPair_invol {z : ℕ} (h2 : 2 * z ≤ A) (x : Fin A) : stdPair z (stdPair z x) = x := by
+  apply Fin.ext
+  unfold stdPair
+  by_cases h : x.1 < z ∧ x.1 + z < A
+  · simp only [dif_pos h]
+    rw [dif_neg (by omega), dif_pos (by omega)]
+    simp
+  · rw [dif_neg h]
+    by_cases h' : z ≤ x.1 ∧ x.1 < 2 * z
+    · rw [dif_pos h']
+      rw [dif_pos (show (x.1 - z) < z ∧ x.1 - z + z < A by omega)]
+      simp; omega
+    · rw [dif_neg h', dif_neg h, dif_neg h']
+
+lemma stdPair_orient {z : ℕ} (x : Fin A) (hx : stdPair z x ≠ x) :
+    (x.1 < z ↔ ¬ (stdPair z x).1 < z) := by
+  unfold stdPair at hx ⊢
+  by_cases h : x.1 < z ∧ x.1 + z < A
+  · simp only [dif_pos h]; omega
+  · by_cases h' : z ≤ x.1 ∧ x.1 < 2 * z
+    · simp only [dif_neg h, dif_pos h']; omega
+    · simp [dif_neg h, dif_neg h'] at hx
+
+/-- **Existence at every `(Z, N)` with `Z ≤ N`, over any commutative ring.** The product of
+`z` pair singlets is killed by the lowering operator and has amplitude `1` on the proton set
+`{0, …, z−1}`, of size `z`; there `4 Q₀ = 2 (Z N + Z)` (`pairDefect_of_lowerOp_eq_zero`). -/
 theorem exists_highestWeight (z : ℕ) (h2 : 2 * z ≤ A) :
-    ∃ v : Finset (Fin A) → K, lowerOp v = 0 ∧ (∀ s, s.card ≠ z → v s = 0) ∧
-      ∃ s : Finset (Fin A), s.card = z ∧ v s ≠ 0 := by
-  rcases Nat.eq_zero_or_pos z with rfl | hz
-  · refine ⟨fun s => if s = ∅ then 1 else 0, ?_, ?_, ∅, rfl, by simp⟩
-    · funext s
-      simp only [lowerOp, Pi.zero_apply]
-      exact sum_eq_zero fun i _ => by simp [insert_ne_empty]
-    · intro s hs
-      have : s ≠ ∅ := fun e => hs (by simp [e])
-      simp [this]
-  · have hlt : Module.finrank K ({t : Finset (Fin A) // t.card = z - 1} → K)
-        < Module.finrank K ({s : Finset (Fin A) // s.card = z} → K) := by
-      simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_finset_len, Fintype.card_fin]
-      exact choose_pred_lt hz h2
-    obtain ⟨w, hw, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (LinearMap.ker_ne_bot_of_finrank_lt (f := lowerZ (K := K) (A := A) z) hlt)
-    rw [LinearMap.mem_ker] at hw
-    obtain ⟨⟨s, hs⟩, hsw⟩ : ∃ s, w s ≠ 0 := by
-      by_contra hc; push_neg at hc; exact hw0 (funext hc)
-    refine ⟨extZ z w, ?_, ?_, s, hs, by simpa [extZ, hs] using hsw⟩
-    · funext t
-      by_cases ht : t.card = z - 1
-      · exact congrFun hw ⟨t, ht⟩
-      · simp only [lowerOp, Pi.zero_apply]
-        refine sum_eq_zero fun i hi => ?_
-        have hc : (insert i t).card = t.card + 1 := card_insert_of_notMem (mem_compl.mp hi)
-        have : (insert i t).card ≠ z := by omega
-        simp [extZ, this]
-    · intro u hu; simp [extZ, hu]
+    ∃ v : Finset (Fin A) → R, lowerOp v = 0 ∧
+      ∃ s : Finset (Fin A), s.card = z ∧ v s = 1 := by
+  classical
+  set S0 : Finset (Fin A) := (range z).attachFin (fun m hm => by
+    simp only [mem_range] at hm; omega) with hS0
+  have mem0 : ∀ x : Fin A, x ∈ S0 ↔ x.1 < z := fun x => by
+    rw [hS0, mem_attachFin, mem_range]
+  have good : SingletGood (stdPair z) S0 := by
+    refine ⟨fun x hx => ?_, fun x hx => ?_⟩
+    · rw [mem0] at hx
+      intro e
+      have := congrArg Fin.val e
+      unfold stdPair at this
+      rw [dif_pos (show x.1 < z ∧ x.1 + z < A by omega)] at this
+      simp at this; omega
+    · rw [mem0, mem0]
+      unfold stdPair at hx ⊢
+      by_cases h : x.1 < z ∧ x.1 + z < A
+      · simp only [dif_pos h]; omega
+      · by_cases h' : z ≤ x.1 ∧ x.1 < 2 * z
+        · simp only [dif_neg h, dif_pos h']; omega
+        · simp [dif_neg h, dif_neg h'] at hx
+  refine ⟨singletProd (R := R) (stdPair z) (fun x => x.1 < z),
+    singletProd_lowerOp (stdPair_invol h2) stdPair_orient, S0, ?_, ?_⟩
+  · rw [hS0, card_attachFin, card_range]
+  · unfold singletProd
+    rw [if_pos good]
+    have : S0.filter (fun x => ¬ x.1 < z) = ∅ :=
+      filter_eq_empty_iff.mpr fun x hx => not_not.mpr ((mem0 x).mp hx)
+    rw [this, card_empty, pow_zero]
 
-end Field
+end Singlet
 
 /-- The deuteron singlet `|pn⟩ − |np⟩`. -/
 def deuteronSinglet : Finset (Fin 2) → ℤ :=
