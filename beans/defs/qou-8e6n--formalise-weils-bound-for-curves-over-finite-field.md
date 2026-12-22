@@ -52,3 +52,11 @@ QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 
   Iwaniec–Kowalski ch. 11). qou is on Lean v4.24 with no Riemann–Roch in its Mathlib. Owner asked on
   a card: cite the external Lean proof / upgrade Lean and depend on it / build Riemann–Roch in qou.
   PR #17603 (M1+M2) is conflict-free at 8d65facfa8; merge card posted.
+
+- 2026-12-22 21:24Z: owner card taps. (1) "Merge it" on PR #17603; handed to the merge steward
+  (thread "Take over the swarm from the handover") at head 8d65facfa8. (2) M3 route: option
+  verbatim "Build Riemann–Roch in qou" on "How should the Weil-bound block get its unconditional
+  proof?" (over "Cite the Lean proof now" and "Upgrade Lean, depend on it"). Plan: places of a
+  function field F/F_q via Mathlib's Dedekind/HeightOneSpectrum machinery on the integral closures
+  of F_q[x] and F_q[1/x]; divisors, L(D), Riemann's inequality; Weil repartitions for
+  Riemann–Roch; then Bombieri's proof of RH; then rationality/functional equation and IsWeilZeta.
