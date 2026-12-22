@@ -91,12 +91,14 @@
    "claim_id": "pjm-v154-n1-p09-s#theorem:1",
    "lean_status": "stated",
    "lean_decls": [
-    "folio/quantum-observable-universe/lean/MathlibExt/BringSiegelFixedLine.lean:siegel_fixed_iff",
-    "folio/quantum-observable-universe/lean/MathlibExt/BringPolarizationForm.lean:smul_polEnd_mem_siegelSet_iff"
+    "folio/quantum-observable-universe/lean/MathlibExt/BringLineStabilizer.lean:stabilizer_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringLineStabilizer.lean:mem_of_act_point",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringLineStabilizer.lean:act_line",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSiegelFixedLine.lean:siegel_fixed_iff"
    ],
    "needs_lean_proof": true,
-   "lean_note": "Proved: the S_5-fixed points of the Siegel space are the line Z = tau C with Im tau > 0. Not proved: the stabilizer of that line in Sp(8, Z). Earlier links withdrawn, not this result: `hauptmodul_sextic_root`, `trace_intMatrix_eq_intCast`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_note": "Proved: the S_5-fixed points of the Siegel space are the line Z = tau P with Im tau > 0; its stabilizer in Sp(8, Z) is S_5 x Gamma_0(5), acting as stated; a matrix that maps one point of the line into the line is in the stabilizer, if the point satisfies no integral quadratic equation. Not proved: that the period of Bring's curve satisfies none.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
    "kind": "theorem",
@@ -146,11 +148,17 @@
    "block_id": "thm-page-015-01",
    "block_iri": "library/pjm-v154-n1-p09-s/blocks/thm-page-015-01",
    "claim_id": "pjm-v154-n1-p09-s#theorem:3",
-   "lean_status": "doc-cited-in-lean-unlinked-claim",
-   "lean_decls": [],
+   "lean_status": "stated",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSchottkyRelation.lean:coeff_schottky",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSchottkyRelation.lean:sqrt_relation_ne",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSchottkyRelation.lean:r\u2081_formula",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSchottkyRelation.lean:r\u2082_formula",
+    "folio/quantum-observable-universe/lean/MathlibExt/BringSchottkyRelation.lean:r\u2083_formula"
+   ],
    "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `neg_six_admissible`.",
-   "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
+   "lean_note": "Proved, for the q-expansions: the relation on the half-plane is a polynomial in the theta constants of one variable at 5 tau and tau, and it is not trivial (leading term -65536 q^20). Not proved: the convergence of the series, and that the differential form has one zero modulo N.",
+   "lean_updated": "2026-12-23 qou-brw5 (session_01Qmmkt5SFscHwDpFEuB2awc)"
   }
  ]
 }
