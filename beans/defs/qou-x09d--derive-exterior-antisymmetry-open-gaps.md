@@ -8,7 +8,7 @@ priority: high
 tags:
     - 8f-decide
 created_at: 2026-11-27T20:00:00Z
-updated_at: 2026-12-22T17:03:21Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-x08k
 ---
 
@@ -44,3 +44,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claim
 Claimed by thread "Clear stalled milestone items, part 2". Working the two open points: loop positivity, and item 4 (multi-fibre groupoid).
+
+## 2026-12-22 items 1 and 4 settled in Lean, not yet on main (session_01Qmmkt8g4fxNdSNvS5gDFek)
+QOU/Core/TwistCharacterSign.lean (no sorry, standard axioms). Multiplying the twist by an invertible tensor character keeps the braiding; parity of the q-faithful witness is −1 on V and turns c = −s⁻¹ into c = +s⁻¹. So the sign is independent of the braiding, balancing, fibre functor, volume form and coform, and stays an axiom. Item 4: isomorphisms of fibre functors preserve scalars, and a ribbon character with ω³ = 1 is trivial, so neither gives a cube root. Item 2 (Hecke relation) stays a hypothesis, by the spin-1 counterexample. PR waits on the owner's card.

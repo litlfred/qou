@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:31:07Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-m6dn
 ---
 
@@ -109,3 +109,6 @@ Verdict: APPLIES. beta-Plancherel concentration; pure combinatorics, no premise 
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
+Stays open. Missing: a proof of Cov_β(C₂, ln f) ≤ 0 on [2,3] for every k. Lean covers 3 ≤ k ≤ 20; FKG, Chebyshev, Kerov-mode and class-uniform routes are ruled out.

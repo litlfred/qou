@@ -8,7 +8,7 @@ priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T21:15:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-zfe3
 ---
 
@@ -28,3 +28,6 @@ Preregistered (4af77aee6 + amendments) a = min(g_A, g_B)/a0, rivals q-mean / K0 
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
+Stays open. Missing: a derived Morse range outside the hydrogen family: the per-period factor q^(−1/2), the dependence on the group, the first-row excess and the alkali deficit.

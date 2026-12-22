@@ -9,7 +9,7 @@ tags:
     - compute-accuracy
     - term-completeness
 created_at: 2026-11-27T20:25:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-myts
 ---
 
@@ -32,3 +32,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
+Stays open. Missing: its child tcl1 (the electromagnetic rank-1 term of m_n − m_p). The ledger closes when every child is closed.

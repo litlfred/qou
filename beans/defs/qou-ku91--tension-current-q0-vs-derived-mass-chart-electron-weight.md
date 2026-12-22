@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-27T22:16:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-wxhi
 ---
 
@@ -40,3 +40,6 @@ Live q₀ (Arm P) carries the electron as 12·m_e, a count of values (weight 1),
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
+Stays open. Missing: a value-reading origin of the slope Vol(4₁)/ħ_q² in the proton pin. The owner's card keeps q₀ until then.

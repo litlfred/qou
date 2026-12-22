@@ -2,7 +2,7 @@
 # qou-rhs1
 $schema: bean/1.0.0
 title: 'STRANGLE: RH-thread analytic modules admitted over the per-theorem ratchet (Carlson, ζ growth, Hasse convergence, ...)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - rh
     - paper-qou
 created_at: 2026-12-04T22:35:00Z
-updated_at: 2026-12-22T17:03:21Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-tnz0
 ---
 
@@ -63,3 +63,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claim
 Claimed by thread "Clear stalled milestone items, part 2". Re-measuring the per-theorem debt on current main first.
+
+## 2026-12-22 completed (session_01Qmmkt8g4fxNdSNvS5gDFek)
+Re-measured on main, 2026-12-22 (scripts/transcendental-per-theorem-audit.py): per-theorem debt is 0 in every named module and its chain (HasseConvergence, ContinuationBoundary, CarlsonTheorem, CarlsonReduction, ZetaGrowth, HasseFractionalDividedPower, PadicZetaKummer, ArchimedeanExpCut, ArchimedeanGammaCut, GammaMultiplication, GammaStandardRelations, GammaKnownCases, GammaGaussSpectralDual, KloostermanSelbergDual, SpectralLinearIndependence, JonesRootOfUnityWeights, HaberlandPairing, WeilPositivity, SondowBound). BraidSpectralConjectures is now in QOU/Core; FunctionalEquationOneStep is not on main under that name (the θ step is Zeta/ThetaInversion). No Zeta module is left in the ratchet baseline.

@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-12T17:55:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-mib7
 ---
 
@@ -34,3 +34,6 @@ Source: thread "Find open derivations the length scale closes", https://claude.a
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
+Stays open. Missing: a construction of the Gibbs volume factor W(V). Every length found so far is a known unit times a pure number.

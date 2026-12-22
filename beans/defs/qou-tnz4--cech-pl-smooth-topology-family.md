@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T17:03:21Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-tnz0
 ---
 
@@ -26,3 +26,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22 claim
 Claimed by thread "Clear stalled milestone items, part 2". Census on current main first.
+
+## 2026-12-22 first batch, not yet on main (session_01Qmmkt8g4fxNdSNvS5gDFek)
+The algebra of CechPLComplex, CechEdgeSubdiv, CechSubdivMesh and CechGenus4Space moved to QOU/Core/Cech (SimplexPieces, EdgeSubdivMaps, SquaredLength) over an ordered commutative ring; CechGenus4Space now uses the general complex instead of its own copy. All 60 affected modules compile. PR waits on the owner's card. Largest left: SmoothVectorFields 27, PLDeltaMove 22, CechChernGoodCoverLift 20, PLMoveVertexNear 20, PLRegularProjection 18, CechSubdivCover 18, PLParamSample 17, PLC1Bridge 17, PLAlexander 17. LocalCocycleTransport is on PR 16069.

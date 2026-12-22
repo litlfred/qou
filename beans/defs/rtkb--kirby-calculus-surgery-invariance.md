@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:20:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:22:39Z
 parent: qou-o9ge
 ---
 
@@ -56,3 +56,6 @@ Branch `claude/rtxm-kirby2-20261207`, file `BraidKnotOctonion/KirbyPlumbingTree.
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+## 2026-12-22 what is missing (thread "Clear stalled milestone items, part 2")
+Stays open. Missing: Kirby invariance for arbitrary surgery links (rttg) and the signature count b±. Mathlib has neither Kirby calculus nor Sylvester inertia; chains and plumbing trees are done.
