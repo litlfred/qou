@@ -10,7 +10,7 @@ tags:
     - rest
     - needs-owner
 created_at: 2026-10-04T16:36:00Z
-updated_at: 2026-12-22T15:34:18Z
+updated_at: 2026-12-22T17:42:39Z
 parent: qou-5lsb
 ---
 
@@ -32,3 +32,7 @@ Category: tooling/migration. Verdict: open; platform migration or owner-gated ar
 ## 2026-12-22 — claimed for the first scoped PR (thread "Drain the stability backlog chores", session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Scope of this PR: the two legacy .tex compilations, under the owner ruling of 2026-12-15 ("Move files, keep :val, re-scope rest", the recycle-bin consent for these moves). proof-objects, glossary, mapping and references.bib still have live readers and come after.
+
+## 2026-12-22 — progress (thread "Drain the stability backlog chores")
+
+PR #17380 merged: the two legacy .tex compilations are in the bin. Owner card 17:28:44Z ("Retire both to the bin"): PR #17418 moves proof-objects.json and mapping.json to the bin. Still left in this story: glossary.json and references.bib, which have live readers.
