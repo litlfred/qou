@@ -2,14 +2,14 @@
 # qou-qkev
 $schema: bean/1.0.0
 title: 'Prove or refute the LR-weighted peel recursion cv(A+1) = w(A) cv(A) for the atomic-braid character (conj:operator-valued-combiner-convergence)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - result-completeness
     - tracking
 created_at: 2026-12-11T14:36:42Z
-updated_at: 2026-12-22T11:30:00Z
+updated_at: 2026-12-22T11:05:00Z
 parent: b9cj
 ---
 
@@ -30,3 +30,6 @@ Theme: mass, binding and molecule conjectures (card G2).
 
 ## 2026-12-22 — claimed (thread "Define and report the T3 braid conjectures", https://claude.ai/code/session_01Qmmkt5Dgq3NpRHtuBw3sdw)
 Running the preregistered test in computations/probes/peel_weight_combiner/PREREGISTRATION.md (PR #14997 branch claude/project-thread-yo4myo-mass), exact over Q(q), A = 2 and 3; A = 4 only if H_12 is tractable.
+
+## 2026-12-22 — preregistered run stopped at step one
+No level-A partition lambda_A is recorded: the pipeline (canonical_tr_m_via_branching.py) sums y_lambda chi^lambda over every lambda of 3A, so cv(A) is undefined and nothing was computed. Record: computations/probes/peel_weight_combiner/RESULT.md (PR #14997). Waiting on the owner card "Define cv(A) in the combiner conjecture" (tr_M, one partition, or retire). Claim released.
