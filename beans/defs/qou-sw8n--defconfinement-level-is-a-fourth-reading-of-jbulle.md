@@ -2,7 +2,7 @@
 # qou-sw8n
 $schema: bean/1.0.0
 title: 'def:confinement-level is a FOURTH reading of J^bullet that no audit has, and it evades both exclusion routes'
-status: in-progress
+status: todo
 type: task
 priority: high
 tags:
@@ -220,3 +220,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 ## 2026-12-22 claimed (thread "Prove the 3D binding network conjectures", session https://claude.ai/code/session_01Qmmkt6Arwjk4z3miAFLHFc)
 The 2026-12-19 all-n patches in project files are gone. Re-deriving the all-n separation, (n) vs (n-1,1), in Lean (ring-first, generic q).
+
+## 2026-12-22 PR #17487 (issue #17485)
+All-n separation in Lean, ConfinementFiltrationAllN.lean. The item stays open: the wpdb bridge is a conjecture, and the J^• choice is the owner's.

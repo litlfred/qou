@@ -55,3 +55,5 @@ The colour-diagonal bond count is only part of the T = 0 pair-exchange sum Q0 = 
 
 ## 2026-12-22 PR #17265 (issue #17264)
 Lean IsospinExchangePairCount.lean plus a preregistered isobar-cusp test. H1 holds: in 30 odd-A chains straddling N = Z, median cusp/curvature is 1.10, and 22/30 chains are nearest T(T+1). So the missing |T_z| piece has the isospin-exchange shape that the colour-diagonal bond count cannot produce. Still open: derive the strength g_A of the T = 0 pair term.
+
+## 2026-12-22 PR #17486 (issue #17484): exists_highestWeight, ring-first.
