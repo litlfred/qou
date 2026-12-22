@@ -36,8 +36,26 @@
         "reviewed_sha": "62c6fa149c79f3eb05631c78298ccd817fce8706",
         "evidence": "exists_labelled: normal-form vector (exists_in_hecke); neutronTrace = -q(y^3-3y^2+1), protonTrace = -q^-1(y^3-3y^2+1); differ over a domain when q^2 != 1 and the factor != 0; differ over Z[q,q^-1]. Relations and label preservation: sigma0_hecke, sigma1_hecke, sigma_braid, sigma0_supported, sigma1_supported.",
         "notes": "Statement and proof read against the Lean. LP stability sentences are lpStable_at_zD, unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "9eff1b17f8dc",
+          "ts": "b2ead1f4a052",
+          "lean": "21920d1bb944",
+          "lean_statement": "27b1aec96010"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-lane1-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T21:49:53.316Z",
+        "reviewed_sha": "1360f8411517fa16c84818de3bd6e01876053f39",
+        "evidence": "read against the Lean after merging main",
+        "notes": "Only the sentence on LP stability changed on main (same claim, clearer range); the labelled-trace clause is unchanged and matches QOU.CategoricalNeutron.exists_labelled."
       }
     ]
   },
-  "updated_at": "2026-12-22T19:18:44.570Z"
+  "updated_at": "2026-12-22T21:49:53.316Z"
 }
