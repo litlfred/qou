@@ -3,6 +3,9 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Data.Nat.Choose.Basic
 
 /-!
 # The T = 0 pair count: a bond count is the colour-diagonal part of an exchange sum
@@ -20,6 +23,9 @@ so it equals `4 Q₀`, where `Q₀ = Σ_{i<j} (1 − P_ij)/2` counts T = 0 pairs
 * `pairDefect_of_lowerOp_eq_zero`: on a highest-weight vector (`lowerOp v = 0`) the
   off-diagonal part is exactly `−|s|·v s`, so `pairDefect v s = 2 (Z N + Z) v s`:
   `Q₀ = Z N / 2 + Z / 2` on the `T = |T_z|` multiplet (with `Z ≤ N`).
+* `exists_highestWeight`: over any field, for every `Z` with `2 Z ≤ A` (i.e. `Z ≤ N`) there is a
+  nonzero highest-weight state supported on the `Z`-proton sets, so the value above is attained
+  at every `(Z, N)`, not only at the deuteron (rank–nullity: `C(A, Z−1) < C(A, Z)`).
 * `deuteron_pairDefect`: non-vacuity, the `A = 2` singlet is highest weight and
   carries one whole T = 0 pair (`4 Q₀ = 4`), where the colour-diagonal count gives `1/2`.
 
@@ -144,6 +150,76 @@ theorem pairDefect_diag (s : Finset (Fin A)) :
     have : insert i (s.erase j) ≠ s := fun e => (mem_compl.mp hi) (e ▸ mem_insert_self _ _)
     simp [this]
   simp [this]
+
+/-! ## Every `(Z, N)` with `Z ≤ N` carries a highest-weight state -/
+
+section Field
+
+variable {K : Type*} [Field K]
+
+/-- Extend a function on the `z`-proton sets by zero. -/
+def extZ (z : ℕ) (w : {s : Finset (Fin A) // s.card = z} → K) : Finset (Fin A) → K :=
+  fun s => if h : s.card = z then w ⟨s, h⟩ else 0
+
+/-- The lowering operator from the `z`-proton sets to the `(z-1)`-proton sets. -/
+def lowerZ (z : ℕ) :
+    ({s : Finset (Fin A) // s.card = z} → K) →ₗ[K] ({t : Finset (Fin A) // t.card = z - 1} → K) where
+  toFun w t := lowerOp (extZ z w) t.1
+  map_add' w w' := by
+    funext t; simp only [lowerOp, extZ, Pi.add_apply]
+    rw [← sum_add_distrib]; refine sum_congr rfl fun i _ => ?_
+    split_ifs <;> simp
+  map_smul' c w := by
+    funext t; simp only [lowerOp, extZ, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+    rw [mul_sum]; refine sum_congr rfl fun i _ => ?_
+    split_ifs <;> simp
+
+lemma choose_pred_lt {z : ℕ} (hz : 1 ≤ z) (h2 : 2 * z ≤ A) : A.choose (z - 1) < A.choose z := by
+  obtain ⟨k, rfl⟩ : ∃ k, z = k + 1 := ⟨z - 1, by omega⟩
+  simp only [Nat.add_sub_cancel]
+  have e := Nat.choose_succ_right_eq A k
+  have hpos : 0 < A.choose k := Nat.choose_pos (by omega)
+  have : A.choose k * (k + 1) < A.choose k * (A - k) :=
+    Nat.mul_lt_mul_of_pos_left (by omega) hpos
+  by_contra hc
+  push_neg at hc
+  have := Nat.mul_le_mul_right (k + 1) hc
+  omega
+
+/-- **Existence at every `(Z, N)` with `Z ≤ N`.** There is a nonzero state supported on the
+`z`-proton sets that the lowering operator kills; on it `4 Q₀ = 2 (Z N + Z)`
+(`pairDefect_of_lowerOp_eq_zero`). -/
+theorem exists_highestWeight (z : ℕ) (h2 : 2 * z ≤ A) :
+    ∃ v : Finset (Fin A) → K, lowerOp v = 0 ∧ (∀ s, s.card ≠ z → v s = 0) ∧
+      ∃ s : Finset (Fin A), s.card = z ∧ v s ≠ 0 := by
+  rcases Nat.eq_zero_or_pos z with rfl | hz
+  · refine ⟨fun s => if s = ∅ then 1 else 0, ?_, ?_, ∅, rfl, by simp⟩
+    · funext s
+      simp only [lowerOp, Pi.zero_apply]
+      exact sum_eq_zero fun i _ => by simp [insert_ne_empty]
+    · intro s hs
+      have : s ≠ ∅ := fun e => hs (by simp [e])
+      simp [this]
+  · have hlt : Module.finrank K ({t : Finset (Fin A) // t.card = z - 1} → K)
+        < Module.finrank K ({s : Finset (Fin A) // s.card = z} → K) := by
+      simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_finset_len, Fintype.card_fin]
+      exact choose_pred_lt hz h2
+    obtain ⟨w, hw, hw0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (LinearMap.ker_ne_bot_of_finrank_lt (f := lowerZ (K := K) (A := A) z) hlt)
+    rw [LinearMap.mem_ker] at hw
+    obtain ⟨⟨s, hs⟩, hsw⟩ : ∃ s, w s ≠ 0 := by
+      by_contra hc; push_neg at hc; exact hw0 (funext hc)
+    refine ⟨extZ z w, ?_, ?_, s, hs, by simpa [extZ, hs] using hsw⟩
+    · funext t
+      by_cases ht : t.card = z - 1
+      · exact congrFun hw ⟨t, ht⟩
+      · simp only [lowerOp, Pi.zero_apply]
+        refine sum_eq_zero fun i hi => ?_
+        have hc : (insert i t).card = t.card + 1 := card_insert_of_notMem (mem_compl.mp hi)
+        have : (insert i t).card ≠ z := by omega
+        simp [extZ, this]
+    · intro u hu; simp [extZ, hu]
+
+end Field
 
 /-- The deuteron singlet `|pn⟩ − |np⟩`. -/
 def deuteronSinglet : Finset (Fin 2) → ℤ :=
