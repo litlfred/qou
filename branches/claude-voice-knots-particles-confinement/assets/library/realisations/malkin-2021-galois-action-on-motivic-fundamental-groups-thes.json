@@ -1,0 +1,336 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "12-18",
+    "block": "thm-sec-005-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:1.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.2",
+    "pages": "12-18",
+    "block": "lem-sec-005-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:1.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.3",
+    "pages": "12-18",
+    "block": "lem-sec-005-03"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:1.4",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.4",
+    "pages": "18-25",
+    "block": "thm-sec-007-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:1.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.5",
+    "pages": "18-25",
+    "block": "thm-sec-007-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:12.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "12.3",
+    "pages": "18-25",
+    "block": "lem-sec-007-03"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:1.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.7",
+    "pages": "25-29",
+    "block": "thm-sec-008-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:1.8",
+    "kind": "lemma",
+    "status": "none",
+    "number": "1.8",
+    "pages": "25-29",
+    "block": "lem-sec-008-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#corollary:2.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.3",
+    "pages": "36-41",
+    "block": "cor-sec-013-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:2.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.5",
+    "pages": "41-44",
+    "block": "thm-sec-014-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:2.7",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.7",
+    "pages": "44-45",
+    "block": "thm-sec-015-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:2.13",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.13",
+    "pages": "52-71",
+    "block": "lem-sec-018-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:2.14",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.14",
+    "pages": "52-71",
+    "block": "lem-sec-018-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:2.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.15",
+    "pages": "52-71",
+    "block": "lem-sec-018-03"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lem-sec-018-04",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-71",
+    "block": "lem-sec-018-04"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lem-sec-018-05",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-71",
+    "block": "lem-sec-018-05"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lem-sec-018-06",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-71",
+    "block": "lem-sec-018-06"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lem-sec-018-07",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-71",
+    "block": "lem-sec-018-07"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lem-sec-018-08",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-71",
+    "block": "lem-sec-018-08"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lem-sec-018-09",
+    "kind": "lemma",
+    "status": "none",
+    "pages": "52-71",
+    "block": "lem-sec-018-09"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:2.23",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.23",
+    "pages": "71-76",
+    "block": "thm-sec-019-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#thm-sec-021-01",
+    "kind": "theorem",
+    "status": "none",
+    "pages": "76-79",
+    "block": "thm-sec-021-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#cor-sec-022-01",
+    "kind": "corollary",
+    "status": "none",
+    "pages": "79-82",
+    "block": "cor-sec-022-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:3.3",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.3",
+    "pages": "93-100",
+    "block": "lem-sec-029-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:3.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.5",
+    "pages": "93-100",
+    "block": "thm-sec-029-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:3.7",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.7",
+    "pages": "93-100",
+    "block": "lem-sec-029-03"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:3.8",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.8",
+    "pages": "100-101",
+    "block": "thm-sec-030-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#conjecture:3.9",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.9",
+    "pages": "100-101",
+    "block": "conj-sec-030-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:3.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.11",
+    "pages": "103-106",
+    "block": "lem-sec-033-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:3.12",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.12",
+    "pages": "106-109",
+    "block": "thm-sec-034-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:3.13",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.13",
+    "pages": "106-109",
+    "block": "thm-sec-034-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#conjecture:3.14",
+    "kind": "conjecture",
+    "status": "none",
+    "number": "3.14",
+    "pages": "106-109",
+    "block": "conj-sec-034-03"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:3.15",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.15",
+    "pages": "109-112",
+    "block": "lem-sec-036-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:3.16",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.16",
+    "pages": "109-112",
+    "block": "thm-sec-036-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:3.17",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.17",
+    "pages": "109-112",
+    "block": "lem-sec-036-03"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:3.18",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.18",
+    "pages": "112-120",
+    "block": "lem-sec-037-01"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#theorem:3.19",
+    "kind": "theorem",
+    "status": "none",
+    "number": "3.19",
+    "pages": "112-120",
+    "block": "thm-sec-037-02"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:3.20",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.20",
+    "pages": "112-120",
+    "block": "lem-sec-037-03"
+   },
+   {
+    "claim": "malkin-2021-galois-action-on-motivic-fundamental-groups-thes#lemma:3.21",
+    "kind": "lemma",
+    "status": "none",
+    "number": "3.21",
+    "pages": "112-120",
+    "block": "lem-sec-037-04"
+   }
+  ],
+  "tally": {
+   "none": 39
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/4901d3c83dfb978d79405d34c98f8712e70af101/folio/quantum-observable-universe/appendix-surreals"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On the Galois action on motivic fundamental groups of punctured elliptic and rational curves",
+  "reference": "malkin2021",
+  "authors": [
+   "Nikolay Malkin"
+  ],
+  "issued": "2021"
+ }
+}
