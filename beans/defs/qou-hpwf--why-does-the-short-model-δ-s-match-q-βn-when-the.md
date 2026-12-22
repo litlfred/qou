@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T10:01:12Z
+updated_at: 2026-12-22T10:20:15Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -64,3 +64,10 @@ Reading 2 is tested on a closed list of functionals, fixed now. Each is already 
 8. ε composed with the bar involution q ↦ q⁻¹ (qou-bg3w's bar-parity probe defines it).
 
 **Pass** means a functional gives the same exact value in ℚ(q) on a 11-crossing word as ε gives on Δ_S, as an identity, not at q₀ alone. A numerical near-match at q₀ counts as a miss and is reported as one. Measured Q_β enters nowhere in the test.
+
+
+## Owner direction 10:18Z: derive the gluon from all strands
+
+Verbatim: "We need to derive the gloun from all stands \g\g production". Working reading: the production gluon σ₀² is a gg pair on strand pair (0,1) only. A σ_i² is the pure-braid generator A_ij, a full wrap of two strands. Taking gg on every strand pair gives A₁₂·A₁₃·A₂₃ = the full twist Δ² = (σ₀σ₁)³ = σ₀²·σ₁σ₀²σ₁, which is the product of the Jucys–Murphy elements L₂L₃ (checked exactly in H₃(q)). It is central, so where it sits in the word does not matter. Literature: Drinfeld–Kohno, where the full twist acts by q to the Casimir (Kassel, *Quantum Groups*, ch. XIX). It has 6 crossings, so the nucleon word has 15.
+
+Exact result (one run, nothing tuned): ε(Δ) = (q−1)(q+1)(q¹²+q¹¹−6q¹⁰−10q⁹+6q⁸+15q⁷−6q⁶−15q⁵+6q⁴+10q³−6q²−q+1)/(4q⁷) ≈ −0.34125 at q₀, against −0.22716 for σ₀² and −0.18721 for Δ_S. Added as a fourth word to the preregistered eight-functional probe; the functional list is unchanged.
