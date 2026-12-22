@@ -5,7 +5,7 @@ $$
   R \;=\; \mathbb{Z}\bigl[q^{\pm 1/2},\, (q - q^{-1})^{-1}\bigr].
 $$
 
-The cleared relation below lives in $R$ and survives any ring map $\iota \colon R \to k$ to a target commutative ring $k$. The coupling $\alpha_{\mathrm{EM}}$ itself lies in the fraction field $\mathrm{Frac}(R)$, since $[9]_q[10]_q$ is not a unit of $R$.
+Both sides of the cleared relation below lie in $R$. Under a ring map $\iota \colon R \to k$ to a commutative ring $k$ it becomes the equation $\iota([9]_q[10]_q)\,a = \iota(q^{-1})$ for the coupling $a \in k$, which has a solution, and then only one, exactly when $\iota([9]_q[10]_q)$ is a unit of $k$. The coupling $\alpha_{\mathrm{EM}}$ itself lies in the fraction field $\mathrm{Frac}(R)$, since $[9]_q[10]_q$ is not a unit of $R$.
 
 Let $(\mathbf{C}, A, \tau)$ be the Descartes universe over $R$ with :refterm[aether parameter]{#aether-parameter} $q$ and force-carrier generators $T_{2,9}$ (crossing number $c_s = 9$) and $T_{3,5}$ (crossing number $c_w = 10$). The electromagnetic fine structure constant is the $\tau$-trace of $c_{A,A}^{2}\, e_-$, the singlet idempotent $e_-$ weighted by the square of the antisymmetric braiding eigenvalue $-q^{-1/2}$, normalised by the force-carrier categorical complexity. The numerator $q^{-1}$ below uses that the singlet summand $V_-$ is a copy of the unit object, so that $\mathrm{tr}_\tau(e_-) = 1$: the volume pairing of condition 5 puts the cup–cap in the antisymmetric channel, so $e_- = \mathrm{coev}_A \circ \mathrm{ev}_A / [2]_q$ ([the singlet remark](#rem:em-spectral-singlet-unit-object)):
 

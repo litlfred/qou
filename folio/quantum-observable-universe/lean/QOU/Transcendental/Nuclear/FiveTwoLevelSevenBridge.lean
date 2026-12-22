@@ -46,10 +46,10 @@ time it is not a defect but the answer.
 
 ## What this does and does not close
 
-It closes the arithmetic between `S(π)` and `extended_sum`. It does **not**
-close the sum rule: `extended_sum` is stated for the corpus's piecewise
-`extend`, and identifying that with `Re` of the analytic Rogers `L` is
-`qou-rstq` item 4 — open, on paper only, and sitting directly on this bridge.
+It closes the arithmetic between `S(π)` and `extended_sum`. `extended_sum` is
+stated for the corpus's piecewise `extend`; its identification with `Re` of the
+analytic Rogers `L` is `extend_eq_re_cRogersL` (`FiveTwoExtendIdentification`),
+and `FiveTwoLevelSevenAssembly` composes the two.
 
 **The 5₂ sum rule is PROVED**: `QOU.QBeta.FiveTwoComplexPentagon.fiveTwo_saddle_sum_rule`
 and `fiveTwoSaddleSumRule_holds`, sorry-free, standard axioms.
