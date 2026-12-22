@@ -239,7 +239,6 @@ theorem exists_formula (Q : Subgroup P) (hQ : ⁅Q, Q⁆ = Q) (q : Q) :
 /-- Every member of a perfect subgroup occurs in some datum. -/
 theorem exists_datum (Q : Subgroup P) (hQ : ⁅Q, Q⁆ = Q) (q : Q) :
     ∃ (d : Datum P) (n : ℕ), d.ρ n = q := by
-  classical
   choose w hw hw' using exists_formula Q hQ
   choose S hS hS' using fun t => exists_countable Q (w t)
   let T : ℕ → Set Q := fun n => n.rec {q} fun _ T => ⋃ t ∈ T, S t
@@ -253,9 +252,8 @@ theorem exists_datum (Q : Subgroup P) (hQ : ⁅Q, Q⁆ = Q) (q : Q) :
     obtain ⟨m, hm⟩ := Set.mem_iUnion.1 (he ▸ Set.mem_range_self n : e n ∈ ⋃ n, T n)
     rw [← he]
     exact Set.mem_iUnion.2 ⟨m + 1, Set.mem_iUnion₂.2 ⟨e n, hm, hs⟩⟩
-  let s : Q → ℕ := fun t => if h : t ∈ Set.range e then h.choose else 0
-  have hs : ∀ t ∈ Set.range e, e (s t) = t := fun t h => by
-    simp only [s, dif_pos h]; exact h.choose_spec
+  let s : Q → ℕ := Function.invFun e
+  have hs : ∀ t ∈ Set.range e, e (s t) = t := fun t h => Function.invFun_eq h
   obtain ⟨n, hn⟩ : q ∈ Set.range e := he ▸ Set.mem_iUnion.2 ⟨0, rfl⟩
   refine ⟨⟨fun n => FreeGroup.map s (w (e n)), fun n => ?_, fun n => e n, fun n => ?_⟩, n,
     congrArg Subtype.val hn⟩

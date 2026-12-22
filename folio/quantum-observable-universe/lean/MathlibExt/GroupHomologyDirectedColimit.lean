@@ -42,7 +42,6 @@ theorem exists_lmapDomain_eq_zero (A : Type*) [AddCommGroup A] [Module k A]
     (hinj : ∀ i (x y : F i), κ i x = κ i y → ∃ j, ∃ h : i ≤ j, f i j h x = f i j h y)
     (m : ℕ) (i : ι) (w : (Fin m → F i) →₀ A) (hw : lmapDomain A k (κ i ∘ ·) w = 0) :
     ∃ j, ∃ h : i ≤ j, lmapDomain A k (f i j h ∘ ·) w = 0 := by
-  classical
   haveI : Nonempty ι := ⟨i⟩
   have h1 : ∀ p q : Fin m → F i, ∃ j, ∃ h : i ≤ j,
       κ i ∘ p = κ i ∘ q → f i j h ∘ p = f i j h ∘ q := by
@@ -67,13 +66,11 @@ theorem exists_lmapDomain_eq_zero (A : Type*) [AddCommGroup A] [Module k A]
     have := congrFun this t
     simp only [Function.comp_apply, hf] at this
     exact this
-  let s : (Fin m → G) → (Fin m → F l) := fun r =>
-    if h : ∃ p ∈ w.support, κ i ∘ p = r then f i l hil ∘ h.choose else 1
-  have hs : ∀ p ∈ w.support, (f i l hil ∘ p) = s (κ i ∘ p) := by
-    intro p hp
-    have h : ∃ q ∈ w.support, κ i ∘ q = κ i ∘ p := ⟨p, hp, rfl⟩
-    simp only [s, dif_pos h]
-    exact key p hp _ h.choose_spec.1 h.choose_spec.2.symm
+  let s : (Fin m → G) → (Fin m → F l) :=
+    Function.extend (fun p : w.support => κ i ∘ p.1) (fun p => f i l hil ∘ p.1) 1
+  have hs : ∀ p ∈ w.support, (f i l hil ∘ p) = s (κ i ∘ p) := fun p hp =>
+    (Function.FactorsThrough.extend_apply (f := fun p : w.support => κ i ∘ p.1)
+      (fun p q e => key p.1 p.2 q.1 q.2 e) 1 ⟨p, hp⟩).symm
   refine ⟨l, hil, ?_⟩
   change mapDomain _ w = 0
   rw [mapDomain_congr (g := s ∘ (κ i ∘ ·)) hs, mapDomain_comp]
