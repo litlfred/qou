@@ -1,5 +1,25 @@
-The reflecting quotients $\mathcal{B}/(H\times\langle c\rangle)$ of [the orbifold signatures](#prop:bring-orbifold-signatures) are obtained by computation, not by the derivation that gives the orientable ones. The barycentric $(2,4,5)$ triangulation of $\mathcal{B}$ has $240$ triangles, on which $S_5\times C_2$ acts simply transitively; its quotient complex for each of the $19$ classes of $H$ lists the orbits of cells, their stabilisers, the mirror edges, and a $2$-colouring that decides orientability.
+*Let $c$ be the central reflection of [the reflection parity](#prop:bring-reflection-parity) and $H$ a subgroup of $S_5$. The quotient $\mathcal{B}/(H\times\langle c\rangle)$ is a compact orbifold whose boundary, if it has one, is a single curve of mirrors. It depends only on the conjugacy class of $H$, and for the $19$ classes it is the following.*
 
-The result is this. $\mathcal{B}/(H\times\langle c\rangle)$ has a mirror exactly when $H$ contains a transposition or a double transposition, the elements for which $(g,c)$ has fixed points by part (ii) of the proposition, and then its boundary is one curve. For the seven recovery subgroups it is a disc with corner reflectors $2,4,5$ ($S_5$), a disc with corners $2,5,5$ ($A_5$), a disc with one cone point $2$ and corners $2,4$ ($S_4$), a disc with cone $4$ and corner $5$ ($F_{20}$), a Möbius band with one corner $2$ ($A_4$), a disc with cone $2$ and corners $2,2,2$ ($S_3 \times S_2$), and a disc with cones $2,2,2$ ($S_3$).
+| $H$ | underlying surface | cone points | corner reflectors |
+|---|---|---|---|
+| $1$ | sphere with five cross-caps | none | none |
+| $\langle(01)(23)\rangle$ | Klein bottle with one disc removed | $2$ | none |
+| $\langle(01)\rangle$ | Möbius band | $2,2,2$ | none |
+| $C_3$ | sphere with three cross-caps | none | none |
+| $\langle(01),(23)\rangle$ | disc | $2,2$ | $2,2,2$ |
+| $V_4 \triangleleft A_4$ | Möbius band | none | $2,2,2$ |
+| $C_4$ | Möbius band | $4$ | none |
+| $C_5$ | projective plane | $5,5$ | none |
+| $C_6$ | Möbius band | $2$ | none |
+| $S_3$ | disc | $2,2,2$ | none |
+| $S_3$ twisted, $\langle(012),(01)(34)\rangle$ | Möbius band | $2$ | none |
+| $D_4$ | disc | $2$ | $2,2,4$ |
+| $D_5$ | disc | $2$ | $5,5$ |
+| $S_3\times S_2$ | disc | $2$ | $2,2,2$ |
+| $A_4$ | Möbius band | none | $2$ |
+| $F_{20}$ | disc | $4$ | $5$ |
+| $S_4$ | disc | $2$ | $2,4$ |
+| $A_5$ | disc | none | $2,5,5$ |
+| $S_5$ | disc | none | $2,4,5$ |
 
-The table is checked for consistency, not derived: each of the $19$ rows satisfies the orbifold Euler characteristic formula $\chi(X) - \sum(1 - 1/m) - \tfrac12\sum(1 - 1/n) = -6/(2|H|)$ with corner reflectors counted half, has a mirror exactly when $H$ meets the two classes above, and has an underlying surface allowed by the classification of compact surfaces.
+*In the last two columns the numbers are the orders. A corner reflector of order $n$ is a boundary point with angle $\pi/n$.*
