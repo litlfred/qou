@@ -43,7 +43,7 @@ try:
 except ImportError:  # pragma: no cover
     WitnessBuilder = None
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 QR = sp.Rational(Q_50_DIGIT_STR)
 from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
 M_E = +_CODATA_M_E

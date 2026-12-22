@@ -32,9 +32,9 @@ theorem ostar_nonempty (hab : a ≠ b) {S : Finset V} (hS : S.Nonempty) {f : Fin
   by_cases hb : b ∈ S
   · let c : V → ℝ := fun w => 1 / 2 * unif S w + if w = b then 1 / 2 else 0
     have hc0 : ∀ w, 0 ≤ c w := fun w => by
-      have := unif_nonneg S w; simp only [c]; split_ifs <;> linarith
+      have := QOU.Core.PL.unifW_nonneg (K := ℝ) S w; simp only [c]; split_ifs <;> linarith
     have hc1 : ∑ w, c w = 1 := by
-      simp only [c, Finset.sum_add_distrib, ← Finset.mul_sum, unif_sum hS, Finset.sum_ite_eq',
+      simp only [c, Finset.sum_add_distrib, ← Finset.mul_sum, QOU.Core.PL.unifW_sum (K := ℝ) hS, Finset.sum_ite_eq',
         Finset.mem_univ, if_true]
       norm_num
     have hcS : ∀ w, 0 < c w → w ∈ S := by
@@ -42,18 +42,15 @@ theorem ostar_nonempty (hab : a ≠ b) {S : Finset V} (hS : S.Nonempty) {f : Fin
       by_cases hwb : w = b
       · exact hwb ▸ hb
       · simp only [c, if_neg hwb, add_zero] at hw
-        exact unif_pos_mem (by linarith)
-    have hua : unif S a ≤ 1 := by
-      unfold unif; split_ifs
-      · exact inv_le_one_of_one_le₀ (by exact_mod_cast hS.card_pos)
-      · norm_num
+        exact QOU.Core.PL.unifW_pos_mem (K := ℝ) (by linarith)
+    have hua : unif S a ≤ 1 := QOU.Core.PL.unifW_le_one (K := ℝ) hS a
     refine ⟨⟨c, hc0, hc1, f, hf, fun w hw => hSf (hcS w hw)⟩, fun w hw => ⟨?_, fun e => ?_⟩⟩
-    · have := unif_pos hw; simp only [c]; split_ifs <;> linarith
+    · have := QOU.Core.PL.unifW_pos (K := ℝ) hw; simp only [c]; split_ifs <;> linarith
     · subst e
       simp only [c, if_neg hab, if_pos, add_zero]
-      have := unif_pos hw
+      have := QOU.Core.PL.unifW_pos (K := ℝ) hw
       linarith
-  · refine ⟨⟨unif S, unif_mem F hS hf hSf⟩, fun w hw => ⟨unif_pos hw, fun e => ?_⟩⟩
+  · refine ⟨⟨unif S, unif_mem F hS hf hSf⟩, fun w hw => ⟨QOU.Core.PL.unifW_pos (K := ℝ) hw, fun e => ?_⟩⟩
     exact (hb (e ▸ hw)).elim
 
 end Step

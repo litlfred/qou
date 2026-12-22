@@ -75,7 +75,8 @@ property forces the weights `diag(1, q², q⁴, …, q^{2(m−1)})` and
 
   **z_m = q^m/[m]_q**, with tr σ⁻¹ / tr σ = q^{−2m}
 
-(A6b, m = 2, 3, 4). So **convention D is the m = 2 case.** The excised convention C,
+(A6b, m = 2, 3, 4; every m in Lean since 2026-12-22, `weights_forced` and `markov_value` in
+`QOU/BraidsAndKnots/HeckeASEPMultiState.lean`). So **convention D is the m = 2 case.** The excised convention C,
 z = 1/(q^{1/2}+q^{−1/2}), is not z_m for any m.
 
 ### R2. tr_D is a Bernoulli average of return amplitudes (exact; Lean for the density)
@@ -96,7 +97,8 @@ with probability ρ_D.
 
 ### R3. The M_tower q-product is the ASEP blocking-measure grand partition function (exact identity; reading is a conjecture)
 
-Take the reflecting chain. Its stationary state is the blocking measure ∝ Q^{Σ x η_x}.
+Take the reflecting chain. Its stationary state is the blocking measure ∝ Q^{Σ x η_x}
+(Lean, every length: `blocking_stationary` in `QOU/BraidsAndKnots/HeckeASEPMultiState.lean`).
 Its partition function in the N-particle sector is the Gaussian binomial
 Q^{N(N−1)/2}[L, N]_Q, the Poincaré polynomial of S_L/(S_N × S_{L−N}) (A3, L ≤ 6, all N).
 

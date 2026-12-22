@@ -1,0 +1,71 @@
+{
+  "computation": "h2plus-hcut-ims",
+  "issue": 16411,
+  "arithmetic": "exact rationals",
+  "transitions": {
+    "low": [
+      "3/5",
+      "9/10"
+    ],
+    "high": [
+      "4",
+      "61/10"
+    ]
+  },
+  "beta_max_Eh": "-0.570317",
+  "e_max_Eh": {
+    "low": "0.014943",
+    "high": "0.000304959"
+  },
+  "margins_Eh": {
+    "inside_low": "0.00988425",
+    "inside_high": "0.00894683",
+    "outside_low_transition": "0.165457",
+    "outside_high_transition": "0.0241512",
+    "envelope_cells_off_window": "0.053136",
+    "R_in_[1/5,R_first]": "1.06425",
+    "R_below_1/5": "3.56425",
+    "R_above_R_last": "0.0297605"
+  },
+  "theorem": "if c >= 0 and c_perp >= 0 outside the window (W_par <= mu/2, W_perp/R^2 <= mu/2), H_full has at most k+1 eigenvalues below E_{k+1}(M') for k <= 2, N <= 2: the C5.4c Kato-Temple bounds hold for the corrections switched on at every R",
+  "open": "H_pos: W_par <= mu/2 and W_perp/R^2 <= mu/2 for R outside [3/5, 61/10]",
+  "assertions": [
+    {
+      "name": "morse_window",
+      "passed": true
+    },
+    {
+      "name": "a_lo",
+      "passed": true
+    },
+    {
+      "name": "a_hi",
+      "passed": true
+    },
+    {
+      "name": "b_lo",
+      "passed": true
+    },
+    {
+      "name": "b_hi",
+      "passed": true
+    },
+    {
+      "name": "off_cells",
+      "passed": true
+    },
+    {
+      "name": "small",
+      "passed": true
+    },
+    {
+      "name": "tiny",
+      "passed": true
+    },
+    {
+      "name": "tail",
+      "passed": true
+    }
+  ],
+  "allPassed": true
+}
