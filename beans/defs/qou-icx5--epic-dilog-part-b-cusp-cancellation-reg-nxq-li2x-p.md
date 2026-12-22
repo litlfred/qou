@@ -2,13 +2,13 @@
 # qou-icx5
 $schema: bean/1.0.0
 title: Dilog Part-B cusp cancellation — reg_n(x;q) -> Li2(x)-pi^2/3 (uniform iπ-tower + linear-pole)
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:17:08Z
-updated_at: 2026-11-29T10:23:42Z
+updated_at: 2026-12-22T16:23:46Z
 parent: qou-r9ih
 ---
 
@@ -34,3 +34,5 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T16:23:46Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
