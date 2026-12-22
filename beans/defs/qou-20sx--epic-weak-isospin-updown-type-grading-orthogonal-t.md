@@ -81,3 +81,5 @@ Branch `claude/braid-word-per-chiral-fermion-2026-12-15`, audit `docs/audits/202
 - 2026-12-15 12:55Z part 2 (owner tap "Both: vacuum neutrino + split word"), S1–S8 all hold: every sector of Λ(V ⊕ W*) has the split word Δ_a ⊔ Δ_b; ruled electron Δ₃ and neutrino σ₁^{±1} (on 𝟙𝟙, the Fock vacuum) kept; weak doublet = one free V strand, independent of the generation winding; the half twist alone never carries Q_L, L_L even with 𝟙 strands. Point for the owner: the ruled neutrino is the weak-singlet one; ν_L shares e_L's word σ₁σ₂σ₁ ⊔ 1. Branch claude/braid-word-per-chiral-fermion-2026-12-15; PR card pending.
 
 - **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15239` (`origin/main @ 9f251112c28`, owner Option 1 approval).
+
+- 2026-12-22 09:20Z claimed by thread "Find a braid word per chiral fermion" (owner: "Keep sibling queues filled"): Lean lemma for the half-twist doublet no-go on branch claude/braid-word-per-chiral-fermion-2026-12-15; PR still waits on the owner card.
