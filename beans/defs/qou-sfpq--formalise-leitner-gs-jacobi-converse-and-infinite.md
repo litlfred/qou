@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-12T02:44:18Z
-updated_at: 2026-12-22T13:26:48Z
+updated_at: 2026-12-22T13:46:08Z
 parent: qou-1o8n
 ---
 
@@ -15,3 +15,8 @@ PR 13708 narrowed jacobi-gs, pbw, pbw-corollary to finite basis (>=2) and the Ja
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed 2026-12-22 (thread Work the backlog, lane 2 of 3 (evening)).
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Proved on branch lane2-markov-weights (be0299be6c), waiting for the owner card. Leitner2005/RingTheory/GroebnerShirshov/{OrderedNormalForm,OrderedBasis,PBW}.lean: Leitner2005.Thesis.prop_3_2_1 (both directions, any linearly ordered basis, finite or infinite, any commutative ring), Leitner2005.Thesis.cor_3_2_2 (non-decreasing monomials are a basis of the enveloping algebra, presented as free algebra modulo relations) and U_universal (its universal property). Axioms propext, Classical.choice, Quot.sound. Statements and written proofs of prop:jacobi-gs and cor:pbw restored to any basis. In the text only: U(g) and S(g) isomorphic as modules. Close when merged.
