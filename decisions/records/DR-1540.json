@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1540",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
+  "decides": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
+  "statement": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute modules that run on a desktop computer, and they state the conjectured two-loop fixed-point equation for α (`conj:alpha-em-two-loop-bloch-schwinger`) with its chosen index 9 and prefactor q marked as chosen, and give q₀ ≈ 1.10998 in the abstract.",
+  "topics": [
+    "alpha-em",
+    "q0",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1417",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1417",
+      "quote": "abstract should also emphasize exact rational forms, predictive modules w/ compute on desktop devices … we should also put in the formula for the FSC … there and in intro … also put approx value of q_0 in abstract"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14882",
+      "url": "https://github.com/litlfred/qou/pull/14882"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14882"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1417"
+    }
+  ],
+  "summary": "The abstract and the key results stress exact closed forms (most often a rational number or a rational function of q, evaluated only at the comparison) and per-prediction compute…",
+  "createdAt": "2026-12-15",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1417",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14882",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1708",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N44 and N47 rows state that they are proved free choices: N44's tetrahedron/octahedron split is free (PR 15920; no Wenzl trace ratio fixes it, PR 15958), and N47's d = 3a is a…",
+  "decides": "Reword N44 and N47 to say they are proved free choices?",
+  "statement": "N44 and N47 rows state that they are proved free choices: N44's tetrahedron/octahedron split is free (PR 15920; no Wenzl trace ratio fixes it, PR 15958), and N47's d = 3a is a chosen functional not fixed by the one density (PR 15928). One sentence per row; no number moves; count stays 14. N43 unchanged (PR 15666).",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Reword both rows",
+      "chosen": true
+    },
+    {
+      "label": "Reword N44 only",
+      "chosen": false
+    },
+    {
+      "label": "No rewording, keep digging",
+      "chosen": false
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L73",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L73",
+      "quote": "Reword both rows"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`intro-named-choices.md`; PRs 15920, 15928, 15958"
+    }
+  ],
+  "decidedAt": "2026-12-20",
+  "raisedAt": "2026-12-20",
+  "history": [
+    {
+      "at": "2026-12-20",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 73"
+    }
+  ],
+  "summary": "N44 and N47 rows state that they are proved free choices: N44's tetrahedron/octahedron split is free (PR 15920; no Wenzl trace ratio fixes it, PR 15958), and N47's d = 3a is a…",
+  "createdAt": "2026-12-20",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L73",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

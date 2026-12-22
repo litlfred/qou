@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1352",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted",
+  "decides": "Apply the Introduction jargon fixes as drafted?",
+  "statement": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "site",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Apply all as drafted",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L164",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L164",
+      "quote": "Apply all as drafted"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "this PR; `/mnt/project-files/ui-milestone-2026-12-07/content-proposals.md` §G"
+    }
+  ],
+  "decidedAt": "2026-12-14",
+  "raisedAt": "2026-12-14",
+  "history": [
+    {
+      "at": "2026-12-14",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 164"
+    }
+  ],
+  "summary": "Introduction jargon: link or gloss each specialist term at first use in the Introduction chapter, and add a Markov trace glossary entry, as drafted",
+  "createdAt": "2026-12-14",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L164",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1583",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
+  "decides": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
+  "statement": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$.",
+  "topics": [
+    "decision-cards",
+    "paper",
+    "mass",
+    "q0",
+    "accuracy",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L102",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L102",
+      "quote": "\\\"Convention-D\\\" and other interal jargon should not appear in paper … CAL123.... what are the repalced with? nstill need a named set of calibrations. these may be OK, if not better altnerative"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`folio/pipeline/voice-leak-audit.ts` (`L5`); `observations/three-calibration-discipline.md`; `mass-theory/calibration-inputs.md`; `notation/notation-collisions.md`"
+    }
+  ],
+  "decidedAt": "2026-12-17",
+  "raisedAt": "2026-12-17",
+  "history": [
+    {
+      "at": "2026-12-17",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 102"
+    }
+  ],
+  "summary": "No internal project jargon, prefix $\\triangleright_X$, or \"whiskering\" in paper prose; named calibration triple is $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$",
+  "createdAt": "2026-12-17",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L102",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

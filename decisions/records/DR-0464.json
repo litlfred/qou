@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L637",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L637",
+      "ref": "docs/coordination/owner-rulings.md#L830",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L830",
       "quote": "dont need conditional neccssary if we know we have exhuasted all classes of traces. is ther cohomolgical argument that these are it? missing one or two? … wire o=up all slots/biding we can to compute... what still outstanding that is tracatable?"
     }
   ],
@@ -56,14 +56,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 637"
+      "note": "from owner-rulings.md line 830"
     }
   ],
   "summary": "Exhaust the trace classes (cohomological); wire all slots/binding into compute",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L637",
+  "targetLabel": "docs/coordination/owner-rulings.md#L830",
   "tags": {
     "roles": [
       "adjudicator",
