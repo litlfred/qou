@@ -362,6 +362,18 @@
   },
   "computations/standard_model/higgs_self_coupling_words/probe.py": {
    "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/probes/bring_cubic_monodromy_probe.py": {
+   "rootfind": "Numerical continuation of the three roots of the colour cubic X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1) along a sampled loop of complex points z, to read off the monodromy permutation (a discrete output). The coefficients are not rational, so the roots cannot be isolated over Q; the branch points the loop encircles are exact (exact_algebraic). Labelled numerical. qou-ov8f."
+  },
+  "computations/probes/bring_monodromy_braid_lift_probe.py": {
+   "rootfind": "Numerical continuation of the three roots of the colour cubic X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1) along a sampled loop of complex points z, to read off the monodromy permutation (a discrete output). The coefficients are not rational, so the roots cannot be isolated over Q; the branch points the loop encircles are exact (exact_algebraic). Labelled numerical. qou-ov8f."
+  },
+  "computations/probes/bring_monodromy_full_twist_probe.py": {
+   "rootfind": "Numerical continuation of the three roots of the colour cubic X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1) along a sampled loop of complex points z, to read off the monodromy permutation (a discrete output). The coefficients are not rational, so the roots cannot be isolated over Q; the branch points the loop encircles are exact (exact_algebraic). Labelled numerical. qou-ov8f."
+  },
+  "computations/probes/colour_cubic_branch_monodromy_probe.py": {
+   "rootfind": "Numerical continuation of the three roots of the colour cubic X^3+(z+1)X^2+(z^2+z+1)X+(z^3+z^2+z+1) along a sampled loop of complex points z, to read off the monodromy permutation (a discrete output). The coefficients are not rational, so the roots cannot be isolated over Q; the branch points the loop encircles are exact (exact_algebraic). Labelled numerical. qou-ov8f."
   }
  },
  "rust": {

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0b430a346788",
+          "ts": "94e93f7af304",
+          "lean": "e062f8aa7e8a",
+          "lean_statement": "d98a10bc13b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T15:38:58.201Z",
+        "reviewed_sha": "3327593f2942cc4d7d155694f900f90b143dc432",
+        "notes": "Commentary only: depth-3 corrected to weight-3, depth 1. The proposition and Lean are unchanged. (RT-3 pass 21, 2026-12-22)"
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T15:38:58.201Z"
+}

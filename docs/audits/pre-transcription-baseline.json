@@ -1,6 +1,12 @@
 {
  "schema": "pre-transcription-audit/v1",
  "files": {
+  "QOU/Algebra/BlockDetProd.lean": {
+   "stage": 3
+  },
+  "QOU/Algebra/TwoTermTorsion.lean": {
+   "stage": 3
+  },
   "QOU/BraidsAndKnots/AJMinimality.lean": {
    "stage": 4
   },

@@ -70,6 +70,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 
 from witness_base import WitnessBuilder  # noqa: E402
+from exact_algebraic import real_roots  # noqa: E402
 from _gap_a4_qsafe import Q_0_50DPS  # noqa: E402
 
 from pathlib import Path  # noqa: E402
@@ -84,22 +85,15 @@ H3_BORROMEAN_H4_REF = mp.mpf("-0.75")
 
 
 def bring_quintic_root(alpha: mp.mpf) -> mp.mpc:
-    """Real root of y^5 + 5y + α = 0 (the unique real root when α ≠ 0).
-
-    Uses mpmath.polyroots for stable numerical resolution.
+    """Real root of y^5 + 5y + α = 0 (the unique real root when α ≠ 0: the
+    derivative 5y^4 + 5 is positive). α must be an integer here; the root is
+    the exact algebraic number of y^5 + 5y + α, isolated over Q
+    (exact_algebraic, sdx8) and evaluated from its isolating interval.
     """
-    coeffs = [1, 0, 0, 0, 5, alpha]
-    roots = mp.polyroots(coeffs, maxsteps=200, extraprec=50)
-    # Find the real root
-    for r in roots:
-        if isinstance(r, mp.mpc):
-            if abs(r.imag) < mp.mpf("1e-30"):
-                return mp.mpf(r.real)
-        else:
-            return mp.mpf(r)
-    # Fallback: real part of first root
-    return mp.mpf(roots[0].real if isinstance(roots[0], mp.mpc)
-                  else roots[0])
+    if alpha != int(alpha):
+        raise ValueError(f"bring_quintic_root needs an integer alpha, got {alpha}")
+    (root,) = real_roots([1, 0, 0, 0, 5, int(alpha)])
+    return root.approx()
 
 
 def test_hermite_root_classical() -> dict:
@@ -113,7 +107,7 @@ def test_hermite_root_classical() -> dict:
     # Verify by direct substitution
     residual = y_root ** 5 + 5 * y_root + alpha
     print(f"  Bring quintic: y^5 + 5y + {alpha} = 0")
-    print(f"  Real root (mpmath polyroots): y = {mp.nstr(y_root, 14)}")
+    print(f"  Real root (exact algebraic): y = {mp.nstr(y_root, 14)}")
     print(f"  Residual at root: |y^5 + 5y + α| = {mp.nstr(abs(residual), 6)}")
     print()
     # Discriminant
