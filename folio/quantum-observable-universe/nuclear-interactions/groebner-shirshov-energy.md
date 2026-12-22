@@ -9,7 +9,7 @@ $$
 where $\xi = \sum_{w \in B} c_w(q)\,w$ is the normal form and $\ell(w)$ is the word length. Then:
 
 1. **Only Hecke reductions change $E$ on isolated terms.** The Yang--Baxter relation, far commutativity, and the other Bokut--Shiao rules preserve coefficients and word lengths. Applied to a term whose old and new words occur in no other term of $\xi$, they leave $E$ unchanged, and the Hecke relation is the only generator that changes $E$ on such a term. When the rewritten word merges with an existing term, $E$ can change under any rule: $\sigma_1\sigma_2\sigma_1 - \sigma_2\sigma_1\sigma_2$ has $E = 6$ and reduces to $0$.
-2. **Telescoping path independence.** Along any reduction path $\xi_0 \to \xi_1 \to \cdots \to \xi_m$ the step changes sum to $E(\xi_m) - E(\xi_0)$. By confluence of the Bokut--Shiao rules (the Gröbner--Shirshov composition-diamond theorem, cited from \cite{bergman1978}), every path ends at the same normal form, so the total change depends only on $\xi_0$.
+2. **Telescoping path independence.** Along any reduction path $\xi_0 \to \xi_1 \to \cdots \to \xi_m$ the step changes sum to $E(\xi_m) - E(\xi_0)$. For real $q > 0$ with $q \ne 1$ and any number of generators, every $\xi_0$ has a reduction path that ends at a normal form, and all such paths end at the same one, because the Hecke, far-commutativity and Bokut--Shiao rules together are a [Gröbner--Shirshov basis](#prop:nuclear-groebner-reduction). So the total change along a complete path depends only on $\xi_0$.
 3. **Single-step word-length change.** Let $h = q - q^{-1}$. Applied to an isolated monomial $c\,w$ with $w = u\,\sigma_i\sigma_i\,v$ of length $\ell$, the replacement of $\sigma_i^2$ by $h\,\sigma_i + 1$ changes $E$ by
 
 $$

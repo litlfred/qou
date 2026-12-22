@@ -5,6 +5,7 @@ import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import QOU.GrobnerShirshov.NuclearGroebnerReductionStatement
 
 /-!
 # QOU.MassTheory.Archimedean.groebner_shirshov_energy — Word-Length Rewriting Norm & Hecke Skein Trace Invariance
@@ -14,7 +15,9 @@ Formalizes the normal-form rewriting properties of `thm:groebner-shirshov-energy
    rewriting functional `E_GS(ξ) = ∑_w |c_w| · ℓ(w)`; Yang–Baxter and far commutativity
    preserve word lengths and coefficients (`yangBaxter_energy_zero`, `farComm_energy_zero`).
 2. Along any reduction path `ξ₀ → ξ₁ → … → ξₘ`, step changes telescope to `E_GS(ξₘ) - E_GS(ξ₀)`
-   (`energyPath_telescopes`), while an isolated Hecke step `c · u σ_i² v ↦ c h · u σ_i v + c · u v`
+   (`energyPath_telescopes`). Under the completed Hecke rules, for real `q > 0`, `q ≠ 1` and any
+   number of generators, every complete path ends at the same normal form, so its total change
+   depends only on `ξ₀` (`energyPathChange_completePath`). An isolated Hecke step `c · u σ_i² v ↦ c h · u σ_i v + c · u v`
    changes `E_GS` by `(|c| * |h| * (ℓ - 1) + |c| * (ℓ - 2)) - |c| * ℓ = |c| * (|h| * (ℓ - 1) - 2)`
    (`heckeStep_wordLength_formula`, `heckeStep_energy_change`), which can lower `E_GS` (`heckeStep_can_lower_energy`).
 3. Over any commutative ring `R`, any `R`-linear trace functional `τ` respecting the Hecke skein
@@ -174,13 +177,13 @@ noncomputable def groebner_shirshov_energy (q : ℝ) (coeffs : List ℝ) : ℝ :
 /-! ## Word-Length Functional `E_GS(ξ) = Σ_w |c_w| · ℓ(w)` & Single-Step Formula -/
 
 /-- Archimedean `ℓ¹` word-length norm of a linear combination of braid words: `Σ_w |c_w| · ℓ(w)`. -/
-noncomputable def wordEnergy (x : List ℕ →₀ ℝ) : ℝ :=
+noncomputable def wordEnergy {α : Type*} (x : List α →₀ ℝ) : ℝ :=
   x.sum fun w c => |c| * w.length
 
 /-- **Path independence (telescoping):** along any sequence of states `x :: path`, the sum of
     step differences equals the `wordEnergy` of the final state minus `wordEnergy x`. -/
-theorem energyPath_telescopes (x : List ℕ →₀ ℝ) :
-    ∀ (path : List (List ℕ →₀ ℝ)),
+theorem energyPath_telescopes {α : Type*} (x : List α →₀ ℝ) :
+    ∀ (path : List (List α →₀ ℝ)),
       (((x :: path).zip path).map fun p => wordEnergy p.2 - wordEnergy p.1).sum
         = wordEnergy ((x :: path).getLast (List.cons_ne_nil _ _)) - wordEnergy x := by
   intro path
@@ -314,25 +317,95 @@ theorem lengthPreserving_step_can_change_energy_on_merge :
     norm_num
 
 /-- Total step change along a path, `Σₖ (E(ξₖ₊₁) − E(ξₖ))`. -/
-noncomputable def energyPathChange (x : List ℕ →₀ ℝ) (path : List (List ℕ →₀ ℝ)) : ℝ :=
+noncomputable def energyPathChange {α : Type*} (x : List α →₀ ℝ)
+    (path : List (List α →₀ ℝ)) : ℝ :=
   (((x :: path).zip path).map fun p => wordEnergy p.2 - wordEnergy p.1).sum
 
-/-- **Part 2 (conditional on confluence).** If two reduction paths from `ξ₀` end at the
-    same element (the unique normal form, by the diamond lemma for the
-    Gröbner–Shirshov basis), their total changes of `E` agree: both equal
-    `E(nf ξ₀) − E(ξ₀)`. -/
-theorem energyPathChange_eq_of_common_endpoint (x nf : List ℕ →₀ ℝ)
-    (p₁ p₂ : List (List ℕ →₀ ℝ))
-    (h₁ : (x :: p₁).getLast (List.cons_ne_nil _ _) = nf)
-    (h₂ : (x :: p₂).getLast (List.cons_ne_nil _ _) = nf) :
-    energyPathChange x p₁ = wordEnergy nf - wordEnergy x ∧
-      energyPathChange x p₂ = wordEnergy nf - wordEnergy x := by
-  refine ⟨?_, ?_⟩
-  · rw [energyPathChange, energyPath_telescopes, h₁]
-  · rw [energyPathChange, energyPath_telescopes, h₂]
+/-- Along a path from `x` that ends at `y` the total change of `E` is `E(y) − E(x)`. -/
+theorem energyPathChange_eq_sub {α : Type*} (x y : List α →₀ ℝ) (p : List (List α →₀ ℝ))
+    (h : (x :: p).getLast (List.cons_ne_nil _ _) = y) :
+    energyPathChange x p = wordEnergy y - wordEnergy x := by
+  rw [energyPathChange, energyPath_telescopes, h]
+
+section PathIndependence
+
+open UGB.GrobnerShirshov QOU.GrobnerShirshov.Hecke
+
+/-- The coefficient function of an element of the free algebra, as a finitely supported
+    function on words. -/
+noncomputable def wordCoeffs {G : Type*} (f : AlgElement G ℝ) : List G →₀ ℝ :=
+  Finsupp.onFinset f.support f.coeff fun m hm => by
+    by_contra h; exact hm (f.support_spec m h)
+
+/-- Elements with equal coefficients have the same coefficient function. -/
+theorem wordCoeffs_congr {G : Type*} {f g : AlgElement G ℝ} (h : AlgElement.CoeffEq f g) :
+    wordCoeffs f = wordCoeffs g :=
+  Finsupp.ext h
+
+/-- A list of single reduction steps from `f` is a reduction of `f` to its last entry. -/
+theorem multiStep_getLast {G : Type*} [DecidableEq G] {ord : AdmissibleOrder G}
+    {sys : RewritingSystem G ℝ} (f : AlgElement G ℝ) (p : List (AlgElement G ℝ))
+    (hp : (f :: p).IsChain (SingleStepReduction ord sys)) :
+    MultiStepReduction ord sys f ((f :: p).getLast (List.cons_ne_nil _ _)) := by
+  induction p generalizing f with
+  | nil => exact MultiStepReduction.refl f
+  | cons g p ih =>
+    rw [List.isChain_cons_cons] at hp
+    rw [List.getLast_cons (List.cons_ne_nil _ _)]
+    exact MultiStepReduction.head hp.1 (ih g hp.2)
+
+/-- `p` is a complete reduction path of `f` for the completed Hecke rules (Hecke relation,
+    far commutativity, Bokut–Shiao family): each entry is one reduction step from the entry
+    before it, and the last entry is a normal form. -/
+def IsCompletePath {n : ℕ} (hn : 0 < n) (hq : HeckeParams)
+    (f : AlgElement (HeckeGen n) ℝ) (p : List (AlgElement (HeckeGen n) ℝ)) : Prop :=
+  (f :: p).IsChain
+      (SingleStepReduction (heckeOrder n) (heckeCompletedRewritingSystem n hn hq)) ∧
+    isNormalForm (heckeOrder n) (heckeCompletedRewritingSystem n hn hq)
+      ((f :: p).getLast (List.cons_ne_nil _ _))
+
+/-- **Part 2.** The total change of `E` along a complete reduction path of `f` is
+    `E(nf) − E(f)` for every normal form `nf` of `f`, whatever path is taken. The uniqueness of
+    `nf` is `heckeCompleted_normalForm_unique`. -/
+theorem energyPathChange_completePath {n : ℕ} (hn : 0 < n) (hq : HeckeParams)
+    (f nf : AlgElement (HeckeGen n) ℝ) (p : List (AlgElement (HeckeGen n) ℝ))
+    (hp : IsCompletePath hn hq f p)
+    (hnf : ReducesToNF (heckeOrder n) (heckeCompletedRewritingSystem n hn hq) f nf) :
+    energyPathChange (wordCoeffs f) (p.map wordCoeffs)
+      = wordEnergy (wordCoeffs nf) - wordEnergy (wordCoeffs f) := by
+  refine energyPathChange_eq_sub _ _ _ ?_
+  rw [← wordCoeffs_congr (heckeCompleted_normalForm_unique hn hq f _ nf
+    ⟨multiStep_getLast f p hp.1, hp.2⟩ hnf)]
+  simp only [← List.map_cons, List.getLast_map]
+
+/-- Every element of the free algebra has a complete reduction path. -/
+theorem exists_completePath {n : ℕ} (hn : 0 < n) (hq : HeckeParams)
+    (f : AlgElement (HeckeGen n) ℝ) : ∃ p, IsCompletePath hn hq f p := by
+  obtain ⟨nf, hred, hnf⟩ := normal_form_exists (heckeOrder n)
+    (heckeCompletedRewritingSystem n hn hq) (heckeCompleted_rules_lc_isUnit hn hq) f
+  suffices h : ∃ p : List (AlgElement (HeckeGen n) ℝ), (f :: p).IsChain
+      (SingleStepReduction (heckeOrder n) (heckeCompletedRewritingSystem n hn hq)) ∧
+      (f :: p).getLast (List.cons_ne_nil _ _) = nf by
+    obtain ⟨p, hp, hl⟩ := h
+    exact ⟨p, hp, hl ▸ hnf⟩
+  clear hnf
+  induction hred with
+  | refl => exact ⟨[], List.isChain_singleton _, rfl⟩
+  | @step g h _ hlast ih =>
+    obtain ⟨p, hp, hl⟩ := ih
+    refine ⟨p ++ [h], ?_, by simp⟩
+    rw [← List.cons_append]
+    refine List.isChain_append.mpr ⟨hp, List.isChain_singleton _, ?_⟩
+    intro x hx y hy
+    rw [List.getLast?_eq_getLast_of_ne_nil (List.cons_ne_nil _ _), hl] at hx
+    simp only [Option.mem_def, Option.some.injEq, List.head?_cons] at hx hy
+    subst hx; subst hy; exact hlast
+
+end PathIndependence
 
 /-- **Headline for `thm:groebner-shirshov-energy`.** Part 1 for isolated terms,
-    Part 2 given a common endpoint (confluence, cited), Part 3 (single Hecke step on an
+    Part 2 for complete reduction paths under the completed Hecke rules, at every number of
+    generators and every real `q > 0`, `q ≠ 1`, Part 3 (single Hecke step on an
     isolated monomial), Part 4 (Hecke skein and Markov-trace evaluations over any
     commutative ring), and the short-model β-decay difference `E(p) − E(n) = −|h|`. -/
 -- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/groebner-shirshov-energy.md
@@ -340,10 +413,14 @@ theorem groebner_shirshov_energy_statement :
     (∀ (r : List ℕ →₀ ℝ) (w w' : List ℕ) (c : ℝ), w ∉ r.support → w' ∉ r.support →
       w'.length = w.length →
       wordEnergy (r + Finsupp.single w' c) = wordEnergy (r + Finsupp.single w c)) ∧
-    (∀ (x nf : List ℕ →₀ ℝ) (p₁ p₂ : List (List ℕ →₀ ℝ)),
-      (x :: p₁).getLast (List.cons_ne_nil _ _) = nf →
-      (x :: p₂).getLast (List.cons_ne_nil _ _) = nf →
-      energyPathChange x p₁ = energyPathChange x p₂) ∧
+    (∀ (n : ℕ) (hn : 0 < n) (hq : QOU.GrobnerShirshov.Hecke.HeckeParams)
+      (f : UGB.GrobnerShirshov.AlgElement (QOU.GrobnerShirshov.Hecke.HeckeGen n) ℝ),
+      (∃ p, IsCompletePath hn hq f p) ∧
+      ∃ nf, UGB.GrobnerShirshov.ReducesToNF (QOU.GrobnerShirshov.Hecke.heckeOrder n)
+          (QOU.GrobnerShirshov.Hecke.heckeCompletedRewritingSystem n hn hq) f nf ∧
+        ∀ p, IsCompletePath hn hq f p →
+          energyPathChange (wordCoeffs f) (p.map wordCoeffs)
+            = wordEnergy (wordCoeffs nf) - wordEnergy (wordCoeffs f)) ∧
     (∀ (u v : List ℕ) (i : ℕ) (c h : ℝ),
       wordEnergy (Finsupp.single (u ++ [i] ++ v) (c * h) + Finsupp.single (u ++ v) c)
         - wordEnergy (Finsupp.single (u ++ [i, i] ++ v) c)
@@ -355,9 +432,11 @@ theorem groebner_shirshov_energy_statement :
       τ w_sq₁ = h * z + 1 ∧ τ w_s₁sq_s₂ = z * (1 + h * z) ∧ τ s₁₂₁ = z * (1 + h * z)) ∧
     (∀ h : ℝ, s3Energy (shortProton h) - s3Energy (shortNeutron h) = -|h|) := by
   refine ⟨fun r w w' c hw hw' hl => lengthPreserving_step_energy_eq r w w' c hw hw' hl,
-    fun x nf p₁ p₂ h₁ h₂ => ?_, heckeStep_energy_change, ?_, beta_decay_energy_sub_shortModel⟩
-  · obtain ⟨e₁, e₂⟩ := energyPathChange_eq_of_common_endpoint x nf p₁ p₂ h₁ h₂
-    rw [e₁, e₂]
+    fun n hn hq f => ?_, heckeStep_energy_change, ?_, beta_decay_energy_sub_shortModel⟩
+  · obtain ⟨nf, hnf⟩ := UGB.GrobnerShirshov.normal_form_exists _ _
+      (QOU.GrobnerShirshov.Hecke.heckeCompleted_rules_lc_isUnit hn hq) f
+    exact ⟨exists_completePath hn hq f, nf, hnf,
+      fun p hp => energyPathChange_completePath hn hq f nf p hp hnf⟩
   · intro R M _ _ _ τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂ he hs₁ hs₂ hs₁₂ hsq hsq₂ hcyc
     exact hecke_markov_braid_word_invariance τ h z e s₁ s₂ s₁₂ s₁₂₁ w_sq₁ w_s₁sq_s₂
       he hs₁ hs₂ hs₁₂ hsq hsq₂ hcyc
