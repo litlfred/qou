@@ -158,14 +158,15 @@ lemma orderOf_ringHomComp {R K R' : Type*} [CommRing R] [CommRing K] [CommRing R
   exact orderOf_injective f (MulChar.injective_ringHomComp hσ) ρ
 
 /-- **Both sides have equal absolute values under every embedding into `ℂ`.** Let the
-characters take values in a field `K`, and let `σ : K →+* ℂ`. With `ρ` of order `n` and
+characters take values in a domain `K`, and let `σ : K →+* ℂ` be injective. With `ρ` of order `n` and
 `χ ρ^j ≠ 1` for `j < n` (the hypotheses of the product formula),
 `|σ(∏_{j<n} g(χ ρ^j))| = |σ(χ(n)^{-n} g(χ^n) ∏_{0<j<n} g(ρ^j))|`; both are `q^{n/2}` by
 `norm_sq_lhs` and `norm_sq_rhs` applied to the composed characters, with `χ^n ≠ 1` from
 `pow_ne_one_of_mul_pow_ne_one`. For `K` a number
 field, it says that every conjugate of the quotient of the two sides has absolute value `1`,
 which with integrality makes the quotient a root of unity (Kronecker). -/
-theorem norm_map_lhs_eq_norm_map_rhs {K : Type*} [Field K] (σ : K →+* ℂ)
+theorem norm_map_lhs_eq_norm_map_rhs {K : Type*} [CommRing K] [IsDomain K] {σ : K →+* ℂ}
+    (hσ : Function.Injective σ)
     {n : ℕ} (χ : MulChar F K) {ρ : MulChar F K} (hρ : orderOf ρ = n)
     (h : ∀ j < n, χ * ρ ^ j ≠ 1) {ψ : AddChar F K} (hψ : ψ.IsPrimitive) :
     ‖σ (∏ j ∈ range n, gaussSum (χ * ρ ^ j) ψ)‖ =
@@ -185,11 +186,11 @@ theorem norm_map_lhs_eq_norm_map_rhs {K : Type*} [Field K] (σ : K →+* ℂ)
     congr 1
     refine prod_congr rfl fun j _ => ?_
     rw [map_gaussSum, MulChar.ringHomComp_pow]
-  have hψ' : ψ'.IsPrimitive := hψ.compMulHom_of_isPrimitive (f := σ.toMonoidHom) σ.injective
-  have hρ' : orderOf ρ' = n := (orderOf_ringHomComp σ.injective ρ).trans hρ
+  have hψ' : ψ'.IsPrimitive := hψ.compMulHom_of_isPrimitive (f := σ.toMonoidHom) hσ
+  have hρ' : orderOf ρ' = n := (orderOf_ringHomComp hσ ρ).trans hρ
   have h' : ∀ j < n, χ' * ρ' ^ j ≠ 1 := fun j hj => by
     rw [MulChar.ringHomComp_pow, ← MulChar.ringHomComp_mul,
-      MulChar.ringHomComp_ne_one_iff σ.injective]
+      MulChar.ringHomComp_ne_one_iff hσ]
     exact h j hj
   have hχ' : χ' ^ n ≠ 1 := pow_ne_one_of_mul_pow_ne_one χ' hρ' h'
   rw [hl, hr]
@@ -209,7 +210,7 @@ theorem exists_pow_eq_one_of_lhs_eq_mul_rhs {K : Type*} [Field K]
     ∃ (m : ℕ) (_ : 0 < m), R ^ m = 1 := by
   refine NumberField.Embeddings.pow_eq_one_of_norm_eq_one K ℂ hRi fun σ => ?_
   have hχ : χ ^ n ≠ 1 := pow_ne_one_of_mul_pow_ne_one χ hρ h
-  have he := norm_map_lhs_eq_norm_map_rhs σ χ hρ h hψ
+  have he := norm_map_lhs_eq_norm_map_rhs σ.injective χ hρ h hψ
   set r := (χ⁻¹ (n : F)) ^ n * gaussSum (χ ^ n) ψ * ∏ j ∈ Ico 1 n, gaussSum (ρ ^ j) ψ
   have hpos : 0 < ‖σ r‖ := by
     have hsq := norm_sq_rhs (χ.ringHomComp σ) ((orderOf_ringHomComp σ.injective ρ).trans hρ)
