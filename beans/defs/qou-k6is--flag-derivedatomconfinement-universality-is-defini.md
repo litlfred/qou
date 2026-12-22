@@ -2,7 +2,7 @@
 # qou-k6is
 $schema: bean/1.0.0
 title: 'FLAG: DerivedAtom.confinement_universality is definitional (polarization argument discarded)'
-status: in-progress
+status: completed
 type: task
 tags:
     - quark-state
@@ -24,3 +24,5 @@ From qou-qs2u, PR #7825. QOU/Interactions/DerivedAtom.lean:126-158 defines cross
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8452, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 ## 2026-12-22 — claimed (drain round 4; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+
+Completed (re-measured on main 2ac0bf91411): the flag is honest now. `QOU/Confinement/DerivedAtom.lean` (moved from QOU/Interactions) says in its module docstring "This is true by definition: `crossingCoeffsWithPol` discards its polarization argument (definitional reading of `rem:confinement-universality`, owner E1 = (a), 2026-11-15)", and the theorem's docstring says "It is not a derived physical decoupling." No block's lean.ref names it (git grep in folio/**/*.ts finds none). Nothing left to fix.
