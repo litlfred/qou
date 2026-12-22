@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T10:23:36Z
+updated_at: 2026-12-22T10:37:38Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -91,3 +91,15 @@ At q₀ (Δ_S under the same functional in brackets):
 | 8 ε∘bar (+0.18721) | +0.15798 | +0.13383 | +0.15407 | +0.10956 |
 
 Side observations (not tested, so not claims): the three 11-crossing words agree under both one-dimensional representations (2, 3), as they must, since those see only crossing count and shifts. Δ_S has augmentation = −sign and χ^(2,1) = 0, i.e. it is bar-odd (the bar-parity probe), and no long word shares that. Reading 2 is refuted on this list. Readings 1 (a leading-term filtration) and 3 (coincidence) remain.
+
+## Leading-term reading (2026-12-22)
+
+Expanding each Δ in h about h = 0 (q = 1), basis [γ, σ₀, σ₁, L₊, L₋, e⁻]:
+
+- Δ_S = −(h/2)(σ₀ + σ₁) + (h²/2)γ
+- pyhecke σ₀²: −(h/2)(γ + L₊) + O(h²)
+- hecke_core: −(h/2)(γ + L₊) + O(h²)
+- properties L₋: −h·L₋ + O(h³)
+- full twist: −(h/2)(γ + L₊) + O(h²)
+
+All vanish at q = 1, and every one has ε = −h at first order, which is why the ε values agree to O(h) and split at O(h²). But the first-order elements differ in ℚ[S₃]: Δ_S's is the transposition class (σ₀ + σ₁), and the long words' is 1 + a 3-cycle (or a 3-cycle alone). So Δ_S is **not** the leading part of any long Δ in the h-adic filtration. Reading 1 is refuted in that filtration. Reading 3 (no derivation selects Δ_S; the 0.17% is a coincidence of the short model) is what remains, unless a different construction is proposed.
