@@ -1,9 +1,11 @@
 """Minimal n=12 isospin control: which side of q0 does the FIRST crossing fall on?
 No ray, no bisection -- only the sign pattern on (1,q0] and just above, which is
 the only thing the Z=N/Z!=N claim depends on."""
+import os as _os_rr  # repo-relative paths, not one machine's checkout (qou-pa02)
+_REPO = _os_rr.path.abspath(_os_rr.path.join(_os_rr.path.dirname(_os_rr.path.abspath(__file__)), *['..'] * 2))
 import sys,math,time
-sys.path[:0]=['/home/user/qou/computations','/home/user/qou/computations/substrate',
-              '/home/user/qou/computations/hecke','/home/user/qou/computations/deltalambda']
+sys.path[:0]=[_os_rr.path.join(_REPO, 'computations'),_os_rr.path.join(_REPO, 'computations/substrate'),
+              _os_rr.path.join(_REPO, 'computations/hecke'),_os_rr.path.join(_REPO, 'computations/deltalambda')]
 # Path bridge: keeps flat-namespace imports working from this cluster
 # subdirectory. The bridge module puts every other cluster subdir on
 # sys.path so cross-cluster bare-name imports resolve. Idempotent.

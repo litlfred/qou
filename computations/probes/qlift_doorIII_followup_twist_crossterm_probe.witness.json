@@ -1,7 +1,7 @@
 {
   "description": "Door-iii FOLLOW-UP: does a TWISTED (m-dependent q^{alpha m}) combination or a CROSS-TERM-led basis of the C1 symmetric-square sequences reproduce the GGM eq-49 solutions, where the naive m-independent linear combo (Door-iii) failed on sub-leading theta fine-structure?",
   "computation": "mpmath dps=60; C1 [m+2]_q b_{m+2}=b_{m+1}+b_m and GGM y_{m+1}=(2-q^m)y_m-y_{m-1}, m=0..50; OPTION 1 fits GGM to q^{+alpha m}*{f+^2,f+f-,f-^2} U q^{-alpha m}*{bar copies} over a fixed-alpha grid; OPTION 2 fits the 6-col basis and reports nonzero normalized weights (is f+f- essential?), plus the targeted 2-col bar-even(f+^2)+-f+f- fit and a no-cross control; column-scaled least squares on m=0..14, extrapolation residual on m=34..50; recessive GGM via Miller backward recursion from m=140",
-  "generated": "2026-07-20T04:35:21+00:00",
+  "generated": "2026-12-22T19:00:18+00:00",
   "parameters": {
     "dps": 60,
     "m_max": 50,
@@ -1624,5 +1624,14 @@
       "option2": "the anisoclinic {-1,+1} GGM needs the slope-0 cross term f+f- as the connecting datum, not the pure squares"
     },
     "discipline": "scope-(a) vocabulary per AGENTS.md refuted-discipline; pre-stated kill criterion + twisted-target solver self-test; NON-module correspondence by design (Door-i excludes module maps); the only 'fit' is the m-independent linear coefficient solve over a fixed-alpha grid whose sole purpose is the extrapolation kill-test; no AME data; a landing is CONSISTENT (first positive C1<->GGM link), a refutation measures the residual"
-  }
+  },
+  "scriptFile": "qlift_doorIII_followup_twist_crossterm_probe.py",
+  "scriptHash": "28ba9a308ef4",
+  "scriptCommitSha": "unknown",
+  "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+  "engine": "python",
+  "computedAt": "2026-12-22T19:00:18.632423+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

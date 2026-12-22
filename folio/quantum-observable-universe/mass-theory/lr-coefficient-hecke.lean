@@ -17,6 +17,10 @@
   (Macdonald, Stanley EC2, Ariki) supply the proof; QOU consumes
   the result as a hypothesis class.
 
+  The rule itself is proved, without this class, in
+  `BraidKnotOctonion/HeckeLittlewoodRichardson.lean`
+  (`QOU.SchurWeyl.HeckeLR.pairMult_eq_lrCoeff`).
+
   Ref: [leitner2026] prop:lr-coefficient-hecke
        [leitner2026] prop:crystal-r-matrix-sub-lemma
        [wenzl1988] Wenzl, "Hecke algebras of type A_n and subfactors",
