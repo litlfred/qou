@@ -1997,6 +1997,7 @@ import QOU.MassTheory.InfinitesimalPureBraid
 import QOU.MassTheory.InteractionFactorAlgebraicCore
 import QOU.MassTheory.InterfaceLengthPinned
 import QOU.MassTheory.InvolutionStatisticHookMinimum
+import QOU.MassTheory.InvolutionStatisticGeneral
 import QOU.MassTheory.InterfaceLetterCrossingMixture
 import QOU.MassTheory.InvariantFormTransport
 import QOU.MassTheory.InvolutionSelectionRule
