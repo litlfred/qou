@@ -5726,6 +5726,8 @@ import QOU.Transcendental.Nuclear.FiveTwoBranchPinnedB.LogSumBEqNegLog
 import QOU.Transcendental.Nuclear.FiveTwoCollisionExact
 import QOU.Transcendental.Nuclear.FiveTwoCollisionExact.PairDiscArccosCollCos
 import QOU.Transcendental.Nuclear.FiveTwoCurveDeriv
+import QOU.Transcendental.Nuclear.FiveTwoCurveDeriv.ExistsHasDerivAtRoot
+import QOU.Transcendental.Nuclear.FiveTwoCurveDeriv.ExistsHasDerivAtRootNonvacuous
 import QOU.Transcendental.Nuclear.FiveTwoDiscriminantReal
 import QOU.Transcendental.Nuclear.FiveTwoDiscriminantReal.NormSqOnCircle
 import QOU.Transcendental.Nuclear.FiveTwoDiscriminantReal.NormOnCircle
