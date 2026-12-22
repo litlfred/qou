@@ -4659,6 +4659,10 @@ import QOU.Transcendental.MassTheory.HyperbolicGeodesicZAxis.Single2CLMApply
 import QOU.Transcendental.MassTheory.HyperbolicGeodesicZAxis.ZptHeight
 import QOU.Transcendental.MassTheory.HyperbolicGeodesicZAxis.ZptMem
 import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine
+import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine.HeightFixingSymm
+import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine.DHHeightFixingLinearIsom
+import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine.DHDilation
+import QOU.Transcendental.MassTheory.HyperbolicIsometryAffine.DHHorizTranslation
 import QOU.Transcendental.MassTheory.HyperbolicIsometryInversion
 import QOU.Transcendental.MassTheory.HyperbolicIsometryReflection
 import QOU.Transcendental.MassTheory.HyperbolicManifoldVolume
