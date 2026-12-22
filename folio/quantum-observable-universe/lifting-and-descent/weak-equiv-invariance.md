@@ -1,14 +1,16 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[recursive brane tower]{#recursive-brane-tower} $\{A_n\}_{n \geq 0}$, a cosimplicial crossed groupoid structure as in the [cosimplicial crossed groupoid conjecture](#conj:cosimplicial-crossed-groupoid), and :refterm[aether parameter]{#aether-parameter} $q$. Let $\tau \colon \mathcal{A}_\infty \to R$ be the vacuum state ([vacuum state](#prop:vacuum-state)), which exists under that proposition's hypotheses, including (H): ascent preserves units and retraction preserves counits. Assume (C): the cofaces and codegeneracies act on observables through prolongation and descent, so that the restrictions of an observable satisfy $a|_n = \mathfrak{d}_{n+1}(a|_{n+1})$ for every $n$. A *weak equivalence* between :refterm[brane]{#brane} levels $n$ and $m$ is a zigzag of coface and codegeneracy maps:
+Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe} with :refterm[recursive brane tower]{#recursive-brane-tower} $\{A_n\}_{n \geq 0}$ and :refterm[aether parameter]{#aether-parameter} $q$. Let $\tau \colon \mathcal{A}_\infty \to R$ be the vacuum state ([vacuum state](#prop:vacuum-state)), which exists under that proposition's hypotheses, including (H): ascent preserves units and retraction preserves counits. Assume (C): the restrictions of an observable satisfy $a|_n = \mathfrak{d}_{n+1}(a|_{n+1})$ for every $n$. A *weak equivalence* between :refterm[brane]{#brane} levels $n$ and $m$ is a zigzag of descent and prolongation maps between adjacent levels:
 
 $$
-  \mathfrak{G}_n
-  \xleftarrow{\sigma}
-  \mathfrak{G}_{k_1}
-  \xrightarrow{\delta}
+  \mathrm{End}_{\mathbf{C}}(A_n)
+  \xleftarrow{\mathfrak{d}}
+  \mathrm{End}_{\mathbf{C}}(A_{k_1})
+  \xrightarrow{\ell}
   \cdots
-  \xrightarrow{\delta}
-  \mathfrak{G}_m.
+  \xrightarrow{\ell}
+  \mathrm{End}_{\mathbf{C}}(A_m),
 $$
+
+where $\ell(\varphi) = \ell \circ \varphi \circ r$ is prolongation on endomorphisms.
 
 For every observable $a \in \mathcal{A}_\infty$, the expectation value is invariant under weak equivalence:
 

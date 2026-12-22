@@ -187,6 +187,8 @@ export default chapter({
         "cosimplicial-intro",
         "yekutieli-triple",
         "ccg-cosimplicial-identities",
+        "tangent-cosimplicial-group",
+        "tangent-cosimplicial-group-proof",
         "cosimplicial-crossed-groupoid",
         "ccg-crossed-module-structure",
         "ccg-crossed-module-structure-proof",
