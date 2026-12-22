@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T10:03:51Z
+updated_at: 2026-12-22T10:14:34Z
 parent: qou-swrm
 ---
 
@@ -361,3 +361,7 @@ Cards R1-R4 still unanswered (owner-gated). Ungated follow-up done: qou-fh47 re-
 
 ## 2026-12-22 resurgence lane — C1 x=q^-2
 qou-qbe9x completed: PR #17129 (issue #17128), head e3832c70e8, handed to the merge steward. Apparent for 0<q<1 (proof); not apparent at q in {11/10,3/2,2,3} (exact certificate). Next: qou-l4t2 scoping audit, then qou-tr5s and qou-28qh.
+
+## 2026-12-22T10:14Z thread "Drain the exposition backlog lane"
+
+Lane C progress (thread "Drain the exposition backlog lane"): 20 beans closed as settled on main with quoted evidence. Seven conjecture beans proved in Lean on branch claude/project-thread-1nclwx (qou-pbgp, 1byl, 3e6u, fps7, m3ui, vor4, 3ovr); vor4 and 3ovr were false as stated and are corrected. Owner card posted in the thread asking to open the PR. Re-check of the rest continues.
