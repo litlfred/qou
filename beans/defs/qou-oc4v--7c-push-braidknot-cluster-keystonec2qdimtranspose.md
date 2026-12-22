@@ -2,14 +2,14 @@
 # qou-oc4v
 $schema: bean/1.0.0
 title: '§7c push: BraidKnot cluster (KeystoneC2QDimTranspose, DepthStratifiedFrobeniusReciprocity, knot_mass_unified, hoefsmit_*, KnotFactor*, QBetaWenzlDecomposition, six_term_mass_formula) to generic R'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-rtxm
 ---
 
@@ -74,3 +74,7 @@ The KnotFactor files in lean/ except the Transcendental/Core one, knot_mass_unif
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
 
 2026-12-22: see issue #17476 for the generic-ring slice.
+
+## 2026-12-22 slice merged, claim released
+PR #17502 is on main: the generic-ring slice for mass descent.
+Still open: KeystoneC2QDimTranspose, QBetaWenzlDecomposition and the library hoefsmit_seminormal_form. The ring form of the padded-shape core, which blocked the first, is now on main.

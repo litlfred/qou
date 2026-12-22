@@ -2,13 +2,13 @@
 # qou-xbyp
 $schema: bean/1.0.0
 title: '§7c push: Mass/AtomicMass cluster (MagicNumbersFromQ, PaddedShapeLevelRational, RogersSzegoInhabited, TauQuantumIntegerForm, mass_categorical_descent) to generic R'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-rtxm
 ---
 
@@ -60,3 +60,9 @@ MagicNumbersFromQ, RogersSzegoInhabited and TauQuantumIntegerForm carry no real 
 2026-12-22 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): last file QOU/MassTheory/PaddedShapeLevelRational.lean now has a ring-free core over [CommMonoid M] (weightFactorial, hookWeight, hookWeight_level: [n]! * D = window product * H, no division); the real-valued qDim statements follow from it. Compiles with no output; base-ring audit grew 0; pre-transcription lists nothing new for it. Patch with the mass-descent file: /mnt/project-files/r5-f6a-work/generic-ring-lean.patch. Lean PR waits on an owner card.
 
 2026-12-22: padded shapes and mass descent restated without division (issue #17476).
+
+## 2026-12-22 closed
+Merged in PR #17502. PaddedShapeLevelRational, the last file, has a division-free core over a commutative monoid (weightFactorial, hookWeight_level); the real-valued statements follow from it.
+
+## Summary of Changes
+PaddedShapeLevelRational, the last file, has a division-free core over a commutative monoid (weightFactorial, hookWeight_level); the real-valued statements follow from it.

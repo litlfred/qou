@@ -2,7 +2,7 @@
 # qou-0yxl
 $schema: bean/1.0.0
 title: 'M7 [Mathlib4 Infra]: Hochschild HKR, O^×-Gerbes, Non-Abelian 2-Stokes, Surreal Transfer, q-Borel & Conic SDP Duality'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - homological-algebra
     - convex-duality
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T19:16:46Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-dxbw
 ---
 
@@ -112,3 +112,7 @@ Session: https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE
 2026-12-22: LP strong duality slice goes in with issue #17476 (nonempty_hasFiniteLPDuality_iff).
 
 2026-12-22: PR #17502. The duality proof now uses Farkas' lemma on one system in (x, l), with no attainment or limit argument.
+
+## 2026-12-22 slice merged, claim released
+PR #17502 is on main: finite LP duality holds exactly when the primal is feasible and bounded below.
+Still open: gerbes, Carleman, q-Borel and conic SDP duality.

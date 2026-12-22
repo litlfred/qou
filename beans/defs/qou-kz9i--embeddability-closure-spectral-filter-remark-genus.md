@@ -2,13 +2,13 @@
 # qou-kz9i
 $schema: bean/1.0.0
 title: 'embeddability-closure: spectral-filter remark genus claims and localisation hypothesis'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:33:53Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-uisz
 ---
 
@@ -32,3 +32,9 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 
 ## 2026-12-22 resolved, waiting on the merge
 Owner cards 17:52Z then 18:02Z ("Prove it in the remark"): by def:localized-knot every knot admits the structure, with the unit as its point, so the hypothesis is gone and the genus bound stands as its own condition. Issue #17476. Follow-up seen: genus-filtration-ideal-derivation.md uses "localized knot structure on Σ_g" in a relative sense that the definition does not give.
+
+## 2026-12-22 closed
+Merged in PR #17502. The localisation hypothesis is gone: every knot has a localized-knot structure, proved in the remark, and the genus bound is its own condition. Not covered: genus-filtration-ideal-derivation.md says "localized knot structure on Σ_g" in a relative sense that the definition does not give.
+
+## Summary of Changes
+The localisation hypothesis is gone: every knot has a localized-knot structure, proved in the remark, and the genus bound is its own condition. Not covered: genus-filtration-ideal-derivation.md says "localized knot structure on Σ_g" in a relative sense that the definition does not give.

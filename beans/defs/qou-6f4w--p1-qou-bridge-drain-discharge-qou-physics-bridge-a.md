@@ -2,7 +2,7 @@
 # qou-6f4w
 $schema: bean/1.0.0
 title: 'P1 [QOU Bridge Drain]: Discharge QOU Physics-Bridge Axiom-Field Classes, Shim Guards & Toy Instances'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - axiom-field-audit
     - de-vacuification
 created_at: 2026-11-19T08:19:51Z
-updated_at: 2026-12-22T19:16:46Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-dxbw
 ---
 
@@ -155,3 +155,7 @@ Net: 4 legit, 1 real defect (MostowRigidity). No Lean changed.
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
 
 2026-12-22: claimed (thread "Clear stalled milestone items, part 1"). Owner card posted on MostowRigidity.mostow_gap: the class never states what the gap means, and 0.3 for 5_2 is wrong (SnapPy cusped census: nearest volumes 2.7818 and 2.9441 around 2.8281). Recommended: remove the field and its two statements to fsh-guts.
+
+## 2026-12-22 slice merged, claim released
+PR #17637 is on main: the one real defect found on 2026-12-22, the unproved Mostow volume gap, is removed. PR #17502 proved when HasFiniteLPDuality is inhabited.
+Still open: the uninstantiated and toy bridge carriers in the list above.

@@ -2,14 +2,14 @@
 # qou-9li9
 $schema: bean/1.0.0
 title: 'Prove or refute: q-spectral Sobolev bound and eigenvalue formula [k]_q (compact resolvent)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - conjecture
     - fluid-dynamics
 created_at: 2026-12-08T00:10:43Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T22:28:45Z
 parent: b9cj
 ---
 
@@ -33,3 +33,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
 
 2026-12-22: part (b) bounds become prop:q-integer-square-bounds (issue #17476). Still open: unitary equivalence of the completed 1-forms with the q-Fourier model.
+
+## 2026-12-22 slice merged, claim released
+PR #17502 is on main: the bounds on [k]_q² are prop:q-integer-square-bounds, with proof.
+Still open: unitary equivalence of the completed 1-forms with the q-Fourier model.

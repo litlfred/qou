@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T22:15:04Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-swrm
 ---
 
@@ -660,3 +660,5 @@ B1 lane: qou-jv2n completed on evidence; qou-tgq7 and qou-gd5s proved in Lean, s
 ## 2026-12-22 — R5-N1: complete reducibility for quantum sl_(r+1) at every q not a root of unity proved (qou-07pq, local, third batch). PR #17618 still open, mergeable.
 
 ## 2026-12-22 — R5-N1: q-Casimir eigenvalue [j][j+1] on V_j proved, QuantumSu2Relations instantiated (qou-3exy, local, third batch).
+
+2026-12-22 22:30Z (thread "Clear stalled milestone items, part 1"): PRs 17502, 17625, 17637 and 17581 merged. Closed w5go, kz9i, xbyp, kp44, az9l, dglp, mtx9. Released with a merged slice and a list of what is left: 6f4w, ct0m, oc4v, 0yxl, sbgk, 9li9, zljf.

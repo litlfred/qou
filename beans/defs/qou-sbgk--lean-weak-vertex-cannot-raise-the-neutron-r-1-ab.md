@@ -2,11 +2,11 @@
 # qou-sbgk
 $schema: bean/1.0.0
 title: 'Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T23:15:00Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-10v9
 ---
 
@@ -30,3 +30,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main.
 
 2026-12-22: counting bound goes in with issue #17476. Still open: per-word values and W* invariance.
+
+## 2026-12-22 slice merged, claim released
+PR #17502 is on main: the counting bound for weak-vertex weight blocks.
+Still open: the per-word values and W* invariance.

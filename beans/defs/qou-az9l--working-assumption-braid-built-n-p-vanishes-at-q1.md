@@ -2,11 +2,11 @@
 # qou-az9l
 $schema: bean/1.0.0
 title: 'Working assumption: braid-built n-p vanishes at q=1 (isospin breaking is O(h)); prove and formalise in general'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-22T09:23:07Z
-updated_at: 2026-12-22T19:45:02Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-10v9
 ---
 
@@ -72,3 +72,9 @@ Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/s
 
 ## 2026-12-22 proved (Lean, not yet in a PR)
 QOU/MassTheory/FlipSymmetryFirstOrder.lean, over any commutative ring with q*qi = 1, stated over Module.End. sub_one_dvd_sectorTr_sub: for every braid word on n strands, every T3 and every polynomial f, the K-weighted traces of f(D) over the sectors m and n-m differ by a multiple of q-1 (open item 2, and the O(h) form). genEnd_eq_Rcheck: the generator is Jimbo's R-check on its two strands (item 1, second half). sectorTr_eq_of_bicommutant: at q = 1 any operator in the bicommutant, such as a logarithm of the vertex, has equal mirror traces (item 3). Items 4 and 5 are cautions, not proof obligations. Saved: /mnt/project-files/r5-f6a-work/FlipSymmetryFirstOrder.lean; owner card posted for the PR (thread "Clear stalled milestone items, part 1").
+
+## 2026-12-22 closed
+Merged in PR #17637. Mirror sector traces of every braid word, weighted by K and any polynomial in the jet derivative, differ by a multiple of q − 1 (FlipSymmetryFirstOrder.sub_one_dvd_sectorTr_sub); at q = 1 the same holds for the bicommutant. Items 4 and 5 are cautions, not obligations.
+
+## Summary of Changes
+Mirror sector traces of every braid word, weighted by K and any polynomial in the jet derivative, differ by a multiple of q − 1 (FlipSymmetryFirstOrder.sub_one_dvd_sectorTr_sub); at q = 1 the same holds for the bicommutant. Items 4 and 5 are cautions, not obligations.

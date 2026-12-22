@@ -2,7 +2,7 @@
 # qou-ct0m
 $schema: bean/1.0.0
 title: 'M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics'
-status: in-progress
+status: todo
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - hyperbolic-geometry
     - 3-manifolds
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T18:03:25Z
+updated_at: 2026-12-22T22:28:45Z
 parent: qou-dxbw
 ---
 
@@ -95,3 +95,7 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). The counterexample file named above is no longer in /mnt/project-files/handoff, so I wrote it again: /mnt/project-files/r5-f6a-work/RivinCarrierCounterexample.lean, compiled with no sorry (propext, Classical.choice, Quot.sound). not_feasibilityContext: with star 0 = {0,1,2}, star 1 = {0,1,2,3,4} the class AngleStructureFeasibilityContext has no instance over any ordered commutative ring, so its field cannot be Rivin's theorem as stated. Landing it, and restating the class, waits on an owner card.
 
 2026-12-22: the edge-count expansion assumption is refuted in Lean and its class retired to fsh-guts (issue #17476).
+
+## 2026-12-22 slice merged, claim released
+PR #17502 is on main: the edge-count expansion assumption is refuted by a counterexample and its class is in fsh-guts.
+Still open: the rest of the M3 plan (triangle groups, Mostow rigidity itself, Ohtsuki asymptotics).
