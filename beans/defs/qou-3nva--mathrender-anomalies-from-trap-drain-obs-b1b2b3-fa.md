@@ -2,13 +2,13 @@
 # qou-3nva
 $schema: bean/1.0.0
 title: 'MATH/RENDER anomalies from trap-drain obs-b1/b2/b3: FALSE self-conjugacy (5,4,4,4,3) in double-magic-Ca40-diagram; q0 muon/proton pin straddle (flavor-split-substrate-proof, g-q-closed-form vs fine-structure-observation); P_isolation 0.13 vs 0.153; V_B/hbar_q^2 749.2 vs 746.4; CFL-gap self-contradiction; ''forbids beta decay'' wrong term; broken LaTeX pid/pia/lambdaL; frac denominator 1; = vs approx; RESOLVED status leaks; higgs-t28 uniqueness unsupported'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T11:29:23Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T09:40:00Z
 parent: qou-mub3
 ---
 
@@ -5139,3 +5139,6 @@ Category: math/content. Verdict: open; math or content, owned elsewhere or too l
 
 ## 2026-12-20 render-class re-measure (render lane, session https://claude.ai/code/session_01Qmmkt4tjYwXRkDpmxdQaM7)
 The five platform render checks (render-value-resolves, -value-outside-math, -tex-outside-math, -math-parses, -kind-label-once; cat-harness-tools PR 2676) report 0 render defects over all folio blocks after qou PRs 14915 and 16075, so the RENDER half of this ledger is clean. What remains is the math/content half (L-V14, L-V18, L-V28, L-V39, L-V44/45b, L-V46b, L-V63, L-V64), which needs the author. Not claimed.
+
+## 2026-12-22 (backlog lane 3, https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+Re-measured the eight author decisions on main 9676a20141. Already fixed there: L-V14, L-V18, L-V28 (meson word replaced), L-V46b and q-collatz (text gone), L-V44 (intro text gone). L-V39 (Borromean "crossing number 3"): owner card 09:17:58Z "Restate it honestly"; restated, PR to follow #16993. L-V45b ("Bring's quintic" in three blocks) and c_q = 9.12 / 83.2 (1.1097 contamination) fixed in the same PR. L-V64: the remaining 1.1099785955541805 in derived-mass-formula-light-isotopes-comparison is labelled CODATA-2018 there. Close this bean when that PR merges.

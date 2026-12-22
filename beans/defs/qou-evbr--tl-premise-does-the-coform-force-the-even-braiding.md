@@ -7,7 +7,7 @@ type: task
 priority: normal
 parent: qou-v2om
 created_at: 2026-12-21T13:30:00Z
-updated_at: 2026-12-22T01:00:00Z
+updated_at: 2026-12-22T09:40:00Z
 ---
 
 Raised by the round-3 agreement review of PR #16862 (work item qou-3qrv, backlog lane 3, https://claude.ai/code/session_01Qmmkt4tZdcEsisxzAn9VKN).

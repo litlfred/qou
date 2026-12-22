@@ -2,11 +2,11 @@
 # qou-w5sh
 $schema: bean/1.0.0
 title: 'Prove or refute conj:categorical-higgs-mechanism'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-07T23:45:00Z
-updated_at: 2026-12-14T23:39:00Z
+updated_at: 2026-12-22T09:40:00Z
 parent: qou-0uga
 ---
 
