@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L147",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L147",
+      "ref": "docs/coordination/owner-rulings.md#L151",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L151",
       "quote": "dont need binding necc at q=1. what can we derived... … options/recommendation/we need to derive … Adopt spin reading, then derive size"
     }
   ],
@@ -78,14 +78,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 147"
+      "note": "from owner-rulings.md line 151"
     }
   ],
   "summary": "The bond letter V(2)³ is read on spin; the 2026-12-03 \"negative\" record of the spin reading is replaced by the 2026-12-04 p-shell result, and the size of the order-h³ term is the…",
   "createdAt": "2026-12-14",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L147",
+  "targetLabel": "docs/coordination/owner-rulings.md#L151",
   "tags": {
     "roles": [
       "adjudicator",

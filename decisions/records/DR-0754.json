@@ -38,8 +38,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L252",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L252",
+      "ref": "docs/coordination/owner-rulings.md#L256",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L256",
       "quote": "R2: it is m_n − m_p … Open the draft PR"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 252"
+      "note": "from owner-rulings.md line 256"
     }
   ],
   "summary": "The N33 decay functional is m_n − m_p, not Q_β (reading R2): Q_β = | ε | ·Λ − m_e, so E₀ is no longer a separate input and folds into the mass-unit question of structural gap 2…",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L252",
+  "targetLabel": "docs/coordination/owner-rulings.md#L256",
   "tags": {
     "roles": [
       "adjudicator",

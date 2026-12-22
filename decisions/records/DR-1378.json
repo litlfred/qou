@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1310",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1310",
+      "ref": "docs/coordination/owner-rulings.md#L1316",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1316",
       "quote": "Yes, re-pin and merge #13049 … Yes, all four to main"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1310"
+      "note": "from owner-rulings.md line 1316"
     }
   ],
   "summary": "Re-pin qou's four platform layers to main (folio-assistant-sci, cat-harness-tools, folio-assistant-core, cat-harness) so #13049 can merge",
   "createdAt": "2026-12-14",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1310",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1316",
   "tags": {
     "roles": [
       "adjudicator",

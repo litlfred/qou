@@ -30,8 +30,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1576",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1576",
+      "ref": "docs/coordination/owner-rulings.md#L1591",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1591",
       "quote": "State it, bin the table"
     },
     {
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1576"
+      "note": "from owner-rulings.md line 1591"
     }
   ],
   "summary": "conj:magic-numbers-from-q: the Lean states the conjecture; the q-independent number table goes to fsh-guts",
   "createdAt": "2026-12-20",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1576",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1591",
   "tags": {
     "roles": [
       "adjudicator",

@@ -41,6 +41,40 @@
         "reviewed_at": "2026-12-11T22:00:41.362Z",
         "reviewed_sha": "523ae456d1bb153b6d227e4014d3f00e91451046",
         "evidence": "InvolutionStatisticHookMinimum.lean:314 involution_statistic_hook_minimum: lower bound for every Young diagram + attained (hMin_eq_closed :287), second form for n>=1 (Ico 2 n with truncated subtraction = sum over T_k<=n-1), 6*hMinClosed(T_k)=k(k+1)(2k+1), n^2-H_min = 1,4,8,14 by decide; hookLength :165 is arm+leg+1 (not the level), sum_hookLength proves hooks = levels. R5's narrowing is right: the existential is witnessed by minDiagram k (n-T_k) :213, the staircase plus cells (i,k-i), i<r, i.e. taken from the top (card_minDiagram, sum_level_minDiagram); staircase attains at n=T_k (sum_level_cellsLE :131); 'any' cells and uniqueness of the minimiser are no longer claimed; the small-n sentence is outside the italic statement. Nit: the named minimiser is in the file's lemmas, the bundle states only existence. Proof explains levels, the counting lower bound and attainment. Compiled, axioms propext/Classical.choice/Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "ab63f40b9b97",
+          "ts": "e38be38ba5a3"
+        },
+        "result": "pass",
+        "evidence": "Lean bundle proves the lower bound over all Young diagrams of n cells, attainment, the second form, 6H(T_k)=k(k+1)(2k+1) and the values 1, 4, 8, 14; statement and proof match.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The reviewer noted an older slip in the proof at n = 1 (level bound k+1 <= n); it does not affect the statement.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "ab63f40b9b97",
+          "ts": "e38be38ba5a3"
+        },
+        "result": "pass",
+        "evidence": "Lean bundle proves the lower bound over all Young diagrams of n cells, attainment, the second form, 6H(T_k)=k(k+1)(2k+1) and the values 1, 4, 8, 14; statement and proof match.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The reviewer noted an older slip in the proof at n = 1 (level bound k+1 <= n); it does not affect the statement.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

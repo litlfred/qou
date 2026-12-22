@@ -1,4 +1,4 @@
-We list the values of the Plancherel weights of [the boundedness proposition](#prop:plancherel-weight-boundedness) for small $n$, together with their $q$-deformed counterparts evaluated at the :refterm[aether]{#aether} $q_0 = 1.109978595642739\ldots$.
+This remark lists the values of the Plancherel weights of [the boundedness proposition](#prop:plancherel-weight-boundedness) for small $n$, together with their $q$-deformed counterparts evaluated at the :refterm[aether]{#aether} $q_0 = 1.109978595642739\ldots$.
 
 See [Table](#tbl:plancherel-weight-boundedness-table-data).
 

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L24",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L24",
+      "ref": "docs/coordination/owner-rulings.md#L28",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L28",
       "quote": "All three"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 24"
+      "note": "from owner-rulings.md line 28"
     }
   ],
   "summary": "Three stale Lean carriers cleaned up: conj:vacuum-epsilon points at `VacuumEpsilon'` and the residual = 0 placeholder goes to the Recycle Bin; the made-up volume split Φ_n =…",
   "createdAt": "2026-12-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L24",
+  "targetLabel": "docs/coordination/owner-rulings.md#L28",
   "tags": {
     "roles": [
       "adjudicator",
