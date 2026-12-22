@@ -1,14 +1,13 @@
 ---
 # qou-e524
-$schema: bean/1.0.0
 title: 'Infra: categorical Frobenius descent (mass functor)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-04T01:39:43Z
-updated_at: 2026-11-29T10:23:33Z
+updated_at: 2026-12-22T16:13:40Z
 parent: qou-rtxm
 ---
 
@@ -29,3 +28,7 @@ Only evidence is open PR #8166 (module not on main).
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+## Closed 2026-12-22 with evidence (origin/main 8e2a805994a)
+PR #8166 closed unmerged, but every declaration this bean said it blocks is now sorry-free on main without it. The trace intertwining is proved by cyclicity: cat_descended_is_base_mass.lean 'theorem cat_descended_trace_eq ... trace R An1 (descentProjection l r α) = trace R An (descend l r α)' (trace_comp_comm'). mass_categorical_descent.lean: 'The file is sorry-free' (descent_decomposition). confinement_categorical.lean: 'All three are proved here, sorry-free, from the Wedderburn isomorphism'. cat_eigenspace_decomposition.lean: no sorry (grep). What stays open is a hypothesis, not infrastructure: (D) and the mass reading, bean qou-y6b1.
