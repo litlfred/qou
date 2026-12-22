@@ -38,3 +38,5 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 2026-12-22, later: `MathlibExt/TangentSimplicial.lean`: `TangentAlgebra.tangentComonad` is a comonad on commutative Hopf algebras, its iterates are the tower, and all six families of simplicial identities are proved for the iterates of any comonad.
 
 2026-12-22: draft PR #17438 (issue #17437) opened after the owner card "Open PR, correct the metric". Merging needs its own card.
+
+2026-12-22: owner card "Restate with the working maps". In draft PR #17438: prop:tangent-cosimplicial-group proved; the lift to gerbes stays conjectural (triple at level 0 given, higher ones chosen), so this bean stays open. A reviewer suggests that for commutative A, pushing the level-0 cocycle along zero sections may prove the lift: try next.
