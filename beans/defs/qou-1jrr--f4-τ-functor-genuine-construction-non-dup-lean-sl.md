@@ -2,7 +2,7 @@
 # qou-1jrr
 $schema: bean/1.0.0
 title: 'F4: τ-functor genuine construction — non-dup Lean slice (scoping agent running). Swarm-owned: beans qou-pbjv/ep0a/la8r. My Hecke/Markov-trace adjacency (F1-F5 laws / braided-monoidal scaffold).'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -32,3 +32,6 @@ Was in-progress with no bean update since 2026-07-19 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 (thread "Work the backlog, lane 1 of 3 (evening)")
+The n = 4 slice is overtaken: law F3 now holds for every n. `BraidKnotOctonion/ObservationTraceEveryN.lean` (branch claude/hecke-character-table, 4af63d1423): `markovTrace_instance` (the class assumed in TauFunctorReduction, any commutative ring, any z), stability, normalisation, and `observation_eq_sum_heckeChar` (tr_M = sum y_lambda chi_lambda with unique y). Close when that branch merges. The class MarkovStabilization has generators indexed by all naturals, so it fits only the infinite-strand algebra; the stability statement is proved directly instead.

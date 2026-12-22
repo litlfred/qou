@@ -57,3 +57,5 @@ binding-a3plus-full-theta-assembly and binding-a3plus-joint-ji-combiner re-run o
 
 ## 2026-12-22 claimed
 Thread "Work the backlog, lane 1 of 3 (evening)": the open item "general-n invertibility" of the character matrix in prop:alpha-k-derivation-procedure.
+
+Proved 2026-12-22 on branch claude/hecke-character-table (4af63d1423): the character table on cycle-type words is invertible for every n (`heckeCharTable_isUnit`), the Jones-Markov system has a unique solution for every n and z (`jones_markov_weights_unique`, `markov_eq_sum_iff`), and the normalisation sum f^lambda y_lambda = 1 (`sum_numSYT_mul_weight`). Underlying: a trace on H_n is determined by one block word per cycle type, over any commutative ring with q a unit (`HeckeTemperleyLieb/HeckeCocenterCycleTypes.lean`). Owner card pending. Remaining in this bean: the spectral-sequence carrier encoding (owner deferred).
