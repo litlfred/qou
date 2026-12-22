@@ -96,15 +96,15 @@ def evaluate_habiro_at_root(habiro_coeffs: list[dict], p: int,
     n_2p = 2 * p
     phi_2p = sp.Poly(sp.cyclotomic_poly(n_2p, u), u)
 
-    # Build the truncated Habiro sum: Σ_m a_m(ζ_{2p}) · (ζ_{2p};ζ_{2p})_m
+    # Build the exact finite cyclotomic Habiro sum: Σ_m a_m(ζ_{2p}) · (ζ_{2p};ζ_{2p})_m
     frob_rep = sp.Poly(0, u)
-    truncate_at = None
+    terminates_at = None
 
     for m, coeff_record in enumerate(habiro_coeffs):
-        # Pochhammer vanishes at m ≥ 2p, truncating the sum.
+        # Pochhammer vanishes identically at m ≥ 2p in Z[u]/Φ_{2p}(u), terminating the sum exactly.
         poch = cyclotomic_pochhammer(n_2p, m, u)
         if poch.is_zero:
-            truncate_at = m
+            terminates_at = m
             break
 
         a_m_str = coeff_record.get("a_m_str", coeff_record.get("a_m", "0"))
@@ -115,7 +115,7 @@ def evaluate_habiro_at_root(habiro_coeffs: list[dict], p: int,
         frob_rep = frob_rep + term
         _, frob_rep = frob_rep.div(phi_2p)
 
-    if truncate_at is None:
+    if terminates_at is None:
         # Data exhausted before Pochhammer vanished — not exact.
         return {
             "prime": p,
@@ -147,7 +147,7 @@ def evaluate_habiro_at_root(habiro_coeffs: list[dict], p: int,
     return {
         "prime": p,
         "exact": True,
-        "truncates_at_m": truncate_at,
+        "truncates_at_m": terminates_at,
         "galois_orbit_size": len(galois_ks),
         "galois_trace_int": trace_int,
         "galois_trace_is_integer": trace_int is not None,

@@ -325,12 +325,12 @@ def main() -> int:
     #   |N - N_T| <= ||x|| Σ_J (|t| ||S_J||)^(L0+1)/(1-|t| ||S_J||)   (|tr Y| <= ||Y||_2),
     #   |Z - Z_T|  = |Σ_J (-1)^|J| (t c_J)^(L0+1)/(1 - t c_J)| <= Σ_J (|t| c_J)^(L0+1)/(1-|t| c_J).
     sJnorm = {J: max(opnorm2(SJ[J][0][k]) for k in STATES if SJ[J][0][k].rows) for J in subsets}
-    trunc = {}
+    length_cut_checks = {}
     for name, t in weights.items():
         if not all(abs(t) * sJnorm[J] < 1 for J in subsets):
-            trunc[name] = {"bound_available": False}
+            length_cut_checks[name] = {"bound_available": False}
             continue
-        trunc[name] = {}
+        length_cut_checks[name] = {}
         exact = mp.mpf(rows3a[name]["ratio"])
         for L0 in (2, 4, 6, 8):
             NT, ZT = ZERO, ZERO
@@ -348,12 +348,12 @@ def main() -> int:
             epsZ = mp.fsum((abs(t) * SJ[J][1]) ** (L0 + 1) / (1 - abs(t) * SJ[J][1]) for J in subsets)
             bound = (epsN / trx + abs(rT) * epsZ) / (ZT - epsZ) if ZT > epsZ else None
             ok = (abs(rT - exact) <= bound) if bound is not None else None
-            trunc[name][str(L0)] = {"ratio_truncated": mp.nstr(rT, 20), "abs_error": mp.nstr(abs(rT - exact), 8),
-                                    "proved_bound": mp.nstr(bound, 8) if bound is not None else None,
-                                    "bound_holds": ok}
-            log(f"trunc t={name} L0={L0}: {trunc[name][str(L0)]}")
+            length_cut_checks[name][str(L0)] = {"ratio_truncated": mp.nstr(rT, 20), "abs_error": mp.nstr(abs(rT - exact), 8),
+                                                "proved_bound": mp.nstr(bound, 8) if bound is not None else None,
+                                                "bound_holds": ok}
+            log(f"trunc t={name} L0={L0}: {length_cut_checks[name][str(L0)]}")
     check("K5_truncation_error_within_norm_bound",
-          all(v["bound_holds"] is not False for d in trunc.values() for v in d.values() if isinstance(v, dict)),
+          all(v["bound_holds"] is not False for d in length_cut_checks.values() for v in d.values() if isinstance(v, dict)),
           "every (t, L0) with a geometric norm bound")
     tails = {}
     for name, t in weights.items():
@@ -388,7 +388,7 @@ def main() -> int:
                                                 "spectral_limit_minus_ln_r": mp.nstr(-mp.log(r_inf), 20) if r_inf > 0 else None,
                                                 "B_MeV_tower": mp.nstr(-E0 * mp.log(r_inf), 12) if r_inf > 0 else None})
           .add_data("tail_bounds", tails)
-          .add_data("truncation_vs_exact", trunc)
+          .add_data("truncation_vs_exact", length_cut_checks)
           .add_data("subset_norms", {str(J): mp.nstr(v, 20) for J, v in sJnorm.items()}))
     for name, ok, src in checks:
         wb.add_assertion(name, computed=ok, expected=True, tolerance=0, source=src)

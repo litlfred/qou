@@ -357,8 +357,8 @@ def main() -> int:
 
     # Finite-N polynomial identity check at N = 250
     n_fin = 250
-    trunc_250 = mp.fsum((mp.mpf(n) ** 2) * (p**n) for n in range(1, n_fin + 1))
-    poly_lhs_250 = (hbar_q**3) * trunc_250
+    partial_sum_250 = mp.fsum((mp.mpf(n) ** 2) * (p**n) for n in range(1, n_fin + 1))
+    poly_lhs_250 = (hbar_q**3) * partial_sum_250
     n_mp = mp.mpf(n_fin)
     poly_rhs_250 = p * (one + p) - (p ** (n_fin + 1)) * (
         (n_mp + one) ** 2 - (two * n_mp**2 + two * n_mp - one) * p + (n_mp**2) * (p**2)
