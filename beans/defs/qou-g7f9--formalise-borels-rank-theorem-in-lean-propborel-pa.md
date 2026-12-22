@@ -20,3 +20,10 @@ A Lean theorem states Borel's rank formula in the block's form with no sorryAx a
 
 ## 2026-12-22T17:33:31Z — owner ruling: formalise (long-running)
 Owner card 2026-12-22 17:28Z, option "That, plus Borel and Weil". Queued after PR #17426 in thread Reconcile the compute and accuracy backlog.
+
+## 2026-12-22T17:39:03Z — scoping (session_01Qmmkt5ZMWZazqDu6gwQaua)
+Checked against the pinned Mathlib: no higher algebraic K-theory (no Quillen plus or Q-construction), no cohomology of arithmetic groups, no homological stability. Borel's proof needs all three plus the van Est / Lie algebra cohomology comparison, so the full theorem is a multi-month to multi-year formalisation on the scale of a Mathlib project.
+Milestones in order of reach:
+- M1 (now): restate borelRankPredicted from Mathlib's place counts (NumberField.InfinitePlace.nrRealPlaces / nrComplexPlaces) instead of an ad hoc definition, so the signature half of the table is a theorem about the fields, not rfl.
+- M2 (now): the K_1 analogue the formula extends, rank O_F^× = r1 + r2 - 1, is in Mathlib (NumberField.Units.rank, Dirichlet). Wire it as the n = 1 sanity row, labelled as Dirichlet, not Borel.
+- M3 (long): K-groups of rings in Lean (plus construction), the rational Hurewicz step, stable real cohomology of SL(O_F). Until then the block keeps the citation, as now.

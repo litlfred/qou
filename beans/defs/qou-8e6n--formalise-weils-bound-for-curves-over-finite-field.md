@@ -20,3 +20,11 @@ A Lean theorem proves the Hasse–Weil bound for the curves the block states, un
 
 ## 2026-12-22T17:33:31Z — owner ruling: formalise (long-running)
 Owner card 2026-12-22 17:28Z, option "That, plus Borel and Weil". Queued after PR #17426 in thread Reconcile the compute and accuracy backlog.
+
+## 2026-12-22T17:39:03Z — scoping (session_01Qmmkt5ZMWZazqDu6gwQaua)
+Pinned Mathlib has Weierstrass curves and the elliptic-curve group law, finite fields and Chevalley–Warning, but no zeta function of a curve, no Riemann–Roch for curves, and no Hasse bound. The block's Lean carries the two Weil inputs as the class IsWeilZeta.
+Milestones in order of reach:
+- M1: Hasse's bound |#E(F_q) - q - 1| <= 2 sqrt q for elliptic curves, by Manin's elementary proof or by positivity of the degree form on End(E) (needs the Frobenius isogeny and its degree; the latter part is the bulk).
+- M2: Stepanov's method for y^m = f(x) (Schmidt's book, ch. I–II): elementary, several thousand lines, gives |N - q| <= C sqrt q with an explicit C.
+- M3: Bombieri–Stepanov for a general curve needs Riemann–Roch on curves. Only then can IsWeilZeta be discharged as stated.
+The bound in the block's own form (eigenvalues of the local q-zeta) follows from M3; M1 and M2 are the special cases on the way.
