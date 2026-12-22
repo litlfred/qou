@@ -8,10 +8,12 @@ priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-22T22:52:14Z
-updated_at: 2026-12-22T22:52:14Z
+updated_at: 2026-12-22T23:07:32Z
 parent: qou-a30t
 ---
 
 library ids arxiv-1404.0331v1#lemma:3.1 and #proposition:3.2. Plan: Morton's formula for the torus knot as the definition, over a field with a unit t, t^4 != 1; the inhomogeneous recurrence; then both statements as functions on Z.
 
 Claimed by thread "Prove cited information and knot results in Lean".
+
+2026-12-22: Proved: QOU/BraidsAndKnots/TranCables.lean (lemma_3_1, prop_3_2), over any commutative ring with a unit t, from Morton's formula. Standard axioms. Waits for the owner's card.
