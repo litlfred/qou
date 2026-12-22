@@ -70,22 +70,6 @@
       "title": "Declare schemas/ in qou.json; give the evidence process its own id"
     },
     {
-      "@id": "./claude-rt3-pass23-26-fixes-2026-12-22/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-rt3-pass23-26-fixes-2026-12-22/_build-record.json"
-      },
-      "slug": "claude-rt3-pass23-26-fixes-2026-12-22",
-      "branch": "claude/rt3-pass23-26-fixes-2026-12-22",
-      "commit": "6fb2e69e28b67e8ff3558b9a4c94d8b8606f8c9c",
-      "builtAt": "2026-12-22T21:53:11Z",
-      "pr": 17617,
-      "title": "Apply verified RT-3 pass 23-26 fixes"
-    },
-    {
       "@id": "./claude-slim-preview-test-uipv/",
       "@type": [
         "prov:Entity",
