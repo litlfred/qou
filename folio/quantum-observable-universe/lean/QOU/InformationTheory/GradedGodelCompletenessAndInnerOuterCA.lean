@@ -2,6 +2,7 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import QOU.InformationTheory.BoundedObservationalCompleteness
 import QOU.InformationTheory.QGameOfLife
 import QOU.InformationTheory.GeometryOfIncompleteness
 import QOU.InformationTheory.JetHorizon
@@ -823,7 +824,11 @@ not only on `boolJetTower`.
    point is coherent, and no degree-0 limit stabilises.
 4. On every finite admissible stage, derivability `ProvableOn` coincides with validity; pullback
    along a surjective coarse-graining is conservative; and an admissible lift certifies consistency
-   of stage `N` and proves the reflection sentence at stage `N + 1`. -/
+   of stage `N` and proves the reflection sentence at stage `N + 1`.
+5. With uninterpreted atoms, natural deduction from any set of hypotheses is complete for
+   semantic consequence, a set of formulas is consistent exactly when it has a model, a
+   consequence uses finitely many hypotheses, and pullback along a surjective coarse-graining is
+   conservative. -/
 theorem graded_observational_completeness :
     (∀ {S : Type u} {Obs : Type v} {U : CellularUniverse S} (O : OuterObserver U Obs) (N : ℕ)
         (s : S), (O.outerStep^[N]) (O.observe s) = O.observe ((U.step^[N]) s)) ∧
@@ -853,7 +858,20 @@ theorem graded_observational_completeness :
     (∀ (T : AccuracyTower.{u}) (adm : ∀ N : ℕ, Finset (T.Stage N)) (N : ℕ)
         {s₁ : T.Stage (N + 1)}, s₁ ∈ adm (N + 1) → T.restrict N s₁ ∈ adm N →
         ¬ ProvableOn (adm N) .bot ∧
-        ProvableOn (adm (N + 1)) (innerConsistencySentence (T.restrict N))) :=
+        ProvableOn (adm (N + 1)) (innerConsistencySentence (T.restrict N))) ∧
+    (∀ {𝔸 : Type v} {S : Type u} (adm : Finset S) (Γ : Set (BoundedCompleteness.Form 𝔸 S)),
+        (∀ φ, BoundedCompleteness.Derives adm Γ φ ↔ BoundedCompleteness.Entails adm Γ φ) ∧
+        (¬ BoundedCompleteness.Derives adm Γ .bot ↔
+          ∃ val : 𝔸 → Prop, ∀ γ ∈ Γ, γ.Holds adm val) ∧
+        ∀ φ, BoundedCompleteness.Entails adm Γ φ →
+          ∃ Δ, Δ.Finite ∧ Δ ⊆ Γ ∧ BoundedCompleteness.Entails adm Δ φ) ∧
+    (∀ {𝔸 : Type v} (T : AccuracyTower.{u}) (adm : ∀ N : ℕ, Finset (T.Stage N))
+        [∀ N : ℕ, DecidableEq (T.Stage N)] (N : ℕ),
+        (adm (N + 1)).image (T.restrict N) = adm N →
+        ∀ (Γ : Set (BoundedCompleteness.Form 𝔸 (T.Stage N))) (φ),
+          BoundedCompleteness.Derives (adm (N + 1))
+              (BoundedCompleteness.Form.comap (T.restrict N) '' Γ) (φ.comap (T.restrict N)) ↔
+            BoundedCompleteness.Derives (adm N) Γ φ) :=
   ⟨fun O N s => outer_observer_exact_trajectory O N s,
    fun neg hno predict => (lawvere_diagonal_obstruction neg hno predict).2,
    fun evalPred => inner_intent_cannot_self_decide evalPred,
@@ -865,7 +883,10 @@ theorem graded_observational_completeness :
    fun T adm _ N hsurj φ => graded_conservative_extension T adm N hsurj φ,
    fun T adm N _ hs₁ hproj =>
      ⟨(outer_order_proves_inner_consistency T adm N hs₁ hproj).1,
-      (outer_order_proves_inner_consistency T adm N hs₁ hproj).2.1⟩⟩
+      (outer_order_proves_inner_consistency T adm N hs₁ hproj).2.1⟩,
+   fun _ _ => ⟨fun _ => BoundedCompleteness.derives_iff_entails,
+     BoundedCompleteness.not_derives_bot_iff, fun _ => BoundedCompleteness.entails_compact⟩,
+   fun _ _ _ _ hsurj _ _ => BoundedCompleteness.derives_comap_iff hsurj⟩
 
 end GradedGodelCompleteness
 
