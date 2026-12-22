@@ -2,7 +2,7 @@
 # qou-zfex
 $schema: bean/1.0.0
 title: 'wave3 triage: 7 producer failures — 3 Phase-6 migration stragglers + 4 timeouts'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -118,3 +118,5 @@ Verdict: no live site reads a string-valued field, so the crash class seen in wa
 - --E0 parsed as mpf; M_total = A * M_P_MEV_VALIDATION without float(). Ran --max-A 2, exit 0.
 - Found: qou-mass/_internal mirror is out of sync with computations/ on main (sync-qou-mass-vendor.py --check fails; --apply touches 21 modules and 125 witnesses and adds hecke_exact.py, named_inputs.py). Pre-existing; needs its own PR.
 - Still open: re-run the unreached producers; long-budget runs of _habiro_coefficient_extract and extend_even_a_mirror_pair_test.
+
+- 2026-12-22: claimed by thread "Probe lattice stiffness and anisotropy" (long-budget runs).
