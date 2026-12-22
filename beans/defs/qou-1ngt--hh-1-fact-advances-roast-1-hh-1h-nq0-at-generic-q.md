@@ -26,3 +26,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8356, closed o
 
 
 - 2026-12-22 drum thread: claim released after checking main. Part (1), HH_1(H_n(q)) = 0 at generic q, needs Hochschild homology, which neither Mathlib nor the corpus has. The algebraic input is there: heckeWedderburn / isSemisimpleRing_hecke_generic give H ≅ Π End(V_λ), and HH_1 of a matrix algebra over a field vanishes by Morita invariance. Part (2) (HH_1 of D^b of the Bring curve) is algebraic-geometry infra. Both are infra-blocked, not a quick close.
+
+## 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z)
+Rank two proved, ring-first (commit 7340239402b, branch claude/project-thread-fw5x6e, QOU/PreTranscription/T2HeckeTwoSeparable.lean): in H_2(q) = R[T]/(T^2 - hT - 1), f'(T)^2 = [2]_q^2, so f' is a unit iff [2]_q is; with HH_1 = Omega = H_2/(f') for a commutative monogenic algebra (Loday 1.1.10, cited), HH_1(H_2) = 0 iff [2]_q is a unit. General n stays cited (Wenzl semisimplicity + Morita invariance): Mathlib has no Hochschild complex, so a Lean proof for all n needs that infrastructure first. Part (2) (HH_1 of Bring) not touched.
