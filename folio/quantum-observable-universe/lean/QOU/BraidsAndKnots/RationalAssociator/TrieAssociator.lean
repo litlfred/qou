@@ -262,6 +262,12 @@ end Pentagon
 theorem filt_Fil (M : ℕ) : Filt fun i => (Fil M i).toAddSubgroup :=
   ⟨mem_Fil_zero, fun hx hy => mul_mem_Fil' rfl hx hy⟩
 
+/-- A nonzero rational scalar does not change membership in `Fil M N`. -/
+theorem mem_Fil_of_smul {M N : ℕ} {c : ℚ} (hc : c ≠ 0) {X : U4 M} (h : c • X ∈ Fil M N) :
+    X ∈ Fil M N := by
+  have := SMulMemClass.smul_mem c⁻¹ h
+  rwa [smul_smul, inv_mul_cancel₀ hc, one_smul] at this
+
 /-- The pentagon defect of `Φ` in `U4 M` has only words of length `≥ N`. -/
 theorem pentagon_sub_mem (M : ℕ) {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2} (hφ : Rep d φ Φ)
     (hs : T2.noShift φ = true) (ht : pentTest N d φ = true) :
@@ -271,7 +277,7 @@ theorem pentagon_sub_mem (M : ℕ) {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2
   have h := pentagon_of_filt (filt_Fil M) (dk4 M) (t_mem_Fil_one _) (t_mem_Fil_one _)
     (t_mem_Fil_one _) (t_mem_Fil_one _) (t_mem_Fil_one _) hφ hs ht
   have hd' : ((d : ℚ) ^ 3) ≠ 0 := by positivity
-  exact (Submodule.smul_mem_iff _ hd').1 h
+  exact mem_Fil_of_smul hd' h
 
 /-- **The pentagon modulo `N`** from one finite test. -/
 theorem pentagon_of_test {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2} (hφ : Rep d φ Φ)
@@ -282,22 +288,16 @@ theorem pentagon_of_test {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2} (hφ : R
 /-- The scaling `t ↦ −t` acts on `Fil M k` as `(−1)^k` modulo `Fil M (k + 1)`. -/
 theorem scU_neg_sub_mem {M k : ℕ} {X : U4 M} (hX : X ∈ Fil M k) :
     scU M (-1) X - (-1 : ℚ) ^ k • X ∈ Fil M (k + 1) := by
-  unfold Fil at hX
-  induction hX using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨w, hw, rfl⟩ := hx
-    rw [scU_word]
-    rcases eq_or_lt_of_le hw with h | h
-    · rw [h, sub_self]; exact zero_mem _
-    · exact sub_mem (Submodule.smul_mem _ _ (word_mem_Fil w h))
-        (Submodule.smul_mem _ _ (word_mem_Fil w h))
-  | zero => simp
-  | add a b _ _ ha hb =>
-    convert add_mem ha hb using 1
-    rw [map_add, smul_add]; abel
-  | smul r a _ ha =>
-    convert Submodule.smul_mem _ r ha using 1
-    rw [map_smul, smul_sub, smul_comm]
+  obtain ⟨n, c, -, hlow, hP, hs, e⟩ := decomp_Fil k hX
+  have hs' : ∀ j, scU M (-1) (c j) = (-1 : ℚ) ^ j • c j := fun j => hs j (-1)
+  rw [e, map_sum, Finset.smul_sum, ← Finset.sum_sub_distrib]
+  refine sum_mem fun j _ => ?_
+  rcases lt_trichotomy j k with h | rfl | h
+  · rw [hlow j h, map_zero, smul_zero, sub_zero]; exact zero_mem _
+  · rw [hs', sub_self]; exact zero_mem _
+  · have hj := Fil_anti (Nat.succ_le_of_lt h) (hP j)
+    rw [hs']
+    exact sub_mem (SMulMemClass.smul_mem _ hj) (SMulMemClass.smul_mem _ hj)
 
 /-- **Even `Φ`, one degree for free.** If `Φ(−X, −Y) = Φ(X, Y)` and `N` is odd, the test at `N`
 gives the pentagon modulo `N + 1`: the defect has even degree, so its degree-`N` part is zero. -/
@@ -324,7 +324,7 @@ theorem pentagon_of_test_even {N d : ℕ} (hN : Odd N) (hd : d ≠ 0) {φ : T2} 
     rw [hXdef]
     simp only [map_sub, map_mul, map_eval, map_add, scU_t, n1, ← neg_add, hev]
   rw [hX, hN.neg_one_pow, n1, sub_neg_eq_add, ← two_smul ℚ] at hsc
-  exact eq_zero_of_mem_Fil ((Submodule.smul_mem_iff _ two_ne_zero).1 hsc)
+  exact eq_zero_of_mem_Fil (mem_Fil_of_smul two_ne_zero hsc)
 
 /-! ### Soundness of the inversion and hexagon tests -/
 
@@ -422,7 +422,7 @@ theorem inv512_of_test {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2} (hφ : Rep
   intro a b ha hb
   have h := inversion_of_filt (filt_Fil N) (x := a) (y := b) ha hb hφ ht
   have hd' : ((d : ℚ) * d) ≠ 0 := by positivity
-  exact sub_eq_zero.1 (eq_zero_of_mem_Fil ((Submodule.smul_mem_iff _ hd').1 h))
+  exact sub_eq_zero.1 (eq_zero_of_mem_Fil (mem_Fil_of_smul hd' h))
 
 /-- **The hexagon modulo `N`** from one finite test. -/
 theorem hexagon_of_test {N d e0 : ℕ} (hd : d ≠ 0) (he0 : e0 ≠ 0) {φ : T2} {Φ : F2}
@@ -433,7 +433,7 @@ theorem hexagon_of_test {N d e0 : ℕ} (hd : d ≠ 0) (he0 : e0 ≠ 0) {φ : T2}
   have h := hexagon_of_filt (filt_Fil N) ⟨dk.n12_3, dk.n13_2, dk.n23_1⟩ (t_mem_Fil_one _)
     (t_mem_Fil_one _) hφ he hs hs' ht
   have hd' : ((d : ℚ) ^ 3 * (e0 : ℚ) ^ 2) ≠ 0 := by positivity
-  exact sub_eq_zero.1 (eq_zero_of_mem_Fil ((Submodule.smul_mem_iff _ hd').1 h))
+  exact sub_eq_zero.1 (eq_zero_of_mem_Fil (mem_Fil_of_smul hd' h))
 
 /-! ### Soundness of the group-likeness test -/
 
@@ -441,24 +441,19 @@ theorem hexagon_of_test {N d e0 : ℕ} (hd : d ≠ 0) (he0 : e0 ≠ 0) {φ : T2}
 theorem filt_FF2 : Filt fun i => (FF2 i).toAddSubgroup :=
   ⟨mem_FF2_zero, fun hx hy => mul_mem_FF2 hx hy⟩
 
-/-- **Group-likeness modulo `FF2 N`** from one finite test. -/
-theorem GL_of_test {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2} (hφ : Rep d φ Φ)
-    (ht : glTest N d φ = true) : RationalAssociator.GL N Φ := by
-  have hF := filt_FF2
-  have hφ' : ∀ a b : F2 ⊗[ℚ] F2, T2.ev a b φ = (d : ℚ) • eval a b Φ := fun a b => hφ a b
-  set x : F2 ⊗[ℚ] F2 := FreeAlgebra.ι ℚ 0 ⊗ₜ 1 with hx
-  set y : F2 ⊗[ℚ] F2 := FreeAlgebra.ι ℚ 1 ⊗ₜ 1 with hy
-  set a0 : F2 ⊗[ℚ] F2 := 1 ⊗ₜ FreeAlgebra.ι ℚ 0 with ha0
-  set a1 : F2 ⊗[ℚ] F2 := 1 ⊗ₜ FreeAlgebra.ι ℚ 1 with ha1
-  have one0 : (1 : F2) ∈ FF 0 := mem_FF_zero 1
-  have mx : x ∈ FF2 1 := tmul_mem_FF2 (i := 1) (j := 0) (ι_mem_FF_one 0) one0
-  have my : y ∈ FF2 1 := tmul_mem_FF2 (i := 1) (j := 0) (ι_mem_FF_one 1) one0
-  have m0 : a0 ∈ FF2 1 := tmul_mem_FF2 (i := 0) (j := 1) one0 (ι_mem_FF_one 0)
-  have m1 : a1 ∈ FF2 1 := tmul_mem_FF2 (i := 0) (j := 1) one0 (ι_mem_FF_one 1)
-  have cc : ∀ p q : F2, Commute (p ⊗ₜ[ℚ] (1 : F2)) ((1 : F2) ⊗ₜ[ℚ] q) := fun p q => by
-    simp [Commute, SemiconjBy, Algebra.TensorProduct.tmul_mul_tmul]
-  have hX := T3.ev_opX a0 a1 0 x y (cc _ _) (cc _ _) (Commute.zero_right _)
-  have hY := T3.ev_opY a0 a1 0 x y (cc _ _) (cc _ _) (Commute.zero_right _)
+section Commuting
+variable {R : Type} [Ring R] [Algebra ℚ R] {F : ℕ → AddSubgroup R}
+
+/-- **The group-likeness test is sound**: for two commuting pairs `(x, y)`, `(a₀, a₁)` in degree
+`1` of a filtered `ℚ`-algebra, `Φ(x + a₀, y + a₁) − Φ(x, y) Φ(a₀, a₁)` has degree `≥ N`. -/
+theorem groupLike_of_filt (hF : Filt F) {x y a0 a1 : R} (mx : x ∈ F 1) (my : y ∈ F 1)
+    (m0 : a0 ∈ F 1) (m1 : a1 ∈ F 1) (cx0 : Commute x a0) (cx1 : Commute x a1)
+    (cy0 : Commute y a0) (cy1 : Commute y a1) {N d : ℕ} {φ : T2} {Φ : F2} (hφ : Rep d φ Φ)
+    (ht : glTest N d φ = true) :
+    ((d : ℚ) * d) • (eval (x + a0) (y + a1) Φ - eval x y Φ * eval a0 a1 Φ) ∈ F N := by
+  have hφ' : ∀ a b : R, T2.ev a b φ = (d : ℚ) • eval a b Φ := fun a b => hφ a b
+  have hX := T3.ev_opX a0 a1 0 x y cx0 cx1 (Commute.zero_right _)
+  have hY := T3.ev_opY a0 a1 0 x y cy0 cy1 (Commute.zero_right _)
   have h0 := ev_opA0 a0 a1 0 x y
   have h1 := ev_opA1 a0 a1 0 x y
   have hX0 : ∀ v, T3.ev a0 a1 0 x y (T3.add (T3.opX v) (opA0 v)) =
@@ -467,7 +462,7 @@ theorem GL_of_test {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2} (hφ : Rep d �
   have hY1 : ∀ v, T3.ev a0 a1 0 x y (T3.add (T3.opY v) (opA1 v)) =
       (y + a1) * T3.ev a0 a1 0 x y v := by
     intro v; rw [T3.ev_add, hY, h1, add_mul]
-  have A := @T3.ev_act (F2 ⊗[ℚ] F2) _ _ hF a0 a1 0 x y m0 m1 (zero_mem _) mx my
+  have A := @T3.ev_act R _ _ hF a0 a1 0 x y m0 m1 (zero_mem _) mx my
   have l := hF.comp (T3.ev_smulT hF m0 m1 (zero_mem _) mx my d 0 N _)
     (A (add_mem mx m0) (add_mem my m1) hX0 hY1 N φ T3.one)
   have r := hF.comp (A mx my hX hY N φ _) (A m0 m1 h0 h1 N φ T3.one)
@@ -475,28 +470,21 @@ theorem GL_of_test {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2} (hφ : Rep d �
   rw [T3.ev_sub, sub_eq_zero] at hz
   rw [hz] at l
   have key := sub_mem r l
-  have ecop : eval (x + a0) (y + a1) Φ = cop Φ := by
-    have : eval (x + a0) (y + a1) = cop := by
-      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp [cop, hx, hy, ha0, ha1]
-    rw [this]
-  have el : eval x y Φ = Φ ⊗ₜ 1 := by
-    have : eval x y = (Algebra.TensorProduct.includeLeft : F2 →ₐ[ℚ] F2 ⊗[ℚ] F2) := by
-      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp [hx, hy]
-    rw [this]; rfl
-  have er : eval a0 a1 Φ = 1 ⊗ₜ Φ := by
-    have : eval a0 a1 = (Algebra.TensorProduct.includeRight : F2 →ₐ[ℚ] F2 ⊗[ℚ] F2) := by
-      apply FreeAlgebra.hom_ext; funext i; fin_cases i <;> simp [ha0, ha1]
-    rw [this]; rfl
   rw [T3.ev_one] at key
-  simp only [hφ', ecop, el, er] at key
-  have hd' : ((d : ℚ) * d) ≠ 0 := by positivity
-  refine (Submodule.smul_mem_iff _ hd').1 ?_
+  simp only [hφ'] at key
   convert key using 1
-  have ed : ((d : F2 ⊗[ℚ] F2) - ((0 : ℕ) : F2 ⊗[ℚ] F2)) = (d : ℚ) • (1 : F2 ⊗[ℚ] F2) := by
+  have ed : ((d : R) - ((0 : ℕ) : R)) = (d : ℚ) • (1 : R) := by
     rw [Nat.cast_smul_eq_nsmul]; simp
   rw [ed]
-  simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, smul_sub,
-    Algebra.TensorProduct.tmul_mul_tmul]
+  simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, smul_sub]
   abel
+
+end Commuting
+
+/-- **Group-likeness modulo `FF2 N`** from one finite test. -/
+theorem GL_of_test {N d : ℕ} (hd : d ≠ 0) {φ : T2} {Φ : F2} (hφ : Rep d φ Φ)
+    (ht : glTest N d φ = true) : RationalAssociator.GL N Φ :=
+  GL_of_letters (c := (d : ℚ) * d) (by positivity) fun mx my m0 m1 cx0 cx1 cy0 cy1 =>
+    groupLike_of_filt filt_FF2 mx my m0 m1 cx0 cx1 cy0 cy1 hφ ht
 
 end QOU.BraidsAndKnots.RationalAssociator.Trie

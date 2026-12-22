@@ -6,8 +6,7 @@ import QOU.BraidsAndKnots.RationalAssociator.GeneralStep
 
 Bean `qou-rat8`. `Φ₇ = 1 + Φ₂ + Φ₄ + Φ₆` (`phiDeg2`, `phiDeg4`, `phiDeg6` of
 `NaturalDenominators.lean`) is a group-like rational associator modulo words of length `8`:
-`assocU4_eight`, `GL_eight`. The levels `7` and `8` of the KZ hypothesis follow over every field
-(`kzAssociatorExists_le_eight`), with no analysis.
+`assocU4_eight`, `GL_eight`. `KZLevelTen.lean` goes two degrees further.
 
 Each equation is one Boolean test on the integer tree `phi6T` of `5806080 · Φ₇`, evaluated by the
 Lean kernel, through the soundness theorems of `TrieAssociator.lean`. The pentagon is tested in
@@ -121,13 +120,5 @@ theorem GL_eight : RationalAssociator.GL 8 phi7Poly :=
 theorem assoc_GL_le_eight {N : ℕ} (hN : N ≤ 8) :
     AssocU4 N (expHalfTrunc N) phi7Poly ∧ RationalAssociator.GL N phi7Poly :=
   ⟨(expFamily_expHalfTrunc.assocU4_iff hN).1 (assocU4_eight.trunc hN), FF2_anti hN GL_eight⟩
-
-variable (K : Type*) [CommRing K] [IsDomain K] [Algebra ℚ K]
-
-/-- **The KZ hypothesis at the levels `N ≤ 8`**, over every domain `K` containing `ℚ`. -/
-theorem kzAssociatorExists_le_eight (N : ℕ) (hN : N ≤ 8) :
-    ∃ Ψ : K ⊗[ℚ] F2, AssocK K N (expHalfTrunc N) Ψ ∧ GLK K N Ψ :=
-  ⟨(1 : K) ⊗ₜ phi7Poly, assocK_of_assocU4 (assoc_GL_le_eight hN).1,
-    GLK_of_GL (assoc_GL_le_eight hN).2⟩
 
 end QOU.BraidsAndKnots.RationalAssociator

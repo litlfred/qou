@@ -1,6 +1,5 @@
 import QOU.BraidsAndKnots.RationalAssociator.KZLevelEight
 import QOU.BraidsAndKnots.RationalAssociator.NaturalDenominatorsLink
-import QOU.BraidsAndKnots.RationalAssociator.KZTowerTarget
 
 /-!
 # A rational associator modulo `10`
@@ -9,9 +8,9 @@ Bean `qou-rat8`. `Φ₉ = 1 + Φ₂ + Φ₄ + Φ₆ + Φ₈` (`phiDeg2`, …, `p
 `NaturalDenominators.lean`) is a group-like rational associator modulo words of length `10`:
 `assocU4_ten`, `GL_ten`. Consequences:
 
-* `kzAssociatorExists_le_ten`: the KZ hypothesis holds at every level `N ≤ 10`, over every domain
-  containing `ℚ`, with no analysis; `kzAssociatorExists_of_eleven_le`: `KZAssociatorExists K`
-  reduces to its levels `N ≥ 11`.
+* In `KZTowerLowLevels.lean`, `kzAssociatorExists_le_ten`: the KZ hypothesis holds at every level
+  `N ≤ 10`, over every domain containing `ℚ`, with no analysis, so `KZAssociatorExists K` reduces
+  to its levels `N ≥ 11`.
 * `steps_expHalfTrunc_le_nine`, `rationalTower_iff_steps_ten`: the lifting step of
   `GeneralStep.lean` is proved in degrees `3 ≤ d ≤ 9`, so the rational tower rests on `d ≥ 10`.
 * `naturalAssociatorsAPS_ten`: the statement of Alekseev, Podkopaeva and Ševera (arXiv:1002.2331,
@@ -137,23 +136,6 @@ theorem rationalTower_iff_steps_ten :
   · exact steps_expHalfTrunc_le_nine (by omega) (by omega)
   · exact h d h'
 
-section KZ
-variable (K : Type*) [CommRing K] [IsDomain K] [Algebra ℚ K]
-
-/-- **The KZ hypothesis at the levels `N ≤ 10`**, over every domain `K` containing `ℚ`. -/
-theorem kzAssociatorExists_le_ten (N : ℕ) (hN : N ≤ 10) :
-    ∃ Ψ : K ⊗[ℚ] F2, AssocK K N (expHalfTrunc N) Ψ ∧ GLK K N Ψ :=
-  ⟨(1 : K) ⊗ₜ phi9Poly, assocK_of_assocU4 (assoc_GL_le_ten hN).1,
-    GLK_of_GL (assoc_GL_le_ten hN).2⟩
-
-end KZ
-
-/-- `KZAssociatorExists K` reduces to the levels `N ≥ 11`. -/
-theorem KZTowerTarget.kzAssociatorExists_of_eleven_le (K : Type*) [Field K] [Algebra ℚ K]
-    (h11 : ∀ N : ℕ, 11 ≤ N → ∃ Ψ : K ⊗[ℚ] F2, AssocK K N (expHalfTrunc N) Ψ ∧ GLK K N Ψ) :
-    KZTowerTarget.KZAssociatorExists K :=
-  ⟨fun N _ => if h : N ≤ 10 then kzAssociatorExists_le_ten K N h else h11 N (by omega)⟩
-
 namespace Natural
 
 /-- The parts of `phi9Poly`, indexed by degree. -/
@@ -171,7 +153,7 @@ theorem naturalAssociatorsAPS_ten : ∃ x : ℕ → F2, x 0 = 1 ∧
   refine ⟨phi9Parts, by simp [phi9Parts], fun n hn => ?_, ?_, ?_⟩
   · have key : ∀ {c m : ℕ} {L : List (ℤ × String)}, (∀ kw ∈ L, kw.2.length = m) →
         ((c : ℚ)⁻¹ • ofInt L) ∈ HomDeg m :=
-      fun h => Submodule.smul_mem _ _ (ofInt_mem_HomDeg _ h)
+      fun h => SMulMemClass.smul_mem _ (ofInt_mem_HomDeg _ h)
     by_cases h2 : n = 2
     · subst h2; exact ⟨key (by decide), natural_phiDeg2⟩
     by_cases h4 : n = 4
@@ -182,7 +164,7 @@ theorem naturalAssociatorsAPS_ten : ∃ x : ℕ → F2, x 0 = 1 ∧
     · subst h8; exact ⟨key (by decide +kernel), natural_phiDeg8⟩
     have h0 : n ≠ 0 := by omega
     simp only [phi9Parts, h0, h2, h4, h6, h8, if_false]
-    exact ⟨Submodule.zero_mem _, natural_zero n⟩
+    exact ⟨zero_mem _, natural_zero n⟩
   · rw [hsum]; exact assocU4_ten
   · rw [hsum]; exact GL_ten
 
