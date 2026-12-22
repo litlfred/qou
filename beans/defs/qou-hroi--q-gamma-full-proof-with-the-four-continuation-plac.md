@@ -2,7 +2,7 @@
 # qou-hroi
 $schema: bean/1.0.0
 title: 'q-Gamma: full proof with the four continuation places strangled (T1/T2/T3)'
-status: todo
+status: in-progress
 type: task
 tags:
     - github-issue
@@ -19,3 +19,6 @@ Mirrors GitHub issue https://github.com/litlfred/qou/issues/11976 (#11976). File
 State per docs/audits/2026-12-05-q-gamma-one-statement-and-what-does-not-fold.md: place 1 done (PR #11992), place 4a folds, 4b is a no-go. Open: place 3 (Jackson sum = product, q-binomial tower in z) and T1 (q-Wielandt, q→1⁻). Working place 3 first.
 
 ## 2026-12-22: PR #17257 merged QOU/Core/QRothe.lean (Rothe finite q-binomial theorem, division-free). Open: the limit n→∞ (Euler series, T3) and T1 (q-Wielandt, q→1⁻). Released.
+
+
+## Claimed 2026-12-22T18:16Z (backlog lane 3 thread): the limit n→∞ (Euler series), then T1
