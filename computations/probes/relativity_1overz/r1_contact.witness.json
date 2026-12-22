@@ -1,0 +1,13 @@
+{
+ "description": "R1, Breit-Pauli contact part: two-body Darwin plus Fermi spin-spin contact,",
+ "IP_term": "-alpha^2 Z^3 C (raises the energy)",
+ "lithium_like": {
+  "2s": "1/81",
+  "2p": "1/243"
+ },
+ "sodium_like": {
+  "3s": "16358013/3200000000",
+  "3p": "19213173/6400000000",
+  "3d": "47041893/32000000000"
+ }
+}

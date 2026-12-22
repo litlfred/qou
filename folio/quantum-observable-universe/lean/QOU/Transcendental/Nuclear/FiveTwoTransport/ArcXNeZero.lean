@@ -1,4 +1,5 @@
 import QOU.Transcendental.Nuclear.FiveTwoBranchPinnedB
+import QOU.Transcendental.Nuclear.FiveTwoBranchPinnedB.LogSumBEqNegLog
 import QOU.Nuclear.FiveTwoVSide
 
 /-!

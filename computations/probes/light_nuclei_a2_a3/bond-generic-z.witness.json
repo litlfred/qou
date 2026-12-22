@@ -23,5 +23,11 @@
  "checks": {
   "proton_h4_3/8": true,
   "neutron_h5_3/2": true
- }
+ },
+ "scriptFile": "bond_generic_z_probe.py",
+ "scriptHash": "910e6b7778bc",
+ "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+ "commitSha": "acd4054ca834579b71efc749a4d8c8ad5436dac1",
+ "computedAt": "2026-12-19T13:13:26.791872+00:00",
+ "durationMs": 0
 }

@@ -4057,7 +4057,7 @@
   "QOUBlocks:MassEndomorphism.AtomicMassGbNf": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.AtomicMassGbNf",
-   "source": "folio/quantum-observable-universe/mass-endomorphism/atomic-mass-gb-nf.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7988,7 +7988,7 @@
   "QOUBlocks:Observations.DoubleSlitQPhase": {
    "library": "QOUBlocks",
    "module": "Observations.DoubleSlitQPhase",
-   "source": "folio/quantum-observable-universe/observations/double-slit-q-phase.lean",
+   "source": "folio/quantum-observable-universe/measurement-observation/double-slit-q-phase.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8120,7 +8120,7 @@
   "QOUBlocks:Observations.NeutronProtonMassSplitting": {
    "library": "QOUBlocks",
    "module": "Observations.NeutronProtonMassSplitting",
-   "source": "folio/quantum-observable-universe/observations/neutron-proton-mass-splitting.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8230,7 +8230,7 @@
   "QOUBlocks:Observations.TraceRatioObservable": {
    "library": "QOUBlocks",
    "module": "Observations.TraceRatioObservable",
-   "source": "folio/quantum-observable-universe/predicted-spectra/trace-ratio-observable.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/trace-ratio-observable.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8362,7 +8362,7 @@
   "QOUBlocks:PredictedSpectra.BarApplyTransfer": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.BarApplyTransfer",
-   "source": "folio/quantum-observable-universe/predicted-spectra/bar-apply-transfer.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/bar-apply-transfer.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8450,7 +8450,7 @@
   "QOUBlocks:PredictedSpectra.CategoricalNeutronExists": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.CategoricalNeutronExists",
-   "source": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-exists.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/categorical-neutron-exists.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8461,7 +8461,7 @@
   "QOUBlocks:PredictedSpectra.CategoricalNeutronUnique": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.CategoricalNeutronUnique",
-   "source": "folio/quantum-observable-universe/predicted-spectra/categorical-neutron-unique.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/categorical-neutron-unique.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8472,7 +8472,7 @@
   "QOUBlocks:PredictedSpectra.CategoricalProtonExists": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.CategoricalProtonExists",
-   "source": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-exists.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/categorical-proton-exists.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8483,7 +8483,7 @@
   "QOUBlocks:PredictedSpectra.CategoricalProtonUnique": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.CategoricalProtonUnique",
-   "source": "folio/quantum-observable-universe/predicted-spectra/categorical-proton-unique.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/categorical-proton-unique.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8494,7 +8494,7 @@
   "QOUBlocks:PredictedSpectra.ChebyshevTorusCoefficients": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.ChebyshevTorusCoefficients",
-   "source": "folio/quantum-observable-universe/predicted-spectra/chebyshev-torus-coefficients.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/chebyshev-torus-coefficients.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8505,7 +8505,7 @@
   "QOUBlocks:PredictedSpectra.Cl2PentagonAndFaddeevPartial": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.Cl2PentagonAndFaddeevPartial",
-   "source": "folio/quantum-observable-universe/predicted-spectra/cl2-pentagon-and-faddeev-partial.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/cl2-pentagon-and-faddeev-partial.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8593,7 +8593,7 @@
   "QOUBlocks:PredictedSpectra.GaugeConformalInvariance": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.GaugeConformalInvariance",
-   "source": "folio/quantum-observable-universe/predicted-spectra/gauge-conformal-invariance.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/gauge-conformal-invariance.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8615,7 +8615,7 @@
   "QOUBlocks:PredictedSpectra.GoldenQuartetGalois": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.GoldenQuartetGalois",
-   "source": "folio/quantum-observable-universe/predicted-spectra/golden-quartet-galois.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/golden-quartet-galois.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8637,7 +8637,7 @@
   "QOUBlocks:PredictedSpectra.GsQuotientIdealsI8I9": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.GsQuotientIdealsI8I9",
-   "source": "folio/quantum-observable-universe/predicted-spectra/gs-quotient-ideals-i8-i9.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/gs-quotient-ideals-i8-i9.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8648,7 +8648,7 @@
   "QOUBlocks:PredictedSpectra.HadronHalfLife": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.HadronHalfLife",
-   "source": "folio/quantum-observable-universe/predicted-spectra/hadron-half-life.lean",
+   "source": "folio/quantum-observable-universe/nuclear-interactions/hadron-half-life.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8659,7 +8659,7 @@
   "QOUBlocks:PredictedSpectra.HadronQSelfCorrection": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.HadronQSelfCorrection",
-   "source": "folio/quantum-observable-universe/predicted-spectra/hadron-q-self-correction.lean",
+   "source": "folio/quantum-observable-universe/nuclear-interactions/hadron-q-self-correction.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8681,7 +8681,7 @@
   "QOUBlocks:PredictedSpectra.IntegerStability": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.IntegerStability",
-   "source": "folio/quantum-observable-universe/predicted-spectra/integer-stability.lean",
+   "source": "folio/quantum-observable-universe/nuclear-interactions/integer-stability.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8692,7 +8692,7 @@
   "QOUBlocks:PredictedSpectra.InterShellOperator": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.InterShellOperator",
-   "source": "folio/quantum-observable-universe/predicted-spectra/inter-shell-operator.lean",
+   "source": "folio/quantum-observable-universe/nuclear-interactions/inter-shell-operator.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8703,7 +8703,7 @@
   "QOUBlocks:PredictedSpectra.LeptonContinuantRecurrence": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.LeptonContinuantRecurrence",
-   "source": "folio/quantum-observable-universe/predicted-spectra/lepton-continuant-recurrence.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/lepton-continuant-recurrence.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8725,7 +8725,7 @@
   "QOUBlocks:PredictedSpectra.ModuliSymmetryD4": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.ModuliSymmetryD4",
-   "source": "folio/quantum-observable-universe/predicted-spectra/moduli-symmetry-d4.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/moduli-symmetry-d4.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8769,7 +8769,7 @@
   "QOUBlocks:PredictedSpectra.ParityViolationSkein": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.ParityViolationSkein",
-   "source": "folio/quantum-observable-universe/predicted-spectra/parity-violation-skein.lean",
+   "source": "folio/quantum-observable-universe/particles-defined/parity-violation-skein.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8835,7 +8835,7 @@
   "QOUBlocks:PredictedSpectra.SchwingerMeasureUnit": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.SchwingerMeasureUnit",
-   "source": "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.lean",
+   "source": "folio/quantum-observable-universe/information-theory/schwinger-measure-unit.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8901,7 +8901,7 @@
   "QOUBlocks:PredictedSpectra.SpectrahedralPhaseCollapse": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.SpectrahedralPhaseCollapse",
-   "source": "folio/quantum-observable-universe/predicted-spectra/spectrahedral-phase-collapse.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8912,7 +8912,7 @@
   "QOUBlocks:PredictedSpectra.SpectralDecompositionQvalue": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.SpectralDecompositionQvalue",
-   "source": "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/spectral-decomposition-qvalue.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8945,7 +8945,7 @@
   "QOUBlocks:PredictedSpectra.TorusHopfStability": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.TorusHopfStability",
-   "source": "folio/quantum-observable-universe/predicted-spectra/torus-hopf-stability.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

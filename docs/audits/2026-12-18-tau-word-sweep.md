@@ -175,7 +175,7 @@ section), `Observations/ConnectorObstructions`, `Observations/LeptonColouredBura
 `StandardModel/NeutralCurrentVertexRow34EulerAndMirrorExclusion`,
 `StandardModel/Particles/DictionaryChecks`, `MassTheory/QuantumSl2LinkDiagram`, the
 `BraidKnotOctonion/Whitehead*` files, and probe scripts under `computations/probes/`.
-Renaming them to C0 (or retiring the ladder part) is a separate Lean PR.
+Renaming them to C0 (or retiring the ladder part) is a separate Lean PR. The follow-up PR on branch `claude/tau-c0-lean-rename-2026-12-19` does the renames: every declaration whose τ name denotes C0 in these modules (and in `Observations/LeptonLinkLadderReadings` and `BraidsAndKnots/AdjointTorsionSaddlePrefactors`) is renamed to a C0 name, with its docstring; the ladder part is not retired.
 
 ## Also seen, not changed
 

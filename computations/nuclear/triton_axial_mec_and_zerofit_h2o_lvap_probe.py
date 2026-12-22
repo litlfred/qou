@@ -910,15 +910,17 @@ def main() -> int:
     ew_bare = q0 * q_bal(4, q0) * q_bal(6, q0) * q_bal(8, q0)
     t_ew = ew_bare * (q2 / two) + one / pi
     h_hab = q2 / (eight * pi)
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = solve_real_cubic_closed_form(
-        (hbar_q ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     v_weak_mev = (one / alpha_v) * mp_mev
     g_f_mev_m2 = one / (mp.sqrt(two) * (v_weak_mev ** 2))
 
     t_em = q0 * q9 * q_bal(10, q0) + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em = solve_real_cubic_closed_form(
-        (hbar_q ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hbar_q)) - (1 - hbar_q)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
 
     g_a0 = (five / three) * (q3 / (q2 * q2))

@@ -10,6 +10,7 @@ from flint import arb, arb_mat, ctx
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.constants import q_at
+from qou_substrate.witness import _mpf_strict_json_default  # mpf-safe json default (qou-rlqb)
 
 set_compute_dps()
 ctx.prec = 200
@@ -123,4 +124,4 @@ if __name__ == '__main__':
             row = {str(A): (None if vals[A] is None else vals[A].str(10, radius=False)) for A in As}
             print(arm, mode, row, flush=True)
             out[arm + mode] = row
-    json.dump(out, open('docs/audits/diatomic/2026-12-12-tait-filtration-output.json', 'w'), indent=1)
+    json.dump(out, open('docs/audits/diatomic/2026-12-12-tait-filtration-output.json', 'w'), indent=1, default=_mpf_strict_json_default)

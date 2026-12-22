@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13",
-  "computedAt": "2026-12-16T01:58:03.934791+00:00",
+  "computedAt": "2026-12-19T12:48:58.879363+00:00",
   "computation": "option-e-v6-combined-canonical",
   "description": "Option E v6: reproduces canonical q-Hamiltonian rotational energy AND tests Markov-weighted Reeb phase mirror pair decomposition (\u00b3H - \u00b3He) per docs/canonical-derivation-cheat-sheet.md",
   "scriptFile": "option_e_v6_combined_canonical.py",
@@ -99,9 +99,9 @@
       }
     }
   },
-  "scriptHash": "54c14da90db8",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "5bada22ebd48",
+  "scriptCommitSha": "417fabe672f2690062aceab7826464b0f9b214c9",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

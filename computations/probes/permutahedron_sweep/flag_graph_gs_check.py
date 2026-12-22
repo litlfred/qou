@@ -91,6 +91,7 @@ if __name__=="__main__":
         rows.append({"q":q,"n":n,"flags":N,"relations_hold":bool(ok),"words_agree":int(agree),"words":tr})
         print(f"q={q} n={n}: {N} flags; relations hold: {ok}; GS normal form = Weyl-distance expansion in {agree}/{tr} words")
     out=os.path.join(os.path.dirname(__file__),"flag-graph-gs.witness.json")
-    json.dump({"schema":"qou-witness/v1","computation":"flag-graph-gs-normal-form","arithmetic":"exact integer",
-               "seed":1,"q0Anchor":"independent","q0AnchorReason":"exact integer check at integer q (a prime power); not the physical q0","all_pass":all(r["relations_hold"] and r["words_agree"]==r["words"] for r in rows),"rows":rows},
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    json.dump(_WB_prov.stamp_staleness_metadata({"schema":"qou-witness/v1","computation":"flag-graph-gs-normal-form","arithmetic":"exact integer",
+               "seed":1,"q0Anchor":"independent","q0AnchorReason":"exact integer check at integer q (a prime power); not the physical q0","all_pass":all(r["relations_hold"] and r["words_agree"]==r["words"] for r in rows),"rows":rows}, script_path=__file__, engine=None),
               open(out,"w"),indent=2)

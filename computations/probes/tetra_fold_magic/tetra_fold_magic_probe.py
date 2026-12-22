@@ -18,7 +18,7 @@ sys.path[:0] = [COMP, os.path.join(COMP, "substrate"), os.path.join(COMP, "..", 
 import mpmath as mp  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 NB = [(1, 1, 0), (1, -1, 0), (-1, 1, 0), (-1, -1, 0), (1, 0, 1), (1, 0, -1),
       (-1, 0, 1), (-1, 0, -1), (0, 1, 1), (0, 1, -1), (0, -1, 1), (0, -1, -1)]
 

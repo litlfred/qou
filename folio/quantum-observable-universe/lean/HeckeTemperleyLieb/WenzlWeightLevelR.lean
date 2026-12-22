@@ -239,4 +239,25 @@ theorem levelBracket_two_ne_zero {q : R} (hq21 : q ^ 2 + 1 ≠ 0) :
   rw [levelBracket_two, add_comm]
   exact hq21
 
+
+/-! ## Ring forms of the field facts (bean `qou-xlwq`)
+
+The same statements over a commutative ring, with `Ring.inverse` and an `IsUnit` hypothesis on the
+level bracket in place of `≠ 0`. The field versions above are kept. -/
+
+section RingForm
+
+variable {S : Type*} [CommRing S]
+
+/-- Ring form of `wenzlMarkovParam_spec`: `z_W = Q^r · [r]_Q⁻¹` satisfies
+`z_W (1 − Q^r) = Q^r (1 − Q)` whenever the bracket is a unit. -/
+theorem wenzlMarkovParam_specR {Q : S} {r : ℕ} (hbr : IsUnit (levelBracket r Q)) :
+    Q ^ r * Ring.inverse (levelBracket r Q) * (1 - Q ^ r) = Q ^ r * (1 - Q) := by
+  rw [one_sub_pow_eq_mul_levelBracket r Q]
+  calc Q ^ r * Ring.inverse (levelBracket r Q) * ((1 - Q) * levelBracket r Q)
+      = Q ^ r * (1 - Q) * (Ring.inverse (levelBracket r Q) * levelBracket r Q) := by ring
+    _ = Q ^ r * (1 - Q) := by rw [Ring.inverse_mul_cancel _ hbr, mul_one]
+
+end RingForm
+
 end QOU.SchurWeyl

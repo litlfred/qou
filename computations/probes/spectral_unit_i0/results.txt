@@ -1,0 +1,29 @@
+U1 corpus units: does c(q-1) = q^3 hold identically?
+  m_e                                        fails   (q^2/hbar)/c at q=11/7: 1331/196
+  E0 = m_e/(q(q-1)) (U-1 backup)             fails   (q^2/hbar)/c at q=11/7: 14641/2401
+  E0 tower = E0/(1-hbar^2)                   fails   (q^2/hbar)/c at q=11/7: 1815/343
+  U-1 class unit m_e/f                       fails   (q^2/hbar)/c at q=11/7: 1449459/417529
+  canonical U-1/(1-hbar^2)                   fails   (q^2/hbar)/c at q=11/7: 179685/59647
+  covariant n-p m_e[2]^2/m_rw/(1-hbar^2)     fails   (q^2/hbar)/c at q=11/7: 189/187
+  E_osc = m_e c_q^2                          fails   (q^2/hbar)/c at q=11/7: 5324/2401
+  m_e c_q^2 hbar_q (= E0)                    fails   (q^2/hbar)/c at q=11/7: 14641/2401
+  free electron m_e/tau_e                    fails   (q^2/hbar)/c at q=11/7: 15095471281/971444600
+
+U2 two-factor products equal to q^2/hbar_q:
+  (0 hits)
+
+U3 mode normalisation: 1/w_k against c
+  k=0: 1/w_k == q^2/hbar ? False
+  k=1: 1/w_k == q^2/hbar ? False
+  k=2: 1/w_k == q^2/hbar ? True
+  k=3: 1/w_k == q^2/hbar ? False
+  k=4: 1/w_k == q^2/hbar ? False
+  k=1 normalisation gives M1(q^-1) (production / q): True
+  Dirac sum N=400 vs closed form, |diff| < 1e-50: True
+
+ratio closed forms: covariant (q+1)(2q-1)/(q(q^2+1)): True; E0 q^4: True; U-1 q^5(q+1)/(q^4+1): True
+
+SUMMARY
+  U1 hits: none
+  U2 hits: 0
+  U3 c = 1/w_2: True

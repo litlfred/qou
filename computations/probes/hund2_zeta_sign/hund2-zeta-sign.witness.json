@@ -1,0 +1,156 @@
+{
+ "bean": "qou-zf2b",
+ "preregistration": "computations/probes/hund2_zeta_sign/PREREGISTRATION.md",
+ "Q1": [
+  {
+   "shell": "p^1",
+   "S": "1/2",
+   "terms": {
+    "2P": "0"
+   }
+  },
+  {
+   "shell": "p^2",
+   "S": "1",
+   "terms": {
+    "3P": "F0 - F2/5"
+   }
+  },
+  {
+   "shell": "p^3",
+   "S": "3/2",
+   "terms": {
+    "4S": "3*F0 - 3*F2/5"
+   }
+  },
+  {
+   "shell": "p^4",
+   "S": "1",
+   "terms": {
+    "3P": "6*F0 - 3*F2/5"
+   }
+  },
+  {
+   "shell": "p^5",
+   "S": "1/2",
+   "terms": {
+    "2P": "10*F0 - 4*F2/5"
+   }
+  },
+  {
+   "shell": "d^1",
+   "S": "1/2",
+   "terms": {
+    "2D": "0"
+   }
+  },
+  {
+   "shell": "d^2",
+   "S": "1",
+   "terms": {
+    "3F": "F0 - 8*F2/49 - F4/49",
+    "3P": "F0 + F2/7 - 4*F4/21"
+   },
+   "H2_conditions": [
+    {
+     "vs": "3P",
+     "E_other_minus_E_H2": "15*F2/49 - 25*F4/147",
+     "F4_over_F2_threshold": "[9/5]",
+     "positive_for_all_0<F^4<=F^2": true,
+     "worst_case_over_F^2": "20/147",
+     "hydrogenic_3d_value": "143/16128"
+    }
+   ]
+  },
+  {
+   "shell": "d^3",
+   "S": "3/2",
+   "terms": {
+    "4F": "3*F0 - 15*F2/49 - 8*F4/49",
+    "4P": "3*F0 - F4/3"
+   },
+   "H2_conditions": [
+    {
+     "vs": "4P",
+     "E_other_minus_E_H2": "15*F2/49 - 25*F4/147",
+     "F4_over_F2_threshold": "[9/5]",
+     "positive_for_all_0<F^4<=F^2": true,
+     "worst_case_over_F^2": "20/147",
+     "hydrogenic_3d_value": "143/16128"
+    }
+   ]
+  },
+  {
+   "shell": "d^4",
+   "S": "2",
+   "terms": {
+    "5D": "6*F0 - 3*F2/7 - 3*F4/7"
+   }
+  },
+  {
+   "shell": "d^5",
+   "S": "5/2",
+   "terms": {
+    "6S": "10*F0 - 5*F2/7 - 5*F4/7"
+   }
+  },
+  {
+   "shell": "d^6",
+   "S": "2",
+   "terms": {
+    "5D": "15*F0 - 5*F2/7 - 5*F4/7"
+   }
+  },
+  {
+   "shell": "d^7",
+   "S": "3/2",
+   "terms": {
+    "4F": "21*F0 - 43*F2/49 - 36*F4/49",
+    "4P": "21*F0 - 4*F2/7 - 19*F4/21"
+   },
+   "H2_conditions": [
+    {
+     "vs": "4P",
+     "E_other_minus_E_H2": "15*F2/49 - 25*F4/147",
+     "F4_over_F2_threshold": "[9/5]",
+     "positive_for_all_0<F^4<=F^2": true,
+     "worst_case_over_F^2": "20/147",
+     "hydrogenic_3d_value": "143/16128"
+    }
+   ]
+  },
+  {
+   "shell": "d^8",
+   "S": "1",
+   "terms": {
+    "3F": "28*F0 - 50*F2/49 - 43*F4/49",
+    "3P": "28*F0 - 5*F2/7 - 22*F4/21"
+   },
+   "H2_conditions": [
+    {
+     "vs": "3P",
+     "E_other_minus_E_H2": "15*F2/49 - 25*F4/147",
+     "F4_over_F2_threshold": "[9/5]",
+     "positive_for_all_0<F^4<=F^2": true,
+     "worst_case_over_F^2": "20/147",
+     "hydrogenic_3d_value": "143/16128"
+    }
+   ]
+  },
+  {
+   "shell": "d^9",
+   "S": "1/2",
+   "terms": {
+    "2D": "36*F0 - 8*F2/7 - 8*F4/7"
+   }
+  }
+ ],
+ "Q2": {
+  "case": "He-like: nucleus Z=2 with a hydrogenic 1s^2 density at Z=2",
+  "Q_enc(r)": "2*(8*r**2 + 4*r + 1)*exp(-4*r)",
+  "Q_enc(0+)": "2",
+  "Q_enc(oo)": "0",
+  "dV_dr": "Q_enc(r)/r^2 (Gauss, 1/r kernel)",
+  "general": "For any spherical density with N_e(<r) < Z at every finite r, Q_enc > 0, so dV/dr > 0. zeta_nl > 0 then needs the Pauli coefficient 1/(2 m^2 c^2) > 0, not in QOU."
+ }
+}

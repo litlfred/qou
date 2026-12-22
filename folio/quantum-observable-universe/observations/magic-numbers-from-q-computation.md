@@ -34,3 +34,7 @@ The second difference $\delta^2 \Phi(Z)$ is computed for $Z = 1\ldots 30$ at $K 
 **Cross-link: homological route past the $K = 12$ barrier**
 
 The Hoefsmit-seminormal pipeline above terminates at $K = 10$. The [homological shell-condensation conjecture](#conj:homological-shell-condensation) provides a $K$-independent algebraic-geometry route. The magic ladder $\{2, 8, 20, 28, 50, 82, 126\}$ is read off the collapse of a Białynicki–Birula spectral sequence at $E_2$, with no matrix evaluation required.
+
+**Spin-orbit route: what one ribbon can and cannot do**
+
+The magic ladder itself is a counting fact: three oscillator closures, then four closures that each move the top level $j = N + \tfrac12$ of shell $N$ onto shell $N-1$ ([the spin-orbit ladder and the single-ribbon exclusion](#prop:spin-orbit-ladder-ribbon-exclusion)). Any functional that carries shell structure must therefore produce, from $q$, a spin-orbit strength $C$ and an orbit-orbit strength $D$ that do this. Ordering alone asks little. The set of $(C, D)$ that keeps the seven groups in order is an open polygon with seven rational corners, and it reaches arbitrarily close to $C = D = 0$. The demand that matters is that the seven largest gaps fall at the magic numbers. Along the single-ribbon line $C = 2D$, an exact scan of $-\tfrac12 \le D < 0$ finds no strength that meets it; the best is five of seven. So $28, 50, 82, 126$ need a spin-orbit strength that does not come from the orbit-orbit term alone.

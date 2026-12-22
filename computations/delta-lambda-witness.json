@@ -1,12 +1,97 @@
 {
   "allPassed": true,
-  "assertions": [],
+  "assertions": [
+    {
+      "computed": "2",
+      "expected": "2",
+      "name": "Wedderburn completeness sum dim^2 = n! at n=2",
+      "passed": true
+    },
+    {
+      "computed": "2",
+      "expected": "2",
+      "name": "partitions of n=2 with |Delta_lambda| = dim V_lambda",
+      "passed": true
+    },
+    {
+      "computed": "6",
+      "expected": "6",
+      "name": "Wedderburn completeness sum dim^2 = n! at n=3",
+      "passed": true
+    },
+    {
+      "computed": "3",
+      "expected": "3",
+      "name": "partitions of n=3 with |Delta_lambda| = dim V_lambda",
+      "passed": true
+    },
+    {
+      "computed": "24",
+      "expected": "24",
+      "name": "Wedderburn completeness sum dim^2 = n! at n=4",
+      "passed": true
+    },
+    {
+      "computed": "5",
+      "expected": "5",
+      "name": "partitions of n=4 with |Delta_lambda| = dim V_lambda",
+      "passed": true
+    },
+    {
+      "computed": "120",
+      "expected": "120",
+      "name": "Wedderburn completeness sum dim^2 = n! at n=5",
+      "passed": true
+    },
+    {
+      "computed": "7",
+      "expected": "7",
+      "name": "partitions of n=5 with |Delta_lambda| = dim V_lambda",
+      "passed": true
+    },
+    {
+      "computed": "720",
+      "expected": "720",
+      "name": "Wedderburn completeness sum dim^2 = n! at n=6",
+      "passed": true
+    },
+    {
+      "computed": "11",
+      "expected": "11",
+      "name": "partitions of n=6 with |Delta_lambda| = dim V_lambda",
+      "passed": true
+    },
+    {
+      "computed": "362880",
+      "expected": "362880",
+      "name": "Wedderburn completeness sum dim^2 = n! at n=9",
+      "passed": true
+    },
+    {
+      "computed": "30",
+      "expected": "30",
+      "name": "partitions of n=9 with |Delta_lambda| = dim V_lambda",
+      "passed": true
+    },
+    {
+      "computed": "479001600",
+      "expected": "479001600",
+      "name": "Wedderburn completeness sum dim^2 = n! at n=12",
+      "passed": true
+    },
+    {
+      "computed": "77",
+      "expected": "77",
+      "name": "partitions of n=12 with |Delta_lambda| = dim V_lambda",
+      "passed": true
+    }
+  ],
   "caveats": [
     "value_only: \u03a3_\u03bb \u0394_\u03bb is NOT a binding energy. The binding weight per \u03bb is proved; the many-body magnitude (super-pairwise extensive term) is open."
   ],
-  "commitSha": "ae4e2feb61cad7c070eefc9f847471bbe5631248",
+  "commitSha": "c8987eabca67062b9b72d6d34eef051108bfbc46",
   "computation": "delta-lambda-value",
-  "computedAt": "2026-08-02T18:32:15.529525+00:00",
+  "computedAt": "2026-12-19T05:18:22.493167+00:00",
   "contentBlock": "alg:delta-lambda-closure",
   "data": {
     "delta_lambda_by_partition": {
@@ -649,15 +734,24 @@
     }
   },
   "description": "Proved per-partition binding weight \u0394_\u03bb = (-1)^{n(\u03bb)}\u00b7dim V_\u03bb (signed Springer dimension), the sorry-free general-n closed form (Lean QOU.BraidsAndKnots.dtEuler_eq_deltaLambda_unconditional, PR #4580). VALUE ONLY: the binding total additionally needs the y_\u03bb\u00b7\u03c7^\u03bb weighting and a separate super-pairwise extensive magnitude term (open). Consumers must not read \u03a3 \u0394_\u03bb as a binding energy.",
-  "durationMs": 15,
+  "durationMs": 6,
   "engine": "exact-integer",
-  "engineVersion": "python 3.11.15",
+  "engineVersion": "python 3.13.18",
   "environment": {
+    "cvxpy": "absent",
     "mpmath": "1.3.0",
-    "numpy": "2.4.6",
+    "numpy": "2.5.3",
     "pyhecke_native": "0.9.0",
-    "python": "3.11.15",
+    "pyhecke_native_build": "635ff02405e50b2e",
+    "python": "3.13.18",
+    "scipy": "1.18.1",
     "sympy": "1.14.0"
+  },
+  "invocation": {
+    "argv": [
+      "computations/delta_lambda_value_witness.py"
+    ],
+    "reproduce": "python3 -u computations/delta_lambda_value_witness.py"
   },
   "parameters": {
     "dim_completeness_check_ok": true,
@@ -668,13 +762,13 @@
     "value_only": true
   },
   "precisionMetadata": {
-    "compute_dps": 70,
-    "guard_digits": 10,
+    "compute_dps": 15,
+    "guard_digits": -45,
     "output_dps": 60,
     "truncation_bound": "1e-60"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "scriptFile": "delta_lambda_value_witness.py",
-  "scriptHash": "33309862bb07",
+  "scriptHash": "3eac07d3e35f",
   "value_only": true
 }

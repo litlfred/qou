@@ -11,7 +11,7 @@
     "ln_t1": "-0.001438870841546400373086782631174819182876",
     "per_strand_ln_1_plus_q_minus2": "0.5942401045746543637224564474676943452842",
     "per_strand_bulk_with_t1": "0.5937604809608055635980941865906360722232",
-    "per_nucleon_bulk_MeV": "7.5303376514762802288",
+    "per_nucleon_bulk_MeV": "7.5303376514762802287",
     "constant_term_ln_1_minus_q_minus2": "-1.669473277964215961538549345607490517945",
     "classical_per_strand_ln2": "0.6931471805599453094172321214581765680755",
     "ruled_bond_minus_ln_z_minus_h_over_2": "0.676963077 (nucleus-bond-valence witness)",
@@ -110,9 +110,9 @@
   "allPassed": true,
   "durationMs": 0,
   "auditOnly": true,
-  "scriptHash": "e9f624e17df0",
-  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
-  "commitSha": "95c4efb43bf8d65767f1170ddab2867af06b59d2",
+  "scriptHash": "5c1cf878bbf6",
+  "scriptCommitSha": "37ff4247b39c9ee1bae0eb7f762895039409b608",
+  "commitSha": "6ef4d277d06c1575f41e990798b2a4309906c641",
   "engine": "python",
-  "computedAt": "2026-12-19T11:57:05.913503+00:00"
+  "computedAt": "2026-12-19T13:22:55.505090+00:00"
 }

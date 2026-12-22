@@ -1,0 +1,150 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T13:36:29.657037+00:00",
+  "commitSha": "f45cfba76f67da562d174ed665eeeb3976c6891f",
+  "assertions": [
+    {
+      "name": "p_anchor_delta_zero",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "n_anchor_delta_zero",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "D_binding_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "T_binding_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "3He_binding_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "4He_binding_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "low-isotope-lo-constituent-table",
+  "scriptFile": "low_isotope_lo_constituent_table.py",
+  "scriptHash": "818e43e6dadd",
+  "scriptCommitSha": "04f058cca4f0aeb3e0fe1577c9cd203517026baa",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/low_isotope_lo_constituent_table.py"
+    ],
+    "reproduce": "python3 -u computations/low_isotope_lo_constituent_table.py"
+  },
+  "description": "Leading-order constituent sums Z*m_p + N*m_n against CODATA 2022 nuclear masses for p, n, D, T, 3He, 4He; Delta = binding energy. Witnesses table tbl:recomputed-low-isotope-mass-table-table2-data (bean qou-rmn7).",
+  "contentBlock": "tbl:recomputed-low-isotope-mass-table-table2-data",
+  "parameters": {
+    "codata_edition": "CODATA 2022 (NIST allascii.txt)"
+  },
+  "data": {
+    "rows": [
+      {
+        "atom": "p",
+        "Z": 1,
+        "N": 0,
+        "codata_quantity": "proton mass energy equivalent in MeV (anchor)",
+        "m_lo_MeV": "938.27208943",
+        "m_codata_MeV": "938.27208943",
+        "delta_MeV": "0.0",
+        "rel_err_pct": "0.0"
+      },
+      {
+        "atom": "n",
+        "Z": 0,
+        "N": 1,
+        "codata_quantity": "neutron mass energy equivalent in MeV (anchor)",
+        "m_lo_MeV": "939.56542194",
+        "m_codata_MeV": "939.56542194",
+        "delta_MeV": "0.0",
+        "rel_err_pct": "0.0"
+      },
+      {
+        "atom": "D",
+        "Z": 1,
+        "N": 1,
+        "codata_quantity": "deuteron mass energy equivalent in MeV",
+        "m_lo_MeV": "1877.83751137",
+        "m_codata_MeV": "1875.612945",
+        "delta_MeV": "2.22456637",
+        "rel_err_pct": "0.118604767360464"
+      },
+      {
+        "atom": "T",
+        "Z": 1,
+        "N": 2,
+        "codata_quantity": "triton mass energy equivalent in MeV",
+        "m_lo_MeV": "2817.40293331",
+        "m_codata_MeV": "2808.92113668",
+        "delta_MeV": "8.48179663",
+        "rel_err_pct": "0.301959229799703"
+      },
+      {
+        "atom": "3He",
+        "Z": 2,
+        "N": 1,
+        "codata_quantity": "helion mass energy equivalent in MeV",
+        "m_lo_MeV": "2816.1096008",
+        "m_codata_MeV": "2808.39161112",
+        "delta_MeV": "7.71798968",
+        "rel_err_pct": "0.27481885537046"
+      },
+      {
+        "atom": "4He",
+        "Z": 2,
+        "N": 2,
+        "codata_quantity": "alpha particle mass energy equivalent in MeV",
+        "m_lo_MeV": "3755.67502274",
+        "m_codata_MeV": "3727.3794118",
+        "delta_MeV": "28.29561094",
+        "rel_err_pct": "0.759128809115133"
+      }
+    ]
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "no q0 enters: constituent sums and CODATA masses only (qou-rmn7)"
+}

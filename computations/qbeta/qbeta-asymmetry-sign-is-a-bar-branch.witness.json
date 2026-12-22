@@ -84,8 +84,12 @@
     "delta_net": "-0.1883"
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
     "producer": "computations/qbeta/qbeta_asymmetry_sign_is_a_bar_branch_probe.py",
-    "elapsed_s": 0.8
-  }
+    "elapsed_s": 0.636
+  },
+  "engine": "python",
+  "scriptFile": "qbeta_asymmetry_sign_is_a_bar_branch_probe.py",
+  "scriptHash": "b7dc1cc1cf74",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
 }

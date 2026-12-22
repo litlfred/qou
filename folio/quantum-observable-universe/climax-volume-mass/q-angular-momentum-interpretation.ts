@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   interprets: "def:q-angular-momentum",
   label: "rem:q-angular-momentum-interpretation",
-  title: "Jones polynomial connection, building block values, and nuclear $q$-angular momentum",
+  title: "Jones polynomial connection, building block values, and $q$-angular momentum of block links",
   tags: [
     "angular-momentum",
     "jones-polynomial",

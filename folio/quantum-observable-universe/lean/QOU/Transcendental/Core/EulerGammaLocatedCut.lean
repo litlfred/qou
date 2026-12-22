@@ -1,5 +1,6 @@
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 import QOU.Transcendental.Core.InvSquareSeriesLocatedCut
+import QOU.Transcendental.Core.InvSquareSeriesLocatedCut.ClausenPiThirdConvergesTo
 import QOU.Transcendental.MassTheory.McSpiritRolenModularResurgence
 
 /-!

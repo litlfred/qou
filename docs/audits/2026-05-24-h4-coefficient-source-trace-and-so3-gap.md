@@ -202,4 +202,4 @@ explicit at the proof level.
 - [`content/quantum-observable-universe/braids-and-knots/knot-operator-bring-action.md`](../../content/quantum-observable-universe/braids-and-knots/knot-operator-bring-action.md) — S_3 ⊂ SO(3) gap
 - [`computations/derive_m_baryon_volume_form.py`](../../computations/derive_m_baryon_volume_form.py) — source of `Vol/ℏ_q²`
 - [`computations/probes/vol_density_borromean_q_locality_probe.py`](../../computations/probes/vol_density_borromean_q_locality_probe.py) — q-locality probe (commit `ae70f99af`)
-- [`computations/vol-density-borromean-q-locality-probe.witness.json`](../../computations/vol-density-borromean-q-locality-probe.witness.json) — witness data
+- [`computations/vol-density-borromean-q-locality-probe.witness.json`](../../computations/probes/vol-density-borromean-q-locality-probe.witness.json) — witness data

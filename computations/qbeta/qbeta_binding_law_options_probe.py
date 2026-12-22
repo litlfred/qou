@@ -126,7 +126,8 @@ DPS = 30
 mp.mp.dps = DPS
 Q0 = mp.mpf("1.1099785827513808075916690956107688798744991218736")
 QB = mp.mpf("0.78233340931")
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 
 # --- the closed form (derived; qbeta_bond_factors_derived_probe.py) ----------
 T_P = ((Q0**22 + Q0**20 + 2*Q0**18 + 2*Q0**16 + 3*Q0**14 + 2*Q0**12

@@ -1,9 +1,9 @@
 {
   "engine": "python+sympy+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T09:26:25.644932+00:00",
-  "commitSha": "a386f4793a38788d95c4f9e7af5dab075227bca6",
-  "scriptCommitSha": "138ab4aa9afd49759062c24a3e53e2683144aac0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T21:52:53.791041+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "scriptCommitSha": "f60d86f1073a871edcda60d93da946746804ef36",
   "computation": "lw2-c2-independent-hopf-test-attempt",
   "scriptFile": "lw2_c2_independent_hopf_test_attempt.py",
   "assertions": [
@@ -49,7 +49,7 @@
     "truncation_bound": "1e-45"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.18",
     "sympy": "1.14.0",
     "mpmath": "1.4.1"
   },
@@ -105,6 +105,6 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptHash": "bd50239bf28d",
+  "scriptHash": "b3af26b18af3",
   "durationMs": 0
 }

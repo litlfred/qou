@@ -121,8 +121,12 @@
     "charge_magnitude_ratio": "2"
   },
   "provenance": {
-    "headSha": "eb645d81e7fe1646342513e676f6498caab4a229",
+    "headSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
     "producer": "computations/qbeta/qbeta_bar_branch_refuted_probe.py",
-    "elapsed_s": 1.153
-  }
+    "elapsed_s": 1.467
+  },
+  "engine": "python",
+  "scriptFile": "qbeta_bar_branch_refuted_probe.py",
+  "scriptHash": "1ddd4a9ef8e9",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82"
 }

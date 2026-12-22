@@ -4,6 +4,7 @@ Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
 import QOU.StandardModel.HyperchargeSignIsBringOrientation
+import QOU.StandardModel.CkmVacuumMirrorDeck
 
 set_option autoImplicit false
 
@@ -23,6 +24,7 @@ weak-strand swap `(34)` is paired with the orientation reversal `c`
 (`prop:hypercharge-sign-is-bring-orientation`). No instance is provided, no proof holes.
 
 -- Ref: [farkas-kra1992] Hodge star on `H¹` of a compact Riemann surface
+-- Ref: [braden-disney-hogg-2022] Bring's curve, its automorphisms and real structure
 -- Ref: [leitner2026] conj:ckm-hodge-dual-coupling — content block
 -/
 
@@ -94,5 +96,28 @@ theorem weak_swap_is_orientation_paired :
     Perm.sign (swap (3 : Fin 5) 4) = -1 ∧
     act (-1) (swap 3 4) true Y = Y ∧ act (-1) (swap 3 4) false Y = -Y :=
   ⟨by decide, minus_copy_restores_colour_isospin.2.1, minus_copy_odd_flips.2⟩
+
+/-- **Bridge 2 (owner card 2026-12-19 01:38Z) and the deck.** On the rank-two plane:
+(1) the transcribed cup is the intersection form `E_1` with the `σ₀`-even line weighted by `s`,
+`2 E_s = E_1 P_s`; (2) `J` exchanges the weights, `J P_s = s P_{s⁻¹} J`; (3) a congruence of `E_s`
+onto a multiple of `E_1` has `(1 - s)² (det X)² = 0`, so the intersection form is the cup only at
+`q = 1`; (4) the orientation reversal is the deck, `E_sᵀ = -s E_{s⁻¹}`, and `r J` pulls `E_s` back to
+`s r² E_{s⁻¹}`. -/
+theorem conj_ckm_hodge_dual_coupling_bridge_two {R : Type*} [CommRing R] (s u r c : R)
+    (hus : u * s = 1) (X : PlaneEndo R) :
+    PlaneEndo.smul 2 (PlaneEndo.vacuumE s) =
+        PlaneEndo.comp (PlaneEndo.vacuumE 1) (CkmVacuumMirrorDeck.cupWeight s) ∧
+    PlaneEndo.comp PlaneEndo.hodgeJ (CkmVacuumMirrorDeck.cupWeight s) =
+        PlaneEndo.comp (PlaneEndo.smul s (CkmVacuumMirrorDeck.cupWeight u)) PlaneEndo.hodgeJ ∧
+    (PlaneEndo.pullback X (PlaneEndo.vacuumE s) = PlaneEndo.smul c (PlaneEndo.vacuumE 1) →
+        (1 - s) ^ 2 * CkmVacuumMirrorDeck.det X ^ 2 = 0) ∧
+    PlaneEndo.transpose (PlaneEndo.vacuumE s) = PlaneEndo.smul (-s) (PlaneEndo.vacuumE u) ∧
+    PlaneEndo.pullback (PlaneEndo.multJ r) (PlaneEndo.vacuumE s) =
+        PlaneEndo.smul (s * (r * r)) (PlaneEndo.vacuumE u) :=
+  ⟨CkmVacuumMirrorDeck.two_vacuumE_eq_cup_weight s,
+    CkmVacuumMirrorDeck.hodgeJ_conj_weight s u hus,
+    CkmVacuumMirrorDeck.deformed_cup_not_congruent_to_intersection s c X,
+    CkmVacuumMirrorDeck.transpose_vacuumE_eq s u hus,
+    CkmVacuumMirrorDeck.multJ_pulls_to_deck s u r hus⟩
 
 end QOU.StandardModel.CkmHodgeDualCouplingBlock
