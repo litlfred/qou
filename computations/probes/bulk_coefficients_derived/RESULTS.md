@@ -448,3 +448,33 @@ What it means:
   and surface side. It is not a reason to keep the double count.
 * What is left of Q_α: ⁴He is still +1.22 MeV over AME. That light-sector offset is present in production too. The >208 band
   is about 1.1 MeV above the others.
+
+## 18. D5: the shape of the bulk underbinding in WXLT-Z2 (addendum 12)
+
+dB ≈ Σ k_t·t over the model's own parts, using the D1 bulk sample. The plain rms before is 26.31 MeV.
+Sign convention: a negative k on vol means the volume binding is too weak. A positive k on coulomb (whose part is −E_C)
+means the Coulomb is too strong.
+
+| Basis | k | Band rms after (MeV) | Plain rms after (MeV) | Coulomb share of >208 dB |
+|---|---|---|---|---|
+| vol | −0.0106 | 2.54 | 3.35 | |
+| coulomb | +0.0445 | 1.53 | 3.69 | 1.00 |
+| **vol + surf** | **vol −0.0208, surf −0.0479** | **0.36** | **2.13** | |
+| sym + coulomb | +0.047, +0.035 | 1.30 | 2.36 | 0.79 |
+| vol + coulomb | −0.0060, +0.0197 | 1.73 | 2.71 | 0.44 |
+| vol + sym | −0.0092, +0.029 | 1.72 | 2.95 | |
+| surf + coulomb | +0.015, +0.031 | 1.86 | 3.05 | 0.70 |
+| surf + sym | +0.036, +0.057 | 3.29 | 4.51 | |
+
+* **P1 failed.** The best pair is {vol, surf}, not {vol, coulomb}. It brings the band rms to 0.36 MeV and the plain rms
+  to 2.13 MeV, the lowest of all six pairs.
+* **P2 failed.** In {vol, coulomb}, the coulomb column carries 44 % of the >208 dB, and k = 0.0197 is just below the
+  0.02–0.05 window.
+* **P3 holds as a reading.** The radius is already too large, so the radius gives no reason for a 2–5 % Coulomb cut,
+  and the data don't ask for one either.
+
+What it means: nuclide by nuclide, the underbinding is a volume and surface pair. The volume binding is about 2.1 % too
+weak (a_vol∞ 15.379 against about 15.70), and the surface cost about 4.8 % too low (a_surf^W 18.36 against about 19.24).
+Neither number is used. This is the same volume-and-surface pairing that gap 3's T10 found at c_fcc. So the next
+derivation targets are the A → ∞ volume limit and the Wulff surface. Coulomb is no longer the lead: with the double
+count removed, the Coulomb is consistent with the data.

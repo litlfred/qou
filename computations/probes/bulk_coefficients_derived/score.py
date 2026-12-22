@@ -297,6 +297,21 @@ for b, (lo, hi) in qbands.items():
     if rr:
         d4["r_alpha_he4_at_ame"][b] = median(rr)
 out["D4"] = d4
+# Addendum 12 (D5): which part's shape does the bulk underbinding follow? Diagnostic only; no k is used anywhere.
+from itertools import combinations  # noqa: E402
+_T5 = ("vol", "surf", "sym", "coulomb")
+d5 = {}
+for _basis in [(t,) for t in _T5] + list(combinations(_T5, 2)):
+    _k, _r = normal_solve([[pt[t] for _a, _d, pt in brow] for t in _basis], dvec)
+    _e = {"k": dict(zip(_basis, _k)), "band_rms_after": band_rms(_r),
+          "rms_after": mp.sqrt(mp.fsum(x * x for x in _r) / len(_r))}
+    if "coulomb" in _basis:
+        _hi = [(a, pt) for a, _d, pt in brow if a > 208]
+        _ic = _basis.index("coulomb")
+        _e["coulomb_share_gt208"] = median([_k[_ic] * pt["coulomb"] for _a, pt in _hi]) / median([d for a, d, _p in brow if a > 208])
+    d5["+".join(_basis)] = _e
+d5["rms_before"] = mp.sqrt(mp.fsum(x * x for x in dvec) / len(dvec))
+out["D5"] = d5
 
 
 def _to_json_ready(obj, digits=85):
