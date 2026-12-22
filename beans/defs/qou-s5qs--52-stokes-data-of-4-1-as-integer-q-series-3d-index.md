@@ -8,7 +8,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T19:58:00Z
-updated_at: 2026-12-22T17:55:12Z
+updated_at: 2026-12-22T18:04:15Z
 parent: qou-dk7p
 ---
 
@@ -61,3 +61,6 @@ The equality is proved for every power of q, on branch claude/project-thread-kht
 
 ## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Draft PR https://github.com/litlfred/qou/pull/17456 (issue #17455) carries the results at 81793316f7 (owner tapped "Open one PR", 2026-12-22T17:51Z). Merging waits on its own card.
+
+## 2026-12-22T18:04:15Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22T18:03Z). Merging waits on its own card.

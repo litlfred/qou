@@ -9,7 +9,7 @@ tags:
     - constructive
     - divided-powers
 created_at: 2026-11-29T14:24:43Z
-updated_at: 2026-12-22T17:51:02Z
+updated_at: 2026-12-22T18:04:15Z
 parent: qou-ifwe
 ---
 
@@ -34,3 +34,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 ## 2026-12-22T17:51:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Claimed and settled in the negative, on branch claude/project-thread-khtbm3 at 37e49cf3df (owner card open, not on main). `IntegralExpObstruction.lean`, `eq_zero_of_expTerm_mem_ZForm`: if y is primitive without constant term and every L_y^k(1)/k! lies in Z<X,Y>, then y = 0. Reason: Exp(y) is group-like, so its coefficients are a shuffle character, and the k-th shuffle power of a word is k! times an integral element; a nonzero integer coefficient would have a k-th power divisible by k! for every k. So the exponential stays over Q; the division-free form over Z is k!·e_k = L_y^k(1) (`factorial_smul_expTerm`).
 **Missing before this can close:** the merge.
+
+## 2026-12-22T18:04:15Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22T18:03Z). Merging waits on its own card.

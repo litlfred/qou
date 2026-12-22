@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T17:55:12Z
+updated_at: 2026-12-22T18:04:15Z
 parent: qou-swrm
 ---
 
@@ -576,3 +576,6 @@ Numerical and formal representation of B_n; the gap to Toledano Laredo Theorem 7
 
 ## 2026-12-22T17:55:12Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Draft PR #17456 opened (issue #17455) with the five approved results. Local commits after 81793316f7 (rat8, wka6, s5qs index) are held off the PR until their own card is answered; patches in /mnt/project-files/milestone-drain-2026-12-22/f5-lean/patches/.
+
+## 2026-12-22T18:04:15Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Pushed to PR #17456 at 61448cba64 (owner tapped "Add to the open PR", 2026-12-22T18:03Z). Merging waits on its own card.
