@@ -24,3 +24,6 @@ Re-measuring the convenience list on main, then re-proving algebraically, quicke
 ## 2026-12-22 19:00Z — first slice done, list re-measured
 Convenience list on main today: 60 (was 73). Branch `claude/algebraic-reproofs-tnzb` (0b14d020d1) drains five rows: `nOfQ_mul_pow_le`, `nOfQ_mul_pow_gt`, `realisable_inverse_square_of_le_four`, `detGate_no_endpoint_hits`, `tri_curve_exists_unique`. PR waits on an owner card.
 Read and left, because the analysis is real there: the KZ lens memberships (the lens is a metric ball), `FiveTwoVolumeChord.hne`, `LiouvilleThird.divisor_sum_eq_zero`, `ΔE_gap_pos`, `carleman_minorant`, `majorant_inv`, `not_periodic_hasReebSpectralCoords_weilZetaExample`. Rows whose only token is `ContinuousMap` or `ContinuousLinearMap` are statements about those objects, not analytic steps.
+
+## 2026-12-22 19:28Z — slice 2, ring-first; branch replaced the first slice's versions
+Branch head a1a5419f14: also `geom_partial_le`, `sum_pow_sub_le`, both `BondRuleGeneralN` sign lemmas and the roots-of-unity product. Everything moved to Core is over an ordered commutative ring (or a domain), as the base-ring ratchet requires. 14 strangler ratchets clean, KG-UPDATE PASS. The PR waits on an owner card.
