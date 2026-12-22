@@ -57,7 +57,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 50
+_WORK_DPS = 70  # matches COMPUTE_DPS (70 compute, 60 output, 10 guard)
 
 # --- substrate inputs (all derived / committed) ---
 # q0 read BY NAME (bean qou-9ugp, 2026-09-04). This was the literal
@@ -85,6 +85,11 @@ B_AME_STR = "2.2245662"                # AME2020 deuteron binding (MeV) — DIAG
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q0 = mp.mpf(Q0_STR)
     m_e = mp.mpf(M_E_STR)
     S_D = mp.mpf(S_D_STR)

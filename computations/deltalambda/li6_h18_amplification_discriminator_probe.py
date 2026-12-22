@@ -101,27 +101,30 @@ from chi_free_via_lr import chi_free_lr, load_nucleon_chi  # noqa: E402
 from chi_free_via_frobenius import chi_free_frobenius  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = max(mp.mp.dps, 80)
+_WORK_DPS = 80
 
-q0 = q_at(80)
-M_E = mp.mpf(str(M_E_MEV))
-HBAR_Q = 1 - 1 / q0
-MU_0 = M_E / (3 * (q0 - 1 / q0) / 2)
+with mp.workdps(max(mp.mp.dps, _WORK_DPS)):
+    q0 = q_at(80)
+    M_E = mp.mpf(str(M_E_MEV))
+    HBAR_Q = 1 - 1 / q0
+    MU_0 = M_E / (3 * (q0 - 1 / q0) / 2)
 
-B_AME = {
-    "D":   mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
-    "T":   mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
-    "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
-    "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION)),
-    "5Li": mp.mpf(str(AME_B_LI5_MEV_VALIDATION)),
-    "6Li": mp.mpf(str(AME_B_LI6_MEV_VALIDATION)),
-}
+    B_AME = {
+        "D":   mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)),
+        "T":   mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)),
+        "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)),
+        "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION)),
+        "5Li": mp.mpf(str(AME_B_LI5_MEV_VALIDATION)),
+        "6Li": mp.mpf(str(AME_B_LI6_MEV_VALIDATION)),
+    }
 
-try:
-    from substrate.knot_volumes import VOL_BORROMEAN_MPF
-    VOL_B3 = VOL_BORROMEAN_MPF
-except ImportError:
-    VOL_B3 = 8 * mp.catalan  # Vol(Borromean) = 8G (bean qou-q5pf)
+    try:
+        from substrate.knot_volumes import VOL_BORROMEAN_MPF
+        VOL_B3 = VOL_BORROMEAN_MPF
+    except ImportError:
+        VOL_B3 = 8 * mp.catalan  # Vol(Borromean) = 8G (bean qou-q5pf)
+
+    LR_CONVENTION_GAP_TOL = mp.mpf("1e-5")
 
 CHI_WITNESS = {
     "D":   "chi-deuteron-h6-at-q0-50dps.witness.json",
@@ -145,7 +148,6 @@ A_OF = {"D": 2, "T": 3, "3He": 3, "4He": 4, "5Li": 5, "6Li": 6}
 # as the ≤ 4.4e-6 atom-side gap between atom-chi-rust-* and the
 # sign-only 50-dps witnesses). Perturbs 𝒜 by ≪ 0.01 % — negligible
 # against the ~6 %-scatter / order-unity effects this test resolves.
-LR_CONVENTION_GAP_TOL = mp.mpf("1e-5")
 
 
 def _load(name: str) -> dict:
@@ -282,6 +284,11 @@ def build_large_a_rows(atom: str, nuc_chi: dict) -> tuple[list[dict], dict]:
 
 
 def main() -> int:
+    with mp.workdps(max(mp.mp.dps, _WORK_DPS)):
+        return _main()
+
+
+def _main() -> int:
     t_start = time.time()
     print("=" * 74)
     print(" ⁶Li H₁₈ amplification discriminator — geometric law 𝒜(A)≈6.0·3.2^{A−2}")

@@ -2,7 +2,7 @@
 """80-dps SymPy + mpmath Probe for the Homological Seifert Pairing Ratio kappa_Seifert(q).
 
 Evaluates and verifies symbolically (SymPy exact rational/Laurent arithmetic) and
-numerically at 80 decimal places (mp.mp.dps = 80, zero float64, NO FITTING):
+numerically at 80 decimal places (scoped 80-digit working precision, zero float64, NO FITTING):
 
 1. Exact 8x8 Milnor/Seifert matrices on H_1(Sigma_4; Z) ~= Z^8 (b_1(Sigma_4) = 8)
    for the force-carrier torus knots T(2,9) and T(3,5):
@@ -62,7 +62,7 @@ from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.witness import WitnessBuilder, q0_comparison  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = 80
+_WORK_DPS = 80
 
 B1_BRING = 8  # b_1(Sigma_4) = 2g = 8 at genus g = 4
 
@@ -151,7 +151,11 @@ def solve_form_b_hhecke_sq(q: mpf) -> mpf:
 
 
 def main() -> int:
-    mp.mp.dps = 80
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
 
     # ------------------------------------------------------------------
     # Part 1: Exact SymPy construction & symbolic determinant identities

@@ -62,7 +62,7 @@ _COMP = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(_COMP), str(_COMP / "substrate"),
                 str(_COMP.parent / "tools" / "qou-substrate" / "python")]
 
-mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+_WORK_DPS = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 
 def q0_mp() -> mp.mpf:
@@ -88,6 +88,11 @@ def b4_dimless(m: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q = q0_mp()
     ceil = 1 / mp.sqrt(5)
     h = 1 - 1 / q

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """50-dps Verification Probe for QOU/Archimedean/BringSchwingerNormalizationDerivation.lean.
 
-Evaluates and verifies at >= 50-dps mpmath precision (mp.mp.dps = 80, zero float64):
+Evaluates and verifies at >= 50-dps mpmath precision (scoped 80-digit working precision, zero float64):
 1. First-principles (2,4,5)-hyperbolic-triangle tiling derivation of the Bring 1-loop
    harmonic-1-form normalization H(q) = [2]_q / (8*pi) = [2]_q / (pi * (2 - chi(Sigma_4)))
    and the Single Transcendental Period Theorem (pi-free ratios):
@@ -57,7 +57,7 @@ from witness_base import WitnessBuilder, q0_comparison  # noqa: E402
 from exact_algebraic import schwinger_branch  # noqa: E402
 
 set_compute_dps()
-mp.mp.dps = 80
+_WORK_DPS = 80
 
 
 def qbal(n: int, q: mpf) -> mpf:
@@ -74,6 +74,11 @@ def solve_unified_fixed_point(s: mpf, T_const: mpf, H_norm: mpf, c_loop: mpf) ->
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     q_proton = mpf(Q_50_DIGIT_STR)
     q_muon = q_muon_at(50)
     pi = mp.pi

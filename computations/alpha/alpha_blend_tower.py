@@ -94,12 +94,11 @@ _DPS = 50  # 50 decimal places per Sprint B requirement.
 #   under default mpmath precision (15 dps) the assertion would be
 #   round-off-noise-bounded rather than algebra-bounded.
 #
-#   Therefore we set mp.mp.dps = _DPS globally at import time. This is
-#   a deliberate, documented side-effect — *not* the bare mp.mp.dps = 50
-#   that Gemini's review flagged. Callers that import this module
-#   should treat 50-dps as the active precision floor; if a caller
-#   needs lower precision in its own scope, it can use
-#   `with mp.workdps(15):` locally.
+#   Therefore we call set_compute_dps(_DPS) globally at import time.
+#   This is a deliberate, documented side-effect — *not* a bare global
+#   precision assignment. Callers that import this module should treat
+#   50-dps as the active precision floor; if a caller needs lower
+#   precision in its own scope, it can use `with mp.workdps(15):` locally.
 #
 #   The precision-critical calibration step inside main() additionally
 #   wraps in `with mp.workdps(_DPS):` for explicit, locally-scoped

@@ -51,7 +51,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 from substrate.witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 70
+_WORK_DPS = 70
 
 # q0 (PROTON pin; label corrected, bean qou-9ugp); forward inputs never inverted
 # q0 RESOLVED, not frozen (2026-08-29, bean qou-1c4y). This was the literal
@@ -64,15 +64,21 @@ mp.mp.dps = 70
 # proton unless for an explicit reason ... otherwise pin proton").
 from substrate.q_parameter import Q_50_DIGIT_STR as _Q0_RESOLVED  # noqa: E402 -- q0 RESOLVED, not frozen (qou-1c4y)
 
-Q0 = mp.mpf(_Q0_RESOLVED)
-H0 = Q0 - 1 / Q0
-MU3 = mp.mpf("0.4708")     # additive-residual moment mu3 (#4320)
-C3 = mp.mpf("0.297")       # Hecke H_9 near-miss (#4364, atom-dressed)
-R_STAR = MU3 / C3          # ~ 1.585
-LOG2_3 = mp.log(3) / mp.log(2)
+with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+    Q0 = mp.mpf(_Q0_RESOLVED)
+    H0 = Q0 - 1 / Q0
+    MU3 = mp.mpf("0.4708")     # additive-residual moment mu3 (#4320)
+    C3 = mp.mpf("0.297")       # Hecke H_9 near-miss (#4364, atom-dressed)
+    R_STAR = MU3 / C3          # ~ 1.585
+    LOG2_3 = mp.log(3) / mp.log(2)
 
 
 def main() -> int:
+    with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
+        return _main()
+
+
+def _main() -> int:
     h = sp.symbols("h", positive=True)
     deficit = h ** 4 * (3 + h ** 2) / (h ** 2 + 4)     # 1 - tau_Borr, proved (A=3)
 
