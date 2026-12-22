@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sbgk",
+  "dcterms:title": "Lean: weak vertex cannot raise the neutron R(1) above 3/4 in the linear trace class",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-29T23:15:00Z",
+  "dcterms:modified": "2026-12-22T16:06:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sbgk--lean-weak-vertex-cannot-raise-the-neutron-r-1-ab.md"
+  },
+  "dcterms:description": "Exact over ℚ(q) (neutron-weak-vertex/ PREREG + results): T(3,5)V³ gives R(1)=0, e⁻V³ 1/4, W* loop 3/4 (unchanged), nucleon⊔electron 3/32; N-strand bound C(N,j)/2^N ≤ 3/8 for N≥3. Also record in ACCURACY.md §3.4. The log cell 2E₀ ln q is element-independent (link qou-91w7).\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nBound and W*-invariance proved in Lean; ACCURACY note added.\n\n## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)\nNot found in Lean on main: no bound on the neutron R(1) under the weak vertex. Stays open.\n\n## 2026-12-19T18:06Z — claimed (thread \"Finish mixing and electroweak PRs\")\nDone on branch claude/sbgk-weak-vertex-count-bound-2026-12-19 (f7f3a2001a): `QOU/Nuclear/WeakVertexCountingBound.lean`, sorry-free, shadow sweep green. It proves `8·C(N,j) ≤ 3·2^N` for N ≥ 3 and all j (equality at (3,1), (3,2), (4,2)), so the q=1 counting 2·C(N,j)/2^N ≤ 3/4. Not done: the per-word values (T(3,5)V³ → 0, e⁻V³ → 1/4, W* loop → 3/4, nucleon⊔electron → 3/32) and W*-invariance. The PREREG/results dir \"neutron-weak-vertex/\" is NOT on main (it came from a batch PR closed unmerged), so those values are unverified here. ACCURACY note not added. PR waits on the owner card (math PR rule).\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22 claimed\nThread \"Clear stalled milestone items, part 1\" (https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE), round-5 lane R5-F6a. Re-measuring on main."
+}

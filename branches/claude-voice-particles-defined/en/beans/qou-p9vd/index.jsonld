@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p9vd",
+  "dcterms:title": "SM gap (named choice N26): derive or justify \"pure-braid constituent rule\"",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:52Z",
+  "dcterms:modified": "2026-12-22T16:32:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p9vd--sm-gap-named-choice-n26-derive-or-justify-pure-bra.md"
+  },
+  "dcterms:description": "## Gap\nN26 is an active named choice in intro-named-choices.md: adopted, not derived. No derivation has retired it.\n\n## Lean class / file\nintro-named-choices.md row N26\n\n## What would discharge it\nDerive it from the axioms (then retire the row), prove it necessary, or cite it as published mathematics. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14055 §5. Epic qou-4iop, milestone qou-htfv.\n\nClaimed 2026-12-13 by thread 'Close fundamental named choices' (branch claude/project-thread-vlnc31). Attempting derivation or reduction; register wording edits go through the 'Close the N-table choices' thread.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22T16:32:47Z (\"Complete the Standard Model and isotope results\", round-5 lane F5)\nPR #16421 (thread 'N26, N18') already covers the narrowing of N26: closability forces purity on unlike strands. Not worked here, to avoid a duplicate. Look at this bean again when that PR merges."
+}

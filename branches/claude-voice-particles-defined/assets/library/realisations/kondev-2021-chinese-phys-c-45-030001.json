@@ -1,0 +1,52 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "kondev-2021-chinese-phys-c-45-030001",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "kondev-2021-chinese-phys-c-45-030001#prop-sec-103-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "167-167",
+    "block": "prop-sec-103-01"
+   },
+   {
+    "claim": "kondev-2021-chinese-phys-c-45-030001#prop-sec-110-01",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "174-174",
+    "block": "prop-sec-110-01"
+   }
+  ],
+  "tally": {
+   "none": 2
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 6,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 6,
+     "href": "https://github.com/litlfred/qou/tree/7d196b347d07826468f213337893a7f94ad2e336/folio/quantum-observable-universe/observations"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The NUBASE2020 evaluation of nuclear physics properties",
+  "reference": "nubase2020",
+  "authors": [
+   "F. G. Kondev",
+   "M. Wang",
+   "W. J. Huang",
+   "S. Naimi",
+   "G. Audi"
+  ],
+  "issued": "2021",
+  "container": "Chinese Physics C",
+  "url": "https://doi.org/10.1088/1674-1137/abddae"
+ }
+}

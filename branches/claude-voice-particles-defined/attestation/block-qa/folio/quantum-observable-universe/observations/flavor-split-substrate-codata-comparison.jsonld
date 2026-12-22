@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-particles-defined",
+    "sha": "7d196b347d07826468f213337893a7f94ad2e336",
+    "pr": "claude/voice-particles-defined",
+    "run": "51098094999"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison (folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

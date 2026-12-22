@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-dxv3",
+  "dcterms:title": "RC drain: categorical-reeb-exists (agreement stale)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-12-07T23:42:02Z",
+  "dcterms:modified": "2026-12-22T16:25:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-u3jb/",
+    "dcterms:identifier": "qou-u3jb",
+    "dcterms:title": "Drain quantum-observable-universes result-completeness, blocks a–m"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-dxv3--rc-drain-categorical-reeb-exists-agreement-stale.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-exists.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain observable-universes proofs, first half\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking work item, a provedIn citation, or an owner-approved restatement.\n\n## 2026-12-22 claim released\nReset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 (\"Reset quiet >3h\", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.\n\n## 2026-12-22 completed\nClosed by thread \"Complete the universe chapter, blocks A–M\" (session_01Qmmkt4rWNKiWgFepCMM6CW). On main 63191e01e9 the block folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-exists.ts is a conjecture (conj:categorical-reeb-exists) with `tracking: [qou-n2un]`, case (b) of result-completeness; `scripts/result-completeness-ratchet.py --json` lists no finding for it. The mathematics stays open on qou-n2un."
+}
