@@ -362,6 +362,83 @@
   },
   "computations/standard_model/higgs_self_coupling_words/probe.py": {
    "precision": "Preregistered comparison-only probe (PR #14095): mpmath values compared with measured values; feeds no paper value or proof. Owner card 2026-12-20 23:06Z, 'Exclude as comparison-only'."
+  },
+  "computations/bring_2loop_weight3_coefficient_probe.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and returns no relation for C_data / delta against the weight-3 Borel generators (prints None); nothing is identified, no witness is emitted, no value feeds a result (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/bring_b3_closed_form_attempt.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and returns no relation for T_data against {zeta(3), L(3,chi5), pi^3, zeta_F(3)} (prints None); records an open negative, emits no witness, identifies nothing (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/bring_mapping_torus_residue_weight_probe.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and returns no relation for C_data against the weight-1 and weight-3 canonical generators (prints None); emits no witness, identifies nothing (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/bring_zero_mode_bloch_hunt.py": {
+   "rootfind": "transcendental equation Cl_2(theta) = 2/(3 pi): the secant solve is kept but the root is bracketed in the rational interval [14/5, 29/10] with a sign change and a nonzero derivative proved in Arb ball arithmetic (computations/rational_bracket.py), and the refined value is required to lie in it (bean qou-y3xi, slice 5 of qou-sdx8)",
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and the witness records found_relation = false (the only relation PSLQ returns has target coefficient 0, a relation among the basis Clausen values) and asserts the unit-circle hypothesis falsified; nothing is identified (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/cl3_zeta5_pslq_search.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and the witness records relation = None in all three bases and states the independence as numerical evidence, not proof; nothing is identified (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/cyclotomic_depth3_dimension_pslq.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and the witness records NONE FOUND for every search; it reports linear independence (a dimension count) as numerically certified up to the coefficient bound, not an identification (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/h4_residual_higher_precision_pslq.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and the witness verdict is NULL (0 pairwise hits, no full-basis relation); nothing is identified (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/flavor_split_xq_refinement.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and the pairwise PSLQ of f-1 against the substrate basis finds no hit (nothing printed, nothing written); the witness's '(d3) PSLQ-fit' candidate is the required factor itself, labelled a fit and 'not yet at structural-identity level' (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/lambda_scale_rd1_geometric.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and the only relation returned has target coefficient 0 (a relation among the rational basis entries); printed only, not written to the witness, nothing identified (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/lambda_scale_rd2_transcendental.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and the only relation returned has target coefficient 0 (a relation among the basis entries 3/4, 5/3); printed only, not written to the witness, nothing identified (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/lambda_scale_rd_c4_pslq_search.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and v1 and v2 find no relation and the v3 relation has c4 coefficient 0 (a basis-only relation, recorded as such in the witness); c4 is not identified (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/meson_habiro_c2_off_integer_pivot.py": {
+   "identify": "PSLQ null test: the integer-relation search is itself the object of study and the witness verdict is NULL (0 pairwise matches); epsilon is not identified (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/bring_chiral_fibre_figure.py": {
+   "rootfind": "figure renderer: np.roots evaluates the three sheets of the chiral cubic at float sample points z on a plotting path (coefficients complex, not rational); the output is an SVG/PDF figure and a figure-parameter witness, no value feeds a result (bean qou-y3xi, slice 5 of qou-sdx8)",
+   "fit": "no fitting routine: np.argmin / np.argmax make discrete choices among three sampled sheets for drawing (the nearest sheet, for continuity of the plotted curves; the pair with the smallest separation; the sheet with the largest mean |Re|/|Im|) (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/compound_shift_nf.py": {
+   "fit": "scipy linprog (float64) is a discrete oracle for the LP active set only; the emitted primal/dual solution is re-solved in mpmath at 50 dps with the duality gap reported; the LP data are q0-dependent (transcendental), so no rational certificate exists (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/crt_markov.py": {
+   "fit": "dead helper: crt_polynomial_fit (np.polyfit) is called nowhere in the repository; the file is a DEPRECATION-CANDIDATE kept for importers of its other symbols; retiring the helper to fsh-guts is left to a session that may push the bin (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/crystal_lattice_geometry.py": {
+   "fit": "geometric energy minimiser (weighted Thomson points-on-a-sphere), not a fit to data: reached only for domain sets with no certified stationary form; AX4, AX3E, AX2E2 and AX2Y (the sets the paper and benchmark use) return the certified angle from _vsepr_exact first; the module writes no witness (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/delta_lambda_feed_analysis.py": {
+   "fit": "regression diagnostic explicitly not a derivation (docstring: EXPLORATORY, characterizes the Delta_lambda gate, no production wiring): lstsq measures the A-dependence of log10|tr_M| and of AME binding to refute a constant Delta_lambda; the fit is the object of study (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/electron_sigma_f_chain.py": {
+   "fit": "independent cvxpy/Clarabel float cross-check of the SDP dual whose canonical exact closed-form version is computations/sigma_f_electron_shell_chain.py (docstring); emits no witness and feeds nothing (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/intermediate_knot_detection.py": {
+   "fit": "no fitting routine: np.argmin(Gx) names the tightest of the six Frobenius constraints (a discrete choice over a finite list) for a descriptive table (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/lepton_tower_additive_screening.py": {
+   "fit": "no fitting routine: 'argmax' is a local variable recording where the largest bend occurs in a finite sweep over a rational grid of (c, d, g, h) that checks the bound bend <= 1 (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/delta_lambda_categorical_verification.py": {
+   "rootfind": "cubic_roots(z) solves the colour-tube cubic at sample points z = z_c + eps e^(i theta) of a trapezoid contour integral (coefficients complex, not rational); the contour centres z_c are exact CRootOf cuts (find_principal_pair) (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/lever1_saddle_action_jet_residue_probe.py": {
+   "rootfind": "cubic_roots(z) solves the Bring cubic at sample points of a Chebyshev-clustered path between branch points for continuity tracking of the sheets (coefficients not rational); the branch points themselves are exact CRootOf cuts (branch_points) (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/lever1_borel_half_singularity_probe.py": {
+   "rootfind": "pade_poles: roots of the denominator of a Pade approximant to a Borel transform whose coefficients carry Gamma(n/2+1) (not rational); a numerical singularity-location diagnostic, labelled as such (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/em_linking_derived_c0_is_invisible_to_the_series_probe.py": {
+   "rootfind": "transcendental equation pi (sinh 2R - 2R) = V: the secant solve is kept but the root is bracketed in a rational interval with a sign change and a positive derivative proved in Arb ball arithmetic (rational_bracket.h3_ball_radius_bracket), and the refined value is required to lie in it (bean qou-y3xi, slice 5 of qou-sdx8)"
+  },
+  "computations/em_linking_zero_mean_closes_c0_probe.py": {
+   "rootfind": "transcendental equation pi (sinh 2R - 2R) = V (three ball-radius inversions): each secant solve is kept but bracketed in a rational interval with a sign change and a positive derivative proved in Arb ball arithmetic (rational_bracket.h3_ball_radius_bracket), and the refined value is required to lie in it (bean qou-y3xi, slice 5 of qou-sdx8)"
   }
  },
  "rust": {
