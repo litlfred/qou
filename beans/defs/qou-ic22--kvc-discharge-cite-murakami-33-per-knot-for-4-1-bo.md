@@ -2,13 +2,13 @@
 # qou-ic22
 $schema: bean/1.0.0
 title: 'KVC DISCHARGE: cite Murakami 3.3 per-knot for 4_1 Borromean 5_2 6_2 torus/Hopf - the anchors are all PROVED, this is bookkeeping'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T19:18:12Z
-updated_at: 2026-11-29T10:25:24Z
+updated_at: 2026-12-22T16:54:51Z
 parent: qou-r9ih
 ---
 
@@ -34,3 +34,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+_2026-12-22T16:54:51Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
