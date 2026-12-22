@@ -54,3 +54,10 @@ The "Done when" of this bean needs M3a to M3d. Until then provedIn borel1974 sta
 
 ## 2026-12-22T20:16:54Z — PRs open
 Issue #17599. M1 and M2: PR #17600. M3a: PR #17601. Owner tapped "Open it, merge when green" for both at 20:14Z on 2026-12-22 (cards cmsg_01H9cBvdoT3vcjHkS7QAyTqg7gavHQtuHyANnBF77mhVH7 and cmsg_01H9cBvdoT3vcjHkS7QAyTqgRPQ2956fqnCH7nnms4jH4j). Both handed to the merge steward. This bean stays open for M3b on.
+
+**2026-12-22, M3b written on a branch, no PR yet** (`claude/rational-k-groups-2026-12-22`, stacked on the #17601 head).
+
+- `MathlibExt/RationalKGroup.lean`: `primitiveHomology k G n` is the set of classes in H_n(G;k) with Δ_* x = (i₁)_* x + (i₂)_* x (no Künneth formula needed); `RationalK R n` is that part of H_n(GL(R);ℚ). Proved: homomorphisms preserve primitive classes, every degree-1 class is primitive, `RationalK R 1 ≃ KOne R ⊗ ℚ`, and `RationalK E 1 ≃ Eˣ ⊗ ℚ` for a Euclidean domain.
+- `QOU/Transcendental/MathlibExt/BorelRankStatement.lean`: `BorelRankTheorem F`, the statement only. Nothing proves it; `provedIn borel1974` stays.
+- Cited, not proved: the primitive part of H_n(GL(R);ℚ) is Quillen's K_n(R) ⊗ ℚ (Milnor-Moore).
+- Next: M3c, derive `BorelRankTheorem F` from Borel's list of stable generators (5, 9, 13, ... per real place; 3, 5, 7, ... per complex place), taken as a hypothesis.
