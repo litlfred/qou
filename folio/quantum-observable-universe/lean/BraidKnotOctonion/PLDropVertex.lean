@@ -27,16 +27,17 @@ namespace QOU.MathlibExt.PL
 
 open Set
 
-variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜]
+variable {E : Type*} [AddCommGroup E] [Module 𝕜 E]
 
 namespace Polygon
 
 /-- **A vertex lies only on its own two edges.** -/
-lemma IsSimple.eq_or_next_eq_of_v_mem_edge {P : Polygon ℝ E} (h : P.IsSimple)
+lemma IsSimple.eq_or_next_eq_of_v_mem_edge {P : Polygon 𝕜 E} (h : P.IsSimple)
     {i j : Fin (P.n + 1)} (hv : P.v j ∈ P.edge i) : i = j ∨ P.next i = j := by
   by_contra hcon
   push_neg at hcon
-  have hmem : P.v j ∈ P.edge i ∩ P.edge j := ⟨hv, left_mem_segment ℝ _ _⟩
+  have hmem : P.v j ∈ P.edge i ∩ P.edge j := ⟨hv, left_mem_segment 𝕜 _ _⟩
   rw [h.2 i j hcon.1] at hmem
   split_ifs at hmem with h1 h2
   · exact hcon.2 h1.symm
@@ -44,7 +45,7 @@ lemma IsSimple.eq_or_next_eq_of_v_mem_edge {P : Polygon ℝ E} (h : P.IsSimple)
   · exact hmem
 
 /-- A point on two distinct edges of a simple polygon is their shared vertex. -/
-lemma IsSimple.mem_inter_edge {P : Polygon ℝ E} (h : P.IsSimple) {i j : Fin (P.n + 1)}
+lemma IsSimple.mem_inter_edge {P : Polygon 𝕜 E} (h : P.IsSimple) {i j : Fin (P.n + 1)}
     (hij : i ≠ j) {z : E} (hz : z ∈ P.edge i ∩ P.edge j) :
     (j = P.next i ∧ z = P.v j) ∨ (i = P.next j ∧ z = P.v i) := by
   rw [h.2 i j hij] at hz
@@ -53,19 +54,19 @@ lemma IsSimple.mem_inter_edge {P : Polygon ℝ E} (h : P.IsSimple) {i j : Fin (P
   · exact Or.inr ⟨h2, hz⟩
   · exact absurd hz (Set.notMem_empty z)
 
-variable (M : Polygon ℝ E) (c : E)
+variable (M : Polygon 𝕜 E) (c : E)
 
 /-- **Deleting a vertex keeps a polygon simple**, when the triangle it cuts off is clear. -/
 theorem isSimple_of_isSimple_subdivideLast (hQ : (M.subdivideLast c).IsSimple)
     (hT : ∀ k : Fin (M.n + 1), k ≠ Fin.last M.n →
-      convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ M.edge k ⊆
+      convexHull 𝕜 {M.v (Fin.last M.n), M.v 0, c} ∩ M.edge k ⊆
         {M.v (Fin.last M.n), M.v 0}) :
     M.IsSimple := by
   set Q := M.subdivideLast c with hQdef
   set x := M.v (Fin.last M.n)
   set y := M.v 0
   have h2 := M.two_le
-  have hxy_T : segment ℝ x y ⊆ convexHull ℝ {x, y, c} :=
+  have hxy_T : segment 𝕜 x y ⊆ convexHull 𝕜 {x, y, c} :=
     segment_subset_convexHull (by simp) (by simp)
   have hvx : x = Q.v (Fin.last M.n).castSucc := (M.subdivideLast_v_castSucc c _).symm
   have hvy : y = Q.v 0 := (M.subdivideLast_v_castSucc c 0).symm
@@ -120,7 +121,7 @@ theorem isSimple_of_isSimple_subdivideLast (hQ : (M.subdivideLast c).IsSimple)
           have := congrArg Fin.val this; simp at this; omega
         · rfl
       · rintro z rfl
-        exact ⟨by rw [M.edge_last]; exact right_mem_segment ℝ _ _, left_mem_segment ℝ _ _⟩
+        exact ⟨by rw [M.edge_last]; exact right_mem_segment 𝕜 _ _, left_mem_segment 𝕜 _ _⟩
     · by_cases hn : M.next i = Fin.last M.n
       · rw [hn]
         apply Subset.antisymm
@@ -134,9 +135,9 @@ theorem isSimple_of_isSimple_subdivideLast (hQ : (M.subdivideLast c).IsSimple)
               simp only [next, coe_finRotate]; split_ifs with h <;> simp_all
             have := congrArg Fin.val hn; simp at this; omega
         · rintro z rfl
-          refine ⟨?_, by rw [M.edge_last]; exact left_mem_segment ℝ _ _⟩
-          have : M.edge i = segment ℝ (M.v i) (M.v (M.next i)) := rfl
-          rw [this, hn]; exact right_mem_segment ℝ _ _
+          refine ⟨?_, by rw [M.edge_last]; exact left_mem_segment 𝕜 _ _⟩
+          have : M.edge i = segment 𝕜 (M.v i) (M.v (M.next i)) := rfl
+          rw [this, hn]; exact right_mem_segment 𝕜 _ _
       · have hadj := hQ.adj i.castSucc
         rw [M.subdivideLast_next_castSucc c hi, M.subdivideLast_edge_castSucc c hi,
           M.subdivideLast_edge_castSucc c hn, M.subdivideLast_v_castSucc] at hadj
@@ -166,7 +167,7 @@ theorem isSimple_of_isSimple_subdivideLast (hQ : (M.subdivideLast c).IsSimple)
 
 /-- The carrier of `M` lies in that of `M.subdivideLast c` together with `M`'s closing edge. -/
 lemma carrier_subset_subdivideLast_union :
-    M.carrier ⊆ (M.subdivideLast c).carrier ∪ segment ℝ (M.v (Fin.last M.n)) (M.v 0) := by
+    M.carrier ⊆ (M.subdivideLast c).carrier ∪ segment 𝕜 (M.v (Fin.last M.n)) (M.v 0) := by
   intro z hz
   obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hz
   by_cases hkl : k = Fin.last M.n
@@ -178,7 +179,7 @@ lemma carrier_subset_subdivideLast_union :
 two new edges `[x, c]`, `[c, y]` is `x` or `y`. -/
 lemma mem_new_edges (hQ : (M.subdivideLast c).IsSimple) {k : Fin (M.n + 1)}
     (hk : k ≠ Fin.last M.n) {z : E} (hzk : z ∈ M.edge k)
-    (hz : z ∈ segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0)) :
+    (hz : z ∈ segment 𝕜 (M.v (Fin.last M.n)) c ∪ segment 𝕜 c (M.v 0)) :
     z = M.v (Fin.last M.n) ∨ z = M.v 0 := by
   set Q := M.subdivideLast c
   rw [← M.subdivideLast_edge_castSucc c hk] at hzk
@@ -202,21 +203,21 @@ end Polygon
 
 namespace PolygonalLink
 
-variable (L : PolygonalLink ℝ E) (m : Fin L.k) (M : Polygon ℝ E) (c : E)
+variable (L : PolygonalLink 𝕜 E) (m : Fin L.k) (M : Polygon 𝕜 E) (c : E)
 
 /-- **Deleting a vertex from a link.** If component `m` of `L` is `M.subdivideLast c`, and the
 triangle `convexHull {x, y, c}` (where `[x, y]` is `M`'s closing edge) meets the link only in the
 two edges `[x, c]`, `[c, y]`, then replacing the component by `M` gives a link. -/
 noncomputable def dropLast (hm : L.comp m = M.subdivideLast c)
-    (hT : convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
-      segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0)) : PolygonalLink ℝ E :=
+    (hT : convexHull 𝕜 {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
+      segment 𝕜 (M.v (Fin.last M.n)) c ∪ segment 𝕜 c (M.v 0)) : PolygonalLink 𝕜 E :=
   have hQ : (M.subdivideLast c).IsSimple := hm ▸ L.simple m
-  have hnew : segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0) ⊆ (L.comp m).carrier := by
+  have hnew : segment 𝕜 (M.v (Fin.last M.n)) c ∪ segment 𝕜 c (M.v 0) ⊆ (L.comp m).carrier := by
     rw [hm, ← M.subdivideLast_edge_castSucc_last c, ← M.subdivideLast_edge_last c]
     exact union_subset ((M.subdivideLast c).edge_subset_carrier _)
       ((M.subdivideLast c).edge_subset_carrier _)
-  have hxy : segment ℝ (M.v (Fin.last M.n)) (M.v 0) ⊆
-      convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} :=
+  have hxy : segment 𝕜 (M.v (Fin.last M.n)) (M.v 0) ⊆
+      convexHull 𝕜 {M.v (Fin.last M.n), M.v 0, c} :=
     segment_subset_convexHull (by simp) (by simp)
   have hMs : M.IsSimple := M.isSimple_of_isSimple_subdivideLast c hQ fun k hk z ⟨hzT, hzk⟩ => by
     have hzL : z ∈ L.carrier := L.comp_carrier_subset m (by
@@ -253,8 +254,8 @@ noncomputable def dropLast (hm : L.comp m = M.subdivideLast c)
 
 /-- **Deleting a vertex is the reverse of a move.** -/
 theorem move_dropLast (hm : L.comp m = M.subdivideLast c)
-    (hT : convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
-      segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0)) :
+    (hT : convexHull 𝕜 {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
+      segment 𝕜 (M.v (Fin.last M.n)) c ∪ segment 𝕜 c (M.v 0)) :
     Move (L.dropLast m M c hm hT) L := by
   have hQ : (M.subdivideLast c).IsSimple := hm ▸ L.simple m
   set L₁ := L.dropLast m M c hm hT
@@ -263,7 +264,7 @@ theorem move_dropLast (hm : L.comp m = M.subdivideLast c)
   refine Move.delta L₁ L (Equiv.refl _) m c (fun i hi => (hL₁i i hi).symm) (by rw [hL₁m]; exact hm)
     ?_
   rw [hL₁m]
-  have hnew : segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0) ⊆ (L.comp m).carrier := by
+  have hnew : segment 𝕜 (M.v (Fin.last M.n)) c ∪ segment 𝕜 c (M.v 0) ⊆ (L.comp m).carrier := by
     rw [hm, ← M.subdivideLast_edge_castSucc_last c, ← M.subdivideLast_edge_last c]
     exact union_subset ((M.subdivideLast c).edge_subset_carrier _)
       ((M.subdivideLast c).edge_subset_carrier _)
@@ -280,8 +281,8 @@ theorem move_dropLast (hm : L.comp m = M.subdivideLast c)
           exact (M.subdivideLast c).edge_subset_carrier k.castSucc (by
             rw [M.subdivideLast_edge_castSucc c hkl]; exact hk))
         rcases M.mem_new_edges c hQ hkl hk (hT ⟨hzT, hzL⟩) with rfl | rfl
-        · exact left_mem_segment ℝ _ _
-        · exact right_mem_segment ℝ _ _
+        · exact left_mem_segment 𝕜 _ _
+        · exact right_mem_segment 𝕜 _ _
     · rw [hL₁i i him] at hi
       exfalso
       exact Set.disjoint_left.mp (L.disjoint him)
@@ -294,8 +295,8 @@ theorem move_dropLast (hm : L.comp m = M.subdivideLast c)
 
 /-- **Deleting a vertex is a Δ-equivalence.** -/
 theorem deltaEquiv_dropLast (hm : L.comp m = M.subdivideLast c)
-    (hT : convexHull ℝ {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
-      segment ℝ (M.v (Fin.last M.n)) c ∪ segment ℝ c (M.v 0)) :
+    (hT : convexHull 𝕜 {M.v (Fin.last M.n), M.v 0, c} ∩ L.carrier ⊆
+      segment 𝕜 (M.v (Fin.last M.n)) c ∪ segment 𝕜 c (M.v 0)) :
     DeltaEquiv L (L.dropLast m M c hm hT) :=
   Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ (L.move_dropLast m M c hm hT))
 

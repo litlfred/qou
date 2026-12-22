@@ -47,6 +47,17 @@ theorem geom_partial_le {h : K} (h0 : 0 ≤ h) (h1 : h < 1) (hu : IsUnit (1 - h)
     _ ≤ Ring.inverse (1 - h) * 1 := mul_le_mul_of_nonneg_left (by linarith) hinv.le
     _ = Ring.inverse (1 - h) := mul_one _
 
+/-- The same sum read backwards: `∑_{j<k} θ^{k−j} ≤ θ/(1−θ)`. -/
+theorem sum_pow_sub_le {θ : K} (h0 : 0 ≤ θ) (h1 : θ < 1) (hu : IsUnit (1 - θ)) (k : ℕ) :
+    ∑ j ∈ Finset.range k, θ ^ (k - j) ≤ θ * Ring.inverse (1 - θ) := by
+  have e : ∑ j ∈ Finset.range k, θ ^ (k - j) = θ * ∑ i ∈ Finset.range k, θ ^ i := by
+    rw [Finset.mul_sum, ← Finset.sum_range_reflect]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    have := Finset.mem_range.1 hj
+    rw [← pow_succ']; congr 1; omega
+  rw [e]
+  exact mul_le_mul_of_nonneg_left (geom_partial_le h0 h1 hu k) h0
+
 /-- **A tower with bounded coefficients moves its quantity by at most
 `C·h/(1-h)`, at every truncation order.** The bound is uniform in `n`, so no truncation
 choice evades it and no convergence question arises. -/

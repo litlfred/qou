@@ -223,6 +223,7 @@ export default chapter({
         "confinement-grading-correspondence",
         "confinement-grading-correspondence-conditional",
         "cemetery-group-emergence",
+        "cemetery-group-emergence-proof",
       ],
     }),
 

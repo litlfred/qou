@@ -13,6 +13,8 @@ is a unit; no field and no fraction. Used by `QOU/Core/BringSunsetSchur.lean` (b
 * `trilinear_isotypic_eq_zero`: an invariant trilinear form on `M` vanishes on three isotypic
   pieces (spans of images of equivariant maps) whose types have no invariants in their tensor
   product.
+* `productForm`, `productForm_invariant`: `(u, v, w) ↦ I(u v w)` for a linear functional `I` on a
+  commutative algebra, and its invariance under an algebra endomorphism that preserves `I`.
 * `trilinear_parity_eq_zero`: vanishing on three eigenvectors of an invariance operator with
   signs multiplying to `-1`.
 * `SchurTypedDatum`, `SchurTypedDatum.selection`: modes of given types and parities in a
@@ -125,6 +127,20 @@ theorem trilinear_isotypic_eq_zero {V₁ V₂ V₃ M : Type*} [AddCommGroup V₁
       (fun y'' hy'' => l3 x' hx' y'' hy'' z' hz') hy'
   exact (Submodule.span_le (p := LinearMap.ker ((T.flip y).flip z))).2
       (fun x'' hx'' => l2 x'' hx'' y hy z hz) hx
+
+/-- The trilinear form `(u, v, w) ↦ I(u v w)` of a linear functional on a commutative algebra. -/
+def productForm {A : Type*} [CommRing A] [Algebra R A] (I : A →ₗ[R] R) :
+    A →ₗ[R] A →ₗ[R] A →ₗ[R] R :=
+  ((LinearMap.mul R A).compr₂ (LinearMap.mul R A)).compr₂ (LinearMap.llcomp R A A R I)
+
+theorem productForm_apply {A : Type*} [CommRing A] [Algebra R A] (I : A →ₗ[R] R) (u v w : A) :
+    productForm I u v w = I (u * v * w) := rfl
+
+/-- **The product form is invariant under every algebra endomorphism that preserves `I`.** -/
+theorem productForm_invariant {A : Type*} [CommRing A] [Algebra R A] (I : A →ₗ[R] R)
+    (f : A →ₐ[R] A) (hf : ∀ u, I (f u) = I u) (u v w : A) :
+    productForm I (f u) (f v) (f w) = productForm I u v w := by
+  rw [productForm_apply, productForm_apply, ← map_mul, ← map_mul, hf]
 
 /-- **Reflection parity.** If a trilinear form is invariant under an operator `c` and `x, y, z`
 are `c`-eigenvectors with signs `ε₁ ε₂ ε₃ = -1`, it vanishes on them (`2` a unit). -/

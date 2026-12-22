@@ -35,6 +35,7 @@
   -- Ref: [leitner2026] QOU/OneLoopPrefactorInvariance.lean
   -- Ref: [leitner2026] computations/probes/one_loop_c_sigma_tetrahedral_probe.py
 -/
+import MathlibExt.RootsOfUnityProduct
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
@@ -43,62 +44,9 @@ namespace MathlibExt
 
 open Polynomial Complex
 
-/-- **`∏_{ζ ≠ 1}(1 - ζ) = n`** over the `n`-th roots of unity in `ℂ`.
-
-The product is over `(nthRoots n 1).erase 1`, i.e. every `n`-th root of unity
-except `1` itself, each counted once (the roots are distinct since `n ≠ 0` in
-`ℂ`, which is what `card_nthRoots_one` encodes). -/
-theorem prod_one_sub_nthRoots_erase_one {n : ℕ} (hn : n ≠ 0) :
-    (Multiset.map (fun a : ℂ => 1 - a)
-        ((Polynomial.nthRoots n (1 : ℂ)).erase 1)).prod = (n : ℂ) := by
-  have hζ : IsPrimitiveRoot (Complex.exp (2 * (Real.pi : ℂ) * Complex.I / n)) n :=
-    Complex.isPrimitiveRoot_exp n hn
-  set p : ℂ[X] := X ^ n - C 1 with hp
-  have hmonic : p.Monic := Polynomial.monic_X_pow_sub_C (1 : ℂ) hn
-  have hroots : p.roots = Polynomial.nthRoots n (1 : ℂ) := rfl
-  have hdeg : p.natDegree = n := by
-    simpa [hp] using Polynomial.natDegree_X_pow_sub_C (R := ℂ) (r := (1 : ℂ)) (n := n)
-  have hcard : p.roots.card = p.natDegree := by
-    rw [hroots, hdeg]; exact hζ.card_nthRoots_one
-  have hfact : (Multiset.map (fun a : ℂ => X - C a) p.roots).prod = p :=
-    Polynomial.prod_multiset_X_sub_C_of_monic_of_roots_card_eq hmonic hcard
-  have hmem : (1 : ℂ) ∈ p.roots := by
-    rw [hroots, Polynomial.mem_nthRoots (Nat.pos_of_ne_zero hn)]
-    exact one_pow n
-  have key := Polynomial.eval_multiset_prod_X_sub_C_derivative hmem
-  rw [hfact] at key
-  rw [hroots] at key
-  rw [← key, hp]
-  simp [Polynomial.derivative_X_pow]
-
-/-- **`∏_{j=1}^{n-1}(1 - ζ^j) = n`** for a primitive `n`-th root of unity `ζ`.
-
-The index conversion needs no injectivity: `Multiset.map_erase_of_mem` holds for
-any `f`, because multiset `erase` removes a single occurrence. -/
-theorem prod_one_sub_zeta_pow {n : ℕ} (hn : n ≠ 0) {ζ : ℂ}
-    (hζ : IsPrimitiveRoot ζ n) :
-    ∏ j ∈ Finset.Ico 1 n, (1 - ζ ^ j) = (n : ℂ) := by
-  have h := prod_one_sub_nthRoots_erase_one hn
-  have hmap : Polynomial.nthRoots n (1 : ℂ)
-      = Multiset.map (fun j => ζ ^ j) (Multiset.range n) := by
-    simpa using hζ.nthRoots_eq (α := (1 : ℂ)) (a := (1 : ℂ)) (one_pow n)
-  have h0 : (0 : ℕ) ∈ Multiset.range n := by
-    simp [Nat.pos_of_ne_zero hn]
-  have herase : (Polynomial.nthRoots n (1 : ℂ)).erase 1
-      = Multiset.map (fun j => ζ ^ j) ((Multiset.range n).erase 0) := by
-    rw [hmap, Multiset.map_erase_of_mem _ _ h0]
-    simp
-  rw [herase, Multiset.map_map] at h
-  have hidx : (Finset.Ico 1 n).val = (Multiset.range n).erase 0 := by
-    have : (Finset.range n).erase 0 = Finset.Ico 1 n := by
-      ext j; simp [Finset.mem_erase, Finset.mem_Ico]; omega
-    rw [← this]; rfl
-  rw [Finset.prod_eq_multiset_prod, hidx]
-  simpa [Function.comp] using h
-
 /-- **`∏_{j=1}^{n-1} 2 sin(jπ/n) = n`.**
 
-The real form, obtained from `prod_one_sub_zeta_pow` at `ζ = e^{2πi/n}` by
+The real form, obtained from `RootsOfUnityProduct.prod_one_sub_pow_eq` at `ζ = e^{2πi/n}` by
 taking norms, using `‖1 - e^{iθ}‖ = 2 sin(θ/2)` on `(0, 2π)`.
 
 At `k = n-1` this is `s_{n-1} = -log n` for
@@ -148,7 +96,7 @@ theorem prod_two_sin_pi_div (n : ℕ) (hn : n ≠ 0) :
       = ∏ j ∈ Finset.Ico 1 n, ‖1 - ζ ^ j‖ := by
         exact (Finset.prod_congr rfl hfac).symm
     _ = ‖∏ j ∈ Finset.Ico 1 n, (1 - ζ ^ j)‖ := (norm_prod _ _).symm
-    _ = ‖(n : ℂ)‖ := by rw [prod_one_sub_zeta_pow hn hζ]
+    _ = ‖(n : ℂ)‖ := by rw [RootsOfUnityProduct.prod_one_sub_pow_eq (Nat.pos_of_ne_zero hn) hζ]
     _ = (n : ℝ) := by simp
 
 end MathlibExt

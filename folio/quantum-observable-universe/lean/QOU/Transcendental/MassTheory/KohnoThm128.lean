@@ -5,6 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Algebra.Lie.Subalgebra
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import QOU.Core.KohnoThm128Algebra
+import QOU.Core.KohnoThm128Tq
 
 /-!
 # Kohno, Theorem 1.2.8: KZ monodromy is Jimbo's R-matrix representation
@@ -87,7 +88,10 @@ all solutions (they exist and are unique; not re-proved here).
 ## Where the proofs live
 
 Archimedean step: T2 `qK_zero`. The abstract two-strand intertwiner (`invol`, `invol_sq`,
-`intertwine`) is in `QOU.Core.KohnoThm128Algebra`. The remaining five analytic statements are
+`intertwine`) is in `QOU.Core.KohnoThm128Algebra`. Kohno's `T(q)` with its coordinate
+lemmas (`kohnoT`, `K0`–`K2`, `kohnoT_lin`, `rev2`, `kohnoT_eq_rCheckN`, `kohnoT_sq`, `kohnoT_one`,
+`siteProd`, `multiDiag`, `cartanK`, `Tsite`, `Tsite_lin`) is in `QOU.Core.KohnoThm128Tq`
+(owner card 2026-12-22). The remaining five analytic statements are
 one per module in the `KohnoThm128/` chain, ending at `kohnoTypeA_two`; import
 `QOU.Transcendental.MassTheory.KohnoThm128.KohnoTypeATwo` for all of them.
 -/
@@ -100,93 +104,6 @@ open _root_.KZHolonomy QOU.Mass.KohnoAssemblyGL QOU.MathlibExt.Braid
 open QOU.Mass.KZTwoStrandHecke (eP eM)
 
 variable {d : ℕ}
-
-/-! ## Kohno's `T(q)` for `sl(d)`, eq. (1.2.9) -/
-
-/-- `T(q) = Σ_α E_αα ⊗ E_αα + q Σ_{α≠β} E_αβ ⊗ E_βα + (1 − q²) Σ_{α>β} E_αα ⊗ E_ββ`. -/
-def kohnoT (q : ℂ) : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=
-  Matrix.of fun a b =>
-    (if a = b ∧ a.1 = a.2 then 1 else 0) + (if a.1 ≠ a.2 ∧ b = (a.2, a.1) then q else 0) +
-      (if a = b ∧ a.2 < a.1 then 1 - q ^ 2 else 0)
-
-/-- The three constant matrices of `T(q) = K₀ + q K₁ + (1 − q²) K₂`. -/
-def K0 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=
-  Matrix.of fun a b => if a = b ∧ a.1 = a.2 then 1 else 0
-def K1 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=
-  Matrix.of fun a b => if a.1 ≠ a.2 ∧ b = (a.2, a.1) then 1 else 0
-def K2 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ :=
-  Matrix.of fun a b => if a = b ∧ a.2 < a.1 then 1 else 0
-
-theorem kohnoT_lin (q : ℂ) : kohnoT (d := d) q = K0 + q • K1 + (1 - q ^ 2) • K2 := by
-  ext a b
-  simp only [kohnoT, K0, K1, K2, of_apply, add_apply, smul_apply, smul_eq_mul, mul_ite,
-    mul_one, mul_zero]
-
-/-- Reversal of the order of `Fin d`, on both tensor factors. -/
-def rev2 : Fin d × Fin d ≃ Fin d × Fin d := Equiv.prodCongr Fin.revPerm Fin.revPerm
-
-/-- **(1.2.9) against the corpus's Jimbo matrix.** `T(q) = q · Ř^{rev}(q⁻¹)`. -/
-theorem kohnoT_eq_rCheckN {q : ℂ} (hq : q ≠ 0) :
-    kohnoT (d := d) q = q • (rCheckN (d := d) q⁻¹ q).submatrix rev2 rev2 := by
-  ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [kohnoT, of_apply, smul_apply, submatrix_apply, rCheckN_apply, rev2,
-    Equiv.prodCongr_apply, Prod.map, Fin.revPerm_apply, Prod.mk.injEq, Fin.rev_inj,
-    Fin.rev_lt_rev, smul_eq_mul, ne_eq]
-  by_cases hab : a1 = b1 ∧ a2 = b2
-  · obtain ⟨rfl, rfl⟩ := hab
-    rcases lt_trichotomy a1 a2 with h | rfl | h
-    · simp [h.ne, not_lt.mpr h.le]
-    · simp [hq]
-    · simp [h.ne', h, mul_sub, hq]; ring
-  · by_cases hc : a1 = b2 ∧ a2 = b1
-    · obtain ⟨rfl, rfl⟩ := hc
-      have hne : a1 ≠ a2 := fun h => hab ⟨h, h.symm⟩
-      simp [hne, hne.symm]
-    · have hc' : ¬ (b1 = a2 ∧ b2 = a1) := fun h => hc ⟨h.2.symm, h.1.symm⟩
-      rw [if_neg (show ¬((a1 = b1 ∧ a2 = b2) ∧ a1 = a2) from fun h => hab h.1),
-        if_neg (show ¬(¬a1 = a2 ∧ b1 = a2 ∧ b2 = a1) from fun h => hc' h.2),
-        if_neg (show ¬((a1 = b1 ∧ a2 = b2) ∧ a2 < a1) from fun h => hab h.1), if_neg hab,
-        if_neg hc]
-      simp
-
-/-- **The Hecke relation** `T² = (1 − q²) T + q²`. -/
-theorem kohnoT_sq {q : ℂ} (hq : q ≠ 0) :
-    kohnoT (d := d) q * kohnoT q = (1 - q ^ 2) • kohnoT q + q ^ 2 • 1 := by
-  have hR := rCheckN_sq (d := d) q⁻¹ q (inv_mul_cancel₀ hq)
-  set S := (rCheckN (d := d) q⁻¹ q).submatrix rev2 rev2 with hSdef
-  have hs : S * S = (q⁻¹ - q) • S + 1 := by
-    calc S * S = ((q⁻¹ - q) • rCheckN (d := d) q⁻¹ q + 1).submatrix rev2 rev2 := by
-          rw [hSdef, submatrix_mul_equiv, hR]
-      _ = (q⁻¹ - q) • S + (1 : Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ).submatrix rev2 rev2 :=
-          rfl
-      _ = (q⁻¹ - q) • S + 1 := by rw [submatrix_one_equiv]
-  rw [kohnoT_eq_rCheckN hq, smul_mul_smul_comm, hs, smul_add, smul_smul, smul_smul]
-  have e : q * q * (q⁻¹ - q) = (1 - q ^ 2) * q := by field_simp
-  rw [e, sq]
-
-/-- `T(1)` is the flip, i.e. the corpus's `Ř(1)`. -/
-theorem kohnoT_one : kohnoT (d := d) 1 = rCheckN 1 1 := by
-  rw [kohnoT_eq_rCheckN one_ne_zero, inv_one, one_smul]
-  ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [submatrix_apply, rCheckN_one_apply, rev2, Equiv.prodCongr_apply, Prod.map,
-    Fin.revPerm_apply, Prod.mk.injEq, Fin.rev_inj]
-
-/-! ## The `U_q(sl_d)` diagonal action -/
-
-/-- The tensor product `A_0 ⊗ ⋯ ⊗ A_{n−1}` on `(ℂ^d)^{⊗n}`. -/
-def siteProd {n : ℕ} (A : Fin n → Matrix (Fin d) (Fin d) ℂ) :
-    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=
-  Matrix.of fun a b => ∏ k, A k (a k) (b k)
-
-/-- Kohno's multi-diagonal map, `Δ^{(n)}(X) = Σ_k K ⊗ ⋯ ⊗ K ⊗ X ⊗ K⁻¹ ⊗ ⋯ ⊗ K⁻¹`
-(`X` at site `k`), from `Δ(X) = X ⊗ K⁻¹ + K ⊗ X`, `K = q^{h/2}`. -/
-noncomputable def multiDiag {n : ℕ} (K Kinv X : Matrix (Fin d) (Fin d) ℂ) :
-    Matrix (Fin n → Fin d) (Fin n → Fin d) ℂ :=
-  ∑ k : Fin n, siteProd fun l => if l < k then K else if l = k then X else Kinv
-
-/-- `q^{h_i/2} = diag(s^{h_i})`, `s² = q`, `h_i = E_ii − E_{i+1,i+1}`. -/
-noncomputable def cartanK (s : ℂ) (i : Fin d) (hi : (i : ℕ) + 1 < d) : Matrix (Fin d) (Fin d) ℂ :=
-  Matrix.diagonal fun a => if a = i then s else if (a : ℕ) = i + 1 then s⁻¹ else 1
 
 /-- **Kohno, Thm 1.2.8, `U_q` clause, type A.** `T_{j,j+1}(q)` commutes with
 `Δ^{(n)}(e_i)`, `Δ^{(n)}(f_i)`, `Δ^{(n)}(q^{h_i/2})` on `(ℂ^d)^{⊗(N+1)}`, `e_i = E_{i,i+1}`,
@@ -216,10 +133,6 @@ noncomputable def qK (κ : ℂ) : ℂ := Complex.exp (-(2 * κ * (Real.pi * I)))
 noncomputable def scal (d : ℕ) (κ : ℂ) : ℂ :=
   Complex.exp (2 * κ * (Real.pi * I) * (1 - 1 / (d : ℂ)))
 
-/-- `T(q)` on the sites `j, j+1` of `(ℂ^d)^{⊗(N+1)}`. -/
-def Tsite (N : ℕ) (j : Fin N) (q : ℂ) : MatN d N :=
-  embedPair j.castSucc j.succ (kohnoT (d := d) q)
-
 /-- **Kohno, Thm 1.2.8, conjugacy clause, type A (`𝔤 = sl(d)`, vector representation).**
 There are `ε > 0` and `U : ℂ → End((ℂ^d)^{⊗(N+1)})`, analytic and invertible on `|κ| < ε`, with
 `U(κ) θ_κ(σ_j) = e^{2πiκ(1−1/d)} T_{j,j+1}(e^{−2πiκ}) U(κ)` for every `j`, where `θ_κ` is the KZ
@@ -246,12 +159,6 @@ lemma qK_zero : qK 0 = 1 := by simp [qK]
 noncomputable def U2 (d : ℕ) (κ : ℂ) : MatN d 1 :=
   1 + invol (qK κ) (Tsite (d := d) 1 0 (qK κ)) *
     (permRepN (R := ℂ) (d := d) (k := 2) (adjSwap (0 : Fin 1)))
-
-lemma Tsite_lin (q : ℂ) :
-    Tsite (d := d) 1 0 q = embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K0 +
-      q • embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K1 +
-      (1 - q ^ 2) • embedPair (0 : Fin 1).castSucc (0 : Fin 1).succ K2 := by
-  rw [Tsite, kohnoT_lin, embedPair_add, embedPair_add, embedPair_smul, embedPair_smul]
 
 /-! ## Types B, C, D, over a foundation -/
 

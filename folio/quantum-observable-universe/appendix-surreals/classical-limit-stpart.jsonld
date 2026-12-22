@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
+  "foreshadows": [
+    "papers/quantum-observable-universe/blocks/def-standard-part-functor"
+  ],
   "cites": [
     "references/robinson1966",
     "references/berarducci-mantova2018"

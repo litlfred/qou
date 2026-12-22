@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-21T11:28:02.443209+00:00",
-  "commitSha": "91019a95189fe29cb057ee9a090223cedd496f40",
+  "computedAt": "2026-12-22T17:07:11.456951+00:00",
+  "commitSha": "9e9c1d8018b61f40f07ffe1fb2322a25e16dcd7e",
   "assertions": [
     {
       "name": "eq1_2_base_case_m1_p1_recovers_4_1_habiro_tail",
@@ -72,15 +72,15 @@
       "computed": "True",
       "expected": "True",
       "passed": true,
-      "source": "Amphichiral 8_3 = K(2,-2) has A_0 = 0.9912608787... != pi^2/5 (quartic saddle leaves Q*pi^2)"
+      "source": "Amphichiral 8_3 = K(2,-2) has A_0 = 0.9677197625... != pi^2/5 (saddle value, matched to 0.01 by the extrapolated discrete minimal terms; no PSLQ relation to pi^2 up to 1e4)"
     }
   ],
   "allPassed": true,
   "durationMs": 4,
   "computation": "qbeta-double-twist-lovejoy-osburn",
   "scriptFile": "qbeta_double_twist_lovejoy_osburn_probe.py",
-  "scriptHash": "f2d27b5d7af3",
-  "scriptCommitSha": "ec9b041c0b7560eb54a92535c115a78dbc2e5b8d",
+  "scriptHash": "90bc9cb4b286",
+  "scriptCommitSha": "1211a96444941194026ba0b3acce7b0cb0824144",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -100,7 +100,7 @@
     ],
     "reproduce": "python3 -u computations/probes/qbeta_double_twist_lovejoy_osburn_probe.py"
   },
-  "description": "80-dps cross-check of Lovejoy & Osburn [lovejoy-osburn] (library/cjdoubletwistfinal/cJdoubletwistfinal.pdf, Thms. 1.1–1.2 & Cors. 1.3–1.4) at prop:habiro-tail-archimedean-action (bean qou-9zcl). Verifies root-of-unity duality across double-twist knots, proves the bar-conjugation symmetry C_{K(m,-p),n}(1/q) = C_{K(p,-m),n}(q) making all amphichiral K(m,-m) tails strictly bar-even, and shows that A_0 = pi^2/5 is unique to m=p=1 (4_1), with K(2,-1) on q>1 yielding an exact Q(sqrt(2)) dilogarithm action pi^2/8 while K(1,-2) on q>1 (1.643323...) and amphichiral 8_3 = K(2,-2) (0.991261...) leave Q*pi^2.",
+  "description": "80-dps cross-check of Lovejoy & Osburn [lovejoy-osburn] (library/cjdoubletwistfinal/cJdoubletwistfinal.pdf, Thms. 1.1–1.2 & Cors. 1.3–1.4) at prop:habiro-tail-archimedean-action (bean qou-9zcl). Verifies root-of-unity duality across double-twist knots, proves the bar-conjugation symmetry C_{K(m,-p),n}(1/q) = C_{K(p,-m),n}(q) making all amphichiral K(m,-m) tails strictly bar-even, and shows that A_0 = pi^2/5 is unique to m=p=1 (4_1), with K(2,-1) on q>1 yielding an exact Q(sqrt(2)) dilogarithm action pi^2/8 while K(1,-2) on q>1 (1.573185...) and amphichiral 8_3 = K(2,-2) (0.967719...) have no integer relation to pi^2 up to 10^4.",
   "contentBlock": "prop:habiro-tail-archimedean-action",
   "data": {
     "q0_proton_pin": "1.10997858275138080759166909561076887987449912187357873607281",
@@ -137,22 +137,29 @@
         ]
       },
       "K1_neg2_6_1_pos_ray": {
-        "u_star": "0.574317807553482440812560361025313583915369594114406616187804",
-        "A0": "1.64332316588828711216518929946594709593123958733850866159610",
-        "A0_over_pi2": "0.166503448274675036187013654631648795263466975783750406799029",
+        "u_star": "0.843598722968885539536152292203634899376069677232199388027191",
+        "A0": "1.57318598902761575110516896180065168856721756127572093672251",
+        "A0_over_pi2": "0.159397066497819829830143387972551411565077187216268391617758",
         "pslq_vs_pi2_norm_1e4": null,
+        "discrete_t_010_005_0025": [
+          "1.20900274919912490138337670698016597605366114671342629807836",
+          "1.35612537566877594131984846425013413010863205420155869669769",
+          "1.44757062262301916931204297050435042302561124685951884794120"
+        ],
+        "discrete_extrapolated": "1.57478373701609781335215473199703114772157791734526690305238",
         "geometric_vol_over_pi": "1.00712077527549239542300201298176260652914605735939923368418"
       },
       "K2_neg2_8_3": {
-        "u_star": "0.380615313870186513498024991053675772322199625186502534843608",
-        "A0": "0.991260878719627008884049403766826061927673834298559963397831",
-        "A0_over_pi2": "0.100435725530216437615150289004947932115080618775767947753052",
+        "u_star": "0.455673233586643294136408607983923813628753014612256097771985",
+        "A0": "0.967719762501441379045036688958498638592319401740422627554797",
+        "A0_over_pi2": "0.0980505117707280353573706960232180123318900524928125165383385",
         "pslq_vs_pi2_norm_1e4": null,
         "discrete_t_010_005_0025": [
           "0.623067376576612641124044773563425728740015492888037391953645",
           "0.759080874098235800907184606138020412359387923294750549875925",
           "0.846314797725469530044496660093342780416845620441702795186917"
         ],
+        "discrete_extrapolated": "0.972003071085547557673292989384715200969846281475846373197615",
         "geometric_vol_over_pi": "1.66752493987798526373069267324456369992778410473016608158378"
       }
     }

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-07T13:47:34.634052+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-22T17:53:06.743254+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "T4_algebraic_sign_partition_dominant",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 21,
   "computation": "proton-wedderburn-block-diagnostic",
   "scriptFile": "proton_wedderburn_block_diagnostic.py",
   "scriptHash": "1df19fad2526",
-  "scriptCommitSha": "d27b00274555af33d374d2929cab883aa273ee9d",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,12 +34,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/proton_wedderburn_block_diagnostic.py"
+    ],
+    "reproduce": "python3 -u computations/proton_wedderburn_block_diagnostic.py"
   },
   "description": "Per-Wedderburn-block decomposition of proton 6-term mass formula. T4 is dominated by sign partition (1,1,1) at 82% (ALGEBRAIC, crystal-visible — confirms PR #1289 rectangular λ* conjecture for A=1).  T1 is spread (33%/49%/18% across (3)/(2,1)/(1,1,1)).  ρ_K ≈ 1724 factor matches GEOMETRIC scaling Vol(𝓑₃)/ℏ_q² × linking_weight. Mixed structure: algebraic + geometric layers.",
   "parameters": {
@@ -98,7 +107,7 @@
     "lean_uniqueness_ref": {
       "nucleus": "proton",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },

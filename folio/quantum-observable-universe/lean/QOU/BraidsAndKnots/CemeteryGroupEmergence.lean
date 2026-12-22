@@ -92,8 +92,10 @@ theorem killSwitch_zero_mul
     (bean `qou-fngs`). Nothing consumed it: the class has no users outside this
     file.
 
-    **Still open:** `conj:cemetery-group-emergence` — that `Z_n = ker τ` is
-    monotone under crystal extension for a `τ` that is not identically zero. -/
+    **Superseded:** with `def:cemetery-group` refined to `τ` vanishing on every
+    residue sequence, `prop:cemetery-group-emergence` is proved for induction
+    products in `QOU.BraidsAndKnots.CemeteryGroupInduction`; the coarse kernel
+    `ker τ` is not closed under induction (`coarse_kernel_not_closed`). -/
 def canonical (R : Type u) [CommRing R] (q : R)
     [C : CrystalGraphRealization R q] : CemeteryGroupEmergence R q where
   inCemetery v := ∃ T : C.NormalForm, C.nodeOf T = v

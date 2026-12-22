@@ -217,3 +217,46 @@ def chi_all_lambda_window(word, n: int, *, dps: int = 50, q=None,
             continue
         out[shape] += a
     return dict(out)
+
+
+def chi_laurents_window(word, n: int, *, bits: int = 64) -> dict:
+    """`{lambda |- n: [(degree, coefficient), ...]}`, exact in `Z[q, q^-1]`.
+
+    `word` is a list of `(sign, generator)` with 1-based generators, the format of
+    `pyhecke_native.chi_lambdas_via_gp`. Degrees are in `q`; that function counts
+    them in `q^(1/2)`, so its degrees are twice these.
+
+    One exact evaluation is enough. For a word of `L` letters every degree lies in
+    `[-L, L]`, so `B^L chi(B)` is an integer, and its balanced base-`B` digits are
+    the coefficients as soon as each is below `B/2` in size. The digits are read at
+    `B = 2^bits` and again at `B = 2^(2 bits)`, and the two readings must agree. If
+    they agree and are still wrong, the error polynomial has integer coefficients
+    and the root `2^(2 bits)`, so by Cauchy's root bound one of its coefficients
+    is at least `2^(2 bits) - 1` in size.
+    """
+    L = len(word)
+    readings = []
+    for k in (bits, 2 * bits):
+        base = 1 << k
+        q = Fraction(base)
+        h = q - 1 / q
+        letters = [(1, Fraction(0) if s > 0 else -h, g - 1) for s, g in word]
+        out = {}
+        for lam, v in chi_all_lambda_window(letters, n, q=q).items():
+            v = v * base ** L
+            if v.denominator != 1:
+                raise ArithmeticError(f"chi^{lam} is not in Z[q, 1/q] with degree >= -{L}")
+            x, d, digits = v.numerator, -L, []
+            while x:
+                c = x % base
+                if c >= base // 2:
+                    c -= base
+                if c:
+                    digits.append((d, c))
+                x = (x - c) // base
+                d += 1
+            out[tuple(lam)] = digits
+        readings.append(out)
+    if readings[0] != readings[1]:
+        raise ArithmeticError(f"coefficients do not fit in {bits} bits")
+    return readings[1]
