@@ -73,3 +73,6 @@ candidate lists, so each verdict below comes from reading the statement, its hyp
 First batch: PR #17668 (issue #17667, DR-1846), waits for PR #17515. Second batch: moved to branch
 `claude/project-thread-e5cdx0-assumed-lean-2`, head 5302376b96, no PR until the owner answers card
 cmsg_01H9cBvdoT3vcjHkS7QAyTqg3W1ZaqBCCLE4wNq7sKASkb.
+
+### 2026-12-22, second tap (22:18:43Z, "Merge, retire old files")
+Both batches are now in PR #17668 (DR-1962, DR-1963), stacked on PR #17515 (DR-1961). Close this bean when #17668 merges.
