@@ -88,3 +88,8 @@ First piece of M3d written on `claude/homology-directed-union-2026-12-22`, stack
 8. Comparison of K_n(O_F) and K_n(F) (M3e): localization sequence and Quillen's finite-field computation. A year or more.
 
 The next piece that can start is item 1.
+
+**2026-12-22, later. Item 1 of the list above (transfer) is written** on `claude/homology-transfer-2026-12-22`, stacked on `claude/homology-directed-union-2026-12-22`; no PR until the owner answers a card.
+
+- `MathlibExt/GroupHomologyTransfer.lean`: for S of finite index in G and any representation A over any commutative ring k, the transfer H_n(G;A) -> H_n(S;A), with cor(tr x) = [G:S] x. Corollaries: corestriction is onto when the index is invertible in k; the order of a finite group kills its homology in positive degrees, and the homology vanishes when the order is invertible.
+- Not done: the double coset formula, tr after cor for a normal subgroup (the identification of H_n(G;Q) with the coinvariants of H_n(S;Q)), and naturality of the transfer.
