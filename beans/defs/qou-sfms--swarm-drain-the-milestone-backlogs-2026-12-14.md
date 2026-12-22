@@ -1,6 +1,5 @@
 ---
 # qou-sfms
-$schema: bean/1.0.0
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
 status: in-progress
 type: task
@@ -9,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T20:51:30Z
+updated_at: 2026-12-22T21:11:09Z
 parent: qou-swrm
 ---
 
@@ -631,3 +630,7 @@ qou-s8gi (6_1 recursion) and qou-fl77 (Tait edge weight) both proved; one owner 
 PR #17444 merged. PR #17630 (dilogarithm theorem) with the merge steward. Approved and waiting for the branch: counterexample proposition + shell-conjecture fix; 6_1 recursion + Tait weight (#17575); pi^2/(4n) curve area, proved in Lean for every real n > 1 (#17606).
 
 2026-12-22: thread "Clear stalled milestone items, part 2": PRs 17495 and 17629 in the merge queue; third strangler batch and qou-9c5t kernels done on branches, one owner card open for both.
+
+
+
+2026-12-22 21:12Z heartbeat: 1,703 open; stabilization tree 142; cited-result Lean beans 36. The other swarm has 21 ready PRs: 10 new (17643, 17641, 17639, 17638, 17635, 17634, 17632, 17631, 17627, 17621, 17609) and the rest still waiting. Checks move to every 3 h until thread messaging resets at 09:18Z.
