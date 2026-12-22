@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-formalisation
 created_at: 2026-12-22T22:08:00Z
-updated_at: 2026-12-22T22:08:00Z
+updated_at: 2026-12-22T22:03:04Z
 parent: qou-a30t
 ---
 
@@ -17,3 +17,5 @@ parent: qou-a30t
 Plan: prove `[m]_q / m <= 1 / (1 - h^2 (m^2 - 1) / 24)` by comparing recurrences, then the q-factorial bound for every k with h^2 k (k+1) (2k+1) <= 108, and the weight bound for h^2 k <= 4. The classes go; nothing outside the file uses them. No paper text changes.
 
 Claimed by thread "Prove cited information and knot results in Lean".
+
+Proved with standard axioms: `qFact_ratio_bound_of_small` (every k with h^2 k(k+1)(2k+1) <= 108) and `wedderburn_weight_perturbation` (h^2 k <= 4); both classes removed. Patch in round5/q-factorial-bound; goes on the next card.
