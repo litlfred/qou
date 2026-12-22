@@ -2,14 +2,14 @@
 # qou-rc4t
 $schema: bean/1.0.0
 title: 'Constructive: real-closed (Tarski) route for finite-N comparisons'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - constructive
     - volume-conjecture
 created_at: 2026-11-27T17:25:00Z
-updated_at: 2026-11-29T10:24:07Z
+updated_at: 2026-12-22T16:21:10Z
 parent: qou-dk7p
 ---
 
@@ -49,3 +49,5 @@ Still open: Bernstein completeness proof; locatedness without the bounds hypothe
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+_2026-12-22T16:21:10Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
