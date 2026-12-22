@@ -2,7 +2,7 @@
 # qou-tbas
 $schema: bean/1.0.0
 title: 'Strengthen the Lean of prop:quantum-universe-exists beyond the trivial witness'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-22T15:08:24Z
@@ -16,3 +16,5 @@ The Lean witness (QOU.QuantumUniverse.exists_instance) is R-Mod with A = 1, whic
 
 ## Done when
 The Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.
+
+Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)": witness with A = functions on a two-element set, over every non-trivial commutative ring.

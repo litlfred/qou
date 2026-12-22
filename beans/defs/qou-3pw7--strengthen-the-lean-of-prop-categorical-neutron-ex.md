@@ -18,3 +18,5 @@ The Lean (QOU.CategoricalNeutron.exists_in_hecke) proves only that the Borromean
 The Lean statement proves what the original title claimed, or the owner accepts the narrowed scope as final. Any math PR goes through an owner card first.
 
 Claimed 2026-12-22 by thread "Work the backlog, lane 1 of 3 (evening)": read the weights through the weight spaces (2,1) and (1,2) of V^{x3}.
+
+2026-12-22: proved on branch `claude/neutron-strand-labels` (`QOU.CategoricalNeutron.exists_labelled`); waits for an owner card.
