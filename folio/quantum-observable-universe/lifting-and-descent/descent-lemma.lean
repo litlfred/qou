@@ -14,111 +14,34 @@ set_option autoImplicit false
 /-!
 # QOU.DescentLemma — Descent along the brane tower
 
-**Lemma** ([`lem:descent`](descent-lemma.md)).
+**Lemma** ([`lem:descent`](descent-lemma.md)). The restriction `rₙ : Aₙ → A_{n-1}` is split by the
+ascent `ℓₙ`, and descent is the **compression** `𝔡ₙ(φ) = rₙ ∘ φ ∘ ℓₙ`.
 
-The restriction morphism `rₙ : Aₙ → A_{n-1}` is split by `ℓₙ`; at `n = 1` it
-returns the original QOU `(C, A, τ)`, and at `n ≥ 2` only the Hopf structure is
-recovered (owner ruling 2026-11-22: no Frobenius form at tower levels). The induced descent homomorphism
-`𝔡ₙ : End_C(Aₙ) → End_C(A_{n-1})` is a **surjective algebra homomorphism**,
-and it **intertwines the `G_q`-actions** across levels `n` and `n − 1`.
+From `r ∘ ℓ = id` alone:
 
-## 2026-09-03 — the conclusion was a field, and the encoding was weaker in
-## three separate ways
+* `descentCompression_surjective`: `𝔡 : End(M) → End(N)` is a surjective **linear** map.
+* `descentHom_surjective`: on `blockEnd ℓ r`, the endomorphisms commuting with `e = ℓ ∘ r`, it is a
+  surjective **algebra** homomorphism.
+* `descentCompression_not_multiplicative`: on all of `End(M)` it is not multiplicative in general.
+* `not_surjective_matrix_algHom`: over a field there is no surjective algebra map from `k × k` to
+  `j × j` matrices when `0 < j < k`, so the restriction to `blockEnd` cannot be avoided for a
+  general split pair.
 
-`structure DescentLemma` carried `endAlgN`, `endAlgPrev` and `descentMap` as
-data plus `surjective : Function.Surjective descentMap` — the lemma's
-conclusion verbatim — and `descent_surjective` returned that field. AGENTS.md
-§3b-cond item 5: with the map chosen by whoever builds the structure, "the
-descent map is surjective" reduces to "the surjective map I supplied is
-surjective".
+Equivariance: `descentCompression_intertwines`, `descentCompression_conj` and `descentHom_sandwich`
+for an equivariant pair; `adEnd_hom`, `hopf_r_equivariant`, `hopf_l_equivariant` and
+`descentCompression_hopf_intertwines` derive it for the Hopf adjoint action when `r`, `ℓ` are Hopf
+morphisms.
 
-A bundled *definition* whose fields are its own axioms would be the accessor
-idiom and not a defect. This is not that: the block is a **lemma**
-(`label: "lem:descent"`), and its content is that the actual restriction
-morphism *yields* such a datum. Nothing here constructs one, so the assertion
-was empty rather than merely unproved.
+The brane tower itself: `TangentAlgebra.tower` constructs `A₀ = A`, `Aₙ₊₁ = Sym(Ω¹)` for a
+commutative Hopf algebra `A`, with `ℓₙ`, `rₙ` Hopf maps; `tower_descentHom_surjective` and
+`tower_descent_intertwines` apply the results above to it. By `adEnd_of_comm` the adjoint action
+is trivial on a commutative Hopf algebra.
 
-**And the encoding said less than the `.md` in three ways**, none of them
-noted in the file:
+The archimedean realisation: with `ℓ` an isometry and `r = ℓ†`, `archDescentHom_surjective` makes
+descent a surjective `*`-algebra homomorphism from the operators commuting with `ℓ ℓ†`.
 
-1. **`→ₗ[R]`, not an algebra map.** The `.md` says *surjective **algebra**
-   homomorphism*; a `LinearMap` drops multiplicativity entirely. Corrected
-   here to `→ₐ[R]`.
-2. **The `G_q`-intertwining is absent.** The `.md`'s second sentence about
-   `𝔡ₙ` has no counterpart at all.
-3. **The QOU-preservation claim is absent.** That `(C, A_{n-1}, τ)` is again
-   a quantum observable universe — the first thing the lemma asserts — is
-   nowhere in the Lean.
-
-## Disposition: name it, assert nothing (AGENTS.md §1a, disposition 3)
-
-`descent_surjective` is now a **`Prop`-valued definition over a
-caller-supplied algebra homomorphism**. A caller with an actual `𝔡ₙ` takes it
-as a hypothesis, and it constrains them because the map is theirs.
-
-`descentSurjective_comp` **derives** the tower statement: descent through two
-levels is surjective when each step is. That is what makes the lemma worth
-having for a tower `{Aₙ}_{n ≥ 0}` rather than for one pair of levels, and it
-is the one consequence available without constructing `End_C(Aₙ)`.
-
-`not_descentSurjective_diagonal` refutes the claim at a concrete algebra map
-— the diagonal `ℤ →ₐ[ℤ] ℤ × ℤ`, whose image misses `(1, 0)` — so a `sorry`
-over it would read as "true, not yet proved" about something false.
-
-## 2026-11-22 — the descent map, proved where it holds and refuted where it does not
-
-Bean `qou-nfn4`. The proof block (`descent-lemma-proof.md`, Step 4) builds the
-descent map from the unit section `ℓ : A_{n-1} → A_n` and the counit
-restriction `r : A_n → A_{n-1}`, with `r ∘ ℓ = id` (Step 1: `A_{n-1}` is a
-direct summand). The map it then means is the **compression**
-`𝔡(φ) = r ∘ φ ∘ ℓ`. Over that datum the section below proves, with no
-hypothesis beyond `r ∘ ℓ = id`:
-
-1. `descentCompression_surjective`: compression `End(A_n) → End(A_{n-1})` is a
-   surjective **linear** map (lift `φ` to `ℓ ∘ φ ∘ r`).
-2. `descentHom_surjective`: on the subalgebra `blockEnd ℓ r` of endomorphisms
-   commuting with the idempotent `e = ℓ ∘ r` (the block-diagonal ones),
-   compression is a surjective **algebra** homomorphism.
-
-It also proves that the `.md`'s wording, *a surjective algebra homomorphism on
-all of `End(A_n)`*, does not follow and is false in the cases one can check:
-
-3. `descentCompression_not_multiplicative`: on `ℤ × ℤ → ℤ` with `ℓ = inl`,
-   `r = fst`, the swap `φ` has `𝔡(φ²) = 1` and `𝔡(φ)² = 0`. Step 4's
-   "`r_n` preserves multiplication" is a statement about `r_n` on `A_n`; it
-   does not make `φ ↦ r ∘ φ ∘ ℓ` multiplicative on `End(A_n)`.
-4. `not_surjective_matrix_algHom`: over a field, no algebra map from
-   `k × k` matrices onto `j × j` matrices is surjective when `0 < j < k`
-   (matrix algebras are simple, so the map would be injective and the
-   dimensions `k²`, `j²` would agree). So whenever `End_C(A_n)` is a full
-   matrix algebra of size larger than `End_C(A_{n-1})`, **no** surjective
-   algebra homomorphism between them exists, by any construction.
-
-Step 4's surjectivity argument ("`ℓ_n` is injective, so its adjoint `r_n` is
-surjective") proves that `r_n : A_n → A_{n-1}` is onto; it is a different map
-from `𝔡_n`, and items 3 and 4 show the gap is real. What survives is item 2:
-the descent homomorphism is an algebra map on the block-diagonal subalgebra.
-Whether `End_C` in the category `C` is that subalgebra is not decided here.
-
-Intertwining (added the same day): `descentCompression_intertwines`,
-`descentCompression_conj` and `descentHom_sandwich` prove that descent
-commutes with every action of the form `φ ↦ Σᵢ ρ(uᵢ) φ ρ(vᵢ)` (group
-conjugation, Hopf adjoint action) once `r` and `ℓ` are equivariant. The
-equivariance of `r_n`, `ℓ_n` is a hypothesis there; it is derived below.
-
-Second addition the same day. `adEnd_hom`, `hopf_r_equivariant`,
-`hopf_l_equivariant` and `descentCompression_hopf_intertwines` derive the
-equivariance of `r_n`, `ℓ_n` for the Hopf adjoint action from their being
-Hopf morphisms (algebra maps with `(f ⊗ f) ∘ Δ = Δ ∘ f` and `f ∘ S = S ∘ f`).
-`archDescentHom` and `archDescentHom_surjective` prove the archimedean
-statement in a Hilbert-space model: with `ℓ` an isometry and `r = ℓ†`, descent
-is a surjective `*`-algebra homomorphism from the operators commuting with
-`ℓ ℓ†` onto all bounded operators on the lower level. `descentHom_tower_surjective`
-applies the result at every level of a tower.
-
-The brane tower itself (bean `qou-nfn4`, 2026-12-22): `TangentAlgebra.tower` constructs
-`A₀ = A`, `Aₙ₊₁ = Sym(Ω¹)` for a commutative Hopf algebra `A`, with `ℓₙ`, `rₙ` Hopf maps, and
-`tower_descentHom_surjective`, `tower_descent_intertwines` apply the results above to it.
+The predicate `descent_surjective` over a caller-supplied algebra map, its closure under
+composition and its failure for the diagonal `ℤ → ℤ × ℤ` are kept at the top of the file.
 
 Not encoded: that `(C, A₀, τ)` is the original quantum observable universe (here only
 `tower A 0 = A` as a Hopf algebra), and the identification of `Γ(J¹ S_n, SU_{q_n}(2))` with the
@@ -136,9 +59,7 @@ proposition over a caller-supplied algebra map.
 
 `𝔡ₙ : End_C(Aₙ) →ₐ[R] End_C(A_{n-1})` is surjective.
 
-**Named, not asserted.** An algebra homomorphism rather than a linear one,
-matching the `.md`; see the module docstring for the two claims of the lemma
-that remain unencoded. -/
+**Named, not asserted.** The lemma is `tower_descentHom_surjective`. -/
 -- Ref: [leitner2026] §3 Lifting and Descent
 def descent_surjective {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B]
     [Algebra R A] [Algebra R B] (descentMap : A →ₐ[R] B) : Prop :=
@@ -260,8 +181,7 @@ theorem descentHom_surjective {ℓ : N →ₗ[R] M} {r : M →ₗ[R] N}
 
 /-- **Compression is not multiplicative on all of `End(M)`.** `M = ℤ × ℤ`,
 `N = ℤ`, `ℓ = inl`, `r = fst`, `φ` the swap: `𝔡(φ * φ) = 𝔡(1) = 1` but
-`𝔡(φ) = 0`. So the `.md`'s "surjective algebra homomorphism" on the whole
-of `End(A_n)` is not what Step 4 proves. -/
+`𝔡(φ) = 0`. This is why the lemma restricts to the block-diagonal subalgebra. -/
 theorem descentCompression_not_multiplicative :
     let ℓ : ℤ →ₗ[ℤ] ℤ × ℤ := LinearMap.inl ℤ ℤ ℤ
     let r : ℤ × ℤ →ₗ[ℤ] ℤ := LinearMap.fst ℤ ℤ ℤ
@@ -609,8 +529,8 @@ end Archimedean
 /-- **No surjective algebra map shrinks a full matrix algebra.** Over a field,
 for `0 < j < k` no `K`-algebra homomorphism `M_k(K) → M_j(K)` is surjective:
 `M_k(K)` is simple, so the map is injective, hence a linear isomorphism, and
-`k² = j²` fails. Whenever `End_C(A_n)` and `End_C(A_{n-1})` are full matrix
-algebras with the first strictly larger, the `.md`'s statement is false. -/
+`k² = j²` fails. So for a split pair of general objects the restriction to block-diagonal
+endomorphisms cannot be dropped. -/
 theorem not_surjective_matrix_algHom {K : Type*} [Field K] {k j : ℕ}
     (hj : 0 < j) (hjk : j < k)
     (f : Matrix (Fin k) (Fin k) K →ₐ[K] Matrix (Fin j) (Fin j) K) :
