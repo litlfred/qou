@@ -2,14 +2,14 @@
 # qou-q5pf
 $schema: bean/1.0.0
 title: 'Second laundering surface: pasted decimal literals in high-dps files (153 candidate files, defect rate UNMEASURED)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-03T20:22:55Z
-updated_at: 2026-12-22T14:39:27Z
+updated_at: 2026-12-22T15:07:52Z
 parent: qou-9nnz
 ---
 
@@ -104,3 +104,5 @@ Checked against qou `main` at `fdee86f009`.
 ## 2026-12-22 — batch 1-2 merged (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 PR #17293 merged. Released to todo for the remaining sites (next: witness-value-copy-audit NARROW findings).
 Checked against qou `main` at `694c1af3fe`.
+
+_2026-12-22T15:07:52Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
