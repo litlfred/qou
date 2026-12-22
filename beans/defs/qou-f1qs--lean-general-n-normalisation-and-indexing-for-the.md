@@ -1,14 +1,13 @@
 ---
 # qou-f1qs
-$schema: bean/1.0.0
 title: 'Lean: general-n normalisation and indexing for the two-row weights (yw_branching is done)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T17:54:39Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T15:59:00Z
 parent: qou-0cyu
 ---
 
@@ -154,3 +153,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8340, closed o
 
 - 2026-12-22 (lane A drain, re-measured on main): item 1 is done: `QOU/Nuclear/TwoRowNormalisation.lean` proves `levelSum_eq_one` (general n) with `ballot_pascal`, `levelSum_succ`. Item 3 (ℓ(λ) ≥ 3 vanishing at z_D for general n, or its §3b-cond downgrade) remains; still todo.
 - 2026-12-22 (lane 1): item 3 should follow from `markov_trace_eq_sum_schur` (all n, any commutative ring; bean qou-p48p, lane 2 branch, waiting for its PR): the weight is s_λ(q, q⁻¹)/[2]ⁿ, and a Schur polynomial in two variables is zero when λ has three or more rows. Take this up after p48p merges.
+
+
+- 2026-12-22 drum thread: closed with evidence. On main (8e2a805994a), both parts of the close condition are proved for every n. (1) The normalisation is `QOU.SchurWeyl.sum_dim_weight_eq_one` (BraidKnotOctonion/MarkovNormalisation.lean:214; ring form `sum_dim_weight_eq_one_ring`): Σ_{|ν|=n} f^ν · ocneanuWeight q z_D ν = 1, with z_D = q³/(q²+1), indexed by YoungDiagram and numStandardYoungTableaux. Its two-row closed form is `markovMeasure_twoRow_conventionD` (BraidKnotOctonion/SpinSectorMeasure.lean), with the ballot number via `numSYT_twoRow_eq_ballot`. The q-dimension identity is `qdim_normalisation_general` (QOU/Nuclear/QDimNormalisation.lean). (2) Three-row vanishing for every n is `ocneanuWeight_conventionD_eq_zero_of_three_rows` (HeckeTemperleyLieb/OcneanuWeight.lean:162), proved from the content-(−2) cell and not from the TL identification.

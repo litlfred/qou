@@ -1,14 +1,13 @@
 ---
 # qou-tqab
-$schema: bean/1.0.0
 title: 'Infra 5: wire seminormal-sum into QHeckeSeminormalCharacterClosure + PieceASpechtCharacter downstream'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-13T15:53:23Z
-updated_at: 2026-11-29T10:24:20Z
+updated_at: 2026-12-22T15:59:01Z
 parent: qou-1oif
 ---
 
@@ -26,3 +25,6 @@ Was in-progress with no bean update since 2026-07-14 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+- 2026-12-22 drum thread: closed with evidence. (1) QOU/BraidsAndKnots/QHeckeSeminormalCharacterClosure.lean on main (8e2a805994a) now has `character_closure` and `character_closure_wenzl`, proved from `SeminormalRep.eq_wtrace_of_markov`: every convention-D Markov trace equals the Ocneanu-weighted seminormal character sum. That is the wiring this item asked for. (2) PieceASpechtCharacter's identity, Σh² = Σc² + n² (`pieceA_hook_sq_eq_content_sq_add_n_sq`), is proved outright by the combinatorial route, so nothing downstream waits on the seminormal sum. The trace route there (`trace_centralC2_regular_rep`) still rests on the Specht-module bricks' straightening/spanning stubs (SpechtFinrankWired, OVTopAssembly). That is Specht-module work, not the seminormal sum, and belongs to those bricks' own items.
