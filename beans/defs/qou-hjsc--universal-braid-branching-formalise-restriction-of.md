@@ -1,6 +1,5 @@
 ---
 # qou-hjsc
-$schema: bean/1.0.0
 title: 'Universal braid branching: formalise restriction of the seminormal rep rho_lambda to H_3'
 status: completed
 type: task
@@ -9,7 +8,7 @@ tags:
     - lean
     - formalise-now
 created_at: 2026-12-11T20:56:38Z
-updated_at: 2026-12-22T15:01:19Z
+updated_at: 2026-12-22T15:49:27Z
 parent: qou-59vq
 ---
 
@@ -28,3 +27,6 @@ Backlog lane 2 (evening): the remaining rule is proved on branch lane2-markov-we
 
 
 - 2026-12-22 drum thread: proved in BraidKnotOctonion/SeminormalRestriction.lean (trace_seminormalRepEndOf_heckeInclIter), PR #17314. Owner card: 'Add the Lean file only' — lean.ref of prop:universal-braid-branching unchanged.
+
+
+- 2026-12-22: PR #17314 closed. Lane 2's owner-approved trace_restrict (issue #17098) is the same theorem and reuses fDimSkew and heckeInclLE.
