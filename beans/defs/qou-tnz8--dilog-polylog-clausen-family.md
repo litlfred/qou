@@ -10,7 +10,7 @@ tags:
     - strangler
 
 created_at: 2026-12-04T20:40:00Z
-updated_at: 2026-12-22T21:00:25Z
+updated_at: 2026-12-22T21:22:44Z
 parent: qou-tnz0
 ---
 
@@ -20,3 +20,6 @@ Rules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other t
 
 ## 2026-12-22T21:00:25Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 Claimed by lane R5-F5 thread 'Complete the Standard Model and isotope results' (2026-12-22 21:0xZ, session https://claude.ai/code/session_01Qmmkt99DZVRJ9YToqkhZCf). Slice 1: the complex-dilogarithm modules with the largest per-theorem debt (Transcendental/MassTheory/ComplexDilogReflectionExt 10, QCalculus/ComplexDilogarithmInversion 9, QCalculus/ComplexDilogarithmUnique 5, QCalculus/ComplexDilogarithmLanden 4, QCalculus/ComplexDilogarithm 4). Family total today: 32 modules with debt, about 130.
+
+## 2026-12-22T21:22:44Z ("Complete the Standard Model and isotope results", round-5 lane F5)
+Slice 1 done locally (commit 8f82dcbeb1, patch in /mnt/project-files/milestone-drain-2026-12-22/f5-lean/patches/): cut-domain lemmas of ComplexDilogarithm{Unique,Inversion,Landen} and ComplexDilogReflectionExt moved to QOU/Core/ComplexDilogDomains.lean; debt 28 -> 0 (baseline 2054 -> 2026); all 17 importers build; strangler clean vs 74518d9fd2; KG PASS. PR waits for an owner card.
