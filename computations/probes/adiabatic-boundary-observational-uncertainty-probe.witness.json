@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T21:02:37.659823+00:00",
-  "commitSha": "2604c75c6de72d6b67438e4f26ef5a37c01a0bb4",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-22T22:52:53.139342+00:00",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "assertions": [
     {
       "name": "abel_kato_commring_identity_and_window_saturation_85dps",
@@ -38,27 +38,24 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 17,
   "computation": "adiabatic-boundary-observational-uncertainty-probe",
   "scriptFile": "adiabatic_boundary_observational_uncertainty_probe.py",
-  "scriptHash": "d8cebdcc0f96",
-  "scriptCommitSha": "2604c75c6de72d6b67438e4f26ef5a37c01a0bb4",
+  "scriptHash": "9bbf31caa40f",
+  "scriptCommitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

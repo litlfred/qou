@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T22:11:39.097721+00:00",
-  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T22:52:38.332627+00:00",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "assertions": [
     {
       "name": "all three B_OVER_ME literals reproduce AME B/m_e -- worst rel 0.000254 -- so B_OVER_ME carries NO convention; calling it a C-era assignment was wrong and overstated the remaining straddle",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 34,
   "computation": "a3-vol-is-pseudovolume-not-convention",
   "scriptFile": "a3_vol_is_pseudovolume_not_convention_probe.py",
-  "scriptHash": "14394e94d724",
-  "scriptCommitSha": "7821049c34a9cbb4472dc2f86debb5ead1237f91",
+  "scriptHash": "b37e622f38da",
+  "scriptCommitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -62,15 +62,12 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [

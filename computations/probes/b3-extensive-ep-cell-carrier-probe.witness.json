@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T22:12:59.597049+00:00",
-  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-22T22:52:54.315806+00:00",
+  "commitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "assertions": [
     {
       "name": "route_a_nonbraid_hecke_and_layered_b3_neg_26",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2015,
+  "durationMs": 6933,
   "computation": "b3-extensive-ep-cell-carrier-probe",
   "scriptFile": "b3_extensive_ep_cell_carrier_probe.py",
-  "scriptHash": "bc8276712b44",
-  "scriptCommitSha": "dbc65a678cf8b21463d6a31d681545fbade4c8df",
+  "scriptHash": "eedcbe084342",
+  "scriptCommitSha": "77ec7ca52d0dae8eb742ce2e2daa529a6468eb8d",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -66,15 +66,12 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
