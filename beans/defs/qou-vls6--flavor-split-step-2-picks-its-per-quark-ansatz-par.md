@@ -2,11 +2,11 @@
 # qou-vls6
 $schema: bean/1.0.0
 title: Flavor-split Step 2 picks its per-quark ansatz partly by agreement with experiment (-0.67%)
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-10-10T10:30:38Z
-updated_at: 2026-11-20T09:30:00Z
+updated_at: 2026-12-22T10:33:23Z
 parent: qou-d8c7
 ---
 
@@ -22,3 +22,5 @@ flavor-split-substrate-proof.md Step 2 now carries a dated note saying eq. (2) i
 ## 2026-11-20 — W1 survey (session_01VQDpPcT9hCf4RF1bQwk66r, epic PR #8534)
 
 Claim released. Eq. (2) is labelled a fit (2026-10-10). Per the 2026-10-11 cross-link, the leading δ is derived (`flavor_split_substrate`) and the subleading `(1+ℏ_q³)` is posited and de-wired. Open: a derivation of the subleading factor.
+
+_2026-12-22T10:33:23Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
