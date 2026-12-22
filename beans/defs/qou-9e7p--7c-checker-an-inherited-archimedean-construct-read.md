@@ -1,6 +1,5 @@
 ---
 # qou-9e7p
-$schema: bean/1.0.0
 title: '§7c checker: an inherited archimedean construct reads as gratuitous R'
 status: in-progress
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T16:45:03Z
-updated_at: 2026-12-22T17:46:00Z
+updated_at: 2026-12-22T17:56:22Z
 parent: qou-rtxm
 ---
 
@@ -277,3 +276,6 @@ Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declar
 
 ## 2026-12-22 claimed
 Thread "Complete the universe chapter, blocks A–M" (session_01Qmmkt4rWNKiWgFepCMM6CW). Scope: the checker only (tooling). The ℝ→K generalisation of the six files is not started; it needs an owner decision.
+
+## 2026-12-22 — PR open (session_01Qmmkt5ZMWZazqDu6gwQaua)
+Option 1, tightened: https://github.com/litlfred/qou/pull/17461 (issue #17460). Follows imports one hop in the same Lake root; downgrades only when the import is archimedean (STRONG, or ℝ + ordered tactic) AND the file uses one of its declarations, naming both. Measured over main's 13,413 .lean: base-ring-minimal 1,068 → 813. A path-only rule (any Transcendental/ import) cleared 865/918 inside Transcendental/ and was dropped. The MIXED class in section 2 was already fixed on main by the ORDERED demotion. Completes when 17461 merges.
