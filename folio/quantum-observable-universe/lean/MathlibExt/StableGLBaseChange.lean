@@ -48,7 +48,7 @@ theorem levelIncl_single (i : Fin N) (r : R) :
   · intro j _ hj; rw [Pi.single_eq_of_ne hj, Finsupp.single_zero]
   · exact fun h => absurd (mem_univ _) h
 
-theorem restr_incl : levelRestr R N ∘ₗ levelIncl R N = LinearMap.id := by
+theorem levelRestr_comp_levelIncl : levelRestr R N ∘ₗ levelIncl R N = LinearMap.id := by
   refine LinearMap.ext fun v => funext fun i => ?_
   rw [LinearMap.comp_apply, levelRestr_apply, levelIncl_apply, Finsupp.finset_sum_apply,
     Finset.sum_eq_single i]
@@ -57,17 +57,17 @@ theorem restr_incl : levelRestr R N ∘ₗ levelIncl R N = LinearMap.id := by
     rw [Finsupp.single_apply, if_neg fun h => hj (Fin.ext h)]
   · exact fun h => absurd (mem_univ _) h
 
-theorem incl_restr : levelIncl R N ∘ₗ levelRestr R N = proj (Finset.range N) := by
+theorem levelIncl_comp_levelRestr : levelIncl R N ∘ₗ levelRestr R N = proj (Finset.range N) := by
   refine LinearMap.ext fun v => ?_
   rw [LinearMap.comp_apply, levelIncl_apply, proj, LinearMap.sum_apply,
     Finset.sum_range fun i => matUnit i i (1 : R) v]
   simp
 
-theorem restr_proj : levelRestr R N ∘ₗ proj (Finset.range N) = levelRestr R N := by
-  rw [← incl_restr, ← LinearMap.comp_assoc, restr_incl, LinearMap.id_comp]
+theorem levelRestr_comp_proj : levelRestr R N ∘ₗ proj (Finset.range N) = levelRestr R N := by
+  rw [← levelIncl_comp_levelRestr, ← LinearMap.comp_assoc, levelRestr_comp_levelIncl, LinearMap.id_comp]
 
-theorem proj_incl : proj (Finset.range N) ∘ₗ levelIncl R N = levelIncl R N := by
-  rw [← incl_restr, LinearMap.comp_assoc, restr_incl, LinearMap.comp_id]
+theorem proj_comp_levelIncl : proj (Finset.range N) ∘ₗ levelIncl R N = levelIncl R N := by
+  rw [← levelIncl_comp_levelRestr, LinearMap.comp_assoc, levelRestr_comp_levelIncl, LinearMap.comp_id]
 
 /-- An element of `GL_N(R)` commutes with the projection to the first `N` coordinates. -/
 theorem levelGL_comm (g : levelGL R N) :
@@ -79,22 +79,22 @@ theorem levelGL_comm (g : levelGL R N) :
 /-- The action of `g ∈ GL_N(R)` on the first `N` coordinates. -/
 noncomputable def levelGLToEnd : levelGL R N →* Module.End R (Fin N → R) where
   toFun g := levelRestr R N ∘ₗ ((g : (StableEnd R)ˣ) : StableEnd R) ∘ₗ levelIncl R N
-  map_one' := restr_incl
+  map_one' := levelRestr_comp_levelIncl
   map_mul' g h := by
     have e : levelIncl R N ∘ₗ levelRestr R N ∘ₗ ((h : (StableEnd R)ˣ) : StableEnd R) ∘ₗ
         levelIncl R N = ((h : (StableEnd R)ˣ) : StableEnd R) ∘ₗ levelIncl R N := by
-      rw [← LinearMap.comp_assoc, incl_restr, ← LinearMap.comp_assoc]
+      rw [← LinearMap.comp_assoc, levelIncl_comp_levelRestr, ← LinearMap.comp_assoc]
       change (proj (Finset.range N) * ((h : (StableEnd R)ˣ) : StableEnd R)) ∘ₗ _ = _
       rw [levelGL_comm]
       change (((h : (StableEnd R)ˣ) : StableEnd R) ∘ₗ proj (Finset.range N)) ∘ₗ _ = _
-      rw [LinearMap.comp_assoc, proj_incl]
+      rw [LinearMap.comp_assoc, proj_comp_levelIncl]
     change _ = (levelRestr R N ∘ₗ ((g : (StableEnd R)ˣ) : StableEnd R) ∘ₗ levelIncl R N) ∘ₗ
       levelRestr R N ∘ₗ ((h : (StableEnd R)ˣ) : StableEnd R) ∘ₗ levelIncl R N
     rw [LinearMap.comp_assoc, LinearMap.comp_assoc, e]
     rfl
 
-theorem restr_incl_apply (v : Fin N → R) : levelRestr R N (levelIncl R N v) = v :=
-  LinearMap.congr_fun restr_incl v
+theorem levelRestr_levelIncl (v : Fin N → R) : levelRestr R N (levelIncl R N v) = v :=
+  LinearMap.congr_fun levelRestr_comp_levelIncl v
 
 /-- Extension of an endomorphism of the first `N` coordinates by the identity on the others. -/
 noncomputable def endToStable : Module.End R (Fin N → R) →* StableEnd R where
@@ -103,7 +103,7 @@ noncomputable def endToStable : Module.End R (Fin N → R) →* StableEnd R wher
   map_mul' g h := by
     refine LinearMap.ext fun v => ?_
     simp only [Module.End.mul_apply, LinearMap.add_apply, Module.End.one_apply,
-      LinearMap.comp_apply, LinearMap.sub_apply, map_add, map_sub, restr_incl_apply]
+      LinearMap.comp_apply, LinearMap.sub_apply, map_add, map_sub, levelRestr_levelIncl]
     abel
 
 theorem endToStable_mem (g : (Module.End R (Fin N → R))ˣ) :
@@ -114,10 +114,10 @@ theorem endToStable_mem (g : (Module.End R (Fin N → R))ˣ) :
   constructor
   · rw [e]
     change proj _ ∘ₗ _ = _
-    rw [← LinearMap.comp_assoc, proj_incl]
+    rw [← LinearMap.comp_assoc, proj_comp_levelIncl]
   · rw [e]
     change (_ ∘ₗ _ ∘ₗ _) ∘ₗ proj _ = _
-    rw [LinearMap.comp_assoc, LinearMap.comp_assoc, restr_proj]
+    rw [LinearMap.comp_assoc, LinearMap.comp_assoc, levelRestr_comp_proj]
 
 variable (R N)
 
@@ -129,7 +129,7 @@ noncomputable def levelGLEquiv :
   left_inv g := by
     refine Subtype.ext (Units.ext (LinearMap.ext fun v => ?_))
     have h1 (w : ℕ →₀ R) : levelIncl R N (levelRestr R N w) = proj (Finset.range N) w :=
-      LinearMap.congr_fun incl_restr w
+      LinearMap.congr_fun levelIncl_comp_levelRestr w
     have h2 : proj (Finset.range N) (((g : (StableEnd R)ˣ) : StableEnd R)
         (proj (Finset.range N) v)) - proj (Finset.range N) v =
         ((g : (StableEnd R)ˣ) : StableEnd R) v - v := by
@@ -149,7 +149,7 @@ noncomputable def levelGLEquiv :
     change levelRestr R N (levelIncl R N v +
       levelIncl R N ((g : Module.End R (Fin N → R)) (levelRestr R N (levelIncl R N v)) -
         levelRestr R N (levelIncl R N v))) = _
-    simp only [map_add, restr_incl_apply, add_sub_cancel]
+    simp only [map_add, levelRestr_levelIncl, add_sub_cancel]
   map_mul' := map_mul _
 
 variable {R N}
@@ -166,9 +166,9 @@ theorem levelGL_apply_incl (g : levelGL R N) (v : Fin N → R) :
         Module.End R (Fin N → R)) v) := by
   have h1 := LinearMap.congr_fun (levelGL_comm g) (levelIncl R N v)
   have h2 : proj (Finset.range N) (levelIncl R N v) = levelIncl R N v :=
-    LinearMap.congr_fun proj_incl v
+    LinearMap.congr_fun proj_comp_levelIncl v
   rw [Module.End.mul_apply, Module.End.mul_apply, h2] at h1
-  rw [← h1, ← incl_restr]; rfl
+  rw [← h1, ← levelIncl_comp_levelRestr]; rfl
 
 end Coordinates
 
