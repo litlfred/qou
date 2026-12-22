@@ -22,3 +22,7 @@ Lean states and proves Riemann–Hurwitz for a finite morphism of smooth project
 ## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 Claimed (round 5, lane R5-N2).
+
+## 2026-12-22T15:58:04Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Done on a local branch for combinatorial branched covers: BranchedCover.Cover.riemann_hurwitz_of_connected. Not in Lean: triangulating a holomorphic map; that statement stays cited. Waiting for the owner's card to open the PR (not on main yet).

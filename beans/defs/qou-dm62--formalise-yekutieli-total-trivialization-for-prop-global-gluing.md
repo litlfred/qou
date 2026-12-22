@@ -28,3 +28,7 @@ Lean proves items 1 and 2 of prop:global-gluing as stated, and lean.ref points a
 ## 2026-12-22T15:11:57Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
 
 Claimed (round 5, lane R5-N2).
+
+## 2026-12-22T15:58:04Z (thread "Work the backlog, lane 3 of 3 (evening)", https://claude.ai/code/session_01Qmmkt8HDzHDC9BvCbvJ2tW)
+
+Done on a local branch for one-parameter formal deformations of smooth functions on a fixed cover: QOU.LiftingDescent.global_gluing_smooth (existence, glued sheaf, uniqueness). Not in Lean: general parameter algebras, change of cover, item 3. Waiting for the owner's card to open the PR (not on main yet).
