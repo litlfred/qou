@@ -49,5 +49,10 @@
   "computations/qbeta/qbeta_c3_swing_selfdual_pole_vs_ladder_probe.py": {
    "compute:rootfinder": "not a saddle location: q* is where S(q), extracted from the measured Q_beta, changes sign, so it is an inverse of measured data and has no exact form"
   }
+ },
+ "paper": {
+  "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md": {
+   "paper:numeric": "no saddle is located here: 'sub-saddle' names a scattering channel and the number is a scattering length set beside a measured value"
+  }
  }
 }
