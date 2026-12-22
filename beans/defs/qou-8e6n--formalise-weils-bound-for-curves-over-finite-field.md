@@ -8,7 +8,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T15:18:38Z
-updated_at: 2026-12-22T18:10:00Z
+updated_at: 2026-12-22T19:05:00Z
 parent: qou-pcit
 ---
 
@@ -31,3 +31,6 @@ The bound in the block's own form (eigenvalues of the local q-zeta) follows from
 
 ## 2026-12-22T18:10:00Z — claimed (session_01Qmmkt7yHEwrQ5audL7azvr, thread "Prove Weil's bound for curves in Lean")
 Branch claude/project-thread-q0e601. Starting with M1. Route: Manin's elementary proof, run over the function field F_q(E) with the b-invariant form of the x-coordinate addition law, so that it covers every elliptic curve in every characteristic. Heights are degrees of coprime pairs in F_q[x]; no isogeny theory needed. The owner is asked on a card before any math PR.
+
+## 2026-12-22T19:05:00Z — M1 done on branch (session_01Qmmkt7yHEwrQ5audL7azvr)
+QOU.HasseWeil.hasse_bound : ((Nat.card W.toAffine.Point : ℤ) - q - 1) ^ 2 ≤ 4 * q for every W.IsElliptic over a finite field, all characteristics. Five files under folio/quantum-observable-universe/lean/QOU/MathlibExt/HasseWeil/, commit 342de87abd on claude/project-thread-q0e601, sorry-free, axioms propext/Classical.choice/Quot.sound, compiled lean-direct. Manin's argument: degree of x(Frob - n Q) obeys d(n+1)+d(n-1)=2d(n)+2 via coprime-pair minors; d(0)=q, d(1)=#E. Owner asked on a card whether to open the math PR now. Block text unchanged (Bring's curve is genus 4). Next: M2.
