@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T16:56:20Z
+updated_at: 2026-12-22T17:32:06Z
 parent: qou-pcit
 ---
 
@@ -57,3 +57,9 @@ In the same bundle, not pushed; standard axioms only.
 Scope: K is the field of fractions of a PID A in which q specialises to 1 in characteristic 0 (q an indeterminate, or a transcendental number over the field Q(q)). The block says "q not a root of unity"; an algebraic q such as 2 is not covered and would need the centre of U_q(g).
 Open for the block: existence of L_q(λ) for every dominant λ; complete reducibility (via the contragredient dual) and the tensor product rule beyond sl2 (the coproduct must respect the Serre relations); algebraic q; types other than A, which need only the operator Y.
 Correction: QuantumSl2UniversalR.lean has 445 lines, not 480.
+
+## 2026-12-22 — the whole proposition for sl(n+1), transcendental q (thread "Prove cited quantum-group results in Lean")
+PR #17416 carries the files up to `40db9f875` (owner tap 17:30Z). A follow-up set is finished and local: bundle /mnt/project-files/quantum-group-lane/weight-multiplicities.bundle, on top of `40db9f875`; to be pushed after #17416 merges, for a second pull request that needs its own card.
+`MathlibExt/QuantumGenericTypeA.lean` collects it, for a field L of characteristic 0 and q in L transcendental over Q: simplicity, uniqueness, classification (one simple module for each dominant weight), complete reducibility, classical weight multiplicities, classical tensor product rule. Standard axioms only.
+Layers: QuantumWeightReducibility (dual module), QuantumWeightTensor (coproduct and Serre relations, simply laced, any commutative ring), QuantumTensorRule, QuantumFundamentalModules (existence, any unit q), QuantumClassification, QuantumFieldExtension.
+Still open for the block as stated: algebraic q that is not a root of unity; types other than A.
