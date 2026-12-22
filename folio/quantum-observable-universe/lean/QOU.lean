@@ -1765,6 +1765,7 @@ import QOU.LiftingDescent.DescentByNaturality
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GmFormalExp
 import QOU.LiftingDescent.HomologicalCondensation
+import QOU.LiftingDescent.JetProlongationItems
 import QOU.LiftingDescent.KnotParticleGeneration
 import QOU.LiftingDescent.LiftingDescentRoot
 import QOU.LiftingDescent.MotivicCharacterNonvanishing
@@ -1779,6 +1780,7 @@ import QOU.LiftingDescent.RegularDimension
 import QOU.LiftingDescent.TangentNoIntegral
 import QOU.LiftingDescent.Torsion
 import QOU.LiftingDescent.UqSl2Bialgebra
+import QOU.LiftingDescent.YekutieliGerbeTower
 import QOU.LiftingDescent.algebraic_filter_classification
 import QOU.LiftingDescent.ccg_cosimplicial_identities
 import QOU.LiftingDescent.ccg_crossed_module_structure
@@ -4029,6 +4031,7 @@ import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients
 import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffTwoSq
 import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffFour
 import QOU.Transcendental.BraidsAndKnots.RationalAssociator.ZetaCoefficients.CoeffThreeOne
+import QOU.Transcendental.BraidsAndKnots.SkeinCrossingAsymmetryRatio
 import QOU.Transcendental.BraidsAndKnots.SmallHbar
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.CoeffStep
 import QOU.Transcendental.BraidsAndKnots.SmallHbar.NormCoeffLeSmall

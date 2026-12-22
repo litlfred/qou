@@ -5,7 +5,7 @@ $$
    \longrightarrow  \mathfrak{G}_n
    \longrightarrow  1.
 $$
-Then these extensions satisfy the [Quantum lifting condition](#def:yekutieli-lifting-condition), and the Hopf lift over $T(A)$ from level $n$ to level $n{+}1$ exists if and only if the [quantum characteristic class](#def:quantum-characteristic-classes) obstruction $\kappa_n \in H^2(M, \mathcal{B})$ vanishes. In the archimedean realisation the band is taken to be $\mathcal{B} = \mathcal{O}_M^{\times}$.
+Fix at each level a covering of $M$ on which the object to be lifted has local lifts, the isomorphisms between local lifts needed below exist, and local objects of $\mathfrak{G}_{n+1}$ glue; the class $\kappa_n$ is computed on it. Then these extensions satisfy the [Quantum lifting condition](#def:yekutieli-lifting-condition), and the Hopf lift over $T(A)$ from level $n$ to level $n{+}1$ exists if and only if the [quantum characteristic class](#def:quantum-characteristic-classes) obstruction $\kappa_n \in H^2(M, \mathcal{B})$ vanishes. In the archimedean realisation the band is taken to be $\mathcal{B} = \mathcal{O}_M^{\times}$.
 
 When $M$ is a closed surface (for example :refterm[Bring's surface]{#brings-surface}), this archimedean band carries no obstruction. The exponential sequence gives $H^2(M, \mathcal{O}_M^{\times}) \cong H^3(M, \mathbb{Z}) = 0$, since $H^2(M, \mathcal{O}_M) = 0$ in both the holomorphic and the smooth setting. So every $\kappa_n$ vanishes there. A non-vanishing obstruction on a surface requires a different band, such as $\mathbb{Z}$ or $\mathbb{Z}/2$.
 
