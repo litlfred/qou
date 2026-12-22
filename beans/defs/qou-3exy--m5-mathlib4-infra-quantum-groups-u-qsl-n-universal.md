@@ -2,7 +2,7 @@
 # qou-3exy
 $schema: bean/1.0.0
 title: 'M5 [Mathlib4 Infra]: Quantum Groups U_q(sl_N), Universal R-Matrix, Ribbon/Modular Categories & GPMT Modified Traces'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - quantum-groups
     - modular-categories
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-01T14:59:38Z
+updated_at: 2026-12-22T22:15:04Z
 parent: qou-dxbw
 ---
 
@@ -81,3 +81,11 @@ parent: qou-dxbw
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 Progress update (post-merge): Framed tangle category, spin-1/2 RT functor & Kauffman invariants over CommRing landed in PR #10262 (5a623d623fd, closing leaf beans rttg & rtep); remaining M5 carriers stay open.
+
+## 2026-12-22 — QuantumSu2Relations instantiated; Casimir eigenvalue proved (thread "Prove cited quantum-group results in Lean", local branch k-columns-local, third batch)
+Re-measured on main: the two `QCasimir_comm_*_axiom`s and the `jonesAt` opaque of the table are gone. Most carriers moved directories.
+- `weightSu2Relations` (`braids-and-knots/q-casimir.lean`): `QuantumSu2Relations` holds on every weight module of U_q(sl_2) over Q(q). It had no instance before.
+- `exists_QCasimir_eigenvalue`: for every j >= 0 the module V_j exists and C_q acts on it by [j]_q[j+1]_q. The remark rem:q-casimir-eigenvalue recorded this as not formalised.
+- `QWt.casimir_highest_even` (`MathlibExt/QuantumCasimirEigenvalue.lean`): the same over any commutative ring with q and q - q^-1 units.
+Axioms: propext, Classical.choice, Quot.sound. Bundle: /mnt/project-files/quantum-group-lane/k-columns.bundle.
+Claimed only for this part; next carriers looked at: `BraidRelation`, `RMatrix` (PathIntegrals), `YangBaxterRule`, `TransferMatrixEigenphase`.
