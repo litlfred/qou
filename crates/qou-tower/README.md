@@ -1,4 +1,4 @@
-# qou-tower (skeleton)
+# qou-tower
 
 Normal forms of long words in the q-tower algebras, computed as sparse
 matrix–vector steps. Part of the compute libraries for the GPU engine (issue
@@ -17,9 +17,10 @@ matrix `M_g` with a few nonzeros per column. A word's normal form is
 | `apply`, `sweep` | one step, a whole word | working |
 | `sweep_mod_p` | the same over `Z/p` from rational coefficients, dense `u32` output (the GPU buffer layout) | working |
 | `HeckeRank2` | `H_2(q)` with basis `{1, σ}` and `σ² = hσ + 1`; the worked example | working |
+| `CatalanRank` | rank and unrank of the TL_n diagrams, Catalan many | working |
+| `TemperleyLiebAction<R>` | `TL_n` acting on its diagram basis, over any `RingScalar`; `loop_closure_trace` | working |
 
-Later (bean `qou-9c5t`): an adapter over `gs_basis::TemperleyLiebBasis`
-(diagram ranking for TL_n, Catalan dimension); the Bratteli path basis of the
+Later (bean `qou-9c5t`): the Bratteli path basis of the
 coloured tower with the Kauffman–Lins rational gauge in `s = q^{1/4}` so all
 entries are in `Z[s, s^{-1}]`; the first experiment of design note §10.5
 (mod-p sweep vs the exact `fmpq` gate at `q = 3/2` on PR #10969 witness rows),

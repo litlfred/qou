@@ -5,9 +5,9 @@
     "docId": "arxiv-1409.2799v2",
     "dir": "library/arxiv-1409.2799v2",
     "pdf": "library/arxiv-1409.2799v2/1409.2799v2.pdf",
-    "stage": "sections",
+    "stage": "candidates",
     "pages": 50,
-    "sections": 11,
+    "sections": 18,
     "arxiv": "1409.2799v2"
   },
   "type": "article",

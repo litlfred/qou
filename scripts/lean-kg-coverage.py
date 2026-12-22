@@ -6,6 +6,7 @@
     python3 -I scripts/lean-kg-coverage.py --write    # rewrite the ledger
     python3 -I scripts/lean-kg-coverage.py --check    # exit 1 if the ledger is stale
     python3 -I scripts/lean-kg-coverage.py --topic QOU.Nuclear   # list one topic's gaps
+    python3 -I scripts/lean-kg-coverage.py --json    # print the ledger, write nothing
 
 Owner, 2026-11-28: the Lean is not only built out but put into the paper
 under the knowledge-graph conventions, with a QA record for the existing
@@ -156,6 +157,9 @@ def main() -> int:
     if "--count" in args:
         print(f"lean-kg:needs-block\t{len(open_)}")
         print(f"lean-kg:covered\t{sum(e['status'] == 'covered' for e in entries.values())}")
+        return 0
+    if "--json" in args:
+        sys.stdout.write(body)
         return 0
     if "--write" in args:
         LEDGER.write_text(body)
