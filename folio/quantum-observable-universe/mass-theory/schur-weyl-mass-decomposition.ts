@@ -5,8 +5,8 @@ export default proposition({
   title:
     "Schur–Weyl decomposition of the atomic mass trace",
   lean: {
-    ref: "qou:QOU.BraidKnot.SchurWeylMassDecomposition",
-    validation: "not_checked",
+    ref: "qou:QOU.SchurWeyl.MarkovWeights.markov_trace_eq_sum_schur",
+    validation: "leanok",
   },
   uses: [
     "prop:markov-pair-z2",
@@ -35,6 +35,11 @@ export default proposition({
     requires: ["mpmath"],
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-22",
+      body: "`lean.ref` now points at `markov_trace_eq_sum_schur` (`lean/BraidKnotOctonion/SchurWeylMarkovWeights.lean`): every Markov trace with parameter $z = q^3/(q^2+1)$ equals $\\sum_{\\lambda \\vdash n} s_\\lambda(q, q^{-1})\\,[2]_q^{-n}\\, \\chi^\\lambda(x)$ for every $n$ and every $x \\in H_n(q)$, over any commutative ring in which $q$ and every $1 - q^m$, $m \\neq 0$, are units; this includes $\\mathbb{Q}(q)$. Here $s_\\lambda(q, q^{-1})$ is the sum over semistandard tableaux with two letters, and $\\chi^\\lambda$ is the trace of Hoefsmit's seminormal representation. `schurTwo_eq_hook_content` gives the hook-content form, `schurTwo_eq_zero_of_three_rows` the vanishing for three or more rows, and `exists_markovTraceFamily` the existence of such a trace. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. The theorem holds for every $x$, so the atomic braid enters only as a special case and is not modelled in this file. Not formalised: that the seminormal representation is the Specht module, and the quantum Schur-Weyl duality of the second derivation in the proof. Beans qou-p48p, qou-m9sh. The older `SchurWeylMassDecomposition`, which assumes the identity, stays in the sibling file.",
+    },
     {
       kind: "status",
       date: "2026-12-09",

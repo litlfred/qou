@@ -9,6 +9,7 @@ import BraidKnotOctonion.IdentityIContentDecomposition
 import BraidKnotOctonion.JucysMurphyOV
 import BraidKnotOctonion.RegularRepBlockTrace
 import BraidKnotOctonion.OVTopAssembly
+import BraidKnotOctonion.SnIsotypicSpechtSplitInstance
 
 /-!
 # Piece A: Specht Module Character Evaluation
@@ -80,13 +81,44 @@ lemma trace_centralC2_regular_rep (n : ℕ) [SnWedderburnPartitionBridge.SnIsoty
   -- of the trace equation is `RegularRepBlockTrace.blockTrace_eq` applied to it. `centralC2` here
   -- is defeq to `RegularRepTrace.centralC2` (`centralC2_eq_sum_jucysMurphy_sq`), and the wired
   -- dimension identity `finrank Sᵘ = numSYT` (`specht_finrank_eq_numSYT_wired`) matches the
-  -- per-block factor. The residual Okounkov–Vershik / Wedderburn content stays in those bricks'
-  -- own cited sorries — nothing new is assumed here.
+  -- per-block factor. The class `SnIsotypicSpechtSplit k` is an instance
+  -- (`SnIsotypicSpechtSplitInstance`), so nothing is assumed.
   rw [JucysMurphy.centralC2_eq_sum_jucysMurphy_sq,
     RegularRepBlockTrace.blockTrace_eq (OVTopAssembly.snSpectralData (R := k) n)]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [SpechtFinrankWired.specht_finrank_eq_numSYT_wired (k := k) i.val]
   rfl
+
+/-- `C₂` is central in `k[S_n]`: the Wedderburn split sends it to a family of scalars. -/
+theorem centralC2_mem_center (n : ℕ) :
+    centralC2 (k := k) n
+      ∈ Subalgebra.center k (MonoidAlgebra k (Equiv.Perm (Fin n))) := by
+  rw [Subalgebra.mem_center_iff]
+  intro x
+  apply (SnIsotypicSpechtSplitInstance.matrixSplit (k := k) n).injective
+  rw [map_mul, map_mul, centralC2_eq_sum_jucysMurphy_sq,
+    SnIsotypicSpechtSplitInstance.matrixSplit_centralC2]
+  funext i
+  simp only [Pi.mul_apply, mul_smul_comm, smul_mul_assoc, mul_one, one_mul]
+
+/-- **`lem:piece-a-specht-character-trace`.** Over any field of characteristic `0`, the element
+`C₂ = ∑ₖ Xₖ²` (`Xₖ` the Jucys–Murphy elements) is central in `k[S_n]`; on the Specht module `S^μ`
+its trace is `(∑_{□ ∈ μ} c(□)²) · dim S^μ`; and on the regular representation its trace is
+`∑_{μ ⊢ n} (∑_{□ ∈ μ} c(□)²) · (dim S^μ)²`. -/
+-- Ref: [jucys1974]; [sagan2001] §1.10, §2.4
+theorem centralC2_trace_specht_and_regular :
+    (∀ n : ℕ, centralC2 (k := k) n
+      ∈ Subalgebra.center k (MonoidAlgebra k (Equiv.Perm (Fin n)))) ∧
+    (∀ μ : YoungDiagram,
+      LinearMap.trace k _ (LinearMap.restrict
+        ((Specht.Mtab.rep μ).asAlgebraHom (centralC2 (k := k) (Specht.nOf μ)))
+        (centralC2_mapsTo_specht (k := k) μ)) =
+      (contentSqSum μ : k) * Module.finrank k (Specht.SpechtSubmodule (k := k) μ)) ∧
+    ∀ n : ℕ, LinearMap.trace k _ (LinearMap.mulLeft k (centralC2 (k := k) n)) =
+      ∑ μ : SpechtClassification.PartitionIndex n,
+        (contentSqSum μ.val : k)
+          * (Module.finrank k (Specht.SpechtSubmodule (k := k) μ.val)) ^ 2 :=
+  ⟨centralC2_mem_center, trace_centralC2_specht_module, fun n => trace_centralC2_regular_rep n⟩
 
 /-- Piece A fundamental identity (representation-theoretic route):
 `Σ_c h_c² = Σ_c c(c)² + n²`.

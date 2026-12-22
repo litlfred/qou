@@ -211,14 +211,14 @@ had drifted badly while this table was maintained by hand.
 
 | Paper | Block kind | Total | With Lean sibling | Fully formalized |
 |-------|------------|------:|------------------:|-----------------:|
-| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1077 | 1057 | **1057 sorry-free (98.1%)** |
-| | Conjectures (open) | 375 | 320 | **241 class-axiomatised (64.3%)** |
-| | Definitions | 350 | 345 | — |
+| The Mechanics, Elements, and Empirics of Quantum Observable Universes | Provable claims | 1081 | 1063 | **1063 sorry-free (98.3%)** |
+| | Conjectures (open) | 369 | 315 | **238 class-axiomatised (64.5%)** |
+| | Definitions | 354 | 347 | — |
 | Unital Gröbner Bases over Arbitrary Commutative Ground Rings | Provable claims | 5 | 4 | **4 sorry-free (80%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 11 | 11 | — |
-| Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic | Provable claims | 21 | 11 | **11 sorry-free (52.4%)** |
-| | Conjectures (open) | 2 | 1 | **0 class-axiomatised (0%)** |
+| Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic | Provable claims | 22 | 14 | **14 sorry-free (63.6%)** |
+| | Conjectures (open) | 1 | 0 | **0 class-axiomatised (0%)** |
 | | Definitions | 21 | 21 | — |
 | Geometry of Four-Vector Fields on Quaternionic Flag Manifolds | Provable claims | 12 | 3 | **3 sorry-free (25%)** |
 | | Conjectures (open) | 0 | 0 | **0 class-axiomatised (0%)** |
@@ -311,6 +311,9 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.CoproductDescent` | `CoproductDescent.lean` |
 | `MathlibExt.Core` | `Core.lean` |
 | `MathlibExt.CrossingModelPairLocality` | `CrossingModelPairLocality.lean` |
+| `MathlibExt.CrossingMomentAlgebra` | `CrossingMomentAlgebra.lean` |
+| `MathlibExt.CrossingMomentHankel` | `CrossingMomentHankel.lean` |
+| `MathlibExt.CrossingMoments` | `CrossingMoments.lean` |
 | `MathlibExt.CupAlgebraNotNoetherian` | `CupAlgebraNotNoetherian.lean` |
 | `MathlibExt.CupAlgebraNotNoetherianAll` | `CupAlgebraNotNoetherianAll.lean` |
 | `MathlibExt.CupEigenspace` | `CupEigenspace.lean` |
@@ -570,6 +573,7 @@ by Lean modulo a single, named, axiomatised input.
 | `MathlibExt.SpinLabelsClassification` | `SpinLabelsClassification.lean` |
 | `MathlibExt.SplayPoisson` | `SplayPoisson.lean` |
 | `MathlibExt.SplitIsotypic` | `SplitIsotypic.lean` |
+| `MathlibExt.SplitRestriction` | `SplitRestriction.lean` |
 | `MathlibExt.StackGerbe` | `StackGerbe.lean` |
 | `MathlibExt.StackGerbeCentralExtensionTheorem417` | `StackGerbeCentralExtensionTheorem417.lean` |
 | `MathlibExt.SurfaceGroupCocycles` | `SurfaceGroupCocycles.lean` |
@@ -669,7 +673,7 @@ by Lean modulo a single, named, axiomatised input.
 |--------|--------|
 | `Leitner2005.Algebra.*` | `0 files` |
 | `Leitner2005.RingTheory.*` | `0 files` |
-| `Leitner2005.Thesis.*` | `14 files` |
+| `Leitner2005.Thesis.*` | `16 files` |
 
 **Geometry of Four-Vector Fields on Quaternionic Flag Manifolds**
 
