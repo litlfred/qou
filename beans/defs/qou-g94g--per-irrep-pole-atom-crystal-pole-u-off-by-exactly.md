@@ -2,13 +2,13 @@
 # qou-g94g
 $schema: bean/1.0.0
 title: 'per_irrep_pole_atom_crystal: pole_u off by exactly one at the first atom'
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T10:15:38Z
-updated_at: 2026-12-22T10:54:55Z
+updated_at: 2026-12-22T12:40:37Z
 parent: qou-trd0
 ---
 
@@ -133,3 +133,5 @@ Category: math. Verdict: open; math (derivation, Lean or physics model), on a th
 On main `11ee557d6c` the probe still asserts `18Z+21N+1` and measures p, d, t, ³He, ⁴He = 18, 38, 58, 54, 74 (`16Z+20N+2`); Li-5/Li-6 still have no table. The paper now states `12Z+20N+14` in `mass-theory/per-nucleon-shift-additive-linearity.md` for the current word, so the probe tests neither law. Card "Fix three stale stability probes" (rec. A: move the probe to fsh-guts with a pointer to the paper's law).
 
 2026-12-22T10:55Z: owner chose "Fix all three". PR #17187 (issue #17186), head b148a22189, with the merge steward. Completes on merge.
+
+2026-12-22: PR #17187 merged (owner card "Fix all three"). Status → completed.

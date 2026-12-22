@@ -1,5 +1,6 @@
 ---
 # qou-r2uk
+$schema: bean/1.0.0
 title: Formalise existence of the HOMFLYPT polynomial and freeness of Sk(S³) on the unknot in Lean (prop:skein-generation, provedIn lickorish1997)
 status: todo
 type: task

@@ -2,7 +2,7 @@
 # qou-36i2
 $schema: bean/1.0.0
 title: canonical-mass-table-extended stores the PRE-RULING grouped word in braid_word_canonical, and qou-mass prefers it BY DESIGN
-status: in-progress
+status: completed
 type: bug
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - needs-owner
     - compute-accuracy
 created_at: 2026-09-07T06:18:30Z
-updated_at: 2026-12-22T10:54:55Z
+updated_at: 2026-12-22T12:40:37Z
 parent: qou-9nnz
 ---
 
@@ -246,3 +246,5 @@ The "CLOSED end to end" heading covers the shipped-API defect only. The 2026-09-
 `witness_braid_word_ordering_audit.py` on main `11ee557d6c` still flags the same 3 (the `σ_1^7 σ_2^4 (proton)` test vector, its mirror, and `markov-trace-axiomatic-multi-atom /atoms/proton/word`), and `scripts/` and `.github/` still do not reference it. Card "Fix three stale stability probes" (rec. A: drop the "(proton)" label, wire the detector into precision-gates as warn-only).
 
 2026-12-22T10:55Z: owner chose "Fix all three". PR #17187 (issue #17186), head b148a22189, with the merge steward. Completes on merge.
+
+2026-12-22: PR #17187 merged (owner card "Fix all three"). Status → completed.

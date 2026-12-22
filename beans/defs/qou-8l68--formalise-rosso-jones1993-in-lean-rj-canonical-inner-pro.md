@@ -1,5 +1,6 @@
 ---
 # qou-8l68
+$schema: bean/1.0.0
 title: Formalise rosso-jones1993 in Lean (prop:rj-canonical-inner-product, provedIn)
 status: scrapped
 type: task

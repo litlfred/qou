@@ -1,5 +1,6 @@
 ---
 # qou-37dd
+$schema: bean/1.0.0
 title: Formalise birman1974 in Lean (prop:markov-theorem, provedIn)
 status: todo
 type: task

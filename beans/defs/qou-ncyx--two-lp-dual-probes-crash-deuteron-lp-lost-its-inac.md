@@ -2,14 +2,14 @@
 # qou-ncyx
 $schema: bean/1.0.0
 title: 'Two LP-dual probes crash: deuteron LP lost its inactive channels under convention D'
-status: in-progress
+status: completed
 type: bug
 parent: qou-5vkl
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-15T15:15:16Z
-updated_at: 2026-12-22T10:54:55Z
+updated_at: 2026-12-22T12:40:37Z
 ---
 
 Two probes read the deuteron LP dual from computations/deuteron-real-sdp.witness.json and crash on main:
@@ -52,3 +52,5 @@ Re-reading what each probe tests under convention D is a content question. It go
 2026-12-22: on owner card "Fix three stale stability probes" in thread "Drain the stability backlog chores".
 
 2026-12-22T10:55Z: owner chose "Fix all three". PR #17187 (issue #17186), head b148a22189, with the merge steward. Completes on merge.
+
+2026-12-22: PR #17187 merged (owner card "Fix all three"). Status → completed.

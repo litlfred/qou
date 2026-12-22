@@ -1,5 +1,6 @@
 ---
 # qou-1js9
+$schema: bean/1.0.0
 title: Formalise alexander1923 in Lean (prop:alexander-theorem, provedIn)
 status: todo
 type: task
