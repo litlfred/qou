@@ -1,0 +1,24 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/skill/deployment-auth.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/voice-mechanics-of-the-aether",
+    "sha": "512fefe7c05fa88d5b0edf9f6cf0382b5228d9e0",
+    "pr": "claude/voice-mechanics-of-the-aether",
+    "run": "51097610135"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/skill/deployment-auth",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Skill",
+      "name": "deployment-auth",
+      "title": "Migration Notice",
+      "instructionsPath": "skills/local/deployment-auth.md",
+      "instructionLines": 4,
+      "hasInstructions": true,
+      "hasIOContract": false,
+      "ambiguous": true
+    }
+  ]
+}
