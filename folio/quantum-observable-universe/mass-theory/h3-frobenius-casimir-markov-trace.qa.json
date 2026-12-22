@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "561ccab6b80c",
+          "ts": "347143ef8848",
+          "lean": "0c811a53904b",
+          "lean_statement": "3e8021e62982"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:38:35.449Z",
+        "reviewed_sha": "eb8b172ac84336ab35ba13d15a89c64f32d38943",
+        "evidence": "Item 1 block scalars match casimir_triv, casimir_refl, casimir_sign; items 1-5 match casimir_coords, casimir_central, markov_weights, tr_casimir_D, tr_casimir_D_sub, inv_qdim_sum_three_D, cdimq_tautology; general n is heckeProduct_heckeCasimir."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T17:38:35.449Z"
+}

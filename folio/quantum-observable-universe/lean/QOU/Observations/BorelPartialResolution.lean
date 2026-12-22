@@ -34,14 +34,15 @@ namespace QOU.AppendixSurreals.BorelPartialResolution
 
 open BorelRank Polynomial NumberField NumberField.InfinitePlace
 
-/-- **Definitional unfolding of `borelRankPredicted`** (`prop:borel-partial-resolution`,
-    arithmetic core). `borelRankPredicted n r1 r2` evaluates to `r2` for even `n` and
-    `r1 + r2` for odd `n`. The identification with `K_{2n-1}^{ind}(F) ⊗ ℚ` is Borel's
-    theorem, quoted. -/
-theorem borel_partial (n r1 r2 : ℕ) :
-    borelRankPredicted n r1 r2 =
-        (if n % 2 = 0 then r2 else r1 + r2) := by
-  rfl
+/-- For even `n` the rank formula counts the complex places. -/
+theorem borelRankPredicted_of_even {n : ℕ} (hn : Even n) (r1 r2 : ℕ) :
+    borelRankPredicted n r1 r2 = r2 :=
+  if_pos (Nat.even_iff.mp hn)
+
+/-- For odd `n` the rank formula counts all infinite places. -/
+theorem borelRankPredicted_of_odd {n : ℕ} (hn : Odd n) (r1 r2 : ℕ) :
+    borelRankPredicted n r1 r2 = r1 + r2 :=
+  if_neg (by rw [Nat.odd_iff.mp hn]; decide)
 
 /-! ## The Bring quintic over `ℤ` and `ℚ` -/
 

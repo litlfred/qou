@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cf92598cb4b9",
+          "ts": "9f25ab4fbb62",
+          "lean": "400b8ef903c5",
+          "lean_statement": "1d5c523bc316"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:40:00.725Z",
+        "reviewed_sha": "98a9e64c6ce5a6a3ad1e1fccb0d887705144c2f1",
+        "evidence": "Compared with casimir_spectrum clause by clause. Delta_q is the definition casimir, with K = torusScaleAlgHom, E = fieldPlus, F = fieldMinus as displayed. Eigenvalue [j][j+1]: clause 1, with br k = [k/2] at q = s^2. Eigenspace is the span: clause 2. Dimension (2j+1)^2: clause 3. Translations: clause 4. Symmetry: clause 5. Lean holds over any nontrivial commutative ring where q^k - 1 is a unit for k > 0, and for real q > 1 the root s exists."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T16:40:00.725Z"
+}

@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1739",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1739",
+      "ref": "docs/coordination/owner-rulings.md#L1765",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1765",
       "quote": "Open it, merge when checks pass"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1739"
+      "note": "from owner-rulings.md line 1765"
     }
   ],
   "summary": "Open and merge the proof that the monodromy matrix of the q-hypergeometric equation is modular (Garoufalidis–Wheeler Theorem 1.4), after the two pull requests it builds on",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1739",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1765",
   "tags": {
     "roles": [
       "adjudicator",

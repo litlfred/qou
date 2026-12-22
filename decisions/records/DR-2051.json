@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1737",
-      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1737",
+      "ref": "docs/coordination/owner-rulings.md#L1763",
+      "url": "https://github.com/litlfred/qou/blob/main/docs/coordination/owner-rulings.md#L1763",
       "quote": "Open it, merge when checks pass"
     },
     {
@@ -73,14 +73,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1737"
+      "note": "from owner-rulings.md line 1763"
     }
   ],
   "summary": "Open and merge two Lean proofs of cited steps: the modular laws of the figure-eight knot's monodromy (Garoufalidis–Wheeler Theorem 1.7) and the eigenvalue of the H₃(q) symmetriser",
   "createdAt": "2026-12-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1737",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1763",
   "tags": {
     "roles": [
       "adjudicator",

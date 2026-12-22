@@ -38,30 +38,37 @@ field.  Corrected:
   confined to the corpus *instance* (partitions `λ ⊢ n`,
   `contrib = m_e·y_λ χ^λ Δ_λ`, centrality = Casimir membership), which
   is honestly absent.  The file is sorry-free.
+
+## Base ring
+
+The splitting of a finite sum needs addition only, so contributions take values in any additive
+commutative monoid `R`. The vacuum ring and `ℝ` are instances.
 -/
 
 namespace QOU.ParticleInteractions
+
+universe u
 
 /-- Data of the mass-categorical-descent claim.  All fields are genuine
     inputs: the categorical object, the mass endomorphism, and the total
     binding `B` together with its two descent components.  None is the
     conclusion. -/
-class MassCategoricalDescentContext where
+class MassCategoricalDescentContext (R : Type u) where
   /-- The categorical object `A` of the QOU `(C, A, τ)`. -/
   CategoricalObj : Type
   /-- The mass endomorphism `𝔪 : A → A` (abstract carrier). -/
   m_endo : CategoricalObj → CategoricalObj
   /-- The total nuclear binding energy `B(Z,N)`. -/
-  B : ℝ
+  B : R
   /-- The **descended** (central) component — Casimir operators in the
       centre `Z(H_n(q))`, indexed by partitions `λ ⊢ n`. -/
-  B_desc : ℝ
+  B_desc : R
   /-- The **transient** component — localised to the exceptional divisors
       `E_i` of the brane blow-up. -/
-  B_trans : ℝ
+  B_trans : R
   /-- The Bethe–Weizsäcker liquid-drop value, recovered as one
       phenomenology of the descent decomposition. -/
-  B_BW : ℝ
+  B_BW : R
 
 /-- **The channel structure of the descent decomposition** (route (b) of
     bean `qou-oq5r`, owner-selected 2026-08-14; bean `qou-e2fi`): the
@@ -74,13 +81,13 @@ class MassCategoricalDescentContext where
     `Z(H_n(q))`) channels.  None of the fields is the conclusion: the
     additive identity is *derived* from finiteness of the channel
     decomposition (`descent_decomposition` below). -/
-class MassDescentChannels where
+class MassDescentChannels (R : Type u) where
   /-- The channel index (corpus: partitions + divisor sites). -/
   Channel : Type
   /-- Finitely many channels (Wedderburn: partitions of `n`). -/
   [chFin : Fintype Channel]
   /-- Per-channel binding contribution. -/
-  contrib : Channel → ℝ
+  contrib : Channel → R
   /-- Central (Casimir / `Z(H_n(q))`) channels. -/
   isCentral : Channel → Prop
   /-- Centrality is decidable (Wedderburn: membership of the block's
@@ -91,17 +98,17 @@ attribute [instance] MassDescentChannels.chFin MassDescentChannels.centralDec
 
 namespace MassDescentChannels
 
-variable [ch : MassDescentChannels]
+variable {R : Type u} [AddCommMonoid R] [ch : MassDescentChannels R]
 
 /-- Total binding: the sum of every channel's contribution. -/
-noncomputable def B_total : ℝ := ∑ c : ch.Channel, ch.contrib c
+noncomputable def B_total : R := ∑ c : ch.Channel, ch.contrib c
 
 /-- Descended (central) binding: the sum over the centre channels. -/
-noncomputable def B_desc : ℝ :=
+noncomputable def B_desc : R :=
   ∑ c ∈ Finset.univ.filter ch.isCentral, ch.contrib c
 
 /-- Transient binding: the sum over the non-central channels. -/
-noncomputable def B_trans : ℝ :=
+noncomputable def B_trans : R :=
   ∑ c ∈ Finset.univ.filter (fun c => ¬ ch.isCentral c), ch.contrib c
 
 /-- **The descent decomposition, derived**: `B = B^desc + B^trans` is the
@@ -111,7 +118,7 @@ noncomputable def B_trans : ℝ :=
     that defines `B_total`.  This is the honest content of the additive
     claim: it is a property of the channel decomposition, not an extra
     physical assumption. -/
-theorem descent_decomposition : B_total = B_desc + B_trans := by
+theorem descent_decomposition : (B_total : R) = B_desc + B_trans := by
   unfold B_total B_desc B_trans
   exact (Finset.sum_filter_add_sum_filter_not Finset.univ _ _).symm
 
@@ -136,8 +143,8 @@ end MassDescentChannels
     the manuscript-level descent statement; it lives in the *instance*,
     which this file honestly does not provide. -/
 -- Ref: [leitner2026] quantum-observable-universe/mass-theory/mass-categorical-descent.ts
-theorem mass_categorical_descent [MassDescentChannels] :
-    MassDescentChannels.B_total
+theorem mass_categorical_descent {R : Type u} [AddCommMonoid R] [MassDescentChannels R] :
+    (MassDescentChannels.B_total : R)
       = MassDescentChannels.B_desc + MassDescentChannels.B_trans :=
   MassDescentChannels.descent_decomposition
 
@@ -148,12 +155,12 @@ theorem mass_categorical_descent [MassDescentChannels] :
     channel structure above (bean qou-octr → route (b), bean qou-e2fi):
     the additive identity is derived from the decomposition, and the
     open physics is confined to the (absent) corpus instance. -/
-theorem mass_categorical_descent_unconstrained_false :
-    ¬ ∀ ctx : MassCategoricalDescentContext, ctx.B = ctx.B_desc + ctx.B_trans := by
+theorem mass_categorical_descent_unconstrained_false {R : Type u} [Ring R] [Nontrivial R] :
+    ¬ ∀ ctx : MassCategoricalDescentContext R, ctx.B = ctx.B_desc + ctx.B_trans := by
   intro h
   have := h { CategoricalObj := Unit, m_endo := id,
               B := 0, B_desc := 1, B_trans := 0, B_BW := 0 }
-  norm_num at this
+  simp at this
 
 section OperatorChannels
 
@@ -164,7 +171,7 @@ section OperatorChannels
     transient ones), and centrality is **derived** as membership in the
     centre of `A` — no predicate field.  The tranche-1 structure is
     recovered as the shadow `toChannels` below. -/
-class MassDescentOperatorChannels (A : Type*) [Ring A] where
+class MassDescentOperatorChannels (A : Type*) [Ring A] (R : Type u) where
   /-- The channel index (corpus: partitions + divisor sites). -/
   Channel : Type
   /-- Finitely many channels. -/
@@ -172,13 +179,13 @@ class MassDescentOperatorChannels (A : Type*) [Ring A] where
   /-- The channel's operator (corpus: block Casimir / divisor-local). -/
   op : Channel → A
   /-- Per-channel binding contribution. -/
-  contrib : Channel → ℝ
+  contrib : Channel → R
 
 attribute [instance] MassDescentOperatorChannels.chFin
 
 namespace MassDescentOperatorChannels
 
-variable (A : Type*) [Ring A] [ch : MassDescentOperatorChannels A]
+variable (A : Type*) [Ring A] {R : Type u} [AddCommMonoid R] [ch : MassDescentOperatorChannels A R]
 
 /-- Centrality, **derived from the algebra**: the channel's operator
     lies in the centre `Z(A)`.  In the corpus instantiation
@@ -187,12 +194,14 @@ variable (A : Type*) [Ring A] [ch : MassDescentOperatorChannels A]
     about `A` rather than a field of the class. -/
 def IsCentral (c : ch.Channel) : Prop := ch.op c ∈ Set.center A
 
+omit [AddCommMonoid R] in
 /-- **The Casimir property is a theorem**: a central channel's operator
     commutes with every element of the algebra. -/
 theorem isCentral_commutes {c : ch.Channel} (h : IsCentral A c) (a : A) :
     ch.op c * a = a * ch.op c :=
   (Set.mem_center_iff.mp h).comm a
 
+omit [AddCommMonoid R] in
 /-- A central channel's operator commutes with **every** channel
     operator — central or not (only `c`'s centrality is needed).  In
     particular the descended sector is commutative, and it also
@@ -205,7 +214,7 @@ theorem isCentral_pair_comm {c c' : ch.Channel} (h : IsCentral A c) :
     predicate-based channel structure, with `isCentral` specialised to
     centre membership (decidability supplied classically — in the
     finite Wedderburn case it is a finite check). -/
-noncomputable def toChannels [centralDec : DecidablePred (IsCentral A)] : MassDescentChannels :=
+noncomputable def toChannels [centralDec : DecidablePred (IsCentral A (R := R))] : MassDescentChannels R :=
   { Channel := ch.Channel
     chFin := ch.chFin
     contrib := ch.contrib
@@ -218,11 +227,11 @@ noncomputable def toChannels [centralDec : DecidablePred (IsCentral A)] : MassDe
     theorem through the bridge.  Sorry-free end to end: the only
     remaining open item is the corpus *instance*
     (`A = H_n(q)`, `op λ = z_λ`, `contrib λ = m_e·y_λ χ^λ Δ_λ`). -/
-theorem descent_decomposition_operators [DecidablePred (IsCentral A)] :
-    MassDescentChannels.B_total (ch := toChannels A)
-      = MassDescentChannels.B_desc (ch := toChannels A)
-        + MassDescentChannels.B_trans (ch := toChannels A) :=
-  MassDescentChannels.descent_decomposition (ch := toChannels A)
+theorem descent_decomposition_operators [DecidablePred (IsCentral A (R := R))] :
+    MassDescentChannels.B_total (ch := toChannels A (R := R))
+      = MassDescentChannels.B_desc (ch := toChannels A (R := R))
+        + MassDescentChannels.B_trans (ch := toChannels A (R := R)) :=
+  MassDescentChannels.descent_decomposition (ch := toChannels A (R := R))
 
 end MassDescentOperatorChannels
 

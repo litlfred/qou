@@ -29,7 +29,9 @@ The equation (28) is `tq f(qt) + (1 − 2t) f(t) + tq⁻¹ f(q⁻¹t) = 0`. Ever
 
 **Named hypotheses.** `GWTheorem17a` (the monodromy formula (30)–(31) and the three modular laws
 (32)) and `GWTheorem17b` (the averaged cocycles coincide, are modular, and are independent of
-`λ`). Cited result: modularqholonomicmodules#theorem:1.7.
+`λ`). Cited result: modularqholonomicmodules#theorem:1.7. The clauses about `M` and `Av(M)` are
+proved in `GaroufalidisWheelerFigureEightModular`; the formula `V⁻¹ U = M` and the modularity of
+the cocycle of `V` stay cited.
 
 **Proved here.**
 
