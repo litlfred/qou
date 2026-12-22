@@ -2,13 +2,13 @@
 # qou-3f7a
 $schema: bean/1.0.0
 title: 'Fix the two RED q0 gates: anchor flip + value drift ratchet'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-12-15T18:52:13Z
+updated_at: 2026-12-22T10:08:38Z
 parent: qou-cdx1
 ---
 
@@ -377,3 +377,7 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 - Strangler false block fixed in #15002 (issue #14996): base tree now includes folio content, so main's own result-completeness findings no longer read as new.
 
 - Path correction: the unstamped producer is computations/probes/lamb_q_continuum/q_continuum_probe.py.
+
+## 2026-12-22 — claimed (thread "Drain the stability backlog chores", lane D of milestone drain qou-sfms)
+
+Re-measuring on current main.

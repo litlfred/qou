@@ -2,13 +2,13 @@
 # gm4q
 $schema: bean/1.0.0
 title: 'Author input needed on generator-volume-decomposition: Binding energy scales exponentially to physically absurd values instead of saturating (e.g. 8.25x10^13 for Bi-210)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-28T23:02:55Z
-updated_at: 2026-10-04T15:11:55Z
+updated_at: 2026-12-22T10:08:38Z
 parent: qou-v2om
 ---
 
@@ -58,3 +58,7 @@ correction is not landed until it reaches every surface stating the old claim.
 ## Claim reset 2026-10-04
 
 Was in-progress with no bean update since 2026-09-04 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.
+
+## 2026-12-22 — claimed (thread "Drain the stability backlog chores", lane D of milestone drain qou-sfms)
+
+Re-measuring on current main.

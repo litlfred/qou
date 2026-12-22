@@ -2,14 +2,14 @@
 # qou-ncyx
 $schema: bean/1.0.0
 title: 'Two LP-dual probes crash: deuteron LP lost its inactive channels under convention D'
-status: todo
+status: in-progress
 type: bug
 parent: qou-5vkl
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-15T15:15:16Z
-updated_at: 2026-12-15T16:00:00Z
+updated_at: 2026-12-22T10:08:38Z
 ---
 
 Two probes read the deuteron LP dual from computations/deuteron-real-sdp.witness.json and crash on main:
@@ -28,3 +28,7 @@ Related: qou-tmou (the change that caused it).
 ## Filed 2026-12-15
 
 Filed under milestone qou-5vkl (Stability (a crashing probe)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+## 2026-12-22 — claimed (thread "Drain the stability backlog chores", lane D of milestone drain qou-sfms)
+
+Re-measuring on current main.
