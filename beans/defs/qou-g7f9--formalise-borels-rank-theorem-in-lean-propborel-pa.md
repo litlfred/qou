@@ -67,3 +67,24 @@ Issue #17599. M1 and M2: PR #17600. M3a: PR #17601. Owner tapped "Open it, merge
 - `MathlibExt/BorelStableGenerators.lean`: `hasBorelRanks_iff_hasStableGenerators`. For any commutative ring O and any r1, r2, the primitive part of H_m(GL(O);ℚ) has a basis indexed by Borel's generators of degree m for all m ≥ 2 if and only if the ranks are Borel's. Either side is a hypothesis for 𝓞 F.
 - Build, axioms, lint, KG check and all 14 ratchets clean.
 - Left: M3d, Borel's computation of the stable cohomology itself (reduction theory, Borel-Serre, van Est). None of it is in Mathlib, and it is a multi-year formalisation.
+
+**2026-12-22, evening.** M3b and M3c are PR #17682 (owner card 21:58Z, "Open it, merge when green"), with the merge steward.
+
+First piece of M3d written on `claude/homology-directed-union-2026-12-22`, stacked on #17682, no PR until the owner answers a card:
+
+- `MathlibExt/GroupHomologyDirectedUnion.lean`: for a directed union G of subgroups S_i and any representation A over any commutative ring, H_n(G;A) is the colimit of the H_n(S_i;A) (every class comes from some S_i; classes that agree in G agree in some S_j).
+- `MathlibExt/PrimitiveHomologyUnion.lean`: the same for primitive classes, and for GL(R) = union of GL_N(R), with any coefficients.
+- `RationalKGroup.lean`: the degree-1 theorem now holds for any coefficient ring.
+
+**What M3d still needs, and how big it is.** The sizes are my estimates, not measurements. Searches of the pinned Mathlib for Borel-Serre, van Est, relative Lie algebra cohomology and reduction theory found nothing.
+
+1. Transfer for a finite-index subgroup, so that H_*(G;Q) is a quotient of H_*(G';Q). Can start now; days. Mathlib has Shapiro's lemma.
+2. Stable range: homological stability for GL_N(O_F) (van der Kallen), or Borel's own range, which comes with step 6. Weeks to months. Item 1 of the branch reduces the stable groups to finite N, but gives no range.
+3. Relative Lie algebra cohomology H^*(g,K) and its value for GL_N(R) and GL_N(C): the exterior algebra on the listed generators. Months.
+4. Symmetric spaces, invariant differential forms, and the comparison of group cohomology with forms on the quotient (de Rham for a discrete group acting on a contractible manifold). Mathlib has no de Rham theorem. A year or more.
+5. Reduction theory for arithmetic groups (Siegel sets, finite volume, finiteness properties). A year or more.
+6. Borel's theorem that invariant forms compute the cohomology in a stable range: Borel-Serre corners or growth conditions on forms, and square-integrable harmonic forms. Years.
+7. Milnor-Moore and Quillen's plus construction, if the groups are to be Quillen's and not their homological form. Months to a year.
+8. Comparison of K_n(O_F) and K_n(F) (M3e): localization sequence and Quillen's finite-field computation. A year or more.
+
+The next piece that can start is item 1.
