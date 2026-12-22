@@ -411,7 +411,7 @@
   "QOU/Transcendental/Nuclear/MeromorphicSameOrder.lean": 5,
   "QOU/Transcendental/Nuclear/MonodromyDatumRigidity.lean": 1,
   "QOU/Transcendental/Nuclear/NewtonRealityInvariance.lean": 5,
-  "QOU/Transcendental/Nuclear/NucleonDownQuarkStrandGibbs.lean": 2,
+  "QOU/Transcendental/Nuclear/NucleonDownQuarkStrandGibbs.lean": 0,
   "QOU/Transcendental/Nuclear/NucleonSplitSingleElementReal.lean": 1,
   "QOU/Transcendental/Nuclear/OhtsukiKappaVsCkSign.lean": 2,
   "QOU/Transcendental/Nuclear/OneInstantonNormalization.lean": 2,
