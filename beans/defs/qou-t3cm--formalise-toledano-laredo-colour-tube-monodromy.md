@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-22T19:14:51Z
+updated_at: 2026-12-22T19:35:15Z
 parent: qou-pcit
 ---
 
@@ -88,3 +88,9 @@ Checks at `ddd13bf76f4` (local): 14 strangler ratchets clean, KG check pass.
 Layer size: 1171 lines in 5 files (`QuantumDualPairDet`, `QuantumBinomialSums`, `QuantumBraidCoefficients`, `QuantumWeylOnMonomials`, `QuantumWeylEqRMatrix`).
 The proof is shorter than the paper's: both sides commute with the quantum determinant and with F of the columns, and agree on one column. No singular vectors and no coproduct formula for the Weyl element are needed.
 Consequence to use next: the space of two columns is the sum of all V_p (x) V_r, so this theorem is the coproduct formula `Delta(S) = R-part (S (x) S)` on simple modules. Iterating it over k columns, with `r13_mul_r23` (already proved), gives Theorem 6.5 for k. After that Theorem 7.1 needs qou-86jb (Kohno-Drinfeld).
+
+## 2026-12-22 — coproduct of the quantum Weyl element: proved (local, commit e5d01887336)
+`BraidKnotOctonion/QuantumWeylCoproduct.lean`, theorem `weyl_coproduct` (Lusztig 1993, 5.3.4): for weight modules M, N of U_q(sl2) with finitely many weights, over any commutative ring where s, q - 1/q and all [n], n >= 1, are units (q = s^2): `T_(M (x) N) = (T_M (x) T_N) sum_k c_k E^k (x) F^k`. Also `strings_eq_top`: the strings of the highest-weight vectors span a weight module over such a ring.
+Layer size: 656 lines (`QuantumWeylCoproductString`, `QuantumWeylCoproduct`). Axioms: propext, Classical.choice, Quot.sound. 14 strangler ratchets clean, KG check pass. Paper preflight not run yet.
+Bundle: /mnt/project-files/quantum-group-lane/weight-multiplicities.bundle (applies on 848369808d7).
+Gap to Theorem 6.5 with k columns: the universal R-matrix of gl_k as a product over positive roots is not in the repo. The left side now follows by iterating `weyl_coproduct`; identifying the resulting product with that R-matrix is what is missing. Gap to Theorem 7.1: that, and qou-86jb.
