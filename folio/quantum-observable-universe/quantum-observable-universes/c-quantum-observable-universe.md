@@ -1,4 +1,4 @@
-An archimedean :refterm[quantum observable universe]{#quantum-observable-universe} is an archimedean :refterm[quantum universe]{#quantum-universe} $(\mathbf{C}, \varTheta, G, \mathcal{S})$ satisfying the vanishing conditions:
+An archimedean :refterm[quantum observable universe]{#quantum-observable-universe} is an archimedean :refterm[quantum universe]{#quantum-universe} [$(\mathbf{C}, \varTheta, G, \mathcal{S})$](#ex:c-quantum-universe) satisfying the vanishing conditions:
 
 $$
   H^0(M, \mathrm{Ad}(P)) = 0
