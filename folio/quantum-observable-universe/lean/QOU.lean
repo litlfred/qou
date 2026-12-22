@@ -53,6 +53,7 @@ import BraidKnotOctonion.HeckeWedderburnAnyChar
 import BraidKnotOctonion.HeckeWedderburnDataGeneral
 import BraidKnotOctonion.HeckeWedderburnGeneral
 import BraidKnotOctonion.HomflySkeinReference
+import BraidKnotOctonion.HookContentTelescope
 import BraidKnotOctonion.HookLengthFormula
 import BraidKnotOctonion.IcosahedralCharacterGoldenRatio
 import BraidKnotOctonion.IdentityIHLFBridge

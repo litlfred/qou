@@ -5,7 +5,7 @@ export default proposition({
   title:
     "Macdonald hook-content telescope for $Z_n$ and clean $y_\\lambda$ closed form",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.macdonald_hook_telescope_lattice",
+    ref: "qou:QOU.SchurWeyl.HookContentTelescope.sum_dim_hookContent",
     validation: "not_checked",
   },
   computation: {
@@ -27,6 +27,7 @@ export default proposition({
       "Thm. 3.4 and Cor. 3.5 (two-variable hook-content closed form for Ocneanu–Markov trace weights y_λ(q,z); Schur principal specialisation and Frobenius identity p_1^n = Σ f^μ s_μ in macdonald1995, Ch. I, §3, Ex. 1–3 and stanley1999, Ch. 7)",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "`lean.ref` now points at `sum_dim_hookContent` (`BraidKnotOctonion/HookContentTelescope.lean`), the two-variable telescope: $(1-Q)^n \\sum_{\\mu \\vdash n} f^\\mu s_{\\mu,X}(Q) = (1-X)^n$ for all $X$, $Q$ in any commutative ring in which $1 - Q^h$ is a unit for $1 \\le h \\le n$. The proof interpolates from the integer levels $X = Q^r$ and specialises from $\\mathbb{Z}[Q, X]$. The second box is `ocneanuWeight_eq_hookContent` (same file), for the Ocneanu weight over any commutative ring at every Markov parameter $z$ for which $1 - Q + qz$ is a unit (it equals $(1-Q)/(1-X)$), and `sum_dim_ocneanuWeight` gives $\\sum_\\mu f^\\mu y_\\mu = 1$. No `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound` only. Bean qou-vs34. This supersedes the integer-level scope in the older notes below." },
     { kind: "status", date: "2026-12-15", body: "`lean.ref` now points at `macdonald_hook_telescope_lattice` (sibling `.lean`, via `QOU.SchurWeyl.sum_dim_schurPrincipal`): $Z_n = [r]_Q^{\\,n}$ at every integer Wenzl level $X = Q^r$, for $Q \\neq 0, 1$ not a root of unity and $[r]_Q \\neq 0$ (so $r \\ge 1$). The two-variable form at generic $X$ is not formalised and stays cited, and the second boxed closed form for $y_\\lambda$ is not formalised separately, even on the lattice. The previous `lean.ref` rested on a class with no instance (`wenzlNormalizationOfShape` was the constant 0, so its field claimed $0 = ((1-X)/(1-Q))^n$); it is marked superseded (independent review 2026-12-15)." },
     {
       kind: "status",
