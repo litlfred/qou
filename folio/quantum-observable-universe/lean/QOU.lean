@@ -396,6 +396,7 @@ import MathlibExt.BoundedOrderWronskian
 import MathlibExt.CategoricalPolyJets
 import MathlibExt.CauchyBinet
 import MathlibExt.CechH2ColimitAndBundleClassification
+import MathlibExt.CharacterSecondMoment
 import MathlibExt.ColourCubicDiscriminant
 import MathlibExt.CombinatorialMapEuler
 import MathlibExt.CombinatorialMapQuotient
@@ -447,6 +448,8 @@ import MathlibExt.MvGenWronskian
 import MathlibExt.MvPolynomialHeight
 import MathlibExt.NegligibleMorphisms
 import MathlibExt.OfModuleAsModule
+import MathlibExt.OverlapCount
+import MathlibExt.PermutationLengthOverlap
 import MathlibExt.PhiQPiece
 import MathlibExt.PivotalCategory
 import MathlibExt.PivotalDuality
@@ -6194,6 +6197,9 @@ import QOU.Transcendental.Observations.BetheLogTail.TailBracket
 import QOU.Transcendental.Observations.BetheLogTail.TailBracketAt
 import QOU.Transcendental.Observations.BetheLogTail.TkExact
 import QOU.Transcendental.Observations.BetheLogSpectralChart
+import QOU.Transcendental.Observations.BianeConcentration
+import QOU.Transcendental.Observations.BianeConcentration.SecondMomentBound
+import QOU.Transcendental.Observations.BianeConcentration.CharactersConcentrate
 import QOU.Transcendental.Nuclear.WindingGFTransform.AOmegaEqTsum
 import QOU.Transcendental.Nuclear.WindingGFTransform.GfThreeTerm
 import QOU.Transcendental.Nuclear.WindingGFTransform.GfThreeTermOfSqDominated
