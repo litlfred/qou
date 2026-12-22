@@ -1,5 +1,6 @@
 ---
 # qou-339r
+$schema: bean/1.0.0
 title: Rees algebra of an ideal filtration as Gm-graded subalgebra of Laurent polynomials (ln filtration, option 2)
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-joo1
+$schema: bean/1.0.0
 title: 'Conjecture: the aether lattice is the photon mode lattice (source of the 1/pi loop measure)'
 status: in-progress
 type: task

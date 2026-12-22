@@ -1,5 +1,6 @@
 ---
 # qou-1prh
+$schema: bean/1.0.0
 title: Prove the remaining T2 braid conjectures (brief D)
 status: todo
 type: task

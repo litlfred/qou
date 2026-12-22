@@ -1,5 +1,6 @@
 ---
 # qou-wrkp
+$schema: bean/1.0.0
 title: Pull back the SM and eightfold-way conjectures to braid statements (sibling F)
 status: todo
 type: task

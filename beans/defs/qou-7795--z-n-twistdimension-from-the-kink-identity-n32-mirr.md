@@ -1,5 +1,6 @@
 ---
 # qou-7795
+$schema: bean/1.0.0
 title: z_N = twist/dimension from the kink identity; N32 mirror-vs-dual
 status: todo
 type: task

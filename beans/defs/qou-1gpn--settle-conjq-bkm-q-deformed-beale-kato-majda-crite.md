@@ -1,5 +1,6 @@
 ---
 # qou-1gpn
+$schema: bean/1.0.0
 title: 'Settle conj:q-bkm: $q$-deformed Beale--Kato--Majda criterion'
 status: todo
 type: task

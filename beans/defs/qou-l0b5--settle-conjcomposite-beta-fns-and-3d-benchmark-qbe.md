@@ -1,5 +1,6 @@
 ---
 # qou-l0b5
+$schema: bean/1.0.0
 title: 'Settle conj:composite-beta-fns-and-3d-benchmark-qbeta: Uniform-sphere $\Lambda_{\mathrm{FCC}}$ finite-nuclear-size $1\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\beta^-}$ coupling'
 status: todo
 type: task

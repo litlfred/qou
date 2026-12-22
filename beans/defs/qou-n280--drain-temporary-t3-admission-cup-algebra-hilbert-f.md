@@ -1,5 +1,6 @@
 ---
 # qou-n280
+$schema: bean/1.0.0
 title: 'Drain temporary T3 admission: cup-algebra Hilbert files (PR 15926)'
 status: todo
 type: task

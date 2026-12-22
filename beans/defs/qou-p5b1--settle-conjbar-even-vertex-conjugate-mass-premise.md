@@ -1,5 +1,6 @@
 ---
 # qou-p5b1
+$schema: bean/1.0.0
 title: 'Settle conj:bar-even-vertex-conjugate-mass: Premise B: the mass squared of a Yukawa vertex is its coupling times the coupling of its conjugate block, and is bar-even'
 status: todo
 type: task

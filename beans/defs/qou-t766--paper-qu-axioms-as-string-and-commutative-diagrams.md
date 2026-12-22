@@ -1,5 +1,6 @@
 ---
 # qou-t766
+$schema: bean/1.0.0
 title: 'Paper: QU axioms as string and commutative diagrams (new remark)'
 status: todo
 type: task

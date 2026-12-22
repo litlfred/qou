@@ -1,5 +1,6 @@
 ---
 # qou-x6ik
+$schema: bean/1.0.0
 title: 'Settle conj:archimedean-realisation-volume-compatibility: Compatibility of the local archimedean realisation $\tau_\infty$ with the global realization $\mathcal{R}_{\mathrm{top}}$ on QOU volume classes'
 status: todo
 type: task

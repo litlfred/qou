@@ -1,5 +1,6 @@
 ---
 # qou-82l9
+$schema: bean/1.0.0
 title: 'Q_β: one shared rule for the y₃ (ε) gap and the C9-Λ scale gap'
 status: todo
 type: task

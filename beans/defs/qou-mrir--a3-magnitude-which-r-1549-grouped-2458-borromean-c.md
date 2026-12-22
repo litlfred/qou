@@ -1,5 +1,6 @@
 ---
 # qou-mrir
+$schema: bean/1.0.0
 title: 'A=3 magnitude: which r* (1.549 grouped / 2.458 borromean, convention D) does the paper target; spread_exceeds_gap flips at 2.458'
 status: todo
 type: task

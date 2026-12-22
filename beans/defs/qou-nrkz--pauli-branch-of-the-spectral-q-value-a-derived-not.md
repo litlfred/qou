@@ -1,5 +1,6 @@
 ---
 # qou-nrkz
+$schema: bean/1.0.0
 title: 'Pauli branch of the spectral Q-value: a derived (not fitted) weight replacement'
 status: todo
 type: task

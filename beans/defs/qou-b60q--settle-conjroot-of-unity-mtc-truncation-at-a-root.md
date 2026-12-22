@@ -1,5 +1,6 @@
 ---
 # qou-b60q
+$schema: bean/1.0.0
 title: 'Settle conj:root-of-unity-mtc-truncation: At a root of unity, the truncated $U_q(\mathfrak{sl}_2)$ category gives the non-abelian anyons'
 status: todo
 type: task

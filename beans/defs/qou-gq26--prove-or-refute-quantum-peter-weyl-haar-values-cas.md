@@ -1,5 +1,6 @@
 ---
 # qou-gq26
+$schema: bean/1.0.0
 title: 'Prove or refute: quantum Peter-Weyl (Haar values, Casimir eigenvalue) for SU_q(2) on the fluid state space'
 status: todo
 type: task

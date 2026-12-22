@@ -2,13 +2,13 @@
 # qou-vfy1
 $schema: bean/1.0.0
 title: 221 blocks assert computation.status "verified"; 64 are not supported by the witness they cite
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-22T05:20:00Z
-updated_at: 2026-12-22T11:17:53Z
+updated_at: 2026-12-22T11:59:21Z
 parent: qou-5vkl
 ---
 
@@ -613,3 +613,5 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 ## 2026-12-22 — owner card "Fix all three"; PR #17205 (thread "Drain the stability backlog chores", lane D4)
 
 On main `11ee557d6c` the status checker reported 2 disagreements (q-beta c2 and deuteron dressing blocks say failed, witnesses pass), plus 4 vacuous and 8 verified-without-witness blocks (report only). PR #17205 (issue #17204) fixes the 2 disagreements; on its head the checker reports 0. The systemic fix this item proposes (derive status, drop the field) is not done here.
+
+2026-12-22: PR #17205 merged. The two disagreements are fixed on main. The systemic proposal (derive status, drop the field) stays open.

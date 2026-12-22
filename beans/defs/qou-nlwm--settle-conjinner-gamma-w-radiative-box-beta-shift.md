@@ -1,5 +1,6 @@
 ---
 # qou-nlwm
+$schema: bean/1.0.0
 title: 'Settle conj:inner-gamma-w-radiative-box-beta-shift: Bring--Schwinger Plancherel inner $\gamma W$ radiative box, $\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay'
 status: todo
 type: task

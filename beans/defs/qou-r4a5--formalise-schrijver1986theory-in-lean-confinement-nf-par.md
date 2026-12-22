@@ -1,5 +1,6 @@
 ---
 # qou-r4a5
+$schema: bean/1.0.0
 title: Formalise schrijver1986theory in Lean (prop:confinement-nf-partial-proof, provedIn)
 status: completed
 type: task

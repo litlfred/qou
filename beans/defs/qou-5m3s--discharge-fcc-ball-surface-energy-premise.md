@@ -1,5 +1,6 @@
 ---
 # qou-5m3s
+$schema: bean/1.0.0
 title: 'Discharge FccBallSurfaceEnergySmall: surface-layer self-energy E(h,h) = o(A) for FCC ball fillings'
 status: in-progress
 type: task

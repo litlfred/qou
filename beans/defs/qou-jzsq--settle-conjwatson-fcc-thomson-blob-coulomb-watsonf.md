@@ -1,5 +1,6 @@
 ---
 # qou-jzsq
+$schema: bean/1.0.0
 title: 'Settle conj:watson-fcc-thomson-blob-coulomb: Watson–FCC Thomson ground state with the annular blob'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-b090
+$schema: bean/1.0.0
 title: 'ACCURACY §5.1 row 4: free-neutron Q_beta factor 1.023, stale classical/flow split'
 status: todo
 type: task

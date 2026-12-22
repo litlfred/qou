@@ -1,5 +1,6 @@
 ---
 # qou-yhwl
+$schema: bean/1.0.0
 title: Formalise birman1974 in Lean (prop:closed-braid-connected-sum, provedIn)
 status: todo
 type: task

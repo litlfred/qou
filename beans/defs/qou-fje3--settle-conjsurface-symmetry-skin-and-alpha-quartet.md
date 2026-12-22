@@ -1,5 +1,6 @@
 ---
 # qou-fje3
+$schema: bean/1.0.0
 title: 'Settle conj:surface-symmetry-skin-and-alpha-quartet-hypothesis: Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses (conditional)'
 status: todo
 type: task

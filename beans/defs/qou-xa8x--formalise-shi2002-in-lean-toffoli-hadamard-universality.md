@@ -1,5 +1,6 @@
 ---
 # qou-xa8x
+$schema: bean/1.0.0
 title: Formalise shi2002 in Lean (prop:toffoli-hadamard-universality, provedIn)
 status: todo
 type: task

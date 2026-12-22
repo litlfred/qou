@@ -2,14 +2,14 @@
 # qou-fjpw
 $schema: bean/1.0.0
 title: 'Cleanup from the structural gap audit'
-status: in-progress
+status: completed
 type: task
 priority: medium
 tags:
     - structural-gap-audit-2026-12-07
 parent: qou-5vkl
 created_at: 2026-12-07T21:10:00Z
-updated_at: 2026-12-22T11:17:53Z
+updated_at: 2026-12-22T11:59:21Z
 ---
 
 Gaps 15–18 (cleanup). (a) ~1 100 of ~1 260 KG Lean refs are validation not_checked; (b) AME2020 literals inside Lean (QOU/MassTheory/AmeBindingNotPairwise.lean, ameMap) cited in ACCURACY as a machine-checked reason: move to the comparison layer; (c) mirror placement A10 ruled Conditional 2026-12-05 but not wired; (d) 22 dangling uses[] targets (unital-groebner-bases:*, speculative-open-problems:*, sec:introduction-*).
@@ -34,3 +34,5 @@ Done-when: each sub-item is fixed or tracked by its own work item. On qou main `
 This work item stays open only for (b)'s ACCURACY wording, which goes on an owner card.
 
 2026-12-22: (b) owner card "Fix all three"; ACCURACY row reworded in PR #17205. Completes on merge.
+
+2026-12-22: PR #17205 merged: (b) ACCURACY row reworded. With (a) and (d) tracked as qou-c69j and qou-8089 and (c) fixed, every sub-item is fixed or tracked. Status → completed.

@@ -1,5 +1,6 @@
 ---
 # qou-bb46
+$schema: bean/1.0.0
 title: 'Settle conj:fcc-gamow-teller-halflife-selection: Behrens--Bühring composite nuclear beta half-life law on $\Lambda_{\mathrm{FCC}}$ sector matrix elements'
 status: todo
 type: task

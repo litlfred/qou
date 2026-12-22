@@ -1,5 +1,6 @@
 ---
 # qou-z7uz
+$schema: bean/1.0.0
 title: 'Settle conj:p-bandwidth-bound: Sub-horizon bandwidth characterization of polynomial skein extraction'
 status: todo
 type: task

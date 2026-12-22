@@ -1,5 +1,6 @@
 ---
 # qou-hu7x
+$schema: bean/1.0.0
 title: 'Settle conj:chiral-light-quark-mass-laws: Leading-order chiral mass laws for the model''s pions and kaons'
 status: todo
 type: task

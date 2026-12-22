@@ -1,5 +1,6 @@
 ---
 # qou-377n
+$schema: bean/1.0.0
 title: 'GAP: self-consistent tower star formula as a quark gap equation (Lambda/f_pi option B)'
 status: in-progress
 type: task

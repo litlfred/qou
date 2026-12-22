@@ -1,5 +1,6 @@
 ---
 # qou-8mrf
+$schema: bean/1.0.0
 title: 'Settle conj:nine-strand-saddle-factorises: C9-F: the nine-strand saddle factorises (weights pinned)'
 status: todo
 type: task

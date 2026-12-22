@@ -1,5 +1,6 @@
 ---
 # qou-jlyg
+$schema: bean/1.0.0
 title: 'Binding gaps: what each needs; the ruled bond letter is an anti-exchange of order h³'
 status: todo
 type: task

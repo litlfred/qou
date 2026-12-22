@@ -1,5 +1,6 @@
 ---
 # qou-47mt
+$schema: bean/1.0.0
 title: 'Nilsson ratio mu on the magic chamber: does the Thomas 1/2 (N43 d) fit, and what does it do to N50?'
 status: todo
 type: task

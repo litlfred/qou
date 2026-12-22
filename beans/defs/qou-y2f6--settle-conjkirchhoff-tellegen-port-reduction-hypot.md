@@ -1,5 +1,6 @@
 ---
 # qou-y2f6
+$schema: bean/1.0.0
 title: 'Settle conj:kirchhoff-tellegen-port-reduction-hypothesis: Microscopic $3A$-strand Hecke and $\mathfrak{sl}_3$ web reduction to $A$-port Kirchhoff--Tellegen determinants'
 status: todo
 type: task

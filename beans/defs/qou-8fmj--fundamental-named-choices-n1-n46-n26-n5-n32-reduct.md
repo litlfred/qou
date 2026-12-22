@@ -1,5 +1,6 @@
 ---
 # qou-8fmj
+$schema: bean/1.0.0
 title: 'Fundamental named choices N1, N46, N26, N5, N32: reductions'
 status: todo
 type: task

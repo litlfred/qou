@@ -1,5 +1,6 @@
 ---
 # qou-lenm
+$schema: bean/1.0.0
 title: Vertex-average rule on strong and EM vertices
 status: todo
 type: task

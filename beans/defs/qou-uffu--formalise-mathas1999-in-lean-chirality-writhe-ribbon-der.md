@@ -1,5 +1,6 @@
 ---
 # qou-uffu
+$schema: bean/1.0.0
 title: Formalise mathas1999 in Lean (prop:chirality-writhe-ribbon-derivation, provedIn)
 status: completed
 type: task

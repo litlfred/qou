@@ -1,5 +1,6 @@
 ---
 # qou-u2hf
+$schema: bean/1.0.0
 title: Forward (one-sided) versus average step for the p/n pair
 status: todo
 type: task

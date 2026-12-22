@@ -1,5 +1,6 @@
 ---
 # qou-hroi
+$schema: bean/1.0.0
 title: 'q-Gamma: full proof with the four continuation places strangled (T1/T2/T3)'
 status: in-progress
 type: task

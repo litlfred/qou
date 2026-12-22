@@ -1,5 +1,6 @@
 ---
 # qou-h6jf
+$schema: bean/1.0.0
 title: 'Settle conj:isobaric-qbeta-wigner-tfs: Conditional identification of the inelastic Cottingham free-neutron endpoint, categorical Hartree--Thomas--Fermi--Scott atomic rearrangement scale, and shared-$A$ Hellmann--Feynman Nilsson--Wigner isobaric operator'
 status: todo
 type: task

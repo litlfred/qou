@@ -1,5 +1,6 @@
 ---
 # qou-jsjv
+$schema: bean/1.0.0
 title: 'Settle conj:jsj-decomposition-linearity: volume claim needs the atom knot to be a braid'
 status: todo
 type: task

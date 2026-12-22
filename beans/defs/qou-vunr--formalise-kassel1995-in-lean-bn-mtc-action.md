@@ -1,5 +1,6 @@
 ---
 # qou-vunr
+$schema: bean/1.0.0
 title: Formalise kassel1995 in Lean (prop:bn-mtc-action, provedIn)
 status: completed
 type: task

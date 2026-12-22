@@ -1,5 +1,6 @@
 ---
 # qou-rmxk
+$schema: bean/1.0.0
 title: 'Settle conj:chirality-chiral-and-borromean: Chirality factor of chiral knots and Borromean-type links'
 status: todo
 type: task

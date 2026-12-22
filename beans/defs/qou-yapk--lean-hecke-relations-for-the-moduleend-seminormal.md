@@ -1,5 +1,6 @@
 ---
 # qou-yapk
+$schema: bean/1.0.0
 title: 'Lean: Hecke relations for the Module.End seminormal generators (genEnd)'
 status: completed
 type: task

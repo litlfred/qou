@@ -1,5 +1,6 @@
 ---
 # qou-hh8o
+$schema: bean/1.0.0
 title: Narrow gap 4 (chart is not a trace) and the β-average vs arranged-state split
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6kzf
+$schema: bean/1.0.0
 title: Neumann–Zagier-type flattening datum for the W12 plumbing star (Lean, core-only)
 status: todo
 type: task

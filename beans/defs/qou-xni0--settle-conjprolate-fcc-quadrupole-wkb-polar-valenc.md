@@ -1,5 +1,6 @@
 ---
 # qou-xni0
+$schema: bean/1.0.0
 title: 'Settle conj:prolate-fcc-quadrupole-wkb: Polar-valence $\Lambda_{\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\"oman prolate spheroidal WKB $\alpha$-tunneling'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-11j1
+$schema: bean/1.0.0
 title: 'Settle conj:deformed-level-pairing-shell: Shell and pairing energy on the $\Delta N \le 2$ deformed oscillator levels'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-4zkv
+$schema: bean/1.0.0
 title: 'Gamma(8Be): channel radius cells, two of eight within 1 sigma (diagnostic)'
 status: todo
 type: task

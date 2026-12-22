@@ -1,5 +1,6 @@
 ---
 # qou-5pkm
+$schema: bean/1.0.0
 title: 'B2 colour: general-k cabled stabilisation weight (Lean induction)'
 status: todo
 type: task

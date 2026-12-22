@@ -1,5 +1,6 @@
 ---
 # qou-o2cr
+$schema: bean/1.0.0
 title: Observation-closure reading (remark beside def:observation)
 status: in-progress
 type: task

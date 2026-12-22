@@ -1,5 +1,6 @@
 ---
 # qou-1xdg
+$schema: bean/1.0.0
 title: 'Settle conj:physics-sm-infrared-completeness-branch: Branch I Hypothesis: Infrared Completeness of the $27$-Term Massive-Neutrino Physics Standard Model Relative to QOU''s Flat Low-Energy Projection'
 status: todo
 type: task

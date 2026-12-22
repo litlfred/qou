@@ -1,5 +1,6 @@
 ---
 # qou-3ewg
+$schema: bean/1.0.0
 title: 'Settle conj:bridge-a-factorizable-action: Bridge A: the action''s $n$-body sector is a factorizable local system on configuration space'
 status: todo
 type: task

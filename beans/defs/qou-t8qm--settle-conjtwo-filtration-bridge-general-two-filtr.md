@@ -1,5 +1,6 @@
 ---
 # qou-t8qm
+$schema: bean/1.0.0
 title: 'Settle conj:two-filtration-bridge-general: Two-filtration bridge map in full generality: bar-class determines iterated-integral depth (self-conj $\to$ 2, chiral pair $\to$ 3) for all partitions'
 status: todo
 type: task

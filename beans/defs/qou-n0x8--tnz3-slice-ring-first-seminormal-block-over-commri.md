@@ -1,5 +1,6 @@
 ---
 # qou-n0x8
+$schema: bean/1.0.0
 title: 'tnz3 slice: ring-first seminormal block over CommRing (HoefsmitRep)'
 status: completed
 type: task

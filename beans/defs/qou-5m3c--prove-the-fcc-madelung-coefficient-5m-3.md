@@ -1,5 +1,6 @@
 ---
 # qou-5m3c
+$schema: bean/1.0.0
 title: Prove the A^(-2/3) coefficient 5M/3 of prop:fcc-site-sum-ball-limit (full proof, van der Corput)
 status: in-progress
 type: task

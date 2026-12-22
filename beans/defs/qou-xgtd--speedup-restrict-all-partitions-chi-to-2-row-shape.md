@@ -1,5 +1,6 @@
 ---
 # qou-xgtd
+$schema: bean/1.0.0
 title: 'Speedup: restrict all-partitions chi to <=2-row shapes under convention D (exact)'
 status: in-progress
 type: task

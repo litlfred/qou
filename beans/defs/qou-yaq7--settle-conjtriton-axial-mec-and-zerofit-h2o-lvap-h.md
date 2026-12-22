@@ -1,5 +1,6 @@
 ---
 # qou-yaq7
+$schema: bean/1.0.0
 title: 'Settle conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis: Equilateral $K_3$ $\Delta(1232)$ axial meson-exchange coupling for ${}^3\mathrm{H} \to {}^3\mathrm{He}$ beta decay and two-center Rydberg coupling for $\mathrm{O\text{--}H}$ bond dissociation and water latent heat'
 status: todo
 type: task

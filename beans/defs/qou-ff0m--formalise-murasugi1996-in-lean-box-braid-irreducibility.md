@@ -1,5 +1,6 @@
 ---
 # qou-ff0m
+$schema: bean/1.0.0
 title: Formalise murasugi1996 in Lean (prop:box-braid-irreducibility, provedIn)
 status: todo
 type: task

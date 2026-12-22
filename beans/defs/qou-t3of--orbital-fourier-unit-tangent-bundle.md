@@ -1,5 +1,6 @@
 ---
 # qou-t3of
+$schema: bean/1.0.0
 title: Orbital Fourier decomposition in the unit tangent bundle of Bring's surface - define the missing maps or record items 1-4 as refuted
 status: todo
 type: task

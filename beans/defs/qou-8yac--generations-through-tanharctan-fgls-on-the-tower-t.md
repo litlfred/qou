@@ -1,5 +1,6 @@
 ---
 # qou-8yac
+$schema: bean/1.0.0
 title: 'Generations through tanh/arctan FGLs on the tower: three appears on S5 and at 3-strand saturation, not via SU(2)'
 status: todo
 type: task

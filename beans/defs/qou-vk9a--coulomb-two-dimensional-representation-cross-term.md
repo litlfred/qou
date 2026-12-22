@@ -1,5 +1,6 @@
 ---
 # qou-vk9a
+$schema: bean/1.0.0
 title: 'Coulomb: two-dimensional representation cross term (strand 2-dim block, Fock exchange)'
 status: todo
 type: task

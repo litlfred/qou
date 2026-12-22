@@ -1,5 +1,6 @@
 ---
 # qou-dfmk
+$schema: bean/1.0.0
 title: 'Settle conj:shared-cluster-octupole-alpha-and-gm-qbeta: Conditional identification of the $2 \times 2$ parity-doublet $Y_{30}$ octupole coupling, polar-$\Lambda_{\mathrm{FCC}}$ $Y_{40}$ hexadecapole compliance stiffness, and signed Land\''e--Nordheim Gallagher--Moszkowski spin-exchange scale'
 status: todo
 type: task

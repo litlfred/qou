@@ -1,5 +1,6 @@
 ---
 # qou-1lob
+$schema: bean/1.0.0
 title: 'N-table: is the N24 sign derived? (chart sign vs coupling sign)'
 status: todo
 type: task

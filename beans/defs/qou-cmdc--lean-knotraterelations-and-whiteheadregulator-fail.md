@@ -1,5 +1,6 @@
 ---
 # qou-cmdc
+$schema: bean/1.0.0
 title: 'Lean: KnotRateRelations and WhiteheadRegulator fail on unknown identifiers (missing open)'
 status: todo
 type: bug

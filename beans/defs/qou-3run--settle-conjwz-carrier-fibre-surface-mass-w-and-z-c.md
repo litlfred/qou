@@ -1,5 +1,6 @@
 ---
 # qou-3run
+$schema: bean/1.0.0
 title: 'Settle conj:wz-carrier-fibre-surface-mass: $W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\,([2]_q/2)^2$'
 status: todo
 type: task

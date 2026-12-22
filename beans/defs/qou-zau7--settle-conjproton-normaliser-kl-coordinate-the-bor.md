@@ -1,5 +1,6 @@
 ---
 # qou-zau7
+$schema: bean/1.0.0
 title: 'Settle conj:proton-normaliser-kl-coordinate: The Borromean normaliser $q^{-3}$ as a derivative in an integral, bar-invariant coordinate'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-0fgy
+$schema: bean/1.0.0
 title: 'Least-action principle: every selection rule is the optimiser of the dequantised categorical action (conj:least-action-principle)'
 status: todo
 type: task

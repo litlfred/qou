@@ -1,5 +1,6 @@
 ---
 # qou-h5ow
+$schema: bean/1.0.0
 title: 'Option 3: does the response/Schur route apply to the K4 colour tower?'
 status: todo
 type: task

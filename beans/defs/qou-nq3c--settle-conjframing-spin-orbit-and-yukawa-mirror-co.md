@@ -1,5 +1,6 @@
 ---
 # qou-nq3c
+$schema: bean/1.0.0
 title: 'Settle conj:framing-spin-orbit-and-yukawa-mirror-coulomb: Conditional identification of the framing Thomas--Dirac spin--orbit energy carrier, charge-symmetric mirror placement, and single-Yukawa packed-site Coulomb potential'
 status: todo
 type: task

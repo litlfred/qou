@@ -1,5 +1,6 @@
 ---
 # qou-4sey
+$schema: bean/1.0.0
 title: 'Drum step 6: the reading-3 (γγ) ILP through the ribbon twist'
 status: todo
 type: task

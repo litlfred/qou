@@ -1,5 +1,6 @@
 ---
 # qou-k0tr
+$schema: bean/1.0.0
 title: 'OPEN: is the 1S Bethe-log constant k0 transcendental? (each truncation is, given Baker)'
 status: todo
 type: epic

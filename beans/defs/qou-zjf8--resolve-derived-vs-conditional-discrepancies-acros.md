@@ -1,5 +1,6 @@
 ---
 # qou-zjf8
+$schema: bean/1.0.0
 title: Resolve Derived vs Conditional discrepancies across scorecard, prose, Lean, beans
 status: in-progress
 type: task

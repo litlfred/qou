@@ -1,5 +1,6 @@
 ---
 # qou-8yp3
+$schema: bean/1.0.0
 title: 'Settle conj:motivic-perpetual-obstruction-euler: Motivic perpetual obstruction, Euler form: $\chi^{\mathrm{mot}}_A$ is non-trivial at every finite place $p \nmid \chi(A)$'
 status: todo
 type: task

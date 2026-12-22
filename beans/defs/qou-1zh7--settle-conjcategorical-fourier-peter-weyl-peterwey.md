@@ -1,5 +1,6 @@
 ---
 # qou-1zh7
+$schema: bean/1.0.0
 title: 'Settle conj:categorical-fourier-peter-weyl: Peter–Weyl description of the categorical Fourier transform'
 status: todo
 type: task

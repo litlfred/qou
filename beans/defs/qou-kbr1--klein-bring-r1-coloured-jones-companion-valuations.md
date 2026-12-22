@@ -1,5 +1,6 @@
 ---
 # qou-kbr1
+$schema: bean/1.0.0
 title: 'klein-bring rank-3 slopes: r = 1 realisation by a z-graded coloured-Jones A-polynomial companion is unproved (moved to the scope remark)'
 status: todo
 type: task

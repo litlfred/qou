@@ -1,5 +1,6 @@
 ---
 # qou-7h4w
+$schema: bean/1.0.0
 title: 'Settle conj:bring-equivariant-braid-labellings: Symmetric braid labellings of Bring''s surface'
 status: todo
 type: task

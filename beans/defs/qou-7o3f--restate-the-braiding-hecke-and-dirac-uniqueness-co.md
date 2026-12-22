@@ -1,5 +1,6 @@
 ---
 # qou-7o3f
+$schema: bean/1.0.0
 title: Restate the braiding Hecke and Dirac uniqueness conjectures as proved results
 status: todo
 type: task

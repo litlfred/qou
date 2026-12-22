@@ -1,5 +1,6 @@
 ---
 # qou-zx5l
+$schema: bean/1.0.0
 title: 'Settle conj:wenzl-positivity-implies-aether-positivity: Wenzl positivity at $q_0$ implies aether $C^*$-Frobenius positivity'
 status: todo
 type: task

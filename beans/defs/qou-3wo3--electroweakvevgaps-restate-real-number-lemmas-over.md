@@ -1,5 +1,6 @@
 ---
 # qou-3wo3
+$schema: bean/1.0.0
 title: 'ElectroweakVevGaps: restate real-number lemmas over an ordered field'
 status: todo
 type: task

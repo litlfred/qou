@@ -1,5 +1,6 @@
 ---
 # qou-jhfp
+$schema: bean/1.0.0
 title: Add the general seminormal representation over Module.End
 status: completed
 type: task

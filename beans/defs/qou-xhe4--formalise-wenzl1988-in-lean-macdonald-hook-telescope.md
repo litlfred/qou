@@ -1,5 +1,6 @@
 ---
 # qou-xhe4
+$schema: bean/1.0.0
 title: Formalise wenzl1988 in Lean (prop:macdonald-hook-telescope, provedIn)
 status: completed
 type: task

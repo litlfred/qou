@@ -1,5 +1,6 @@
 ---
 # qou-d51w
+$schema: bean/1.0.0
 title: 'GAP: bare 1/Z K-like route needs Layzer-complex degenerate PT (3d degenerate with 3s3p core)'
 status: todo
 type: task

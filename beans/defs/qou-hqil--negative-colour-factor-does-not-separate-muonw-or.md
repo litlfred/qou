@@ -1,5 +1,6 @@
 ---
 # qou-hqil
+$schema: bean/1.0.0
 title: 'Negative: colour factor does not separate muon/W or tau/Z (N30)'
 status: todo
 type: task

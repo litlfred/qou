@@ -1,5 +1,6 @@
 ---
 # qou-l3ai
+$schema: bean/1.0.0
 title: 'Settle conj:physics-sm-completeness-against-qou: Completeness of the Standard Model against the exhausted operator algebra'
 status: todo
 type: task

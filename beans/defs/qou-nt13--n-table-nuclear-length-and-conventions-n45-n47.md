@@ -1,5 +1,6 @@
 ---
 # qou-nt13
+$schema: bean/1.0.0
 title: 'N-table: Nuclear length and conventions (N45, N47)'
 status: todo
 type: epic

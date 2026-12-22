@@ -1,5 +1,6 @@
 ---
 # qou-jl7r
+$schema: bean/1.0.0
 title: 'Settle conj:g-action-on-aether: Categorical $G = \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ action on the Frobenius–Hopf aether'
 status: todo
 type: task

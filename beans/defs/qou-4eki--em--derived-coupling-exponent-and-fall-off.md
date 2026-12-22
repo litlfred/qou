@@ -1,5 +1,6 @@
 ---
 # qou-4eki
+$schema: bean/1.0.0
 title: 'EM: derived coupling exponent and fall-off'
 status: todo
 type: task

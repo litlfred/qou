@@ -1,5 +1,6 @@
 ---
 # qou-84z7
+$schema: bean/1.0.0
 title: 'GAP: C9-H as zero quantum pressure of the pre-split gamma-gamma sector (preregistered test)'
 status: todo
 type: task

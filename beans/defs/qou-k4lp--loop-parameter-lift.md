@@ -1,5 +1,6 @@
 ---
 # qou-k4lp
+$schema: bean/1.0.0
 title: 'Loop-parameter lift: q lifts d to first order iff d^2-4 is a unit; no lift through a branch point'
 status: in-progress
 type: task

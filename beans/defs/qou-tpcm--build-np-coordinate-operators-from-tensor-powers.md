@@ -1,5 +1,6 @@
 ---
 # qou-tpcm
+$schema: bean/1.0.0
 title: Build the n-p coordinate operators from the braid generator on a tensor power (drain the admitted T4 files of PRs 15489, 15821)
 status: todo
 type: task

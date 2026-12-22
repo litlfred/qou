@@ -1,5 +1,6 @@
 ---
 # qou-nr18
+$schema: bean/1.0.0
 title: 'N-table root N18 and N20: Mass-tower extensivity'
 status: todo
 type: epic

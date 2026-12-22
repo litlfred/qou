@@ -1,5 +1,6 @@
 ---
 # qou-otzi
+$schema: bean/1.0.0
 title: 'Settle conj:physics-sm-infrared-incompleteness-branch: Branch II Hypothesis: Infrared Incompleteness of the $27$-Term Physics Standard Model via Surviving $G_{\mathrm{SM}}$-Neutral Topological Knot States in $\ker\rho_{G_{\mathrm{SM}}}$'
 status: todo
 type: task

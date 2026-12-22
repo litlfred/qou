@@ -1,5 +1,6 @@
 ---
 # qou-7n50
+$schema: bean/1.0.0
 title: 'Weak row 5: one skein identity for both g_A arms'
 status: todo
 type: task

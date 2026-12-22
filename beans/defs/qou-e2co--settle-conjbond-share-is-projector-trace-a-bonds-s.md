@@ -1,5 +1,6 @@
 ---
 # qou-e2co
+$schema: bean/1.0.0
 title: 'Settle conj:bond-share-is-projector-trace: A bond''s share is the trace of its channel projector'
 status: todo
 type: task

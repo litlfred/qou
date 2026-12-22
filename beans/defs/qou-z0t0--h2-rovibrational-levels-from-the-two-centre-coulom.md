@@ -1,5 +1,6 @@
 ---
 # qou-z0t0
+$schema: bean/1.0.0
 title: H2+ rovibrational levels from the two-centre Coulomb problem and Born–Oppenheimer (preregistered, scope a)
 status: todo
 type: task

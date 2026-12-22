@@ -1,5 +1,6 @@
 ---
 # qou-916b
+$schema: bean/1.0.0
 title: 'SM gap (named choice N46): derive or justify "polynomial fibre growth (finite GK dimension)"'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-694d
+$schema: bean/1.0.0
 title: Abelian A5-equivariant braid images of π1(Bring) for n ≥ 6
 status: todo
 type: task

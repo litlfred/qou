@@ -1,5 +1,6 @@
 ---
 # qou-78fk
+$schema: bean/1.0.0
 title: 'Settle conj:beta-transfer-matrix-per-quark-scale: Per-quark Habiro step scale $3c = \hbar_q m_e$ of the bare monotone transfer-matrix beta shift'
 status: todo
 type: task

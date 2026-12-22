@@ -1,5 +1,6 @@
 ---
 # qou-2ks4
+$schema: bean/1.0.0
 title: 'Settle conj:annular-blob-coulomb-and-sylvester-decay: Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization'
 status: todo
 type: task

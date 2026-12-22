@@ -1,5 +1,6 @@
 ---
 # qou-hib2
+$schema: bean/1.0.0
 title: 'Quantum Schur–Weyl over a commutative ring R (q a unit): End_H free = U_R image; H image = U commutant'
 status: in-progress
 type: feature

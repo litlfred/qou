@@ -1,5 +1,6 @@
 ---
 # qou-9gk7
+$schema: bean/1.0.0
 title: 'Settle conj:droplet-isobaric-and-davies-nix-slope: Unscreened Davies--Nix Yukawa-folded Maxwell $1/r$ Coulomb, $(111)$ broken-bond $\Lambda_{\mathrm{FCC}}$ droplet neutron-skin stiffening, and Myers--\''Swi\k{a}tecki damped prolate heavy-$A$ binding slope'
 status: todo
 type: task

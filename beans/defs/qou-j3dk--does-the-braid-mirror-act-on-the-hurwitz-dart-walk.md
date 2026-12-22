@@ -1,5 +1,6 @@
 ---
 # qou-j3dk
+$schema: bean/1.0.0
 title: Does the braid mirror act on the Hurwitz dart walk as Bring's reflection?
 status: todo
 type: task

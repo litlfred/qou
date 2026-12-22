@@ -1,5 +1,6 @@
 ---
 # qou-kb98
+$schema: bean/1.0.0
 title: 'Settle conj:hecke-anyonic-aether: Iwahori–Hecke algebra is the anyon algebra: every QOU particle is anyonic before observation'
 status: todo
 type: task

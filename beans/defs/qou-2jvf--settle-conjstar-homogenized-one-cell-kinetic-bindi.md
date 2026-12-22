@@ -1,5 +1,6 @@
 ---
 # qou-2jvf
+$schema: bean/1.0.0
 title: 'Settle conj:star-homogenized-one-cell-kinetic-binding: Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pylz
+$schema: bean/1.0.0
 title: 'GAP: identify the Haar averaging on End(L) with an InnerAveraging, closing H2 = 0 from the QOU axioms'
 status: in-progress
 type: task

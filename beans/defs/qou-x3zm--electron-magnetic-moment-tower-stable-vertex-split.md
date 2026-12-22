@@ -1,5 +1,6 @@
 ---
 # qou-x3zm
+$schema: bean/1.0.0
 title: 'Electron magnetic moment: tower-stable vertex split (C2) and g=2 remark'
 status: todo
 type: task

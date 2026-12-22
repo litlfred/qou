@@ -1,5 +1,6 @@
 ---
 # qou-mrm0
+$schema: bean/1.0.0
 title: 'Settle conj:closed-edge-carries-turnback: A closed edge carries the turnback'
 status: todo
 type: task

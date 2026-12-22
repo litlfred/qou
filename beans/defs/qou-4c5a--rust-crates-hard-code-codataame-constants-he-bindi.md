@@ -1,5 +1,6 @@
 ---
 # qou-4c5a
+$schema: bean/1.0.0
 title: Rust crates hard-code CODATA/AME constants; ⁴He binding literal is wrong
 status: completed
 type: bug

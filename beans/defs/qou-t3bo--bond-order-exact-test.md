@@ -1,5 +1,6 @@
 ---
 # qou-t3bo
+$schema: bean/1.0.0
 title: Exact test of body order equals jet degree for the deuteron and 4He
 status: todo
 type: task

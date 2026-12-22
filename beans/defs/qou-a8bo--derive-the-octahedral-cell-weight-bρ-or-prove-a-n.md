@@ -1,5 +1,6 @@
 ---
 # qou-a8bo
+$schema: bean/1.0.0
 title: Derive the octahedral cell weight b·ρ⁴ or prove a no-go
 status: todo
 type: task

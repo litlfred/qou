@@ -1,5 +1,6 @@
 ---
 # qou-j4nu
+$schema: bean/1.0.0
 title: 'Settle conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture: Physical-bridge assignments for two-body isovector pion magnetic exchange, Sweedler heavy-doublet decoupling, and pion-Compton Category-6 scale maps (conditional)'
 status: todo
 type: task

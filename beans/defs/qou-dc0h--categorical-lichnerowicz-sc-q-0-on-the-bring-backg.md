@@ -1,5 +1,6 @@
 ---
 # qou-dc0h
+$schema: bean/1.0.0
 title: 'Categorical Lichnerowicz: Sc_q = 0 on the Bring background conflicts with hyperbolic R = −2'
 status: todo
 type: task

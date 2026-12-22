@@ -1,5 +1,6 @@
 ---
 # qou-l0k8
+$schema: bean/1.0.0
 title: 'SM gap: graviton idempotent g and the gravity vertex (rows 33-35)'
 status: in-progress
 type: task

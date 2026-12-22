@@ -1,5 +1,6 @@
 ---
 # qou-bgn4
+$schema: bean/1.0.0
 title: 'Speculative: K4 cut-port Cayley S-matrix for sub-keV D(d,p)T vs D(d,n)3He branching (feasibility)'
 status: todo
 type: task

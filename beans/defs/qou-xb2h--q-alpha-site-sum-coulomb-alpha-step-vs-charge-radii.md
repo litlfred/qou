@@ -1,5 +1,6 @@
 ---
 # qou-xb2h
+$schema: bean/1.0.0
 title: 'Q_alpha: why the site-sum Coulomb alpha step overshoots by ~3 MeV (test against charge radii, no fit)'
 status: in-progress
 type: task

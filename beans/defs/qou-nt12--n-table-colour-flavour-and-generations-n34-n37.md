@@ -1,5 +1,6 @@
 ---
 # qou-nt12
+$schema: bean/1.0.0
 title: 'N-table: Colour, flavour and generations (N34, N37)'
 status: todo
 type: epic

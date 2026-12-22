@@ -1,5 +1,6 @@
 ---
 # qou-hnia
+$schema: bean/1.0.0
 title: Pivotal quantum-trace reading of Gibbs weight and exponent 2
 status: todo
 type: task

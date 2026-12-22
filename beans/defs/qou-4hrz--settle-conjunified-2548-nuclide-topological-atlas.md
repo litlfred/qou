@@ -1,5 +1,6 @@
 ---
 # qou-4hrz
+$schema: bean/1.0.0
 title: 'Settle conj:unified-2548-nuclide-topological-atlas-weld: Conditional scale realization of the unified $A = 2\dots 270$ simplicial atlas weld, single-tetrahedron $K_4$ flux-ring singlet, zero-hinge ${}^8\mathrm{Be}$ touching-$2\alpha$ Coulomb repulsion, and open-$K_3$ Watson--$\Lambda_{\mathrm{FCC}}$ ${}^3\mathrm{He}$ splitting'
 status: todo
 type: task

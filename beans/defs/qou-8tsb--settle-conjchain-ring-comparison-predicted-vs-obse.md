@@ -1,5 +1,6 @@
 ---
 # qou-8tsb
+$schema: bean/1.0.0
 title: 'Settle conj:chain-ring-comparison: Predicted vs. observed $\mathrm{C}_6$ ring-closure barrier'
 status: todo
 type: task

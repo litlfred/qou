@@ -1,5 +1,6 @@
 ---
 # qou-5fmu
+$schema: bean/1.0.0
 title: 'Eightfold gaps E1, E2, E6: probes and exhaustion ledger'
 status: todo
 type: task

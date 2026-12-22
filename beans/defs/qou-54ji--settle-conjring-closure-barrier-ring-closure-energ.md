@@ -1,5 +1,6 @@
 ---
 # qou-54ji
+$schema: bean/1.0.0
 title: 'Settle conj:ring-closure-barrier: Ring-closure energy barrier from braid rearrangement'
 status: todo
 type: task

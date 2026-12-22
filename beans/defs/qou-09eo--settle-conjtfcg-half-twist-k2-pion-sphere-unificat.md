@@ -1,5 +1,6 @@
 ---
 # qou-09eo
+$schema: bean/1.0.0
 title: 'Settle conj:tfcg-half-twist-k2-pion-sphere-unification: Closed-dihedral spin-$\tfrac{1}{2}$ half-twist edge-share framing and pion-Compton sphere Pauli-ladder Fermi unification on the three-dimensional $\Lambda_{\mathrm{FCC}}$ nuclear complex'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-9u3o
+$schema: bean/1.0.0
 title: 'Settle conj:nuclear-word-classification: Nuclear word classification: braid closure type determines binding scale'
 status: todo
 type: task
