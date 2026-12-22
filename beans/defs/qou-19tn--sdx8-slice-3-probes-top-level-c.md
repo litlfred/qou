@@ -10,7 +10,7 @@ tags:
     - strangler
     - stabilization
 created_at: 2026-12-22T17:40:00Z
-updated_at: 2026-12-22T20:02:15Z
+updated_at: 2026-12-22T20:31:58Z
 parent: qou-sdx8
 ---
 
@@ -93,3 +93,6 @@ _2026-12-22T18:40:52Z_ — Batch 1 READY PR #17541 (issue #17539, head `c5cb0825
 _2026-12-22T19:23:21Z_ — Batch 2 READY PR #17568 (Refs #17539, head `56156494bd5d`, 10 probes / 16 rootfind sites -> 0; cumulative **18/53 files, 34 call sites** drained across #17541 + #17568; also fixed pre-existing `int(c)` charpoly truncation bug in `tetraplectic_nahm_quadratic_classification_probe.py`, KG-UPDATE PASS). Rolling into Batch 3.
 
 _2026-12-22T20:02:15Z_ — Batch 3 READY PR #17579 (Refs #17539, head `0c55fa0ae206`, 8 probes / 22 call sites drained [17 rootfind + 5 identify]; cumulative **26/53 files, 56 call sites** drained across #17541, #17568, #17579, KG-UPDATE PASS). Rolling into Batch 4.
+
+_2026-12-22T20:31:58Z_ — Batch 4 READY PR #17627 (Refs #17539, head `f4ab758ba204`, 6 probes / 16 rootfind sites -> 0; cumulative **32/53 files, 72 call sites** drained across #17541, #17568, #17579, #17627, KG-UPDATE PASS).
+- Remaining 21 files triaged: 1 slow (~17m) computable (`the_torsion_half_is_not_an_invariant_probe`), 8 open-PR-conflicted (6 in #17409, 1 in #17458, 1 in #17574), 2 missing VM libs (`snappy`/`cypari`: route74/75), 10 genuine multi-term PSLQ/Borel-Pade/LP-SDP study probes (exclusion candidates).
