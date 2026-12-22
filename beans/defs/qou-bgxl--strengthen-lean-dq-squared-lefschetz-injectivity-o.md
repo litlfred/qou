@@ -2,7 +2,7 @@
 # qou-bgxl
 $schema: bean/1.0.0
 title: 'Strengthen Lean: dq-squared — Lefschetz injectivity of dTheta wedge in low degree'
-status: in-progress
+status: completed
 type: task
 tags:
     - lean
@@ -32,3 +32,6 @@ What Lean still needs: the splitting of `ExteriorAlgebra R (M x R x R)` into fou
 Shorter route: only the relation [Λ, L] = n − degree is needed, with Λ built from contractions, so no splitting of the exterior algebra.
 
 Proved: `MathlibExt.SymplecticLefschetz.Darboux.omega_pow_mul_injective` and `QOU.dq_squared_operator_converse_of_degree` (standard axioms). Patch lane1-lefschetz.patch in project files; waits for the owner card.
+
+## 2026-12-22 closed
+PR #17299 merged into main.

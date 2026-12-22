@@ -2,7 +2,7 @@
 # qou-e312
 $schema: bean/1.0.0
 title: 'Leitner 2005, Theorem 3.1.3 (Buchberger): erratum E3.12, non-vanishing products'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,3 +18,6 @@ The "if" direction of thm:buchberger-criterion is false as printed (same gap as 
 ## Done when
 
 The owner approves on a card and the PR merges.
+
+## 2026-12-22 closed
+PR #17309 merged into main.
