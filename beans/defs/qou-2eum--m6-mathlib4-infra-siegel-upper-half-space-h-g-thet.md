@@ -11,7 +11,7 @@ tags:
     - siegel-modular
     - brings-curve
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T20:54:21Z
+updated_at: 2026-12-22T21:24:33Z
 parent: qou-dxbw
 ---
 
@@ -91,3 +91,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 ## 2026-12-22 claim and scope (thread "Clear stalled milestone items, part 1", session_01Qmmkt7PMZNBmBucEeLrTrE)
 Claimed at the coordinator's request, for one self-contained piece of item 3 as corrected on 2026-11-22: the lattice isogeny Jac(Bring) ~ E⁴. New file MathlibExt/BringJacobianIsogeny.lean, branch claude/bring-jacobian-isogeny-2026-12-22. For P = N − e eᵀ in genus g with N = g + 1 and signs e: coker P ≅ (ℤ/N)^(g−1), and V/(ℤ^g + τPℤ^g) → E_τ^g is onto with kernel (ℤ/N)^(g−1); Bring is g = 4, N = 5, order 125. Over any commutative ring K with 1, τ independent over ℤ; no Matrix.
 Not in this piece: Abel–Jacobi (that the Jacobian is this quotient), the conductor-50 identification of E, the uninstantiated carriers, the Kronecker limit formula and the Epstein zeta. The pull request waits for an owner card.
+
+2026-12-22: draft PR #17649 (issue #17648) opened on the owner's card tap "Open it". The merge waits for a second card.
