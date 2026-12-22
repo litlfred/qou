@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T23:24:00Z
+updated_at: 2026-12-22T23:31:00Z
 parent: qou-sdx0
 ---
 
@@ -39,3 +39,4 @@ _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a34081
 - **2026-12-22 Batch 11 (`#17766`, head `60fbabeefe99`, Ready) + `#17643` clean rebase (`ce6fc352ac0a`, `MERGEABLE`):** Drained 24 pure-`precision` top-level `computations/*.py` root scripts (`29 -> 0`, 18 witnesses restamped, all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 301 scripts, 346 `precision` sites drained across 14 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`).
 - **2026-12-22 Batch 15 (`#17767`, head `cc607f51d3cd`, Ready):** Drained 25 pure-`precision` `computations/probes/` (`a`-`l`) scripts (`body_number_expansion_classical_floor_probe.py`..`chi_lambda_float64_precision_loss_probe.py`) `33 -> 0` (11 witnesses restamped; all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 326 scripts, 379 `precision` sites drained across 15 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`, `#17767`).
 - **2026-12-22 Batch 16 (`#17768`, head `a8841edae163`, Ready):** Drained 25 pure-`precision` `computations/probes/` (`m`-`z`) scripts (`m_p_bring_plus_phi_q_h4_probe.py`..`mn_own_identity/mn_static_charge_term_probe.py`) `25 -> 0` (5 witnesses + 4 `.out.json` bit-for-bit value-identical; all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 351 scripts, 404 `precision` sites drained across 16 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`, `#17767`, `#17768`).
+- **2026-12-22 Batch 17 (`#17779`, head `6f44e00eb75c`, Ready):** Drained 25 pure-`precision` `computations/qbeta/` scripts (`qbeta_operator_basis_radical_calibration_probe.py`..`qbeta_tanh_em_match_is_formal_probe.py`) `25 -> 0` (25 witnesses restamped, 3 bogus `60 -> 40` downgrades removed; all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 376 scripts, 429 `precision` sites drained across 17 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`, `#17767`, `#17768`, `#17779`).
