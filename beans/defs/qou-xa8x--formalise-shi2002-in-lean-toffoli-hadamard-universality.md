@@ -2,7 +2,7 @@
 # qou-xa8x
 $schema: bean/1.0.0
 title: Formalise shi2002 in Lean (prop:toffoli-hadamard-universality, provedIn)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T11:34:53Z
+updated_at: 2026-12-22T16:36:14Z
 parent: qou-pcit
 ---
 
@@ -39,3 +39,7 @@ Same block `prop:toffoli-hadamard-universality` and same source as qou-12h1, whi
 
 ## 2026-12-22 — REOPENED (correction to the duplicate close above)
 QOU.InformationTheory.ToffoliHadamard.toffoli_hadamard_computational_universality (ToffoliHadamardUniversality.lean:1236) takes `(comp : THUniversalGateCompiler R s m Γ)` as an argument, and its length bound reads `comp.c_SK * (C.length + logInvEps) ^ comp.d`: the Solovay–Kitaev compiler is carried by that hypothesis, not proved. leanok here means proved from that premise. Its twin qou-12h1 was closed on the same theorem. Done-when still open: construct a THUniversalGateCompiler (or prove the approximation it packages) ring-first.
+
+## 2026-12-22, claimed after the reopening
+
+Claimed by thread "Prove cited information and knot results in Lean" (https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H). Working on the premise `THUniversalGateCompiler`: prove the approximation it packages.
