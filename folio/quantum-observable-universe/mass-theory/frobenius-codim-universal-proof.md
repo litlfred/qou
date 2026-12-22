@@ -38,9 +38,8 @@ $$
 *For a 2-dimensional TQFT with state-space $A$, the
 **handle element** of the torus-with-one-puncture is
 $\mathrm{HE}_A := \sum_\lambda p_\lambda / \tau(p_\lambda)$
-and its trace $\tau(\mathrm{HE}_A) = \sum_\lambda d_\lambda$
-(classical-dimension sum, e.g., the number of involutions for
-$A = H_n(R, q)$).  The element $C_{\dim_q}$ is the **quantum
+and its trace $\tau(\mathrm{HE}_A) = \sum_\lambda \tau(p_\lambda)/\tau(p_\lambda) = |\widehat{A}|$,
+the number of blocks.  The element $C_{\dim_q}$ is the **quantum
 refinement** of the handle: an additional factor $1/\dim_q(\lambda)$
 per block rescales by the block's quantum dimension rather than
 its classical one.*
@@ -88,8 +87,9 @@ $$
 $$
 
 *with the self-dual pairing under Young-diagram transpose
-($\lambda \leftrightarrow \lambda'$) identifying level $\ell$
-with level $n - 1 - \ell$.  Each self-dual pair contributes an
+($\lambda \leftrightarrow \lambda'$) preserving $\dim_q$ (on hooks it identifies level $\ell$ with level
+$n - 1 - \ell$; off hooks the levels need not pair this way: $(2,2)$ at
+$n = 4$ is self-conjugate at level $1$).  Each self-dual pair contributes an
 **equal** $1/\dim_q$ value (since $\dim_q(\lambda) = \dim_q(\lambda')$
 for any $q$).  At the extremes $\ell = 0$ and $\ell = n-1$:*
 
@@ -101,7 +101,7 @@ $$
 the bound*
 
 $$
-  \tau(C_{\dim_q}) \;\geq\; 2 \qquad \text{for all } n \geq 1.
+  \tau(C_{\dim_q}) \;\geq\; 2 \qquad \text{for all } n \geq 2
 $$
 
 *Middle levels carry all the $q$-dependence.  For $n = 3$ only
@@ -187,11 +187,9 @@ expansion of $\dim_q(\lambda)$ into its product-of-$q$-integers form;
 (iii) the trace identity itself, an identity of rational functions after
 the conjugate-pair grouping.
 
-The $n = 8$ closure introduces partitions whose hook-product
-cancellation against $[8]_q!$ leaves residual $/[2]_q$ factors
-(specifically (5,1,1,1), (4,4), (4,1,1,1,1), (2,2,2,2)). These appear
-as factors $(q + q^{-1})^{-1}$ in the explicit $\dim_q$ expressions
-and are handled by field identities. Self-conjugates at $n = 8$ are (4,2,1,1) and (3,3,2).
+At $n = 8$ every $\dim_q(\lambda)$ is again a Laurent polynomial in $q$
+(the quantum hook-length quotient is exact), so no residual $1/[2]_q$
+factors occur. Self-conjugates at $n = 8$ are (4,2,1,1) and (3,3,2).
 
 Beyond $n = 8$, the same scheme extends mechanically to $n = 9$
 (partitions of $9$, $p(9) = 30$, needed for triton and ${}^{3}$He at
