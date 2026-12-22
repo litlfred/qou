@@ -247,6 +247,22 @@ theorem finrank_eigenspace [Nontrivial K] (n : ℕ) :
       simpa using h
   rw [finrank_span_eq_card hi, Fintype.card_prod, Fintype.card_fin, sq]
 
+/-- **The spectrum of the Casimir on `O_q(SU(2))`.** Let `s² = q`, `[x] = (s^{2x} − s^{−2x}) / (q − q⁻¹)`
+and `j = n/2`. Every matrix coefficient of spin `j` satisfies `Δ_q D = [j][j+1] D`, the
+`[j][j+1]`-eigenspace is the span of these coefficients, and it is free of rank `(2j+1)²`. -/
+theorem casimir_spectrum [Nontrivial K] (s : Kˣ) (hs : s ^ 2 = q) (n : ℕ) :
+    let br : ℕ → K := fun k => Ring.inverse ((q : K) - qi) * ((s : K) ^ k - ((s⁻¹ : Kˣ) : K) ^ k)
+    let W := Submodule.span K (Set.range fun p : Fin (n + 1) × Fin (n + 1) => spinCoeff q n p.1 p.2)
+    (∀ i j : Fin (n + 1),
+      casimir q (spinCoeff q n i j) = (br n * br (n + 2)) • spinCoeff q n i j) ∧
+    (∀ x, casimir q x = (br n * br (n + 2)) • x ↔ x ∈ W) ∧
+    Module.finrank K W = (n + 1) ^ 2 := by
+  intro br W
+  have h : br n * br (n + 2) = casimirEigenvalue q n := (casimirEigenvalue_eq q s hs n).symm
+  rw [h]
+  exact ⟨fun i j => casimir_spinCoeff q hq _ (Nat.lt_succ_iff.1 j.2), casimir_eigen_iff q hq n,
+    finrank_eigenspace q hq n⟩
+
 /-! ## Invariance -/
 
 theorem leftInvOp_spinCoeff (φ : A →ₗ[K] K) {n : ℕ} (i j : Fin (n + 1)) :
