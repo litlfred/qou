@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "408fc5527f6b",
+          "ts": "abaf6c814e37",
+          "lean": "b26a517f5cdc",
+          "lean_statement": "3e6d21608a82"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session_01Qmmkt85ToaaBtxQ34JPSN2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:04:34.635Z",
+        "reviewed_sha": "e44348259ab86558a49aab4a59f76d5244398fd5",
+        "notes": "Read statement, proof Steps 1-5 and the Lean. Steps 1-4 = branch_trace_of_branching / hecke_branching_trace_decomposition (h1, h2 hypotheses). New one-strand sentence and Step 5 = hecke_branching_trace_decomposition_one_strand via seminormal_heckeIncl_branched (block preservation + compression) and scalar_branched. m >= 2 remains cited (Halverson-Ram), as the statement says."
+      }
+    ]
+  },
+  "updated_at": "2026-12-22T16:04:34.635Z"
+}
