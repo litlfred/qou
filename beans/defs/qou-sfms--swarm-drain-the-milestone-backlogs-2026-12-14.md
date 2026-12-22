@@ -505,3 +505,5 @@ B1 lane: qou-xzlt, qou-epy2 and qou-nalu completed (Whitehead link volume limit 
 Lane B1 (open conjectures, older half): qou-r111, qou-cons (PR #17306 merged) and qou-rc4t completed. qou-1gpn proved at finite rank, awaiting an owner card. Open card out for the replaced positivity conjecture and the Markov-trace CLT.
 
 - 2026-12-22 lane R5-N1: universal R-matrix of U_q(sl2) proved (e128f23f2), on the drain thread's request. Next: weight multiplicities in rank 2 and up (qou-07pq), then the Casimir monodromy (qou-t3cm).
+
+2026-12-22 (thread "Prove cited descent and Bring results in Lean"): qou-nfn4 proved on a branch, owner card pending; new content bean qou-tj1x.
