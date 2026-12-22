@@ -9,7 +9,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T22:31:00Z
+updated_at: 2026-12-22T22:48:34Z
 parent: qou-swrm
 ---
 
@@ -666,3 +666,24 @@ B1 lane: qou-jv2n completed on evidence; qou-tgq7 and qou-gd5s proved in Lean, s
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Lane B1: PR #17630 merged; #17699, #17702, #17710 open and with the steward. qou-trns and qou-8v3k completed. qou-6pib and qou-x2ob (smooth) proved, card posted.
+
+## 2026-12-22T22:48Z thread "Drain the exposition backlog lane"
+
+Findings of the independent readers of 2026-12-22 (PRs #17660, #17697), older than those PRs and not fixed. Each is a content change that needs an owner card.
+
+- Five blocks (categorical-proton-exists, markov-trace-ratio-exact, qbeta-delta-tau-canonical-conditional-q2-minus-1-factor, kelvin-dispersion-derivation, binding-closure-conditional): corrected on branch `claude/five-corrections`, owner card posted 2026-12-22.
+- `n-equals-1-vacuous-magic.lean` (sibling) no longer elaborates: should read `IsAlgebraicallyPrime (tensorSpanAt q) 1`.
+- `hecke-markov-transition`: (ii) needs real q ≠ 0; (iii) should take x ∈ H_n; the opening conflicts with (ii).
+- `interface-knot-markov-z`: atomic braid in H_{3A} against a definition in H_{A+Z}; the vacuum trace must be invertible.
+- `commutative-chirality-vanishes-proof`: χ^sym also needs a non-zero limit.
+- `chirality-dual-space-derivation`: "All six" patterns against three.
+- `h3-markov-wenzl-weights`: "Scope note below" is missing; [2]_q must be invertible; c is undefined.
+- `surreal-squeeze`: "any positive standard real" is wrong; cites the wrong definition.
+- `figure-eight-branching-rule`: needs k ≥ 3. `knot-factor-borromean-composite`: h is undefined.
+- `pauli-factor-wedderburn`: "does not detect bosonic or fermionic content" does not follow.
+- `mobius-energy`: check the constant. `q-heat-kernel-peter-weyl`: the opening covers two-row partitions only. `trace-ratio-observable`: p = A−1 and nonvanishing are assumed.
+- Titles that overclaim: `binding-error-amplification`, `skein-finiteness-bound`, `prop-rigid-monoidal-structural-gap-invariance`. Lean header: `confinement-nf-partial-proof.lean`.
+- `mass-theory/reidemeister-mass-invariance` and others call the electron a trefoil; the ruling is σ₀σ₁σ₀, a Hopf link.
+- `fluid-dynamics/vortex-intensity-modes`, `observations/bec-vortex-data`: use a different q-deformed Kelvin dispersion from kelvin-dispersion-derivation. `q-ns-proof-strategy`: decay rate ν[k]²/L² against ν/2 there.
+- `mass-theory/markov-trace-ratio-exact.lean` (old sibling, not the lean.ref): docstring calls J the Jones polynomial and says the factor ignores the braid.
+- Stale links or notes: `mobius-energy-proof.ts`, `skein-crossing-asymmetry-prop-proof.ts`, `level-sufficiency.ts`, `skein-finiteness-bound.ts`, `trace-ratio-observable.ts`, `lusztig-canonical-basis-q-eq-1.md` line 23, `jones-markov-weights-unique` ("cited, not formalised" may be out of date).

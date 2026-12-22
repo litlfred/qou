@@ -2,10 +2,10 @@
 # qou-3fb8
 $schema: bean/1.0.0
 title: Small text slips found in the agreement reviews of 22 December
-status: in-progress
+status: completed
 type: task
 created_at: 2026-12-22T18:54:51Z
-updated_at: 2026-12-22T21:41:34Z
+updated_at: 2026-12-22T22:48:34Z
 parent: qou-qm2d
 ---
 
@@ -29,3 +29,7 @@ Fixes are on branch `claude/text-slips` (head 02a4d463af, on top of PR 17585's b
 ## 2026-12-22T21:41Z thread "Drain the exposition backlog lane"
 
 PR #17660 (issue #17656, head e16cb39c21) is ready and with the merge steward; owner card tap "Open it, merge when checks pass", 21:25Z (DR-2032). Paper preflight, KG check, 14 ratchets and result completeness pass at that head. It contains PR 17585's commits. Close this bean when it merges.
+
+## 2026-12-22T22:48Z thread "Drain the exposition backlog lane"
+
+Done: PR #17660 merged on 2026-12-22 (owner card of 21:25Z); issue #17656 is closed.
