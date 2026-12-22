@@ -22,6 +22,7 @@
     "unit-tangent-bundle",
     "classical"
   ],
+  "leanRef": "qou:CentralExtension.Cech.OrientedTriangulation.euler_number_tangent",
   "text": "unit-tangent-euler-number.md",
   "provenance": "authored"
 }

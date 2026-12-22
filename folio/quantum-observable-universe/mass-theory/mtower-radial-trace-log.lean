@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.MTower.SuqHaarReal
+import QOU.Transcendental.MassTheory.MTower.TraceLogSeries
 import Mathlib.Topology.Order.Basic
 
 /-!
@@ -16,7 +17,8 @@ LaTeX label: `prop:mtower-radial-trace-log`
 * (2) `midpoint_weight` and `dot_action_fixed_iff`.
 * (3) `verma_trace_log`: `h · Tr K = 1` and `F · Tr K = Tr ln(1 + xK)` (ring-first).
 * (4) `verma_power_sum_hasSum`, `verma_coeff_real` (the coefficient ratio is
-  `q^{(n−1)(λ+1)} h/(qⁿ − q⁻ⁿ)`), `qint_bar`, `verma_bar_iff` (bar invariance iff `λ = −1`),
+  `q^{(n−1)(λ+1)} h/(qⁿ − q⁻ⁿ)`), `verma_log_det_hasSum` (these are the power-series
+  coefficients of `Tr ln(1 + xK) / Tr K` for `|x| < q^{−λ}`), `qint_bar`, `verma_bar_iff` (bar invariance iff `λ = −1`),
   `framing_iff` (both Markov stabilisations at `z = q³/(q²+1)` iff `a = −1`, `b = −2`),
   `per_strand_bar_iff`.
 
@@ -169,6 +171,27 @@ theorem verma_power_sum_hasSum {q : ℝ} (hq : 1 < q) (l : ℝ) {n : ℕ} (hn : 
   convert h using 2 with m
   rw [mul_pow, ← pow_mul, ← pow_mul, ← pow_mul]; ring
 
+/-- **Item 4, the log-determinant.** On `M(λ)`, for `|x| < q^{−λ}`, the `K`-normalised trace-log
+`Tr ln(1 + xK) / Tr K` is the sum of the power series with `n`-th coefficient
+`(−1)ⁿ⁺¹ q^{(n−1)(λ+1)} / (n [n]_q)` (`n = k + 1`). -/
+theorem verma_log_det_hasSum {q : ℝ} (hq : 1 < q) (l x : ℝ) (hx : |x| * q ^ l < 1) :
+    HasSum (fun k : ℕ => (-1) ^ k / (k + 1) *
+        (q ^ ((k : ℝ) * (l + 1)) * ((q - q⁻¹) * (q ^ (k + 1) - q⁻¹ ^ (k + 1))⁻¹)) * x ^ (k + 1))
+      ((∑' m : ℕ, Real.log (1 + x * (q ^ l * q⁻¹ ^ (2 * m)))) *
+        (∑' m : ℕ, q ^ l * q⁻¹ ^ (2 * m))⁻¹) := by
+  have hq0 : 0 < q := by linarith
+  have hu0 : 0 < q⁻¹ := by positivity
+  have hu : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
+  have hK : ∑' m : ℕ, q ^ l * q⁻¹ ^ (2 * m) = q ^ l * (1 - q⁻¹ ^ 2)⁻¹ := by
+    simpa using (verma_power_sum_hasSum hq l le_rfl).tsum_eq
+  have h := (((hasSum_traceLog (Real.rpow_pos_of_pos hq0 l) (pow_pos hu0 2)
+    (pow_lt_one₀ hu0.le hu two_ne_zero)).1 x hx).2).mul_right (q ^ l * (1 - q⁻¹ ^ 2)⁻¹)⁻¹
+  simp only [← pow_mul q⁻¹ 2] at h
+  rw [hK]
+  refine h.congr_fun fun k => ?_
+  rw [← verma_coeff_real hq l k, ← pow_mul]
+  ring
+
 /-- **Item 4, bar selection.** For `n = k + 1 ≥ 2`, the factor `q^{k(λ+1)}` is invariant
 under `q ↦ q⁻¹` iff `λ = −1` (the symmetric `[n]_q` is invariant). -/
 theorem verma_bar_iff {q : ℝ} (hq : 1 < q) (l : ℝ) {k : ℕ} (hk : 1 ≤ k) :
@@ -255,6 +278,11 @@ theorem mtower_radial_trace_log {q : ℝ} (hq : 1 < q) :
     (∀ (l : ℝ) (k : ℕ),
         (q ^ l) ^ (k + 1) * (1 - (q⁻¹ ^ 2) ^ (k + 1))⁻¹ * (q ^ l * (1 - q⁻¹ ^ 2)⁻¹)⁻¹ =
           q ^ ((k : ℝ) * (l + 1)) * ((q - q⁻¹) * (q ^ (k + 1) - q⁻¹ ^ (k + 1))⁻¹)) ∧
+    (∀ l x : ℝ, |x| * q ^ l < 1 →
+        HasSum (fun k : ℕ => (-1) ^ k / (k + 1) *
+            (q ^ ((k : ℝ) * (l + 1)) * ((q - q⁻¹) * (q ^ (k + 1) - q⁻¹ ^ (k + 1))⁻¹)) * x ^ (k + 1))
+          ((∑' m : ℕ, Real.log (1 + x * (q ^ l * q⁻¹ ^ (2 * m)))) *
+            (∑' m : ℕ, q ^ l * q⁻¹ ^ (2 * m))⁻¹)) ∧
     (∀ (l : ℝ) (k : ℕ), 1 ≤ k →
         (q⁻¹ ^ ((k : ℝ) * (l + 1)) = q ^ ((k : ℝ) * (l + 1)) ↔ l = -1)) ∧
     (∀ a b : ℝ, ((1 + q ^ 2) * q ^ (a + b) * (q ^ 3 / (q ^ 2 + 1)) = 1 ∧
@@ -266,7 +294,7 @@ theorem mtower_radial_trace_log {q : ℝ} (hq : 1 < q) :
   refine ⟨fun x hx => towerSum_symm_qdiff hq hx, towerSum_zero q,
     towerSum_continuousWithinAt hq, fun G hG h0 hc => towerSum_unique hq hG h0 hc, ?_, ?_,
     dot_action_fixed_iff, verma_trace_log hq, fun l n hn => verma_power_sum_hasSum hq l hn,
-    qint_bar q, verma_coeff_real hq,
+    qint_bar q, verma_coeff_real hq, verma_log_det_hasSum hq,
     fun l k hk => verma_bar_iff hq l hk, framing_iff hq, per_strand_bar_iff hq⟩
   · intro n a c hn ha
     have hlt : q⁻¹ ^ n < q ^ n :=
