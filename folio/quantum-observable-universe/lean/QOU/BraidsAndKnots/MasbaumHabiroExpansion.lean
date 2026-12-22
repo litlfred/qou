@@ -1,9 +1,45 @@
 import MathlibExt.JacobiTripleProduct
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Algebra.Polynomial.Eval.SMul
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Algebra.Polynomial.Degree.Support
+import Mathlib.Algebra.BigOperators.Intervals
 
 /-!
-# Habiro's polynomials in the twist eigenbasis (Masbaum 2003, Theorem 3.2, algebraic core)
+# Habiro's polynomials in the twist eigenbasis, and Masbaum's Theorem 3.2
+
+The Kauffman bracket skein module of the solid torus is `B = R[z]`, over a commutative ring `R` with
+a unit `a = A²`. It has the twist eigenbasis `e_i` (`e₀ = 1`, `e₁ = z`, `e_{i+2} = z e_{i+1} − e_i`),
+with twist eigenvalues `μ_i = (−1)^i A^{i²+2i}`, and the Hopf pairing satisfies
+`⟨f, e_j⟩ = f(λ_j) ⟨e_j⟩`, `λ_j = −(a^{j+1} + a^{−j−1})`, `⟨e_j⟩ = (−1)^j [j+1]`
+(Masbaum 2003, (2)–(4)). Habiro's polynomials are `R_n = ∏_{i<n} (z − λ_{2i})` and
+`S_n = ∏_{i<n} (z² − λ_i²)`.
+
+* `S_eq_U`: **`S_n = ∑_{k ≤ n} (−1)^{n+k} [2n+1 choose n−k] e_{2k}`**, with the balanced Gaussian
+  binomial `G N j = a^{−j(N−j)} [N choose j]_{a²}`. The proof is by induction on `n`:
+  multiplying by `z² − λ_n²` sends `e_{2k}` to `e_{2k+2} + e_{2k−2} − (a^{2n+2} + a^{−2n−2}) e_{2k}`
+  (with `e_{−2} = −e_0`), and the coefficients obey the three-term relation `G_three_term`,
+  which comes from the two Pascal rules. At `k = 0` the symmetry `G_symm` is used.
+* `L n f = {1} ⟨f, S_n⟩`, written in the eigenbasis expansion of `S_n`. Because
+  `e_i(λ_j) {j+1} = (−1)^i {(i+1)(j+1)}` is symmetric in `i, j` (`eval_e_mul_brace`),
+  `L_n(e_i) = (−1)^i {i+1} S_n(λ_i)`, which is `0` for `i < n`. So `L_n` vanishes on every polynomial of
+  degree `< n` (`L_of_natDegree_lt`): `⟨R_m, S_n⟩ = 0` for `m < n`. For `m > n` it vanishes because
+  `R_m(λ_{2k}) = 0` for `k < m`. `L_Rh_self` gives `L_n(R_n) = (−1)^n {2n+1}!`.
+* `masbaum_theorem_3_2`: if `ω_p = ∑_m c_m R_m` satisfies `⟨ω_p, S_n⟩ = ⟨t^p S_n⟩`, then
+  `c_n (−1)^n {2n+1}! = ∑_k (−1)^{n+k} [2n+1 choose n−k] μ_{2k}^p {2k+1}`. Divided by
+  `(−1)^n {2n+1}! = (−1)^n {1}^{2n+1} [2n+1]!`, this is Masbaum's formula (33):
+  `c_{n,p} = (a − a^{−1})^{−2n} ∑_k (−1)^k μ_{2k}^p [2k+1] / ([n+k+1]! [n−k]!)`.
+
+The proof here is not Masbaum's spin-network computation. It is the orthogonal-polynomial argument
+of his §2, carried out with the explicit expansion of `S_n`.
+
+The skein-theoretic input is the description of `B` above: the twist eigenvalues and the evaluation
+formula for the Hopf pairing on the eigenbasis. These are its definitions here.
+
+Base ring: generic `[CommRing R]`, `a : Rˣ`. No division.
+
+Cited result: agt-v3-n1-p17-p#theorem:3.2 (algebraic form)
 -/
 
 namespace QOU.Masbaum
@@ -277,5 +313,174 @@ theorem S_eq_U (n : ℕ) : S a n = U a n := by
   | zero => simp [S, U, x, e]
   | succ n ih =>
     rw [S, prod_range_succ, ← S, ih, mul_comm, lam_sq, map_add, map_ofNat C 2, U_succ]
+
+/-! ## The Hopf pairing with `S_n` and the twist -/
+
+/-- `{m} = a^m − a^{−m}`. -/
+def brace (m : ℕ) : R := P a m - P a (-(m : ℤ))
+
+/-- `{m}! = {1}{2}⋯{m}`. -/
+def braceFact (m : ℕ) : R := ∏ t ∈ range m, brace a (t + 1)
+
+/-- `e_i(λ_j) · {j+1} = (−1)^i {(i+1)(j+1)}`. -/
+theorem eval_e_mul_brace (j : ℕ) : ∀ i : ℕ,
+    (e i : R[X]).eval (lam a j) * brace a (j + 1) = (-1) ^ i * brace a ((i + 1) * (j + 1))
+  | 0 => by simp [e]
+  | 1 => by
+    have h1 : P a ((j : ℤ) + 1) * P a (((j + 1 : ℕ) : ℤ)) = P a (((1 + 1) * (j + 1) : ℕ) : ℤ) := by
+      rw [P_add]; apply P_congr; push_cast; ring
+    have h2 : P a (-((j : ℤ) + 1)) * P a (-(((j + 1 : ℕ) : ℤ))) = P a (-(((1 + 1) * (j + 1) : ℕ) : ℤ)) := by
+      rw [P_add]; apply P_congr; push_cast; ring
+    have h3 : P a ((j : ℤ) + 1) * P a (-(((j + 1 : ℕ) : ℤ))) = 1 := by
+      rw [P_add, ← P_zero a]; apply P_congr; push_cast; ring
+    have h4 : P a (-((j : ℤ) + 1)) * P a (((j + 1 : ℕ) : ℤ)) = 1 := by
+      rw [P_add, ← P_zero a]; apply P_congr; push_cast; ring
+    simp only [e, eval_X, lam, brace, pow_one]
+    linear_combination -h1 + h2 + h3 - h4
+  | i + 2 => by
+    have ih1 := eval_e_mul_brace j (i + 1)
+    have ih0 := eval_e_mul_brace j i
+    set m : ℤ := ((j + 1 : ℕ) : ℤ)
+    have hk : ∀ k : ℕ, P a ((j : ℤ) + 1) * P a (((k * (j + 1) : ℕ) : ℤ))
+        = P a ((((k + 1) * (j + 1) : ℕ) : ℤ)) := fun k => by
+      rw [P_add]; apply P_congr; push_cast; ring
+    have hk' : ∀ k : ℕ, P a (-((j : ℤ) + 1)) * P a (-(((k * (j + 1) : ℕ) : ℤ)))
+        = P a (-((((k + 1) * (j + 1) : ℕ) : ℤ))) := fun k => by
+      rw [P_add]; apply P_congr; push_cast; ring
+    have hl : ∀ k : ℕ, P a ((j : ℤ) + 1) * P a (-((((k + 1) * (j + 1) : ℕ) : ℤ)))
+        = P a (-(((k * (j + 1) : ℕ) : ℤ))) := fun k => by
+      rw [P_add]; apply P_congr; push_cast; ring
+    have hl' : ∀ k : ℕ, P a (-((j : ℤ) + 1)) * P a ((((k + 1) * (j + 1) : ℕ) : ℤ))
+        = P a (((k * (j + 1) : ℕ) : ℤ)) := fun k => by
+      rw [P_add]; apply P_congr; push_cast; ring
+    have hE : (e (i + 2) : R[X]).eval (lam a j)
+        = lam a j * (e (i + 1) : R[X]).eval (lam a j) - (e i : R[X]).eval (lam a j) := by
+      show (X * e (i + 1) - e i : R[X]).eval (lam a j) = _
+      rw [eval_sub, eval_mul, eval_X]
+    rw [hE, sub_mul, mul_assoc, ih1, ih0]
+    simp only [lam, brace, pow_succ]
+    linear_combination ((-1 : R) ^ i) * (hk (i + 2) - hk' (i + 2) - hl (i + 1) + hl' (i + 1))
+
+theorem S_eval_lam {n i : ℕ} (h : i < n) : (S a n).eval (lam a i) = 0 := by
+  rw [S, eval_prod]
+  exact prod_eq_zero (mem_range.2 h) (by simp)
+
+/-- The Hopf pairing with `S_n`, times `{1}`: `L_n(f) = {1} ⟨f, S_n⟩ = ∑_k x_{n,k} f(λ_{2k}) {2k+1}`,
+from `⟨f, e_j⟩ = f(λ_j) ⟨e_j⟩` and `⟨e_j⟩ = (−1)^j [j+1]`. -/
+noncomputable def L (n : ℕ) : R[X] →ₗ[R] R :=
+  ∑ k ∈ range (n + 1), (x a n k * brace a (2 * k + 1)) • leval (lam a (2 * k))
+
+theorem L_apply (n : ℕ) (f : R[X]) :
+    L a n f = ∑ k ∈ range (n + 1), x a n k * brace a (2 * k + 1) * f.eval (lam a (2 * k)) := by
+  simp [L, leval, LinearMap.sum_apply, smul_eq_mul]
+
+/-- `L_n(e_i) = (−1)^i {i+1} S_n(λ_i)`: the pairing is symmetric on the eigenbasis. -/
+theorem L_e (n i : ℕ) : L a n (e i) = (-1) ^ i * brace a (i + 1) * (S a n).eval (lam a i) := by
+  rw [L_apply, S_eq_U, U, eval_finset_sum, mul_sum]
+  refine sum_congr rfl fun k _ => ?_
+  have h1 := eval_e_mul_brace a (2 * k) i
+  have h2 := eval_e_mul_brace a i (2 * k)
+  rw [show (2 * k + 1) * (i + 1) = (i + 1) * (2 * k + 1) by ring, pow_mul, neg_one_sq, one_pow,
+    one_mul] at h2
+  rw [eval_mul, eval_C]
+  linear_combination (x a n k) * h1 - ((-1) ^ i * x a n k) * h2
+
+theorem L_X_pow_mul_e (n : ℕ) : ∀ j i : ℕ, i + j < n → L a n (X ^ j * e i) = 0
+  | 0, i, h => by rw [pow_zero, one_mul, L_e, S_eval_lam a (by omega), mul_zero]
+  | j + 1, 0, h => by
+    rw [pow_succ, mul_assoc, show (X : R[X]) * e 0 = e 1 by simp [e]]
+    exact L_X_pow_mul_e n j 1 (by omega)
+  | j + 1, i + 1, h => by
+    rw [pow_succ, mul_assoc, X_mul_e, mul_add, map_add, L_X_pow_mul_e n j (i + 2) (by omega),
+      L_X_pow_mul_e n j i (by omega), add_zero]
+
+/-- **Orthogonality.** `L_n` vanishes on polynomials of degree less than `n`. -/
+theorem L_of_natDegree_lt {n : ℕ} (f : R[X]) (hf : f.natDegree < n) : L a n f = 0 := by
+  rw [as_sum_range_C_mul_X_pow' f hf, map_sum]
+  refine sum_eq_zero fun j hj => ?_
+  rw [← smul_eq_C_mul, map_smul]
+  have := L_X_pow_mul_e a n j 0 (by simp at hj; omega)
+  rw [show (e 0 : R[X]) = 1 from rfl, mul_one] at this
+  rw [this, smul_zero]
+
+/-- Habiro's polynomial `R_n = ∏_{i<n} (z − λ_{2i})`. -/
+noncomputable def Rh (n : ℕ) : R[X] := ∏ i ∈ range n, (X - C (lam a (2 * i)))
+
+theorem L_Rh_of_lt {n m : ℕ} (h : n < m) : L a n (Rh a m) = 0 := by
+  rw [L_apply]
+  refine sum_eq_zero fun k hk => ?_
+  rw [Rh, eval_prod, prod_eq_zero (mem_range.2 (show k < m by simp at hk; omega)) (by simp),
+    mul_zero]
+
+theorem L_Rh_of_gt [Nontrivial R] {n m : ℕ} (h : m < n) : L a n (Rh a m) = 0 :=
+  L_of_natDegree_lt a _ (by rw [Rh, natDegree_finset_prod_X_sub_C_eq_card, card_range]; exact h)
+
+theorem lam_sub (n i : ℕ) (h : i < n) :
+    lam a (2 * n) - lam a (2 * i) = -(brace a (n + i + 1) * brace a (n - i)) := by
+  have h1 : P a (((n + i + 1 : ℕ) : ℤ)) * P a (((n - i : ℕ) : ℤ)) = P a ((2 * n : ℕ) + 1) := by
+    rw [P_add]; apply P_congr; push_cast [h.le]; ring
+  have h2 : P a (-(((n + i + 1 : ℕ) : ℤ))) * P a (-(((n - i : ℕ) : ℤ))) = P a (-(((2 * n : ℕ) : ℤ) + 1)) := by
+    rw [P_add]; apply P_congr; push_cast [h.le]; ring
+  have h3 : P a (((n + i + 1 : ℕ) : ℤ)) * P a (-(((n - i : ℕ) : ℤ))) = P a ((2 * i : ℕ) + 1) := by
+    rw [P_add]; apply P_congr; push_cast [h.le]; ring
+  have h4 : P a (-(((n + i + 1 : ℕ) : ℤ))) * P a (((n - i : ℕ) : ℤ)) = P a (-(((2 * i : ℕ) : ℤ) + 1)) := by
+    rw [P_add]; apply P_congr; push_cast [h.le]; ring
+  unfold lam brace
+  linear_combination h1 + h2 - h3 - h4
+
+/-- `L_n(R_n) = (−1)^n {2n+1}!`, i.e. `⟨R_n, S_n⟩ = (−1)^n {2n+1}!/{1}`. -/
+theorem L_Rh_self (n : ℕ) : L a n (Rh a n) = (-1) ^ n * braceFact a (2 * n + 1) := by
+  rw [L_apply, sum_range_succ, sum_eq_zero fun k hk => ?_, zero_add]
+  · have hx : x a n n = 1 := by
+      rw [x, show n + 1 + n = 2 * n + 1 by ring, G_self, show n + n = 2 * n by ring, pow_mul,
+        neg_one_sq, one_pow, mul_one]
+    have hR : (Rh a n).eval (lam a (2 * n))
+        = (-1) ^ n * ((∏ i ∈ range n, brace a (n + 1 + i)) * ∏ i ∈ range n, brace a (i + 1)) := by
+      rw [Rh, eval_prod]
+      simp only [eval_sub, eval_X, eval_C]
+      rw [prod_congr rfl fun i hi => lam_sub a n i (mem_range.1 hi)]
+      rw [prod_neg, card_range]
+      congr 1
+      rw [prod_mul_distrib]
+      congr 1
+      · exact prod_congr rfl fun i _ => by rw [show n + i + 1 = n + 1 + i by ring]
+      · rw [← prod_range_reflect (fun i => brace a (i + 1)) n]
+        exact prod_congr rfl fun i hi => by
+          rw [show n - 1 - i + 1 = n - i by simp at hi; omega]
+    rw [hx, hR, braceFact, show 2 * n + 1 = n + (n + 1) by ring, prod_range_add, prod_range_succ]
+    rw [show n + n = 2 * n by ring]
+    ring_nf
+  · rw [Rh, eval_prod, prod_eq_zero (mem_range.2 (mem_range.1 hk)) (by simp), mul_zero]
+
+/-- The twist eigenvalue `μ_{2k} = A^{4k²+4k} = a^{2k²+2k}`. -/
+def mu2 (k : ℕ) : R := P a (2 * (k : ℤ) ^ 2 + 2 * k)
+
+/-- `{1} ⟨t^p S_n⟩ = ∑_k x_{n,k} μ_{2k}^p {2k+1}`, from `t(e_i) = μ_i e_i` and `⟨e_{2k}⟩ = [2k+1]`. -/
+def twistTrace (n p : ℕ) : R := ∑ k ∈ range (n + 1), x a n k * mu2 a k ^ p * brace a (2 * k + 1)
+
+/-- **Masbaum 2003, Theorem 3.2** (algebraic form). Let `ω = ∑_m c_m R_m` (truncated at any
+`N ≥ n`). Pairing with `S_n` picks out the `n`-th coefficient:
+`{1}⟨ω, S_n⟩ = c_n · (−1)^n {2n+1}!`. So `ω` satisfies `⟨ω, S_n⟩ = ⟨t^p S_n⟩` exactly when
+`c_n (−1)^n {2n+1}! = ∑_k (−1)^{n+k} [2n+1 choose n−k] μ_{2k}^p {2k+1}`, which is (33) multiplied
+out. -/
+theorem masbaum_coeff [Nontrivial R] (c : ℕ → R) {n N : ℕ} (hn : n ≤ N) :
+    L a n (∑ m ∈ range (N + 1), C (c m) * Rh a m) = c n * ((-1) ^ n * braceFact a (2 * n + 1)) := by
+  rw [map_sum, sum_eq_single n]
+  · rw [← smul_eq_C_mul, map_smul, L_Rh_self, smul_eq_mul]
+  · intro m _ hmn
+    rw [← smul_eq_C_mul, map_smul, smul_eq_mul]
+    rcases Nat.lt_or_gt_of_ne hmn with h | h
+    · rw [L_Rh_of_gt a h, mul_zero]
+    · rw [L_Rh_of_lt a h, mul_zero]
+  · intro h; exact absurd (mem_range.2 (by omega)) h
+
+theorem masbaum_theorem_3_2 [Nontrivial R] (c : ℕ → R) (p N : ℕ)
+    (hω : ∀ n ≤ N, L a n (∑ m ∈ range (N + 1), C (c m) * Rh a m) = twistTrace a n p)
+    {n : ℕ} (hn : n ≤ N) :
+    c n * ((-1) ^ n * braceFact a (2 * n + 1))
+      = ∑ k ∈ range (n + 1),
+          (-1) ^ (n + k) * G a (2 * n + 1) (n + 1 + k) * mu2 a k ^ p * brace a (2 * k + 1) := by
+  rw [← masbaum_coeff a c hn, hω n hn, twistTrace]
+  rfl
 
 end QOU.Masbaum
