@@ -20,7 +20,7 @@ spectrum exactly.
   `m₀ = 1, m₄ = 5, m₆ = 5, m₁₀ = 1, m = 6`. So
   `spec Δ₂ = {0¹, 4⁵, 6⁵, 10¹, (5 − √5)⁶, (5 + √5)⁶}`.
 * **Spanning trees** (`dual_tree_count_arith`). The product of the nonzero eigenvalues over
-  `|F| = 24` is `2²⁵ 3⁴ 5⁷`. With Kirchhoff's matrix-tree theorem (cited, not formalised
+  `|F| = 24` is `2²⁵ 3⁴ 5⁷`. With Kirchhoff's matrix-tree theorem (`MathlibExt.Electrical.MatrixTree.matrix_tree`, not applied
   here) this is `τ(Γ*)`.
 
 The step from the minimal polynomial and the traces to the multiplicities uses the spectral
