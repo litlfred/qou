@@ -2,7 +2,7 @@
 # qou-ihy2
 $schema: bean/1.0.0
 title: 'Formalise the Halverson–Ram branching rule for two or more strands (skew seminormal module + LR decomposition)'
-status: todo
+status: in-progress
 type: task
 parent: qou-rtxm
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T18:20:00Z
-updated_at: 2026-12-22T18:20:00Z
+updated_at: 2026-12-22T18:40:00Z
 related: [qou-ihyq]
 ---
 
@@ -23,3 +23,5 @@ Split from qou-ihyq by owner card 2026-12-22 ("PR; one-strand case now"). Block:
 
 ## Done when
 Lean instantiates h1, h2 for the Hoefsmit module at generic q for every m, with blocks (μ, ν, k), k ≤ c^λ_{μν}; the block's citation becomes a proof.
+
+2026-12-22 18:40Z CLAIM, thread "Restate the three-strand port cap" (session_01Qmmkt85ToaaBtxQ34JPSN2), on the coordinator's ask; branch only, no PR yet. Plan: build on lane 1's branch claude/hecke-littlewood-richardson (not on main yet): MathlibExt/SplitIsotypic.isotypicEquiv applied twice (H_n through heckeWedderburnF, then H_m on the multiplicity spaces via commutant_mapsTo) gives V_λ ≅ ⊕_{μ,ν} (SYT μ × SYT ν → M_{μν}); over a field pick a basis of M_{μν} (dim = pairMult = lrCoeff by pairMult_eq_lrCoeff). In that basis ρ_λ(blockIncl a) = blockDiag(ρ_μ(a) ⊗ 1), ρ_λ(blockIncl b) = blockDiag(1 ⊗ ρ_ν(b)), i.e. h1, h2 for every m. Branch claude/ihy2-hecke-branched-basis-7rv0kw. ETA 2026-12-24 18:00Z.
