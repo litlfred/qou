@@ -7,16 +7,19 @@ import Mathlib.Order.Filter.AtTopBot.Monoid
 /-!
 # `non_self_intersection` — the analytic statement
 
-The content block's `lean.ref` names the declaration below.  It lives behind the
-transcendental boundary because its statement is a limit over `ℝ`; the algebraic
-context form stays in `QOU/BraidsAndKnots/non_self_intersection.lean`.
+The declaration below takes the divergence of the closest-pair integral as a hypothesis.  The
+content block's `lean.ref` names `non_self_intersection_of_uniform_contact`, in
+`NonSelfIntersectionDivergence/UniformContact.lean`, which proves that divergence from a bound on
+the separation that is uniform along the approach.  Both live behind the transcendental boundary
+because their statements are limits over `ℝ`; the algebraic context form stays in
+`QOU/BraidsAndKnots/non_self_intersection.lean`.
 
 Archimedean step: T3 non_self_intersection (the categorical mass diverges as the closest separation decreases to `|ℏ_q|`)
 -/
 
 namespace QOU.BraidsAndKnots
 
-/-- **Proposition (`prop:non-self-intersection`).**
+/-- Reduction step for `cor:non-self-intersection`.
 
     Real `q > 0`, `q ≠ 1`, exclusion radius `h = |ℏ_q| = |1 − q⁻¹| > 0`.
     Along an approach of two non-adjacent arcs, `mass d` is the categorical
@@ -27,8 +30,8 @@ namespace QOU.BraidsAndKnots
     * `hpair` — the closest-pair integral diverges as `d ↓ h`.  This is the
       consequence of (K) that the narrative proof derives: by (K) the
       integrand is `[2]_q / (r² − h²) > 0`, and its integral over a disc
-      behaves like `log (1/(d − h))`.  That two-dimensional estimate is not
-      formalised here, so it enters as a hypothesis;
+      behaves like `log (1/(d − h))`.  It enters here as a hypothesis;
+      `closest_pair_integral_tendsto_atTop` proves it from a uniform bound on the separation;
     * **(B)** `hB` — the remainder stays bounded below during the approach.
 
     Conclusion: `𝔪(ϱ) → ∞` as `d ↓ |ℏ_q|`. -/
