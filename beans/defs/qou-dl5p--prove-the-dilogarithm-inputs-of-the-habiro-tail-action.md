@@ -2,12 +2,12 @@
 # qou-dl5p
 $schema: bean/1.0.0
 title: 'Prove the dilogarithm inputs of the 4_1 Habiro-tail action, and correct its remarks'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
 created_at: 2026-12-22T17:10:00Z
-updated_at: 2026-12-22T17:10:00Z
+updated_at: 2026-12-22T21:18:00Z
 parent: qou-vwtg
 ---
 
@@ -19,3 +19,6 @@ An independent review also found, and a second computation confirmed: the probe 
 The PR is merged (owner card first, as for every math PR) and qou-x40x is closed with it.
 
 Thread "Complete the surreals appendix results".
+
+## 2026-12-22 closed
+PR #17458 merged 21:17:20Z (merge commit 1f0e10ac91), with the owner's OK on a card at 20:14:58Z.
