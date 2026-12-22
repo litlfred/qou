@@ -2,14 +2,14 @@
 # qou-cds1
 $schema: bean/1.0.0
 title: 'S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-12-15T11:57:38Z
+updated_at: 2026-12-22T15:15:10Z
 parent: qou-wxhi
 ---
 
@@ -8978,3 +8978,5 @@ Scope: S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, a
 
 ## 2026-12-19 — status check (thread "Run kaon selection backups")
 Asked whether the O(1) premise on c_k can be tested under D now. Answer from the measurements above, no new compute: not for a D ladder, because none exists. For the existing extractor fed z_D the premise fails (|c_3| 86 to 974). Deriving the D ladder is the open work: target F(q0) = Q_beta/Q_A with 1 - F = 1.6748e-3, derived and not matched, in the multiplicative coordinate. No preregistration written, since there is no candidate construction to preregister (literature pass: corpus audits and the beans above hold the prior routes, all scope (a) negatives: z-family, two-row cap, bar-odd projection). Needs a derivation route from the owner or another thread.
+
+_2026-12-22T15:15:10Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
