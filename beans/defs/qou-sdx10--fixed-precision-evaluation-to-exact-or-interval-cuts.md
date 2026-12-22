@@ -9,10 +9,12 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T20:49:11Z
+updated_at: 2026-12-22T21:04:25Z
 parent: qou-sdx0
 ---
 
 2451 mp.dps / prec settings in 1915 python files: a value known only to N digits. Where the quantity is algebraic, compute it exactly (sympy / python-flint exact rationals and number fields); where it is transcendental, produce a rational interval with a proved width (a cut). Largest single cluster, so drain by directory: probes, qbeta, deltalambda, substrate.
 
 _2026-12-22T20:49:11Z_ — Claimed by Antigravity swarm (Worker 1 — Batch 1 fixed-precision mp.dps to exact arithmetic or scoped dps_floor/workdps cuts, branch antigravity/sdx10-precision-batch1-2026-12-22).
+
+_2026-12-22T21:04:25Z_ — Batch 1 READY PR #17643 (Refs #17642, head `9deb6511539b`, 15 pure-`precision` scripts [9 `substrate/` + 6 `deltalambda/`] / **26 precision sites -> 0**, KG-UPDATE PASS). Rolling into Batch 3 (`deltalambda/` + `alpha*/`) while Worker 4 runs Batch 2 (`qbeta/` + `nuclear/` + `knots/`).
