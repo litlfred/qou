@@ -42,7 +42,7 @@
   "by_lean_status": {
    "doc-cited-in-lean-unlinked-claim": 30
   },
-  "needs_lean_proof": 30
+  "needs_lean_proof": 29
  },
  "candidates": [
   {
@@ -404,8 +404,8 @@
    "claim_id": "sm10137-eng#theorem:3",
    "lean_status": "doc-cited-in-lean-unlinked-claim",
    "lean_decls": [],
-   "needs_lean_proof": true,
-   "lean_note": "No Lean declaration proves this. Earlier link withdrawn, not this result: `cs_margin_eventually`.",
+   "needs_lean_proof": false,
+   "lean_note": "This text is a sentence that mentions Theorem 3, not a statement; Theorem 3 itself is the entry `thm-sec-002-01`. No Lean is linked. Earlier link withdrawn, not this result: `cs_margin_eventually`.",
    "lean_updated": "2026-12-22 qou-LINKS (session_01Qmmkt5SFscHwDpFEuB2awc)"
   },
   {
