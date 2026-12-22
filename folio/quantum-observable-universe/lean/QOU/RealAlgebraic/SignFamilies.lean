@@ -1,4 +1,4 @@
-import QOU.Transcendental.RealAlgebraic.SignMatching
+import QOU.RealAlgebraic.SignMatching
 import Mathlib.Data.Multiset.DershowitzManna
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Algebra.Polynomial.Inductions
@@ -10,7 +10,7 @@ import Mathlib.Tactic.Positivity
 # Finitely many coefficient signs determine the sign pattern of a family of polynomials
 
 Let `L` be a finite list of polynomials in one variable over a commutative ring `A`, and let
-`φ, ψ : A →+* K` be two evaluations of the coefficients in an ordered field. There is a finite set
+`φ, ψ : A →+* K` be two evaluations of the coefficients in an ordered commutative ring. There is a finite set
 `M ⊆ A`, which depends only on `L`, such that if `φ` and `ψ` give the same signs on `M` then an
 order isomorphism of the line matches the signs of all polynomials of `L`
 (`exists_finite_lineMatch`). This is the elimination step of the Tarski–Seidenberg theorem.
@@ -19,7 +19,7 @@ The induction is on the multiset of degrees, in the Dershowitz–Manna order. Ta
 degree. If a leading coefficient vanishes, drop that term. Otherwise replace `p` by its derivative
 and its pseudo-remainders by the other polynomials (`residual`), all of smaller degree. At a root of
 `g` the sign of `p` is the sign of its pseudo-remainder by `g`, because the multiplier is an even
-power (`sign_pseudoRem`). So a match for the residual list gives the hypotheses of `Matches.extend`.
+power (`IsPseudoRem.sign_eq`). So a match for the residual list gives the hypotheses of `Matches.extend`.
 -/
 
 open Polynomial
@@ -27,11 +27,11 @@ open Polynomial
 namespace QOU.RealAlgebraic
 
 section Ends
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A polynomial with positive leading coefficient is bounded below by a positive constant near
 `+∞`. -/
-theorem exists_pos_of_leadingCoeff_pos (n : ℕ) : ∀ p : K[X], p.natDegree = n → 0 < p.leadingCoeff →
+theorem exists_pos_of_leadingCoeff_pos (H : OrderedLine K) (n : ℕ) : ∀ p : K[X], p.natDegree = n → 0 < p.leadingCoeff →
     ∃ B ε, 0 < ε ∧ ∀ x, B < x → ε ≤ p.eval x := by
   induction n with
   | zero =>
@@ -44,10 +44,11 @@ theorem exists_pos_of_leadingCoeff_pos (n : ℕ) : ∀ p : K[X], p.natDegree = n
     have h2 : p.divX.leadingCoeff = p.leadingCoeff := by
       rw [leadingCoeff, h1, coeff_divX, leadingCoeff, hn]
     obtain ⟨B, ε, hε, hB⟩ := ih p.divX h1 (h2 ▸ hp)
-    refine ⟨max (max B 0) ((ε - p.coeff 0) / ε), ε, hε, fun x hx => ?_⟩
+    obtain ⟨x₀, h₀⟩ := H.exists_le_mul ε (ε - p.coeff 0) hε
+    refine ⟨max (max B 0) x₀, ε, hε, fun x hx => ?_⟩
     have a1 := hB x (lt_of_le_of_lt ((le_max_left _ _).trans (le_max_left _ _)) hx)
     have a2 : 0 < x := lt_of_le_of_lt ((le_max_right _ _).trans (le_max_left _ _)) hx
-    have a3 := (div_lt_iff₀ hε).1 (lt_of_le_of_lt (le_max_right _ _) hx)
+    have a3 := mul_lt_mul_of_pos_left (lt_of_le_of_lt (le_max_right _ _) hx) hε
     have a4 : p.eval x = p.divX.eval x * x + p.coeff 0 := by
       conv_lhs => rw [← divX_mul_X_add p]
       simp
@@ -55,23 +56,23 @@ theorem exists_pos_of_leadingCoeff_pos (n : ℕ) : ∀ p : K[X], p.natDegree = n
     rw [a4]; linarith
 
 /-- Near `+∞` the sign is that of the leading coefficient. -/
-theorem exists_sign_top (p : K[X]) :
+theorem exists_sign_top (H : OrderedLine K) (p : K[X]) :
     ∃ B, ∀ x, B < x → SignType.sign (p.eval x) = SignType.sign p.leadingCoeff := by
   rcases lt_trichotomy p.leadingCoeff 0 with h | h | h
-  · obtain ⟨B, ε, hε, hB⟩ := exists_pos_of_leadingCoeff_pos _ (-p) rfl (by simpa using h)
+  · obtain ⟨B, ε, hε, hB⟩ := exists_pos_of_leadingCoeff_pos H _ (-p) rfl (by simpa using h)
     refine ⟨B, fun x hx => ?_⟩
     have := hB x hx
     rw [eval_neg] at this
     rw [sign_neg h, sign_neg (by linarith)]
   · rw [leadingCoeff_eq_zero] at h; simp [h]
-  · obtain ⟨B, ε, hε, hB⟩ := exists_pos_of_leadingCoeff_pos _ p rfl h
+  · obtain ⟨B, ε, hε, hB⟩ := exists_pos_of_leadingCoeff_pos H _ p rfl h
     exact ⟨B, fun x hx => by rw [sign_pos h, sign_pos (hε.trans_le (hB x hx))]⟩
 
 /-- Near `-∞` the sign is that of the leading coefficient times `(-1) ^ deg p`. -/
-theorem exists_sign_bot (p : K[X]) :
+theorem exists_sign_bot (H : OrderedLine K) (p : K[X]) :
     ∃ B, ∀ x, x < B → SignType.sign (p.eval x) =
       SignType.sign (p.leadingCoeff * (-1) ^ p.natDegree) := by
-  obtain ⟨B, hB⟩ := exists_sign_top (p.comp (-X))
+  obtain ⟨B, hB⟩ := exists_sign_top H (p.comp (-X))
   refine ⟨-B, fun x hx => ?_⟩
   have := hB (-x) (by linarith)
   rw [leadingCoeff_comp (by simp)] at this
@@ -119,34 +120,41 @@ theorem exists_evenPseudoRem (g : A[X]) (hg : 0 < g.natDegree) (p : A[X]) :
   rw [sq, C_mul]
   linear_combination C (g.leadingCoeff ^ m) * h1
 
-/-- The pseudo-remainder of `p` by `g`, with an even multiplier; `0` when `g` is a constant. -/
-noncomputable def pseudoRem (p g : A[X]) : A[X] :=
-  if hg : 0 < g.natDegree then (exists_evenPseudoRem g hg p).choose_spec.choose_spec.choose else 0
+/-- `rem` gives, for every non-constant `g`, a remainder of an even multiple of `p` by `g`. -/
+def IsPseudoRem (p : A[X]) (rem : A[X] → A[X]) : Prop :=
+  ∀ g, 0 < g.natDegree → (rem g).natDegree < g.natDegree ∧
+    ∃ (m : ℕ) (s : A[X]), C ((g.leadingCoeff ^ m) ^ 2) * p = s * g + rem g
 
-/-- The pseudo-remainder has smaller degree than the divisor. -/
-theorem natDegree_pseudoRem {p g : A[X]} (hg : 0 < g.natDegree) :
-    (pseudoRem p g).natDegree < g.natDegree := by
-  rw [pseudoRem, dif_pos hg]
-  exact (exists_evenPseudoRem g hg p).choose_spec.choose_spec.choose_spec.2
+/-- Pseudo-remainders exist for all divisors at once. -/
+theorem exists_isPseudoRem (p : A[X]) : ∃ rem, IsPseudoRem p rem := by
+  have h : ∀ g : A[X], ∃ r : A[X], 0 < g.natDegree → r.natDegree < g.natDegree ∧
+      ∃ (m : ℕ) (s : A[X]), C ((g.leadingCoeff ^ m) ^ 2) * p = s * g + r := by
+    intro g
+    by_cases hg : 0 < g.natDegree
+    · obtain ⟨m, s, r, h1, h2⟩ := exists_evenPseudoRem g hg p
+      exact ⟨r, fun _ => ⟨h2, m, s, h1⟩⟩
+    · exact ⟨0, fun h => absurd h hg⟩
+  choose rem hrem using h
+  exact ⟨rem, hrem⟩
 
 /-- At a root of `g`, `p` and its pseudo-remainder have the same sign. -/
-theorem sign_pseudoRem {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {p g : A[X]}
+theorem IsPseudoRem.sign_eq {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {p g : A[X]} {rem : A[X] → A[X]} (hr : IsPseudoRem p rem)
     (hg : 0 < g.natDegree) (φ : A →+* K) (h : φ g.leadingCoeff ≠ 0) {x : K}
     (hx : (g.map φ).eval x = 0) :
-    SignType.sign ((p.map φ).eval x) = SignType.sign (((pseudoRem p g).map φ).eval x) := by
-  rw [pseudoRem, dif_pos hg]
-  have key := (exists_evenPseudoRem g hg p).choose_spec.choose_spec.choose_spec.1
+    SignType.sign ((p.map φ).eval x) = SignType.sign (((rem g).map φ).eval x) := by
+  obtain ⟨-, m, s, key⟩ := hr g hg
   have h1 := congrArg (fun f => (f.map φ).eval x) key
   simp only [Polynomial.map_mul, Polynomial.map_add, map_C, eval_mul, eval_add, eval_C, hx,
     mul_zero, zero_add] at h1
-  have h2 : 0 < φ ((g.leadingCoeff ^ (exists_evenPseudoRem g hg p).choose) ^ 2) := by
-    rw [map_pow, map_pow]; positivity
+  have h2 : 0 < φ ((g.leadingCoeff ^ m) ^ 2) := by
+    rw [map_pow, map_pow]; exact sq_pos_of_ne_zero (pow_ne_zero m h)
   rw [← h1, sign_mul, sign_pos h2, one_mul]
 
 end Rem
 
 section Main
-variable {A K : Type*} [CommRing A] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {A K : Type*} [CommRing A] [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- `φ` and `ψ` give the same sign to every element of `M`. -/
 def SameSigns (M : Set A) (φ ψ : A →+* K) : Prop :=
@@ -163,20 +171,18 @@ theorem map_eraseLead_of_zero {p : A[X]} {φ : A →+* K} (h : φ p.leadingCoeff
   have h1 := congrArg (Polynomial.map φ) (eraseLead_add_C_mul_X_pow p)
   rwa [Polynomial.map_add, Polynomial.map_mul, map_C, h, C_0, zero_mul, add_zero] at h1
 
-variable [DecidableEq A]
-
 /-- `L` with `p'` added, and the pseudo-remainders of `p` by its non-constant members. -/
-noncomputable def residual (L : Multiset A[X]) (p : A[X]) : Multiset A[X] :=
-  (derivative p ::ₘ L) + ((derivative p ::ₘ L).filter fun g => 0 < g.natDegree).map (pseudoRem p)
+noncomputable def residual (L : Multiset A[X]) (p : A[X]) (rem : A[X] → A[X]) : Multiset A[X] :=
+  (derivative p ::ₘ L) + ((derivative p ::ₘ L).filter fun g => 0 < g.natDegree).map rem
 
-omit [DecidableEq A] in
 /-- A match for the residual list gives a match for `p ::ₘ L`, when no leading coefficient
 vanishes. -/
-theorem lineMatch_of_residual (H : PolynomialIVT K) {L : Multiset A[X]} {p : A[X]}
+theorem lineMatch_of_residual (H : OrderedLine K) {L : Multiset A[X]} {p : A[X]}
     (hp : 0 < p.natDegree) {φ ψ : A →+* K} (hs : SignType.sign (φ p.leadingCoeff) =
       SignType.sign (ψ p.leadingCoeff)) (h0 : φ p.leadingCoeff ≠ 0)
     (hL : ∀ g ∈ L, 0 < g.natDegree → φ g.leadingCoeff ≠ 0 ∧ ψ g.leadingCoeff ≠ 0)
-    (hr : LineMatch (residual L p) φ ψ) : LineMatch (p ::ₘ L) φ ψ := by
+    {rem : A[X] → A[X]} (hrem : IsPseudoRem p rem)
+    (hr : LineMatch (residual L p rem) φ ψ) : LineMatch (p ::ₘ L) φ ψ := by
   obtain ⟨h, hh⟩ := hr
   have h0' : ψ p.leadingCoeff ≠ 0 := fun h1 => by
     rw [h1, sign_zero, sign_eq_zero_iff] at hs; exact h0 hs
@@ -209,16 +215,16 @@ theorem lineMatch_of_residual (H : PolynomialIVT K) {L : Multiset A[X]} {p : A[X
     fun g hg => hh g (Multiset.mem_add.2 (Or.inl hg))
   have top : ∃ B, ∀ x y, B < x → B < y →
       SignType.sign ((p.map φ).eval x) = SignType.sign ((p.map ψ).eval y) := by
-    obtain ⟨B₁, h1⟩ := exists_sign_top (p.map φ)
-    obtain ⟨B₂, h2⟩ := exists_sign_top (p.map ψ)
+    obtain ⟨B₁, h1⟩ := exists_sign_top H (p.map φ)
+    obtain ⟨B₂, h2⟩ := exists_sign_top H (p.map ψ)
     refine ⟨max B₁ B₂, fun x y hx hy => ?_⟩
     rw [h1 x ((le_max_left _ _).trans_lt hx), h2 y ((le_max_right _ _).trans_lt hy),
       leadingCoeff_map_of_leadingCoeff_ne_zero _ h0, leadingCoeff_map_of_leadingCoeff_ne_zero _ h0',
       hs]
   have bot : ∃ B, ∀ x y, x < B → y < B →
       SignType.sign ((p.map φ).eval x) = SignType.sign ((p.map ψ).eval y) := by
-    obtain ⟨B₁, h1⟩ := exists_sign_bot (p.map φ)
-    obtain ⟨B₂, h2⟩ := exists_sign_bot (p.map ψ)
+    obtain ⟨B₁, h1⟩ := exists_sign_bot H (p.map φ)
+    obtain ⟨B₂, h2⟩ := exists_sign_bot H (p.map ψ)
     refine ⟨min B₁ B₂, fun x y hx hy => ?_⟩
     rw [h1 x (hx.trans_le (min_le_left _ _)), h2 y (hy.trans_le (min_le_right _ _)),
       leadingCoeff_map_of_leadingCoeff_ne_zero _ h0, leadingCoeff_map_of_leadingCoeff_ne_zero _ h0',
@@ -242,7 +248,7 @@ theorem lineMatch_of_residual (H : PolynomialIVT K) {L : Multiset A[X]} {p : A[X
       have hx' : (g.map ψ).eval (h x) = 0 := by
         have := rows g hg x
         rwa [hx, sign_zero, eq_comm, sign_eq_zero_iff] at this
-      rw [sign_pseudoRem hdeg φ hlc.1 hx, sign_pseudoRem hdeg ψ hlc.2 hx']
+      rw [hrem.sign_eq hdeg φ hlc.1 hx, hrem.sign_eq hdeg ψ hlc.2 hx']
       exact hh _ (Multiset.mem_add.2 (Or.inr (Multiset.mem_map_of_mem _
         (Multiset.mem_filter.2 ⟨hg, hdeg⟩)))) x
   obtain ⟨h', h1, h2⟩ := hm.extend H hR hdφ
@@ -255,7 +261,7 @@ theorem lineMatch_of_residual (H : PolynomialIVT K) {L : Multiset A[X]} {p : A[X
   · exact h1 ⟨g, hg⟩
 
 /-- **Finitely many coefficient signs determine the sign pattern on the line.** -/
-theorem exists_finite_lineMatch (H : PolynomialIVT K) (L : Multiset A[X]) :
+theorem exists_finite_lineMatch (H : OrderedLine K) (L : Multiset A[X]) :
     ∃ M : Set A, M.Finite ∧ ∀ φ ψ : A →+* K, SameSigns M φ ψ → LineMatch L φ ψ := by
   obtain ⟨D, hD⟩ : ∃ D, D = L.map natDegree := ⟨_, rfl⟩
   revert L
@@ -278,22 +284,26 @@ theorem exists_finite_lineMatch (H : PolynomialIVT K) (L : Multiset A[X]) :
   have hp : 0 < p.natDegree :=
     (Nat.pos_of_ne_zero hc.choose_spec.2).trans_le (hmax' _ hc.choose_spec.1)
   -- drop a vanishing leading term
-  have e1 : ∀ g ∈ L, 0 < g.natDegree → ∃ M : Set A, M.Finite ∧ ∀ φ ψ : A →+* K,
-      SameSigns M φ ψ → LineMatch (g.eraseLead ::ₘ L.erase g) φ ψ := by
+  have e1 : ∀ g ∈ L, 0 < g.natDegree → ∃ (L' : Multiset A[X]) (M : Set A), L = g ::ₘ L' ∧
+      M.Finite ∧ ∀ φ ψ : A →+* K, SameSigns M φ ψ → LineMatch (g.eraseLead ::ₘ L') φ ψ := by
     intro g hg hg0
-    refine ih _ ⟨(L.erase g).map natDegree, {g.eraseLead.natDegree}, {g.natDegree}, by simp, ?_, ?_,
-      ?_⟩ _ rfl
-    · rw [Multiset.map_cons, add_comm, Multiset.singleton_add]
-    · rw [add_comm, Multiset.singleton_add, ← Multiset.map_cons, Multiset.cons_erase hg]
-    · have := eraseLead_natDegree_le g
-      simp; omega
-  choose! M₁ hM₁ hM₁' using e1
-  obtain ⟨M₂, hM₂, hM₂'⟩ := ih ((residual (L.erase p) p).map natDegree) (by
-    refine ⟨(L.erase p).map natDegree, (derivative p ::ₘ
-      ((derivative p ::ₘ L.erase p).filter fun g => 0 < g.natDegree).map (pseudoRem p)).map
+    obtain ⟨L', rfl⟩ := Multiset.exists_cons_of_mem hg
+    obtain ⟨M, hM, hM'⟩ := ih _ ⟨L'.map natDegree, {g.eraseLead.natDegree}, {g.natDegree}, by simp,
+      by rw [Multiset.map_cons, add_comm, Multiset.singleton_add],
+      by rw [Multiset.map_cons, add_comm, Multiset.singleton_add], by
+        have := eraseLead_natDegree_le g
+        simp; omega⟩ (g.eraseLead ::ₘ L') rfl
+    exact ⟨L', M, rfl, hM, hM'⟩
+  choose! T M₁ hT hM₁ hM₁' using e1
+  obtain ⟨L₀, hL₀⟩ := Multiset.exists_cons_of_mem hpL
+  have hmem : ∀ g ∈ L₀, g ∈ L := fun g hg => hL₀ ▸ Multiset.mem_cons_of_mem hg
+  obtain ⟨rem, hrem⟩ := exists_isPseudoRem p
+  obtain ⟨M₂, hM₂, hM₂'⟩ := ih ((residual L₀ p rem).map natDegree) (by
+    refine ⟨L₀.map natDegree, (derivative p ::ₘ
+      ((derivative p ::ₘ L₀).filter fun g => 0 < g.natDegree).map rem).map
         natDegree, {p.natDegree}, by simp, ?_, ?_, ?_⟩
     · simp only [residual, Multiset.map_add, Multiset.map_cons, Multiset.cons_add, Multiset.add_cons]
-    · rw [add_comm, Multiset.singleton_add, ← Multiset.map_cons, Multiset.cons_erase hpL]
+    · rw [add_comm, Multiset.singleton_add, ← Multiset.map_cons, hL₀]
     · have hd := natDegree_derivative_le p
       intro y hy
       refine ⟨p.natDegree, by simp, ?_⟩
@@ -302,10 +312,10 @@ theorem exists_finite_lineMatch (H : PolynomialIVT K) (L : Multiset A[X]) :
       · omega
       · simp only [Multiset.mem_map, Multiset.mem_filter] at hy
         obtain ⟨_, ⟨g, ⟨hg, hg0⟩, rfl⟩, rfl⟩ := hy
-        refine (natDegree_pseudoRem hg0).trans_le ?_
+        refine (hrem g hg0).1.trans_le ?_
         rcases Multiset.mem_cons.1 hg with rfl | hg
         · omega
-        · exact hmax' g (Multiset.mem_of_mem_erase hg)) (residual (L.erase p) p) rfl
+        · exact hmax' g (hmem g hg)) _ rfl
   refine ⟨leadingCoeff '' {g | g ∈ L} ∪ (⋃ g ∈ {g | g ∈ L ∧ 0 < g.natDegree}, M₁ g) ∪ M₂,
     (((Multiset.finite_toSet L).image _).union (((Multiset.finite_toSet L).subset
       fun g hg => hg.1).biUnion fun g hg => hM₁ g hg.1 hg.2)).union hM₂, fun φ ψ hs => ?_⟩
@@ -318,17 +328,17 @@ theorem exists_finite_lineMatch (H : PolynomialIVT K) (L : Multiset A[X]) :
     obtain ⟨h, hh⟩ := hM₁' g hg hg0 φ ψ fun a ha =>
       hs a (Or.inl (Or.inr (Set.mem_biUnion (x := g) ⟨hg, hg0⟩ ha)))
     refine ⟨h, fun f hf => ?_⟩
-    rw [← Multiset.cons_erase hg] at hf
+    rw [hT g hg hg0] at hf
     rcases Multiset.mem_cons.1 hf with rfl | hf
     · have := hh _ (Multiset.mem_cons_self _ _)
       rwa [map_eraseLead_of_zero h0, map_eraseLead_of_zero ((hz _ hg).1 h0)] at this
     · exact hh f (Multiset.mem_cons_of_mem hf)
   · push_neg at hv
     have := lineMatch_of_residual H hp (hlc p hpL) (hv p hpL hp) (fun g hg hg0 => by
-      have hg := Multiset.mem_of_mem_erase hg
-      exact ⟨hv g hg hg0, fun h => hv g hg hg0 ((hz g hg).2 h)⟩)
+      have hg := hmem g hg
+      exact ⟨hv g hg hg0, fun h => hv g hg hg0 ((hz g hg).2 h)⟩) hrem
       (hM₂' φ ψ fun a ha => hs a (Or.inr ha))
-    rwa [Multiset.cons_erase hpL] at this
+    rwa [← hL₀] at this
 
 end Main
 end QOU.RealAlgebraic

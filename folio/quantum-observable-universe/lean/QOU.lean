@@ -1741,14 +1741,14 @@ import QOU.InformationTheory.QGeometricLanglands
 import QOU.InformationTheory.QouPNeqNp
 import QOU.InformationTheory.QuantumComputationalUniversality
 import QOU.InformationTheory.ReebTuringClassical
-import QOU.Transcendental.InformationTheory.ReversibleHistoryMap
+import QOU.InformationTheory.ReversibleHistoryMap
 import QOU.InformationTheory.SkeinGradeConnective
 import QOU.InformationTheory.SkeinShadowConjInvariance
 import QOU.InformationTheory.SkeinSurrealGrade
 import QOU.InformationTheory.SurrealBudgetGrade
-import QOU.Transcendental.InformationTheory.SuspensionFlow
+import QOU.InformationTheory.SuspensionFlow
 import QOU.InformationTheory.ToffoliAllOrderingsConeAndRadical
-import QOU.Transcendental.InformationTheory.TuringSuspension
+import QOU.InformationTheory.TuringSuspension
 import QOU.InformationTheory.UniversalTuringMachine
 import QOU.InformationTheory.WeylCentre
 import QOU.InformationTheory.WordEvalCost
@@ -4346,6 +4346,7 @@ import QOU.Transcendental.InformationTheory.QCollatz
 import QOU.Transcendental.InformationTheory.QCollatz.Definitions
 import QOU.Transcendental.InformationTheory.QCollatz.GeometricMeanContraction
 import QOU.Transcendental.InformationTheory.QCollatz.ContactThresholdLtTwo
+import QOU.Transcendental.InformationTheory.SuspensionTopology
 import QOU.Transcendental.InformationTheory.TuringSuspensionReal
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.HasSumNegTwoZetaTwo

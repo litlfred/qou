@@ -1,10 +1,7 @@
-import QOU.Transcendental.RealAlgebraic.SignFamilies
+import QOU.RealAlgebraic.SignFamilies
+import Mathlib.Algebra.MvPolynomial.CommRing
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Algebra.Polynomial
 
 /-!
 # The Tarski–Seidenberg theorem
@@ -19,7 +16,10 @@ A condition `S φ y` on an evaluation `φ : A →+* K` of the parameters and a p
   `exists_finite_lineMatch` for each variable.
 * `exists_finite_boundary`: with one parameter `q` (`A = K[X]`) and no free variable, a definable
   condition is constant on every interval that avoids a finite set.
-* `finite_frontier`: over `ℝ`, a definable subset of the line has a finite frontier.
+
+Everything is over an ordered commutative ring that satisfies `OrderedLine`. The real case, and the
+statement that a definable subset of the real line has a finite frontier, are in
+`QOU.Transcendental.RealAlgebraic.RealLine`.
 
 Sources: Bochnak, Coste, Roy, *Real Algebraic Geometry*, Theorem 2.2.1 and Proposition 2.1.7.
 -/
@@ -29,7 +29,7 @@ open Polynomial
 namespace QOU.RealAlgebraic
 
 section Formula
-variable {A K : Type*} [CommRing A] [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {A K : Type*} [CommRing A] [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- The signs of finitely many polynomials decide `S`. -/
 def IsDefinable (σ : Type*) (S : (A →+* K) → (σ → K) → Prop) : Prop :=
@@ -131,13 +131,12 @@ theorem IsDefinable.subst (hS : IsDefinable σ S) {τ : Type*} (t : σ → MvPol
   exact hs _ ⟨p, hp, rfl⟩
 
 /-- One existential quantifier can be eliminated. -/
-theorem IsDefinable.exists_option (H : PolynomialIVT K) {S : (A →+* K) → (Option σ → K) → Prop}
+theorem IsDefinable.exists_option (H : OrderedLine K) {S : (A →+* K) → (Option σ → K) → Prop}
     (hS : IsDefinable (Option σ) S) :
     IsDefinable σ fun φ y => ∃ x, S φ fun o => o.elim x y := by
-  classical
   obtain ⟨M, hM, h⟩ := hS
   obtain ⟨N, hN, h'⟩ := exists_finite_lineMatch (A := MvPolynomial σ A) H
-    ((hM.toFinset.image (MvPolynomial.optionEquivLeft A σ)).val)
+    (hM.toFinset.val.map fun p => MvPolynomial.optionEquivLeft A σ p)
   refine ⟨N, hN, fun φ ψ y z hs => ?_⟩
   have key : ∀ (χ : A →+* K) (w : σ → K) (x : K) (p : MvPolynomial (Option σ) A),
       ((MvPolynomial.optionEquivLeft A σ p).map (MvPolynomial.eval₂Hom χ w)).eval x =
@@ -157,7 +156,7 @@ theorem IsDefinable.exists_option (H : PolynomialIVT K) {S : (A →+* K) → (Op
   have hx : ∀ x, (S φ fun o => o.elim x y) ↔ S ψ fun o => o.elim (e x) z := fun x =>
     h _ _ _ _ fun p hp => by
       rw [← key, ← key]
-      exact he _ (Finset.mem_def.1 (Finset.mem_image_of_mem _ (hM.mem_toFinset.2 hp))) x
+      exact he _ (Multiset.mem_map_of_mem _ (Finset.mem_def.1 (hM.mem_toFinset.2 hp))) x
   exact ⟨fun ⟨x, h1⟩ => ⟨e x, (hx x).1 h1⟩, fun ⟨x, h1⟩ => ⟨e.symm x, (hx _).2 (by simpa using h1)⟩⟩
 
 omit [IsStrictOrderedRing K] in
@@ -169,7 +168,7 @@ theorem IsDefinable.comp (hS : IsDefinable σ S) {τ : Type*} (f : σ → τ) :
 
 /-- **Tarski–Seidenberg theorem.** The projection of a definable condition along finitely many
 variables is definable. -/
-theorem IsDefinable.exists (H : PolynomialIVT K) (τ : Type) [Finite τ] :
+theorem IsDefinable.exists (H : OrderedLine K) (τ : Type) [Finite τ] :
     ∀ {σ : Type} {S : (A →+* K) → (σ ⊕ τ → K) → Prop}, IsDefinable (σ ⊕ τ) S →
       IsDefinable σ fun φ y => ∃ x : τ → K, S φ (Sum.elim y x) := by
   induction τ using Finite.induction_empty_option with
@@ -212,7 +211,7 @@ theorem IsDefinable.exists (H : PolynomialIVT K) (τ : Type) [Finite τ] :
       funext i; rcases i with i | _ | i <;> rfl
 
 /-- Universal quantification over finitely many variables. -/
-theorem IsDefinable.forall (H : PolynomialIVT K) {σ τ : Type} [Finite τ]
+theorem IsDefinable.forall (H : OrderedLine K) {σ τ : Type} [Finite τ]
     {S : (A →+* K) → (σ ⊕ τ → K) → Prop} (hS : IsDefinable (σ ⊕ τ) S) :
     IsDefinable σ fun φ y => ∀ x : τ → K, S φ (Sum.elim y x) :=
   (hS.not.exists H τ).not.congr fun φ y => by push_neg; rfl
@@ -220,10 +219,10 @@ theorem IsDefinable.forall (H : PolynomialIVT K) {σ τ : Type} [Finite τ]
 end Formula
 
 section Line
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A definable condition on one parameter is constant between finitely many points. -/
-theorem exists_finite_boundary (H : PolynomialIVT K) {S : (K[X] →+* K) → (Empty → K) → Prop}
+theorem exists_finite_boundary (H : OrderedLine K) {S : (K[X] →+* K) → (Empty → K) → Prop}
     (hS : IsDefinable Empty S) :
     ∃ B : Set K, B.Finite ∧ ∀ a b, (∀ x ∈ B, ¬ (min a b ≤ x ∧ x ≤ max a b)) →
       (S (evalRingHom a) Empty.elim ↔ S (evalRingHom b) Empty.elim) := by
@@ -231,8 +230,7 @@ theorem exists_finite_boundary (H : PolynomialIVT K) {S : (K[X] →+* K) → (Em
   let N : Set K[X] := (MvPolynomial.isEmptyRingEquiv K[X] Empty) '' M
   refine ⟨⋃ p ∈ {p | p ∈ N ∧ p ≠ 0}, {x | p.eval x = 0}, ?_, fun a b hab => h _ _ _ _ fun p hp => ?_⟩
   · refine ((hM.image _).subset fun p hp => hp.1).biUnion fun p hp => ?_
-    classical
-    exact (p.roots.toFinset.finite_toSet).subset fun x hx => by simpa [hp.2] using hx
+    exact (Multiset.finite_toSet p.roots).subset fun x hx => (mem_roots hp.2).2 hx
   · obtain ⟨r, rfl⟩ := MvPolynomial.C_surjective (R := K[X]) Empty p
     rw [MvPolynomial.eval₂_C, MvPolynomial.eval₂_C]
     by_cases hr : r = 0
@@ -241,37 +239,5 @@ theorem exists_finite_boundary (H : PolynomialIVT K) {S : (K[X] →+* K) → (Em
         hab x (Set.mem_biUnion (x := r) ⟨⟨_, hp, by simp⟩, hr⟩ h0) ⟨h1, h2⟩
 
 end Line
-
-/-- The real field satisfies the two hypotheses on polynomials. -/
-theorem polynomialIVT_real : PolynomialIVT ℝ where
-  exists_root p a b hab ha hb := by
-    obtain ⟨c, hc, h0⟩ := intermediate_value_Ioo hab.le p.continuous.continuousOn ⟨ha, hb⟩
-    exact ⟨c, hc.1, hc.2, h0⟩
-  lt_of_derivative_pos p a b hab h := by
-    refine strictMonoOn_of_deriv_pos (convex_Icc a b) p.continuous.continuousOn (fun x hx => ?_)
-      (Set.left_mem_Icc.2 hab.le) (Set.right_mem_Icc.2 hab.le) hab
-    rw [interior_Icc] at hx
-    rw [Polynomial.deriv]
-    exact h x hx.1 hx.2
-
-/-- **A definable subset of the real line has a finite frontier.** -/
-theorem finite_frontier {S : (ℝ[X] →+* ℝ) → (Empty → ℝ) → Prop} (hS : IsDefinable Empty S) :
-    (frontier {q : ℝ | S (evalRingHom q) Empty.elim}).Finite := by
-  obtain ⟨B, hB, h⟩ := exists_finite_boundary polynomialIVT_real hS
-  refine hB.subset fun q hq => ?_
-  by_contra hqB
-  obtain ⟨ε, hε, hb⟩ := Metric.isOpen_iff.1 hB.isClosed.isOpen_compl q hqB
-  have hc : ∀ x ∈ Metric.ball q ε, (S (evalRingHom x) Empty.elim ↔ S (evalRingHom q) Empty.elim) := fun x hx =>
-    h x q fun t ht h1 => hb (by
-      have hx' := Metric.mem_ball.1 hx
-      rw [Real.dist_eq, abs_lt] at hx'
-      rw [Metric.mem_ball, Real.dist_eq, abs_lt]
-      rcases le_total x q with h2 | h2
-      · rw [min_eq_left h2, max_eq_right h2] at h1; constructor <;> linarith [h1.1, h1.2]
-      · rw [min_eq_right h2, max_eq_left h2] at h1; constructor <;> linarith [h1.1, h1.2]) ht
-  rw [frontier_eq_closure_inter_closure] at hq
-  obtain ⟨x, hx, hxS⟩ := Metric.mem_closure_iff.1 hq.1 ε hε
-  obtain ⟨y, hy, hyS⟩ := Metric.mem_closure_iff.1 hq.2 ε hε
-  exact hy ((hc y (Metric.mem_ball'.2 hyS)).2 ((hc x (Metric.mem_ball'.2 hxS)).1 hx))
 
 end QOU.RealAlgebraic
