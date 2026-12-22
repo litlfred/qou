@@ -30,6 +30,8 @@ import Mathlib.Tactic
 
 namespace QOU.Observations.QVolumeCarrier
 
+/-! Archimedean step: T3 `sum_family_leading`. The remaining 1 statement(s) of this file are one per module in the `QVolumeCarrier/` chain; import `QOU.Transcendental.Observations.QVolumeCarrier.SumFamilyForcesC` for all of them. -/
+
 open Filter Topology
 
 /-- **`1 − q⁻ⁿ = (1 − q⁻¹) · Σ_{k<n} q⁻ᵏ`**: the q-volume's denominator factors through
@@ -64,24 +66,5 @@ theorem sum_family_leading {α R : Type*} [Field R] [TopologicalSpace R]
   have := hnum.div hden hte
   simpa using this
 
-/-- **The carrier forces `c = T_e(1)`.** If the sum family's leading carrier is `V`
-(that is, `m_μ/m_e ~ V/ℏ_q²`) and `V ≠ 0`, the coefficient of the volume term must be the
-electron's classical trace. A necessary condition only. -/
-theorem sum_family_forces_c {α R : Type*} [Field R] [TopologicalSpace R]
-    [IsTopologicalRing R] [ContinuousInv₀ R] [T2Space R] {l : Filter α} [l.NeBot]
-    (h Te Tmu Gmu : α → R) (te tmu V c : R)
-    (hh : Tendsto h l (𝓝 0))
-    (hTe : Tendsto Te l (𝓝 te)) (hte : te ≠ 0)
-    (hTmu : Tendsto Tmu l (𝓝 tmu))
-    (hG : Tendsto (fun q => h q ^ 2 * Gmu q) l (𝓝 V)) (hV : V ≠ 0)
-    (hcar : Tendsto (fun q => h q ^ 2 * (Tmu q + c * Gmu q) / (Te q + c * 0))
-      l (𝓝 V)) :
-    c = te := by
-  have hlead := sum_family_leading h Te Tmu Gmu te tmu V c hh hTe hte hTmu hG
-  have heq : c * V / te = V := tendsto_nhds_unique hlead hcar
-  have hc : c * V = te * V := by
-    rw [div_eq_iff hte] at heq
-    linear_combination heq
-  exact mul_right_cancel₀ hV hc
 
 end QOU.Observations.QVolumeCarrier
