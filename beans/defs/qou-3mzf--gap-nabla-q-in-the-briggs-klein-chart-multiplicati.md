@@ -2,11 +2,11 @@
 # qou-3mzf
 $schema: bean/1.0.0
 title: 'GAP: nabla_q in the Briggs-Klein chart: multiplicative integral over E_i equals int ln_q(1+t)/t dt'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-21T19:47:08Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-22T20:00:13Z
 parent: qou-gwte
 ---
 
@@ -92,3 +92,5 @@ A Steinberg/Rogers route on complex factors (1-ζ^k X) does not integrate direct
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-gwte`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.
+
+_2026-12-22T20:00:13Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
