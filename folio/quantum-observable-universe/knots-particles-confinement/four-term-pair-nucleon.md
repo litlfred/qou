@@ -1,6 +1,6 @@
 The :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} arise from three independent $\gamma\gamma$ pair productions using the full 4-term :refterm[photon]{#photon} color content.
 
-## The 4-term photon
+**The 4-term photon**
 
 Each photon carries the full color content:
 
@@ -12,11 +12,11 @@ $$
 
 where $\varphi_{01}\sigma_0\sigma_1^{-1} = \varphi_{01}(L_+ - h\sigma_0)$ is the chiral pair-production vertex. When $\varphi_{01} \neq 0$, the electron-word ($e^-$) channel opens directly in the $\gamma\gamma$ product.
 
-## Three pair productions
+**Three pair productions**
 
 Three independent $\gamma\gamma$ collisions produce three quark--antiquark pairs. Each collision NF contains six terms. The quark is the crossing content. The antiquark is the mirror crossing.
 
-## Confinement: $\mathcal{B}_3$ selected by minimum action
+**Confinement: $\mathcal{B}_3$ selected by minimum action**
 
 One selects three quarks from the pairs and confines them via the Borromean braid $\mathcal{B}_3$. This is the unique minimum-action confinement operator.
 
@@ -31,14 +31,18 @@ $$
   \cdot C(\mathfrak{u},\mathfrak{d};\sigma_1)
 $$
 
-## Proton NF
+**Proton and neutron in characters**
 
-Gröbner--Shirshov reduction yields $\mathrm{net}(\mathfrak{p}) \approx +0.999$.
+Each nucleon normal form is read through the class functions of $H_3(q)$, $\mathrm{tr}_M = \sum_{\lambda \vdash 3} y_\lambda \chi_\lambda$, with the Markov weights at $z_D = q^3/(q^2+1)$, where $y_{(1^3)} = 0$. A quark pair of equal up flavour enters as $\sigma_i$, a down pair as $\sigma_i - h$, and a mixed pair as $\sigma_i - h/2$, with $h = q - q^{-1}$. The two one-dimensional characters are ring maps, $\chi_{(3)}(\sigma_i) = q$ and $\chi_{(1^3)}(\sigma_i) = -q^{-1}$, and both send $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ to $1$. Hence
 
-## Neutron NF
+$$
+  \chi_{(3)}(\mathfrak{p}) = \tfrac{q}{4}\,(q + q^{-1})^2,
+  \qquad
+  \chi_{(3)}(\mathfrak{n}) = \tfrac{q^{-1}}{4}\,(q + q^{-1})^2,
+$$
 
-For quarks $(\mathfrak{u}_1, \mathfrak{d}_2, \mathfrak{d}_3)$, reduction yields $\mathrm{net}(\mathfrak{n}) \approx +0.811$. The neutron exhibits a larger demand in $\gamma$ and an additional demand in $L_+$. This extra deficit drives beta decay.
+and $\chi_{(1^3)}(\mathfrak{n}) = -\chi_{(3)}(\mathfrak{p})$, $\chi_{(1^3)}(\mathfrak{p}) = -\chi_{(3)}(\mathfrak{n})$. The symmetric characters of the two nucleons differ by exactly $q^{-2}$. At the proton $q_0$ the values are those of [the proton table](#tbl:four-term-pair-nucleon-table2-data) and [the neutron table](#tbl:four-term-pair-nucleon-table3-data); the Markov traces are $\mathrm{tr}_M(\mathfrak{p}) \approx 0.544$ and $\mathrm{tr}_M(\mathfrak{n}) \approx 0.415$. The two-dimensional character $\chi_{(2,1)}$ carries the rest of the difference and has no comparable product form.
 
-## Confinement universality
+**Confinement universality**
 
 With the quark flavours supplied as input, the nucleon NF does not depend on the photon coefficients, because the confinement word contains none of them. Sweeping $\varphi_{01}$ from $0$ to $0.2$ therefore leaves the proton and neutron NFs unchanged by construction; the sweep is a consistency check of the construction, not a test of a physical decoupling.

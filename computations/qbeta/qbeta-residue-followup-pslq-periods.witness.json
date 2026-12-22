@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:57:21.751803+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-19T12:39:53.334697+00:00",
+  "commitSha": "727ee2499de13593061c3cb59ed1110fdeb262a2",
   "assertions": [
     {
       "name": "meaningful_period_relation_found",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 6,
   "computation": "qbeta-residue-followup-pslq-periods",
   "scriptFile": "qbeta_residue_followup_pslq_periods.py",
-  "scriptHash": "ee089388d24f",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "c36776f0bcda",
+  "scriptCommitSha": "79ebe48dfb3406b0a3aa21b4426a9d4d32824687",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -108,6 +109,16 @@
       "safety_margin_digits": "3.0",
       "full_basis_terms": "12",
       "note": "A PSLQ relation among k terms with height h is non-spurious only if precision > k·log10(2h) + margin. The 12-term basis needs ≥~15 digits; A has ~11 — so any full-basis relation is a degrees-of-freedom artifact, not structure."
-    }
+    },
+    "upstream_witness_hashes": [
+      {
+        "path": "qbeta-singularity-type-probe.witness.json",
+        "sha256": "ec6ec08bd95146aa9c78b9bdf21a8cca936bc50c286fc57a7c30c065e01a5b78",
+        "size_bytes": 2996,
+        "commitSha": "82e723a48b92bbb2127246f610780c188af4015f",
+        "scriptCommitSha": "f1b54f1745aa9ed1a4397c4638d80a0522fbe080",
+        "computedAt": "2026-06-03T12:15:23.420531+00:00"
+      }
+    ]
   }
 }

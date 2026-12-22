@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.418Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -21,12 +21,17 @@ msgstr ""
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Introduction"
+msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
 msgstr ""
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Markov axioms and braid-link enumeration"
+msgid "Markov braid-closure axioms and polynomial bar-involution tables"
+msgstr ""
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
 msgstr ""
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
@@ -36,7 +41,17 @@ msgstr ""
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical limit: construction"
+msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
+msgstr ""
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Wigner obstruction reduction and twisted Hochschild tables"
+msgstr ""
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
 msgstr ""
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
@@ -46,5 +61,5 @@ msgstr ""
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical and reverse limits of the $q$-machinery"
+msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
 msgstr ""

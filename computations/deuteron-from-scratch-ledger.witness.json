@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy+rust",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T16:24:05.998834+00:00",
-  "commitSha": "eed957449e39bfbe2d3de31967732a49f930418c",
+  "computedAt": "2026-12-20T21:49:46.634876+00:00",
+  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
   "assertions": [
     {
       "name": "q0_pin_roundtrip",
@@ -36,11 +36,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 15,
   "computation": "deuteron-from-scratch-ledger",
   "scriptFile": "deuteron_from_scratch_ledger.py",
-  "scriptHash": "991eee31a6fd",
-  "scriptCommitSha": "da07591aacf49db9d54bbd0d0bd39a54b488a3a9",
+  "scriptHash": "0b637ff3fb39",
+  "scriptCommitSha": "6598149a2521c791000541fa96a3fa5773b71ef1",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -49,13 +49,13 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -91,7 +91,7 @@
       "production_blocks_present": {
         "folio/quantum-observable-universe/particle-interactions/nucleon-from-photons-summary.md": false,
         "folio/quantum-observable-universe/predicted-spectra/gamma-gamma-generates-particles.md": true,
-        "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.md": true,
+        "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.md": true,
         "folio/quantum-observable-universe/particle-interactions/four-term-pair-nucleon.md": false
       },
       "numeric_error_contribution": 0.0,

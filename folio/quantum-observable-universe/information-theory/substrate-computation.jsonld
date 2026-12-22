@@ -14,7 +14,10 @@
   "kind": "remark",
   "title": "Aether-independence of computation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-toffoli-q-and"
+    "papers/quantum-observable-universe/blocks/rem-toffoli-q-and",
+    "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability",
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-toffoli-transfer-matrix",
   "cites": [

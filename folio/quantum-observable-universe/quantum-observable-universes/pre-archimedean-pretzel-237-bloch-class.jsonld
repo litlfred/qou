@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-pre-archimedean-pretzel-237-bloch-class",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pre-archimedean-pretzel-237-bloch-class",
+  "kind": "proposition",
+  "title": "The $(-2,3,7)$ pretzel saddle is the $5_2$ unit, and its class is minus the $5_2$ class minus a reflection element",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-pre-archimedean-five-two-bloch-class",
+    "papers/quantum-observable-universe/blocks/prop-pre-archimedean-figure-eight-bloch-class"
+  ],
+  "cites": [
+    "references/suslin1991",
+    "references/zagier-dilogarithm",
+    "references/garoufalidis-zagier-2024",
+    "references/dupont-sah1982"
+  ],
+  "tags": [
+    "bloch-group",
+    "pretzel-knot",
+    "five-two-knot",
+    "pre-archimedean",
+    "dilogarithm",
+    "state-integral"
+  ],
+  "leanRef": "qou:QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement",
+  "text": "pre-archimedean-pretzel-237-bloch-class.md",
+  "provenance": "authored"
+}

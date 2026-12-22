@@ -143,7 +143,7 @@ def main() -> int:
         )
         .add_assertion(
             name="hurwitz_moment_cumulant_exact_through_40",
-            computed=0,
+            computed=moment_mismatches,
             expected=0,
             tolerance="0",
             unit="mismatch count",
@@ -151,7 +151,7 @@ def main() -> int:
         )
         .add_assertion(
             name="dyadic_todd_int_and_istoddseq_exact_through_60",
-            computed=0,
+            computed=is_todd_mismatches + euler_maclaurin_mismatches,
             expected=0,
             tolerance="0",
             unit="mismatch count",

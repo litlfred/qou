@@ -162,7 +162,6 @@ It is the obvious greedy rule, and it is `GonshorState.step` read backwards: emi
 the current value undershoots `α`, `-` otherwise.  Noncomputable because comparing a real
 to a rational is not decidable; that is a statement about `ℝ`, not about this construction. -/
 
-open scoped Classical in
 /-- The state after `n` signs of `α`'s own expansion. -/
 noncomputable def expandState (α : ℝ) : ℕ → GonshorState
   | 0 => GonshorState.init
@@ -175,7 +174,6 @@ a bound is covered rather than excluded. -/
 def Brackets (α : ℝ) (st : GonshorState) : Prop :=
   (st.hasLo = true → (st.lo : ℝ) ≤ α) ∧ (st.hasHi = true → α ≤ (st.hi : ℝ))
 
-open scoped Classical in
 /-- **The expansion always brackets its target.**
 
 Induction on `n`.  The base case is vacuous — `init` has neither bound set — and each step
@@ -228,7 +226,6 @@ theorem dist_le_gap_of_expansion (α : ℝ) (n : ℕ) (hb : Bracketed (expandSta
     |α - ((expandState α n).value : ℝ)| ≤ ((expandState α n).gap : ℝ) :=
   dist_le_gap hb (expandState_brackets α n)
 
-open scoped Classical in
 /-- **The expansion's own bracket halves per sign.**
 
 `Bracketed.foldl_gap` says this for a `List.foldl`; `expandState` is defined by recursion
@@ -348,14 +345,12 @@ apply it to `α`'s *own* expansion one needs to know that the greedy rule actual
 That is the definition of the rule, so the bridge is short; it is stated separately because
 without it the run lemma has nothing to attach to. -/
 
-open scoped Classical in
 /-- A step where the value undershoots `α` is a `+` step. -/
 theorem expandState_succ_plus (α : ℝ) (n : ℕ)
     (h : ((expandState α n).value : ℝ) < α) :
     expandState α (n + 1) = (expandState α n).step Sign.plus := by
   rw [expandState]; simp [h]
 
-open scoped Classical in
 /-- **`α` undershot at every step of the window ⟹ that window is a plus-run.**
 
 The hypothesis is a statement about `α` — it says the expansion's value stayed below `α`
@@ -448,7 +443,6 @@ theorem DyadicState.step {n : ℕ} {st : GonshorState} (h : DyadicState n st) (s
       · ring
       · linear_combination 2 * ha
 
-open scoped Classical in
 /-- **Every bound of `α`'s expansion after `n` steps is a dyadic with denominator dividing
 `2ⁿ`.**
 
@@ -468,7 +462,6 @@ theorem expandState_dyadic (α : ℝ) : ∀ n, DyadicState n (expandState α n) 
 together they give the shape a Diophantine exponent is read off: an explicit rational
 `m / 2ⁿ` with the error controlled by the *run length* rather than by `n`. -/
 
-open scoped Classical in
 /-- **A run of `k` in `α`'s expansion gives a dyadic of denominator `2ⁿ` accurate to
 `gapₙ / 2ᵏ`.**
 
@@ -504,7 +497,6 @@ following `-` bisects an interval of width exactly `1`, and every later gap is s
 but proving "the first bracketed step" requires reasoning about when the bounds first
 appear, which is a separate induction and not needed for the statement below. -/
 
-open scoped Classical in
 /-- **A run of `k ≥ n·t` signs gives approximation exponent `t`.**
 
 The conclusion is the Diophantine form: an explicit rational of denominator `q = 2ⁿ` with
@@ -544,14 +536,12 @@ So the regime is exhibited on a concrete target.  For `α = 1/2`: step 0 has val
 and emits `+`, reaching value `1` with a lower bound only; step 1 has value `1`, which does
 *not* undershoot, so it emits `-`, finds `hasLo` set, and bisects into `(0, 1)`. -/
 
-open scoped Classical in
 /-- The expansion of a concrete real reaches the bisection regime — so `Bracketed` is a
 condition the expansion actually meets, not a hypothesis that is never discharged. -/
 theorem expandState_half_bracketed : Bracketed (expandState (1/2 : ℝ) 2) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
     norm_num [expandState, GonshorState.step, GonshorState.init]
 
-open scoped Classical in
 /-- …and both bound flags are genuinely set there, so `Brackets` is a real constraint at
 that state rather than two vacuous implications. -/
 theorem expandState_half_flags :
@@ -568,7 +558,6 @@ width", which is `dist_le_gap` again. So the content is entirely in whether a **
 `α = 9/10` runs: after `[+, -]` the value is `1/2`, and `1/2` then `3/4` both undershoot
 `9/10`, so the expansion emits `+` twice more. -/
 
-open scoped Classical in
 /-- A real whose expansion genuinely plus-runs, so the run hypothesis is satisfiable at
 `k = 2` and not only at `k = 0`. -/
 theorem expandState_nineTenths_runs :
@@ -582,7 +571,6 @@ theorem expandState_nineTenths_runs :
   · intro j hj
     interval_cases j <;> norm_num [expandState, GonshorState.step, GonshorState.init]
 
-open scoped Classical in
 /-- The headline instantiated on that real: a dyadic of denominator `4` approximating
 `9/10` to within `gap₂ / 4`. Discharges every hypothesis of
 `expansion_run_approximates`, which is what makes it applicable rather than merely true. -/
@@ -591,7 +579,6 @@ theorem nineTenths_run_approximates :
       ≤ (((expandState (9/10 : ℝ) 2).gap / 2 ^ 2 : ℚ) : ℝ) :=
   expansion_run_approximates _ 2 2 expandState_nineTenths_runs.1 expandState_nineTenths_runs.2
 
-open scoped Classical in
 /-- …and the **exponent** form on the same real, discharging its extra `gapₙ ≤ 1`
 hypothesis too. `n = 2`, `k = 2`, `t = 1`: the run is exactly long enough for exponent `1`.
 

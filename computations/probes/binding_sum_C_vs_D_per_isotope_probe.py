@@ -298,7 +298,7 @@ def main() -> int:
         "an output comparison target only."
     )
     wb.set_content_block("def:two-row-stratum")
-    path = wb.save()
+    path = wb.save({"q0Anchor": "proton"})  # Q_50_DIGIT_STR, proton pin (qou-6irj)
     log(f"witness -> {path}")
     return 0
 

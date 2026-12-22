@@ -3,7 +3,7 @@
 T6 tau probe — recompute V̂_τ at H_5 (5-strand) instead of H_3.
 
 Per PR #1127's lepton-tower H_n+1 branching conjecture
-([conj:lepton-tower-h-n-plus-1-branching](
+([ident:lepton-tower-h-n-plus-1-branching](
 ../../folio/quantum-observable-universe/braids-and-knots/conj-lepton-tower-h-n-plus-1-branching.md)):
 muon (m=2) closes at H_3+1 = H_4 std rep (3,1) factor [3]_q · [2]_q / [4]_q.
 By analogy, tau (m=3) should close at H_4+1 = H_5 std rep (4,1) factor.
@@ -30,6 +30,13 @@ from __future__ import annotations
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -125,7 +132,7 @@ def main() -> int:
     print(f"  CODATA m_τ/m_e = {float(cal_tau_e):.4f}")
     print()
 
-    # For H_5 (predicted optimal per conj:lepton-tower-h-n-plus-1-branching):
+    # For H_5 (predicted optimal per ident:lepton-tower-h-n-plus-1-branching):
     # ξ_3 predicted = [4]_q · [2]_q / [5]_q · (1/ℏ_q²)
     four_q = q0**3 + q0 + 1/q0 + (1/q0)**3
     five_q_poly = q0**4 + q0**2 + 1 + (1/q0)**2 + (1/q0)**4
@@ -158,7 +165,7 @@ def main() -> int:
         "audit_only": True,
         "precision_dps": 50,
         "context": {
-            "purpose": "Test PR #1127's conj:lepton-tower-h-n-plus-1-branching at m=3 (tau)",
+            "purpose": "Test PR #1127's ident:lepton-tower-h-n-plus-1-branching at m=3 (tau)",
             "method": "per_generator_V_hat_general at n_strands ∈ {2,3,4,5,6} for σ_1^7 word",
             "comparison_against": "CODATA m_τ/m_e = 3477.23",
         },
@@ -194,7 +201,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out.write_text(json.dumps(witness, indent=2))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nWitness: {out}")
     return 0
 

@@ -101,3 +101,39 @@ Preregistration: `computations/probes/unit_scale_factors/PREREGISTRATION_TRACE.m
 - T3 negative: 160 reduced words of length <= 4, 0 hits at both q.
 - T4: S = -e(1+e)^2 (e = -1/q) equals the sign-character value, not the Markov trace. The Markov trace of that element differs.
 Verdict: the convention-D Markov trace does not single out S_cell. Value stays a Conditional class (GravitySectorValue, no instance).
+
+## 8. All-strands rerun and the mass-pair test (A1-A3, scope (a))
+
+Preregistration: `PREREGISTRATION_ALLSTRANDS.md`. Probes: `allstrands_probe.py` (exact Fractions, q = 9/4 and 7/3) and `masspair_probe.py` (mpmath at the proton pin). Strand counts: the clocks and the unit table carry none; section 7 used 3 strands; this section uses 3 and 6 (A = 1, 2).
+
+Setup. The 2-row irreps of H_n(q) are built in seminormal form for all of (6), (5,1), (4,2), (3,3), with braid, Hecke and far-commutation relations checked exactly. Convention D weights y_(n-k,k) = [n-2k+1]_q / d^n (d = q + 1/q) reproduce the n = 3 weights of section 7 and satisfy sum f y = 1 and the Markov property tr(w sigma_5) = z tr(w) at n = 6.
+
+- A1 negative: 8200 freely-reduced words of length <= 4 on sigma_1..sigma_5^(+-1) at n = 6 (and 160 at n = 3): 0 hits against S, S/2, 2S, h^2, h^2/q, |Q|/q^2, at both q.
+- A2 confirmed: traces of two-body words equal the one-body values. tr(sigma_1 sigma_2^-1) = tr(sigma_3 sigma_4^-1) = tr(sigma_1 sigma_4^-1) = y_(21)-type value (1296/9409 at q = 9/4), and the inter-nucleon tr(sigma_3) = z. No new weight appears at 6 strands. The near miss of section 7 (ratio 1.0041) persists unchanged and stays unexplained.
+- A3 negative: with alpha_G = (m/m_P)^2 (CODATA 2022, comparison only) and S = (q-1)^2/q^3 at the proton pin (0.0088445), N = ln alpha_G / ln S is 21.80 (electron), 18.62 (proton), 18.62 (neutron). None is an integer, and the electron and nucleon exponents differ by 3.18, so no common power of S gives the three couplings. Neutrino: no numeric mass row in the corpus, not tested.
+- Reeb pressure at sigma^2 (diatomic thread): h^2 = |Q(q^2)|, while S = |Q(q)|/q^2; h^2/S = q(q+1)^2, not a power of q. No hit in the word search either.
+
+Verdict: S_cell is not singled out by the Markov trace on 3 or 6 strands, and a pair-power law for the gravitational couplings is not supported. The class GravitySectorValue stays without an instance.
+
+## 9. Wake free length versus the unit table (M1, M3, U-1)
+
+Source: PR 13929 (`2026-12-12-wake-dual-of-dispersion.md`): the wake shape is mass-free and fixed by U/c; the scale is one free length l = hbar_q/(2 kappa c_q), with kappa the edge/step weight; b = (1/2) lambda_j^2 is the relational Rayleigh-quotient square (Conditional premise P2', single weight family). Probe `wake_length_probe.py` (mpmath, proton pin; scope (a), Conditional; no measured value).
+
+- Same datum as M1, not a new one. l depends on kappa alone and l is the reduced Compton length of the step mass up to the pure number 1/2, so kappa is exactly the U-1 step energy choice (candidates differ by c^2, hbar_q, 1/f): l = 0.00545 (kappa = m_e), 6.65e-4 (E_0/m_e), 6.19e-4 (U-1 unit m_e/f), 6.59e-5 (c^2), 0.0164 (class unit q^3/[4]), in step units.
+- M3 follows from M1 here. Because hbar_q and c_q are fixed numbers in the q-units, a step energy fixes a Compton-type step length, so M1 and M3 are one choice under this reading (the metre value of the q-length unit remains the separate chart factor of section 2).
+- No candidate lands on a corpus length. The kappa needed for l to equal l_I = 1, l_I' = q/(q-1)^2, l_G = sqrt(q) or hbar_q is 0.00545, 5.94e-5, 0.00517, 0.0550 (m_e units), none within a simple factor of any of the five candidates (smallest ratios 6.3e-4 to 0.17, none near 1). Negative; the wake does not select kappa.
+- So the wake neither removes nor adds a free unit: its scale is the U-1 datum, and the Rayleigh-quotient form makes b dimensionless in kappa units. Nothing wired; GravitySectorValue and the U-1 Reading are unchanged.
+
+## 10. The needed gravity value and the SM-36 rows (scope (a), Conditional)
+
+Source: SM-36 operator audit, PR 13817 (`2026-12-12-sm36-operator-audit-vs-open-gaps.md`), rows 33-35.
+
+- Needed value, one line: S_cell = (q-1)^2/q^3 = hbar_q^2/q = |Q|/q^2 = c_q hbar_q^3 = 0.0088445 at the proton pin, with |Q| = q + 1/q - 2 = (q-1)^2/q = q hbar_q^2. It is the single number that, with the unit table, fixes G_q = q c_q^3/hbar_q (CAL-4 slot, excluded by the 2026-07-11 ruling) and the dilation lambda = sqrt(q)|Q| between the two Planck clocks.
+- Relation to quantum pressure and the q-spiral step: |Q| = -Q_bulk is the bulk quantum pressure of row 34 (D[1,+;h_q], the Euler operator q^n -> n q^n), and S_cell = |Q|/q^2 is that pressure divided by two q-spiral steps (one per link end). The SM-36 audit already records this identity as a row-33 output (`S_cell_from_neg_Q_bulk_over_q0_sq`, residual 8.78e-97), so the relational reading (a pressure between two vertices over two steps) is the corpus's own, not new here.
+- The gravity/two-vertex row is row 33, D[2,+;A3] (simplicial Regge, cell braid entropy). Its two inputs are row 34 (|Q|) and row 35 (D[1,-;hbar_q] Reeb dissipation, supplying hbar_q): S = hbar_q^2/q reads as two row-35 factors and one inverse link, the same reading as section 6. Row 33 is a differential operator on a cell, not a braid word, so the vertex-word Markov trace of sections 7 and 8 does not apply to it directly; those tests (3 and 6 strands) found no braid word with weight S.
+- Net: row 33 defines S_cell and identifies it as |Q|/q^2, but gives no independent derivation, since the identity is an output of the same definition. Row 33 has no scorecard comparison, and rows 33-35 have no empirical consumer, so nothing here moves a number. Consolidation of the N table: S_cell and the dilation lambda are one datum (N33-type), not two.
+
+## 11. Remaining gaps M3 and M5, status after the corpus-first check (bean qou-jaj4)
+
+- M5 charge unit: not an open derivation but a recorded no-go. `docs/audits/2026-12-05-facet-capacitor-model.md` (Addendum, Lean `QOU/Core/FacetCapacitorScale.lean`, `FacetCapacitorEnergy.rescale`, `not_identifiable`) shows every energy-valued corpus identity is invariant under (eps, Q^2) -> (s eps, s Q^2), scope (b) for "the charge unit is fixed by energy-valued identities". It is fixed only by a named premise (P1/P2, "one strand quantum stores E0"), a Reading. The earlier |Q| = q hbar_q^2 of section 10 is the gravity-side pressure |Q| (Q_bulk), a different object from the electric charge unit: the name collision is the reason no charge-unit block was found. Net: M5 is a free datum, as in the facet audit; nothing to add.
+- M3 step length in metres: three Compton-type candidates (l_G = sqrt q; the Compton length (q-1)^2/q of m_e; lambda-bar_pi from CAL-3). Section 9 shows the wake length is the same U-1 datum, and no candidate is selected by a corpus length. Open, one choice (the U-1 energy choice), equivalent to M1; the metre value of the q-length unit is the chart factor tied to CAL-3.

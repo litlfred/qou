@@ -120,4 +120,27 @@ theorem oddDirac_hodge_sq {X₀ X₁ X₂ : D} (b : BinaryBicone X₀ X₂) (c :
 
 end Hodge
 
+section OffDiagonal
+variable {D : Type u} [Category.{v} D] [Preadditive D]
+
+/-- **An endomorphism with zero diagonal blocks is an odd Dirac operator.** If `b` is a
+biproduct presentation (`fst ≫ inl + snd ≫ inr = 𝟙`) and `f` has no `V₀ → V₀` or `V₁ → V₁`
+block, then `f` is the odd Dirac operator of its two off-diagonal blocks. -/
+theorem eq_oddDirac_of_offDiagonal {V₀ V₁ : D} (b : BinaryBicone V₀ V₁)
+    (htot : b.fst ≫ b.inl + b.snd ≫ b.inr = 𝟙 b.pt) (f : b.pt ⟶ b.pt)
+    (h₀ : b.inl ≫ f ≫ b.fst = 0) (h₁ : b.inr ≫ f ≫ b.snd = 0) :
+    f = oddDirac b (b.inl ≫ f ≫ b.snd) (b.inr ≫ f ≫ b.fst) := by
+  have hf : f = (b.fst ≫ b.inl + b.snd ≫ b.inr) ≫ f ≫ (b.fst ≫ b.inl + b.snd ≫ b.inr) := by
+    rw [htot, Category.id_comp, Category.comp_id]
+  have e₀ : ∀ {Z : D} (g : V₀ ⟶ Z), b.inl ≫ f ≫ b.fst ≫ g = 0 := fun g => by
+    rw [← Category.assoc f, ← Category.assoc, h₀, zero_comp]
+  have e₁ : ∀ {Z : D} (g : V₁ ⟶ Z), b.inr ≫ f ≫ b.snd ≫ g = 0 := fun g => by
+    rw [← Category.assoc f, ← Category.assoc, h₁, zero_comp]
+  conv_lhs => rw [hf]
+  simp only [oddDirac, Preadditive.add_comp, Preadditive.comp_add,
+    Category.assoc, e₀, e₁, comp_zero, add_zero, zero_add]
+  abel
+
+end OffDiagonal
+
 end MathlibExt.OddDirac

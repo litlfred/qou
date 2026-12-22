@@ -9,7 +9,7 @@ export default conjecture({
   },
   title:
     "Closed-form conjectures for $c_4, c_5, c_6, c_7$ in the $\\mathfrak{Q}_\\beta$ precision ladder ($z = \\sqrt{q}/(q+1)$ frame)",
-  uses: ["rem:per-block-hopf-jones-absorption-pattern"],
+  uses: ["rem:per-block-hopf-jones-absorption-pattern", "def:qbeta-d-frame-ck-ladder"],
   cites: [
     "khovanov2000",
     "khovanov-rozansky2008",
@@ -35,7 +35,21 @@ export default conjecture({
     status: "experimental",
   },
   authorNotes: [
-    { kind: "status", date: "2026-12-15", body: "Owner card tap 17:27:23Z 2026-12-15, option \"Define canonical ladder\" (thread \"Define and report the T3 braid conjectures\", issue #14939): the ladder is to be defined at the canonical Markov parameter z = q^3/(q^2+1), from the series itself with no matching to measured values, and the coefficients recomputed exactly. Not done yet; tracked by qou-t3ck." },
+    { kind: "status", date: "2026-12-15", body: "Owner card tap 17:27:23Z 2026-12-15, option \"Define canonical ladder\" (thread \"Define and report the T3 braid conjectures\", issue #14939): the ladder is to be defined at the canonical Markov parameter z = q^3/(q^2+1), from the series itself with no matching to measured values, and the coefficients recomputed exactly. Done on 2026-12-19 as def:qbeta-d-frame-ck-ladder (qou-t3ck); see the caveat below." },
+    { kind: "status", date: "2026-12-19", body: "Scope sentence corrected on owner card 2026-12-19 15:38:50Z (card cmsg_011bkBLBMGfXd4kzKFRJBWKuSQwZ8YKaKg58K69EiirRe8), verbatim option \"Fix the sentence\" on \"Fix the c_k closed-forms scope sentence to point to the new ladder?\". It now points to def:qbeta-d-frame-ck-ladder; status and numbers unchanged. PR 15808." },
+    {
+      kind: "caveat",
+      date: "2026-12-19",
+      body:
+        "At the canonical Markov parameter z = q^3/(q^2+1) the ladder HAS been derived, and these closed forms do not hold there " +
+        "(owner card 2026-12-19, \"Add both\", bean `qou-t3ck`). In the variable x = hbar_q with base point q = 1 the scored ratio is " +
+        "(3/4)·prod(1 + c_k x^k) with c_1..c_8 = -1, 3/2, 1/2, -15, -135/4, -238/3, -1211/8, -4559/16 (all in Z[1/6]); see " +
+        "[the D-frame ladder](#def:qbeta-d-frame-ck-ladder) and docs/audits/2026-12-04-qbeta-d-frame-ck-ladder-exact.md. " +
+        "The closed forms here give c_3 = -2 and c_7 = -8; no rescaling x -> lambda·x maps the D-frame sequence onto them " +
+        "(c_3 needs lambda^3 < 0, c_7 needs lambda^7 > 0). The Scope sentence in the prose saying no ladder has been derived at z = q^3/(q^2+1) " +
+        "is superseded by this note; the prose is left for the owner.",
+      see: "docs/audits/2026-12-04-qbeta-d-frame-ck-ladder-exact.md",
+    },
     {
       kind: "deprecated",
       date: "2026-11-28",

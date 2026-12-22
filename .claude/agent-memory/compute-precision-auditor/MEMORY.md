@@ -846,3 +846,14 @@ small container. Pre-fix B moved only at the float64 floor (²H 8.5e-17, ⁴He 1
   after-vs-after; check the producer exit code before trusting a 0-move diff.
 
 - [LP-dual validator flags](lp-dual-validator-flags.md) — TRAP: the 6 linprog-flagged witnesses are NOT re-routable to lp_dual_solver (different LP form)
+- 2026-12-11 (qou-lpdr, LP/SDP drain): `pyhecke.exact_simplex.simplex_lp` (exact Bland simplex,
+  KKT certified in Q) now backs `lp_dual_solver`'s non-clarabel paths and `exact_lp`. Two TRAPs:
+  * **An argmin / dual of a DEGENERATE LP is not an invariant.** Swapping HiGHS for an exact
+    solver moved the reported vertex or dual point in 4 of 7 producers with the optimum unchanged
+    (pn_alpha L+ <-> L-, compound_shift_nf T active set {..4} -> {..5}, k_versus_selected x*,
+    phase_b y0 = 0 vs not). Before calling an active set "discrete / robust", check uniqueness.
+  * **Read a float64 the way the canonical path reads it.** clarabel ships `repr(float(x))`, so
+    an exact solve on the binary value answers a different LP (1e-17 apart) and a derived rhs
+    (n = sum u/G) must be built from the SAME rationals or the system is exactly inconsistent.
+  Also: venv2's `pyhecke`/`qou_substrate` editable installs point at /home/user/qou, not the
+  worktree; put the worktree's `tools/*/python` first on PYTHONPATH (memory 2026-10-13 again).

@@ -136,10 +136,10 @@ def main():
     import sys as _sys  # noqa: E402
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "delta-lambda-magnitude-deficit-profile", f64_repr_strings(witness),
         script_path=__file__, engine="mpmath", start_time=_T0,
-    ).save()
+    ))
 
     for name, r in out_rows.items():
         doms = ", ".join(f"{d['partition']}({d['sign']:+d})" for d in r["dominant_blocks"][:4])
@@ -147,6 +147,27 @@ def main():
               f"({r['irreducible_shortfall_frac_of_target']*100:4.1f}% of target)  "
               f"90% ℓ¹ in {r['n_blocks_for_90pct_l1']} blocks  | top: {doms}")
     print(f"wrote {out}")
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

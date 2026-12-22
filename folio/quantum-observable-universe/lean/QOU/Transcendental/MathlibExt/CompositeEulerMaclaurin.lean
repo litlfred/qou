@@ -41,7 +41,7 @@
 
 Archimedean step: T2 abs_integral_sub_composite_le_osc (composite Euler–Maclaurin with an oscillation bound).
 -/
-import QOU.Transcendental.MathlibExt.CorrectedTrapezoid
+import QOU.Transcendental.MathlibExt.CorrectedTrapezoid.AbsCorrectedTrapezoidSubIntegralLeOsc
 
 namespace MathlibExt
 

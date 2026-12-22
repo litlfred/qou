@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5708215460fd",
+          "ts": "cb51ad33c7c8",
+          "lean": "718cc858139f",
+          "lean_statement": "70ff9a8e30c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:42:17.173Z",
+        "reviewed_sha": "1946b881345d673ca4baf539978dfdc89893f97d",
+        "evidence": "Narrative items (1) qInt_inv then plancherelWeight_inv, (2) hookProd_transpose via swap bijection + hookLength_transpose, card_cells_transpose, plancherelWeight_transpose; combined in QOU.SchurWeyl.PlancherelWeightBar.bar_involution_plancherel, same weight [n]!/prod [h]^2; compiles sorry-free on Lean v4.24.0."
+      },
+      {
+        "field_hash": {
+          "md": "5a2007f26503",
+          "ts": "cb51ad33c7c8",
+          "lean": "e77eefbfee86",
+          "lean_statement": "8201b5566179"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:51:49.836Z",
+        "reviewed_sha": "a28d963223b5f224476e62659027a26a2f8be8d5",
+        "evidence": "Ring-first: narrative (1) symmetric geometric sum and reindexing = qInt_mul_sub, qInt_swap, bar_qFact_hookProd; (2) swap bijection with hookLength_transpose = hookProd_transpose, card_cells_transpose, transpose_qFact_hookProd; combined bar_involution_plancherel; generic CommRing, sorry-free on Lean v4.24.0. Weight corollary is the quotient where the hook product is invertible."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T19:51:49.836Z"
+}

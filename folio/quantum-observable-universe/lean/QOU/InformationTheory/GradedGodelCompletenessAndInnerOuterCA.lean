@@ -512,7 +512,7 @@ noncomputable def eval (adm : Finset S) : S → ObsFormula S → Bool
   | _, .bot => false
   | s, .imp φ ψ => (!(eval adm s φ)) || eval adm s ψ
   | _, .forallObs body =>
-    open Classical in decide (∀ t ∈ adm, eval adm t (body t) = true)
+    decide (∀ t ∈ adm, eval adm t (body t) = true)
 
 @[simp] theorem eval_neg (adm : Finset S) (s : S) (φ : ObsFormula S) :
     eval adm s φ.neg = !(eval adm s φ) := by
@@ -533,7 +533,6 @@ theorem eval_comap_eq [DecidableEq S]
     simp only [comap, eval, eval_comap_eq π adm' adm himg φ s',
       eval_comap_eq π adm' adm himg ψ s']
   | .forallObs body, _ => by
-    classical
     simp only [comap, eval]
     apply decide_eq_decide.mpr
     constructor
@@ -638,7 +637,6 @@ theorem tableau_adequacy {S : Type u} (adm : Finset S) :
     · simp only [ObsFormula.eval, Bool.or_eq_false_iff, Bool.not_eq_false'] at hev
       exact .imp_counter (ihφ.1.mpr hev.1) (ihψ.2.mpr hev.2)
   | .forallObs body, s => by
-    classical
     refine ⟨⟨fun h => ?_, fun hev => ?_⟩, ⟨fun h => ?_, fun hev => ?_⟩⟩
     · cases h with
       | forall_intro hall =>
@@ -702,7 +700,6 @@ theorem graded_soundness_and_completeness {S : Type u} (adm : Finset S) (φ : Ob
   by_cases hval : SemanticallyValidOn adm φ
   · exact Or.inl (semanticallyValidOn_complete hval)
   · unfold SemanticallyValidOn at hval
-    classical
     push_neg at hval
     obtain ⟨s, hs, hne⟩ := hval
     have hf : ObsFormula.eval adm s φ = false := Bool.eq_false_iff.mpr hne
@@ -773,7 +770,6 @@ theorem outer_order_proves_inner_consistency (T : AccuracyTower.{u})
     have hev := provableOn_sound hbot (T.restrict N s₁) hproj
     simp [ObsFormula.eval] at hev
   have hrefl : ProvableOn (adm (N + 1)) (innerConsistencySentence (T.restrict N)) := by
-    classical
     apply semanticallyValidOn_complete
     intro s _
     unfold innerConsistencySentence ObsFormula.existsObs

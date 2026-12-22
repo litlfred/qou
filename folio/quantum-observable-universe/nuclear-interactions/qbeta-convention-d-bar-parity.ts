@@ -6,7 +6,7 @@ export default proposition({
     ref: "qou:QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_complete",
   },
   title:
-    "Bar-parity obstruction of the $\\mathfrak{Q}_\\beta$ cumulant ladder at $z_D = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation",
+    "Bar-parity obstruction of the $\\mathfrak{Q}_\\beta$ cumulant ladder at $z = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation",
   uses: [
     "def:bar-involution",
     "def:quantum-planck-constant",

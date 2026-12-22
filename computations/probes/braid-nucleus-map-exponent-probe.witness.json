@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.18",
-  "computedAt": "2026-11-20T18:59:04.758669+00:00",
-  "commitSha": "7e05dd799b2208c2372d7ebb011add280645d4e5",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T12:50:32.628721+00:00",
+  "commitSha": "888d3128de26909ec461d1eb94e3f713a7ec9f82",
   "assertions": [
     {
       "name": "normaliser_equals_two_Q_pow_n",
@@ -21,27 +21,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1030,
+  "durationMs": 1113,
   "computation": "braid-nucleus-map-exponent-probe",
   "scriptFile": "braid_nucleus_map_exponent_probe.py",
-  "scriptHash": "d721e45bc9ce",
+  "scriptHash": "7c20d265cb84",
   "scriptCommitSha": "8a51be2e1185d397db5b6dafc674326efda41dce",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 40,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

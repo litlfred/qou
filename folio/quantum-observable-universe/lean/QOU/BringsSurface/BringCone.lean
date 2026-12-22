@@ -67,7 +67,7 @@ theorem reeb_twist_ki (p : BringCone R) :
 
 /-! ## The square of a Reeb operator is negation — a candidate for `ι`
 
-Bean `qou-wqto`. `brings-surface/archimedean-chirality.md` states that chirality
+Bean `qou-wqto`. `particles-defined/archimedean-chirality.md` states that chirality
 sits in the ±-eigenspaces of **the Reeb involution `ξ ↦ −ξ`**, and
 `QOU/StandardModel/ChiralityGradingConstruction.lean` (V10) proves that a
 globally `ι`-odd grading exists **iff `ι` is fixed-point free**

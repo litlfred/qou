@@ -11,7 +11,7 @@ export default definition({
   tags: ["normalization", "no-fitting", "uniqueness", "bring", "residue"],
   lean: { ref: "qou:QOU.BraidKnot.bring_residue_equation" },
   authorNotes: [
-    { kind: "status", date: "2026-12-15", body: "Restated as a definition plus named choice N69 by owner card tap 17:28:10Z 2026-12-15, option \"Definition plus named choice\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Construction of the residue stays tracked by qou-e7uk. Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
+    { kind: "status", date: "2026-12-15", body: "Restated as a definition plus named choice N70 by owner card tap 17:28:10Z 2026-12-15, option \"Definition plus named choice\" (thread \"Define and report the T3 braid conjectures\", issue #14939). Construction of the residue stays tracked by qou-e7uk. Old text in fsh-guts under retired-blocks/t3-braid-pullback-2026-12-15." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"so the statement is a conjecture and its Lean carrier states it rather than proving it.\"" },
     {
       kind: "status",

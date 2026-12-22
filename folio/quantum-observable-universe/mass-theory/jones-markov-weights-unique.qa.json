@@ -1,0 +1,100 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5c8382d8cb00",
+          "ts": "42198fcc10da",
+          "lean": "55b76968f084",
+          "lean_statement": "ca69cb6636fc"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:22:19.282Z",
+        "reviewed_sha": "f0bc5b32f90d58ef6e9ed6b31ad3234d4099aca9",
+        "severity": "minor",
+        "evidence": "All three Lean files compile sorry-free (axioms propext/Quot.sound/Classical.choice only): det_charTableH4 = [2]^3[3][4], det_charTableH5 = -[2]^4[3]^2[4][5], jones_markov_unique_h4/h5 (exists-unique under IsUnit det), det_heckeCharMatrixH3 = -[2]_q[3]_q (alpha-k-derivation-procedure.lean:94). These match the md formula, sign and diagonal 1,-[2],[2]^2,[3],-[2](1+Q^2) (proof md:27) and the n=5 extra factors -[2][3],[5]. Reviewer recomputed charTableH4/H5 independently (own seminormal form in Q, quadratic and braid relations checked, words w_mu traced): entry-for-entry identical. Drift: (1) jones-markov-weights-unique-proof.md:30 'The Lean proof covers n <= 5' and md:26 'The entries of B come from the traces of products of Hoefsmit's seminormal matrices' present as proved what the Lean takes as data: charTableH4/H5 (HeckeCharacterTableDet.lean:42-60) are literal matrices, and that they are chi_lambda(w_mu) is not formalised; this is disclosed only in the .ts status note and the Lean header (lines 13-15), not in the reader-facing narrative. (2) md:16 '(n <= 5)' includes n = 1, 2, which no Lean and no proof step covers (true by hand: n = 2 gives -q^{-1}[2]_Q). (3) md:17 'the condition for H_n(q) to be semisimple' is uncited.",
+        "notes": "Fixes: in proof Step 2 add one sentence that the n = 4, 5 tables are computed from the seminormal form in exact arithmetic (script cited) and entered into the Lean as data, so the Lean checks their determinants, not that they are the characters; change md:30 to 'The Lean checks the determinant for n = 3, 4, 5'; write '3 <= n <= 5' or add the n = 1, 2 cases in one line; cite the semisimplicity criterion (e.g. Dipper-James / geckpfeiffer2000). No measured values; Step 3 (general n) is clearly marked as cited; narrative is explanatory. With the disclosure added this is a pass."
+      },
+      {
+        "field_hash": {
+          "md": "725ff55f5cfa",
+          "ts": "eb4761e52718",
+          "lean": "55b76968f084",
+          "lean_statement": "ca69cb6636fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:26:25.046Z",
+        "reviewed_sha": "f0bc5b32f90d58ef6e9ed6b31ad3234d4099aca9",
+        "evidence": "Re-read prop + proof md against lean/QOU/BraidsAndKnots/HeckeCharacterTableDet.lean and mass-theory/alpha-k-derivation-procedure.lean (both compile EXIT 0, no sorry). Fixes in place: (a) proof Step 2 says tables are computed data and Lean checks determinants, not that they are characters; (b) product formula restricted to 3<=n<=5 in prop line 2 and proof Step 3; (c) semisimplicity criterion cited dipper-james1987. Independent recomputation (python3 -I, own Hoefsmit-type seminormal form in Q=q^2, quadratic/braid/commutation relations asserted) reproduces charTableH4 and charTableH5 entry by entry, with det (1+Q)^3[3][4] and -(1+Q)^4[3]^2[4][5], matching det_charTableH4/H5. Step 2 diagonals match lowerH4/lowerH5 (n=5 extra -(Q+1)(Q^2+Q+1) and [5]). n=3: q^-3 (1+Q)(1+Q+Q^2) = [2]_q[3]_q matches det_heckeCharMatrixH3 = -[2]_q[3]_q. Q=1 values 6, 96, 2880 match det_at_one. General n invertibility explicitly cited (geckpfeiffer2000), not claimed formalised. No measured values.",
+        "notes": "No remaining defect found. The identification of the Lean matrices with Hecke characters remains unformalised, as both the proof (Step 2) and the Lean header say; this referee recomputed it independently and it agrees."
+      },
+      {
+        "field_hash": {
+          "md": "3c525e7e6e05",
+          "ts": "eb4761e52718",
+          "lean": "55b76968f084",
+          "lean_statement": "ca69cb6636fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c-3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:33:57.307Z",
+        "reviewed_sha": "b53af9641b83558098bf7eb70eea74abc618bc0f",
+        "evidence": "git diff 2cea199cf2d..HEAD: only change to the statement .md is removal of the leading '**Proposition.** ' label (line 1); proof .md/.ts, block .ts, lean/QOU/BraidsAndKnots/HeckeCharacterTableDet.lean and mass-theory/alpha-k-derivation-procedure.lean unchanged. Re-read afresh: exponent sum(n-len mu) = 3, 8, 13 and prod_mu prod_i [mu_i]_Q = [2][3], [2]^3[3][4], [2]^4[3]^2[4][5] for n=3,4,5 match det_heckeCharMatrixH3 (-[2]_q[3]_q = -q^-3(1+Q)(1+Q+Q^2)), det_charTableH4, det_charTableH5 up to sign; Step 1 scaling (q sigma - Q)(q sigma + 1)=0 correct; Step 2 diagonals 1,-[2],[2]^2,[3],-[2](1+Q^2) match lowerH4 and extra -[2][3], [5] match lowerH5, with det colOps = 1; uniqueness = jones_markov_unique_h4/h5 and alpha_k_derivation_procedure_h3; Q=1 values 6/96/2880 = det_at_one. Proof Step 2 states the tables are data (Lean checks determinants, not that they are characters); Step 3 general-n invertibility explicitly cited (geckpfeiffer2000), not claimed formalised; product formula restricted to 3<=n<=5. Spot-checked charTableH4 rows at Q=1 against S4 character table. Lean not rebuilt here (no Mathlib cache); files byte-identical to those the prior reviewer compiled sorry-free.",
+        "notes": "Label removal is presentation only; no defect found."
+      },
+      {
+        "field_hash": {
+          "md": "d9f776ce3945",
+          "ts": "eb4761e52718",
+          "lean": "ce7c9cad0e65",
+          "lean_statement": "19e384192097"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c-4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:54:40.514Z",
+        "reviewed_sha": "f22af8b71cdebd67d6770542a50bb86b371495e9",
+        "severity": "minor",
+        "evidence": "HeckeCharacterTableDet.lean and alpha-k-derivation-procedure.lean compile at f22af8b71cd (verify-lean-direct, EXIT 0, ~76 s each); #print axioms for jones_markov_unique_h4/h5 and alpha_k_derivation_procedure_h3 is [propext, Classical.choice, Quot.sound], with no sorryAx. An independent sympy Hoefsmit seminormal construction (quadratic, braid and commutation relations checked) reproduces tabH4/tabH5 entry for entry as q^{l(w_mu)} chi_lambda(T_{w_mu}) in Q=q^2, with rows and columns in docstring order. N.B = B.N = d.id holds with d4=[2][3][4] and d5=-[2][3][4][5]; adjH4/adjH5 equal adj(B)/gcd exactly (gcd (Q+1)^2 and (Q+1)^3(Q^2+Q+1)). heckeCharMatrixH3 matches and det = -[2]_q[3]_q. The remark's det A formula is confirmed (ratio +-1; 96 and 2880 at Q=1). The proof narrative is honest: the tables are flagged as data (proof.md:3), general n is flagged as cited and not formalised (proof.md:5), and the remark says the determinant is not part of the proof (md:7). Remaining gaps are in the STATEMENT: (1) md:1-3 claims for 3<=n<=5 an integer-polynomial N with NB=BN=+-[2]..[n] id, but for n=3 the Lean proves only det A=-[2]_q[3]_q over a field with q!=0 (alpha-k-derivation-procedure.lean:94-112). It gives no N and no B-form identity, so the n=3 clause is true but not what the Lean states. (2) md:3 'For every n, A is invertible at generic q. Consequently ... exactly one solution' and the general-n title (ts:7) are asserted in the statement with no citation and no not-formalised marker; only proof.md:5 marks this. (3) ts:6 lean.ref names only the n=4,5 module; the n=3 theorem QOU.BraidKnot.alpha_k_derivation_procedure_h3 appears only in authorNotes.",
+        "notes": "Proposed fixes: in md:1 restrict the N-table sentence to n=4,5 and state n=3 by its determinant (or add the n=3 N to the Lean); in md:3 attach \\cite{geckpfeiffer2000} and 'cited, not formalised' to the every-n sentence; optionally list the n=3 Lean declaration alongside lean.ref. No mathematical error found."
+      },
+      {
+        "field_hash": {
+          "md": "398d50068418",
+          "ts": "eb4761e52718",
+          "lean": "ce7c9cad0e65",
+          "lean_statement": "19e384192097"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sibling-c-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:55:45.775Z",
+        "reviewed_sha": "f22af8b71cdebd67d6770542a50bb86b371495e9",
+        "evidence": "Read current statement md, jones-markov-weights-unique-proof.md, lean/QOU/BraidsAndKnots/HeckeCharacterTableDet.lean (adjH4/adjH5 left+right, unique_of_adj, jones_markov_unique_h4/h5, dH4=[2][3][4], dH5=-[2][3][4][5]) and mass-theory/alpha-k-derivation-procedure.lean (det_heckeCharMatrixH3 = -([2]_q[3]_q), alpha_k_derivation_procedure_h3). git diff HEAD on both Lean locations is empty, so the c-4 compile/sorry-free/recomputation verification still holds. Statement now gives n=3 only as det A = -[2]_q[3]_q and the N-identity only for n=4,5 (matches Lean, signs match); general n is explicitly 'cited (geckpfeiffer2000), not formalised'; the Remark's det formula is flagged as not part of the proof. Proof Step 2/3 say the same (n=3 by determinant, n=4,5 by identities, general n cited; tables are data, not proved to be the characters).",
+        "notes": "Both c-4 problems (1) n=3 N-identity overclaim and (2) unmarked general-n claim are resolved. Residual, non-blocking: lean.ref still names only HeckeCharacterTableDet; the n=3 declaration (QOU.BraidKnot.alpha_k_derivation_procedure_h3) is traceable only via authorNotes. Lean proves uniqueness of the scaled system in Q; equivalence to the q-system (row scaling by a unit power of q) is narrative-only Step 1, which is elementary."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:55:45.775Z"
+}

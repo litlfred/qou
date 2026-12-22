@@ -1,8 +1,8 @@
 {
   "engine": "python+pyhecke-native-mpfr",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T14:45:47.491130+00:00",
-  "commitSha": "add07553281fd72e0ac6ac6a72affb1ff2a72133",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T02:08:21.340091+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "all_audits_processed",
@@ -15,27 +15,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "per-atom-audit-witnesses",
   "scriptFile": "per_atom_audit_witnesses.py",
-  "scriptHash": "05088678a1c5",
-  "scriptCommitSha": "0237002adba7c33612121c21f570507cc114ae35",
+  "scriptHash": "393b9e4fdf87",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -45,10 +45,10 @@
   },
   "description": "Per-atom audit witnesses (item 6 from author 2026-05-25 multi-select). For each KLR-violating atom: bug type (per PR #1228 §3 taxonomy), squash path (per §5 options), canonical-formula candidate using the new Rust upstream pn.trace_weights_n (PR #1251 commit 0592a22c5). First production-grade use of the n-generic Rust ABI; demonstrates the migration path for 15+ legacy H_3-locked callers. tr_M is now pn.tr_m_atomic_mpfr (exact reduction + MPFR at q0), the same Jones-Markov trace as the float64 Σ y_λ χ_λ it replaces.",
   "parameters": {
-    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
-    "h": "0.209060298795639315430846213129674943859757495263024555381696",
-    "h_sq": "0.0437062085325219894020193356773883097682139607135061090359508",
-    "dps": 70,
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "h": "0.209060298795639315430846213129674943859757495263024555381696054458975898918",
+    "h_sq": "0.0437062085325219894020193356773883097682139607135061090359507968552902803689",
+    "dps": 85,
     "klr_positivity_violations": 8
   },
   "data": {
@@ -74,7 +74,7 @@
           "num_partitions": 11,
           "tr_M_via_rust_atlas": "0.997126395046406774218412209870206997502483245859641991530516",
           "B_atlas_corrected_MeV": "14.9347982484570884305332703257153616023703962014112570237805",
-          "elapsed_seconds": 0.0025415420532226562
+          "elapsed_seconds": "0.00247097"
         }
       },
       {
@@ -97,7 +97,7 @@
           "num_partitions": 30,
           "tr_M_via_rust_atlas": "0.995692690656315103760062327758871359960087878791752164387923",
           "B_atlas_corrected_MeV": "22.3699866831677559446024271333850364275509943583976389588706",
-          "elapsed_seconds": 0.019777774810791016
+          "elapsed_seconds": "0.0220401"
         }
       },
       {
@@ -121,7 +121,7 @@
           "num_partitions": 30,
           "tr_M_via_rust_atlas": "0.995692690656315103760062327758871359960087878791752164387923",
           "B_atlas_corrected_MeV": "22.3699866831677559446024271333850364275509943583976389588706",
-          "elapsed_seconds": 0.017718076705932617
+          "elapsed_seconds": "0.0197811"
         }
       },
       {
@@ -146,7 +146,7 @@
           "num_partitions": 77,
           "tr_M_via_rust_atlas": "0.994261047698242863962122207597084530819128669336866945850487",
           "B_atlas_corrected_MeV": "29.7837630764588134184950680166920319081913982394388742562479",
-          "elapsed_seconds": 0.12428927421569824
+          "elapsed_seconds": "0.179178"
         }
       },
       {

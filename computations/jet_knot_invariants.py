@@ -32,6 +32,32 @@ All symbolic in q.
 Usage:
     python3 jet_knot_invariants.py
 """
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 from pathlib import Path
@@ -55,6 +81,7 @@ from pyhecke.gram import (
 )
 from hecke_characters import partitions_of, dim_q, qfac
 from witness_base import WitnessBuilder
+from qou_substrate.precision import f64_repr_strings  # float64 by construction
 from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
 # tr_basis[5] = tr_M(sigma_0 sigma_1 sigma_0) = h*z^2 + z, NOT z^3 (Markov
@@ -206,11 +233,11 @@ w.set_description(
     "a_k = V_inter/(1+W_STD). Stable ratio ≈ W_STD."
 )
 w.set_content_block("prop:confined-knot-binding")
-w.add_parameter("q", q0)
-w.add_parameter("W_STD", W_STD)
-w.add_parameter("1_plus_W_STD", 1 + W_STD)
+w.add_parameter("q", f64_repr_strings(q0))
+w.add_parameter("W_STD", f64_repr_strings(W_STD))
+w.add_parameter("1_plus_W_STD", f64_repr_strings(1 + W_STD))
 
 for name, Z, N in ATOMS:
-    w.add_data(name, all_data[name])
+    w.add_data(name, f64_repr_strings(all_data[name]))
 
-w.save()
+_save_silent_witness(w)

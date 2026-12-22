@@ -3,6 +3,8 @@ Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
 import QOU.QuantumGroup.PodlesSpinorModule
+import QOU.Lichnerowicz.DolbeaultDiracSquare
+import QOU.Core.DiracPowerExpansion
 
 /-!
 # The off-diagonal twisted derivations exist, and they give a Dirac operator on Podleś spinors
@@ -277,3 +279,43 @@ theorem corpus_sq_midpoint (hΓ : Γ * Γ = 1) (hD : D * Γ = -(Γ * D)) (hL : (
 end Lifts
 
 end QOU.QuantumGroup.PodlesSpinorDirac
+
+/-! ### The Podleś spinor operators are the odd and two-term Dirac operators (owner card 2026-12-19, `docs/audits/2026-12-19-dirac-operator-usage-audit.md` §6 D2) -/
+
+section DiracBridge
+open CategoryTheory CategoryTheory.Limits
+
+namespace QOU.DiracBridges
+
+section Podles
+open QOU.QuantumGroup.PodlesSpinorDirac QOU.QuantumGroup.PodlesSpinorModule
+universe v
+variable {R : Type v} [CommRing R] (q : Rˣ)
+
+/-- The Dąbrowski–Sitarz-type operator is the Dolbeault-shaped odd operator of `(X₋, X₊)`. -/
+theorem PodlesSpinorDirac.dirac_eq_dolbeault :
+    dirac q = QOU.Lichnerowicz.DolbeaultDirac.dirac (lower q) (raise q) := rfl
+
+/-- **The Podleś spinor Dirac operator is the odd Dirac operator of `(X₋, X₊)`.** -/
+theorem PodlesSpinorDirac.oddDirac_podles :
+    (MathlibExt.OddDirac.oddDirac prodBicone (ModuleCat.ofHom (lower q))
+      (ModuleCat.ofHom (raise q))).hom = dirac q := by
+  rw [DolbeaultDirac.oddDirac_prodBicone]; rfl
+
+/-- Its chirality is the odd Dirac grading. -/
+theorem PodlesSpinorDirac.chirality_eq_grading :
+    (MathlibExt.OddDirac.grading
+      (prodBicone (R := R) (V₀ := QOU.AlgebraicSubstrate.OqSU2 R q)
+        (V₁ := QOU.AlgebraicSubstrate.OqSU2 R q))).hom = chirality q := by
+  rw [grading_prodBicone]; rfl
+
+/-- The corpus operator on spinors is the two-term operator of `QOU.DiracPowerExpansion`. -/
+theorem PodlesSpinorModule.corpusDirac_eq_twoTerm {E : Type*} [Ring E] [Algebra R E]
+    (qinv c : R) (Dop L : E) :
+    corpusDirac qinv c Dop L = QOU.DiracPowerExpansion.twoTerm qinv c Dop L := rfl
+
+end Podles
+
+end QOU.DiracBridges
+
+end DiracBridge

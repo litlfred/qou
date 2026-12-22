@@ -64,6 +64,13 @@ here — only the A=2 sign is measured. NO-FLOAT64: mpmath mpf end to end.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime as _dt
 import json
 import os
@@ -461,9 +468,7 @@ def main() -> None:
     _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None, q0_anchor="proton")
 
     out = os.path.join(os.path.dirname(__file__), "deuteron-magnus-omega2-sign.witness.json")
-    with open(out, "w", encoding="utf-8") as fh:
-        json.dump(witness, fh, indent=1)
-        fh.write("\n")
+    atomic_write_json(out, witness, indent=1, ensure_ascii=True)
 
     print(f"q0={mp.nstr(Q0,17)}  h={mp.nstr(H,6)}  word: {mult}  ({len(gens)} crossings)")
     print(f"{'λ':>16} {'dim':>4} {'y_λ':>12} {'tr(ρΩ₂)':>16} {'tr(Ω₂) ctrl':>14}")

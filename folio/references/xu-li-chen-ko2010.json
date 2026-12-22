@@ -1,0 +1,19 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "xu-li-chen-ko2010",
+  "type": "article-journal",
+  "title": "Analytical relations between nuclear symmetry energy and single-nucleon potentials in isospin asymmetric nuclear matter",
+  "author": [
+    { "family": "Xu", "given": "Chang" },
+    { "family": "Li", "given": "Bao-An" },
+    { "family": "Chen", "given": "Lie-Wen" },
+    { "family": "Ko", "given": "Che Ming" }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "865",
+  "page": "1",
+  "issued": { "date-parts": [[2011]] },
+  "DOI": "10.1016/j.nuclphysa.2011.06.027",
+  "URL": "https://arxiv.org/abs/1004.4403",
+  "note": "Metadata resolved from the arXiv API (export.arxiv.org) 2026-12-19. Hugenholtz-Van Hove decomposition of E_sym. Citation only, no full text ingested."
+}

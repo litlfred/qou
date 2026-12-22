@@ -25,8 +25,6 @@ export default remark({
     "def:molecular-assembly-projector",
     "def:embeddable-knot-operator",
     "def:quark-antiquark-production",
-    "rem:meson-to-proton-via-borromean",
-    "rem:breit-wheeler-observation",
     "def:f-bor-borromean-observable",
   ],
   tags: [

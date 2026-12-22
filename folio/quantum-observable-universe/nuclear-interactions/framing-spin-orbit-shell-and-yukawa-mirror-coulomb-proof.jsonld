@@ -21,6 +21,7 @@
     "papers/quantum-observable-universe/blocks/conj-site-packed-charge"
   ],
   "leanRef": "qou:QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.framing_spin_orbit_shell_and_yukawa_mirror_coulomb_package",
+  "leanVerified": true,
   "text": "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-proof.md",
   "provenance": "authored"
 }

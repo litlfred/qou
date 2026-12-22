@@ -14,7 +14,11 @@
   "kind": "conjecture",
   "title": "Cyclotomic depth-3 dimension synthesis: $(K - 3)/2$ at every prime $K \\geq 5$",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general"
+    "papers/quantum-observable-universe/blocks/conj-two-filtration-bridge-general",
+    "papers/quantum-observable-universe/blocks/prop-cyclotomic-dimension-upper-bound"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cyclotomic-depth3-dimension-synthesis-sketch"
   ],
   "cites": [
     "references/bloch2000",

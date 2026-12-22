@@ -597,6 +597,36 @@
         "severity": "minor",
         "evidence": "Re-read at d8c74f6949d (d8c74f69). .md unchanged. lean.ref resolves to lean/QOU/frobenius_relation.lean. FrobeniusCopairingData carries eps : A ->l R, gamma : A ⊗ A and the snake identity on an R-algebra (CommRing R, Ring A); frobeniusComul := (mu ⊗ id) ∘ assoc^-1 ∘ (- ⊗ gamma). frobenius_relation states (mu ⊗ id) ∘ assoc^-1 ∘ (id ⊗ Delta) = Delta ∘ mu as linear maps A ⊗ A -> A ⊗ A and proves it by TensorProduct.ext' and induction on gamma with mul_assoc. Not a projection, not True. lean-direct exit 0; #print axioms [propext, Quot.sound]. The proof is the narrative proof's associativity computation verbatim.",
         "notes": "Two scope gaps, both disclosed in the docstring and authorNote: (1) Lean is for an R-algebra (C = R-modules), not a Frobenius object in a general monoidal C of a quantum universe; (2) Delta_mu is defined in copairing form, and its identification with the transpose of mu is cited [kock2004, §2.3], not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "d7a5154e0b71",
+          "ts": "e1d4ba914047"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:33:01.390765Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Statement is set in a quantum universe (C, A) - per def:quantum-universe a ring-free balanced braided monoidal category with no linearity - with copairing written as a sum. lean/TwistedFrobeniusHopf/frobenius_relation.lean:61 QOU.frobenius_relation proves it only for an R-algebra A in R-modules (FrobeniusCopairingData over CommRing R, TensorProduct, induction on the copairing). Lean is a specialisation (hidden hypothesis: C = Mod_R, A an R-algebra); narrative proof also uses elements and sums. Fix: state for R-algebras, or formalise in a Mathlib MonoidalCategory (the relation follows from associativity of mu alone). The snake hypothesis is unused by the proof (fine). Content otherwise matches."
+      },
+      {
+        "field_hash": {
+          "md": "d22f364ecc64",
+          "ts": "64ed599e9abc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:29.985479Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Re-review at b0733af8223. lean.ref now QOU.frobenius_relation_monoidal (folio/quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_relation.lean:57): in any Mathlib MonoidalCategory, A with associative mu (hypothesis hassoc) and any copairing gamma : 1 -> A⊗A, Delta = rho^-1 ≫ A◁gamma ≫ alpha^-1 ≫ mu▷A satisfies (A◁Delta) ≫ alpha^-1 ≫ mu▷A = mu ≫ Delta. This is the md statement (Delta written with alpha^-1, rho^-1; quantum-universe C is monoidal; no ring needed), resolving the rs3 fail (Lean was R-algebra only). Narrative proof gives the categorical argument (unitor/associator naturality, interchange, associativity, coherence) matching the rw chain + 'monoidal' tactic, plus the R-algebra computation = QOU.frobenius_relation. Compiled exit 0; axioms propext/Classical.choice/Quot.sound; no sorry. 'dual to mu' / 'Frobenius algebra' sentences are cited (kock2004), not claimed formal."
       }
     ],
     "proof-rater-strategy-clarity": [

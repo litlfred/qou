@@ -828,7 +828,7 @@ def knot_factor(Z, N):
     derivation path. Currently using the product formula for A≤4
     and generic for A≥5.
 
-    Reference: prop:nuclear-knot-classification, prop:confined-knot-binding
+    Reference: prop:nuclear-word-classification, prop:confined-knot-binding
     """
     A = Z + N
     if A <= 1: return 1.0
@@ -921,7 +921,7 @@ def _phi1_nuclear(Z, N):
     # B(D) = α × V̂_e  where V̂_e is the electron's Wedderburn-weighted
     # traced volume from the trefoil σ₁³.
     # The pn crossing is mediated by the shared electron.
-    # Reference: conj:mass-endomorphism-tower
+    # Reference: ident:mass-endomorphism-tower
     if A == 2:
         # V̂_e = V_std, the convention-D Markov trace (was the w_sym/w_std/w_alt mixture)
         # For trefoil σ₁³ on 2 strands: 3 crossings, all (c=1, d=0) on gen 0.

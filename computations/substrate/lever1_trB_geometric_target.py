@@ -44,8 +44,12 @@ This probe states the target + the torus tension.
 """
 from __future__ import annotations
 
-import json
 import pathlib
+import pathlib as _qou_pl, sys as _qou_sys
+_QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _QOU_SUB_PY not in _qou_sys.path:
+    _qou_sys.path.insert(0, _QOU_SUB_PY)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import sympy as sp
 import mpmath as mp
@@ -149,5 +153,5 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = pathlib.Path(__file__).name
 out = pathlib.Path(__file__).resolve().parent / "lever1-trB-geometric-target.witness.json"
-out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 print(f"\nwitness → {out}")

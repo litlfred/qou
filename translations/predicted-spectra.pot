@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.404Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -51,7 +51,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "EM completeness and gauge coupling"
+msgid "Gauge-coupling uniqueness and Chern--Simons Gram projection"
+msgstr ""
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Bring infrared zero-mode and the self-consistent $\\alpha_{\\mathrm{EM}}$ fixed point"
 msgstr ""
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
@@ -81,22 +86,52 @@ msgstr ""
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "Nuclear stability and decay"
+msgid "Beta-decay skein surgery and the lepton continuant tower"
 msgstr ""
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "Hadron half-life and Gröbner–Shirshov normal form"
+msgid "Tau-leptonic universality, chiral parity non-conservation, and spin parity"
 msgstr ""
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "Atomic shells: construction foundations"
+msgid "Hadron half-life, KMS passivity, and linking-density self-deformation"
 msgstr ""
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "Skein finiteness and shell construction"
+msgid "Skein--Coulomb enhancement and Gröbner--Shirshov normal-form reduction"
+msgstr ""
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Atomic shell eigenvalues, Rydberg scaling, and quantum dilogarithm volume"
+msgstr ""
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Reidemeister move accounting and sequential nuclear normal forms"
+msgstr ""
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Quotient ideals $I_8, I_9$ and palindromic valley histograms"
+msgstr ""
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Chebyshev crossing coefficients and inter-shell torus operators"
+msgstr ""
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Skein polynomial zeros and nuclear-chart finiteness"
+msgstr ""
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Spectral $\\mathcal{Q}_q$-value decomposition and shell construction rules"
 msgstr ""
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts

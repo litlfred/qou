@@ -76,12 +76,21 @@ jobs:
           python-version: '3.11'
 
       - name: Install Python scientific dependencies
+        # The two in-repo packages are what most producers import, and
+        # qou-substrate pulls python-flint. Without them run 50437182844
+        # failed 87 of 133 scripts ("q_int requires mpmath", which really
+        # meant python-flint was missing).
         run: |
           pip install --no-cache-dir \
-            'numpy>=2.1' 'sympy>=1.13' 'scipy>=1.14' 'mpmath>=1.3'
+            'numpy>=2.1' 'sympy>=1.13' 'scipy>=1.14' 'mpmath>=1.3,<1.5' \
+            -e tools/qou-substrate -e tools/pyhecke
+          python3 -c "import flint, mpmath, qou_substrate, pyhecke; from qou_substrate.constants import HAS_MPMATH; assert HAS_MPMATH, 'qou_substrate has no mpmath/flint backend'"
 
       - name: Regenerate stale witnesses
         id: regen
+        # Let the commit step still keep the witnesses that did regenerate;
+        # the last step fails the job if this one failed.
+        continue-on-error: true
         env:
           FORCE_LIST: ${{ github.event.inputs.force }}
           TIMEOUT: ${{ github.event.inputs.timeout || '300' }}
@@ -96,13 +105,21 @@ jobs:
             args+=( --force "${forced[@]}" )
           fi
 
-          python3 run_pipeline.py "${args[@]}" 2>&1 \
-            | tee /tmp/witness-pipeline.log \
-            | grep -E '^\[|^Done:|FAILED|TIMEOUT|OK' \
-            || echo "::warning::Some witness computations failed"
+          # run_pipeline.py exits 1 when any script fails and 2 when a
+          # --force target is not in the registry. Its exit status is the
+          # step's status: this step used to end in `|| echo ::warning::`,
+          # which turned every failure green.
+          rc=0
+          python3 run_pipeline.py "${args[@]}" > /tmp/witness-pipeline.log 2>&1 || rc=$?
+          # Show progress lines and the one-line reason under each failure.
+          grep -E '^ *\[|^Done:|FAILED|TIMEOUT|OK|^ERROR|^  [^ ]|^ {9}' /tmp/witness-pipeline.log || true
           echo ""
           echo "── Summary ──"
           tail -3 /tmp/witness-pipeline.log
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::run_pipeline.py exited $rc (1 = some scripts failed, 2 = unknown --force target)"
+          fi
+          exit "$rc"
 
       - name: Detect changed witnesses
         id: diff
@@ -158,3 +175,9 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+
+      - name: Fail if any witness computation failed
+        if: always() && steps.regen.outcome == 'failure'
+        run: |
+          echo "::error::Witness regeneration failed; see the 'Regenerate stale witnesses' step. Witnesses that did regenerate were committed above."
+          exit 1

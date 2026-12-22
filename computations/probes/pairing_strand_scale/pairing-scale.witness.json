@@ -63,5 +63,9 @@
  },
  "Atarget_slope": "-0.232472",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "scriptFile": "pairing_scale_probe.py",
+ "scriptHash": "cf43030b122c",
+ "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
 }

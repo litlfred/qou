@@ -1,0 +1,164 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T16:23:34.233050+00:00",
+  "commitSha": "1a2e31493d04121dc68d84e5527fb6210a285023",
+  "assertions": [
+    {
+      "name": "n52_hbar_omega_cancellation_and_sixth_power_pairing_ratio_law",
+      "computed": "1.570909908895272496990647025595608205752068963999823860835695717499873681510949074067e-88",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-78",
+      "source": "NilssonScalingBringBlochAndBorromeanStability.nilsson_level_diff_hbarOmega_cancels & lipkin_nogami_pairing_to_shell_sixth_power_scaling"
+    },
+    {
+      "name": "n51_mayer_jensen_doublet_formulas_and_universal_9_11_ratio",
+      "computed": "1.168546418131172702458100013699125671850789825363028155757754001283551665857830312512e-93",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NilssonScalingBringBlochAndBorromeanStability.proton_2f7_1h9_gap_eq_18_C_sub_2D & neutron_2g9_1i11_gap_eq_22_C_sub_2D"
+    },
+    {
+      "name": "n54_bcs_cleared_pair_amplitude_and_210po_closure_straddle",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NilssonScalingBringBlochAndBorromeanStability.bcs_cleared_pair_amplitude_identity & bcs_closure_straddle_particle_hole_balance"
+    },
+    {
+      "name": "qou_006b_bring_24_pentagon_homology_and_q_zeta15_five_term_bloch_identity",
+      "computed": "2.809005812815318996293509648315205941949014003276509989802293272316229966004399789692e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NilssonScalingBringBlochAndBorromeanStability.bring_pentagon_gauss_bonnet_and_cleared_homology_ratio & bloch_five_term_steinberg_wedge_cancels"
+    },
+    {
+      "name": "qou_006b_ivt_range_inclusion_vs_torus_zero_volume_refutation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NilssonScalingBringBlochAndBorromeanStability.not_bringPreArchimedeanBlochZeroModePremise_of_torus_zero_regulator"
+    },
+    {
+      "name": "qou_7yj0_aivs_cleared_calibration_ecross_and_brunnian_hecke_factorisation",
+      "computed": "1.850725183964259651203796721416008081544532663617075592239531765354182764060190486438e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "NilssonScalingBringBlochAndBorromeanStability.borromeanProton_hecke2D_trace_sub_unlink_factorised"
+    },
+    {
+      "name": "qou_7yj0_aivs_refutability_and_brunnian_vs_ecross_regime_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "NilssonScalingBringBlochAndBorromeanStability.not_fixedSubjectBorromeanCalibration_const_zero & borromean_brunnian_confinement_separates_from_ecross_stability"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 218,
+  "computation": "ntable-ln-bring-bloch-borromean",
+  "scriptFile": "ntable_ln_bring_bloch_borromean_probe.py",
+  "scriptHash": "cfda533dddf1",
+  "scriptCommitSha": "1a2e31493d04121dc68d84e5527fb6210a285023",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_ln_bring_bloch_borromean_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_ln_bring_bloch_borromean_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Wave-7 Named-Choice and Eightfold-Way derivation-gap reductions (NilssonScalingBringBlochAndBorromeanStability.lean): (1) exact hbar*omega_0(A) cancellation across all spherical Nilsson level differences, A-independence of the 30-subshell ordering, sixth-power residual pairing-to-shell scaling (Delta_1*omega_2)^6*A_1 = (Delta_2*omega_1)^6*A_2 for N52, exact Mayer-Jensen 9(C - 2D) and 11(C - 2D) trans-lead doublet formulas reducing N51 to N50, and 3p_{1/2}/1h_{11/2} closure-straddling BCS pair condensation replacing N54's 1/20 override; (2) Bring genus-4 24-pentagon Gauss-Bonnet homology ratio 2/(3*pi), Suslin-Dupont-Sah 5-term Bloch-Wigner cancellation in Q(zeta_15), and torus-knot zero-simplicial-volume refutation vs IVT range vacuity (qou-006b); (3) fixed-subject BorromeanQuark calibration refutability vs free-data self-inhabitation (qou-7yj0) and Borromean Brunnian confinement vs E_cross < 0 separation on (sigma_0*sigma_1^-1)^3 (qou-aivs).",
+  "auditOnly": "docs/audits/2026-12-16-ntable-ln-scaling-bring-bloch-borromean-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "q0_proton_reference_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "n51_n52_n54_nilsson_scaling_and_bcs_straddle": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "hw_bm_pref_mev": "43.22663600872617758580124046066361115225143477137701655442399298150036889778352042426",
+      "hw_210po_mev": "7.272409757774757700261785432760985162457929522628689577745120844257468953403232389353",
+      "kramers_gap_210po_mev": "0.3512149635933372000112610404551239544059045782199795654075672377877165604208582621298",
+      "e_td_mev": "0.4537022408890360772269010992006006975086735231608129769424877933677360354750636078461",
+      "max_hbar_omega_cancellation_residual_30x30": "4.494409300504510394069615437304329507118422405242415983683669235705967945607039663507e-95",
+      "n52_sixth_power_pairing_to_shell_residual": "1.570909908895272496990647025595608205752068963999823860835695717499873681510949074067e-88",
+      "n52_pairing_to_shell_ratio_A100_over_A150": "1.069913193933662950885920941290174084762187581785541540862034796159669530293078624346",
+      "n52_pairing_to_shell_ratio_A200_over_A150": "0.9531842929969365737574089953994271577729070946503468732759762069254178623976950413403",
+      "n51_proton_gap_2f7_1h9_210po_at_11_over_500_mev": "1.512416745308920956079206544067361730547077139516140566543994931542974632739076997846",
+      "n51_neutron_gap_2g9_1i11_210po_at_11_over_500_mev": "1.848509355377570057430141331637886559557538726075282914664882694108080106681094108478",
+      "n51_proton_gap_2f7_1h9_210po_at_d_thomas_mev": "1.471033947327563979971420258780062702203964492302135110653912739225573879043268263149",
+      "n51_neutron_gap_2g9_1i11_210po_at_d_thomas_mev": "1.797930380067022642187291427397854413804845490591498468577004459053479185497327877182",
+      "n51_proton_gap_c1_27_over_26_etd_mev": "0.4711523270770759263510126799390853397205455817439211683633527084972643445317968235325",
+      "n51_neutron_gap_c1_33_over_26_etd_mev": "0.5758528442053150210956821643699931929917779332425703168885421992744341988721961176508",
+      "n54_z82_closure_gap_1h11_to_2f7_210po_mev": "3.855938932831631828277638937026841647640099475511428103749526251185720447389181587079",
+      "n54_n126_closure_gap_3p1_to_2g9_210po_mev": "2.584292590134782999876517641072352183222832424501145607043426409367873241155145468443",
+      "n54_210po_s_bcs_straddle_at_11_over_500": "0.1516760708864701920022359973030829348167202682510302562852200706590129493263611628777",
+      "n54_210po_s_bcs_straddle_at_d_thomas": "0.1544953986946784187785925320850718860439770932687350640063144505752393463274956406360",
+      "n54_210po_legacy_hand_override_1_over_20": "0.05000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n54_two_level_particle_hole_balance_residual": "2.691963903948014038114613412968739027701138419806655406893864385969720384087549798455e-96",
+      "scope_conclusion": "Proves over [CommRing R] that hbar*omega_0(A) cancels across every Nilsson level difference (making the 30-subshell dimensionless spectrum and ordering strictly A-independent and isolating N52's A_ref sensitivity to the A^{-1/6} pairing-to-shell ratio), derives N51's trans-lead proton 9(C - 2D) and neutron 11(C - 2D) doublet splittings algebraically from N50 (with universal 11:9 ratio), and proves that straddling the Z=82 (1h_{11/2}) and N=126 (3p_{1/2}) closures yields finite zero-parameter BCS pair preformation s_bcs = 0.15168 at 210Po without N54's 1/20 override."
+    },
+    "qou_006b_bring_pentagon_bloch_cycle_and_five_term_relation": {
+      "bring_pentagon_vertices": 30,
+      "bring_pentagon_edges": 60,
+      "bring_pentagon_faces": 24,
+      "bring_euler_characteristic": -6,
+      "bring_first_betti_b1": 8,
+      "bring_s5_deck_order": 120,
+      "bring_gauss_bonnet_area_12pi_85dps": "37.69911184307751886155172059935403461036603279250126985169933510769379687543450798354",
+      "bring_homology_zero_mode_2_over_3pi_85dps": "0.2122065907891937810251783511633524827126128609872752649968897920785290635123020467868",
+      "gieseking_maximum_cl2_pi_over_3_85dps": "1.014941606409653625021202554274520285941689307530299792017489106776597476258244022136",
+      "cyclotomic_q_zeta15_five_term_bloch_wigner_residual": "2.809005812815318996293509648315205941949014003276509989802293272316229966004399789692e-96",
+      "cleared_cross_ratio_product_residual": "0.0",
+      "torus_knots_t29_t35_simplicial_volume_regulator": "0",
+      "scope_conclusion": "Proves over [CommRing R] that existential point-evaluation carriers (exists theta, Cl_2(theta) = 2/(3*pi)) hold tautologically by IVT because 0 < 2/(3*pi) = 0.2122... < Cl_2(pi/3) = 1.01494..., verifies the exact Suslin-Dupont-Sah 5-term Steinberg-wedge and Q(zeta_15) Bloch-Wigner cancellation, derives 2/(3*pi) = b_1(Sigma_4)/Area(Sigma_4) = 8/(12*pi) from Bring's 24 right-angled hyperbolic pentagons, and proves that zero-simplicial-volume Seifert-fibred torus-knot classes {T(2,9), T(3,5)} refute direct Bloch point-evaluation of 2/(3*pi) in BringPreArchimedeanBlochZeroModePremise."
+    },
+    "qou_7yj0_aivs_fixed_subject_and_borromean_brunnian_confinement": {
+      "borromean_hyperbolic_volume_8_catalan_85dps": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155835",
+      "fixed_subject_cleared_calibration_residual": "0.0",
+      "const_zero_functional_refutation_gap_q0_sq_vbor": "9.028141265906886574290900877762303023329954255799651081069206615214172199931082202914",
+      "borromean_proton_ecross_at_q0_positive": "0.6271808963869179462925386393890248315792724857890736661450881633769276967547497071002",
+      "torus_hopf_1pos_2neg_ecross_at_q0_negative": "-0.6918579851601021767299766693514189921549841313475296253094221312638471657379832164037",
+      "borromean_proton_hecke2d_trace_at_q0": "1.994185812979964086728199368018716700089139582511814834682828948496676514242747112740",
+      "borromean_brunnian_trace_deficit_2_sub_tr2d_at_q0": "0.005814187020035913271800631981283299910860417488185165317171051503323485757252887259551",
+      "borromean_proper_sublinks_linking_and_b2_words": {
+        "lk_01": 0,
+        "lk_12": 0,
+        "lk_02": 0,
+        "sublink_12_reduced_b2": [],
+        "sublink_23_reduced_b2": [],
+        "sublink_13_reduced_b2": []
+      },
+      "scope_conclusion": "Proves over [CommRing R] that parameterising FixedSubjectBorromeanCalibration on bareMass makes fun _ => 0 provably false (gap q_0^2*V_Bor > 0, unlike the self-inhabited free-data classes audited in qou-7yj0), and proves on beta_p = (sigma_0*sigma_1^-1)^3 that E_cross(beta_p) = 3(q - q^-1) > 0 for all q > 1 (failing def:hadron's E_cross < 0 torus-Hopf criterion) while every proper 2-component sublink is trivial in B_2 and the 3-component closure is provably non-split with positive-definite Brunnian 2D Hecke trace deficit 2 - tr_2D(beta_p) = (q - q^-1)^4 ((q - q^-1)^2 + 3) > 0 (qou-aivs)."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

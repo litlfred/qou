@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "830b2c975b37",
+          "ts": "da37f7e39663",
+          "lean": "ca85f5a2411e",
+          "lean_statement": "f1695383c6f5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:16:29.665Z",
+        "reviewed_sha": "8003e5ff210f04a1eb305b98b2ca6ba7da483324",
+        "evidence": "Diff vs origin/main: link target conj: -> prop:knot-indexed-convolution-grid-hoefsmit and the words 'is proved separately as'; both accurate (the target is now a proposition with proof prf:knot-indexed-convolution-grid-hoefsmit and lean.ref SeminormalRationalField.ratData). The sentence still excludes the Hoefsmit item from this proposition. No change to items 1-2. They match MarkovTracePoleStructure.lean:884 knot_indexed_convolution_grid_depth_zero: conjunct 1 is markovTrace_mem_subalgebra (proof Step 2), conjunct 2 is braidWordImage_mem with sigma^-1 = sigma - h (Step 1). The docstring says 'items 1 and 2'.",
+        "notes": "Re-review after link relabel; prior pass 2026-12-11 (agent:fill-lean-review-R6). Not compiled."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:16:29.665Z"
+}

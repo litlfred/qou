@@ -22,6 +22,7 @@ export default chapter({
       title: "The molecular Hecke algebra",
       label: "sec:molecular-hecke-algebra",
       blocks: [
+        "molecular-construction-chapter-thread",
         "molecular-hecke-algebra-intro",
         "molecular-braid",
         "molecular-crossing-table",
@@ -73,6 +74,11 @@ export default chapter({
         "shell-filling-rule-table-data",
         "shell-filling-electronegativity-ilp",
         "valence-from-braid",
+        "rydberg-content-ladder",
+        "rydberg-scale-balance",
+        "rydberg-qdim-ladder-not-rydberg",
+        "p-shell-term-ratio",
+        "p-shell-term-ratio-proof",
       ],
     }),
     section({
@@ -181,7 +187,6 @@ export default chapter({
         "h2s-angle-s3-braid-holonomy",
         "kutzelnigg-hybridization-and-zero-fit-lvap",
         "kutzelnigg-hybridization-and-zero-fit-lvap-proof",
-        "kutzelnigg-hybridization-and-zero-fit-lvap-comparison",
         "ice-pauling-residual",
         "ice-pauling-residual-proof",
       ],

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-chirality-pullback",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chirality-pullback",
+  "kind": "proof",
+  "title": "Proof: Chirality descent pulled back to the quantum universe",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-chirality-pullback"
+  ],
+  "text": "chirality-pullback-proof.md",
+  "provenance": "authored"
+}

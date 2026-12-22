@@ -189,6 +189,26 @@
         "reviewed_at": "2026-12-11T15:22:19.354Z",
         "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
         "evidence": "lean.ref QOU.SchurWeyl.CategoricalMassMarkovStatement.categorical_mass_markov (lean/BraidKnotOctonion/CategoricalMassMarkovStatement.lean:82-92): Field K, CharZero, q != 0, NotRootOfUnity q. Hecke K q q^-1 k has k+1 strands (wtrace sums over diagrams of k+1 cells, BraidKnotOctonion/MarkovTraceInstance.lean:79-82), so items 1-2 at Hecke (m+1) are n>=2 and item 3 at Hecke (m+2) with witness W.symm(Pi.single (m+1,1,1) 1) is n>=3 with shape (n-2,1,1), as stated. TraceQuot is the quotient by traceRadicalIdeal {a | forall b, tau(ab)=0} (HeckeTemperleyLieb/MarkovTraceQuotient.lean:84-119), matching the statement's rad. Item 2 is no_algHom_eq_quotTrace -> wtrace_not_multiplicative (MarkovQuotientCounit.lean:118-164), whose argument (e - tau(e)1 in rad, two-row blocks (n),(n-1,1) give tau(e)=1 and 0) is the one the narrative gives. Ocneanu cell factor in the narrative matches ocneanuWeight (HeckeTemperleyLieb/OcneanuWeight.lean:100-102); checked by hand: q^2-1-qz = -1/(q^2+1) at z=q^3/(q^2+1), so factor = q^{2i}(q^{2(c+2)}-1)/(q^2+1). Non-vacuous. Nits: the identification of wtrace with 'the Jones-Markov trace' is eq_wtrace_of_markov (MarkovTraceInstance.lean:194), outside the bundle -- cite it (thm:markov-trace-instance) in the proof's first paragraph; 'which is the Temperley-Lieb algebra' and 'rad is exactly the three-row part' rest on thm:hecke-radical-is-tl-kernel / traceRadicalIdeal_eq_ker -- add that link; the statement reuses A both for H_n/rad and for the QOU object in (C, A, tau), and writes varrho vs rho."
+      },
+      {
+        "field_hash": {
+          "md": "a477d4d0a3ca",
+          "ts": "211561548f8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:independent-review-2026-12-11-b8 at 2026-12-11T15:22:19.354Z (md hash 1791aba31e7c) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:independent-review-2026-12-11-b8",
+          "reviewed_at": "2026-12-11T15:22:19.354Z",
+          "md": "1791aba31e7c"
+        }
       }
     ],
     "proof-statement-integrity": [

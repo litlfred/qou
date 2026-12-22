@@ -2501,5 +2501,13 @@
       "contribution": "0.0",
       "compute_time_sec": 0
     }
-  ]
+  ],
+  "weight_family": "markov_y_lambda_convention_D",
+  "scriptFile": "chi_via_rust_lossless.py",
+  "scriptHash": "5ae0cc589f33",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "engine": "python",
+  "computedAt": "2026-12-16T07:31:26.337890+00:00",
+  "durationMs": 0
 }

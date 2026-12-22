@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:three-calibration-inputs",
+  proofs: ["prf:three-calibration-inputs-sketch"],
   title:
     "Exactly three calibration inputs: every observable factors through $m_e$, $m_\\pi$ and $q_0$",
   lean: {

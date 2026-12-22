@@ -60,6 +60,9 @@
             "site:repo-files",
             "site:simulations"
           ],
+          "finalSteps": [
+            "site:deploy-exclude"
+          ],
           "links": "report",
           "coverage": "report",
           "keep": [
@@ -74,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "bafe8d30d29450a121b1251e72ea40c1da2ee920",
+          "ref": "aea5b67467d5484df260d7d39c29d3613c926b68",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -98,9 +101,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "bafe8d30d29450a121b1251e72ea40c1da2ee920",
-              "evidence": "litlfred 2026-12-14T16:26Z tapped \"Yes, re-pin and merge #13049\" on the card \"Re-pin sci and cat-harness-tools in qou so #13049 can merge?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgHSpRiN9zPnTRsMFuaK4FRS) in the project thread \"Finish the cat-harness migration\". Brings folio-assistant-sci #293 (qou PDF skill forks become overlays), the Lean strangler skills and #301 (their slash commands)."
+              "on": "2026-12-18",
+              "ref": "aea5b67467d5484df260d7d39c29d3613c926b68",
+              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus) and at 18:35Z wrote \"merge all green and ready\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMEteeavqr8U2EHdzn38x6X6): merge the ready harness PRs, then repin qou to the new heads."
             }
           }
         }
@@ -111,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
+          "ref": "b89835a03542cf66c2974b729dc0f24be0fb8bd4",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -132,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
-              "evidence": "litlfred 2026-12-14T20:23Z tapped \"Yes, re-pin after 977 merges\" on the card \"Re-pin qou to core once PR 977 merges, so the bibliography page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgSJJPjABpCgzKnf1vCHNEUH) in the project thread \"Finish the library ingests blocking the site\", then 20:26Z \"Merge core PR 977\". Then 20:37Z tapped \"Merge 979, 980 and re-pin qou\" on the card \"Merge core PRs 979 and 980 and re-pin qou so the glossary page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgW8v6TmpiriEzCC3wLJhSz9). Brings folio-assistant-core #977 (the bibliography duplicate-key check is scoped to its layer, so qou and folio-assistant-sci may both hold codata-2022), #979 (a term defined in a table row is given that row) and #980 (a layer glossary page past 400 A-Z terms is split by first letter)."
+              "on": "2026-12-20",
+              "ref": "b89835a03542cf66c2974b729dc0f24be0fb8bd4",
+              "evidence": "litlfred tapped \"Yes, re-pin core to b89835a\" at 2026-12-20 15:41Z on the decision card \"Approve re-pinning qou to folio-assistant-core b89835a, recording your consent?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgGvgRyX1ocGYe6gitpHFiKF) in the QOU project thread \"Catch unresolved value tokens in rendering\": re-pin qou to folio-assistant-core b89835a (core PR 1000, the site stale-proof fix)."
             }
           }
         }
@@ -145,7 +148,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "1d6c7fa73a204f32915d69d9001369a566b8ce1c",
+          "ref": "000d2be12299f447a124a26727910e942a8e2db3",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -160,9 +163,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "1d6c7fa73a204f32915d69d9001369a566b8ce1c",
-              "evidence": "litlfred 2026-12-14T22:15Z said \"merge triangle prs\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgRKhCJnfUinbFh3C8i3JW2r), then 22:17Z tapped \"Re-pin both, then merge\" on the card \"Re-pin qou to the triangle-toggle fix in cat-harness-tools and cat-harness?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJDReMrk3RLhG5EhS4b1MN1) in the project thread \"Take over the swarm from the handover\". Brings cat-harness-tools #2666 and cat-harness #1507 (the contents-rail fold triangles are bigger, have 44px touch targets, and a row with no link toggles)."
+              "on": "2026-12-18",
+              "ref": "000d2be12299f447a124a26727910e942a8e2db3",
+              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus): merge the ready harness PRs, then repin qou to the new heads."
             }
           }
         }
@@ -173,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "20be2b2bc04ab990e3cc44889f4bf8e03ecd4cf8",
+          "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -191,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "20be2b2bc04ab990e3cc44889f4bf8e03ecd4cf8",
-              "evidence": "litlfred 2026-12-14T22:15Z said \"merge triangle prs\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgRKhCJnfUinbFh3C8i3JW2r), then 22:17Z tapped \"Re-pin both, then merge\" on the card \"Re-pin qou to the triangle-toggle fix in cat-harness-tools and cat-harness?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJDReMrk3RLhG5EhS4b1MN1) in the project thread \"Take over the swarm from the handover\". Brings cat-harness-tools #2666 and cat-harness #1507 (the contents-rail fold triangles are bigger, have 44px touch targets, and a row with no link toggles)."
+              "on": "2026-12-21",
+              "ref": "e3480bc1edcdaeb8d9df9d7dded8fafa324f9021",
+              "evidence": "litlfred 2026-12-21 00:59Z in the QOU project thread \"Slim previews\" (qou-uipv) tapped \"Yes, re-pin qou\" on the card \"Re-pin qou to cat-harness-tools e3480bc to get the file list?\" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqg6udmyyPpgPWFcs6SEnJt1P): re-pin to cat-harness-tools PR 2709 (preview share breakdown logging)."
             }
           }
         }

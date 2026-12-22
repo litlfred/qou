@@ -68,8 +68,9 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qbeta_t4_anchors import theta_t4  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 # Measured bar-odd-leak S values (inputs, from qbeta_t4_stokes3_crux_probe.py).
 S_MUON = mp.mpf("0.00968298")
@@ -83,11 +84,9 @@ KAPPA = mp.sqrt(3) / 4
 Q0 = None                        # bound to q_at(50) in main()
 A_OMEGA_LIT = 3                  # GGM literature value — used ONLY to reproduce T4
 
-# T4-inverted values, for the C0 control only. A_omega-conditioned.
-# T4-inverted values at the CORRECTED q0 (was 0.05894648 / 0.20323503 at the
-# superseded 1.11020). Still A_omega-conditioned; used for the C0 control only.
-THETA_T4_MUON = mp.mpf("0.058592016840059722")
-THETA_T4_PROTON = mp.mpf("0.20313250701827611")
+# T4-inverted values, for the C0 control only. A_omega-conditioned (derived in qbeta_t4_anchors).
+THETA_T4_MUON = theta_t4("muon")
+THETA_T4_PROTON = theta_t4("proton")
 
 
 def theta_p_sq(theta_mu_sq, L, r):

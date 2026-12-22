@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.Tactic
 
 /-!
@@ -241,59 +240,135 @@ end Involution
 
 section GLn
 
-/-! ### The `𝔤𝔩_n` data: Casimir = flip, and the KZ residues on `V^{⊗3}` -/
+/-! ### The `𝔤𝔩_n` data over `Module.End`: Casimir = flip, and the KZ residues on `V^{⊗3}` -/
 
-variable (K : Type*) [Field K] (n : ℕ)
+section EndRing
 
-/-- The permutation matrix of `σ`: column `j` is the basis vector `e_{σ j}`. -/
-def permMat {ι : Type*} [DecidableEq ι] (σ : ι → ι) : Matrix ι ι K :=
-  Matrix.of fun i j => if σ j = i then 1 else 0
+variable (R : Type*) [CommRing R]
 
-theorem permMat_mul {ι : Type*} [Fintype ι] [DecidableEq ι] (σ τ : ι → ι) :
-    permMat K σ * permMat K τ = permMat K (σ ∘ τ) := by
-  ext i j
-  simp [permMat, Matrix.mul_apply, Finset.sum_ite_eq', eq_comm]
+/-- The permutation endomorphism of `σ : ι → ι` on the free module `ι → R`: it sends the `j`-th
+coordinate basis vector `e_j` to `e_{σ j}`, i.e. `(permEnd R σ v) i = ∑ j, if σ j = i then v j else 0`. -/
+def permEnd {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : ι → ι) : Module.End R (ι → R) where
+  toFun v i := ∑ j : ι, if σ j = i then v j else 0
+  map_add' v w := by
+    funext i
+    simp only [Pi.add_apply]
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    split_ifs <;> simp
+  map_smul' c v := by
+    funext i
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, mul_ite, mul_zero, Finset.mul_sum]
 
-theorem permMat_mul_self {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : ι → ι)
-    (hσ : ∀ x, σ (σ x) = x) : permMat K σ * permMat K σ = 1 := by
-  rw [permMat_mul]
-  ext i j
-  simp [permMat, Matrix.one_apply, hσ, eq_comm]
+@[simp]
+theorem permEnd_apply {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : ι → ι) (v : ι → R) (i : ι) :
+    permEnd R σ v i = ∑ j : ι, if σ j = i then v j else 0 := rfl
 
-theorem single_apply' {ι : Type*} [DecidableEq ι] (a b i j : ι) :
-    (Matrix.single a b (1 : K) : Matrix ι ι K) i j = if a = i ∧ b = j then 1 else 0 := rfl
+theorem permEnd_id {ι : Type*} [Fintype ι] [DecidableEq ι] :
+    permEnd R (id : ι → ι) = 1 := by
+  apply LinearMap.ext; intro v; funext i
+  simp [permEnd]
 
-/-- The flip on `V ⊗ V`, `V = K^n`, as a matrix indexed by `Fin n × Fin n`. -/
-def flip2 : Matrix (Fin n × Fin n) (Fin n × Fin n) K := permMat K Prod.swap
+theorem permEnd_mul {ι : Type*} [Fintype ι] [DecidableEq ι] (σ τ : ι → ι) :
+    permEnd R σ * permEnd R τ = permEnd R (σ ∘ τ) := by
+  apply LinearMap.ext; intro v; funext i
+  simp only [Module.End.mul_apply, permEnd_apply, Function.comp_apply]
+  calc
+    ∑ k : ι, (if σ k = i then ∑ j : ι, (if τ j = k then v j else 0) else 0)
+        = ∑ k : ι, ∑ j : ι, if σ k = i then (if τ j = k then v j else 0) else 0 := by
+            refine Finset.sum_congr rfl fun k _ => ?_
+            split_ifs <;> simp
+    _ = ∑ j : ι, ∑ k : ι, if τ j = k then (if σ k = i then v j else 0) else 0 := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+          by_cases h1 : σ k = i <;> by_cases h2 : τ j = k <;> simp [h1, h2]
+    _ = ∑ j : ι, if σ (τ j) = i then v j else 0 := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          simp
 
-/-- The `𝔤𝔩_n` Casimir `Ω = ∑_{a,b} E_{ab} ⊗ E_{ba}` (trace form) on `V ⊗ V`. -/
-def casimir2 : Matrix (Fin n × Fin n) (Fin n × Fin n) K :=
-  ∑ a : Fin n, ∑ b : Fin n,
-    Matrix.kroneckerMap (· * ·) (Matrix.single a b (1 : K)) (Matrix.single b a (1 : K))
+theorem permEnd_mul_self {ι : Type*} [Fintype ι] [DecidableEq ι] (σ : ι → ι)
+    (hσ : ∀ x, σ (σ x) = x) : permEnd R σ * permEnd R σ = 1 := by
+  have hcomp : σ ∘ σ = id := funext hσ
+  rw [permEnd_mul, hcomp, permEnd_id]
 
-/-- **The `𝔤𝔩_n` Casimir on `V ⊗ V` is the flip.** -/
-theorem casimir_eq_flip : casimir2 K n = flip2 K n := by
-  ext ⟨i, j⟩ ⟨k, l⟩
-  simp only [casimir2, flip2, permMat, Matrix.sum_apply, Matrix.kroneckerMap_apply,
-    single_apply', Matrix.of_apply, Prod.swap_prod_mk, Prod.mk.injEq]
-  by_cases h1 : l = i <;> by_cases h2 : k = j <;>
-    (simp [h1, h2, ite_and, eq_comm]; try exact fun h => h1 h.symm)
+/-- Elementary endomorphism `E_{ab}` on `ι → R`, sending `v` to `(i ↦ if a = i then v b else 0)`. -/
+def elemEnd {ι : Type*} [DecidableEq ι] (a b : ι) : Module.End R (ι → R) where
+  toFun v i := if a = i then v b else 0
+  map_add' v w := by
+    ext i
+    simp only [Pi.add_apply]
+    split_ifs <;> simp
+  map_smul' c v := by
+    ext i
+    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+    split_ifs <;> simp
+
+@[simp]
+theorem elemEnd_apply {ι : Type*} [DecidableEq ι] (a b : ι) (v : ι → R) (i : ι) :
+    elemEnd R a b v i = if a = i then v b else 0 := rfl
+
+/-- Tensor (Kronecker) action `f ⊗ g` of endomorphisms `f ∈ End_R(ι → R)` and `g ∈ End_R(κ → R)`
+on `(ι × κ → R)`. -/
+def kronEnd {R : Type*} [CommRing R] {ι κ : Type*}
+    (f : Module.End R (ι → R)) (g : Module.End R (κ → R)) :
+    Module.End R (ι × κ → R) where
+  toFun v p := f (fun i' => g (fun k' => v (i', k')) p.2) p.1
+  map_add' v w := by
+    ext ⟨i, k⟩
+    have hg : (fun i' => g (fun k' => (v + w) (i', k')) k) =
+        (fun i' => g (fun k' => v (i', k')) k) + (fun i' => g (fun k' => w (i', k')) k) := by
+      ext i'
+      change g ((fun k' => v (i', k')) + (fun k' => w (i', k'))) k = _
+      rw [map_add]; rfl
+    rw [hg, map_add]; rfl
+  map_smul' c v := by
+    ext ⟨i, k⟩
+    have hg : (fun i' => g (fun k' => (c • v) (i', k')) k) =
+        c • (fun i' => g (fun k' => v (i', k')) k) := by
+      ext i'
+      change g (c • (fun k' => v (i', k'))) k = _
+      rw [map_smul]; rfl
+    rw [hg, map_smul]; rfl
+
+/-- The flip on `V ⊗ V`, `V = R^n`, as an endomorphism of `Fin n × Fin n → R`. -/
+def flip2 (n : ℕ) : Module.End R (Fin n × Fin n → R) := permEnd R Prod.swap
+
+/-- The `𝔤𝔩_n` Casimir `Ω = ∑_{a,b} E_{ab} ⊗ E_{ba}` (trace form) as an endomorphism of `V ⊗ V`. -/
+def casimir2 (n : ℕ) : Module.End R (Fin n × Fin n → R) :=
+  ∑ a : Fin n, ∑ b : Fin n, kronEnd (elemEnd R a b) (elemEnd R b a)
+
+/-- **The `𝔤𝔩_n` Casimir on `V ⊗ V` is the flip** (over any commutative ring `R`). -/
+theorem casimir_eq_flip (n : ℕ) : casimir2 R n = flip2 R n := by
+  apply LinearMap.ext; intro v; funext ⟨i, j⟩
+  simp only [casimir2, flip2, LinearMap.sum_apply, Finset.sum_apply, kronEnd,
+    LinearMap.coe_mk, AddHom.coe_mk, elemEnd_apply, permEnd_apply]
+  have hp : ∀ p : Fin n × Fin n, (p.swap = (i, j) ↔ p = (j, i)) :=
+    fun ⟨x, y⟩ => by simp [Prod.mk.injEq, and_comm]
+  calc
+    ∑ a : Fin n, ∑ b : Fin n, (if a = i then if b = j then v (b, a) else 0 else 0)
+        = ∑ a : Fin n, if a = i then (∑ b : Fin n, if b = j then v (b, a) else 0) else 0 := by
+            refine Finset.sum_congr rfl fun a _ => ?_
+            split_ifs <;> simp
+    _ = v (j, i) := by simp
+    _ = ∑ p : Fin n × Fin n, if p.swap = (i, j) then v p else 0 := by simp [hp]
 
 /-- The flip of the first two factors of `V^{⊗3}`. -/
-def swap12 (x : Fin n × Fin n × Fin n) : Fin n × Fin n × Fin n := (x.2.1, x.1, x.2.2)
+def swap12 (n : ℕ) (x : Fin n × Fin n × Fin n) : Fin n × Fin n × Fin n := (x.2.1, x.1, x.2.2)
 
 /-- The flip of the last two factors of `V^{⊗3}`. -/
-def swap23 (x : Fin n × Fin n × Fin n) : Fin n × Fin n × Fin n := (x.1, x.2.2, x.2.1)
+def swap23 (n : ℕ) (x : Fin n × Fin n × Fin n) : Fin n × Fin n × Fin n := (x.1, x.2.2, x.2.1)
 
-/-- `P₁₂` and `P₂₃` on `V^{⊗3}`. -/
-def P12 : Matrix (Fin n × Fin n × Fin n) (Fin n × Fin n × Fin n) K := permMat K (swap12 n)
-def P23 : Matrix (Fin n × Fin n × Fin n) (Fin n × Fin n × Fin n) K := permMat K (swap23 n)
+/-- `P₁₂` and `P₂₃` as endomorphisms of `V^{⊗3}` (`Fin n × Fin n × Fin n → R`). -/
+def P12 (n : ℕ) : Module.End R (Fin n × Fin n × Fin n → R) := permEnd R (swap12 n)
+def P23 (n : ℕ) : Module.End R (Fin n × Fin n × Fin n → R) := permEnd R (swap23 n)
 
-theorem P12_mul_self : P12 K n * P12 K n = 1 :=
-  permMat_mul_self K _ fun _ => rfl
+theorem P12_mul_self (n : ℕ) : P12 R n * P12 R n = 1 :=
+  permEnd_mul_self R _ fun _ => rfl
 
-theorem P23_mul_self : P23 K n * P23 K n = 1 :=
-  permMat_mul_self K _ fun _ => rfl
+theorem P23_mul_self (n : ℕ) : P23 R n * P23 R n = 1 :=
+  permEnd_mul_self R _ fun _ => rfl
+
+end EndRing
 
 /-- The coefficient sequence of `z · (A/z + B/(z−1)) = A − B ∑_{k≥1} z^k` at `z = 0`. -/
 def kzM0 {R : Type*} [Ring R] (A B : R) : ℕ → R
@@ -302,11 +377,12 @@ def kzM0 {R : Type*} [Ring R] (A B : R) : ℕ → R
 
 /-- **The three-point `𝔤𝔩_n` KZ system has a unique normalised formal solution at `z = 0`**
 (residue `A = ℏ P₁₂`) **and at `z = 1`** (residue `B = ℏ P₂₃`, after `w = 1 − z`, which swaps
-the roles of `A` and `B`), whenever `ℏ` is not rational. -/
-theorem kz_formal_solutions [CharZero K] (ℏ : K) (hℏ : ∀ r : ℚ, (r : K) ≠ ℏ) :
-    (∃! H : ℕ → Matrix (Fin n × Fin n × Fin n) (Fin n × Fin n × Fin n) K,
+the roles of `A` and `B`), in `End_K(V^{⊗3})`, whenever `ℏ` is not rational. -/
+theorem kz_formal_solutions (K : Type*) [Field K] [CharZero K] (n : ℕ)
+    (ℏ : K) (hℏ : ∀ r : ℚ, (r : K) ≠ ℏ) :
+    (∃! H : ℕ → Module.End K (Fin n × Fin n × Fin n → K),
         H 0 = 1 ∧ IsFormalGauge (kzM0 (ℏ • P12 K n) (ℏ • P23 K n)) H) ∧
-    (∃! H : ℕ → Matrix (Fin n × Fin n × Fin n) (Fin n × Fin n × Fin n) K,
+    (∃! H : ℕ → Module.End K (Fin n × Fin n × Fin n → K),
         H 0 = 1 ∧ IsFormalGauge (kzM0 (ℏ • P23 K n) (ℏ • P12 K n)) H) :=
   ⟨exists_unique_formalGauge _
       (nonResonant_smul_involution_of_irrational (K := K) _ (P12_mul_self K n) ℏ hℏ),

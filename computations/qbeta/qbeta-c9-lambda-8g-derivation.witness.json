@@ -128,5 +128,10 @@
    }
   },
   "needed_release_over_Lambda_on_ruled_unit": "0.565508234756"
- }
+ },
+ "engine": "python",
+ "computedAt": "2026-12-21T11:10:28.525176+00:00",
+ "scriptFile": "qbeta_c9_lambda_8g_derivation_probe.py",
+ "scriptHash": "2b22e3dc1e60",
+ "commitSha": "d97e48e675efa089c2d8b97ff78657eba2555d24"
 }

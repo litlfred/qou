@@ -747,7 +747,11 @@ theorem signs_of_orientation {R : Type*} [CommRing R] [LinearOrder R] [IsStrictO
     · simp only [iff_true]
       exact (lambda_above_sigma0 q a δ hq hδ).2.1
 
-/-- **The two signs are locked**: whatever the orientation `χ`, `0 < gmoχ ↔ Σ⁰ < Λ`. -/
+/-- **In the flavour order `u < d < s` the two signs are locked**: whatever the orientation `χ`,
+`0 < gmoχ ↔ Σ⁰ < Λ`. The lock depends on the flavour order: it fails in `u < s < d` and `s < u < d`
+(`MurphyOctetMiddleOrders.gmo_lock_fails_USD`, `gmo_lock_fails_SUD`). The order-independent
+statement is that the orientation alone fixes the order of `Λ` and `Σ⁰`
+(`MurphyOctetMiddleOrders.lambda_order_of_orientation`). -/
 theorem gmo_sign_iff_lambda_above_sigma0 {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] (χ : Bool) (q a δ : R) (hq : 1 < q) (hδ : 0 < δ) :
     0 < gmoχ χ q a δ ↔ massSigma0χ χ q a a (a + δ) < massLambdaχ χ q a a (a + δ) := by

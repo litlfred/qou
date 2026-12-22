@@ -88,8 +88,12 @@ _COMP = _HERE.parent
 for _p in (str(_COMP), str(_COMP / "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
-from _precision import set_compute_dps  # noqa: E402
-from codata_constants import (
+from _precision import set_compute_dps, fmt_datum  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+set_compute_dps(85)
+
+from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
@@ -100,15 +104,17 @@ try:  # P30 provenance stamp; optional so a bare container still runs
 except ImportError:  # pragma: no cover
     from witness_base import WitnessBuilder as _WitnessBuilder
 
-set_compute_dps()
-
 TRIANGLE_W = _COMP / "binding-triangle-3body-cluster.witness.json"
 CHIRAL_W = _COMP / "chirality-weighted-3body-cluster.witness.json"
 STRUCT_W = _COMP / "structured-combiner-and-triangle.witness.json"
 
 # AME2020 binding energies, as the source probes define them.
-AME = {"T": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION}
-B2 = AME_B_DEUTERON_MEV_VALIDATION
+AME_SIG = {"T": 8, "3He": 9}
+AME = {
+    "T": mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+    "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+}
+B2 = mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8))
 ATOMS = ["T", "3He"]
 CANONICAL_CONV = "bring_color_weighted (canonical, R3)"
 
@@ -289,8 +295,8 @@ def main() -> int:
         ],
         "parameters": {
             "b3_definition": "AME(A=3) - 3 * B(2H)",
-            "B2_MeV": str(B2),
-            "AME_MeV": {a: str(AME[a]) for a in ATOMS},
+            "B2_MeV": fmt_datum(B2, 8),
+            "AME_MeV": {a: fmt_datum(AME[a], AME_SIG[a]) for a in ATOMS},
             "free_parameters": 0,
         },
         "data": {
@@ -324,18 +330,16 @@ def main() -> int:
         "durationMs": int((_time.monotonic() - _T0) * 1000),
     }
     dest = _COMP / "b3-charge-decomposition-a3.witness.json"
-    with dest.open("w") as fh:
-        # P30: add the staleness provenance (scriptHash / commitSha /
-        # engine) that a hand-rolled dump cannot get from build().
-        _WitnessBuilder.stamp_staleness_metadata(
-            out, script_path=__file__, engine="python",
-            q0_anchor=False,
-            q0_anchor_reason=(
-                "the producer performs no q0-dependent computation "
-                "(zero q_parameter / q_at / Q_50_DIGIT references)"),
-        )
-        json.dump(out, fh, indent=1)
-        fh.write("\n")
+    # P30: add the staleness provenance (scriptHash / commitSha /
+    # engine) that a hand-rolled dump cannot get from build().
+    _WitnessBuilder.stamp_staleness_metadata(
+        out, script_path=__file__, engine="python",
+        q0_anchor=False,
+        q0_anchor_reason=(
+            "the producer performs no q0-dependent computation "
+            "(zero q_parameter / q_at / Q_50_DIGIT references)"),
+    )
+    atomic_write_json(dest, out, indent=1)
     print(f"\n  wrote {dest.relative_to(_COMP.parent)}")
     return 0
 

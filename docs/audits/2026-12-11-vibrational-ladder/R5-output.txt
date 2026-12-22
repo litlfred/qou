@@ -1,0 +1,2 @@
+R5a q0^2 x=0.00060 H2 miss +4458.3 % OH miss +3654.8 % D2 obs 0.01984 miss +3180.2 %
+R5b q0^10 x=0.01512 H2 miss +82.3 % OH miss +50.2 % D2 obs 0.01984 miss +31.2 %

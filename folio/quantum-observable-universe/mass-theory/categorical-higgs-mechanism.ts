@@ -5,7 +5,7 @@ export default conjecture({
   lean: { ref: "qou:QOU.BraidsAndKnots.CategoricalHiggsMechanism" },
   title:
     "Categorical Higgs mechanism: Goldstone-eating as topological linking",
-  uses: ["conj:weinberg-angle-categorical"],
+  uses: ["conj:weinberg-angle-categorical", "ident:electroweak-higgs-torus-link-triplet"],
   tags: [
     "tier:S",
     "higgs-mechanism",

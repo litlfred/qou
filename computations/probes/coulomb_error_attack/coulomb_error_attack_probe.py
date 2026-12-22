@@ -591,6 +591,6 @@ for name, ok in CHECKS:
 print(f"{npass}/{len(CHECKS)} checks")
 out["checks"] = [{"name": n, "pass": ok} for n, ok in CHECKS]
 (HERE / "coulomb-error-attack.witness.json").write_text(json.dumps(
-    q0_stamped({"schema": "qou-probe-witness", "producer": "coulomb_error_attack_probe.py", "issue": 10973,
+    q0_stamped({"schema": "qou-probe-witness", "scriptFile": "coulomb_error_attack_probe.py", "issue": 10973,
      "q0": Q_50_DIGIT_STR, "dps": DPS, "data": out}, "proton"), indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
 sys.exit(0 if npass == len(CHECKS) else 1)

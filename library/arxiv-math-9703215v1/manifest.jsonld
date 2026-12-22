@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-9703215v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-math-9703215v1",
+  "contains": [
+    "library/arxiv-math-9703215v1/sections/sec-front-matter",
+    "library/arxiv-math-9703215v1/sections/sec-000",
+    "library/arxiv-math-9703215v1/sections/sec-001",
+    "library/arxiv-math-9703215v1/sections/sec-002",
+    "library/arxiv-math-9703215v1/sections/sec-003",
+    "library/arxiv-math-9703215v1/sections/sec-004"
+  ],
+  "provenance": "ingested",
+  "meta": {
+    "doc_id": "arxiv-math-9703215v1",
+    "source_file": "math-9703215.pdf",
+    "source_sha256": "9bb4ca7a68f52ea448ad49355f0b5d323ad284fea8b0afa0ea6773baf1e84f18",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

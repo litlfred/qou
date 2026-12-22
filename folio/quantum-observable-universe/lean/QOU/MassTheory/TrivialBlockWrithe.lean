@@ -1,4 +1,4 @@
-import Mathlib.Algebra.GroupWithZero.Units.Lemmas
+import Mathlib.Algebra.Ring.Units
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Tactic
 
@@ -48,19 +48,21 @@ draft PR #4584) — that is a forward reference for the reader, not a dependency
 
 namespace QOU.MassTheory.TrivialBlockWrithe
 
-variable {R : Type*} [DivisionRing R]
+variable {R : Type*} [Ring R]
 
 /-- Writhe of a braid word = sum of the crossing signs. -/
 def writhe (w : List ℤ) : ℤ := (w.map Int.sign).sum
 
 /-- Character of the **trivial** ($[n]$) 1-dim Hecke block on a braid word:
 each positive crossing contributes `q`, each negative `q⁻¹` (= `q ^ sign`). -/
-def chiTrivial (q : R) (w : List ℤ) : R := (w.map (fun g => q ^ (Int.sign g))).prod
+def chiTrivial (q : Rˣ) (w : List ℤ) : R :=
+  (w.map (fun g => ((q ^ (Int.sign g) : Rˣ) : R))).prod
 
 /-- Character of the **sign** ($[1^n]$) 1-dim Hecke block on a braid word:
 each generator maps to the second Hecke eigenvalue `-q⁻¹`, so the letter
 contributes `(-q⁻¹) ^ sign`. -/
-def chiSign (q : R) (w : List ℤ) : R := (w.map (fun g => (-q⁻¹) ^ (Int.sign g))).prod
+def chiSign (q : Rˣ) (w : List ℤ) : R :=
+  (w.map (fun g => (((-q⁻¹ : Rˣ) ^ (Int.sign g) : Rˣ) : R))).prod
 
 @[simp] theorem writhe_nil : writhe ([] : List ℤ) = 0 := rfl
 
@@ -70,36 +72,35 @@ def chiSign (q : R) (w : List ℤ) : R := (w.map (fun g => (-q⁻¹) ^ (Int.sign
 
 /-- **Trivial-block character is a writhe monomial:** `χ_triv(β) = q ^ writhe(β)`.
 The falsifiable content — a 1-dim block sees *only* the writhe, not the braid's
-internal structure. Proved by list induction + `zpow_add₀` (needs `q ≠ 0`). -/
-theorem chi_trivial_eq_q_zpow_writhe (q : R) (hq : q ≠ 0) (w : List ℤ) :
-    chiTrivial q w = q ^ (writhe w) := by
+internal structure. Proved by list induction + `zpow_add` on `Rˣ`. -/
+theorem chi_trivial_eq_q_zpow_writhe (q : Rˣ) (w : List ℤ) :
+    chiTrivial q w = ((q ^ (writhe w) : Rˣ) : R) := by
   induction w with
   | nil => simp [chiTrivial]
   | cons a t ih =>
       unfold chiTrivial at ih ⊢
-      rw [List.map_cons, List.prod_cons, ih, writhe_cons, zpow_add₀ hq]
+      rw [List.map_cons, List.prod_cons, ih, writhe_cons, zpow_add, Units.val_mul]
 
 /-- **Sign-block character is a writhe monomial:** `χ_sign(β) = (-q⁻¹) ^ writhe(β)`. -/
-theorem chi_sign_eq_negqinv_zpow_writhe (q : R) (hq : q ≠ 0) (w : List ℤ) :
-    chiSign q w = (-q⁻¹) ^ (writhe w) := by
-  have hne : (-q⁻¹ : R) ≠ 0 := by simpa using inv_ne_zero hq
+theorem chi_sign_eq_negqinv_zpow_writhe (q : Rˣ) (w : List ℤ) :
+    chiSign q w = (((-q⁻¹ : Rˣ) ^ (writhe w) : Rˣ) : R) := by
   induction w with
   | nil => simp [chiSign]
   | cons a t ih =>
       unfold chiSign at ih ⊢
-      rw [List.map_cons, List.prod_cons, ih, writhe_cons, zpow_add₀ hne]
+      rw [List.map_cons, List.prod_cons, ih, writhe_cons, zpow_add, Units.val_mul]
 
 /-- **The prune.** On a writhe-balanced braid (`writhe w = 0`) the trivial-block
 character collapses to `1`, independent of `q`: a balanced baryon braid carries
 no generation information in its trivial block. -/
-theorem chi_trivial_writhe_zero (q : R) (hq : q ≠ 0) (w : List ℤ)
+theorem chi_trivial_writhe_zero (q : Rˣ) (w : List ℤ)
     (hw : writhe w = 0) : chiTrivial q w = 1 := by
-  rw [chi_trivial_eq_q_zpow_writhe q hq w, hw, zpow_zero]
+  rw [chi_trivial_eq_q_zpow_writhe q w, hw, zpow_zero, Units.val_one]
 
 /-- Likewise the sign block collapses to `1` at writhe 0. -/
-theorem chi_sign_writhe_zero (q : R) (hq : q ≠ 0) (w : List ℤ)
+theorem chi_sign_writhe_zero (q : Rˣ) (w : List ℤ)
     (hw : writhe w = 0) : chiSign q w = 1 := by
-  rw [chi_sign_eq_negqinv_zpow_writhe q hq w, hw, zpow_zero]
+  rw [chi_sign_eq_negqinv_zpow_writhe q w, hw, zpow_zero, Units.val_one]
 
 /-- The **Borromean baryon** $(\sigma_1\sigma_2^{-1})^3$ has writhe `0`: three
 positive `σ₁` (letter `1`) and three negative `σ₂⁻¹` (letter `-2`). Concrete,
@@ -108,10 +109,10 @@ theorem writhe_borromean : writhe [1, -2, 1, -2, 1, -2] = 0 := by decide
 
 /-- Both 1-dim block characters of the Borromean baryon are pinned to `1` — the
 generation hierarchy provably cannot come from these blocks' ratio. -/
-theorem borromean_1dim_blocks_trivial (q : R) (hq : q ≠ 0) :
+theorem borromean_1dim_blocks_trivial (q : Rˣ) :
     chiTrivial q [1, -2, 1, -2, 1, -2] = 1 ∧
     chiSign q [1, -2, 1, -2, 1, -2] = 1 :=
-  ⟨chi_trivial_writhe_zero q hq _ writhe_borromean,
-   chi_sign_writhe_zero q hq _ writhe_borromean⟩
+  ⟨chi_trivial_writhe_zero q _ writhe_borromean,
+   chi_sign_writhe_zero q _ writhe_borromean⟩
 
 end QOU.MassTheory.TrivialBlockWrithe

@@ -121,7 +121,7 @@ def main(argv):
         certified.append({"V_star": vstar, "crossing_cut": max(cmax_cert, 15),
                           "note": "twist knots with Q>=200 (c>=15) and volume <= V* have c <= crossing_cut"})
     out = {
-        "producer": "computations/probes/twist_filling_horn/twist_filling_horn.py",
+        "scriptFile": "computations/probes/twist_filling_horn/twist_filling_horn.py",
         "inputs": "exact: filling polynomial, Bloch–Wigner, Q=((2c-3)^2+1)/4; no measured values",
         "pi4_over_12": mp.nstr(mp.pi ** 4 / 12, 15),
         "proved": "Lean TwistFillingNZ.nzDeficit_twist: |4G - V - pi^2/Q| <= 2500/Q^2 for Q >= 200",

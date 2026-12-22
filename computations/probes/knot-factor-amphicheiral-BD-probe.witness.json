@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-24T14:27:40.341208+00:00",
-  "commitSha": "e5177adffbb4210ff87a053d400eb13b1d47f6f7",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-19T05:05:06.623432+00:00",
+  "commitSha": "342af87df4e1d746a0e0f086b4596f0fed016a3f",
   "assertions": [
     {
       "name": "chi_21_values_computed",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 11,
   "computation": "knot-factor-amphicheiral-BD-probe",
   "scriptFile": "knot_factor_amphicheiral_BD_probe.py",
   "scriptHash": "305cc11cfe61",
-  "scriptCommitSha": "789481516761c41a7310863b11172b81af3b6707",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,13 +45,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "e114ae83ee1a611f"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -70,7 +72,7 @@
   "data": {
     "option_B_markov_amphicheirality": {
       "test": "χ_(2,1)(β) =? χ_(2,1)(β*)  ↔  β ~_H β*",
-      "numeric_difference_at_q0": 5.4334074472960274e-71,
+      "numeric_difference_at_q0": 1.8111358157653425e-71,
       "markov_amphicheiral_at_q0": true,
       "interpretation": "If markov_amphicheiral_at_q0 is true, 4_1 IS Markov-amphicheiral.  Corollary's framework survives via option B (sum-of-positive-squares formula a_K = Σ_λ w_λ · (χ_λ(β)/χ_λ(𝟏))²; no sign flip required).  If false, 4_1 is NOT Markov-amphicheiral and the corollary's 4_1 application is structurally wrong."
     },
@@ -79,5 +81,7 @@
       "value_at_q0": 2.0,
       "interpretation": "If 4_1 is Markov-amphicheiral (β* ~ β), then χ_(2,1)(β·β*) = χ_(2,1)(β²) by trace cyclicity of conjugation.  The Gram-pairing form gives a_K = Σ_λ w_λ · χ_λ(β·β*) / χ_λ(𝟏) — this is the right structural starting point per prop:knot-factor-spectral-derivation."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

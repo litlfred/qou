@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gavrilik2004-cabibbo",
+  "type": "article",
+  "title": "Quantum groups and Cabibbo mixing",
+  "author": [
+    {
+      "family": "Gavrilik",
+      "given": "A. M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/hep-ph/0401086",
+  "note": "VERIFIED 2026-12-18 by web search (SM-conditional S2 dossier docs/audits/2026-12-18-sm-conditional-vud-ga.md): title, author and arXiv id hep-ph/0401086 (January 2004) from the arXiv abstract page; no journal reference listed. Quantum-group flavour symmetry for baryon masses with the deformation parameter linked to the Cabibbo angle. Light ingest: abstract read."
+}

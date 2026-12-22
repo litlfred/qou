@@ -1,0 +1,64 @@
+{
+  "computation": "koide-central-entropy-quark-probe",
+  "description": "Koide quotient Q for quark triples (comparison) vs the 2/3 that maximum central entropy would force",
+  "scriptFile": "computations/probes/sm_closure/koide_central_entropy_quark_probe.py",
+  "scriptHash": "23793fb059ef",
+  "comparison_boundary_inputs": {
+    "quark_sets": {
+      "pdg2024_mixed": {
+        "source": "PDG 2024 quark summary: u,d,s MSbar(2 GeV); c MSbar(m_c); b MSbar(m_b); t pole (direct)",
+        "up": [
+          "2.16",
+          "1273.0",
+          "172570"
+        ],
+        "down": [
+          "4.70",
+          "93.5",
+          "4183"
+        ]
+      },
+      "huang_zhou_2021_mz": {
+        "source": "Huang & Zhou, running masses at mu = M_Z, PRD 103 (2021) 035011, arXiv:2009.04851, Table",
+        "up": [
+          "1.23",
+          "620",
+          "168260"
+        ],
+        "down": [
+          "2.67",
+          "53.16",
+          "2839"
+        ]
+      }
+    },
+    "leptons": {
+      "source": "CODATA 2022 lepton masses (comparison)",
+      "lep": [
+        "0.51099895069",
+        "105.6583755",
+        "1776.93"
+      ]
+    }
+  },
+  "data": {
+    "rows": {
+      "pdg2024_mixed": {
+        "source": "PDG 2024 quark summary: u,d,s MSbar(2 GeV); c MSbar(m_c); b MSbar(m_b); t pole (direct)",
+        "Q_up": "0.84879354757605578995781547129543110719907491936499328788638",
+        "Q_down": "0.731287576827171472085160890274476265799141189632938465383764"
+      },
+      "huang_zhou_2021_mz": {
+        "source": "Huang & Zhou, running masses at mu = M_Z, PRD 103 (2021) 035011, arXiv:2009.04851, Table",
+        "Q_up": "0.887569231318732778158780398436171010650395876457180444828593",
+        "Q_down": "0.748065054803140297852955860190383279493835368054360472548935"
+      }
+    },
+    "Q_leptons": "0.666664463402636702938278624889242458493304246196297054213736",
+    "two_thirds": "0.666666666666666666666666666666666666666666666666666666666667",
+    "P3_both_quark_Q_above_0p7_in_every_set": true,
+    "sets_with_both_within_2pct_of_two_thirds": []
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "broadhurst-kataev-tarasov1993",
+  "type": "article-journal",
+  "title": "Analytical on-shell QED results: 3-loop vacuum polarization, 4-loop $\\beta$-function and the muon anomaly",
+  "author": [
+    {
+      "family": "Broadhurst",
+      "given": "D. J."
+    },
+    {
+      "family": "Kataev",
+      "given": "A. L."
+    },
+    {
+      "family": "Tarasov",
+      "given": "O. V."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "298",
+  "issue": "3-4",
+  "page": "445-452",
+  "issued": {
+    "date-parts": [
+      [
+        1993,
+        1
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(93)91849-I",
+  "URL": "https://arxiv.org/abs/hep-ph/9210255",
+  "note": "Fields verified 2026-12-18 against arXiv:hep-ph/9210255v1 and the Crossref record."
+}

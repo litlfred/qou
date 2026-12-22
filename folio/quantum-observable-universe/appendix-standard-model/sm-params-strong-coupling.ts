@@ -10,6 +10,10 @@ export default prose({
   cites: [
     "caswell1974",
     "chetyrkin-kniehl-steinhauser1997",
+    "celmaster-gonsalves1979",
+    "deur-brodsky-deteramond2015",
+    "deur-brodsky-deteramond2016",
+    "gardi-grunberg-karliner1998",
   ],
   tags: [
     "appendix",
@@ -27,6 +31,12 @@ export default prose({
     status: "experimental",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Relabelled Selected by owner card 2026-12-18 ('Open a PR that relabels alpha_s as Selected and adds the missing citations?', option 'Yes, open the PR'). Sources: docs/audits/2026-12-17-accuracy-conditional-rows-audit.md row 630 (measured m_c, m_b thresholds; dressed arm shown; 2L/4L midpoint) and the thread 'Attack the alpha_s conditional' (threshold sensitivity 1/(3 pi) per heavy quark; scheme lemma ln(Lambda'/Lambda) = 6k/b0; the reflection factor is a reading taken from the muon sector).",
+    },
     {
       kind: "status",
       date: "2026-12-09",

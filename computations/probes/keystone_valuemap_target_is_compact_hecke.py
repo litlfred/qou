@@ -78,7 +78,7 @@ from q_parameter import Q_MP  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 set_compute_dps()
 # q0 comes from the pin table, never a literal. This held
@@ -122,7 +122,7 @@ def scan_murakami():
 
 
 def run():
-    out = {"q0": float(Q0)}
+    out = {"q0": fmt(Q0)}
 
     # FACT 1 — the target IS the compact Hecke quantum-dimension vector
     dq = {

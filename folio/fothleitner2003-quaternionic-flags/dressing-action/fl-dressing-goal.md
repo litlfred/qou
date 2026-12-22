@@ -1,0 +1,1 @@
+Our goal of this section is to relate the orbits of the dressing action with the tetraplectic leaves of the group $\mathrm{Sp}(n)$. Notice that we have restricted the usual dressing action to $\mathcal{R}\mathcal{U}$ since we will be only concerned with $\mathcal{R}\mathcal{U}$ orbits of the dressing action in the remainder. Finally, we can state the main result of this section.

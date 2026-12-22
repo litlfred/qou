@@ -7,14 +7,14 @@ import QOU.StandardModel.StrongCPNearestNeighborSU3
 set_option autoImplicit false
 
 /-!
-# Folio Block Lean Witness — `conj:strong-cp-nearest-neighbor-su3-coupling`
+# Folio Block Lean Witness — `ident:strong-cp-nearest-neighbor-su3-coupling`
 
-Links [`conj:strong-cp-nearest-neighbor-su3-coupling`](strong-cp-nearest-neighbor-su3-coupling.md)
+Links [`ident:strong-cp-nearest-neighbor-su3-coupling`](strong-cp-nearest-neighbor-su3-coupling.md)
 to the Stage-`T2` zero-instance hypothesis carrier
 [`QOU.StandardModel.StrongCPNearestNeighborSU3.StrongCPNearestNeighborSU3Class`](../lean/QOU/StandardModel/StrongCPNearestNeighborSU3.lean)
 together with its constructive `ℤ` non-vacuity witness (`0` global instances).
 
--- Ref: [leitner2026] conj:strong-cp-nearest-neighbor-su3-coupling — content block
+-- Ref: [leitner2026] ident:strong-cp-nearest-neighbor-su3-coupling — content block
 -/
 
 namespace QOU.StandardModel.StrongCPNearestNeighborSU3CouplingBlock

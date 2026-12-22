@@ -5,18 +5,21 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-knot-indexed-convolution-grid-hoefsmit",
+  "@id": "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid-hoefsmit",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:knot-indexed-convolution-grid-hoefsmit",
-  "kind": "conjecture",
+  "label": "prop:knot-indexed-convolution-grid-hoefsmit",
+  "kind": "proposition",
   "title": "Placement of the Hoefsmit pairing at depth 0 of the bi-filtration grid",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-knot-indexed-convolution-grid",
     "papers/quantum-observable-universe/blocks/def-hq-bi-filtration",
     "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-knot-indexed-convolution-grid-hoefsmit"
   ],
   "cites": [
     "references/hoefsmit1974"
@@ -28,6 +31,7 @@
     "hoefsmit",
     "seminormal-form"
   ],
+  "leanRef": "qou:QOU.BraidKnot.SeminormalRationalField.ratData",
   "text": "knot-indexed-convolution-grid-hoefsmit.md",
   "provenance": "authored"
 }

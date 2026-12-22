@@ -50,6 +50,7 @@ import sys
 from pathlib import Path
 
 import mpmath as mp
+from q_parameter import Q_MUON_50_DIGIT_STR  # noqa: E402
 from qou_substrate.precision import fmt  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -79,7 +80,7 @@ def _agreement_rtol_for(working_dps: int) -> mp.mpf:
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
 # AGREEMENT_RTOL is set in `main()` from the active `mp.mp.dps` so a
 # higher-precision rerun of this script automatically tightens the
@@ -140,8 +141,8 @@ def main() -> int:
         if isinstance(r, dict) and "tr_M_q0_numerical_60dps" in r
     }
 
-    q_0 = mp.mpf(str(atomic.parameters.get("q_0", "1.1099785955573347")))
-    mp.mp.dps = 70  # work above the 60 dps interpolate precision
+    q_0 = mp.mpf(str(atomic.parameters.get("q_0", Q_MUON_50_DIGIT_STR)))
+    set_compute_dps(85)  # work well above the 60 dps interpolate precision
     # Tie tolerance to the active precision (Gemini #472 medium).
     global AGREEMENT_RTOL
     AGREEMENT_RTOL = _agreement_rtol_for(mp.mp.dps)

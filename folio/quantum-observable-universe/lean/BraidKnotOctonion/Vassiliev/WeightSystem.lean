@@ -28,7 +28,6 @@ independent of the exact 4T encoding (module docstring of
 
 namespace QOU.KnotTheory.Vassiliev
 
-open scoped Classical
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 

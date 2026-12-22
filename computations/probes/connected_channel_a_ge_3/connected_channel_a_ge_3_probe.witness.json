@@ -1,6 +1,6 @@
 {
  "schema": "witness/v1",
- "producer": "computations/probes/connected_channel_a_ge_3/connected_channel_a_ge_3_probe.py",
+ "scriptFile": "computations/probes/connected_channel_a_ge_3/connected_channel_a_ge_3_probe.py",
  "computation": "connected-channel-a-ge-3",
  "audit_only": true,
  "free_parameters": 0,

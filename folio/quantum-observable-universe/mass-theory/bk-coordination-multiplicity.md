@@ -7,7 +7,7 @@ $\mathrm{Vol}({}^3\mathrm{H}) > \mathrm{Vol}({}^3\mathrm{He})$ with no fit — w
 multiplicity $M_n(A)$ was left open. The crossing/coordination structure of
 $\mathcal{B}_K$ supplies a topological reading of $M_n(A)$.
 
-## The multiplicity read off the crossing/coordination structure
+**The multiplicity read off the crossing/coordination structure**
 
 Write the **per-nucleon coordination number** $z(A) = A-1$ (the number of nucleon–nucleon
 bonds incident to one nucleon in the fully coordinated cluster) and the **total bond
@@ -63,7 +63,7 @@ complementary to the bar-even mass self-weight $\mathrm{lw}$. The deuteron Hopf 
 ($\mathrm{lk} = z = 1$) is the boundary where the two invariants coincide; they diverge at
 $A \geq 3$, where only the coordination count is non-vanishing.
 
-## Extension: $\alpha$-cluster coordination for $A > 4$
+**Extension: $\alpha$-cluster coordination for $A > 4$**
 
 The heavier magic nuclei ${}^{16}\mathrm{O}$ and ${}^{40}\mathrm{Ca}$ are not single
 hyperbolic links but $\alpha$-conjugate clusters. The coordination principle lifts one

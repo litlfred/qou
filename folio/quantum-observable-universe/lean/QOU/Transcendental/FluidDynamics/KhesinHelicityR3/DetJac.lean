@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T3 det_jac
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 theorem det_jac (ψ : E3 → E3) (y : E3) : (jac ψ y).det = (fderiv ℝ ψ y).det :=

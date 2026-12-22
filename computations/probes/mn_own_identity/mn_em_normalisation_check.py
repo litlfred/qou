@@ -1,6 +1,13 @@
 """Pre-registered PREREGISTRATION-em-normalisation.md: exact check that the strand-charge reading
 (degreeZero_values, k1 = 0, k2 = alpha) and the weight-block reading give the same insertion;
 E_n - E_p = -(alpha/3) M_QCD with M_QCD = m_p + 12 m_e from the canonical facade. mpmath 60 dps."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, sympy as sp, mpmath as mp, sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from qou_substrate import constants as C
@@ -30,4 +37,4 @@ out = {"preregistration": "PREREGISTRATION-em-normalisation.md",
   "alpha_q0": mp.nstr(alpha, 25), "canonical_m_p_MeV": mp.nstr(mp_mev, 20),
   "M_QCD_MeV": mp.nstr(M_QCD, 20), "E_n_minus_E_p_MeV": mp.nstr(E, 20),
   "alpha_at_q=1": "1/90", "E_over_M_QCD_at_q=1": "-1/270"}
-s_ = json.dumps(out, indent=1); print(s_); open(__file__.replace('.py', '.out.json'), 'w').write(s_ + "\n")
+s_ = json.dumps(out, indent=1, default=_mpf_strict_json_default); print(s_); open(__file__.replace('.py', '.out.json'), 'w').write(s_ + "\n")

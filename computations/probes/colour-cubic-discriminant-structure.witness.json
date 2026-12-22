@@ -1,15 +1,15 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T15:21:35.388869+00:00",
-  "commitSha": "607fa41877ecf00f1a0bfb9a85e8cd21594a50a3",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-20T22:16:36.529629+00:00",
+  "commitSha": "49b9f3067e7cf5cc9c02daa041ca18a289d5f370",
   "assertions": [],
   "allPassed": true,
   "durationMs": 0,
   "computation": "colour-cubic-discriminant-structure",
   "scriptFile": "colour_cubic_discriminant_structure_probe.py",
-  "scriptHash": "67e2fe7967b7",
-  "scriptCommitSha": "b66bb4547db13638c8099f077e34464f80e426d1",
+  "scriptHash": "7a689e7aba90",
+  "scriptCommitSha": "d94c115652ddbb4ac3c490092fe22eaa0546b67b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +17,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
+    "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

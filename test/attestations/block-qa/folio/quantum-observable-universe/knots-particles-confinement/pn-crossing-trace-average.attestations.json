@@ -42,6 +42,24 @@
         "reviewed_sha": "cd4f9fce8f0d5b80006ab6707c6150c97a1e8ecd",
         "evidence": "Only change is in the reading after the statement: the link on 'atom' becomes the inline gloss 'the closure of the atomic braid'. Statement unchanged.",
         "notes": "Re-review after PR #14451 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "6b035ae9bb1d",
+          "ts": "428f4699f1ca",
+          "lean": "d544ceb7dd7c",
+          "lean_statement": "c608f1e4fbd5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15034",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T22:39:20.511Z",
+        "reviewed_sha": "f55d2540d07f89b37bb5a2690e62441b89245029",
+        "evidence": "Changes in #15034: uses[] def:atom-knot -> def:atom-word, and the reading paragraph after the statement now says a pn pair is one crossing whose sign is averaged, so the atom is an atom word, the mean of its branch links, not a single closed braid. The italic lemma statement, the proof and pn-crossing-trace-average.lean are unchanged; the new reading is what the lemma (2 tr(b m b') = tr(b sigma b') + tr(b sigma^-1 b')) says. Prior pass stands.",
+        "notes": "Re-review after PR #15034 (atom knot -> atom word), merged as f55d2540d. Reviewer did not author #15034. Diff read with git diff f55d2540d^1..f55d2540d."
       }
     ]
   }
