@@ -1,6 +1,5 @@
 ---
 # qou-dk0e
-$schema: bean/1.0.0
 title: Formalise geckpfeiffer2000 in Lean (cor:lr-tensor-character-bridge, provedIn)
 status: in-progress
 type: task
@@ -10,7 +9,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-22T11:34:52Z
+updated_at: 2026-12-22T12:07:59Z
 parent: qou-pcit
 ---
 
@@ -33,3 +32,8 @@ Lean proves the statement geckpfeiffer2000 gives at the locator above, in the fo
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed: the character of a product of parabolic factors as a sum of products of characters, from matrix units.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Lane 2: proved in Lean over any field with q not a root of unity (BraidKnotOctonion/HeckeParabolicCharacter.lean: hecke_char_parabolic, _unique, _consecutive; MathlibExt/SplitRestriction.lean, any commutative ring). Axioms propext, Classical.choice, Quot.sound only. Block lr-tensor-character-bridge has a written proof and no longer cites. On branch lane2-markov-weights, waiting for a pull request; stays in progress until merged.
