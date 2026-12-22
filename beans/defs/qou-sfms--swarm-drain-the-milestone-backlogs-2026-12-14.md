@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T12:56:09Z
+updated_at: 2026-12-22T13:29:39Z
 parent: qou-swrm
 ---
 
@@ -437,3 +437,6 @@ Closed with evidence: gm4q, qou-o922, qou-nro6, qou-fjpw. Merged: #17205 (qou-vf
 
 
 - 2026-12-22 drum thread: claimed qou-hjsc.
+
+
+- 2026-12-22 drum thread: qou-hjsc proved (card posted); qou-gru6 already closed; qou-puex steps 1–2 done (card posted).

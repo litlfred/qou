@@ -9,7 +9,7 @@ tags:
     - formalisation
     - braids-and-knots
 created_at: 2026-12-11T20:24:19Z
-updated_at: 2026-12-22T13:11:49Z
+updated_at: 2026-12-22T13:29:38Z
 parent: qou-rtxm
 ---
 
@@ -21,3 +21,6 @@ Owner ruling 2026-12-11 (Formalise now). QOU/BraidsAndKnots/QCasimirExistsRing.l
 
 
 - 2026-12-22: claimed by the drum thread (session_01Qmmkt5LeXbk4ouGh7HoCAR). Increments: V_j, then simplicity, then classification.
+
+
+- 2026-12-22 drum thread: steps 1–2 are done on branch claude/qou-puex-uqsl2-simple. They are added to QOU/LiftingDescent/UqSl2Bialgebra.lean; a new file under QOU/ would trip the pre-transcription ratchet. `rep q c n hc` is V_n over a commutative ring with c(q − q⁻¹) = 1. `rep_surjective` gives Uq ↠ End(V_n) when [1..n] are units. Axioms are standard and the strangler diff is clean. Owner card posted. Step 3 (classification) needs field-level arguments (weight vectors, nilpotence of E). The base-ring and pre-transcription ratchets constrain where it can go. Note: the block's lean.ref Uq.casimir_central is not on main.
