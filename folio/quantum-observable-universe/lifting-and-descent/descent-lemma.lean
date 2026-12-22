@@ -65,14 +65,6 @@ is the one consequence available without constructing `End_C(Aₙ)`.
 — the diagonal `ℤ →ₐ[ℤ] ℤ × ℤ`, whose image misses `(1, 0)` — so a `sorry`
 over it would read as "true, not yet proved" about something false.
 
-## What is still unencoded
-
-Everything the lemma is about: the brane tower `{Aₙ}`, the restriction
-morphism `rₙ`, the Frobenius–Hopf structure, `End_C(Aₙ)`, the `G_q`-actions
-and the intertwining, and the archimedean realisation as a surjective
-`*`-homomorphism of section algebras. The two algebras and the map are
-caller-supplied.
-
 ## 2026-11-22 — the descent map, proved where it holds and refuted where it does not
 
 Bean `qou-nfn4`. The proof block (`descent-lemma-proof.md`, Step 4) builds the
@@ -112,8 +104,7 @@ Intertwining (added the same day): `descentCompression_intertwines`,
 `descentCompression_conj` and `descentHom_sandwich` prove that descent
 commutes with every action of the form `φ ↦ Σᵢ ρ(uᵢ) φ ρ(vᵢ)` (group
 conjugation, Hopf adjoint action) once `r` and `ℓ` are equivariant. The
-equivariance of `r_n`, `ℓ_n` is a hypothesis here; Step 5 derives it from
-`r_n` being a Hopf morphism, which is not encoded.
+equivariance of `r_n`, `ℓ_n` is a hypothesis there; it is derived below.
 
 Second addition the same day. `adEnd_hom`, `hopf_r_equivariant`,
 `hopf_l_equivariant` and `descentCompression_hopf_intertwines` derive the
@@ -125,10 +116,13 @@ is a surjective `*`-algebra homomorphism from the operators commuting with
 `ℓ ℓ†` onto all bounded operators on the lower level. `descentHom_tower_surjective`
 applies the result at every level of a tower.
 
-Still unencoded: the jet object `J¹(A)` and the categorical claim that
-restriction yields a Frobenius–Hopf object with `(C, A_{n-1}, τ)` again a QOU
-(proof Steps 1–3); the identification of `Γ(J¹ S_n, SU_{q_n}(2))` with the
-Hilbert-space operator algebra above (the functor `τ`).
+The brane tower itself (bean `qou-nfn4`, 2026-12-22): `TangentAlgebra.tower` constructs
+`A₀ = A`, `Aₙ₊₁ = Sym(Ω¹)` for a commutative Hopf algebra `A`, with `ℓₙ`, `rₙ` Hopf maps, and
+`tower_descentHom_surjective`, `tower_descent_intertwines` apply the results above to it.
+
+Not encoded: that `(C, A₀, τ)` is the original quantum observable universe (here only
+`tower A 0 = A` as a Hopf algebra), and the identification of `Γ(J¹ S_n, SU_{q_n}(2))` with the
+Hilbert-space operator algebra (the functor `τ`).
 
 ## References
 

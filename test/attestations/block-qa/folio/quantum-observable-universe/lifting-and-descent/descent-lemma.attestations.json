@@ -122,6 +122,25 @@
         "reviewed_at": "2026-12-08T00:06:42.103Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read statement, prf:descent and descent-lemma.lean (lean-verify: exit 0, sorry-free). descentHom_surjective is the block-diagonal surjective algebra hom (Step 3); descentCompression_not_multiplicative and not_surjective_matrix_algHom are the two negative clauses; hopf_r/l_equivariant, descentCompression_hopf_intertwines, rho_mem_blockEnd are Step 4; archDescent_star, archDescentHom_surjective the archimedean paragraph. The tower construction (Steps 1-2) and the section-algebra identification are named in the proof as not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "e3ec898ae5d5",
+          "ts": "28f3cba7733e",
+          "lean": "d0dd6ffe540a",
+          "lean_statement": "19432239384c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:41:26.141Z",
+        "reviewed_sha": "3d75d71abfa2eb1d3d5c48d5e4715ec13c5e7754",
+        "severity": "minor",
+        "evidence": "descent-lemma.ts note of 2026-12-22: 'Still not formalised: the identification of the section algebras with the operator algebras' omitted the n = 1 clause (Step 2). Independent reviewers, three rounds: mathematics correct, tower_descentHom_surjective and tower_descent_intertwines (descent-lemma.lean) match the lemma.",
+        "notes": "The n = 1 clause was added to the note after this verdict, as the reviewer asked; not re-reviewed."
       }
     ],
     "proof-statement-integrity": [

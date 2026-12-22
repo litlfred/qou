@@ -230,6 +230,23 @@
         "reviewed_at": "2026-12-08T00:06:02.684Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read .ts/.md/-proof.md; Lean tangentRetract_comp_tangentSection and tangentRetract_ι (TangentAlgebraSplitting.lean) and additive_no_integral (TangentNoIntegral.lean), both exit 0 sorry-free. Splitting for any commutative R-algebra matches; the additive-group integral computation matches; T(O(G)) = O(TG), Hopf maps, and Sullivan's linearly-reductive criterion are cited and disclosed as not formalised. Square-zero extension and integral arguments are correct."
+      },
+      {
+        "field_hash": {
+          "md": "0650e73d9805",
+          "ts": "2d7df68bfc07",
+          "lean": "6c30ad806e19",
+          "lean_statement": "73a6ecefcdca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:41:26.085Z",
+        "reviewed_sha": "3d75d71abfa2eb1d3d5c48d5e4715ec13c5e7754",
+        "evidence": "Independent reviewers, three rounds. TangentAlgebra.retrHom_comp_inclHom and instHopfAlgebra (MathlibExt/TangentHopfAlgebra.lean) prove the Hopf structure and the split Hopf pair for any commutative Hopf algebra over a commutative ring; TangentAlgebra.integral_eq_zero (MathlibExt/TangentHopfIntegral.lean) is the no-integral clause. Truncation, dim G >= 1 implies Lie(G) nonzero, and TG = G x Lie(G) are disclosed as not formalised."
       }
     ],
     "proof-rater-strategy-clarity": [
