@@ -74,6 +74,7 @@ import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleGeneral
 import BraidKnotOctonion.HeckeSemisimpleReal
 import BraidKnotOctonion.HeckeWedderburnAnyChar
+import BraidKnotOctonion.HeckeWedderburnDecompInstance
 import BraidKnotOctonion.HeckeHochschildHomologyVanishing
 import BraidKnotOctonion.HeckeWedderburnDataGeneral
 import BraidKnotOctonion.HeckeWedderburnGeneral
