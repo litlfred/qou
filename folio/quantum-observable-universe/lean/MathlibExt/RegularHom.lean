@@ -43,7 +43,6 @@ noncomputable abbrev regular (k G : Type*) [CommSemiring k] [Monoid G] :
 /-- `ρ_reg g` sends the basis vector at `h` to the basis vector at `g * h`. -/
 @[simp] theorem regular_single (g h : G) (c : k) :
     regular k G g (Finsupp.single h c) = Finsupp.single (g * h) c := by
-  classical
   simp [ofMulAction_single]
 
 /-- Evaluation of an equivariant map at the identity basis vector. -/
@@ -65,7 +64,6 @@ noncomputable def ofVector (ρ : Representation k G V) (v : V) :
 
 theorem ofVector_mem (ρ : Representation k G V) (v : V) :
     ofVector ρ v ∈ homG (regular k G) ρ := by
-  classical
   refine mem_homG_iff.mpr (fun g x => ?_)
   -- both sides are linear in `x`; check on the `Finsupp` basis.
   induction x using Finsupp.induction_linear with
@@ -79,7 +77,6 @@ theorem ofVector_mem (ρ : Representation k G V) (v : V) :
 `Hom_G(k[G], V) ≃ₗ[k] V`. -/
 noncomputable def homGRegularEquiv (ρ : Representation k G V) :
     homG (regular k G) ρ ≃ₗ[k] V := by
-  classical
   refine LinearEquiv.ofLinear (evalOne ρ)
     { toFun := fun v => ⟨ofVector ρ v, ofVector_mem ρ v⟩
       map_add' := fun v w => by
