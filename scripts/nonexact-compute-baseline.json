@@ -2277,7 +2277,6 @@
 "precision": 1
 },
 "computations/probes/binding_error_anatomy/binding_error_anatomy_probe.py": {
-"fit": 3,
 "precision": 1
 },
 "computations/probes/binding_lp_with_inter_nucleon_bonds_probe.py": {
@@ -2750,9 +2749,9 @@
 "precision": 1
 },
 "computations/probes/electron_weight/electron_mass_chart_weight_probe.py": {
+"measured_inverse": 1,
 "precision": 1,
-"quadrature": 1,
-"rootfind": 1
+"quadrature": 1
 },
 "computations/probes/electron_weight/electron_ring_mass_reading_probe.py": {
 "precision": 1
@@ -2777,7 +2776,6 @@
 "precision": 1
 },
 "computations/probes/energy_bridge/log_uniqueness_inputs.py": {
-"identify": 1,
 "precision": 1
 },
 "computations/probes/energy_length_map/casimir_gap_radius_probe.py": {
@@ -2800,7 +2798,6 @@
 "precision": 1
 },
 "computations/probes/error_attribution/error_attribution_probe.py": {
-"fit": 4,
 "precision": 1
 },
 "computations/probes/evans_berger_third_order_winding_probe.py": {
@@ -2839,11 +2836,9 @@
 "precision": 1
 },
 "computations/probes/facet-q-spiral/sqrt3_probe_fixcheck.py": {
-"identify": 1,
 "precision": 1
 },
 "computations/probes/facet-q-spiral/sqrt3_threshold_probe.py": {
-"identify": 2,
 "precision": 1
 },
 "computations/probes/facet-subdivision/flip_probe.py": {
@@ -3274,9 +3269,6 @@
 "precision": 1,
 "rootfind": 1
 },
-"computations/probes/icosahedral_volume/frames.py": {
-"fit": 1
-},
 "computations/probes/identity_word_exchange_sign/identity_word_exchange_sign_probe.py": {
 "precision": 1
 },
@@ -3323,7 +3315,6 @@
 "precision": 1
 },
 "computations/probes/junction_word_long_search/analyse.py": {
-"identify": 2,
 "precision": 1
 },
 "computations/probes/junction_word_long_search/junction_word_long_search.py": {
@@ -3458,8 +3449,9 @@
 "precision": 1
 },
 "computations/probes/light_hadron_error_budget/light_hadron_error_budget_probe.py": {
+"measured_inverse": 3,
 "precision": 1,
-"rootfind": 5
+"rootfind": 2
 },
 "computations/probes/light_nuclei_a2_a3/binding_scale_tl_probe.py": {
 "precision": 1
@@ -4052,15 +4044,11 @@
 "quadrature": 3
 },
 "computations/probes/ohara_link_energy/multistart/ms_analyse.py": {
-"fit": 1,
 "literal": 7,
 "quadrature": 2
 },
 "computations/probes/ohara_link_energy/multistart/ms_lib.py": {
 "grid": 1
-},
-"computations/probes/ohara_link_energy/ohara_lib.py": {
-"fit": 1
 },
 "computations/probes/ohara_link_energy/posthoc_extend.py": {
 "quadrature": 1
@@ -4918,28 +4906,20 @@
 "computations/probes/segment_window_bring_chirality_probe.py": {
 "precision": 2
 },
-"computations/probes/shell_coulomb_attribution/dirac_point_probe.py": {
-"fit": 1
-},
 "computations/probes/shell_coulomb_attribution/folded_yukawa_probe.py": {
-"fit": 3,
 "grid": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/kruppa_radius_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/shell_coulomb_attribution_probe.py": {
-"fit": 2,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/square_well_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/shell_coulomb_attribution/two_strand_range_probe.py": {
-"fit": 3,
 "grid": 1,
 "precision": 1
 },
@@ -4976,14 +4956,12 @@
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/_strutinsky_shared.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/dirac_edge_words_probe.py": {
 "precision": 1
 },
 "computations/probes/spin_orbit_from_twist/spin_orbit_from_twist_probe.py": {
-"fit": 1,
 "precision": 1
 },
 "computations/probes/spin_reading_14c/spin_reading_14c_probe.py": {
@@ -5014,7 +4992,6 @@
 "precision": 1
 },
 "computations/probes/strong_deficit_port_cap/strong_deficit_port_cap_probe.py": {
-"fit": 2,
 "precision": 1
 },
 "computations/probes/structured_combiner_and_triangle_probe.py": {
