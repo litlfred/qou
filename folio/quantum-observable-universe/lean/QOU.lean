@@ -50,6 +50,7 @@ import BraidKnotOctonion.HeckeProductSurjective
 import BraidKnotOctonion.HeckeSemisimpleGeneral
 import BraidKnotOctonion.HeckeSemisimpleReal
 import BraidKnotOctonion.HeckeWedderburnAnyChar
+import BraidKnotOctonion.HeckeHochschildHomologyVanishing
 import BraidKnotOctonion.HeckeWedderburnDataGeneral
 import BraidKnotOctonion.HeckeWedderburnGeneral
 import BraidKnotOctonion.SeminormalIrreducibles
@@ -414,6 +415,7 @@ import MathlibExt.HbarQCanonical
 import MathlibExt.HochschildChainComplexAndHKR
 import MathlibExt.HochschildCochainCupAndGerstenhaber
 import MathlibExt.HochschildSeparableVanishing
+import MathlibExt.HochschildSeparableHomology
 import MathlibExt.HurwitzBessel
 import MathlibExt.KZHolonomy.AlgebraicCurvatureAndBraidPerm
 import MathlibExt.LaurentTwoValuation
