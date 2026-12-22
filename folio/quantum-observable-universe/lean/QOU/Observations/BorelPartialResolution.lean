@@ -1,7 +1,8 @@
-import QOU.Transcendental.MathlibExt.BorelRankPlaces
+import MathlibExt.BorelRank
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.NumberTheory.Cyclotomic.Embeddings
 import Mathlib.Analysis.Calculus.LocalExtr.Polynomial
 import Mathlib.Topology.Algebra.Polynomial
@@ -13,13 +14,12 @@ import Mathlib.Tactic
 
 Compiled formalisation of `prop:borel-partial-resolution`.
 
-Borel's rank theorem (`borel1974`) is quoted, not proved: it enters as the number
-`borelRankOfPlaces F n` of `QOU.Transcendental.MathlibExt.BorelRankPlaces`, computed from
-the real and complex places of the field `F` (`r₂` for even `n`, `r₁ + r₂` for odd `n`). What
-is proved here is
-the arithmetic of the four Bring-natural fields of Table 1: their signatures `(r₁, r₂)` as
-numbers of real and complex places, the values of the formula on those fields at depth `2`
-(`K₃`) and depth `3` (`K₅`), and, by Dirichlet's unit theorem, the ranks of their unit groups.
+Borel's rank theorem (`borel1974`) is quoted, not proved: it enters as the formula
+`borelRankPredicted n r₁ r₂` (`r₂` for even `n`, `r₁ + r₂` for odd `n`) of
+`MathlibExt.BorelRank`, evaluated at the numbers of real and complex places of each field.
+What is proved here is the arithmetic of the four Bring-natural fields of Table 1: their
+signatures `(r₁, r₂)`, the values of the formula on those fields at depth `2` (`K₃`) and
+depth `3` (`K₅`), and, by Dirichlet's unit theorem, the ranks of their unit groups.
 
 * `ℚ(ζ₆) = ℚ(ζ₃)` and `ℚ(i) = ℚ(ζ₄)` have signature `(0, 1)`, `ℚ(ζ₅)` has `(0, 2)`
   (Mathlib's cyclotomic place counts, on `CyclotomicField n ℚ`).
@@ -253,21 +253,16 @@ theorem unit_ranks_table :
     Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 5 ℚ))ˣ ⧸ Units.torsion _)) = 1 ∧
     Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 4 ℚ))ˣ ⧸ Units.torsion _)) = 0 ∧
     Module.finrank ℤ (Additive ((𝓞 BringField)ˣ ⧸ Units.torsion _)) = 3 := by
-  have h3 := finrank_units_modTorsion_add_one (CyclotomicField 3 ℚ)
-  have h5 := finrank_units_modTorsion_add_one (CyclotomicField 5 ℚ)
-  have h4 := finrank_units_modTorsion_add_one (CyclotomicField 4 ℚ)
-  have hb := finrank_units_modTorsion_add_one BringField
-  simp only [borelRankOfPlaces, borelRankPredicted, cyclotomic3_signature,
-    cyclotomic4_signature, cyclotomic5_signature, bringField_nrRealPlaces,
-    bringField_nrComplexPlaces] at h3 h4 h5 hb
-  norm_num at h3 h4 h5 hb
-  exact ⟨h3, Nat.succ.inj h5, h4, Nat.succ.inj hb⟩
+  simp only [Units.rank_modTorsion, Units.rank, card_eq_nrRealPlaces_add_nrComplexPlaces,
+    cyclotomic3_signature, cyclotomic4_signature, cyclotomic5_signature,
+    bringField_nrRealPlaces, bringField_nrComplexPlaces]
+  decide
 
 set_option maxSynthPendingDepth 3 in
 /-- **`prop:borel-partial-resolution`, Table 1.** For each Bring-natural field, the
     signature `(r₁, r₂)` counted by real and complex places, and the values of Borel's
-    formula on that field, `borelRankOfPlaces F 2` (`K₃`, depth 2) and
-    `borelRankOfPlaces F 3` (`K₅`, depth 3):
+    formula on that field, `borelRankPredicted 2 r₁ r₂` (`K₃`, depth 2) and
+    `borelRankPredicted 3 r₁ r₂` (`K₅`, depth 3):
     `ℚ(ζ₆) = ℚ(ζ₃)`: `(0, 1)`, values `1, 1`; `ℚ(ζ₅)`: `(0, 2)`, values `2, 2`;
     `ℚ(i) = ℚ(ζ₄)`: `(0, 1)`, values `1, 1`; the root field of the irreducible quintic
     `x⁵ − 5x − 1`: degree `5`, `(3, 1)`, values `1, 4`. That these values are the ranks of
@@ -276,23 +271,31 @@ set_option maxSynthPendingDepth 3 in
     `r₁ + r₂ - 1` by Dirichlet's unit theorem. -/
 theorem borel_partial_resolution_table :
     (nrRealPlaces (CyclotomicField 3 ℚ) = 0 ∧ nrComplexPlaces (CyclotomicField 3 ℚ) = 1 ∧
-      borelRankOfPlaces (CyclotomicField 3 ℚ) 2 = 1 ∧
-      borelRankOfPlaces (CyclotomicField 3 ℚ) 3 = 1) ∧
+      borelRankPredicted 2 (nrRealPlaces (CyclotomicField 3 ℚ))
+        (nrComplexPlaces (CyclotomicField 3 ℚ)) = 1 ∧
+      borelRankPredicted 3 (nrRealPlaces (CyclotomicField 3 ℚ))
+        (nrComplexPlaces (CyclotomicField 3 ℚ)) = 1) ∧
     (nrRealPlaces (CyclotomicField 5 ℚ) = 0 ∧ nrComplexPlaces (CyclotomicField 5 ℚ) = 2 ∧
-      borelRankOfPlaces (CyclotomicField 5 ℚ) 2 = 2 ∧
-      borelRankOfPlaces (CyclotomicField 5 ℚ) 3 = 2) ∧
+      borelRankPredicted 2 (nrRealPlaces (CyclotomicField 5 ℚ))
+        (nrComplexPlaces (CyclotomicField 5 ℚ)) = 2 ∧
+      borelRankPredicted 3 (nrRealPlaces (CyclotomicField 5 ℚ))
+        (nrComplexPlaces (CyclotomicField 5 ℚ)) = 2) ∧
     (nrRealPlaces (CyclotomicField 4 ℚ) = 0 ∧ nrComplexPlaces (CyclotomicField 4 ℚ) = 1 ∧
-      borelRankOfPlaces (CyclotomicField 4 ℚ) 2 = 1 ∧
-      borelRankOfPlaces (CyclotomicField 4 ℚ) 3 = 1) ∧
+      borelRankPredicted 2 (nrRealPlaces (CyclotomicField 4 ℚ))
+        (nrComplexPlaces (CyclotomicField 4 ℚ)) = 1 ∧
+      borelRankPredicted 3 (nrRealPlaces (CyclotomicField 4 ℚ))
+        (nrComplexPlaces (CyclotomicField 4 ℚ)) = 1) ∧
     (Irreducible bringQ ∧ Module.finrank ℚ BringField = 5 ∧
       nrRealPlaces BringField = 3 ∧ nrComplexPlaces BringField = 1 ∧
-      borelRankOfPlaces BringField 2 = 1 ∧ borelRankOfPlaces BringField 3 = 4) ∧
+      borelRankPredicted 2 (nrRealPlaces BringField)
+        (nrComplexPlaces BringField) = 1 ∧ borelRankPredicted 3 (nrRealPlaces BringField)
+        (nrComplexPlaces BringField) = 4) ∧
     (Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 3 ℚ))ˣ ⧸ Units.torsion _)) = 0 ∧
     Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 5 ℚ))ˣ ⧸ Units.torsion _)) = 1 ∧
     Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 4 ℚ))ˣ ⧸ Units.torsion _)) = 0 ∧
     Module.finrank ℤ (Additive ((𝓞 BringField)ˣ ⧸ Units.torsion _)) = 3) := by
   refine ⟨?_, ?_, ?_, ?_, unit_ranks_table⟩ <;>
-  simp [borelRankOfPlaces, borelRankPredicted, cyclotomic3_signature, cyclotomic4_signature,
+  simp [borelRankPredicted, cyclotomic3_signature, cyclotomic4_signature,
     cyclotomic5_signature, bringQ_irreducible, bringField_finrank, bringField_nrRealPlaces,
     bringField_nrComplexPlaces]
 
