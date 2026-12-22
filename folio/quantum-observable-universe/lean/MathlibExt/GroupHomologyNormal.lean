@@ -11,6 +11,7 @@ transfer after corestriction is the sum of the conjugates over `G ⧸ S`, and de
 
 * `groupHomology.conjugate`: the action of `g : G` on `H_n(S; A)`.
 * `groupHomology.corestrict_conjugate`: corestriction is invariant under conjugation.
+* `groupHomology.map_conj`: conjugation by an element of `G` acts trivially on `H_n(G; A)`.
 * `groupHomology.transfer_corestrict`: `tr (cor y) = ∑ g⁻¹ y`, over representatives of `G ⧸ S`.
 * `groupHomology.ker_corestrict`, `groupHomology.conjCoinvariantsEquiv`: the coinvariants.
 -/
@@ -238,6 +239,27 @@ theorem corestrict_conjugate (g : G) (n : ℕ) (y : groupHomology (resSub S A) n
     rw [homologyMap_chainsMap_subtype, ← Category.assoc, homologyMap_conj, Category.assoc,
       ← HomologicalComplex.homologyMap_comp, ← Category.assoc, translateChains_projChains]
   exact congrArg (fun φ => φ.hom y) h
+
+omit [DecidableEq G] in
+/-- The map `A → A`, `a ↦ g a`, as a map from `A` to its twist by conjugation by `g`. -/
+def conjSelfHom (g : G) : A ⟶ (Action.res _ (MulAut.conj g).toMonoidHom).obj A where
+  hom := ModuleCat.ofHom (A.ρ g)
+  comm s := by
+    refine ModuleCat.hom_ext <| LinearMap.ext fun a => ?_
+    change A.ρ g (A.ρ s a) = A.ρ (g * s * g⁻¹) (A.ρ g a)
+    rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← map_mul, ← map_mul, inv_mul_cancel_right]
+
+/-- **Conjugation acts trivially on the homology of a group.**  The map of `H_n(G; A)` induced by
+`s ↦ g s g⁻¹` and `a ↦ g a` is the identity. -/
+theorem map_conj (g : G) (n : ℕ) (x : groupHomology A n) :
+    (groupHomology.map (MulAut.conj g).toMonoidHom (conjSelfHom A g) n).hom x = x := by
+  obtain ⟨y, rfl⟩ := corestrict_surjective (⊤ : Subgroup G) A (by simp) n x
+  refine Eq.trans ?_ (corestrict_conjugate ⊤ A g n y)
+  exact (congrArg (fun φ => φ.hom y) (groupHomology.map_comp (A := resSub ⊤ A) (B := A) (C := A)
+      (⊤ : Subgroup G).subtype (MulAut.conj g).toMonoidHom (𝟙 _) (conjSelfHom A g) n)).symm.trans
+    (congrArg (fun φ => φ.hom y) (groupHomology.map_comp (A := resSub ⊤ A) (B := resSub ⊤ A)
+      (C := A) (MulAut.conjNormal g : MulAut (⊤ : Subgroup G)).toMonoidHom
+      (⊤ : Subgroup G).subtype (conjHom ⊤ A g) (𝟙 _) n))
 
 /-- **Transfer after corestriction is the sum of the conjugates**, over any system `r` of
 representatives of the cosets of `S`. -/
