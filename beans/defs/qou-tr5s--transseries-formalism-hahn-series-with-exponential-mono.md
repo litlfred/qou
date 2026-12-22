@@ -1,6 +1,5 @@
 ---
 # qou-tr5s
-$schema: bean/1.0.0
 title: 'Transseries formalism: Hahn series with exponential monomials, for formal error tracking and the polylog/dilog asymptotics'
 status: in-progress
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T20:05:00Z
-updated_at: 2026-12-22T09:47:11Z
+updated_at: 2026-12-22T10:41:24Z
 parent: qou-dk7p
 ---
 
@@ -78,3 +77,6 @@ Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/proje
 
 ## 2026-12-22 — claimed (owner card R3 plus owner's words 'Build transseries', relayed by the coordinator)
 Start the Lean transseries library: Hahn series with exponential monomials, ring-first.
+
+## 2026-12-22 — stage 2 built (branch claude/transseries-stage2-2026-12-22 @ 4467088c72)
+QOU/Observations/TransseriesDerivation.lean: grading derivations gradDeriv (χ : Γ →+ R) on HahnSeries, gradDeriv_comm; euler (h d/dh) and ddh (d/dh) on Trans with euler_mono, ddh_mono; transBridge : AlienBridge.BridgeSystem R (Trans V R) V (bridge equation holds with weight act ω), transBridge_alien_ne_zero. Generic CommRing, no sorry, standard axioms, T2 (no LinearMap). Strangler clean, KG PASS. Owner card posted before the PR; option to add log monomials (needed for the c2 term ½x² log x).
