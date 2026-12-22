@@ -16,4 +16,4 @@ $$
 
 *where $\log$ is the principal logarithm.*
 
-The two extension rules are the ones that keep the functional equations of $L$ in force \cite{rogers1907,lewin1981}. They look like a choice. The proposition says that they are not one: the analytic function on the right already takes these values.
+The first rule is Landen's identity and the second is the inversion identity, each imposed as a definition \cite{rogers1907,lewin1981}. The proposition shows that both agree with a single formula: the real part of $\mathrm{Li}_2(z) + \tfrac12 \log z\,\log(1-z)$ at $z = x$. Abel's five-term relation is not asserted for the extended function.

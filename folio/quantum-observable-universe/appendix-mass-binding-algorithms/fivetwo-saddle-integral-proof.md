@@ -1,6 +1,6 @@
 The three integrals run over the same interval, so the sum can be taken under the integral sign, and there the roots enter only through a polynomial with integer coefficients.
 
-*One polynomial.* For real $s$ the real part of $\log(1 - y_j s)$ is $\log|1 - y_j s|$, so the real parts add up to the logarithm of $\bigl|\prod_j (1 - y_j s)\bigr|$. The roots satisfy $y_1 + y_2 + y_3 = 2$, $y_1y_2 + y_1y_3 + y_2y_3 = 3$ and $y_1y_2y_3 = 1$, hence
+*One polynomial.* For $s$ in $[0,1]$ no factor $1 - y_j s$ is zero, as the next step shows, and the real part of $\log(1 - y_j s)$ is $\log|1 - y_j s|$, so the real parts add up to the logarithm of $\bigl|\prod_j (1 - y_j s)\bigr|$. The roots satisfy $y_1 + y_2 + y_3 = 2$, $y_1y_2 + y_1y_3 + y_2y_3 = 3$ and $y_1y_2y_3 = 1$, hence
 $$
 \prod_{j=1}^{3} (1 - y_j s) = 1 - 2s + 3s^2 - s^3 .
 $$

@@ -11,7 +11,7 @@ export default proposition({
   },
   proofs: ["prf:fivetwo-saddle-integral"],
   uses: ["prop:fivetwo-saddle-sum-rule"],
-  cites: ["lewin1981"],
+  cites: [],
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Lean: sum_re_cLiTwoExt_eq_integral, with the roots given by their elementary symmetric functions 2, 3, 1 and convergence at each root as a hypothesis. The closed value in the last paragraph combines this with fiveTwo_saddle_sum_rule by hand. Bean qou-j0w1." },
   ],
