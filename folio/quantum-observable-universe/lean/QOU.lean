@@ -4048,6 +4048,11 @@ import QOU.Transcendental.Bridges.Periods.PeriodTranscendence
 import QOU.Transcendental.Bridges.Periods.Pi
 import QOU.Transcendental.Bridges.Periods.Polylog
 import QOU.Transcendental.Bridges.Periods.QuantumDilog
+import QOU.Transcendental.Bridges.Periods.QuantumDilog.SummableDTerm
+import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumDTermK
+import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumDTermJ
+import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumQDilogValue
+import QOU.Transcendental.Bridges.Periods.QuantumDilog.HasSumNegLogQPochhammer
 import QOU.Transcendental.Bridges.Periods.VolumeConjectureFourOne
 import QOU.Transcendental.Bridges.Periods.Zeta
 import QOU.Transcendental.BringsSurface.AdelicPersistenceL
