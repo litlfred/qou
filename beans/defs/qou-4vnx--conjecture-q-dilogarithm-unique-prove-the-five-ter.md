@@ -16,3 +16,5 @@ Tracks conj:q-dilogarithm-unique (folio/quantum-observable-universe/quantum-obse
 
 ## 2026-12-22: claimed
 Thread "Work the backlog, lane 1 of 3 (evening)". It looks false: x wedge (1-x) solves the five-term relation, so pairs of valuations give independent solutions.
+
+Refuted in Lean: `QOU.FiveTermNotRankOne.not_rank_one` (standard axioms), for any torsion-free H over a characteristic-zero domain R with a ring homomorphism H -> Q, e.g. a Hecke algebra over Z[q,1/q] with q and the generators sent to 1. Owner card posted; patch lane1-dilog.patch in project files.
