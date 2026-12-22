@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "aea5b67467d5484df260d7d39c29d3613c926b68",
+          "ref": "1c44c86c9c7e512facd14bc6649be51f848478ab",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -101,9 +101,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-18",
-              "ref": "aea5b67467d5484df260d7d39c29d3613c926b68",
-              "evidence": "litlfred 2026-12-18 18:19Z in the QOU project thread \"Update the harness and repin qou\": \"update harness/repin\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMP6gCCZjQ8utFZK5VXVZo9c), then at 18:29Z tapped \"Merge all 24 green ready PRs\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMLQWpsjv249uhRDVz9bnDus) and at 18:35Z wrote \"merge all green and ready\" (msg cmsg_01CLiYvjTLE97k3bqmy2GDQMEteeavqr8U2EHdzn38x6X6): merge the ready harness PRs, then repin qou to the new heads."
+              "on": "2026-12-22",
+              "ref": "1c44c86c9c7e512facd14bc6649be51f848478ab",
+              "evidence": "litlfred tapped \"Re-pin sci now\" at 2026-12-22 10:47Z on the decision card \"Re-pin folio-assistant-sci to bring in the misstatement check?\" in the QOU project thread \"Make site navigation follow MEQOU volumes\" (brings folio-assistant-sci PR 311)"
             }
           }
         }
