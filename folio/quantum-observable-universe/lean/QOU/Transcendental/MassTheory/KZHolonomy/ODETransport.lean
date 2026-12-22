@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge
+import QOU.Transcendental.MassTheory.KZHolonomy.FlatGauge.HasFDerivAtFlatGauge
 
 /-!
 # Cocycle transport along a smooth path is ODE transport

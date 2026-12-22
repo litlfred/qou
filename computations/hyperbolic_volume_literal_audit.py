@@ -47,6 +47,13 @@ silently mis-compared -- and anything unrecognised is reported as
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import argparse
 import ast
 import json
@@ -160,6 +167,10 @@ def digits_correct(lit: str, true: mp.mpf) -> int:
 # `_SNAPPY_HP_50` -- "HP_50" has no digit before the underscore.
 _KNOT_TOKEN = re.compile(r'(?<![0-9A-Za-z])(\d{1,2}_\d{1,2})(?![0-9])')
 _LINK_TOKEN = re.compile(r'(?<![0-9A-Za-z])(L\d+[an]\d+)(?![0-9])', re.I)
+# Rolfsen link names written into identifiers with the superscript flattened:
+# `VOL_7_2_1_WHITEHEAD` is 7^2_1, not the knot 7_2. Tried before _KNOT_TOKEN,
+# which would otherwise read the first two numbers as a knot.
+_ROLFSEN_LINK_TOKEN = re.compile(r'(?<![0-9A-Za-z])(\d{1,2})_([2-9])_(\d{1,2})(?![0-9])')
 DECIMAL = re.compile(r'\d+\.\d+')
 
 # Through 10 crossings: the amphichiral table in tau_amphichiral_sdp_probe
@@ -200,6 +211,11 @@ def identify_by_name(name: str) -> str | None:
         for key in census_volumes():
             if key.lower() == m.group(1).lower():
                 return key
+    m = _ROLFSEN_LINK_TOKEN.search(name)
+    if m:
+        key = f"{m.group(1)}^{m.group(2)}_{m.group(3)}"
+        if key in census_volumes():
+            return key
     m = _KNOT_TOKEN.search(name)
     if m and m.group(1) in census_volumes():
         return m.group(1)
@@ -294,8 +310,18 @@ def scan() -> list[dict]:
             if path.resolve() == Path(__file__).resolve():
                 continue
             rel = str(path.relative_to(REPO))
+            src_lines = path.read_text(errors="ignore").splitlines()
             for lineno, lit, name in _string_constants(path):
                 val = mp.mpf(lit)
+                # `# vol-audit: quoted` marks a value reproduced from an outside
+                # source ONLY to measure how far it is from the true volume
+                # (e.g. a brief's figure printed next to the closed form). It is
+                # not a carried constant, so it is reported, never gated.
+                if lineno <= len(src_lines) and "vol-audit: quoted" in src_lines[lineno - 1]:
+                    rows.append({"file": rel, "line": lineno, "name": name,
+                                 "literal": lit, "manifold": identify_by_value(val),
+                                 "verdict": "QUOTED"})
+                    continue
                 by_name = identify_by_name(name) if name else None
                 by_value = identify_by_value(val)
                 mfld = by_name or by_value
@@ -354,7 +380,10 @@ def scan() -> list[dict]:
                        "digits_printed": printed, "digits_correct": correct,
                        "true": mp.nstr(true, 30),
                        "identified_by": "name" if by_name else "value"}
-                if by_name and by_value and by_name != by_value:
+                if (by_name and by_value and by_name != by_value
+                        # Two census names for one manifold (7^2_1 is L7a6)
+                        # carry the same volume; that is an alias, not a mislabel.
+                        and census_volumes().get(by_name) != census_volumes().get(by_value)):
                     # The identifier says one manifold and the number is
                     # exactly another's volume. That is a mislabel, not a
                     # precision problem, and wants a different fix.
@@ -387,11 +416,11 @@ def main() -> int:
     rows = scan()
     by = {v: [r for r in rows if r["verdict"] == v]
           for v in ("WRONG", "MISLABELLED", "OVER_CLAIMED", "OK",
-                    "UNRECOGNISED", "LABEL_ONLY", "F64_EXACT")}
+                    "UNRECOGNISED", "LABEL_ONLY", "F64_EXACT", "QUOTED")}
 
     if args.json:
         print(json.dumps({"counts": {k: len(v) for k, v in by.items()},
-                          "rows": rows}, indent=1))
+                          "rows": rows}, indent=1, default=_mpf_strict_json_default))
     else:
         print(f"hyperbolic-volume literals scanned: {len(rows)}\n")
         for verdict, blurb in [
@@ -422,6 +451,10 @@ def main() -> int:
         for r in by["LABEL_ONLY"]:
             print(f"    {r['file']}:{r['line']}  {r['name']} -> "
                   f"Vol({r['manifold']})")
+        print(f"QUOTED        ({len(by['QUOTED'])}) -- marked `# vol-audit: quoted`: "
+              f"an outside figure printed only to measure its error; advisory, does not gate")
+        for r in by["QUOTED"]:
+            print(f"    {r['file']}:{r['line']}  {r['literal']}  (nearest: {r['manifold']})")
 
     if args.strict and (by["WRONG"] or by["OVER_CLAIMED"] or by["MISLABELLED"]):
         return 1

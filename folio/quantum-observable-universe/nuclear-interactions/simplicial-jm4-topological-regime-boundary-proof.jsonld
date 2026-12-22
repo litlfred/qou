@@ -19,6 +19,7 @@
     "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp"
   ],
   "leanRef": "qou:QOU.Nuclear.SimplicialRegimeBoundary.simplicial_jm4_regime_boundary_package",
+  "leanVerified": true,
   "text": "simplicial-jm4-topological-regime-boundary-proof.md",
   "provenance": "authored"
 }

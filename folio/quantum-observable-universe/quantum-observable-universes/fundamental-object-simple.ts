@@ -2,11 +2,16 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:fundamental-object-simple",
-  title: "The fundamental object is simple (named choice N68)",
-  uses: ["def:quantum-observable-universe", "def:fundamental-object"],
+  title: "The fundamental object is simple (former named choice N68)",
+  uses: ["def:quantum-observable-universe", "def:fundamental-object", "def:quantum-universe", "def:quantum-universe-model", "thm:braiding-naturality-simplicity-and-euler-divided-powers"],
   cites: ["wigner1939"],
   tags: ["fundamental-object", "fusion", "named-choice", "conditional"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-17",
+      body: "**N68 retired: merged into the faithfulness hypothesis of prop:fusion-rule-semisimple** (owner card relayed 2026-12-17, verbatim '1 Retire N68 (16→15)'; owner, this session, on switching the block to the derived wording, verbatim 'do so'). Derived on the observable quotient from axiom 5 chirality, rank two and a counting ring without zero divisors; in C it is equivalent to injectivity of τ on End(V₀) and follows from injectivity on End(V₀⊗V₀) by the snake identity. Lean: QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean (n68_transcribed_simplicity_of_chirality, n68_iff_transcription_faithful, faithful_on_end_of_faithful_on_end_tensor, n68_jet_counterexample). Supersedes the 2026-12-14 status note below. Record: docs/audits/2026-12-17-n68-chirality-observable-quotient.md.",
+    },
     {
       kind: "status",
       date: "2026-12-14",

@@ -25,4 +25,6 @@ out = {"C1_exact_identities": C1, "q0": str(q0), "zD": str(z), "x_for_half": str
        "C2_window_rel": str(gap),
        "verdict": "C1 restates Markov stabilisation (z_D = z_D[2]/[2]); odd crossing count gives odd q power, q^2 not supplied. C2 near-match is numerology (x(q) = ln2/ln(1/z_D) is a definition; sqrt2 off 4.7e-4, q-dependent so cannot be exact). Nothing derived."}
 out = q0_stamped(out, "proton")
+from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+_WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
 json.dump(out, open("final-attempt.witness.json", "w"), indent=1, default=_mpf_strict_json_default); print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

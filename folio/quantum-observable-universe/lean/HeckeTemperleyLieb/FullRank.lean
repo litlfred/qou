@@ -93,7 +93,7 @@ It is stated without reference to `q` because the dimension of `H_n(q)` does not
 depend on the parameter.
 -/
 class IsHeckeOfFullRank (R : Type u) (n : ℕ) (A : Type u)
-    [Field R] [Ring A] [Algebra R A] : Prop where
+    [CommRing R] [Ring A] [Algebra R A] : Prop where
   /-- `A` is free as an `R`-module. -/
   free : Module.Free R A
   /-- …of rank exactly `n!` — the Iwahori basis size. -/
@@ -135,7 +135,7 @@ section H2
 
 open Polynomial
 
-variable (R : Type u) [Field R] (q : R)
+variable (R : Type u) [CommRing R] [Inv R] (q : R)
 
 /-- `X² − h·X − 1` is monic. -/
 theorem heckePoly_monic : (heckePoly R q).Monic := by
@@ -143,12 +143,12 @@ theorem heckePoly_monic : (heckePoly R q).Monic := by
   monicity!
 
 /-- …of degree exactly `2`. -/
-theorem heckePoly_natDegree : (heckePoly R q).natDegree = 2 := by
+theorem heckePoly_natDegree [Nontrivial R] : (heckePoly R q).natDegree = 2 := by
   unfold heckePoly
   compute_degree!
 
 /-- **`H₂(q)` is free of rank `2` over `R`.** -/
-theorem finrank_H2 : Module.finrank R (H2 R q) = 2 := by
+theorem finrank_H2 [Nontrivial R] : Module.finrank R (H2 R q) = 2 := by
   have hb := (AdjoinRoot.powerBasis' (heckePoly_monic R q)).basis
   rw [Module.finrank_eq_card_basis hb, Fintype.card_fin, AdjoinRoot.powerBasis'_dim,
     heckePoly_natDegree]
@@ -161,7 +161,7 @@ theorem finrank_H2 : Module.finrank R (H2 R q) = 2 := by
 are honest Hecke algebras too, with sorry-free Wedderburn isomorphisms giving
 their dimensions — they simply had no `HeckeAlgebra` class instance. Wiring this
 predicate to them is the better route; bean qou-awp7.) -/
-instance instIsHeckeOfFullRankH2 : IsHeckeOfFullRank R 2 (H2 R q) where
+instance instIsHeckeOfFullRankH2 [Nontrivial R] : IsHeckeOfFullRank R 2 (H2 R q) where
   free := (heckePoly_monic R q).free_adjoinRoot
   finrank_eq := by rw [finrank_H2]; rfl
 
@@ -184,7 +184,8 @@ This is the Iwahori coset decomposition
 `H_{n+1} = ⊕_{i=0}^{n} H_n · (σ_n ⋯ σ_{n-i+1})` in rank form: `n+1` summands,
 each a free rank-one `H_n`-module. -/
 theorem finrank_succ_of_rung (R : Type u) (B : Type u) (A : Type u)
-    [Field R] [Field B] [AddCommGroup A] [Module B A] [Module R B] [Module R A]
+    [CommRing R] [Nontrivial R] [Ring B] [StrongRankCondition B]
+    [AddCommGroup A] [Module B A] [Module R B] [Module R A]
     [IsScalarTower R B A] [Module.Free R B] [Module.Free B A] {n : ℕ}
     (hB : Module.finrank R B = n.factorial)
     (hA : Module.finrank B A = n + 1) :
@@ -207,7 +208,8 @@ theorem finrank_of_rank_recursion (d : ℕ → ℕ) (h0 : d 0 = 1)
 plus a rung to `n+1` gives full rank at `n+1`. Stated as its own lemma so a
 concrete tower can `exact` it inside an `induction`. -/
 theorem isHeckeOfFullRank_succ (R : Type u) (B : Type u) (A : Type u)
-    [Field R] [Field B] [Ring A] [Algebra R B] [Algebra B A] [Algebra R A]
+    [CommRing R] [Nontrivial R] [CommRing B] [Nontrivial B]
+    [Ring A] [Algebra R B] [Algebra B A] [Algebra R A]
     [IsScalarTower R B A] [Module.Free B A] {n : ℕ}
     [hBrank : IsHeckeOfFullRank R n B]
     (hA : Module.finrank B A = n + 1) :
@@ -218,11 +220,11 @@ theorem isHeckeOfFullRank_succ (R : Type u) (B : Type u) (A : Type u)
 
 /-- **Base of the induction**: `R` itself is the level-`0` (equivalently
 level-`1`) algebra, free of rank `1 = 0! = 1!`. -/
-instance instIsHeckeOfFullRankBase (R : Type u) [Field R] : IsHeckeOfFullRank R 0 R where
+instance instIsHeckeOfFullRankBase (R : Type u) [CommRing R] [Nontrivial R] : IsHeckeOfFullRank R 0 R where
   free := inferInstance
   finrank_eq := by rw [Module.finrank_self]; rfl
 
-instance instIsHeckeOfFullRankOne (R : Type u) [Field R] : IsHeckeOfFullRank R 1 R where
+instance instIsHeckeOfFullRankOne (R : Type u) [CommRing R] [Nontrivial R] : IsHeckeOfFullRank R 1 R where
   free := inferInstance
   finrank_eq := by rw [Module.finrank_self]; rfl
 

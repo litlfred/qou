@@ -9,7 +9,6 @@ Split from `QOU.Transcendental.FluidDynamics.KhesinHelicityR3` so that each modu
 Archimedean step: T3 curl_eq_classical
 -/
 
-open Matrix
 namespace QOU.FluidDynamics.KhesinHelicityR3
 
 /-- Sanity check: for differentiable `B`, `curl` is the classical curl

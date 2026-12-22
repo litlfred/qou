@@ -1,4 +1,4 @@
-**Proof.** Once the realised integral is split by jet degree and each piece is matched with a period, the identity is linearity of $\tau$ followed by the residue theorem. The two hypotheses of the statement supply exactly those two inputs, and the argument below says where each one enters.
+Once the realised integral is split by jet degree and each piece is matched with a period, the identity is linearity of $\tau$ followed by the residue theorem. The two hypotheses of the statement supply exactly those two inputs, and the argument below says where each one enters.
 
 *Splitting by jet degree.* The jet prolongation tower $\{J^nE\}_{n<N}$ grades the vertical components of the connection, and hypothesis 1 says that the multiplicative integral over $\mathcal{S}_c$ is the sum of its jet components: $\mathrm{MI}\!\int_{\mathcal{S}_c}=\sum_{n<N}(\text{$n$-jet component})$. Because the tower is truncated at $N$, this is a finite sum.
 

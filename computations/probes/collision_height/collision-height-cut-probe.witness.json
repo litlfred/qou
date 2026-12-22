@@ -1,19 +1,74 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-01T14:16:44.113379+00:00",
-  "commitSha": "771cb3964cf1b904ff44117e621b3b4e9c4aba5b",
-  "assertions": [],
+  "computedAt": "2026-12-19T05:18:40.248689+00:00",
+  "commitSha": "c8987eabca67062b9b72d6d34eef051108bfbc46",
+  "assertions": [
+    {
+      "name": "mu_nonneg",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "Yhat_symmetric",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "Yhat_psd_over_Q",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "weights_nonneg",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "weights_sum_one",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "weights_in_state_set",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "mixture_alone_nonneg",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "mixture_pd_every_block",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    },
+    {
+      "name": "cut_nonempty",
+      "computed": "true",
+      "expected": "true",
+      "passed": true
+    }
+  ],
   "allPassed": true,
-  "durationMs": 14046,
+  "durationMs": 10153,
   "computation": "collision-height-cut-probe",
   "scriptFile": "collision_height_cut_probe.py",
-  "scriptHash": "0368646eb132",
-  "scriptCommitSha": "8160322caf4598313d654865913ac6069dbe441d",
+  "scriptHash": "b772ccec6e0c",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -22,7 +77,9 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [

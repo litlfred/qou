@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "kim2005-motivic-siegel",
   "type": "article",
-  "title": "The motivic fundamental group of P^1 \\ {0,1,∞} and the theorem of Siegel",
+  "title": "The motivic fundamental group of $\\mathbb{P}^1 \\setminus \\{0,1,\\infty\\}$ and the theorem of Siegel",
   "author": [
     {
       "family": "Kim",

@@ -1,0 +1,13 @@
+*Let $(W, S)$ be a Coxeter system with Coxeter matrix $(m_{ij})$, and let $V$ be the real vector space with basis $\{\alpha_i\}_{i \in S}$. Put*
+$$
+\langle \alpha_i, \alpha_i \rangle = 1, \qquad \langle \alpha_i, \alpha_j \rangle = -\cos\frac{\pi}{m_{ij}} \ (m_{ij} < \infty), \qquad \langle \alpha_i, \alpha_j \rangle = -1 \ (m_{ij} = \infty),
+$$
+*and $f_i(v) = v - 2\langle \alpha_i, v\rangle \alpha_i$. Then the $f_i$ satisfy every Coxeter relation, $f_i^2 = 1$ and $(f_i f_j)^{m_{ij}} = 1$, so $\sigma_i \mapsto f_i$ defines a representation $W \to \mathrm{GL}(V)$ \cite{humphreys1990}. On each plane $\mathbb R\alpha_i \oplus \mathbb R\alpha_j$ with $i \neq j$ and $m_{ij} < \infty$ the form is positive definite.*
+
+**Proof.** The argument is the one of :ref[prop:coxeter-geometric-representation], with the cyclotomic root replaced by a cosine; it uses only two facts about the coefficient $c = \langle \alpha_i, \alpha_j\rangle$ at a bond, so it is carried out over any commutative ring and then applied to these real numbers.
+
+*Involutions and commuting pairs.* Since $\langle \alpha_i, \alpha_i\rangle = 1$, $f_i$ sends $\alpha_i$ to $-\alpha_i$ and $\langle \alpha_i, f_i v\rangle = -\langle \alpha_i, v\rangle$, so $f_i^2 = 1$. At $m_{ij} = 2$, $c = -\cos(\pi/2) = 0$, the two corrections do not interact and $f_i f_j = f_j f_i$. At $m_{ij} = \infty$ there is no relation to check.
+
+*A bond $m = m_{ij} \ge 3$.* Let $g = f_i f_j$ and follow a vector $w$ under the powers of $g$. The pair $x_k = \langle \alpha_i, g^k w\rangle$, $y_k = \langle \alpha_j, g^k w\rangle$ changes by a fixed $2 \times 2$ rule with trace $4c^2 - 2$ and determinant $1$, so each of $x_k$, $y_k$ satisfies the recursion $u_{k+2} = (4c^2 - 2)u_{k+1} - u_k$, and $g^k w$ differs from $w$ only by multiples of $\alpha_i$ and $\alpha_j$ whose coefficients are partial sums of $x$ and $y$. Here $c = -\cos(\pi/m)$, so $4c^2 - 2 = 2\cos\theta$ with $\theta = 2\pi/m$, and the solutions of the recursion are $u_k = A\cos k\theta + B\sin k\theta$ (the addition formulas give the recursion, and $\sin\theta \neq 0$ because $0 < \theta < \pi$ fixes $A, B$ from $u_0, u_1$). At $k = m$, $k\theta = 2\pi$, so $u_m = u_0$: the pair returns after $m$ steps. Summing the rule over one period shows that the accumulated sums $X = \sum_{k<m} x_k$ and $Y = \sum_{k<m} y_k$ satisfy $2X - 2cY = 0$ and $(2 - 2c^2)Y = 0$ after elimination. Since $2 - 2c^2 = 2\sin^2(\pi/m) > 0$, both sums vanish, the corrections cancel, and $g^m w = w$.
+
+*Positivity on a plane.* For $m_{ij} \ge 2$ finite, $0 < \pi/m_{ij} \le \pi/2$, so $0 \le \cos(\pi/m_{ij}) < 1$ and $c^2 < 1$. Then $x^2 + 2cxy + y^2 = (x + cy)^2 + (1 - c^2)y^2$, which is positive unless $y = 0$ and $x = 0$. $\square$

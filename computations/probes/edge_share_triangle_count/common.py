@@ -3,7 +3,13 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 from pathlib import Path
 import mpmath as mp
 HERE=Path(__file__).resolve().parent; COMP=HERE.parents[1]
-sys.path[:0]=["/tmp/ev",str(COMP),str(COMP/"substrate")]
+# The recorded witnesses were computed against the evaluator at commit 7462baabbb
+# (PR 12115). To reproduce them, extract that file into a directory, e.g.
+#   git show 7462baabbb:computations/tetrahedral_3d_simplicial_binding.py > DIR/tetrahedral_3d_simplicial_binding.py
+# and set EDGE_SHARE_EVALUATOR_DIR=DIR. Unset, the probes use the current evaluator.
+import os
+_EV=os.environ.get("EDGE_SHARE_EVALUATOR_DIR")
+sys.path[:0]=([_EV] if _EV else [])+[str(COMP),str(COMP/"substrate")]
 set_compute_dps(30)
 from qou_substrate.constants import q_at
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator as T

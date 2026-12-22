@@ -1,0 +1,10 @@
+(a) mode index, rate q0
+  H2: n = 32.692, x = 0.02882 vs 0.02757 miss +4.6 % PASS
+  D2: n = 36.011, x = 0.02631 vs 0.01984 miss +32.6 % FAIL
+  HD: n = 34.070, x = 0.02772 vs 0.02404 miss +15.3 % FAIL
+  (S) (n_D2+2)/(n_H2+2) = 1.0957 vs BO 1.4139 miss -22.5 % FAIL
+(b) level index, rate q0^2
+  H2: n = 16.346, x = 0.05451 vs 0.02757 miss +97.7 % FAIL
+  D2: n = 18.006, x = 0.04999 vs 0.01984 miss +151.9 % FAIL
+  HD: n = 17.035, x = 0.05253 vs 0.02404 miss +118.5 % FAIL
+  (S) (n_D2+2)/(n_H2+2) = 1.0905 vs BO 1.4139 miss -22.9 % FAIL

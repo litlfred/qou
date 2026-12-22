@@ -63,6 +63,8 @@ Base ring (§7c): the polynomial content is stated over a generic `[CommRing R]`
 / `[Field K]`; only the `√`, ordering and IVT statements specialise to `ℝ`.
 
 -- Ref: [leitner2026] docs/audits/2026-08-09-dladder-is-convergent-radius-is-the-qb-zero.md
+
+The archimedean steps `continuous_Pt`, `sqrt_quartic_div_eq` and `hasDerivAt_utilde` stay here (the last two keep the file's square roots in one place for the half-power ratchet). The other 10 statement(s) of this file are one per module in the `DLadderRadiusAlgebraicity/` chain; import `QOU.Transcendental.Nuclear.DLadderRadiusAlgebraicity.ExistsRealRootQyOfUtildeSq` for all of them.
 -/
 
 namespace QOU.QBeta.DLadderRadiusAlgebraicity
@@ -120,69 +122,10 @@ theorem hasDerivAt_utilde {t : ℝ} (ht : 1 < t) :
   rw [hS2]
   ring
 
-/-- **The fold.** On `t > 1` the only critical point of `ũ` is `t³ = 2`. -/
-theorem deriv_utilde_eq_zero_iff {t : ℝ} (ht : 1 < t) :
-    deriv utilde t = 0 ↔ t ^ 3 = 2 := by
-  have hs : (0:ℝ) < t ^ 2 - 1 := by nlinarith
-  have hSpos : 0 < Real.sqrt (t ^ 2 - 1) := Real.sqrt_pos.mpr hs
-  have hden : t ^ 2 * Real.sqrt (t ^ 2 - 1) ≠ 0 := by positivity
-  rw [(hasDerivAt_utilde ht).deriv, div_eq_zero_iff]
-  constructor
-  · rintro (h | h)
-    · linarith
-    · exact absurd h hden
-  · intro h; left; linarith
-
-/-- **The critical value at the fold.** At a fold point (`t³ = 2`, `t > 1`) the value
-of `ũ` is `−(t² − 1)^{3/2}`. -/
-theorem utilde_at_fold {t : ℝ} (ht : 1 < t) (hfold : t ^ 3 = 2) :
-    utilde t = -((t ^ 2 - 1) * Real.sqrt (t ^ 2 - 1)) := by
-  have ht0 : t ≠ 0 := by positivity
-  simp only [utilde]
-  field_simp
-  nlinarith [hfold, Real.sqrt_nonneg (t ^ 2 - 1)]
-
-/-- `1 < 2^{1/3}`. -/
-private theorem one_lt_cbrt_two : (1:ℝ) < (2:ℝ) ^ ((1:ℝ) / 3) := by
-  have := Real.one_lt_rpow_iff_of_pos (x := (2:ℝ)) two_pos (y := (1:ℝ)/3)
-  rw [this]
-  norm_num
-
-private theorem cbrt_two_cube : ((2:ℝ) ^ ((1:ℝ) / 3)) ^ 3 = 2 := by
-  rw [← Real.rpow_natCast ((2:ℝ) ^ ((1:ℝ) / 3)) 3, ← Real.rpow_mul (by norm_num)]
-  norm_num
-
-private theorem cbrt_two_sq : ((2:ℝ) ^ ((1:ℝ) / 3)) ^ 2 = (2:ℝ) ^ ((2:ℝ) / 3) := by
-  rw [← Real.rpow_natCast ((2:ℝ) ^ ((1:ℝ) / 3)) 2, ← Real.rpow_mul (by norm_num)]
-  norm_num
-
-/-- **The fold value in closed form:** `ũ(2^{1/3}) = −(2^{2/3} − 1)^{3/2}`
-(numerically `−0.4501964644…`, row 3 of the `|ũ|` singularity inventory). -/
-theorem utilde_at_cbrt_two :
-    utilde ((2:ℝ) ^ ((1:ℝ) / 3))
-      = -(((2:ℝ) ^ ((2:ℝ) / 3) - 1) * Real.sqrt ((2:ℝ) ^ ((2:ℝ) / 3) - 1)) := by
-  have h := utilde_at_fold one_lt_cbrt_two cbrt_two_cube
-  rwa [cbrt_two_sq] at h
-
-/-- `ũ(t)² = (t−2)²(t²−1)/t²` — the square is rational in `t`, which is what makes
-the radius algebraic of degree ≤ 12. -/
-theorem utilde_sq {t : ℝ} (ht : 1 ≤ t) :
-    utilde t ^ 2 = (t - 2) ^ 2 * (t ^ 2 - 1) / t ^ 2 := by
-  have ht0 : t ≠ 0 := by positivity
-  have hs : (0:ℝ) ≤ t ^ 2 - 1 := by nlinarith
-  simp only [utilde, div_pow, mul_pow, Real.sq_sqrt hs]
-
 /-! ## 3. The degree-12 algebraicity of `ρ²`
 
 `P_q`, `P_t`, `Q`, the transfer identity and the transfer of roots are in
 `QOU.Core.DLadderRadiusAlgebraicity`. -/
-
-/-- **The headline algebraicity statement.** If `t > 1` is a root of `P_t`, then
-`ũ(t)²` is a root of the degree-12 polynomial `Q`. Applied to `t = t*` this is the
-audit's "`ρ²` is algebraic of degree 12". -/
-theorem Qy_utilde_sq_eq_zero {t : ℝ} (ht : 1 < t) (h : Pt t = 0) : Qy (utilde t ^ 2) = 0 := by
-  rw [utilde_sq ht.le, div_eq_mul_inv, ← Ring.inverse_eq_inv']
-  exact Qy_div_eq_zero_of_Pt t (isUnit_iff_ne_zero.mpr (by positivity)) h
 
 /-! ## 4. The real root exists: `P_t` changes sign on `(2.161, 2.162)` -/
 
@@ -201,42 +144,5 @@ theorem exists_root_Pt : ∃ t : ℝ, 216108 / 100000 < t ∧ t < 216109 / 10000
   obtain ⟨t, htmem, hteq⟩ :=
     intermediate_value_Ioo' hlt.le continuous_Pt.continuousOn hmem
   exact ⟨t, htmem.1, htmem.2, hteq⟩
-
-/-- **Numerical bracket on the radius candidate.** For any `t ∈ (2.16108, 2.16109)` —
-in particular for the root `t*` of `P_t` located above — `0.1427 < ũ(t) < 0.1429`.
-Numerically `ρ = ũ(t*) = 0.14279999664468968890…`. The bracket places this value
-strictly below every other entry of the `|ũ|` singularity inventory (next-nearest
-`0.2575`; the fold at `0.4502`), which is what makes it the *dominant* one. -/
-theorem utilde_bracket {t : ℝ} (hlo : 216108 / 100000 < t) (hhi : t < 216109 / 100000) :
-    1427 / 10000 < utilde t ∧ utilde t < 1429 / 10000 := by
-  have ht0 : (0:ℝ) < t := by linarith
-  have hs : (0:ℝ) < t ^ 2 - 1 := by nlinarith
-  have hSnn : 0 ≤ Real.sqrt (t ^ 2 - 1) := Real.sqrt_nonneg _
-  have hSlo : (191579 : ℝ) / 100000 < Real.sqrt (t ^ 2 - 1) := by
-    rw [Real.lt_sqrt (by norm_num)]; nlinarith
-  have hShi : Real.sqrt (t ^ 2 - 1) < 191581 / 100000 := by
-    rw [show (191581 : ℝ) / 100000 = Real.sqrt ((191581 / 100000) ^ 2) by
-      rw [Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt hs.le (by nlinarith)
-  have hd1 : (16108 : ℝ) / 100000 < t - 2 := by linarith
-  have hd2 : t - 2 < 16109 / 100000 := by linarith
-  have hprod_lo : (16108 : ℝ) / 100000 * (191579 / 100000) < (t - 2) * Real.sqrt (t ^ 2 - 1) :=
-    mul_lt_mul'' hd1 hSlo (by norm_num) (by norm_num)
-  have hprod_hi : (t - 2) * Real.sqrt (t ^ 2 - 1) < (16109 : ℝ) / 100000 * (191581 / 100000) :=
-    mul_lt_mul'' hd2 hShi (by linarith) hSnn
-  constructor
-  · rw [utilde, lt_div_iff₀ ht0]; nlinarith
-  · rw [utilde, div_lt_iff₀ ht0]; nlinarith
-
-/-- **Unconditional real root of `Q` of the required shape.** There is a real `t`
-in `(2.16108, 2.16109)` with `P_t(t) = 0`, `Q(ũ(t)²) = 0`, and `0.1427 < ũ(t) < 0.1429`
-— i.e. the degree-12 polynomial `Q` of the audit genuinely annihilates the square of a
-value of `ũ`, and that value is the audit's `ρ` to four digits. -/
-theorem exists_real_root_Qy_of_utilde_sq :
-    ∃ t : ℝ, Pt t = 0 ∧ Qy (utilde t ^ 2) = 0
-      ∧ 1427 / 10000 < utilde t ∧ utilde t < 1429 / 10000 := by
-  obtain ⟨t, hlo, hhi, hroot⟩ := exists_root_Pt
-  obtain ⟨hb1, hb2⟩ := utilde_bracket hlo hhi
-  exact ⟨t, hroot, Qy_utilde_sq_eq_zero (by linarith) hroot, hb1, hb2⟩
 
 end QOU.QBeta.DLadderRadiusAlgebraicity

@@ -1,4 +1,4 @@
-## Setup
+**Setup**
 
 The $^4\mathrm{He}$ bound state admits three primary compositional channels summing to $A = 4$ nucleons:
 
@@ -14,7 +14,7 @@ $$
 $$
 This measures the binding that the magic-shell coupling must explain beyond the free constituents. The values $\Delta_\mathrm{cat}$ entering $t_i$ are empirical anchors.
 
-## LP formulation
+**LP formulation**
 
 Apply the [Knot operator selection as linear program with LP duality](#prop:operator-selection-lp) canonical form. The vector $t \in \mathbb{R}^3$ holds the residuals. The matrix $G = I_3$ because the channels are orthogonal at leading order. Sub-braid corrections are sub-percent. The binding target is:
 $$
@@ -23,7 +23,7 @@ $$
   \;=\; 13.197\,\mathrm{MeV}.
 $$
 
-## Solution
+**Solution**
 
 The LP solves uniquely with a duality gap of $0$. Then $\mathrm{primal\_obj} = \mathrm{dual\_obj} = 268.949$. The primal weights $x^\star$ and dual shadow prices $y^\star$ are:
 
@@ -38,7 +38,7 @@ $$
   \mathcal{A}({}^4\mathrm{He}) \;=\; \{\,\mathrm{D} \oplus \mathrm{D},\; {}^3\mathrm{He} \oplus n\,\}.
 $$
 
-## Proposition
+**Proposition**
 
 **(Conditional on the numerical evaluation of the compositional ${}^4\mathrm{He}$ SDP.)**
 For the $^4\mathrm{He}$ operator-selection LP:
@@ -46,8 +46,8 @@ For the $^4\mathrm{He}$ operator-selection LP:
 2. **Active set:** The dual-tight constraints are $\mathcal{A}({}^4\mathrm{He}) = \{\,\mathrm{D} \oplus \mathrm{D},\; {}^3\mathrm{He} \oplus n\,\}$.
 3. **Dual ordering:** $y^\star_{\mathrm{D} \oplus \mathrm{D}} > y^\star_{{}^3\mathrm{He} \oplus n} > y^\star_{\mathrm{T} \oplus p} = 0$.
 
-## Interpretation
+**Interpretation**
 
 The LP selects the $\mathrm{T} \oplus p$ decomposition to satisfy the binding constraint because it has the smallest residual. However, the shadow prices identify $\mathrm{D} \oplus \mathrm{D}$ as the most binding-receptive sub-braid. A unit perturbation of the deuteron-pairing channel changes the primal binding cost by $3.778$ MeV. This is five times the effect of the ${}^3\mathrm{He} \oplus n$ channel.
 
-This two-tier fingerprint mirrors the Wedderburn-block fingerprint of [Two-row stratum carries $\ge 80\%$ of $\mathrm{tr}_M(\beta_{^4\mathrm{He}})$ at $q_0$](#prop:he4-two-row-dominance). Both identify a $q$-symmetric deuteron-pairing structure as the load-bearing geometry of the magic-shell coupling. The $\mathrm{T} \oplus p$ channel provides the energetic accounting.
+This two-tier fingerprint mirrors the Wedderburn-block fingerprint of [Two-row stratum carries $\ge 80\%$ of $\mathrm{tr}_M(\beta_{^4\mathrm{He}})$ at $q_0$](#prop:he4-two-row-dominance). Both identify a $q$-symmetric deuteron-pairing structure as the dominant geometry of the magic-shell coupling. The $\mathrm{T} \oplus p$ channel provides the energetic accounting.

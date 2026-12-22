@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1604.08082v5/sections/sec-006",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "Computation of the pQCD effective coupling",
+  "pageStart": 24,
+  "pageEnd": 27,
+  "contains": [
+    "library/arxiv-1604.08082v5/blocks/prose-sec-006"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1604.08082v5",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1604.08082v5",
+  "provenance": "ingested"
+}

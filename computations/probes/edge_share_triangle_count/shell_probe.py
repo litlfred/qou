@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shell-included share test (PREREGISTRATION_SHELL.md). Needs PR 12115 evaluator in /tmp/ev."""
+"""Shell-included share test (PREREGISTRATION_SHELL.md). Recorded against the evaluator at 7462baabbb (PR 12115); see common.py."""
 import statistics, json
 from common import *
 from qou_substrate.precision import fmt
@@ -30,4 +30,4 @@ perA={A:{r:statistics.median([x[r] for x in vs]) for r in RULES} for A,vs in sor
 band={r:fmt(max(abs(v[r]) for v in perA.values())) for r in RULES}
 out={"light":light,"all":st(big),"holdout":st(hold),"max_perA_band":band}
 print(json.dumps(out,indent=1))
-(HERE/"shell-share.witness.json").write_text(json.dumps({"schema":"witness/v1","producer":"computations/probes/edge_share_triangle_count/shell_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","result":out},indent=1,default=str)+"\n")
+(HERE/"shell-share.witness.json").write_text(json.dumps({"schema":"witness/v1","scriptFile":"computations/probes/edge_share_triangle_count/shell_probe.py","audit_only":True,"free_parameters":0,"q0Anchor":"proton","result":out},indent=1,default=str)+"\n")

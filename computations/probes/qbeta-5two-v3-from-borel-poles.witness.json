@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:11:51.434774+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-16T01:01:23.863282+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "zeta12_calibration",
@@ -22,7 +22,7 @@
     },
     {
       "name": "favours_published_V3",
-      "computed": "0.00663816417250243165498861342101800816455224304835714387024704",
+      "computed": "0.00663816417250246359335882304078020781190390896511883241383845",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1.80782502787282247135674516960219729220480499978516020613132",
@@ -33,8 +33,8 @@
   "durationMs": 0,
   "computation": "qbeta-5two-v3-from-borel-poles",
   "scriptFile": "qbeta_5two_v3_from_borel_poles_probe.py",
-  "scriptHash": "871fdca7da5f",
-  "scriptCommitSha": "d26002907b3e7374e80b876a2cfc726e03125138",
+  "scriptHash": "66dbee61e70a",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,15 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -140,6 +140,14 @@
     },
     "verdict": "The reality-line pole selection (Im zeta = Vol, mentioning neither candidate) measures V3 = -7.744259484, favouring the published GGM value -7.69319082 over the corpus legacy literal -2.758099029 by 272.3x in relative deviation. Scope-(a): evidence about which V3 the phi_sigma1 series knows; NOT a derivation of the legacy literal's provenance, which remains OPEN. The ~0.664% residual vs GGM is NOT truncation (order-to-order motion is 1.5e-5, 440x smaller): D1 shows both the control channel zeta12 and the V3 channel carry a bias of the same sign and comparable size at every clean order, following the classical 1/n^2 branch-cut approach law -- the Pade-vs-branch-point systematic (a cut rendered as a pole line, leading pole outside it). Control-channel calibration improves V3 3.7x to -7.670908377 (rel dev 0.002896) then PLATEAUS at 0.00266: a residual channel-dependent bias survives and is OPEN. The calibration is POST-HOC and scores no gate.",
     "upstream_witness_hashes": [
+      {
+        "path": "qbeta-5two-saddle-sum-rule-and-provenance.witness.json",
+        "sha256": "5f6ef89898a01d757e8e4acc307c66fe25ea1e290e98d417f6ac81070a6e123d",
+        "size_bytes": 6926,
+        "commitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
+        "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+        "computedAt": "2026-12-04T19:39:04.413471+00:00"
+      },
       {
         "path": "qbeta-5two-phi-series-engine.witness.json",
         "sha256": "f4531337dafa8574bab3dac83440a1a11433a3b1ea5c8b09c662239aff2b67d2",

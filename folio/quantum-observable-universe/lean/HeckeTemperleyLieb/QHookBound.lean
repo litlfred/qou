@@ -100,7 +100,7 @@ theorem qInt_ratio_bound_m2 (q : ℝ) (hq : q > 1) :
   have hq_ne : q ≠ 0 := ne_of_gt hq_pos
   -- LHS = (q + q⁻¹)/2 - 1 = (q² + 1 - 2q)/(2q) = (q-1)²/(2q) ≥ 0
   have h_lhs : (q + q⁻¹) / 2 - 1 = (q - 1) ^ 2 / (2 * q) := by
-    field_simp; ring
+    linear_combination (-(q - 2) / 2) * (mul_inv_cancel₀ (ne_of_gt (show q > 0 by linarith)))
   -- RHS = (q - q⁻¹)² / 3 = (q² - 1)² / (3q²)
   have h_rhs : (q - q⁻¹) ^ 2 / 3 = (q ^ 2 - 1) ^ 2 / (3 * q ^ 2) := by
     try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
@@ -197,8 +197,7 @@ theorem qInt_ratio_upper (q : ℝ) (hq : q > 1) (m : ℕ) (hm : m ≥ 1) :
       --   q*k + (1/q)^k ≥ q*k + 1 - k·(q-1)/q = 1 + k·(q²-q+1)/q.
       -- Need (k+1) ≤ this; equivalently k·(q-1)²/q ≥ 0, true since q > 0.
       have h_calc : 1 + (k : ℝ) * ((1:ℝ)/q - 1) = 1 - (k : ℝ) * (q - 1) / q := by
-        field_simp
-        ring
+        linear_combination (k : ℝ) * (mul_inv_cancel₀ (ne_of_gt (show q > 0 by linarith)))
       rw [h_calc] at h_bern
       -- h_bern: 1 - k·(q-1)/q ≤ (1/q)^k.
       -- So q*k + (1/q)^k ≥ q*k + 1 - k·(q-1)/q.
@@ -209,8 +208,7 @@ theorem qInt_ratio_upper (q : ℝ) (hq : q > 1) (m : ℕ) (hm : m ≥ 1) :
         have h_nn : 0 ≤ (k : ℝ) * (q - 1)^2 / q := by positivity
         have : q * (k : ℝ) + 1 - (k : ℝ) * (q - 1) / q
              = (k : ℝ) + 1 + (k : ℝ) * (q - 1)^2 / q := by
-          field_simp
-          ring
+          linear_combination (-(k : ℝ) * (q - 1)) * (mul_inv_cancel₀ (ne_of_gt (show q > 0 by linarith)))
         linarith
       linarith
     push_cast
@@ -356,7 +354,8 @@ instance qIntRatioBoundSmall_four (q : ℝ) (hq : q > 1) (hq2 : q < 3/2)
   rw [hcoerce4]
   -- For q > 1: (q + q⁻¹ - 2) ≥ 0 with equality iff q = 1
   have h_amgm : q + q⁻¹ - 2 ≥ 0 := by
-    have : q + q⁻¹ - 2 = (q - 1)^2 / q := by field_simp; ring
+    have : q + q⁻¹ - 2 = (q - 1)^2 / q := by
+      linear_combination (2 - q) * (mul_inv_cancel₀ (ne_of_gt (show q > 0 by linarith)))
     rw [this]; positivity
   -- Bounds on q⁻¹ for q ∈ (1, 3/2): q⁻¹ ∈ (2/3, 1)
   have hq_inv_gt : q⁻¹ > 2/3 := by
@@ -366,7 +365,7 @@ instance qIntRatioBoundSmall_four (q : ℝ) (hq : q > 1) (hq2 : q < 3/2)
   have h_lhs_nonneg : (q^3 + q + q⁻¹ + (q⁻¹)^3) / 4 - 1 ≥ 0 := by
     have h_id : q^3 + q + q⁻¹ + (q⁻¹)^3 - 4
                = (q + q⁻¹ - 2) * ((q + q⁻¹)^2 + 2 * (q + q⁻¹) + 2) := by
-      field_simp; ring
+      linear_combination (-3 * (q + q⁻¹)) * (mul_inv_cancel₀ (ne_of_gt (show q > 0 by linarith)))
     have h_factor_pos : (q + q⁻¹)^2 + 2 * (q + q⁻¹) + 2 > 0 := by positivity
     nlinarith [h_amgm, h_factor_pos]
   rw [abs_of_nonneg h_lhs_nonneg]
@@ -374,8 +373,8 @@ instance qIntRatioBoundSmall_four (q : ℝ) (hq : q > 1) (hq2 : q < 3/2)
   -- Multiply both sides by 12·q³ to clear denominators (q³ > 0).
   -- Use that q ∈ (1, 3/2) and the cubic factorisation.
   have hq3_pos : q^3 > 0 := by positivity
-  have hq_inv_sq : (q⁻¹)^2 = 1 / q^2 := by field_simp
-  have hq_inv_cu : (q⁻¹)^3 = 1 / q^3 := by field_simp
+  have hq_inv_sq : (q⁻¹)^2 = 1 / q^2 := by rw [one_div, inv_pow]
+  have hq_inv_cu : (q⁻¹)^3 = 1 / q^3 := by rw [one_div, inv_pow]
   -- Direct nlinarith with key hints (s-2)(13/6 - s) ≥ 0 and the factorisation.
   -- (q + q⁻¹) ≤ 13/6 since q < 3/2 implies q + 1/q < 3/2 + 2/3 = 13/6.
   have hs_upper : q + q⁻¹ ≤ 13 / 6 := by
@@ -517,12 +516,12 @@ instance qFactRatioBound_two (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
   rw [h2fact]
   -- Algebraic identity: (q + q⁻¹)/2 - 1 = (q-1)²/(2q)
   have h_id : (q + q⁻¹) / 2 - 1 = (q - 1)^2 / (2 * q) := by
-    field_simp; ring
+    linear_combination (-(q - 2) / 2) * (mul_inv_cancel₀ (ne_of_gt (show q > 0 by linarith)))
   rw [h_id]
   rw [abs_of_nonneg (by positivity)]
   -- Reduce to a polynomial inequality
   have h_qsq : (q - q⁻¹) ^ 2 = (q - 1)^2 * (q + 1)^2 / q^2 := by
-    field_simp; ring
+    linear_combination (-q * (q ^ 2 * q⁻¹ + q - 2 * q⁻¹)) * (mul_inv_cancel₀ (ne_of_gt (show q > 0 by linarith)))
   rw [show ((2 : ℕ) : ℝ) = 2 from by norm_num] at *
   -- Goal: (q - 1)² / (2q) ≤ (q - q⁻¹)² · 2 · (2 + 1) · (2·2 + 1) / 36
   --      = (q - q⁻¹)² · 30 / 36 = 5(q - q⁻¹)²/6
@@ -582,7 +581,8 @@ instance qFactRatioBound_three (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
   rw [h3fact]
   -- AM-GM: q + q⁻¹ ≥ 2
   have h_amgm : q + q⁻¹ ≥ 2 := by
-    have h_id : q + q⁻¹ - 2 = (q - 1)^2 / q := by field_simp; ring
+    have h_id : q + q⁻¹ - 2 = (q - 1)^2 / q := by
+      linear_combination (2 - q) * (mul_inv_cancel₀ (ne_of_gt (show q > 0 by linarith)))
     nlinarith [sq_nonneg (q - 1), hq_pos, h_id]
   -- LHS ≥ 0
   have h_lhs_nonneg : (q^3 + 2*q + 2*q⁻¹ + (q⁻¹)^3) / 6 - 1 ≥ 0 := by

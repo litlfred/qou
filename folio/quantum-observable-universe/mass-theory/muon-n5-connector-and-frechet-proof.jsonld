@@ -20,6 +20,7 @@
     "papers/quantum-observable-universe/blocks/def-hecke-normal-form"
   ],
   "leanRef": "qou:QOU.MassTheory.MuonN5ConnectorAndFrechet.muon_n5_connector_and_frechet_package",
+  "leanVerified": true,
   "text": "muon-n5-connector-and-frechet-proof.md",
   "provenance": "authored"
 }

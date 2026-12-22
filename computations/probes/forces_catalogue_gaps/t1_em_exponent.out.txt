@@ -1,0 +1,10 @@
+candidate a: A1 (tree prefactor, one fused vertex) = 1  A2 (per unit T3 T3) = 8  A3 (per unit h h) = 2
+pairs, exponent under A2 with T3 replaced by Q (A2 * Q1 * Q2):
+  e-e  Q1Q2 = 1  exponent 8
+  u-u  Q1Q2 = 4/9  exponent 32/9
+  u-d  Q1Q2 = -2/9  exponent -16/9
+  d-d  Q1Q2 = 1/9  exponent 8/9
+  e-u  Q1Q2 = -2/3  exponent -16/3
+  e-nu  Q1Q2 = 0  exponent 0
+tree prefactor exponent per fused vertex: 1 (identity p_+ [2] = q); no reading ties it to A2 or A3
+RESULT: a is not fixed; obstruction = identification of Q with a Cartan weight (HyperchargeInputs, no instance). P6-P8 held.

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b5b6d0e0abfc",
+          "ts": "70261d9e120e",
+          "lean": "6816131e5140",
+          "lean_statement": "05ac97658a94"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5-braid-interactions",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:36:27.972Z",
+        "reviewed_sha": "66531957cbe003d0541af96108319e8462cbc9d3",
+        "notes": "2026-12-18 review: items match MathlibExt.Electrical electrical_braid / electrical_braid_matrix / BraidFamily.electrical_braid_deformed (efe = t e, S_t unit) and BraidFamily.ohm_local_yang_baxter (3x3, x2' unit, outer params x1x2/x2', x3x2/x2'). CommRing, sorry-free."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T17:36:27.972Z"
+}

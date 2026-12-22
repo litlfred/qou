@@ -147,8 +147,8 @@ theorem qIntBalanced_two (hq0 : q ≠ 0) (ha : q - q⁻¹ ≠ 0) :
   have h2 : (q : ℝ) ^ (2 : ℤ) = q ^ (2 : ℕ) := by
     rw [show ((2 : ℤ)) = ((2 : ℕ) : ℤ) by norm_num, zpow_natCast]
   rw [qIntBalanced_eq, h2, div_eq_iff ha]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 theorem qIntBalanced_add_one (hq0 : q ≠ 0) (m : ℤ) :
     qIntBalanced (m + 1) q = (q ^ m * q - (q ^ m * q)⁻¹) / (q - q⁻¹) := by
@@ -167,8 +167,8 @@ theorem qIntBalanced_shift_sum (hq0 : q ≠ 0) (ha : q - q⁻¹ ≠ 0) (m : ℤ)
   have hq2 : q ^ 2 - 1 ≠ 0 := sq_sub_one_ne_zero hq0 ha
   rw [qIntBalanced_add_one hq0, qIntBalanced_sub_one hq0, qIntBalanced_two hq0 ha,
       qIntBalanced_eq]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **`q·[m+1]_q − q⁻¹·[m−1]_q = q^m · [2]_q`.**  The identity that produces the
 numerator `tr_M(σ)`: the eigenvalues `q` on the symmetric block and `−q⁻¹` on
@@ -179,8 +179,10 @@ theorem qIntBalanced_shift_diff (hq0 : q ≠ 0) (ha : q - q⁻¹ ≠ 0) (m : ℤ
   have hm : q ^ m ≠ 0 := zpow_ne_zero _ hq0
   have hq2 : q ^ 2 - 1 ≠ 0 := sq_sub_one_ne_zero hq0 ha
   rw [qIntBalanced_add_one hq0, qIntBalanced_sub_one hq0, qIntBalanced_two hq0 ha]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^m*(q + q⁻¹)*(q*q⁻¹
+      + 1)*(q*(q - q⁻¹)⁻¹ - q⁻¹*(q - q⁻¹)⁻¹ - 1)) * (mul_inv_cancel₀ hq0) + (q^2*q^m*q⁻¹^2*(q
+      + q⁻¹)) * (mul_inv_cancel₀ ha)
 
 /-! ### Positivity, and the closed form as a quotient -/
 

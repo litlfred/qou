@@ -14,7 +14,8 @@ $$
 
 The identity holds whether $(i,j)$ are adjacent ($j = i+1$)
 or non-adjacent ($j \ge i+2$).
-## Operator interpretation
+
+**Operator interpretation**
 
 The value $z^2 = \mathrm{tr}_M(\sigma_i\sigma_j)$ is not a Hopf-link invariant,
 for three separate reasons.
@@ -116,7 +117,7 @@ rather than assumed — in a general field it can vanish, so assuming it would
 have been a hidden hypothesis.
 
 The four closure rows are retained as sanity checks — they confirm the invariant
-is normalised so the unknot is $1$ — but they are no longer load-bearing.
+is normalised so the unknot is $1$ — but the argument does not depend on them.
 
 **The proposition is convention-independent.** $\mathrm{tr}_M(\sigma_i\sigma_j) = z^2$
 follows from the Markov axiom alone and holds for any Markov parameter. So the

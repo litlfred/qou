@@ -243,6 +243,21 @@
         "reviewed_at": "2026-12-14T21:12:54.119Z",
         "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
         "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:20,25 'machine-checked' became 'proved' in the Scope note; the note still says the decomposition is cited Schur--Weyl duality, the weight table comes from the subtraction count, what is proved starts from that table, and the diquark identities are proved on an explicit two-dimensional model of S^(2,1). Statement, proof and Lean (QOU/EightfoldWay/OctetWeightDegeneracy.lean:138 weight_function_cannot_separate_lambda_sigma0) unchanged, so the 2026-12-10 pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "c829100a57fc",
+          "ts": "178ad01495c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:53:12.388176Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Statement as narrowed by its Scope note: decomposition = cited quantum Schur-Weyl at N=3 (jimbo1986); weight table from the subtraction count in the proof; Lean starts from the table. lean/QOU/EightfoldWay/OctetWeightDegeneracy.lean: decuplet_weights_nodup, octet_weights_not_nodup, lambda_sigma0_same_weight (count (0,0)=2, dedup 7), weight_function_cannot_separate_lambda_sigma0 (any target type), isospin_not_a_function_of_weight - match the 'degeneracy is a constraint' bullets. Diquark section vs HyperbolicMesonClaspAndDiquarkSplit.lean projDiquark_complete_orthogonal_idempotents, jm2_jm3_comm_and_diquark_split, trace_projDiquark_V_and_V3_split: Lean uses [2]_q-cleared projectors, traces = [2]_q x stated (q^2, q^-2, q^6 ratio, V^3 difference with /[2]_q) - consistent. Independently re-checked the proof's sigma_2 matrix (braid + quadratic relation) and all four traces in sympy. Proof explains subtraction count, non-injectivity and projectors; measured masses are excluded from the proof. Both files compiled clean 2026-12-18 (rebuilt stale deps in a private overlay), no sorry. Suggest lean.ref name octet_weights_not_nodup or the module: the current ref target is rfl-trivial."
       }
     ]
   }

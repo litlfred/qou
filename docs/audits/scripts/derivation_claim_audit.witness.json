@@ -43,7 +43,7 @@
       "tier": 1
     },
     {
-      "file": "content/quantum-observable-universe/predicted-spectra/schwinger-measure-unit.md",
+      "file": "content/quantum-observable-universe/information-theory/schwinger-measure-unit.md",
       "sentence": "It is conditionally forced by the computational-time identification [`conj:schwinger-measure-computational-time`](#conj:schwinger-measure-computational-time), through the moment identity $n \\cdot N(n) = n!$ for the binding normalizer $N(n)$, and, separately, by the framework premises P1 (substrate scale-freedom) and P2 (proper time as computational time) stated there.",
       "contrastive": true,
       "labels_in_sentence": [
@@ -573,7 +573,7 @@
       "tier": 2
     },
     {
-      "file": "content/quantum-observable-universe/observations/deconfinement-golden-threshold.md",
+      "file": "content/quantum-observable-universe/nuclear-interactions/deconfinement-golden-threshold.md",
       "sentence": "**Deconfinement mechanism.** Color confinement in QOU is enforced by the $S_5$-invariance of the Skein module on Bring's surface ([chromaticity](#rem:q-chromaticity)).",
       "contrastive": true,
       "labels_in_sentence": [
@@ -583,7 +583,7 @@
       "tier": 2
     },
     {
-      "file": "content/quantum-observable-universe/observations/deconfinement-golden-threshold.md",
+      "file": "content/quantum-observable-universe/nuclear-interactions/deconfinement-golden-threshold.md",
       "sentence": "Its appearance as the deconfinement boundary is forced by the $S_5$ symmetry of Bring's surface.",
       "contrastive": true,
       "labels_in_sentence": [],
@@ -599,7 +599,7 @@
       "tier": 2
     },
     {
-      "file": "content/quantum-observable-universe/predicted-spectra/torus-hopf-stability-proof.md",
+      "file": "content/quantum-observable-universe/knots-particles-confinement/torus-hopf-stability-proof.md",
       "sentence": "*Proof.* The torus knot generators $T_{m,n} \\in \\mathcal{G}$ have meridional winding $m \\in \\{2, 3\\}$, forced by the genus-4 bound.",
       "contrastive": true,
       "labels_in_sentence": [],

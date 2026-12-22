@@ -102,6 +102,6 @@ if __name__ == "__main__":
                              "B_avg_uniform_MeV": Ep * u}.items()}
             print(A, name, res[A][name], flush=True)
     Path(__file__).with_name("braided_averaging_probe.witness.json").write_text(json.dumps(
-        {"schema": "witness/v1", "producer": "computations/probes/braided_averaging/braided_averaging_probe.py",
+        {"schema": "witness/v1", "scriptFile": "computations/probes/braided_averaging/braided_averaging_probe.py",
          "audit_only": True, "free_parameters": 0, "q0Anchor": "proton", "convention": "D",
          "reads_measured_values": False, "result": res}, indent=1, default=_mpf_json_default) + "\n")

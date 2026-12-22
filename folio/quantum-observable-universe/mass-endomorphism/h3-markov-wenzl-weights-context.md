@@ -1,11 +1,11 @@
-## Scope — which trace, in which channel
+**Scope — which trace, in which channel**
 
 This proposition concerns the **Jones / Temperley–Lieb** normalisation of the
 $\mathrm{H}_3(q)$ Markov trace — the trace at Ocneanu parameter $z = q^3/(q^2+1)$ whose value on a braid closure is the
 **Jones polynomial**. Its defining feature is $y_{(1^3)} \equiv 0$: the
 Temperley–Lieb quotient annihilates the three-row partition.
 
-Both the mass and binding channels use this trace uniformly across the framework, and the parameter is forced by the fibre decomposition: the [eigenbasis decomposition for the Feynman amplitude](#lem:feynman-eigenbasis-decomposition) imposes the row cap $\ell(\lambda) \leq 2$ inside the index set of $V^{\otimes n} \cong \bigoplus V_\lambda \otimes S_\lambda$, giving $y_{(1^3)} = 0$, and the [Markov-trace selection theorem](#prop:markov-trace-frobenius-selection) then makes $z = q^3/(q^2+1)$ the unique faithful normalised Markov trace (entering through the Borromean Markov trace and the dressing factor $F_{\mathrm{Bor}}$ into the nucleon mass). Conversely, the Ocneanu parameter determines the fibre rank through $z \cdot [N]_q = q^{N-1} q = q^N$, which is injective in $N$ for $q > 1$ and returns $N = 2$ at $z = q^3/(q^2+1)$; this is a consistency check, since $z$ is selected at rank two, which is derived given :refterm[N46]{#named-choice-n46}. Note also the generator distinction in [primitive Markov-trace axioms (M1–M4)](#rem:markov-axioms-primitive) and [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md): the Temperley–Lieb loop reciprocal $1/\delta = 1/[2]_q$ evaluates the Temperley–Lieb generator $e_i = q - \sigma_i$, whereas under $\sigma$-stabilisation $\mathrm{tr}_M(e_i) = q - z = 1/[2]_q$ gives $z = q^3/(q^2+1)$. At $q = 1$ the weights reduce to $(\tfrac12,\tfrac14,0)$, and at $q_0$ they evaluate to $(0.5054,\,0.2473,\,0)$.
+Both the mass and binding channels use this trace uniformly across the framework, and the parameter is forced by the fibre decomposition: the [eigenbasis decomposition for the Feynman amplitude](#lem:feynman-eigenbasis-decomposition) imposes the row cap $\ell(\lambda) \leq 2$ inside the index set of $V^{\otimes n} \cong \bigoplus V_\lambda \otimes S_\lambda$, giving $y_{(1^3)} = 0$, and the [Markov-trace selection theorem](#prop:markov-trace-frobenius-selection) then makes $z = q^3/(q^2+1)$ the unique faithful normalised Markov trace (entering through the Borromean Markov trace and the dressing factor $F_{\mathrm{Bor}}$). Conversely, the Ocneanu parameter determines the fibre rank through $z \cdot [N]_q = q^{N-1} q = q^N$, which is injective in $N$ for $q > 1$ and returns $N = 2$ at $z = q^3/(q^2+1)$; this is a consistency check, since $z$ is selected at rank two, which is derived from the [Noetherian vacuum algebra](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}), with two-strand chirality, condition 5, excluding rank one. Note also the generator distinction in [primitive Markov-trace axioms (M1–M4)](#rem:markov-axioms-primitive) and [Categorical mass as Markov trace](../mass-endomorphism/categorical-mass-markov.md): the Temperley–Lieb loop reciprocal $1/\delta = 1/[2]_q$ evaluates the Temperley–Lieb generator $e_i = q - \sigma_i$, whereas under $\sigma$-stabilisation $\mathrm{tr}_M(e_i) = q - z = 1/[2]_q$ gives $z = q^3/(q^2+1)$. At $q = 1$ the weights reduce to $(\tfrac12,\tfrac14,0)$, and at $q_0$ they evaluate to $(0.5054,\,0.2473,\,0)$.
 
 **What writhe $0$ does and does not buy.** For $\beta \in B_3$ with writhe $0$
 and $\pi(\beta) = \mathrm{id}$ both one-dimensional characters equal $1$, so by
@@ -23,7 +23,7 @@ $$
   \bigl(y_{(2,1)} - y'_{(2,1)}\bigr)\bigl(-3h^4 - h^6\bigr).
 $$
 
-## Immediate corollary — the Borromean closed form in one line
+**Immediate corollary — the Borromean closed form in one line**
 
 For any writhe-$0$ braid $\beta \in B_3$ with $\pi(\beta) = \mathrm{id} \in S_3$:
 
@@ -37,7 +37,7 @@ The entire $h$-dependence of such traces is carried by the single
 standard-channel character; the Borromean closed form is this identity
 evaluated at $\chi^{(2,1)}(\beta_{\mathrm{Bor}}) = 2 - 3h^4 - h^6$.
 
-## Non-uniformity of the weights — chirality of the Jones trace
+**Non-uniformity of the weights — chirality of the Jones trace**
 
 A bar-involution argument would suggest $y_{(3)} = y_{(1^3)}$ (the
 transpose pair). It fails: the transpose symmetry $\lambda
@@ -53,7 +53,7 @@ $\mathrm{tr}_M(w) = 2^{\,c(w) - n}$ on $\mathbb{C}[S_3]$ ($c(w)$ =
 number of cycles), and Schur orthogonality reproduces
 $(\tfrac12, \tfrac14, 0)$ directly.
 
-## Notation note — $y_\lambda$, $\mu_\lambda$, $\chi^\lambda$, $w_\lambda$ are distinct
+**Notation note — $y_\lambda$, $\mu_\lambda$, $\chi^\lambda$, $w_\lambda$ are distinct**
 
 Four $\lambda$-indexed scalars appear in the Hecke-algebra blocks of
 this paper. They are easy to conflate by symbol similarity but encode
@@ -75,7 +75,7 @@ independent data:
   for $n = 3$) from the Wenzl weights of this proposition
   ($\tfrac12, \tfrac14, 0$).
 
-## Significance for the Borromean derivation
+**Significance for the Borromean derivation**
 
 The $1/4$ factor in
 [$h^4(\mathrm{tr}_M(\beta_{\mathrm{Bor}})) = (-3) \cdot (1/4) = -3/4$](../mass-theory/borromean-h4-categorical-derivation.md)

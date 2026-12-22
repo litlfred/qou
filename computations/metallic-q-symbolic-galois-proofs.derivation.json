@@ -1,0 +1,69 @@
+{
+  "target": "Galois-pair character sum χ^λ(σ) + χ^{λ'}(σ) = f^λ·(q − q⁻¹) and its metallic specialisations, for λ ⊢ 3, 4",
+  "target_value": "χ^λ(σ) + χ^{λ'}(σ) = f^λ·(q − q⁻¹); at q = δ_n (root of x² − nx − 1) this is f^λ·n ∈ ℤ and χ^λ(σ) ∈ ℤ[δ_n]",
+  "target_tolerance": 0.0,
+  "description": "Chain for the algebraic identities the producer checks with exact sympy arithmetic. On the seminormal basis a single generator σ_i acts diagonally with eigenvalues q (A_λ tableaux) and −q⁻¹ (B_λ tableaux), A_λ + B_λ = f^λ; transposing λ swaps the two counts, which gives the Galois-pair sum. Scope: the producer's (A, B) table covers λ ⊢ 3 and λ ⊢ 4 only (its docstring also mentions n = 5, which is not checked), and its identity I.4 (Galois conjugation = transpose) is stated but not checked. I.5 is the algebra of t₁ = 2(q+q⁻¹) = t₂ = q² − q⁻² ⇔ q = 1 + √2; it says nothing about the retired silver-ratio β-decay null.",
+  "steps": [
+    {
+      "name": "Seminormal eigenvalues of one generator",
+      "operation": "On the Hoefsmit seminormal basis of the Specht module S^λ, σ_i acts by q on A_λ tableaux and by −q⁻¹ on B_λ tableaux, with A_λ + B_λ = f^λ, so χ^λ(σ_i) = A_λ·q − B_λ·q⁻¹.",
+      "inputs": [
+        "Hecke.Energy",
+        "Wedderburn"
+      ],
+      "output_name": "chi_sigma",
+      "output_value": "χ^λ(σ) = A_λ q − B_λ q⁻¹, A_λ + B_λ = f^λ",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "hoefsmit1974"
+    },
+    {
+      "name": "Transpose swaps the counts",
+      "operation": "Transposing a standard tableau exchanges 'i+1 right of i' with 'i+1 below i', so A_{λ'} = B_λ and B_{λ'} = A_λ.",
+      "inputs": [
+        "chi_sigma"
+      ],
+      "output_name": "transpose_swap",
+      "output_value": "A_{λ'} = B_λ",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "hoefsmit1974"
+    },
+    {
+      "name": "Galois-pair sum",
+      "operation": "χ^λ(σ) + χ^{λ'}(σ) = (A_λ + B_λ)(q − q⁻¹) = f^λ·(q − q⁻¹).",
+      "inputs": [
+        "transpose_swap"
+      ],
+      "output_name": "pair_sum",
+      "output_value": "χ^λ(σ) + χ^{λ'}(σ) = f^λ(q − q⁻¹)",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "hoefsmit1974"
+    },
+    {
+      "name": "Metallic specialisation",
+      "operation": "δ_n = (n + √(n²+4))/2 satisfies δ_n² = nδ_n + 1, so δ_n − δ_n⁻¹ = n; hence the pair sum is f^λ·n ∈ ℤ, and χ^λ(σ) = (A_λ − B_λ)δ_n + nB_λ ∈ ℤ[δ_n]. The conjugate root −1/δ_n has absolute value below 1 (Pisot).",
+      "inputs": [
+        "pair_sum"
+      ],
+      "output_name": "metallic",
+      "output_value": "pair sum = f^λ n; χ^λ(σ) ∈ ℤ[δ_n]; δ_n Pisot",
+      "trust_basis": "derived",
+      "jet_order": 0,
+      "citation": "hoefsmit1974"
+    },
+    {
+      "name": "Exact sympy checks",
+      "operation": "Checks I.1 for λ ⊢ 3, 4, I.2 and I.3 at n = 1, 2, 3, I.5 (t₁ = t₂ ⇔ q = 1 + √2) and I.6 (minimal polynomial and Pisot property, n = 1..5), all in exact arithmetic.",
+      "inputs": [
+        "metallic"
+      ],
+      "output_name": "checks",
+      "output_value": "all five assertions pass",
+      "trust_basis": "script-cited",
+      "jet_order": 0,
+      "notes": "script: computations/metallic_q_symbolic_galois_proofs.py; the (A, B) table is entered by hand for n = 3, 4."
+    }
+  ]
+}

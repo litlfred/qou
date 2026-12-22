@@ -39,6 +39,22 @@
         "reviewed_at": "2026-12-14T21:12:00.373Z",
         "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
         "notes": "PR #14400 (#14394 group C) changed only the 'Evaluation at the input q_0' paragraph (ckm-web-port-cap-and-mode-sum.md:27): dropped ', with no Lean' (moved to a .ts author note). The paragraph still says the q_0 values are an evaluation of the closed form in item 3 and not part of the proposition, so the scope is stated in mathematical words; items 1-3 are unchanged and still match ckm_discharges_three_strand_port_cap (lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean:278) and the narrative proof (ckm-web-port-cap-and-mode-sum-proof.md:11, which also keeps the evaluation outside the proof). Lean file unchanged vs main."
+      },
+      {
+        "field_hash": {
+          "md": "3ba8b2a89ece",
+          "ts": "3e46cf3f9885",
+          "lean": "74fd6ef7e581"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:39:29.893475Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: 'substrate parameter' -> 'aether parameter' link text (1dcbf0c1248). lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean compiles (EXIT 0); ckm_ket_vs_density_port_cap :129, siteIncidentSum_eq_two_mul_unorderedBondSum :158, ckm_discharges_three_strand_port_cap :278, ckm_elliptic_square_reduction :437, mps_s3_s4_k3_k4_invariance :536, orbitalModeSum_finite_identity :577, polylogNegTwoSeries_identities :645, modeSumMultiplierM1_closed :725 all propext/Classical.choice/Quot.sound. Items 1-3 match clause by clause (port counts, neutrality, handshake bound, 2-sum identity, both 3A bounds, K_4/K_5 arithmetic; [2]^2-[3]=1, tadpole/circle traces with K_piv=diag(q^2,1,q^-2), bigon, E_mer^2=[3]E_mer, double-cap values; S_3/S_4 invariance and 1440 count; finite mode-sum identity, Q[[X]] identities, M_1 closed form). Lean adds W_eff symmetric/zero-diagonal in the cap bound (harmless: only i<j entries enter); cap(0)=1 as in the proof. The identification of a baryon ket with a (0,3)-web is definitional (baryonKetWeb). q_0 numerics are labelled as an evaluation outside the proposition. Proof .md explains each step."
       }
     ]
   }

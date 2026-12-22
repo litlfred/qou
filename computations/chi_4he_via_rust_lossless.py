@@ -42,6 +42,7 @@ from derived_chi_catalogue_matrix_m import (  # noqa: E402
 )
 from chi_via_rust_lossless import PN_SPLIT_NOTE  # noqa: E402
 from derived_chi_catalogue_matrix_m_mpfr import chi_rust_at_q_mpf_batch  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
@@ -127,15 +128,18 @@ def main() -> int:
         "partial": False,
         "compute_time_sec": f"{elapsed:.2f}",
         "tr_M_at_q0": mp.nstr(running, dps),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": per_partition,
     }
     out = HERE / f"chi-{atom}-h{n}-at-q0-50dps-matrix-m.witness.json"
+    from _witness_owner import check_witness_owner  # noqa: E402
+    check_witness_owner(out, __file__)  # bean qou-s5ik
     WitnessBuilder.stamp_staleness_metadata(
         payload, script_path=__file__, engine="mpmath+rust"
     )
     payload["q0Anchor"] = "proton"
     payload["q0Value"] = Q_50_DIGIT_STR
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    atomic_write_json(out, payload, indent=2, ensure_ascii=False)
 
     wb = WitnessBuilder("chi-at-q0-rust-lossless-helium-4", engine="mpmath",
                         start_time=t0)

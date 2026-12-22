@@ -1,0 +1,195 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T15:51:57.118998+00:00",
+  "commitSha": "d4bfb2ed426de9d90a6f4162806ffd4edcc51a04",
+  "assertions": [
+    {
+      "name": "qou_qs1d_h3_wedderburn_6_eq_4_plus_1_plus_1_and_burau_match_95dps",
+      "computed": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "GammaGammaQuarkHookAndColemanGlashow.hookIdemp21_central_idempotent_and_wedderburn_split"
+    },
+    {
+      "name": "qou_usxh_bare_photon_reference_yields_zero_quark_hook_state",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "GammaGammaQuarkHookAndColemanGlashow.bare_vacuum_vs_chiral_photon_pair_hook21_population"
+    },
+    {
+      "name": "qou_qs1d_chiral_photon_pair_populates_4d_hook21_block_95dps",
+      "computed": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "GammaGammaQuarkHookAndColemanGlashow.chiral_photon_pair_hook21_strictly_nonzero"
+    },
+    {
+      "name": "qou_agc6_triple_zero_valuation_bar_parity_and_pivot_simple_zero_95dps",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "GammaGammaQuarkHookAndColemanGlashow.triple_zero_valuation_and_bar_parity_commRing"
+    },
+    {
+      "name": "qou_8q7e_morpurgo_two_body_blind_and_borromean_vandermonde_negative_95dps",
+      "computed": "2.247204650252255197034807718652164753559211202621207991841834617852983972803519831754e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "GammaGammaQuarkHookAndColemanGlashow.coleman_glashow_two_body_blind_and_borromean_vandermonde"
+    },
+    {
+      "name": "qou_8q7e_zero_parameter_qcheb_coleman_glashow_elimination_95dps",
+      "computed": "5.280930928092799713031798138832587170864146326159838780828311351954512336088271604621e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "GammaGammaQuarkHookAndColemanGlashow.coleman_glashow_qCheb_second_order_zero_parameter_law"
+    },
+    {
+      "name": "qou_8q7e_pdg2024_coleman_glashow_negative_sign_and_1sigma_consistency",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GammaGammaQuarkHookAndColemanGlashow.coleman_glashow_qCheb_second_order_zero_parameter_law"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 64,
+  "computation": "eightfold-quark-nf-coleman-glashow",
+  "scriptFile": "eightfold_quark_nf_coleman_glashow_probe.py",
+  "scriptHash": "4a44d57ec2b0",
+  "scriptCommitSha": "d4bfb2ed426de9d90a6f4162806ffd4edcc51a04",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_quark_nf_coleman_glashow_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_quark_nf_coleman_glashow_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 gamma-gamma (2,1) Wedderburn hook quark-pair projection (qou-qs1d, qou-usxh), (q-1)^3 triple-zero flavour valuation & bar-parity dichotomy (qou-agc6), and zero-parameter q-Chebyshev second-order Coleman-Glashow baryon-octet breaking against PDG 2024 (qou-8q7e).",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-quark-nf-coleman-glashow-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "beans_addressed": [
+      "qou-qs1d",
+      "qou-usxh",
+      "qou-agc6",
+      "qou-8q7e"
+    ],
+    "epics": [
+      "qou-8lxd",
+      "qou-4iop"
+    ],
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/GammaGammaQuarkHookAndColemanGlashow.lean",
+    "audit_report": "docs/audits/2026-12-16-eightfold-quark-nf-coleman-glashow-drain.md",
+    "anti_fit_declaration": {
+      "policy": "NO FITTING, EXCEPT CAL-1/2/3",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_q_patch_note": "q(x) > 1 varies locally across spacetime patches; q_0 = q_at(95) is evaluated strictly as our local proton-pinned ambient patch benchmark."
+    },
+    "substrate_benchmark_q0": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0_step_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "d0_loop_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "hbar0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "q3_bracket_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364"
+    },
+    "part1_gamma_gamma_hook21_quark_projection": {
+      "bare_photon_hook_residual_85dps": "0.0",
+      "wedderburn_three_block_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "chiral_pair_hook21_coordinates_at_q0": {
+        "c_id_85dps": "-0.001993721691459317371127482767363495128103420176944908090215375176614678526219472070275",
+        "c_sigma0_up_channel_85dps": "-0.02862721472076313867821090916526969058401389660209005762530462233921118574047006618722",
+        "c_sigma1_second_slot_85dps": "0.02821040666823130637197410095760360537018429256018688852879982784317932736219975804706",
+        "c_01_Lplus_85dps": "0.1369328126176018814778586390134482292155022996287034924250234420691943268640665943514",
+        "c_10_Lminus_85dps": "-0.1349390909261425641067311562460847340873988794517585843348080668925796483378471222811",
+        "c_010_85dps": "-5.852095443365247908944811767323345712393779173492729145421444317325479095842499561858e-98",
+        "chiral_3cycle_asymmetry_c01_minus_c10_85dps": "0.2718719035437444455845897952595329633029011790804620767598315089617739752019137166325",
+        "single_letter_flavour_asymmetry_cs1_minus_cs0_85dps": "0.05683762138899444505018501012287329595419818916227694615410445018239051310266982423427"
+      }
+    },
+    "part2_triple_zero_flavour_valuation_qou_agc6": {
+      "selected": "none",
+      "ansatz_h2_hbar_over_sqrt_q_at_q0_85dps": "0.004110355202774899142295852405684521046787956637808191150559300319755987085308292337623",
+      "ansatz_at_q0_inv_85dps": "-0.005064173215075941090398136825486555308580144074059649229103956537492469814124106385743",
+      "ansatz_bar_sum_nonzero_85dps": "-0.0009538180123010419481022844198020342617921874362514580785446562177364827288158140481199",
+      "bar_odd_rational_chiral_hook_h3_over_d_at_q0_85dps": "0.004543859591365290430978257248323517666354468473329350542268788854724761624903029269551",
+      "bar_odd_rational_at_q0_inv_85dps": "-0.004543859591365290430978257248323517666354468473329350542268788854724761624903029269551",
+      "leading_4_q_minus_1_cubed_jet_at_q0_85dps": "0.005320890820943267729271104539036343142202470570018721497957664589497385352403055587870",
+      "order4_cleared_jet_difference_residual_85dps": "3.383242678195533947358719302983809239977653584675484037196772495953792602283945059199e-98"
+    },
+    "part3_coleman_glashow_second_order_qou_8q7e": {
+      "selected": "none",
+      "zero_parameter_qcheb_ratios_at_q0": {
+        "unit_step_CG_over_dXi_minus_dN_85dps": "-0.01072193010266949600053885145157498152804074959521354993495122987998515149870080142298",
+        "twostep_CG_over_dXi_minus_dN_85dps": "-0.04103514988660311683570644905603421107822853557065471620847695914972368358273947235173"
+      },
+      "pdg_2024_baryon_octet_inputs_MeV": {
+        "source": "qou_substrate.library (pdg-2024)",
+        "values": {
+          "p": "938.27208816",
+          "n": "939.5654205",
+          "sigma_plus": "1189.37",
+          "sigma_minus": "1197.449",
+          "xi_0": "1314.86",
+          "xi_minus": "1321.71"
+        },
+        "uncertainties": {
+          "p": "0.00000029",
+          "n": "0.0000005",
+          "sigma_plus": "0.07",
+          "sigma_minus": "0.029",
+          "xi_0": "0.20",
+          "xi_minus": "0.07"
+        }
+      },
+      "pdg_2024_coleman_glashow_comparison_MeV": {
+        "Delta_N_n_minus_p_MeV": "1.29333234",
+        "Delta_Sigma_minus_minus_plus_MeV": "8.079",
+        "Delta_Xi_minus_minus_0_MeV": "6.85",
+        "Delta_Xi_minus_Delta_N_MeV": "5.557",
+        "CG_observed_dSig_minus_dN_minus_dXi_MeV": "-0.0643",
+        "CG_observed_quadrature_unc_MeV": "0.225",
+        "CG_predicted_unit_step_q0_MeV": "-0.05958",
+        "CG_predicted_twostep_q0_MeV": "-0.2280",
+        "unit_step_abs_z_score": "0.0211",
+        "twostep_abs_z_score": "0.727"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

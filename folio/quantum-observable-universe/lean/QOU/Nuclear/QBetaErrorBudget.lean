@@ -71,8 +71,11 @@ def rClosed (q : R) : R := -(q + 1) * polyP q / (q ^ 3 * (2 * q - 1) * (q ^ 2 + 
 /-- **The `1/h` of `E₀` cancels the `h` of the flavour split.** -/
 theorem e0_mul_h (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
     1 / (q * (q - 1)) * (q - q⁻¹) = (q + 1) / q ^ 2 := by
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q⁻¹*(q^3*q⁻¹^2*(q - 1)⁻¹ - q^2*q⁻¹^2
+      + q^2*q⁻¹*(q - 1)⁻¹ - q*q⁻¹^2*(q - 1)⁻¹ - q*q⁻¹^2 - q*q⁻¹
+      + q*(q - 1)⁻¹ - q⁻¹*(q - 1)⁻¹ - q⁻¹)) * (mul_inv_cancel₀ hq) + (q^2*q⁻¹^4*(q
+      + 1)) * (mul_inv_cancel₀ hq1)
 
 /-- **The scored `Q_β / m_e` is one rational function of `q`.** -/
 theorem qbetaOverMe_eq (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 1 ≠ 0)
@@ -84,7 +87,13 @@ theorem qbetaOverMe_eq (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 * q - 
   rw [hT]
   have hq1' : q ^ 2 - 1 = (q - 1) * (q + 1) := by ring
   rw [hq1']
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((polyP q)*q⁻¹^3*(2 * q - 1)⁻¹*(q ^ 2 + 1)⁻¹^3*(q
+      + 1)*(q^5*q⁻¹^4*(q - 1)⁻¹ - q^4*q⁻¹^4*(q - 1)⁻¹ - q^4*q⁻¹^4
+      + q^4*q⁻¹^3*(q - 1)⁻¹ - q^3*q⁻¹^3*(q - 1)⁻¹ - q^3*q⁻¹^3
+      + q^3*q⁻¹^2*(q - 1)⁻¹ - q^2*q⁻¹^2*(q - 1)⁻¹ - q^2*q⁻¹^2 - q*q⁻¹
+      - 1)) * (mul_inv_cancel₀ hq) + (-q^5*(polyP q)*q⁻¹^8*(2 * q - 1)⁻¹*(q ^ 2 + 1)⁻¹^3*(q
+      + 1)) * (mul_inv_cancel₀ hq1)
 
 /-- **The weight-space trace of `V³` at `q = 1` is `3`** (`V³|_{q=1}` is the identity of `S₃`). -/
 theorem tau_V3_one :
@@ -146,7 +155,9 @@ theorem e0Tower_mul_sub_one (q : R) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (h2 : 2 *
   unfold e0TowerOverMe
   have hT : 1 - (1 - q⁻¹) ^ 2 = (2 * q - 1) / q ^ 2 := by field_simp; ring
   rw [hT]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q*(2 * q - 1)⁻¹) * (mul_inv_cancel₀ hq)
+      + (q^2*q⁻¹*(2 * q - 1)⁻¹) * (mul_inv_cancel₀ hq1)
 
 /-- **A functional of order `≥ 2` at `q = 1` has zero `q = 1` coefficient.** If
 `F = (q − 1)²·G` then `E₀^full·F = (q − 1)·q·G/(2q − 1)`, which carries a factor `q − 1`. Every

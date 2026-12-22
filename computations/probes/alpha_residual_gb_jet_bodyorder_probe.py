@@ -174,7 +174,8 @@ from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME regist
 
 mp.mp.dps = 40
 
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 
 # AME2020 binding energies (MeV). Independent of the framework.
 B_AME = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,

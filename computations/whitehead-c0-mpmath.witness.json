@@ -20,6 +20,15 @@
   "nearest_factor": 2,
   "excludes_factor_1_and_4": true,
   "verdict": "FACTOR 2: c0=-0.532\u00b10.077 (mpmath-only)",
-  "wall_seconds": "1293.943",
-  "timestamp": "2026-08-21T23:32:34+00:00"
+  "wall_seconds": "1107.172",
+  "timestamp": "2026-12-19T17:29:16+00:00",
+  "scriptFile": "whitehead_c0_mpmath.py",
+  "scriptHash": "fb1cc9091306",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "commitSha": "67e160d25d66a3b7ae23a4e9ed1d8ac1867ccb97",
+  "engine": "python",
+  "computedAt": "2026-12-19T17:29:16.787665+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

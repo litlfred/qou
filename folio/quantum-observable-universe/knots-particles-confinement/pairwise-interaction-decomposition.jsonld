@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Every interaction decomposes into two-particle crossings",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe"
+    "papers/quantum-observable-universe/blocks/rem-glossary-braided-monoidal-category"
   ],
   "cites": [
     "references/kassel1995",

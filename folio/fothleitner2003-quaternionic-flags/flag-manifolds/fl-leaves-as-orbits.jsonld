@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/fl-leaves-as-orbits",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "fl-leaves-as-orbits",
+  "kind": "prose",
+  "title": "Leaves as $\\mathcal{V}_w$-orbits (§5)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/lu1999",
+    "references/semenov-tian-shansky1985"
+  ],
+  "text": "fl-leaves-as-orbits.md",
+  "provenance": "authored"
+}

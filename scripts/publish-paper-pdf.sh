@@ -66,11 +66,25 @@ LOG="$(dirname "$PDF")/main.log"
 [ -f "$LOG" ] || { echo "no main.log beside $PDF; cannot gate" >&2; exit 1; }
 
 errs=$(grep -c '^\./.*:[0-9]*: \|^! ' "$LOG" || true)
+# Bibliography problems are QA warnings, never a publish gate (owner,
+# 2026-12-18 "make sure biblio is not a gate on publish... it should be QA
+# warn"): errors raised inside main.bbl and undefined citations are reported
+# (citations render as "?") and the PDF still publishes. Every other LaTeX
+# error and every undefined \ref still refuses.
+bib_errs=$(grep -c '^\./main\.bbl:[0-9]*: ' "$LOG" || true)
+errs=$((errs - bib_errs))
 cites=$(grep -c 'Citation .* undefined' "$LOG" || true)
 refs=$(grep -c 'LaTeX Warning: Reference' "$LOG" || true)
 pages=$( { grep -oE '\(([0-9]+) pages' "$LOG" || true; } | tail -1 | tr -dc 0-9)
-if [ "$errs" != 0 ] || [ "$cites" != 0 ] || [ "$refs" != 0 ]; then
-  echo "refusing to publish: errors=$errs undefined-citations=$cites undefined-refs=$refs" >&2; exit 1
+if [ "$bib_errs" != 0 ] || [ "$cites" != 0 ]; then
+  msg="bibliography QA: main.bbl errors=$bib_errs undefined-citations=$cites (published anyway; citations show as ?)"
+  echo "$msg" >&2
+  [ -n "${GITHUB_ACTIONS:-}" ] && echo "::warning::$msg"
+  { grep -n '^\./main\.bbl:[0-9]*: ' -A 2 "$LOG" | head -n 30; grep 'Citation .* undefined' "$LOG" | sort -u | head -n 50; } \
+    > "$(dirname "$PDF")/bib-qa.txt" 2>/dev/null || true
+fi
+if [ "$errs" != 0 ] || [ "$refs" != 0 ]; then
+  echo "refusing to publish: errors=$errs undefined-refs=$refs (bibliography: main.bbl errors=$bib_errs undefined-citations=$cites, warn only)" >&2; exit 1
 fi
 bytes=$(wc -c < "$PDF" | tr -d ' ')
 date=$(git show -s --format=%cI HEAD)

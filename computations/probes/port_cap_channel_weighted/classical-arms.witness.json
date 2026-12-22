@@ -204,5 +204,15 @@
    "err_M_pct": "-11.4276",
    "err_production_pct": "-5.70476"
   }
- ]
+ ],
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorReason": "evaluates at q_at(60), the proton default",
+ "scriptFile": "classical_arms_probe.py",
+ "scriptHash": "58aeb71b89f9",
+ "scriptCommitSha": "unknown",
+ "commitSha": "8b5c25af3513316d73b242847690e22775b7b0db",
+ "engine": "python",
+ "computedAt": "2026-12-19T13:39:15.466516+00:00",
+ "durationMs": 0
 }

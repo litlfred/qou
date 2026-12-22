@@ -242,6 +242,13 @@ def main() -> int:
     assertions = []
     print("t7qv — which functional the substrate extremises")
     gram, cost, vp, vn = substrate()
+    # Exact 50-dps primal AND dual of the q0 programs, no float64 solver
+    # (bean qou-4wlw): the witness's LP-dual record. The HiGHS values used by
+    # the assertions are unchanged.
+    from pyhecke.lp_dual_solver import solve_gram_cover_lp  # noqa: PLC0415
+    lp_duals = {k: solve_gram_cover_lp(cost, gram, gram @ v)
+                for k, v in (("proton", vp), ("neutron", vn),
+                             ("atom_pn", vp + vn))}
     qs, hs, w3, tP = plancherel_h3()
     z_sym = qs ** 3 / (qs ** 2 + 1)
     tM = [sp.Integer(1), z_sym, z_sym, z_sym ** 2, z_sym ** 2,
@@ -491,6 +498,7 @@ def main() -> int:
             "gap, and where a gap opens it grows exactly linearly in the "
             "perturbation (gap/eps constant over six decades), so the Markov "
             "cost lies on the boundary of the no-gap region.")
+        wb.add_data("lp_duals", lp_duals)
         wb.add_data("verdict", "Markov trace, on three independent grounds")
         wb.add_data("plancherel_markov_ratio",
                     {"gamma": "h/2", "s0": "-2q^3/(q^6+2q^4-2q^2-1)"})

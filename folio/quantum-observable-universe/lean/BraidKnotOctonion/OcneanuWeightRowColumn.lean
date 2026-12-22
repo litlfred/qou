@@ -151,4 +151,21 @@ theorem wenzlWeight_row (q : K) (hq : IsUnit q) {r : ℕ} (hB : IsUnit (levelBra
 
 end WenzlRow
 
+section RingForm
+
+variable {K : Type*} [CommRing K]
+
+/-- **T4, ring form.** The level-`r` Wenzl weight of `(k)` over a commutative ring, for a unit `q`
+and a unit level bracket: `[k]! · wenzlWeightR r (q²) (k) = Π_{j<k} (1 + z_r q [j]_{q²})` with
+`z_r = wenzlZR q r`.  The field form is `wenzlWeight_row`.  Restating bean `qou-xlwq`. -/
+theorem wenzlWeightR_row (q : K) (hq : IsUnit q) {r : ℕ}
+    (hB : IsUnit (levelBracket r (q ^ 2))) (k : ℕ)
+    (hden : ∀ h < k, IsUnit ((q ^ 2) ^ (h + 1) - 1)) :
+    qfact q k * wenzlWeightR r (q ^ 2) (rowYD k)
+      = ∏ j ∈ range k, (1 + wenzlZR q r * q * levelBracket j (q ^ 2)) := by
+  rw [← ocneanuWeight_wenzlZR q hq hB]
+  exact ocneanuWeight_row q _ k hden
+
+end RingForm
+
 end QOU.SchurWeyl.RowColumnWeight

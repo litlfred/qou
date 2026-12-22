@@ -109,8 +109,10 @@ import qou_substrate.constants as _qsc  # noqa: E402
 
 Q0_PROTON = mp.mpf(_qsc.Q_50_DIGIT_STR)
 
-with (_path_bridge.witness_path("q-pinning-50-digit.witness.json", HERE.parent)).open() as fh:
-    Q0_MUON = mp.mpf(json.load(fh)["derived_50_digit"]["q"])
+# Muon (ideal / CAL-2) pin through the q_parameter API, not a direct read of
+# the anchor-defining witness (bean qou-aj91). Same 70-digit string as
+# q-pinning-50-digit.witness.json:derived_50_digit.q, so no number moves.
+Q0_MUON = mp.mpf(mp.nstr(_qsc.q_muon_at(70), 70, strip_zeros=False))
 
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION, M_N_MEV_VALIDATION  # noqa: E402
 

@@ -21,15 +21,15 @@ export default proposition({
       kind: "note",
       date: "2026-08-08",
       body:
-        "**§7c base-ring note (archimedean specialisation).** " +
-        "`lean/QOU/ParticleInteractions/atomic_lp_stability.lean` proves its " +
-        "one sorry-free lemma by **arithmetic on substrate decimal " +
-        "literals**: `bareAnnihilationRatio : ℝ := 0.537` versus " +
-        "`dressedAnnihilationRatio := (1.109978595554181 : ℝ) ^ (-10 : ℤ)`, " +
-        "with `annihilation_ratios_distinct` discharged by `norm_num` / " +
-        "`nlinarith` on those numerals. A numerical evaluation at the " +
-        "substrate anchor is the §7c \"experimental value → `ℝ`\" row, so the " +
-        "`ℝ` is forced by the statement rather than chosen.",
+        "**§7c base-ring note.** " +
+        "`lean/QOU/Confinement/atomic_lp_stability.lean` states its one " +
+        "sorry-free lemma, `annihilation_ratios_distinct`, for every real " +
+        "`q > 1.1`: `bareAnnihilationRatio : ℝ := 0.537` against " +
+        "`dressedAnnihilationRatio q := q ^ (-10 : ℤ)`. No `q₀` literal enters " +
+        "the Lean; the evaluation at the proton pin stays in the block's prose. " +
+        "The `ℝ` is forced by the ordering hypothesis `1.1 < q`. (Updated " +
+        "2026-12-19, bean `qou-q2xx`: this note used to describe the retired " +
+        "decimal-literal version at the CODATA-2018 muon pin.)",
     },
   ],
 });

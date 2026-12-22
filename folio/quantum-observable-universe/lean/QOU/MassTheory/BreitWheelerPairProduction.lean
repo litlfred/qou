@@ -5,7 +5,7 @@ import QOU.MassTheory.TransferMatrixOperator
 # QOU.Archimedean.BreitWheelerPairProduction
 
 **Canonical declaration** for content block at
-[`quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production-derivation.ts`](quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production-derivation.ts).
+`fsh-guts/retired-blocks/predicted-spectra/breit-wheeler-pair-production-derivation.ts` (retired 2026-12-19).
 
 Formalises the manuscript **bare photon pair** step of Breit–Wheeler pair
 production: two identical photons give `γγ = σ₀²`, and the Hecke relation
@@ -39,7 +39,7 @@ structure BreitWheelerPairProduction where
   /-- `net(γγ) = nfConst + nfSigma = 1 + (q − q⁻¹)`. -/
   net_def : net = nfConst + nfSigma
 
--- Ref: [leitner2026] quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production-derivation.ts
+-- Ref: [leitner2026] fsh-guts/retired-blocks/predicted-spectra/breit-wheeler-pair-production-derivation.ts (retired 2026-12-19)
 
 /-- In the QOU regime `q > 1` the bare pair carries net weight `> 1`
     (the `q`-deformation raises it above the classical value), since

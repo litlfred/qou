@@ -324,7 +324,10 @@ theorem proton_groundState_exact_stability {R : Type*} [CommRing R] [LinearOrder
 /-- **`§3b-cond` Weak Axial & Unitary Cayley Cabibbo Hypothesis Class (`0` global instances):**
 Encodes the `(2,1)` reflection-block axial depletion hypothesis (`3 gANum = 5 ([2]_q^2 - 1)`,
 `gADen = [2]_q^2`) and cleared-denominator Cayley collision-channel assignment
-(`([2]_q^2 + 4 h_A^2) vUdSqVal = [2]_q^2`, `([2]_q^2 + 4 h_A^2) vUsSqVal = 4 h_A^2`). -/
+(`([2]_q^2 + 4 h_A^2) vUdSqVal = [2]_q^2`, `([2]_q^2 + 4 h_A^2) vUsSqVal = 4 h_A^2`).
+The Cabibbo fields describe the two-generation `2 × 2` block at leading order only; the class makes
+no three-generation claim. (Read as the first row of a unitary `3 × 3` matrix they would force
+`V_ub = 0` and `J_CP = 0`: `WeakAxialCabibboCayleyStructure.cabibbo_cayley_three_generation`.) -/
 class WeakAxialAndCabibboCayleyClass (R : Type*) [CommRing R]
     (q : Rˣ) (gANum gADen vUdSqVal vUsSqVal : R) : Prop where
   axial_num_depletion : 3 * gANum = 5 * ((qTwoUnit q) ^ 2 - 1)
@@ -455,12 +458,12 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
       NeutronLifetimeWeakBridgeClass ℚ p q α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n := by
   let q : ℚˣ := Units.mk0 2 (by norm_num)
   let α_v : ℚ := 1 / 1000000
-  let numP : ℚ := 1 - α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / 8) * (1 - (hbarQ (q : ℚ)) ^ 2 * α_v)
+  let numP : ℚ := 1 + ewLoopSign * (α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / 8) * (1 - ewLoopContraction (q : ℚ) * α_v))
   let denP : ℚ := 1 / α_v - ewDressedTreeComplexity (q : ℚ)
   let p : ℚ := numP / denP
   have hnumP_pos : 0 < numP := by
     dsimp only [numP, α_v, q]
-    unfold hbarQ QStep.stepBwd
+    unfold ewLoopContraction ewLoopSign
     rw [QOU.QInteger.qIntBal_def, Ring.inverse_eq_inv']
     norm_num
   have hdenP_pos : 0 < denP := by
@@ -480,8 +483,8 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
       dsimp only [p]
       exact one_div_div numP denP
     have h1 :
-        1 / p - α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
-            (1 - (hbarQ (q : ℚ)) ^ 2 * α_v) =
+        1 / p + ewLoopSign * (α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
+            (1 - ewLoopContraction (q : ℚ) * α_v)) =
           (1 / p) * numP := by
       dsimp only [numP]
       ring_nf
@@ -492,9 +495,9 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
         rw [div_mul_cancel₀ _ hnumP_pos.ne']
       _ = ewDressedTreeComplexity (q : ℚ) + (1 / p) * numP := by
         rw [← hdiv]
-      _ = ewDressedTreeComplexity (q : ℚ) + 1 / p -
-            α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
-              (1 - (hbarQ (q : ℚ)) ^ 2 * α_v) := by
+      _ = ewDressedTreeComplexity (q : ℚ) + 1 / p +
+            ewLoopSign * (α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
+              (1 - ewLoopContraction (q : ℚ) * α_v)) := by
         linarith [h1]
   let ewInst : ElectroweakVevFixedPointClassP p (q : ℚ) α_v :=
     { alpha_v_pos := by dsimp only [α_v]; norm_num

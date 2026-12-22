@@ -19,6 +19,15 @@ export default remark({
     "def:antiparticle-mass-readout",
   ],
   tags: ["appendix", "standard-model", "lepton", "generation", "linking-number"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/ntable_neutral_lepton_ew_probe.py",
+    witness:
+      "computations/standard_model/ntable-neutral-lepton-ew.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from reader prose during Tranche 12 voice drain (qou-6dtd): Lean declaration for bar-image antiparticle mass: `QOU.StandardModel.AntiparticleCPImageMass.massCP_eq_bar`." },
     {

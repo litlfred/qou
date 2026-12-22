@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bichon-dubois-violette2013",
+  "type": "article-journal",
+  "title": "The quantum group of a preregular multilinear form",
+  "author": [
+    {
+      "family": "Bichon",
+      "given": "Julien"
+    },
+    {
+      "family": "Dubois-Violette",
+      "given": "Michel"
+    }
+  ],
+  "container-title": "Letters in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2013
+      ]
+    ]
+  },
+  "DOI": "10.1007/s11005-012-0603-4",
+  "URL": "https://arxiv.org/abs/1210.5337",
+  "note": "arXiv:1210.5337v3 (read 2026-12-18; DOI from the arXiv record, volume and pages not yet verified). Theorem 5: universal Hopf algebra H(w) preserving a preregular multilinear form; Section 7.1: for the volume form epsilon, H(epsilon) is noncommutative, not cosemisimple, and has O(SL(m)) as a quotient. Cited in QOU.BraidsAndKnots.ColourVacuumRingGrowth (non-self-duality at q = 1)."
+}

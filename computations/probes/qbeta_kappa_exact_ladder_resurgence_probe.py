@@ -192,7 +192,7 @@ def main():
     A_inf = A_rich[-1]
     print(f"  A_inf (tail, one-step) = {mp.nstr(A_inf, 10)}")
 
-    vol41_over_pi = mp.mpf("2.0298832128193072") / mp.pi
+    vol41_over_pi = 2 * mp.clsin(2, mp.pi / 3) / mp.pi
     # Primary self-consistency: the asymptotic CLUSTER lands in C1's range.
     cluster_in_c1 = A_lo <= A_mean <= A_hi
     inf_in_c1 = A_lo <= A_inf <= A_hi

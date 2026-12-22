@@ -1,4 +1,11 @@
 """
+AUDIT-ONLY INPUT (CLASS-A, bean qou-cuur). This script reads
+`delta-lambda-empirical-tabulation.witness.json`, whose Delta_lambda values
+are TARGETS solved from CODATA masses, Sum c_lambda * Delta_lambda =
+(M_CODATA - constituent) / m_e, not predictions. Everything computed here
+inherits that status: an empirical-fit diagnostic, never a production input.
+See the CLASS-A banner of `delta_lambda_empirical_tabulation.py`.
+
 delta_lambda_z4N_phase4.py — Phase 4 of the closed-forms workplan.
 
 Phase 3 finding (witness `delta-lambda-jsj-phase3`):

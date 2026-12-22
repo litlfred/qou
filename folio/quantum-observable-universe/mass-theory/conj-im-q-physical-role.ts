@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:im-q-physical-role",
+export default remark({
+  label: "rem:im-q-physical-role",
+  renamedFrom: ["conj:im-q-physical-role"],
   lean: {
     ref: "qou:QOU.BraidKnot.ImQPhysicalRole",
     validation: "not_checked",
@@ -10,6 +11,7 @@ export default conjecture({
     "Physical role of $\\mathrm{Im}(q)$: an aether moduli parameter not constrained by current QOU observables, with three candidate roles (chirality / phase coordinate / non-Hermitian deformation).",
   uses: ["rem:im-q-vs-p-skew"],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Relabelled from conjecture to remark (issue #14945, class-B braid pullback): the block records an open question, not a statement to prove. Owner card tap 17:32:25Z 2026-12-15, verbatim option \"That, plus bin refuted blocks\", whose text read: \"three open-question blocks become remarks\"." },
     {
       kind: "note",
       date: "2026-11-28",
@@ -104,4 +106,10 @@ export default conjecture({
     "open-conjecture",
     "phase-3",
   ],
+  computation: {
+    engine: "mpmath",
+    script: "computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.py",
+    witness: "computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.witness.json",
+    status: "experimental",
+  },
 });

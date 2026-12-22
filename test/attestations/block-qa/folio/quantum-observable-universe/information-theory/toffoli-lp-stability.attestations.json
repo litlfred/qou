@@ -211,6 +211,22 @@
         "reviewed_at": "2026-12-11T17:27:47.932Z",
         "reviewed_sha": "b74384d35bf9d40a89e8b41c55927ca16b2c2d71",
         "evidence": "r4 review of fix round 3 (diff 60d341a66..b74384d35). ToffoliLPStabilityRows.lean:88 gramConvDCleared_eq_gramMatrixZH and :131 toffoli8NFCleared_eq_toffoli8NF (CommRing, unit witnesses q*qi=1, (q^2+1)*di=1) identify the cleared tables with (q^2+1)^2 G and q^3*8t; :187 gramMatrixZH_mul_antisymVec_eq_zero (item 3, G v_rad=0, q!=0) and :309 gramMatrixZH_toffoli8NF_pos_of_one_lt (item 4, all 8 orderings, q>1) are stated for gramMatrixZH/toffoli8NF themselves; both are conjuncts 10-11 of toffoli_lp_stability_statement via toffoli_lp_stability_bridges. gramMatrixZH checked against an independent H_3 Hecke/Markov-trace computation (all 36 entries equal). Scratch: G applied to unscaled v_rad=(1,-1/q,-1/q,1/q^2,1/q^2,-1/q^3) is 0 for q!=0 follows from the bundle. Item 3 narrative now q!=0, matches. Proof Parts 3-4 explain the clearing. File compiles in private overlay; #print axioms bundle and all new decls = [propext, Classical.choice, Quot.sound]. maxHeartbeats 400000 scoped with 'in' on the statement only, commented; without it elaboration times out at line 695 (verified); qou-lean-rules.md has no rule against it. Every statement item now has a conjunct about G and t."
+      },
+      {
+        "field_hash": {
+          "md": "28c928da254d",
+          "ts": "40363ba68bbf",
+          "lean": "033bb989d8e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:50.547638Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Stale only through 1dcbf0c1248: .md diff since the r4 pass (b74384d35bf) is one word (substrate -> aether side), proof diff drops a forward pointer; ToffoliLPStabilityRows.lean / ToffoliTransferAmplitudes.lean unchanged since. Re-read statement against toffoli_lp_stability_statement (ToffoliLPStabilityRows.lean:611): item 1 closed forms/signs/zeros/defect = conjuncts (c),(d); item 2 = toffoli_P77_at_one; item 3 v_rad in ker G for q != 0 = conjunct 10; item 4 t=(0,0,1,h,0,0), all-8-orderings positivity for q>1 (conjunct 11), rows 0-5 closed forms and signs (b),(e), strictMono, q_c in (1/2,9/10) unique with feasibility iff q>=q_c, non-monomial clause, P76 factorisation and P76*h<=0 (f), curve relation (g); degree-2 relation (h) checked by hand: Lean sum is 8(Gt)_5, so 9*8(Gt)_5 = 2(-16+5M00^2-...) gives -4/9, 5/36, -20/3, -10/9, 5/18, -28/9, 20/3, 38/9, 20/9, 5/36 as in the .md. Rebuilt from worktree source with lean-direct, rc=0; #print axioms = propext, Classical.choice, Quot.sound."
       }
     ],
     "proof-statement-integrity": [

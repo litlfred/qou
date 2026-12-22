@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Joint vertex plus edge-share test (PREREGISTRATION_JOINT.md, committed first)."""
 import json, random
+from pathlib import Path
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
 import mpmath as mp
@@ -35,5 +36,5 @@ qr = (lo+hi)/2
 out["J3"] = {"q_req_for_vertex": mp.nstr(qr, 12), "q0": mp.nstr(q, 12), "rel_diff": mp.nstr(qr/q-1, 4),
              "pin_sigmas": mp.nstr(abs(qr/q-1)/mp.mpf("1.2e-9"), 3)}
 print(json.dumps(out, indent=1, default=_mpfj))
-_awj("boost-tiering-joint.witness.json", {"schema": "witness/v1", "producer": "computations/probes/boost_tiering_gap_uses/joint_probe.py", "audit_only": True,
+_awj(Path(__file__).with_name("boost-tiering-joint.witness.json"), {"schema": "witness/v1", "scriptFile": "computations/probes/boost_tiering_gap_uses/joint_probe.py", "audit_only": True,
            "free_parameters": 0, "q0Anchor": "proton", "result": out}, indent=1)

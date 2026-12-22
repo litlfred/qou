@@ -12,7 +12,7 @@ export default remark({
     "motivation",
     "so3",
   ],
-  uses: ["def:quantum-universe", "conj:fibre-polynomial-growth"],
+  uses: ["def:quantum-universe", "def:quantum-universe-model", "conj:fibre-polynomial-growth"],
   cites: [
     "lawvere1963",
     "toen-vaquie2009",

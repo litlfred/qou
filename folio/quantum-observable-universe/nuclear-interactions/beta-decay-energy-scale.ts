@@ -19,6 +19,7 @@ export default remark({
     "rem:nucleon-nf-observability",
     "prop:beta-decay-transfer-matrix",
     "rem:energy-scale-planck",
+    "prop:deuteron-binding-dressing-proton-net",
   ],
   authorNotes: [
     {

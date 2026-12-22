@@ -60,9 +60,10 @@ import sympy as sp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 
 def main() -> int:
@@ -116,7 +117,7 @@ def main() -> int:
           "The b₁-form is a genus-4 coincidence; the structural constant is 2×4π.")
 
     # (4) sanity: the committed 1-loop residual is unchanged (numerics identical)
-    Q_P = mp.mpf("1.109978582751380808")
+    Q_P = q_at(85)
     CODATA = _ALPHA_EM_INV
     qb = lambda n, qq: (qq**n - qq**(-n)) / (qq - qq**(-1))
     T = Q_P * qb(9, Q_P) * qb(10, Q_P) + mp.mpf(8) / (12 * mp.pi)
@@ -125,8 +126,8 @@ def main() -> int:
     roots = mp.polyroots([-H * h2, H, T, -1])
     aB = min([mp.re(r) for r in roots if mp.im(r) == 0 and mp.re(r) > 0],
              key=lambda r: abs(r - mp.mpf("0.0073")))
-    resid = float((1 / aB - CODATA) / CODATA * 1e9)
-    print(f"[4] numerics unchanged: form-B residual at proton pin = {resid:+.3f} ppb (2.1σ) ✓")
+    resid_mp = (1 / aB - CODATA) / CODATA * mp.mpf("1e9")
+    print(f"[4] numerics unchanged: form-B residual at proton pin = {float(resid_mp):+.3f} ppb (2.1σ) ✓")
 
     print("\n  RE-SCOPE (honest): the wall '1/(π·b₁) underived geometric measure' becomes")
     print("  (derived 2-channel factorization) + (q=1 correspondence: loop unit = α/(4π)).")
@@ -140,15 +141,16 @@ def main() -> int:
         "b1_coincidence": "pi*b1 = 2*(4pi) iff b1=8 (genus-4)",
         "discriminant": "genus-independent (2*4pi), vs pi*b1 which scales"})
     wb.add_data("remaining_input", "q=1 correspondence normalization: loop unit = alpha/(4pi)")
-    wb.add_data("form_B_residual_ppb", resid)
+    wb.add_data("form_B_residual_ppb", fmt(resid_mp))
     wb.add_assertion("loop_tower_factorizes_two_channels",
-                     computed=float(fact_ok), expected=1.0, tolerance=0.5,
+                     computed="1" if fact_ok else "0", expected="1", tolerance="0.5",
                      source=f"sum (-1)^L [L+1]_q x^L = 1/((1+qx)(1+q^-1 x)) to O(x^{N}), sympy")
     wb.add_assertion("q1_limit_is_standard_loop_unit",
-                     computed=float(corr_ok), expected=1.0, tolerance=0.5,
+                     computed="1" if corr_ok else "0", expected="1", tolerance="0.5",
                      source="[2]_{q=1} * alpha/(8pi) = alpha/(4pi) exactly")
     wb.add_assertion("numerics_unchanged_form_B",
-                     computed=float(abs(resid - 0.313) < 0.02), expected=1.0, tolerance=0.5,
+                     computed="1" if abs(resid_mp - mp.mpf("0.313")) < mp.mpf("0.02") else "0",
+                     expected="1", tolerance="0.5",
                      source="form-B proton residual +0.313 ppb reproduced")
     wb.save()
 

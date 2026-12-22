@@ -1,4 +1,3 @@
-**Proof.**
 The mechanism is one identity: a linear map $g$ of $R^2$ scales the volume form by its determinant,
 $$
   \epsilon(gv, gw) = \det g \cdot \epsilon(v, w).

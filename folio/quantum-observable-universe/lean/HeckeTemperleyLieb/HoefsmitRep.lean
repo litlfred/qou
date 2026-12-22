@@ -1,6 +1,7 @@
 import HeckeTemperleyLieb.SchurWeyl.HeckeAlgebra
 import HeckeTemperleyLieb.YoungTableaux
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Tactic
 
 /-!
@@ -205,26 +206,41 @@ theorem S0_S1_braid (hq : q ≠ 0) : S0 q * S1 q * S0 q = S1 q * S0 q * S1 q := 
     simp [S0, S1, Matrix.mul_apply, Fin.sum_univ_two] <;>
     field_simp <;> ring
 
+/-- `σ_0` as an endomorphism of `ℝ²`: the operator whose matrix in the standard basis is `S0`. -/
+noncomputable def T0 : Module.End ℝ (Fin 2 → ℝ) := Matrix.toLinAlgEquiv' (S0 q)
+
+/-- `σ_1` as an endomorphism of `ℝ²`: the operator whose matrix in the standard basis is `S1`. -/
+noncomputable def T1 : Module.End ℝ (Fin 2 → ℝ) := Matrix.toLinAlgEquiv' (S1 q)
+
+theorem T0_quadratic : T0 q * T0 q = (q - q⁻¹) • T0 q + (q * q⁻¹) • 1 := by
+  simp only [T0, ← map_mul, S0_quadratic, map_add, map_smul, map_one]
+
+theorem T1_quadratic (hq : q ≠ 0) : T1 q * T1 q = (q - q⁻¹) • T1 q + (q * q⁻¹) • 1 := by
+  simp only [T1, ← map_mul, S1_quadratic q hq, map_add, map_smul, map_one]
+
+theorem T0_T1_braid (hq : q ≠ 0) : T0 q * T1 q * T0 q = T1 q * T0 q * T1 q := by
+  simp only [T0, T1, ← map_mul, S0_S1_braid q hq]
+
 /-- **The shape `(2,1)` seminormal representation** `ρ_{(2,1)} : H_3(q) →ₐ[ℝ] M_2(ℝ)`.
 
 Built through `Hecke.lift` from `![S0, S1]`; the three side conditions are `S0_quadratic`,
 `S1_quadratic` (for `i = 0, 1`), `S0_S1_braid` (the one braid, `i = 0`), and vacuous
 far-commutation (`n = 2` has no `|i-j| ≥ 2`). -/
 noncomputable def seminormalRep21 (hq : q ≠ 0) :
-    Hecke ℝ q q⁻¹ 2 →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ :=
-  Hecke.lift ℝ q q⁻¹ 2 ![S0 q, S1 q]
+    Hecke ℝ q q⁻¹ 2 →ₐ[ℝ] Module.End ℝ (Fin 2 → ℝ) :=
+  Hecke.lift ℝ q q⁻¹ 2 ![T0 q, T1 q]
     (by
       intro i
       fin_cases i
-      · show S0 q * S0 q = (q - q⁻¹) • S0 q + (q * q⁻¹) • 1
-        exact S0_quadratic q
-      · show S1 q * S1 q = (q - q⁻¹) • S1 q + (q * q⁻¹) • 1
-        exact S1_quadratic q hq)
+      · show T0 q * T0 q = (q - q⁻¹) • T0 q + (q * q⁻¹) • 1
+        exact T0_quadratic q
+      · show T1 q * T1 q = (q - q⁻¹) • T1 q + (q * q⁻¹) • 1
+        exact T1_quadratic q hq)
     (by
       intro i hi
       fin_cases i
-      · show S0 q * S1 q * S0 q = S1 q * S0 q * S1 q
-        exact S0_S1_braid q hq
+      · show T0 q * T1 q * T0 q = T1 q * T0 q * T1 q
+        exact T0_T1_braid q hq
       · exact absurd hi (by decide))
     (by
       intro i j h
@@ -233,12 +249,12 @@ noncomputable def seminormalRep21 (hq : q ≠ 0) :
 
 /-- `ρ_{(2,1)} (σ_0) = S0`. -/
 @[simp] theorem seminormalRep21_σ0 (hq : q ≠ 0) :
-    seminormalRep21 q hq (Hecke.σ ℝ q q⁻¹ 2 0) = S0 q := by
+    seminormalRep21 q hq (Hecke.σ ℝ q q⁻¹ 2 0) = T0 q := by
   simp [seminormalRep21, Hecke.lift_σ]
 
 /-- `ρ_{(2,1)} (σ_1) = S1`. -/
 @[simp] theorem seminormalRep21_σ1 (hq : q ≠ 0) :
-    seminormalRep21 q hq (Hecke.σ ℝ q q⁻¹ 2 1) = S1 q := by
+    seminormalRep21 q hq (Hecke.σ ℝ q q⁻¹ 2 1) = T1 q := by
   simp [seminormalRep21, Hecke.lift_σ]
 
 end Seminormal21
@@ -332,24 +348,24 @@ variable (q : ℝ)
 /-- **The shape `(2,2)` seminormal representation** `ρ_{(2,2)} : H_4(q) →ₐ[ℝ] M_2(ℝ)`, generators
 `![S0, S1, S0]`.  Sorry-free for all `q ≠ 0`. -/
 noncomputable def seminormalRep22 (hq : q ≠ 0) :
-    Hecke ℝ q q⁻¹ 3 →ₐ[ℝ] Matrix (Fin 2) (Fin 2) ℝ :=
-  Hecke.lift ℝ q q⁻¹ 3 ![S0 q, S1 q, S0 q]
+    Hecke ℝ q q⁻¹ 3 →ₐ[ℝ] Module.End ℝ (Fin 2 → ℝ) :=
+  Hecke.lift ℝ q q⁻¹ 3 ![T0 q, T1 q, T0 q]
     (by
       intro i
       fin_cases i
-      · show S0 q * S0 q = (q - q⁻¹) • S0 q + (q * q⁻¹) • 1
-        exact S0_quadratic q
-      · show S1 q * S1 q = (q - q⁻¹) • S1 q + (q * q⁻¹) • 1
-        exact S1_quadratic q hq
-      · show S0 q * S0 q = (q - q⁻¹) • S0 q + (q * q⁻¹) • 1
-        exact S0_quadratic q)
+      · show T0 q * T0 q = (q - q⁻¹) • T0 q + (q * q⁻¹) • 1
+        exact T0_quadratic q
+      · show T1 q * T1 q = (q - q⁻¹) • T1 q + (q * q⁻¹) • 1
+        exact T1_quadratic q hq
+      · show T0 q * T0 q = (q - q⁻¹) • T0 q + (q * q⁻¹) • 1
+        exact T0_quadratic q)
     (by
       intro i hi
       fin_cases i
-      · show S0 q * S1 q * S0 q = S1 q * S0 q * S1 q
-        exact S0_S1_braid q hq
-      · show S1 q * S0 q * S1 q = S0 q * S1 q * S0 q
-        exact (S0_S1_braid q hq).symm
+      · show T0 q * T1 q * T0 q = T1 q * T0 q * T1 q
+        exact T0_T1_braid q hq
+      · show T1 q * T0 q * T1 q = T0 q * T1 q * T0 q
+        exact (T0_T1_braid q hq).symm
       · exact absurd hi (by decide))
     (by
       intro i j h
@@ -360,28 +376,29 @@ noncomputable def seminormalRep22 (hq : q ≠ 0) :
 
 /-- `ρ_{(2,2)} (σ_0) = S0`. -/
 @[simp] theorem seminormalRep22_σ0 (hq : q ≠ 0) :
-    seminormalRep22 q hq (Hecke.σ ℝ q q⁻¹ 3 0) = S0 q := by
+    seminormalRep22 q hq (Hecke.σ ℝ q q⁻¹ 3 0) = T0 q := by
   simp [seminormalRep22, Hecke.lift_σ]
 
 /-- `ρ_{(2,2)} (σ_1) = S1`. -/
 @[simp] theorem seminormalRep22_σ1 (hq : q ≠ 0) :
-    seminormalRep22 q hq (Hecke.σ ℝ q q⁻¹ 3 1) = S1 q := by
+    seminormalRep22 q hq (Hecke.σ ℝ q q⁻¹ 3 1) = T1 q := by
   simp [seminormalRep22, Hecke.lift_σ]
 
 /-- `ρ_{(2,2)} (σ_2) = S0`. -/
 @[simp] theorem seminormalRep22_σ2 (hq : q ≠ 0) :
-    seminormalRep22 q hq (Hecke.σ ℝ q q⁻¹ 3 2) = S0 q := by
+    seminormalRep22 q hq (Hecke.σ ℝ q q⁻¹ 3 2) = T0 q := by
   simp [seminormalRep22, Hecke.lift_σ]
 
-/-- **`ρ_{(2,2)}` is non-scalar (sorry-free):** the generator `σ_1` is sent to `S1`, whose top-right
-entry is `1 ≠ 0`, so it is not `s·1` for any scalar `s`.  This is the concrete `(2,2)` witness of the
+/-- **`ρ_{(2,2)}` is non-scalar (sorry-free):** the generator `σ_1` is sent to `T1`, whose matrix `S1`
+has top-right entry `1 ≠ 0`, so it is not `s·1` for any scalar `s`.  This is the concrete `(2,2)` witness of the
 non-degeneracy asserted in general by `hoefsmit_seminormal_rep`. -/
 theorem seminormalRep22_nonScalar (hq : q ≠ 0) :
     ∃ i : Fin 3, ∀ s : ℝ,
-      seminormalRep22 q hq (Hecke.σ ℝ q q⁻¹ 3 i) ≠ s • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
-  refine ⟨1, fun s => ?_⟩
-  rw [seminormalRep22_σ1 q hq]
-  exact S1_ne_scalar q hq s
+      seminormalRep22 q hq (Hecke.σ ℝ q q⁻¹ 3 i) ≠ s • (1 : Module.End ℝ (Fin 2 → ℝ)) := by
+  refine ⟨1, fun s h => ?_⟩
+  rw [seminormalRep22_σ1 q hq] at h
+  have h01 := congrFun (LinearMap.congr_fun h (Pi.single 1 1)) 0
+  simp [T1, S1] at h01
 
 end Seminormal22
 

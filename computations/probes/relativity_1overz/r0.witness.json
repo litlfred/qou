@@ -1,0 +1,69 @@
+{
+ "description": "R0 = alpha^2 Z^4 coefficient of the IP (centroid), exact",
+ "rows": [
+  {
+   "n": 2,
+   "l": 0,
+   "R0": "5/128",
+   "dirac_check": "5/128",
+   "equal": true
+  },
+  {
+   "n": 2,
+   "l": 1,
+   "R0": "7/384",
+   "dirac_check": "7/384",
+   "equal": true
+  },
+  {
+   "n": 3,
+   "l": 0,
+   "R0": "1/72",
+   "dirac_check": "1/72",
+   "equal": true
+  },
+  {
+   "n": 3,
+   "l": 1,
+   "R0": "5/648",
+   "dirac_check": "5/648",
+   "equal": true
+  },
+  {
+   "n": 3,
+   "l": 2,
+   "R0": "1/360",
+   "dirac_check": "1/360",
+   "equal": true
+  },
+  {
+   "n": 4,
+   "l": 0,
+   "R0": "13/2048",
+   "dirac_check": "13/2048",
+   "equal": true
+  },
+  {
+   "n": 4,
+   "l": 1,
+   "R0": "23/6144",
+   "dirac_check": "23/6144",
+   "equal": true
+  },
+  {
+   "n": 4,
+   "l": 2,
+   "R0": "17/10240",
+   "dirac_check": "17/10240",
+   "equal": true
+  },
+  {
+   "n": 4,
+   "l": 3,
+   "R0": "11/14336",
+   "dirac_check": "11/14336",
+   "equal": true
+  }
+ ],
+ "G1": "holds"
+}

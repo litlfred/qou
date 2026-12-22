@@ -32,19 +32,21 @@ from pathlib import Path
 from mpmath import mpf, mp, acos
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
 from _precision import set_compute_dps  # noqa: E402
-from codata_constants import (
-    AME_B_DEUTERON_MEV_VALIDATION,
-    AME_B_TRITIUM_MEV_VALIDATION,
-)
-from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
 
 # Precision must be raised BEFORE the module-scope constants below: at
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
-mp.dps = 50
+set_compute_dps(85)
+
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+)
 
 
-M_E_MEV = mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E_MEV = +_CODATA_M_E
 AME_MeV = {
     "deuteron":  AME_B_DEUTERON_MEV_VALIDATION,
     "tritium":   AME_B_TRITIUM_MEV_VALIDATION,
@@ -123,12 +125,13 @@ def evaluate_variant(name, rows, atom_name, include_chi_factor):
         "closes_within_10pct_positive": bool(abs_match <= mpf("0.10") * B_target),
         "closes_within_2pct_negative": bool(abs_match_neg <= mpf("0.02") * B_target),
         "closes_within_10pct_negative": bool(abs_match_neg <= mpf("0.10") * B_target),
+        "weight_family": "markov_y_lambda_convention_D",
         "per_lambda_terms": per_lambda[:5],  # truncate display
     }
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     repo_root = Path(__file__).resolve().parent.parent
 
     files = {

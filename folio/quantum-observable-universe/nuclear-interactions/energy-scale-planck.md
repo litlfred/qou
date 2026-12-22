@@ -1,6 +1,6 @@
-The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from CAL-1 ($m_e$) and CAL-2 ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. It is the backup of convention U-1 stated below, whose unit is the electron's class unit $m_e/f = E_0/u$; every quantity scaled by either holds in that convention.
+The energy scale $E_0 = m_e\,c_q^2\,\hbar_q$ is a candidate scale built from $\mathrm{Cal}_e$ ($m_e$) and $\mathrm{Cal}_q$ ($q_0$) alone; it is not derived as the map from Hecke energy to MeV. It consumes no $\beta$-decay calibration. It is the backup of convention U-1 stated below, whose unit is the electron's class unit $m_e/f = E_0/u$; every quantity scaled by either holds in that convention.
 
-## Candidate form
+**Candidate form**
 
 $$
   \boxed{
@@ -16,9 +16,9 @@ $$
 
 At $q_0 \approx 1.110$, $E_0 \approx 4.186$ MeV.
 
-This form is not derived from CAL-1/2/3. In a linear energy chart calibrated by CAL-1, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline.
+This form is not derived from $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$. In a linear energy chart calibrated by $\mathrm{Cal}_e$, the MeV unit is $m_e/e_E$, where $e_E$ is the electron's categorical weight in the same pipeline; $E_0$ is that unit only if $e_E(q) = q(q-1)$, which vanishes at $q = 1$. No electron weight in the corpus vanishes there, so $E_0$ is not the unit of any existing pipeline.
 
-**Convention U-1.** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its class mass splits into a rewrite part and a free part,
+**Convention U-1.** The mass identity ([mass identity](#def:mass-identity)) reads the electron on its braid class, the Hopf link. Its framing-corrected form splits into a rewrite part and a free part,
 
 $$
   \frac{[4]}{q^3} = \frac{q^4-1}{q^4} + \frac{(q^2+1)^2}{q^6},
@@ -27,9 +27,9 @@ $$
   \quad u(q) = \frac{q(q+1)}{q^4+1},
 $$
 
-where $f$ is the rewrite share of the electron's mass, a link invariant that is even in $q$, and $u(1) = 1$. U-1 takes the unit to be the scale whose rewrite share is $m_e$, namely $m_e/f$. The form $E_0 = m_e/(q(q-1))$ is its truncation $u \to 1$ and is kept as the documented backup. The truncation is also what breaks the symmetry $q \mapsto -q$ of the Hecke algebra: $f$ respects it and $q(q-1)$ does not. U-1 is a convention, chosen by structure; the electron's open word $\sigma_0\sigma_1\sigma_0$ is reduced, and the rewrite comes from closing it.
+where $f$ is the rewrite share of the electron's mass, a link invariant that is even in $q$, and $u(1) = 1$. U-1 takes the unit to be the scale whose rewrite share is $m_e$, namely $m_e/f$. The form $E_0 = m_e/(q(q-1))$ is its truncation $u \to 1$ and is kept as the documented backup. The truncation is also what breaks the symmetry $q \mapsto -q$ of the Hecke algebra: $f$ respects it and $q(q-1)$ does not. The mass itself is this form divided by $[2]^2$, one vacuum loop per component; both parts are divided alike, so the share $f$ and the unit $m_e/f$ do not change. U-1 is a convention, chosen by structure; the electron's open word $\sigma_0\sigma_1\sigma_0$ is reduced, and the rewrite comes from closing it.
 
-## What the pole does
+**What the pole does**
 
 The scored $\beta$-decay amplitude is the weak flavour split
 $\varepsilon(q) = (q^2-1)\,P(q)/\bigl(q^4(q^2+1)^3\bigr)$ with
@@ -48,7 +48,7 @@ Two classical limits are recorded as readings, and which one is right is an open
 2. **Vanishing.** With the free-electron unit $m_e/\tau_e$, $\mathfrak{Q}_\beta/m_e = (q-1)(q+1)P/\bigl(q^7(q^2+1)(q^4+1)\bigr) \to 0$.
 
 **Input-error propagation.**
-The input errors are CAL-1 $\sigma_{m_e}/m_e \approx 0.3$ ppb and CAL-2 $\sigma_{q_0}/q_0 \approx 1.22$ ppb. The $q_0$ amplification factor is $\partial \ln E_0 / \partial \ln q_0 = (1 - 2q_0)/(q_0 - 1) \approx -11.09$ at $q_0 = 1.110$.
+The input errors are $\mathrm{Cal}_e$ $\sigma_{m_e}/m_e \approx 0.3$ ppb and $\mathrm{Cal}_q$ $\sigma_{q_0}/q_0 \approx 1.22$ ppb. The $q_0$ amplification factor is $\partial \ln E_0 / \partial \ln q_0 = (1 - 2q_0)/(q_0 - 1) \approx -11.09$ at $q_0 = 1.110$.
 
 $$
   \sigma_{E_0} / E_0
@@ -59,13 +59,13 @@ $$
 
 This yields $\sigma_{E_0} \approx 5.7 \times 10^{-8}$ MeV. This error is negligible at the keV scale of $\beta$-decay observables.
 
-## Calibration-cross-check
+**Calibration-cross-check**
 
-A historical calibrated $E_0$ definition used the measured $\mathfrak{Q}_\beta$ as input via $E_0^{(\text{cal})} = \mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\Delta(\mathrm{net})\rvert \approx 4.155$ MeV. This form is no longer used in the prediction pipeline, because it consumes the measured value rather than predicting it.
+Dividing the measured $\mathfrak{Q}_\beta$ by the trace of the nucleon difference, $\lvert\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})\rvert = h(q^4+1)/(2q(q^2+1)) \approx 0.1062$ at $q_0$, gives $\mathfrak{Q}_\beta^{\text{CODATA}} / \lvert\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})\rvert \approx 7.364$ MeV. This consumes the measured value, so it is a cross-check, not a prediction.
 
-The candidate $E_0 \approx 4.186$ MeV and the cross-check $\approx 4.155$ MeV differ by 0.74%. One reading attributes the gap to the brane-tower truncation residual at $N=0$, which the structural bound puts at $O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%$; this reading is not a derivation of the gap.
+The candidate $E_0 \approx 4.186$ MeV is $0.568$ times this cross-check. The gap is a factor of $1.76$, far beyond the brane-tower truncation residual $O(\hbar_q^2/(1 - \hbar_q^2)) \approx 1\%$, so the truncation does not account for it.
 
-## A Planck-unit reading
+**A Planck-unit reading**
 
 $$
   m_e \cdot c_q^2 \cdot \hbar_q
@@ -81,11 +81,7 @@ The corpus also carries a second Planck time, $t_P^2 = q(q-1)^2$ from $G_q = c_q
 
 A further reading writes $E_0/m_e = \sum_{k \geq 2} q^{-k}$, the $q^{-1}$ eigenvalue channel of $\sigma^{-1}$ summed over the powers that can be rewritten. It is a reading; it does not derive $E_0$.
 
-## Historical calibration by free neutron decay
-
-The free neutron decay $n \to p + e^- + \bar\nu_e$ involves one crossing change $\mathfrak{d} \to \mathfrak{u}$ inside one nucleon. Dividing the measured Q-value $\mathfrak{Q}_\beta = 0.782$ MeV by the dimensionless Hecke NF difference $\lvert\Delta\mathrm{net}\rvert \approx 0.188$ gives $E_0 = \mathfrak{Q}_\beta / \lvert\Delta\mathrm{net}\rvert \approx 4.179$ MeV. This uses a measured value and is kept as a record, not as a calibration.
-
-## Calibration inputs in Planck units
+**Calibration inputs in Planck units**
 
 Using the three $q$-constants $c_q, \hbar_q, t_P$, the categorical three-calibration inputs become:
 
@@ -93,6 +89,6 @@ Using the three $q$-constants $c_q, \hbar_q, t_P$, the categorical three-calibra
 |-------|:-----------:|--------------|---------------------|
 | $m_e$ | $H^0$ | The mass unit | $E_0/(c_q^2 \hbar_q)$ (the size, in convention U-1) |
 | $m_\mu/m_e$ (proxy for $\mathfrak{D}_\beta$) | $H^1$ | $q_0$ | The shape (dimensionless) |
-| $\mathfrak{D}_\pi$ (proxy $m_\pi$) | $H^2$ | The orthogonal meson scale (CAL-3) | A ratio; fixes no unit |
+| $\mathfrak{D}_\pi$ (proxy $m_\pi$) | $H^2$ | The orthogonal meson scale ($\mathrm{Cal}_\pi$) | A ratio; fixes no unit |
 
-Once $q_0$ is fixed, $c_q$, $\hbar_q$, $t_P$, and $G_q$ are determined. A candidate scale such as $E_0$ would set the correspondence between the $q$-Planck system and SI units; which scale does so is not fixed by CAL-1/2/3, and convention U-1 selects the class unit $m_e/f$, with $E_0$ its backup. Reading the $1\%$ residual between the tower-summed and order-zero scales as the brane-tower contribution is an interpretation, not a derivation.
+Once $q_0$ is fixed, $c_q$, $\hbar_q$, $t_P$, and $G_q$ are determined. A candidate scale such as $E_0$ would set the correspondence between the $q$-Planck system and SI units; which scale does so is not fixed by $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$, and convention U-1 selects the class unit $m_e/f$, with $E_0$ its backup. Reading the $1\%$ residual between the tower-summed and order-zero scales as the brane-tower contribution is an interpretation, not a derivation.

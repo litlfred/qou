@@ -1,0 +1,4 @@
+O1 1/2 -0.91166 inside band
+O2 [2]_q -0.916627 inside band
+O3 sqrt3 -0.789521 inside band
+Note: prereg O2 value -0.9615 was an arithmetic slip; [2]_q = 2.0109 gives -0.9166. Prediction P4 (all inside band, band cannot discriminate) held.

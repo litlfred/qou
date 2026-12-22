@@ -5,7 +5,7 @@ and $\beta_H(q) = \overline{q}^{\,-1}$. For $q \in \mathbb{C}^\times$,
 
 $$q^{-1} \;=\; \overline{q}^{\,-1} \;\iff\; q \;=\; \overline{q} \;\iff\; \mathrm{Im}(q) = 0. \quad\square$$
 
-## Three cases of complex $q$
+**Three cases of complex $q$**
 
 The following table organises the relationship between the three
 relevant involutions on $\mathbb{C}^\times$ — the Lusztig bar
@@ -25,7 +25,7 @@ The "real-axis" row is the current framework convention. The
 The "general" row is uncharted; it is the categorical home for any
 future $\mathrm{Im}(q_0) \neq 0$ hypothesis.
 
-## Decomposition law
+**Decomposition law**
 
 The three involutions satisfy
 

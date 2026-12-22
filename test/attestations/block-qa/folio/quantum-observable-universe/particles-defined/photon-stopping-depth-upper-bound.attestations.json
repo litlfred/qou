@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/particles-defined/photon-stopping-depth-upper-bound",
+    "path": "folio/quantum-observable-universe/particles-defined/photon-stopping-depth-upper-bound"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7fca33979aa2",
+          "ts": "77dce1963488"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14693",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:19:56.769Z",
+        "reviewed_sha": "cfa8b4375a896be11510c2b164f8dcffe0ac6276",
+        "evidence": "Lean ref photonSpace_pow_eq_top (QOU/StandardModel/PhotonStoppingDepth.lean), no sorry or axiom: F1^((m+1)^2/4) = top in QOU.SchurWeyl.Hecke K q qi m for any commutative ring K, with n = m + 1, matching F1^floor(n^2/4) = H_n(q) for n >= 1 (the Lean needs no invertibility, so it is at least as general; the narrative normalisation sigma^2 = (q-q^-1) sigma + 1 is qi = q^-1). The narrative proof route is the Lean route step for step: the pair identity sigma_i sigma_{i+1} = sigma_i sigma_{i+1}^-1 + (q-qi) sigma_i (sigma_mul_sigma_succ_mem); runs of length r cost ceil(r/2) (dprod_mem_pow); Jones normal form in the reversed index s_i = sigma_{n-2-i} (flipGen, flipGen_heckeFamily, corpus adjoin_eq_level, which is proved, and cited as jones1987); the staircase count sum ceil(r/2) = floor(n^2/4) (sum_ceil_half); monotone powers since 1 in F1 (pow_mono_of_one_mem); the span closes to the whole algebra (adjoin_flipGen_eq_top). \"Every normalisation\" is argued in the narrative by unit rescaling and is not a separate Lean claim. L(n) <= floor(n^2/4) is photonSpace_pow_eq_top_of_le.",
+        "notes": "Independent review, PR #14693 head cfa8b4375a896be11510c2b164f8dcffe0ac6276."
+      }
+    ]
+  }
+}

@@ -19,7 +19,6 @@ export default remark({
     "rem:ilp-solution-count-unwrap",
     "fundamental-knots-operator-basis",
     "def:lepton-number-categorical",
-    "rem:lepton-number-categorical-properties",
     "rem:nucleon-from-photons-summary",
     "rem:categorical-proton-properties",
   ],
