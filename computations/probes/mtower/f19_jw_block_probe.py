@@ -31,19 +31,19 @@ from _li_2_q_util import load_q_50dps
 q = sp.symbols('q', positive=True)
 def qi(n): return sp.simplify((q**n - q**-n)/(q - 1/q))
 def ballot(n, j): return sp.binomial(n, (n-j)//2) - (sp.binomial(n, (n-j)//2 - 1) if (n-j)//2 >= 1 else 0)
-mp.mp.dps = 50
-Q, _, _ = load_q_50dps()
-ev = lambda e: mp.mpf(str(sp.N(e.subs(q, sp.Float(str(Q), 50)), 50)))
-L2 = mp.log(ev(qi(2)))
-tau_e = Q**3 * (1 - 2*ev(q**2/(q**2+1)**2))
-unit = mp.mpf('0.51099895069') / (-mp.log(tau_e))   # CAL-1 only
-print(f"ln[2] = {mp.nstr(L2,15)}  cal1 unit = {mp.nstr(unit,12)} MeV/nat")
-for n in range(2, 11):
-    js = [j for j in range(n % 2, n+1, 2)]
-    norm = sp.simplify(sum(ballot(n, j)*qi(j+1) for j in js) - qi(2)**n)
-    row = []
-    for j in js:
-        d = ballot(n, j)
-        delta = mp.log(ev(qi(2))**j / (ev(qi(j+1)) * d))
-        row.append(f"j={j}:d={d},cups={(n-j)//2},Delta={mp.nstr(delta,6)}({mp.nstr(delta*unit,4)}MeV)")
-    print(f"n={n} norm-check={norm} | " + " ; ".join(row))
+with mp.workdps(max(50, mp.mp.dps)):
+    Q, _, _ = load_q_50dps()
+    ev = lambda e: mp.mpf(str(sp.N(e.subs(q, sp.Float(str(Q), 50)), 50)))
+    L2 = mp.log(ev(qi(2)))
+    tau_e = Q**3 * (1 - 2*ev(q**2/(q**2+1)**2))
+    unit = mp.mpf('0.51099895069') / (-mp.log(tau_e))   # CAL-1 only
+    print(f"ln[2] = {mp.nstr(L2,15)}  cal1 unit = {mp.nstr(unit,12)} MeV/nat")
+    for n in range(2, 11):
+        js = [j for j in range(n % 2, n+1, 2)]
+        norm = sp.simplify(sum(ballot(n, j)*qi(j+1) for j in js) - qi(2)**n)
+        row = []
+        for j in js:
+            d = ballot(n, j)
+            delta = mp.log(ev(qi(2))**j / (ev(qi(j+1)) * d))
+            row.append(f"j={j}:d={d},cups={(n-j)//2},Delta={mp.nstr(delta,6)}({mp.nstr(delta*unit,4)}MeV)")
+        print(f"n={n} norm-check={norm} | " + " ; ".join(row))

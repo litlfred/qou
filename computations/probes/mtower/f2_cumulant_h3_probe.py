@@ -64,9 +64,9 @@ for p in (COMP, COMP / "substrate", COMP / "hecke"):
 import sympy as sp
 import mpmath as mp
 
-from _precision import COMPUTE_DPS  # noqa: E402
+from _precision import COMPUTE_DPS, set_compute_dps  # noqa: E402
 
-mp.mp.dps = COMPUTE_DPS
+set_compute_dps(COMPUTE_DPS)
 from _li_2_q_util import load_q_50dps, li_2_q  # noqa: E402
 
 q, z = sp.symbols("q z", positive=True)

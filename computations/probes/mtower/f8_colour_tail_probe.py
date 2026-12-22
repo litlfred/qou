@@ -13,10 +13,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from mpmath import mp, mpf  # noqa: E402
 from _li_2_q_util import load_q_50dps  # noqa: E402
 
-mp.dps = 50
-
-
 def main():
+    with mp.workdps(max(50, mp.dps)):
+        _run_main()
+
+
+def _run_main():
     r = load_q_50dps()
     q = mpf(r[0] if isinstance(r, tuple) else r)
     t, h = q + 1 / q, q - 1 / q

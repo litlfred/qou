@@ -26,10 +26,10 @@ from codata_constants import (AME_B_DEUTERON_MEV_VALIDATION, AME_B_TRITIUM_MEV_V
 import f6b_colour_tower_probe as T  # noqa: E402  (q0, h)
 from mpmath import mp  # noqa: E402
 
-mp.dps = 90
-q = mp.mpf(mp.nstr(T.q, 70))
-h = q - 1 / q
-QB = mp.mpf("0.78233")
+with mp.workdps(max(90, mp.dps)):
+    q = mp.mpf(mp.nstr(T.q, 70))
+    h = q - 1 / q
+    QB = mp.mpf("0.78233")
 AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}  # registry, AME2020
 PIECES = {"2H": "pn", "3H": "pnn", "3He": "ppn", "4He": "ppnn"}
 
@@ -72,6 +72,11 @@ def cells(RW, RY):
 
 
 def main():
+    with mp.workdps(max(90, mp.dps)):
+        _run_main()
+
+
+def _run_main():
     R = parse()
     print(f"q0 = {mp.nstr(q, 25)}  h = {mp.nstr(h, 20)}  f(1) = {mp.nstr(f(mp.mpf(1)), 15)}")
     # asymptote check: f(x) ~ h (ln x)^2 / (4 ln q) + O(ln x)
