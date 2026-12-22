@@ -133,6 +133,20 @@ theorem haarState_star_mul (x y : A) :
   rw [mul_smul_comm, map_smul, hy, smul_eq_mul]
   ring
 
+/-- The Haar form is symmetric: `h(x* y) = h(y* x)`. -/
+theorem haarState_star_mul_comm (x y : A) :
+    haarState q (compactStar q x * y) = haarState q (compactStar q y * x) := by
+  let L : A →ₗ[K] A →ₗ[K] K := ((LinearMap.mul K A).compr₂ (haarState q)) ∘ₗ compactStar q
+  have : L = L.flip := by
+    refine (spinBasis q hq).ext fun I => (spinBasis q hq).ext fun J => ?_
+    show haarState q (compactStar q (spinBasis q hq I) * spinBasis q hq J) =
+      haarState q (compactStar q (spinBasis q hq J) * spinBasis q hq I)
+    rw [haarState_star_spinBasis, haarState_star_spinBasis]
+    by_cases h : I = J
+    · subst h; rfl
+    · rw [if_neg h, if_neg fun e => h e.symm]
+  exact LinearMap.congr_fun (LinearMap.congr_fun this x) y
+
 end Star
 
 /-! ## Positivity -/
