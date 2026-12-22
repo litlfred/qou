@@ -23,3 +23,15 @@ The restore PR promised to the citation/exposition thread never landed, and its 
 - `rem:hecke-charge-mass-duality -> def:coulomb-charge` and `-> def:vertex-operator`, which `docs/audits/uses-edge-rejections.json` already settles as rejected (2026-08-10).
 
 That leaves 19 edges. Each was checked on the branch: no added edge closes an editorial cycle (the target does not reach the source). `prune-damage-redrive.ts` on main 141 still lost across 89 blocks; with the restores, 112 across 77 (some other lost edges become reachable again through the restored ones).
+
+### Third reading of the 24 split or unsure edges (2026-12-22)
+
+After the 19 restores, 112 edges are still lost. None of the 24 split or unsure edges is restored:
+
+- Four `rem:ns-surreal-bound` / `rem:ns-blowup-physical-evidence` edges to `def:reeb-epsilon`, `def:q-from-epsilon` and `rem:conway-normal-form` are reachable again through the restored `prop:surreal-rate-calculus` and `rem:ns-surreal-bound` edges, so they are no longer lost.
+- The four `rem:q-metric-contact-deformation` edges (C restore, D drop) are settled in `uses-edge-rejections.json` as overview foreshadowing (2026-08-10).
+- `rem:generating-functions-solve-reeb-flow -> def:archimedean-realization-functor` (C restore, D unsure): the source's $\tau_\infty$ evaluates the dilogarithm at the archimedean place, while the target is $\mathcal{R}_{\mathrm{top}}$, the Euler characteristic followed by $\pi_\infty$. They are different maps, so this reading is drop.
+- Nine edges that one reader dropped and the other was unsure about have no restore vote, and they stay dropped.
+- Six edges both readers were unsure about stay unsure. Three are `conj:archimedean-stpart -> conj:infinitesimal-{frobenius,observability}` and `-> conj:vacuum-epsilon`, where a table row restates each target. The others are `conj:crossing-graded-mass-expansion -> rem:kashaev-volume-density` (the target is superseded) and `def:quark-antiquark-production -> def:{up,down}-quark` (the source names no flavour).
+
+What is left needs a decision, not a reading: the five held-back edges above.
