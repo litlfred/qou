@@ -9,7 +9,7 @@ tags:
     - close-candidate
     - reorg-2026-10-04
 created_at: 2026-08-29T16:10:00Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:29:45Z
 parent: qou-5vkl
 ---
 
@@ -90,3 +90,5 @@ Platform PR https://github.com/litlfred/cat-harness-tools/pull/2647: qa-stalenes
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 re-measured (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): the pinned cat-harness-tools checkout still has no graph key in pipeline/qa-staleness.ts, so the fix (cat-harness-tools PR 2647) has not reached qou. Still blocked on that merge and a re-pin.

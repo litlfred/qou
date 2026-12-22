@@ -2,13 +2,13 @@
 # qou-srvu
 $schema: bean/1.0.0
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:29:45Z
 parent: qou-5vkl
 ---
 
@@ -226,3 +226,5 @@ Category: witness. Verdict: open; card W (producer re-runs move digits). Re-meas
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). Re-measured on main checkout 893b683db6: 55 live witnesses (outside fsh-guts) have an empty assertions list with allPassed=true; it was 470, then 362. Next: add real assertions to the quick producers and re-run them.

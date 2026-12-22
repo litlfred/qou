@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T23:07:46Z
-updated_at: 2026-12-22T17:08:35Z
+updated_at: 2026-12-22T17:29:45Z
 parent: qou-rtxm
 ---
 
@@ -56,3 +56,5 @@ Thread "Clear stalled milestone items, part 1", session https://claude.ai/code/s
 ## 2026-12-22: re-measured on main 63191e01e9
 MagicNumbersFromQ, RogersSzegoInhabited and TauQuantumIntegerForm carry no real type in code. mass_categorical_descent generalises to values in any additive commutative monoid; the patch compiles and adds nothing to the base-ring audit (/mnt/project-files/r5-f6a-work/mass-categorical-descent-generic-ring.patch) and waits for an owner card. PaddedShapeLevelRational is the only file left; it needs the ring form of the QPartitionCombinatorics bracket.
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+2026-12-22 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE): last file QOU/MassTheory/PaddedShapeLevelRational.lean now has a ring-free core over [CommMonoid M] (weightFactorial, hookWeight, hookWeight_level: [n]! * D = window product * H, no division); the real-valued qDim statements follow from it. Compiles with no output; base-ring audit grew 0; pre-transcription lists nothing new for it. Patch with the mass-descent file: /mnt/project-files/r5-f6a-work/generic-ring-lean.patch. Lean PR waits on an owner card.

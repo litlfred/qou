@@ -2,7 +2,7 @@
 # qou-ct0m
 $schema: bean/1.0.0
 title: 'M3 [Mathlib4 Infra]: Hyperbolic 2D/3D Geometry, Triangle Groups Δ(p,q,r), Mostow Rigidity & Ohtsuki Asymptotics'
-status: todo
+status: in-progress
 type: feature
 priority: high
 tags:
@@ -11,7 +11,7 @@ tags:
     - hyperbolic-geometry
     - 3-manifolds
 created_at: 2026-11-19T08:19:50Z
-updated_at: 2026-12-22T16:05:00Z
+updated_at: 2026-12-22T17:29:45Z
 parent: qou-dxbw
 ---
 
@@ -91,3 +91,5 @@ File: /mnt/project-files/handoff/ct0m-rivin-carrier-counterexample-2026-12-19.le
 
 ## 2026-12-22 claim released
 Reset in-progress → todo: no bean update for more than 48 h, no running lane holds it (milestone-drain-2026-12-22/round5 lane map) and no open PR from either swarm names it. Owner's standing rule of 2026-11-29 ("Reset quiet >3h", docs/coordination/owner-rulings.md). Re-claim before working; re-measure on main first.
+
+2026-12-22 claimed (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE). The counterexample file named above is no longer in /mnt/project-files/handoff, so I wrote it again: /mnt/project-files/r5-f6a-work/RivinCarrierCounterexample.lean, compiled with no sorry (propext, Classical.choice, Quot.sound). not_feasibilityContext: with star 0 = {0,1,2}, star 1 = {0,1,2,3,4} the class AngleStructureFeasibilityContext has no instance over any ordered commutative ring, so its field cannot be Rivin's theorem as stated. Landing it, and restating the class, waits on an owner card.
