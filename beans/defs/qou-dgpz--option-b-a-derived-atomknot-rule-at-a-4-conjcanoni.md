@@ -2,13 +2,13 @@
 # qou-dgpz
 $schema: bean/1.0.0
 title: 'Option B: a DERIVED atom→knot rule at A ≥ 4 (conj:canonical-knot-id-sdp) — the one route that unblocks the EM-linking exponent p'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T18:17:09Z
-updated_at: 2026-12-22T11:13:26Z
+updated_at: 2026-12-22T11:25:39Z
 parent: qou-10v9
 ---
 
@@ -31,3 +31,7 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 Scope: Option B: a DERIVED atom→knot rule at A ≥ 4 (conj:canonical-knot-id-sdp) — the one route that unblocks the EM-linking exponent p. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
 
 _2026-12-22T11:13:26Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
+
+## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
+**Open, released.** No work on main since its last recorded section; what remains is a derivation, a re-scope of content, or a new probe, which needs the owner's pick under the ask-before-changing rule. The owner's lane card (2026-12-22, "Fix the three defects, keep rest") keeps research beans open with a note.
+Checked against qou `main` at `7411057e3e`.
