@@ -2,13 +2,13 @@
 # qou-gcwm
 $schema: bean/1.0.0
 title: 'Toda-consistency barrier: sorry-free CountingDecisionBarrier.lean (transfer not entailed by Toda)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T11:51:18Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T10:27:04Z
 parent: b9cj
 ---
 
@@ -26,3 +26,5 @@ Theme: complexity programme (P vs NP, #P, GCT) (card G3, park).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+_2026-12-22T10:27:04Z_ — Claimed by claude/project-thread-b1d7sm — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
