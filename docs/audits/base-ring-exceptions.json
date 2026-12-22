@@ -572,6 +572,11 @@
    "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
    "reason": "Hand-reviewed 2026-12-22: two section binders, the field of fractions K of a principal ideal domain A and the residue field k where q becomes 1. The conclusion, simplicity over K, is a statement over a field; over A the submodule cL of the lattice L is stable for every non-unit c. The lattice, its specialisation and the reduction lemma are over commutative rings (QuantumWeightModule, exists_reduction)."
   },
+  "MathlibExt/QuantumWeightReducibility.lean": {
+   "field-class": 2,
+   "pr": "branch claude/project-thread-ulzdgk (issue #17388, qou-07pq)",
+   "reason": "Hand-reviewed 2026-12-22: the field K of the modules, and the residue field k of the last theorem, where q becomes 1. The conclusion fails over a ring: over k[t] the stable submodule t k[t] of the trivial module has no complement. The symmetry of the quantum binomials, the dual module and the lattice of stable submodules are over commutative rings in the same file."
+  },
   "MathlibExt/RiemannRochRationalAndGlobalResidueZero.lean": {
    "field-class": 2,
    "pr": "#11896 (base-ring sweep batch 3)",
