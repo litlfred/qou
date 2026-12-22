@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-12T10:23:22Z
-updated_at: 2026-12-22T17:01:56Z
+updated_at: 2026-12-22T17:19:15Z
 parent: qou-rtxm
 ---
 
@@ -24,3 +24,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDgDA). The q-deformed Specht modules themselves are on main as the seminormal representations (`seminormalRepOf`, every shape, commutative ring). What was left is the definition that waited for them: def:delta-q-decoration was a placeholder class. On lane2-next (commit d02b96c079) `QOU.BraidKnot.delta_q` is the real map b -> (chi_lambda(b)), and BraidKnotOctonion/HeckeDeltaQ.lean proves that it is onto, that its kernel is the span of the commutators, and that each trace function is a unique combination of the characters; `deltaQ_frobenius` gives its values on blocks of consecutive generators. Standard axioms only. Waits for the owner's card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Now at lane2-next 963eed5939, basis-free: HeckeDeltaQ.lean (deltaQ_surjective, ker_deltaQ, existsUnique_trace_eq). Waits for the owner card.

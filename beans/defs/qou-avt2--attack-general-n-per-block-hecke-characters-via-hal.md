@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T04:14:19Z
-updated_at: 2026-12-22T16:58:59Z
+updated_at: 2026-12-22T17:19:15Z
 parent: qou-59vq
 ---
 
@@ -131,3 +131,8 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8394, closed o
 ## 2026-12-22, backlog lane 2 (evening)
 
 Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDgDA). The Murnaghan-Nakayama rule for Hecke characters is proved in Lean on lane2-next (commit f64bb779e4): `murnaghan_nakayama` and `murnaghan_nakayama_one` in BraidKnotOctonion/HeckeMurnaghanNakayama.lean, every n, (q - 1/q) chi^lambda(y gamma_r) = sum_nu chi^nu(y) w(lambda/nu), w = 0 unless lambda/nu is a broken border strip, a component with c boxes and height h having weight (q - 1/q)(-1)^h q^(c-1-2h). Standard axioms only. The cyclotomic case (Halverson-Ram G(r,p,n), Jing-Liu H_{m,n}) is not covered. Waits for the owner's card.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Now at lane2-next 963eed5939. HeckeMurnaghanNakayama.lean (murnaghan_nakayama), and HeckeCharacterTable.lean: the character table on cycle-type words is invertible for every n (table_bijective, existsUnique_weights) over any commutative ring with q and the 1 - q^m units. The cyclotomic case H_{m,n}(q,u) is not covered. Waits for the owner card.

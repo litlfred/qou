@@ -5,7 +5,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T10:14:01Z
-updated_at: 2026-12-22T16:58:58Z
+updated_at: 2026-12-22T17:19:15Z
 parent: qou-5tog
 ---
 
@@ -29,3 +29,8 @@ Claimed by backlog lane 2 (https://claude.ai/code/session_01Qmmkt4mwXFAY1uhHqJDg
 ## 2026-12-22, backlog lane 2 (evening)
 
 Proved in Lean on branch lane2-next (bundle /mnt/project-files/lane2-on-main.bundle-2026-12-22/lane2.bundle, commit f64bb779e4): `frobenius_formula_blocks` in BraidKnotOctonion/HeckeFrobeniusFormula.lean, for every n, over a commutative ring with q and the 1 - q^m (m != 0) units, standard axioms only. The proof does not need quantum Schur-Weyl duality: the diagonal of the seminormal form turns a cycle into a walk on Young diagrams, and partial fractions sum the walks against alternants (HeckeTemperleyLieb/AlternantWalk.lean, BraidKnotOctonion/AlternantDiagram.lean). Ram's normalisation (g - Q)(g + 1) = 0 is `pow_mul_ramPoly` with g = q sigma, Q = q^2. Correction to the plan above: the general torus trace was not on main and is not used. Waits for the owner's card; closes when the PR merges.
+
+
+## 2026-12-22, backlog lane 2 (evening)
+
+Now stated without matrices, for the operator trace of the seminormal representation: lane2-next 963eed5939, HeckeFrobeniusFormula.lean (frobenius_formula_blocks). Compiles; standard axioms only. Waits for the owner card.
