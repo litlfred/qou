@@ -45,7 +45,7 @@ The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$
 
 **Downstream consequence**
 
-The matter/antimatter sheet structure on Bring's quintic surface ([Color tube fibers](../brings-surface/color-tube-fibers.md)) acquires an induced $C$-action that descends to the $\mathrm{SO}(3)$ fiber.
+The matter/antimatter sheet structure on Bring's surface ([Color tube fibers](../brings-surface/color-tube-fibers.md)) acquires an induced $C$-action that descends to the $\mathrm{SO}(3)$ fiber.
 
 **Numerical evaluation and open inputs**
 

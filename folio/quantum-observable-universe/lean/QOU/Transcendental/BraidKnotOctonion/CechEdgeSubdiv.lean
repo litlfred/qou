@@ -1,3 +1,4 @@
+import QOU.Core.Cech.EdgeSubdivComplex
 import QOU.Transcendental.BraidKnotOctonion.CechPLComplex.ConnFamilyStar
 
 /-!
@@ -37,53 +38,7 @@ set_option linter.unusedSectionVars false
 namespace CentralExtension.Cech.PL
 
 variable {V : Type} [Fintype V] [DecidableEq V]
-
-/-- The complex after subdividing the edge `{a, b}`; the new vertex is `none`. -/
-def sub (F : Finset (Finset V)) (a b : V) : Finset (Finset (Option V)) :=
-  (F.filter (fun f => ¬ (a ∈ f ∧ b ∈ f))).image (fun f => f.image some) ∪
-    (F.filter (fun f => a ∈ f ∧ b ∈ f)).biUnion
-      (fun f => {insert none ((f.erase b).image some), insert none ((f.erase a).image some)})
-
 variable {F : Finset (Finset V)} {a b : V}
-
-theorem mem_sub {g : Finset (Option V)} :
-    g ∈ sub F a b ↔ (∃ f ∈ F, ¬ (a ∈ f ∧ b ∈ f) ∧ g = f.image some) ∨
-      (∃ f ∈ F, a ∈ f ∧ b ∈ f ∧
-        (g = insert none ((f.erase b).image some) ∨ g = insert none ((f.erase a).image some))) := by
-  simp only [sub, Finset.mem_union, Finset.mem_image, Finset.mem_filter, Finset.mem_biUnion,
-    Finset.mem_insert, Finset.mem_singleton]
-  constructor
-  · rintro (⟨f, ⟨hf, h⟩, rfl⟩ | ⟨f, ⟨hf, ha, hb⟩, h⟩)
-    · exact Or.inl ⟨f, hf, h, rfl⟩
-    · exact Or.inr ⟨f, hf, ha, hb, h⟩
-  · rintro (⟨f, hf, h, rfl⟩ | ⟨f, hf, ha, hb, h⟩)
-    · exact Or.inl ⟨f, ⟨hf, h⟩, rfl⟩
-    · exact Or.inr ⟨f, ⟨hf, ha, hb⟩, h⟩
-
-/-- Every new face lies over an old face. -/
-theorem sub_over {g : Finset (Option V)} (hg : g ∈ sub F a b) :
-    ∃ f ∈ F, (∀ w, some w ∈ g → w ∈ f) ∧ (none ∈ g → a ∈ f ∧ b ∈ f) := by
-  rcases mem_sub.1 hg with ⟨f, hf, h, rfl⟩ | ⟨f, hf, ha, hb, rfl | rfl⟩
-  · exact ⟨f, hf, fun w hw => by simpa using hw, fun hn => by simp at hn⟩
-  · exact ⟨f, hf, fun w hw => by
-      simp only [Finset.mem_insert, Finset.mem_image, Finset.mem_erase] at hw
-      rcases hw with h | ⟨u, ⟨-, hu⟩, e⟩
-      · cases h
-      · cases e; exact hu, fun _ => ⟨ha, hb⟩⟩
-  · exact ⟨f, hf, fun w hw => by
-      simp only [Finset.mem_insert, Finset.mem_image, Finset.mem_erase] at hw
-      rcases hw with h | ⟨u, ⟨-, hu⟩, e⟩
-      · cases h
-      · cases e; exact hu, fun _ => ⟨ha, hb⟩⟩
-
-/-- No new face contains both `a` and `b`. -/
-theorem sub_not_both {g : Finset (Option V)} (hg : g ∈ sub F a b) :
-    ¬ (some a ∈ g ∧ some b ∈ g) := by
-  rintro ⟨ha, hb⟩
-  rcases mem_sub.1 hg with ⟨f, hf, h, rfl⟩ | ⟨f, hf, -, -, rfl | rfl⟩
-  · exact h ⟨by simpa using ha, by simpa using hb⟩
-  · simp at hb
-  · simp at ha
 
 /-! ### The two maps -/
 

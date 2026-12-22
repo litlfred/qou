@@ -20,11 +20,10 @@ export default proposition({
       "computations/qbeta/qbeta_symbolic_chain_alpha_b.py",
     witness:
       "computations/qbeta/qbeta-symbolic-chain-alpha-b.witness.json",
-    status: "failed",
-    // status was "verified" until 2026-08-23; the cited witness's own
-    // `allPassed` is false (alpha_q0_matches_probe_n3_witness). Per ComputationStatus,
-    // "failed" = script ran, witness does NOT match expected values.
-    // Nothing compared the two until scripts/check-computation-status.py.,
+    status: "verified",
+    // "failed" from 2026-08-23 to 2026-12-22, while alpha_q0_matches_probe_n3_witness
+    // failed. 13125cf518 (2026-12-19) made the cross-check read the N3 witness and it
+    // now passes; every cited assertion passes (scripts/check-computation-status.py).
   },
   tags: [
     "q-beta",
