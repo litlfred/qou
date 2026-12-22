@@ -1,12 +1,11 @@
 ---
 # qou-hpwf
-$schema: bean/1.0.0
 title: Why does the short-model Δ_S match Q_β(n) when the 11-crossing production Δ misses by 21.5%?
 status: todo
 type: task
 priority: high
 created_at: 2026-12-22T09:59:33Z
-updated_at: 2026-12-22T10:37:38Z
+updated_at: 2026-12-22T11:40:04Z
 parent: qou-5vkl
 blocking:
     - qou-bg3w
@@ -103,3 +102,9 @@ Expanding each Δ in h about h = 0 (q = 1), basis [γ, σ₀, σ₁, L₊, L₋,
 - full twist: −(h/2)(γ + L₊) + O(h²)
 
 All vanish at q = 1, and every one has ε = −h at first order, which is why the ε values agree to O(h) and split at O(h²). But the first-order elements differ in ℚ[S₃]: Δ_S's is the transposition class (σ₀ + σ₁), and the long words' is 1 + a 3-cycle (or a 3-cycle alone). So Δ_S is **not** the leading part of any long Δ in the h-adic filtration. Reading 1 is refuted in that filtration. Reading 3 (no derivation selects Δ_S; the 0.17% is a coincidence of the short model) is what remains, unless a different construction is proposed.
+
+
+
+## Outcome 2026-12-22
+
+The owner chose "Restate on the full twist" (card tap 10:39Z). Draft PR #17216 restates `prop:qbeta-counit-closed-form` on the 15-crossing word, with Lean proved in H3A. Follow-ups are listed in the PR: the library epsNPq/Qbeta_closed, the Form A blocks, and the pyhecke gluon.
