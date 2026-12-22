@@ -16,4 +16,7 @@ export default remark({
     status: "verified",
   },
   tags: ["magnetic-moment", "axial-coupling", "comparison"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "The ratio inversion here uses the q^2 = 1 neutron formula. Under the restated conj:shared-spin-isospin-element (owner card 2026-12-15, \"Add proposition, fix mu_n\") the neutron reads -q^2 G, and G from the ratio is (r - 1)/(3(1 + q^2 r)) (Lean: NucleonMagneticMoment.G_of_ratioQ). The numbers in this block are not yet recomputed with that form." },
+  ],
 });

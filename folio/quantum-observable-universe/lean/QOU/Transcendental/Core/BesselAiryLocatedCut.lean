@@ -1,5 +1,6 @@
 import QOU.Transcendental.Core.RatioMajorantLocatedCut
 import QOU.Transcendental.MathlibExt.BesselAiryReal
+import QOU.Transcendental.MathlibExt.BesselAiryReal.AiryAiZero
 
 /-!
 # The Bessel and Airy power series as located cuts

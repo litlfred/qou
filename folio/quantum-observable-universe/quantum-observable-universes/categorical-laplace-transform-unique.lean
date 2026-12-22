@@ -5,30 +5,18 @@ import QOU.Core.QIntegralTransforms
 /-!
 # QOU.CategoricalLaplace.unique — uniqueness of the categorical Laplace transform
 
-`𝓛` is characterised as the monoidal mate of the q-coproduct `Δ_q` under the
-Frobenius pairing.  That characterisation fixes the underlying `transform`
-map, so two categorical Laplace transforms with the same `transform`
-coincide.
+`𝓛` is characterised as the mate of the coproduct under the pairing.  In the
+group-algebra model (`QOU.CategoricalLaplace`, built on Mathlib's
+`MonoidAlgebra R G`, whose convolution is dual to `Δ g = g ⊗ g`), an algebra
+map `R[G] → R` is fixed by its values on group elements, so:
+
+1. at each spectral parameter `s` the transform is the *unique* algebra map
+   `R[G] → R` that restricts to the grouplike `exp s` on group elements
+   (`CategoricalLaplace.transform_unique`);
+2. two categorical Laplace data with the same transform are equal
+   (`CategoricalLaplace.unique`).
 
 LaTeX: `\label{prop:categorical-laplace-unique}`
-
-## Honest statement (2026-06-09 axiom audit)
-
-The previous version recorded an external axiom (a bare `Subsingleton`
-was noted as too strong) on an auto-bound `CategoricalLaplace` — never
-imported, hence unchecked.
-
-This file imports the relocated `CategoricalLaplace` structure
-(`QOU.QuantumObservableUniverses.QIntegralTransforms`) and **proves** —
-with no axiom — the conditional determination: two Laplace data with the
-same `transform` map are equal (the monoidal-law fields are
-proof-irrelevant).  This is the content of the narrative "unique mate of
-`Δ_q`" claim once the characterising map is fixed.  (A bare `Subsingleton`
-would be false in general — distinct `transform` maps give distinct data.
-The current `monoidal_unit` law does happen to force `transform f s = f`,
-which would collapse the type, but relying on that leans on an over-strong
-law; pinning the genuine convolution unit as a field is the open structure
-refactor.)
 
 ## References
 
@@ -38,24 +26,34 @@ refactor.)
 
 namespace QOU
 
-/-- **Uniqueness of the categorical Laplace transform (proved,
-    conditional on the shared `transform`).**
+open MonoidAlgebra
 
-    The categorical Laplace transform is the monoidal mate of `Δ_q`
-    under the Frobenius pairing; that property fixes the `transform`
-    map.  Two `CategoricalLaplace A` data with the same `transform` are
-    therefore equal (the monoidal-law fields are proof-irrelevant).
-    Replaces a false / unchecked `Subsingleton (CategoricalLaplace A)`
-    axiom. -/
+/-- **The transform is the unique mate of the grouplike.**  At each spectral
+    parameter `s`, `L.transform s` is the only `R`-algebra map `R[G] → R`
+    taking each group element `g` to `exp s g`. -/
+-- Ref: [kassel1995] Quantum Groups, §IV
+theorem CategoricalLaplace.transform_unique
+    {R : Type*} [CommSemiring R] {G : Type*} [CommMonoid G] {S : Type*}
+    (L : CategoricalLaplace R G S) (s : S) :
+    ∃! F : MonoidAlgebra R G →ₐ[R] R, ∀ g : G, F (single g 1) = L.exp s g :=
+  ⟨L.transform s, fun g => by rw [L.transform_single, one_mul],
+    fun F hF => L.eq_transform s F hF⟩
+
+/-- **Uniqueness of the categorical Laplace transform.**  Two categorical
+    Laplace data with the same transform are equal: the transform determines
+    the grouplike family (`exp_eq_of_transform_eq`), which is the whole
+    datum. -/
 -- Ref: [kassel1995] Quantum Groups, §IV
 theorem CategoricalLaplace.unique
-    {A : Type*} (L₁ L₂ : CategoricalLaplace A)
+    {R : Type*} [CommSemiring R] {G : Type*} [CommMonoid G] {S : Type*}
+    (L₁ L₂ : CategoricalLaplace R G S)
     (h : L₁.transform = L₂.transform) :
     L₁ = L₂ := by
-  obtain ⟨t₁, _, _⟩ := L₁
-  obtain ⟨t₂, _, _⟩ := L₂
-  simp only at h
-  subst h
+  have he := CategoricalLaplace.exp_eq_of_transform_eq h
+  cases L₁
+  cases L₂
+  simp only at he
+  subst he
   rfl
 
 end QOU

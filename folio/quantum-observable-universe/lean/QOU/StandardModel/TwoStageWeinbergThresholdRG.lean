@@ -447,6 +447,60 @@ theorem twoStageWeinbergThresholdRG_consistent :
         rate_00 := rfl
         rate_n := rfl }
 
+/-- **The scale pair is forced by the couplings (inversion).** Inside the class, with the same number of
+generations above and below `M_R`, colour runs with one slope on both sides, so
+`invA3 - inv_aU = B₃ (t_UV + t_IR)` (`B₃ = smBeta3Cleared30 Ng`), and the electromagnetic sum gives
+`3 invAEM - 8 inv_aU = C_UV t_UV + C_IR t_IR` with `C = 5 B₁ + 3 B₂` on each side. These are two linear
+equations in `(t_UV, t_IR)`. So once `(inv_aU, invAEM, invA3)` and the matter content are fixed, the
+threshold scales are not free inputs; a scale chosen independently (such as `M_R = M_Z (q₀² - 1)⁻¹⁴`)
+must agree with this solution or the instance does not exist. -/
+theorem twoStage_scales_linear_system {R : Type*} [CommRing R]
+    (inv_aU Ng NPhi Nchi NDelta NH t_UV t_IR invA1 invA2 invA3 invAEM : R)
+    (h1 : invA1 = inv_aU + lrBeta1Cleared30 Ng NPhi Nchi NDelta * t_UV + smBeta1Cleared30 Ng NH * t_IR)
+    (h2 : invA2 = inv_aU + lrBeta2Cleared30 Ng NPhi Nchi NDelta * t_UV + smBeta2Cleared30 Ng NH * t_IR)
+    (h3 : invA3 = inv_aU + smBeta3Cleared30 Ng * t_UV + smBeta3Cleared30 Ng * t_IR)
+    (hem : 3 * invAEM = 5 * invA1 + 3 * invA2) :
+    invA3 - inv_aU = smBeta3Cleared30 Ng * (t_UV + t_IR) ∧
+    3 * invAEM - 8 * inv_aU =
+      (5 * lrBeta1Cleared30 Ng NPhi Nchi NDelta + 3 * lrBeta2Cleared30 Ng NPhi Nchi NDelta) * t_UV +
+      (5 * smBeta1Cleared30 Ng NH + 3 * smBeta2Cleared30 Ng NH) * t_IR := by
+  refine ⟨by rw [h3]; ring, ?_⟩
+  rw [hem, h1, h2]; ring
+
+/-- **Uniqueness of the threshold scales.** Over an integral domain, two solutions of the system above
+with the same couplings and matter content have the same `(t_UV, t_IR)`, provided the determinant
+`B₃ (C_IR - C_UV)` is nonzero. -/
+theorem twoStage_scales_unique {R : Type*} [CommRing R] [IsDomain R]
+    (inv_aU invA3 invAEM B3 C_UV C_IR t_UV t_IR s_UV s_IR : R)
+    (hdet : B3 * (C_IR - C_UV) ≠ 0)
+    (e3 : invA3 - inv_aU = B3 * (t_UV + t_IR)) (eem : 3 * invAEM - 8 * inv_aU = C_UV * t_UV + C_IR * t_IR)
+    (f3 : invA3 - inv_aU = B3 * (s_UV + s_IR)) (fem : 3 * invAEM - 8 * inv_aU = C_UV * s_UV + C_IR * s_IR) :
+    t_UV = s_UV ∧ t_IR = s_IR := by
+  have hB3 : B3 ≠ 0 := left_ne_zero_of_mul hdet
+  have hC : C_IR - C_UV ≠ 0 := right_ne_zero_of_mul hdet
+  have hsum : (t_UV + t_IR) - (s_UV + s_IR) = 0 := by
+    have : B3 * ((t_UV + t_IR) - (s_UV + s_IR)) = 0 := by linear_combination f3 - e3
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hB3
+    · exact h
+  have hIR : t_IR = s_IR := by
+    have : (C_IR - C_UV) * (t_IR - s_IR) = 0 := by
+      linear_combination fem - eem - C_UV * hsum
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hC
+    · exact sub_eq_zero.mp h
+  refine ⟨?_, hIR⟩
+  linear_combination hsum - hIR
+
+/-- The determinant `B₃ (C_IR - C_UV)` for three generations, `N_H = 2` below `M_R` and the triplet-seesaw
+Left–Right content `(NPhi, Nchi, NDelta) = (1, 0, 1)`: `B₃ = -210`, `C_IR = 5·126 + 3·(-90) = 360`,
+`C_UV = 5·42 + 3·(-70) = 0`, so the determinant is `-75600 ≠ 0` and the scales are unique. -/
+theorem twoStage_det_triplet_nh2 :
+    smBeta3Cleared30 (3 : ℤ) *
+      ((5 * smBeta1Cleared30 (3 : ℤ) 2 + 3 * smBeta2Cleared30 (3 : ℤ) 2) -
+       (5 * lrBeta1Cleared30 (3 : ℤ) 1 0 1 + 3 * lrBeta2Cleared30 (3 : ℤ) 1 0 1)) = -75600 := by
+  decide
+
 /-- **Bundled Stage-`T2` `[CommRing R]` Package Theorem (`thm:two-stage-weinberg-chiral-threshold-rg`):**
 Combines in one zero-`sorry`, zero-field, zero-array Stage-`T2` theorem over `[CommRing R]`:
 1. Two-stage projective Georgi–Quinn–Weinberg threshold matching

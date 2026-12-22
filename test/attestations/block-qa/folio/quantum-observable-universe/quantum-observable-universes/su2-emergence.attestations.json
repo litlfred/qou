@@ -299,6 +299,21 @@
         "reviewed_at": "2026-12-14T21:13:48.837Z",
         "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
         "notes": "PR #14399 changed only link text: .md:1 status header and .md:7 item 3 now say 'rank-naturality conjecture' instead of the code label `conj:fibre-rank-naturality`, same anchor. Item 3 still states the rank-naturality hypothesis (s + r = N^2, s - r = N) in full, matching the RankNaturality N s 1 instance argument of su2_emergence_of_rankNaturality (lean/QOU/Core/SU2EmergenceRankForced.lean:158-163); items 1-2 match h_dag, h_det and the conclusion N = 2 and G in SU(N). prf:su2-emergence, .ts and Lean unchanged; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "1277656b8e4e",
+          "ts": "7bc6ffe73b7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): edits strictly inside post-statement Remark (removing premature q symbol before sec:aether-parameter); proved statement (lines 1-18) untouched, prior agreement with su2-emergence.lean preserved."
       }
     ],
     "proof-rater-strategy-clarity": [

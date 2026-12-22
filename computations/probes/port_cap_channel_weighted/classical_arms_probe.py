@@ -20,6 +20,7 @@ from scipy.optimize import linprog, milp, LinearConstraint, Bounds
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE.parents[1] / "substrate"))  # q_parameter, codata_constants moved here
 from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV, M_P_MEV_VALIDATION as M_P_MEV  # noqa: E402
 from tetrahedral_3d_simplicial_binding import TetrahedralSimplicialEvaluator  # noqa: E402
@@ -137,6 +138,11 @@ def main():
     out = {"prereg": "PREREGISTRATION.md (top: arms G/LP/ILP/M)", "b_pair_MeV": mp.nstr(a, 20),
            "w_like_ratio": mp.nstr(ev.w_like_ratio, 20), "placement": "mirror min(Z,N) on p_pref",
            "rows": rows}
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at q_at(60), the proton default"})
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
     (HERE / "classical-arms.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 

@@ -17,7 +17,7 @@ export default conjecture({
     "def:contact-affine-chart",
     "def:frobenius-hopf-aether",
     "def:archimedean-realization-functor",
-    "speculative-open-problems:rem:yang-mills-surreal-bound",
+    "prop:crossing-energy-gap",
     "thm:quantum-gap-collapse",
     "rem:kashaev-as-archimedean-realization",
   ],

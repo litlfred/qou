@@ -32,7 +32,6 @@ set_option autoImplicit false
 namespace QOU.StandardModel.StrongCPWritheCancellationAndStringTension
 
 open scoped BigOperators
-open Matrix
 open QOU.StandardModel.ThetaQCDFraming (BarInvolution IsCPEven IsPurePhase ColorSectorCPEven)
 open QOU.MathlibInfra.ConfinementLayerTower (ConfinementLayer natConfigToInt configCost)
 open QOU.QInteger (qIntBal qIntBal_def)

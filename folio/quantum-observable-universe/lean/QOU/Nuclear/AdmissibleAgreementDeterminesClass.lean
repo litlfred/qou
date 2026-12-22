@@ -1,4 +1,5 @@
-import Mathlib.Algebra.Field.Basic
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic
 
 /-!
@@ -40,90 +41,61 @@ Nothing here evaluates `Q_β`, fixes a convention, or proposes a `c_k`.
 
 namespace QOU.QBeta.AdmissibleAgreement
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **Two independent functionals agreeing on a value pin the pair uniquely.**
-
-Read `(x, y)` as `(χ_(3)(Δ), χ_(2,1)(Δ))`, the only data an admissible trace
-sees; `(a₁, b₁)`, `(a₂, b₂)` as two admissible functionals in that basis; `T` as
-the target `Q_β / E₀`. The hypothesis is exactly linear independence of the two
-functionals — measured to hold for the augmentation and `tr_M` at `z_D`
-(`rank {aug, tr_D} = 2`).
-
-The element's class is therefore **determined**, not chosen: no residual freedom
-survives to absorb an anchor, which is what separates this from the
-one-parameter weight fit `qou-99qc` refuses. -/
+/-- **Two independent functionals agreeing on a value pin the pair uniquely.** -/
 theorem agreement_determines_class
-    (a₁ b₁ a₂ b₂ T : K) (hdet : a₁ * b₂ - a₂ * b₁ ≠ 0) :
+    (a₁ b₁ a₂ b₂ T : K) (d : Kˣ) (hdet : (d : K) = a₁ * b₂ - a₂ * b₁) :
     ∃! p : K × K, a₁ * p.1 + b₁ * p.2 = T ∧ a₂ * p.1 + b₂ * p.2 = T := by
-  -- Explicit rewrites rather than `field_simp`: the latter renormalises the
-  -- determinant to a different spelling on each goal and then cannot discharge
-  -- its own denominator.
-  refine ⟨(T * (b₂ - b₁) / (a₁ * b₂ - a₂ * b₁),
-           T * (a₁ - a₂) / (a₁ * b₂ - a₂ * b₁)), ⟨?_, ?_⟩, ?_⟩
-  · rw [← mul_div_assoc, ← mul_div_assoc, ← add_div, div_eq_iff hdet]
-    ring
-  · rw [← mul_div_assoc, ← mul_div_assoc, ← add_div, div_eq_iff hdet]
-    ring
+  refine ⟨(T * (b₂ - b₁) * (↑d⁻¹ : K), T * (a₁ - a₂) * (↑d⁻¹ : K)), ⟨?_, ?_⟩, ?_⟩
+  · calc a₁ * (T * (b₂ - b₁) * (↑d⁻¹ : K)) + b₁ * (T * (a₁ - a₂) * (↑d⁻¹ : K))
+        = T * ((a₁ * b₂ - a₂ * b₁) * (↑d⁻¹ : K)) := by ring
+      _ = T * ((d : K) * (↑d⁻¹ : K)) := by rw [← hdet]
+      _ = T := by rw [d.mul_inv, mul_one]
+  · calc a₂ * (T * (b₂ - b₁) * (↑d⁻¹ : K)) + b₂ * (T * (a₁ - a₂) * (↑d⁻¹ : K))
+        = T * ((a₁ * b₂ - a₂ * b₁) * (↑d⁻¹ : K)) := by ring
+      _ = T * ((d : K) * (↑d⁻¹ : K)) := by rw [← hdet]
+      _ = T := by rw [d.mul_inv, mul_one]
   · rintro ⟨x, y⟩ ⟨h₁, h₂⟩
-    have hx : x * (a₁ * b₂ - a₂ * b₁) = T * (b₂ - b₁) := by
-      linear_combination b₂ * h₁ - b₁ * h₂
-    have hy : y * (a₁ * b₂ - a₂ * b₁) = T * (a₁ - a₂) := by
-      linear_combination a₁ * h₂ - a₂ * h₁
-    have hx' : x = T * (b₂ - b₁) / (a₁ * b₂ - a₂ * b₁) := eq_div_of_mul_eq hdet hx
-    have hy' : y = T * (a₁ - a₂) / (a₁ * b₂ - a₂ * b₁) := eq_div_of_mul_eq hdet hy
+    have hx : x * (d : K) = T * (b₂ - b₁) := by
+      rw [hdet]; linear_combination b₂ * h₁ - b₁ * h₂
+    have hy : y * (d : K) = T * (a₁ - a₂) := by
+      rw [hdet]; linear_combination a₁ * h₂ - a₂ * h₁
+    have hx' : x = T * (b₂ - b₁) * (↑d⁻¹ : K) := by
+      calc x = x * ((d : K) * (↑d⁻¹ : K)) := by rw [d.mul_inv, mul_one]
+        _ = (x * (d : K)) * (↑d⁻¹ : K) := by ring
+        _ = T * (b₂ - b₁) * (↑d⁻¹ : K) := by rw [hx]
+    have hy' : y = T * (a₁ - a₂) * (↑d⁻¹ : K) := by
+      calc y = y * ((d : K) * (↑d⁻¹ : K)) := by rw [d.mul_inv, mul_one]
+        _ = (y * (d : K)) * (↑d⁻¹ : K) := by ring
+        _ = T * (a₁ - a₂) * (↑d⁻¹ : K) := by rw [hy]
     simp [hx', hy']
 
-/-- **The augmentation-anchored form.** The augmentation *is* `χ_(3)`, so in this
-basis it is the covector `(1, 0)`; independence then reduces to `b₂ ≠ 0`, i.e.
-the other functional must carry a genuine `(2,1)` component.
-
-The forced class is then `χ_(3)(Δ) = T` — the augmentation alone fixes the first
-coordinate — with the second determined by how far the other functional departs
-from the augmentation on the trivial block. -/
+/-- **The augmentation-anchored form.** -/
 theorem augmentation_agreement_forces
-    (a₂ b₂ T x y : K) (hb : b₂ ≠ 0) :
-    ((1 : K) * x + 0 * y = T ∧ a₂ * x + b₂ * y = T)
-      ↔ (x = T ∧ y = T * (1 - a₂) / b₂) := by
+    (a₂ T x y : K) (b₂ : Kˣ) :
+    ((1 : K) * x + 0 * y = T ∧ a₂ * x + (b₂ : K) * y = T)
+      ↔ (x = T ∧ y = T * (1 - a₂) * (↑b₂⁻¹ : K)) := by
   constructor
   · rintro ⟨h₁, h₂⟩
     have hx : x = T := by simpa using h₁
     subst hx
     refine ⟨rfl, ?_⟩
-    rw [eq_div_iff hb]
-    linear_combination h₂
+    have hy : (b₂ : K) * y = x * (1 - a₂) := by linear_combination h₂
+    calc y = ((↑b₂⁻¹ : K) * (b₂ : K)) * y := by rw [b₂.inv_mul, one_mul]
+      _ = (↑b₂⁻¹ : K) * ((b₂ : K) * y) := by ring
+      _ = x * (1 - a₂) * (↑b₂⁻¹ : K) := by rw [hy]; ring
   · rintro ⟨hx, hy⟩
     subst hx
     subst hy
     refine ⟨by ring, ?_⟩
-    rw [mul_div_cancel₀ _ hb]
-    ring
+    calc a₂ * x + (b₂ : K) * (x * (1 - a₂) * (↑b₂⁻¹ : K))
+        = a₂ * x + x * (1 - a₂) * ((b₂ : K) * (↑b₂⁻¹ : K)) := by ring
+      _ = a₂ * x + x * (1 - a₂) := by rw [b₂.mul_inv, mul_one]
+      _ = x := by ring
 
 /-- **THE SHARP FORM: the whole normalised admissible family agrees on `x` iff
-`x` is a scalar modulo the radical.**
-
-Both candidate functionals are *normalised* (`ε(1) = 1`): the augmentation is
-`χ_(3)`, and `tr_M` at `z_D` decomposes as `α·χ_(3) + β·χ_(2,1)` with
-`α + 2β = 1` — verified symbolically, `α = (q⁴+1)/(q²+1)²`, `β = q²/(q²+1)²`.
-Since `χ_(3)(1) = 1` and `χ_(2,1)(1) = dim V_(2,1) = 2`, that line **is** the
-normalised admissible family, and it is one-parameter.
-
-Writing `a = χ_(3)(x)` and `b = χ_(2,1)(x)`, a normalised admissible trace gives
-`(1 - 2β)·a + β·b`. This is independent of `β` — i.e. **every** normalised
-admissible trace returns the same value, not merely the two named ones —
-exactly when `b = 2a`.
-
-That condition is `χ_λ(x) / dim V_λ` equal across both surviving blocks, which
-says precisely that **`x` is a scalar in the semisimple quotient**: for `x = c·1`
-one has `χ_λ(x) = c · dim V_λ`. So the requirement "the answer must not depend on
-which admissible functional is used" is not an arbitrary extra condition — it is
-the statement that `Δ` is central-scalar modulo the radical, and it determines
-the common value to be `χ_(3)(Δ)`.
-
-**Consequence for `qou-99qc`.** `Δ_S` has `χ_(2,1)(Δ_S) = 0` exactly over `ℚ(q)`
-while `χ_(3)(Δ_S) = (1-q⁴)/(2q²) ≠ 0`, so `b = 2a` fails. `Δ_S` is **not** a
-scalar modulo the radical, and no admissible-functional choice can make the
-Q-value independent of that choice. -/
+`x` is a scalar modulo the radical.** -/
 theorem normalised_agreement_iff_scalar (a b : K) :
     (∀ β : K, (1 - 2 * β) * a + β * b = a) ↔ b = 2 * a := by
   constructor
@@ -138,23 +110,25 @@ theorem normalised_common_value (a b β : K) (hb : b = 2 * a) :
     (1 - 2 * β) * a + β * b = a := by
   subst hb; ring
 
-/-- **Degeneracy is exactly dependence, and it is not a technicality.** If the
-second functional is a multiple of the first, the two equations are one, and the
-solution set is a *line*: two distinct points satisfy it, so nothing is pinned.
-
-Recorded so the independence hypothesis of `agreement_determines_class` is not
-read as a convenience — it carries the entire content. Concretely: were `tr_M`
-at `z_D` proportional to the augmentation, Option E's narrowing would evaporate
-and the element would again be a fit. -/
-theorem dependent_functionals_do_not_determine
-    (a₁ T c : K) (ha : a₁ ≠ 0) :
-    ¬ ∃! p : K × K, a₁ * p.1 + 0 * p.2 = T ∧ (c * a₁) * p.1 + (c * 0) * p.2 = c * T := by
+/-- **Degeneracy is exactly dependence, and it is not a technicality.** -/
+theorem dependent_functionals_do_not_determine [Nontrivial K]
+    (a₁ : Kˣ) (T c : K) :
+    ¬ ∃! p : K × K, (a₁ : K) * p.1 + 0 * p.2 = T ∧
+        (c * (a₁ : K)) * p.1 + (c * 0) * p.2 = c * T := by
   rintro ⟨p, -, huniq⟩
-  have h0 : ((T / a₁, (0 : K)) : K × K) = p := by
-    refine huniq _ ⟨?_, ?_⟩ <;> (field_simp; try ring)
-  have h1 : ((T / a₁, (1 : K)) : K × K) = p := by
-    refine huniq _ ⟨?_, ?_⟩ <;> (field_simp; try ring)
-  have : ((T / a₁, (0 : K)) : K × K) = (T / a₁, 1) := h0.trans h1.symm
+  have hsol : ∀ y : K, (a₁ : K) * (T * (↑a₁⁻¹ : K)) + 0 * y = T ∧
+      (c * (a₁ : K)) * (T * (↑a₁⁻¹ : K)) + (c * 0) * y = c * T := by
+    intro y
+    constructor
+    · calc (a₁ : K) * (T * (↑a₁⁻¹ : K)) + 0 * y
+          = T * ((a₁ : K) * (↑a₁⁻¹ : K)) := by ring
+        _ = T := by rw [a₁.mul_inv, mul_one]
+    · calc (c * (a₁ : K)) * (T * (↑a₁⁻¹ : K)) + (c * 0) * y
+          = c * T * ((a₁ : K) * (↑a₁⁻¹ : K)) := by ring
+        _ = c * T := by rw [a₁.mul_inv, mul_one]
+  have h0 : ((T * (↑a₁⁻¹ : K), (0 : K)) : K × K) = p := huniq _ (hsol 0)
+  have h1 : ((T * (↑a₁⁻¹ : K), (1 : K)) : K × K) = p := huniq _ (hsol 1)
+  have : ((T * (↑a₁⁻¹ : K), (0 : K)) : K × K) = (T * (↑a₁⁻¹ : K), 1) := h0.trans h1.symm
   simp at this
 
 end QOU.QBeta.AdmissibleAgreement

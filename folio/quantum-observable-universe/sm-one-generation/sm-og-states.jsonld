@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-sm-og-states",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-og-states",
+  "kind": "prose",
+  "title": "Sixteen states",
+  "cites": [
+    "references/tong-sm-lectures"
+  ],
+  "text": "sm-og-states.md",
+  "provenance": "authored"
+}

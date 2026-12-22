@@ -55,7 +55,7 @@ set_compute_dps()
 # CODATA ratios (targets, never inputs to a construction).
 M_TAU_OVER_M_MU = mpf("1776.86") / mpf("105.6583755")
 M_TAU_OVER_M_E = mpf("3477.23")
-VOL_41 = mpf("2.029883212819307")  # figure-eight (Higgs knot) volume
+VOL_41 = 2 * mp.clsin(2, mppi / 3)  # derived, was 16 digits (bean qou-q5pf)  # figure-eight (Higgs knot) volume
 
 # Lepton torus-knot ladder (canonical table): e = T(2,3), mu = T(2,5),
 # tau = T(2,7).

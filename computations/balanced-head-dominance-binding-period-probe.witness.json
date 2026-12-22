@@ -1,33 +1,40 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-19T21:20:58.657004+00:00",
-  "commitSha": "2b6d6ca84fc59cc400dc65f2aecdf5c43e775adc",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-15T23:05:24.591664+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "durationMs": 0,
   "computation": "balanced-head-dominance-binding-period-probe",
   "scriptFile": "balanced_head_dominance_binding_period_probe.py",
-  "scriptHash": "1dbc1e0dec5c",
-  "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+  "scriptHash": "49e49c3d6ad2",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/balanced_head_dominance_binding_period_probe.py"
+    ],
+    "reproduce": "python3 -u computations/balanced_head_dominance_binding_period_probe.py"
   },
   "description": "Head-dominance of T_q(n)=sum dim_q at substrate q_0: top-K captured fraction, argmax (balanced) shape, and 99%-head width K99 vs p(n). Follow-up to the stable-range negative (audit sec 10): measures whether a balanced-head expansion is viable in principle for high-A binding-period evaluation.",
   "audit_only": true,
   "tier": "decisive measurement (no fit, no wiring)",
-  "precision_dps": 50,
+  "precision_dps": 85,
   "constants": {
     "q_0": "1.1099785827513808076"
   },
@@ -93,12 +100,11 @@
       "K99": 13,
       "K99_over_pn": "0.866667",
       "argmax_shape": [
-        3,
+        4,
         2,
-        1,
         1
       ],
-      "argmax_aspect_rows_x_cols": "4x3"
+      "argmax_aspect_rows_x_cols": "3x4"
     },
     "8": {
       "p_n": 22,
@@ -161,12 +167,13 @@
       "K99": 46,
       "K99_over_pn": "0.821429",
       "argmax_shape": [
-        5,
+        4,
         3,
         2,
+        1,
         1
       ],
-      "argmax_aspect_rows_x_cols": "4x5"
+      "argmax_aspect_rows_x_cols": "5x4"
     },
     "12": {
       "p_n": 77,
@@ -197,9 +204,9 @@
       "K99_over_pn": "0.772277",
       "argmax_shape": [
         5,
-        4,
+        3,
         2,
-        1,
+        2,
         1
       ],
       "argmax_aspect_rows_x_cols": "5x5"
@@ -250,13 +257,14 @@
       "K99": 167,
       "K99_over_pn": "0.722944",
       "argmax_shape": [
-        6,
+        5,
         4,
         3,
         2,
+        1,
         1
       ],
-      "argmax_aspect_rows_x_cols": "5x6"
+      "argmax_aspect_rows_x_cols": "6x5"
     },
     "17": {
       "p_n": 297,
@@ -288,10 +296,10 @@
       "K99_over_pn": "0.690909",
       "argmax_shape": [
         6,
-        4,
+        5,
         3,
         2,
-        2,
+        1,
         1
       ],
       "argmax_aspect_rows_x_cols": "6x6"
@@ -306,14 +314,15 @@
       "K99": 331,
       "K99_over_pn": "0.67551",
       "argmax_shape": [
-        7,
-        5,
+        6,
+        4,
         3,
+        2,
         2,
         1,
         1
       ],
-      "argmax_aspect_rows_x_cols": "6x7"
+      "argmax_aspect_rows_x_cols": "7x6"
     },
     "20": {
       "p_n": 627,
@@ -325,22 +334,21 @@
       "K99": 410,
       "K99_over_pn": "0.653907",
       "argmax_shape": [
-        6,
+        7,
         5,
         3,
         2,
         2,
-        1,
         1
       ],
-      "argmax_aspect_rows_x_cols": "7x6"
+      "argmax_aspect_rows_x_cols": "6x7"
     }
   },
   "verdict": {
     "head_concentrated": false,
     "K99_fraction_of_pn_nonincreasing": true
   },
-  "timestamp": "2026-08-19T21:20:58+00:00",
+  "timestamp": "2026-12-15T23:05:24+00:00",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

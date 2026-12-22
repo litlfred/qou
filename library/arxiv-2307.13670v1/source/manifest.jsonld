@@ -1,0 +1,53 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "library/arxiv-2307.13670v1/source/manifest",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-2307.13670v1 (LaTeX source)",
+  "partOf": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-2307.13670v1",
+  "provenance": "ingested",
+  "license": "http://creativecommons.org/licenses/by/4.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://creativecommons.org/licenses/by/4.0/",
+    "basis": "The arXiv abstract page https://arxiv.org/abs/2307.13670 links the licence http://creativecommons.org/licenses/by/4.0/ for this submission.",
+    "attribution": "Qingtao Chen and Shengmao Zhu, On the asymptotic expansions of various quantum invariants II: the colored Jones polynomial of twist knots at the root of unity e^{2 pi i/(N+1/M)} and e^{2 pi i/N}, arXiv:2307.13670v1 (2023), CC BY 4.0.",
+    "searched": [
+      {
+        "where": "https://arxiv.org/abs/2307.13670",
+        "result": "licence link http://creativecommons.org/licenses/by/4.0/",
+        "on": "2026-12-19"
+      },
+      {
+        "where": "https://oaipmh.arxiv.org (OAI-PMH GetRecord)",
+        "result": "not reachable from this container (proxy refused); licence read from the abstract page instead",
+        "on": "2026-12-19"
+      }
+    ],
+    "written_by": "agent (claude-opus-5-5), bean qou-ou7a"
+  },
+  "meta": {
+    "doc_id": "arxiv-2307.13670v1",
+    "format": "latex",
+    "url": "https://arxiv.org/e-print/2307.13670v1",
+    "content_type": "application/gzip",
+    "sha256": "e3fc8cda57e5ab662d3867760bae0aa58797078e74c83975c9dc2b60341c6319",
+    "bytes": 28386,
+    "fetched": "2026-12-19T14:41:18+00:00",
+    "files": [
+      {
+        "path": "source/files/main.tex",
+        "role": "tex",
+        "sha256": "81e0d5e5876007326d728ea905d01096f5e5ea527af5a108cc101a3e3d2c489a",
+        "bytes": 64946
+      }
+    ],
+    "disposition": "ingested source material — the authors' LaTeX, attributed to its document, not folio content"
+  }
+}

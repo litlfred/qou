@@ -1,4 +1,3 @@
-*Proof.*
 Write $\lambda_+ = q^{1/2}$, $\lambda_- = -q^{-1/2}$ and $c = c_{A,A}$. The
 difference $\lambda_+ - \lambda_- = q^{1/2} + q^{-1/2}$ is a unit of $R$, because
 $(q^{1/2} + q^{-1/2})(q^{1/2} - q^{-1/2}) = q - q^{-1}$ is one. So the idempotents

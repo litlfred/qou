@@ -1,29 +1,54 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-08-21T22:05:39.893603+00:00",
-  "commitSha": "dae5529271403c2a8beef93cfc3a02cc2ec86385",
-  "assertions": [],
+  "computedAt": "2026-12-15T23:02:43.131297+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "assertions": [
+    {
+      "name": "universal_q_minus_1_squared_divides_all_D_m_4_to_11",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "(q - 1)^2 divides D(m) = S(m) - (S(m-1) + [m-1]_q S(m-2)) for all m = 4..11"
+    },
+    {
+      "name": "noncyclotomic_core_opens_at_m6_and_grows_through_m11",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact cyclotomic factorization over Q[q] for m = 4..11 (Stage 7, bean z2bn)"
+    }
+  ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "lever1-binding-correction-cyclotomic-structure",
   "scriptFile": "lever1_binding_correction_cyclotomic_structure.py",
-  "scriptHash": "eef210a00155",
-  "scriptCommitSha": "6a36fefb981b89f057038817750b47a58e5e02df",
+  "scriptHash": "5bd415f63166",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/substrate/lever1_binding_correction_cyclotomic_structure.py"
+    ],
+    "reproduce": "python3 -u computations/substrate/lever1_binding_correction_cyclotomic_structure.py"
   },
   "description": "Lever-1 binding correction tower D(m): exact cyclotomic (Habiro) factorization — Φ_d root-of-unity vanishing rule + non-cyclotomic core growth.",
   "$schema": "https://litlfred.github.io/qou/witness-schema/v1.json",
@@ -154,5 +179,7 @@
   "noncyclotomic_core_first_m": 6,
   "noncyclotomic_core_grows": true,
   "verdict": "GENUINE CYCLOTOMIC-COMPLETION (Habiro) object: D(m) carries a universal (q−1)² × Φ_d cyclotomic tower (root-of-unity vanishing rule below) PLUS a non-cyclotomic core R_m whose degree GROWS with m (first nontrivial at m=6, deg 8 → 46 at m=11). The binding correction is therefore not a finite cyclotomic object; its essential core is the genuine Habiro-ring content — consistent with Stages 3-6 (no finite low-order operator). The Φ_d tower is the derived, parameter-free constraint; the growing core is what any candidate Habiro element must reproduce.",
-  "scope": "(a)/(b) per AGENTS.md: the Φ_d vanishing rule + (q−1)² prefactor are derived structural facts (positive); 'not a finite cyclotomic object' is a bounded-MMAX observation, not a proved (b)-exclusion. Nothing wired; no fit; binding side (exact data)."
+  "scope": "(a)/(b) per AGENTS.md: the Φ_d vanishing rule + (q−1)² prefactor are derived structural facts (positive); 'not a finite cyclotomic object' is a bounded-MMAX observation, not a proved (b)-exclusion. Nothing wired; no fit; binding side (exact data).",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure symbolic Laurent and cyclotomic polynomial factorization in formal indeterminate q over Q; evaluates no numeric q_0 pin."
 }

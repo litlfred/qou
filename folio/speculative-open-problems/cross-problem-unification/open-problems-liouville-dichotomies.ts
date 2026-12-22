@@ -8,6 +8,7 @@ export default remark({
     validation: "leanok",
   },
   uses: [
+    "rem:lacunary-qseries-logical-bridge",
     "rem:millennium-unification",
   ],
   cites: [

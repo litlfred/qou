@@ -79,7 +79,8 @@ SYNTH = COMPUTE_DIR / "deltalambda" / \
     "deltalambda-extensivity-gap-synthesis.witness.json"
 RERUN = HERE / "gap-a4-S-K-additive-probe-perknot-rerun.witness.json"
 
-M_E = mp.mpf("0.51099895069")
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+M_E = +_CODATA_M_E
 ATOMS = ["D", "T", "3He", "4He"]   # the four extensivity-gap isotopes
 
 
@@ -207,7 +208,7 @@ def main() -> int:
         results[name] = {
             "order_desc": c_order,
             "order_matches_mu": order_match,
-            "D_rank_in_candidate": d_rank_cand,     # μ_ext has D at rank 2
+            "D_rank_in_candidate": d_rank_cand,     # compared with mu_ext's D rank (mu_d_rank)
             "spearman_vs_mu": rho,
             "spread_max_over_min": cspread,
             "monotone_or_uniform_note": (
@@ -229,8 +230,9 @@ def main() -> int:
     # decisive prune criterion: no real candidate reproduces μ_ext's SHAPE
     any_order_match = any(
         results[n]["order_matches_mu"] for n in real_names)
+    mu_d_rank = mu_order.index('D') + 1
     any_d_second = any(
-        results[n]["D_rank_in_candidate"] == 2 for n in real_names)
+        results[n]["D_rank_in_candidate"] == mu_d_rank for n in real_names)
 
     if any_order_match and beats_junk:
         verdict_tag = "LEAD"
@@ -242,7 +244,7 @@ def main() -> int:
     print("Per-knot additive S(K) vs derived k(A) extensivity gap (bean qou-cqqs)")
     print("=" * 92)
     print(f"  cross-check B_AME/B_base == mu_ext_target : {xcheck_ok}")
-    print(f"  mu_ext order (desc): {mu_order}  spread ×{float(mu_spread):.2f} "
+    print(f"  mu_ext order (desc): {mu_order}  spread ×{mp.nstr(mu_spread, 4)} "
           f"(D at rank {mu_order.index('D')+1})")
     print("-" * 92)
     hdr = f"  {'candidate':<20}{'order(desc)':<26}{'Drank':>6}{'spear':>7}" \
@@ -251,44 +253,44 @@ def main() -> int:
     for name in real_names + junk_names:
         r = results[name]
         print(f"  {name:<20}{'/'.join(r['order_desc']):<26}"
-              f"{r['D_rank_in_candidate']:>6}{r['spearman_vs_mu']:>7.2f}"
-              f"{r['spread_max_over_min']:>8.2f}"
-              f"{r['max_rel_err_mean_aligned']:>10.2f}")
+              f"{r['D_rank_in_candidate']:>6}{mp.nstr(r['spearman_vs_mu'], 3):>7}"
+              f"{mp.nstr(r['spread_max_over_min'], 4):>8}"
+              f"{mp.nstr(r['max_rel_err_mean_aligned'], 3):>10}")
     print("-" * 92)
     print("  per-isotope candidate(scaled) vs mu_ext  [rel-err]:")
     for name in real_names:
         r = results[name]
         cells = "  ".join(
-            f"{a}:{r['per_isotope'][a]['candidate_scaled']:.2f}/"
-            f"{r['per_isotope'][a]['mu_ext_target']:.2f}"
-            f"[{r['per_isotope'][a]['rel_err']*100:.0f}%]" for a in ATOMS)
+            f"{a}:{mp.nstr(r['per_isotope'][a]['candidate_scaled'], 4)}/"
+            f"{mp.nstr(r['per_isotope'][a]['mu_ext_target'], 4)}"
+            f"[{mp.nstr(r['per_isotope'][a]['rel_err']*100, 3)}%]" for a in ATOMS)
         print(f"    {name:<20} {cells}")
     print("-" * 92)
-    print(f"  best real candidate : {best_real} (Spearman {rho_real:+.2f})")
-    print(f"  best junk control   : {best_junk} (Spearman {rho_junk:+.2f})")
+    print(f"  best real candidate : {best_real} (Spearman {mp.nstr(rho_real, 3)})")
+    print(f"  best junk control   : {best_junk} (Spearman {mp.nstr(rho_junk, 3)})")
     print(f"  real beats junk by >0.25 ? {beats_junk}")
     print(f"  any real order == mu order ? {any_order_match}")
-    print(f"  any real puts D at rank 2 (as mu_ext) ? {any_d_second}")
+    print(f"  any real puts D at rank {mu_d_rank} (as mu_ext) ? {any_d_second}")
     print(f"\n  VERDICT: {verdict_tag}")
 
     verdict = (
         f"{verdict_tag} (scope-(a)). Cross-check: B_AME/B_base reproduces "
         f"mu_ext_target for all four isotopes ({xcheck_ok}). mu_ext is "
         f"NON-MONOTONE (order {'/'.join(mu_order)}, spread "
-        f"×{float(mu_spread):.2f}, {mu_order[1]} 2nd-largest). NO "
+        f"×{mp.nstr(mu_spread, 4)}, {mu_order[1]} 2nd-largest). NO "
         f"parameter-free per-knot reading of the additive "
         f"S(K)/tr_M structure reproduces that shape: every candidate that "
         f"has 4He as the max (S/m_e, S/(A m_e), 1/tr_M, constit_sum/tr_M) "
         f"puts the DEUTERON SMALLEST (rank 4) against mu_ext's "
         f"D-at-rank-{mu_order.index('D') + 1} — the per-knot "
         f"S/(A m_e) family is monotone/compressed (spread "
-        f"×{float(results['S/(A*m_e)']['spread_max_over_min']):.2f} across "
-        f"the four) and cannot supply mu_ext's ×{float(mu_spread):.2f} "
+        f"×{mp.nstr(results['S/(A*m_e)']['spread_max_over_min'], 4)} across "
+        f"the four) and cannot supply mu_ext's ×{mp.nstr(mu_spread, 4)} "
         f"non-monotone range, as the formalize-first "
         f"uniformity argument predicts. tr_M(K) itself is anti-shaped "
         f"(4He MIN, not max). JUNK CONTROL: the best real candidate "
-        f"({best_real}, Spearman {rho_real:+.2f}) does NOT beat the best "
-        f"junk control ({best_junk}, Spearman {rho_junk:+.2f}) by a "
+        f"({best_real}, Spearman {mp.nstr(rho_real, 3)}) does NOT beat the best "
+        f"junk control ({best_junk}, Spearman {mp.nstr(rho_junk, 3)}) by a "
         f"meaningful n=4 margin (beats_by_>0.25={beats_junk}) — so any "
         f"apparent partial match is within look-elsewhere noise. "
         f"CONCLUSION: the per-knot additive S(K) structure does NOT inform "
@@ -310,9 +312,12 @@ def main() -> int:
         "per-knot additive S(K)/tr_M structure — regularised on the "
         "canonical base (S/(A m_e) uniform to ×1.73, no sign flip) — "
         "informs the single open Delta_lambda gate gap: the DERIVED "
-        "extensivity multiplier k(A)=mu_ext=B_AME/B_base "
-        "(5.853/4.444/3.292/9.313 for D/T/3He/4He, NON-MONOTONE, 4He max, "
-        "D 2nd). Parameter-free candidates vs mu_ext by rank order, "
+        "extensivity multiplier k(A)=mu_ext=B_AME/B_base ("
+        + "/".join(mp.nstr(mu_target[a], 4) for a in ("D", "T", "3He", "4He"))
+        + f" for D/T/3He/4He, NON-MONOTONE, {mu_order[0]} max, "
+        f"{mu_order[1]} 2nd; computed, not typed: the hardcoded figures "
+        "here went stale when the upstream 4He target moved 31x, bean "
+        "qou-3x8x). Parameter-free candidates vs mu_ext by rank order, "
         "Spearman, and mean-aligned rel-err, calibrated against junk "
         "controls (A, C(A,2)). No fit, no BW, no rescaler-as-closure. "
         "EXPLORATORY, scope-(a).")
@@ -341,7 +346,7 @@ def main() -> int:
         "best_junk_spearman": fmt(rho_junk),
         "real_beats_junk_by_0p25": bool(beats_junk),
         "any_real_order_matches_mu": bool(any_order_match),
-        "any_real_D_at_rank2": bool(any_d_second),
+        "any_real_D_at_mu_rank": bool(any_d_second),
     })
     w.add_data("verdict_tag", verdict_tag)
     w.add_data("verdict", verdict)
@@ -355,7 +360,7 @@ def main() -> int:
         "perknot_sk_does_not_beat_junk_on_mu_shape",
         computed=str(bool(not beats_junk)), expected="True", tolerance=0,
         source=f"best real per-knot candidate {best_real} Spearman "
-               f"{rho_real:+.2f} vs best junk {best_junk} {rho_junk:+.2f}; "
+               f"{mp.nstr(rho_real, 3)} vs best junk {best_junk} {mp.nstr(rho_junk, 3)}; "
                f"margin < 0.25 ⇒ no meaningful shape match (n=4).")
     w.add_assertion(
         "no_perknot_candidate_reproduces_mu_ext_order",

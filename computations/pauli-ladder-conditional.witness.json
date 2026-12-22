@@ -1,8 +1,8 @@
 {
   "engine": "python-flint arb, certified cuts",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-11T15:12:47.493747+00:00",
-  "commitSha": "82523a7fc5a981c0bf59b8a3d53d7fac5ed874f1",
+  "computedAt": "2026-12-18T19:47:22.474067+00:00",
+  "commitSha": "46c323bfe031e2588c66e3d65fdfdfe1839ae928",
   "assertions": [
     {
       "name": "a_kin_is_eps_F_over_3",
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "pauli-ladder-conditional",
   "scriptFile": "pauli_ladder_conditional.py",
   "scriptHash": "093c09fc4e04",
@@ -51,12 +51,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -86,17 +86,17 @@
     },
     "binding": {
       "count": 2542,
-      "production_mean_abs_pct": "5.8433044",
-      "production_median_abs_pct": "5.4147323",
-      "conditional_mean_abs_pct": "10.865329",
-      "conditional_median_abs_pct": "9.4432304",
-      "conditional_within_10pct": 1484,
+      "production_mean_abs_pct": "15.922403",
+      "production_median_abs_pct": "16.315445",
+      "conditional_mean_abs_pct": "20.980711",
+      "conditional_median_abs_pct": "20.394308",
+      "conditional_within_10pct": 3,
       "conditional_bound": 2540,
       "conditional_signed_mean_pct_by_band": {
-        "A_2_to_16": "-49.0081",
-        "A_17_to_56": "-14.6104",
-        "A_57_to_150": "-10.2434",
-        "A_151_plus": "-8.02526"
+        "A_2_to_16": "-49.1822",
+        "A_17_to_56": "-18.114",
+        "A_57_to_150": "-18.7878",
+        "A_151_plus": "-22.3671"
       }
     },
     "t1_pairing": {
@@ -116,32 +116,32 @@
     },
     "composite_qbeta": {
       "count": 1009,
-      "production_mean_abs_pct": "381.40235",
-      "production_median_abs_pct": "121.64391",
-      "production_exothermic": 455,
+      "production_mean_abs_pct": "709.91079",
+      "production_median_abs_pct": "189.56549",
+      "production_exothermic": 254,
       "production_median_abs_pct_by_band": {
-        "A_2_to_16": "70.889",
-        "A_17_to_56": "76.7611",
-        "A_57_to_150": "110.607",
-        "A_151_plus": "301.822"
+        "A_2_to_16": "71.2316",
+        "A_17_to_56": "81.6358",
+        "A_57_to_150": "170.3",
+        "A_151_plus": "546.785"
       },
-      "conditional_mean_abs_pct": "419.2837",
-      "conditional_median_abs_pct": "75.47852",
-      "conditional_exothermic": 1005,
+      "conditional_mean_abs_pct": "224.50145",
+      "conditional_median_abs_pct": "57.154445",
+      "conditional_exothermic": 867,
       "conditional_median_abs_pct_by_band": {
-        "A_2_to_16": "27.0718",
-        "A_17_to_56": "29.8997",
-        "A_57_to_150": "65.6076",
-        "A_151_plus": "237.284"
+        "A_2_to_16": "27.2167",
+        "A_17_to_56": "24.6316",
+        "A_57_to_150": "42.0808",
+        "A_151_plus": "143.314"
       },
-      "conditional_pair_mean_abs_pct": "418.44584",
-      "conditional_pair_median_abs_pct": "78.131194",
-      "conditional_pair_exothermic": 1005,
+      "conditional_pair_mean_abs_pct": "228.81328",
+      "conditional_pair_median_abs_pct": "55.037857",
+      "conditional_pair_exothermic": 869,
       "conditional_pair_median_abs_pct_by_band": {
-        "A_2_to_16": "31.7883",
-        "A_17_to_56": "27.3504",
-        "A_57_to_150": "70.4422",
-        "A_151_plus": "247.066"
+        "A_2_to_16": "31.5911",
+        "A_17_to_56": "24.0364",
+        "A_57_to_150": "40.7555",
+        "A_151_plus": "144.816"
       }
     },
     "coordination_conditional": {

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:08:05.358553+00:00",
-  "commitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "computedAt": "2026-12-19T04:49:07.481155+00:00",
+  "commitSha": "edc888efbf7063ed899704629730107227a2af4c",
   "assertions": [
     {
       "name": "mu_sign_representation_6_of_6",
@@ -30,11 +30,11 @@
     },
     {
       "name": "N1_prediction_within_half_percent_guarded_datum",
-      "computed": "0.1896068098639002092321860884265374211680365843942114544394039511903314",
+      "computed": "0.189606809863900209232186088426537421168036584394211244630885",
       "expected": 1.0,
       "passed": false,
       "tolerance": "0.005",
-      "source": "split_pred = B_pp·|mu|/3 under the UNDERIVED unit-capacity sum rule vs AME2020 — the guarded near-match (-0.23%); reported, not tuned; kappa=1/3 is not thereby derived"
+      "source": "split_pred = B_pp·|mu|/3 under the UNDERIVED unit-capacity sum rule vs AME2020; reported, not tuned. It was a -0.23% near-match at B_pp ~ 2.29 MeV and no longer holds at the current per-block B_pp; kappa=1/3 is not derived either way"
     },
     {
       "name": "N1_and_tanh_routes_competing_not_additive",
@@ -42,15 +42,15 @@
       "expected": "1",
       "passed": false,
       "tolerance": 0,
-      "source": "N1 (99.8%) + derived tanh route (31.1%) sum > 100%: a closure via N1 must REPLACE tanh(ln q0) at the triple channel — the unchanged S3 gate"
+      "source": "N1 (19.0%) + derived tanh route (5.9%) of the split; the competition test (sum > 120%) is meaningful only while N1 is near 100%"
     }
   ],
   "allPassed": false,
-  "durationMs": 27,
+  "durationMs": 13,
   "computation": "mirror-split-s3-em-functional",
   "scriptFile": "mirror_split_s3_em_functional_probe.py",
-  "scriptHash": "bb547699fe86",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "69f3f884d559",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,14 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -73,7 +74,7 @@
     ],
     "reproduce": "python3 -u computations/deltalambda/mirror_split_s3_em_functional_probe.py"
   },
-  "description": "S3 attack: defines the S₃-equivariant link-level EM coupling functional E(L,c) = Σ_{i<j} w_ij(L)·q_iq_j on the ³He link L6a4 = Borromean. DERIVED: a=0 (self-terms cancel in binding energy by definition); w_12=w_13=w_23 from S₃ equivariance + component-transitivity of L6a4 (SnapPy-verified identical cusps) — the equal 1/3 per-pair-channel weight, closing S2 of the predecessor audit; NEW sign-rep obstruction: μ̄∘g = sgn(g)·μ̄ (verified 6/6 exact Magnus), so by Schur any linear-in-μ̄ coupling vanishes and w ∝ |μ̄| (mirror-insensitive). E(³H)=0 for any link (charge bilinear vanishes). REMAINING: one scalar κ in w = κ·|μ̄|·B_pp (S3 re-scoped). N1 unit-capacity sum rule κ=1/3 predicts split = B_pp/3 = 0.762 MeV (−0.23% vs AME) but is UNDERIVED (M_2/Hopf anchor cannot distinguish sum-rule from per-channel; and why B_pp at coefficient 1 rather than the derived pairwise tanh(ln q₀) = 0.104 is the unchanged gate). N1 and the derived tanh route are COMPETING (sum > 100%): N1 would REPLACE tanh at the triple channel. CLASSIFICATION: PARTIAL — S2 closed, S3 open re-scoped to one scalar. No fit, no wiring.",
+  "description": "S3 attack: defines the S₃-equivariant link-level EM coupling functional E(L,c) = Σ_{i<j} w_ij(L)·q_iq_j on the ³He link L6a4 = Borromean. DERIVED: a=0 (self-terms cancel in binding energy by definition); w_12=w_13=w_23 from S₃ equivariance + component-transitivity of L6a4 (SnapPy-verified identical cusps) — the equal 1/3 per-pair-channel weight, closing S2 of the predecessor audit; NEW sign-rep obstruction: μ̄∘g = sgn(g)·μ̄ (verified 6/6 exact Magnus), so by Schur any linear-in-μ̄ coupling vanishes and w ∝ |μ̄| (mirror-insensitive). E(³H)=0 for any link (charge bilinear vanishes). REMAINING: one scalar κ in w = κ·|μ̄|·B_pp (S3 re-scoped). N1 unit-capacity sum rule κ=1/3 predicts split = B_pp/3 = 0.145 MeV (-81.04% vs AME) and is UNDERIVED (M_2/Hopf anchor cannot distinguish sum-rule from per-channel; and why B_pp at coefficient 1 rather than the derived pairwise tanh(ln q₀) = 0.104 is the unchanged gate). N1 and the derived tanh route are COMPETING (sum > 100%): N1 would REPLACE tanh at the triple channel. CLASSIFICATION: PARTIAL — S2 closed, S3 open re-scoped to one scalar. No fit, no wiring.",
   "auditOnly": "docs/audits/2026-07-13-mirror-split-s3-em-functional-attempt.md",
   "parameters": {
     "compute_dps": 70,
@@ -115,7 +116,7 @@
     "N2_split_pred_unshared_MeV": 0.04516592962792035,
     "N2_split_pred_shared_MeV": 0.01505530987597345,
     "tension_coverage_sum_N1_plus_N2": 0.24874349207785915,
-    "classification": "PARTIAL (ii): S2 CLOSED (equal 1/3 per-pair weight derived from S3 equivariance + link symmetry; a=0 derived; |mu| support derived via sign-rep Schur obstruction). S3 OPEN, re-scoped to ONE scalar kappa; kappa=1/3 is a guarded near-match resting on the underived unit-capacity sum rule, which would have to REPLACE the derived pairwise tanh(ln q0)"
+    "classification": "PARTIAL (ii): S2 CLOSED (equal 1/3 per-pair weight derived from S3 equivariance + link symmetry; a=0 derived; |mu| support derived via sign-rep Schur obstruction). S3 OPEN, re-scoped to ONE scalar kappa; kappa=1/3 rests on the underived unit-capacity sum rule (-81.04% vs AME), which would have to REPLACE the derived pairwise tanh(ln q0)"
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -195,6 +195,8 @@ def main():
     out["checks"] = checks
     out["recipe"] = "computations/probes/gg_quark_letters_tl/preregistration.md (59fcf0d0594)"
     out["issue"] = 7777
+    from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=out.get("engine") or "python")
     (HERE / "gg-quark-letters-tl.witness.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"checks": checks, "letter_e_coefficient_set": out["letter_e_coefficient_set"],
                       "V": out["gg_words"]["V^1"], "V3": out["gg_words"]["V^3"],

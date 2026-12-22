@@ -3,7 +3,7 @@
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "schema": "thomson-minimum-bnb-certificate/v1",
   "description": "Exact certificate that the Watson FCC probe's Thomson proton placements are global minima.",
-  "producer": "computations/audits/thomson_minimum_bnb_certificate.py",
+  "scriptFile": "computations/audits/thomson_minimum_bnb_certificate.py",
   "subject": "computations/probes/watson_cserti_fcc_greens_coulomb_probe.py",
   "method": "integer branch and bound, Gilmore-Lawler bound, pair energies bracketed floor/ceil at scale 10^14",
   "assertions": {
@@ -35,7 +35,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 6087,
       "energy_tolerance_MeV": "1.1e-12",
-      "wall_ms": 35
+      "wall_ms": 44
     },
     {
       "A_sites": 23,
@@ -59,7 +59,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 5149,
       "energy_tolerance_MeV": "1.32e-12",
-      "wall_ms": 31
+      "wall_ms": 38
     },
     {
       "A_sites": 23,
@@ -82,7 +82,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 4901,
       "energy_tolerance_MeV": "1.1e-12",
-      "wall_ms": 30
+      "wall_ms": 35
     },
     {
       "A_sites": 23,
@@ -106,7 +106,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 4665,
       "energy_tolerance_MeV": "1.32e-12",
-      "wall_ms": 28
+      "wall_ms": 34
     },
     {
       "A_sites": 27,
@@ -131,7 +131,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 14907,
       "energy_tolerance_MeV": "1.56e-12",
-      "wall_ms": 90
+      "wall_ms": 113
     },
     {
       "A_sites": 27,
@@ -157,7 +157,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 18105,
       "energy_tolerance_MeV": "1.82e-12",
-      "wall_ms": 109
+      "wall_ms": 138
     },
     {
       "A_sites": 27,
@@ -182,7 +182,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 11527,
       "energy_tolerance_MeV": "1.56e-12",
-      "wall_ms": 70
+      "wall_ms": 88
     },
     {
       "A_sites": 27,
@@ -208,7 +208,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 15957,
       "energy_tolerance_MeV": "1.82e-12",
-      "wall_ms": 98
+      "wall_ms": 122
     },
     {
       "A_sites": 39,
@@ -239,7 +239,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 441863,
       "energy_tolerance_MeV": "3.42e-12",
-      "wall_ms": 3838
+      "wall_ms": 3808
     },
     {
       "A_sites": 39,
@@ -271,7 +271,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 555953,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_ms": 5650
+      "wall_ms": 4827
     },
     {
       "A_sites": 39,
@@ -302,7 +302,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 371153,
       "energy_tolerance_MeV": "3.42e-12",
-      "wall_ms": 3505
+      "wall_ms": 3235
     },
     {
       "A_sites": 39,
@@ -334,7 +334,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 469463,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_ms": 4449
+      "wall_ms": 4058
     },
     {
       "A_sites": 40,
@@ -366,7 +366,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 772691,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_ms": 7512
+      "wall_ms": 6628
     },
     {
       "A_sites": 40,
@@ -398,7 +398,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 669271,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_ms": 7001
+      "wall_ms": 5951
     },
     {
       "A_sites": 40,
@@ -430,7 +430,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 279889,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_ms": 2764
+      "wall_ms": 2604
     },
     {
       "A_sites": 40,
@@ -462,7 +462,7 @@
       "status": "proved global minimum",
       "bnb_nodes": 300189,
       "energy_tolerance_MeV": "3.8e-12",
-      "wall_ms": 3734
+      "wall_ms": 2794
     },
     {
       "A_sites": 208,
@@ -829,5 +829,5 @@
       "status": "not attempted (search space too large for this bound)"
     }
   ],
-  "wall_ms_total": 39037
+  "wall_ms_total": 34611
 }

@@ -12,7 +12,7 @@ Archimedean step: T1 kernel_zero
 set_option autoImplicit false
 set_option linter.dupNamespace false
 namespace QOU.Optimization.EDMultiplier
-open Real Filter Topology Matrix
+open Real Filter Topology
 open EDCoherentLocality QOU.Optimization.LagrangianCollisionFlow
 
 theorem kernel_zero (n : ℕ) : kernel n 0 = n + 1 := by

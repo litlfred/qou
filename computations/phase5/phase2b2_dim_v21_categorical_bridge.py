@@ -61,7 +61,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from codata_constants import M_MU_MEV_VALIDATION  # noqa: E402 (codata sweep)
+from codata_constants import M_E_MEV, M_MU_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
 import sys
@@ -83,9 +83,8 @@ q = Symbol("q", positive=True)
 
 
 def main():
-    set_compute_dps()
+    set_compute_dps(80)
     t0 = time.time()
-    set_compute_dps()
 
     print("=" * 70)
     print("  Phase 2b₂: dim V_(2,1) categorical bridge")
@@ -174,8 +173,8 @@ def main():
     # ── 5. Numerical verification ───────────────────────────────
     print()
     q0 = Q_MP
-    m_mu = mp.mpf(M_MU_MEV_VALIDATION)
-    m_e = mp.mpf("0.51099895")
+    m_mu = +M_MU_MEV_VALIDATION
+    m_e = +M_E_MEV
     h0 = q0 - 1/q0
     trM = abs((4 + h0**2 - 3*h0**4 - h0**6) / (h0**2 + 4))
     qf3 = (q0**2 + 1 + q0**(-2)) * (q0 + q0**(-1))

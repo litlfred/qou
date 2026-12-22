@@ -185,7 +185,7 @@ def main() -> int:
     prod_shell = nst.ShellTerm(m_p, Q0)
 
     variants = {
-        "V0_production": dict(coul=lambda Z, A: coulomb_ball(Z, A, Q0 ** 2), shell="1", eps=lambda A: eps_fcc),
+        "Vf_production": dict(coul=lambda Z, A: coulomb_ball(Z, A, Q0 ** 2), shell="1", eps=lambda A: eps_fcc),
         "V1_one_c_fcc": dict(coul=lambda Z, A: coulomb_ball(Z, A, C_FCC), shell="fcc", eps=lambda A: eps_fcc),
         "V2_one_c_1": dict(coul=lambda Z, A: coulomb_ball(Z, A, mpf(1)), shell="1", eps=lambda A: eps_f_at(1)),
         "V3_one_c_q0sq": dict(coul=lambda Z, A: coulomb_ball(Z, A, Q0 ** 2), shell="q0sq", eps=lambda A: eps_f_at(Q0 ** 2)),
@@ -255,7 +255,7 @@ def main() -> int:
             shell_rms.append((bsv - bs) ** 2)
             if (A, Z) == (208, 82):
                 ec208 = ecv
-            if name == "V0_production":
+            if name == "Vf_production":
                 assert abs(B[(A, Z)] - bp) < mpf("2e-5"), (A, Z, B[(A, Z)], bp)
         res = {"E_C_208Pb_MeV": mp.nstr(ec208, 8), "shell_change_rms_MeV": mp.nstr(mp.sqrt(mean(shell_rms)), 6)}
         for lab, table in (("production_row", B), ("ladder_row", Bl)):
@@ -308,13 +308,13 @@ def main() -> int:
     f = lambda n, k: mpf(V[n][k])  # noqa: E731
     out["predictions"] = {
         "P1_V1_binding_mean_worse_by_2pts": bool(f("V1_one_c_fcc", "binding_production_row_mean_abs_pct")
-                                                 - f("V0_production", "binding_production_row_mean_abs_pct") > 2),
+                                                 - f("Vf_production", "binding_production_row_mean_abs_pct") > 2),
         "P2_V4_mirror_below_V0_and_6pct": bool(f("V4_one_density", "mirror_median_abs_pct")
-                                               < min(f("V0_production", "mirror_median_abs_pct"), mpf(6))),
+                                               < min(f("Vf_production", "mirror_median_abs_pct"), mpf(6))),
         "P3_V4_binding_mean_within_2pts_of_V0": bool(abs(f("V4_one_density", "binding_production_row_mean_abs_pct")
-                                                     - f("V0_production", "binding_production_row_mean_abs_pct")) <= 2),
+                                                     - f("Vf_production", "binding_production_row_mean_abs_pct")) <= 2),
         "P4_V4_ladder_qbeta_below_V0": bool(f("V4_one_density", "qbeta_ladder_row_median_abs_pct")
-                                            < f("V0_production", "qbeta_ladder_row_median_abs_pct")),
+                                            < f("Vf_production", "qbeta_ladder_row_median_abs_pct")),
         "P5_g_in_0p6_1_increasing": bool(mpf(V["V4_one_density"]["g_yukawa"]["min"]) > mpf("0.6")
                                          and mpf(V["V4_one_density"]["g_yukawa"]["max"]) < 1
                                          and V["V4_one_density"]["g_yukawa"]["monotone_increasing"]),
@@ -323,7 +323,7 @@ def main() -> int:
     out["predictions"]["P7_V5_mirror_below_V4_and_binding_within_3pts_of_V0"] = bool(
         f("V5_one_density_site_sum", "mirror_median_abs_pct") < f("V4_one_density", "mirror_median_abs_pct")
         and abs(f("V5_one_density_site_sum", "binding_production_row_mean_abs_pct")
-                - f("V0_production", "binding_production_row_mean_abs_pct")) <= 3)
+                - f("Vf_production", "binding_production_row_mean_abs_pct")) <= 3)
     print(json.dumps(out["predictions"], indent=1, default=_mpfj))
     from qou_substrate.witness import q0_stamped
     out = q0_stamped(out, "proton")

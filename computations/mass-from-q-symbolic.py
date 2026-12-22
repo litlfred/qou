@@ -705,7 +705,7 @@ w.add_caveat(
     "dominate at the 2–10% level for Q-values."
 )
 
-witness_path = w.save()
+witness_path = w.save({"q0Anchor": "proton"})  # q0 is q_parameter.Q_MP, the proton pin (qou-6irj)
 print()
 print(f"  Witness saved: {witness_path}")
 print()

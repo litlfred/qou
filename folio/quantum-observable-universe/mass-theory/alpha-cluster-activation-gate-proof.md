@@ -14,4 +14,4 @@ Hence $2c_k = 0$, so $c_k = 0$ when $R$ has no $2$-torsion, and $f = 0$. The sam
 
 In characteristic $2$ the sign representation is trivial, and $f(w) = w_1 + w_2 + w_3$ is a nonzero equivariant map, so the hypothesis on $2$ cannot be dropped.
 
-**Part (4): zero volume annihilates the W-plane term.** If $\mathrm{Vol} = 0$ then $\mathfrak{m}_e \cdot \mathrm{Vol} \cdot q = \mathfrak{m}_e \cdot 0 \cdot q = 0$ in any commutative ring, for every $\mathfrak{m}_e$ and $q$. The content is not the multiplication but the bookkeeping it licenses: a channel whose sub-link is not hyperbolic contributes nothing through this term, whatever its scale. ∎
+**Part (4): zero volume annihilates the W-plane term.** If $\mathrm{Vol} = 0$ then $\mathfrak{m}_e \cdot \mathrm{Vol} \cdot q = \mathfrak{m}_e \cdot 0 \cdot q = 0$ in any commutative ring, for every $\mathfrak{m}_e$ and $q$. The content is not the multiplication but the bookkeeping it allows: a channel whose sub-link is not hyperbolic contributes nothing through this term, whatever its scale. ∎

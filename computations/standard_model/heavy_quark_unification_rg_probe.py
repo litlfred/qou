@@ -170,15 +170,17 @@ def _verify_symbolic_stage_t2() -> dict[str, Any]:
     pr_pure_defect = int(
         sp.simplify((9 * yt_sq - 16 * g3_sq + 14 * g3_sq) - (9 * yt_sq - 2 * g3_sq)) != 0
     )
-    pr_ew_108 = sp.simplify(
-        (12 * (9 * yt_sq) - (12 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gy_sq))
-        - (108 * yt_sq - 24 * g3_sq - 27 * g2_sq - sp.Rational(51, 5) * g1_sq)
+    # Frozen-electroweak one-loop balance (6x-cleared; beta_Y = Y(9Y - 16G3 - 9/2 G2 - 17/6 GY),
+    # beta_G3 = -14 G3^2): 6(9Y) = 6(2G3) + 3(9G2) + 17GY <=> 54Y = 12G3 + 27G2 + 17GY.
+    pr_ew_6x = sp.simplify(
+        (6 * (9 * yt_sq) - (6 * (2 * g3_sq) + 3 * (9 * g2_sq) + 17 * gy_sq))
+        - (54 * yt_sq - 12 * g3_sq - 27 * g2_sq - sp.Rational(51, 5) * g1_sq)
     )
     pr_ew_54 = sp.simplify(
         (6 * (9 * yt_sq - 2 * g3_sq) - (27 * g2_sq + 17 * gy_sq))
         - sp.Rational(3, 5) * (90 * yt_sq - 20 * g3_sq - 45 * g2_sq - 17 * g1_sq)
     )
-    pr_ew_defect = int(pr_ew_108 != 0 or pr_ew_54 != 0)
+    pr_ew_defect = int(pr_ew_6x != 0 or pr_ew_54 != 0)
 
     f_s, if_s, u01_s, u02_s, uir1_s, uir2_s = sp.symbols("F I_F u0_1 u0_2 uIR_1 uIR_2")
     foc_expr = sp.simplify((f_s * uir1_s - if_s) - (f_s * uir2_s - if_s) - f_s * (uir1_s - uir2_s))
@@ -569,14 +571,16 @@ def _derive_qou_scales_and_couplings(qv: mp.mpf, m_e_mev: mp.mpf) -> dict[str, A
     # Closed-form Cardano/Vieta electroweak VEV, M_W, M_Z, and alpha_EM(M_Z)
     h_hab = q2 / (eight * pi)
     t_em = qv * _qbal(9, qv) * _qbal(10, qv) + two / (three * pi)
+    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_em_0 = _solve_real_cubic_closed_form(
-        (hb ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
     )
     inv_aem_0 = one / alpha_em_0
 
     t_ew = qv * (q2 / two) * _qbal(4, qv) * _qbal(6, qv) * _qbal(8, qv) + one / pi
+    # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
     alpha_v = _solve_real_cubic_closed_form(
-        (hb ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
+        (((1 / (1 - hb)) - (1 - hb)) ** 2) * h_hab, -h_hab, t_ew, -one, two / t_ew
     )
     nv = one / alpha_v
     v_ew_gev = nv * mp_mev / thousand
@@ -1011,7 +1015,8 @@ def _evaluate_top_sector(scales: dict[str, Any], as_mz: mp.mpf, nh_ir: int) -> d
 
     # Also evaluate the exact Stage-T2 electroweak-corrected quasi-IR fixed point at mu_t0:
     # 90 y_t^2 = 20 g_3^2 + 45 g_2^2 + 17 g_1^2 (d ln(y_t / g_3) / d ln mu = 0)
-    # and 180 y_t^2 = 40 g_3^2 + 45 g_2^2 + 17 g_1^2 (12x-cleared PR balance)
+    # The 180 y_t^2 = 40 g_3^2 + 45 g_2^2 + 17 g_1^2 value below halves the electroweak weights
+    # (old 12x-cleared label); it is kept only as a diagnostic key, not as the one-loop balance.
     g2_mut0 = scales["g2_mz"] / mp.sqrt(
         one + (b2_sm * (scales["g2_mz"] ** 2) / eight_pi2) * (-t_mz_to_mt)
     )
@@ -1524,11 +1529,17 @@ def main() -> int:
             "tolerance": "1.5",
             "source": "Pendleton-Ross (1981) / Hill (1981) UV-to-IR fractional spread compression across [g_U, 2 g_U] at Lambda_EWB(q_0)",
         },
+    ]
+
+    # Comparison block (owner card 2026-12-18, "Fixes, citations and restatements"): the PDG
+    # closeness checks are reported here and never gate allPassed. No arm is selected by them
+    # (selected = none); the k in [6, 8] window and k_R = 14 are named choices F19 and F2.
+    comparison_checks = [
         {
             "name": "zero_fit_top_pole_mass_from_MR_gU_matches_pdg_within_quarter_percent",
             "computed": fmt(mt_proton, 15),
             "expected": COMPARISON_BOUNDARY["pdg2024_mt_pole_gev"],
-            "passed": mp.fabs(mt_proton - pdg_mt) / pdg_mt < one / mp.mpf(400),
+            "within_stated_window": mp.fabs(mt_proton - pdg_mt) / pdg_mt < one / mp.mpf(400),
             "tolerance": "0.43",
             "source": "Zero-fit chiral gauge-Yukawa unification y_t(M_R(q_0)) = g_U(q_0) + 2-loop GBGS QCD pole conversion (172.51 GeV vs PDG 2024 172.57(29) GeV, -0.19 sigma)",
         },
@@ -1536,7 +1547,7 @@ def main() -> int:
             "name": "patisalam_sweedler_k6_k7_k8_simultaneously_bracket_and_close_mb_mc_ms",
             "computed": fmt(mc_ps7, 15),
             "expected": COMPARISON_BOUNDARY["pdg2024_mc_msbar_gev"],
-            "passed": (
+            "within_stated_window": (
                 mb_ps6 < pdg_mb < mb_ps8
                 and mc_ps6 < pdg_mc < mc_ps8
                 and ms_ps6 < pdg_ms < ms_ps8
@@ -1548,6 +1559,8 @@ def main() -> int:
             "source": "Integer 3-hop (k=6) and 4-hop (k=8) Pati-Salam thresholds simultaneously bracket PDG m_b(m_b), m_c(m_c), and m_s(2 GeV), with geometric half-step k=7 = sqrt(M_Z M_R) landing m_c(m_c) = 1.2757 GeV (+0.21%, +0.59 sigma), m_b(m_b) = 4.106 GeV (-1.84%), m_s(2 GeV) = 95.84 MeV (+2.50%)",
         },
     ]
+    for c in comparison_checks:
+        c["gates_allPassed"] = False
 
     if not all(a["passed"] for a in assertions):
         failed = [a for a in assertions if not a["passed"]]
@@ -1610,6 +1623,10 @@ def main() -> int:
             "type_b_alpha_s_mid__type_b_leptons__NH1": bc_tb_nh1,
         },
         "comparison_boundary_pdg2024": COMPARISON_BOUNDARY,
+        "comparison_checks_not_gating": {
+            "selected": "none",
+            "checks": comparison_checks,
+        },
     }
 
     elapsed_ms = int((time.perf_counter() - t_start) * 1000)

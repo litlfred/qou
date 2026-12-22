@@ -1,14 +1,14 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-15T00:18:31.025098+00:00",
-  "commitSha": "1316ceb6503f1c695a04aa5372d2241d81a0c0d0",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-19T05:41:43.010632+00:00",
+  "commitSha": "cee6cca9a98b0eeb9643d0d150c2bf8e2a914b5e",
   "assertions": [
     {
       "name": "contract: WitnessBuilder usage (P30)",
-      "computed": "0",
+      "computed": "1",
       "expected": "1",
-      "passed": false,
+      "passed": true,
       "tolerance": "0",
       "unit": "boolean",
       "source": "compute-audit-scan.witness.json"
@@ -60,33 +60,42 @@
     },
     {
       "name": "contract: Witness provenance completeness (I14)",
-      "computed": "1",
+      "computed": "0",
       "expected": "1",
-      "passed": true,
+      "passed": false,
       "tolerance": "0",
       "unit": "boolean",
       "source": "witness-provenance-audit.witness.json"
     }
   ],
   "allPassed": false,
-  "durationMs": 10,
+  "durationMs": 3,
   "computation": "canonical-derivation-pipeline-compliance",
   "scriptFile": "canonical_derivation_pipeline_compliance.py",
-  "scriptHash": "771be7a20d5d",
-  "scriptCommitSha": "a4d9906659a83d4afe10bab1ccd55d9d0da1224f",
+  "scriptHash": "1eab7a66e575",
+  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "clarabel": "0.11.1"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/canonical_derivation_pipeline_compliance.py"
+    ],
+    "reproduce": "python3 -u computations/canonical_derivation_pipeline_compliance.py"
   },
   "description": "Aggregator dashboard of compute-infra compliance for the canonical-derivation chain. Joins four upstream audit witnesses into one current-state snapshot. See docs/audits/2026-05-12-canonical-derivation-compute-review.md §3 for the contract definitions.",
   "auditOnly": "docs/audits/2026-05-12-canonical-derivation-compute-review.md",
@@ -104,23 +113,29 @@
     "source_summaries": {
       "compute_audit_scan": {
         "status": "loaded",
-        "computedAt": "2026-08-10T17:38:42.774549+00:00",
-        "files_scanned": 1299,
+        "computedAt": "2026-12-16T06:44:04.719237+00:00",
+        "files_scanned": 1584,
         "by_pattern_count": {
-          "P15": 288,
-          "P16": 617,
-          "P21": 25,
-          "P30": 160,
-          "P31": 3
+          "P15": 365,
+          "P16": 937,
+          "P21": 21,
+          "P30": 16,
+          "P31": 17
         },
-        "total_findings": 1093,
+        "total_findings": 1356,
         "top_files": [
           {
-            "file": "hh1_outer_class_cocenter_bar_parity.py",
-            "count": 33,
+            "file": "qns_nu_q_route_b_star_probe.py",
+            "count": 34,
             "patterns": [
-              "P16",
-              "P30"
+              "P16"
+            ]
+          },
+          {
+            "file": "hh1_outer_class_cocenter_bar_parity.py",
+            "count": 32,
+            "patterns": [
+              "P16"
             ]
           },
           {
@@ -132,11 +147,24 @@
             ]
           },
           {
-            "file": "hh1_outer_class_trace_paired_parity.py",
-            "count": 27,
+            "file": "asep_hecke_probe.py",
+            "count": 26,
             "patterns": [
-              "P16",
-              "P30"
+              "P16"
+            ]
+          },
+          {
+            "file": "hh1_outer_class_trace_paired_parity.py",
+            "count": 26,
+            "patterns": [
+              "P16"
+            ]
+          },
+          {
+            "file": "qns_nu_q_options_probe.py",
+            "count": 25,
+            "patterns": [
+              "P16"
             ]
           },
           {
@@ -155,42 +183,18 @@
             ]
           },
           {
+            "file": "qns_jackson_modified_equation_probe.py",
+            "count": 20,
+            "patterns": [
+              "P15",
+              "P16"
+            ]
+          },
+          {
             "file": "borromean_qzeil_certificate.py",
-            "count": 20,
+            "count": 19,
             "patterns": [
               "P15",
-              "P16",
-              "P30"
-            ]
-          },
-          {
-            "file": "hh1_bar_odd_channel_is_skein_generated.py",
-            "count": 20,
-            "patterns": [
-              "P15",
-              "P16",
-              "P30"
-            ]
-          },
-          {
-            "file": "aj_trefoil_operator_construct_verify.py",
-            "count": 18,
-            "patterns": [
-              "P15",
-              "P16"
-            ]
-          },
-          {
-            "file": "hecke_conjugation_duality_sign_probe.py",
-            "count": 18,
-            "patterns": [
-              "P16"
-            ]
-          },
-          {
-            "file": "probe_9b_alphak_structure.py",
-            "count": 17,
-            "patterns": [
               "P16"
             ]
           }
@@ -198,99 +202,102 @@
       },
       "canonical_script_input_audit": {
         "status": "loaded",
-        "computedAt": "2026-06-30T16:43:17.077946+00:00",
+        "computedAt": "2026-12-16T11:54:31.879352+00:00",
         "by_scheme": {
-          "no-hadronic-input (substrate-only or pure dimensionless)": 1277,
-          "vol-hyp-fitted (uses hyperbolic volume; FITTED under option B)": 163,
-          "m_n-not-an-input (registry-source or m_n comparison-only; triaged 2026-06-22, not a 4th calibration input)": 47,
-          "Q_β-only-hadronic": 47,
-          "m_p-only (no Q_β; m_n derivation TBD)": 31,
-          "3-input-canonical (m_p + Q_β; per calibration-inputs.md)": 22,
-          "3-input-canonical-with-substrate-splitting-pure (consumes substrate-splitting witness; no CODATA nucleon masses — post-Workplan-0b target form)": 1
+          "no-hadronic-input (substrate-only or pure dimensionless)": 6616,
+          "m_n-not-an-input (registry-source or m_n comparison-only; triaged 2026-06-22, not a 4th calibration input)": 41,
+          "vol-hyp-fitted (uses hyperbolic volume; FITTED under option B)": 22,
+          "Q_β-only-hadronic": 57,
+          "m_p-only (no Q_β; m_n derivation TBD)": 49,
+          "4-input-mp-and-mn (over-counts hadronic if Q_β implicit)": 9,
+          "3-input-canonical (m_p + Q_β; per calibration-inputs.md)": 21,
+          "3-input-canonical-with-substrate-splitting-pure (consumes substrate-splitting witness; no CODATA nucleon masses — post-Workplan-0b target form)": 1,
+          "m_n-only (no Q_β; m_p derivation TBD)": 3,
+          "3-input-alt (m_n + Q_β)": 1
         },
-        "canonical_3input_count": 70,
-        "over_count_count": 0,
-        "vol_hyp_fitted_count": 163,
-        "total_classified": 1588,
-        "canonical_ratio": "0.044081"
+        "canonical_3input_count": 80,
+        "over_count_count": 9,
+        "vol_hyp_fitted_count": 22,
+        "total_classified": 6820,
+        "canonical_ratio": "0.011730"
       },
       "derivation_chain_audit": {
         "status": "loaded",
-        "computedAt": "2026-08-10T17:38:43.496351+00:00",
-        "chain_count": 70,
-        "assertion_count": 89,
+        "computedAt": "2026-09-07T10:26:50.948255+00:00",
+        "chain_count": 84,
+        "assertion_count": 103,
         "all_passed": true,
         "failed_assertion_count": 0
       },
       "codata_reconciliation": {
         "status": "loaded",
-        "computedAt": "2026-07-07T13:43:48.124536+00:00",
+        "computedAt": "2026-11-24T09:34:50.847387+00:00",
         "all_passed": true,
-        "assertion_count": 7
+        "assertion_count": 8
       },
       "witness_reproducibility": {
         "status": "loaded",
-        "computedAt": "2026-07-07T13:58:23.097674+00:00",
+        "computedAt": "2026-12-16T12:01:38.530292+00:00",
         "by_status": {
-          "pass": 5,
-          "drift": 4,
+          "pass": 6,
+          "drift": 3,
           "skip": 2
         },
-        "pass_ratio": "0.555556"
+        "pass_ratio": "0.6666666666666666"
       }
     },
     "contracts": [
       {
         "name": "WitnessBuilder usage (P30)",
         "source": "compute-audit-scan.witness.json",
-        "metric": "160 of 1299 files write witnesses without WitnessBuilder",
-        "status": "fail",
+        "metric": "16 of 1584 files write witnesses without WitnessBuilder",
+        "status": "warn",
         "remediation": "Batch-port hand-written .witness.json writers to witness_base.WitnessBuilder. Reference: docs/audits/2026-05-08-compute-audit-workplan.md §Tier 2."
       },
       {
         "name": "CODATA constants from registry only (P31)",
         "source": "compute-audit-scan.witness.json",
-        "metric": "3 hardcoded CODATA literals outside the allowlist",
+        "metric": "17 hardcoded CODATA literals outside the allowlist",
         "status": "warn",
         "remediation": "Replace each hit with import from codata_constants (_VALIDATION aliases) or experimental_constants. Tag audit-only consumers with `# noqa: P31` and a justifying comment."
       },
       {
         "name": "3-input canonical scheme (CAL-1/2/3)",
         "source": "canonical-script-input-audit.witness.json",
-        "metric": "70 canonical / 0 over-count / 1588 classified",
-        "status": "pass",
+        "metric": "80 canonical / 9 over-count / 6820 classified",
+        "status": "warn",
         "remediation": "Migrate over-count scripts (consume both m_p and m_n) to the 3-input scheme: m_n = m_p + Q_β + m_e, with m_p derived from |tr_M(p, q_0)| · E_0. Reference: docs/audits/2026-05-10-workplan-0b-script-rewire-handoff.md."
       },
       {
         "name": "Per-chain trust-basis validation",
         "source": "derivation-chain-audit.witness.json",
-        "metric": "89 assertions across 70 chains; 0 failed",
+        "metric": "103 assertions across 84 chains; 0 failed",
         "status": "pass",
         "remediation": "Read derivation-chain-audit.witness.json `assertions` for failed chain IDs and trust-basis transitions. Each `script_cited` step that fails should be promoted to `derived` or `lean_proven`."
       },
       {
         "name": "CAL-3 ↔ CODATA cross-check",
         "source": "codata-reconciliation.witness.json",
-        "metric": "7 reconciliation assertions; allPassed=True",
+        "metric": "8 reconciliation assertions; allPassed=True",
         "status": "pass",
         "remediation": "Refresh codata_constants.py against CODATA 2022 and re-run codata_reconciliation.py."
       },
       {
         "name": "Witness reproducibility (P32)",
         "source": "witness-reproducibility-check.witness.json",
-        "metric": "5/9 builders byte-equal (drift=4, error=0, timeout=0, skip=2)",
+        "metric": "6/9 builders byte-equal (drift=3, error=0, timeout=0, skip=2)",
         "status": "fail",
         "remediation": "For drift: investigate non-determinism (PYTHONHASHSEED, timestamps, hand-edits to committed JSON not reproduced by the script). For error/timeout: install missing deps or bump PER_BUILDER_TIMEOUT_S. Reference: witness_reproducibility_check.py + docs/audits/2026-05-12-canonical-derivation-compute-review.md §4 P3.2."
       },
       {
         "name": "Witness provenance completeness (I14)",
         "source": "witness-provenance-audit.witness.json",
-        "metric": "10 of 2296 witnesses missing engine/scriptFile/commitSha (completeness ratio 0.995)",
-        "status": "warn",
+        "metric": "168 of 4638 witnesses missing engine/scriptFile/commitSha (completeness ratio 0.964)",
+        "status": "fail",
         "remediation": "Wrap hand-written .witness.json writers in witness_base.WitnessBuilder. See PR #781 fixups for the pattern (mass_table_ppb.py, binding_canonical.py)."
       }
     ],
-    "infra_score": "0.571429",
+    "infra_score": "0.500000",
     "known_open_conflicts": [
       {
         "id": "TR_M_AT_Q0_vs_frobenius_proof",

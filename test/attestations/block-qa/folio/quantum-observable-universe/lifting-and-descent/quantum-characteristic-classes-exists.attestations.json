@@ -212,6 +212,23 @@
         "reviewed_at": "2026-12-08T00:06:06.105Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read .ts/.md/-proof.md; Lean QuantumCharClasses.defect_is_band_cocycle (sibling, exit 0 sorry-free): defect kernel-valued and satisfies c_abc c_acd = c_bcd c_abd, which matches the narrative's cocycle identity; the proof discloses the group-valued transition model and cites Yekutieli Thm 4.17 for the gerbe-to-Cech passage and the lifting criterion. Degree-2 remark correct. Note: .ts caveat 2026-11-29 about QuantumCharClasses.exists is stale w.r.t. the lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "4ff583b74e6b",
+          "ts": "4a4582adcf52",
+          "lean": "f51009d70f6d",
+          "lean_statement": "03465a6f001f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-cech-2026-12-20",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T17:14:42.142Z",
+        "reviewed_sha": "7ad9caeb3dff333ba224e71a8dbaf8a44d88c0e9",
+        "evidence": "Independent review: the md statement matches QOU.QuantumCharClasses.defect_is_band_cocycle exactly. Hypotheses: homomorphism pi with central kernel (hcent), G-valued cocycle g (hg), lifts xi with pi(xi)=g (hxi). Conclusions: (1) defect lies over 1, i.e. in the band; (2) c_abc c_acd = c_bcd c_abd, same order as Lean; (3) band-valued coboundary iff some lifts xi' of g have trivial defect. The narrative proof follows the Lean lemmas step by step: defect_mem_ker (apply pi, cocycle downstairs); defect_cocycle (compare xi_ab xi_bc xi_cd with xi_ad through xi_ac directly and through xi_bd, moving the central c_bcd past xi_ab, matching h1/h2); defect_coboundary_iff_lift via defect_change_of_lift with xi'=beta^-1 xi and conversely beta=xi xi'^-1. Each step checked by hand and is correct. The gerbe remark attributes the gerbe-to-Cech reading and the sheaf-level lifting theorem to Giraud and Yekutieli [Thm 4.17] and claims no Lean. Non-blocking nits: cochain named beta clashes with index beta; 'lifting the extension of the band' wording is garbled; the .lean module docstring still describes the old Giraud/Nonempty statement."
       }
     ],
     "proof-rater-strategy-clarity": [

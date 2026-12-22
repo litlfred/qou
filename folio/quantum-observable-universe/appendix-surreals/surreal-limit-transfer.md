@@ -35,7 +35,7 @@ hypotheses of the conjecture:
    compatible with equal standard parts, so only $\le$ survives the
    wall.
 
-## Model-theoretic scope
+**Model-theoretic scope**
 
 The conjecture is stated as a precise hypothesis with **no
 proof** — it is open. For the concrete surreals the
@@ -49,7 +49,7 @@ conjecture rather than a theorem: what is conjectural is the
 *compatibility package* on the abstract interface, not the existence
 of some such map in set theory.
 
-## Relation to resummation
+**Relation to resummation**
 
 For a *convergent* sequence, $\mathrm{st} \circ \mathrm{ev}_\omega$ is
 ordinary summation. For a *divergent Gevrey-1* asymptotic series the

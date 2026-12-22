@@ -1,0 +1,17 @@
+PASS Euclidean Clifford g_a g_b + g_b g_a = 2 delta
+PASS gammas hermitian
+PASS g5^2 = 1, g5 hermitian, anticommutes with every g
+grid: 7^4 = 2401 rational momenta (16 of them Brillouin corners)
+PASS H^2 = (sum s^2 + B^2) 1 at every grid point (m = 1)
+PASS Ginsparg-Wilson g5 D + D g5 = D g5 D exactly on 25 grid points
+m = 1/2 (window): 1 zero(s) of D on the grid: ['++++']
+PASS m = 1/2: exactly one zero, at the origin
+m = 1 (window): 1 zero(s) of D on the grid: ['++++']
+PASS m = 1: exactly one zero, at the origin
+m = 3/2 (window): 1 zero(s) of D on the grid: ['++++']
+PASS m = 3/2: exactly one zero, at the origin
+m = 3 (control, outside 0<m<2r): 5 zero(s) of D on the grid: ['++++', '+++-', '++-+', '+-++', '-+++']
+PASS m = 3 control: zeros at the origin and the 4 one-doubler corners (5)
+PASS m = 1: D = 2 at all 15 doubler corners
+
+10/10 checks pass

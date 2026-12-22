@@ -371,12 +371,19 @@ theorem dMod211_eq_neg_qInt3_div (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     dMod211 q = -qInt3 q / (qInt2 q ^ 2 * qInt4 q) := by
   unfold dMod211 qInt2 qInt3 qInt4
   simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by field_simp
+  have e := mul_inv_cancel₀ hq
+  have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination (-q) * e
+  have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
+    rw [div_eq_mul_inv]; linear_combination (-(q ^ 2 + 1) * (q * q⁻¹ + 1)) * e
   have hfac4 : q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 3 := by
-    field_simp; ring
+    rw [div_eq_mul_inv]
+    linear_combination (-q ^ 5 * q⁻¹ ^ 2 - q ^ 4 * q⁻¹ - q ^ 3 * q⁻¹ ^ 2 - q ^ 3 - q ^ 2 * q⁻¹
+      - q * q⁻¹ ^ 2 - q - q⁻¹) * e
   rw [hfac2, hfac3, hfac4]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^3*(q ^ 2 + 1)⁻¹^3*(q ^ 4 + 1)⁻¹*(q*q⁻¹ + 1)*(q^2 - q + 1)*(q^2 + q
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **Quantum-Integer Form of `dMod1111`**:
 For every `q ≠ 0` with `q^2 + 1 ≠ 0` and `q^4 + 1 ≠ 0`,
@@ -386,12 +393,18 @@ theorem dMod1111_eq_inv_qInts (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
     dMod1111 q = 1 / (qInt2 q ^ 2 * qInt3 q * qInt4 q) := by
   unfold dMod1111 qInt2 qInt3 qInt4
   simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
-  have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by field_simp
+  have e := mul_inv_cancel₀ hq
+  have hfac2 : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [div_eq_mul_inv]; linear_combination (-q) * e
+  have hfac3 : q ^ 2 + 1 + q⁻¹ ^ 2 = (q ^ 4 + q ^ 2 + 1) / q ^ 2 := by
+    rw [div_eq_mul_inv]; linear_combination (-(q ^ 2 + 1) * (q * q⁻¹ + 1)) * e
   have hfac4 : q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3 = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 3 := by
-    field_simp; ring
+    rw [div_eq_mul_inv]
+    linear_combination (-q ^ 5 * q⁻¹ ^ 2 - q ^ 4 * q⁻¹ - q ^ 3 * q⁻¹ ^ 2 - q ^ 3 - q ^ 2 * q⁻¹
+      - q * q⁻¹ ^ 2 - q - q⁻¹) * e
   rw [hfac2, hfac3, hfac4]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 end H4GPMTQuantumIntegerForms
 

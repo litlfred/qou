@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/cup-eigenspace-vacuum-algebra",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/cup-eigenspace-vacuum-algebra"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4528fd755a8d",
+          "ts": "3120aad28817"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-16075",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-20T11:54:09.000Z",
+        "reviewed_sha": "444a2adbe5c5919df7bb739549f53ec24da32395",
+        "evidence": "Statement: R commutative, η ∈ M, ε : M → R, ε(η)=δ, e(x)=ε(x)η, σ=a+b·e; items 1-5 (e∘e=δe, σ eigen-actions; cup eigenspace = Rη and other = ker ε when δ unit and b regular, M = Rη ⊕ ker ε, Rη free rank one, rank n²−1 when R≠0, M free rank n², ker ε free, n²−1=3 ⇔ n=2; when δ,b units range(σ−a)=Rη and the two-sided ideals agree; C(n,2)=1 ⇔ n=2 and >1 for n≥3; left-Noetherian ring surjecting onto R makes R Noetherian, applied to the augmentation of T(V)/(η)). lean.ref CupEigenspace.cup_eigenspace_vacuum_algebra (MathlibExt/CupEigenspace.lean:277), with M = V ⊗[R] V and hδ : ε η = δ, is the conjunction of exactly these items with the same hypotheses: IsUnit δ for item 2 and IsSMulRegular b for the eigenspace iffs; Nontrivial R, a linear equiv M ≃ Fin(n²)→R and Module.Free (ker ε) for finrank ker ε = n²−1; IsUnit δ ∧ IsUnit b for range(σ−a)=R∙η and TwoSidedIdeal.span (cupMap '' range) = span {cupMap η} in T(V); choose_two_eq_one_iff and one_lt_choose_two; isNoetherianRing_of_surjective and IsNoetherianRing (VacAlg η) → IsNoetherianRing R via the surjective augmentation aug (Mathlib's IsNoetherianRing on a noncommutative ring is left Noetherian, as the narrative says). Non-vacuous: each conjunct is a substantive iff/equality proved by explicit argument (no True, no sorry, no conclusion among hypotheses). Narrative proof follows the same steps (regularity of b cancels b, δ⁻¹ splitting, preimage b⁻¹δ⁻¹η, quotient of Noetherian). Minor route difference, not a mismatch: narrative item 5 argues the degree-zero projection via grading, Lean via TensorAlgebra.algebraMapInv killing cupMap η. Diff check: only line 1 changed, removing '**Proposition (the cup eigenspace and the vacuum algebra).** '; no mathematics changed. Lean not rebuilt here (no elan/lake toolchain in this container); judged by reading the source."
+      }
+    ]
+  }
+}

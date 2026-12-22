@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dgkmnsv2013-part2",
+  "type": "article-journal",
+  "title": "Generalized Gauss maps and integrals for three-component links: toward higher helicities for magnetic fields and fluid flows, Part 2",
+  "author": [
+    { "family": "DeTurck", "given": "Dennis" },
+    { "family": "Gluck", "given": "Herman" },
+    { "family": "Komendarczyk", "given": "Rafal" },
+    { "family": "Melvin", "given": "Paul" },
+    { "family": "Nuchi", "given": "Haggai" },
+    { "family": "Shonkwiler", "given": "Clayton" },
+    { "family": "Vela-Vick", "given": "David Shea" }
+  ],
+  "container-title": "Algebraic & Geometric Topology",
+  "volume": "13",
+  "issue": "5",
+  "page": "2897-2923",
+  "issued": { "date-parts": [[2013]] },
+  "DOI": "10.2140/agt.2013.13.2897",
+  "URL": "https://arxiv.org/abs/1207.1793",
+  "note": "ACCESS: light ingest (owner 2026-12-04), no full text held. arXiv:1207.1793; title, authors, journal reference and DOI taken from the arXiv API on 2026-12-19. Part 2 of the three-component Gauss-map integrals, the Euclidean R^3 case that dgkmsv2009 leaves out. Listed in the re-upload list of docs/audits/2026-08-01-em-linking-reads-round1.md; not read here. Nothing wired."
+}

@@ -280,6 +280,26 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "New deuteron_fusion_frame over any CommRing with v*w=1 (w=v^-1) and z*[2]_v=1: proves [2]^2=[3]+1, 1+[2]^2=5+(v-w)^2, g^2(1+z^2)=z^2 -> g^2(1+[2]^2)=1, and det(1+gM)=0 <-> g^2(1+[2]^2)=1. Old ref covered item 1 only."
+      },
+      {
+        "field_hash": {
+          "md": "f69894e07eab",
+          "ts": "7db848de97e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:06:36.967Z (md hash 78c2e267a48f) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:06:36.967Z",
+          "md": "78c2e267a48f"
+        }
       }
     ]
   }

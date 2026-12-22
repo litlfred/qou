@@ -5,6 +5,7 @@ Released under Apache 2.0 license.
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NoncommRing
 
 /-!
 # The generation twist and the traces it moves
@@ -91,5 +92,29 @@ theorem twist_step_trace_det {q qi : K} (hq : q * qi = 1) :
   · ring
 
 end Trace
+
+section Tower
+
+variable {A : Type*} [Ring A]
+
+/-- The generation tower recursion. If `s ^ 2 = h * s + 1` with `h` commuting with `s`, then
+`s ^ (k + 2) * t = s ^ k * t + h * (s ^ (k + 1) * t)`. With `s = σ₀`, `t = σ₁⁻¹` in the Hecke
+algebra this is `x_{k+2} = x_k + h·x_{k+1}`; at `k = 1` it splits the τ connector as
+`σ₀³σ₁⁻¹ = V + h·σ₀²σ₁⁻¹`. -/
+theorem tower_split {h s : A} (hs : s ^ 2 = h * s + 1) (hc : Commute h s) (t : A) (k : ℕ) :
+    s ^ (k + 2) * t = s ^ k * t + h * (s ^ (k + 1) * t) := by
+  have hk : s ^ k * h = h * s ^ k := ((hc.pow_right k).eq).symm
+  calc s ^ (k + 2) * t = s ^ k * s ^ 2 * t := by rw [pow_add]
+    _ = s ^ k * (h * s + 1) * t := by rw [hs]
+    _ = s ^ k * h * s * t + s ^ k * t := by noncomm_ring
+    _ = h * s ^ k * s * t + s ^ k * t := by rw [hk]
+    _ = s ^ k * t + h * (s ^ (k + 1) * t) := by rw [pow_succ]; noncomm_ring
+
+/-- The τ connector split `s ^ 3 * t = s * t + h * (s ^ 2 * t)`. -/
+theorem tau_connector_split {h s : A} (hs : s ^ 2 = h * s + 1) (hc : Commute h s) (t : A) :
+    s ^ 3 * t = s * t + h * (s ^ 2 * t) := by
+  simpa using tower_split hs hc t 1
+
+end Tower
 
 end QOU.MassTheory.GenerationTwistTrace

@@ -70,9 +70,9 @@ theorem braid_commuting_fixes_singlet (q : K) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠
     rw [R12_eps q (isUnit_iff_ne_zero.mpr hq)]; funext a b c; simp [Ring.inverse_eq_inv]
   have hs23 : R23 q (eps q) = (-q⁻¹) • eps q := by
     rw [R23_eps q (isUnit_iff_ne_zero.mpr hq)]; funext a b c; simp [Ring.inverse_eq_inv]
-  apply singlet_unique q hq h2
-  · rw [h12, hs12, map_smul]; funext a b c; simp
-  · rw [h23, hs23, map_smul]; funext a b c; simp
+  apply singlet_unique q (isUnit_iff_ne_zero.mpr hq) (isUnit_iff_ne_zero.mpr h2)
+  · rw [h12, hs12, map_smul]; funext a b c; simp [Ring.inverse_eq_inv]
+  · rw [h23, hs23, map_smul]; funext a b c; simp [Ring.inverse_eq_inv]
 
 /-- The colour swap as a `K`-linear map of `V^{⊗3}`. -/
 def swapL : T3 K →ₗ[K] T3 K where

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "degrassi-gambino-sirlin1997",
+  "type": "article-journal",
+  "title": "Precise calculation of M_W, sin²θ_W(M_Z), and sin²θ_eff^lept",
+  "author": [
+    {
+      "family": "Degrassi",
+      "given": "Giuseppe"
+    },
+    {
+      "family": "Gambino",
+      "given": "Paolo"
+    },
+    {
+      "family": "Sirlin",
+      "given": "Alberto"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "volume": "394",
+  "page": "188-194",
+  "DOI": "10.1016/S0370-2693(96)01677-2",
+  "URL": "https://doi.org/10.1016/S0370-2693(96)01677-2",
+  "note": "arXiv:hep-ph/9611363. Volume, page and DOI checked against the INSPIRE-HEP record, 2026-12-18."
+}

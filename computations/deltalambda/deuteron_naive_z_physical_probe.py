@@ -68,6 +68,13 @@ free_parameters = 0.  Formalize-first companion:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -104,7 +111,8 @@ Q0_STR = _Q0_RESOLVED
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
 set_compute_dps()
 
-ME_MEV = mp.mpf("0.51099895069")        # CODATA electron mass
+from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
+ME_MEV = +_CODATA_M_E        # CODATA electron mass
 B_AME_2H = AME_B_DEUTERON_MEV_VALIDATION          # AME2020 deuteron binding (diagnostic only)
 S_D_MASTER = mp.mpf("0.7438")           # |Sum_lambda y_lambda chi^lambda sgn f^lambda|(D)
                                         # committed master-Sigma signed sum (C_knot audit)
@@ -289,7 +297,7 @@ def main() -> int:
     # silent Q0_ANCHOR_MISSING (bean qou-1c4y). Resolving is the default.
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None)
-    outpath.write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(outpath, out, indent=1, ensure_ascii=True)
     print("wrote", outpath.name)
     print("verdict:", verdict[:120], "...")
     print("z_naive =", mp.nstr(z_naive, 12), "| A2 det =", mp.nstr(a2_det(z_naive), 12),

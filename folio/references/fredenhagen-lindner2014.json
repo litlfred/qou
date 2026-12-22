@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "fredenhagen-lindner2014",
+  "type": "article-journal",
+  "title": "Construction of KMS States in Perturbative QFT and Renormalized Hamiltonian Dynamics",
+  "author": [
+    {
+      "family": "Fredenhagen",
+      "given": "Klaus"
+    },
+    {
+      "family": "Lindner",
+      "given": "Falk"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "332",
+  "issue": "3",
+  "page": "895-932",
+  "issued": {
+    "date-parts": [
+      [
+        2014
+      ]
+    ]
+  },
+  "DOI": "10.1007/s00220-014-2141-7",
+  "URL": "https://arxiv.org/abs/1306.6519",
+  "note": "Fields verified 2026-12-18 against arXiv:1306.6519v5 and the Crossref record. Fair-use ingest: library/arxiv-1306.6519v5."
+}

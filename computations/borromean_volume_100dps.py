@@ -17,7 +17,7 @@ artifact of whatever literature source was quoted.
 
 This script computes both sides at 100 dps and reports the gap.
 
-Ref: conj:borromean-baryon-mass-formula (the consumer);
+Ref: ident:borromean-baryon-mass-formula (the consumer);
      docs/audits/2026-05-18-lambda-scale-derivation-search.md §93–104
      (the audit raising the question).
 """
@@ -33,6 +33,7 @@ if str(HERE) not in sys.path:
 
 import mpmath as mp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from closed_form_cuts import lobachevsky as lobachevsky_cut  # noqa: E402
 
@@ -48,7 +49,7 @@ def lobachevsky(theta_over_pi, dps: int = 110) -> mp.mpf:
 
 
 def main() -> int:
-    mp.mp.dps = 110  # 10 dps headroom over 100 dps target output
+    set_compute_dps(110)  # 10 dps headroom over 100 dps target output
 
     w = WitnessBuilder(
         "borromean-volume-100dps",
@@ -126,6 +127,7 @@ def main() -> int:
     # If the audit's "literature" value comes from a SnapPy compute at
     # default precision (~10 digits), the 1.85e-6 gap is precision
     # artifact, not a real discrepancy.
+    # witness-copy-intentional: quoted 12-digit SnapPy default-precision figure from 2026-05-18-lambda-scale-derivation-search.md §93-104 being audited against exact 8*G
     audit_literature_value = mp.mpf("7.327722906465")  # from atlas + audit
     delta_vs_literature = vol_B3_catalan - audit_literature_value
     w.add_data("vs_audit_literature_value", {

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "The Rising Sea: Foundations of Algebraic Geometry (public draft, July 31, 2023)",
+    "version": "public draft, July 31, 2023",
+    "document_number": "FOAGjul3123public",
+    "date": "2023",
+    "publisher": "Ravi Vakil; author's public draft; Princeton University Press edition 2024/25"
+  },
+  "source": {
+    "file": "FOAGjul3123public.pdf",
+    "sha256": "70b619f3f434d77bdd187edcf6c25b3ff2b4c61b8911cbce442f8e4f8e9ae3aa",
+    "bytes": 13545281,
+    "mtime": "2026-12-18T21:27:30Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://math.stanford.edu/~vakil/216blog/"
+      }
+    },
+    "note": "Text withheld; the bytes identified by `source.sha256` were read once to take this record and the excerpts below."
+  },
+  "withheld": {
+    "what": "all text, figures and tables except the short excerpts below",
+    "why": "Owner fair-use ruling (Carl, 2026-12-04; 2026-12-18 21:28Z 'update KG w/ fair use example of good intro/exposition'). Short quotations for commentary on expository practice, attributed and linked back to the source."
+  }
+}

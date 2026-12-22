@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bloch-vanhove2015",
+  "type": "article-journal",
+  "title": "The elliptic dilogarithm for the sunset graph",
+  "author": [
+    {
+      "family": "Bloch",
+      "given": "Spencer"
+    },
+    {
+      "family": "Vanhove",
+      "given": "Pierre"
+    }
+  ],
+  "container-title": "Journal of Number Theory",
+  "volume": "148",
+  "page": "328-364",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.jnt.2014.09.032",
+  "URL": "https://arxiv.org/abs/1309.5865",
+  "note": "Fields verified 2026-12-18 against arXiv:1309.5865v2 and the INSPIRE record."
+}

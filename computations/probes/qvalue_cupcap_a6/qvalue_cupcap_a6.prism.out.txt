@@ -1,0 +1,11 @@
+dm = 0.765090485149  dE_C: {'site_sum': '1.096654676', 'production_q0sq': '1.200933101'}
+bare prism over 9.0
+bare prism under 9.0
+bare K33 over 9.0
+bare K33 under 9.0
+prism none over {} neg: 15 20 (18s)
+prism none under {} neg: 15 20 (17s)
+prism positive over {"dB_s_uniform": "-0.332773890942", "Q_site_sum_uniform": "-0.664338081607", "Q_production_q0sq_uniform": "-0.768616506741", "dB_s_primary": "-0.332572470409", "Q_site_sum_primary": "-0.664136661074", "Q_production_q0sq_primary": "-0.768415086208"} neg: 0 0 (16s)
+prism positive under {"dB_s_uniform": "-0.0789523925172", "Q_site_sum_uniform": "-0.410516583182", "Q_production_q0sq_uniform": "-0.514795008316", "dB_s_primary": "-0.0776850805054", "Q_site_sum_primary": "-0.40924927117", "Q_production_q0sq_primary": "-0.513527696304"} neg: 0 0 (17s)
+prism negative over {"dB_s_uniform": "-0.310217786309", "Q_site_sum_uniform": "-0.641781976974", "Q_production_q0sq_uniform": "-0.746060402108", "dB_s_primary": "-0.312635031502", "Q_site_sum_primary": "-0.644199222167", "Q_production_q0sq_primary": "-0.7484776473"} neg: 0 0 (16s)
+prism negative under {"dB_s_uniform": "-0.0606206401454", "Q_site_sum_uniform": "-0.39218483081", "Q_production_q0sq_uniform": "-0.496463255944", "dB_s_primary": "-0.0599602259569", "Q_site_sum_primary": "-0.391524416622", "Q_production_q0sq_primary": "-0.495802841756"} neg: 0 0 (16s)
