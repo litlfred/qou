@@ -5930,6 +5930,8 @@ import QOU.Transcendental.Nuclear.LadderUniformBound
 import QOU.Transcendental.Nuclear.LadderUniformBound.SumBoundOfLadderGe
 import QOU.Transcendental.Nuclear.LadderUniformBound.LadderLtOfSumBoundExp
 import QOU.Transcendental.Nuclear.LatticeOrbitalMoment
+import QOU.Transcendental.Nuclear.LatticeOrbitalMoment.RmsRatioPOverSLtOne
+import QOU.Transcendental.Nuclear.LatticeOrbitalMoment.POrbitalInsideS
 import QOU.Transcendental.Nuclear.LaurentBoundedness
 import QOU.Transcendental.Nuclear.LeverLogDerivative
 import QOU.Transcendental.Nuclear.LogFormUniqueness
