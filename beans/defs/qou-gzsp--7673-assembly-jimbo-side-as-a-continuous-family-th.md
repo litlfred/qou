@@ -45,3 +45,5 @@ Two of the three open items are now on main: V != C^2 by KohnoAssemblyGL.kz_conj
 ## 2026-12-22 (thread "Prove Bragg spacing for crystals")
 
 PR #17554: Kohno T(q) and coordinate lemmas moved to QOU/Core/KohnoThm128Tq.lean, KohnoThm128 debt 5 -> 0 (matrix-use exception, owner card 2026-12-22). Remaining: Kohno Thm 1.2.8 for N >= 2.
+
+Merged 2026-12-22: PR #17554 (T(q) to Core).

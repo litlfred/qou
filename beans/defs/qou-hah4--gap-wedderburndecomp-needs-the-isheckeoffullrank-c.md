@@ -109,3 +109,5 @@ Half 2 (block_scaling, rho as AlgHom) is on main in BraidKnotOctonion/Wedderburn
 ## 2026-12-22 (thread "Prove Bragg spacing for crystals")
 
 PR #17521 (issue #17520): half 1 done. WedderburnDecomp gains field full_rank : IsHeckeOfFullRank R n A; wedderburnDecomp_rankOne_isEmpty (n >= 2) and _nonempty_iff (n <= 1). Half 2 was already on main. Item 3 (build an honest instance) remains: needs Mathas Thm 3.43. Owner card 2026-12-22 "Add full rank to the class".
+
+Merged 2026-12-22: PR #17521 (full_rank field); item 3, an honest instance, remains.

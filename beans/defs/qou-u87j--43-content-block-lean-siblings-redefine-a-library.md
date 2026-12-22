@@ -2,13 +2,13 @@
 # qou-u87j
 $schema: bean/1.0.0
 title: 46 content-block .lean siblings mirror a library structure with a different field set, and all 46 mask its lean.ref
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T07:55:37Z
-updated_at: 2026-12-22T18:56:46Z
+updated_at: 2026-12-22T21:15:04Z
 parent: qou-6qbv
 ---
 
@@ -859,3 +859,5 @@ scripts/mirror-drift-audit.py on main: 117 shared FQNs, 80 faithful, 57 drifted,
 ## 2026-12-22 (thread "Prove Bragg spacing for crystals")
 
 PR #17501 (issue #17500): one ring-first definition, real form as theorem, for IsAlgebraicallyPrime, speedOfLight, operationalEntropy, gravitationalConstant, qReebVectorField. Live mirror drift 0. Owner card 2026-12-22 "One definition, R as theorem". Handed to merge steward.
+
+Merged: PR #17501 (2026-12-22).
