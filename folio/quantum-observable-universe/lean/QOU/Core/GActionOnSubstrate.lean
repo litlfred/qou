@@ -28,7 +28,7 @@ class GActionOnSubstrate where
 
       Let $A$ be a Frobenius–Hopf substrate
 ([substrate axioms](#def:frobenius-hopf-aether)) in $\mathbf{C} =
-\mathbf{Rep}(\mathrm{SU}_q(2))$. Then $A$ admits a unique
+\mathrm{Rep}(\mathrm{SU}_q(2))$. Then $A$ admits a unique
 $G$-equivariant structure for $G = \mathrm{SU}(2)_L \times
 \mathrm{U}(1)_Y$ compatible with the path-α torus-link identification
 (electroweak/Higgs torus-link triplet [planned, not yet authored]),

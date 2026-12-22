@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "The cemetery group is emergent",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-cemetery-group"
+    "papers/quantum-observable-universe/blocks/def-cemetery-group",
+    "papers/quantum-observable-universe/blocks/prop-cemetery-group-emergence"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/def-cemetery-group",
   "tags": [

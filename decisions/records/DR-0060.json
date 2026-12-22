@@ -33,8 +33,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L399",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L399",
+      "ref": "docs/coordination/owner-rulings.md#L403",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L403",
       "quote": "Yes, A plus right-hand closure"
     }
   ],
@@ -63,14 +63,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 399"
+      "note": "from owner-rulings.md line 403"
     }
   ],
   "summary": "Reading of the photon vertex: A, with right-hand closure",
   "createdAt": "2026-11-22",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L399",
+  "targetLabel": "docs/coordination/owner-rulings.md#L403",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,32 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/leitner2005-formal-groups/commutative-approximation/fg1-to-spl1",
+    "path": "folio/leitner2005-formal-groups/commutative-approximation/fg1-to-spl1"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e5bd160569bd",
+          "ts": "224debb7291b",
+          "lean": "52f5a03ed6e9",
+          "lean_statement": "f75149f3e6a6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:44:03.398Z",
+        "reviewed_sha": "5321ff9385f4c2f07702db213cf02c5192ce8563",
+        "severity": "major",
+        "evidence": "fg1-to-spl1-proof.md:5: 'It carries I into I': this is the statement that F descends, proved above.' Only descent to the commutative models is proved above. The step needs the homomorphism G -> G'. Statement agrees with DistMorphism.morphism_to_skew_poisson, whose proof supplies the step (hF.hom, hF.square).",
+        "notes": "Repair prepared for the next pull request."
+      }
+    ]
+  }
+}

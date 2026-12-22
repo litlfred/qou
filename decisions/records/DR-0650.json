@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L982",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L982",
+      "ref": "docs/coordination/owner-rulings.md#L986",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L986",
       "quote": "Yes, unit hypotheses"
     },
     {
@@ -64,14 +64,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 982"
+      "note": "from owner-rulings.md line 986"
     }
   ],
   "summary": "The Wenzl weight `schurPrincipal` is restated over a commutative ring with unit hypotheses (§7c), like `ocneanuWeight`",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L982",
+  "targetLabel": "docs/coordination/owner-rulings.md#L986",
   "tags": {
     "roles": [
       "adjudicator",

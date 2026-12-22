@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L501",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L501"
+      "ref": "docs/coordination/owner-rulings.md#L505",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L505"
     }
   ],
   "effects": [
@@ -60,14 +60,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 501"
+      "note": "from owner-rulings.md line 505"
     }
   ],
   "summary": "Check your own olean before trusting a lean-direct green",
   "createdAt": "2026-11-21",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L501",
+  "targetLabel": "docs/coordination/owner-rulings.md#L505",
   "tags": {
     "roles": [
       "adjudicator",

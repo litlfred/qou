@@ -1,0 +1,32 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/leitner2005-formal-groups/commutative-approximation/skew-poisson-from-group",
+    "path": "folio/leitner2005-formal-groups/commutative-approximation/skew-poisson-from-group"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c37c0bc969b4",
+          "ts": "cf9694ac5e1e",
+          "lean": "cf046d5670b0",
+          "lean_statement": "b212b9c3eabd"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:43:59.809Z",
+        "reviewed_sha": "5321ff9385f4c2f07702db213cf02c5192ce8563",
+        "severity": "minor",
+        "evidence": "skew-poisson-from-group-proof.md:6-19: statement agrees with DistSkewPoisson.skew_poisson_from_group; the written proof gives only the right-slot law (E6.13) and does not cite Prop. 5.2.2 for 6.2.4.1(a).",
+        "notes": "Repair prepared for the next pull request."
+      }
+    ]
+  }
+}

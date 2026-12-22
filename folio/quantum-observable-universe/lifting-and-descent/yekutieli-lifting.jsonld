@@ -27,7 +27,7 @@
     "lifting",
     "brane-tower"
   ],
-  "leanRef": "qou:QOU.YekutieliLifting.lift_iff",
+  "leanRef": "qou:QOU.LiftingDescent.yekutieli_gerbe_tower_lift_iff",
   "text": "yekutieli-lifting.md",
   "leanSource": "yekutieli-lifting.lean",
   "provenance": "authored"

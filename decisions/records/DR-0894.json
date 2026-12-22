@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1158",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1158",
+      "ref": "docs/coordination/owner-rulings.md#L1164",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1164",
       "quote": "Approve and add a remark"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1158"
+      "note": "from owner-rulings.md line 1164"
     }
   ],
   "summary": "`quantum-gap-collapse`: the wording is approved, with a remark added for the pending Serre-duality step",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1158",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1164",
   "tags": {
     "roles": [
       "adjudicator",

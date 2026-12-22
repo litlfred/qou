@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L226",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L226",
+      "ref": "docs/coordination/owner-rulings.md#L230",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L230",
       "quote": "Drop this framing (Recommended) … Record the finding in an audit doc; no probe … Yes, mark resolved (Recommended)"
     }
   ],
@@ -69,7 +69,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 226"
+      "note": "from owner-rulings.md line 230"
     }
   ],
   "duplicateOf": "DR-0925",
@@ -77,7 +77,7 @@
   "createdAt": "2026-12-10",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L226",
+  "targetLabel": "docs/coordination/owner-rulings.md#L230",
   "tags": {
     "roles": [
       "adjudicator",

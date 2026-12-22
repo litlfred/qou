@@ -1,0 +1,32 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/leitner2005-formal-groups/commutative-approximation/change-of-coordinates",
+    "path": "folio/leitner2005-formal-groups/commutative-approximation/change-of-coordinates"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8eeb7ffc2ff7",
+          "ts": "fa5d0436d361",
+          "lean": "52f5a03ed6e9",
+          "lean_statement": "f75149f3e6a6"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fresh-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:44:01.471Z",
+        "reviewed_sha": "5321ff9385f4c2f07702db213cf02c5192ce8563",
+        "severity": "major",
+        "evidence": "change-of-coordinates-proof.md:4: statement agrees with DistMorphism.change_of_coordinates; the displayed expansion uses the multiplicative basis where the coefficients belong to the divided-power basis (p=3, y=x+x^2: coefficient 2 on y^2). The rest of the argument does not use it. The case of two letters on one axis is not said.",
+        "notes": "Repair prepared for the next pull request."
+      }
+    ]
+  }
+}

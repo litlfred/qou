@@ -34,8 +34,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1019",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1019",
+      "ref": "docs/coordination/owner-rulings.md#L1023",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1023",
       "quote": "Keep integer d_J (derived)"
     },
     {
@@ -57,14 +57,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1019"
+      "note": "from owner-rulings.md line 1023"
     }
   ],
   "summary": "The centre chart keeps the derived integer within-block normaliser d_J; Kostka–Foulkes and q-hook normalisers stay backups, not wired",
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1019",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1023",
   "tags": {
     "roles": [
       "adjudicator",
