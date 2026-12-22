@@ -1,5 +1,6 @@
 import QCalculus.HabiroTailStar
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Coeff
 
@@ -182,5 +183,125 @@ theorem gaussId (k i l : ℕ) :
   have := congrArg (Polynomial.eval₂RingHom (Int.castRingHom R) q) hX
   simpa only [map_mul, map_gaussBinom', map_P, Polynomial.coe_eval₂RingHom,
     Polynomial.eval₂_X] using this
+
+/-! ### The Bailey step, fraction-free -/
+
+/-- Bailey weight `w(n, j) = q^{j²+j} [2n+1; 2j+1] (q^{n-j+1}; q)_{n-j}`. -/
+def w (n j : ℕ) : R := q ^ (j ^ 2 + j) * gaussBinom q (2 * n + 1) (2 * j + 1) * P q (n - j) (n - j)
+
+/-- The inner coefficient identity: `Σ_{j=k}^{k+m} w(k+m, j) [2j+1; j-k] = q^{k²+k} [2(k+m)+1; m]`. -/
+theorem innerId (k m : ℕ) :
+    ∑ i ∈ range (m + 1), w q (k + m) (k + i) * gaussBinom q (2 * (k + i) + 1) i =
+      q ^ (k ^ 2 + k) * gaussBinom q (2 * (k + m) + 1) m := by
+  have hF := F_eq_one q m (2 * k + 1)
+  rw [F, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at hF
+  calc ∑ i ∈ range (m + 1), w q (k + m) (k + i) * gaussBinom q (2 * (k + i) + 1) i
+      = ∑ i ∈ range (m + 1), q ^ (k ^ 2 + k) * gaussBinom q (2 * (k + m) + 1) m *
+          T q (2 * k + 1) (i, m - i) := by
+        refine sum_congr rfl fun i hi => ?_
+        have him : i ≤ m := Nat.lt_succ_iff.mp (mem_range.mp hi)
+        obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le him
+        have hg := gaussId q k i l
+        rw [show 2 * (k + i) + 1 + 2 * l = 2 * (k + i + l) + 1 by ring] at hg
+        simp only [w, T, show i + l - i = l by omega, show k + (i + l) = k + i + l by ring]
+        rw [show k + i + l - (k + i) = l by omega,
+          show (k + i) ^ 2 + (k + i) = (k ^ 2 + k) + (i ^ 2 + (2 * k + 1) * i) by ring, pow_add]
+        linear_combination q ^ (k ^ 2 + k) * q ^ (i ^ 2 + (2 * k + 1) * i) * hg
+    _ = q ^ (k ^ 2 + k) * gaussBinom q (2 * (k + m) + 1) m := by
+        rw [← mul_sum, hF, mul_one]
+
+/-- Masbaum's summand, cleared of denominators:
+`α_p(k) = (-1)^k q^{k(k-1)/2 + p(k²+k)} (1 - q^{2k+1})`. -/
+def alpha (p k : ℕ) : R := (-1) ^ k * q ^ (k * (k - 1) / 2 + p * (k ^ 2 + k)) * (1 - q ^ (2 * k + 1))
+
+theorem alpha_succ (p k : ℕ) : alpha q (p + 1) k = q ^ (k ^ 2 + k) * alpha q p k := by
+  rw [alpha, alpha, show k * (k - 1) / 2 + (p + 1) * (k ^ 2 + k)
+      = (k ^ 2 + k) + (k * (k - 1) / 2 + p * (k ^ 2 + k)) by ring, pow_add]
+  ring
+
+/-- **Masbaum's sum** `M_p(n) = Σ_{k≤n} α_p(k) [2n+1; n-k]` (his (35) times `(q;q)_{2n+1}/(q;q)_n`,
+up to the normalisation recorded in the audit). -/
+def M (p n : ℕ) : R := ∑ k ∈ range (n + 1), alpha q p k * gaussBinom q (2 * n + 1) (n - k)
+
+/-- **The Bailey step, fraction-free:** `M_{p+1}(n) = Σ_{j≤n} w(n,j) M_p(j)`. -/
+theorem M_succ (p n : ℕ) : M q (p + 1) n = ∑ j ∈ range (n + 1), w q n j * M q p j := by
+  simp only [M, mul_sum, range_eq_Ico]
+  rw [← sum_Ico_Ico_comm (f := fun k j => w q n j * (alpha q p k *
+    gaussBinom q (2 * j + 1) (j - k)))]
+  refine sum_congr rfl fun k hk => ?_
+  have hkn : k ≤ n := Nat.lt_succ_iff.mp (mem_Ico.mp hk).2
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hkn
+  rw [sum_Ico_eq_sum_range, show k + m + 1 - k = m + 1 by omega, alpha_succ]
+  have hI := innerId q k m
+  simp only [show ∀ i, k + i - k = i from fun i => by omega]
+  calc q ^ (k ^ 2 + k) * alpha q p k * gaussBinom q (2 * (k + m) + 1) m
+      = alpha q p k * (q ^ (k ^ 2 + k) * gaussBinom q (2 * (k + m) + 1) m) := by ring
+    _ = alpha q p k * ∑ i ∈ range (m + 1), w q (k + m) (k + i) *
+          gaussBinom q (2 * (k + i) + 1) i := by rw [hI]
+    _ = _ := by rw [mul_sum]; refine sum_congr rfl fun i _ => ?_; ring
+
+/-! ### From the Bailey step to the chain sum -/
+
+theorem gaussId2_mul (j l : ℕ) :
+    gaussBinom q (2 * (j + l) + 1) (2 * j + 1) * P q l l * P q j (j + 1) * (P q 0 j * P q 0 l) =
+      gaussBinom q (j + l) j * P q (j + l) (j + l + 1) * (P q 0 j * P q 0 l) := by
+  have h1 := P0_add q l l
+  have h2 := P0_add q j (j + 1)
+  have h3 := gaussBinom_mul_P0 q (2 * j + 1) (l + l)
+  have h4 := gaussBinom_mul_P0 q j l
+  have h5 := P0_add q (j + l) (j + l + 1)
+  rw [show 2 * j + 1 + (l + l) = 2 * (j + l) + 1 by ring] at h3
+  rw [show j + (j + 1) = 2 * j + 1 by ring] at h2
+  rw [show j + l + (j + l + 1) = 2 * (j + l) + 1 by ring] at h5
+  have hL : gaussBinom q (2 * (j + l) + 1) (2 * j + 1) * P q l l * P q j (j + 1) *
+      (P q 0 j * P q 0 l) = P q 0 (2 * (j + l) + 1) := by
+    rw [← h3, h1, h2]; ring
+  have hR : gaussBinom q (j + l) j * P q (j + l) (j + l + 1) * (P q 0 j * P q 0 l) =
+      P q 0 (2 * (j + l) + 1) := by
+    rw [h5, ← h4]; ring
+  rw [hL, hR]
+
+theorem gaussId2 (j l : ℕ) :
+    gaussBinom q (2 * (j + l) + 1) (2 * j + 1) * P q l l * P q j (j + 1) =
+      gaussBinom q (j + l) j * P q (j + l) (j + l + 1) := by
+  have hX := mul_right_cancel₀ (mul_ne_zero (P_X_ne_zero 0 j) (P_X_ne_zero 0 l))
+    (gaussId2_mul (Polynomial.X : Polynomial ℤ) j l)
+  have := congrArg (Polynomial.eval₂RingHom (Int.castRingHom R) q) hX
+  simpa only [map_mul, map_gaussBinom', map_P, Polynomial.coe_eval₂RingHom,
+    Polynomial.eval₂_X] using this
+
+/-- The positive chain sum `C_{p+1}(n)` over any ring (as `chainPos` of `HabiroDoubleTwist`). -/
+def chain : ℕ → ℕ → R
+  | 0, _ => 1
+  | p + 1, n => ∑ j ∈ range (n + 1), q ^ (j ^ 2 + j) * gaussBinom q n j * chain p j
+
+theorem gaussBinom_one_mul (N : ℕ) : gaussBinom q N 1 * (1 - q) = 1 - q ^ N := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [show (1 : ℕ) = 0 + 1 from rfl, gaussBinom_succ_succ, gaussBinom_zero]
+    rw [show (0 + 1 : ℕ) = 1 from rfl] at *
+    linear_combination q * ih
+
+/-- **Masbaum's coefficient is the chain sum**, given the base case `M_0(n) = δ_{n0} (1 - q)`. -/
+theorem M_succ_eq_chain (h0 : ∀ n, M q 0 n = if n = 0 then 1 - q else 0) :
+    ∀ p n, M q (p + 1) n = chain q p n * P q n (n + 1)
+  | 0, n => by
+      rw [M_succ, sum_eq_single 0 (fun j _ hj => by rw [h0, if_neg hj, mul_zero])
+        (fun h => absurd (mem_range.mpr (Nat.succ_pos n)) h), h0, if_pos rfl, chain, one_mul, w]
+      have hP : P q n (n + 1) = P q n n * (1 - q ^ (2 * n + 1)) := by
+        rw [P, prod_range_succ, ← P, show n + n + 1 = 2 * n + 1 by ring]
+      have hg := gaussBinom_one_mul q (2 * n + 1)
+      rw [hP, Nat.sub_zero]
+      linear_combination P q n n * hg
+  | p + 1, n => by
+      rw [M_succ, chain, sum_mul]
+      refine sum_congr rfl fun j hj => ?_
+      rw [M_succ_eq_chain h0 p j]
+      have hjn : j ≤ n := Nat.lt_succ_iff.mp (mem_range.mp hj)
+      obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le hjn
+      have hg := gaussId2 q j l
+      rw [w, show j + l - j = l by omega]
+      linear_combination q ^ (j ^ 2 + j) * chain q p j * hg
 
 end QCalculus.MasbaumTwist
