@@ -2,13 +2,13 @@
 # qou-o0pa
 $schema: bean/1.0.0
 title: 'nucleon_h3_marshalling_divergence_probe fails on main: the grouped pin is inverted AND its two arms now confound d-dropping with ordering'
-status: todo
+status: in-progress
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T08:35:25Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T10:34:16Z
 parent: qou-9nnz
 ---
 
@@ -154,3 +154,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8381, closed o
 
 ## 2026-12-20 note (backlog drain)
 The probe is still on main with intra_order="grouped". It falls under the owner ruling 2026-12-19 (re-score the 19 intra-word-dependent witnesses on β_Bor, bean per flipped conclusion; branch claude/rescore-intra-word-bbor-2026-12-19, PR #15869 sweep). Left todo for that re-score, not worked here.
+
+_2026-12-22T10:34:16Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
