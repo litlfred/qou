@@ -111,12 +111,12 @@ def main():
 
     Ms = [right_mult_matrix(i) for i in range(3)]
 
-    quad = all(sp.simplify(Ms[i] * Ms[i] - h * Ms[i] - sp.eye(24)) == sp.zeros(24, 24)
-               for i in range(3))
+    quad_ok = all(sp.simplify(Ms[i] * Ms[i] - h * Ms[i] - sp.eye(24)) == sp.zeros(24, 24)
+                  for i in range(3))
     braid = all(sp.simplify(Ms[i] * Ms[i + 1] * Ms[i] - Ms[i + 1] * Ms[i] * Ms[i + 1])
                 == sp.zeros(24, 24) for i in (0, 1))
     far = sp.simplify(Ms[0] * Ms[2] - Ms[2] * Ms[0]) == sp.zeros(24, 24)
-    check("presentation_laws_exact", quad and braid and far,
+    check("presentation_laws_exact", quad_ok and braid and far,
           "Hecke quadratic ×3, adjacent braid ×2, far commutation σ₀σ₂=σ₂σ₀ — all "
           "exact over ℚ(z,h); far commutation non-vacuous for the first time at n=4")
 

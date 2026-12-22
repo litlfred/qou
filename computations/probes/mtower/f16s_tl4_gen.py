@@ -60,9 +60,9 @@ def main():
 independent (entry minor determinant {det}). -/
 theorem TL4_faithful (q : 𝕜) (hq : q ≠ 0) (c : Fin 14 → 𝕜)
     (h : {terms} = 0) : c = 0 := by""")
-    simps = "U1, U2, U3, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply"
+    simp_lemmas = "U1, U2, U3, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply"
     for t, (r, cc) in enumerate(ENTRIES):
-        out.append(f"  have e{t} := congrFun (congrFun h {r}) {cc}\n  simp [{simps}] at e{t}")
+        out.append(f"  have e{t} := congrFun (congrFun h {r}) {cc}\n  simp [{simp_lemmas}] at e{t}")
     out.append("  funext j\n  fin_cases j")
     for j in range(len(WORDS)):
         comb = " + ".join(f"{frac(Ainv[j, t])} * e{t}" for t in range(len(ENTRIES)) if Ainv[j, t] != 0) or "0"

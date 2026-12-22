@@ -213,11 +213,11 @@ for N in (60, 240, 960, 3840, 15360):
     M = sup_inv_sin_sq(N, ks, kp)
     b = (err_term(N, ks) + err_term(N, kp)
          + M * pi ** 2 * mpf(u) ** 3 / (3 * mpf(N) ** 2))
-    quad = abs(pi * mpf(u) ** 2 / mpf(N)
-               * (cos(theta(N, ks)) / sin(theta(N, ks))))
+    quad_term = abs(pi * mpf(u) ** 2 / mpf(N)
+                    * (cos(theta(N, ks)) / sin(theta(N, ks))))
     bs.append((N, b, M))
     print(f"{N:6d} {u:16d} {float(M):8.4f} {float(b):13.6e} "
-          f"{float(quad):12.6f} {float(b/quad):11.6f}")
+          f"{float(quad_term):12.6f} {float(b/quad_term):11.6f}")
 check(all(bs[i + 1][1] < bs[i][1] for i in range(len(bs) - 1)),
       f"the error bound at u ~ sqrt(N) is not decreasing in N: "
       f"{[float(x[1]) for x in bs]} -- the Gaussian replacement would not be "
