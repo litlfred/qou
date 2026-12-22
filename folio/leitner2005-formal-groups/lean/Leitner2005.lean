@@ -32,6 +32,7 @@ import Leitner2005.Thesis.FormalGroups
 import Leitner2005.Thesis.Items
 import Leitner2005.Thesis.Multiplicative
 import Leitner2005.Thesis.Pending
+import Leitner2005.Thesis.PBWFreeness
 
 /-!
 # `Leitner2005` — Deformation theory of non-commutative formal groups in positive characteristic
@@ -95,7 +96,9 @@ Thesis glue (`Leitner2005.Thesis.*`, namespace `Leitner2005.Thesis` and the prep
 * `Thesis.DistFlatness` (imports `QOU`): `Dist(G)` commutes with change of base ring, and `B_λ` is
   flat exactly when its relations form a Gröbner–Shirshov basis;
 * `Thesis.DistEquivalence` (imports `QOU`): FGL1 and SPL1 are equivalent categories
-  (Theorem 1.0.1).
+  (Theorem 1.0.1);
+* `Thesis.PBWFreeness`: a Lie algebra over a commutative ring that does not embed in its
+  enveloping algebra, so freeness is needed in Cor. 3.2.2.
 
 -- Ref: [leitner2005] F. C. Leitner, PhD thesis, U. Arizona 2005, hdl:10150/193802.
 -- Ref: [leitner2006] F. Leitner, arXiv:math/0602138.
