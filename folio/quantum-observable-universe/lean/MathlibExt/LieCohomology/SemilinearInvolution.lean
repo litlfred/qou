@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Star.SelfAdjoint
+import Mathlib.LinearAlgebra.Complex.Module
 import MathlibExt.LieCohomology.AlternatingInvariants
 import MathlibExt.LieCohomology.FormDescent
 
@@ -34,6 +35,15 @@ structure IsQuadratic (R S : Type*) [CommRing R] [CommRing S] [StarRing S] [Alge
   exists_of_star_eq : ∀ s : S, star s = s → ∃ r : R, algebraMap R S r = s
   star_eps : star (ε : S) = -ε
   isUnit_two : IsUnit (2 : R)
+
+/-- `ℂ` is quadratic over `ℝ`, with `ε = i`. -/
+theorem isQuadratic_complex : IsQuadratic ℝ ℂ (Units.mk0 Complex.I Complex.I_ne_zero) where
+  star_algebraMap r := Complex.conj_ofReal r
+  exists_of_star_eq s hs := by
+    obtain ⟨r, hr⟩ := Complex.conj_eq_iff_real.mp hs
+    exact ⟨r, hr.symm⟩
+  star_eps := Complex.conj_I
+  isUnit_two := isUnit_iff_ne_zero.mpr two_ne_zero
 
 /-- A semilinear involution of a Lie algebra. -/
 structure SemilinearInvolution (S L : Type*) [CommRing S] [StarRing S] [LieRing L]

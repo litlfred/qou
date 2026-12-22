@@ -212,7 +212,6 @@ noncomputable def signClassEquiv (h2 : ∀ x : M, (2 : ℕ) • x = 0 → x = 0)
         (m : Perm α → M) (repr p.1)
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl } <| by
-    classical
     constructor
     · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
       intro m hm

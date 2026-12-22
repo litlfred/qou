@@ -63,7 +63,6 @@ omit [LieModule R L M] in
 theorem apply_proj {f : L [⋀^Fin n]→ₗ[R] M}
     (hf : ∀ x ∈ K, ∀ (v : Fin n → L) (i : Fin n), v i = x → f v = 0) (v : Fin n → L) :
     f (fun i => (h.proj (v i) : L)) = f v := by
-  classical
   have key : ∀ s : Finset (Fin n), f (s.piecewise (fun i => (h.proj (v i) : L)) v) = f v := by
     intro s
     induction s using Finset.induction_on with

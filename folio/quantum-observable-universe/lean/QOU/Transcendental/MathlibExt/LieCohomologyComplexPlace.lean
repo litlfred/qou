@@ -15,8 +15,8 @@ Such partitions are the monomials of degree `n` in an exterior algebra with one 
 degree `1, 3, 5, …`. This is Borel's list of generators at a complex place, as a count of dimensions
 in each degree; the product on cohomology is not treated here.
 
-Archimedean step: T3 isQuadratic_complex (`ℂ` is quadratic over `ℝ`, with the adjoint of a complex
-inner product as involution). Everything else is the algebraic theorem
+Archimedean step: T3 mem_skewAdjointEnd (the adjoint for a complex inner product, and its skew-adjoint
+endomorphisms). Everything else is the algebraic theorem
 `LieCohomology.SemilinearInvolution.relCohomologyEndEquiv`, over any quadratic extension of rings.
 
 Reference: A. Borel, *Stable real cohomology of arithmetic groups*, Ann. Sci. ÉNS 7 (1974), 235–272.
@@ -27,15 +27,6 @@ set_option autoImplicit false
 namespace LieCohomology
 
 open Function
-
-/-- `ℂ` is quadratic over `ℝ`, with `ε = i`. -/
-theorem isQuadratic_complex : IsQuadratic ℝ ℂ (Units.mk0 Complex.I Complex.I_ne_zero) where
-  star_algebraMap r := Complex.conj_ofReal r
-  exists_of_star_eq s hs := by
-    obtain ⟨r, hr⟩ := Complex.conj_eq_iff_real.mp hs
-    exact ⟨r, hr.symm⟩
-  star_eps := Complex.conj_I
-  isUnit_two := isUnit_iff_ne_zero.mpr two_ne_zero
 
 universe v w
 
