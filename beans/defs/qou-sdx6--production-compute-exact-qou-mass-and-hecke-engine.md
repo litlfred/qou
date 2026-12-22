@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T20:26:44Z
+updated_at: 2026-12-22T20:38:42Z
 parent: qou-sdx0
 ---
 
@@ -37,3 +37,5 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 _2026-12-22T19:38:41Z_ — Claimed by Antigravity swarm (Wave 3, Worker 1 — Batch 1 exact-compute drain on qou-mass / pyhecke / hecke-engine, branch antigravity/sdx6-exact-libs-batch1-2026-12-22).
 
 _2026-12-22T20:26:44Z_ — Batch 1 READY PR #17621 (Refs #17620, head `732f60b3cb9a`, 13 files / 28 call sites drained [7 Rust in `crates/hecke-engine/src/`, 6 Python in `qou-mass/` & `tools/pyhecke/`], 239 Rust + 251 Python tests pass, KG-UPDATE PASS). Rolling into Batch 2 (`crates/hecke-engine/src/`).
+
+_2026-12-22T20:38:42Z_ — Batch 2 READY PR #17634 (Refs #17620, head `655632c18c47`, 11 files / 55 call sites drained [10 Rust in `crates/hecke-engine/src/`, 1 Python `qou-mass/tests/test_p2_integration.py`]; cumulative **24 files, 83 call sites** drained across #17621 + #17634; 239 Rust + 24 Python tests + WASM check PASS, KG-UPDATE PASS). Rolling into Batch 3.
