@@ -303,7 +303,7 @@
 
 \title{Deformation Theory of Non-Commutative Formal Groups in Positive Characteristic}
 \author{Frederick Leitner}
-\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/c7b77f9d952f9f93209c242c19478af9d24b1274}{\texttt{c7b77f9d9}})}
+\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/f1c6236e0dfe2ddc699df6cc54f1212647f6dcde}{\texttt{f1c6236e0}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -326,7 +326,7 @@
 \else
   {\large Frederick Leitner}\\[0.4em]
 \fi
-{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/c7b77f9d952f9f93209c242c19478af9d24b1274}{\texttt{c7b77f9d9}})}
+{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/f1c6236e0dfe2ddc699df6cc54f1212647f6dcde}{\texttt{f1c6236e0}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1441,7 +1441,7 @@ The morphisms of SPL1, $F\colon(\{H_i\}_{1\le i\le n}, x, \star_1)\to\allowbreak
 \end{enumerate}
 
 \begin{quote}
-\textbf{Erratum E6.7.} The cross-references are truncated: in item 1 "(Def. 1)" is \hyperref[def:skew-poisson]{Definition 6.2.4}, 6.2.4.1; in item 2 "(Def. 1)" is \hyperref[def:first-order-conditions]{Definition 3.2.4}, 3.2.4.1; in item 3 "(Def. 2)" is 6.2.4.2 (the corrected notion, not 3.2.4.2); in item 4 "(Def. 3)" is 3.2.4.3. Item 5 refers forward to (6.2.7.1) in \hyperref[rem:strong-multiplicativity-descends]{Remark 6.2.7}, which is an identity on $X\times X$ only. The index sets are $\{1,\dots,n\}$ and $\{1,\dots,n'\}$, written $I$ and $J$ in the morphisms. The skew-Poisson condition is to hold modulo the ideals $I$, $I'$ of \hyperref[prop:integration]{Proposition 6.2.13}, which is how it is used in \hyperref[prop:spl1-to-fg1]{Proposition 6.3.2}.
+\textbf{Erratum E6.7.} The cross-references are truncated: in item 1 "(Def. 1)" is \hyperref[def:skew-poisson]{Definition 6.2.4}, 6.2.4.1; in item 2 "(Def. 1)" is \hyperref[def:first-order-conditions]{Definition 3.2.4}, 3.2.4.1; in item 3 "(Def. 2)" is 6.2.4.2 (the corrected notion, not 3.2.4.2); in item 4 "(Def. 3)" is 3.2.4.3. Item 5 refers forward to (6.2.7.1) in \hyperref[rem:strong-multiplicativity-descends]{Remark 6.2.7}, which is an identity on $X\times X$ only. The index sets are $\{1,\dots,n\}$ and $\{1,\dots,n'\}$, written $I$ and $J$ in the morphisms. The skew-Poisson condition is to hold modulo the ideals $I$, $I'$ of \hyperref[prop:integration]{Proposition 6.2.13}, which is how it is used in \hyperref[prop:spl1-to-fg1]{Proposition 6.3.2}. \textbf{Added 2026-12-22:} it is to hold for letters $\eta,\zeta\in X$, not for all of $TX\otimes TX$: on the free algebra $TX$ the extension of $\star_1$ depends on the order in which the two Leibniz rules are applied. The letters are all that Proposition 6.3.2 uses.
 \end{quote}
 \end{definition}
 
@@ -1516,7 +1516,7 @@ Denote by $q$ the quotient map $q\colon TX\to C_x$.
 
 \begin{proposition}[{Proposition 6.2.5 (The skew Poisson structure $\pi_<$ on $C_x$)}]
   \label{prop:skew-poisson-from-group}
-  \blockannot[drafted]{prop:skew-poisson-from-group}{}{leitner2005-formal-groups/commutative-approximation/skew-poisson-from-group.md}
+  \blockannot[compiled]{prop:skew-poisson-from-group}{Leitner2005.Thesis.DistSkewPoisson.skew_poisson_from_group}{leitner2005-formal-groups/commutative-approximation/skew-poisson-from-group.md}
   \uses{prop:commutative-model, def:skew-poisson, rem:dist-quotient-setup}
 \textbf{Proposition 6.2.5.} Adopt the assumptions and notations of \hyperref[prop:commutative-model]{Proposition 6.2.2} and (Def. 2). Denote the multiplication of $C_x$ by $\cdot$. We define for multi-indices $I = (I_1,\dots,I_n)$ and $J = (J_1,\dots,J_n)$ the following $k$-linear map on $C$:
 
@@ -1537,7 +1537,7 @@ Here $\pi_<\allowbreak{}(\delta_{x_i^{p^r}}, \delta_{x_j^{p^s}}) :=\allowbreak{}
 \end{quote}
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 6.2.5}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.2.5}]
   \label{prf:skew-poisson-from-group}
   \blockannot[drafted]{prf:skew-poisson-from-group}{}{leitner2005-formal-groups/commutative-approximation/skew-poisson-from-group-proof.md}
   \uses{prop:skew-poisson-from-group}
@@ -1616,8 +1616,8 @@ This covers every pair with $\mathrm{len}(f) +\allowbreak{} \mathrm{len}(g)\ge\a
 
 \phantomsection\label{rem:strong-multiplicativity-descends}\phantomsection\label{rem:s-polynomials-revisited}\begin{proposition}[{Proposition 6.2.9 (The family $B_\lambda$)}]
   \label{prop:weak-deformation-family}
-  \blockannot[drafted]{prop:weak-deformation-family}{}{leitner2005-formal-groups/commutative-approximation/weak-deformation-family.md}
-  \uses{prop:skew-poisson-from-group, def:weak-deformation, prop:ug-first-order, prop:dist-presentation}
+  \blockannot[compiled]{prop:weak-deformation-family}{Leitner2005.Thesis.DistWeakFamily.weak_deformation_family}{leitner2005-formal-groups/commutative-approximation/weak-deformation-family.md}
+  \uses{prop:skew-poisson-from-group, def:weak-deformation, def:weak-deformation-data, prop:ug-first-order, prop:dist-presentation}
 \textbf{Proposition 6.2.9.} Adopt the assumptions and notations of \hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}. Denote by $T_\lambda X$ the free associative $k[\lambda]$-algebra on $X$ for some indeterminate $\lambda$. Consider the quotient $k[\lambda]$-algebra
 
 \[
@@ -1635,7 +1635,7 @@ Then:
 
 so that $B_\lambda$ gives a weak deformation of $C_x$.
 
-\textbf{Corrected statement (this edition, errata E6.18, E2.6).} Adopt the assumptions and notations of \hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}, and let $B_\lambda := B_{\lambda,<}$ be the quotient of the free associative $k[[\lambda]]$-algebra $T_\lambda X$ (completed in $\lambda$) by the closed ideal generated by
+\textbf{Corrected statement (this edition, errata E6.18, E2.6).} Adopt the assumptions and notations of \hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}, and let $B_\lambda := B_{\lambda,<}$ be the quotient of the free associative $k[[\lambda]]$-algebra $k[[\lambda]]\langle X\rangle$ (not completed) by the ideal generated by
 
 \[
 F_\eta := \eta^p - R_<(\eta),\qquad G_{\eta,\zeta,\lambda} := \eta\zeta - \zeta\eta - \lambda\,\iota_<\pi_<(\eta,\zeta) \qquad (\eta > \zeta\in X).
@@ -1646,23 +1646,29 @@ Then:
 \begin{enumerate}
   \item $B_\lambda$ is spanned over $k[[\lambda]]$ by $\{\delta^I_<\}$.
   \item $B_\lambda/\lambda B_\lambda \cong\allowbreak{} C_x$, and $B_\lambda$ is a weak formal deformation of $C_x$ (\hyperref[def:weak-deformation]{Definition 2.1.4}) with respect to the basis $\{\delta^I_<\}$ and $\iota = \iota_<$.
-  \item If $\lambda c = 0$ implies $c\in\lambda B_\lambda$ (in particular if $B_\lambda$ has no $\lambda$-torsion), then the first order data of $B_\lambda$ is defined and equals $\pi_<$: $B_\lambda$ weakly integrates $\pi_<$.
-  \item Evaluation at $\lambda = 1$ of the uncompleted algebra $B_{\lambda}\cap k[\lambda]\langle X\rangle$ gives $\mathrm{Dist}(G)$.
+  \item For all $a, b\in C_x$, $\iota(a)\iota(b) -\allowbreak{} \iota(b)\iota(a) \equiv\allowbreak{} \lambda\,\iota\bigl(\pi_<\allowbreak{}(a,b) -\allowbreak{} \pi_<\allowbreak{}(b,a)\bigr) \pmod{\lambda^2 B_\lambda}$. The first order data of $B_\lambda$ (\hyperref[def:weak-deformation-data]{Definition 2.1.5}) is defined if and only if $\lambda c = 0$ implies $c\in\lambda B_\lambda$, and it is then the bracket $(a,b)\mapsto\pi_<(a,b) - \pi_<(b,a)$, whose value on letters $\eta > \zeta$ is $\pi_<(\eta,\zeta)$.
+  \item Let $B^{\mathrm{pol}}_\lambda$ be the $k[\lambda]$-algebra with the same generators and relations. Evaluation at $\lambda = 1$ is a surjection $B^{\mathrm{pol}}_\lambda\to\allowbreak{}\mathrm{Dist}(G)$ with kernel $(\lambda -\allowbreak{} 1)B^{\mathrm{pol}}_\lambda$.
 \end{enumerate}
 
-\textbf{Corrected proof (this edition).} (1) Since $\pi_<$ is filtered (\hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}), $\iota_<\pi_<(\eta,\zeta)$ has lower degree than $\eta\zeta$. Reducing a word by $G_{\eta,\zeta,\lambda}$ wherever two adjacent letters are out of order and by $F_\eta$ wherever $\eta^p$ occurs lowers it in the deg-lex order, so every word is congruent to a $k[[\lambda]]$-combination of non-decreasing words with all exponents below $p$, that is of the $\delta^I_<$. (2) Setting $\lambda = 0$ gives the relations $\eta\zeta = \zeta\eta$ and $\eta^p = R_<(\eta)$, which present $C_x$ (\hyperref[prop:commutative-model]{Proposition 6.2.2}); with (1) this gives the three conditions of Definition 2.1.4, with $q$ the reduction modulo $\lambda$ and $q\circ\iota_< = \mathrm{id}$. (3) By the corrected \hyperref[def:weak-deformation-data]{Definition 2.1.5} the hypothesis makes the first order data well defined. For generators $\eta > \zeta$ the relation $G_{\eta,\zeta,\lambda}$ gives $\eta\zeta -\allowbreak{} \zeta\eta =\allowbreak{} \lambda\,\iota_<\allowbreak{}\pi_<\allowbreak{}(\eta,\zeta)$, so the data at $(\eta,\zeta)$ is $q\iota_<\allowbreak{}\pi_<\allowbreak{}(\eta,\zeta) =\allowbreak{} \pi_<\allowbreak{}(\eta,\zeta)$. On general basis elements one argues as in \hyperref[prop:ug-first-order]{Proposition 3.2.3}, with the case $\mathrm{len}(J) = 1$ of the settlement of E3.8: moving a letter past a word produces, modulo $\lambda^2$, one term $\lambda[\ ,\ ]$ for each letter passed, and these assemble to $\pi_<$ by the bi-derivation law of Proposition 6.2.5. (4) At $\lambda = 1$ the relations are those of \hyperref[prop:dist-presentation]{Proposition 5.2.2}. $\square$
+The condition in (3) can fail: see \hyperref[rem:erratum-e6-18-lean]{the affine group}.
 
-\emph{Status.} The proposition is used under the hypothesis of (3); whether $B_\lambda$ has $\lambda$-torsion is not decided by the thesis. Lean formalises the definition-level statement (Lean: \texttt{Leitner2005.\allowbreak{}Thesis.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Weak\allowbreak{}Deformation\allowbreak{}Data\_\allowbreak{}iff}): first order data exists exactly under the hypothesis of (3). Proposition 6.2.9 itself is not formalised.
+\textbf{Corrected proof (this edition).} (1) Since $\pi_<$ is filtered (\hyperref[prop:skew-poisson-from-group]{Proposition 6.2.5}), $\iota_<\pi_<(\eta,\zeta)$ has lower degree than $\eta\zeta$. Reducing a word by $G_{\eta,\zeta,\lambda}$ wherever two adjacent letters are out of order, and by $F_\eta$ wherever $\eta^p$ occurs, lowers it in the deg-lex order, which is a well-order. So every word is congruent to a finite $k[\lambda]$-combination of non-decreasing words with all exponents below $p$, that is, of the $\delta^I_<$. Elements of $k[[\lambda]]\langle X\rangle$ are finite combinations of words, so the $\delta^I_<$ span. In the $\lambda$-adic completion they would not, because there are infinitely many of them: $\sum_n\lambda^n\delta^{I_n}_<$ need not be a finite combination.
+
+(2) Setting $\lambda = 0$ turns the relations into $\eta\zeta = \zeta\eta$ and $\eta^p = R_<(\eta)$, which present $C_x$ (\hyperref[prop:commutative-model]{Proposition 6.2.2}). This gives a surjection $q\colon B_\lambda\to C_x$ that sends $\delta^I_<$ to $\delta^I_<$. If $q(b) = 0$, write $b = \sum_I c_I(\lambda)\,\delta^I_<$ by (1). The $\delta^I_<$ are a basis of $C_x$, so every $c_I(0)$ vanishes and $b\in\lambda B_\lambda$. Hence $\ker q = \lambda B_\lambda$. The map $\iota\colon\delta^I_<\allowbreak{}\mapsto\delta^I_<\allowbreak{}$ satisfies $q\circ\iota = \mathrm{id}$.
+
+(3) Since $C_x$ is commutative, every commutator in $B_\lambda$ lies in $\ker q = \lambda B_\lambda$. Say that $u\in C_x$ is a value for the pair $(x,y)$ if $xy - yx = \lambda c$ with $q(c) = u$. The identity $(xx')y -\allowbreak{} y(xx') =\allowbreak{} x\,(x'y -\allowbreak{} yx') +\allowbreak{} (xy -\allowbreak{} yx)\,x'$ shows that if $u$ and $u'$ are values for $(x,y)$ and $(x',y)$, then $q(x)u' + u\,q(x')$ is a value for $(xx',y)$. For letters $\eta > \zeta$ the relation $G_{\eta,\zeta,\lambda}$ gives the value $\pi_<(\eta,\zeta)$. For $\eta < \zeta$ it gives $-\pi_<(\zeta,\eta)$, and for $\eta = \zeta$ the value is $0$. So on letters the value is $\pi_<\allowbreak{}(\eta,\zeta) -\allowbreak{} \pi_<\allowbreak{}(\zeta,\eta)$. Extend this letter by letter in both arguments. The defining formula of $\pi_<$ is the bi-derivation formula in the letters, so $\pi_<\allowbreak{}(\delta^I_<\allowbreak{},\delta^J_<\allowbreak{}) -\allowbreak{} \pi_<\allowbreak{}(\delta^J_<\allowbreak{},\delta^I_<\allowbreak{})$ is a value for $(\iota\delta^I_<,\iota\delta^J_<)$, and by linearity the same holds for all $a, b$. If $u = q(c)$, then $c -\allowbreak{} \iota(u)\in\ker q =\allowbreak{} \lambda B_\lambda$, which is the stated congruence. The value is unique exactly when $\lambda c = 0$ forces $q(c) = 0$, that is $c\in\lambda B_\lambda$; this is the condition for the first order data to be defined.
+
+(4) At $\lambda = 1$ the relations are those of \hyperref[prop:dist-presentation]{Proposition 5.2.2}, so evaluation maps $B^{\mathrm{pol}}_\lambda$ onto $\mathrm{Dist}(G)$ and sends $\delta^I_<$ to $\delta^I_<$, a basis of $\mathrm{Dist}(G)$. The kernel is found as in (2), with $\lambda - 1$ in place of $\lambda$. $\square$
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 6.2.9}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.2.9}]
   \label{prf:weak-deformation-family}
   \blockannot[drafted]{prf:weak-deformation-family}{}{leitner2005-formal-groups/commutative-approximation/weak-deformation-family-proof.md}
   \uses{prop:weak-deformation-family, prop:ug-first-order}
 We cannot in general show that $B_\lambda$ has a basis given by the $\{\delta^I_<\}$. However, as $\star_1$ is assumed to be filtered, an easy inductive argument shows that repeated application of the relation $G_{\eta,\zeta,\lambda}$ whenever the ordering $<$ is not preserved for adjacent $\eta$ and $\zeta$ in a word and of the relation $F_{\eta,\lambda}$ whenever $\eta^p$ appears in the word allows one to see that this set is a spanning set for $B_\lambda$. For the second assertion, we denote by $\star_\lambda$ the multiplication of $B_{\lambda,<}$, and $\cdot$ the multiplication in $C_x$. Then an argument completely analogous to that of \hyperref[prop:ug-first-order]{Proposition 3.2.3} shows that $\star_\lambda\equiv\allowbreak{}\cdot +\allowbreak{} \lambda\pi_<\allowbreak{} \pmod{\lambda^2}$, so that $\pi_<$ weakly integrates to $B_{\lambda,<}$ and is thus our desired strictly-non-commutative skewed-Poisson structure. The last two statements are clear. $\square$
 
 \begin{quote}
-\textbf{Erratum E6.18 (settled).} Several notations slip in this proof. "$\star_1$ is assumed to be filtered" refers to $\pi_<$ (filtered by Proposition 6.2.5), "$F_{\eta,\lambda}$" is $F_\eta$ (no $\lambda$ enters the $p$-power relation), and $B_\lambda$, $B_{\lambda,<}$ are the same algebra. In the relation $G_{\eta,\zeta,\lambda}$, $\pi_<(\eta,\zeta)$ is the element $\iota_<\pi(\eta,\zeta)$ of $TX$ while in (2) $\pi_<$ is the map on $C_x$ of Proposition 6.2.5; the two are related by $q$, which the proof does not say. More substantially: \hyperref[def:weak-deformation]{Definition 2.1.4} asks for a $k[[\lambda]]$-algebra and $B_\lambda$ is a $k[\lambda]$-algebra (one should complete), and since the proof cannot show that the $\delta^I_<$ form a basis, $B_\lambda$ may have $\lambda$-torsion, in which case the first order data is not well defined (erratum E2.6 to \hyperref[def:weak-deformation-data]{Definition 2.1.5}). The appeal to the proof of Proposition 3.2.3 inherits the gap recorded there. \textbf{Settled 2026-11-29 (delegated by the author):} The notational readings above are adopted, $B_\lambda$ is completed to a $k[[\lambda]]$-algebra, and the proposition is read under the no-$\lambda$-torsion hypothesis of the settlement of E2.6. The gap inherited from Proposition 3.2.3 is closed by the settlement of E3.8.
+\textbf{Erratum E6.18 (settled).} Several notations slip in this proof. "$\star_1$ is assumed to be filtered" refers to $\pi_<$ (filtered by Proposition 6.2.5), "$F_{\eta,\lambda}$" is $F_\eta$ (no $\lambda$ enters the $p$-power relation), and $B_\lambda$, $B_{\lambda,<}$ are the same algebra. In the relation $G_{\eta,\zeta,\lambda}$, $\pi_<(\eta,\zeta)$ is the element $\iota_<\pi(\eta,\zeta)$ of $TX$ while in (2) $\pi_<$ is the map on $C_x$ of Proposition 6.2.5; the two are related by $q$, which the proof does not say. More substantially: \hyperref[def:weak-deformation]{Definition 2.1.4} asks for a $k[[\lambda]]$-algebra and $B_\lambda$ is a $k[\lambda]$-algebra (one should complete), and since the proof cannot show that the $\delta^I_<$ form a basis, $B_\lambda$ may have $\lambda$-torsion, in which case the first order data is not well defined (erratum E2.6 to \hyperref[def:weak-deformation-data]{Definition 2.1.5}). The appeal to the proof of Proposition 3.2.3 inherits the gap recorded there. \textbf{Settled 2026-11-29 (delegated by the author):} The notational readings above are adopted, $B_\lambda$ is completed to a $k[[\lambda]]$-algebra, and the proposition is read under the no-$\lambda$-torsion hypothesis of the settlement of E2.6. The gap inherited from Proposition 3.2.3 is closed by the settlement of E3.8. \textbf{Revised 2026-12-22:} two points of this settlement are corrected. $B_\lambda$ is the quotient of $k[[\lambda]]\langle X\rangle$ and is \emph{not} completed, because in the completion the infinitely many $\delta^I_<$ no longer span. The first order data, being a commutator, is the antisymmetric bracket $\pi_<(a,b) - \pi_<(b,a)$, which agrees with $\pi_<$ on letters $\eta > \zeta$. The $\lambda$-torsion hypothesis is a real restriction: it fails for the affine group, see \hyperref[rem:erratum-e6-18-lean]{Erratum E6.18, formalised}.
 \end{quote}
 \end{proof}
 
@@ -1698,7 +1704,7 @@ If $i\le i_0$, in order that the pairing $\langle\ ,\ \rangle\ne 0$, we cannot h
 
 \phantomsection\label{rem:identify-gc}\begin{proposition}[{Proposition 6.2.13 (Integration)}]
   \label{prop:integration}
-  \blockannot[compiled]{prop:integration}{Leitner2005.skew_poisson_integrates}{leitner2005-formal-groups/commutative-approximation/integration.md}
+  \blockannot[compiled]{prop:integration}{Leitner2005.Thesis.DistIntegration.integration}{leitner2005-formal-groups/commutative-approximation/integration.md}
   \uses{def:spl1, rem:bialgebra-on-cx, lem:commutator-lemma, prop:cartier-duality}
 We are now ready for the converse.
 
@@ -1745,16 +1751,13 @@ form a $k$-basis of $D$, indexed like the basis of $\mathrm{Dist}(H) =\allowbrea
 
 \emph{Step 2: the coproduct descends.} This is the computation printed above. $\Delta$ is the algebra map $TX\to TX\otimes TX$ extending the coproducts of the $\mathrm{Dist}(H_i)$. It kills $F_\eta$ because $\mathrm{Dist}(H_i)$ is a sub-bialgebra, and it kills $G_{\eta,\zeta}$ by the displayed congruences together with strong multiplicativity.
 
-\emph{Step 3: the counit descends.} Let $\varepsilon$ be the algebra map $TX\to k$ with $\varepsilon(\eta) = 0$ for $\eta\in X$. It kills $F_\eta$, because $\varepsilon(R_<(\eta)) = 0$ in $\mathrm{Dist}(H_i)$. For $G_{\eta,\zeta}$ it remains to show that $c := \varepsilon\circ\tilde\star_1$ vanishes on $X\times X$.
+\emph{Step 3: the counit.} Let $\varepsilon\colon D\to k$ be the linear map with $\varepsilon(\delta_I) = 1$ for $I = 0$ and $0$ otherwise, in the basis of Step 1. By the formula for $\Delta(\delta_I)$ in Step 4, which does not use $\varepsilon$, it is a counit for $\Delta$. It is also multiplicative, with no further condition on $\star_1$. Put $m(A,B) =\allowbreak{} \varepsilon(\delta_A\delta_B)$. Since $\varepsilon =\allowbreak{} (\varepsilon\otimes\varepsilon)\circ\Delta$ and $\Delta$ is multiplicative,
 
-\begin{itemize}
-  \item By the bi-derivation law, $c(ab, z) =\allowbreak{} \varepsilon(a)\,c(b,z) +\allowbreak{} c(a,z)\,\varepsilon(b)$, and likewise in the second slot. So $c$ vanishes whenever one argument is a product of two elements of the augmentation ideal.
-  \item Apply $\varepsilon\otimes\varepsilon$ to strong multiplicativity, with $\Delta\eta =\allowbreak{} \eta\otimes1 +\allowbreak{} 1\otimes\eta +\allowbreak{} \sum\eta'\otimes\eta''$ and likewise for $\zeta$, the sum running over the proper splittings. The terms $\star_1\otimes\cdot$ and $\cdot\otimes\star_1$ each give $c(\eta,\zeta)$, so $c(\eta,\zeta) =\allowbreak{} 2c(\eta,\zeta) +\allowbreak{} \sum c(\eta',\zeta')\,c(\eta'',\zeta'')$, that is, $c(\eta,\zeta) =\allowbreak{} -\sum c(\eta',\zeta')\,c(\eta'',\zeta'')$.
-  \item The $\eta',\eta''$ in proper splittings are divided powers $\delta_{x_i^a}$ with $0 < a < p^r$. By Proposition 5.2.2 these are polynomials without constant term in the letters of degree below $p^r$.
-  \item Induct on $\deg\eta + \deg\zeta$. For letters of degree $1$ (the primitive $\delta_{x_i}$) the sum is empty and $c = 0$. In the inductive step, each $c(\eta',\zeta')$ is, by the first point, a combination of values of $c$ on letters of lower degree, so it vanishes. Hence $c(\eta,\zeta) = 0$.
-\end{itemize}
+\[
+m(A,B) = \sum_{A'+A''=A,\ B'+B''=B} m(A',B')\,m(A'',B'').
+\]
 
-So $D$ is a bialgebra with counit $\varepsilon$.
+We show that $m(A,B) = 0$ when $A$ and $B$ are not both $0$, by induction on $\vert A\vert  + \vert B\vert $. If one of $A$, $B$ is $0$, this is the definition of $\varepsilon$. Otherwise the terms with $(A',B') = (0,0)$ and with $(A'',B'') = (0,0)$ each give $m(A,B)$, and every other term vanishes by induction. So $m(A,B) = 2\,m(A,B)$, that is, $m(A,B) = 0$. Hence $D$ is a bialgebra with counit $\varepsilon$.
 
 \emph{Step 4: the divided power sequence.} $\Delta$ is an algebra map and $\Delta(\delta_{x_i^a}) =\allowbreak{} \sum_{b+c=a}\delta_{x_i^b}\otimes\delta_{x_i^c}$ in the sub-bialgebra $\mathrm{Dist}(H_i)$. So
 
@@ -1778,12 +1781,12 @@ Suppose that $G$ is a 1-geometric formal group with a generating family $H_i\hoo
 
 \begin{proposition}[{Proposition 6.3.1 (Change of coordinates)}]
   \label{prop:change-of-coordinates}
-  \blockannot[drafted]{prop:change-of-coordinates}{}{leitner2005-formal-groups/commutative-approximation/change-of-coordinates.md}
+  \blockannot[compiled]{prop:change-of-coordinates}{Leitner2005.Thesis.DistMorphism.change_of_coordinates}{leitner2005-formal-groups/commutative-approximation/change-of-coordinates.md}
   \uses{prop:skew-poisson-from-group, rem:tensor-decomposition, lem:commutator-lemma}
 \textbf{Proposition 6.3.1.} Let $G$ be 1-geometric with a generating family $(H_i\hookrightarrow G)$ of one parameter subgroups. Let $x$ and $y$ be a choice of geometric coordinate systems for $G$ such that $x_i$ and $y_i$ are coordinates for $H_i$. Impose an ordering $H_1 < \dots < H_n$ on our generating family of one parameter subgroups. We then have an induced ordering on the coordinate systems $x_< = \{x_1 < \dots < x_n\}$ and $y_< = \{y_1 < \dots < y_n\}$. Consider the associated skew-Poisson structures $\pi_{x_<}$ and $\pi_{y_<}$ on $C_x$ and $C_y$. Then there is an induced isomorphism of $k$-DVPS-bialgebras $f\colon\mathrm{Dist}(H_{x_<})\to\allowbreak{}\mathrm{Dist}(H_{y_<})$ which is skew-Poisson.
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 6.3.1}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.3.1}]
   \label{prf:change-of-coordinates}
   \blockannot[drafted]{prf:change-of-coordinates}{}{leitner2005-formal-groups/commutative-approximation/change-of-coordinates-proof.md}
   \uses{prop:change-of-coordinates, lem:commutator-lemma}
@@ -1816,12 +1819,12 @@ so that the induced map $f$ is skew-Poisson. $\square$
 
 \begin{proposition}[{Proposition 6.3.2 (Morphisms of SPL1 integrate)}]
   \label{prop:spl1-to-fg1}
-  \blockannot[drafted]{prop:spl1-to-fg1}{}{leitner2005-formal-groups/commutative-approximation/spl1-to-fg1.md}
+  \blockannot[compiled]{prop:spl1-to-fg1}{Leitner2005.Thesis.DistMorphism.spl1_to_fg1}{leitner2005-formal-groups/commutative-approximation/spl1-to-fg1.md}
   \uses{def:spl1, def:fg1, prop:integration, lem:commutator-lemma}
 \textbf{Proposition 6.3.2.} Let $F\colon(\mathrm{Dist}(\prod_i H_i), x, \pi_<\allowbreak{})\to\allowbreak{}(\mathrm{Dist}(\prod_j H'_j), x', \pi_{<'})$ be a morphism of SPL1. Denote by $G$ and $G'$ the formal groups obtained respectively by \hyperref[prop:integration]{Proposition 6.2.13}. Then $F$ induces a formal group homomorphism $F\colon G\to G'$ such that $F\colon(G, \{H_i\})\to\allowbreak{}(G', \{H'_j\})$ is a morphism of FG1.
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 6.3.2}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.3.2}]
   \label{prf:spl1-to-fg1}
   \blockannot[drafted]{prf:spl1-to-fg1}{}{leitner2005-formal-groups/commutative-approximation/spl1-to-fg1-proof.md}
   \uses{prop:spl1-to-fg1, lem:commutator-lemma}
@@ -1833,13 +1836,15 @@ We take $X$ and $X'$ corresponding to $x$ and $x'$ as usual. Then the map $X\hoo
 and by the assumption that $F$ was skew-Poisson, we have $\tilde F(\eta\zeta -\allowbreak{} \zeta\eta)\equiv\allowbreak{}\tilde\pi_{<'}(F(\eta), F(\zeta))\equiv\allowbreak{} F\circ\tilde\pi_<\allowbreak{}(\eta,\zeta) \pmod{I'}$, so that $\tilde F$ vanishes on $G_{\eta,\zeta}$. The vanishing of $\tilde F$ on $F_\eta$ follows from the fact that $\tilde F(\delta_{x_i^{p^r}})$ may be expressed as a sum of products of terms of the form $\delta_{x'^{p^s}_{j_i}}$, so that $\tilde F$ restricts to $\tilde F\colon X_i\to X'_{j_i}$ and the quotient here corresponds to the morphism of bialgebras $F_i\colon\mathrm{Dist}(H_i)\to\allowbreak{}\mathrm{Dist}(H'_{j_i})$. $\square$
 
 \begin{quote}
-\textbf{Erratum E6.26.} "$\tilde F\colon X_i\to X'_{j_i}$" should be $\tilde F\colon TX_i\to TX'_{j_i}$: $\tilde F$ sends a generator to a polynomial in the generators of $X'_{j_i}$, not to a generator. Gap: the proof shows $\tilde F$ descends to an algebra map $D\to D'$; that it is a bialgebra map (so that, by Cartier duality, it is a homomorphism $G\to G'$) and that the induced squares with the $H_i$ commute are not written, though they follow from the $F_i$ being bialgebra maps.
+\textbf{Erratum E6.26.} "$\tilde F\colon X_i\to X'_{j_i}$" should be $\tilde F\colon TX_i\to TX'_{j_i}$: $\tilde F$ sends a generator to a polynomial in the generators of $X'_{j_i}$, not to a generator. Gap: the proof shows $\tilde F$ descends to an algebra map $D\to D'$; that it is a bialgebra map (so that, by Cartier duality, it is a homomorphism $G\to G'$) and that the induced squares with the $H_i$ commute are not written, though they follow from the $F_i$ being bialgebra maps. \textbf{Closed 2026-12-22:} the missing steps are written out after the proof and checked in Lean.
 \end{quote}
+
+\textbf{The gap closed (this edition).} Let $\Psi\colon\mathrm{Dist}(G)\to\allowbreak{}\mathrm{Dist}(G')$ be the algebra map $D\to D'$ just obtained. On $\mathrm{Dist}(H_i)$ it is $F_i$: both are multiplicative there and agree on the letters $\delta_{x_i^{p^r}}$, whose products span $\mathrm{Dist}(H_i)$. The two maps $\Delta\circ\Psi$ and $(\Psi\otimes\Psi)\circ\Delta$ are algebra maps on $\mathrm{Dist}(G)$, so it is enough to compare them on letters. There $\Delta\delta_{x_i^m} =\allowbreak{} \sum_{a+b=m}\delta_{x_i^a}\otimes\delta_{x_i^b}$ lies in $\mathrm{Dist}(H_i)\otimes\mathrm{Dist}(H_i)$, where $\Psi = F_i$ respects $\Delta$. The counits are compared the same way. So $\Psi$ is a bialgebra map, and by Cartier duality it is $\varphi_*$ for one homomorphism $\varphi\colon G\to G'$, with $\varphi_j =\allowbreak{} \sum_I\langle\Psi(\delta_{x^I}), x'_j\rangle\,x^I$. Since $\Psi = F_i$ on $\mathrm{Dist}(H_i)$, the restriction of $\varphi$ to $H_i$ is $F_i$, which is the commutative square. $\square$
 \end{proof}
 
 \begin{proposition}[{Proposition 6.3.3 (Morphisms of FG1 give morphisms of SPL1)}]
   \label{prop:morphism-to-skew-poisson}
-  \blockannot[drafted]{prop:morphism-to-skew-poisson}{}{leitner2005-formal-groups/commutative-approximation/fg1-to-spl1.md}
+  \blockannot[compiled]{prop:morphism-to-skew-poisson}{Leitner2005.Thesis.DistMorphism.morphism_to_skew_poisson}{leitner2005-formal-groups/commutative-approximation/fg1-to-spl1.md}
   \uses{def:fg1, def:spl1, prop:change-of-coordinates, lem:commutator-lemma}
 \textbf{Proposition 6.3.3.} Let $F\colon(G, \{H_i\})\to(G' \{H'_j\})$ be a morphism of FG1. Let $H_1 < \dots < H_n$ and $H'_1 <' \dots <' H'_{n'}$ be a choice of a compatible ordering relative to a choice of $j_i$ such that the square formed by $F_0\colon G\to G'$, $F_i\colon H_i\to H'_{j_i}$ and the inclusions commutes. Let $x_i$ (respectively $y_j$) be a choice of coordinates for the $H_i$ (respectively $H'_j$). Then we have an induced morphism of SPL1
 
@@ -1848,7 +1853,7 @@ and by the assumption that $F$ was skew-Poisson, we have $\tilde F(\eta\zeta -\a
 \]
 \end{proposition}
 
-\begin{proof}[{Proof of Proposition 6.3.3}]
+\begin{proof}[{Proof (Lean verified): Proof of Proposition 6.3.3}]
   \label{prf:morphism-to-skew-poisson}
   \blockannot[drafted]{prf:morphism-to-skew-poisson}{}{leitner2005-formal-groups/commutative-approximation/fg1-to-spl1-proof.md}
   \uses{prop:morphism-to-skew-poisson, prop:change-of-coordinates}
@@ -1858,9 +1863,9 @@ Denote $X =\allowbreak{} \{\delta_{x_i^{p^r}} \mid 1\le\allowbreak{} i\le\allowb
 \textbf{Erratum E6.27.} Typographical: a comma is missing in "$(G'\{H'_j\})$"; in $X_i$ the index is $s\ge 0$, and in $Y$ the range is $1\le j\le n'$.
 \end{quote}
 
-\textbf{Proof (this edition).} Order $X$ by $\delta_{x_i^{p^r}} <\allowbreak{} \delta_{x_{i'}^{p^{r'}}}$ when $(i, r) < (i', r')$ lexicographically, and $Y$ likewise. The map $\tilde F\colon TX\to TY$ is the algebra map sending a letter $\eta\in X_i$ to $\iota_{<'}F_i(\eta)$, a combination of words in the letters $Y_{j_i}$ of $H'_{j_i}$ alone. It carries $I$ into $I'$: this is the statement that $F$ descends, proved above. It remains to check the skew-Poisson identity $\tilde\star'_1(\tilde F a,\tilde F b)\equiv\allowbreak{}\tilde F\,\tilde\star_1(a, b) \pmod{I'}$ for all $a, b\in TX$ (Definition 6.1.5, read modulo the ideals as in erratum E6.7).
+\textbf{Proof (this edition).} Order $X$ by $\delta_{x_i^{p^r}} <\allowbreak{} \delta_{x_{i'}^{p^{r'}}}$ when $(i, r) < (i', r')$ lexicographically, and $Y$ likewise. The map $\tilde F\colon TX\to TY$ is the algebra map sending a letter $\eta\in X_i$ to $\iota_{<'}F_i(\eta)$, a combination of words in the letters $Y_{j_i}$ of $H'_{j_i}$ alone. It carries $I$ into $I'$: this is the statement that $F$ descends, proved above. It remains to check the skew-Poisson identity $\tilde\star'_1(\tilde F\eta,\tilde F\zeta)\equiv\allowbreak{}\tilde F\,\star_1(\eta,\zeta) \pmod{I'}$ (Definition 6.1.5, read modulo the ideals as in erratum E6.7).
 
-\emph{Reduction to letters.} For fixed $b$, both $a\mapsto\allowbreak{}\tilde\star'_1(\tilde F a,\tilde F b)$ and $a\mapsto\allowbreak{}\tilde F\,\tilde\star_1(a, b)$ obey the left-slot law along the algebra map $\tilde F$: for instance, $\tilde\star'_1(\tilde F(a_1a_2),\tilde F b) =\allowbreak{} \tilde F a_1\,\tilde\star'_1(\tilde F a_2,\tilde F b) +\allowbreak{} \tilde\star'_1(\tilde F a_1,\tilde F b)\,\tilde F a_2$, and the same for the other side, since $\tilde\star_1$ is a bi-derivation and $\tilde F$ is multiplicative. The same holds in the second slot. Both sides vanish on constants, so it suffices to check the identity for letters $\eta,\zeta\in X$.
+\emph{The condition is on letters.} The free algebra $TX$ is not commutative, and there the two Leibniz rules, applied in either order, give $\tilde\star_1(ab, cd)$ two values, which differ by $[a,c]\,\tilde\star_1(b,d) -\allowbreak{} \tilde\star_1(a,c)\,[b,d]$. So the extension of $\star_1$ to $TX$ is fixed only once an order is chosen: here the second slot is expanded first, then the first. The skew-Poisson condition is therefore read on letters $\eta,\zeta\in X$, where nothing is chosen on the right side (erratum E6.7). On the left side the two orders agree modulo $I'$ in the case $i > i'$ below, by Lemma 6.2.6, and both give $0$ in the other cases. This is the form that \hyperref[prop:spl1-to-fg1]{Proposition 6.3.2} uses.
 
 \emph{Letters.} Let $\eta\in X_i$ and $\zeta\in X_{i'}$.
 
@@ -2049,7 +2054,7 @@ E6.5. \hyperref[def:fgl1]{Definition 6.1.4 (The category FGL1)}: "over $G$" shou
 
 E6.6 \emph{(settled)}. \hyperref[def:fgl1]{Definition 6.1.4 (The category FGL1)}: The morphisms of FGL1 make no reference to the coordinate systems $x_<$ and $x'_{<'}$, so two objects differing only in their coordinates are isomorphic through the identity. That is consistent with \hyperref[prop:change-of-coordinates]{Proposition 6.3.1} (a change of coordinates gives an isomorphism in SPL1) but means FGL1 is equivalent to the category of ordered objects of FG1; the author may want to say so. \textbf{Settled 2026-11-29 (delegated by the author):} Definition 6.1.4 is kept, with the added remark that FGL1 is equivalent to the category of ordered objects of FG1.
 
-E6.7. \hyperref[def:spl1]{Definition 6.1.5 (The category SPL1)}: The cross-references are truncated: in item 1 "(Def. 1)" is \hyperref[def:skew-poisson]{Definition 6.2.4}, 6.2.4.1; in item 2 "(Def. 1)" is \hyperref[def:first-order-conditions]{Definition 3.2.4}, 3.2.4.1; in item 3 "(Def. 2)" is 6.2.4.2 (the corrected notion, not 3.2.4.2); in item 4 "(Def. 3)" is 3.2.4.3. Item 5 refers forward to (6.2.7.1) in \hyperref[rem:strong-multiplicativity-descends]{Remark 6.2.7}, which is an identity on $X\times X$ only. The index sets are $\{1,\dots,n\}$ and $\{1,\dots,n'\}$, written $I$ and $J$ in the morphisms. The skew-Poisson condition is to hold modulo the ideals $I$, $I'$ of \hyperref[prop:integration]{Proposition 6.2.13}, which is how it is used in \hyperref[prop:spl1-to-fg1]{Proposition 6.3.2}.
+E6.7. \hyperref[def:spl1]{Definition 6.1.5 (The category SPL1)}: The cross-references are truncated: in item 1 "(Def. 1)" is \hyperref[def:skew-poisson]{Definition 6.2.4}, 6.2.4.1; in item 2 "(Def. 1)" is \hyperref[def:first-order-conditions]{Definition 3.2.4}, 3.2.4.1; in item 3 "(Def. 2)" is 6.2.4.2 (the corrected notion, not 3.2.4.2); in item 4 "(Def. 3)" is 3.2.4.3. Item 5 refers forward to (6.2.7.1) in \hyperref[rem:strong-multiplicativity-descends]{Remark 6.2.7}, which is an identity on $X\times X$ only. The index sets are $\{1,\dots,n\}$ and $\{1,\dots,n'\}$, written $I$ and $J$ in the morphisms. The skew-Poisson condition is to hold modulo the ideals $I$, $I'$ of \hyperref[prop:integration]{Proposition 6.2.13}, which is how it is used in \hyperref[prop:spl1-to-fg1]{Proposition 6.3.2}. \textbf{Added 2026-12-22:} it is to hold for letters $\eta,\zeta\in X$, not for all of $TX\otimes TX$: on the free algebra $TX$ the extension of $\star_1$ depends on the order in which the two Leibniz rules are applied. The letters are all that Proposition 6.3.2 uses.
 
 E6.8. \hyperref[rem:no-biderivation]{Remark 6.2.1 (No bi-derivation respects $p$-powers)}: In (6.2.1.1.1) the bi-derivation law gives $p\,\eta^{p-1}\pi(\eta,\zeta)$, not $p!\,\eta^{p-1}\pi(\eta,\zeta)$, and the last term $\pi(R_\eta, g)$ should be $\pi(R_\eta,\zeta)$. Both coefficients vanish in characteristic $p$, so the conclusion, $\pi(R_\eta,\zeta) = 0$, is unchanged.
 
@@ -2071,7 +2076,7 @@ E6.16. \hyperref[rem:strong-multiplicativity-descends]{Remark 6.2.7 (Strong mult
 
 E6.17. \hyperref[rem:s-polynomials-revisited]{Remark 6.2.8 (The S-polynomials via $\tilde\pi_<$)}: "(Rmk. 1)" is \hyperref[rem:s-polynomials]{Remark 5.2.3}, 5.2.3.1. The two expressions agree with the last lines of $S_2$ (as corrected there) and $S_2'$ in Remark 5.2.3 after $\eta R_<\allowbreak{}(\zeta) -\allowbreak{} R_<\allowbreak{}(\zeta)\eta\equiv\allowbreak{}\tilde\pi_<\allowbreak{}(\eta, R_<\allowbreak{}(\zeta))$ and $R_<\allowbreak{}(\eta)\zeta -\allowbreak{} \zeta R_<\allowbreak{}(\eta)\equiv\allowbreak{}\tilde\pi_<\allowbreak{}(R_<\allowbreak{}(\eta),\zeta)$ by Lemma 6.2.6; the equalities are modulo $I$. For $i = j$ the vanishing is also modulo $I$ ($\pi_<$ vanishes on $X_i\times X_i$ and the letters of $X_i$ commute modulo $I$).
 
-E6.18 \emph{(settled)}. \hyperref[prf:weak-deformation-family]{Proof of Proposition 6.2.9}: Several notations slip in this proof. "$\star_1$ is assumed to be filtered" refers to $\pi_<$ (filtered by Proposition 6.2.5), "$F_{\eta,\lambda}$" is $F_\eta$ (no $\lambda$ enters the $p$-power relation), and $B_\lambda$, $B_{\lambda,<}$ are the same algebra. In the relation $G_{\eta,\zeta,\lambda}$, $\pi_<(\eta,\zeta)$ is the element $\iota_<\pi(\eta,\zeta)$ of $TX$ while in (2) $\pi_<$ is the map on $C_x$ of Proposition 6.2.5; the two are related by $q$, which the proof does not say. More substantially: \hyperref[def:weak-deformation]{Definition 2.1.4} asks for a $k[[\lambda]]$-algebra and $B_\lambda$ is a $k[\lambda]$-algebra (one should complete), and since the proof cannot show that the $\delta^I_<$ form a basis, $B_\lambda$ may have $\lambda$-torsion, in which case the first order data is not well defined (erratum E2.6 to \hyperref[def:weak-deformation-data]{Definition 2.1.5}). The appeal to the proof of Proposition 3.2.3 inherits the gap recorded there. \textbf{Settled 2026-11-29 (delegated by the author):} The notational readings above are adopted, $B_\lambda$ is completed to a $k[[\lambda]]$-algebra, and the proposition is read under the no-$\lambda$-torsion hypothesis of the settlement of E2.6. The gap inherited from Proposition 3.2.3 is closed by the settlement of E3.8.
+E6.18 \emph{(settled)}. \hyperref[prf:weak-deformation-family]{Proof of Proposition 6.2.9}: Several notations slip in this proof. "$\star_1$ is assumed to be filtered" refers to $\pi_<$ (filtered by Proposition 6.2.5), "$F_{\eta,\lambda}$" is $F_\eta$ (no $\lambda$ enters the $p$-power relation), and $B_\lambda$, $B_{\lambda,<}$ are the same algebra. In the relation $G_{\eta,\zeta,\lambda}$, $\pi_<(\eta,\zeta)$ is the element $\iota_<\pi(\eta,\zeta)$ of $TX$ while in (2) $\pi_<$ is the map on $C_x$ of Proposition 6.2.5; the two are related by $q$, which the proof does not say. More substantially: \hyperref[def:weak-deformation]{Definition 2.1.4} asks for a $k[[\lambda]]$-algebra and $B_\lambda$ is a $k[\lambda]$-algebra (one should complete), and since the proof cannot show that the $\delta^I_<$ form a basis, $B_\lambda$ may have $\lambda$-torsion, in which case the first order data is not well defined (erratum E2.6 to \hyperref[def:weak-deformation-data]{Definition 2.1.5}). The appeal to the proof of Proposition 3.2.3 inherits the gap recorded there. \textbf{Settled 2026-11-29 (delegated by the author):} The notational readings above are adopted, $B_\lambda$ is completed to a $k[[\lambda]]$-algebra, and the proposition is read under the no-$\lambda$-torsion hypothesis of the settlement of E2.6. The gap inherited from Proposition 3.2.3 is closed by the settlement of E3.8. \textbf{Revised 2026-12-22:} two points of this settlement are corrected. $B_\lambda$ is the quotient of $k[[\lambda]]\langle X\rangle$ and is \emph{not} completed, because in the completion the infinitely many $\delta^I_<$ no longer span. The first order data, being a commutator, is the antisymmetric bracket $\pi_<(a,b) - \pi_<(b,a)$, which agrees with $\pi_<$ on letters $\eta > \zeta$. The $\lambda$-torsion hypothesis is a real restriction: it fails for the affine group, see \hyperref[rem:erratum-e6-18-lean]{Erratum E6.18, formalised}.
 
 E6.19. \hyperref[rem:bialgebra-on-cx]{Remark 6.2.10 (Bialgebra and DVPS structure on $C_x$)}: "(Rmk. 1)" is \hyperref[rem:change-of-basis-remarks]{Remark 5.1.4}, 5.1.4.1. Typographical: "(Eqn. 6.2.10.2.1) it is already expressed". The step "$\Delta(\delta_I) =\allowbreak{} \sum_{A+B=I}\delta_A\otimes\delta_B$ on $C_x$" also uses that in $\mathrm{Dist}(G)$ the additive basis element $\delta_I$ is the ordered product $\delta_{x_1^{I_1}}\star\dots\star\delta_{x_n^{I_n}}$, which holds because the coordinates come from the product map $\prod_i H_i\to G$ of \hyperref[def:one-geometric]{Definition 6.1.1}; the thesis does not say this.
 
@@ -2087,7 +2092,7 @@ E6.24. \hyperref[prf:change-of-coordinates]{Proof of Proposition 6.3.1}: The sec
 
 E6.25 \emph{(settled)}. \hyperref[prf:change-of-coordinates]{Proof of Proposition 6.3.1}: The coefficient formula reads $\langle\delta_{x_i^{p^r}}, \varphi_i(x_i^m)\rangle$. The transpose of the coordinate change pairs with powers of the new coordinate, $y_i^m = \varphi_i(x_i)^m$, so the formula should presumably read $\langle\delta_{x_i^{p^r}}, \varphi_i(x_i)^m\rangle$. Also, $f$ is defined on $\mathrm{Dist}(H_{x_<})$ but applied to products $\eta\star\zeta$ in $\mathrm{Dist}(G)$; the proof treats $f$ as the identity of $\mathrm{Dist}(G)$ rewritten in the $y$-basis, which should be said. \textbf{Settled 2026-11-29 (delegated by the author):} The formula is corrected to $\langle\delta_{x_i^{p^r}}, \varphi_i(x_i)^m\rangle$, and $f$ is read as the identity of $\mathrm{Dist}(G)$ written in the $y$-basis.
 
-E6.26. \hyperref[prf:spl1-to-fg1]{Proof of Proposition 6.3.2}: "$\tilde F\colon X_i\to X'_{j_i}$" should be $\tilde F\colon TX_i\to TX'_{j_i}$: $\tilde F$ sends a generator to a polynomial in the generators of $X'_{j_i}$, not to a generator. Gap: the proof shows $\tilde F$ descends to an algebra map $D\to D'$; that it is a bialgebra map (so that, by Cartier duality, it is a homomorphism $G\to G'$) and that the induced squares with the $H_i$ commute are not written, though they follow from the $F_i$ being bialgebra maps.
+E6.26. \hyperref[prf:spl1-to-fg1]{Proof of Proposition 6.3.2}: "$\tilde F\colon X_i\to X'_{j_i}$" should be $\tilde F\colon TX_i\to TX'_{j_i}$: $\tilde F$ sends a generator to a polynomial in the generators of $X'_{j_i}$, not to a generator. Gap: the proof shows $\tilde F$ descends to an algebra map $D\to D'$; that it is a bialgebra map (so that, by Cartier duality, it is a homomorphism $G\to G'$) and that the induced squares with the $H_i$ commute are not written, though they follow from the $F_i$ being bialgebra maps. \textbf{Closed 2026-12-22:} the missing steps are written out after the proof and checked in Lean.
 
 E6.27. \hyperref[prf:morphism-to-skew-poisson]{Proof of Proposition 6.3.3}: Typographical: a comma is missing in "$(G'\{H'_j\})$"; in $X_i$ the index is $s\ge 0$, and in $Y$ the range is $1\le j\le n'$.
 
@@ -2109,7 +2114,7 @@ E7.3. \hyperref[p-adic-lift]{Lifting to $\mathbb{Z}_p$}: The reference "(c.f. [5
 
 E7.4 \emph{(settled)}. \hyperref[p-adic-lift]{Lifting to $\mathbb{Z}_p$}: The coefficient $p!$ in $F'_\eta$. Over $\mathbb{Z}_p$ the product $\delta_{x^{p^r}}^{\,p}$ in the additive basis has leading coefficient $(p^{r+1})!/((p^r)!)^p$ (compare the erratum to \hyperref[rem:multiplicative-basis-setup]{Remark 5.1.1}). By Legendre's formula this has $p$-adic valuation exactly $1$, as $p!$ has, so the two differ by a unit of $\mathbb{Z}_p$; the relation is right "of the form" stated only after that unit is absorbed into $R_\eta$. The height formula is quoted without proof and depends on the normalisation of the coordinate $x_i$; the editor has not checked it against Dieudonné III.6.2. \textbf{Settled 2026-11-29 (delegated by the author):} The unit is absorbed into $R_\eta$, so the relation holds in the form stated. The height formula is kept as a citation of Dieudonné III.6.2 and is not checked here.
 
-\phantomsection\label{sec:errata-formalised}\phantomsection\label{rem:erratum-e2-6-lean}\phantomsection\label{rem:erratum-e2-7-lean}\phantomsection\label{rem:erratum-e4-2-lean}\phantomsection\label{rem:erratum-e5-9-lean}\phantomsection\label{rem:erratum-e6-8-lean}\phantomsection\label{rem:erratum-e6-28-lean}\phantomsection\label{rem:erratum-e6-29-lean}\phantomsection\label{rem:erratum-e6-30-lean} 
+\phantomsection\label{sec:errata-formalised}\phantomsection\label{rem:erratum-e2-6-lean}\phantomsection\label{rem:erratum-e2-7-lean}\phantomsection\label{rem:erratum-e4-2-lean}\phantomsection\label{rem:erratum-e5-9-lean}\phantomsection\label{rem:erratum-e6-8-lean}\phantomsection\label{rem:erratum-e6-18-lean}\phantomsection\label{rem:erratum-e6-28-lean}\phantomsection\label{rem:erratum-e6-29-lean}\phantomsection\label{rem:erratum-e6-30-lean} 
 \clearpage
 \chapter*{References}
 \addcontentsline{toc}{chapter}{References}

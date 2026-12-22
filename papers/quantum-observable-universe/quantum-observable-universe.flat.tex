@@ -339,7 +339,7 @@
 
 \title{The Mechanics, Elements, and Empirics of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/c7b77f9d952f9f93209c242c19478af9d24b1274}{\texttt{c7b77f9d9}})}
+\date{2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/f1c6236e0dfe2ddc699df6cc54f1212647f6dcde}{\texttt{f1c6236e0}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics, Elements, and Empirics of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/c7b77f9d952f9f93209c242c19478af9d24b1274}{\texttt{c7b77f9d9}})}
+{\large 2026-12-22 (commit \href{https://github.com/litlfred/qou/commit/f1c6236e0dfe2ddc699df6cc54f1212647f6dcde}{\texttt{f1c6236e0}})}
 \end{center}
 
 \vspace{0.8em}
@@ -12335,7 +12335,35 @@ The four degenerations are of two kinds. Items 1 and 4 are limits of explicit fu
 The identification of $\mathcal{L}(A_q)$ with the canonical ring of the classical Bring's curve, and the descent of self-duality to Serre duality, lie outside the theorem and remain open. $\square$
 \end{proof}
 
-\phantomsection\label{rem:quantum-gap-collapse-serre-duality}\begin{definition}[{The classical limit obstruction of a quantum universe}]
+\phantomsection\label{rem:quantum-gap-collapse-serre-duality}\begin{conjecture}[{The classical limit of the aether algebra is the canonical ring of Bring's curve, with Gorenstein duality}]
+  \label{conj:aether-classical-limit-canonical-ring}
+  \blockannot[drafted]{conj:aether-classical-limit-canonical-ring}{}{quantum-observable-universe/lifting-and-descent/aether-classical-limit-canonical-ring.md}
+  \uses{def:classical-limit-functor, thm:quantum-gap-collapse, rem:quantum-gap-collapse-serre-duality}
+\emph{Let $A_q$ be the \refterm{aether} algebra and $\mathcal{L}$ the \refterm{classical-limit-functor}{classical limit functor}. Let $\mathcal{B}_{\mathrm{cl}}$ be the classical Bring's curve, with canonical sheaf $\omega$ and canonical ring}
+
+\[
+  R \;=\; \bigoplus_{k \ge 0} H^0(\mathcal{B}_{\mathrm{cl}}, \omega^{\otimes k}).
+\]
+
+\emph{Then:}
+
+\begin{enumerate}
+  \item \emph{$\mathcal{L}(A_q) \cong R$ as graded algebras.}
+  \item \emph{The dualising complex $\omega^\bullet_{A_q}$ specialises at $q = 1$ to the graded canonical module $\omega_R$, and the self-duality $A_q \simeq \omega^\bullet_{A_q}$ specialises to the Gorenstein duality $\omega_R \cong R(1)$.}
+\end{enumerate}
+
+\textbf{What is known.} The target side is classical. $R$ is the coordinate ring of the canonical model of $\mathcal{B}_{\mathrm{cl}}$, the complete intersection of a quadric and a cubic in $\mathbb{P}^3$ \cite{edge1978, hartshorne-1977}, and $\omega_R \cong R(1)$ is the graded form of Serre duality \cite{goto-watanabe-1978}. \hyperref[rem:quantum-gap-collapse-serre-duality]{The remark on the classical limit and Serre duality} checks the Hilbert function of $R$ against Riemann–Roch. \hyperref[thm:quantum-gap-collapse]{The collapse theorem} proves four degenerations of $\mathcal{L}$, but it says nothing about $\mathcal{L}(A_q)$.
+
+\textbf{What is open.} There are three open steps:
+
+\begin{itemize}
+  \item a definition of $\mathcal{L}$ on the object $A_q$ itself;
+  \item an isomorphism $A_q/(q-1) \cong R$ of graded algebras;
+  \item the specialisation of $\omega^\bullet_{A_q}$ at $q = 1$.
+\end{itemize}
+\end{conjecture}
+
+\begin{definition}[{The classical limit obstruction of a quantum universe}]
   \label{def:classical-limit-obstruction}
   \blockannot[compiled]{def:classical-limit-obstruction}{QOU.ClassicalLimitObstruction}{quantum-observable-universe/lifting-and-descent/classical-limit-obstruction.md}
   \uses{def:hochschild-homology, def:classical-limit-functor, def:quantum-characteristic-classes}
@@ -23957,7 +23985,7 @@ The proof transports traces, not representations. At a root of unity the Knizhni
 \chi^\lambda(I) \;=\; \sum_{p} \mathrm{tr}\,A_p(I).
 \]
 
-Grouping the $c^\lambda_{\mu,\nu}$ blocks that share the pair $(\mu, \nu)$ gives the operator-valued coefficient $A^\lambda_{\mu,\nu}(I) =\allowbreak{} \bigl(A_{(\mu,\nu,k)}(I)\bigr)_k \in \mathrm{End}(V_\mu \otimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}$, and the identity reads $\mathrm{tr}\,\rho_\lambda(\beta_1 I \beta_2) =\allowbreak{} \sum_{\mu \vdash n,\, \nu \vdash m} \mathrm{tr}\bigl(A^\lambda_{\mu,\nu}(I)\cdot(\rho_\mu(\beta_1)\otimes\rho_\nu(\beta_2))\bigr)$, the trace taken summand by summand. The hypothesis is the branching rule. Over a field and at generic $q$, the Hoefsmit seminormal module $V_\lambda$ \cite{hoefsmit1974} restricts to $H_n(q) \otimes H_m(q)$ as $\bigoplus_{\mu,\nu} (V_\mu \boxtimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}$, with $c^\lambda_{\mu,\nu}$ the Littlewood–Richardson coefficients \cite[(2.3), Thm. 2.4]{halverson_ram_1998}, \cite{geckpfeiffer2000}, and a basis adapted to this decomposition is a branched basis.
+Grouping the $c^\lambda_{\mu,\nu}$ blocks that share the pair $(\mu, \nu)$ gives the operator-valued coefficient $A^\lambda_{\mu,\nu}(I) =\allowbreak{} \bigl(A_{(\mu,\nu,k)}(I)\bigr)_k \in \mathrm{End}(V_\mu \otimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}$, and the identity reads $\mathrm{tr}\,\rho_\lambda(\beta_1 I \beta_2) =\allowbreak{} \sum_{\mu \vdash n,\, \nu \vdash m} \mathrm{tr}\bigl(A^\lambda_{\mu,\nu}(I)\cdot(\rho_\mu(\beta_1)\otimes\rho_\nu(\beta_2))\bigr)$, the trace taken summand by summand. The hypothesis is the branching rule. Over a field and at generic $q$, the Hoefsmit seminormal module $V_\lambda$ \cite{hoefsmit1974} restricts to $H_n(q) \otimes H_m(q)$ as $\bigoplus_{\mu,\nu} (V_\mu \boxtimes V_\nu)^{\oplus c^\lambda_{\mu,\nu}}$, with $c^\lambda_{\mu,\nu}$ the Littlewood–Richardson coefficients \cite[(2.3), Thm. 2.4]{halverson_ram_1998}, \cite{geckpfeiffer2000}, and a basis adapted to this decomposition is a branched basis. When the second factor has one strand ($m = 1$, $\nu = (1)$), a branched basis exists for the Hoefsmit module at every generic $q$ over any commutative ring: the blocks are the removable corners $c$ of $\lambda$, each with $\mu = \lambda \setminus c$ and multiplicity one, and the basis is the seminormal basis grouped by the cell that holds the largest entry.
 \end{proposition}
 
 \begin{proof}[{Proof of Hecke branching trace decomposition}]
@@ -23982,7 +24010,9 @@ So $D := M_2 M_1$ is block diagonal with block $\rho_\mu(\beta_1) \otimes \rho_\
 
 \emph{Step 4 (the character).} For $\beta_1 = \beta_2 = 1$ every block of $D$ is $1 \otimes 1 = 1$, so $D$ is the identity and Step 3 gives $\mathrm{tr}\,M_I =\allowbreak{} \sum_p \mathrm{tr}\,A_p(I)$, which is $\chi^\lambda(I)$.
 
-The argument holds over any commutative ring and for any $I$, so the only input beyond linear algebra is the branched basis itself, which the statement assumes. $\blacksquare$
+The argument holds over any commutative ring and for any $I$, so the only input beyond linear algebra is the branched basis itself, which the statement assumes.
+
+\emph{Step 5 (the branched basis for one strand).} Let $m = 1$. A standard tableau $T$ of shape $\lambda$ puts its largest entry in a removable corner $c$, and deleting it leaves a standard tableau of shape $\lambda \setminus c$; re-inserting the entry at $c$ undoes this. So the seminormal basis of $V_\lambda$ splits into blocks, one for each corner $c$, and the block of $c$ is a copy of the seminormal basis of $V_{\lambda\setminus c}$. The generators $T_1, \dots, T_{n-1}$ of $H_n(q)$ never move the largest entry. So the matrix of every $\beta_1 \in H_n(q)$ has no entries between different blocks, and on the block of $c$ the seminormal formulas are those of $\lambda \setminus c$, because they read only the positions of the entries they move. Thus $\rho_\lambda(\beta_1)$ is block diagonal with blocks $\rho_{\lambda\setminus c}(\beta_1) \otimes 1$. The one-strand algebra $H_1(q)$ consists of the scalars, which act as $1 \otimes r$ on each block. Both hypotheses hold, with blocks indexed by the corners of $\lambda$. $\blacksquare$
 \end{proof}
 
 \begin{lemma}[{Markov-weighted eigenbasis sum equals the Markov trace}]
@@ -28481,7 +28511,7 @@ In the application to the chirality coefficient, the cancellation pairs the term
 
 \begin{proposition}[{The balanced dimension sum is the involution generating function for $2\,\mathrm{maj} + \mathrm{content} \circ \mathrm{RSK}$}]
   \label{prop:binding-period-involution-statistic}
-  \blockannot[drafted]{prop:binding-period-involution-statistic}{}{quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic.md}
+  \blockannot[compiled]{prop:binding-period-involution-statistic}{QOU.Mass.InvolutionStatisticGeneral.binding_period_involution_statistic_general}{quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic.md}
 \emph{For $n \geq 1$ let $[k] = (q^k - q^{-k})/(q - q^{-1})$ denote the balanced
 quantum integer, and for a partition $\lambda \vdash n$ with hook lengths
 $h(c)$, $c \in \lambda$, set}
@@ -28517,9 +28547,9 @@ up to an explicit power of $q$, Stanley's fake degree evaluated at $q^2$.
 The fake degree is the major-index generating function of standard Young
 tableaux, and RSK matches tableaux with involutions while preserving
 descents. Summing over shapes turns the dimension sum into the involution
-statistic. The two combinatorial inputs, the q-hook-length formula and the
-descent preservation of RSK on involutions, are cited; what is done here is
-the rewriting of the balanced convention into Stanley's.
+statistic. The two combinatorial inputs are the q-hook-length formula and
+the descent preservation of RSK on involutions; the remaining step rewrites
+the balanced convention into Stanley's. All three steps are checked in Lean.
 
 Write $b(\lambda) =\allowbreak{} \sum_{i \geq 1} (i-\allowbreak{}1)\lambda_i$, so that
 $\mathrm{content}(\lambda) =\allowbreak{} b(\lambda') -\allowbreak{} b(\lambda)$ with $\lambda'$ the
@@ -36785,7 +36815,7 @@ The confinement word $\mathcal{B}_3 \cdot C(f_1, f_2; \sigma_0) \cdot C(f_1, f_3
 
 \phantomsection\label{rem:confinement-layer-operator-selection}\phantomsection\label{rem:nucleon-from-photons-summary}\begin{proposition}[{Canonical bilinear form on $R(H_r(q))$ via Schur orthogonality}]
   \label{prop:rj-canonical-inner-product}
-  \blockannot[compiled]{prop:rj-canonical-inner-product}{QOU.Archimedean.rj_canonical_inner_product}{quantum-observable-universe/knots-particles-confinement/rj-canonical-inner-product.md}
+  \blockannot[compiled]{prop:rj-canonical-inner-product}{QOU.Archimedean.SchurWeylTrace.rj_canonical_inner_product_general}{quantum-observable-universe/knots-particles-confinement/rj-canonical-inner-product.md}
   \uses{prop:cohomological-embedding}
 The Markov trace on the Iwahori–Hecke algebra $H_r(q)$ induces a canonical bilinear form on the representation ring $R(H_r(q))$ via Schur orthogonality. The form is degenerate, and it is an inner product on the span of the two-row classes.
 
@@ -38142,7 +38172,7 @@ The preceding sections decide whether a composite is bound, but confinement in t
 
 The \hyperref[def:confinement-level]{confinement level} is defined by a shadow-price filtration $J^0(q) \subseteq J^1(q) \subseteq \cdots \subseteq J^m(q) =\allowbreak{} H_n(R, q)$ at generic $q$, built by sorting the energies of the Wedderburn-block operators; a closed braid has level $\ell$ when its normal form first enters $J^\ell(q)$. Because the filtration is exhaustive, \hyperref[prop:confinement-level-exists]{existence} gives every braid a level at most $m$, and \hyperref[prop:confinement-level-unique]{uniqueness} follows from the fact that a least element is unique. These two results are elementary; the substance lies in the definition. Off the phase-boundary variety of Volume I, \hyperref[prop:confinement-local-constancy]{local constancy} shows that a braid's level does not change as $q$ varies.
 
-The rest of the section lifts the filtration to graded modules over the Khovanov–Lauda–Rouquier algebra. The \hyperref[def:cemetery-group]{cemetery group} is defined as the kernel of the graded Euler characteristic, the modules that no trace observes. Three conjectures follow, in order of dependence. \hyperref[conj:crystal-graph-realization]{The crystal-graph conjecture} realises the simple modules and branching operators as a Kashiwara crystal. \hyperref[conj:confinement-grading-correspondence]{The grading correspondence} identifies the confinement filtration with the KLR $\mathbb{Z}$-grading, and \hyperref[conj:confinement-grading-correspondence-conditional]{its conditional form} states the same identification assuming the crystal realisation. \hyperref[conj:cemetery-group-emergence]{Cemetery emergence} asserts that once a crystal path enters the cemetery group, every extension stays there and is unobservable.
+The rest of the section lifts the filtration to graded modules over the Khovanov–Lauda–Rouquier algebra. The \hyperref[def:cemetery-group]{cemetery group} consists of the modules whose graded Euler characteristic vanishes on every residue sequence, the modules that no trace observes. Two conjectures follow, in order of dependence. \hyperref[conj:crystal-graph-realization]{The crystal-graph conjecture} realises the simple modules and branching operators as a Kashiwara crystal. \hyperref[conj:confinement-grading-correspondence]{The grading correspondence} identifies the confinement filtration with the KLR $\mathbb{Z}$-grading, and \hyperref[conj:confinement-grading-correspondence-conditional]{its conditional form} states the same identification assuming the crystal realisation. \hyperref[prop:cemetery-group-emergence]{Cemetery emergence} proves that once a module enters the cemetery group, every induced continuation stays there and is unobservable.
 
 \begin{definition}[{Confinement level via shadow-price filtration}]
   \label{def:confinement-level}
@@ -38252,22 +38282,23 @@ a finite sum whose term $T_w e_\lambda$ is a multiple of $e_\lambda$ and so lies
 \end{enumerate}
 \end{proposition}
 
-\begin{definition}[{Cemetery group (subcategory annihilated by $\tau$)}]
+\begin{definition}[{Cemetery group (modules annihilated by $\tau$ on every residue sequence)}]
   \label{def:cemetery-group}
-  \blockannot[compiled]{def:cemetery-group}{QOU.BraidKnot.CemeteryGroup}{quantum-observable-universe/knots-particles-confinement/cemetery-group.md}
+  \blockannot[compiled]{def:cemetery-group}{QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery}{quantum-observable-universe/knots-particles-confinement/cemetery-group.md}
   \uses{def:observation, def:hecke-normal-form}
-\emph{Let $H_n(R, q)$ be the Iwahori–Hecke algebra and let $\mathcal{K}_n$ denote the category of finitely generated graded projective modules over the Khovanov–Lauda–Rouquier algebra whose cyclotomic quotient is $H_n(R, q)$. The fibre functor $\tau \colon \mathcal{K}_n \to\allowbreak{} \mathrm{Vect}$ acts as decategorification by graded Euler characteristic. For a graded module $M =\allowbreak{} \bigoplus_{d \in \mathbb{Z}} M_d$,}
+\emph{Let $H_n(R, q)$ be the Iwahori–Hecke algebra over a field $R$ and let $\mathcal{K}_n$ denote the category of finite-dimensional graded modules over the Khovanov–Lauda–Rouquier algebra whose cyclotomic quotient is $H_n(R, q)$. Each such module splits as $M =\allowbreak{} \bigoplus_{\boldsymbol{i}} e(\boldsymbol{i}) M$ over the residue sequences $\boldsymbol{i} = (i_1, \ldots, i_n)$. The fibre functor $\tau$ acts as decategorification by graded Euler characteristic. For a graded vector space $V =\allowbreak{} \bigoplus_{d \in \mathbb{Z}} V_d$,}
 
 \[
-  \tau(M) \;:=\; \sum_{d \in \mathbb{Z}} (-1)^d \dim_R M_d \;\in\; R.
+  \tau(V) \;:=\; \sum_{d \in \mathbb{Z}} (-1)^d \dim_R V_d \;\in\; R.
 \]
 
-\emph{The \defterm{cemetery-group}{cemetery group} of $H_n(R, q)$ is the localising Serre subcategory}
+\emph{The \defterm{cemetery-group}{cemetery group} of $H_n(R, q)$ is the full subcategory of modules that $\tau$ annihilates on every residue sequence,}
 
 \[
-  \mathcal{Z}_n \;:=\; \ker \tau
-  \;=\; \{\, M \in \mathcal{K}_n : \tau(M) = 0 \,\}.
+  \mathcal{Z}_n \;:=\; \{\, M \in \mathcal{K}_n : \tau\bigl(e(\boldsymbol{i}) M\bigr) = 0 \text{ for every residue sequence } \boldsymbol{i} \,\}.
 \]
+
+\emph{Every $M \in \mathcal{Z}_n$ has $\tau(M) =\allowbreak{} \sum_{\boldsymbol{i}} \tau(e(\boldsymbol{i}) M) =\allowbreak{} 0$. The subcategory is closed under direct sums, extensions and grading shifts, but not under direct summands, so it is not a Serre subcategory: for a one-dimensional module $L$, the sum $L \oplus L\langle 1 \rangle$ lies in $\mathcal{Z}_n$ while $\tau(L) = 1$.}
 \end{definition}
 
 \begin{conjecture}[{The Gröbner–Shirshov order realises the crystal labelling of simple Hecke modules}]
@@ -38321,28 +38352,40 @@ One uses the conjecture to upgrade the heuristic \refterm{confinement-level}{con
 \textbf{Archimedean specialisation.} What follows sits on the archimedean side of the algebraic→archimedean wall. It invokes real- or complex-analytic constructs. Any generic categorical identities it draws on remain valid over an abstract coefficient ring; only their archimedean realisation is specialised here.
 \end{conjecture}
 
-\begin{conjecture}[{Cemetery group as the kernel of the observation functor}]
-  \label{conj:cemetery-group-emergence}
-  \blockannot[spec]{conj:cemetery-group-emergence}{QOU.BraidsAndKnots.CemeteryGroupEmergence}{quantum-observable-universe/knots-particles-confinement/cemetery-group-emergence.md}
-  \uses{def:cemetery-group, conj:crystal-graph-realization, conj:gs-spectral-sum-finite}
-\emph{Let $T_w \in H_n(R, q)$ be a \refterm{hecke-normal-form}{Hecke normal form} and let $\beta$ be the corresponding crystal path. If the prefix $\beta_{\leq k}$ of $\beta$ lifts to a graded projective KLR module that lies in the \refterm{cemetery-group}{cemetery group} $\mathcal{Z}_n = \ker \tau$, then every extension of $\beta$ also lies in $\mathcal{Z}_n$, and its image under the observation functor vanishes:}
+\begin{proposition}[{The cemetery group is closed under induction}]
+  \label{prop:cemetery-group-emergence}
+  \blockannot[compiled]{prop:cemetery-group-emergence}{QOU.BraidsAndKnots.CemeteryGroupInduction}{quantum-observable-universe/knots-particles-confinement/cemetery-group-emergence.md}
+  \uses{def:cemetery-group}
+\emph{Let $M \in \mathcal{K}_n$ lie in the \refterm{cemetery-group}{cemetery group} $\mathcal{Z}_n$ and let $N \in \mathcal{K}_m$ be any finite-dimensional graded module. Then both induction products $M \circ N$ and $N \circ M$ lie in $\mathcal{Z}_{n+m}$. In particular, the observation functor vanishes on every continuation:}
 
 \[
-  M_{\beta_{\leq k}} \in \mathcal{Z}_n
+  M \in \mathcal{Z}_n
   \;\Longrightarrow\;
-  \tau\bigl(M_{\beta_{\leq k} \cdot w'}\bigr) = 0
-  \quad \text{for every continuation } w'.
+  \tau(M \circ N) \;=\; \tau(N \circ M) \;=\; 0
+  \quad \text{for every } N.
 \]
 
-\textbf{Algorithmic role (kill switch).}
-\emph{The Gröbner–Shirshov engine uses $\mathcal{Z}_n$ as a dynamic pruning filter. At each crystal step, it tests whether the current state lies in the kernel of $\tau$. If so, the branch is dropped immediately, bypassing all downstream polynomial cancellations. This converts long chains of crossing-graded expansions into an $O(1)$ truncation step.}
+\emph{The condition on every residue sequence cannot be weakened to $\tau(M) = 0$. On the $A_\infty$ quiver take residues $b = 0$, $a = 1$, $c = 2$ and $M =\allowbreak{} L(ab) \oplus\allowbreak{} L(ba)\langle 1 \rangle$, where $L(ab)$ is the one-dimensional module concentrated on the sequence $(a, b)$. Then $\tau(M) = 0$, but $\tau(M \circ L(c)) = 2$.}
+\end{proposition}
 
-\textbf{Relation to the spectral-sum cutoff.}
-\emph{This conjecture supplies the structural reason for the cutoff. The residue strata above the \refterm{confinement-level}{confinement level} $\ell(K, q_0)$ correspond precisely to the crystal extensions that fall into $\mathcal{Z}_n$. They vanish under $\tau$ rather than via term-by-term cancellation.}
+\begin{proof}[{Proof that the cemetery group is closed under induction}]
+  \label{prf:cemetery-group-emergence}
+  \blockannot[drafted]{prf:cemetery-group-emergence}{}{quantum-observable-universe/knots-particles-confinement/cemetery-group-emergence-proof.md}
+  \uses{prop:cemetery-group-emergence, def:cemetery-group}
+The proof rests on one fact about induction: the graded character of $M \circ N$ is the quantum shuffle of the characters of $M$ and $N$ (Khovanov–Lauda 2009, Proposition 2.16 and Lemma 2.20). Concretely, $M \circ N$ has a homogeneous basis $\psi_w \otimes m \otimes n$, where $m$ runs over a homogeneous basis of some $e(\boldsymbol{u}) M$, $n$ over one of some $e(\boldsymbol{v}) N$, and $w$ over the shuffles of $\boldsymbol{u}$ and $\boldsymbol{v}$. The vector lies on the shuffled sequence $w(\boldsymbol{u}\boldsymbol{v})$ in degree $\deg m + \deg n + \deg \psi_w$, and $\deg \psi_w$ depends only on $w$, $\boldsymbol{u}$ and $\boldsymbol{v}$.
 
-\textbf{Conjectural status.}
-\emph{The defining property of $\mathcal{Z}_n$ as the kernel of $\tau$ is true by construction. What is conjectural is monotonicity under crystal extensions. Monotonicity follows from the localising-Serre property of $\mathcal{Z}_n$ inside $\mathcal{K}_n$ together with the action of Kashiwara operators on graded projectives. Both are standard for KLR algebras. The residual content is the QOU-specific instantiation.}
-\end{conjecture}
+\emph{Right induction.} Fix a residue sequence $\boldsymbol{i}$ of length $n + m$. Since $(-1)^{\deg m + \deg n + \deg \psi_w} =\allowbreak{} (-1)^{\deg m} (-1)^{\deg n + \deg \psi_w}$, summing the signs of the basis vectors on $\boldsymbol{i}$ and grouping them by the sequence $\boldsymbol{u}$ that carries $m$ gives
+
+\[
+  \tau\bigl(e(\boldsymbol{i}) (M \circ N)\bigr)
+  \;=\; \sum_{\boldsymbol{u}} \tau\bigl(e(\boldsymbol{u}) M\bigr)\, c_{\boldsymbol{u}},
+\]
+where $c_{\boldsymbol{u}}$ collects the signs $(-1)^{\deg n + \deg \psi_w}$ of the terms with $w(\boldsymbol{u}\boldsymbol{v}) =\allowbreak{} \boldsymbol{i}$ and does not depend on $M$. Every $\tau(e(\boldsymbol{u}) M)$ vanishes because $M \in \mathcal{Z}_n$, so the sum is $0$.
+
+\emph{Left induction.} For $N \circ M$, group the same way by the sequence $\boldsymbol{v}$ of the vector $n \in N$. Each group is a signed sum over the basis of $M$, which, grouped in turn by the sequence of $m$, is again a combination of the $\tau(e(\boldsymbol{u}) M)$, and so is $0$.
+
+\emph{Why $\tau(M) = 0$ is not enough.} The coefficients $c_{\boldsymbol{u}}$ depend on $\boldsymbol{u}$, so a cancellation between two sequences of $M$ need not survive induction. In the example, the vector of $L(ab)$ induces with $L(c)$ to degrees $0, 0, 1$ (the letter $c$ crosses $b$, then $a$), contributing $1 + 1 - 1 = 1$. The vector of $L(ba)\langle 1 \rangle$ induces to degrees $1, 2, 2$, contributing $-1 + 1 + 1 = 1$. The total is $\tau(M \circ L(c)) = 2$.
+\end{proof}
 
 \section{Lepton–meson structural parallel}
 \label{sec:lepton-meson-structural-parallel}
@@ -54967,7 +55010,7 @@ The identification of $Z(A)$ with the $E_\infty^{0,0}$ page uses the vanishing o
 
 \phantomsection\label{rem:eigenbasis-structural-lemmas}\begin{proposition}[{$45 = \dim \Lambda^2(V_{\mathrm{nat}}^{10})$ — Borromean strand-pair representation}]
   \label{prop:exterior-square-borromean}
-  \blockannot[compiled]{prop:exterior-square-borromean}{QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10}{quantum-observable-universe/mass-theory/exterior-square-borromean.md}
+  \blockannot[compiled]{prop:exterior-square-borromean}{QOU.MassTheory.ExteriorSquareSpecht.exterior_square_borromean_S10}{quantum-observable-universe/mass-theory/exterior-square-borromean.md}
   \uses{rem:borromean-baryon-interpretation, prop:spectral-sequence-collapse}
 \emph{Let $S_{10}$ act on $V_{\mathrm{nat}} = \mathbb{C}^{10}$ by permuting coordinates, and let $V_{\mathrm{std}} =\allowbreak{} \{v : \sum_i v_i =\allowbreak{} 0\}$ be the standard representation. The exterior square $\Lambda^2 V_{\mathrm{nat}}$ has dimension 45 and splits as a direct sum of two $S_{10}$-stable subspaces}
 
@@ -54976,7 +55019,7 @@ The identification of $Z(A)$ with the $E_\infty^{0,0}$ page uses the vanishing o
   \;=\; V_{(9,1)} \oplus V_{(8,1,1)},
 \]
 
-\emph{where $V_{\mathrm{std}}$ (dimension 9) and $\Lambda^2 V_{\mathrm{std}}$ (dimension 36) are irreducible, so the two summands are non-isomorphic and exhaust the 45-dimensional space. The identification of these two irreducibles with the Specht modules of the partitions $(9,1)$ and $(8,1,1)$ is cited \cite[Ex. 4.6]{fulton-harris1991}; everything else is proved.}
+\emph{where $V_{\mathrm{std}}$ (dimension 9) and $\Lambda^2 V_{\mathrm{std}}$ (dimension 36) are irreducible, so the two summands are non-isomorphic and exhaust the 45-dimensional space. They are the Specht modules of the hook partitions $(9,1)$ and $(8,1,1)$, as for any hook \cite[Ex. 4.6]{fulton-harris1991}.}
 \end{proposition}
 
 \phantomsection\label{rem:alpha-em-categorical-trace}\phantomsection\label{rem:borromean-baryon-interpretation}\begin{proof}[{Proof of $45 = \dim \Lambda^2(V_{\mathrm{nat}}^{10})$ — Borromean strand-pair representation}]
@@ -55009,7 +55052,9 @@ Since $\operatorname{grad}(\sigma h) =\allowbreak{} \sigma \operatorname{grad}(h
 
 Steps 1–4 hold over any commutative domain of characteristic 0, with the one division step needing nonzero scalars to be invertible, and specialise to $n = 10$ over $\mathbb{C}$.
 
-\textbf{Step 5: the labels (cited).} The irreducible $V_{\mathrm{std}}$ is the Specht module $V_{(9,1)}$, and $\Lambda^k V_{\mathrm{std}}$ is the hook $V_{(n-k,1^k)}$ \cite[Ex. 4.6]{fulton-harris1991}, so $\Lambda^2 V_{\mathrm{std}} =\allowbreak{} V_{(8,1,1)}$ for $n = 10$. This identification is cited. $\square$
+\textbf{Step 5: the labels.} Write $M^{\mu}$ for the space spanned by the tabloids of shape $\mu$ and $S^{\mu} \subseteq M^{\mu}$ for the Specht module, spanned by the polytabloids $e_t =\allowbreak{} \sum_{\pi} \operatorname{sgn}(\pi)\,\{\pi t\}$, the sum running over the permutations that preserve the columns of $t$. For the hook $(9,1)$ a tabloid is fixed by the one label $x$ in its second row, so $\{t\} \mapsto \delta_x$ identifies $M^{(9,1)}$ with $\mathbb{C}^{10}$, equivariantly. If $a$ and $b$ fill the first column of $t$, then $e_t \mapsto \delta_b - \delta_a$. So $S^{(9,1)}$ lands in $V_{\mathrm{std}}$, injectively, and its image is a nonzero stable subspace of an irreducible, hence all of $V_{\mathrm{std}}$.
+
+For $(8,1,1)$ a tabloid is fixed by the labels $b$ and $c$ of its second and third rows; send it to $\delta_b \wedge \delta_c$. This map is equivariant, and a polytabloid with first column $a, b, c$ goes to the triangle flow $t_{abc}$. Two facts give this without listing the column permutations. First, the transposition $(a\,c)$ preserves the columns and fixes $b$, so the terms of the signed sum cancel in pairs at every vertex, and the image is divergence-free. Second, a column-preserving permutation that fixes $b$ and $c$ is the identity, so the $(b,c)$ entry of the image is $1 - (-1) = 2 \neq 0$. The image of $S^{(8,1,1)}$ is then a nonzero stable subspace of $\Lambda^2 V_{\mathrm{std}}$, hence all of it. The kernel on $S^{(8,1,1)}$ is a stable subspace that misses $e_t$; because a Specht module is irreducible in characteristic 0 \cite{james1984representation}, the kernel is $0$. Both arguments hold for every hook $(n-1,1)$ and $(n-2,1,1)$ over a field of characteristic 0, the case $k = 1, 2$ of \cite[Ex. 4.6]{fulton-harris1991}. $\square$
 
 \textbf{Remarks (not part of the proof).}
 
@@ -77763,7 +77808,7 @@ Items 1 and 2 are cited theorems. The conjecture is the identification of the si
 \emph{The reduction engine implements the \refterm{classical-limit-functor}{classical limit} by replacing $\sigma_{s_i}$ with the symmetric-group generator $s_i$ and the canonical basis element $b_w$ with the Kazhdan–Lusztig basis element $C_w$. The cyclotomic-KLR Wedderburn decomposition specialises to the ordinary $S_n$ Wedderburn decomposition, with multiplicities given by hook-length formulae. The transition is functorial. No extra selection rule is introduced for the bosonic vs fermionic split. The split is the eigenvalue decomposition of $s_i$ acting on the $q \to 1$ canonical basis.}
 
 \textbf{Conjectural status.}
-\emph{The $q \to 1$ specialisation of $H_n(R, q)$ to $\mathbb{Z}[S_n]$ is classical, as is the $b_w \to C_w$ correspondence on canonical bases. The conjecture is the compatibility of this specialisation with the observation functor $\tau$ on the full QOU spectrum. The macroscopic Pauli/Bose statistics observed in laboratory frames are exactly the $\mathrm{KL}$-image of the anyonic Hecke statistics of the aether.}
+\emph{The $q \to 1$ specialisation of $H_n(R, q)$ to $\mathbb{Z}[S_n]$ is classical, and it is exact over every commutative ring: at $q = 1$ the Hecke algebra is isomorphic to the group algebra of $S_n$, with $T_w \mapsto w^{-1}$. The $b_w \to C_w$ correspondence on canonical bases is also classical. The conjecture is the compatibility of this specialisation with the observation functor $\tau$ on the full QOU spectrum. The macroscopic Pauli/Bose statistics observed in laboratory frames are exactly the $\mathrm{KL}$-image of the anyonic Hecke statistics of the aether.}
 \end{conjecture}
 
 \phantomsection\label{rem:anyon-observation-collapse}\section{The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas}
@@ -104208,7 +104253,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[def:categorical-reeb]{def} & Categorical Reeb derivation & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalReeb/QOU.CategoricalReeb}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Reeb}} \\
 \hyperref[def:categorical-reeb-derivation]{def} & Categorical Reeb derivation & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalReebDerivation/QOU.AlgebraicSubstrate.CategoricalReebDerivation}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Categorical\allowbreak{}Reeb\allowbreak{}Derivation}} \\
 \hyperref[def:categorical-transfer-matrix]{def} & Categorical transfer matrix & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.CategoricalTransferMatrix/QOU.CategoricalTransferMatrix}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Transfer\allowbreak{}Matrix}} \\
-\hyperref[def:cemetery-group]{def} & Cemetery group (subcategory annihilated by $\tau$) & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.CemeteryGroup/QOU.BraidKnot.CemeteryGroup}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Cemetery\allowbreak{}Group}} \\
+\hyperref[def:cemetery-group]{def} & Cemetery group (modules annihilated by $\tau$ on every residue sequence) & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CemeteryGroupInduction/QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Cemetery\allowbreak{}Group\allowbreak{}Induction.\allowbreak{}Cemetery}} \\
 \hyperref[def:chebyshev-torus-coefficients]{def} & Chebyshev crossing coefficients of $T_{2,n}$ & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.ChebyshevTorusCoefficients/QOU.Archimedean.chebyshevTorusCoefficients}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}chebyshev\allowbreak{}Torus\allowbreak{}Coefficients}} \\
 \hyperref[def:cs-gram-determinant-ratio]{def} & Chern--Simons Gram-determinant ratio $\kappa$ & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/PredictedSpectra.CsGramDeterminantRatio/QOU.Archimedean.csGramDetRatio}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}cs\allowbreak{}Gram\allowbreak{}Det\allowbreak{}Ratio}} \\
 \hyperref[def:classical-riemann-zeta]{def} & Classical Riemann zeta function as adelic limit & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MechanicsOfTheAether.ClassicalRiemannZeta/QOU.AlgebraicSubstrate.ClassicalRiemannZeta}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}Classical\allowbreak{}Riemann\allowbreak{}Zeta}} \\
@@ -104439,6 +104484,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[thm:binding-closure-conditional]{thm} & Binding closure, conditional on the per-term mass identity & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.BindingClosureConditional/QOU.Mass.binding_closure_conditional}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}binding\_\allowbreak{}closure\_\allowbreak{}conditional}} \\
 \hyperref[thm:centre-cocentre-descent]{thm} & Centre–cocentre splitting: $A = Z(A)\oplus[A,A]$ gives a unique descended/transient split that every trace sees only through its central part & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.CentreCocentreDescent/QOU.MassCore.CentreCocentre.trace_eq_trace_desc}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Core.\allowbreak{}Centre\allowbreak{}Cocentre.\allowbreak{}trace\_\allowbreak{}eq\_\allowbreak{}trace\_\allowbreak{}desc}} \\
 \hyperref[thm:quantum-gap-collapse]{thm} & Collapse of the quantum gap & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/LiftingAndDescent.QuantumGapCollapse/QOU.AlgebraicSubstrate.quantum_gap_collapse}{\texttt{QOU.\allowbreak{}Algebraic\allowbreak{}Substrate.\allowbreak{}quantum\_\allowbreak{}gap\_\allowbreak{}collapse}} \\
+\hyperref[conj:aether-classical-limit-canonical-ring]{conj} & The classical limit of the aether algebra is the canonical ring of Bring's curve, with Gorenstein duality & Ch 20 & — \\
 \hyperref[conj:qou-obstruction-reduction]{conj} & Conditional on the Wigner-axiom inputs: the obstruction is a single integer $\chi_A$ & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BringsSurface.qou_obstruction_reduction}{\texttt{QOU.\allowbreak{}Brings\allowbreak{}Surface.\allowbreak{}qou\_\allowbreak{}obstruction\_\allowbreak{}reduction}} \\
 \hyperref[thm:descartes]{thm} & Descartes theorem & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.Descartes/QOU.Archimedean.descartes_elementary_steps}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}descartes\_\allowbreak{}elementary\_\allowbreak{}steps}} \\
 \hyperref[thm:toric-diophantine-stoichiometry]{thm} & Diophantine reaction kernel, Hess's law, toric binomials, and canonical stoichiometric circuits & Ch 17 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MolecularConstruction.ToricDiophantineStoichiometry/QOU.Molecular.ToricStoichiometry.toric_diophantine_stoichiometry}{\texttt{QOU.\allowbreak{}Molecular.\allowbreak{}Toric\allowbreak{}Stoichiometry.\allowbreak{}toric\_\allowbreak{}diophantine\_\allowbreak{}stoichiometry}} \\
@@ -104519,7 +104565,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:branching-identity-isospin-weights]{prop} & $\mu_+ = y_{(3)} + y_{(2,1)}$, $\mu_- = y_{(2,1)} + y_{(1^3)}$ --- hence at $z = q^3/(q^2+1)$ the singlet draws nothing from the radical & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.GramSignature/QOU.QBeta.GramSignature.branching_identity_isospin_weights_package}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}Gram\allowbreak{}Signature.\allowbreak{}branching\_\allowbreak{}identity\_\allowbreak{}isospin\_\allowbreak{}weights\_\allowbreak{}package}} \\
 \hyperref[conj:phi-q-aj-machinery-identification]{conj} & $\Phi_q$ / $\mathrm{Li}_2^q$ machinery is the AJ-conjecture machinery & Ch 20 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/StochasticMechanics.PhiQAjMachineryIdentification/QOU.BraidKnot.PhiQAJMachineryIdentification.phi_q_li2_q_unified_via_aj}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Phi\allowbreak{}QAJMachinery\allowbreak{}Identification.\allowbreak{}phi\_\allowbreak{}q\_\allowbreak{}li2\_\allowbreak{}q\_\allowbreak{}unified\_\allowbreak{}via\_\allowbreak{}aj}} \\
 \hyperref[rem:he4-channel-active-set]{rem} & $^4\mathrm{He}$ operator-selection LP: primal $\mathrm{T} \oplus p$, active set $\{\mathrm{D} \oplus\allowbreak{} \mathrm{D},\,{}^3\mathrm{He} \oplus\allowbreak{} n\}$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.He4ChannelActiveSet/QOU.BraidKnot.He4ChannelActiveSet.HasHe4ChannelActiveSet}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}He4\allowbreak{}Channel\allowbreak{}Active\allowbreak{}Set.\allowbreak{}Has\allowbreak{}He4\allowbreak{}Channel\allowbreak{}Active\allowbreak{}Set}} \\
-\hyperref[prop:exterior-square-borromean]{prop} & $45 =\allowbreak{} \dim_q \Lambda^2(V_{\mathrm{nat}}^{10})$ — Borromean strand-pair representation & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ExteriorSquarePermIrreducible/QOU.MassTheory.ExteriorSquarePerm.exterior_square_nat_decomposition_S10}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Exterior\allowbreak{}Square\allowbreak{}Perm.\allowbreak{}exterior\_\allowbreak{}square\_\allowbreak{}nat\_\allowbreak{}decomposition\_\allowbreak{}S10}} \\
+\hyperref[prop:exterior-square-borromean]{prop} & $45 =\allowbreak{} \dim_q \Lambda^2(V_{\mathrm{nat}}^{10})$ — Borromean strand-pair representation & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/HeckeTemperleyLieb.ExteriorSquareSpechtHooks/QOU.MassTheory.ExteriorSquareSpecht.exterior_square_borromean_S10}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Exterior\allowbreak{}Square\allowbreak{}Specht.\allowbreak{}exterior\_\allowbreak{}square\_\allowbreak{}borromean\_\allowbreak{}S10}} \\
 \hyperref[prop:q-beta-c-2-eq-neg-one-structural]{prop} & $c_2 = -1$ in the $\mathfrak{Q}_\beta$ precision ladder is structural — the $(1 - b^2 \cdot \hbar_q^4)$ N=2 factor IS $(1 - u^2)$ with $u = b \cdot \hbar_q^2$, hence the $(1 + c_2 \cdot u^2)$ coefficient is exactly $-1$ by ring identity & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QBetaC2EqNegOneStructural/QOU.QBeta.C2Structural.c_2_eq_neg_one_structural}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}C2\allowbreak{}Structural.\allowbreak{}c\_\allowbreak{}2\_\allowbreak{}eq\_\allowbreak{}neg\_\allowbreak{}one\_\allowbreak{}structural}} \\
 \hyperref[prop:qbeta-c4-from-c3-c8-product-identity]{prop} & $c_4 = c_8 / c_3$ via the structural product identity $c_3 \cdot c_4 = c_8$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QbetaC4FromC3C8ProductIdentity/QOU.QBeta.c4_eq_c8_div_c3_at_silver}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}c4\_\allowbreak{}eq\_\allowbreak{}c8\_\allowbreak{}div\_\allowbreak{}c3\_\allowbreak{}at\_\allowbreak{}silver}} \\
 \hyperref[conj:q-beta-c-k-recursion-from-habiro-q-difference]{conj} & $c_k$ precision-ladder recursion induced by the fibre-level Habiro $q$-difference equation — depth-$d$ linear recursion on $c_k$ from the $q$-shift kernel $R(q,\xi)$ acting on $F(\xi)$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.QBetaCKRecursionFromHabiroQDifference/QOU.QBeta.CKRecursion.CKRecursion}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}CKRecursion.\allowbreak{}CKRecursion}} \\
@@ -104594,7 +104640,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:brings-is-qou]{prop} & Bring's surface is a quantum observable universe & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.BringsIsQou/QOU.Brings.brings_qou_data}{\texttt{QOU.\allowbreak{}Brings.\allowbreak{}brings\_\allowbreak{}qou\_\allowbreak{}data}} \\
 \hyperref[prop:electron-period-base]{prop} & $\mathrm{Cal}_e$ ($m_e$) is the $n=0$ base period of the prolongation tower & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.ElectronPeriodBase/QOU.Mass.second_period_contains_me}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}second\_\allowbreak{}period\_\allowbreak{}contains\_\allowbreak{}me}} \\
 \hyperref[prop:qou-canonical-action]{prop} & Canonical action of a quantum observable universe & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.QouCanonicalAction/QOU.CanonicalAction.qou_canonical_action}{\texttt{QOU.\allowbreak{}Canonical\allowbreak{}Action.\allowbreak{}qou\_\allowbreak{}canonical\_\allowbreak{}action}} \\
-\hyperref[prop:rj-canonical-inner-product]{prop} & Canonical bilinear form on $R(H_r(q))$ via Schur orthogonality & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.rj_canonical_inner_product/QOU.Archimedean.rj_canonical_inner_product}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}rj\_\allowbreak{}canonical\_\allowbreak{}inner\_\allowbreak{}product}} \\
+\hyperref[prop:rj-canonical-inner-product]{prop} & Canonical bilinear form on $R(H_r(q))$ via Schur orthogonality & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.RossoJonesTwoRow/QOU.Archimedean.SchurWeylTrace.rj_canonical_inner_product_general}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Schur\allowbreak{}Weyl\allowbreak{}Trace.\allowbreak{}rj\_\allowbreak{}canonical\_\allowbreak{}inner\_\allowbreak{}product\_\allowbreak{}general}} \\
 \hyperref[prop:wedderburn-weight-canonical]{prop} & Canonical q-deformed Wedderburn-block weight $\tilde w_\lambda$ and named scalings (BW, LP for all $\lambda$) & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.WedderburnWeightCanonical/QOU.MassTheory.Backing.WedderburnWeightCanonical.wedderburn_weight_canonical}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Wedderburn\allowbreak{}Weight\allowbreak{}Canonical.\allowbreak{}wedderburn\_\allowbreak{}weight\_\allowbreak{}canonical}} \\
 \hyperref[conj:gravity-spectral-prefactor]{conj} & Catalan's $G$ as the universal-residue prefactor of the unified mass formula & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/InformationTheory.GravitySpectralPrefactor/QOU.Observations.gravity_spectral_prefactor}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}gravity\_\allowbreak{}spectral\_\allowbreak{}prefactor}} \\
 \hyperref[prop:qbeta-delta-tau-surrogate-taylor-coefficients]{prop} & Catalogue: Taylor coefficients of $\Delta\mathrm{tr}_M^{\text{surr}}$ at $q = 1$, orders 0..7 & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.QBetaDeltaTauSurrogateTaylorSeries/QOU.BraidKnot.SurrogateTaylor.surrogate_taylor_division}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Surrogate\allowbreak{}Taylor.\allowbreak{}surrogate\_\allowbreak{}taylor\_\allowbreak{}division}} \\
@@ -104992,7 +105038,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:interface-band-between-isospin-weights]{prop} & The admissible interface band $[z-h,\,z]$ lies strictly between $\mu_-$ and $\mu_+$ & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.InterfaceBandBetweenIsospinWeights/QOU.Nuclear.InterfaceBandBetweenIsospinWeights.band_strictly_between}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Interface\allowbreak{}Band\allowbreak{}Between\allowbreak{}Isospin\allowbreak{}Weights.\allowbreak{}band\_\allowbreak{}strictly\_\allowbreak{}between}} \\
 \hyperref[prop:ordering-jet-compatibility]{prop} & The admissible ordering extends through the jet tower & Ch 5 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/LiftingAndDescent.OrderingJetCompatibility/QOU.Torsion.ordering_jet_compatibility_items}{\texttt{QOU.\allowbreak{}Torsion.\allowbreak{}ordering\_\allowbreak{}jet\_\allowbreak{}compatibility\_\allowbreak{}items}} \\
 \hyperref[prop:photon-augmentation-jet]{prop} & The augmentation jet of $H_n(q)$ vanishes, and a photon is not augmentation-normalised & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PhotonAugmentationStatement/QOU.PhotonJet.photon_augmentation_jet_statement}{\texttt{QOU.\allowbreak{}Photon\allowbreak{}Jet.\allowbreak{}photon\_\allowbreak{}augmentation\_\allowbreak{}jet\_\allowbreak{}statement}} \\
-\hyperref[prop:binding-period-involution-statistic]{prop} & The balanced dimension sum is the involution generating function for $2\,\mathrm{maj} +\allowbreak{} \mathrm{content} \circ \mathrm{RSK}$ & Ch 12 & — \\
+\hyperref[prop:binding-period-involution-statistic]{prop} & The balanced dimension sum is the involution generating function for $2\,\mathrm{maj} +\allowbreak{} \mathrm{content} \circ \mathrm{RSK}$ & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.InvolutionStatisticGeneral/QOU.Mass.InvolutionStatisticGeneral.binding_period_involution_statistic_general}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Involution\allowbreak{}Statistic\allowbreak{}General.\allowbreak{}binding\_\allowbreak{}period\_\allowbreak{}involution\_\allowbreak{}statistic\_\allowbreak{}general}} \\
 \hyperref[prop:borromean-decuplet]{prop} & The baryon decuplet as symmetric Borromean channel & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit/QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.quantum_cube_3x3x3_and_decuplet_10}{\texttt{QOU.\allowbreak{}Eightfold.\allowbreak{}Hyperbolic\allowbreak{}Meson\allowbreak{}Clasp\allowbreak{}And\allowbreak{}Diquark\allowbreak{}Split.\allowbreak{}quantum\_\allowbreak{}cube\_\allowbreak{}3x3x3\_\allowbreak{}and\_\allowbreak{}decuplet\_\allowbreak{}10}} \\
 \hyperref[prop:baryon-octet-decomposition]{prop} & The baryon octet and the degeneracy of its weight diagram & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.OctetWeightDegeneracy/QOU.Eightfold.OctetWeightDegeneracy.weight_function_cannot_separate_lambda_sigma0}{\texttt{QOU.\allowbreak{}Eightfold.\allowbreak{}Octet\allowbreak{}Weight\allowbreak{}Degeneracy.\allowbreak{}weight\_\allowbreak{}function\_\allowbreak{}cannot\_\allowbreak{}separate\_\allowbreak{}lambda\_\allowbreak{}sigma0}} \\
 \hyperref[prop:binding-genfun-qdifference]{prop} & The binding generating function's q-difference equation gives a depth-d recurrence & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.BindingGenfunQDifference/QOU.Mass.BindingGenfun.qdifference_iff_recurrence}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Binding\allowbreak{}Genfun.\allowbreak{}qdifference\_\allowbreak{}iff\_\allowbreak{}recurrence}} \\
@@ -105135,6 +105181,7 @@ Label & Title & Chapter & Lean \\
 \hyperref[prop:haploid-aether-q-system]{prop} & A haploid aether in $\mathrm{Rep}\,\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & — \\
 \hyperref[prop:mirror-conjugation-unit-circle]{prop} & On the unit circle, the mirror is complex conjugation & Ch 16 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/Observations.ComplexChiralityRotation/QOU.Observations.MirrorConjugation.eval_invert_unit_circle}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}Mirror\allowbreak{}Conjugation.\allowbreak{}eval\_\allowbreak{}invert\_\allowbreak{}unit\_\allowbreak{}circle}} \\
 \hyperref[prop:spin-not-from-so3-frame]{prop} & Spin one half is not produced by the $\mathrm{SO}(3)$ action on the colour sheets & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/NuclearInteractions.SpinFromSo3Fiber/QOU.BraidsAndKnots.equivariant_zero_of_central_sign}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}equivariant\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}central\_\allowbreak{}sign}} \\
+\hyperref[prop:cemetery-group-emergence]{prop} & The cemetery group is closed under induction & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CemeteryGroupInduction}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Cemetery\allowbreak{}Group\allowbreak{}Induction}} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -105277,7 +105324,6 @@ Label & Title & Chapter & Lean \\
 \hyperref[conj:bohr-radius-categorical]{conj} & Categorical Bohr radius $a_0^{\mathrm{cat}} =\allowbreak{} \hbar/(m_e c\,\alpha_{EM})$ (transported from QED virial-balance; categorical derivation open) & Ch 15 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.bohr_radius_categorical}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}bohr\_\allowbreak{}radius\_\allowbreak{}categorical}} \\
 \hyperref[conj:categorical-higgs-mechanism]{conj} & Categorical Higgs mechanism: Goldstone-eating as topological linking & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.CategoricalHiggsMechanism/QOU.BraidsAndKnots.CategoricalHiggsMechanism}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Categorical\allowbreak{}Higgs\allowbreak{}Mechanism}} \\
 \hyperref[conj:categorical-linking-operation]{conj} & Categorical linking operation $\mathrm{Lk}_R$: ribbon-category dual of topological linking number & Ch 12 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.CategoricalLinkingOperation/QOU.BraidsAndKnots.CategoricalLinkingOperation}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Categorical\allowbreak{}Linking\allowbreak{}Operation}} \\
-\hyperref[conj:cemetery-group-emergence]{conj} & Cemetery group as the kernel of the observation functor & Ch 8 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CemeteryGroupEmergence}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Cemetery\allowbreak{}Group\allowbreak{}Emergence}} \\
 \hyperref[conj:c-from-color-flavor-swap]{conj} & Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$ & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CFromColorFlavorSwap}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}CFrom\allowbreak{}Color\allowbreak{}Flavor\allowbreak{}Swap}} \\
 \hyperref[conj:classical-limit-stpart]{conj} & Classical-limit functor as standard-part of evaluation at $q = 1 + \varepsilon$ & Surreal and Non-Archimedean Aether Lift and Continuum Boundary & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.ClassicalLimitStpart}{\texttt{QOU.\allowbreak{}Observations.\allowbreak{}Classical\allowbreak{}Limit\allowbreak{}Stpart}} \\
 \hyperref[conj:qbeta-c-k-closed-forms]{conj} & Closed-form conjectures for $c_4, c_5, c_6, c_7$ in the $\mathfrak{Q}_\beta$ precision ladder ($z = \sqrt{q}/(q+1)$ frame) & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.ConjQbetaCKClosedForms/QOU.BraidKnot.QBetaCKClosedForms}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}QBeta\allowbreak{}CKClosed\allowbreak{}Forms}} \\
@@ -105821,7 +105867,7 @@ Definition & Title & Chapter & Lean \\
 \hyperref[def:lepton-number-categorical]{def} & Categorical Lepton Number & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.LeptonNumberCategorical/QOU.Archimedean.LeptonNumber}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Lepton\allowbreak{}Number}} \\
 \hyperref[def:categorical-transfer-matrix]{def} & Categorical transfer matrix & Mass Analysis & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.CategoricalTransferMatrix/QOU.CategoricalTransferMatrix}{\texttt{QOU.\allowbreak{}Categorical\allowbreak{}Transfer\allowbreak{}Matrix}} \\
 \hyperref[def:cell-term]{def} & Cell term of an observable & Measurement and Observation & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Core.CellExpansion/QOU.Core.CellExpansion.cellTerm}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Cell\allowbreak{}Expansion.\allowbreak{}cell\allowbreak{}Term}} \\
-\hyperref[def:cemetery-group]{def} & Cemetery group (subcategory annihilated by $\tau$) & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.CemeteryGroup/QOU.BraidKnot.CemeteryGroup}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}Cemetery\allowbreak{}Group}} \\
+\hyperref[def:cemetery-group]{def} & Cemetery group (modules annihilated by $\tau$ on every residue sequence) & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CemeteryGroupInduction/QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Cemetery\allowbreak{}Group\allowbreak{}Induction.\allowbreak{}Cemetery}} \\
 \hyperref[def:chebyshev-torus-coefficients]{def} & Chebyshev crossing coefficients of $T_{2,n}$ & Knots, Particles, and Confinement & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/KnotsParticlesConfinement.ChebyshevTorusCoefficients/QOU.Archimedean.chebyshevTorusCoefficients}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}chebyshev\allowbreak{}Torus\allowbreak{}Coefficients}} \\
 \hyperref[def:cmb-boundary-datum]{def} & CMB as boundary datum of a big bang state & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.JetHorizon/QOU.CMBBoundaryDatum}{\texttt{QOU.\allowbreak{}CMBBoundary\allowbreak{}Datum}} \\
 \hyperref[def:cmb-functor]{def} & CMB functor & Information-Theoretic Perspectives & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.InformationTheory.CMBFunctor}{\texttt{QOU.\allowbreak{}Information\allowbreak{}Theory.\allowbreak{}CMBFunctor}} \\
@@ -108495,6 +108541,12 @@ F.~Jaeger, D.~L. Vertigan, and D.~J.~A. Welsh.
 \newblock {\em Mathematical Proceedings of the Cambridge Philosophical
   Society}, 108(1):35--53, 1990.
 
+\bibitem{james1984representation}
+Gordon James and Adalbert Kerber.
+\newblock {\em {The Representation Theory of the Symmetric Group}}.
+\newblock Number~16 in Encyclopedia of Mathematics and its Applications.
+  Cambridge University Press, 1984.
+
 \bibitem{jantzen2003}
 Jens~Carsten Jantzen.
 \newblock {\em {Representations of Algebraic Groups}}.
@@ -110753,7 +110805,7 @@ Every definition in the text, alphabetically (353 entries). Each term links to i
 \hangindent=1em\hyperref[def:categorical-trace]{Categorical trace and dimension}\dotfill\ref{def:categorical-trace}, p.\,\pageref{def:categorical-trace}\,\folioleanhref{MathlibExt.qTrRight}{$\forall$}\par
 \hangindent=1em\hyperref[def:categorical-transfer-matrix]{Categorical transfer matrix}\dotfill\ref{def:categorical-transfer-matrix}, p.\,\pageref{def:categorical-transfer-matrix}\,\folioleanhref{QOU.CategoricalTransferMatrix}{$\forall$}\par
 \hangindent=1em\hyperref[def:cell-term]{Cell term of an observable}\dotfill\ref{def:cell-term}, p.\,\pageref{def:cell-term}\,\folioleanhref{QOU.Core.CellExpansion.cellTerm}{$\forall$}\par
-\hangindent=1em\hyperref[def:cemetery-group]{Cemetery group (subcategory annihilated by $\tau$)}\dotfill\ref{def:cemetery-group}, p.\,\pageref{def:cemetery-group}\,\folioleanhref{QOU.BraidKnot.CemeteryGroup}{$\forall$}\par
+\hangindent=1em\hyperref[def:cemetery-group]{Cemetery group (modules annihilated by $\tau$ on every residue sequence)}\dotfill\ref{def:cemetery-group}, p.\,\pageref{def:cemetery-group}\,\folioleanhref{QOU.BraidsAndKnots.CemeteryGroupInduction.Cemetery}{$\forall$}\par
 \hangindent=1em\hyperref[def:reeb-charge-circle]{Charge circle of the Reeb grading}\dotfill\ref{def:reeb-charge-circle}, p.\,\pageref{def:reeb-charge-circle}\,\folioleanhref{QOU.Core.ReebStepReadings.chargeStep}{$\forall$}\par
 \hangindent=1em\hyperref[def:chebyshev-torus-coefficients]{Chebyshev crossing coefficients of $T_{2,n}$}\dotfill\ref{def:chebyshev-torus-coefficients}, p.\,\pageref{def:chebyshev-torus-coefficients}\,\folioleanhref{QOU.Archimedean.chebyshevTorusCoefficients}{$\forall$}\par
 \hangindent=1em\hyperref[def:cs-gram-determinant-ratio]{Chern--Simons Gram-determinant ratio $\kappa$}\dotfill\ref{def:cs-gram-determinant-ratio}, p.\,\pageref{def:cs-gram-determinant-ratio}\,\folioleanhref{QOU.Archimedean.csGramDetRatio}{$\forall$}\par
