@@ -2,7 +2,7 @@
 # qou-0png
 $schema: bean/1.0.0
 title: 'sdx8 slice 7/8: exact roots, fits and identifications in computations/qbeta (56 files)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -88,3 +88,5 @@ For each producer you change, re-run it from the repo root on your branch and co
 - `computations/qbeta/qbeta_udeform_map_constraint_probe.py`: rootfind 1
 - `computations/qbeta/qbeta_z_symbolic_borromean_crosscheck.py`: rootfind 1
 - `computations/qbeta/qstar_anchor_interval_convention_probe.py`: rootfind 3
+
+## 2026-12-22 claimed by "Build knot-theory Lean layer" (session_01Qmmkt6YsGenE59W7DeRwEr)
