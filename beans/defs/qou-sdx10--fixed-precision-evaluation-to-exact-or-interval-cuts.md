@@ -9,7 +9,7 @@ tags:
     - nonexact-compute
     - strangler
 created_at: 2026-12-04T19:20:00Z
-updated_at: 2026-12-22T23:39:00Z
+updated_at: 2026-12-22T23:43:00Z
 parent: qou-sdx0
 ---
 
@@ -42,3 +42,4 @@ _2026-12-22T22:02:12Z_ — Batch 6 READY PR #17683 (Refs #17642, head `458a34081
 - **2026-12-22 Batch 17 (`#17779`, head `6f44e00eb75c`, Ready):** Drained 25 pure-`precision` `computations/qbeta/` scripts (`qbeta_operator_basis_radical_calibration_probe.py`..`qbeta_tanh_em_match_is_formal_probe.py`) `25 -> 0` (25 witnesses restamped, 3 bogus `60 -> 40` downgrades removed; all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 376 scripts, 429 `precision` sites drained across 17 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`, `#17767`, `#17768`, `#17779`).
 - **2026-12-22 Batch 18 (`#17787`, head `ce2cd6a61c65`, Ready):** Drained 25 pure-`precision` top-level `computations/*.py` root scripts (`knot_operator_census_group_actions.py`..`mu2_vanishing_is_a_normalisation_identity_probe.py`) `29 -> 0` (17 witnesses restamped; all 8 QA gates + `KG-UPDATE: PASS`, 0 overlaps across all 195 open PRs). Cumulative `qou-sdx10`: 401 scripts, 458 `precision` sites drained across 18 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`, `#17767`, `#17768`, `#17779`, `#17787`).
 - **2026-12-22 Batch 20 (`#17793`, head `64e77ea41568`, Ready):** Drained 25 pure-`precision` `computations/probes/` (`m`-`z`) scripts (`mn_own_identity/mn_vertex_eigenvalue_h6_probe.py`..`neutrino_unknot_sweedler_lift_probe.py`) `28 -> 0` (6 witnesses + 2 `.out.json` restamped; all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 426 scripts, 486 `precision` sites drained across 19 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`, `#17767`, `#17768`, `#17779`, `#17787`, `#17793`).
+- **2026-12-22 Batch 19 (`#17800`, head `b9164f871832`, Ready):** Drained 25 pure-`precision` `computations/probes/` (`a`-`l`) scripts (`chi_structural_zero_q_sweep_probe.py`..`delta_bar_anchor_writhe_layout_isospin_probe.py`) `27 -> 0` (14 witnesses restamped, `composition-feasibility-a2` residuals improved up to 10 orders of magnitude; all 8 QA gates + `KG-UPDATE: PASS`, 0 conflicts). Cumulative `qou-sdx10`: 451 scripts, 513 `precision` sites drained across 20 Ready PRs (`#17643`, `#17646`, `#17647`, `#17671`, `#17672`, `#17679`, `#17683`, `#17698`, `#17707`, `#17716`, `#17751`, `#17756`, `#17765`, `#17766`, `#17767`, `#17768`, `#17779`, `#17787`, `#17793`, `#17800`).
