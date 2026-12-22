@@ -1670,6 +1670,7 @@ import QOU.FluidDynamics.TwistedHarmonicBound
 import QOU.FluidDynamics.TwoVortexChannelAlgebra
 import QOU.FluidDynamics.ViscosityRegularityRoutes
 import QOU.FluidDynamics.VortexFilamentQLaplacian
+import QOU.FluidDynamics.VortexRotorSpectrum
 import QOU.FluidDynamics.acoustic_horizon_conditions
 import QOU.FluidDynamics.core_levi_form
 import QOU.FluidDynamics.discrete_vortex_spectrum
