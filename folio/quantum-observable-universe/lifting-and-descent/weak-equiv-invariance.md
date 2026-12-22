@@ -20,4 +20,4 @@ $$
   \tau\!\bigl(\iota_m(a|_m)\bigr),
 $$
 
-where $\iota_n \colon \Gamma(J^1 \mathcal{S}_n, \mathrm{SU}_{q_n}(2)) \hookrightarrow \mathcal{A}_\infty$ is the canonical embedding and $a|_n$ restricts $a$ to level $n$.
+where $\iota_n \colon \mathrm{End}_{\mathbf{C}}(A_n) \to \mathcal{A}_\infty$ is the canonical map to the direct limit and $a|_n$ restricts $a$ to level $n$.
