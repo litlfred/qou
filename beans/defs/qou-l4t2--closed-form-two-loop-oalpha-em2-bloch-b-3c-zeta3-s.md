@@ -1,6 +1,5 @@
 ---
 # qou-l4t2
-$schema: bean/1.0.0
 title: Closed-Form Two-Loop O(alpha_EM^2) Bloch-B_3(C) / zeta(3) Schwinger Coefficient c_2 in 1/alpha_EM
 status: in-progress
 type: task
@@ -8,7 +7,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-12-22T09:47:18Z
+updated_at: 2026-12-22T10:12:02Z
 parent: qou-3l2l
 ---
 
@@ -156,3 +155,6 @@ For the owner of PR 14088.
 Naive row extended to s = 64, 128, 256 (prereg A2, commit 7ae737f5f, before the run). Ratio to the continuum at s = 256 is within 1.5e-4 of 4 at every grid x, and the deviation falls as s^-2 (local exponents 2.013, 2.003, 2.0008). The preregistered L1 rule is still NOT met: it asked for monotone approach over the whole grid, and the s = 2 -> 4 step moves away from 4 at every x. Monotone from s = 4 on. Per A2 no further grid is added. Reading for PR 14088: the naive line counts four species (zero count of sin, Nielsen-Ninomiya); a single species needs Wilson, which conflicts with jet order 1. Patches: /mnt/project-files/qou-l4t2-lattice-zero-mode/patches/ (0001-0005). PR follows once 15911 merges.
 
 ## 2026-12-22 — claimed (owner card R4, option B): a literature-first scoping audit for an all-orders resummation of the two-loop c_2. No probe or Lean until the owner sees it.
+
+## 2026-12-22 — scoping audit (owner card R4 option B)
+docs/audits/2026-12-22-two-loop-c2-resummation-scoping.md, PR #17137 (issue #17136). One live resummation (thermal Bose line, already derived up to the slot-identification and Bose-statistics premises); Mellin double-pole filter at s = -2 for any other; resurgence does not apply. Next step goes to the owner on a card.
