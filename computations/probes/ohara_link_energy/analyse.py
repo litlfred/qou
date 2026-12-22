@@ -39,10 +39,12 @@ def main():
                    components=d["components"], lk=d["linking_number_braid"],
                    self_writhe=d["self_writhe"], initial=d["initial"]["4096"], runs={})
         for r in runs:
-            row["runs"][r["N"]] = dict(E=r["E_final_M16N"], quad=r["quad_diff"], stop=r["stop"],
-                                       it=r["iterations"],
-                                       topo=bool(r["start_certificate"] and r["end_certificate"] and r["fine_interpolant_certificate"] and (r["lk_start"] == r["lk_end"])),
-                                       rej=r["guard_rejects"], bal=r["balances"])
+            row["runs"][r["N"]] = {
+                "E": r["E_final_M16N"], "quad": r["quad_diff"], "stop": r["stop"],
+                "it": r["iterations"],
+                "topo": bool(r["start_certificate"] and r["end_certificate"] and r["fine_interpolant_certificate"] and (r["lk_start"] == r["lk_end"])),
+                "rej": r["guard_rejects"], "bal": r["balances"],
+            }
         if len(runs) == 3:
             Ns = [r["N"] for r in runs]
             for key in ("total", "mutual", "self0", "self1"):
@@ -55,8 +57,8 @@ def main():
                     if k >= len(runs[0]["E_final_M16N"]["self"]): continue
                     Es = [r["E_final_M16N"]["self"][k] for r in runs]
                 ex = extrap(Ns, Es)
-                quad = max(r["quad_diff"] for r in runs)
-                ex["err"] += quad
+                quad_diff_max = max(r["quad_diff"] for r in runs)
+                ex["err"] += quad_diff_max
                 row[f"extrap_{key}"] = ex
             row["upper_bound_total"] = min(r["E_final_M16N"]["total"] for r in runs)
         res[tag] = row

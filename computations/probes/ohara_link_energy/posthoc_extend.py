@@ -19,10 +19,10 @@ X = fl.X
 e = L.link_energy_spectral([L.fourier_resample(c, 16 * 256) for c in X])
 e8 = L.link_energy_spectral([L.fourier_resample(c, 8 * 256) for c in X])
 fine = [L.fourier_resample(c, 8 * 256) for c in X]
-out = dict(name=name, stop=r["stop"], iterations=r["iterations"], guard_rejects=r["guard_rejects"],
-           cert=bool(certify(X) and certify(fine)), lk=(lk0, L.linking_number(*X), L.linking_number(*fine)),
-           E=dict(self=[float(x) for x in e["self"]], mutual=float(e["mutual"]), total=float(e["total"])),  # float64-ok: numerical gradient flow of a discretised curve energy is float64 by design; results are stated as float64 upper bounds, never as identities
-           quad=float(abs(e["total"] - e8["total"])))  # float64-ok: numerical gradient flow of a discretised curve energy is float64 by design; results are stated as float64 upper bounds, never as identities
+out = {"name": name, "stop": r["stop"], "iterations": r["iterations"], "guard_rejects": r["guard_rejects"],
+       "cert": bool(certify(X) and certify(fine)), "lk": (lk0, L.linking_number(*X), L.linking_number(*fine)),
+       "E": dict(self=[float(x) for x in e["self"]], mutual=float(e["mutual"]), total=float(e["total"])),  # float64-ok: numerical gradient flow of a discretised curve energy is float64 by design; results are stated as float64 upper bounds, never as identities
+       "quad": float(abs(e["total"] - e8["total"]))}  # float64-ok: numerical gradient flow of a discretised curve energy is float64 by design; results are stated as float64 upper bounds, never as identities
 np.savez(f"curves/{name}_N256_ext.npz", *X)
 json.dump(out, open(f"runs_posthoc/{name}_N256_ext.json", "w"), indent=1)
 print(out, flush=True)
