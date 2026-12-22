@@ -37,6 +37,9 @@ projector of `b_λ` (`mult_eq_range`).
   (`schurPrincipal d (q²) λ`), over any field, with `q` not a root of unity.
 * (E) `mult_eq_bot_iff`: over an ordered field, `M_λ = 0` iff `λ` has more than `d` rows.
 
+`BraidKnotOctonion.QuantumGLNotRootOfUnity` proves (C) and (E) over any field, for `q` not a root
+of unity.
+
 ## Method
 
 (A), (B) instantiate the ring-level `MathlibExt.SplitIsotypic` with `W = heckeWedderburnF`,

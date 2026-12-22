@@ -1,7 +1,7 @@
 import { table } from "../../schema/builders";
 export default table({
   label: "tbl:two-filtration-bridge-small-cases-table-data",
-  title: "Max-hook filtration and period-depth verification for $n \\leq 3$",
+  title: "Predicted depths and known knot periods for $n \\leq 4$",
   uses: ["rem:two-filtration-bridge-small-cases"],
   tags: ["extracted-table"],
 });
