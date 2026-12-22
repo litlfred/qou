@@ -9,7 +9,7 @@ tags:
     - braid-pullback-t3
     - cited-result-formalisation
 created_at: 2026-12-15T17:45:00Z
-updated_at: 2026-12-22T19:35:15Z
+updated_at: 2026-12-22T20:35:38Z
 parent: qou-pcit
 ---
 
@@ -94,3 +94,14 @@ Consequence to use next: the space of two columns is the sum of all V_p (x) V_r,
 Layer size: 656 lines (`QuantumWeylCoproductString`, `QuantumWeylCoproduct`). Axioms: propext, Classical.choice, Quot.sound. 14 strangler ratchets clean, KG check pass. Paper preflight not run yet.
 Bundle: /mnt/project-files/quantum-group-lane/weight-multiplicities.bundle (applies on 848369808d7).
 Gap to Theorem 6.5 with k columns: the universal R-matrix of gl_k as a product over positive roots is not in the repo. The left side now follows by iterating `weyl_coproduct`; identifying the resulting product with that R-matrix is what is missing. Gap to Theorem 7.1: that, and qou-86jb.
+
+## 2026-12-22 — Theorem 6.5 for two rows and any number of columns: proved (local, commit 1e37f62e7f4)
+Second batch (two columns, coproduct, Casimir monodromy) is PR #17618, approved by the owner's card, waiting in the merge queue.
+New, in `BraidKnotOctonion/`, over any commutative ring where s, q - 1/q and all [n] are units (q = s^2):
+- `weylOp_eq_columnR` (`QuantumMatrixWeylEqRMatrix`): on quantum matrices with two rows and n+1 columns, Lusztig's Weyl element of the rows is `tau R (-q)^D`, with R the R-matrix of U_q(gl_(n+1)) in product form over the positive roots.
+- `weyl_cols` (`QuantumWeylProduct`): the quantum Weyl element on any number of weight modules.
+- `columnR_colActE`, `columnR_colActF`, `rootVec_succ` (`QuantumMatrixColumnAction`): this R intertwines the coproduct and its opposite on the generators E_p, F_p; the root vectors are iterated q-commutators of the generators.
+Limits: R is defined by the product formula, on polynomials, not as an element of a completion of U_q(gl) (x) U_q(gl). More than two rows is not stated: the paper reduces it to two adjacent rows.
+Layer size: 4 files, about 1930 lines. Axioms: propext, Classical.choice, Quot.sound. Strangler, KG and preflight not yet run on this commit.
+Bundle: /mnt/project-files/quantum-group-lane/k-columns.bundle (applies on b9d14a27b29).
+Remaining for Theorem 7.1: Kohno-Drinfeld for higher spin (qou-86jb, PR #17531 in progress in another thread).
