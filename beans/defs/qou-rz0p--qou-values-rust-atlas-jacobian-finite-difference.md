@@ -2,14 +2,14 @@
 # qou-rz0p
 $schema: bean/1.0.0
 title: 'qou-values (Rust): atlas Jacobian still a binary-epsilon finite difference'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - precision
     - nonexact-compute
 created_at: 2026-12-11T19:05:00Z
-updated_at: 2026-12-22T17:30:27Z
+updated_at: 2026-12-22T18:11:12Z
 parent: qou-sdx0
 ---
 
@@ -37,3 +37,5 @@ The Rust Jacobian port is on main (PR #13529). The crate's tests were red for tw
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
 
 2026-12-22: the qou-values fix is PR #17401 (another thread). It is the same fix as the one drafted here, so no second PR.
+
+2026-12-22T18:07Z: done, PR #17401 merged (60552c08fd).

@@ -2,14 +2,14 @@
 # qou-j2lh
 $schema: bean/1.0.0
 title: 'Exact knot matching in intermediate_knot_detection; exact or verified shapes in snappy_cusp_seeding'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T18:00:00Z
-updated_at: 2026-12-22T17:03:11Z
+updated_at: 2026-12-22T18:11:12Z
 parent: qou-n72n
 ---
 
@@ -35,3 +35,5 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 ## 2026-12-22: shapes proved exactly (PR #17401)
 snappy_cusp_seeding: the shapes of m004, m003 and L6a4 are proved exact in Q(sqrt(-3)) and Q(i) from the edge and cusp equations, orientation and angle sums; pairing in mpmath; all old distances agree to 1e-15. Complete when #17401 merges.
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+2026-12-22T18:07Z: done, PR #17401 merged (60552c08fd).

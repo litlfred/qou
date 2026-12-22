@@ -2,14 +2,14 @@
 # qou-afvn
 $schema: bean/1.0.0
 title: 'master_atlas --render-markdown is stale: it reverts owner-ruled Annex A table text (aether, muon/tau rows)'
-status: in-progress
+status: completed
 type: bug
 priority: high
 tags:
     - stability
     - annex-a
 created_at: 2026-12-11T18:10:00Z
-updated_at: 2026-12-22T17:03:11Z
+updated_at: 2026-12-22T18:11:12Z
 parent: qou-5vkl
 ---
 
@@ -40,3 +40,5 @@ Thread "Clear stalled milestone items, part 1" (https://claude.ai/code/session_0
 ## 2026-12-22: zero diff again (PR #17401)
 The tau row had drifted after the 2026-12-18 ruling. With #17401 --render-markdown gives no diff under folio/. Complete when it merges.
 (thread "Clear stalled milestone items, part 1", session https://claude.ai/code/session_01Qmmkt7PMZNBmBucEeLrTrE)
+
+2026-12-22T18:07Z: done, PR #17401 merged (60552c08fd).
