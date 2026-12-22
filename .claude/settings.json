@@ -10,11 +10,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "./scripts/setup-lean-toolchain.sh >\"${TMPDIR:-/tmp}/qou-setup-lean.log\" 2>&1"
+            "command": "./scripts/mount-fsh-guts.sh >\"${TMPDIR:-/tmp}/qou-mount-fsh-guts.log\" 2>&1",
+            "timeout": 900
           },
           {
             "type": "command",
-            "command": "./scripts/lean-build-bg.sh >\"${TMPDIR:-/tmp}/qou-lean-build-bg.log\" 2>&1 &"
+            "command": "./scripts/setup-lean-toolchain.sh >\"${TMPDIR:-/tmp}/qou-setup-lean.log\" 2>&1"
           },
           {
             "type": "command",
@@ -26,12 +27,11 @@
           },
           {
             "type": "command",
-            "command": "./scripts/mount-fsh-guts.sh >\"${TMPDIR:-/tmp}/qou-mount-fsh-guts.log\" 2>&1",
-            "timeout": 900
+            "command": "if [ -x cat-harness-tools/scripts/setup-elan-symlinks.sh ]; then cat-harness-tools/scripts/setup-elan-symlinks.sh; else echo 'setup-elan-symlinks: platform not mounted (see the mount-fsh-guts log); skipped' >&2; fi"
           },
           {
             "type": "command",
-            "command": "if [ -x cat-harness-tools/scripts/setup-elan-symlinks.sh ]; then cat-harness-tools/scripts/setup-elan-symlinks.sh; else echo 'setup-elan-symlinks: platform not mounted (see the mount-fsh-guts log); skipped' >&2; fi"
+            "command": "./scripts/lean-build-bg.sh >\"${TMPDIR:-/tmp}/qou-lean-build-bg.log\" 2>&1 &"
           },
           {
             "type": "command",

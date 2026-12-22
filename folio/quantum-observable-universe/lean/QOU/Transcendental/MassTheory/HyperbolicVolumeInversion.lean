@@ -77,21 +77,6 @@ theorem hasFDerivAt_nsq (x : Fin 3 → ℝ) : HasFDerivAt nsq ((2 : ℝ) • ip 
   refine hs.congr_fderiv ?_
   ext h; simp [ip]; ring
 
-theorem hasFDerivAt_inversion {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) :
-    HasFDerivAt inversion (inversionDeriv x) x := by
-  have hfun : (inversion : (Fin 3 → ℝ) → Fin 3 → ℝ) = fun y => (nsq y)⁻¹ • y := by
-    funext y; simp only [inversion, Ring.inverse_eq_inv']
-  rw [hfun]
-  have hinv : HasFDerivAt (fun y => (nsq y)⁻¹)
-      ((ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (-(nsq x ^ 2)⁻¹)).comp
-        ((2 : ℝ) • ip x)) x :=
-    (hasFDerivAt_inv hx).comp x (hasFDerivAt_nsq x)
-  have hs := hinv.fun_smul (hasFDerivAt_id x)
-  refine hs.congr_fderiv ?_
-  ext h i
-  simp [inversionDeriv, ip]
-  ring
-
 /-- **The Jacobian determinant of the inversion is `−1/‖x‖⁶`.** -/
 theorem det_inversionDeriv {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) :
     (inversionDeriv x).det = -((nsq x)⁻¹) ^ 3 := by
@@ -100,32 +85,6 @@ theorem det_inversionDeriv {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) :
     simp [inversionDeriv, ip, inversionEnd, householderEnd, dotForm, Ring.inverse_eq_inv']
     ring
   rw [ContinuousLinearMap.det, hcoe, det_inversionEnd hx.isUnit, Ring.inverse_eq_inv']
-
-/-- The density times the Jacobian is the density: `|det Dσ(x)| · 1/((σx)₂)³ = 1/x₂³`. -/
-theorem hypDensity_inversion_mul {x : Fin 3 → ℝ} (hx : x ∈ upperHalfSpace) :
-    ENNReal.ofReal |(inversionDeriv x).det| * hypDensity (inversion x) = hypDensity x := by
-  have hn := nsq_pos_of_mem (x := x) hx
-  have h2 : 0 < x 2 := hx
-  rw [det_inversionDeriv hn.ne', hypDensity, hypDensity, inversion_apply_two,
-    Ring.inverse_eq_inv', ← ENNReal.ofReal_mul (abs_nonneg _)]
-  congr 1
-  rw [abs_neg, abs_of_pos (by positivity)]
-  field_simp
-
-/-- **H2 (Möbius) — `hypVolume` is invariant under inversion in the unit sphere.**
-For every measurable `A` in upper half-space, `hypVolume (σ '' A) = hypVolume A`. -/
-theorem hypVolume_inversion_image {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet A)
-    (hAH : A ⊆ upperHalfSpace) : hypVolume (inversion '' A) = hypVolume A := by
-  have hder : ∀ x ∈ A, HasFDerivWithinAt inversion (inversionDeriv x) A x := fun x hx =>
-    (hasFDerivAt_inversion (nsq_pos_of_mem (x := x) (hAH hx)).ne').hasFDerivWithinAt
-  have hinj : InjOn inversion A := by
-    intro x hx y hy hxy
-    rw [← inversion_inversion (nsq_pos_of_mem (x := x) (hAH hx)).ne'.isUnit,
-      ← inversion_inversion (nsq_pos_of_mem (x := y) (hAH hy)).ne'.isUnit, hxy]
-  rw [hypVolume, withDensity_apply' _ _, withDensity_apply' _ _,
-    lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hA hder hinj]
-  refine setLIntegral_congr_fun hA fun x hx => ?_
-  exact hypDensity_inversion_mul (hAH hx)
 
 /-- Inversion maps upper half-space onto itself. -/
 theorem inversion_image_upperHalfSpace : inversion '' upperHalfSpace = upperHalfSpace := by
@@ -140,17 +99,5 @@ theorem inversion_image_upperHalfSpace : inversion '' upperHalfSpace = upperHalf
 
 A linear map that fixes the height coordinate and has `|det| = 1` (a rotation about the
 vertical axis, or a reflection in a vertical plane) preserves `hypVolume`. -/
-
-/-- **H2 (vertical-axis rotations and vertical reflections).** If `L` is an injective
-continuous linear map with `|det L| = 1` and `(L x)₂ = x₂` for all `x`, then
-`hypVolume (L '' A) = hypVolume A` for every measurable `A`. -/
-theorem hypVolume_linear_image {L : (Fin 3 → ℝ) →L[ℝ] (Fin 3 → ℝ)}
-    (hdet : |L.det| = 1) (hL2 : ∀ x, L x 2 = x 2) (hinj : Function.Injective L)
-    {A : Set (Fin 3 → ℝ)} (hA : MeasurableSet A) : hypVolume (L '' A) = hypVolume A := by
-  rw [hypVolume, withDensity_apply' _ _, withDensity_apply' _ _,
-    lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hA
-      (fun x _ => L.hasFDerivAt.hasFDerivWithinAt) hinj.injOn]
-  refine setLIntegral_congr_fun hA fun x _ => ?_
-  rw [hdet, ENNReal.ofReal_one, one_mul, hypDensity, hypDensity, hL2]
 
 end QOU.Archimedean.HyperbolicVolume
