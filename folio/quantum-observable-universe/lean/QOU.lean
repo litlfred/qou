@@ -435,8 +435,11 @@ import MathlibExt.BesselAiry
 import MathlibExt.BindingQHermiteOscillator
 import MathlibExt.BlochSuslinAndGoncharovB3
 import MathlibExt.BoundedOrderWronskian
+import MathlibExt.BranchLocusSymmetry
 import MathlibExt.CategoricalPolyJets
 import MathlibExt.CauchyBinet
+import MathlibExt.CechGermBand
+import MathlibExt.CechGermClass
 import MathlibExt.CechH2ColimitAndBundleClassification
 import MathlibExt.CharacterSecondMoment
 import MathlibExt.CechAveragedCochain
@@ -450,6 +453,7 @@ import MathlibExt.ContactForms
 import MathlibExt.Core
 import MathlibExt.CosetConeCount
 import MathlibExt.DemazureOperator
+import MathlibExt.ProjectiveFrame
 import MathlibExt.SubgroupsS5
 import MathlibExt.CuspShapeBarParity
 import MathlibExt.CycleCountSwap
@@ -4583,6 +4587,8 @@ import QOU.Transcendental.InformationTheory.ToffoliHadamard.SmallUnitarySteps
 import QOU.Transcendental.InformationTheory.ToffoliHadamard.ThreeWireCompiler
 import QOU.Transcendental.InformationTheory.ToffoliHadamard.Universality
 import QOU.Transcendental.InformationTheory.ToffoliHadamard.WireOperators
+import QOU.Transcendental.LiftingDescent.CechH2SmoothBand
+import QOU.Transcendental.LiftingDescent.CechH2SmoothBand.ContMDiffAtOfExpEq
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.HasSumNegTwoZetaTwo
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature.TsumNegTwoZetaTwoEqSurfaceOrderingShift
