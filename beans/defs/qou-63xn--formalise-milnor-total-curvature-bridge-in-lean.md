@@ -2,7 +2,7 @@
 # qou-63xn
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:milnor-total-curvature-bridge (provedIn milnor1950)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-22T15:40:42Z
 ---
 
 Block `prop:milnor-total-curvature-bridge` (folio/quantum-observable-universe/mass-theory/milnor-total-curvature-bridge.ts) is provedIn `milnor1950` (§3–§4, Thm. 3.3 and Cor.). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-63xn"]`.
@@ -24,3 +24,6 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 - (relayed by drain manager) 2026-12-20 qou-63xn (Milnor bridge): Fenchel κ ≥ 2π for closed polygons in PR #16355 (with steward); Crofton κ ≥ 2πμ in draft PR #16450 (independent review PASS; owner strangler admit pending). Statement stays cited: μ ≥ b(L), smooth curves, links, upper bound.
 
 - 2026-12-22: qou-x4wf (same block, same source) scrapped as a duplicate of this bean.
+
+## 2026-12-22: claimed by thread "Fix the unit behind the linear spectral measure"
+Size: merged #16355 and #16450 give κ ≥ 2πμ for closed polygons. Closing the block as stated (inf over smooth representatives = 2π·b(L), for links) needs bridge number, smooth closed curves with curvature, and Milnor's flattening upper bound. Mathlib has none of these, so the layer is estimated at several thousand lines. The plan is the polygon sub-steps first.
