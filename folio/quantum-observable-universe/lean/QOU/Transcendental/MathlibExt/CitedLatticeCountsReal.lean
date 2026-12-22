@@ -32,6 +32,7 @@ def interiorLatticePointsDilate {d : ℕ} (S : Finset (Fin d → ℤ)) (t : ℕ)
 
 /-- **Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84): for an integral convex polytope `P = conv S`
 of full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on `t ≥ 1`.
+Proved in `QOU/MathlibExt/EhrhartTheorem.lean` (`QOU.MathlibExt.Ehrhart.ehrhartTheorem`).
 Ref: [beck-robins2015] Theorem 3.8. Cited result: beck-robins2015#theorem:3.8 -/
 def EhrhartTheorem (d : ℕ) : Prop :=
   ∀ S : Finset (Fin d → ℤ),
@@ -40,6 +41,7 @@ def EhrhartTheorem (d : ℕ) : Prop :=
       ∀ t : ℕ, 1 ≤ t → ((latticePointsDilate S t).ncard : ℚ) = p.eval (t : ℚ)
 
 /-- **Ehrhart–Macdonald reciprocity** (Beck–Robins Thm. 4.1, p. 106), integral full-dimensional case.
+Proved in `QOU/MathlibExt/EhrhartTheorem.lean` (`QOU.MathlibExt.Ehrhart.ehrhartMacdonaldReciprocity`).
 Ref: [beck-robins2015] Theorem 4.1. Cited result: beck-robins2015#theorem:4.1 -/
 def EhrhartMacdonaldReciprocity (d : ℕ) : Prop :=
   ∀ (S : Finset (Fin d → ℤ)) (p : Polynomial ℚ),
