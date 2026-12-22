@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:bohr-model-closure</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-bohr-model-closure",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:bohr-model-closure",
+  "kind": "conjecture",
+  "title": "Closure of the Bohr model",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance",
+    "papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance",
+    "papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-em-coupling-projection",
+    "papers/quantum-observable-universe/blocks/cor-bohr-kinetic-scale-from-dirac",
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-q-step"
+  ],
+  "tags": [
+    "hydrogen",
+    "bohr-model",
+    "gap",
+    "named-hypothesis",
+    "open"
+  ],
+  "text": "bohr-model-closure.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-bohr-model-closure/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:bohr-model-closure</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-bohr-model-closure</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:bohr-model-closure">en/quantum-observable-universe/#conj:bohr-model-closure</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture III.1.69</span> <strong>Closure of the Bohr model.</strong> <strong>Conjecture (closure of the Bohr model).</strong> <em>The hypotheses on which <a href="../../../../../en/quantum-observable-universe/#prop:bohr-model-from-scale-balance">the Bohr model from the scale balance</a> and <a href="../../../../../en/quantum-observable-universe/#cor:bohr-model-physical-scale">its physical reading</a> rest are consequences of the aether. Precisely, for the bound level <code class="language-math math-inline">n \ge 1</code> of hydrogen:</em></p>
+<ol>
+<li><em><strong>The form of the balance.</strong></em> <em>The energy at scale <code class="language-math math-inline">s > 0</code> is <code class="language-math math-inline">\mathcal{E}_n(s) = K_n/s^2 - \kappa/s</code>: a kinetic term that is the <a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">discrete quantum pressure</a> and a Coulomb term that is the Green function of the same Laplacian in dimension three. Today this is the named hypothesis <code>PressureGreenCoulomb</code>.</em></li>
+<li><em><strong>The kinetic coefficient.</strong></em> <em><code class="language-math math-inline">K_n = \tau\,(4C+1)</code>, where <code class="language-math math-inline">4C + 1 = n^2</code> is the <a href="../../../../../en/quantum-observable-universe/#prop:rydberg-content-ladder">full-twist exponent</a> of the one-row diagram <code class="language-math math-inline">(n-1)</code>, and <code class="language-math math-inline">\tau</code> does not depend on <code class="language-math math-inline">n</code>.</em></li>
+<li><em><strong>The kinetic scale.</strong></em> <em><code class="language-math math-inline">\tau = \hbar\,\nu_q</code> with <code class="language-math math-inline">\nu_q = \hbar/(2m_e)</code> the quantum-pressure coefficient, that is <code class="language-math math-inline">2 m_e \tau = \hbar^2</code>.</em></li>
+<li><em><strong>The Coulomb scale.</strong></em> <em><code class="language-math math-inline">\kappa = \alpha_0\,\hbar_q c_q\,\hbar c</code>, with <code class="language-math math-inline">\alpha_0 = ([9]_q\,[10]_q)^{-1}</code> in the vacuum ring and <code class="language-math math-inline">\hbar_q c_q = q^{-1}</code> the product of the <a href="../../../../../en/quantum-observable-universe/#def:q-step"><code class="language-math math-inline">q</code>-steps</a> <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> and <code class="language-math math-inline">c_q = 1/(q - 1)</code>. Since <code class="language-math math-inline">\alpha_0\,\hbar_q c_q = 1/(q\,[9]_q\,[10]_q) = \alpha_{EM}</code> at the aether parameter, this is <code class="language-math math-inline">\kappa = \alpha_{EM}\,\hbar c</code>, with the chiral factor of <code class="language-math math-inline">\alpha_{EM}</code> carried by <code class="language-math math-inline">\hbar_q c_q</code>.</em></li>
+</ol>
+<p><em>Granting (1)–(4), with <code class="language-math math-inline">\hbar, m_e, c, \alpha_{EM} > 0</code> so that <code class="language-math math-inline">\tau, \kappa > 0</code>, the hydrogen levels are the minima <code class="language-math math-inline">E_n = -\alpha_{EM}^2 m_e c^2/(2n^2)</code>, at the radii <code class="language-math math-inline">r_n = n^2\hbar/(m_e c\,\alpha_{EM})</code>, with <code class="language-math math-inline">m_e</code> the calibration unit and no other input. A finite nuclear mass replaces <code class="language-math math-inline">m_e</code> by the reduced mass, which this statement does not address.</em></p>
+<p>What is already proved bears on (1) and (2). The degrees <code class="language-math math-inline">-2</code> and <code class="language-math math-inline">-1</code> matter only through their ratio, and ratio <code class="language-math math-inline">2</code> is equivalent to Pauli's reciprocal law; under the named pressure–Green hypothesis, ratio <code class="language-math math-inline">2</code> holds exactly in dimension three (<a href="../../../../../en/quantum-observable-universe/#prop:rydberg-scale-balance">scale balance</a>). Replacing <code class="language-math math-inline">n</code> by the quantum dimension <code class="language-math math-inline">[n]_q</code> does not give the Rydberg ladder (<a href="../../../../../en/quantum-observable-universe/#prop:rydberg-qdim-ladder-not-rydberg">quantum-dimension no-go</a>), so the <code class="language-math math-inline">n^2</code> in (2) must be the undeformed full-twist exponent.</p>
+<p>Item (3) holds. The leading term of the Pauli elimination is the kinetic term with <code class="language-math math-inline">2m\tau = \hbar^2</code>, where <code class="language-math math-inline">m</code> is the mass of the Dirac operator (<a href="../../../../../en/quantum-observable-universe/#cor:bohr-kinetic-scale-from-dirac">kinetic scale from the Dirac operator</a>). For the electron that mass is the calibration unit <code class="language-math math-inline">\mathrm{Cal}_e</code> (<a href="../../../../../en/quantum-observable-universe/#def:three-calibration-discipline">three calibration inputs</a>), so <code class="language-math math-inline">m = m_e</code>. The conjectural part is (1), (2) and (4).</p>
+<p>Item (4) cannot hold as an identity of the vacuum ring. Write <code class="language-math math-inline">k</code> for the <a href="../../../../../en/quantum-observable-universe/#cor:vacuum-ring">vacuum ring</a> and <code class="language-math math-inline">k_s = k[s]/(s^2 - \delta s + 1)</code>, <code class="language-math math-inline">q = s^2</code>, for the <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether ring</a>, with bar involution <code class="language-math math-inline">s \mapsto s^{-1}</code>. The <code class="language-math math-inline">q</code>-integers are bar-invariant and lie in <code class="language-math math-inline">k</code>, but <code class="language-math math-inline">\alpha_{EM}</code> does not, because its numerator <code class="language-math math-inline">q^{-1}</code> has coordinate <code class="language-math math-inline">-\delta</code> on <code class="language-math math-inline">s</code> (<a href="../../../../../en/quantum-observable-universe/#prop:em-coupling-projection">where <code class="language-math math-inline">\alpha_{EM}</code> lives</a>). If <code class="language-math math-inline">\kappa</code> and <code class="language-math math-inline">\hbar c</code> both lay in <code class="language-math math-inline">k</code>, then multiplying <code class="language-math math-inline">\kappa = \alpha_{EM}\,\hbar c</code> by <code class="language-math math-inline">[9]_q[10]_q</code> would put <code class="language-math math-inline">q^{-1}\hbar c</code> in <code class="language-math math-inline">k</code>, and comparing coordinates on <code class="language-math math-inline">s</code> gives <code class="language-math math-inline">\hbar c\,\delta = 0</code>. So when <code class="language-math math-inline">\hbar c</code> and <code class="language-math math-inline">\delta</code> are non-zero-divisors of <code class="language-math math-inline">k</code>, either <code class="language-math math-inline">\kappa</code> is not in <code class="language-math math-inline">k</code>, or the Coulomb scale of (4) is not <code class="language-math math-inline">\alpha_{EM}\hbar c</code> itself. What does lie in <code class="language-math math-inline">k</code> is the round trip, a step out followed by its bar image: <code class="language-math math-inline">\kappa\bar\kappa = \alpha_{EM}\bar\alpha_{EM}(\hbar c)^2</code> with <code class="language-math math-inline">\alpha_{EM}\bar\alpha_{EM} = ([9]_q[10]_q)^{-2}</code>. It differs from <code class="language-math math-inline">\alpha_{EM}^2</code> by the exact factor <code class="language-math math-inline">q^{2}</code>, so it cannot replace <code class="language-math math-inline">\alpha_{EM}^2</code> in the level formula at the same <code class="language-math math-inline">q</code>. The restatement of (4) places the chiral factor where this forces it to be: the <code class="language-math math-inline">q</code>-deformed <code class="language-math math-inline">\hbar_q c_q = q^{-1}</code> is not in <code class="language-math math-inline">k</code>, while <code class="language-math math-inline">\alpha_0</code> is, and rescaling the evaluation and coevaluation by inverse factors leaves both unchanged.</p>
+<p>The levels need only (1)–(4). Reading the Rydberg formula as the hydrogen spectrum needs one more step, Bohr's frequency rule: the <a href="../../../../../en/quantum-observable-universe/#def:photon">photon</a> emitted in a transition from level <code class="language-math math-inline">m</code> to level <code class="language-math math-inline">n</code> carries the energy <code class="language-math math-inline">E_m - E_n</code>. That step is a separate open question (bean qou-gle4) and is not part of this conjecture.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/bohr-model-closure.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/predicted-spectra/bohr-model-closure.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:bohr-model-closure</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Closure of the Bohr model</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-bohr-model-from-scale-balance</li><li>papers/quantum-observable-universe/blocks/prop-rydberg-scale-balance</li><li>papers/quantum-observable-universe/blocks/prop-rydberg-content-ladder</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/prop-em-coupling-projection</li><li>papers/quantum-observable-universe/blocks/cor-bohr-kinetic-scale-from-dirac</li><li>papers/quantum-observable-universe/blocks/def-three-calibration-discipline</li><li>papers/quantum-observable-universe/blocks/cor-vacuum-ring</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-q-step</li></ul></dd>
+<dt>tags</dt><dd><ul><li>hydrogen</li><li>bohr-model</li><li>gap</li><li>named-hypothesis</li><li>open</li></ul></dd>
+<dt>text</dt><dd>bohr-model-closure.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

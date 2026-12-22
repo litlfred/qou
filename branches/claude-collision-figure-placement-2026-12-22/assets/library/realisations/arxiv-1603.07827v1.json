@@ -1,0 +1,83 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1603.07827v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1603.07827v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "1-3"
+   },
+   {
+    "claim": "arxiv-1603.07827v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "3-5"
+   },
+   {
+    "claim": "arxiv-1603.07827v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-1603.07827v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-1603.07827v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "7-8"
+   },
+   {
+    "claim": "arxiv-1603.07827v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "10-14"
+   },
+   {
+    "claim": "arxiv-1603.07827v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "10-14"
+   },
+   {
+    "claim": "arxiv-1603.07827v1#recommendation:",
+    "kind": "recommendation",
+    "status": "none",
+    "pages": "10-14"
+   }
+  ],
+  "tally": {
+   "none": 8
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/knots-particles-confinement",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b7b646c394dfac64c21d3e54084101fa31d34edb/folio/quantum-observable-universe/knots-particles-confinement"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "Braiding with Majorana fermions",
+  "reference": "kauffman-lomonaco-2016",
+  "authors": [
+   "Louis H. Kauffman",
+   "Samuel J., Jr. Lomonaco"
+  ],
+  "issued": "2016",
+  "container": "Quantum Information and Computation IX",
+  "url": "https://arxiv.org/abs/1603.07827"
+ }
+}

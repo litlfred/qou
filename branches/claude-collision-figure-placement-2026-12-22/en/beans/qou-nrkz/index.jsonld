@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nrkz",
+  "dcterms:title": "Pauli branch of the spectral Q-value: a derived (not fitted) weight replacement",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-20T11:22:54Z",
+  "dcterms:modified": "2026-12-22T11:20:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics: Standard Model and named choices"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nrkz--pauli-branch-of-the-spectral-q-value-a-derived-not.md"
+  },
+  "dcterms:description": "Split from qou-wlnx on 2026-12-20. Convention-D redo landed (#7562, #7618, #7631; computations/spectral_decomposition_qvalue_d.py + witness; spectral_qwt_stage_d_probe.py, audit 2026-12-13-qvalue-q-weighted-stage-convention-d-prereg.md; Lean antisym_weight_eq_zero_of_conventionD in QOU/Nuclear/GramSignature.lean). Open only: a derived replacement for the Pauli branch. Fitting a weight is forbidden; the character-ratio F_Pauli (interpretation.md:66, equals 1) would be an owner choice."
+}

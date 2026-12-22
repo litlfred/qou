@@ -1,0 +1,181 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-math-0203060v11",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-math-0203060v11#corollary:2.35",
+    "kind": "corollary",
+    "status": "none",
+    "number": "2.35",
+    "pages": "10-10",
+    "block": "cor-sec-009-02"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#proposition:3.3",
+    "kind": "proposition",
+    "status": "none",
+    "number": "3.3",
+    "pages": "12-13",
+    "block": "prop-sec-012-02"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#proposition:4.10",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.10",
+    "pages": "17-18",
+    "block": "prop-sec-018-01"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#lemma:4.11",
+    "kind": "lemma",
+    "status": "none",
+    "number": "4.11",
+    "pages": "17-18",
+    "block": "lem-sec-018-02"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#corollary:4.12",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.12",
+    "pages": "17-18",
+    "block": "cor-sec-018-03"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#corollary:4.13",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.13",
+    "pages": "17-18",
+    "block": "cor-sec-018-04"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#corollary:4.14",
+    "kind": "corollary",
+    "status": "none",
+    "number": "4.14",
+    "pages": "17-18",
+    "block": "cor-sec-018-05"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#theorem:5.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "5.2",
+    "pages": "19-20",
+    "block": "thm-sec-023-01"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#lemma:6.2",
+    "kind": "lemma",
+    "status": "none",
+    "number": "6.2",
+    "pages": "25-27",
+    "block": "lem-sec-033-01"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#proposition:4.9",
+    "kind": "proposition",
+    "status": "none",
+    "number": "4.9",
+    "pages": "25-27",
+    "block": "prop-sec-033-02"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#theorem:6.3",
+    "kind": "theorem",
+    "status": "none",
+    "number": "6.3",
+    "pages": "25-27",
+    "block": "thm-sec-033-03"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#example:7.1",
+    "kind": "example",
+    "status": "none",
+    "number": "7.1",
+    "pages": "27-28",
+    "block": "ex-sec-035-01"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#example:7.2",
+    "kind": "example",
+    "status": "none",
+    "number": "7.2",
+    "pages": "27-28",
+    "block": "ex-sec-035-02"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#example:7.3",
+    "kind": "example",
+    "status": "none",
+    "number": "7.3",
+    "pages": "27-28",
+    "block": "ex-sec-035-03"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#proposition:7.4",
+    "kind": "proposition",
+    "status": "none",
+    "number": "7.4",
+    "pages": "28-28",
+    "block": "prop-sec-036-01"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#theorem:7.5",
+    "kind": "theorem",
+    "status": "none",
+    "number": "7.5",
+    "pages": "28-29",
+    "block": "thm-sec-037-01"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#proposition:8.42",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.42",
+    "pages": "39-40",
+    "block": "prop-sec-046-02"
+   },
+   {
+    "claim": "arxiv-math-0203060v11#proposition:8.44",
+    "kind": "proposition",
+    "status": "none",
+    "number": "8.44",
+    "pages": "39-40",
+    "block": "prop-sec-046-03"
+   }
+  ],
+  "tally": {
+   "none": 18
+  },
+  "notListed": {
+   "remark": 6
+  },
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/quantum-observable-universes",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b7b646c394dfac64c21d3e54084101fa31d34edb/folio/quantum-observable-universe/quantum-observable-universes"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On fusion categories",
+  "reference": "etingof-nikshych-ostrik2002",
+  "authors": [
+   "Pavel Etingof",
+   "Dmitri Nikshych",
+   "Viktor Ostrik"
+  ],
+  "issued": "2002",
+  "url": "https://arxiv.org/abs/math/0203060"
+ }
+}

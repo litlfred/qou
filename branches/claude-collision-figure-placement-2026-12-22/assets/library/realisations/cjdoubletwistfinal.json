@@ -1,0 +1,85 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "cjdoubletwistfinal",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "cjdoubletwistfinal#theorem:1.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.1",
+    "pages": "3-3",
+    "block": "thm-page-003-01"
+   },
+   {
+    "claim": "cjdoubletwistfinal#theorem:1.2",
+    "kind": "theorem",
+    "status": "none",
+    "number": "1.2",
+    "pages": "4-4",
+    "block": "thm-page-004-01"
+   },
+   {
+    "claim": "cjdoubletwistfinal#corollary:1.3",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.3",
+    "pages": "5-5",
+    "block": "cor-page-005-01"
+   },
+   {
+    "claim": "cjdoubletwistfinal#corollary:1.4",
+    "kind": "corollary",
+    "status": "none",
+    "number": "1.4",
+    "pages": "6-6",
+    "block": "cor-page-006-01"
+   },
+   {
+    "claim": "cjdoubletwistfinal#theorem:2.1",
+    "kind": "theorem",
+    "status": "none",
+    "number": "2.1",
+    "pages": "7-7",
+    "block": "thm-page-007-01"
+   },
+   {
+    "claim": "cjdoubletwistfinal#lemma:2.5",
+    "kind": "lemma",
+    "status": "none",
+    "number": "2.5",
+    "pages": "8-8",
+    "block": "lem-page-008-01"
+   }
+  ],
+  "tally": {
+   "none": 6
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 4,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/lean/QCalculus",
+     "files": 3,
+     "href": "https://github.com/litlfred/qou/tree/b7b646c394dfac64c21d3e54084101fa31d34edb/folio/quantum-observable-universe/lean/QCalculus"
+    },
+    {
+     "path": "folio/quantum-observable-universe/appendix-surreals",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b7b646c394dfac64c21d3e54084101fa31d34edb/folio/quantum-observable-universe/appendix-surreals"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "The colored Jones polynomial and Kontsevich-Zagier series for double twist knots",
+  "reference": "lovejoy-osburn",
+  "authors": [
+   "Jeremy Lovejoy",
+   "Robert Osburn"
+  ]
+ }
+}

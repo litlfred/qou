@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tpcm",
+  "dcterms:title": "Build the n-p coordinate operators from the braid generator on a tensor power (drain the admitted T4 files of PRs 15489, 15821)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-19T10:30:00Z",
+  "dcterms:modified": "2026-12-22T11:20:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tpcm--build-np-coordinate-operators-from-tensor-powers.md"
+  },
+  "dcterms:description": "Owner card tap 2026-12-19 10:22Z (thread cmsg_011bkBLBMGfXd4kzKFRJBWKuYBpHHnTQcnGokqANT6KnPt, card cmsg_011bkBLBMGfXd4kzKFRJBWKu6T5KqnxLp14KRivUsj27rV), option \"Admit the coordinate files\".\n\nADMITTED (Strangler-admit lines in the PR bodies):\n- PR 15489: QOU/MassTheory/NucleonAetherLink.lean, QOU/Nuclear/NPBoundElectronMarkovRatios.lean, QOU/Nuclear/NPChargeSymmetryTheta.lean, QOU/Nuclear/NPPremiseNTwoStrand.lean (T4: explicit 3x3/4x4/8x8 entries and weight-space traces); QOU/Nuclear/NPPremiseNSuperselection.lean (T3: linear functionals).\n- PR 15821: QOU/MassTheory/FlipSymmetryGenInverse.lean (T4: concrete Hecke generator on Fin n -> Bool).\n\nBare-ring halves already split out: NPChargeSymmetryThetaMonoid (any monoid), NPSectorTracialState (any ring with matrix units).\n\nDONE WHEN: each admitted operator is constructed from the braid generator on a tensor power (or the Markov traces are computed in a bare-ring Hecke algebra) and the file drops to T3 or below; or the owner retires the bean. Do not recode entries as plain functions to evade the matrix-use detector."
+}

@@ -1,0 +1,202 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1907.05459v1",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [],
+ "overview": {
+  "results": [
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "1-1"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "2-2"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-3"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "3-3"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "4-4"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "5-5"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "8-8"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "9-9"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   },
+   {
+    "claim": "arxiv-1907.05459v1#proposition:",
+    "kind": "proposition",
+    "status": "none",
+    "pages": "10-10"
+   }
+  ],
+  "tally": {
+   "none": 28
+  },
+  "notListed": {},
+  "citedBy": {
+   "files": 1,
+   "places": [
+    {
+     "path": "folio/quantum-observable-universe/observations",
+     "files": 1,
+     "href": "https://github.com/litlfred/qou/tree/b7b646c394dfac64c21d3e54084101fa31d34edb/folio/quantum-observable-universe/observations"
+    }
+   ]
+  }
+ },
+ "source": {
+  "title": "On the Cottingham formula and the electromagnetic contribution to the proton-neutron mass splitting",
+  "reference": "walker-loud-2019",
+  "authors": [
+   "André Walker-Loud"
+  ],
+  "issued": "2019",
+  "container": "Proceedings of Science",
+  "url": "https://arxiv.org/abs/1907.05459"
+ }
+}

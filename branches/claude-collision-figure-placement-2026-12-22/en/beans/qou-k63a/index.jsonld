@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k63a",
+  "dcterms:title": "Status table calls the amphichiral knot 6_3 chiral, and puts Chern-Simons at depth 3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-22T10:20:00Z",
+  "dcterms:modified": "2026-12-22T10:20:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vwtg/",
+    "dcterms:identifier": "qou-vwtg",
+    "dcterms:title": "Drain appendix-surreals result-completeness (29 agreement items)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k63a--status-table-calls-6-3-chiral.md"
+  },
+  "dcterms:description": "Found by the independent reader of prop:b1-figure-8-row-theorem (bean qou-me6g, 2026-12-22).\n\n1. folio/quantum-observable-universe/appendix-surreals/b1-current-status-table1-data.md, row \"chiral hyperbolic rows (5_2, 6_2, 6_3)\": 6_3 is amphichiral, like 4_1 (the corpus says so in computations/probes/gap2_mtau_hyperbolic_census_torsion/PREREGISTRATION.md).\n2. The same row and its neighbours put the Chern-Simons partner at depth 3. The dictionary in conj:gb-depth-period-correspondence takes depth n to mean weight n, and Chern-Simons is the other component of the weight-2 extended Bloch-group invariant. Decide this for the whole corpus, not in one row.\n\nDone when: both are corrected or shown to be right. Item 2 changes content, so it needs an owner card."
+}
