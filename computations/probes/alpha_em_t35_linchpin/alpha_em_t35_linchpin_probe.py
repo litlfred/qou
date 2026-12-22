@@ -27,6 +27,7 @@ from pathlib import Path as _Path_alpha_home  # noqa: E402
 _sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[2]))
 import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
 from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+from qou_substrate import library as _library  # noqa: E402  (CODATA 2018 control value)
 
 import pathlib
 import sys
@@ -260,7 +261,7 @@ def main() -> int:
         alpha_inv_codata2022 = mp.mpf(codata_alpha_inv_entry.value_str)
         sigma_alpha_inv_codata2022 = mp.mpf(codata_alpha_inv_entry.uncertainty_str)
         # Historical CODATA-2018 central value recorded solely to explain -0.313 vs -0.365 ppb note
-        alpha_inv_codata2018_hist = _ALPHA_EM_INV
+        alpha_inv_codata2018_hist = mp.mpf(_library.exact("inverse-fine-structure-constant", entry="codata-2018"))
 
         wb = WitnessBuilder(
             "alpha-em-t35-linchpin",

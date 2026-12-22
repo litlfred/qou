@@ -37,4 +37,6 @@ closed-braid equivalence, the Reidemeister and Markov moves, which by Markov's
 theorem give equivalence of the closed links. Following the strand matters:
 a strand changes column as it passes through the word, and deleting a fixed
 column instead leaves $(\sigma_0^{-1})^3$, which is not the sub-link.
+
+The link itself is non-trivial, since $\mu_{123} = \pm 1$ \cite{dgkmsv2009}; so it is Brunnian.
 $\square$

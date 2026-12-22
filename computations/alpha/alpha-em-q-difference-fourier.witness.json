@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T20:57:01.555631+00:00",
-  "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
+  "computedAt": "2026-12-22T12:42:15.156057+00:00",
+  "commitSha": "5f47d7f0e56dcf928249c126ec8b304f5a4720ac",
   "assertions": [
     {
       "name": "alpha_em_habiro_is_bar_involution_fixed_point",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 498,
+  "durationMs": 471,
   "computation": "alpha-em-q-difference-fourier",
   "scriptFile": "alpha_em_q_difference_fourier.py",
   "scriptHash": "455a1a81ee64",
-  "scriptCommitSha": "85be6bb661e7c7598b38b22b46118aaf9a07ea5b",
+  "scriptCommitSha": "578f189a635ddae1b6593dfc8c31883153efeb9b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -108,8 +108,8 @@
       "c_8": "-alpha/512 - 5/16384"
     },
     "q0_truncation": {
-      "exact": "2.010255512038413512",
-      "truncated_k8": "2.0102555120296129096",
+      "exact": "2.0102555120388487698",
+      "truncated_k8": "2.0102555120300481673",
       "relative_error": "4.3778527e-12"
     },
     "interpretation": {

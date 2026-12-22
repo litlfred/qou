@@ -22,7 +22,7 @@ P1 A fails: c = 1/2 lies outside the window; expect 4 or fewer of the 10 in-samp
 P2 B fails for the same reason (effective c about 0.51 to 0.52); at most 6 of 10.
 P3 C and D are the live ones; I expect at most 7 of 10, and none to beat 1/r (10 of 10).
 P4 No candidate is claimed to derive 1/r. If one passes 10 of 10 and the 3 held-out (HBr, HI, ICl), it is a lead to a spectral derivation, not a result.
-P5 Length itself: the transform fixes only the dimensionless |Q| and the shell profile. The unit of length in metres is the reduced Compton length of CAL-1, a0 alpha = hbar/(m_e c); r_e = |Q| (hbar/(m_e c)) (1 + c (p - 1)) is the already-tested rule rewritten. So the m_e <-> length link is exactly one conjecture: the unit step of the lattice is the reduced Compton length of CAL-1. The transform cannot test that factor; the 13-molecule pass is its only evidence.
+P5 Length itself: the transform fixes only the dimensionless |Q| and the shell profile. The unit of length in metres is the Hartree length l_H = hbar c/E_h = lambda_C/alpha^2 = a0/alpha = hbar c/E_h (corrected 2026-12-12: this said the reduced Compton length, which is off by alpha^-2); r_e = |Q| l_H (1 + c (p - 1)) is the already-tested rule rewritten. So the m_e <-> length link is exactly one conjecture: the unit step of the lattice is the Hartree length. The transform cannot test that factor; the 13-molecule pass is its only evidence.
 
 Data: computations/data/nist-webbook-*/constants.json (10 in-sample, HBr/HI/ICl held out). Alkali dimers excluded (known failure, shell count).
 

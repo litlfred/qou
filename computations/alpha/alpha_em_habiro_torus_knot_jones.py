@@ -164,7 +164,7 @@ def main():
     )
     wb.add_data("inputs", {
         "q0": mp.nstr(q, 30),
-        "CODATA_alpha_inv": "137.035999084",
+        "CODATA_alpha_inv": mp.nstr(CODATA_alpha_inv, 12),
         "Bring_shift_2_over_3pi": mp.nstr(bring_shift, 14),
     })
     wb.add_data("q_brackets", {

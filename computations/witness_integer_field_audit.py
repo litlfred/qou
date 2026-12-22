@@ -162,6 +162,11 @@ def scan(root: Path | None = None):
             d = json.loads(p.read_text(encoding="utf-8"))
         except Exception:
             continue
+        if not isinstance(d, dict):
+            # A witness must be a JSON object (witness shape guard owns that
+            # rule); a bare list has no declared fields to type, so skip it
+            # rather than crash the whole scan.
+            continue
         rel = p.relative_to(ROOT).as_posix()
         sink = violations if _has_live_producer(d) else orphans
         for path, v in _walk(d):

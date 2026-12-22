@@ -273,12 +273,14 @@ with _mpm.workdps(_CONST_DPS):
     HBAR_MEV_S  = _H_SI_EXACT / (2 * _mpm.pi) / (_E_SI_EXACT * _mpm.mpf("1e6"))
     HBAR_MEV_S_ERR = _mpm.mpf(0)  # exact by definition -- and now actually exact
 
-# noqa: P31 - DELIBERATE determination choice, not a stale edition. The
-# Cs-recoil value is retained on purpose; CODATA-2022 would be a
-# different determination, not merely newer digits.
+# CODATA 2022 adjusted value, read from the KG table (owner card 2026-12-22,
+# "Move to CODATA 2022", bean qou-tfe7). It was the CODATA-2018 Cs-recoil value
+# 137.035999084, kept until then as a deliberate choice of determination.
+from qou_substrate.codata import codata as _codata  # noqa: E402
+_ALPHA_INV_ENTRY = _codata("inverse fine-structure constant")
 with _mpm.workdps(_CONST_DPS):
-    ALPHA_EM_INV     = _mpm.mpf("137.035999084")  # noqa: P31 - CODATA 2018, Cs recoil, +/- 21e-9
-    ALPHA_EM_INV_ERR = _mpm.mpf("0.000000021")
+    ALPHA_EM_INV     = _mpm.mpf(_ALPHA_INV_ENTRY.value_str)        # CODATA 2022: 137.035999177(21)
+    ALPHA_EM_INV_ERR = _mpm.mpf(_ALPHA_INV_ENTRY.uncertainty_str)
 
 MU_OVER_E        = _M_MU_OVER_M_E      # CODATA 2022: 206.7682827(46)
 MU_OVER_E_ERR    = _M_MU_OVER_M_E_ERR
