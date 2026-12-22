@@ -15,6 +15,9 @@ file.
 Archimedean step: T2 cos_eq_value
 
 No `sorry`, no axiom, no empirical input.
+
+Archimedean step: T3 `cos_eq_value`. The remaining 1 statement(s) of this file are one per module in the `Trig/` chain; import `QOU.Transcendental.Bridges.Exponential.Trig.SinEqValue` for all of them.
+
 -/
 
 namespace QOU.Transcendental.Bridges.Exponential.Trig
@@ -42,14 +45,5 @@ theorem cos_eq_value (x : ℚ) : Real.cos x = value (trigStep 0 x) := by
   rw [h3] at h2
   exact tendsto_nhds_unique h1 h2
 
-/-- **Bridge.** `Real.sin x = value (trigStep 1 x)` for rational `x`. -/
-theorem sin_eq_value (x : ℚ) : Real.sin x = value (trigStep 1 x) := by
-  have h1 := (Real.hasSum_sin x).tendsto_sum_nat
-  have h2 := tendsto_realise (trigStep 1 x)
-  have h3 : (fun n => ((trigStep 1 x).realStage n : ℝ)) =
-      fun n => ∑ k ∈ range n, (-1) ^ k * (x : ℝ) ^ (2 * k + 1) / ↑(2 * k + 1)! := by
-    funext n; rw [trigStep_realStage, stage_cast]
-  rw [h3] at h2
-  exact tendsto_nhds_unique h1 h2
 
 end QOU.Transcendental.Bridges.Exponential.Trig
