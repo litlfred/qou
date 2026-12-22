@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-22T21:33:00Z
+updated_at: 2026-12-22T21:43:57Z
 parent: qou-swrm
 ---
 
@@ -640,3 +640,7 @@ PR #17444 merged. PR #17630 (dilogarithm theorem) with the merge steward. Approv
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 B1 lane: PRs 3-5 (issues #17633, #17575, #17606) are finished and wait for the single branch behind #17630; card posted asking for separate branches. qou-8wbk and the first step of qou-vlow proved (issue #17669, card posted).
+
+## 2026-12-22T21:43Z thread "Drain the exposition backlog lane"
+
+Stock "Archimedean specialisation" paragraph ("What follows sits on the archimedean side of ... wall"): 79 blocks carry it with no block-specific sentence; in 75 it is the last paragraph, so nothing follows, and in `particles-defined/categorical-neutron-exists` and `particles-defined/hadron` only a Scope note does. Owner card posted 2026-12-22 21:55Z (remove / replace with one exact line / leave). List and script: `/mnt/project-files/exposition-lane/arch.json`, `arch.py`, `arch2.py`. No edit before the answer.
