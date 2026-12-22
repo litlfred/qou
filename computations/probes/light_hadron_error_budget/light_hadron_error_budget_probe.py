@@ -37,6 +37,7 @@ import _path_bridge  # noqa: E402,F401
 
 import mpmath as mp  # noqa: E402
 from mpmath import mpf  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 mp.mp.dps = 80
 OUT = {}
@@ -46,7 +47,7 @@ OUT = {}
 # ---------------------------------------------------------------------------
 REF = dict(
     m_e=("0.51099895069", "0.00000000016"),
-    mp_over_me=("1836.152673426", "0.000000032"),
+    mp_over_me=(_codata_value("proton-electron mass ratio"), "0.000000032"),
     m_p=("938.27208943", "0.00000029"),
     m_n=("939.56542194", "0.00000048"),
     m_mu=("105.6583755", "0.0000023"),
@@ -97,7 +98,7 @@ def s(x, n=16):
 # 0. The q0 pin
 # ---------------------------------------------------------------------------
 def solve_q0(target, **kw):
-    return mp.findroot(lambda q: proton_ratio(q, **kw) - target, mpf("1.11"))
+    return mp.findroot(lambda q: proton_ratio(q, **kw) - target, mpf("1.11"))  # measured-inverse: q0 pin solved from the measured m_p/m_e (CAL-2)
 
 
 q0 = solve_q0(R["mp_over_me"][0])
@@ -115,7 +116,7 @@ OUT["q0"] = dict(q0=s(q0, 60), sigma_q0_from_mp_over_me=s(sig_q0, 6),
                  h=s(h0, 30), hbar_q=s(hb0, 30))
 
 # muon pin (held): m_mu/m_e = Vol/hbar^2 ; the two pins differ by the "12"
-q_mu = mp.findroot(lambda q: VOL41 / hbar(q) ** 2 - R["m_mu"][0] / m_e, q0)
+q_mu = mp.findroot(lambda q: VOL41 / hbar(q) ** 2 - R["m_mu"][0] / m_e, q0)  # measured-inverse: muon pin from the measured m_mu/m_e
 N12_needed_for_mu = 2 * (R["m_mu"][0] / m_e) * F_bor(q_mu) - R["mp_over_me"][0]
 OUT["q0"]["q_mu_pin"] = s(q_mu, 30)
 OUT["q0"]["q_mu_minus_q0_rel_ppb"] = s((q_mu / q0 - 1) * mpf(10) ** 9, 8)
@@ -180,7 +181,7 @@ k_bracket2 = 3 - mp.log(F_req) / mp.log(qint(q0, 2))   # [2]^k in place of [2]^3
 Q_classical_limit = Qbeta(1 + mpf(10) ** -40)
 assert abs(Q_classical_limit / m_e - mpf(3) / 4) < mpf("1e-30")
 q_eps_zero = mp.findroot(lambda q: eps_V3(q), (mpf("1.5"), mpf("2")), solver="anderson")
-q_close = mp.findroot(lambda q: Qbeta(q) - Q_EXP, (q_eps_zero + mpf("0.01"), mpf("2.5")), solver="anderson")
+q_close = mp.findroot(lambda q: Qbeta(q) - Q_EXP, (q_eps_zero + mpf("0.01"), mpf("2.5")), solver="anderson")  # measured-inverse: q where Q_beta equals the measured value (diagnostic)
 dlnQ_dlnq = mp.diff(lambda x: mp.log(Qbeta(mp.e ** x)), mp.log(q0))
 sig_Q_from_q0 = Qp * abs(dlnQ_dlnq) * sig_q0 / q0
 sig_Q_from_me = Qp * R["m_e"][1] / m_e           # direct m_e (E0) leg only
@@ -258,9 +259,9 @@ def alpha_inv_formB(q):
     h2 = (q - 1 / q) ** 2
     T = q * qint(q, 9) * qint(q, 10) + mpf(8) / (12 * mp.pi)
     H = qint(q, 2) / (8 * mp.pi)
-    roots = mp.polyroots([-H * h2, H, T, -1], maxsteps=200, extraprec=2 * mp.mp.prec)
-    aB = min([mp.re(r) for r in roots if abs(mp.im(r)) == 0 and mp.re(r) > 0],
-             key=lambda r: abs(r - mpf("0.0073")))
+    # certified perturbative branch of h2*H a^3 - H a^2 - T a + 1 = 0 (milestone qou-sdx0)
+    from exact_algebraic import schwinger_branch
+    aB = schwinger_branch(T, H, h2)
     return 1 / aB
 
 

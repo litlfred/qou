@@ -4,6 +4,7 @@ docs/audits/2026-12-06-decay-tetrahedron-fold-twelve.md (committed before this r
 mpmath only, closed forms, no root finding or quadrature. CODATA 2022 and the scored Q_pred enter as
 labelled comparison inputs (strings)."""
 import mpmath as mp
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 S = mp.mpf
 # ---- word combinatorics (the corpus word, recomputed) ----
@@ -27,7 +28,7 @@ print('signed fold count sum eps =', sum(eps), ' alternating:', all(eps[t] == -e
 
 with mp.workdps(50):
     VOL41 = 2 * mp.clsin(2, mp.pi / 3)
-    MU_E, MP_E, ME = S('206.7682827'), S('1836.152673426'), S('0.51099895069')
+    MU_E, MP_E, ME = S('206.7682827'), S(_codata_value("proton-electron mass ratio")), S('0.51099895069')
     NP_MEV, Q_PRED, Q_EXP = S('1.29333251'), S('0.9483441793914035975298278'), S('0.78233355931')
     q_mu = 1 / (1 - mp.sqrt(VOL41 / MU_E))
     q_p = S('1.1099785827513808075916690956107688798744991218736')

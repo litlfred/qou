@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L387",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L387",
+      "ref": "docs/coordination/owner-rulings.md#L584",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L584",
       "quote": "is litlfred.github.io/qou rerendered? please do that foreground as priority … i want the propeer folio-asst-sci harness with landing page as descibed previosuly. please make sure its done … Merge + re-pin"
     }
   ],
@@ -83,14 +83,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 387"
+      "note": "from owner-rulings.md line 584"
     }
   ],
   "summary": "Publish the folio-assistant-sci harness site with the Documents landing now, as foreground priority",
   "createdAt": "2026-11-25",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L387",
+  "targetLabel": "docs/coordination/owner-rulings.md#L584",
   "tags": {
     "roles": [
       "adjudicator",

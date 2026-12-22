@@ -35,8 +35,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L816",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L816",
+      "ref": "docs/coordination/owner-rulings.md#L1015",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1015",
       "quote": "Ring form primary, P+ as view"
     },
     {
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 816"
+      "note": "from owner-rulings.md line 1015"
     }
   ],
   "summary": "Assumed principle 5 is stated in ring form: the slot series converges t-adically (t = q⁻¹) at every fugacity of ℤ[q, q⁻¹]; positivity of the slot product is its real-number view",
   "createdAt": "2026-12-04",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L816",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1015",
   "tags": {
     "roles": [
       "adjudicator",

@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L643",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L643",
+      "ref": "docs/coordination/owner-rulings.md#L840",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L840",
       "quote": "Drop 'Beats 100x' (Rec.) … Drop K_A headline (Rec.) … Sync atlas wording … Re-rule tower unit"
     }
   ],
@@ -67,14 +67,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 643"
+      "note": "from owner-rulings.md line 840"
     }
   ],
   "summary": "Hadron fitted anchors: reduce-only clean-up",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L643",
+  "targetLabel": "docs/coordination/owner-rulings.md#L840",
   "tags": {
     "roles": [
       "adjudicator",

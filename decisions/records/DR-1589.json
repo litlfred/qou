@@ -1,0 +1,97 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1589",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "N28 and N44 narrowed after the sibling follow-ups",
+  "decides": "Apply the siblings' narrower wording to N28 and N44?",
+  "statement": "N28 and N44 narrowed after the sibling follow-ups. N28: the bimodule (central) bicovariant metric on Γ_1(u) is unique up to scale, β = −q⁴α (Lorentzian at q = 1 on the u(2) real form); the bicovariant bimodule Ricci lift is unique; no bicovariant torsion-free connection has ∇g = 0, and the Heckenberger–Schmüdgen Levi-Civita connection is the unique one and a bimodule connection. N28 keeps the soldering to that curvature and the real form. N44: the shares run from the open s₀ = z₂ to the bulk s₄ = 1/[2]_q (the row had the ends swapped); cell gluing fixes s₁₁ and the surface coefficient on L_n; the K₄ unit share is the port-cap override; N44 keeps one number, the tetrahedral/octahedral split. Count unchanged at 14.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "named-choices",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Both, in a new PR",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L82",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L82",
+      "quote": "Both, in a new PR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-12-18-n28-n44-sibling-narrowing.md`; Lean `T2BimoduleMetricRatio`, `T2NoBicovariantQLC`, `T2N44CellGluingLayers`; register rows N28, N44"
+    }
+  ],
+  "decidedAt": "2026-12-18",
+  "raisedAt": "2026-12-18",
+  "history": [
+    {
+      "at": "2026-12-18",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 82"
+    }
+  ],
+  "summary": "N28 and N44 narrowed after the sibling follow-ups",
+  "createdAt": "2026-12-18",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L82",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

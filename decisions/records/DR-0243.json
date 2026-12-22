@@ -27,8 +27,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L156",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L156",
+      "ref": "docs/coordination/owner-rulings.md#L350",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L350",
       "quote": "for reader should often put divided powers then exp() version so they are more comfortable"
     }
   ],
@@ -68,14 +68,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 156"
+      "note": "from owner-rulings.md line 350"
     }
   ],
   "summary": "Divided powers first, then `exp()` in the main paper and annex (not the introduction)",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L156",
+  "targetLabel": "docs/coordination/owner-rulings.md#L350",
   "tags": {
     "roles": [
       "adjudicator",

@@ -153,6 +153,42 @@
         "reviewed_at": "2026-12-08T00:06:49.018Z",
         "reviewed_sha": "57e6581303dbe0058fbddc7315963de74147d313",
         "evidence": "Read statement, prf:ordering-jet-compatibility and ordering-jet-compatibility.lean. ordering_jet_compatibility_items bundles ordering_extends (item 1, strictly monotone relabelling = new letters placed after old ones), ordering_compatible (item 2, two-sided concatenation on monomials, as the narrowed statement says), wellfounded_at_level (item 3) and direct_limit_terminates (item 4, accessibility from every word of a finite level). The proof names the identification of the Hecke basis with words, and the passage from words to linear combinations, as not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "772b00338ab7",
+          "ts": "57d85394ff63",
+          "lean": "94ecb99c635f",
+          "lean_statement": "e37ba8cc3f1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:37:55.745Z",
+        "reviewed_sha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+        "evidence": "Items 1 to 4 are the conjuncts of QOU.Torsion.ordering_jet_compatibility_items, including existence, uniqueness and level independence of the leading monomial. Compiled with lean-direct 2026-12-22, exit 0, no sorry, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Read by the agent that wrote this change, not by an independent reviewer. Elements are modelled by their finite supports of words."
+      },
+      {
+        "field_hash": {
+          "md": "8f2ec11c3aca",
+          "ts": "5aea24343477",
+          "lean": "94ecb99c635f",
+          "lean_statement": "e37ba8cc3f1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane-r5-f2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:47:09.000Z",
+        "reviewed_sha": "a8a9a9fdce783f67a1710472311f263e369dda7d",
+        "evidence": "The statement is now about words in the alphabets X_n with the degree-lexicographic order, the inclusion of W_n in W_{n+1}, and the free algebra on words. lean.ref ordering_jet_compatibility_items proves, for words over N and a strictly monotone relabelling (an inclusion placing new letters last is one): extension, two-sided compatibility, well-foundedness on each level, and leading monomial (exists, unique, level-independent) with termination as accessibility. The link with a basis of T(A_n) is stated as open.",
+        "notes": "Text changed after an independent review of PR #17497. Written by the author of that text change."
       }
     ],
     "proof-statement-integrity": [

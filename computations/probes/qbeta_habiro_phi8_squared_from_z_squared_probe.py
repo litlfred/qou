@@ -451,7 +451,6 @@ def main() -> int:
         "qbeta-habiro-phi8-squared-from-z-squared-probe",
         engine="python+sympy",
     )
-    builder.add_upstream_records(_UPSTREAM_RECORDS)  # declare upstreams read before this builder existed
     builder.set_description(
         "Algebraic verification: tests whether the universal Φ_8² factor "
         "observed in atomic-step Δa_m Habiro factorizations arises "
@@ -727,6 +726,7 @@ def main() -> int:
     log(f"\nTotal elapsed: {elapsed:.1f} s")
     builder.add_data("elapsed_seconds", elapsed)
 
+    builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
     builder.save()
     log(f"✓ Witness saved")
     return 0

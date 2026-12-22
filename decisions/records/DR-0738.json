@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L888",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L888"
+      "ref": "docs/coordination/owner-rulings.md#L1091",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1091"
     }
   ],
   "effects": [
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 888"
+      "note": "from owner-rulings.md line 1091"
     }
   ],
   "summary": "Working premise: the one-sided weak vertex factor (1+o)^-2, o = tanh(ln q), is the default weak-vertex normalisation unless it fails in compute or Lean (PR 12419)",
   "createdAt": "2026-12-06",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L888",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1091",
   "tags": {
     "roles": [
       "adjudicator",

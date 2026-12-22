@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-07-19T03:17:17.967814+00:00",
-  "commitSha": "9b210b5b6073087a981c1cd2d7b0ef4ccb22661b",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-22T18:01:19.734780+00:00",
+  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
   "assertions": [
     {
       "name": "rsk_form_and_bijection_exact",
@@ -14,20 +14,35 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 8,
   "computation": "fl-sniady-rsk-form-verify",
   "scriptFile": "fl_sniady_rsk_form_verify.py",
   "scriptHash": "00d56ea76d8c",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1"
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/fl_sniady_rsk_form_verify.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/fl_sniady_rsk_form_verify.py"
   },
   "description": "DIRECT RSK-enumeration verification of the RSK form of the Δ_λ covariance kernel T₃ (epic qou-x631 / bean qou-joi7 Phase 2). Existing probes compute only the closed form Σ_λ(f^λ)²χ^λ(3-cycle) via hook dimensions; this probe LITERALLY enumerates S_k and applies Schensted row-insertion to every permutation word, confirming EXACTLY (k=3..7): (i) #{w∈S_k : sh(w)=λ} = (f^λ)² (RSK bijection S_k ≅ ⊔_λ SYT(λ)²); (ii) Σ_{w∈S_k} χ^{sh(w)}(3-cycle) = Σ_λ(f^λ)²χ^λ(3-cycle) = T₃ (the RSK form); (iii) T₃ = 3·cov(k)/(k)₃ < 0 with cov(k)=Σ(f^λ)³(Σc²−C(k,2)). χ^λ(3-cycle) by Murnaghan–Nakayama (signed 3-ribbon removal). Verifies the RSK form the Phase-2 genus expansion rests on; does NOT prove the open kernel T₃≤0. scope-(a); no fit; nothing wired; no c_k.",
   "data": {

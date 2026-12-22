@@ -219,14 +219,33 @@ def build(row, rid: str, sha: str, prev_rid: str | None, all_rows):
 SUPERSEDED = re.compile(r"\[Superseded([^\]]*)\]|Superseded (?:the same day )?by", re.I)
 
 
+def _is_backfilled(path: Path) -> bool:
+    """True when a record file was written from a ledger row (this script)."""
+    try:
+        rec = json.loads(path.read_text())
+    except Exception:  # noqa: BLE001
+        return False
+    return any(src.get("kind") == "ledger-row" for src in rec.get("sources", []))
+
+
 def main() -> int:
     sha = head_sha()
     rows = list(parse_rows())
     idmap = json.loads(MAP.read_text()) if MAP.exists() else {}
     used = set(idmap.values())
-    nxt = max([int(v[3:]) for v in used], default=0) + 1
+    # Other tools (change-set and named-choice importers, hand-written
+    # records) also take DR numbers, so a new ledger row must take a number
+    # no record file holds, not merely one the map has not handed out.
+    on_disk = {p.stem for p in OUT.glob("DR-*.json")}
+    nxt = max([int(v[3:]) for v in used | on_disk], default=0) + 1
+    # `--start N`: never hand out a number below N. Open PRs can hold DR
+    # numbers main does not show yet; pass one above the highest of them.
+    if "--start" in sys.argv:
+        nxt = max(nxt, int(sys.argv[sys.argv.index("--start") + 1]))
     for row in sorted(rows, key=lambda r: (r["date"], r["line"])):
         fp = fingerprint(row)
+        if fp in idmap and idmap[fp] in on_disk and not _is_backfilled(OUT / f"{idmap[fp]}.json"):
+            del idmap[fp]  # the number was taken by another tool's record; re-assign
         if fp not in idmap:
             idmap[fp] = f"DR-{nxt:04d}"
             nxt += 1
@@ -284,7 +303,24 @@ def main() -> int:
             rec["history"].append({"at": "2026-12-11", "transition": "backfill", "by": "agent:decision-log-backfill",
                                    "note": "ledger marks this superseded; successor not resolved automatically"})
     for rec in recs.values():
-        (OUT / f"{rec['id']}.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
+        path = OUT / f"{rec['id']}.json"
+        if path.exists():
+            # A record already written can since have been enriched by hand or
+            # by another tool (milestone, options, issue and PR links, effects,
+            # supersession). Keep it, and refresh only what follows the ledger
+            # row as the ledger grows: its line reference and commit link.
+            old = json.loads(path.read_text())
+            new_src = next(s for s in rec["sources"] if s.get("kind") == "ledger-row")
+            for src in old.get("sources", []):
+                if src.get("kind") == "ledger-row":
+                    src["ref"], src["url"] = new_src["ref"], new_src["url"]
+            if "targetLabel" in old:
+                old["targetLabel"] = new_src["ref"]
+            for h in old.get("history", []):
+                if h.get("transition") == "backfill" and str(h.get("note", "")).startswith("from owner-rulings.md line"):
+                    h["note"] = f"from owner-rulings.md line {new_src['ref'].rsplit('#L', 1)[1]}"
+            rec = old
+        path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
     MAP.write_text(json.dumps(dict(sorted(idmap.items(), key=lambda kv: kv[1])), indent=1) + "\n")
     print(f"{len(recs)} records from {LEDGER.relative_to(ROOT)} at {sha}")
     return 0

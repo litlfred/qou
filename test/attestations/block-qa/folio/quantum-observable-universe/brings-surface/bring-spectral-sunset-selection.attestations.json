@@ -75,6 +75,23 @@
         "reviewed_at": "2026-12-11T22:00:07.665Z",
         "reviewed_sha": "31ad18c23e9acf0d0f4955b6ff1d53e4c1ea1cdf",
         "evidence": "QOU/Core/BringSunsetSchur.lean:58 spectral_sunset_statement_of_schur over SchurTypedDatum (MathlibExt/InvariantTrilinearSchur.lean:156): every structure field is now a stated hypothesis: S5 and reflection invariance of the triple integral (invariant, refl_invariant), modes in isotypic pieces and reflection eigenvectors (mem_isotypic, refl_eigen, in the Let), 120 and 2 units (card_unit, two_unit; the ring paragraph), and R4's added no-invariants hypothesis (no_invariants :179) with the character formula cited serre1977 and marked assumed; proof's selection-rule paragraph names it and explains the averaging Schur and parity steps the Lean uses (selection :193); counts 572/200/343/0<=N<=2/N([2,1^3]^3)=0 match. Compiled (InvariantTrilinearSchur in private overlay), axioms propext/Classical.choice/Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "fa6e4c31a15d",
+          "ts": "8d19d3f8f0b2",
+          "lean": "b8db2fab5610",
+          "lean_statement": "121b0202d47f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T16:09:44.470Z",
+        "reviewed_sha": "fbcedff1f49c80cb386dbe5405d341605d35d281",
+        "evidence": "Independent reviewer, two rounds. spectral_sunset_statement_integral (BringSunsetIntegral.lean:131-149) proves (S) for the integral, the regrouping with zero forbidden partials, and the counts 572 and 200 of 343. Second round verdict was warn on one disclosure gap in the proof text (finite Hausdorff measure and the character rows as Lean hypotheses), stated to be a pass once the reviewer's replacement wording is in; that wording was then applied verbatim. The full-spectrum expansion is prose only, and says so."
       }
     ],
     "proof-substantive": [

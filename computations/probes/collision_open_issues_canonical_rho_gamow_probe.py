@@ -54,12 +54,14 @@ sys.path.insert(0, str(ROOT / "schemas" / "witness-schema" / "python"))
 sys.path.insert(0, str(ROOT / "computations" / "substrate"))
 sys.path.insert(0, str(ROOT / "computations"))
 sys.path.insert(0, str(ROOT / "computations" / "probes"))
+from exact_algebraic import certified_real_root  # noqa: E402
 
 from qou_substrate.constants import q_at  # noqa: E402
 from qou_substrate.precision import COMPUTE_DPS, OUTPUT_DPS  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 from hoefsmit_mpmath import BlockCacheMP, seminormal_matrices_mp  # noqa: E402
 from y_lambda_su_n import partitions_of, y_lambda_su_n  # noqa: E402
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
 
 WORK_DPS = max(int(COMPUTE_DPS), 70)
 SER_DPS = max(int(OUTPUT_DPS), 60)
@@ -418,12 +420,12 @@ def run_coulomb_mirror_splitting(q: mpf) -> dict:
         + mpf(2) / (mpf(3) * pi)
     )
     hab_norm = ((q**2 - q ** (-2)) / h) / (mpf(8) * pi)
-    alpha_inv = mp.findroot(
-        lambda a: a**3 - t0_em * a**2 - hab_norm * a + h**2 * hab_norm,
-        t0_em,
-    )
+    # the root of a^3 - T a^2 - H a + h^2 H near T, certified unique on [3T/4, 5T/4]
+    # (sign change, derivative bounded away from 0)
+    alpha_inv = certified_real_root([1, -t0_em, -hab_norm, h**2 * hab_norm],
+                                    3 * t0_em / 4, 5 * t0_em / 4)
     alpha = mpf(1) / alpha_inv
-    M_p_over_me = mpf("1836.152673426")  # CAL-2 proton pin
+    M_p_over_me = mpf(_codata_value("proton-electron mass ratio"))  # CAL-2 proton pin
     from codata_constants import M_E_MEV as _CODATA_M_E  # noqa: E402  (registry, bean qou-q5pf)
     me_MeV = +_CODATA_M_E  # CAL-1 electron rest-energy unit
 

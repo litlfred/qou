@@ -40,8 +40,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L671",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L671",
+      "ref": "docs/coordination/owner-rulings.md#L868",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L868",
       "quote": "Note shared class (Rec.)"
     }
   ],
@@ -59,14 +59,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 671"
+      "note": "from owner-rulings.md line 868"
     }
   ],
   "summary": "The Z boson and the tau share the T(2,6) link class; the dictionary notes it",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L671",
+  "targetLabel": "docs/coordination/owner-rulings.md#L868",
   "tags": {
     "roles": [
       "adjudicator",

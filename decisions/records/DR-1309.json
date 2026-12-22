@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1309",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
+  "decides": "Narrow N64 to the P-iso premise, error clause derived?",
+  "statement": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the (a/xi)^2 error as derived (PR 14183); premises P-iso, and P-bar only via the OS/Reeb conjecture. Count unchanged at 18.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "named-choices",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1283",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1283"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "N-table thread"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1283"
+    }
+  ],
+  "summary": "Owner card tap \"Narrow N64 (Recommended)\" on \"Narrow N64 to the P-iso premise, error clause derived?\" (`cmsg_011bkBLBMGfXd4kzKFRJBWKuNobv9iF7mauY5eTkwAEYYr`): N64 row states the…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1283",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

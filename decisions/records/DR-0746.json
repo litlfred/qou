@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L54",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L54",
+      "ref": "docs/coordination/owner-rulings.md#L248",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L248",
       "quote": "Test framing-free [4] for consistency … Please work to fix and derive everything and prove lean"
     },
     {
@@ -70,14 +70,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 54"
+      "note": "from owner-rulings.md line 248"
     }
   ],
   "summary": "Test a framing-free electron unit `[4]` (in place of the class mass `[4]/q³`) for consistency with `def:mass-identity`; then fix and derive the n–p splitting with Lean proofs",
   "createdAt": "2026-12-07",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L54",
+  "targetLabel": "docs/coordination/owner-rulings.md#L248",
   "tags": {
     "roles": [
       "adjudicator",

@@ -25,6 +25,7 @@
     "simplicial-hodge",
     "fluid-dynamics"
   ],
+  "leanRef": "qou:MathlibExt.SimplicialHodgeLaplacian.trace_laplacian_succ",
   "text": "equatorial-polar-simplicial-hodge-trace-reading.md",
   "provenance": "authored"
 }

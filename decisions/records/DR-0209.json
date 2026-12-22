@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L178",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L178",
+      "ref": "docs/coordination/owner-rulings.md#L372",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L372",
       "quote": "want to change title of paper to \"Mechanics and Element of Quantum Observable Worlds\". each volumne own paper so we have MEQOW: I, MEQOW: II etc. Intro/prologue.archicecture etc. in Vol 0 ... i want logical order presentation, but vol 0 should make it clear where physicss should look to to jump to results and key formulas … End of Vols IV and V … Yes, start PR 1"
     }
   ],
@@ -61,14 +61,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 178"
+      "note": "from owner-rulings.md line 372"
     }
   ],
   "summary": "The monograph is retitled Mechanics and Elements of Quantum Observable Worlds (MEQOW) and is to be split into separate volumes MEQOW 0, I, II, ..., in logical order, with Volume 0…",
   "createdAt": "2026-11-28",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L178",
+  "targetLabel": "docs/coordination/owner-rulings.md#L372",
   "tags": {
     "roles": [
       "adjudicator",

@@ -2,6 +2,7 @@ import MathlibExt.BorelRank
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 import Mathlib.NumberTheory.Cyclotomic.Embeddings
 import Mathlib.Analysis.Calculus.LocalExtr.Polynomial
 import Mathlib.Topology.Algebra.Polynomial
@@ -15,9 +16,10 @@ Compiled formalisation of `prop:borel-partial-resolution`.
 
 Borel's rank theorem (`borel1974`) is quoted, not proved: it enters as the formula
 `borelRankPredicted n r₁ r₂` (`r₂` for even `n`, `r₁ + r₂` for odd `n`) of
-`MathlibExt.BorelRank`. What is proved here is the arithmetic of the four
-Bring-natural fields of Table 1: their signatures `(r₁, r₂)` as numbers of real and
-complex places, and the resulting ranks at depth `2` (`K₃`) and depth `3` (`K₅`).
+`MathlibExt.BorelRank`, evaluated at the numbers of real and complex places of each field.
+What is proved here is the arithmetic of the four Bring-natural fields of Table 1: their
+signatures `(r₁, r₂)`, the values of the formula on those fields at depth `2` (`K₃`) and
+depth `3` (`K₅`), and, by Dirichlet's unit theorem, the ranks of their unit groups.
 
 * `ℚ(ζ₆) = ℚ(ζ₃)` and `ℚ(i) = ℚ(ζ₄)` have signature `(0, 1)`, `ℚ(ζ₅)` has `(0, 2)`
   (Mathlib's cyclotomic place counts, on `CyclotomicField n ℚ`).
@@ -32,14 +34,15 @@ namespace QOU.AppendixSurreals.BorelPartialResolution
 
 open BorelRank Polynomial NumberField NumberField.InfinitePlace
 
-/-- **Definitional unfolding of `borelRankPredicted`** (`prop:borel-partial-resolution`,
-    arithmetic core). `borelRankPredicted n r1 r2` evaluates to `r2` for even `n` and
-    `r1 + r2` for odd `n`. The identification with `K_{2n-1}^{ind}(F) ⊗ ℚ` is Borel's
-    theorem, quoted. -/
-theorem borel_partial (n r1 r2 : ℕ) :
-    borelRankPredicted n r1 r2 =
-        (if n % 2 = 0 then r2 else r1 + r2) := by
-  rfl
+/-- For even `n` the rank formula counts the complex places. -/
+theorem borelRankPredicted_of_even {n : ℕ} (hn : Even n) (r1 r2 : ℕ) :
+    borelRankPredicted n r1 r2 = r2 :=
+  if_pos (Nat.even_iff.mp hn)
+
+/-- For odd `n` the rank formula counts all infinite places. -/
+theorem borelRankPredicted_of_odd {n : ℕ} (hn : Odd n) (r1 r2 : ℕ) :
+    borelRankPredicted n r1 r2 = r1 + r2 :=
+  if_neg (by rw [Nat.odd_iff.mp hn]; decide)
 
 /-! ## The Bring quintic over `ℤ` and `ℚ` -/
 
@@ -241,27 +244,60 @@ theorem cyclotomic5_signature :
   ⟨IsCyclotomicExtension.Rat.nrRealPlaces_eq_zero (CyclotomicField 5 ℚ) (n := 5) (by norm_num),
     by rw [IsCyclotomicExtension.Rat.nrComplexPlaces_eq_totient_div_two 5]; decide⟩
 
+-- Mathlib's own build setting; the `ℤ`-module structure below is not found without it.
+set_option maxSynthPendingDepth 3 in
+/-- **Dirichlet's unit theorem on the same four fields.** The unit groups modulo torsion of
+    the rings of integers of `ℚ(ζ₃)`, `ℚ(ζ₅)`, `ℚ(ζ₄)` and the Bring quintic field have ranks
+    `r₁ + r₂ - 1 = 0, 1, 0, 3`. This is the row below Borel's range (`n = 1`). -/
+theorem unit_ranks_table :
+    Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 3 ℚ))ˣ ⧸ Units.torsion _)) = 0 ∧
+    Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 5 ℚ))ˣ ⧸ Units.torsion _)) = 1 ∧
+    Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 4 ℚ))ˣ ⧸ Units.torsion _)) = 0 ∧
+    Module.finrank ℤ (Additive ((𝓞 BringField)ˣ ⧸ Units.torsion _)) = 3 := by
+  simp only [Units.rank_modTorsion, Units.rank, card_eq_nrRealPlaces_add_nrComplexPlaces,
+    cyclotomic3_signature, cyclotomic4_signature, cyclotomic5_signature,
+    bringField_nrRealPlaces, bringField_nrComplexPlaces]
+  decide
+
+set_option maxSynthPendingDepth 3 in
 /-- **`prop:borel-partial-resolution`, Table 1.** For each Bring-natural field, the
-    signature `(r₁, r₂)` counted by real and complex places, and the Borel ranks
-    `borelRankPredicted 2 r₁ r₂` (`K₃`, depth 2) and `borelRankPredicted 3 r₁ r₂`
-    (`K₅`, depth 3):
-    `ℚ(ζ₆) = ℚ(ζ₃)`: `(0, 1)`, ranks `1, 1`; `ℚ(ζ₅)`: `(0, 2)`, ranks `2, 2`;
-    `ℚ(i) = ℚ(ζ₄)`: `(0, 1)`, ranks `1, 1`; the root field of the irreducible quintic
-    `x⁵ − 5x − 1`: degree `5`, `(3, 1)`, ranks `1, 4`. -/
+    signature `(r₁, r₂)` counted by real and complex places, and the values of Borel's
+    formula on that field, `borelRankPredicted 2 r₁ r₂` (`K₃`, depth 2) and
+    `borelRankPredicted 3 r₁ r₂` (`K₅`, depth 3):
+    `ℚ(ζ₆) = ℚ(ζ₃)`: `(0, 1)`, values `1, 1`; `ℚ(ζ₅)`: `(0, 2)`, values `2, 2`;
+    `ℚ(i) = ℚ(ζ₄)`: `(0, 1)`, values `1, 1`; the root field of the irreducible quintic
+    `x⁵ − 5x − 1`: degree `5`, `(3, 1)`, values `1, 4`. That these values are the ranks of
+    the `K`-groups is Borel's theorem, which is cited and not proved here. The last clause is
+    `unit_ranks_table`: the unit groups, one step below Borel's range, have ranks
+    `r₁ + r₂ - 1` by Dirichlet's unit theorem. -/
 theorem borel_partial_resolution_table :
     (nrRealPlaces (CyclotomicField 3 ℚ) = 0 ∧ nrComplexPlaces (CyclotomicField 3 ℚ) = 1 ∧
-      borelRankPredicted 2 0 1 = 1 ∧ borelRankPredicted 3 0 1 = 1) ∧
+      borelRankPredicted 2 (nrRealPlaces (CyclotomicField 3 ℚ))
+        (nrComplexPlaces (CyclotomicField 3 ℚ)) = 1 ∧
+      borelRankPredicted 3 (nrRealPlaces (CyclotomicField 3 ℚ))
+        (nrComplexPlaces (CyclotomicField 3 ℚ)) = 1) ∧
     (nrRealPlaces (CyclotomicField 5 ℚ) = 0 ∧ nrComplexPlaces (CyclotomicField 5 ℚ) = 2 ∧
-      borelRankPredicted 2 0 2 = 2 ∧ borelRankPredicted 3 0 2 = 2) ∧
+      borelRankPredicted 2 (nrRealPlaces (CyclotomicField 5 ℚ))
+        (nrComplexPlaces (CyclotomicField 5 ℚ)) = 2 ∧
+      borelRankPredicted 3 (nrRealPlaces (CyclotomicField 5 ℚ))
+        (nrComplexPlaces (CyclotomicField 5 ℚ)) = 2) ∧
     (nrRealPlaces (CyclotomicField 4 ℚ) = 0 ∧ nrComplexPlaces (CyclotomicField 4 ℚ) = 1 ∧
-      borelRankPredicted 2 0 1 = 1 ∧ borelRankPredicted 3 0 1 = 1) ∧
+      borelRankPredicted 2 (nrRealPlaces (CyclotomicField 4 ℚ))
+        (nrComplexPlaces (CyclotomicField 4 ℚ)) = 1 ∧
+      borelRankPredicted 3 (nrRealPlaces (CyclotomicField 4 ℚ))
+        (nrComplexPlaces (CyclotomicField 4 ℚ)) = 1) ∧
     (Irreducible bringQ ∧ Module.finrank ℚ BringField = 5 ∧
       nrRealPlaces BringField = 3 ∧ nrComplexPlaces BringField = 1 ∧
-      borelRankPredicted 2 3 1 = 1 ∧ borelRankPredicted 3 3 1 = 4) :=
-  ⟨⟨cyclotomic3_signature.1, cyclotomic3_signature.2, rfl, rfl⟩,
-    ⟨cyclotomic5_signature.1, cyclotomic5_signature.2, rfl, rfl⟩,
-    ⟨cyclotomic4_signature.1, cyclotomic4_signature.2, rfl, rfl⟩,
-    ⟨bringQ_irreducible, bringField_finrank, bringField_nrRealPlaces,
-      bringField_nrComplexPlaces, rfl, rfl⟩⟩
+      borelRankPredicted 2 (nrRealPlaces BringField)
+        (nrComplexPlaces BringField) = 1 ∧ borelRankPredicted 3 (nrRealPlaces BringField)
+        (nrComplexPlaces BringField) = 4) ∧
+    (Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 3 ℚ))ˣ ⧸ Units.torsion _)) = 0 ∧
+    Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 5 ℚ))ˣ ⧸ Units.torsion _)) = 1 ∧
+    Module.finrank ℤ (Additive ((𝓞 (CyclotomicField 4 ℚ))ˣ ⧸ Units.torsion _)) = 0 ∧
+    Module.finrank ℤ (Additive ((𝓞 BringField)ˣ ⧸ Units.torsion _)) = 3) := by
+  refine ⟨?_, ?_, ?_, ?_, unit_ranks_table⟩ <;>
+  simp [borelRankPredicted, cyclotomic3_signature, cyclotomic4_signature,
+    cyclotomic5_signature, bringQ_irreducible, bringField_finrank, bringField_nrRealPlaces,
+    bringField_nrComplexPlaces]
 
 end QOU.AppendixSurreals.BorelPartialResolution

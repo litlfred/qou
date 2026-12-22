@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 
 import mpmath as mpm
 
@@ -114,7 +115,8 @@ def main():
             "units": "hartree",
             "rows": rows,
         }
-        json.dump(w, open(os.path.join(HERE, "screened-one-valence.witness.json"), "w"), indent=1, sort_keys=True)
+        json.dump(q0_stamped(w, "independent",
+            reason="reads no value of q0: screened 1/Z sodium-like IP scoring using CODATA 2022 Hartree conversion against NIST ASD"), open(os.path.join(HERE, "screened-one-valence.witness.json"), "w"), indent=1, sort_keys=True)
         print("witness written")
 
 

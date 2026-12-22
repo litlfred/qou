@@ -96,9 +96,13 @@ for _extra in ("/home/user/qou/computations", "/home/user/qou/computations/subst
                "/home/user/qou/computations/hecke", "/home/user/qou/computations/deltalambda"):
     if _extra not in sys.path:
         sys.path.append(_extra)
+sys.path[:0] = [str(Path(__file__).resolve().parent.parent),
+                str(Path(__file__).resolve().parent.parent / "substrate"),
+                str(Path(__file__).resolve().parent.parent / "hecke")]
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
+from exact_algebraic import real_root_in  # noqa: E402
 from schur_principal_mpmath import (  # noqa: E402
     partitions_of, _f_lambda, schur_principal_mpmath, _wenzl_constants,
 )
@@ -123,7 +127,9 @@ def _D_wenzl_conventionC(u):
     return -u ** 6 - u ** 4 + u ** 3 + u ** 2 + 1
 
 
-U_STAR_C = mp.findroot(_D_wenzl_conventionC, mp.mpf("1.13"))
+# Unique positive real root of u^6 + u^4 - u^3 - u^2 - 1 = 0 in [1, 2],
+# isolated exactly over Q (exact_algebraic, sdx8).
+U_STAR_C = real_root_in([1, 0, 1, -1, -1, 0, -1], 1, 2).approx()
 Q_STAR_C = U_STAR_C ** 2
 
 C_FRAME_RECORD = {

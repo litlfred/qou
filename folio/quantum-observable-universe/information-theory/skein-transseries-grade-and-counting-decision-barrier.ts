@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:skein-transseries-grade-and-counting-decision-barrier",
   title:
-    "Transseries grade separation on length-filtered skein systems, logical independence of the Toda transfer, and independence of Kummer specializations",
+    "Transseries grade separation on length-filtered skein systems, logical independence of the Toda transfer in a propositional model, and independence of Kummer specializations",
   lean: {
     ref: "qou:QOU.Information.skein_transseries_grade_and_counting_decision_barrier",
     validation: "leanok",
@@ -32,6 +32,7 @@ export default proposition({
     "obstruction-hierarchy",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (issue #17303). Former wording: the Lean result proves them in that model." },
     {
       kind: "note",
       date: "2026-12-16",

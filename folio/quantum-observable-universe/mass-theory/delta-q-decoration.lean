@@ -9,7 +9,7 @@ LaTeX label: `def:delta-q-decoration`
 seminormal representations. The Markov trace is the sum of these coordinates with weights `w_λ`;
 `δ_q` keeps them apart.
 
-`BraidKnotOctonion/HeckeDeltaQ.lean` proves that `δ_q` is onto with kernel the span of the
+`BraidKnotOctonion/HeckeCharacterTable.lean` proves that `δ_q` is onto with kernel the span of the
 commutators, and that each trace function on `H_n(q)` is `∑_λ c_λ χ_λ` for exactly one `c`.
 -/
 

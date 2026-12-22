@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L843",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L843",
+      "ref": "docs/coordination/owner-rulings.md#L1042",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1042",
       "quote": "Route A: weights flip … Research both first"
     }
   ],
@@ -63,7 +63,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 843"
+      "note": "from owner-rulings.md line 1042"
     }
   ],
   "duplicateOf": "DR-0702",
@@ -71,7 +71,7 @@
   "createdAt": "2026-12-05",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L843",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1042",
   "tags": {
     "roles": [
       "adjudicator",

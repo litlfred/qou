@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-04T13:47:38.454443+00:00",
-  "commitSha": "967dce177379c7faf59c9a1628cda47c71f4448f",
+  "computedAt": "2026-12-22T16:54:22.068904+00:00",
+  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
   "assertions": [
     {
       "name": "R12_even_palindromic",
@@ -33,24 +33,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 18,
   "computation": "qbeta-r12-trace-variable",
   "scriptFile": "qbeta_r12_trace_variable_probe.py",
-  "scriptHash": "e1504576329b",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "4ba889541db5",
+  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "10f20326e63317fc"
+  },
+  "invocation": {
+    "argv": [
+      "computations/qbeta/qbeta_r12_trace_variable_probe.py"
+    ],
+    "reproduce": "python3 -u computations/qbeta/qbeta_r12_trace_variable_probe.py"
   },
   "description": "Identify the non-cyclotomic residual R_12 of the Q_beta bar-odd carrier: even+palindromic ⇒ a cubic C(y)=y^3-4y^2+3y-2 in the bar-even loop-trace variable y=q^2+q^-2. (bean 0zr0 Task 1)",
   "auditOnly": "docs/audits/2026-07-04-zeta4-fibre-cyclotomic-refutation.md",

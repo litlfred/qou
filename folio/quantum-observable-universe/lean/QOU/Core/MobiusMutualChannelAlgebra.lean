@@ -95,27 +95,21 @@ theorem decayingSep_symm (s t : ℝ) : decayingSep s t = decayingSep t s := by
 flags one honest gap: `MobiusInvariantKernel` quantifies over **unconstrained**
 positive triples `(d, da, db)`, while a geometrically realisable triple is three
 distances among three points of `ℝ³` and must satisfy the triangle
-inequalities. The witness §7 uses, `(1, 1/d, 1)`, needs `d ≥ 1/2`; the natural
-alternative `da = db = 1/√d` covers only `d ≤ 4`. Neither family reaches all of
-`(0, ∞)`, so §7 left open whether the characterisation survives the restriction.
+inequalities. The witness §7 uses, `(1, 1/d, 1)`, needs `d ≥ 1/2`, so §7 left open
+whether the characterisation survives the restriction at small `d`.
 
-**It does.** The mistake in §7's framing was looking for a *single* witness
-family. The realisable hypothesis is a **two-parameter** family, and that is
-enough room to bootstrap.
+**It does.** Write `x` for the transformed chord, so that `d = x·da·db` and invariance
+reads `f x = (da·db)² · f (x·da·db)`, with no division (`RealisableScaling`). Let
+`y = 1/x`. The two cases are:
 
-Take the isosceles configuration `da = db = t` with chord `c`. Of the three
-triangle inequalities only `c ≤ 2t` binds — `t ≤ c + t` holds for free — and
-invariance reads
+* **`x ≥ 1/2`:** the triple `(1, y, 1)` is realisable, since `y ≤ 2`, and it gives
+  `f x = y² · f 1`.
+* **`x < 1/2`:** the triple `(y, y, y)` is equilateral, hence realisable, and it gives
+  `f x = y⁴ · f y`. Now `y > 2`, so the first case applies to `f y = x² · f 1`, and
+  `y⁴x² = y²`.
 
-    f (c / t²) = t⁴ · f c        whenever  0 < c,  0 < t,  c ≤ 2t.
-
-That is `isoscelesStep`, and the rest is two applications of it:
-
-* **`x ≤ 4`:** take `c = 1`, `t = 1/√x`. Realisable exactly when `√x ≤ 2`, i.e.
-  `x ≤ 4`, which is the hypothesis; the argument lands on `c/t² = x`.
-* **`x > 4`:** take `c = 1/x`, `t = 1/x`. Realisable because `1/x ≤ 2/x`, and
-  again `c/t² = x`. Now `c = 1/x < 1/4`, so the first case applies to `f c`, and
-  substituting gives the result.
+No square root is taken, so the argument holds in any ordered commutative ring where `x`
+has an inverse (`realisableScaling_forces`).
 
 So the restricted hypothesis is **not** weaker in its consequence, and §7's
 result may now be cited without the caveat. Bean `qou-zfs6`.
@@ -130,7 +124,7 @@ channel's magnitude — it is purely about the kernel's functional form.
     pairwise distances of three points of `ℝ³` — the chord `d` between the two
     curve points, and their distances `da`, `db` to the inversion centre — iff
     they are positive and satisfy the three triangle inequalities. -/
-def Realisable (d da db : ℝ) : Prop :=
+def Realisable {K : Type*} [CommRing K] [LinearOrder K] (d da db : K) : Prop :=
   0 < d ∧ 0 < da ∧ 0 < db ∧ d ≤ da + db ∧ da ≤ d + db ∧ db ≤ d + da
 
 /-- **Möbius invariance restricted to realisable triples** — the honest
@@ -667,5 +661,139 @@ of `b3_asym`; it is a statement about where any such prediction would have to
 come from. -/
 end MobiusMutualChannel
 
-end QOU
 
+/-! ## Möbius-invariant kernels: the algebraic steps
+
+Moved unchanged from `QOU.Transcendental.MassTheory.MobiusMutualChannel` (per-theorem
+strangler, issue #13964): these three statements and proofs use only field arithmetic. -/
+
+namespace MobiusMutualChannel
+
+/-- **The isosceles step.** With the inversion centre equidistant from both
+    curve points (`da = db = t`), only `c ≤ 2t` binds, and invariance becomes a
+    clean scaling law. This is the two-parameter freedom §7's single-witness
+    search missed. -/
+theorem isoscelesStep {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f)
+    {c t : ℝ} (hc : 0 < c) (ht : 0 < t) (hle : c ≤ 2 * t) :
+    f (c / t ^ 2) = t ^ 4 * f c := by
+  have hr : Realisable c t t :=
+    ⟨hc, ht, ht, by linarith, by linarith, by linarith⟩
+  have key := h c t t hr
+  rw [show t * t = t ^ 2 by ring] at key
+  have ht2 : (t : ℝ) ^ 2 ≠ 0 := by positivity
+  have e : t ^ 4 * ((1 / t ^ 2) * (1 / t ^ 2)) = 1 := by
+    rw [show t ^ 4 = t ^ 2 * t ^ 2 by ring, mul_mul_mul_comm, mul_one_div_cancel ht2, one_mul]
+  rw [← key, mul_assoc (f _), mul_left_comm, e, mul_one]
+
+/-- **Möbius invariance on realisable triples, without division.** With `x` the transformed
+    chord, the original chord is `x·da·db`, and invariance says `f x = (da·db)² f (x·da·db)`. -/
+def RealisableScaling {K : Type*} [CommRing K] [LinearOrder K] (f : K → K) : Prop :=
+  ∀ x da db : K, Realisable (x * da * db) da db → f x = (da * db) ^ 2 * f (x * da * db)
+
+/-- **The scaling law forces the inverse square**, in any ordered commutative ring: if
+    `x > 0` has inverse `y`, then `f x = y² · f 1`. For `2x ≥ 1` use the triple `(1, y, 1)`;
+    for `2x < 1` the equilateral triple `(y, y, y)` reduces to the first case at `y`. -/
+theorem realisableScaling_forces {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {f : K → K} (h : RealisableScaling f) {x y : K} (hx : 0 < x) (hxy : x * y = 1) :
+    f x = y ^ 2 * f 1 := by
+  have step : ∀ {x y : K}, 0 < x → x * y = 1 → 1 ≤ 2 * x → f x = y ^ 2 * f 1 := by
+    intro x y hx hxy h2
+    have hy : 0 < y := pos_of_mul_pos_right (hxy ▸ one_pos) hx.le
+    have hy2 : y ≤ 1 + 1 := by nlinarith
+    have key := h x y 1
+    rw [mul_one, mul_one, hxy] at key
+    exact key ⟨one_pos, hy, one_pos, by linarith, hy2, by linarith⟩
+  have hy : 0 < y := pos_of_mul_pos_right (hxy ▸ one_pos) hx.le
+  rcases le_or_gt 1 (2 * x) with h2 | h2
+  · exact step hx hxy h2
+  · have key := h x y y
+    rw [hxy, one_mul] at key
+    rw [key ⟨hy, hy, hy, by linarith, by linarith, by linarith⟩,
+      step hy (by rw [mul_comm]; exact hxy) (by nlinarith)]
+    linear_combination (y ^ 2 * f 1 * (x * y + 1)) * hxy
+
+/-- **The restricted hypothesis still forces the inverse square, at every `x > 0`.**
+
+    So `mobiusInvariant_forces_inverse_square` may be cited without its realisability
+    caveat: its conclusion does not depend on triples that no three points realise. This is
+    `realisableScaling_forces` over `ℝ`. -/
+theorem realisable_forces_inverse_square
+    {f : ℝ → ℝ} (h : MobiusInvariantOnRealisable f) {x : ℝ} (hx : 0 < x) :
+    f x = f 1 / x ^ 2 := by
+  have hs : RealisableScaling f := by
+    intro x da db hr
+    have ha : da ^ 2 ≠ 0 := pow_ne_zero 2 hr.2.1.ne'
+    have hb : db ^ 2 ≠ 0 := pow_ne_zero 2 hr.2.2.1.ne'
+    have key := h _ da db hr
+    rw [mul_assoc x, mul_div_cancel_right₀ _ (mul_ne_zero hr.2.1.ne' hr.2.2.1.ne'),
+      mul_assoc (f x)] at key
+    have e : (da * db) ^ 2 * (1 / da ^ 2 * (1 / db ^ 2)) = 1 := by
+      rw [mul_pow, mul_mul_mul_comm, mul_one_div_cancel ha, mul_one_div_cancel hb, one_mul]
+    rw [mul_assoc x, ← key, mul_left_comm, e, mul_one]
+  rw [realisableScaling_forces hs hx (mul_inv_cancel₀ hx.ne'), inv_pow, mul_comm, div_eq_mul_inv]
+
+
+/-- **THE DISCRIMINATOR.** Möbius invariance forces the inverse square.
+
+    No ansatz, no fitted exponent, no appeal to the measured numbers: the
+    hypothesis is the symmetry alone, and the conclusion is the kernel. Any
+    orientation-blind functional of separation that is Möbius invariant against
+    the arclength density *is* `f(1)/d²` — so the mutual channel's `1 / sep ^ 2`
+    is the unique such kernel up to the overall constant.
+
+    This is what §§1-6 could not supply. Those sections admit a whole class of
+    candidates; this one cuts the class to a single ray.
+
+    **🛑 SCOPE — the hypothesis is stronger than the geometry supplies, and the
+    gap is at small chord.** `MobiusInvariantKernel` quantifies over
+    *unconstrained* positive triples `(d, da, db)`. A geometrically realisable
+    triple is three distances among three points of `ℝ³`, so it must satisfy the
+    triangle inequalities; the witness this proof uses, `(1, 1/d, 1)`, needs
+    `1/d ≤ 2`, i.e. **`d ≥ 1/2`**. For `d < 1/2` that triple is not realisable by
+    any configuration, so the conclusion at small `d` rests on invariance over
+    triples the geometry never presents.
+
+    **The restriction costs nothing (§8).** The restricted hypothesis gives the same conclusion:
+    `realisable_forces_inverse_square` proves `f x = f 1 / x ^ 2` on all of
+    `(0, ∞)` from `MobiusInvariantOnRealisable` alone: the equilateral triple
+    `(1/x, 1/x, 1/x)` carries `x < 1/2` to `1/x > 2`, where the witness above is
+    realisable.
+
+    So this theorem MAY now be cited as forced by invariance over geometrically
+    realisable triples; cite `realisable_forces_inverse_square` when that is the
+    hypothesis you have. Bean `qou-zfs6`. -/
+theorem mobiusInvariant_forces_inverse_square
+    {f : ℝ → ℝ} (hf : MobiusInvariantKernel f) {d : ℝ} (hd : 0 < d) :
+    f d = f 1 / d ^ 2 := by
+  have hd' : d ≠ 0 := ne_of_gt hd
+  -- Evaluate the invariance law at chord `1`, with the inversion centre placed
+  -- so that `da * db = 1 / d`; the transformed chord is then exactly `d`.
+  have h := hf 1 (1 / d) 1 one_pos (by positivity) one_pos
+  have hrw : (1 : ℝ) / (1 / d * 1) = d := by rw [mul_one, one_div_one_div]
+  rw [hrw] at h
+  -- `h : f d * (1 / (1 / d) ^ 2) * (1 / 1 ^ 2) = f 1`, i.e. `f d * d ^ 2 = f 1`.
+  simp only [one_div_pow, one_div_one_div, one_pow, div_one, mul_one] at h
+  rw [← h, mul_div_assoc, div_self (pow_ne_zero 2 hd'), mul_one]
+
+
+/-- The converse: the inverse-square kernel really is Möbius invariant, so the
+    characterisation above is not vacuous. Together with it, `1/d²` is the
+    unique Möbius-invariant separation kernel up to scale. -/
+theorem inverse_square_mobiusInvariant :
+    MobiusInvariantKernel (fun d => 1 / d ^ 2) := by
+  intro d da db hd hda hdb
+  have hd' : d ≠ 0 := ne_of_gt hd
+  have hda' : da ≠ 0 := ne_of_gt hda
+  have hdb' : db ≠ 0 := ne_of_gt hdb
+  show 1 / (d / (da * db)) ^ 2 * (1 / da ^ 2) * (1 / db ^ 2) = 1 / d ^ 2
+  rw [div_pow, one_div_div, mul_pow]
+  calc (da ^ 2 * db ^ 2) / d ^ 2 * (1 / da ^ 2) * (1 / db ^ 2)
+      = 1 / d ^ 2 * ((da ^ 2 * (1 / da ^ 2)) * (db ^ 2 * (1 / db ^ 2))) := by ring
+    _ = 1 / d ^ 2 := by
+      rw [mul_one_div_cancel (pow_ne_zero 2 hda'), mul_one_div_cancel (pow_ne_zero 2 hdb'),
+        mul_one, mul_one]
+
+
+end MobiusMutualChannel
+
+end QOU

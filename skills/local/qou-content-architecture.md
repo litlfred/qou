@@ -71,7 +71,8 @@ at authoring (`--paths <block files>`, and `lean-qa.py --fast` through
 Formalization status (`not_started`, `stated`, `has_sorry`, `proved`,
 `mathlib_ok`) is **not stored in `.ts` manifests**. It is derived at
 build time by CI scripts from `.lean` file content and Lean build output,
-then written to `proof-objects.json`. Agents must **never** add a `status`
+and is never written back to a manifest (the legacy
+`proof-objects.json` index was retired to the Recycle Bin on 2026-12-22 (fsh-guts `retired-legacy-indexes/`)). Agents must **never** add a `status`
 field to content block `.ts` files.
 
 ### 4a. TodoItem lifecycle rules
@@ -87,7 +88,7 @@ todos/                           ← gitignored
   infra-todos.ts                 ← infrastructure todos (optional)
 ```
 
-The `TodoItem` type is defined in `folio-assistant/cat-harness/schemas/types.ts` for reuse,
+The `TodoItem` type is defined in `cat-harness-tools/schemas/types.ts` for reuse,
 but no `todos` field exists on any content block type or schema.
 
 The MCP server serves todos at `/api/todos` (JSON) and `/todos` (HTML
@@ -444,8 +445,8 @@ Sibling files share the same root name: `rigid-monoidal-category.ts`,
 
 | Path | Purpose |
 |------|---------|
-| `folio-assistant/cat-harness/schemas/types.ts` | TypeScript types (discriminated unions) |
-| `folio-assistant/cat-harness/schemas/constraints.ts` | Zod schemas + constraint rules |
+| `cat-harness-tools/schemas/types.ts` | TypeScript types (discriminated unions) |
+| `cat-harness-tools/schemas/constraints.ts` | Zod schemas + constraint rules |
 | `folio/schema/builders.ts` | `definition()`, `theorem()`, `prose()`, etc. |
 | `folio-assistant/content/pipeline/validate.ts` | Three-level validation |
 | `folio-assistant/content/pipeline/render-latex.ts` | Block → LaTeX + AST validation |

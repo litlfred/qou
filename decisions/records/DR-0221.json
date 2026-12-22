@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L292",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L292",
+      "ref": "docs/coordination/owner-rulings.md#L489",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L489",
       "quote": "make sure defined terms are properly linked in narratives … make it QA check … Link first use per block, in source"
     }
   ],
@@ -48,14 +48,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 292"
+      "note": "from owner-rulings.md line 489"
     }
   ],
   "summary": "Defined terms are linked at their first use in each block, in source, and a QA check holds it",
   "createdAt": "2026-11-28",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L292",
+  "targetLabel": "docs/coordination/owner-rulings.md#L489",
   "tags": {
     "roles": [
       "adjudicator",

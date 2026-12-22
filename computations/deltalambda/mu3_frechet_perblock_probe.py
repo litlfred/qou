@@ -12,22 +12,32 @@ THE QUESTION. `Mu3BlockwiseExclusion.lean` (merged #4651) proves:
     multiplicative damping (`interfering_block_beats_multiplicative`).
 
 So the sign of the per-block `Δ²_λ` **is** the per-block Fréchet test. This probe measures
-it, block by block, on the operator #4404 measured (the H₉ `|χ|`-joint-trace over the two
-ADJACENT chain bonds), for both A=3 isotopes.
+it, block by block, on the H₉ joint trace over the two ADJACENT chain bonds (the operator
+#4404 measured), for both A=3 isotopes.
 
-THE FACTORISATION THAT MATTERS.  A block contributes `g_λ = y_λ·|χ_λ|`, so
+TRACE OBJECT AND CONVENTION.  The trace is the **signed cyclic Markov trace**
+`tr_M = Σ_λ y_λ χ_λ` (bare character, no absolute value) with **convention-D** Markov
+weights, `z = z_D = q³/(q²+1)` (owner ruling 2026-12-22, "Signed cyclic, rerun under D",
+bean qou-8jq2; preregistered in `mu3-signed-trace-rerun.prereg.md`). The weights are
+`schur_principal_mpmath.y_lambda_at_q0_mpmath`; `z_D` and the production cross-check come
+from `_mu3_signed_trace`. Until 2026-12-22 this probe used `Σ_λ y_λ |χ_λ|`; those values
+are kept in the rerun note, not here.
 
-    Δ²_λ  =  y_λ · Δ²|χ|_λ
+THE FACTORISATION THAT MATTERS.  A block contributes `g_λ = y_λ·χ_λ`, so
+
+    Δ²_λ  =  y_λ · Δ²χ_λ
 
 and the two factors answer *different* questions:
 
-  * `Δ²|χ|_λ` is the **geometry** — the Fréchet test proper. Damping ratios
-    `r = |χ|_a/|χ|_∅` are weight-independent (the `y_λ` cancels), so the Fréchet slack
-    `r_ab − (r_a + r_b − 1)` is a statement about the character alone.
-  * `y_λ` is the **Wedderburn weight**, and at n = 9, q₀ it is **NOT sign-definite**:
-    10 of the 30 weights are negative. This probe reports that explicitly, because the
-    Lean escape-closure `reweight_cannot_open_door` assumes `w_λ ≥ 0` and therefore does
-    **not** apply to this spectrum.
+  * `Δ²χ_λ` is the **geometry** — the Fréchet test proper. Damping ratios
+    `r = χ_a/χ_∅` are weight-independent (the `y_λ` cancels), so the Fréchet slack
+    `r_ab − (r_a + r_b − 1)` is a statement about the character alone. Damping
+    coordinates need `χ_∅ > 0`; a block with `χ_∅ < 0` is reported as `negative-base`
+    (outside the Lean class) with its ratios, not classified.
+  * `y_λ` is the **Wedderburn weight**. Under convention D it is non-negative: 25 of the
+    30 weights at n = 9 are exactly 0 (the two-row cap) and 5 are positive. (Under the
+    excised convention C, 10 were negative.) The count is measured and reported, because
+    the Lean escape-closure `reweight_cannot_open_door` assumes `w_λ ≥ 0`.
 
 So a block can push the total submodular in two structurally different ways — submodular
 geometry carried by a positive weight, or supermodular geometry carried by a negative
@@ -36,10 +46,13 @@ conflate a geometric fact with a bookkeeping sign.
 
 GATES (fail loudly, no fitting):
   * linearity self-check: `Σ_λ Δ²_λ` must equal the total `Δ²g` computed the old way;
-  * factorisation self-check: `y_λ·Δ²|χ|_λ` must reproduce `Δ²_λ` blockwise;
-  * baseline: `c₃ = −E₀·Δ²g` must reproduce the #4404 adjacent-pair c₃ in convention D
-    (T −0.3080, ³He −0.2913 MeV; _c3_baseline_4404). #4404's committed −1.769 / −1.405
-    were convention C and are kept as history.
+  * factorisation self-check: `y_λ·Δ²χ_λ` must reproduce `Δ²_λ` blockwise;
+  * production: on each of the four words, `Σ_λ y_λ χ_λ` must equal the production
+    `tr_M_via_wenzl_bridge_mpfr` (independent kernel and weight table) to 1e-25;
+  * baseline: `c₃ = −E₀·Δ²g` must reproduce the adjacent-pair signed cell of the
+    independent audit, convention D (T −0.1744, ³He −0.1500 MeV;
+    `_c3_baseline_4404.expect_d_signed`). The `|χ|` values (−0.3080 / −0.2913) and
+    #4404's convention-C −1.769 / −1.405 are history.
 
 No Δ_λ, no μ₃ fitted, nothing wired: this measures signs and reports them either way.
 
@@ -65,7 +78,8 @@ from q_parameter import Q_MP as Q0  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _c3_baseline_4404 import expect_d as _expect_d, TOL as BASE_TOL  # noqa: E402
+from _c3_baseline_4404 import expect_d_signed as _expect_d, TOL as BASE_TOL  # noqa: E402
+import _mu3_signed_trace as ST  # noqa: E402
 
 EXPECT_D = _expect_d()
 
@@ -86,21 +100,23 @@ TOL = mp.mpf("1e-20")
 
 
 def chi_dict(word):
-    """Per-Wedderburn-block |χ_λ(w)| — the GEOMETRY, stripped of the weight y_λ."""
+    """Per-Wedderburn-block signed χ_λ(w) — the GEOMETRY, stripped of the weight y_λ."""
     dps = mp.mp.dps
     factors = [(mp.nstr(mp.mpf(c), dps + 5), mp.nstr(mp.mpf(d), dps + 5), int(g) + 1)
                for (c, d, g) in word]
     cp = pyhecke_native.chi_q_atomic_all_partitions_mpfr(
         9, factors, mp.nstr(q0, dps + 5), dps)
-    return {tuple(s): abs(mp.mpf(chi)) for s, chi in cp if tuple(s) in _Y9}
+    return {tuple(s): ST.signed(mp.mpf(chi)) for s, chi in cp if tuple(s) in _Y9}
 
 
-def classify(chi2, ra, rb, rab):
+def classify(chi2, ra, rb, rab, base):
     """Regime label for a block, on the GEOMETRY only (weight handled separately)."""
     if ra is None:
-        return "degenerate"                       # |χ|_∅ = 0, no damping coordinates
+        return "degenerate"                       # χ_∅ = 0, no damping coordinates
+    if base < 0:
+        return "negative-base"                    # χ_∅ < 0: damping coordinates need χ_∅ > 0
     if not (0 <= ra <= 1 and 0 <= rb <= 1):
-        return "amplifying"                       # a bond raises |χ|; outside the Lean class
+        return "amplifying"                       # a ratio outside [0,1]; outside the Lean class
     return "frechet-violating" if chi2 < 0 else "frechet-obeying"
 
 
@@ -121,6 +137,7 @@ def main() -> int:
     results, all_gates = {}, True
     tally_all = {}
 
+    prod_all = {}
     for name, (Z, N) in {"T": (1, 2), "3He": (2, 1)}.items():
         full = atom_braid_word_3A(Z, N, include_inter=True)
         ifaces = {x[2]: x for x in full if x[2] % 3 == 2}
@@ -132,6 +149,14 @@ def main() -> int:
         c_e, c_a, c_b, c_ab = chi_of(set()), chi_of({ga}), chi_of({gb}), chi_of({ga, gb})
         blocks = sorted(set(c_e) & set(c_a) & set(c_b) & set(c_ab))
 
+        # ---- GATE 0: our Σ y_λ χ_λ is the production signed tr_M on every word ----
+        prod_ok, prod_diff = True, mp.mpf(0)
+        for sub, ch in ((set(), c_e), ({ga}, c_a), ({gb}, c_b), ({ga, gb}, c_ab)):
+            word = [x for x in full if x[2] % 3 != 2 or x[2] in sub]
+            _o, _p, dif, ok = ST.check_production(word, _Y9, ch, q0)
+            prod_ok, prod_diff = prod_ok and ok, max(prod_diff, dif)
+        prod_all[name] = mp.nstr(prod_diff, 5)
+
         rows, d2_sum, fact_ok = [], mp.mpf(0), True
         for lam in blocks:
             y = _Y9[lam]
@@ -141,12 +166,13 @@ def main() -> int:
             d2_direct = (y * c_ab[lam] - y * c_a[lam] - y * c_b[lam] + y * c_e[lam])
             fact_ok = fact_ok and abs(d2 - d2_direct) < TOL
             d2_sum += d2
-            if c_e[lam] > 0:
+            if c_e[lam] != 0:
                 ra, rb, rab = c_a[lam] / c_e[lam], c_b[lam] / c_e[lam], c_ab[lam] / c_e[lam]
                 slack = rab - (ra + rb - 1)          # Fréchet slack; <0 ⟺ submodular geometry
             else:
                 ra = rb = rab = slack = None
-            rows.append((lam, y, chi2, d2, ra, rb, rab, slack, classify(chi2, ra, rb, rab)))
+            rows.append((lam, y, chi2, d2, ra, rb, rab, slack,
+                         classify(chi2, ra, rb, rab, c_e[lam])))
 
         # ---- GATE 1: linearity (the Lean `secondDiff_sum`) ----
         tot_e = sum(_Y9[l] * c_e[l] for l in blocks)
@@ -156,16 +182,17 @@ def main() -> int:
         d2_total = tot_ab - tot_a - tot_b + tot_e
         lin_ok = abs(d2_sum - d2_total) < TOL
 
-        # ---- GATE 2: baseline c₃ reproduces #4404 ----
+        # ---- GATE 2: baseline c₃ reproduces the signed audit cell ----
         c3 = -E0 * d2_total
         base_ok = abs(c3 - expect_c3[name]) < BASE_TOL
-        all_gates = all_gates and lin_ok and base_ok and fact_ok
+        all_gates = all_gates and lin_ok and base_ok and fact_ok and prod_ok
 
         tally = {}
         for r in rows:
             tally[r[8]] = tally.get(r[8], 0) + 1
         tally_all[name] = tally
         viol = [r for r in rows if r[8] == "frechet-violating"]
+        viol_w = [r for r in viol if r[1] > 0]       # violating AND carrying weight
         negw = [r for r in rows if r[1] < 0]
         negw_push = [r for r in negw if r[3] < 0]   # negative weight pushing total submodular
 
@@ -173,12 +200,13 @@ def main() -> int:
               f"  c₃={float(c3):+.4f} MeV (expect {mp.nstr(expect_c3[name], 4)})")  # float64-ok: display-only print
         print(f"   gates: linearity {'OK' if lin_ok else 'FAIL'} |"
               f" factorisation {'OK' if fact_ok else 'FAIL'} |"
-              f" baseline c₃ {'OK' if base_ok else 'FAIL'}")
+              f" baseline c₃ {'OK' if base_ok else 'FAIL'} |"
+              f" production tr_M {'OK' if prod_ok else 'FAIL'} (max |Δ| {mp.nstr(prod_diff, 3)})")
         print(f"   geometry regimes: " + ", ".join(f"{k}={v}" for k, v in sorted(tally.items())))
-        print(f"   → Fréchet-VIOLATING geometry (|χ| submodular, damping regime): {len(viol)}")
+        print(f"   → Fréchet-VIOLATING geometry (χ submodular, damping regime): {len(viol)}")
         print(f"   → negative-weight blocks: {len(negw)}, of which {len(negw_push)} push the"
               f" total submodular (Δ²_λ<0 via y_λ<0, NOT a Fréchet violation)")
-        hdr = (f"   {'λ':<20}{'y_λ':>12}{'Δ²|χ|':>13}{'Δ²_λ':>13}"
+        hdr = (f"   {'λ':<20}{'y_λ':>12}{'Δ²χ':>13}{'Δ²_λ':>13}"
                f"{'r_a':>9}{'r_b':>9}{'r_ab':>9}{'slack':>12}  regime")
         print(hdr)
         for lam, y, chi2, d2, ra, rb, rab, slack, reg in sorted(rows, key=lambda r: r[3]):
@@ -196,6 +224,10 @@ def main() -> int:
             "regime_tally": tally,
             "n_frechet_violating_geometry": len(viol),
             "frechet_violating_blocks": [str(r[0]) for r in viol],
+            "n_frechet_violating_weighted": len(viol_w),
+            "frechet_violating_weighted_blocks": [str(r[0]) for r in viol_w],
+            "production_ok": bool(prod_ok),
+            "production_max_abs_diff": mp.nstr(prod_diff, 5),
             "d2_total": mp.nstr(d2_total, 20),
             "c3_MeV": mp.nstr(c3, 20),
             "linearity_ok": bool(lin_ok),
@@ -222,6 +254,15 @@ def main() -> int:
         print("    supermodular, so this does NOT by itself open the μ₃ door.")
     else:
         print("  * No block has submodular geometry in the damping regime.")
+    n_vw = {k: results[k]["n_frechet_violating_weighted"] for k in results}
+    if any(n_vw.values()):
+        print(f"  * A Fréchet-violating block that CARRIES WEIGHT (y_λ > 0) exists: "
+              + ", ".join(f"{k}: {results[k]['frechet_violating_weighted_blocks']}"
+                          for k in results if n_vw[k]) + ".")
+        print("    Its Δ²_λ < 0 is outweighed by the other weighted blocks; the total stays")
+        print("    supermodular.")
+    else:
+        print("  * Every Fréchet-violating block carries y_λ = 0, so none moves the total.")
     if n_neg_y:
         print(f"  * The spectrum is NOT weight-non-negative (y_λ < 0 on {n_neg_y} of "
               f"{len(_Y9)} blocks), so the")
@@ -238,14 +279,20 @@ def main() -> int:
 
     w = WitnessBuilder("mu3-frechet-perblock", engine="pyhecke_native",
                        output_dir=Path(__file__).resolve().parent)
-    w.add_assertion("linearity_gate", 1 if all_gates else 0, 1)
+    w.add_assertion("all_gates_linearity_factorisation_production_baseline", 1 if all_gates else 0, 1)
     # Was an add_assertion(name, X, X) -- computed and expected the SAME expression,
     # so it read as a check while being `x == x`: tautologically true, unable to fail,
     # and rendered as "passed": true for the QA pipeline. It is a RECORDED FINDING
     # with no independent expectation, so it belongs in add_data. Bean qou-ploj.
     w.add_data("frechet_violator_found", 1 if any_viol else 0)
+    w.add_data("frechet_violator_weighted_found",
+               1 if any(results[k]["n_frechet_violating_weighted"] for k in results) else 0)
+    w.add_data("door_closed_both_isotopes",
+               1 if all(mp.mpf(results[k]["d2_total"]) > 0 for k in results) else 0)
     w.add_parameter("q0", mp.nstr(q0, 20))
     w.add_parameter("E0_MeV", mp.nstr(E0, 20))
+    for _k, _v in ST.stamp(q0).items():
+        w.add_parameter(_k, _v)
     w.add_data("results", results)
     w.add_data("n_negative_y_lambda_at_9", n_neg_y)
     if n_neg_y:
@@ -270,13 +317,16 @@ def main() -> int:
         "Measurement only. No Δ_λ closure, no μ₃ value fitted, nothing wired to production."
     )
     w.set_description(
-        "Per-block Fréchet test of the μ₃ sign door on the adjacent H₉ |χ|-joint-trace. "
+        "Per-block Fréchet test of the μ₃ sign door on the adjacent H₉ joint trace, using the "
+        "signed cyclic Markov trace tr_M = Σ y_λ χ_λ with convention-D weights (z = z_D). "
         "Mu3BlockwiseExclusion.lean proves Δ² is linear over Wedderburn blocks and that a "
         "block is submodular iff its joint damping falls below the Fréchet–Hoeffding lower "
-        "bound r_a+r_b−1; the per-block Δ²|χ|_λ sign is therefore exactly the per-block "
-        "Fréchet test on the geometry. Gated on (i) linearity Σ_λΔ²_λ = Δ²g, (ii) the "
-        "factorisation Δ²_λ = y_λ·Δ²|χ|_λ, and (iii) the #4404 baseline c₃ in convention D "
-        "(T −0.3080, ³He −0.2913 MeV). No fit, nothing wired."
+        "bound r_a+r_b−1; the per-block Δ²χ_λ sign is therefore exactly the per-block "
+        "Fréchet test on the geometry (blocks with χ_∅ < 0 are outside the damping class and "
+        "labelled negative-base). Gated on (i) linearity Σ_λΔ²_λ = Δ²g, (ii) the "
+        "factorisation Δ²_λ = y_λ·Δ²χ_λ, (iii) agreement with the production signed tr_M "
+        "on all four words, and (iv) the signed adjacent-pair c₃ of the convention audit "
+        "(T −0.1744, ³He −0.1500 MeV). No fit, nothing wired."
     )
     w.save()
 

@@ -39,8 +39,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L264",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L264",
+      "ref": "docs/coordination/owner-rulings.md#L458",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L458",
       "quote": "A: register all as N34–N40"
     }
   ],
@@ -65,7 +65,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 264"
+      "note": "from owner-rulings.md line 458"
     },
     {
       "at": "2026-12-11",
@@ -78,7 +78,7 @@
   "createdAt": "2026-12-05",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L264",
+  "targetLabel": "docs/coordination/owner-rulings.md#L458",
   "tags": {
     "roles": [
       "adjudicator",

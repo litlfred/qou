@@ -38,6 +38,7 @@ for _p in (
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from exact_algebraic import schwinger_branch  # noqa: E402
 
 mp.mp.dps = 80
 
@@ -127,10 +128,9 @@ def solve_ew_alpha_v(qv: mp.mpf) -> mp.mpf:
     q8 = q_int_at(8, q=qv, dps=WORKING_DPS)
     t_ew = qv * (q2 / mp.mpf(2)) * q4 * q6 * q8 + mp.mpf(1) / mp.pi
     h_norm = q2 / (mp.mpf(8) * mp.pi)
-    return mp.findroot(
-        lambda a: mp.mpf(1) / a - (t_ew - a * h_norm * (mp.mpf(1) - hbar_sq * a)),
-        mp.mpf(1) / t_ew,
-    )
+    # 1/a = T - a H (1 - h^2 a): the certified perturbative branch of the cubic
+    # (exact_algebraic.schwinger_branch with s = -1, c = h^2), continuing a = 1/T
+    return schwinger_branch(t_ew, h_norm, hbar_sq, s=-1)
 
 
 def weak_vertex_t35_trace(qv: mp.mpf) -> mp.mpf:

@@ -22,12 +22,8 @@ transcription error (true continuation `...330783...`).  The
 15-digit rounding feeds the `:leanval[vol_5_2]` tag in
 `MostowRigidity.knot5_2`.
 
-The volume gap `mostow_gap = Vol(5_2) − Vol(4_1)` is computed from
-both quantities and exported as `gap_5_2_minus_4_1_15`; the older
-`gap_lower_bound = 0.5` is retained for backward compatibility with
-`MostowRigidity.figureEight.mostow_gap` (which uses a conservative
-under-bound rather than the precise gap, so the field stays robust
-to small future precision shifts in either Vol(5_2) or Vol(4_1)).
+The difference `Vol(5_2) − Vol(4_1)` is exported as
+`gap_5_2_minus_4_1_15`.
 
 This module follows the standard QOU witness conventions
 (`witness_base.WitnessBuilder`); the single source of truth for the
@@ -76,13 +72,8 @@ def main() -> int:
     gap_5_2_minus_4_1 = vol_5_2 - vol_4_1
     gap_5_2_minus_4_1_15 = mp.nstr(gap_5_2_minus_4_1, 15, strip_zeros=False)
 
-    # Conservative gap (legacy, kept for the figureEight class field):
-    # well below Vol(5_2) - Vol(4_1) ≈ 0.798.
-    gap_lower_bound = mpf("0.5")
-
     in_window = mpf("2.0298") < vol_4_1 < mpf("2.0299")
     matches_5dps = mp.nstr(vol_4_1, 5, strip_zeros=False) == "2.0299"
-    gap_below_lit = gap_lower_bound < gap_5_2_minus_4_1
     vol_5_2_above_4_1 = vol_5_2 > vol_4_1
 
     w = WitnessBuilder("hyperbolic-volumes", engine="mpmath")
@@ -94,9 +85,9 @@ def main() -> int:
         "ManifoldHP 3.3.2 (replaces the 15-dps AHW-1991 anchor whose "
         "digits 13-15 were a transcription error).  "
         "Source of truth for the Lean literals "
-        "MostowRigidity.figureEight.volume / .mostow_gap and "
+        "MostowRigidity.figureEight.volume and "
         "MostowRigidity.knot5_2.volume via the :leanval[vol_4_1], "
-        ":leanval[vol_5_2], :leanval[mostow_gap_4_1] tags."
+        ":leanval[vol_5_2] tags."
     )
     w.set_content_block("prop:mostow-confinement")
     w.add_parameter("dps", 50)
@@ -122,13 +113,6 @@ def main() -> int:
         expected="True",
         source="hyperbolic_volumes",
     )
-    w.add_assertion(
-        name="gap_lower_bound_below_computed_gap",
-        computed=str(gap_below_lit),
-        expected="True",
-        source="hyperbolic_volumes",
-    )
-
     w.add_data("vol_4_1_decimal_50", vol_4_1_50)
     w.add_data("vol_4_1_decimal_15", vol_4_1_15)
     w.add_data("vol_5_2_decimal_50", vol_5_2_50)
@@ -140,14 +124,6 @@ def main() -> int:
         "snappy-census-volume-verification witness",
     )
     w.add_data("gap_5_2_minus_4_1_15", gap_5_2_minus_4_1_15)
-    w.add_data("gap_lower_bound", str(gap_lower_bound))
-    w.add_data(
-        "gap_note",
-        "gap_lower_bound is a conservative under-approximation of "
-        "Vol(5_2) - Vol(4_1); see gap_5_2_minus_4_1_15 for the "
-        "computed value at 15 dps.  Both volumes are now 50-dps "
-        "(Clausen identity / SnapPy ManifoldHP).",
-    )
     import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
     _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
                  "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
@@ -157,7 +133,6 @@ def main() -> int:
         in_window
         and matches_5dps
         and vol_5_2_above_4_1
-        and gap_below_lit
     )
     print(
         f"hyperbolic_volumes: {'PASS' if ok else 'FAIL'}  "
