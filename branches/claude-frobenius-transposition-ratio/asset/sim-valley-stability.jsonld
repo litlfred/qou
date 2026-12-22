@@ -1,0 +1,20 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/frobenius-transposition-ratio",
+    "sha": "c65091a2ee32d921d29d15244fa2544d29771d45",
+    "pr": "claude/frobenius-transposition-ratio",
+    "run": "51184902303"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/asset/sim-valley-stability",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Asset",
+      "name": "sim-valley-stability",
+      "path": "simulators/valley_stability.html",
+      "assetRole": "simulator"
+    }
+  ]
+}
