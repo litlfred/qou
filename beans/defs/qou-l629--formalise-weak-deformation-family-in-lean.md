@@ -2,7 +2,7 @@
 # qou-l629
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:weak-deformation-family (provedIn leitner2005)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-15T18:00:00Z
-updated_at: 2026-12-15T18:00:00Z
+updated_at: 2026-12-22T15:20:00Z
 ---
 
 Block `prop:weak-deformation-family` (folio/leitner2005-formal-groups/commutative-approximation/weak-deformation-family.ts) is provedIn `leitner2005` (§6.2, Prop. 6.2.9, with the settled corrected statement and proof of Errata E6.18 and E2.6). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit (cross-referenced with `qou-y5ov`); the block carries `tracking: ["qou-l629", "qou-y5ov"]`.
@@ -18,3 +18,7 @@ Block `prop:weak-deformation-family` (folio/leitner2005-formal-groups/commutativ
 ## Done when
 
 A ring-first Lean theorem in `Leitner2005/Thesis/` (no `sorryAx`, lean-direct exit 0 with `-DautoImplicit=false`) formalises the completed family $B_\lambda$ and assertions (1)–(4) of the corrected statement of Proposition 6.2.9 (building on `Leitner2005.Thesis.exists_isWeakDeformationData_iff`), and `prop:weak-deformation-family` points its `lean.ref` at it with a passing `proof-narrative-lean-equiv` attestation.
+
+## Claimed 2026-12-22
+
+Claimed by thread "Prove cited formal-group results in Lean" (round-5 lane R5-N3): next, same file family as qou-l625.
