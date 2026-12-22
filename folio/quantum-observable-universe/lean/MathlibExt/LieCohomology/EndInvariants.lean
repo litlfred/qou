@@ -17,7 +17,9 @@ For a permutation `σ` of `α` let `permTrace b σ (X) = ∑_g ∏ₐ ⟨b*_{g a
 over all `g : α → ι`. It is the trace of `(⊗ₐ Xₐ) ∘ σ` on `V^{⊗α}`, a product of traces of
 products of the `Xₐ`, one factor for each cycle of `σ`.
 
-* `isInvariant_permTrace`: these are invariant.
+* `permTrace_smulRight`, `permTrace_eq_of_basis`: the value on rank one endomorphisms, and
+  independence of the basis.
+* `isInvariant_permTrace`, `permTrace_conj`: these are invariant.
 * `invariantEquiv`: **every invariant `f` is `∑_σ m_σ · permTrace b σ` for exactly one family
   `m : Perm α → M`.**
 
@@ -246,6 +248,47 @@ theorem isInvariant_permTrace (σ : Perm α) : IsInvariant (permTrace b σ) := b
     · have := hx x
       simpa [hxc] using this
 
+omit [DecidableEq ι] in
+/-- **The basis-free value of a trace monomial**: on rank one endomorphisms `φₐ(·) vₐ` it is
+`∏ₐ φₐ(v_{σ a})`. -/
+theorem permTrace_smulRight (σ : Perm α) (φ : α → V →ₗ[R] R) (v : α → V) :
+    permTrace b σ (fun a => (φ a).smulRight (v a)) = ∏ a, φ a (v (σ a)) := by
+  have h₁ : ∀ a, φ a (v (σ a)) = ∑ k, φ a (b k) * b.repr (v (σ a)) k := fun a => by
+    conv_lhs => rw [← b.sum_repr (v (σ a)), map_sum]
+    simp [mul_comm]
+  simp only [h₁, Finset.prod_univ_sum, Fintype.piFinset_univ]
+  rw [permTrace_apply]
+  refine Fintype.sum_equiv (Equiv.arrowCongr σ.symm (Equiv.refl ι)) _ _ fun g => ?_
+  simp only [LinearMap.smulRight_apply, map_smul, Finsupp.smul_apply, smul_eq_mul,
+    Finset.prod_mul_distrib]
+  congr 1
+  rw [← Equiv.prod_comp σ]
+  simp [Equiv.arrowCongr]
+
+/-- The trace monomials do not depend on the basis. -/
+theorem permTrace_eq_of_basis {ι' : Type*} [Fintype ι'] [DecidableEq ι']
+    (b' : Module.Basis ι' R V) (σ : Perm α) : permTrace b σ = permTrace b' σ :=
+  ext_rankOne (b := b) fun p q => by
+    simp only [rankOne, permTrace_smulRight]
+
+/-- The trace monomials are invariant under conjugation by `GL(V)`. -/
+theorem permTrace_conj (σ : Perm α) (u : (Module.End R V)ˣ) (X : α → Module.End R V) :
+    permTrace b σ (fun a => u * X a * (u⁻¹ : (Module.End R V)ˣ)) = permTrace b σ X := by
+  have e : (permTrace b σ).compLinearMap (fun _ => (LinearMap.mulLeft R (u : Module.End R V)) ∘ₗ
+      LinearMap.mulRight R ((u⁻¹ : (Module.End R V)ˣ) : Module.End R V)) = permTrace b σ := by
+    refine ext_rankOne (b := b) fun p q => ?_
+    have h : ∀ i j, (u : Module.End R V) * (rankOne b i j * (u⁻¹ : (Module.End R V)ˣ)) =
+        ((b.coord j) ∘ₗ ((u⁻¹ : (Module.End R V)ˣ) : Module.End R V)).smulRight
+          ((u : Module.End R V) (b i)) := fun i j => by
+      ext x; simp [rankOne]
+    have hu : ∀ x, ((u⁻¹ : (Module.End R V)ˣ) : Module.End R V) ((u : Module.End R V) x) = x :=
+      fun x => by rw [← Module.End.mul_apply, Units.inv_mul]; rfl
+    simp only [MultilinearMap.compLinearMap_apply, LinearMap.comp_apply,
+      LinearMap.mulLeft_apply, LinearMap.mulRight_apply, h, permTrace_smulRight, hu]
+    simp only [rankOne, permTrace_smulRight]
+  have := DFunLike.congr_fun e X
+  simpa [mul_assoc] using this
+
 /-! ## The theorem -/
 
 variable (R V M α) in
@@ -308,5 +351,14 @@ noncomputable def invariantEquiv (e : α ↪ ι) : (Perm α → M) ≃ₗ[R] inv
 @[simp]
 theorem coe_invariantEquiv (e : α ↪ ι) (m : Perm α → M) :
     (invariantEquiv b e m : MultilinearMap R (fun _ : α => Module.End R V) M) = ofCoeffs b m := rfl
+
+include b in
+/-- An invariant map in the stable range is also invariant under conjugation by `GL(V)`. -/
+theorem IsInvariant.conj (e : α ↪ ι) {f : MultilinearMap R (fun _ : α => Module.End R V) M}
+    (hf : IsInvariant f) (u : (Module.End R V)ˣ) (X : α → Module.End R V) :
+    f (fun a => u * X a * (u⁻¹ : (Module.End R V)ˣ)) = f X := by
+  obtain ⟨m, hm⟩ := (invariantEquiv b e).surjective (⟨f, hf⟩ : invariantMaps R V M α)
+  have : ofCoeffs b m = f := congrArg Subtype.val hm
+  simp only [← this, ofCoeffs_apply, permTrace_conj]
 
 end LieCohomology
