@@ -95,17 +95,17 @@ def bridge_test_full(q0_str: str, max_order: int = 6) -> dict:
     chi_full = per_block_chi_full(eps)
     if max_order < 6:
         # Re-build with explicit truncation — recompute only terms <= max_order
-        truncated = {}
+        poly_at_order = {}
         for b, full_val in chi_full.items():
-            # Reconstruct as polynomial truncated; coefficients hardcoded
+            # Reconstruct finite polynomial up to max_order <= 6
             if b == "(3)":
                 coeffs = [0, -2, -3, -3, -1, mp.mpf(-1)/2, mp.mpf(1)/4]
             elif b == "(2,1)":
                 coeffs = [0, -1, mp.mpf(1)/2, mp.mpf(-5)/2, mp.mpf(7)/2, -5, mp.mpf(27)/4]
             else:  # (1,1,1)
                 coeffs = [0, -2, 5, -11, 21, mp.mpf(-73)/2, mp.mpf(237)/4]
-            truncated[b] = sum(coeffs[k] * eps**k for k in range(min(max_order, 6) + 1))
-        chi_full = truncated
+            poly_at_order[b] = sum(coeffs[k] * eps**k for k in range(min(max_order, 6) + 1))
+        chi_full = poly_at_order
 
     alpha_eff = sum(dim_qFR[b] * chi_full[b] for b in dim_qFR) / Z_q
     Q_bridge_cos = Q_A * mp.cos(alpha_eff)

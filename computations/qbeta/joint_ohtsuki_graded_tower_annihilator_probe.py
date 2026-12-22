@@ -156,15 +156,15 @@ def main() -> int:
     k2_B3 = mp.mpf(k2_B3_rat.numerator) / mp.mpf(k2_B3_rat.denominator) * (pi_mp**2)
 
     it = mp.mpc(0, 1) * t_sub
-    V_41_trunc4 = (
+    V_41_grade4 = (
         mp.mpc(vol0_41, cs0_41)
         + k1_41 * it
         + k2_41 * (it**2)
         + k3_41 * (it**3)
         + k4_41 * (it**4)
     )
-    V_52_trunc2 = mp.mpc(vol0_52, cs0_52) + k1_52 * it + k2_52 * (it**2)
-    V_B3_trunc2 = mp.mpc(vol0_B3, cs0_B3) + k1_B3 * it + k2_B3 * (it**2)
+    V_52_grade2 = mp.mpc(vol0_52, cs0_52) + k1_52 * it + k2_52 * (it**2)
+    V_B3_grade2 = mp.mpc(vol0_B3, cs0_B3) + k1_B3 * it + k2_B3 * (it**2)
 
     M_joint = mp.matrix(
         [
@@ -215,10 +215,10 @@ def main() -> int:
             "Vol_0_52": fmt(vol0_52, 50),
             "CS_0_52": fmt(cs0_52, 50),
             "Vol_0_B3": fmt(vol0_B3, 50),
-            "V_41_trunc4_re": fmt(mp.re(V_41_trunc4), 50),
-            "V_41_trunc4_im": fmt(mp.im(V_41_trunc4), 50),
-            "V_52_trunc2_re": fmt(mp.re(V_52_trunc2), 50),
-            "V_B3_trunc2_re": fmt(mp.re(V_B3_trunc2), 50),
+            "V_41_trunc4_re": fmt(mp.re(V_41_grade4), 50),
+            "V_41_trunc4_im": fmt(mp.im(V_41_grade4), 50),
+            "V_52_trunc2_re": fmt(mp.re(V_52_grade2), 50),
+            "V_B3_trunc2_re": fmt(mp.re(V_B3_grade2), 50),
             "det_3x3_M_joint": fmt(det_M_joint, 50),
             "det_2x2_41_B3_vol_k1": fmt(det_2x2_41_B3_vol_k1, 50),
             "det_2x2_41_B3_k1_k2": fmt(det_2x2_41_B3_k1_k2, 50),

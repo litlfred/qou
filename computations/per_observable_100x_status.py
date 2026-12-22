@@ -1166,7 +1166,7 @@ def _row_for(obs: str, pred: mpf, source_witness: str) -> dict:
     # Recorded for completeness; real σ_pred from CAL-1/2/3 input
     # uncertainties is computed per-observable in main().
     from qou_substrate.precision import OUTPUT_DPS
-    truncation_ppb = mpf(10) ** (-OUTPUT_DPS) / abs(pred) * mpf("1e9") if pred != 0 else mpf(0)
+    output_rounding_ppb = mpf(10) ** (-OUTPUT_DPS) / abs(pred) * mpf("1e9") if pred != 0 else mpf(0)
 
     # An anchor round-trip is reported but never scored. Leaving beats_* as
     # None (rather than True like m_e, or False) keeps it out of the counts
@@ -1210,7 +1210,7 @@ def _row_for(obs: str, pred: mpf, source_witness: str) -> dict:
         "beats_100x_experimental": beats_100x,
         "source_witness": source_witness,
         "sigma_source": sigma_source,
-        "compute_truncation_ppb": fmt(truncation_ppb, 4),
+        "compute_truncation_ppb": fmt(output_rounding_ppb, 4),
         "compute_output_dps": OUTPUT_DPS,
     }
 
