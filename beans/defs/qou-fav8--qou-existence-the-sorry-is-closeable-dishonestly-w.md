@@ -2,14 +2,14 @@
 # qou-fav8
 $schema: bean/1.0.0
 title: 'QOU existence: the sorry is closeable DISHONESTLY, which is the real finding'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-16T13:56:32Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-22T12:42:48Z
 parent: b9cj
 ---
 
@@ -711,3 +711,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: complexity programme (P vs NP, #P, GCT) (card G3, park).
+
+
+## 2026-12-22 — completed (drain round 4, lane B2, https://claude.ai/code/session_01Qmmkt8B5tfg6onU4LmB8aA)
+Re-measured on main: the sorry is gone. folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists.lean:96 now reads `theorem QuantumObservableUniverse.exists_instance (R : Type w) [CommRing R] [IsNoetherianRing R] (q qinv : R) (hq : q * qinv = 1) (hcasimir : IsUnit (q - qinv)) (hsix : IsUnit (6 : R)) (hgeneric : ∀ k : ℕ, 2 ≤ k → q ^ k ≠ 1) : Nonempty (QuantumObservableUniverse R) := QOU.QFaithfulWitness.nonempty_qFaithfulQOU ...`, docstring: "Proved sorry-free ... `#print axioms` reports only [propext, Classical.choice, Quot.sound]". The existence is constructed (q-faithful witness), not closed dishonestly; the hypotheses are explicit.
