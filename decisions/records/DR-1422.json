@@ -1,0 +1,123 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1422",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin…",
+  "decides": "Open the fine-structure math PR (mass-velocity, Darwin, spin-orbit)?",
+  "statement": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin, spin-orbit), Lean-proving what can be proved; separate draft math PR.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "mass",
+    "alpha-em",
+    "q0",
+    "terminology",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Separate draft PR",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L58",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L58",
+      "quote": "relatavistic comes in where under QOU? … ok... so traditional physics says \"this is the non-relativistic correction term\" and we show in QOU that comes from twiterd Dirac? … y … Separate draft PR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14796",
+      "url": "https://github.com/litlfred/qou/pull/14796"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#14797",
+      "url": "https://github.com/litlfred/qou/pull/14797"
+    },
+    {
+      "kind": "file",
+      "ref": "issue #14796; PR #14797; `QOU/Observations/DiracCoulombReduction.lean`"
+    }
+  ],
+  "decidedAt": "2026-12-15",
+  "raisedAt": "2026-12-15",
+  "history": [
+    {
+      "at": "2026-12-15",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 58"
+    }
+  ],
+  "summary": "Fine structure: extend the twisted Dirac operator with a time component, a mass and A₀ = V, eliminate the small component and expand to order 1/c² (mass-velocity, Darwin…",
+  "createdAt": "2026-12-15",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L58",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14796",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "14797",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

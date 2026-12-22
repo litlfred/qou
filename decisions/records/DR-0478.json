@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L651",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L651",
+      "ref": "docs/coordination/owner-rulings.md#L844",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L844",
       "quote": "dont we need that -- to give the energy needed to jump out of local minimal, was corpus discussion abiut on brings vs/ surface..."
     }
   ],
@@ -47,14 +47,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 651"
+      "note": "from owner-rulings.md line 844"
     }
   ],
   "summary": "The drop in effective resistance may be the mechanism, not an obstruction",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L651",
+  "targetLabel": "docs/coordination/owner-rulings.md#L844",
   "tags": {
     "roles": [
       "adjudicator",

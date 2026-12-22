@@ -31,8 +31,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L329",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L329"
+      "ref": "docs/coordination/owner-rulings.md#L522",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L522"
     }
   ],
   "effects": [
@@ -65,14 +65,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 329"
+      "note": "from owner-rulings.md line 522"
     }
   ],
   "summary": "The brane tower's jet object is the standard first-jet module J¹(S) = (S⊗S)/I², I = ker(m)",
   "createdAt": "2026-11-22",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L329",
+  "targetLabel": "docs/coordination/owner-rulings.md#L522",
   "tags": {
     "roles": [
       "adjudicator",

@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1284",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
+  "decides": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
+  "statement": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct from the braid q-momentum p_q. Lean name `transSq`. Rename only, no math change.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "mass",
+    "knots",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "P² = det P (mass-shell quadric)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L1248",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1248",
+      "quote": "P² = det P (mass-shell quadric) … □ =? … □ --> better notation?"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_011bkBLBMGfXd4kzKFRJBWKu3RWeHhwwtDuyKebFw9taZY"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#14083",
+      "url": "https://github.com/litlfred/qou/pull/14083"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #14083, notation-collisions.md"
+    }
+  ],
+  "decidedAt": "2026-12-13",
+  "raisedAt": "2026-12-13",
+  "history": [
+    {
+      "at": "2026-12-13",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 1248"
+    }
+  ],
+  "summary": "The wave operator is written P² = det P = P₀P₃ − P₁P₂ (the mass-shell quadric), not □, which already names a Young-diagram cell; the Pᵢ are called translation generators, distinct…",
+  "createdAt": "2026-12-13",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1248",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "14083",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

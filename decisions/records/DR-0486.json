@@ -36,8 +36,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L659",
-      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L659",
+      "ref": "docs/coordination/owner-rulings.md#L852",
+      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L852",
       "quote": "reivew all the above discussion . what srticks? what can we use? reframe the paper as suggest - but confirm approach … Phased reframe (Rec.) … SL₂(ℤ) connector test, Koide = block equipartition, Faces, not edges (⁴He), Pure-word recursion split … Relabel + research (Rec.)"
     }
   ],
@@ -62,14 +62,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 659"
+      "note": "from owner-rulings.md line 852"
     }
   ],
   "summary": "Review the pasted analyses; phased reframe; pursue four leads; v_weak relabel + research",
   "createdAt": "2026-12-01",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L659",
+  "targetLabel": "docs/coordination/owner-rulings.md#L852",
   "tags": {
     "roles": [
       "adjudicator",
