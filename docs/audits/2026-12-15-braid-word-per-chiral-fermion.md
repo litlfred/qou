@@ -178,3 +178,14 @@ All positive braid words in `B_2` up to length 6 and in `B_4` up to length 6 (`3
 - D2 fails (no linked word with the electron's colour part up to length 6): within that bound the spectator is forced; report the bound.
 
 Exact integer arithmetic; no measured value; nothing fitted.
+
+### Results (part 3)
+
+Probe `computations/probes/braid_word_doublet_words_probe.py`, witness `braid-word-doublet-words.witness.json`: D1, D2, D4 hold; **D3 fails as stated** (`allPassed: false`).
+
+- **D1 holds.** `Q_L`: `σ₁ⁿ` carries `(1, 1)` exactly for even `n`, with `lk(W*, V) = n/2`.
+- **D2 holds.** `L_L`: of 1,438 admissible `(word, labelling)` pairs in `B_4` up to length 6, 122 carry the electron's colour part, and 110 of those link the weak strand (`lk(V, rest) ≠ 0`). The shortest linked one has length 5, for example `σ₁²σ₂σ₃²` with labels `VWWW`, `lk = 1`.
+- **D3 fails as written.** The minimum length is 3 and every length-3 word has `lk(V, rest) = 0`, as predicted. But the preregistered list of length-3 words was too narrow: there are 12, not 4. Besides `σ₁σ₂σ₁`, `σ₂σ₁σ₂` (and their images on strands 2 to 4), they include `σ₁²σ₂`, `σ₂σ₁²`, `σ₁σ₂²` and `σ₂²σ₁`. Each of these is conjugate to `Δ₃` by a braid on the colour strands alone, so the weak strand is never touched: `σ₁(σ₁σ₂σ₁)σ₁⁻¹ = σ₁²σ₂`, `σ₁⁻¹(σ₁σ₂σ₁)σ₁ = σ₂σ₁²`, `σ₂⁻¹(σ₂σ₁σ₂)σ₂ = σ₁σ₂²` and `σ₂(σ₂σ₁σ₂)σ₂⁻¹ = σ₂²σ₁`. So up to conjugation (the reading the owner ruled for the photon on 2026-12-15) the 12 words are the spectator word `Δ₃ ⊔ 1` and its flip `1 ⊔ Δ₃`. The claim fails as written. The reason it fails is that the preregistered word list missed the conjugates, not that a short word links the weak strand.
+- **D4 holds.** `Y` and `T₃` are the same on every word of a sector.
+
+**What this means.** The spectator word is the shortest word for a left-handed doublet that carries the electron's colour part. Up to conjugation it is the only shortest one, and its weak strand is free. It is not forced: from length 5 on, words with a linked weak strand carry the same sector with the same `Y` and `T₃`, and so do `σ₁^{2m}` for `Q_L`. Choosing the spectator is the named choice "the weak strand of a left-handed doublet is unlinked" (equivalently, minimal length). That choice is the owner's.
