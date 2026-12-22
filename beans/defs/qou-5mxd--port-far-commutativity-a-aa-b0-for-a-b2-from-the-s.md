@@ -2,14 +2,14 @@
 # qou-5mxd
 $schema: bean/1.0.0
 title: Port far-commutativity ([A_a,A_b]=0 for |a-b|>=2) from the sparse He4 Magnus probe to the dense deuteron/triton probes
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-08T04:07:55Z
-updated_at: 2026-11-27T14:18:20Z
+updated_at: 2026-12-22T11:38:02Z
 parent: qou-v2om
 ---
 
@@ -32,3 +32,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8269, closed o
 ## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)
 
 Premise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). No superseded premise for the port itself (far-commutativity is a property of the Magnus generators, basis-independent). The 14/14 verification was on the closed batch PR #8269 and never landed. Not redone this pass.
+
+_2026-12-22T11:38:02Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
