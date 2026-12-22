@@ -24,3 +24,7 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed: the generic-X telescope by interpolation.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved for every X over any commutative ring with unit hook denominators: `BraidKnotOctonion/HookContentTelescope.lean`, `sum_dim_hookContent`, `ocneanuWeight_eq_hookContent`, `sum_dim_ocneanuWeight` (standard axioms only). Local branch lane2-cited-results, patch in /mnt/project-files/cited-results-2026-12-22/; waiting for the owner's card before a PR.

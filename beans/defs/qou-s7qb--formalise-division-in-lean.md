@@ -2,7 +2,7 @@
 # qou-s7qb
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result thm:division (provedIn leitnerpawloski2004)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -24,3 +24,7 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"), measured on main 9676a20141: open. `theorem2_free` covers the free algebra k<G> with a unital system whose S-polynomials reduce to zero. Missing: an arbitrary algebra A with an admissible system, as Theorem 3.1.2 states it.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): correction to the note above: the general theorem is already on main, `UGB.UnitalGroebner.NormalFormsRing.isCompl_of_isUnital_of_isGroebnerBasis` with `quotientBasis`. Only the lean.ref was too narrow; it is repointed on the same branch. Local branch lane2-cited-results, patch in /mnt/project-files/cited-results-2026-12-22/; waiting for the owner's card before a PR.

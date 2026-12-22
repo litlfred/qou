@@ -24,3 +24,7 @@ A ring-first Lean theorem (generic commutative ring where the statement allows, 
 ## 2026-12-21, backlog lane 2 (evening)
 
 2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): claimed: general-n braid action on tensor powers in any braided category.
+
+## 2026-12-21, backlog lane 2 (evening)
+
+2026-12-22 (thread "Work the backlog, lane 2 of 3 (evening)"): proved for every n: `HeckeTemperleyLieb/BraidedTensorPowerAction.lean`, `braidAut_factors_iff` (standard axioms only). Not formalised: a simple object of C_any(N) has the unit as a retract of V x V*. Local branch lane2-cited-results, patch in /mnt/project-files/cited-results-2026-12-22/; waiting for the owner's card before a PR.
