@@ -45,8 +45,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1131",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1131",
+      "ref": "docs/coordination/owner-rulings.md#L1137",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1137",
       "quote": "All recommended"
     },
     {
@@ -84,14 +84,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1131"
+      "note": "from owner-rulings.md line 1137"
     }
   ],
   "summary": "Information-theory statements: apply all four recommended fixes",
   "createdAt": "2026-12-07",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1131",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1137",
   "tags": {
     "roles": [
       "adjudicator",

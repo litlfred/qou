@@ -3479,6 +3479,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "tetali1991" },
   { id: "hirani2003" },
   { id: "desbrun-hirani-leok-marsden2005" },
+  { id: "mohamed-hirani-samtaney2016" },
   { id: "colin-de-verdiere1994" },
   { id: "seng2018" },
   { id: "cirigliano2022" },

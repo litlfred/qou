@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L1401",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L1401"
+      "ref": "docs/coordination/owner-rulings.md#L1407",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L1407"
     }
   ],
   "effects": [
@@ -53,14 +53,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 1401"
+      "note": "from owner-rulings.md line 1407"
     }
   ],
   "summary": "Wigner block: SU(4) = SU(2)×SU(2) is replaced by the containment; the A = 4 singlet is a proved proposition; the magic A·8G identification stays a conjecture",
   "createdAt": "2026-12-15",
   "priority": "medium",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L1401",
+  "targetLabel": "docs/coordination/owner-rulings.md#L1407",
   "tags": {
     "roles": [
       "adjudicator",

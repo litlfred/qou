@@ -18,7 +18,7 @@ export default remark({
     status: "verified",
   },
   authorNotes: [
-    { kind: "status", date: "2026-12-22", body: "Chern--Simons moved from depth 3 to depth 2 (owner card 2026-12-22, \"Correct it everywhere\"; bean qou-k63a). The producer script assigns Chern--Simons depth 3 by hand and then reads the chiral rows off that assignment, so its witness is not evidence for them." },
+    { kind: "status", date: "2026-12-22", body: "Chern--Simons moved from depth 3 to depth 2 (owner card 2026-12-22, \"Correct it everywhere\"; bean qou-k63a). The producer script now gives both invariants depth 2 and reports the trefoil row as having no witness (bean qou-tfb3); it used to assign Chern--Simons depth 3 by hand." },
   ],
   tags: [
     "two-filtration-bridge",

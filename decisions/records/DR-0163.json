@@ -37,8 +37,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L379",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L379",
+      "ref": "docs/coordination/owner-rulings.md#L383",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L383",
       "quote": "Universality ladder Δ, Δ3, Δ5"
     }
   ],
@@ -62,7 +62,7 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 379"
+      "note": "from owner-rulings.md line 383"
     },
     {
       "at": "2026-12-11",
@@ -75,7 +75,7 @@
   "createdAt": "2026-11-27",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L379",
+  "targetLabel": "docs/coordination/owner-rulings.md#L383",
   "tags": {
     "roles": [
       "adjudicator",

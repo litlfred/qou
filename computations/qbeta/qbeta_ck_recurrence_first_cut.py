@@ -41,6 +41,10 @@ from witness_base import WitnessBuilder  # noqa: E402
 # Reuse the canonical loaders from Step 1 of PR #1727.
 from qbeta_singularity_type_probe import load_R_q0, load_ck  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 set_compute_dps()
 
@@ -86,7 +90,7 @@ def char_roots(a: list[mp.mpf]):
     """Roots of x^d - a_1 x^{d-1} - ... - a_d (characteristic polynomial)."""
     d = len(a)
     coeffs = [mp.mpf(1)] + [-a[j] for j in range(d)]
-    return mp.polyroots(coeffs, maxsteps=200, extraprec=80)
+    return poly_roots(coeffs)
 
 
 def main() -> int:

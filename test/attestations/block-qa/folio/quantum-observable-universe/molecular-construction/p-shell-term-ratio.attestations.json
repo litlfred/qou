@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/molecular-construction/p-shell-term-ratio",
+    "path": "folio/quantum-observable-universe/molecular-construction/p-shell-term-ratio"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e1b5841e1873",
+          "ts": "1c817c9550c7"
+        },
+        "result": "pass",
+        "evidence": "All three parts match p_shell_term_ratio_statement, including the shift, both integer blocks and the chordal identity.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The carbon matrix entries are inputs from an exact computation.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e1b5841e1873",
+          "ts": "1c817c9550c7"
+        },
+        "result": "pass",
+        "evidence": "All three parts match p_shell_term_ratio_statement, including the shift, both integer blocks and the chordal identity.",
+        "notes": "Independent read by a reviewer agent that did not write the text. The carbon matrix entries are inputs from an exact computation.",
+        "reviewed_at": "2026-12-22T15:10:59.000Z",
+        "reviewed_sha": "730713c11f1dac24bb7a50ebb3ac7eee580ebc22",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-a2229c52",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

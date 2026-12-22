@@ -68,6 +68,10 @@ import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import fmt, set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 
 
 def _serialise(obj):
@@ -164,7 +168,7 @@ def dlog_pade_radius(bser, kmax):
             continue
         try:
             p, q = mp.pade(g[:L + M + 1], L, M)
-            roots = mp.polyroots(list(reversed(q)), maxsteps=200, extraprec=200)
+            roots = poly_roots(list(reversed(q)))
         except Exception:
             continue
         roots = [r for r in roots if abs(r) > 1e-6]

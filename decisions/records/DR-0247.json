@@ -29,8 +29,8 @@
   "sources": [
     {
       "kind": "ledger-row",
-      "ref": "docs/coordination/owner-rulings.md#L350",
-      "url": "https://github.com/litlfred/qou/blob/490cda13a/docs/coordination/owner-rulings.md#L350",
+      "ref": "docs/coordination/owner-rulings.md#L354",
+      "url": "https://github.com/litlfred/qou/blob/82f26ac68/docs/coordination/owner-rulings.md#L354",
       "quote": "if need to stegthen lean proof, that's ok. leave a note in followup. and in narrative say (proof in case of X or so)"
     }
   ],
@@ -48,14 +48,14 @@
       "transition": "backfill",
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
-      "note": "from owner-rulings.md line 350"
+      "note": "from owner-rulings.md line 354"
     }
   ],
   "summary": "A Lean proof may be strengthened with extra hypotheses; the narrative then says which case is proved, and a follow-up bean names the missing case",
   "createdAt": "2026-11-29",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "docs/coordination/owner-rulings.md#L350",
+  "targetLabel": "docs/coordination/owner-rulings.md#L354",
   "tags": {
     "roles": [
       "adjudicator",

@@ -87,6 +87,10 @@ from witness_base import WitnessBuilder  # noqa: E402
 import qbeta_dladder_generating_function_structure_probe as P  # noqa: E402
 
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+import sys as _sys_cr  # noqa: E402
+from pathlib import Path as _Path_cr  # noqa: E402
+_sys_cr.path.insert(0, str(_Path_cr(__file__).resolve().parent.parent))
+from certified_roots import poly_roots  # noqa: E402  (certified roots, bean qou-0png)
 set_compute_dps()  # package default; was 60 (bean qou-q5pf)
 R3 = sp.sqrt(3)
 
@@ -117,8 +121,7 @@ def poles_at(seq, s, mrange=(4, 14)):
         except Exception:
             continue
         try:
-            rts = mp.polyroots([complex(z) for z in reversed(qd)],
-                               maxsteps=250, extraprec=100)
+            rts = poly_roots([complex(z) for z in reversed(qd)])
         except Exception:
             continue
         rp = sorted([mp.re(r) for r in rts

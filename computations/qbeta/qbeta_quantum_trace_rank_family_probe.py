@@ -82,7 +82,7 @@ def main() -> int:
     print(f"   inf | {mp.nstr(v_inf, 10):>12} | {mp.nstr(v_inf * E0, 8)} MeV ({mp.nstr((v_inf * E0 / q_codata - 1) * 100, 5)} %)")
     print("\nDIAGNOSTIC ONLY (not a selection): real N where the family meets CODATA")
     for lab, E in (("order-zero E0", E0), ("tower E0", E0t)):
-        Ns = mp.findroot(lambda N: fam(N) * E - q_codata, 1.2)
+        Ns = mp.findroot(lambda N: fam(N) * E - q_codata, 1.2)  # measured-inverse: target is CODATA Q_beta (diagnostic)
         print(f"  {lab}: N* = {mp.nstr(Ns, 12)}, a* = q^N* = {mp.nstr(q**Ns, 12)}")
     v2 = fam(2)
     print("\nScale on the ruled trace (N = 2):")

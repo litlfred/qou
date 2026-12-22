@@ -39,6 +39,7 @@ export LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 | **6. Semantic vacuity & review-ledger freshness** | [`folio/pipeline/lean-vacuity-axiom-audit.ts`](../../folio/pipeline/lean-vacuity-axiom-audit.ts) | `nice -n 15 bun run folio/pipeline/lean-vacuity-axiom-audit.ts folio/quantum-observable-universe --check-ledger docs/audits/lean-vacuity-review-ledger.json` |
 | **7. Keystone `#print axioms` regression guard** | [`scripts/lean-axiom-guard.py`](../../scripts/lean-axiom-guard.py) | `nice -n 15 python3 scripts/lean-axiom-guard.py` |
 | **8. Python computation `.witness.json` staleness** | [`computations/witness_staleness_triage.py`](../../computations/witness_staleness_triage.py) | `nice -n 15 python3 computations/witness_staleness_triage.py` |
+| **9. Published theorems assumed as hypotheses (invisible to `#print axioms`)** | [`scripts/lean-external-input-inventory.py`](../../scripts/lean-external-input-inventory.py) | `nice -n 15 python3 scripts/lean-external-input-inventory.py` (about 30 s; `--of <Decl>` for one declaration) |
 
 > **Historical traps (do NOT use):**
 > - `proof-objects.json` is frozen since the April 2026 content-object migration ([`docs/audits/2026-06-03-proof-objects-json-extractor-broken.md`](../../docs/audits/2026-06-03-proof-objects-json-extractor-broken.md)).
