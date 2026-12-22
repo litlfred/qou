@@ -2,13 +2,13 @@
 # qou-b55d
 $schema: bean/1.0.0
 title: 'GAP: normalization/order map between integer ρ_F=ν_SDP and non-integer √-torsion τ_adj (Kashaev density identification tension, bean qou-iyf6 A)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T19:22:08Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-22T10:57:54Z
 parent: qou-v2om
 ---
 
@@ -19,3 +19,5 @@ parent: qou-v2om
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8312, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+_2026-12-22T10:57:54Z_ — Claimed by claude/project-thread-y44opg (drain round 4, lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg).
