@@ -64,37 +64,49 @@
     "identical_at_q=1,2,q0": true
   },
   "S5": {
-    "a_kin_MeV": "8.02505340083",
+    "a_kin_MeV": "8.02317448440",
     "n_isobar_rows": 2540,
     "n_qbeta": 1009,
     "scan": {
       "0": {
-        "missing_curvature_MeV": "8.30069",
-        "qbeta_median_rel": "1.75867"
+        "missing_curvature_MeV": "9.93520",
+        "qbeta_median_rel": "1.89565"
       },
       "0.5": {
-        "missing_curvature_MeV": "4.28816",
-        "qbeta_median_rel": "1.16734"
+        "missing_curvature_MeV": "5.92361",
+        "qbeta_median_rel": "1.24602"
       },
       "1": {
-        "missing_curvature_MeV": "0.275633",
-        "qbeta_median_rel": "0.704948"
+        "missing_curvature_MeV": "1.91202",
+        "qbeta_median_rel": "0.855179"
       },
       "1.5": {
-        "missing_curvature_MeV": "-3.73689",
-        "qbeta_median_rel": "0.440004"
+        "missing_curvature_MeV": "-2.09956",
+        "qbeta_median_rel": "0.555034"
       },
       "2": {
-        "missing_curvature_MeV": "-7.74942",
-        "qbeta_median_rel": "0.822937"
+        "missing_curvature_MeV": "-6.11115",
+        "qbeta_median_rel": "0.688452"
       }
     },
     "total_binding_affected": "no: a_kin(N-Z)^2/A is not in production; probe-only term"
   },
   "S6": {
     "computations/mass_table_comprehensive.py": [],
-    "computations/scorecard_epistemic_status.py": []
+    "computations/scorecard_epistemic_status.py": [
+      "\"production binding minus the two-species Pauli-ladder energy at spacing 8 eps_F/(3A); \"",
+      "\"ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its defa",
+      "\"damping proved over CommRing R, evaluated with Weyl kinetic symmetry 13.1426 MeV and discrete FCC \"",
+      "\"A16\": (\"Symmetry term a_kin/(1+κA^(-1/3))·[D² + D(D+4)]/A, D = |N − Z| (production Q_β/Q_α and #13355 arms)\",",
+      "\"`computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py`; `QOU/Nuclear/PauliKineticSymmetryShape.lean` (#",
+      "\"D² half derived: kinetic a_kin = ε_F/3 = 11.6732 MeV at r₀^FCC (#13387); Pauli filling gives pure D². \""
+    ]
   },
   "q0Anchor": "proton",
-  "q0AnchorReason": "S2/S3 evaluate at the proton-pinned q0; S5 reads the proton-pinned production mass table"
+  "q0AnchorReason": "S2/S3 evaluate at the proton-pinned q0; S5 reads the proton-pinned production mass table",
+  "engine": "python",
+  "computedAt": "2026-12-22T09:46:31.614617+00:00",
+  "scriptFile": "quantum_pressure_stability_probe.py",
+  "scriptHash": "ca1abbb6b6f9",
+  "commitSha": "9676a20141aec569a9599a3d234b4431b0846ed2"
 }

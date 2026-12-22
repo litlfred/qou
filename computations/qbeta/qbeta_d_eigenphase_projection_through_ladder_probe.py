@@ -97,7 +97,7 @@ from codata_constants import Q_BETA_MEV                         # noqa: E402
 from experimental_constants import M_E_MEV                      # noqa: E402
 from witness_base import WitnessBuilder                         # noqa: E402
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 RESULTS: list[dict] = []
 
 
