@@ -270,8 +270,8 @@ def probe_manifold(name: str, q0) -> dict:
     }
 
 
+@mp.workdps(DPS)
 def main() -> None:
-    mp.mp.dps = DPS
     q0 = mp.mpf(Q_MP)
     print(f"q_0 = {_fmt(q0)}")
     print()

@@ -1,8 +1,8 @@
 {
   "engine": "snappy",
   "engineVersion": "snappy 3.3.2",
-  "computedAt": "2026-12-22T16:53:38.727862+00:00",
-  "commitSha": "011cffd975f0d56038228e66c1b1171c73169dd9",
+  "computedAt": "2026-12-22T17:14:33.111589+00:00",
+  "commitSha": "bfd6d237b70c3d5788a952b14f7755cf87705a41",
   "assertions": [
     {
       "name": "shapes proved exactly for every manifold",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 27,
+  "durationMs": 24,
   "computation": "snappy-cusp-seeding",
   "scriptFile": "snappy_cusp_seeding.py",
-  "scriptHash": "d6ec6f6d8659",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "2cd11045d838",
+  "scriptCommitSha": "bfd6d237b70c3d5788a952b14f7755cf87705a41",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
