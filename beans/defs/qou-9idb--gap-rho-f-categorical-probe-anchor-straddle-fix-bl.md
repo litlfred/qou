@@ -2,7 +2,7 @@
 # qou-9idb
 $schema: bean/1.0.0
 title: 'GAP: rho_f_categorical_probe -- anchor straddle fix BLOCKED behind a float64 drain (17 -> 44 raw floats on any re-run)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -74,3 +74,6 @@ the drain cannot pass the gate. They land together or not at all.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-22 — closed on re-measure (main 7411057e3e, thread "Probe lattice stiffness and anisotropy")
+Both halves are on main. Anchor: the producer was migrated to proton on owner instruction (computations/probes/rho_f_categorical_probe.py:162-179, "MIGRATED TO PROTON ... The stem is now `physical_proton`") and reads the proton peel witness, so the muon-consumer/proton-reference straddle is gone. Float64 drain: the committed witness computations/probes/rho-f-categorical-probe.witness.json now has 0 raw float fields (was 17, 44 on rerun), drained by 8864b80b86 (qou-lz8f).
