@@ -2,13 +2,13 @@
 # qou-epy2
 $schema: bean/1.0.0
 title: 'L4-5: Gaussian sum -> integral cell comparison'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-11T00:36:11Z
-updated_at: 2026-12-22T16:07:15Z
+updated_at: 2026-12-22T16:08:00Z
 parent: qou-r9ih
 ---
 
@@ -39,3 +39,7 @@ Status left unchanged: resetting the claim and closing the PR are the owner's ca
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 _2026-12-22T16:07:15Z_ — Claimed by clt-local — pushed to cat/cat-harness/beans so sibling sessions see it before this branch has a PR (bean 35nj).
+
+## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
+
+COMPLETED: the only consumer of this cell comparison is van der Veen Lemma 4, and that is proved on main. `QOU.Knot.FigureEightVolume.whiteheadLink_volume_conjecture` (`QOU/Transcendental/BraidKnotOctonion/WhiteheadVolumeConjectureUnconditional.lean`), with `instance vdVWhiteheadLemma4_holds` and no hypotheses. Its 301-module import cone was rebuilt from source at main b8421f26e5; `#print axioms`: propext, Classical.choice, Quot.sound. This also settles the point the 2026-11-22 ALREADY-DONE verdict left open, whether a consumer needed more: it did not.
