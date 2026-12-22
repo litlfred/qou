@@ -1673,7 +1673,6 @@ import QOU.FluidDynamics.VortexFilamentQLaplacian
 import QOU.FluidDynamics.VortexRotorSpectrum
 import QOU.FluidDynamics.acoustic_horizon_conditions
 import QOU.FluidDynamics.core_levi_form
-import QOU.FluidDynamics.discrete_vortex_spectrum
 import QOU.FluidDynamics.dss_escapes_nrs
 import QOU.FluidDynamics.helicity_conservation
 import QOU.FluidDynamics.kelvin_dispersion_derivation

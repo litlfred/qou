@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Ring.GeomSum
 import MathlibExt.UqSl2CompleteReducibility
 
 /-!
@@ -17,12 +18,13 @@ write `n = 2j`. A bracket `[j]_q` is an element `a` with `(q − q⁻¹) a = q^j
   `H = c [j]_q [j+1]_q`, when `q − q⁻¹` is not a zero divisor on the module.
 * `transition`: if moreover `q − q⁻¹` is not a zero divisor in the ring, the energy difference
   of the levels `j` and `j + 1` is `c [2j+2]_q`.
+* `discrete_vortex_spectrum`: the two statements together.
 * `exists_isQRotor`: a `q`-rotor exists on every module when `q − q⁻¹` is a unit.
 
 The rule that a transition changes `j` by one is not derived here: `H` alone does not say which
 transitions occur.
 
-LaTeX label: `prop:vortex-rotor-spectrum`
+LaTeX labels: `def:vortex-q-rotor` (`IsQRotor`), `prop:discrete-vortex-spectrum`
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VI
 -/
@@ -118,5 +120,28 @@ theorem transition {s : Rˣ}
     rw [h1]
     linear_combination ((s : R) ^ (n + 2) + ((s⁻¹ : Rˣ) : R) ^ (n + 2)) * hb - hg
   linear_combination c * h2
+
+/-- **The discrete vortex spectrum**: the levels of the `q`-rotor on every highest-weight string,
+and the difference of neighbouring levels. -/
+theorem discrete_vortex_spectrum {s : Rˣ} {ρ : QRep (s ^ 2) M} {c : R} {H : Module.End R M}
+    (hH : IsQRotor ρ c H)
+    (hM : ∀ x : M, ((s ^ 2 : Rˣ) - ((s ^ 2 : Rˣ)⁻¹ : Rˣ) : R) • x = 0 → x = 0)
+    (hR : ∀ x : R, ((s ^ 2 : Rˣ) - ((s ^ 2 : Rˣ)⁻¹ : Rˣ) : R) * x = 0 → x = 0)
+    {n : ℕ} {a b e g : R} (ha : IsBracket s n a) (hb : IsBracket s (n + 2) b)
+    (he : IsBracket s (n + 4) e) (hg : IsBracket s (2 * (n + 2)) g) :
+    (∀ w : M, ρ.IsHW 1 n w → ∀ l : ℕ, H ((ρ.f ^ l) w) = (c * (a * b)) • (ρ.f ^ l) w) ∧
+      c * (b * e) - c * (a * b) = c * g :=
+  ⟨fun _ hw l => hH.apply_string hM ha hb hw l, transition hR ha hb he hg c⟩
+
+/-- Every bracket `[n/2]_q` exists when `s + s⁻¹` is a unit. -/
+theorem exists_isBracket (s : Rˣ) (h : IsUnit ((s : R) + ((s⁻¹ : Rˣ) : R))) (n : ℕ) :
+    ∃ a, IsBracket s n a := by
+  obtain ⟨u, hu⟩ := h
+  have hs : (s : R) * ((s⁻¹ : Rˣ) : R) = 1 := s.mul_inv
+  obtain ⟨m, hm⟩ := sub_dvd_pow_sub_pow (s : R) ((s⁻¹ : Rˣ) : R) n
+  refine ⟨((u⁻¹ : Rˣ) : R) * m, ?_⟩
+  have hu1 : ((s : R) + ((s⁻¹ : Rˣ) : R)) * ((u⁻¹ : Rˣ) : R) = 1 := by rw [← hu, u.mul_inv]
+  rw [IsBracket, hm, ← inv_pow, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val]
+  linear_combination ((s : R) - ((s⁻¹ : Rˣ) : R)) * m * hu1
 
 end QOU.FluidDynamics.VortexRotorSpectrum
