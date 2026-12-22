@@ -384,7 +384,6 @@ import MathlibExt.CategoricalPolyJets
 import MathlibExt.CauchyBinet
 import MathlibExt.CechH2ColimitAndBundleClassification
 import MathlibExt.CechAveragedCochain
-import MathlibExt.CartanAdjointTraceForm
 import MathlibExt.CellularEulerFibration
 import MathlibExt.ColourCubicDiscriminant
 import MathlibExt.CombinatorialMapEuler
